@@ -102,7 +102,7 @@ test.describe('Ajustes actuariales 3: páginas tocadas', () => {
     await expect(estructura).toContainText('Dos ejes de clasificación');
     await expect(estructura).toContainText('prestación definida o aportación definida');
     const gasto = page.locator('#gasto').locator('xpath=ancestor::section[1]');
-    await expect(gasto).toContainText('el perímetro de cada una no consta');
+    await expect(gasto).toContainText('recoge lo que dice cada documento sobre su perímetro');
     await expect(gasto).not.toContainText('El mismo concepto');
   });
 
