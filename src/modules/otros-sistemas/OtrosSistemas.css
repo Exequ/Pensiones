@@ -119,7 +119,8 @@
   margin-top: var(--espacio-5);
 }
 
-.sistemas-pais {
+.sistemas-pais,
+.sistemas-ficha-pais {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
   gap: var(--espacio-3);
@@ -128,7 +129,8 @@
   margin-top: var(--espacio-5);
 }
 
-.sistemas-pais h3 {
+.sistemas-pais h3,
+.sistemas-ficha-pais h3 {
   font-family: var(--fuente-interfaz);
 }
 
@@ -170,4 +172,55 @@
   display: grid;
   grid-template-columns: minmax(0, 1fr);
   gap: var(--espacio-4);
+}
+
+/* Fichas de países y apartados de carga diferida (fase R10b). */
+.sistemas-ficha {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--espacio-4);
+  margin: 0;
+}
+
+.sistemas-ficha > div {
+  display: grid;
+  gap: var(--espacio-2);
+}
+
+.sistemas-ficha dt {
+  font-family: var(--fuente-interfaz);
+  font-size: var(--texto-etiqueta);
+  line-height: var(--interlineado-etiqueta);
+  font-weight: 600;
+  color: var(--color-tinta-2);
+}
+
+.sistemas-ficha dd {
+  margin: 0;
+}
+
+.sistemas-diferida {
+  min-height: var(--espacio-4);
+}
+
+.sistemas-cargando {
+  font-family: var(--fuente-interfaz);
+  font-size: var(--texto-etiqueta);
+  color: var(--color-apagado);
+}
+
+.sistemas-diferida > .tabla-datos,
+.sistemas-diferida > .linea-fuente {
+  max-width: none;
+}
+
+/* Tablas de texto largo: columnas con un ancho mínimo para que se lean (la tabla se desplaza en pantallas estrechas). */
+.sistemas-diferida .tabla-datos th,
+.sistemas-diferida .tabla-datos td {
+  min-width: 11rem;
+}
+
+.sistemas-ficha-pais .tabla-datos th,
+.sistemas-ficha-pais .tabla-datos td {
+  min-width: 0;
 }

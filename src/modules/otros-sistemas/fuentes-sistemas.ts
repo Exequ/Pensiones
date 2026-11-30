@@ -107,6 +107,8 @@ export function fuentesDefinicionSistemas(
     }
     case 'internacional/paises-sistemas.json':
       return d.rasgos.find((r) => r.id === id)?.datoCitado;
+    case 'internacional/glosario-conceptos.json':
+      return id === undefined ? undefined : d.glosario(id);
     case 'internacional/ocde-pag.json':
       return medidasDeTabla(idDefinicion).map((medida) => {
         const anio = aniosOcde(d.ocde.observaciones, { medida }).at(-1) ?? 0;

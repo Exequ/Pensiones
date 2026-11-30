@@ -3,14 +3,12 @@
   "grupo": "comparacion-internacional",
   "termino": "Capitalización",
   "texto": [
-    "Término con el que las fichas de los países describen los planes cuyas prestaciones se pagan con un fondo acumulado, privado o público. Aparece en el segundo pilar de los Países Bajos, en el componente obligatorio de Suecia, con aportación definida, y en un régimen voluntario de Portugal. Para estos planes la OCDE supone una rentabilidad real de las inversiones y que la prestación se paga como una renta vitalicia indexada a los precios."
+    "Sistema en el que las cotizaciones se ahorran y se invierten por separado, para cada persona o para un colectivo, en lugar de destinarse a pagar las pensiones del mismo periodo. Es la definición del glosario de la agencia sueca de pensiones.",
+    "La OCDE llama planes de capitalización de aportación definida a aquellos en los que las cuentas individuales acumulan capital en forma de activos financieros."
   ],
-  "criterio": "Término tal como lo usan las fuentes consultadas; no hay en ellas una definición general del concepto.",
+  "criterio": "Definición de un glosario institucional, contrastada con la descripción de la OCDE; la web la redacta con palabras propias.",
   "datos": [
-    "internacional/paises-sistemas.json#sistema-nld-2",
-    "internacional/paises-sistemas.json#sistema-swe-1",
-    "internacional/paises-sistemas.json#sistema-prt-2",
-    "internacional/ocde-supuestos-reposicion.json#ocde-pag-2025-renta-vitalicia-indexada",
-    "internacional/ocde-supuestos-reposicion.json#ocde-pag-2025-rentabilidad-real-fdc-base"
+    "internacional/glosario-conceptos.json#glosario-capitalizacion-orange",
+    "internacional/glosario-conceptos.json#glosario-capitalizacion-paag"
   ]
 }

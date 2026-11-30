@@ -3,13 +3,12 @@
   "grupo": "comparacion-internacional",
   "termino": "Reparto",
   "texto": [
-    "Término con el que las fichas de los países describen un sistema de pensiones financiado con las cotizaciones de las personas trabajadoras y de las empresas. Las fuentes lo aplican a sistemas públicos de varios países y lo combinan con otros elementos: una misma ficha puede describir un sistema de reparto junto a un componente de capitalización."
+    "Sistema en el que las cotizaciones que se pagan en un periodo sirven para abonar las pensiones de ese mismo periodo, en lugar de acumularse en una cuenta propia de cada persona que cotiza. Así lo definen un glosario de la agencia sueca de pensiones y, con otras palabras, el informe de envejecimiento de la Comisión Europea.",
+    "El glosario sueco añade que, si el sistema de reparto cuenta con un fondo colchón, los superávits de unos años se usan para financiar los déficits de otros."
   ],
-  "criterio": "Término tal como lo usan las fuentes consultadas; no hay en ellas una definición general del concepto.",
+  "criterio": "Definición de un glosario institucional, contrastada con la descripción de la Comisión Europea; la web la redacta con palabras propias.",
   "datos": [
-    "internacional/paises-sistemas.json#sistema-esp-1",
-    "internacional/paises-sistemas.json#sistema-fra-1",
-    "internacional/paises-sistemas.json#sistema-deu-1",
-    "internacional/paises-sistemas.json#sistema-swe-1"
+    "internacional/glosario-conceptos.json#glosario-reparto-orange",
+    "internacional/glosario-conceptos.json#glosario-reparto-ageing"
   ]
 }

@@ -3,12 +3,15 @@
   "grupo": "comparacion-internacional",
   "termino": "Cuentas nocionales",
   "texto": [
-    "Componente que las fichas de los países describen como de aportación definida nocional, es decir, no financiera, y que distinguen del componente financiero o de capitalización. En Suecia es un componente de reparto ligado a los ingresos; en Polonia es la parte no financiera del sistema obligatorio, junto a otra de capitalización; en Italia, la reforma que lo adopta prevé la revisión periódica de los coeficientes de acumulación implícitos."
+    "Esquema de aportación definida y de reparto: las cotizaciones de cada persona se anotan en una cuenta individual a la que se aplica una tasa de rentabilidad, pero ese saldo es un apunte contable y no está invertido en activos financieros. La OCDE precisa que los saldos existen solo en los libros de la institución gestora.",
+    "Al jubilarse, el capital acumulado se convierte en una pensión mensual con una fórmula que depende de la esperanza de vida o de las tasas de mortalidad, de las reglas de indexación y de la tasa de descuento. Se diferencian de la capitalización en que el dinero de las cuentas no se invierte."
   ],
-  "criterio": "Término tal como lo usan las fuentes consultadas; no hay en ellas una definición general del concepto.",
+  "criterio": "Descripción de un capítulo académico de un libro del Banco Mundial, de un documento de debate del Banco Mundial y de la OCDE; ninguna es una entrada de glosario, por lo que la confianza es media.",
   "datos": [
-    "internacional/paises-sistemas.json#sistema-swe-1",
-    "internacional/paises-sistemas.json#sistema-pol-1",
-    "internacional/paises-sistemas.json#sistema-ita-1"
+    "internacional/glosario-conceptos.json#glosario-nocionales-palmer",
+    "internacional/glosario-conceptos.json#glosario-nocionales-palmer-cuentas",
+    "internacional/glosario-conceptos.json#glosario-nocionales-paag",
+    "internacional/glosario-conceptos.json#glosario-nocionales-paag-conversion",
+    "internacional/glosario-conceptos.json#glosario-nocionales-abcs"
   ]
 }

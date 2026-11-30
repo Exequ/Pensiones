@@ -239,7 +239,7 @@ describe('criterio de la tanda B: ESSPROS, OCDE y Ageing Report son medidas dist
       seccion.querySelector(`#${anclaDefinicion('gasto-pensiones-ageing-report')}`),
     ).toBeNull();
     expect(plano(seccion.textContent)).toMatch(
-      /no son dos estimaciones de la misma cifra y el perímetro de cada una no consta/,
+      /no son dos estimaciones de la misma cifra, y el apartado siguiente recoge lo que dice cada documento sobre su perímetro/,
     );
   });
 
@@ -253,7 +253,7 @@ describe('criterio de la tanda B: ESSPROS, OCDE y Ageing Report son medidas dist
     expect(plano(def?.textContent ?? '')).toMatch(/La financiación responde a otra pregunta/);
   });
 
-  it('las definiciones de las tres medidas no afirman un perímetro que no consta en las fuentes', () => {
+  it('las definiciones de las tres medidas no afirman un perímetro que los metadatos de las series no detallan', () => {
     for (const id of ['gasto-pensiones-ocde', 'gasto-pensiones-esspros-vejez-supervivientes']) {
       const p = definicionPorId(id).perimetro;
       expect(p?.sinDetalle, id).toMatch(/no (?:lo )?afirma/);

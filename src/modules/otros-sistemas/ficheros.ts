@@ -7,6 +7,7 @@
 export const FICHEROS_OTROS_SISTEMAS = [
   'data/internacional/contraste-espana.json',
   'data/internacional/eurostat-indicadores.json',
+  'data/internacional/glosario-conceptos.json',
   'data/internacional/ocde-pag-codigos.json',
   'data/internacional/ocde-pag.json',
   'data/internacional/ocde-supuestos-reposicion.json',

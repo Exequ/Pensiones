@@ -1,0 +1,294 @@
+{
+  "tipo": "datos",
+  "id": "principios-diseno",
+  "title": "Cinco preguntas de diseño aplicadas a Suecia, Estados Unidos y España: cotizaciones de la carrera, esperanza de vida, revalorización de las bases, cotización por contingencias y revalorización de las pensiones en curso",
+  "description": "Respuestas descriptivas con cita de la fuente oficial de cada sistema. Las de España se copian de data/parametros y data/normativa (legislación vigente, incluida la reforma de 2023); las de Suecia y Estados Unidos, de Orange rapport 2025, la ficha de Suecia del Ageing Report 2024, «Pensions at a Glance 2025» y el resumen del CRS del informe de 2026 de la Seguridad Social estadounidense. Las cinco preguntas son de esta web: no se atribuyen a ninguna publicación (ver docs/DECISIONES_ACTUARIALES.md). Lo que la fuente no dice no se incluye.",
+  "data": [
+    {
+      "id": "principio-swe-q1-1",
+      "value": "Sí: la prestación se basa en las cotizaciones de toda la vida, de modo que todos los años con ingresos aumentan la pensión.",
+      "unit": "texto",
+      "period": "2024",
+      "source": {
+        "title": "2024 Ageing Report, country fiche for Suecia",
+        "publisher": "Comisión Europea (DG ECFIN) y Comité de Política Económica (Grupo de Trabajo sobre Envejecimiento)",
+        "url": "https://economy-finance.ec.europa.eu/document/download/1a05f725-4231-411e-bcde-7d567ddd7689_en?filename=2024-ageing-report-country-fiche-Sweden.pdf",
+        "docId": "ageing-swe"
+      },
+      "fetchedAt": "2026-11-30",
+      "confidence": "media",
+      "notes": "Fichero: 2024-ageing-report-country-fiche-Sweden.pdf; SHA-256: 7d52f65327bb8431e786793e8fb2c5cd5f01fd7b94d0864ec561c6f5744a0072.",
+      "quote": "First, the benefit is based on lifetime contributions, which implies that all years with earnings will increase the benefit.",
+      "location": "apartado 1.1, «There is no statutory retirement age»; pág. 7 del PDF"
+    },
+    {
+      "id": "principio-swe-q2-1",
+      "value": "Sí: la pensión se calcula con la esperanza de vida unisex de la cohorte en la fecha de jubilación (divisor de la anualidad).",
+      "unit": "texto",
+      "period": "2024",
+      "source": {
+        "title": "2024 Ageing Report, country fiche for Suecia",
+        "publisher": "Comisión Europea (DG ECFIN) y Comité de Política Económica (Grupo de Trabajo sobre Envejecimiento)",
+        "url": "https://economy-finance.ec.europa.eu/document/download/1a05f725-4231-411e-bcde-7d567ddd7689_en?filename=2024-ageing-report-country-fiche-Sweden.pdf",
+        "docId": "ageing-swe"
+      },
+      "fetchedAt": "2026-11-30",
+      "confidence": "media",
+      "notes": "Fichero: 2024-ageing-report-country-fiche-Sweden.pdf; SHA-256: 7d52f65327bb8431e786793e8fb2c5cd5f01fd7b94d0864ec561c6f5744a0072.",
+      "quote": "the level of the benefit is calculated using the cohort-specific unisex life expectancy at the date of retirement.",
+      "location": "apartado 1.1, «There is no statutory retirement age»; pág. 7 del PDF"
+    },
+    {
+      "id": "principio-swe-q3-1",
+      "value": "Las cuentas ganan un interés anual igual al aumento medio de los ingresos en Suecia, salvo que el mecanismo de equilibrio esté activo (entonces se usa el índice de balance).",
+      "unit": "texto",
+      "period": "2024",
+      "source": {
+        "title": "2024 Ageing Report, country fiche for Suecia",
+        "publisher": "Comisión Europea (DG ECFIN) y Comité de Política Económica (Grupo de Trabajo sobre Envejecimiento)",
+        "url": "https://economy-finance.ec.europa.eu/document/download/1a05f725-4231-411e-bcde-7d567ddd7689_en?filename=2024-ageing-report-country-fiche-Sweden.pdf",
+        "docId": "ageing-swe"
+      },
+      "fetchedAt": "2026-11-30",
+      "confidence": "media",
+      "notes": "Fichero: 2024-ageing-report-country-fiche-Sweden.pdf; SHA-256: 7d52f65327bb8431e786793e8fb2c5cd5f01fd7b94d0864ec561c6f5744a0072.",
+      "quote": "Accumulated assets earn a yearly interest equal to the average income increase in Sweden (unless the balancing mechanism is activated).",
+      "location": "apartado 1.1, «The NDC pay-as-you-go system»; pág. 8 del PDF"
+    },
+    {
+      "id": "principio-swe-q4-1",
+      "value": "La cotización a pensiones tiene un tipo propio, igual al derecho de pensión que se anota en las cuentas individuales.",
+      "unit": "texto",
+      "period": "2025",
+      "source": {
+        "title": "Orange rapport 2025 (informe anual del sistema de pensiones sueco)",
+        "publisher": "Pensionsmyndigheten (Agencia sueca de pensiones)",
+        "url": "https://www.pensionsmyndigheten.se/statistik/publikationer/orange-rapport-2025/orange-rapport-2025.pdf",
+        "docId": "orange25"
+      },
+      "fetchedAt": "2026-11-30",
+      "confidence": "alta",
+      "notes": "Fichero: orange-rapport-2025.pdf; SHA-256: 16d0a832594e6dcd8ca4ff35cf8ce4301658bb3c083878fb4b9f2f4db902c106. Texto en sueco.",
+      "quote": "Pensionsrätten är 18,5 procent av pensionsunderlaget, lika stor som den sammanlagda pensionsavgiften som tillfaller pensionssystemet.",
+      "location": "anexo C «Ordlista», entrada «pensionsrätt»; pág. 84 del PDF"
+    },
+    {
+      "id": "principio-swe-q5-1",
+      "value": "Las pensiones en curso se indexan con el cambio del índice de ingresos reducido en un tipo ya anticipado en el divisor; durante un periodo de equilibrio se sustituye por el índice de balance.",
+      "unit": "texto",
+      "period": "2025",
+      "source": {
+        "title": "Orange rapport 2025 (informe anual del sistema de pensiones sueco)",
+        "publisher": "Pensionsmyndigheten (Agencia sueca de pensiones)",
+        "url": "https://www.pensionsmyndigheten.se/statistik/publikationer/orange-rapport-2025/orange-rapport-2025.pdf",
+        "docId": "orange25"
+      },
+      "fetchedAt": "2026-11-30",
+      "confidence": "alta",
+      "notes": "Fichero: orange-rapport-2025.pdf; SHA-256: 16d0a832594e6dcd8ca4ff35cf8ce4301658bb3c083878fb4b9f2f4db902c106. Texto en sueco.",
+      "quote": "årlig omräkning av inkomstpension och tilläggspension utifrån förändring i inkomstindex. Förändringen i index reduceras med den ränta om 1,6 procent som tillgodoräknats i delningstalet.",
+      "location": "anexo C «Ordlista», entrada «följsamhetsindexering»; pág. 82 del PDF"
+    },
+    {
+      "id": "principio-usa-q1-1",
+      "value": "La base de cálculo toma los mejores años de la carrera, no toda la carrera.",
+      "unit": "texto",
+      "period": "2024",
+      "source": {
+        "title": "Pensions at a Glance 2025: OECD and G20 Indicators",
+        "publisher": "OECD (Organización para la Cooperación y el Desarrollo Económicos)",
+        "url": "https://doi.org/10.1787/e40274c1-en",
+        "docId": "paag"
+      },
+      "fetchedAt": "2026-11-12",
+      "confidence": "media",
+      "notes": "Fichero: Pensions at a Glance 2025 OCDE.pdf; SHA-256: d58e7f093b5f812d436932ce263baf0bcfbe94d05134d481eb60bb2cdb04b9e1.",
+      "quote": "Portugal, Slovenia and the United States also come close by using the best 40, 35 and 35 years, respectively.",
+      "location": "capítulo 3, apartado «Mandatory earnings-related pensions»; p. 152 del informe (pág. 154 del PDF)"
+    },
+    {
+      "id": "principio-usa-q3-1",
+      "value": "Los ingresos pasados se revalorizan con el crecimiento de los salarios hasta una edad, no se ajustan en un tramo de edad y se revalorizan con los precios después.",
+      "unit": "texto",
+      "period": "2024",
+      "source": {
+        "title": "Pensions at a Glance 2025: OECD and G20 Indicators",
+        "publisher": "OECD (Organización para la Cooperación y el Desarrollo Económicos)",
+        "url": "https://doi.org/10.1787/e40274c1-en",
+        "docId": "paag"
+      },
+      "fetchedAt": "2026-11-12",
+      "confidence": "media",
+      "notes": "Fichero: Pensions at a Glance 2025 OCDE.pdf; SHA-256: d58e7f093b5f812d436932ce263baf0bcfbe94d05134d481eb60bb2cdb04b9e1.",
+      "quote": "United States: valorisation with earnings growth to age 60, no adjustment from 60 to 62, valorisation with price inflation from 62 to 67.",
+      "location": "capítulo 3, tabla 3.4 (nota); p. 153 del informe (pág. 155 del PDF)"
+    },
+    {
+      "id": "principio-usa-q4-1",
+      "value": "El impuesto sobre la nómina financia el programa OASDI: el seguro de vejez y supervivencia y el seguro de incapacidad, con fondos fiduciarios legalmente distintos.",
+      "unit": "texto",
+      "period": "2025",
+      "source": {
+        "title": "Social Security: Selected Findings of the 2026 Annual Report (CRS Insight IF13256)",
+        "publisher": "Congressional Research Service (Estados Unidos)",
+        "url": "https://www.everycrsreport.com/reports/IF13256.html",
+        "docId": "crs"
+      },
+      "fetchedAt": "2026-11-30",
+      "confidence": "media",
+      "notes": "Fichero: crs-if13256.html; SHA-256: 469f7b78ce37d5c9f9ac5f3db7c884759ebbed7b8e8adbef645bd0fb8f3cabab. La composición del programa consta en la frase anterior del resumen del CRS.",
+      "quote": "The OASDI program is primarily financed (91.3% of total revenues in 2025) through a payroll tax applied to Social Security–covered earnings up to an annual limit.",
+      "location": "apartado «Social Security Overview»"
+    },
+    {
+      "id": "principio-usa-q5-1",
+      "value": "Las pensiones en curso se indexan con los precios.",
+      "unit": "texto",
+      "period": "2024",
+      "source": {
+        "title": "Pensions at a Glance 2025: OECD and G20 Indicators",
+        "publisher": "OECD (Organización para la Cooperación y el Desarrollo Económicos)",
+        "url": "https://doi.org/10.1787/e40274c1-en",
+        "docId": "paag"
+      },
+      "fetchedAt": "2026-11-12",
+      "confidence": "media",
+      "notes": "Fichero: Pensions at a Glance 2025 OCDE.pdf; SHA-256: d58e7f093b5f812d436932ce263baf0bcfbe94d05134d481eb60bb2cdb04b9e1. La columna «Indexation rate» de la fila de Estados Unidos es «p».",
+      "quote": "United States DB 1.21 [w] B35 w or p p 2.39 0.88",
+      "location": "capítulo 3, tabla 3.4 (columna de indexación); p. 153 del informe (pág. 155 del PDF)"
+    },
+    {
+      "id": "principio-esp-q1-1",
+      "value": "Para las pensiones causadas en 2026 la base reguladora toma las 302 bases de cotización de mayor importe dentro de los 304 meses anteriores al hecho causante, no toda la carrera; el periodo se amplía según el calendario de la disposición transitoria.",
+      "unit": "texto",
+      "period": "2026",
+      "source": {
+        "title": "Real Decreto Legislativo 8/2015, de 30 de octubre, por el que se aprueba el texto refundido de la Ley General de la Seguridad Social (texto consolidado)",
+        "publisher": "Boletín Oficial del Estado (BOE)",
+        "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2015-11724",
+        "docId": "BOE-A-2015-11724"
+      },
+      "fetchedAt": "2026-11-11",
+      "confidence": "alta",
+      "notes": "Copiado de data/parametros/periodo-calculo-base-reguladora.json#2026. Etiqueta construida con las cifras del dato original.",
+      "quote": "Desde 1 de enero de 2026, la base reguladora de la pensión de jubilación será el resultado de dividir entre 352,33 la suma de las 302 bases de cotización de mayor importe comprendidas dentro del período de los 304 meses inmediatamente anteriores al mes previo al del hecho causante.",
+      "location": "disposición transitoria 40.ª TRLGSS"
+    },
+    {
+      "id": "principio-esp-q2-1",
+      "value": "La Ley 21/2021 deroga el factor de sostenibilidad de la Ley 23/2013 (que ajustaba la pensión inicial a la esperanza de vida) y lo sustituye por un mecanismo de equidad intergeneracional.",
+      "unit": "texto",
+      "period": "2021",
+      "source": {
+        "title": "Ley 21/2021, de 28 de diciembre, de garantía del poder adquisitivo de las pensiones y de otras medidas de refuerzo de la sostenibilidad financiera y social del sistema público de pensiones.",
+        "publisher": "Boletín Oficial del Estado (BOE)",
+        "url": "https://www.boe.es/buscar/doc.php?id=BOE-A-2021-21652",
+        "docId": "BOE-A-2021-21652"
+      },
+      "fetchedAt": "2026-11-11",
+      "confidence": "alta",
+      "notes": "Copiado de data/normativa/cronologia.json (norma ley-21-2021, cambio «factor-sostenibilidad»). La descripción del factor derogado consta en el cambio «factor-sostenibilidad» de la Ley 23/2013 de la misma cronología.",
+      "quote": "se opta por la derogación del factor de sostenibilidad introducido por la Ley 23/2013, de 23 de diciembre, y su sustitución por un nuevo mecanismo de equidad intergeneracional.",
+      "location": "Exposición de motivos"
+    },
+    {
+      "id": "principio-esp-q2-2",
+      "value": "El mecanismo de equidad intergeneracional que lo sustituye es una cotización finalista que nutre el Fondo de Reserva, no un ajuste de la pensión inicial a la esperanza de vida.",
+      "unit": "texto",
+      "period": "2023",
+      "source": {
+        "title": "Real Decreto-ley 2/2023, de 16 de marzo, de medidas urgentes para la ampliación de derechos de los pensionistas, la reducción de la brecha de género y el establecimiento de un nuevo marco de sostenibilidad del sistema público de pensiones.",
+        "publisher": "Boletín Oficial del Estado (BOE)",
+        "url": "https://www.boe.es/buscar/doc.php?id=BOE-A-2023-6967",
+        "docId": "BOE-A-2023-6967"
+      },
+      "fetchedAt": "2026-11-11",
+      "confidence": "alta",
+      "notes": "Copiado de data/normativa/cronologia.json (norma rdl-2-2023, cambio «mei»). La segunda parte de la etiqueta se apoya en que la cita describe una cotización finalista, no un coeficiente sobre la pensión.",
+      "quote": "Dicho mecanismo consiste en una cotización finalista de 1,2 puntos porcentuales, que nutrirá el Fondo de Reserva de la Seguridad Social",
+      "location": "Artículo 127 bis y DT 43.ª TRLGSS"
+    },
+    {
+      "id": "principio-esp-q3-1",
+      "value": "Las bases de los 24 meses inmediatamente anteriores al mes previo al hecho causante se computan en su valor nominal; las anteriores se actualizan con un índice de precios (el IPC general, según las notas del dato original).",
+      "unit": "texto",
+      "period": "2026",
+      "source": {
+        "title": "Real Decreto Legislativo 8/2015, texto refundido de la Ley General de la Seguridad Social (texto consolidado)",
+        "publisher": "Boletín Oficial del Estado (BOE)",
+        "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2015-11724"
+      },
+      "fetchedAt": "2026-11-11",
+      "confidence": "alta",
+      "notes": "Copiado de data/parametros/actualizacion-bases.json#2026-meses-nominales. La mención del IPC consta en las notas del dato original, no en la cita.",
+      "quote": "Las bases correspondientes a los veinticuatro meses inmediatamente anteriores al mes previo al del hecho causante se computarán en su valor nominal.",
+      "location": "art. 209.1.c) TRLGSS (RDL 2/2023), en vigor desde 01/01/2026"
+    },
+    {
+      "id": "principio-esp-q4-1",
+      "value": "El tipo es el de contingencias comunes en conjunto; la norma no separa qué parte corresponde a las pensiones.",
+      "unit": "texto",
+      "period": "2026",
+      "source": {
+        "title": "Orden PJC/297/2026, de 30 de marzo, por la que se desarrollan las normas legales de cotización a la Seguridad Social, desempleo, protección por cese de actividad, Fondo de Garantía Salarial y formación profesional para el ejercicio 2026.",
+        "publisher": "Boletín Oficial del Estado (BOE)",
+        "url": "https://www.boe.es/buscar/doc.php?id=BOE-A-2026-7296",
+        "docId": "BOE-A-2026-7296"
+      },
+      "fetchedAt": "2026-11-11",
+      "confidence": "alta",
+      "notes": "Copiado de data/parametros/tipo-cc-empresa.json#2026. Etiqueta: la cita no desglosa por contingencias.",
+      "quote": "contingencias comunes, el 28,30 por ciento, del que el 23,60 por ciento será a cargo de la empresa y el 4,70 por ciento, a cargo de la persona trabajadora",
+      "location": "Artículo 4.a) (tipos de cotización)"
+    },
+    {
+      "id": "principio-esp-q4-2",
+      "value": "La OCDE señala que en España es difícil separar la cotización por pensiones del resto del seguro social, como invalidez, enfermedad o desempleo.",
+      "unit": "texto",
+      "period": "2024",
+      "source": {
+        "title": "Pensions at a Glance 2025: OECD and G20 Indicators",
+        "publisher": "OECD (Organización para la Cooperación y el Desarrollo Económicos)",
+        "url": "https://doi.org/10.1787/e40274c1-en",
+        "docId": "paag"
+      },
+      "fetchedAt": "2026-11-12",
+      "confidence": "media",
+      "notes": "Fichero: Pensions at a Glance 2025 OCDE.pdf; SHA-256: d58e7f093b5f812d436932ce263baf0bcfbe94d05134d481eb60bb2cdb04b9e1.",
+      "quote": "in Belgium, Ireland, Norway, Spain and the United Kingdom, it is difficult to separate the pension contributions from the other parts of social insurance such as disability benefits, sickness, unemployment, etc.",
+      "location": "capítulo 8, indicador «Pension contributions»; p. 220 del informe (pág. 222 del PDF)"
+    },
+    {
+      "id": "principio-esp-q4-3",
+      "value": "El mecanismo de equidad intergeneracional es una cotización finalista aplicable cuando se cotice por la contingencia de jubilación.",
+      "unit": "texto",
+      "period": "2023",
+      "source": {
+        "title": "Real Decreto Legislativo 8/2015, texto refundido de la Ley General de la Seguridad Social (texto consolidado con todas las versiones de cada precepto, última actualización publicada el 21/10/2026)",
+        "publisher": "Boletín Oficial del Estado (BOE)",
+        "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2015-11724"
+      },
+      "fetchedAt": "2026-11-12",
+      "confidence": "alta",
+      "notes": "Copiado de data/parametros/mei-reglas.json#aplicable-contingencia-jubilacion.",
+      "quote": "una cotización finalista aplicable en todos los regímenes y en todos los supuestos en los que se cotice por la contingencia de jubilación",
+      "location": "art. 127 bis TRLGSS"
+    },
+    {
+      "id": "principio-esp-q5-1",
+      "value": "Las pensiones se revalorizan al comienzo de cada año con el valor medio de las tasas de variación interanual del IPC de los doce meses previos a diciembre del año anterior.",
+      "unit": "texto",
+      "period": "2024",
+      "source": {
+        "title": "Real Decreto Legislativo 8/2015, texto refundido de la Ley General de la Seguridad Social (texto consolidado)",
+        "publisher": "Boletín Oficial del Estado (BOE)",
+        "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2015-11724"
+      },
+      "fetchedAt": "2026-11-11",
+      "confidence": "alta",
+      "notes": "Copiado de data/parametros/revalorizacion-regla.json#2024-meses-medicion.",
+      "quote": "se revalorizarán al comienzo de cada año en el porcentaje equivalente al valor medio de las tasas de variación interanual expresadas en tanto por ciento del Índice de Precios al Consumo de los doce meses previos a diciembre del año anterior",
+      "location": "art. 58.2 TRLGSS (art. único.5 RDL 2/2023; en vigor el 01/01/2024)"
+    }
+  ]
+}
