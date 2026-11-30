@@ -1,0 +1,382 @@
+{
+  "tipo": "datos",
+  "id": "ajuste-automatico",
+  "title": "Mecanismos de ajuste automático de Suecia, Alemania, Finlandia, Japón y Canadá: qué indicador los activa y qué parte ajustan",
+  "description": "Descripción de cada mecanismo con cita literal, página y huella del documento: Orange rapport 2025 y ficha de Suecia, ficha de Alemania y tablas del Ageing Report 2024, Centro Finlandés de Pensiones, libro blanco del ministerio japonés (edición de 2021) e informe actuarial 32.º del CPP. Sin valoración de si los mecanismos funcionan. La edición de 2021 de «Pensions at a Glance» sobre ajuste automático no se pudo descargar (OCDE devuelve 403): ver docs/PENDIENTE_DATOS.md.",
+  "data": [
+    {
+      "id": "mfa-swe-mecanismo-1",
+      "value": "Mecanismo de equilibrio («balansering»): método para restablecer el equilibrio financiero del sistema de pensión por ingresos.",
+      "unit": "texto",
+      "period": "2025",
+      "source": {
+        "title": "Orange rapport 2025 (informe anual del sistema de pensiones sueco)",
+        "publisher": "Pensionsmyndigheten (Agencia sueca de pensiones)",
+        "url": "https://www.pensionsmyndigheten.se/statistik/publikationer/orange-rapport-2025/orange-rapport-2025.pdf",
+        "docId": "orange25"
+      },
+      "fetchedAt": "2026-11-30",
+      "confidence": "alta",
+      "notes": "Fichero: orange-rapport-2025.pdf; SHA-256: 16d0a832594e6dcd8ca4ff35cf8ce4301658bb3c083878fb4b9f2f4db902c106. Entrada de glosario institucional (en sueco).",
+      "quote": "metod för att återställa den finansiella balansen i systemet för inkomst- och tilläggspension inom den allmänna pensionen.",
+      "location": "anexo C «Ordlista», entrada «balansering»; pág. 81 del PDF"
+    },
+    {
+      "id": "mfa-swe-indicador-1",
+      "value": "Índice de balance («balanstal»): cociente entre los activos y la deuda por pensiones del sistema; el equilibrio se activa si baja de la unidad.",
+      "unit": "texto",
+      "period": "2025",
+      "source": {
+        "title": "Orange rapport 2025 (informe anual del sistema de pensiones sueco)",
+        "publisher": "Pensionsmyndigheten (Agencia sueca de pensiones)",
+        "url": "https://www.pensionsmyndigheten.se/statistik/publikationer/orange-rapport-2025/orange-rapport-2025.pdf",
+        "docId": "orange25"
+      },
+      "fetchedAt": "2026-11-30",
+      "confidence": "alta",
+      "notes": "Fichero: orange-rapport-2025.pdf; SHA-256: 16d0a832594e6dcd8ca4ff35cf8ce4301658bb3c083878fb4b9f2f4db902c106. Entrada de glosario institucional (en sueco).",
+      "quote": "tal som uttrycker förhållandet mellan tillgångar och pensionsskuld i systemet för inkomstpension och tilläggspension",
+      "location": "anexo C «Ordlista», entrada «balanstal»; pág. 81 del PDF"
+    },
+    {
+      "id": "mfa-swe-parte-1",
+      "value": "Ajusta las pensiones y los saldos de las cuentas: mientras está activo se indexan con el índice de balance en vez de con el índice de ingresos.",
+      "unit": "texto",
+      "period": "2025",
+      "source": {
+        "title": "Orange rapport 2025 (informe anual del sistema de pensiones sueco)",
+        "publisher": "Pensionsmyndigheten (Agencia sueca de pensiones)",
+        "url": "https://www.pensionsmyndigheten.se/statistik/publikationer/orange-rapport-2025/orange-rapport-2025.pdf",
+        "docId": "orange25"
+      },
+      "fetchedAt": "2026-11-30",
+      "confidence": "alta",
+      "notes": "Fichero: orange-rapport-2025.pdf; SHA-256: 16d0a832594e6dcd8ca4ff35cf8ce4301658bb3c083878fb4b9f2f4db902c106. Entrada de glosario institucional (en sueco).",
+      "quote": "När balanseringen är aktiv indexeras pensionsbehållningar och pensioner med förändringen i balansindex i stället för inkomstindex",
+      "location": "anexo C «Ordlista», entrada «balansindex»; pág. 81 del PDF"
+    },
+    {
+      "id": "mfa-swe-parte-2",
+      "value": "El mecanismo permite al sistema financiar sus obligaciones con un tipo de cotización fijo y reglas sin cambios, sea cual sea la evolución demográfica o económica; no actúa sobre la cotización.",
+      "unit": "texto",
+      "period": "2024",
+      "source": {
+        "title": "2024 Ageing Report, country fiche for Suecia",
+        "publisher": "Comisión Europea (DG ECFIN) y Comité de Política Económica (Grupo de Trabajo sobre Envejecimiento)",
+        "url": "https://economy-finance.ec.europa.eu/document/download/1a05f725-4231-411e-bcde-7d567ddd7689_en?filename=2024-ageing-report-country-fiche-Sweden.pdf",
+        "docId": "ageing-swe"
+      },
+      "fetchedAt": "2026-11-30",
+      "confidence": "media",
+      "notes": "Fichero: 2024-ageing-report-country-fiche-Sweden.pdf; SHA-256: 7d52f65327bb8431e786793e8fb2c5cd5f01fd7b94d0864ec561c6f5744a0072.",
+      "quote": "The automatic balancing mechanism guarantees that the system will be able to finance its obligations with a fixed contribution rate and unchanged rules regardless of the demographic or economic development.",
+      "location": "apartado 1.1, «The NDC pay-as-you-go system»; pág. 8 del PDF"
+    },
+    {
+      "id": "mfa-deu-mecanismo-1",
+      "value": "La Comisión Europea incluye a Alemania entre los países con mecanismo de equilibrio automático, que reduciría la indexación de las pensiones si el sistema incurriera en déficit.",
+      "unit": "texto",
+      "period": "2024",
+      "source": {
+        "title": "2024 Ageing Report. Economic and budgetary projections for the EU Member States (2022-2070), Institutional Paper 279",
+        "publisher": "Comisión Europea (DG ECFIN) y Comité de Política Económica (Grupo de Trabajo sobre Envejecimiento)",
+        "url": "https://economy-finance.ec.europa.eu/system/files/2024-04/ip279_en.pdf",
+        "docId": "ageing"
+      },
+      "fetchedAt": "2026-11-30",
+      "confidence": "media",
+      "notes": "Fichero: Ageing-Report-2024-IP279-volumen-2.pdf; SHA-256: 952ee30dededf74d3c260c9442202515542ca24b4f4e7f17ff549585af97f930.",
+      "quote": "four countries (DE, LT, LU and SE) have automatic balancing mechanisms, which would reduce pension indexation if the pension system were to incur a deficit",
+      "location": "parte I, capítulo 1, tabla I.1.2 y texto; pág. 32 del PDF"
+    },
+    {
+      "id": "mfa-deu-indicador-1",
+      "value": "Factor de sostenibilidad: mide la variación del número de cotizantes estandarizados respecto del de pensionistas estandarizados, es decir, el cociente entre pensionistas y cotizantes del sistema.",
+      "unit": "texto",
+      "period": "2024",
+      "source": {
+        "title": "2024 Ageing Report, country fiche for Alemania",
+        "publisher": "Comisión Europea (DG ECFIN) y Comité de Política Económica (Grupo de Trabajo sobre Envejecimiento)",
+        "url": "https://economy-finance.ec.europa.eu/document/download/e8f41d38-6d27-45b4-8919-c9348720fcfc_en?filename=2024-ageing-report-country-fiche-Germany.pdf",
+        "docId": "ageing-deu"
+      },
+      "fetchedAt": "2026-11-30",
+      "confidence": "media",
+      "notes": "Fichero: 2024-ageing-report-country-fiche-Germany.pdf; SHA-256: 4367894f7e08db80227dd8fc67453f69ecc8837b918f7d808d5ad3bcc2c73d91.",
+      "quote": "The ‘sustainability factor(sf), that measures the change in the number of standardised contributors in relation to the number of standardised pensioners, links the adjustment of the pension point value to the changes in the statutory pension scheme’s dependency ratio",
+      "location": "apartado 1.2 (indexación del valor del punto de pensión); pág. 8 del PDF"
+    },
+    {
+      "id": "mfa-deu-parte-1",
+      "value": "Ajusta la pensión: el valor del punto de pensión evoluciona con un factor salarial, un factor de cotización (si sube el tipo de cotización, se reduce la subida del punto) y el factor de sostenibilidad.",
+      "unit": "texto",
+      "period": "2024",
+      "source": {
+        "title": "2024 Ageing Report, country fiche for Alemania",
+        "publisher": "Comisión Europea (DG ECFIN) y Comité de Política Económica (Grupo de Trabajo sobre Envejecimiento)",
+        "url": "https://economy-finance.ec.europa.eu/document/download/e8f41d38-6d27-45b4-8919-c9348720fcfc_en?filename=2024-ageing-report-country-fiche-Germany.pdf",
+        "docId": "ageing-deu"
+      },
+      "fetchedAt": "2026-11-30",
+      "confidence": "media",
+      "notes": "Fichero: 2024-ageing-report-country-fiche-Germany.pdf; SHA-256: 4367894f7e08db80227dd8fc67453f69ecc8837b918f7d808d5ad3bcc2c73d91.",
+      "quote": "An increase of contribution rates will reduce the adjustment of the pension point value and respectively vice versa.",
+      "location": "apartado 1.2 (indexación del valor del punto de pensión); pág. 8 del PDF"
+    },
+    {
+      "id": "mfa-deu-parte-2",
+      "value": "El tipo de cotización se ajusta para que el «fondo de sostenibilidad» mantenga una cantidad dentro de un intervalo respecto del gasto mensual en pensiones.",
+      "unit": "texto",
+      "period": "2024",
+      "source": {
+        "title": "2024 Ageing Report. Economic and budgetary projections for the EU Member States (2022-2070), Institutional Paper 279",
+        "publisher": "Comisión Europea (DG ECFIN) y Comité de Política Económica (Grupo de Trabajo sobre Envejecimiento)",
+        "url": "https://economy-finance.ec.europa.eu/system/files/2024-04/ip279_en.pdf",
+        "docId": "ageing"
+      },
+      "fetchedAt": "2026-11-30",
+      "confidence": "media",
+      "notes": "Fichero: Ageing-Report-2024-IP279-volumen-2.pdf; SHA-256: 952ee30dededf74d3c260c9442202515542ca24b4f4e7f17ff549585af97f930.",
+      "quote": "In Germany, the contribution rate is adjusted to ensure that the ‘sustainability fund’ holds an amount between 20% and 150% of the monthly pension expenditure.",
+      "location": "parte I, capítulo 1, apartado sobre financiación y saldo del sistema; pág. 45 del PDF"
+    },
+    {
+      "id": "mfa-deu-parte-3",
+      "value": "Hasta 2025 se aplica una «doble barrera» temporal: un nivel mínimo de la pensión neta antes de impuestos y un tope del tipo de cotización.",
+      "unit": "texto",
+      "period": "2024",
+      "source": {
+        "title": "2024 Ageing Report, country fiche for Alemania",
+        "publisher": "Comisión Europea (DG ECFIN) y Comité de Política Económica (Grupo de Trabajo sobre Envejecimiento)",
+        "url": "https://economy-finance.ec.europa.eu/document/download/e8f41d38-6d27-45b4-8919-c9348720fcfc_en?filename=2024-ageing-report-country-fiche-Germany.pdf",
+        "docId": "ageing-deu"
+      },
+      "fetchedAt": "2026-11-30",
+      "confidence": "media",
+      "notes": "Fichero: 2024-ageing-report-country-fiche-Germany.pdf; SHA-256: 4367894f7e08db80227dd8fc67453f69ecc8837b918f7d808d5ad3bcc2c73d91.",
+      "quote": "Temporarily, until 2025 a so-called “double boundary” is applicable that sets a pension value",
+      "location": "apartado 1.2 (indexación del valor del punto de pensión); pág. 8 del PDF"
+    },
+    {
+      "id": "mfa-fin-mecanismo-1",
+      "value": "Finlandia figura entre los países con un factor de sostenibilidad que determina la pensión inicial en función de la esperanza de vida.",
+      "unit": "texto",
+      "period": "2024",
+      "source": {
+        "title": "2024 Ageing Report. Economic and budgetary projections for the EU Member States (2022-2070), Institutional Paper 279",
+        "publisher": "Comisión Europea (DG ECFIN) y Comité de Política Económica (Grupo de Trabajo sobre Envejecimiento)",
+        "url": "https://economy-finance.ec.europa.eu/system/files/2024-04/ip279_en.pdf",
+        "docId": "ageing"
+      },
+      "fetchedAt": "2026-11-30",
+      "confidence": "media",
+      "notes": "Fichero: Ageing-Report-2024-IP279-volumen-2.pdf; SHA-256: 952ee30dededf74d3c260c9442202515542ca24b4f4e7f17ff549585af97f930.",
+      "quote": "Another adjustment mechanism found in eight countries (FR, FI, IT, LV, PL, PT, SE and NO) is a sustainability factor, which determines the initial pension benefit in function of life expectancy.",
+      "location": "parte I, capítulo 1, tabla I.1.2 y texto; pág. 32 del PDF"
+    },
+    {
+      "id": "mfa-fin-mecanismo-2",
+      "value": "Coeficiente de esperanza de vida: se aplica a la pensión al empezar, afecta a su cuantía de forma permanente y se introdujo en la reforma de 2005 para limitar el crecimiento del gasto por mayor esperanza de vida y retrasar la jubilación.",
+      "unit": "texto",
+      "period": "2026",
+      "source": {
+        "title": "Life expectancy coefficient and how it is determined",
+        "publisher": "Finnish Centre for Pensions (Eläketurvakeskus)",
+        "url": "https://www.etk.fi/en/finnish-pension-system/pension-security/life-expectancy-coefficient/",
+        "docId": "etk"
+      },
+      "fetchedAt": "2026-11-30",
+      "confidence": "alta",
+      "notes": "Fichero: etk-lec.html; SHA-256: eb71decdbb7627c6b71920b9325b05d549cce0e5bd752aaa216385188b9a1faf.",
+      "quote": "The purpose of the coefficient is to limit the growth in pension expenditure due to rising life expectancy and to defer retirement.",
+      "location": "sección «Life expectancy coefficient and how it is determined»"
+    },
+    {
+      "id": "mfa-fin-indicador-1",
+      "value": "Se determina para cada cohorte de nacimiento a los 62 años, con la esperanza de vida y las tasas de mortalidad, y no cambia una vez confirmado.",
+      "unit": "texto",
+      "period": "2026",
+      "source": {
+        "title": "Life expectancy coefficient and how it is determined",
+        "publisher": "Finnish Centre for Pensions (Eläketurvakeskus)",
+        "url": "https://www.etk.fi/en/finnish-pension-system/pension-security/life-expectancy-coefficient/",
+        "docId": "etk"
+      },
+      "fetchedAt": "2026-11-30",
+      "confidence": "alta",
+      "notes": "Fichero: etk-lec.html; SHA-256: eb71decdbb7627c6b71920b9325b05d549cce0e5bd752aaa216385188b9a1faf.",
+      "quote": "The life expectancy coefficient is determined for each birth cohort at age 62. It will not change after it has been confirmed.",
+      "location": "sección «Determining the life expectancy coefficient»"
+    },
+    {
+      "id": "mfa-fin-parte-1",
+      "value": "Ajusta la pensión inicial: al aumentar la esperanza de vida el coeficiente reduce la pensión mensual, y el efecto puede compensarse retrasando la jubilación.",
+      "unit": "texto",
+      "period": "2026",
+      "source": {
+        "title": "Life expectancy coefficient and how it is determined",
+        "publisher": "Finnish Centre for Pensions (Eläketurvakeskus)",
+        "url": "https://www.etk.fi/en/finnish-pension-system/pension-security/life-expectancy-coefficient/",
+        "docId": "etk"
+      },
+      "fetchedAt": "2026-11-30",
+      "confidence": "alta",
+      "notes": "Fichero: etk-lec.html; SHA-256: eb71decdbb7627c6b71920b9325b05d549cce0e5bd752aaa216385188b9a1faf.",
+      "quote": "As life expectancy rises, the life expectancy coefficient reduces the monthly pension.",
+      "location": "sección «Effect of life expectancy coefficient on monthly pension…»"
+    },
+    {
+      "id": "mfa-fin-parte-2",
+      "value": "El tipo de cotización se fija en un nivel que cubre la parte capitalizada del sistema público y mantiene los fondos colchón en su nivel objetivo.",
+      "unit": "texto",
+      "period": "2024",
+      "source": {
+        "title": "2024 Ageing Report. Economic and budgetary projections for the EU Member States (2022-2070), Institutional Paper 279",
+        "publisher": "Comisión Europea (DG ECFIN) y Comité de Política Económica (Grupo de Trabajo sobre Envejecimiento)",
+        "url": "https://economy-finance.ec.europa.eu/system/files/2024-04/ip279_en.pdf",
+        "docId": "ageing"
+      },
+      "fetchedAt": "2026-11-30",
+      "confidence": "media",
+      "notes": "Fichero: Ageing-Report-2024-IP279-volumen-2.pdf; SHA-256: 952ee30dededf74d3c260c9442202515542ca24b4f4e7f17ff549585af97f930.",
+      "quote": "the contribution rate in Finland is set at a level that covers the funded part of the public scheme and keeps the buffer funds at their target level",
+      "location": "parte I, capítulo 1, apartado sobre financiación y saldo del sistema; pág. 45 del PDF"
+    },
+    {
+      "id": "mfa-jpn-mecanismo-1",
+      "value": "Indexación macroeconómica («macro-economic slide»): desde la reforma de 2004 el crecimiento de las pensiones se ajusta, en vez de seguir directamente los salarios y los precios, hasta que las prestaciones se equilibran con los costes.",
+      "unit": "texto",
+      "period": "2021",
+      "source": {
+        "title": "Annual Health, Labour and Welfare Report, [11] Pension Security: Outline of Pension System (edición de 2021)",
+        "publisher": "Ministerio de Sanidad, Trabajo y Bienestar de Japón",
+        "url": "https://www.mhlw.go.jp/wp/hakusyo/kousei/21-2/dl/11_en.pdf",
+        "docId": "mhlw"
+      },
+      "fetchedAt": "2026-11-30",
+      "confidence": "media",
+      "notes": "Fichero: mhlw-hakusyo21.pdf; SHA-256: 95f102aa8ad5f5901c4772a7a795ff0b5b8279fc95bc0ee18c292cb850fc8e6d. Edición de 2021 del libro blanco del ministerio japonés; no se ha comprobado una edición posterior.",
+      "quote": "With the 2004 revision, a system was introduced that the growth of pension amounts is adjusted instead of directly utilizing wage and price increases in calculating the pension amounts, until pension benefits are balanced within the costs.",
+      "location": "sección «Detailed Information 1 Macro-Economic Slide Formula»; pág. 2 del PDF"
+    },
+    {
+      "id": "mfa-jpn-indicador-1",
+      "value": "La tasa de ajuste depende de la caída de la población cubierta por las pensiones públicas y de una tasa fija que tiene en cuenta el aumento de la esperanza de vida media.",
+      "unit": "texto",
+      "period": "2021",
+      "source": {
+        "title": "Annual Health, Labour and Welfare Report, [11] Pension Security: Outline of Pension System (edición de 2021)",
+        "publisher": "Ministerio de Sanidad, Trabajo y Bienestar de Japón",
+        "url": "https://www.mhlw.go.jp/wp/hakusyo/kousei/21-2/dl/11_en.pdf",
+        "docId": "mhlw"
+      },
+      "fetchedAt": "2026-11-30",
+      "confidence": "media",
+      "notes": "Fichero: mhlw-hakusyo21.pdf; SHA-256: 95f102aa8ad5f5901c4772a7a795ff0b5b8279fc95bc0ee18c292cb850fc8e6d.",
+      "quote": "Decrease rate of the total number of people covered by public pensions + fixed rate with consideration of growth rate of average life expectancy",
+      "location": "sección «Detailed Information 1 Macro-Economic Slide Formula»; pág. 2 del PDF"
+    },
+    {
+      "id": "mfa-jpn-indicador-2",
+      "value": "El ajuste entra en vigor si las verificaciones actuariales, que se hacen al menos cada cinco años, prevén que es difícil mantener el equilibrio financiero durante un periodo de unos cien años.",
+      "unit": "texto",
+      "period": "2021",
+      "source": {
+        "title": "Annual Health, Labour and Welfare Report, [11] Pension Security: Outline of Pension System (edición de 2021)",
+        "publisher": "Ministerio de Sanidad, Trabajo y Bienestar de Japón",
+        "url": "https://www.mhlw.go.jp/wp/hakusyo/kousei/21-2/dl/11_en.pdf",
+        "docId": "mhlw"
+      },
+      "fetchedAt": "2026-11-30",
+      "confidence": "media",
+      "notes": "Fichero: mhlw-hakusyo21.pdf; SHA-256: 95f102aa8ad5f5901c4772a7a795ff0b5b8279fc95bc0ee18c292cb850fc8e6d.",
+      "quote": "The adjustment of the amount of benefits is put in force in case it is anticipated, in actuarial verifications that are held at least once in five years, that keeping the financial equilibrium of pension is difficult throughout the financial equilibrium period",
+      "location": "sección «Detailed Information 1 Macro-Economic Slide Formula»; pág. 2 del PDF"
+    },
+    {
+      "id": "mfa-jpn-parte-1",
+      "value": "Ajusta las pensiones: las de nuevos beneficiarios siguen el crecimiento de los salarios menos la tasa de ajuste, y las de quienes ya cobran, el de los precios menos la tasa de ajuste.",
+      "unit": "texto",
+      "period": "2021",
+      "source": {
+        "title": "Annual Health, Labour and Welfare Report, [11] Pension Security: Outline of Pension System (edición de 2021)",
+        "publisher": "Ministerio de Sanidad, Trabajo y Bienestar de Japón",
+        "url": "https://www.mhlw.go.jp/wp/hakusyo/kousei/21-2/dl/11_en.pdf",
+        "docId": "mhlw"
+      },
+      "fetchedAt": "2026-11-30",
+      "confidence": "media",
+      "notes": "Fichero: mhlw-hakusyo21.pdf; SHA-256: 95f102aa8ad5f5901c4772a7a795ff0b5b8279fc95bc0ee18c292cb850fc8e6d.",
+      "quote": "People who newly start receiving pension (new decision recipients) : wage growth - slide adjustment rate*",
+      "location": "sección «Detailed Information 1 Macro-Economic Slide Formula»; pág. 2 del PDF"
+    },
+    {
+      "id": "mfa-can-mecanismo-1",
+      "value": "Disposiciones sobre «tipos insuficientes»: si el informe actuarial trienal proyecta un tipo mínimo por encima del legal y los ministros de Finanzas no recomiendan subirlo ni mantenerlo, el tipo base aumentaría por etapas y podría congelarse temporalmente la indexación de las pensiones en curso.",
+      "unit": "texto",
+      "period": "2024",
+      "source": {
+        "title": "Actuarial Report (32nd) on the Canada Pension Plan as at 31 December 2024 (revised version)",
+        "publisher": "Office of the Chief Actuary, OSFI (Canadá)",
+        "url": "https://www.osfi-bsif.gc.ca/sites/default/files/documents/cpp32-rev-ed-en.pdf",
+        "docId": "cpp32"
+      },
+      "fetchedAt": "2026-11-30",
+      "confidence": "alta",
+      "notes": "Fichero: cpp32-rev-ed-en.pdf; SHA-256: bc305956eedd0019c5631abb05187ae0a4fe8d3fc39189cfb81593dc0fc33c1e. Mecanismo mixto: se activa por defecto si los ministros no actúan (no es puramente automático).",
+      "quote": "the insufficient rates provisions of the Canada Pension Plan would apply",
+      "location": "apéndice A, «Contribution rates»; pág. 73 del PDF"
+    },
+    {
+      "id": "mfa-can-indicador-1",
+      "value": "El informe actuarial trienal proyecta un tipo mínimo de cotización por encima del tipo legal del plan base.",
+      "unit": "texto",
+      "period": "2024",
+      "source": {
+        "title": "Actuarial Report (32nd) on the Canada Pension Plan as at 31 December 2024 (revised version)",
+        "publisher": "Office of the Chief Actuary, OSFI (Canadá)",
+        "url": "https://www.osfi-bsif.gc.ca/sites/default/files/documents/cpp32-rev-ed-en.pdf",
+        "docId": "cpp32"
+      },
+      "fetchedAt": "2026-11-30",
+      "confidence": "alta",
+      "notes": "Fichero: cpp32-rev-ed-en.pdf; SHA-256: bc305956eedd0019c5631abb05187ae0a4fe8d3fc39189cfb81593dc0fc33c1e.",
+      "quote": "if a triennial CPP actuarial report projects a minimum contribution rate in excess of the statutory rate",
+      "location": "apéndice A, «Contribution rates»; pág. 73 del PDF"
+    },
+    {
+      "id": "mfa-can-parte-1",
+      "value": "Ajusta ambos lados: el tipo de cotización base aumentaría por etapas y la indexación de las prestaciones en curso podría congelarse temporalmente.",
+      "unit": "texto",
+      "period": "2024",
+      "source": {
+        "title": "Actuarial Report (32nd) on the Canada Pension Plan as at 31 December 2024 (revised version)",
+        "publisher": "Office of the Chief Actuary, OSFI (Canadá)",
+        "url": "https://www.osfi-bsif.gc.ca/sites/default/files/documents/cpp32-rev-ed-en.pdf",
+        "docId": "cpp32"
+      },
+      "fetchedAt": "2026-11-30",
+      "confidence": "alta",
+      "notes": "Fichero: cpp32-rev-ed-en.pdf; SHA-256: bc305956eedd0019c5631abb05187ae0a4fe8d3fc39189cfb81593dc0fc33c1e.",
+      "quote": "The base CPP contribution rate would then be increased in stages and a possible temporary freeze on inflation adjustments to benefits in pay would apply.",
+      "location": "apéndice A, «Contribution rates»; pág. 73 del PDF"
+    },
+    {
+      "id": "mfa-can-parte-2",
+      "value": "En el plan adicional, si no se acuerda cómo corregir la desviación, un reglamento de sostenibilidad fija cambios en las prestaciones y, en su caso, en los tipos adicionales.",
+      "unit": "texto",
+      "period": "2024",
+      "source": {
+        "title": "Actuarial Report (32nd) on the Canada Pension Plan as at 31 December 2024 (revised version)",
+        "publisher": "Office of the Chief Actuary, OSFI (Canadá)",
+        "url": "https://www.osfi-bsif.gc.ca/sites/default/files/documents/cpp32-rev-ed-en.pdf",
+        "docId": "cpp32"
+      },
+      "fetchedAt": "2026-11-30",
+      "confidence": "alta",
+      "notes": "Fichero: cpp32-rev-ed-en.pdf; SHA-256: bc305956eedd0019c5631abb05187ae0a4fe8d3fc39189cfb81593dc0fc33c1e.",
+      "quote": "Pension Plan Sustainability Regulations would provide the actions to take: changes to benefits and possibly the additional contribution rates.",
+      "location": "apéndice A, «Contribution rates»; pág. 74 del PDF"
+    }
+  ]
+}

@@ -1,0 +1,144 @@
+{
+  "tipo": "datos",
+  "id": "glosario-conceptos",
+  "title": "Definiciones de reparto, capitalización y cuentas nocionales según glosarios y publicaciones institucionales o académicas",
+  "description": "Frases de definición con cita literal, página y huella del documento: glosario del informe anual de la agencia sueca de pensiones (Orange rapport 2025), Ageing Report 2024, «Pensions at a Glance 2025» de la OCDE y publicaciones del Banco Mundial sobre cuentas nocionales (Holzmann y Palmer, 2006; Holzmann, 2019). Confianza «alta» solo en las entradas de un glosario institucional.",
+  "data": [
+    {
+      "id": "glosario-reparto-orange",
+      "value": "Definición de «fördelningssystem» (reparto) del glosario del informe anual de la agencia sueca de pensiones.",
+      "unit": "texto",
+      "period": "2025",
+      "source": {
+        "title": "Orange rapport 2025 (informe anual del sistema de pensiones sueco)",
+        "publisher": "Pensionsmyndigheten (Agencia sueca de pensiones)",
+        "url": "https://www.pensionsmyndigheten.se/statistik/publikationer/orange-rapport-2025/orange-rapport-2025.pdf",
+        "docId": "orange25"
+      },
+      "fetchedAt": "2026-11-30",
+      "confidence": "alta",
+      "notes": "Fichero: orange-rapport-2025.pdf; SHA-256: 16d0a832594e6dcd8ca4ff35cf8ce4301658bb3c083878fb4b9f2f4db902c106. Glosario institucional de un organismo público; la entrada define el término en general, no solo para el sistema sueco.",
+      "quote": "pensionssystem där inbetalda pensionsavgifter eller premier under ett visst år används för att finansiera samma års utbetalningar. I ett fördelningssystem med buffertfond används eventuella överskott till att finansiera andra års underskott.",
+      "location": "anexo C «Ordlista», entrada «fördelningssystem»; pág. 82 del PDF"
+    },
+    {
+      "id": "glosario-reparto-ageing",
+      "value": "Descripción del reparto («pay-as-you-go») en el Ageing Report 2024 de la Comisión Europea.",
+      "unit": "texto",
+      "period": "2024",
+      "source": {
+        "title": "2024 Ageing Report. Economic and budgetary projections for the EU Member States (2022-2070), Institutional Paper 279",
+        "publisher": "Comisión Europea (DG ECFIN) y Comité de Política Económica (Grupo de Trabajo sobre Envejecimiento)",
+        "url": "https://economy-finance.ec.europa.eu/system/files/2024-04/ip279_en.pdf",
+        "docId": "ageing"
+      },
+      "fetchedAt": "2026-11-30",
+      "confidence": "media",
+      "notes": "Fichero: Ageing-Report-2024-IP279-volumen-2.pdf; SHA-256: 952ee30dededf74d3c260c9442202515542ca24b4f4e7f17ff549585af97f930. Descripción dentro del texto del informe, no una entrada de glosario.",
+      "quote": "Most public pension schemes operate on a pay-as-you-go (PAYG) basis, whereby current contributions fund current benefits.",
+      "location": "parte I, capítulo 1, apartado sobre los sistemas de pensiones públicos; pág. 29 del PDF"
+    },
+    {
+      "id": "glosario-capitalizacion-orange",
+      "value": "Definición de «fonderat system» (sistema de capitalización) del glosario del informe anual de la agencia sueca de pensiones.",
+      "unit": "texto",
+      "period": "2025",
+      "source": {
+        "title": "Orange rapport 2025 (informe anual del sistema de pensiones sueco)",
+        "publisher": "Pensionsmyndigheten (Agencia sueca de pensiones)",
+        "url": "https://www.pensionsmyndigheten.se/statistik/publikationer/orange-rapport-2025/orange-rapport-2025.pdf",
+        "docId": "orange25"
+      },
+      "fetchedAt": "2026-11-30",
+      "confidence": "alta",
+      "notes": "Fichero: orange-rapport-2025.pdf; SHA-256: 16d0a832594e6dcd8ca4ff35cf8ce4301658bb3c083878fb4b9f2f4db902c106. Glosario institucional de un organismo público; la entrada define el término en general.",
+      "quote": "pensionssystem där inbetalda pensionsavgifter eller premier fonderas och sparas separat för varje enskild person eller ett kollektiv.",
+      "location": "anexo C «Ordlista», entrada «fonderat system»; pág. 81 del PDF"
+    },
+    {
+      "id": "glosario-capitalizacion-paag",
+      "value": "Descripción de los planes de aportación definida de capitalización (FDC) en «Pensions at a Glance 2025».",
+      "unit": "texto",
+      "period": "2024",
+      "source": {
+        "title": "Pensions at a Glance 2025: OECD and G20 Indicators",
+        "publisher": "OECD (Organización para la Cooperación y el Desarrollo Económicos)",
+        "url": "https://doi.org/10.1787/e40274c1-en",
+        "docId": "paag"
+      },
+      "fetchedAt": "2026-11-12",
+      "confidence": "media",
+      "notes": "Fichero: Pensions at a Glance 2025 OCDE.pdf; SHA-256: d58e7f093b5f812d436932ce263baf0bcfbe94d05134d481eb60bb2cdb04b9e1. Descripción dentro del texto del informe, no una entrada de glosario.",
+      "quote": "When the accounts accumulate capital in the form of financial assets, these schemes are classified as funded defined contribution (FDC).",
+      "location": "capítulo 3, indicador «Mandatory earnings-related pensions»; p. 152 del informe (pág. 154 del PDF)"
+    },
+    {
+      "id": "glosario-nocionales-palmer",
+      "value": "Descripción de un esquema de cuentas nocionales (NDC) en el capítulo 2 del libro editado por Holzmann y Palmer (Banco Mundial, 2006).",
+      "unit": "texto",
+      "period": "2006",
+      "source": {
+        "title": "Pension Reform: Issues and Prospects for Non-Financial Defined Contribution (NDC) Schemes (R. Holzmann y E. Palmer, eds.)",
+        "publisher": "Banco Mundial",
+        "url": "https://openknowledge.worldbank.org/bitstreams/d7a68615-1e95-598d-a02c-2f79bfb662e2/download",
+        "docId": "palmer"
+      },
+      "fetchedAt": "2026-11-30",
+      "confidence": "media",
+      "notes": "Fichero: wb-ndc-book.utf8.txt; SHA-256: fccc53e093e52f073ec7a34b55dcacb1b76221379bd613cbdfdd7fc97042cd03. Capítulo académico de un libro del Banco Mundial; se leyó el texto del libro descargado (UTF-8 convertido del fichero original). El capítulo 23 del mismo libro (Vidal-Meliá y Domínguez-Fabián), sobre España, se leyó y no define el concepto: solo lo usa.",
+      "quote": "An NDC scheme is a defined contribution, pay-as-you-go (PAYG) pension scheme.",
+      "location": "capítulo 2 (E. Palmer, «What Is NDC?»), apartado «A First Description of NDC»; p. 18 del libro"
+    },
+    {
+      "id": "glosario-nocionales-palmer-cuentas",
+      "value": "Las cotizaciones se anotan en una cuenta individual pero ese dinero no se invierte en activos financieros (Holzmann y Palmer, 2006).",
+      "unit": "texto",
+      "period": "2006",
+      "source": {
+        "title": "Pension Reform: Issues and Prospects for Non-Financial Defined Contribution (NDC) Schemes (R. Holzmann y E. Palmer, eds.)",
+        "publisher": "Banco Mundial",
+        "url": "https://openknowledge.worldbank.org/bitstreams/d7a68615-1e95-598d-a02c-2f79bfb662e2/download",
+        "docId": "palmer"
+      },
+      "fetchedAt": "2026-11-30",
+      "confidence": "media",
+      "notes": "Fichero: wb-ndc-book.utf8.txt; SHA-256: fccc53e093e52f073ec7a34b55dcacb1b76221379bd613cbdfdd7fc97042cd03. Misma fuente que el dato anterior; en el texto del libro las comillas de «funded» son rectas.",
+      "quote": "These contributions are noted on an individual account. As opposed to a financial defined contribution (FDC) scheme, the contributions of participants noted on individual accounts are not \"funded.\"",
+      "location": "capítulo 2 (E. Palmer, «What Is NDC?»), apartado «A First Description of NDC»; p. 18 del libro"
+    },
+    {
+      "id": "glosario-nocionales-paag",
+      "value": "En las cuentas nocionales los saldos existen solo en los libros de la institución gestora y se les aplica una tasa de rentabilidad nocional («Pensions at a Glance 2025»).",
+      "unit": "texto",
+      "period": "2024",
+      "source": {
+        "title": "Pensions at a Glance 2025: OECD and G20 Indicators",
+        "publisher": "OECD (Organización para la Cooperación y el Desarrollo Económicos)",
+        "url": "https://doi.org/10.1787/e40274c1-en",
+        "docId": "paag"
+      },
+      "fetchedAt": "2026-11-12",
+      "confidence": "media",
+      "notes": "Fichero: Pensions at a Glance 2025 OCDE.pdf; SHA-256: d58e7f093b5f812d436932ce263baf0bcfbe94d05134d481eb60bb2cdb04b9e1. Descripción dentro del texto del informe, no una entrada de glosario.",
+      "quote": "Individual notional accounts apply a notional rate of return to contributions made, mimicking FDC plans. The accounts are “notional” in that the balances exist only on the books of the managing institution.",
+      "location": "capítulo 3, apartado «Mandatory earnings-related pensions» (arquitectura de los sistemas); p. 146 del informe (pág. 148 del PDF)"
+    },
+    {
+      "id": "glosario-nocionales-abcs",
+      "value": "Esquema con el vínculo contribución-prestación de uno de aportación definida financiero, pero basado en el reparto (Banco Mundial, 2019).",
+      "unit": "texto",
+      "period": "2019",
+      "source": {
+        "title": "The ABCs of NDCs (R. Holzmann), Social Protection & Jobs Discussion Paper n.º 1908",
+        "publisher": "Banco Mundial",
+        "url": "https://documents1.worldbank.org/curated/en/349741556880626886/pdf/The-ABCs-of-NDCs.pdf",
+        "docId": "abcs"
+      },
+      "fetchedAt": "2026-11-30",
+      "confidence": "media",
+      "notes": "Fichero: abcs-ndcs.pdf; SHA-256: e80cee84bfc6ca27e93270df407acfb219dbf70b40ab892a3d08fdb2d86b3d5f. Documento de debate del Banco Mundial (autoría individual), no una entrada de glosario.",
+      "quote": "The NDC approach features the lifelong contribution–benefit link of a financial defined contribution scheme, but is based on the pay-as-you-go format.",
+      "location": "resumen («Abstract»); pág. 3 del PDF"
+    }
+  ]
+}

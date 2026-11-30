@@ -1,0 +1,943 @@
+{
+  "tipo": "datos",
+  "id": "fichas-paises",
+  "title": "Fichas de Suecia, Italia, Estados Unidos y Canadá: tipo de sistema, financiación, pensión inicial, revalorización, fondo de reserva y ajuste",
+  "description": "Rasgos de cada sistema con cita literal, página y huella del documento: ficha de Suecia del Ageing Report 2024 y Orange rapport 2025 (Pensionsmyndigheten); portal de INPS y Ageing Report 2024 para Italia; resumen del CRS sobre el Trustees Report de 2026, «Pensions at a Glance 2025» para Estados Unidos; informe actuarial 32.º del CPP (OSFI) y CPP Investments para Canadá.",
+  "data": [
+    {
+      "id": "ficha-swe-tipo-1",
+      "value": "Sistema público de pensiones de vejez con un componente principal de cuentas nocionales de aportación definida y de reparto, y un componente de capitalización de aportación definida, ambos basados en los ingresos de toda la vida y en cuentas individuales.",
+      "unit": "texto",
+      "period": "2024",
+      "source": {
+        "title": "2024 Ageing Report, country fiche for Suecia",
+        "publisher": "Comisión Europea (DG ECFIN) y Comité de Política Económica (Grupo de Trabajo sobre Envejecimiento)",
+        "url": "https://economy-finance.ec.europa.eu/document/download/1a05f725-4231-411e-bcde-7d567ddd7689_en?filename=2024-ageing-report-country-fiche-Sweden.pdf",
+        "docId": "ageing-swe"
+      },
+      "fetchedAt": "2026-11-30",
+      "confidence": "media",
+      "notes": "Fichero: 2024-ageing-report-country-fiche-Sweden.pdf; SHA-256: 7d52f65327bb8431e786793e8fb2c5cd5f01fd7b94d0864ec561c6f5744a0072.",
+      "quote": "an earnings-related notionally defined contribution (NDC) pay-as-you-go component and a fully funded, defined contribution (DC) pension component",
+      "location": "apartado 1.1, «Pillar 1 – The public old-age pension system»; pág. 6 del PDF"
+    },
+    {
+      "id": "ficha-swe-tipo-2",
+      "value": "Además existe una pensión garantizada para quien tiene ingresos de toda la vida bajos, que se reduce a medida que aumenta la pensión pública ligada a los ingresos y se financia con impuestos generales.",
+      "unit": "texto",
+      "period": "2024",
+      "source": {
+        "title": "2024 Ageing Report, country fiche for Suecia",
+        "publisher": "Comisión Europea (DG ECFIN) y Comité de Política Económica (Grupo de Trabajo sobre Envejecimiento)",
+        "url": "https://economy-finance.ec.europa.eu/document/download/1a05f725-4231-411e-bcde-7d567ddd7689_en?filename=2024-ageing-report-country-fiche-Sweden.pdf",
+        "docId": "ageing-swe"
+      },
+      "fetchedAt": "2026-11-30",
+      "confidence": "media",
+      "notes": "Fichero: 2024-ageing-report-country-fiche-Sweden.pdf; SHA-256: 7d52f65327bb8431e786793e8fb2c5cd5f01fd7b94d0864ec561c6f5744a0072.",
+      "quote": "In addition, there is the guaranteed pension, which is given with a low lifetime earned income and is reduced as public earned-related pension increases.",
+      "location": "apartado 1.1, «Pillar 1 – The public old-age pension system»; pág. 6 del PDF"
+    },
+    {
+      "id": "ficha-swe-financiacion-1",
+      "value": "Los derechos de pensión se anotan en las cuentas individuales con un porcentaje de los ingresos pensionables anuales, hasta un tope; las cotizaciones por encima del tope pasan al presupuesto del Estado como impuesto general.",
+      "unit": "texto",
+      "period": "2024",
+      "source": {
+        "title": "2024 Ageing Report, country fiche for Suecia",
+        "publisher": "Comisión Europea (DG ECFIN) y Comité de Política Económica (Grupo de Trabajo sobre Envejecimiento)",
+        "url": "https://economy-finance.ec.europa.eu/document/download/1a05f725-4231-411e-bcde-7d567ddd7689_en?filename=2024-ageing-report-country-fiche-Sweden.pdf",
+        "docId": "ageing-swe"
+      },
+      "fetchedAt": "2026-11-30",
+      "confidence": "media",
+      "notes": "Fichero: 2024-ageing-report-country-fiche-Sweden.pdf; SHA-256: 7d52f65327bb8431e786793e8fb2c5cd5f01fd7b94d0864ec561c6f5744a0072. Las cotizaciones por encima del tope «do not affect the income-based pension system» según la misma ficha.",
+      "quote": "pension rights are credited to the individual accounts for 18.5 per cent of the annual pensionable income up to a ceiling amounting to 8.07 income base amounts (IBA)",
+      "location": "apartado 1.1, «Pillar 1 – The public old-age pension system»; pág. 6 del PDF"
+    },
+    {
+      "id": "ficha-swe-cifra-tipo-total",
+      "value": 18.5,
+      "unit": "% de los ingresos pensionables",
+      "period": "2023",
+      "source": {
+        "title": "2024 Ageing Report, country fiche for Suecia",
+        "publisher": "Comisión Europea (DG ECFIN) y Comité de Política Económica (Grupo de Trabajo sobre Envejecimiento)",
+        "url": "https://economy-finance.ec.europa.eu/document/download/1a05f725-4231-411e-bcde-7d567ddd7689_en?filename=2024-ageing-report-country-fiche-Sweden.pdf",
+        "docId": "ageing-swe"
+      },
+      "fetchedAt": "2026-11-30",
+      "confidence": "media",
+      "notes": "Fichero: 2024-ageing-report-country-fiche-Sweden.pdf; SHA-256: 7d52f65327bb8431e786793e8fb2c5cd5f01fd7b94d0864ec561c6f5744a0072. Porcentaje de los ingresos pensionables anuales que se anota en las cuentas individuales.",
+      "quote": "pension rights are credited to the individual accounts for 18.5 per cent of the annual pensionable income up to a ceiling amounting to 8.07 income base amounts (IBA)",
+      "location": "apartado 1.1, «Pillar 1 – The public old-age pension system»; pág. 6 del PDF"
+    },
+    {
+      "id": "ficha-swe-cifra-tipo-nocional",
+      "value": 16.0,
+      "unit": "% de los ingresos pensionables",
+      "period": "2023",
+      "source": {
+        "title": "2024 Ageing Report, country fiche for Suecia",
+        "publisher": "Comisión Europea (DG ECFIN) y Comité de Política Económica (Grupo de Trabajo sobre Envejecimiento)",
+        "url": "https://economy-finance.ec.europa.eu/document/download/1a05f725-4231-411e-bcde-7d567ddd7689_en?filename=2024-ageing-report-country-fiche-Sweden.pdf",
+        "docId": "ageing-swe"
+      },
+      "fetchedAt": "2026-11-30",
+      "confidence": "media",
+      "notes": "Fichero: 2024-ageing-report-country-fiche-Sweden.pdf; SHA-256: 7d52f65327bb8431e786793e8fb2c5cd5f01fd7b94d0864ec561c6f5744a0072. Parte del porcentaje total que va al componente de cuentas nocionales.",
+      "quote": "16 percentage points are paid to the NDC system and 2.5 percentage points to the funded DC system",
+      "location": "apartado 1.1, «Pillar 1 – The public old-age pension system»; pág. 6 del PDF"
+    },
+    {
+      "id": "ficha-swe-cifra-tipo-capitalizacion",
+      "value": 2.5,
+      "unit": "% de los ingresos pensionables",
+      "period": "2023",
+      "source": {
+        "title": "2024 Ageing Report, country fiche for Suecia",
+        "publisher": "Comisión Europea (DG ECFIN) y Comité de Política Económica (Grupo de Trabajo sobre Envejecimiento)",
+        "url": "https://economy-finance.ec.europa.eu/document/download/1a05f725-4231-411e-bcde-7d567ddd7689_en?filename=2024-ageing-report-country-fiche-Sweden.pdf",
+        "docId": "ageing-swe"
+      },
+      "fetchedAt": "2026-11-30",
+      "confidence": "media",
+      "notes": "Fichero: 2024-ageing-report-country-fiche-Sweden.pdf; SHA-256: 7d52f65327bb8431e786793e8fb2c5cd5f01fd7b94d0864ec561c6f5744a0072. Parte del porcentaje total que va al componente de capitalización.",
+      "quote": "16 percentage points are paid to the NDC system and 2.5 percentage points to the funded DC system",
+      "location": "apartado 1.1, «Pillar 1 – The public old-age pension system»; pág. 6 del PDF"
+    },
+    {
+      "id": "ficha-swe-financiacion-2",
+      "value": "La parte de la pensión ligada a los ingresos es independiente: sus ingresos y gastos se rigen por un conjunto de reglas fijas y no forman parte del presupuesto del Estado.",
+      "unit": "texto",
+      "period": "2024",
+      "source": {
+        "title": "2024 Ageing Report, country fiche for Suecia",
+        "publisher": "Comisión Europea (DG ECFIN) y Comité de Política Económica (Grupo de Trabajo sobre Envejecimiento)",
+        "url": "https://economy-finance.ec.europa.eu/document/download/1a05f725-4231-411e-bcde-7d567ddd7689_en?filename=2024-ageing-report-country-fiche-Sweden.pdf",
+        "docId": "ageing-swe"
+      },
+      "fetchedAt": "2026-11-30",
+      "confidence": "media",
+      "notes": "Fichero: 2024-ageing-report-country-fiche-Sweden.pdf; SHA-256: 7d52f65327bb8431e786793e8fb2c5cd5f01fd7b94d0864ec561c6f5744a0072.",
+      "quote": "The earnings-related part of the old-age pension system is independent in the sense that income and expenditure are governed by a fixed set of rules, and not part of the central government budget.",
+      "location": "apartado 1.1, «Pillar 1 – The public old-age pension system»; pág. 6 del PDF"
+    },
+    {
+      "id": "ficha-swe-inicial-1",
+      "value": "Al jubilarse, el capital acumulado en la cuenta se divide por un divisor que refleja la esperanza de vida unisex de la cohorte en la fecha de jubilación.",
+      "unit": "texto",
+      "period": "2024",
+      "source": {
+        "title": "2024 Ageing Report, country fiche for Suecia",
+        "publisher": "Comisión Europea (DG ECFIN) y Comité de Política Económica (Grupo de Trabajo sobre Envejecimiento)",
+        "url": "https://economy-finance.ec.europa.eu/document/download/1a05f725-4231-411e-bcde-7d567ddd7689_en?filename=2024-ageing-report-country-fiche-Sweden.pdf",
+        "docId": "ageing-swe"
+      },
+      "fetchedAt": "2026-11-30",
+      "confidence": "media",
+      "notes": "Fichero: 2024-ageing-report-country-fiche-Sweden.pdf; SHA-256: 7d52f65327bb8431e786793e8fb2c5cd5f01fd7b94d0864ec561c6f5744a0072.",
+      "quote": "At the time of retirement an annuity is calculated by dividing the individual’s cumulated assets by a divisor reflecting unisex life expectancy at the specific date of retirement.",
+      "location": "apartado 1.1, «The NDC pay-as-you-go system»; pág. 8 del PDF"
+    },
+    {
+      "id": "ficha-swe-inicial-2",
+      "value": "No hay una edad legal de jubilación: la edad es flexible y se puede cobrar desde una edad mínima.",
+      "unit": "texto",
+      "period": "2024",
+      "source": {
+        "title": "2024 Ageing Report, country fiche for Suecia",
+        "publisher": "Comisión Europea (DG ECFIN) y Comité de Política Económica (Grupo de Trabajo sobre Envejecimiento)",
+        "url": "https://economy-finance.ec.europa.eu/document/download/1a05f725-4231-411e-bcde-7d567ddd7689_en?filename=2024-ageing-report-country-fiche-Sweden.pdf",
+        "docId": "ageing-swe"
+      },
+      "fetchedAt": "2026-11-30",
+      "confidence": "media",
+      "notes": "Fichero: 2024-ageing-report-country-fiche-Sweden.pdf; SHA-256: 7d52f65327bb8431e786793e8fb2c5cd5f01fd7b94d0864ec561c6f5744a0072.",
+      "quote": "There is no statutory retirement age",
+      "location": "apartado 1.1, «There is no statutory retirement age»; pág. 2 del PDF"
+    },
+    {
+      "id": "ficha-swe-revalorizacion-1",
+      "value": "El saldo de las cuentas nocionales gana un interés anual igual al aumento medio de los ingresos en Suecia, salvo que se active el mecanismo de equilibrio.",
+      "unit": "texto",
+      "period": "2024",
+      "source": {
+        "title": "2024 Ageing Report, country fiche for Suecia",
+        "publisher": "Comisión Europea (DG ECFIN) y Comité de Política Económica (Grupo de Trabajo sobre Envejecimiento)",
+        "url": "https://economy-finance.ec.europa.eu/document/download/1a05f725-4231-411e-bcde-7d567ddd7689_en?filename=2024-ageing-report-country-fiche-Sweden.pdf",
+        "docId": "ageing-swe"
+      },
+      "fetchedAt": "2026-11-30",
+      "confidence": "media",
+      "notes": "Fichero: 2024-ageing-report-country-fiche-Sweden.pdf; SHA-256: 7d52f65327bb8431e786793e8fb2c5cd5f01fd7b94d0864ec561c6f5744a0072.",
+      "quote": "Accumulated assets earn a yearly interest equal to the average income increase in Sweden (unless the balancing mechanism is activated).",
+      "location": "apartado 1.1, «The NDC pay-as-you-go system»; pág. 8 del PDF"
+    },
+    {
+      "id": "ficha-swe-revalorizacion-2",
+      "value": "Las pensiones del componente nocional se indexan, por regla general, con el crecimiento medio de los ingresos por cotizante.",
+      "unit": "texto",
+      "period": "2024",
+      "source": {
+        "title": "2024 Ageing Report, country fiche for Suecia",
+        "publisher": "Comisión Europea (DG ECFIN) y Comité de Política Económica (Grupo de Trabajo sobre Envejecimiento)",
+        "url": "https://economy-finance.ec.europa.eu/document/download/1a05f725-4231-411e-bcde-7d567ddd7689_en?filename=2024-ageing-report-country-fiche-Sweden.pdf",
+        "docId": "ageing-swe"
+      },
+      "fetchedAt": "2026-11-30",
+      "confidence": "media",
+      "notes": "Fichero: 2024-ageing-report-country-fiche-Sweden.pdf; SHA-256: 7d52f65327bb8431e786793e8fb2c5cd5f01fd7b94d0864ec561c6f5744a0072.",
+      "quote": "Pension payments from the NDC system are as a rule indexed by the average rate of growth of earnings per contributor.",
+      "location": "apartado 1.1, «The NDC pay-as-you-go system»; pág. 8 del PDF"
+    },
+    {
+      "id": "ficha-swe-cifra-indexacion-descuento",
+      "value": 1.6,
+      "unit": "puntos porcentuales",
+      "period": "2024",
+      "source": {
+        "title": "Pensions at a Glance 2025: OECD and G20 Indicators",
+        "publisher": "OECD (Organización para la Cooperación y el Desarrollo Económicos)",
+        "url": "https://doi.org/10.1787/e40274c1-en",
+        "docId": "paag"
+      },
+      "fetchedAt": "2026-11-12",
+      "confidence": "media",
+      "notes": "Fichero: Pensions at a Glance 2025 OCDE.pdf; SHA-256: d58e7f093b5f812d436932ce263baf0bcfbe94d05134d481eb60bb2cdb04b9e1. Descuento sobre el crecimiento de los salarios en la indexación de las pensiones, según la OCDE (Pensions at a Glance 2025).",
+      "quote": "Sweden indexes pensions based on wage growth minus 1.6%.",
+      "location": "capítulo 3, indicador «Mandatory earnings-related pensions»; p. 152 del informe (pág. 154 del PDF)"
+    },
+    {
+      "id": "ficha-swe-fondo-1",
+      "value": "El sistema de reparto tiene un fondo colchón, formado por los fondos AP, que gestiona las diferencias entre las cotizaciones y los gastos de pensiones de un año.",
+      "unit": "texto",
+      "period": "2025",
+      "source": {
+        "title": "Orange rapport 2025 (informe anual del sistema de pensiones sueco)",
+        "publisher": "Pensionsmyndigheten (Agencia sueca de pensiones)",
+        "url": "https://www.pensionsmyndigheten.se/statistik/publikationer/orange-rapport-2025/orange-rapport-2025.pdf",
+        "docId": "orange25"
+      },
+      "fetchedAt": "2026-11-30",
+      "confidence": "alta",
+      "notes": "Fichero: orange-rapport-2025.pdf; SHA-256: 16d0a832594e6dcd8ca4ff35cf8ce4301658bb3c083878fb4b9f2f4db902c106. Texto en sueco (el informe se publica en sueco).",
+      "quote": "De över- eller underskott som uppstår när pensionsavgifterna är större eller mindre än pensionsutbetalningarna hanteras av Första–Fjärde samt Sjätte AP-fonderna, som tillsammans utgör systemets buffertfond.",
+      "location": "capítulo 1, apartado «Inkomstpension»; pág. 4 del PDF"
+    },
+    {
+      "id": "ficha-swe-fondo-2",
+      "value": "El primero y el sexto de los fondos AP se han disuelto y sus activos se han traspasado a los demás; los cambios legales entraron en vigor al inicio de 2026.",
+      "unit": "texto",
+      "period": "2025",
+      "source": {
+        "title": "Orange rapport 2025 (informe anual del sistema de pensiones sueco)",
+        "publisher": "Pensionsmyndigheten (Agencia sueca de pensiones)",
+        "url": "https://www.pensionsmyndigheten.se/statistik/publikationer/orange-rapport-2025/orange-rapport-2025.pdf",
+        "docId": "orange25"
+      },
+      "fetchedAt": "2026-11-30",
+      "confidence": "alta",
+      "notes": "Fichero: orange-rapport-2025.pdf; SHA-256: 16d0a832594e6dcd8ca4ff35cf8ce4301658bb3c083878fb4b9f2f4db902c106. Texto en sueco.",
+      "quote": "Första AP-fonden (AP1) och Sjätte AP-fonden (AP6) har avvecklats, och deras tillgångar har överförts till de övriga fonderna.",
+      "location": "prólogo («Förord»); pág. 2 del PDF"
+    },
+    {
+      "id": "ficha-swe-ajuste-1",
+      "value": "El mecanismo de equilibrio («balansering») se activa si el índice de balance (cociente entre activos y pasivos del sistema) cae por debajo de la unidad, y deja de aplicarse cuando el índice de balance recupera el nivel del índice de ingresos.",
+      "unit": "texto",
+      "period": "2025",
+      "source": {
+        "title": "Orange rapport 2025 (informe anual del sistema de pensiones sueco)",
+        "publisher": "Pensionsmyndigheten (Agencia sueca de pensiones)",
+        "url": "https://www.pensionsmyndigheten.se/statistik/publikationer/orange-rapport-2025/orange-rapport-2025.pdf",
+        "docId": "orange25"
+      },
+      "fetchedAt": "2026-11-30",
+      "confidence": "alta",
+      "notes": "Fichero: orange-rapport-2025.pdf; SHA-256: 16d0a832594e6dcd8ca4ff35cf8ce4301658bb3c083878fb4b9f2f4db902c106. Entrada de glosario institucional (en sueco).",
+      "quote": "Balanseringen aktiveras om balanstalet faller under 1,0000, det vill säga när systemets pensionsskuld är större än systemets tillgångar och avslutas när balansindex når samma nivå som inkomstindex.",
+      "location": "anexo C «Ordlista», entrada «balansering»; pág. 81 del PDF"
+    },
+    {
+      "id": "ficha-swe-ajuste-2",
+      "value": "Mientras el mecanismo está activo, los saldos de las cuentas y las pensiones se indexan con el índice de balance en lugar de con el índice de ingresos.",
+      "unit": "texto",
+      "period": "2025",
+      "source": {
+        "title": "Orange rapport 2025 (informe anual del sistema de pensiones sueco)",
+        "publisher": "Pensionsmyndigheten (Agencia sueca de pensiones)",
+        "url": "https://www.pensionsmyndigheten.se/statistik/publikationer/orange-rapport-2025/orange-rapport-2025.pdf",
+        "docId": "orange25"
+      },
+      "fetchedAt": "2026-11-30",
+      "confidence": "alta",
+      "notes": "Fichero: orange-rapport-2025.pdf; SHA-256: 16d0a832594e6dcd8ca4ff35cf8ce4301658bb3c083878fb4b9f2f4db902c106. Entrada de glosario institucional (en sueco).",
+      "quote": "När balanseringen är aktiv indexeras pensionsbehållningar och pensioner med förändringen i balansindex i stället för inkomstindex",
+      "location": "anexo C «Ordlista», entrada «balansindex»; pág. 81 del PDF"
+    },
+    {
+      "id": "ficha-swe-cifra-balanstal",
+      "value": 1.1472,
+      "unit": "cociente activos / pasivos",
+      "period": "2025",
+      "source": {
+        "title": "Orange rapport 2025 (informe anual del sistema de pensiones sueco)",
+        "publisher": "Pensionsmyndigheten (Agencia sueca de pensiones)",
+        "url": "https://www.pensionsmyndigheten.se/statistik/publikationer/orange-rapport-2025/orange-rapport-2025.pdf",
+        "docId": "orange25"
+      },
+      "fetchedAt": "2026-11-30",
+      "confidence": "alta",
+      "notes": "Fichero: orange-rapport-2025.pdf; SHA-256: 16d0a832594e6dcd8ca4ff35cf8ce4301658bb3c083878fb4b9f2f4db902c106. Cociente entre activos y pasivos del sistema de pensión por ingresos; es el índice con el que se decide si se activa el equilibrio.",
+      "quote": "För årsredovisningsåret 2025 och balanseringsåret 2027 är balanstalet 1,1472, vilket innebär ett överskott på 15 procent.",
+      "location": "capítulo 1, «Pensionssystemets resultat i korthet»; pág. 4 del PDF"
+    },
+    {
+      "id": "ficha-swe-ajuste-3",
+      "value": "En agosto de 2025 el grupo de pensiones del Parlamento acordó introducir una «gas» (acelerador) que permitiría subir las pensiones cuando el sistema muestre un superávit a largo plazo, como complemento del freno ya existente.",
+      "unit": "texto",
+      "period": "2025",
+      "source": {
+        "title": "Orange rapport 2025 (informe anual del sistema de pensiones sueco)",
+        "publisher": "Pensionsmyndigheten (Agencia sueca de pensiones)",
+        "url": "https://www.pensionsmyndigheten.se/statistik/publikationer/orange-rapport-2025/orange-rapport-2025.pdf",
+        "docId": "orange25"
+      },
+      "fetchedAt": "2026-11-30",
+      "confidence": "alta",
+      "notes": "Fichero: orange-rapport-2025.pdf; SHA-256: 16d0a832594e6dcd8ca4ff35cf8ce4301658bb3c083878fb4b9f2f4db902c106. Acuerdo político citado por el informe; el informe no detalla aquí si ya está en vigor.",
+      "quote": "Den 26 augusti 2025 kom Riksdagens pensionsgrupp överens om att införa en så kallad “gas” i pensionssystemet, som gör det möjligt att höja pensionerna när systemet uppvisar ett långsiktigt överskott.",
+      "location": "prólogo («Förord»); pág. 2 del PDF"
+    },
+    {
+      "id": "ficha-ita-tipo-1",
+      "value": "La pensión se calcula con el sistema contributivo (cuentas nocionales) para quien no tenía cotizaciones a 31 de diciembre de 1995; con el sistema retributivo y mixto para quien sí las tenía.",
+      "unit": "texto",
+      "period": "2025",
+      "source": {
+        "title": "Il calcolo della pensione (portale INPS, última actualización 3 de julio de 2025)",
+        "publisher": "Istituto Nazionale della Previdenza Sociale (INPS, Italia)",
+        "url": "https://www.inps.it/it/it/dettaglio-approfondimento.schede-informative.49949.il-calcolo-della-pensione.html",
+        "docId": "inps"
+      },
+      "fetchedAt": "2026-11-30",
+      "confidence": "alta",
+      "notes": "Fichero: inps-calcolo.html; SHA-256: 02339bf13ccede0e84b6f5633e40aeb10ce9ab20ede2dce95e6399328e5f319e. Texto en italiano. La página habla de «sistema contributivo»; que equivalga a las cuentas nocionales lo dice la OCDE (dato siguiente).",
+      "quote": "La pensione è calcolata con il sistema di calcolo contributivo per i lavoratori privi di anzianità contributiva al 31 dicembre 1995",
+      "location": "texto principal de la página"
+    },
+    {
+      "id": "ficha-ita-tipo-2",
+      "value": "La OCDE incluye a Italia entre los cinco países de la OCDE en los que las cuentas nocionales de aportación definida están en el núcleo del sistema de pensiones.",
+      "unit": "texto",
+      "period": "2024",
+      "source": {
+        "title": "Pensions at a Glance 2025: OECD and G20 Indicators",
+        "publisher": "OECD (Organización para la Cooperación y el Desarrollo Económicos)",
+        "url": "https://doi.org/10.1787/e40274c1-en",
+        "docId": "paag"
+      },
+      "fetchedAt": "2026-11-12",
+      "confidence": "media",
+      "notes": "Fichero: Pensions at a Glance 2025 OCDE.pdf; SHA-256: d58e7f093b5f812d436932ce263baf0bcfbe94d05134d481eb60bb2cdb04b9e1.",
+      "quote": "The notional defined contribution (NDC) schemes are at the core of the pension system in five OECD countries (Italy, Latvia, Norway, Poland and Sweden).",
+      "location": "capítulo 3, apartado «Architecture of pension systems»; p. 146 del informe (pág. 148 del PDF)"
+    },
+    {
+      "id": "ficha-ita-tipo-5",
+      "value": "Para quienes se jubilan en 2024, la OCDE describe el sistema italiano como de prestación definida más cuentas nocionales, según la legislación vigente donde difiere de la más reciente.",
+      "unit": "texto",
+      "period": "2024",
+      "source": {
+        "title": "Pensions at a Glance 2025: OECD and G20 Indicators",
+        "publisher": "OECD (Organización para la Cooperación y el Desarrollo Económicos)",
+        "url": "https://doi.org/10.1787/e40274c1-en",
+        "docId": "paag"
+      },
+      "fetchedAt": "2026-11-12",
+      "confidence": "media",
+      "notes": "Fichero: Pensions at a Glance 2025 OCDE.pdf; SHA-256: d58e7f093b5f812d436932ce263baf0bcfbe94d05134d481eb60bb2cdb04b9e1. Fila del panel B de la tabla (legislación vigente para quienes se jubilan en 2024, donde difiere del panel A).",
+      "quote": "Italy ✓ DB + NDC",
+      "location": "capítulo 3, tabla 3.1, panel B; p. 147 del informe (pág. 149 del PDF)"
+    },
+    {
+      "id": "ficha-ita-tipo-3",
+      "value": "Con menos de 18 años de cotización a 31 de diciembre de 1995, la pensión se calcula en parte con el sistema retributivo (hasta 1995) y en parte con el contributivo (desde 1996); desde 2012 el contributivo se aplica a toda la antigüedad nueva de todos los trabajadores.",
+      "unit": "texto",
+      "period": "2025",
+      "source": {
+        "title": "Il calcolo della pensione (portale INPS, última actualización 3 de julio de 2025)",
+        "publisher": "Istituto Nazionale della Previdenza Sociale (INPS, Italia)",
+        "url": "https://www.inps.it/it/it/dettaglio-approfondimento.schede-informative.49949.il-calcolo-della-pensione.html",
+        "docId": "inps"
+      },
+      "fetchedAt": "2026-11-30",
+      "confidence": "alta",
+      "notes": "Fichero: inps-calcolo.html; SHA-256: 02339bf13ccede0e84b6f5633e40aeb10ce9ab20ede2dce95e6399328e5f319e. Texto en italiano.",
+      "quote": "Per i lavoratori con un'anzianità contributiva inferiore a 18 anni al 31 dicembre 1995 la pensione viene calcolata in parte secondo il sistema retributivo, per l'anzianità maturata fino al 31 dicembre 1995, in parte con il sistema contributivo, per l'anzianità maturata dal 1° gennaio 1996.",
+      "location": "apartado «Il sistema misto»"
+    },
+    {
+      "id": "ficha-ita-tipo-4",
+      "value": "Con al menos 18 años de cotización a 31 de diciembre de 1995, el sistema retributivo se aplicaba a la antigüedad hasta 2011; desde 2012 la antigüedad nueva se calcula con el sistema contributivo.",
+      "unit": "texto",
+      "period": "2025",
+      "source": {
+        "title": "Il calcolo della pensione (portale INPS, última actualización 3 de julio de 2025)",
+        "publisher": "Istituto Nazionale della Previdenza Sociale (INPS, Italia)",
+        "url": "https://www.inps.it/it/it/dettaglio-approfondimento.schede-informative.49949.il-calcolo-della-pensione.html",
+        "docId": "inps"
+      },
+      "fetchedAt": "2026-11-30",
+      "confidence": "alta",
+      "notes": "Fichero: inps-calcolo.html; SHA-256: 02339bf13ccede0e84b6f5633e40aeb10ce9ab20ede2dce95e6399328e5f319e. Texto en italiano.",
+      "quote": "Il sistema retributivo si applica alle anzianità contributive maturate fino al 31 dicembre 2011 dai lavoratori con almeno 18 anni di contributi al 31 dicembre 1995.",
+      "location": "apartado «Il sistema retributivo»"
+    },
+    {
+      "id": "ficha-ita-cifra-tipo-computo",
+      "value": 33.0,
+      "unit": "% de la retribución anual",
+      "period": "2025",
+      "source": {
+        "title": "Il calcolo della pensione (portale INPS, última actualización 3 de julio de 2025)",
+        "publisher": "Istituto Nazionale della Previdenza Sociale (INPS, Italia)",
+        "url": "https://www.inps.it/it/it/dettaglio-approfondimento.schede-informative.49949.il-calcolo-della-pensione.html",
+        "docId": "inps"
+      },
+      "fetchedAt": "2026-11-30",
+      "confidence": "alta",
+      "notes": "Fichero: inps-calcolo.html; SHA-256: 02339bf13ccede0e84b6f5633e40aeb10ce9ab20ede2dce95e6399328e5f319e. Tipo de cómputo de las cotizaciones de los trabajadores por cuenta ajena; para autónomos y parasubordinados el tipo es el vigente cada año.",
+      "quote": "calcolare i contributi di ogni anno sulla base dell'aliquota di computo (33% per i dipendenti.",
+      "location": "apartado «Il sistema contributivo»"
+    },
+    {
+      "id": "ficha-ita-financiacion-1",
+      "value": "Las cotizaciones de cada año se revalorizan con la variación media quinquenal del PIB nominal para formar el montante individual.",
+      "unit": "texto",
+      "period": "2025",
+      "source": {
+        "title": "Il calcolo della pensione (portale INPS, última actualización 3 de julio de 2025)",
+        "publisher": "Istituto Nazionale della Previdenza Sociale (INPS, Italia)",
+        "url": "https://www.inps.it/it/it/dettaglio-approfondimento.schede-informative.49949.il-calcolo-della-pensione.html",
+        "docId": "inps"
+      },
+      "fetchedAt": "2026-11-30",
+      "confidence": "alta",
+      "notes": "Fichero: inps-calcolo.html; SHA-256: 02339bf13ccede0e84b6f5633e40aeb10ce9ab20ede2dce95e6399328e5f319e. Texto en italiano. La frase describe la revalorización del montante, no la financiación.",
+      "quote": "sommare l'ammontare dei contributi di ciascun anno, rivalutato annualmente sulla base del tasso annuo di capitalizzazione risultante dalla variazione media quinquennale del PIL nominale",
+      "location": "apartado «Il sistema contributivo»"
+    },
+    {
+      "id": "ficha-ita-inicial-1",
+      "value": "El montante individual se multiplica por un coeficiente de transformación que varía con la edad del trabajador al jubilarse.",
+      "unit": "texto",
+      "period": "2025",
+      "source": {
+        "title": "Il calcolo della pensione (portale INPS, última actualización 3 de julio de 2025)",
+        "publisher": "Istituto Nazionale della Previdenza Sociale (INPS, Italia)",
+        "url": "https://www.inps.it/it/it/dettaglio-approfondimento.schede-informative.49949.il-calcolo-della-pensione.html",
+        "docId": "inps"
+      },
+      "fetchedAt": "2026-11-30",
+      "confidence": "alta",
+      "notes": "Fichero: inps-calcolo.html; SHA-256: 02339bf13ccede0e84b6f5633e40aeb10ce9ab20ede2dce95e6399328e5f319e. Texto en italiano.",
+      "quote": "applicare al montante contributivo il coefficiente di trasformazione",
+      "location": "apartado «Il sistema contributivo»"
+    },
+    {
+      "id": "ficha-ita-revalorizacion-1",
+      "value": "Las pensiones en curso se indexan con la inflación para las pensiones bajas y con una parte de la inflación para las altas.",
+      "unit": "texto",
+      "period": "2024",
+      "source": {
+        "title": "Pensions at a Glance 2025: OECD and G20 Indicators",
+        "publisher": "OECD (Organización para la Cooperación y el Desarrollo Económicos)",
+        "url": "https://doi.org/10.1787/e40274c1-en",
+        "docId": "paag"
+      },
+      "fetchedAt": "2026-11-12",
+      "confidence": "media",
+      "notes": "Fichero: Pensions at a Glance 2025 OCDE.pdf; SHA-256: d58e7f093b5f812d436932ce263baf0bcfbe94d05134d481eb60bb2cdb04b9e1. Se refiere a la legislación para quien entra en el mercado laboral en 2024.",
+      "quote": "Italy: indexation is to price inflation for low pensions and 75% of price inflation for high pensions.",
+      "location": "capítulo 3, tabla 3.4 (nota); p. 153 del informe (pág. 155 del PDF)"
+    },
+    {
+      "id": "ficha-ita-revalorizacion-2",
+      "value": "Las cuentas nocionales se actualizan con el crecimiento del PIB.",
+      "unit": "texto",
+      "period": "2024",
+      "source": {
+        "title": "Pensions at a Glance 2025: OECD and G20 Indicators",
+        "publisher": "OECD (Organización para la Cooperación y el Desarrollo Económicos)",
+        "url": "https://doi.org/10.1787/e40274c1-en",
+        "docId": "paag"
+      },
+      "fetchedAt": "2026-11-12",
+      "confidence": "media",
+      "notes": "Fichero: Pensions at a Glance 2025 OCDE.pdf; SHA-256: d58e7f093b5f812d436932ce263baf0bcfbe94d05134d481eb60bb2cdb04b9e1. La frase del recuadro compara países; la del PIB nominal quinquenal de INPS es la regla detallada.",
+      "quote": "Italy uses GDP growth as the notional interest rate applied to NDC accounts",
+      "location": "capítulo 1, recuadro 1.1; p. 19 del informe (pág. 21 del PDF)"
+    },
+    {
+      "id": "ficha-ita-ajuste-1",
+      "value": "Italia figura entre los ocho países con un factor de sostenibilidad: determina la pensión inicial en función de la esperanza de vida.",
+      "unit": "texto",
+      "period": "2024",
+      "source": {
+        "title": "2024 Ageing Report. Economic and budgetary projections for the EU Member States (2022-2070), Institutional Paper 279",
+        "publisher": "Comisión Europea (DG ECFIN) y Comité de Política Económica (Grupo de Trabajo sobre Envejecimiento)",
+        "url": "https://economy-finance.ec.europa.eu/system/files/2024-04/ip279_en.pdf",
+        "docId": "ageing"
+      },
+      "fetchedAt": "2026-11-30",
+      "confidence": "media",
+      "notes": "Fichero: Ageing-Report-2024-IP279-volumen-2.pdf; SHA-256: 952ee30dededf74d3c260c9442202515542ca24b4f4e7f17ff549585af97f930. Italia aparece también entre los países con la edad de jubilación ligada a la esperanza de vida en la tabla I.AI.3 del anexo I.",
+      "quote": "Another adjustment mechanism found in eight countries (FR, FI, IT, LV, PL, PT, SE and NO) is a sustainability factor, which determines the initial pension benefit in function of life expectancy.",
+      "location": "parte I, capítulo 1, tabla I.1.2 y texto; pág. 32 del PDF"
+    },
+    {
+      "id": "ficha-usa-tipo-1",
+      "value": "Programa federal de seguro social financiado con sus propias cotizaciones, formado por el seguro de vejez y supervivencia (OASI) y el de incapacidad (DI), que se tratan conjuntamente (OASDI).",
+      "unit": "texto",
+      "period": "2026",
+      "source": {
+        "title": "Social Security: Selected Findings of the 2026 Annual Report (CRS Insight IF13256)",
+        "publisher": "Congressional Research Service (Estados Unidos)",
+        "url": "https://www.everycrsreport.com/reports/IF13256.html",
+        "docId": "crs"
+      },
+      "fetchedAt": "2026-11-30",
+      "confidence": "media",
+      "notes": "Fichero: crs-if13256.html; SHA-256: 469f7b78ce37d5c9f9ac5f3db7c884759ebbed7b8e8adbef645bd0fb8f3cabab. Resumen del Servicio de Investigación del Congreso (CRS) sobre el informe de 2026 de los administradores (Trustees Report).",
+      "quote": "Social Security is composed of Old-Age and Survivors Insurance (OASI) and Disability Insurance (DI), referred to collectively as OASDI.",
+      "location": "apartado «Social Security Overview»"
+    },
+    {
+      "id": "ficha-usa-tipo-2",
+      "value": "La OCDE lo clasifica como un único componente obligatorio, público y de prestación definida, con una tasa de acumulación que varía con los ingresos y la media de los mejores años de la carrera como base.",
+      "unit": "texto",
+      "period": "2024",
+      "source": {
+        "title": "Pensions at a Glance 2025: OECD and G20 Indicators",
+        "publisher": "OECD (Organización para la Cooperación y el Desarrollo Económicos)",
+        "url": "https://doi.org/10.1787/e40274c1-en",
+        "docId": "paag"
+      },
+      "fetchedAt": "2026-11-12",
+      "confidence": "media",
+      "notes": "Fichero: Pensions at a Glance 2025 OCDE.pdf; SHA-256: d58e7f093b5f812d436932ce263baf0bcfbe94d05134d481eb60bb2cdb04b9e1. Fila de la tabla: tipo de plan, tasa de acumulación nominal, medida de ingresos (los mejores años), revalorización, indexación, tope e ingresos pensionables.",
+      "quote": "United States DB 1.21 [w] B35 w or p p 2.39 0.88",
+      "location": "capítulo 3, tabla 3.4; p. 153 del informe (pág. 155 del PDF)"
+    },
+    {
+      "id": "ficha-usa-financiacion-1",
+      "value": "Se financia principalmente con un impuesto sobre la nómina aplicado a los ingresos cubiertos hasta un límite anual.",
+      "unit": "texto",
+      "period": "2025",
+      "source": {
+        "title": "Social Security: Selected Findings of the 2026 Annual Report (CRS Insight IF13256)",
+        "publisher": "Congressional Research Service (Estados Unidos)",
+        "url": "https://www.everycrsreport.com/reports/IF13256.html",
+        "docId": "crs"
+      },
+      "fetchedAt": "2026-11-30",
+      "confidence": "media",
+      "notes": "Fichero: crs-if13256.html; SHA-256: 469f7b78ce37d5c9f9ac5f3db7c884759ebbed7b8e8adbef645bd0fb8f3cabab. El porcentaje es de los ingresos totales de 2025.",
+      "quote": "The OASDI program is primarily financed (91.3% of total revenues in 2025) through a payroll tax applied to Social Security–covered earnings up to an annual limit.",
+      "location": "apartado «Social Security Overview»"
+    },
+    {
+      "id": "ficha-usa-cifra-peso-impuesto-nomina",
+      "value": 91.3,
+      "unit": "% de los ingresos totales",
+      "period": "2025",
+      "source": {
+        "title": "Social Security: Selected Findings of the 2026 Annual Report (CRS Insight IF13256)",
+        "publisher": "Congressional Research Service (Estados Unidos)",
+        "url": "https://www.everycrsreport.com/reports/IF13256.html",
+        "docId": "crs"
+      },
+      "fetchedAt": "2026-11-30",
+      "confidence": "media",
+      "notes": "Fichero: crs-if13256.html; SHA-256: 469f7b78ce37d5c9f9ac5f3db7c884759ebbed7b8e8adbef645bd0fb8f3cabab. Peso del impuesto sobre la nómina en los ingresos totales de 2025.",
+      "quote": "The OASDI program is primarily financed (91.3% of total revenues in 2025) through a payroll tax applied to Social Security–covered earnings up to an annual limit.",
+      "location": "apartado «Social Security Overview»"
+    },
+    {
+      "id": "ficha-usa-financiacion-2",
+      "value": "Una parte de las prestaciones tributa en el impuesto sobre la renta y esa recaudación es una segunda fuente de financiación; los intereses de los fondos son una tercera.",
+      "unit": "texto",
+      "period": "2025",
+      "source": {
+        "title": "Social Security: Selected Findings of the 2026 Annual Report (CRS Insight IF13256)",
+        "publisher": "Congressional Research Service (Estados Unidos)",
+        "url": "https://www.everycrsreport.com/reports/IF13256.html",
+        "docId": "crs"
+      },
+      "fetchedAt": "2026-11-30",
+      "confidence": "media",
+      "notes": "Fichero: crs-if13256.html; SHA-256: 469f7b78ce37d5c9f9ac5f3db7c884759ebbed7b8e8adbef645bd0fb8f3cabab.",
+      "quote": "Some beneficiaries pay income tax on a portion of their Social Security benefits, providing a second source of program financing (4.0% of total revenue in 2025).",
+      "location": "apartado «Social Security Overview»"
+    },
+    {
+      "id": "ficha-usa-cifra-cotizacion-total",
+      "value": 10.6,
+      "unit": "% del salario",
+      "period": "2024",
+      "source": {
+        "title": "Pensions at a Glance 2025: OECD and G20 Indicators",
+        "publisher": "OECD (Organización para la Cooperación y el Desarrollo Económicos)",
+        "url": "https://doi.org/10.1787/e40274c1-en",
+        "docId": "paag"
+      },
+      "fetchedAt": "2026-11-12",
+      "confidence": "media",
+      "notes": "Fichero: Pensions at a Glance 2025 OCDE.pdf; SHA-256: d58e7f093b5f812d436932ce263baf0bcfbe94d05134d481eb60bb2cdb04b9e1. Cotización obligatoria a pensiones de personas trabajadoras del sector privado en 2024 (trabajador 5,3 % y empresa 5,3 %); la tabla no marca para Estados Unidos que la cotización financie también la incapacidad.",
+      "quote": "United States 5.3 5.3 10.6 2.39 10.6",
+      "location": "capítulo 8, tabla 8.1; p. 221 del informe (pág. 223 del PDF)"
+    },
+    {
+      "id": "ficha-usa-inicial-1",
+      "value": "Los ingresos pasados se revalorizan con el crecimiento de los salarios hasta los 60 años, no se ajustan de los 60 a los 62 y se revalorizan con la inflación de los 62 a los 67.",
+      "unit": "texto",
+      "period": "2024",
+      "source": {
+        "title": "Pensions at a Glance 2025: OECD and G20 Indicators",
+        "publisher": "OECD (Organización para la Cooperación y el Desarrollo Económicos)",
+        "url": "https://doi.org/10.1787/e40274c1-en",
+        "docId": "paag"
+      },
+      "fetchedAt": "2026-11-12",
+      "confidence": "media",
+      "notes": "Fichero: Pensions at a Glance 2025 OCDE.pdf; SHA-256: d58e7f093b5f812d436932ce263baf0bcfbe94d05134d481eb60bb2cdb04b9e1.",
+      "quote": "United States: valorisation with earnings growth to age 60, no adjustment from 60 to 62, valorisation with price inflation from 62 to 67.",
+      "location": "capítulo 3, tabla 3.4 (nota); p. 153 del informe (pág. 155 del PDF)"
+    },
+    {
+      "id": "ficha-usa-inicial-2",
+      "value": "La pensión se calcula sobre los mejores años de la carrera con una tasa de acumulación que es mayor para los ingresos bajos.",
+      "unit": "texto",
+      "period": "2024",
+      "source": {
+        "title": "Pensions at a Glance 2025: OECD and G20 Indicators",
+        "publisher": "OECD (Organización para la Cooperación y el Desarrollo Económicos)",
+        "url": "https://doi.org/10.1787/e40274c1-en",
+        "docId": "paag"
+      },
+      "fetchedAt": "2026-11-12",
+      "confidence": "media",
+      "notes": "Fichero: Pensions at a Glance 2025 OCDE.pdf; SHA-256: d58e7f093b5f812d436932ce263baf0bcfbe94d05134d481eb60bb2cdb04b9e1.",
+      "quote": "However, in Czechia, Portugal, the United States and for the public scheme in Switzerland, entitlements vary with earnings levels, granting higher accrual rates to lower earners.",
+      "location": "capítulo 3, apartado «Mandatory earnings-related pensions»; p. 152 del informe (pág. 154 del PDF)"
+    },
+    {
+      "id": "ficha-usa-revalorizacion-1",
+      "value": "Las pensiones en curso se indexan con los precios.",
+      "unit": "texto",
+      "period": "2024",
+      "source": {
+        "title": "Pensions at a Glance 2025: OECD and G20 Indicators",
+        "publisher": "OECD (Organización para la Cooperación y el Desarrollo Económicos)",
+        "url": "https://doi.org/10.1787/e40274c1-en",
+        "docId": "paag"
+      },
+      "fetchedAt": "2026-11-12",
+      "confidence": "media",
+      "notes": "Fichero: Pensions at a Glance 2025 OCDE.pdf; SHA-256: d58e7f093b5f812d436932ce263baf0bcfbe94d05134d481eb60bb2cdb04b9e1. La columna «Indexation rate» de la fila de Estados Unidos es «p» (inflación de precios) según la leyenda de la tabla.",
+      "quote": "United States DB 1.21 [w] B35 w or p p 2.39 0.88",
+      "location": "capítulo 3, tabla 3.4 (columna de indexación); p. 153 del informe (pág. 155 del PDF)"
+    },
+    {
+      "id": "ficha-usa-fondo-1",
+      "value": "Los ingresos superiores a los gastos se mantienen en valores del Tesoro que devengan intereses y quedan reservados en los fondos fiduciarios para pagar prestaciones y ciertos gastos administrativos.",
+      "unit": "texto",
+      "period": "2026",
+      "source": {
+        "title": "Social Security: Selected Findings of the 2026 Annual Report (CRS Insight IF13256)",
+        "publisher": "Congressional Research Service (Estados Unidos)",
+        "url": "https://www.everycrsreport.com/reports/IF13256.html",
+        "docId": "crs"
+      },
+      "fetchedAt": "2026-11-30",
+      "confidence": "media",
+      "notes": "Fichero: crs-if13256.html; SHA-256: 469f7b78ce37d5c9f9ac5f3db7c884759ebbed7b8e8adbef645bd0fb8f3cabab. Los fondos y sus cifras figuran en el apartado de fondos colchón.",
+      "quote": "Excess revenues are held in interest-bearing U.S. Treasury securities, providing a third source of funding for the program",
+      "location": "apartado «Social Security Overview»"
+    },
+    {
+      "id": "ficha-usa-ajuste-1",
+      "value": "Si se agotan los fondos, el programa solo podría pagar en prestaciones lo que reciba en ingresos; la fuente consultada no describe un mecanismo de ajuste automático previo al agotamiento.",
+      "unit": "texto",
+      "period": "2026",
+      "source": {
+        "title": "Social Security: Selected Findings of the 2026 Annual Report (CRS Insight IF13256)",
+        "publisher": "Congressional Research Service (Estados Unidos)",
+        "url": "https://www.everycrsreport.com/reports/IF13256.html",
+        "docId": "crs"
+      },
+      "fetchedAt": "2026-11-30",
+      "confidence": "media",
+      "notes": "Fichero: crs-if13256.html; SHA-256: 469f7b78ce37d5c9f9ac5f3db7c884759ebbed7b8e8adbef645bd0fb8f3cabab. La segunda parte de la frase es una limitación de esta web: el resumen del CRS no menciona ese mecanismo y el Trustees Report original no era accesible desde el entorno de trabajo (ver docs/PENDIENTE_DATOS.md).",
+      "quote": "If assets held in the trust funds were to be depleted, the OASDI program could pay out in benefits only what it receives in revenues.",
+      "location": "apartado «The Trust Funds»"
+    },
+    {
+      "id": "ficha-can-tipo-1",
+      "value": "El Plan de Pensiones de Canadá (CPP) tiene un plan base, financiado parcialmente, y un plan adicional, financiado totalmente, con cotizaciones sobre ingresos del trabajo.",
+      "unit": "texto",
+      "period": "2024",
+      "source": {
+        "title": "Actuarial Report (32nd) on the Canada Pension Plan as at 31 December 2024 (revised version)",
+        "publisher": "Office of the Chief Actuary, OSFI (Canadá)",
+        "url": "https://www.osfi-bsif.gc.ca/sites/default/files/documents/cpp32-rev-ed-en.pdf",
+        "docId": "cpp32"
+      },
+      "fetchedAt": "2026-11-30",
+      "confidence": "alta",
+      "notes": "Fichero: cpp32-rev-ed-en.pdf; SHA-256: bc305956eedd0019c5631abb05187ae0a4fe8d3fc39189cfb81593dc0fc33c1e.",
+      "quote": "the CPP and QPP each consist of base and additional plans, which are, respectively, partially and fully funded based on contributions on employment earnings",
+      "location": "apéndice sobre el sistema canadiense de ingresos de jubilación; pág. 170 del PDF"
+    },
+    {
+      "id": "ficha-can-tipo-2",
+      "value": "Nació como un plan de reparto con una reserva pequeña, equivalente a unos dos años de prestaciones; las condiciones demográficas y económicas llevaron a prefinanciarlo.",
+      "unit": "texto",
+      "period": "2024",
+      "source": {
+        "title": "Actuarial Report (32nd) on the Canada Pension Plan as at 31 December 2024 (revised version)",
+        "publisher": "Office of the Chief Actuary, OSFI (Canadá)",
+        "url": "https://www.osfi-bsif.gc.ca/sites/default/files/documents/cpp32-rev-ed-en.pdf",
+        "docId": "cpp32"
+      },
+      "fetchedAt": "2026-11-30",
+      "confidence": "alta",
+      "notes": "Fichero: cpp32-rev-ed-en.pdf; SHA-256: bc305956eedd0019c5631abb05187ae0a4fe8d3fc39189cfb81593dc0fc33c1e.",
+      "quote": "The CPP was initially established as a pay-as-you-go plan with a small reserve fund worth about two years of benefits.",
+      "location": "apéndice sobre el sistema canadiense de ingresos de jubilación; pág. 170 del PDF"
+    },
+    {
+      "id": "ficha-can-financiacion-1",
+      "value": "Los ministros de Finanzas federal y provinciales pueden modificar los tipos de cotización por reglamento en una revisión trienal; los aumentos anuales no pueden superar un límite y, por encima, hace falta una ley.",
+      "unit": "texto",
+      "period": "2024",
+      "source": {
+        "title": "Actuarial Report (32nd) on the Canada Pension Plan as at 31 December 2024 (revised version)",
+        "publisher": "Office of the Chief Actuary, OSFI (Canadá)",
+        "url": "https://www.osfi-bsif.gc.ca/sites/default/files/documents/cpp32-rev-ed-en.pdf",
+        "docId": "cpp32"
+      },
+      "fetchedAt": "2026-11-30",
+      "confidence": "alta",
+      "notes": "Fichero: cpp32-rev-ed-en.pdf; SHA-256: bc305956eedd0019c5631abb05187ae0a4fe8d3fc39189cfb81593dc0fc33c1e. El límite del aumento anual consta en la frase siguiente del informe.",
+      "quote": "The CPP statute gives the federal and provincial Ministers of Finance the authority to make changes to the Plan’s contribution rates through regulation, in connection with a triennial review.",
+      "location": "apéndice A, «Contribution rates»; pág. 73 del PDF"
+    },
+    {
+      "id": "ficha-can-cifra-tipo-base",
+      "value": 9.9,
+      "unit": "% de los ingresos cotizables",
+      "period": "2024",
+      "source": {
+        "title": "Actuarial Report (32nd) on the Canada Pension Plan as at 31 December 2024 (revised version)",
+        "publisher": "Office of the Chief Actuary, OSFI (Canadá)",
+        "url": "https://www.osfi-bsif.gc.ca/sites/default/files/documents/cpp32-rev-ed-en.pdf",
+        "docId": "cpp32"
+      },
+      "fetchedAt": "2026-11-30",
+      "confidence": "alta",
+      "notes": "Fichero: cpp32-rev-ed-en.pdf; SHA-256: bc305956eedd0019c5631abb05187ae0a4fe8d3fc39189cfb81593dc0fc33c1e. Tipo de cotización del plan base (suma de trabajador y empresa) sobre los ingresos cotizables.",
+      "quote": "2024 and later 9.9 2.0 8.0",
+      "location": "apéndice A, tabla de tipos de cotización; pág. 73 del PDF"
+    },
+    {
+      "id": "ficha-can-cifra-tipo-adicional-1",
+      "value": 2.0,
+      "unit": "% de los ingresos cotizables",
+      "period": "2024",
+      "source": {
+        "title": "Actuarial Report (32nd) on the Canada Pension Plan as at 31 December 2024 (revised version)",
+        "publisher": "Office of the Chief Actuary, OSFI (Canadá)",
+        "url": "https://www.osfi-bsif.gc.ca/sites/default/files/documents/cpp32-rev-ed-en.pdf",
+        "docId": "cpp32"
+      },
+      "fetchedAt": "2026-11-30",
+      "confidence": "alta",
+      "notes": "Fichero: cpp32-rev-ed-en.pdf; SHA-256: bc305956eedd0019c5631abb05187ae0a4fe8d3fc39189cfb81593dc0fc33c1e. Primer tipo adicional (plan adicional), desde 2023.",
+      "quote": "2024 and later 9.9 2.0 8.0",
+      "location": "apéndice A, tabla de tipos de cotización; pág. 73 del PDF"
+    },
+    {
+      "id": "ficha-can-cifra-tipo-adicional-2",
+      "value": 8.0,
+      "unit": "% de los ingresos entre los dos límites",
+      "period": "2024",
+      "source": {
+        "title": "Actuarial Report (32nd) on the Canada Pension Plan as at 31 December 2024 (revised version)",
+        "publisher": "Office of the Chief Actuary, OSFI (Canadá)",
+        "url": "https://www.osfi-bsif.gc.ca/sites/default/files/documents/cpp32-rev-ed-en.pdf",
+        "docId": "cpp32"
+      },
+      "fetchedAt": "2026-11-30",
+      "confidence": "alta",
+      "notes": "Fichero: cpp32-rev-ed-en.pdf; SHA-256: bc305956eedd0019c5631abb05187ae0a4fe8d3fc39189cfb81593dc0fc33c1e. Segundo tipo adicional (plan adicional), aplicable a los ingresos entre el primer y el segundo límite.",
+      "quote": "2024 and later 9.9 2.0 8.0",
+      "location": "apéndice A, tabla de tipos de cotización; pág. 73 del PDF"
+    },
+    {
+      "id": "ficha-can-inicial-1",
+      "value": "La pensión base de jubilación se calcula como porcentaje de la media de los ingresos de toda la vida laboral, con los ingresos pasados revalorizados con los salarios.",
+      "unit": "texto",
+      "period": "2024",
+      "source": {
+        "title": "Pensions at a Glance 2025: OECD and G20 Indicators",
+        "publisher": "OECD (Organización para la Cooperación y el Desarrollo Económicos)",
+        "url": "https://doi.org/10.1787/e40274c1-en",
+        "docId": "paag"
+      },
+      "fetchedAt": "2026-11-12",
+      "confidence": "media",
+      "notes": "Fichero: Pensions at a Glance 2025 OCDE.pdf; SHA-256: d58e7f093b5f812d436932ce263baf0bcfbe94d05134d481eb60bb2cdb04b9e1. Fila de la tabla: tasa de acumulación nominal, media de toda la vida («L»), revalorización con los salarios («w») e indexación de las pensiones con condiciones («p [c]»).",
+      "quote": "Canada DB 0.83 L w p [c]",
+      "location": "capítulo 3, tabla 3.4; p. 153 del informe (pág. 155 del PDF)"
+    },
+    {
+      "id": "ficha-can-inicial-2",
+      "value": "La acumulación de derechos se detiene tras una duración máxima de la carrera.",
+      "unit": "texto",
+      "period": "2024",
+      "source": {
+        "title": "Pensions at a Glance 2025: OECD and G20 Indicators",
+        "publisher": "OECD (Organización para la Cooperación y el Desarrollo Económicos)",
+        "url": "https://doi.org/10.1787/e40274c1-en",
+        "docId": "paag"
+      },
+      "fetchedAt": "2026-11-12",
+      "confidence": "media",
+      "notes": "Fichero: Pensions at a Glance 2025 OCDE.pdf; SHA-256: d58e7f093b5f812d436932ce263baf0bcfbe94d05134d481eb60bb2cdb04b9e1. La nota enumera los países en los que la acumulación se detiene tras cierto número de años de cotización o al alcanzar cierta tasa total.",
+      "quote": "This is the case in Belgium (45 years), Canada (40 years), Portugal (40 years), Spain (100%), Türkiye (90%) and the United States (35 years).",
+      "location": "capítulo 3, tabla 3.4 (nota); p. 153 del informe (pág. 155 del PDF)"
+    },
+    {
+      "id": "ficha-can-revalorizacion-1",
+      "value": "Las pensiones en curso se indexan con los precios, condicionadas a la sostenibilidad financiera.",
+      "unit": "texto",
+      "period": "2024",
+      "source": {
+        "title": "Pensions at a Glance 2025: OECD and G20 Indicators",
+        "publisher": "OECD (Organización para la Cooperación y el Desarrollo Económicos)",
+        "url": "https://doi.org/10.1787/e40274c1-en",
+        "docId": "paag"
+      },
+      "fetchedAt": "2026-11-12",
+      "confidence": "media",
+      "notes": "Fichero: Pensions at a Glance 2025 OCDE.pdf; SHA-256: d58e7f093b5f812d436932ce263baf0bcfbe94d05134d481eb60bb2cdb04b9e1. La marca [c] figura en la columna de indexación de Canadá.",
+      "quote": "[c] = valorisation/indexation conditional on financial sustainability",
+      "location": "capítulo 3, tabla 3.4 (nota); p. 153 del informe (pág. 155 del PDF)"
+    },
+    {
+      "id": "ficha-can-fondo-1",
+      "value": "Las cotizaciones que no hacen falta para pagar las prestaciones corrientes se transfieren a CPP Investments, que las invierte; esas cotizaciones y sus rendimientos respaldan las prestaciones futuras.",
+      "unit": "texto",
+      "period": "2026",
+      "source": {
+        "title": "CPP Investments, Fiscal 2026 Annual Report",
+        "publisher": "CPP Investments (Canada Pension Plan Investment Board)",
+        "url": "https://www.cppinvestments.com/wp-content/uploads/attachments/CPP-Investments-F26-Annual-Report-English.pdf",
+        "docId": "cppi26"
+      },
+      "fetchedAt": "2026-11-30",
+      "confidence": "alta",
+      "notes": "Fichero: cppi-f26.pdf; SHA-256: 8ce68e5df71ef4a740d0d17ded97e5e40d42d249218ec07e899037f5f1ed01f7. La cifra del fondo figura en el apartado de fondos colchón.",
+      "quote": "Contributions made to the CPP by individuals and employers that are not needed to pay current CPP benefits are transferred to CPP Investments.",
+      "location": "apartado de gobernanza; pág. 13 del PDF"
+    },
+    {
+      "id": "ficha-can-ajuste-1",
+      "value": "Si el informe actuarial trienal proyecta un tipo mínimo por encima del legal y los ministros no recomiendan subirlo ni mantenerlo, se aplicarían las disposiciones de «tipos insuficientes»: el tipo base aumentaría por etapas y podría congelarse temporalmente la indexación de las prestaciones en curso.",
+      "unit": "texto",
+      "period": "2024",
+      "source": {
+        "title": "Actuarial Report (32nd) on the Canada Pension Plan as at 31 December 2024 (revised version)",
+        "publisher": "Office of the Chief Actuary, OSFI (Canadá)",
+        "url": "https://www.osfi-bsif.gc.ca/sites/default/files/documents/cpp32-rev-ed-en.pdf",
+        "docId": "cpp32"
+      },
+      "fetchedAt": "2026-11-30",
+      "confidence": "alta",
+      "notes": "Fichero: cpp32-rev-ed-en.pdf; SHA-256: bc305956eedd0019c5631abb05187ae0a4fe8d3fc39189cfb81593dc0fc33c1e. Es un mecanismo mixto: se activa por defecto si los ministros no actúan.",
+      "quote": "The base CPP contribution rate would then be increased in stages and a possible temporary freeze on inflation adjustments to benefits in pay would apply.",
+      "location": "apéndice A, «Contribution rates»; pág. 73 del PDF"
+    },
+    {
+      "id": "ficha-can-ajuste-2",
+      "value": "En el plan adicional, si el tipo mínimo se desvía del tipo legal y los ministros no acuerdan cómo corregirlo, un reglamento de sostenibilidad fija las medidas: cambios en las prestaciones y, en su caso, en los tipos adicionales.",
+      "unit": "texto",
+      "period": "2024",
+      "source": {
+        "title": "Actuarial Report (32nd) on the Canada Pension Plan as at 31 December 2024 (revised version)",
+        "publisher": "Office of the Chief Actuary, OSFI (Canadá)",
+        "url": "https://www.osfi-bsif.gc.ca/sites/default/files/documents/cpp32-rev-ed-en.pdf",
+        "docId": "cpp32"
+      },
+      "fetchedAt": "2026-11-30",
+      "confidence": "alta",
+      "notes": "Fichero: cpp32-rev-ed-en.pdf; SHA-256: bc305956eedd0019c5631abb05187ae0a4fe8d3fc39189cfb81593dc0fc33c1e.",
+      "quote": "Pension Plan Sustainability Regulations would provide the actions to take: changes to benefits and possibly the additional contribution rates.",
+      "location": "apéndice A, «Contribution rates»; pág. 74 del PDF"
+    },
+    {
+      "id": "ficha-can-financiacion-2",
+      "value": "Un informe actuarial suplementario evalúa el efecto de reducir el tipo legal del plan base si se modifica el plan según un proyecto de ley; esta web no ha verificado si esa modificación está aprobada.",
+      "unit": "texto",
+      "period": "2026",
+      "source": {
+        "title": "33rd Actuarial Report supplementing the Revised 32nd Actuarial Report on the Canada Pension Plan as at 31 December 2024",
+        "publisher": "Office of the Chief Actuary, OSFI (Canadá)",
+        "url": "https://www.osfi-bsif.gc.ca/sites/default/files/documents/cpp33-rpc33-supplement-en.pdf",
+        "docId": "cpp33"
+      },
+      "fetchedAt": "2026-11-30",
+      "confidence": "alta",
+      "notes": "Fichero: cpp33-rpc33-supplement-en.pdf; SHA-256: c29417992e21edc50d158605ea441d87421ed1e344b0f850b24ab4158b95a50b. El informe es condicional («if the base CPP is amended»); el tipo legal vigente en la fecha del informe sigue siendo el del apéndice A del informe 32.º.",
+      "quote": "This report confirms that if the base CPP is amended as per Division 5 of Part 3 of Bill C-30 – Spring Economic Update 2026 Implementation Act, the reduced statutory contribution rate of 9.5% for the year 2027 and thereafter is sufficient to finance the base CPP over the long term.",
+      "location": "apartado 1 «Highlights of the report»; pág. 5 del PDF"
+    },
+    {
+      "id": "ficha-can-cifra-tipo-base-propuesto",
+      "value": 9.5,
+      "unit": "% de los ingresos cotizables",
+      "period": "2026",
+      "source": {
+        "title": "33rd Actuarial Report supplementing the Revised 32nd Actuarial Report on the Canada Pension Plan as at 31 December 2024",
+        "publisher": "Office of the Chief Actuary, OSFI (Canadá)",
+        "url": "https://www.osfi-bsif.gc.ca/sites/default/files/documents/cpp33-rpc33-supplement-en.pdf",
+        "docId": "cpp33"
+      },
+      "fetchedAt": "2026-11-30",
+      "confidence": "alta",
+      "notes": "Fichero: cpp33-rpc33-supplement-en.pdf; SHA-256: c29417992e21edc50d158605ea441d87421ed1e344b0f850b24ab4158b95a50b. Tipo legal base que resultaría desde 2027 si se aprobara la modificación; no es el tipo vigente.",
+      "quote": "This report confirms that if the base CPP is amended as per Division 5 of Part 3 of Bill C-30 – Spring Economic Update 2026 Implementation Act, the reduced statutory contribution rate of 9.5% for the year 2027 and thereafter is sufficient to finance the base CPP over the long term.",
+      "location": "apartado 1 «Highlights of the report»; pág. 5 del PDF"
+    },
+    {
+      "id": "ficha-can-cifra-tipo-minimo-base",
+      "value": 9.21,
+      "unit": "% de los ingresos cotizables",
+      "period": "2024",
+      "source": {
+        "title": "Actuarial Report (32nd) on the Canada Pension Plan as at 31 December 2024 (revised version)",
+        "publisher": "Office of the Chief Actuary, OSFI (Canadá)",
+        "url": "https://www.osfi-bsif.gc.ca/sites/default/files/documents/cpp32-rev-ed-en.pdf",
+        "docId": "cpp32"
+      },
+      "fetchedAt": "2026-11-30",
+      "confidence": "alta",
+      "notes": "Fichero: cpp32-rev-ed-en.pdf; SHA-256: bc305956eedd0019c5631abb05187ae0a4fe8d3fc39189cfb81593dc0fc33c1e. Tipo mínimo del plan base que, según el actuario jefe, sostiene el plan (años 2028 a 2033); es inferior al legal.",
+      "quote": "The minimum contribution rate (MCR) to sustain the base Plan is 9.21% of contributory earnings",
+      "location": "capítulo 1, «Highlights»; pág. 30 del PDF"
+    }
+  ]
+}

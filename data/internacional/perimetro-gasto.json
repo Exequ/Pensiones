@@ -1,0 +1,672 @@
+{
+  "tipo": "datos",
+  "id": "perimetro-gasto",
+  "title": "Perímetro del gasto en pensiones según ESSPROS (Eurostat), el Ageing Report 2024 y «Pensions at a Glance 2025» (OCDE)",
+  "description": "Qué prestaciones y regímenes incluye, según cada documento, cada medida del gasto en pensiones: manual ESSPROS (edición 2026), Ageing Report 2024 (IP279 y ficha de España) y «Pensions at a Glance 2025», con cita literal, página y huella SHA-256 de cada documento, y la Tabla 9 de la ficha de España (definición de Eurostat y del Grupo de Trabajo sobre Envejecimiento, 2013-2021). Lo que el documento no dice explícitamente no se incluye: la interfaz lo muestra como «no se indica».",
+  "data": [
+    {
+      "id": "perimetro-essp-vejez-1",
+      "value": "La función «vejez» recoge las prestaciones que sustituyen la renta de la persona que se retira del mercado laboral, las que garantizan una renta al alcanzar una edad fijada y los bienes o servicios que exigen las circunstancias de las personas mayores.",
+      "unit": "texto",
+      "period": "2026",
+      "source": {
+        "title": "ESSPROS Manual and user guidelines (edición 2026)",
+        "publisher": "Eurostat",
+        "url": "https://ec.europa.eu/eurostat/documents/3859598/23009546/KS-01-25-046-EN-N.pdf/5a1e58c5-1ff3-5503-0b39-efd1da3739cf?version=1.0",
+        "docId": "essp"
+      },
+      "fetchedAt": "2026-11-30",
+      "confidence": "alta",
+      "notes": "Fichero: ESSPROS-manual-2026-KS-01-25-046-EN-N.pdf; SHA-256: 97728434e9cd4f2f08edd13bd52209d062e6bff62cc670d01b6717b007e18bbe.",
+      "quote": "provide a replacement income when the aged person retires from the labour market",
+      "location": "parte 2, apartado 4.1, §33; pág. 66 del PDF"
+    },
+    {
+      "id": "perimetro-essp-vejez-2",
+      "value": "Pensión de vejez: pagos periódicos para mantener la renta tras la jubilación a la edad de referencia o para sostener la renta de personas mayores.",
+      "unit": "texto",
+      "period": "2026",
+      "source": {
+        "title": "ESSPROS Manual and user guidelines (edición 2026)",
+        "publisher": "Eurostat",
+        "url": "https://ec.europa.eu/eurostat/documents/3859598/23009546/KS-01-25-046-EN-N.pdf/5a1e58c5-1ff3-5503-0b39-efd1da3739cf?version=1.0",
+        "docId": "essp"
+      },
+      "fetchedAt": "2026-11-30",
+      "confidence": "alta",
+      "notes": "Fichero: ESSPROS-manual-2026-KS-01-25-046-EN-N.pdf; SHA-256: 97728434e9cd4f2f08edd13bd52209d062e6bff62cc670d01b6717b007e18bbe.",
+      "quote": "Old age pension: periodic payments intended to i) maintain the income of the beneficiary after retirement from gainful employment at the reference age or ii) support the income of elderly persons",
+      "location": "parte 2, apartado 4.2.1, §35; pág. 67 del PDF"
+    },
+    {
+      "id": "perimetro-essp-anticipada-1",
+      "value": "La pensión de vejez anticipada, pagada antes de la edad de referencia del régimen, se incluye en la función «vejez», con o sin reducción de la pensión normal.",
+      "unit": "texto",
+      "period": "2026",
+      "source": {
+        "title": "ESSPROS Manual and user guidelines (edición 2026)",
+        "publisher": "Eurostat",
+        "url": "https://ec.europa.eu/eurostat/documents/3859598/23009546/KS-01-25-046-EN-N.pdf/5a1e58c5-1ff3-5503-0b39-efd1da3739cf?version=1.0",
+        "docId": "essp"
+      },
+      "fetchedAt": "2026-11-30",
+      "confidence": "alta",
+      "notes": "Fichero: ESSPROS-manual-2026-KS-01-25-046-EN-N.pdf; SHA-256: 97728434e9cd4f2f08edd13bd52209d062e6bff62cc670d01b6717b007e18bbe.",
+      "quote": "Anticipated old age pension: periodic payments intended to maintain the income of beneficiaries who retire before the reference age as established in the relevant scheme. This may occur with or without a reduction of the normal pension.",
+      "location": "parte 2, apartado 4.2.1, §36; pág. 67 del PDF"
+    },
+    {
+      "id": "perimetro-essp-anticipada-2",
+      "value": "Las prestaciones de prejubilación pagadas por razones del mercado laboral o por capacidad reducida de trabajo no se incluyen en «vejez»: van a las funciones de desempleo e invalidez.",
+      "unit": "texto",
+      "period": "2026",
+      "source": {
+        "title": "ESSPROS Manual and user guidelines (edición 2026)",
+        "publisher": "Eurostat",
+        "url": "https://ec.europa.eu/eurostat/documents/3859598/23009546/KS-01-25-046-EN-N.pdf/5a1e58c5-1ff3-5503-0b39-efd1da3739cf?version=1.0",
+        "docId": "essp"
+      },
+      "fetchedAt": "2026-11-30",
+      "confidence": "alta",
+      "notes": "Fichero: ESSPROS-manual-2026-KS-01-25-046-EN-N.pdf; SHA-256: 97728434e9cd4f2f08edd13bd52209d062e6bff62cc670d01b6717b007e18bbe.",
+      "quote": "early retirement benefits paid for labour market reasons or in case of reduced capacity to work, which are reported under the functions Unemployment and Disability respectively.",
+      "location": "parte 2, apartado 4.1, §34; pág. 66 del PDF"
+    },
+    {
+      "id": "perimetro-essp-invalidez-1",
+      "value": "Las pensiones de invalidez que cobran personas por encima de la edad de referencia del régimen se registran como pensión de vejez.",
+      "unit": "texto",
+      "period": "2026",
+      "source": {
+        "title": "ESSPROS Manual and user guidelines (edición 2026)",
+        "publisher": "Eurostat",
+        "url": "https://ec.europa.eu/eurostat/documents/3859598/23009546/KS-01-25-046-EN-N.pdf/5a1e58c5-1ff3-5503-0b39-efd1da3739cf?version=1.0",
+        "docId": "essp"
+      },
+      "fetchedAt": "2026-11-30",
+      "confidence": "alta",
+      "notes": "Fichero: ESSPROS-manual-2026-KS-01-25-046-EN-N.pdf; SHA-256: 97728434e9cd4f2f08edd13bd52209d062e6bff62cc670d01b6717b007e18bbe.",
+      "quote": "disability pensions paid to beneficiaries over the reference retirement age as established in the reference scheme must be recorded under the item old age pension.",
+      "location": "parte 2, apartado 4.2.3, §43E; pág. 69 del PDF"
+    },
+    {
+      "id": "perimetro-essp-invalidez-2",
+      "value": "La edad de referencia se define para cada régimen según su edad normal de jubilación, la edad legal del país o la de un régimen de referencia; el manual advierte de que la comparabilidad entre países puede ser limitada.",
+      "unit": "texto",
+      "period": "2026",
+      "source": {
+        "title": "ESSPROS Manual and user guidelines (edición 2026)",
+        "publisher": "Eurostat",
+        "url": "https://ec.europa.eu/eurostat/documents/3859598/23009546/KS-01-25-046-EN-N.pdf/5a1e58c5-1ff3-5503-0b39-efd1da3739cf?version=1.0",
+        "docId": "essp"
+      },
+      "fetchedAt": "2026-11-30",
+      "confidence": "alta",
+      "notes": "Fichero: ESSPROS-manual-2026-KS-01-25-046-EN-N.pdf; SHA-256: 97728434e9cd4f2f08edd13bd52209d062e6bff62cc670d01b6717b007e18bbe.",
+      "quote": "The reference age is usually defined for each scheme separately according to the standard retirement age set by the scheme, the legal retirement age of the country or, in some cases, the standard retirement age set by a scheme or schemes of reference.",
+      "location": "parte 2, apartado 1, §6; pág. 57 del PDF"
+    },
+    {
+      "id": "perimetro-essp-supervivencia-1",
+      "value": "Pensión de supervivientes: pagos periódicos a personas cuyo derecho procede de su relación con una persona fallecida protegida por el régimen (viudos, viudas, huérfanos y similares).",
+      "unit": "texto",
+      "period": "2026",
+      "source": {
+        "title": "ESSPROS Manual and user guidelines (edición 2026)",
+        "publisher": "Eurostat",
+        "url": "https://ec.europa.eu/eurostat/documents/3859598/23009546/KS-01-25-046-EN-N.pdf/5a1e58c5-1ff3-5503-0b39-efd1da3739cf?version=1.0",
+        "docId": "essp"
+      },
+      "fetchedAt": "2026-11-30",
+      "confidence": "alta",
+      "notes": "Fichero: ESSPROS-manual-2026-KS-01-25-046-EN-N.pdf; SHA-256: 97728434e9cd4f2f08edd13bd52209d062e6bff62cc670d01b6717b007e18bbe.",
+      "quote": "Survivors’ pension: periodic payments to people whose entitlement derives from their relationship with a deceased person protected by the scheme (widows, widowers, orphans and similar).",
+      "location": "parte 2, apartado 5.2.1, §47; pág. 71 del PDF"
+    },
+    {
+      "id": "perimetro-essp-supervivencia-2",
+      "value": "Las pensiones de supervivientes siguen en la función «supervivientes» aunque se cobren por encima de la edad de referencia.",
+      "unit": "texto",
+      "period": "2026",
+      "source": {
+        "title": "ESSPROS Manual and user guidelines (edición 2026)",
+        "publisher": "Eurostat",
+        "url": "https://ec.europa.eu/eurostat/documents/3859598/23009546/KS-01-25-046-EN-N.pdf/5a1e58c5-1ff3-5503-0b39-efd1da3739cf?version=1.0",
+        "docId": "essp"
+      },
+      "fetchedAt": "2026-11-30",
+      "confidence": "alta",
+      "notes": "Fichero: ESSPROS-manual-2026-KS-01-25-046-EN-N.pdf; SHA-256: 97728434e9cd4f2f08edd13bd52209d062e6bff62cc670d01b6717b007e18bbe.",
+      "quote": "In contrast and with regard to the importance of the functional classification, survivors’ pensions remain under the survivors function.",
+      "location": "parte 2, apartado 4.2.3, §43E; pág. 69 del PDF"
+    },
+    {
+      "id": "perimetro-essp-funcionarios-1",
+      "value": "El manual distingue como regímenes especiales los reservados a funcionarios públicos y a otro personal de las administraciones, sin referirse a ningún régimen concreto de un país.",
+      "unit": "texto",
+      "period": "2026",
+      "source": {
+        "title": "ESSPROS Manual and user guidelines (edición 2026)",
+        "publisher": "Eurostat",
+        "url": "https://ec.europa.eu/eurostat/documents/3859598/23009546/KS-01-25-046-EN-N.pdf/5a1e58c5-1ff3-5503-0b39-efd1da3739cf?version=1.0",
+        "docId": "essp"
+      },
+      "fetchedAt": "2026-11-30",
+      "confidence": "alta",
+      "notes": "Fichero: ESSPROS-manual-2026-KS-01-25-046-EN-N.pdf; SHA-256: 97728434e9cd4f2f08edd13bd52209d062e6bff62cc670d01b6717b007e18bbe.",
+      "quote": "Schemes for public servants (ref. 431) are those reserved for established and acting public servants, other members of general government staff and officials of public corporations insofar as they have official status under public law.",
+      "location": "parte 1, apartado sobre los regímenes especiales, §64; pág. 28 del PDF"
+    },
+    {
+      "id": "perimetro-essp-funcionarios-2",
+      "value": "El manual no menciona las Clases Pasivas españolas: no se indica cómo se clasifican sus pensiones.",
+      "unit": "texto",
+      "period": "2026",
+      "source": {
+        "title": "ESSPROS Manual and user guidelines (edición 2026)",
+        "publisher": "Eurostat",
+        "url": "https://ec.europa.eu/eurostat/documents/3859598/23009546/KS-01-25-046-EN-N.pdf/5a1e58c5-1ff3-5503-0b39-efd1da3739cf?version=1.0",
+        "docId": "essp"
+      },
+      "fetchedAt": "2026-11-30",
+      "confidence": "media",
+      "notes": "Fichero: ESSPROS-manual-2026-KS-01-25-046-EN-N.pdf; SHA-256: 97728434e9cd4f2f08edd13bd52209d062e6bff62cc670d01b6717b007e18bbe. Comprobación hecha por el script al generar este dato (cadena ausente del texto extraído del PDF).",
+      "location": "búsqueda en el texto completo del manual: el término «Clases Pasivas» no aparece"
+    },
+    {
+      "id": "perimetro-essp-no-contributivas-1",
+      "value": "Los regímenes públicos no contributivos y sujetos a comprobación de recursos que garantizan un mínimo en caso de vejez, invalidez o desempleo se incluyen en la función correspondiente y no en la de exclusión social.",
+      "unit": "texto",
+      "period": "2026",
+      "source": {
+        "title": "ESSPROS Manual and user guidelines (edición 2026)",
+        "publisher": "Eurostat",
+        "url": "https://ec.europa.eu/eurostat/documents/3859598/23009546/KS-01-25-046-EN-N.pdf/5a1e58c5-1ff3-5503-0b39-efd1da3739cf?version=1.0",
+        "docId": "essp"
+      },
+      "fetchedAt": "2026-11-30",
+      "confidence": "alta",
+      "notes": "Fichero: ESSPROS-manual-2026-KS-01-25-046-EN-N.pdf; SHA-256: 97728434e9cd4f2f08edd13bd52209d062e6bff62cc670d01b6717b007e18bbe.",
+      "quote": "all non-contributory and means-tested public schemes providing a minimum entitlement in the case of old age, disability or unemployment must be incorporated in the corresponding functions and not under the present function.",
+      "location": "parte 2, apartado 9.1 (función «exclusión social»), §80; pág. 81 del PDF"
+    },
+    {
+      "id": "perimetro-essp-privadas-1",
+      "value": "La estadística recoge los regímenes de protección social controlados por el gobierno y los no controlados por él (por ejemplo, de entidades sin ánimo de lucro, aseguradoras comerciales o empresas).",
+      "unit": "texto",
+      "period": "2026",
+      "source": {
+        "title": "ESSPROS Manual and user guidelines (edición 2026)",
+        "publisher": "Eurostat",
+        "url": "https://ec.europa.eu/eurostat/documents/3859598/23009546/KS-01-25-046-EN-N.pdf/5a1e58c5-1ff3-5503-0b39-efd1da3739cf?version=1.0",
+        "docId": "essp"
+      },
+      "fetchedAt": "2026-11-30",
+      "confidence": "alta",
+      "notes": "Fichero: ESSPROS-manual-2026-KS-01-25-046-EN-N.pdf; SHA-256: 97728434e9cd4f2f08edd13bd52209d062e6bff62cc670d01b6717b007e18bbe.",
+      "quote": "Not government-controlled schemes (ref. 12) are all social protection schemes which are not controlled by government in its role of public authority.",
+      "location": "parte 1, apartado sobre las clases de regímenes, §52; pág. 26 del PDF"
+    },
+    {
+      "id": "perimetro-essp-complementos-1",
+      "value": "Los complementos por hijos o cónyuge a cargo se separan de la prestación principal y se registran en la función «familia e hijos».",
+      "unit": "texto",
+      "period": "2026",
+      "source": {
+        "title": "ESSPROS Manual and user guidelines (edición 2026)",
+        "publisher": "Eurostat",
+        "url": "https://ec.europa.eu/eurostat/documents/3859598/23009546/KS-01-25-046-EN-N.pdf/5a1e58c5-1ff3-5503-0b39-efd1da3739cf?version=1.0",
+        "docId": "essp"
+      },
+      "fetchedAt": "2026-11-30",
+      "confidence": "alta",
+      "notes": "Fichero: ESSPROS-manual-2026-KS-01-25-046-EN-N.pdf; SHA-256: 97728434e9cd4f2f08edd13bd52209d062e6bff62cc670d01b6717b007e18bbe.",
+      "quote": "These family/children supplements are paid either in addition to or to replace the family allowance, and should therefore be separated from the main benefit and included in the Family/children function",
+      "location": "parte 2, apartado 4.2.3, §43F; pág. 65 del PDF"
+    },
+    {
+      "id": "perimetro-awg-vejez-1",
+      "value": "El informe aplica una definición amplia del gasto público en pensiones.",
+      "unit": "texto",
+      "period": "2024",
+      "source": {
+        "title": "2024 Ageing Report. Economic and budgetary projections for the EU Member States (2022-2070), Institutional Paper 279",
+        "publisher": "Comisión Europea (DG ECFIN) y Comité de Política Económica (Grupo de Trabajo sobre Envejecimiento)",
+        "url": "https://economy-finance.ec.europa.eu/system/files/2024-04/ip279_en.pdf",
+        "docId": "ageing"
+      },
+      "fetchedAt": "2026-11-30",
+      "confidence": "media",
+      "notes": "Fichero: Ageing-Report-2024-IP279-volumen-2.pdf; SHA-256: 952ee30dededf74d3c260c9442202515542ca24b4f4e7f17ff549585af97f930.",
+      "quote": "The Ageing Report applies a broad definition of public pension expenditure.",
+      "location": "parte I, capítulo 1; pág. 29 del PDF"
+    },
+    {
+      "id": "perimetro-awg-vejez-2",
+      "value": "En España, las pensiones de jubilación y de jubilación anticipada se proyectan juntas.",
+      "unit": "texto",
+      "period": "2024",
+      "source": {
+        "title": "2024 Ageing Report, country fiche for España",
+        "publisher": "Comisión Europea (DG ECFIN) y Comité de Política Económica (Grupo de Trabajo sobre Envejecimiento)",
+        "url": "https://economy-finance.ec.europa.eu/document/download/392994f2-c025-4066-bea8-f65cf4bcd411_en?filename=2024-ageing-report-country-fiche-Spain.pdf",
+        "docId": "ageing-esp"
+      },
+      "fetchedAt": "2026-11-11",
+      "confidence": "media",
+      "notes": "Fichero: ficha-espana-2024.pdf; SHA-256: 073dca6b182b575cb78abe236e77db5014e78319cd0a0563e7ddaa161a307e3d.",
+      "quote": "Retirement and early retirement pensions represent",
+      "location": "apartado 3.1 «Coverage of the pension projections»; pág. 25 del PDF"
+    },
+    {
+      "id": "perimetro-awg-invalidez-1",
+      "value": "Las prestaciones de invalidez se consideran pensiones y se recogen en las proyecciones de pensiones de invalidez aunque, en algunos países, no se consideren pensiones sino parte del seguro de enfermedad.",
+      "unit": "texto",
+      "period": "2024",
+      "source": {
+        "title": "2024 Ageing Report. Economic and budgetary projections for the EU Member States (2022-2070), Institutional Paper 279",
+        "publisher": "Comisión Europea (DG ECFIN) y Comité de Política Económica (Grupo de Trabajo sobre Envejecimiento)",
+        "url": "https://economy-finance.ec.europa.eu/system/files/2024-04/ip279_en.pdf",
+        "docId": "ageing"
+      },
+      "fetchedAt": "2026-11-30",
+      "confidence": "media",
+      "notes": "Fichero: Ageing-Report-2024-IP279-volumen-2.pdf; SHA-256: 952ee30dededf74d3c260c9442202515542ca24b4f4e7f17ff549585af97f930.",
+      "quote": "such benefits are considered to be pension benefits and captured by the disability pension projections",
+      "location": "parte I, capítulo 1; pág. 29 del PDF"
+    },
+    {
+      "id": "perimetro-awg-supervivencia-1",
+      "value": "En España, las pensiones de supervivencia incluyen viudedad, orfandad y las pensiones a favor de familiares.",
+      "unit": "texto",
+      "period": "2024",
+      "source": {
+        "title": "2024 Ageing Report, country fiche for España",
+        "publisher": "Comisión Europea (DG ECFIN) y Comité de Política Económica (Grupo de Trabajo sobre Envejecimiento)",
+        "url": "https://economy-finance.ec.europa.eu/document/download/392994f2-c025-4066-bea8-f65cf4bcd411_en?filename=2024-ageing-report-country-fiche-Spain.pdf",
+        "docId": "ageing-esp"
+      },
+      "fetchedAt": "2026-11-11",
+      "confidence": "media",
+      "notes": "Fichero: ficha-espana-2024.pdf; SHA-256: 073dca6b182b575cb78abe236e77db5014e78319cd0a0563e7ddaa161a307e3d.",
+      "quote": "Survivors’ pensions, comprising widow(er)s, orphans and survivors’ pensions other than spouses and children (‘favor de familiares’ by its Spanish denomination)",
+      "location": "apartado 3.1 «Coverage of the pension projections»; pág. 25 del PDF"
+    },
+    {
+      "id": "perimetro-awg-funcionarios-1",
+      "value": "En España la proyección cubre los tres componentes del sistema público: Seguridad Social, Clases Pasivas y pensiones no relacionadas con ingresos.",
+      "unit": "texto",
+      "period": "2024",
+      "source": {
+        "title": "2024 Ageing Report, country fiche for España",
+        "publisher": "Comisión Europea (DG ECFIN) y Comité de Política Económica (Grupo de Trabajo sobre Envejecimiento)",
+        "url": "https://economy-finance.ec.europa.eu/document/download/392994f2-c025-4066-bea8-f65cf4bcd411_en?filename=2024-ageing-report-country-fiche-Spain.pdf",
+        "docId": "ageing-esp"
+      },
+      "fetchedAt": "2026-11-11",
+      "confidence": "media",
+      "notes": "Fichero: ficha-espana-2024.pdf; SHA-256: 073dca6b182b575cb78abe236e77db5014e78319cd0a0563e7ddaa161a307e3d.",
+      "quote": "the projection covers the three components of the public system (Social Security, Clases Pasivas and non-earning related pensions) as well as private pension schemes",
+      "location": "apartado 3.1 «Coverage of the pension projections»; pág. 25 del PDF"
+    },
+    {
+      "id": "perimetro-awg-funcionarios-2",
+      "value": "Los regímenes especiales (por ejemplo, de ciertos empleados públicos) se incluyen en general en las proyecciones porque estas pretenden ser exhaustivas.",
+      "unit": "texto",
+      "period": "2024",
+      "source": {
+        "title": "2024 Ageing Report. Economic and budgetary projections for the EU Member States (2022-2070), Institutional Paper 279",
+        "publisher": "Comisión Europea (DG ECFIN) y Comité de Política Económica (Grupo de Trabajo sobre Envejecimiento)",
+        "url": "https://economy-finance.ec.europa.eu/system/files/2024-04/ip279_en.pdf",
+        "docId": "ageing"
+      },
+      "fetchedAt": "2026-11-30",
+      "confidence": "media",
+      "notes": "Fichero: Ageing-Report-2024-IP279-volumen-2.pdf; SHA-256: 952ee30dededf74d3c260c9442202515542ca24b4f4e7f17ff549585af97f930.",
+      "quote": "As the projections are exhaustive, special schemes are generally included in the projections.",
+      "location": "parte I, capítulo 1; pág. 29 del PDF"
+    },
+    {
+      "id": "perimetro-awg-no-contributivas-1",
+      "value": "También se tratan como pensiones las ayudas de asistencia social que en la práctica garantizan una pensión mínima a quien no accede al régimen contributivo o ha acumulado pocos derechos.",
+      "unit": "texto",
+      "period": "2024",
+      "source": {
+        "title": "2024 Ageing Report. Economic and budgetary projections for the EU Member States (2022-2070), Institutional Paper 279",
+        "publisher": "Comisión Europea (DG ECFIN) y Comité de Política Económica (Grupo de Trabajo sobre Envejecimiento)",
+        "url": "https://economy-finance.ec.europa.eu/system/files/2024-04/ip279_en.pdf",
+        "docId": "ageing"
+      },
+      "fetchedAt": "2026-11-30",
+      "confidence": "media",
+      "notes": "Fichero: Ageing-Report-2024-IP279-volumen-2.pdf; SHA-256: 952ee30dededf74d3c260c9442202515542ca24b4f4e7f17ff549585af97f930.",
+      "quote": "The same holds for social assistance schemes that in practice provide a (quasi) minimum pension for people who do not qualify for the earnings-related scheme or have accrued limited pension rights.",
+      "location": "parte I, capítulo 1; pág. 29 del PDF"
+    },
+    {
+      "id": "perimetro-awg-privadas-1",
+      "value": "La ficha de España proyecta las pensiones privadas aparte del gasto público bruto; en el conjunto del informe, su cobertura en las proyecciones es limitada.",
+      "unit": "texto",
+      "period": "2024",
+      "source": {
+        "title": "2024 Ageing Report. Economic and budgetary projections for the EU Member States (2022-2070), Institutional Paper 279",
+        "publisher": "Comisión Europea (DG ECFIN) y Comité de Política Económica (Grupo de Trabajo sobre Envejecimiento)",
+        "url": "https://economy-finance.ec.europa.eu/system/files/2024-04/ip279_en.pdf",
+        "docId": "ageing"
+      },
+      "fetchedAt": "2026-11-30",
+      "confidence": "media",
+      "notes": "Fichero: Ageing-Report-2024-IP279-volumen-2.pdf; SHA-256: 952ee30dededf74d3c260c9442202515542ca24b4f4e7f17ff549585af97f930.",
+      "quote": "Private pensions exist in all Member States but their coverage in the projections is limited.",
+      "location": "parte I, capítulo 1; pág. 28 del PDF"
+    },
+    {
+      "id": "perimetro-ocde-vejez-1",
+      "value": "El indicador de gasto público de «Pensions at a Glance 2025» se refiere al gasto público en pensiones de vejez en efectivo y en prestaciones de supervivientes.",
+      "unit": "texto",
+      "period": "2024",
+      "source": {
+        "title": "Pensions at a Glance 2025: OECD and G20 Indicators",
+        "publisher": "OECD (Organización para la Cooperación y el Desarrollo Económicos)",
+        "url": "https://doi.org/10.1787/e40274c1-en",
+        "docId": "paag"
+      },
+      "fetchedAt": "2026-11-12",
+      "confidence": "media",
+      "notes": "Fichero: Pensions at a Glance 2025 OCDE.pdf; SHA-256: d58e7f093b5f812d436932ce263baf0bcfbe94d05134d481eb60bb2cdb04b9e1. El indicador lleva el mismo nombre que la medida de la base de datos de la OCDE que usa esta web; la web no afirma que las dos series coincidan, porque los metadatos de la base no lo detallan.",
+      "quote": "Public spending on cash old-age pensions and survivors’ benefits",
+      "location": "capítulo 8, indicador «Public expenditure on pensions», resultados principales; p. 222 del informe (pág. 224 del PDF)"
+    },
+    {
+      "id": "perimetro-ocde-supervivencia-1",
+      "value": "La tabla del indicador recoge el gasto público en prestaciones de vejez y de supervivientes en efectivo, en porcentaje del PIB y del gasto público total.",
+      "unit": "texto",
+      "period": "2024",
+      "source": {
+        "title": "Pensions at a Glance 2025: OECD and G20 Indicators",
+        "publisher": "OECD (Organización para la Cooperación y el Desarrollo Económicos)",
+        "url": "https://doi.org/10.1787/e40274c1-en",
+        "docId": "paag"
+      },
+      "fetchedAt": "2026-11-12",
+      "confidence": "media",
+      "notes": "Fichero: Pensions at a Glance 2025 OCDE.pdf; SHA-256: d58e7f093b5f812d436932ce263baf0bcfbe94d05134d481eb60bb2cdb04b9e1.",
+      "quote": "Table 8.2 Public expenditure on cash old-age and survivor benefits Level (% of total",
+      "location": "capítulo 8, tabla 8.2; p. 223 del informe (pág. 225 del PDF)"
+    },
+    {
+      "id": "perimetro-ocde-funcionarios-1",
+      "value": "En las proyecciones del gasto (tabla 8.4), los datos de varios países incluyen los regímenes especiales de empleados del sector público.",
+      "unit": "texto",
+      "period": "2024",
+      "source": {
+        "title": "Pensions at a Glance 2025: OECD and G20 Indicators",
+        "publisher": "OECD (Organización para la Cooperación y el Desarrollo Económicos)",
+        "url": "https://doi.org/10.1787/e40274c1-en",
+        "docId": "paag"
+      },
+      "fetchedAt": "2026-11-12",
+      "confidence": "media",
+      "notes": "Fichero: Pensions at a Glance 2025 OCDE.pdf; SHA-256: d58e7f093b5f812d436932ce263baf0bcfbe94d05134d481eb60bb2cdb04b9e1. Se refiere a las proyecciones, no a la serie histórica del indicador.",
+      "quote": "data for a number of countries include special schemes for public-sector workers",
+      "location": "capítulo 8, indicador «Long-term projections of public pension expenditure»; p. 226 del informe (pág. 228 del PDF)"
+    },
+    {
+      "id": "perimetro-ocde-no-contributivas-1",
+      "value": "En las proyecciones del gasto (tabla 8.4), según el país se incluye o se excluye el gasto en prestaciones sujetas a comprobación de recursos para personas jubiladas.",
+      "unit": "texto",
+      "period": "2024",
+      "source": {
+        "title": "Pensions at a Glance 2025: OECD and G20 Indicators",
+        "publisher": "OECD (Organización para la Cooperación y el Desarrollo Económicos)",
+        "url": "https://doi.org/10.1787/e40274c1-en",
+        "docId": "paag"
+      },
+      "fetchedAt": "2026-11-12",
+      "confidence": "media",
+      "notes": "Fichero: Pensions at a Glance 2025 OCDE.pdf; SHA-256: d58e7f093b5f812d436932ce263baf0bcfbe94d05134d481eb60bb2cdb04b9e1. Se refiere a las proyecciones, no a la serie histórica del indicador.",
+      "quote": "projections can either include or exclude spending on resource-tested benefits for retirees",
+      "location": "capítulo 8, indicador «Long-term projections of public pension expenditure»; p. 226 del informe (pág. 228 del PDF)"
+    },
+    {
+      "id": "perimetro-ocde-privadas-1",
+      "value": "El gasto privado en pensiones se trata en otro indicador del mismo capítulo, distinto del gasto público.",
+      "unit": "texto",
+      "period": "2024",
+      "source": {
+        "title": "Pensions at a Glance 2025: OECD and G20 Indicators",
+        "publisher": "OECD (Organización para la Cooperación y el Desarrollo Económicos)",
+        "url": "https://doi.org/10.1787/e40274c1-en",
+        "docId": "paag"
+      },
+      "fetchedAt": "2026-11-12",
+      "confidence": "media",
+      "notes": "Fichero: Pensions at a Glance 2025 OCDE.pdf; SHA-256: d58e7f093b5f812d436932ce263baf0bcfbe94d05134d481eb60bb2cdb04b9e1.",
+      "quote": "The third indicator focuses on private pension spending",
+      "location": "capítulo 8, introducción; p. 219 del informe (pág. 221 del PDF)"
+    },
+    {
+      "id": "perimetro-ocde-complementos-1",
+      "value": "La última columna de la tabla añade el gasto bruto total en personas mayores incluidas las prestaciones no monetarias, como las ayudas a la vivienda.",
+      "unit": "texto",
+      "period": "2024",
+      "source": {
+        "title": "Pensions at a Glance 2025: OECD and G20 Indicators",
+        "publisher": "OECD (Organización para la Cooperación y el Desarrollo Económicos)",
+        "url": "https://doi.org/10.1787/e40274c1-en",
+        "docId": "paag"
+      },
+      "fetchedAt": "2026-11-12",
+      "confidence": "media",
+      "notes": "Fichero: Pensions at a Glance 2025 OCDE.pdf; SHA-256: d58e7f093b5f812d436932ce263baf0bcfbe94d05134d481eb60bb2cdb04b9e1.",
+      "quote": "The final column of the table shows total gross public spending on older people, including non-cash benefits.",
+      "location": "capítulo 8, indicador «Public expenditure on pensions»; p. 222 del informe (pág. 224 del PDF)"
+    }
+  ],
+  "series": [
+    {
+      "id": "tabla9-eurostat-total",
+      "title": "Gasto total en pensiones (Eurostat)",
+      "unit": "% del PIB",
+      "source": {
+        "title": "2024 Ageing Report, country fiche for España",
+        "publisher": "Comisión Europea (DG ECFIN) y Comité de Política Económica (Grupo de Trabajo sobre Envejecimiento)",
+        "url": "https://economy-finance.ec.europa.eu/document/download/392994f2-c025-4066-bea8-f65cf4bcd411_en?filename=2024-ageing-report-country-fiche-Spain.pdf",
+        "docId": "ageing-esp"
+      },
+      "fetchedAt": "2026-11-11",
+      "confidence": "alta",
+      "naturaleza": "observado",
+      "notes": "Fichero: ficha-espana-2024.pdf; SHA-256: 073dca6b182b575cb78abe236e77db5014e78319cd0a0563e7ddaa161a307e3d. Tabla 9 de la ficha («ESSPROS and AWG definition of pension expenditure», fuente: Eurostat y Comisión Europea), pág. 25 del PDF. Los años sin dato en la tabla («:») no se incluyen.",
+      "points": [
+        {
+          "period": "2013",
+          "value": 12.6
+        },
+        {
+          "period": "2014",
+          "value": 12.8
+        },
+        {
+          "period": "2015",
+          "value": 12.6
+        },
+        {
+          "period": "2016",
+          "value": 12.6
+        },
+        {
+          "period": "2017",
+          "value": 12.4
+        },
+        {
+          "period": "2018",
+          "value": 12.6
+        },
+        {
+          "period": "2019",
+          "value": 12.7
+        },
+        {
+          "period": "2020",
+          "value": 14.5
+        },
+        {
+          "period": "2021",
+          "value": 14.1
+        }
+      ]
+    },
+    {
+      "id": "tabla9-eurostat-publico",
+      "title": "Gasto público en pensiones (Eurostat)",
+      "unit": "% del PIB",
+      "source": {
+        "title": "2024 Ageing Report, country fiche for España",
+        "publisher": "Comisión Europea (DG ECFIN) y Comité de Política Económica (Grupo de Trabajo sobre Envejecimiento)",
+        "url": "https://economy-finance.ec.europa.eu/document/download/392994f2-c025-4066-bea8-f65cf4bcd411_en?filename=2024-ageing-report-country-fiche-Spain.pdf",
+        "docId": "ageing-esp"
+      },
+      "fetchedAt": "2026-11-11",
+      "confidence": "alta",
+      "naturaleza": "observado",
+      "notes": "Fichero: ficha-espana-2024.pdf; SHA-256: 073dca6b182b575cb78abe236e77db5014e78319cd0a0563e7ddaa161a307e3d. Tabla 9 de la ficha («ESSPROS and AWG definition of pension expenditure», fuente: Eurostat y Comisión Europea), pág. 25 del PDF. Los años sin dato en la tabla («:») no se incluyen.",
+      "points": [
+        {
+          "period": "2013",
+          "value": 12.2
+        },
+        {
+          "period": "2014",
+          "value": 12.4
+        },
+        {
+          "period": "2015",
+          "value": 12.2
+        },
+        {
+          "period": "2016",
+          "value": 12.2
+        },
+        {
+          "period": "2017",
+          "value": 12.0
+        },
+        {
+          "period": "2018",
+          "value": 12.2
+        },
+        {
+          "period": "2019",
+          "value": 12.4
+        },
+        {
+          "period": "2020",
+          "value": 14.2
+        }
+      ]
+    },
+    {
+      "id": "tabla9-awg-publico",
+      "title": "Gasto público en pensiones (definición del Grupo de Trabajo sobre Envejecimiento)",
+      "unit": "% del PIB",
+      "source": {
+        "title": "2024 Ageing Report, country fiche for España",
+        "publisher": "Comisión Europea (DG ECFIN) y Comité de Política Económica (Grupo de Trabajo sobre Envejecimiento)",
+        "url": "https://economy-finance.ec.europa.eu/document/download/392994f2-c025-4066-bea8-f65cf4bcd411_en?filename=2024-ageing-report-country-fiche-Spain.pdf",
+        "docId": "ageing-esp"
+      },
+      "fetchedAt": "2026-11-11",
+      "confidence": "alta",
+      "naturaleza": "observado",
+      "notes": "Fichero: ficha-espana-2024.pdf; SHA-256: 073dca6b182b575cb78abe236e77db5014e78319cd0a0563e7ddaa161a307e3d. Tabla 9 de la ficha («ESSPROS and AWG definition of pension expenditure», fuente: Eurostat y Comisión Europea), pág. 25 del PDF. Los años sin dato en la tabla («:») no se incluyen.",
+      "points": [
+        {
+          "period": "2013",
+          "value": 12.1
+        },
+        {
+          "period": "2014",
+          "value": 12.2
+        },
+        {
+          "period": "2015",
+          "value": 12.2
+        },
+        {
+          "period": "2016",
+          "value": 12.1
+        },
+        {
+          "period": "2017",
+          "value": 12.0
+        },
+        {
+          "period": "2018",
+          "value": 12.2
+        },
+        {
+          "period": "2019",
+          "value": 12.3
+        },
+        {
+          "period": "2020",
+          "value": 14.1
+        },
+        {
+          "period": "2021",
+          "value": 13.5
+        }
+      ]
+    },
+    {
+      "id": "tabla9-diferencia",
+      "title": "Diferencia Eurostat − AWG, publicada en la ficha",
+      "unit": "% del PIB",
+      "source": {
+        "title": "2024 Ageing Report, country fiche for España",
+        "publisher": "Comisión Europea (DG ECFIN) y Comité de Política Económica (Grupo de Trabajo sobre Envejecimiento)",
+        "url": "https://economy-finance.ec.europa.eu/document/download/392994f2-c025-4066-bea8-f65cf4bcd411_en?filename=2024-ageing-report-country-fiche-Spain.pdf",
+        "docId": "ageing-esp"
+      },
+      "fetchedAt": "2026-11-11",
+      "confidence": "alta",
+      "naturaleza": "observado",
+      "notes": "Fichero: ficha-espana-2024.pdf; SHA-256: 073dca6b182b575cb78abe236e77db5014e78319cd0a0563e7ddaa161a307e3d. Tabla 9 de la ficha («ESSPROS and AWG definition of pension expenditure», fuente: Eurostat y Comisión Europea), pág. 25 del PDF. Los años sin dato en la tabla («:») no se incluyen.",
+      "points": [
+        {
+          "period": "2013",
+          "value": 0.0
+        },
+        {
+          "period": "2014",
+          "value": 0.2
+        },
+        {
+          "period": "2015",
+          "value": 0.0
+        },
+        {
+          "period": "2016",
+          "value": 0.0
+        },
+        {
+          "period": "2017",
+          "value": 0.0
+        },
+        {
+          "period": "2018",
+          "value": 0.0
+        },
+        {
+          "period": "2019",
+          "value": 0.0
+        },
+        {
+          "period": "2020",
+          "value": 0.1
+        }
+      ]
+    }
+  ]
+}
