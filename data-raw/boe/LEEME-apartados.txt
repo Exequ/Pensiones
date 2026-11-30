@@ -1,0 +1,9 @@
+Ficheros aportados a mano el 2026-11-16.
+RDL-8-2010.pdf
+  Origen: Real Decreto-ley 8/2010, de 20 de mayo (BOE núm. 126, 24-5-2010).
+  URL: https://www.boe.es/buscar/doc.php?id=BOE-A-2010-8228
+  SHA-256: 25b8e0e9141f2bad41d2de6b0c80026761ed8f39c2c3e2fd5af9226901bed2de
+RD-1794-2010.pdf
+  Origen: Real Decreto 1794/2010, de 30 de diciembre (BOE núm. 318, 31-12-2010).
+  URL: https://www.boe.es/buscar/doc.php?id=BOE-A-2010-20149
+  SHA-256: 205019a5783deb7b7c0b2fc699d43d6985193a3b9ebebe694f393ffd8128d12e

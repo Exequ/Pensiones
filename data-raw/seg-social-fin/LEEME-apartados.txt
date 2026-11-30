@@ -1,0 +1,7 @@
+Ficheros aportados a mano el 2026-11-16 (descarga de la web de la Seguridad Social; enlace exacto no conservado).
+Brecha de género.pdf
+  Origen: Instituto Nacional de la Seguridad Social, pensiones en vigor a 1-10-2026. URL exacta: no consta.
+  SHA-256: 499b1f7ebcb8a6a6e8c6f1b0ca4b83c2a7e414b4b8f7e8335556ca03d207eda3
+liquidacion/2025_SISTEMA.pdf
+  Origen: Intervención General de la Seguridad Social, liquidación del ejercicio 2025. URL exacta: no consta.
+  SHA-256: ee831fa59e4112329d78fd2745c03296f17627cb8515a3d606dcaa0248896034
