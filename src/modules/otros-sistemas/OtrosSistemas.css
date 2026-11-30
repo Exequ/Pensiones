@@ -213,3 +213,14 @@
 .sistemas-diferida > .linea-fuente {
   max-width: none;
 }
+
+/* Tablas de texto largo: columnas con un ancho mínimo para que se lean (la tabla se desplaza en pantallas estrechas). */
+.sistemas-diferida .tabla-datos th,
+.sistemas-diferida .tabla-datos td {
+  min-width: 11rem;
+}
+
+.sistemas-ficha-pais .tabla-datos th,
+.sistemas-ficha-pais .tabla-datos td {
+  min-width: 0;
+}

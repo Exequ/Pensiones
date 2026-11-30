@@ -58,7 +58,7 @@ export default function CuerpoFichas() {
         const delPais = f.con(`ficha-${iso}-`);
         const cifras = delPais.filter((i) => i.id.startsWith(`ficha-${iso}-cifra-`));
         return (
-          <article key={iso} className="sistemas-ficha-pais" aria-label={pais}>
+          <article key={iso} className="sistemas-ficha-pais" aria-label={`Ficha de ${pais}`}>
             <h3>{pais}</h3>
             <dl className="sistemas-ficha">
               {CAMPOS.map(([campo, titulo]) => {

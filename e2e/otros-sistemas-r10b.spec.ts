@@ -1,0 +1,116 @@
+/**
+ * Fase R10b: «Otros sistemas» ampliado. A 1360 y 390 px (los dos proyectos de Playwright): los apartados de
+ * carga diferida se cargan al llegar a ellos, sus tablas se ven sin desbordar la página, «Fuentes» trae la
+ * cita y la ubicación que el cuerpo no muestra, y una pasada de axe con todos los apartados cargados.
+ */
+import AxeBuilder from '@axe-core/playwright';
+import { expect, test, type Page } from '@playwright/test';
+import { esperarPagina, url, vigilar } from './utilidades.ts';
+
+const APARTADOS = ['perimetro', 'fichas', 'principios', 'ajuste', 'fondos'] as const;
+
+async function abrir(page: Page): Promise<void> {
+  await page.goto(url('/otros-sistemas'));
+  await esperarPagina(page);
+}
+
+async function cargarApartados(page: Page): Promise<void> {
+  for (const id of APARTADOS) {
+    await page.locator(`#${id}`).scrollIntoViewIfNeeded();
+    await expect(
+      page.locator(`section[aria-labelledby="${id}"] .sistemas-diferida table`).first(),
+    ).toBeVisible();
+  }
+}
+
+async function sinDesborde(page: Page): Promise<void> {
+  const desborda = await page.evaluate(
+    () => document.documentElement.scrollWidth > document.documentElement.clientWidth,
+  );
+  expect(desborda, 'la página no desborda').toBe(false);
+}
+
+test.describe('«Otros sistemas» ampliado (R10b)', () => {
+  test('al cargar la página los apartados diferidos no han descargado sus datos y al llegar a ellos aparecen sus tablas', async ({
+    page,
+  }) => {
+    const registro = vigilar(page);
+    const peticiones: string[] = [];
+    page.on('request', (r) => peticiones.push(r.url()));
+    await abrir(page);
+    await page.waitForLoadState('networkidle');
+    expect(peticiones.some((u) => /CuerpoFichas|CuerpoFondos/.test(u))).toBe(false);
+    for (const id of APARTADOS) await expect(page.locator(`#${id}`)).toHaveCount(1);
+    await cargarApartados(page);
+    expect(peticiones.some((u) => /CuerpoFichas/.test(u))).toBe(true);
+    await sinDesborde(page);
+    expect(registro.errores, 'errores de consola').toEqual([]);
+    expect(registro.externas, 'peticiones a dominios externos').toEqual([]);
+  });
+
+  test('el perímetro, las cinco preguntas y el ajuste automático tienen la forma pedida', async ({
+    page,
+  }) => {
+    await abrir(page);
+    await cargarApartados(page);
+    const perimetro = page.locator('section[aria-labelledby="perimetro"] table').first();
+    await expect(perimetro.locator('tbody tr')).toHaveCount(8);
+    await expect(perimetro.locator('thead th')).toHaveText([
+      'Qué se mira',
+      'ESSPROS (Eurostat)',
+      'Ageing Report (Comisión Europea)',
+      'OCDE',
+    ]);
+    await expect(page.locator('section[aria-labelledby="principios"] tbody tr')).toHaveCount(5);
+    await expect(page.locator('section[aria-labelledby="ajuste"] tbody tr')).toHaveCount(5);
+    await expect(page.locator('section[aria-labelledby="fondos"]')).toContainText(
+      'Tercer trimestre de 2034',
+    );
+    await expect(page.locator('section[aria-labelledby="fondos"]')).toContainText(
+      'Hipótesis intermedias',
+    );
+    await sinDesborde(page);
+  });
+
+  test('«Fuentes» de una ficha trae la cita y la ubicación, que el cuerpo no muestra', async ({
+    page,
+  }) => {
+    await abrir(page);
+    await cargarApartados(page);
+    const suecia = page.locator('article[aria-label="Ficha de Suecia"]');
+    await suecia.scrollIntoViewIfNeeded();
+    await expect(suecia).not.toContainText('notionally defined contribution');
+    const boton = suecia.getByRole('button', { name: /^Fuentes?: Ficha de Suecia/ });
+    await boton.click();
+    const dialogo = page.getByRole('dialog');
+    await expect(dialogo).toBeVisible();
+    await expect(dialogo).toContainText('notionally defined contribution');
+    await expect(dialogo).toContainText('Ubicación en el documento');
+    await sinDesborde(page);
+    await dialogo.getByRole('button', { name: 'Cerrar' }).click();
+    await expect(dialogo).toBeHidden();
+  });
+
+  test('una definición del glosario trae la entrada del glosario citada en «Fuentes»', async ({
+    page,
+  }) => {
+    await abrir(page);
+    const def = page.locator('#definicion-reparto');
+    await def.scrollIntoViewIfNeeded();
+    await def.getByRole('button', { name: /^Fuentes?:/ }).click();
+    const dialogo = page.getByRole('dialog');
+    await expect(dialogo).toBeVisible();
+    await expect(dialogo).toContainText('fördelningssystem');
+    await sinDesborde(page);
+  });
+
+  test('axe sin violaciones con todos los apartados cargados', async ({ page }) => {
+    await abrir(page);
+    await cargarApartados(page);
+    const etiquetas = ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa'];
+    const r = await new AxeBuilder({ page }).withTags(etiquetas).analyze();
+    expect(
+      r.violations.map((v) => `${v.id}: ${v.nodes.map((n) => n.target.join(' ')).join(', ')}`),
+    ).toEqual([]);
+  });
+});

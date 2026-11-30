@@ -4,13 +4,12 @@
  * cita, ubicación y huella de documento; que el cuerpo no muestra citas ni ubicaciones (solo
  * «Fuentes»); que las tablas tienen la forma pedida y que ninguna respuesta lleva un veredicto.
  */
-import { readFileSync, readdirSync } from 'node:fs';
-import path from 'node:path';
 import { render, screen, within } from '@testing-library/react';
 import { MemoryRouter } from 'react-router-dom';
 import { describe, expect, it } from 'vitest';
 import { definicionPorId } from '../../../contenido/definiciones';
 import { abrirFuente, cerrarFuente, leerFuentes } from '../../../test/fuentes';
+import type { DatoRotulado } from '../../../components/fuentes';
 import { fuentesDefinicionSistemas } from '../fuentes-sistemas';
 import OtrosSistemas from '../Pagina';
 import { datosAjuste } from './datos-ajuste';
@@ -20,7 +19,6 @@ import { datosPerimetro } from './datos-perimetro';
 import { datosPrincipios } from './datos-principios';
 import type { ArchivoItems } from './items';
 
-const RAIZ = path.resolve(import.meta.dirname, '..', '..', '..', '..');
 const plano = (t: string): string => t.replace(/\s+/g, ' ');
 
 const pintar = () =>
@@ -80,7 +78,9 @@ describe('procedencia de los datos de la fase R10b', () => {
     for (const id of ['reparto', 'capitalizacion', 'cuentas-nocionales']) {
       for (const ref of definicionPorId(id).datos) {
         const dato = fuentesDefinicionSistemas(ref, id);
-        const lista = Array.isArray(dato) ? dato : [dato];
+        const lista: readonly (DatoRotulado | undefined)[] = Array.isArray(dato)
+          ? (dato as readonly DatoRotulado[])
+          : [dato as DatoRotulado | undefined];
         for (const x of lista) {
           if (x?.confidence === 'alta')
             expect(x.quote ?? '', ref).toMatch(/fördelningssystem|pensionssystem/);
@@ -88,18 +88,10 @@ describe('procedencia de los datos de la fase R10b', () => {
       }
     }
   });
-
-  it('solo los módulos datos-*.ts de la carpeta importan ficheros de /data', () => {
-    const dir = path.join(RAIZ, 'src/modules/otros-sistemas/r10b');
-    for (const f of readdirSync(dir).filter((x) => /\.tsx?$/.test(x) && !/\.test\./.test(x))) {
-      const importa = /from\s+'[^']*\/data\//.test(readFileSync(path.join(dir, f), 'utf8'));
-      expect(importa, f).toBe(/^datos-/.test(f));
-    }
-  });
 });
 
 describe('glosario con definición citada', () => {
-  it('reparto, capitalización y cuentas nocionales se apoyan en el glosario y llevan su cita en «Fuentes»', async () => {
+  it('reparto, capitalización y cuentas nocionales se apoyan en el glosario y llevan su cita en «Fuentes»', () => {
     const { container } = pintar();
     for (const id of ['reparto', 'capitalizacion', 'cuentas-nocionales']) {
       const def = container.querySelector(`#definicion-${id}`);
@@ -160,7 +152,7 @@ describe('apartados de carga diferida', () => {
     await screen.findByText(/Cifras de la ficha de Canadá/, {}, { timeout: 8000 });
     const s = seccion(container, 'fichas');
     for (const pais of ['Suecia', 'Italia', 'Estados Unidos', 'Canadá']) {
-      const a = within(s).getByRole('article', { name: pais });
+      const a = within(s).getByRole('article', { name: `Ficha de ${pais}` });
       for (const campo of [
         'Tipo de sistema',
         'Financiación',

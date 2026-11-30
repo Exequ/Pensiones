@@ -130,7 +130,9 @@ describe('tabla de aplicación (docs/revision-actuarial/aplicacion-tanda3.json)'
     // 19-11-2026 sin respaldo en las fuentes del repositorio; Fase R7), más la de las mutuas que
     // aportan al Fondo de Reserva «cada año» (la misma respuesta, contradicha por los datos de 2019
     // a 2022; Fase R8), más la de las definiciones generales de reparto, capitalización y cuentas
-    // nocionales, que ninguna fuente del repositorio define (Fase R10).
+    // nocionales (ahora con fuente; queda la redacción, Fase R10 y R10b), más las ocho de la fase R10b
+    // (tabla 9 de la ficha de España, cinco preguntas de diseño y su origen, equivalencia de la medida
+    // de la OCDE con su tabla 8.2, fuentes que no se pudieron consultar y capítulo de Vidal-Meliá).
     const web = [
       'web-mitos-jubilados-marco',
       'web-mitos-pobreza',
@@ -141,6 +143,14 @@ describe('tabla de aplicación (docs/revision-actuarial/aplicacion-tanda3.json)'
       'web-def-sec-sin-clases-pasivas',
       'web-def-mutuas-cada-anio',
       'web-def-glosario-conceptos-generales',
+      'web-r10b-tabla9-ageing-esp',
+      'web-r10b-principios',
+      'web-r10b-ocde-pep-tabla-8-2',
+      'web-r10b-principios-origen-marco',
+      'web-r10b-principios-eeuu-vacios',
+      'web-r10b-eeuu-fuente-primaria',
+      'web-r10b-mfa-paag-2021',
+      'web-r10b-glosario-vidal-melia',
     ];
     // Cuarta tanda: salen de la lista las que cerró (docs/revision-actuarial/aplicacion-tanda4.json).
     expect(pendientes.map((c) => c.id).sort()).toEqual(
