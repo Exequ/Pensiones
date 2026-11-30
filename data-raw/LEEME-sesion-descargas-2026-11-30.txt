@@ -1,0 +1,41 @@
+SESION DE DESCARGAS MANUALES - 2026-11-30
+Archivos aportados a mano por Sergio. Fecha de descarga: 2026-11-30 salvo indicacion contraria.
+
+1. data-raw/seg-social/AFI/afiliados-medios-total-espana-2012-2026.csv
+   Origen: Seguridad Social, PXWeb "Afiliados en alta laboral", tabla 2m (Afiliados medios extranjeros).
+   URL: https://w6.seg-social.es/PXWeb/pxweb/es/Afiliados%20en%20alta%20laboral/
+   Seleccion: pais TOTAL y 724 Espana, todos los periodos, regimen y sexo. Uso previsto: R14.
+
+2. data-raw/eurostat/ESSPROS-manual-2026-KS-01-25-046-EN-N.pdf
+   Origen: Eurostat, manual ESSPROS edicion 2026.
+   URL: https://ec.europa.eu/eurostat/documents/3859598/23009546/KS-01-25-046-EN-N.pdf/5a1e58c5-1ff3-5503-0b39-efd1da3739cf?version=1.0
+   SHA-256: 97728434E9CD4F2F08EDD13BD52209D062E6BFF62CC670D01B6717B007E18BBE
+   Uso previsto: R10b (perimetro del gasto).
+
+3. data-raw/ce-ageing/Ageing-Report-2024-IP279-volumen-2.pdf
+   Origen: Comision Europea, 2024 Ageing Report, Institutional Paper 279.
+   URL: https://economy-finance.ec.europa.eu/system/files/2024-04/ip279_en.pdf
+   SHA-256: 952EE30DEDEDF74D3C260C9442202515542CA24B4F4E7F17FF549585AF97F930
+   Uso previsto: R10b (Tabla 9 y ficha de Espana).
+
+4. data-raw/oecd/OECD-Economic-Survey-Spain-2025-abc5c435-en.pdf
+   Origen: OCDE, OECD Economic Surveys: Spain 2025 (noviembre 2025, vol. 2025/22).
+   URL: https://www.oecd.org/content/dam/oecd/en/publications/reports/2025/11/oecd-economic-surveys-spain-2025_cd5c7d04/abc5c435-en.pdf
+   SHA-256: AA6658E748020968A3049D384210EAF18CC209A0F86BE9C3D009E573D14C8FB0
+   Uso previsto: R11.
+
+5. data-raw/seg-social-fin/Informe-Fondo-Reserva-Cortes-2025.pdf
+   Origen: Seguridad Social, Fondo de Reserva, Informe a las Cortes Generales, ejercicio 2025.
+   URL: https://www.seg-social.es/descarga/es/15072026
+   Nombre original al descargar: InformeALasCortes2025_WEB.pdf
+   SHA-256: 5C8F6606C26AE8F813ED6D6BE890FC6ABE8FF7D82590B31576930998C736E27C
+   Uso previsto: R8, seccion 4.3.
+
+6. modelos/m7/Tema 4 Equivalencia de formulas y dividendo por supervivencia INE2020H_23-07-23.xlsx
+   Excel del tema 4 aportado por Sergio. Uso previsto: modelo M7.
+
+7. data-raw/boe/LEEME-apartados.txt y data-raw/seg-social-fin/LEEME-apartados.txt
+   Origen y SHA-256 de los cuatro PDFs aportados antes (BOE-A-2010-8228 y BOE-A-2010-20149, y los de Seguridad Social).
+   Nota: el nombre correcto previsto era "aportados"; no se ha renombrado.
+
+Pendiente opcional: PaaG 2025 Country Profiles (Espana, Reino Unido, EE. UU.).
