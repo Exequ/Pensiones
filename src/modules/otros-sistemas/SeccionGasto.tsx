@@ -89,11 +89,11 @@ export function SeccionGasto({ seleccion }: { readonly seleccion: ReadonlySet<st
       <p>
         La OCDE y Eurostat publican cada una su propia medida del gasto en pensiones en proporción
         al PIB. Son medidas distintas, con delimitaciones propias: no son dos estimaciones de la
-        misma cifra y el perímetro de cada una no consta en las fuentes consultadas. Aquí se
-        muestran las dos, cada una ordenada por sus propios valores, sin mezclarlas en una misma
-        serie y sin elegir ninguna como la correcta. España, en el color de resaltado; las medias,
-        con contorno. El gasto en pensiones tampoco es la financiación de las pensiones: responden a
-        preguntas distintas.
+        misma cifra, y el apartado siguiente recoge lo que dice cada documento sobre su perímetro.
+        Aquí se muestran las dos, cada una ordenada por sus propios valores, sin mezclarlas en una
+        misma serie y sin elegir ninguna como la correcta. España, en el color de resaltado; las
+        medias, con contorno. El gasto en pensiones tampoco es la financiación de las pensiones:
+        responden a preguntas distintas.
       </p>
       <DefinicionesSistemas
         ids={[
@@ -121,7 +121,7 @@ export function SeccionGasto({ seleccion }: { readonly seleccion: ReadonlySet<st
           valorEspana={espanaOcde}
           tituloDiferencia="Diferencia con España (puntos de PIB)"
           fuentes={datoOcde}
-          nota="Perímetro: los datos consultados no detallan qué regímenes y prestaciones incluye la medida."
+          nota="Perímetro: los metadatos de la base de datos no detallan qué regímenes y prestaciones incluye la medida; lo que dice el informe de la OCDE está en el apartado siguiente."
 
           comoLeerlo={
             <>
@@ -149,9 +149,10 @@ export function SeccionGasto({ seleccion }: { readonly seleccion: ReadonlySet<st
           fuentes={datoEurostat}
           nota={
             <>
-              Perímetro: los metadatos consultados no detallan qué administraciones o regímenes
-              entran en la serie; solo dicen que es gasto en prestaciones de protección social por
-              función. Eurostat no publica Estados Unidos; publica la Unión Europea desde{' '}
+              Perímetro: los metadatos de la base de datos no detallan qué administraciones o
+              regímenes entran en la serie; solo dicen que es gasto en prestaciones de protección
+              social por función. Lo que dice el manual de la estadística está en el apartado
+              siguiente. Eurostat no publica Estados Unidos; publica la Unión Europea desde{' '}
               {primeraUE} y el Reino Unido hasta {ultimaGBR}.
             </>
           }

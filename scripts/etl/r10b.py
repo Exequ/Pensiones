@@ -66,6 +66,10 @@ def glosario():
                      'Individual notional accounts apply a notional rate of return to contributions made, mimicking FDC plans. The accounts are “notional” in that the balances exist only on the books of the managing institution.',
                      'capítulo 3, apartado «Mandatory earnings-related pensions» (arquitectura de los sistemas)',
                      'Descripción dentro del texto del informe, no una entrada de glosario.', 'media', '2024'))
+    d.append(pg.dato('glosario-nocionales-paag-conversion', 'Al jubilarse, el capital nocional acumulado se convierte en pensión mensual con una fórmula basada en la esperanza de vida o las tasas de mortalidad, las reglas de indexación y los tipos de descuento («Pensions at a Glance 2025»).', 'texto',
+                     'At retirement, the accumulated notional capital is converted into a monthly pension using a formula based on life expectancy or mortality rates, indexation rules and discount rates.',
+                     'capítulo 3, apartado «Mandatory earnings-related pensions» (arquitectura de los sistemas)',
+                     'Descripción dentro del texto del informe, no una entrada de glosario.', 'media', '2024'))
     d.append(ab.dato('glosario-nocionales-abcs', 'Esquema con el vínculo contribución-prestación de uno de aportación definida financiero, pero basado en el reparto (Banco Mundial, 2019).', 'texto',
                      'The NDC approach features the lifelong contribution–benefit link of a financial defined contribution scheme, but is based on the pay-as-you-go format.',
                      'resumen («Abstract»)',
@@ -181,10 +185,10 @@ def perimetro():
        'El indicador lleva el mismo nombre que la medida de la base de datos de la OCDE que usa esta web; la web no afirma que las dos series coincidan, porque los metadatos de la base no lo detallan.')
     oc('supervivencia-1', 'La tabla del indicador recoge el gasto público en prestaciones de vejez y de supervivientes en efectivo, en porcentaje del PIB y del gasto público total.',
        'Table 8.2 Public expenditure on cash old-age and survivor benefits Level (% of total', 'capítulo 8, tabla 8.2')
-    oc('funcionarios-1', 'En las proyecciones del gasto (tabla 8.4), los datos de varios países incluyen los regímenes especiales de empleados del sector público.',
+    oc('funcionarios-1', 'En las proyecciones del gasto, los datos de varios países incluyen los regímenes especiales de empleados del sector público.',
        'data for a number of countries include special schemes for public-sector workers', 'capítulo 8, indicador «Long-term projections of public pension expenditure»',
        'Se refiere a las proyecciones, no a la serie histórica del indicador.')
-    oc('no-contributivas-1', 'En las proyecciones del gasto (tabla 8.4), según el país se incluye o se excluye el gasto en prestaciones sujetas a comprobación de recursos para personas jubiladas.',
+    oc('no-contributivas-1', 'En las proyecciones del gasto, según el país se incluye o se excluye el gasto en prestaciones sujetas a comprobación de recursos para personas jubiladas.',
        'projections can either include or exclude spending on resource-tested benefits for retirees', 'capítulo 8, indicador «Long-term projections of public pension expenditure»',
        'Se refiere a las proyecciones, no a la serie histórica del indicador.')
     oc('privadas-1', 'El gasto privado en pensiones se trata en otro indicador del mismo capítulo, distinto del gasto público.',
@@ -346,22 +350,22 @@ def fondos():
     d.append(o.dato('fondo-swe-composicion', 'El fondo colchón de la pensión por ingresos está formado por cinco fondos AP: el primero a cuarto y el sexto; el sexto no recibe cotizaciones ni paga pensiones.', 'texto',
                     'Den Sjätte AP-fonden tilldelas inte några avgiftsinkomster och betalar inte pensioner.', 'anexo C «Ordlista», entrada «AP-fonderna»', 'Texto en sueco. A comienzos de 2026 el primero y el sexto se disuelven (véase la ficha de Suecia).', 'alta', '2025'))
     q = 'Buffertfonden 1 696 2 004 1 826 1 950 2 130 2 234'
-    d.append(o.dato('fondo-swe-cifra-valor', _num(q, r'2 130 (2 \d{3})', int), 'miles de millones de coronas suecas', q, 'capítulo 1, tabla 1.1 «Inkomstpensionssystemets tillgångar och skulder», fila «Buffertfonden»',
+    d.append(o.dato('fondo-swe-cifra-valor', _num(q, r'2 130 (2 \d{3})', int), 'miles de millones de coronas suecas (al cierre de 2025)', q, 'capítulo 1, tabla 1.1 «Inkomstpensionssystemets tillgångar och skulder», fila «Buffertfonden»',
                     'Valor del fondo colchón en el año de cálculo 2025, es decir, al cierre de 2025 («vid årsskiftet 25/26» según el texto del informe). La tabla da la serie de 2020 a 2025.', 'alta', '2025', True))
     d.append(ci.dato('fondo-can-descripcion', 'Las cotizaciones al CPP que no hacen falta para pagar las prestaciones corrientes se transfieren a CPP Investments, que las invierte; esas cotizaciones y sus rendimientos respaldan las prestaciones futuras.', 'texto',
                      'These contributions and investment returns generated by CPP Investments support the payment of future retirement benefits at the benefit levels set by the CPP’s government stewards.', 'apartado de gobernanza', '', 'alta', '2026'))
     q = 'CPP Investments ended its fiscal year on March 31, 2026 with net assets of $793.3 billion'
-    d.append(ci.dato('fondo-can-cifra-activos-netos', _num(q, r'\$(\d+\.\d)', float), 'miles de millones de dólares canadienses', q, 'Management’s Discussion and Analysis, «Fund Composition and Performance»',
+    d.append(ci.dato('fondo-can-cifra-activos-netos', _num(q, r'\$(\d+\.\d)', float), 'miles de millones de dólares canadienses (a 31 de marzo de 2026)', q, 'Management’s Discussion and Analysis, «Fund Composition and Performance»',
                      'Activos netos del fondo a 31 de marzo de 2026 (cierre del ejercicio fiscal 2026 de CPP Investments), con los del plan base y los del adicional por separado en los dos datos siguientes.', 'alta', '2026'))
     q = 'The base CPP account ended fiscal 2026 with net assets of $712.9 billion'
-    d.append(ci.dato('fondo-can-cifra-plan-base', _num(q, r'\$(\d+\.\d)', float), 'miles de millones de dólares canadienses', q, 'Management’s Discussion and Analysis, «Fund Composition and Performance»', 'Activos netos del plan base a 31 de marzo de 2026.', 'alta', '2026'))
+    d.append(ci.dato('fondo-can-cifra-plan-base', _num(q, r'\$(\d+\.\d)', float), 'miles de millones de dólares canadienses (a 31 de marzo de 2026)', q, 'Management’s Discussion and Analysis, «Fund Composition and Performance»', 'Activos netos del plan base a 31 de marzo de 2026.', 'alta', '2026'))
     q = 'The additional CPP account ended fiscal 2026 with net assets of $80.4 billion'
-    d.append(ci.dato('fondo-can-cifra-plan-adicional', _num(q, r'\$(\d+\.\d)', float), 'miles de millones de dólares canadienses', q, 'Management’s Discussion and Analysis, «Fund Composition and Performance»', 'Activos netos del plan adicional a 31 de marzo de 2026.', 'alta', '2026'))
+    d.append(ci.dato('fondo-can-cifra-plan-adicional', _num(q, r'\$(\d+\.\d)', float), 'miles de millones de dólares canadienses (a 31 de marzo de 2026)', q, 'Management’s Discussion and Analysis, «Fund Composition and Performance»', 'Activos netos del plan adicional a 31 de marzo de 2026.', 'alta', '2026'))
     d.append(us.dato('fondo-usa-descripcion', 'Los fondos fiduciarios (uno de vejez y supervivencia y otro de incapacidad, entidades legalmente distintas) llevan la cuenta de ingresos y costes de cada programa y conservan lo acumulado en los años en que los ingresos superan a los costes.', 'texto',
                      'Using a trust fund allows the OASI and DI programs to track their respective programs\' revenues and costs and to hold any accumulated assets from years when revenues exceed costs.', 'apartado «The Trust Funds»',
                      'Resumen del CRS sobre el informe de 2026 de los administradores; el Trustees Report original (SSA) no era accesible desde el entorno de trabajo.', 'media', '2026'))
     q = 'Ending trust funds\' reserves 2,540.0 2,561.3 2,357.7'
-    d.append(us.dato('fondo-usa-cifra-reservas', 2561.3, 'miles de millones de dólares', q, 'tabla 2 del resumen del CRS («Financial Operations for the Social Security Trust Funds»), columna «2025 (actual)»',
+    d.append(us.dato('fondo-usa-cifra-reservas', 2561.3, 'miles de millones de dólares (al cierre de 2025)', q, 'tabla 2 del resumen del CRS («Financial Operations for the Social Security Trust Funds»), columna «2025 (actual)»',
                      'Reservas de los fondos fiduciarios (OASDI) al cierre de 2025 según el informe de 2026 de los administradores, bajo sus hipótesis intermedias. Las otras dos cifras de la fila son la proyección del informe de 2025 para ese cierre y la proyección del informe de 2026 para el cierre de 2026.', 'media', '2025'))
     d.append(us.dato('fondo-usa-escenario', 'Hipótesis intermedias del informe de los administradores, que reflejan sus mejores estimaciones de la experiencia futura.', 'texto',
                      'Table 1 shows the trust funds\' key dates under the trustees\' intermediate assumptions, which reflect their best estimates of future experience.', 'apartado «The Trust Funds»', 'Escenario de las fechas de agotamiento y de las reservas proyectadas del resumen.', 'media', '2026'))
@@ -372,7 +376,7 @@ def fondos():
     d.append(us.dato('fondo-usa-agotamiento-di', 'El fondo de incapacidad no se proyecta que se agote en el periodo de proyección de 75 años.', 'texto',
                      'The DI trust fund is not projected to become depleted in the 75-year projection period.', 'apartado «The Trust Funds»', 'Bajo las hipótesis intermedias.', 'media', '2026'))
     q = 'income from tax revenues is projected to cover approximately 83% of scheduled benefits in 2034 and decrease to 65% by 2100'
-    d.append(us.dato('fondo-usa-cifra-prestaciones-pagables-2034', _num(q, r'approximately (\d+)%', int), '% de las prestaciones programadas', q, 'apartado «The Trust Funds»',
+    d.append(us.dato('fondo-usa-cifra-prestaciones-pagables-2034', _num(q, r'approximately (\d+)%', int), '% de las prestaciones programadas (en 2034)', q, 'apartado «The Trust Funds»',
                      'Parte de las prestaciones programadas que podrían pagarse con los ingresos por impuestos en 2034, tras el agotamiento de las reservas (bajo las hipótesis intermedias); la misma frase da una cifra menor para 2100.', 'media', '2034'))
     escribe('fondos-reserva', 'fondos-reserva',
             'Fondos colchón de Suecia (fondos AP), Canadá (CPP Investments) y Estados Unidos (fondos fiduciarios del OASDI)',
@@ -431,7 +435,7 @@ def mfa():
     add(mh, 'mfa-jpn-parte-1', 'Ajusta las pensiones: las de nuevos beneficiarios siguen el crecimiento de los salarios menos la tasa de ajuste, y las de quienes ya cobran, el de los precios menos la tasa de ajuste.',
         'People who newly start receiving pension (new decision recipients) : wage growth - slide adjustment rate*', 'sección «Detailed Information 1 Macro-Economic Slide Formula»', '', 'media', '2021')
     # Canadá
-    add(ca, 'mfa-can-mecanismo-1', 'Disposiciones sobre «tipos insuficientes»: si el informe actuarial trienal proyecta un tipo mínimo por encima del legal y los ministros de Finanzas no recomiendan subirlo ni mantenerlo, el tipo base aumentaría por etapas y podría congelarse temporalmente la indexación de las pensiones en curso.',
+    add(ca, 'mfa-can-mecanismo-1', 'Mecanismo mixto, no puramente automático. Disposiciones sobre «tipos insuficientes»: si el informe actuarial trienal proyecta un tipo mínimo por encima del legal y los ministros de Finanzas no recomiendan subirlo ni mantenerlo, el tipo base aumentaría por etapas y podría congelarse temporalmente la indexación de las pensiones en curso.',
         'the insufficient rates provisions of the Canada Pension Plan would apply', 'apéndice A, «Contribution rates»', 'Mecanismo mixto: se activa por defecto si los ministros no actúan (no es puramente automático).', 'alta', '2024')
     add(ca, 'mfa-can-indicador-1', 'El informe actuarial trienal proyecta un tipo mínimo de cotización por encima del tipo legal del plan base.',
         'if a triennial CPP actuarial report projects a minimum contribution rate in excess of the statutory rate', 'apéndice A, «Contribution rates»', '', 'alta', '2024')

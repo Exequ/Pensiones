@@ -78,11 +78,13 @@ describe('página «Otros sistemas»', () => {
     expect(figura(container, 'Tasa de reposición neta teórica')).toBeTruthy();
   });
 
-  it('el perímetro no verificado consta en las notas del gasto', () => {
+  it('las notas del gasto dicen qué no detallan los metadatos y remiten al apartado del perímetro', () => {
     const { container } = pintar();
     const gasto = container.querySelector('#gasto')?.closest('section')?.textContent ?? '';
-    expect(gasto).toMatch(/los datos consultados no detallan qué regímenes y prestaciones/);
-    expect(gasto).toMatch(/no detallan qué administraciones o regímenes/);
+    expect(gasto).toMatch(
+      /los metadatos de la base de datos no detallan qué regímenes y prestaciones/,
+    );
+    expect(gasto).toMatch(/no detallan qué administraciones o\s+regímenes/);
     expect(gasto).toMatch(/no son dos estimaciones de la\s+misma cifra/);
     // El literal de la medida en la fuente ya no está en el cuerpo (fase R10): está en «Fuentes».
     expect(gasto).not.toMatch(/Public expenditure on pensions/);

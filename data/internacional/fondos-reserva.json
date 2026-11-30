@@ -41,7 +41,7 @@
     {
       "id": "fondo-swe-cifra-valor",
       "value": 2234,
-      "unit": "miles de millones de coronas suecas",
+      "unit": "miles de millones de coronas suecas (al cierre de 2025)",
       "period": "2025",
       "source": {
         "title": "Orange rapport 2025 (informe anual del sistema de pensiones sueco)",
@@ -75,7 +75,7 @@
     {
       "id": "fondo-can-cifra-activos-netos",
       "value": 793.3,
-      "unit": "miles de millones de dólares canadienses",
+      "unit": "miles de millones de dólares canadienses (a 31 de marzo de 2026)",
       "period": "2026",
       "source": {
         "title": "CPP Investments, Fiscal 2026 Annual Report",
@@ -92,7 +92,7 @@
     {
       "id": "fondo-can-cifra-plan-base",
       "value": 712.9,
-      "unit": "miles de millones de dólares canadienses",
+      "unit": "miles de millones de dólares canadienses (a 31 de marzo de 2026)",
       "period": "2026",
       "source": {
         "title": "CPP Investments, Fiscal 2026 Annual Report",
@@ -109,7 +109,7 @@
     {
       "id": "fondo-can-cifra-plan-adicional",
       "value": 80.4,
-      "unit": "miles de millones de dólares canadienses",
+      "unit": "miles de millones de dólares canadienses (a 31 de marzo de 2026)",
       "period": "2026",
       "source": {
         "title": "CPP Investments, Fiscal 2026 Annual Report",
@@ -143,7 +143,7 @@
     {
       "id": "fondo-usa-cifra-reservas",
       "value": 2561.3,
-      "unit": "miles de millones de dólares",
+      "unit": "miles de millones de dólares (al cierre de 2025)",
       "period": "2025",
       "source": {
         "title": "Social Security: Selected Findings of the 2026 Annual Report (CRS Insight IF13256)",
@@ -228,7 +228,7 @@
     {
       "id": "fondo-usa-cifra-prestaciones-pagables-2034",
       "value": 83,
-      "unit": "% de las prestaciones programadas",
+      "unit": "% de las prestaciones programadas (en 2034)",
       "period": "2034",
       "source": {
         "title": "Social Security: Selected Findings of the 2026 Annual Report (CRS Insight IF13256)",

@@ -14,6 +14,13 @@ import { SeccionEstructura } from './SeccionEstructura';
 import { SeccionGasto } from './SeccionGasto';
 import { SeccionReposicion } from './SeccionReposicion';
 import { SelectorPaises } from './SelectorPaises';
+import {
+  SeccionAjuste,
+  SeccionFichas,
+  SeccionFondos,
+  SeccionPerimetro,
+  SeccionPrincipios,
+} from './r10b/Secciones';
 import { APARTADOS, INDICE } from './apartados';
 import { OnThisPage } from '../../components/OnThisPage';
 
@@ -80,9 +87,14 @@ export default function OtrosSistemas() {
         </section>
 
         <SeccionGasto seleccion={seleccion} />
+        <SeccionPerimetro />
         <SeccionEdad seleccion={seleccion} />
         <SeccionReposicion seleccion={seleccion} />
         <SeccionEstructura seleccion={seleccion} />
+        <SeccionFichas />
+        <SeccionPrincipios />
+        <SeccionAjuste />
+        <SeccionFondos />
 
         <ContenidoPagina contenidos={seccion.previsto} />
       </div>

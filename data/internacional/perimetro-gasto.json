@@ -396,7 +396,7 @@
     },
     {
       "id": "perimetro-ocde-funcionarios-1",
-      "value": "En las proyecciones del gasto (tabla 8.4), los datos de varios países incluyen los regímenes especiales de empleados del sector público.",
+      "value": "En las proyecciones del gasto, los datos de varios países incluyen los regímenes especiales de empleados del sector público.",
       "unit": "texto",
       "period": "2024",
       "source": {
@@ -413,7 +413,7 @@
     },
     {
       "id": "perimetro-ocde-no-contributivas-1",
-      "value": "En las proyecciones del gasto (tabla 8.4), según el país se incluye o se excluye el gasto en prestaciones sujetas a comprobación de recursos para personas jubiladas.",
+      "value": "En las proyecciones del gasto, según el país se incluye o se excluye el gasto en prestaciones sujetas a comprobación de recursos para personas jubiladas.",
       "unit": "texto",
       "period": "2024",
       "source": {

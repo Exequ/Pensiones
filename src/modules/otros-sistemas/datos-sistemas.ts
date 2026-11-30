@@ -5,6 +5,7 @@
 import contrasteJson from '../../../data/internacional/contraste-espana.json';
 import eurostatCsv from '../../../data/internacional/eurostat-indicadores.csv?raw';
 import eurostatJson from '../../../data/internacional/eurostat-indicadores.json';
+import glosarioJson from '../../../data/internacional/glosario-conceptos.json';
 import codigosCsv from '../../../data/internacional/ocde-pag-codigos.csv?raw';
 import codigosJson from '../../../data/internacional/ocde-pag-codigos.json';
 import ocdeCsv from '../../../data/internacional/ocde-pag.csv?raw';
@@ -89,6 +90,8 @@ export interface DatosSistemas {
     readonly datoGasto: (periodo: string) => DatoRotulado;
   };
   readonly rasgos: readonly RasgoSistema[];
+  /** Dato de una definición del glosario (cita, ubicación y rótulo con la frase de la fuente). */
+  readonly glosario: (id: string) => DatoRotulado;
   readonly supuesto: (id: string) => Supuesto;
   readonly contraste: {
     readonly cifra: (id: string) => CifraContraste;
@@ -133,6 +136,7 @@ export const datosSistemas = memorizar((): DatosSistemas => {
   const sistemas = validarArchivo(sistemasJson);
   const supuestos = validarArchivo(supuestosJson);
   const contraste = validarArchivo(contrasteJson);
+  const glosario = validarArchivo(glosarioJson);
 
   const literales = new Map<string, string>();
   for (const f of filasCsv(codigosCsv)) {
@@ -180,6 +184,12 @@ export const datosSistemas = memorizar((): DatosSistemas => {
       }),
     },
     rasgos: (sistemas.data ?? []).map((d) => rasgo(sistemas, d)),
+    glosario: (id) => {
+      const d = glosario.data?.find((x) => x.id === id);
+      if (!d || typeof d.value !== 'string')
+        throw new Error(`Falta la definición «${id}» del glosario`);
+      return { ...datoDeArchivo(glosario, id), rotulo: d.value };
+    },
     supuesto: (id) => {
       const d = supuestos.data?.find((x) => x.id === id);
       if (!d) throw new Error(`Falta el supuesto «${id}»`);

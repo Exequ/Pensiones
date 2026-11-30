@@ -124,6 +124,23 @@
       "location": "capítulo 3, apartado «Mandatory earnings-related pensions» (arquitectura de los sistemas); p. 146 del informe (pág. 148 del PDF)"
     },
     {
+      "id": "glosario-nocionales-paag-conversion",
+      "value": "Al jubilarse, el capital nocional acumulado se convierte en pensión mensual con una fórmula basada en la esperanza de vida o las tasas de mortalidad, las reglas de indexación y los tipos de descuento («Pensions at a Glance 2025»).",
+      "unit": "texto",
+      "period": "2024",
+      "source": {
+        "title": "Pensions at a Glance 2025: OECD and G20 Indicators",
+        "publisher": "OECD (Organización para la Cooperación y el Desarrollo Económicos)",
+        "url": "https://doi.org/10.1787/e40274c1-en",
+        "docId": "paag"
+      },
+      "fetchedAt": "2026-11-12",
+      "confidence": "media",
+      "notes": "Fichero: Pensions at a Glance 2025 OCDE.pdf; SHA-256: d58e7f093b5f812d436932ce263baf0bcfbe94d05134d481eb60bb2cdb04b9e1. Descripción dentro del texto del informe, no una entrada de glosario.",
+      "quote": "At retirement, the accumulated notional capital is converted into a monthly pension using a formula based on life expectancy or mortality rates, indexation rules and discount rates.",
+      "location": "capítulo 3, apartado «Mandatory earnings-related pensions» (arquitectura de los sistemas); p. 146 del informe (pág. 148 del PDF)"
+    },
+    {
       "id": "glosario-nocionales-abcs",
       "value": "Esquema con el vínculo contribución-prestación de uno de aportación definida financiero, pero basado en el reparto (Banco Mundial, 2019).",
       "unit": "texto",
