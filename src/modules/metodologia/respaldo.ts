@@ -292,6 +292,11 @@ export const RESPALDO: Readonly<Record<IdApartado, readonly Respaldo[]>> = {
       contiene: 'La verificación manda',
     },
     {
+      fichero: 'scripts/lib/frases-meta.ts',
+      para: 'Lista editable de frases sobre la postura de la web que las pruebas rechazan, con sus excepciones justificadas.',
+      contiene: 'PATRONES_FRASES_META',
+    },
+    {
       fichero: 'docs/GUIA_DE_VOZ.md',
       para: 'Guía de voz de los textos de la web: expresiones que no aparecen fuera de esta página y cómo se sustituyen.',
       contiene: 'Expresiones prohibidas',
