@@ -53,7 +53,7 @@ test.describe('Tu pensión: lecturas alternativas', () => {
     ]);
     // La columna de las lecturas por defecto conserva el resultado de la 3-A.
     await expect(bloque.getByRole('row').nth(1).getByRole('cell').nth(1)).toHaveText('2.721,39 €');
-    await expect(bloque).toContainText('no una recomendación');
+    await expect(bloque).toContainText('la opción que aplica el cálculo mientras no se elige otra');
     // El foco se queda en la opción elegida.
     await expect(
       grupo(page, INTERPOLACION).getByRole('radio', { name: /Medias anuales en escalones/ }),
