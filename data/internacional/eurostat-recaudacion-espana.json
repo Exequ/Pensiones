@@ -1,0 +1,634 @@
+{
+  "tipo": "datos",
+  "id": "eurostat-recaudacion-espana",
+  "title": "Ingresos por impuestos de las Administraciones Públicas (SEC), España, 1995-2025",
+  "description": "Cuatro categorías de impuestos del sector Administraciones Públicas (S13) en millones de euros corrientes, con los rótulos de Eurostat y el criterio de registro del SEC 2010. Las categorías son las del SEC: la fuente no las pone en correspondencia con los impuestos concretos del sistema tributario español.",
+  "data": [
+    {
+      "id": "base-contable-gov-10a-taxag",
+      "value": "Los indicadores se elaboran con la base de la contabilidad nacional (SEC 2010) y recogen los ingresos por impuestos y cotizaciones sociales del sector y de sus subsectores.",
+      "unit": "texto",
+      "period": "2026",
+      "source": {
+        "title": "Main national accounts tax aggregates (gov_10a_taxag): metadatos de referencia",
+        "publisher": "Eurostat",
+        "url": "https://ec.europa.eu/eurostat/cache/metadata/en/gov_10a_taxag_esms.htm"
+      },
+      "fetchedAt": "2026-12-02",
+      "confidence": "alta",
+      "quote": "The indicators are compiled on a national accounts (ESA 2010) basis. They comprise detailed tax and social contribution revenue of the general government sector (S.13) and its subsectors (central, state, local and social security funds) plus the Institutions of the EU (S.212), using the ESA 2010 classification but in a more detail breakdown than in ESA table 2.",
+      "location": "Metadatos de gov_10a_taxag, apartado 3.4, «Statistical concepts and definitions»",
+      "notes": "Texto de la fuente en inglés. Descargado en la sesión el 2026-12-02 de https://ec.europa.eu/eurostat/cache/metadata/en/gov_10a_taxag_esms.htm (SHA-256 del fichero leído: e7cd85920b14b8baba3bc5bcd22bcea29eb076ecdfe2e79918d29b8885fd7604)."
+    },
+    {
+      "id": "registro-gov-10a-taxag",
+      "value": "El criterio de registro es el del SEC 2010; el momento de registro de los impuestos sigue un reglamento de la Comisión de 2001.",
+      "unit": "texto",
+      "period": "2026",
+      "source": {
+        "title": "Main national accounts tax aggregates (gov_10a_taxag): metadatos de referencia",
+        "publisher": "Eurostat",
+        "url": "https://ec.europa.eu/eurostat/cache/metadata/en/gov_10a_taxag_esms.htm"
+      },
+      "fetchedAt": "2026-12-02",
+      "confidence": "alta",
+      "quote": "Accounting conventions are those of ESA 2010. Time of recording of taxes and social contributions should also be in accordance with Commission Regulation (EC) N° 995/2001 of 22 May 2001 implementing Council and European Parliament Regulation (EC) N° 2516/2000 of 10 July 2000.",
+      "location": "Metadatos de gov_10a_taxag, apartado 18.5, «Data compilation»",
+      "notes": "Texto de la fuente en inglés. Descargado en la sesión el 2026-12-02 de https://ec.europa.eu/eurostat/cache/metadata/en/gov_10a_taxag_esms.htm (SHA-256 del fichero leído: e7cd85920b14b8baba3bc5bcd22bcea29eb076ecdfe2e79918d29b8885fd7604)."
+    },
+    {
+      "id": "sector-gov-10a-taxag",
+      "value": "El conjunto cubre el sector Administraciones Públicas, sus subsectores y las instituciones de la Unión Europea.",
+      "unit": "texto",
+      "period": "2026",
+      "source": {
+        "title": "Main national accounts tax aggregates (gov_10a_taxag): metadatos de referencia",
+        "publisher": "Eurostat",
+        "url": "https://ec.europa.eu/eurostat/cache/metadata/en/gov_10a_taxag_esms.htm"
+      },
+      "fetchedAt": "2026-12-02",
+      "confidence": "alta",
+      "quote": "General government sector (S.13) as well as subsectors as well as the Institutions of the EU (S.212).",
+      "location": "Metadatos de gov_10a_taxag, apartado 3.3, «Coverage - sector»",
+      "notes": "Texto de la fuente en inglés. Descargado en la sesión el 2026-12-02 de https://ec.europa.eu/eurostat/cache/metadata/en/gov_10a_taxag_esms.htm (SHA-256 del fichero leído: e7cd85920b14b8baba3bc5bcd22bcea29eb076ecdfe2e79918d29b8885fd7604)."
+    },
+    {
+      "id": "sin-ajuste-gov-10a-taxag",
+      "value": "Los datos no se ajustan (no hay desestacionalización ni otro ajuste).",
+      "unit": "texto",
+      "period": "2026",
+      "source": {
+        "title": "Main national accounts tax aggregates (gov_10a_taxag): metadatos de referencia",
+        "publisher": "Eurostat",
+        "url": "https://ec.europa.eu/eurostat/cache/metadata/en/gov_10a_taxag_esms.htm"
+      },
+      "fetchedAt": "2026-12-02",
+      "confidence": "alta",
+      "quote": "18.6. Adjustment Data are not adjusted.",
+      "location": "Metadatos de gov_10a_taxag, apartado 18.6, «Adjustment»",
+      "notes": "Texto de la fuente en inglés. Descargado en la sesión el 2026-12-02 de https://ec.europa.eu/eurostat/cache/metadata/en/gov_10a_taxag_esms.htm (SHA-256 del fichero leído: e7cd85920b14b8baba3bc5bcd22bcea29eb076ecdfe2e79918d29b8885fd7604)."
+    }
+  ],
+  "series": [
+    {
+      "id": "recaudacion-d51a-c1-es",
+      "title": "Taxes on individual or household income including holding gains (D51A_C1), ingresos de las Administraciones Públicas, España",
+      "unit": "millones de euros corrientes",
+      "source": {
+        "title": "Main national accounts tax aggregates (gov_10a_taxag)",
+        "publisher": "Eurostat",
+        "url": "https://ec.europa.eu/eurostat/databrowser/view/gov_10a_taxag/default/table?lang=en"
+      },
+      "fetchedAt": "2026-12-02",
+      "confidence": "alta",
+      "naturaleza": "observado",
+      "notes": "Dataset gov_10a_taxag de Eurostat, filtro: periodicidad anual (A), sector S13 (General government), unidad MIO_EUR (Million euro), na_item D51A_C1 («Taxes on individual or household income including holding gains»), geo ES. El rótulo es el de la fuente, en inglés. Registro según el SEC 2010 (apartado 18.5 de los metadatos). Ningún año lleva marca de la fuente. Descargado en la sesión el 2026-12-02 de https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/gov_10a_taxag?geo=ES&sector=S13&unit=MIO_EUR&na_item=D51A_C1&na_item=D51B_C2&na_item=D211&na_item=D214A&format=JSON&lang=EN (SHA-256 del fichero leído: 672f5a3733e862f8aeadd910d4d5ca230a1bc929809b55fd8645aed15d80464e).",
+      "points": [
+        {
+          "period": "1995",
+          "value": 35097.2
+        },
+        {
+          "period": "1996",
+          "value": 36784.6
+        },
+        {
+          "period": "1997",
+          "value": 35916.8
+        },
+        {
+          "period": "1998",
+          "value": 38416.7
+        },
+        {
+          "period": "1999",
+          "value": 39800.0
+        },
+        {
+          "period": "2000",
+          "value": 41248.0
+        },
+        {
+          "period": "2001",
+          "value": 46002.0
+        },
+        {
+          "period": "2002",
+          "value": 50313.0
+        },
+        {
+          "period": "2003",
+          "value": 50390.0
+        },
+        {
+          "period": "2004",
+          "value": 54121.0
+        },
+        {
+          "period": "2005",
+          "value": 61115.0
+        },
+        {
+          "period": "2006",
+          "value": 70442.0
+        },
+        {
+          "period": "2007",
+          "value": 81241.0
+        },
+        {
+          "period": "2008",
+          "value": 78445.0
+        },
+        {
+          "period": "2009",
+          "value": 71309.0
+        },
+        {
+          "period": "2010",
+          "value": 74847.0
+        },
+        {
+          "period": "2011",
+          "value": 76814.0
+        },
+        {
+          "period": "2012",
+          "value": 77395.0
+        },
+        {
+          "period": "2013",
+          "value": 77662.0
+        },
+        {
+          "period": "2014",
+          "value": 79928.0
+        },
+        {
+          "period": "2015",
+          "value": 79442.0
+        },
+        {
+          "period": "2016",
+          "value": 81224.0
+        },
+        {
+          "period": "2017",
+          "value": 86735.0
+        },
+        {
+          "period": "2018",
+          "value": 93248.0
+        },
+        {
+          "period": "2019",
+          "value": 99033.0
+        },
+        {
+          "period": "2020",
+          "value": 98960.0
+        },
+        {
+          "period": "2021",
+          "value": 106648.0
+        },
+        {
+          "period": "2022",
+          "value": 123399.0
+        },
+        {
+          "period": "2023",
+          "value": 134371.0
+        },
+        {
+          "period": "2024",
+          "value": 145873.0
+        },
+        {
+          "period": "2025",
+          "value": 161400.0
+        }
+      ]
+    },
+    {
+      "id": "recaudacion-d51b-c2-es",
+      "title": "Taxes on the income or profits of corporations including holding gains (D51B_C2), ingresos de las Administraciones Públicas, España",
+      "unit": "millones de euros corrientes",
+      "source": {
+        "title": "Main national accounts tax aggregates (gov_10a_taxag)",
+        "publisher": "Eurostat",
+        "url": "https://ec.europa.eu/eurostat/databrowser/view/gov_10a_taxag/default/table?lang=en"
+      },
+      "fetchedAt": "2026-12-02",
+      "confidence": "alta",
+      "naturaleza": "observado",
+      "notes": "Dataset gov_10a_taxag de Eurostat, filtro: periodicidad anual (A), sector S13 (General government), unidad MIO_EUR (Million euro), na_item D51B_C2 («Taxes on the income or profits of corporations including holding gains»), geo ES. El rótulo es el de la fuente, en inglés. Registro según el SEC 2010 (apartado 18.5 de los metadatos). Ningún año lleva marca de la fuente. Descargado en la sesión el 2026-12-02 de https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/gov_10a_taxag?geo=ES&sector=S13&unit=MIO_EUR&na_item=D51A_C1&na_item=D51B_C2&na_item=D211&na_item=D214A&format=JSON&lang=EN (SHA-256 del fichero leído: 672f5a3733e862f8aeadd910d4d5ca230a1bc929809b55fd8645aed15d80464e).",
+      "points": [
+        {
+          "period": "1995",
+          "value": 7722.1
+        },
+        {
+          "period": "1996",
+          "value": 9084.9
+        },
+        {
+          "period": "1997",
+          "value": 12733.2
+        },
+        {
+          "period": "1998",
+          "value": 13994.9
+        },
+        {
+          "period": "1999",
+          "value": 15587.0
+        },
+        {
+          "period": "2000",
+          "value": 18897.0
+        },
+        {
+          "period": "2001",
+          "value": 18696.0
+        },
+        {
+          "period": "2002",
+          "value": 22508.0
+        },
+        {
+          "period": "2003",
+          "value": 23963.0
+        },
+        {
+          "period": "2004",
+          "value": 28793.0
+        },
+        {
+          "period": "2005",
+          "value": 35244.0
+        },
+        {
+          "period": "2006",
+          "value": 40364.0
+        },
+        {
+          "period": "2007",
+          "value": 49362.0
+        },
+        {
+          "period": "2008",
+          "value": 30634.0
+        },
+        {
+          "period": "2009",
+          "value": 23681.0
+        },
+        {
+          "period": "2010",
+          "value": 19680.0
+        },
+        {
+          "period": "2011",
+          "value": 18890.0
+        },
+        {
+          "period": "2012",
+          "value": 22127.0
+        },
+        {
+          "period": "2013",
+          "value": 20434.0
+        },
+        {
+          "period": "2014",
+          "value": 20573.0
+        },
+        {
+          "period": "2015",
+          "value": 23761.0
+        },
+        {
+          "period": "2016",
+          "value": 24678.0
+        },
+        {
+          "period": "2017",
+          "value": 25996.0
+        },
+        {
+          "period": "2018",
+          "value": 29688.0
+        },
+        {
+          "period": "2019",
+          "value": 25714.0
+        },
+        {
+          "period": "2020",
+          "value": 22065.0
+        },
+        {
+          "period": "2021",
+          "value": 32331.0
+        },
+        {
+          "period": "2022",
+          "value": 36628.0
+        },
+        {
+          "period": "2023",
+          "value": 43520.0
+        },
+        {
+          "period": "2024",
+          "value": 47471.0
+        },
+        {
+          "period": "2025",
+          "value": 53623.0
+        }
+      ]
+    },
+    {
+      "id": "recaudacion-d211-es",
+      "title": "Value added type taxes (VAT) (D211), ingresos de las Administraciones Públicas, España",
+      "unit": "millones de euros corrientes",
+      "source": {
+        "title": "Main national accounts tax aggregates (gov_10a_taxag)",
+        "publisher": "Eurostat",
+        "url": "https://ec.europa.eu/eurostat/databrowser/view/gov_10a_taxag/default/table?lang=en"
+      },
+      "fetchedAt": "2026-12-02",
+      "confidence": "alta",
+      "naturaleza": "observado",
+      "notes": "Dataset gov_10a_taxag de Eurostat, filtro: periodicidad anual (A), sector S13 (General government), unidad MIO_EUR (Million euro), na_item D211 («Value added type taxes (VAT)»), geo ES. El rótulo es el de la fuente, en inglés. Registro según el SEC 2010 (apartado 18.5 de los metadatos). Ningún año lleva marca de la fuente. Descargado en la sesión el 2026-12-02 de https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/gov_10a_taxag?geo=ES&sector=S13&unit=MIO_EUR&na_item=D51A_C1&na_item=D51B_C2&na_item=D211&na_item=D214A&format=JSON&lang=EN (SHA-256 del fichero leído: 672f5a3733e862f8aeadd910d4d5ca230a1bc929809b55fd8645aed15d80464e).",
+      "points": [
+        {
+          "period": "1995",
+          "value": 23398.2
+        },
+        {
+          "period": "1996",
+          "value": 25889.3
+        },
+        {
+          "period": "1997",
+          "value": 27571.7
+        },
+        {
+          "period": "1998",
+          "value": 30921.7
+        },
+        {
+          "period": "1999",
+          "value": 35072.0
+        },
+        {
+          "period": "2000",
+          "value": 37785.0
+        },
+        {
+          "period": "2001",
+          "value": 40106.0
+        },
+        {
+          "period": "2002",
+          "value": 41673.0
+        },
+        {
+          "period": "2003",
+          "value": 45645.0
+        },
+        {
+          "period": "2004",
+          "value": 51272.0
+        },
+        {
+          "period": "2005",
+          "value": 57716.0
+        },
+        {
+          "period": "2006",
+          "value": 62365.0
+        },
+        {
+          "period": "2007",
+          "value": 62743.0
+        },
+        {
+          "period": "2008",
+          "value": 52347.0
+        },
+        {
+          "period": "2009",
+          "value": 36786.0
+        },
+        {
+          "period": "2010",
+          "value": 55318.0
+        },
+        {
+          "period": "2011",
+          "value": 54101.0
+        },
+        {
+          "period": "2012",
+          "value": 55021.0
+        },
+        {
+          "period": "2013",
+          "value": 60314.0
+        },
+        {
+          "period": "2014",
+          "value": 64091.0
+        },
+        {
+          "period": "2015",
+          "value": 69294.0
+        },
+        {
+          "period": "2016",
+          "value": 71753.0
+        },
+        {
+          "period": "2017",
+          "value": 75599.0
+        },
+        {
+          "period": "2018",
+          "value": 79239.0
+        },
+        {
+          "period": "2019",
+          "value": 80889.0
+        },
+        {
+          "period": "2020",
+          "value": 70669.0
+        },
+        {
+          "period": "2021",
+          "value": 83547.0
+        },
+        {
+          "period": "2022",
+          "value": 94140.0
+        },
+        {
+          "period": "2023",
+          "value": 96030.0
+        },
+        {
+          "period": "2024",
+          "value": 102527.0
+        },
+        {
+          "period": "2025",
+          "value": 114428.0
+        }
+      ]
+    },
+    {
+      "id": "recaudacion-d214a-es",
+      "title": "Excise duties and consumption taxes (D214A), ingresos de las Administraciones Públicas, España",
+      "unit": "millones de euros corrientes",
+      "source": {
+        "title": "Main national accounts tax aggregates (gov_10a_taxag)",
+        "publisher": "Eurostat",
+        "url": "https://ec.europa.eu/eurostat/databrowser/view/gov_10a_taxag/default/table?lang=en"
+      },
+      "fetchedAt": "2026-12-02",
+      "confidence": "alta",
+      "naturaleza": "observado",
+      "notes": "Dataset gov_10a_taxag de Eurostat, filtro: periodicidad anual (A), sector S13 (General government), unidad MIO_EUR (Million euro), na_item D214A («Excise duties and consumption taxes»), geo ES. El rótulo es el de la fuente, en inglés. Registro según el SEC 2010 (apartado 18.5 de los metadatos). Ningún año lleva marca de la fuente. Descargado en la sesión el 2026-12-02 de https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/gov_10a_taxag?geo=ES&sector=S13&unit=MIO_EUR&na_item=D51A_C1&na_item=D51B_C2&na_item=D211&na_item=D214A&format=JSON&lang=EN (SHA-256 del fichero leído: 672f5a3733e862f8aeadd910d4d5ca230a1bc929809b55fd8645aed15d80464e).",
+      "points": [
+        {
+          "period": "1995",
+          "value": 11402.0
+        },
+        {
+          "period": "1996",
+          "value": 12515.1
+        },
+        {
+          "period": "1997",
+          "value": 12886.7
+        },
+        {
+          "period": "1998",
+          "value": 14947.3
+        },
+        {
+          "period": "1999",
+          "value": 15894.0
+        },
+        {
+          "period": "2000",
+          "value": 16606.0
+        },
+        {
+          "period": "2001",
+          "value": 17058.0
+        },
+        {
+          "period": "2002",
+          "value": 18427.0
+        },
+        {
+          "period": "2003",
+          "value": 19596.0
+        },
+        {
+          "period": "2004",
+          "value": 20530.0
+        },
+        {
+          "period": "2005",
+          "value": 21316.0
+        },
+        {
+          "period": "2006",
+          "value": 22055.0
+        },
+        {
+          "period": "2007",
+          "value": 23371.0
+        },
+        {
+          "period": "2008",
+          "value": 23432.0
+        },
+        {
+          "period": "2009",
+          "value": 23096.0
+        },
+        {
+          "period": "2010",
+          "value": 23602.0
+        },
+        {
+          "period": "2011",
+          "value": 22794.0
+        },
+        {
+          "period": "2012",
+          "value": 22097.0
+        },
+        {
+          "period": "2013",
+          "value": 24185.0
+        },
+        {
+          "period": "2014",
+          "value": 24387.0
+        },
+        {
+          "period": "2015",
+          "value": 25514.0
+        },
+        {
+          "period": "2016",
+          "value": 25282.0
+        },
+        {
+          "period": "2017",
+          "value": 25970.0
+        },
+        {
+          "period": "2018",
+          "value": 26154.0
+        },
+        {
+          "period": "2019",
+          "value": 25580.0
+        },
+        {
+          "period": "2020",
+          "value": 22718.0
+        },
+        {
+          "period": "2021",
+          "value": 23521.0
+        },
+        {
+          "period": "2022",
+          "value": 23038.0
+        },
+        {
+          "period": "2023",
+          "value": 23913.0
+        },
+        {
+          "period": "2024",
+          "value": 26710.0
+        },
+        {
+          "period": "2025",
+          "value": 29221.0
+        }
+      ]
+    }
+  ]
+}

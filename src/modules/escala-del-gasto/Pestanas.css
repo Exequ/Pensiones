@@ -1,0 +1,41 @@
+/* Pestañas de «Escala del gasto en pensiones»: solo tokens de src/styles/tokens.css. */
+
+.pestanas {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--espacio-2);
+  margin-top: var(--espacio-6);
+  border-bottom: var(--grosor-filete) solid var(--color-tinta);
+}
+
+.pestana {
+  min-height: var(--objetivo-tactil);
+  padding: var(--espacio-2) var(--espacio-4);
+  border: var(--grosor-filete) solid var(--color-filete);
+  border-bottom: 0;
+  border-radius: var(--radio);
+  background: var(--color-papel);
+  color: var(--color-tinta);
+  font-family: var(--fuente-interfaz);
+  font-size: var(--texto-etiqueta);
+  font-weight: var(--peso-medio);
+  line-height: var(--interlineado-etiqueta);
+  text-align: left;
+  cursor: pointer;
+}
+
+.pestana:hover {
+  border-color: var(--color-tinta);
+}
+
+.pestana-activa {
+  border-color: var(--color-tinta);
+  background: var(--color-tinta);
+  color: var(--color-papel);
+  font-weight: var(--peso-semi);
+}
+
+.pestana:focus-visible {
+  outline: var(--grosor-foco) solid var(--color-acento);
+  outline-offset: var(--separacion-foco);
+}

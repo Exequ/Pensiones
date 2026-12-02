@@ -170,6 +170,12 @@ describe('tabla de aplicación (docs/revision-actuarial/aplicacion-tanda3.json)'
       'web-mitos-r11-pobreza-misma-fuente',
       'web-mitos-r11-solvencia-contrasintuitivo',
       'mito-mas-cotizantes-sistema-mas-sano',
+      // Fase RC: perímetro de la división de protección social, perímetros y criterios del numerador y
+      // del denominador, correspondencia de las categorías del SEC con los impuestos y nombre del déficit.
+      'web-rc-gf10-incluye-pensiones-denominador',
+      'web-rc-numerador-denominador-perimetros',
+      'web-rc-categorias-sec-impuestos-espana',
+      'web-rc-deficit-contributivo-definicion',
     ];
     // Cuarta tanda: salen de la lista las que cerró (docs/revision-actuarial/aplicacion-tanda4.json).
     expect(pendientes.map((c) => c.id).sort()).toEqual(

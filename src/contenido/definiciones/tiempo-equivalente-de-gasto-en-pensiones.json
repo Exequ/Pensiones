@@ -1,0 +1,74 @@
+{
+  "id": "tiempo-equivalente-de-gasto-en-pensiones",
+  "grupo": "gasto-en-pensiones",
+  "termino": "Tiempo equivalente de gasto en pensiones (cálculo propio)",
+  "texto": [
+    "Cálculo de esta web que expresa un gasto anual como el tiempo de gasto en pensiones contributivas del mismo año que tiene la misma cuantía: divide el gasto del concepto entre el gasto medio de un día en pensiones de ese año. El resultado se da en días, horas y minutos y se redondea una sola vez, al minuto más próximo.",
+    "Solo compara flujos anuales del mismo año. La duración del año es la del calendario (un año bisiesto tiene un día más). Si el concepto y las pensiones no tienen dato del mismo año, no se convierte ni se interpola. Un gasto mayor que el de las pensiones del año da más días que los del año: el resultado no se pasa a años. No se convierten saldos, como la deuda o el valor de un fondo.",
+    "Es una escala de magnitud: los gastos y las pensiones tienen finalidad y financiación distintas, y el cálculo no dice nada sobre ellas."
+  ],
+  "criterio": "El numerador y el denominador siguen criterios de registro y perímetros distintos (contabilidad nacional por función y contabilidad presupuestaria de la Seguridad Social); la conversión no los concilia.",
+  "datos": [
+    "sistema/presupuesto-ss-ejecucion.json",
+    "internacional/eurostat-cofog-espana.json#unidad-gov-10a-exp"
+  ],
+  "formula": {
+    "titulo": "Tiempo equivalente de gasto en pensiones",
+    "alcance": "completa",
+    "ecuaciones": [
+      {
+        "izquierda": { "tipo": "simbolo", "id": "t-eq" },
+        "derecha": {
+          "tipo": "cociente",
+          "numerador": { "tipo": "simbolo", "id": "g-c" },
+          "denominador": { "tipo": "simbolo", "id": "p-dia" }
+        }
+      },
+      {
+        "izquierda": { "tipo": "simbolo", "id": "p-dia" },
+        "derecha": {
+          "tipo": "cociente",
+          "numerador": { "tipo": "simbolo", "id": "p-anual" },
+          "denominador": { "tipo": "simbolo", "id": "d-anio" }
+        }
+      }
+    ],
+    "simbolos": [
+      {
+        "id": "t-eq",
+        "notacion": "T_t",
+        "nombre": "Tiempo equivalente",
+        "significado": "Tiempo de gasto en pensiones del año t que tiene la misma cuantía que el gasto del concepto; se da en días, horas y minutos.",
+        "unidad": "días"
+      },
+      {
+        "id": "g-c",
+        "notacion": "G_t",
+        "nombre": "Gasto del concepto",
+        "significado": "Gasto anual del concepto en el año t, en la misma unidad que el gasto en pensiones.",
+        "unidad": "millones de euros"
+      },
+      {
+        "id": "p-dia",
+        "notacion": "p_t",
+        "nombre": "Gasto medio diario en pensiones",
+        "significado": "Gasto anual en pensiones del año t dividido entre los días de ese año.",
+        "unidad": "millones de euros por día"
+      },
+      {
+        "id": "p-anual",
+        "notacion": "P_t",
+        "nombre": "Gasto anual en pensiones",
+        "significado": "Gasto en pensiones contributivas con complemento a mínimos del año t.",
+        "unidad": "millones de euros"
+      },
+      {
+        "id": "d-anio",
+        "notacion": "D_t",
+        "nombre": "Días del año",
+        "significado": "Número de días del año t según el calendario.",
+        "unidad": "días"
+      }
+    ]
+  }
+}

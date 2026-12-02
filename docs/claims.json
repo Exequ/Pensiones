@@ -9709,6 +9709,231 @@
       "estado": "verificada",
       "revisionActuarial": "no-requiere",
       "notas": "Reutiliza el cargador de la fase R14."
+    },
+    {
+      "id": "web-rc-cofog-definicion",
+      "texto": "La clasificación funcional COFOG la desarrolló la OCDE en 1999 y la publica la División de Estadística de las Naciones Unidas; tiene tres niveles (divisiones, grupos y clases) y las divisiones describen los grandes objetivos de las Administraciones Públicas.",
+      "ubicacion": "Página «Escala del gasto en pensiones»: definición «División de la clasificación funcional del gasto público»",
+      "datos": [
+        "internacional/eurostat-cofog-espana.json#definicion-cofog",
+        "internacional/eurostat-cofog-espana.json#niveles-cofog"
+      ],
+      "fuentes": [
+        {
+          "title": "Statistics Explained, glosario: Classification of the functions of government (COFOG)",
+          "publisher": "Eurostat",
+          "url": "https://ec.europa.eu/eurostat/statistics-explained/index.php?title=Glossary:Classification_of_the_functions_of_government_(COFOG)"
+        }
+      ],
+      "fetchedAt": "2026-12-02",
+      "estado": "verificada",
+      "revisionActuarial": "no-requiere"
+    },
+    {
+      "id": "web-rc-cofog-proteccion-social-grupos",
+      "texto": "La división de protección social de la clasificación COFOG reúne los grupos de enfermedad e incapacidad, vejez, supervivientes, familia e hijos, desempleo, vivienda y exclusión social.",
+      "ubicacion": "Página «Escala del gasto en pensiones»: nota de perímetro de la división de protección social",
+      "datos": ["internacional/eurostat-cofog-espana.json#contenido-proteccion-social-cofog"],
+      "fuentes": [
+        {
+          "title": "Statistics Explained, glosario: Classification of the functions of government (COFOG)",
+          "publisher": "Eurostat",
+          "url": "https://ec.europa.eu/eurostat/statistics-explained/index.php?title=Glossary:Classification_of_the_functions_of_government_(COFOG)"
+        }
+      ],
+      "fetchedAt": "2026-12-02",
+      "estado": "verificada",
+      "revisionActuarial": "no-requiere"
+    },
+    {
+      "id": "web-rc-cofog-sector-sec",
+      "texto": "El gasto por divisiones es el del sector Administraciones Públicas (S.13 del SEC 2010, que incluye administración central, comunidades autónomas, entidades locales y fondos de la Seguridad Social), en millones de euros corrientes y con el criterio contable del SEC 2010 y de la clasificación COFOG.",
+      "ubicacion": "Página «Escala del gasto en pensiones»: notas de perímetros y criterios distintos",
+      "datos": [
+        "internacional/eurostat-cofog-espana.json#sector-administraciones-publicas",
+        "internacional/eurostat-cofog-espana.json#criterio-contable-gov-10a-exp",
+        "internacional/eurostat-cofog-espana.json#unidad-gov-10a-exp"
+      ],
+      "fuentes": [
+        {
+          "title": "Statistics Explained, glosario: General government sector",
+          "publisher": "Eurostat",
+          "url": "https://ec.europa.eu/eurostat/statistics-explained/index.php?title=Glossary:General_government_sector"
+        },
+        {
+          "title": "General government expenditure by function (COFOG) (gov_10a_exp): metadatos de referencia",
+          "publisher": "Eurostat",
+          "url": "https://ec.europa.eu/eurostat/cache/metadata/en/gov_10a_exp_esms.htm"
+        }
+      ],
+      "fetchedAt": "2026-12-02",
+      "estado": "verificada",
+      "revisionActuarial": "no-requiere"
+    },
+    {
+      "id": "web-rc-cofog-2024-provisional",
+      "texto": "Eurostat marca como provisionales los datos de España del último año de la serie de gasto por división (2024); la serie descargada no tiene 2025.",
+      "ubicacion": "Página «Escala del gasto en pensiones»: serie de gasto por división",
+      "datos": ["internacional/eurostat-cofog-espana.json#gasto-gf10-es"],
+      "fuentes": [
+        {
+          "title": "General government expenditure by function (COFOG) (gov_10a_exp)",
+          "publisher": "Eurostat",
+          "url": "https://ec.europa.eu/eurostat/databrowser/view/gov_10a_exp/default/table?lang=en"
+        }
+      ],
+      "fetchedAt": "2026-12-02",
+      "estado": "verificada",
+      "revisionActuarial": "no-requiere",
+      "notas": "Marca «p» de la fuente en la serie descargada y nota de los metadatos sobre los datos provisionales de España."
+    },
+    {
+      "id": "web-rc-denominador-ejecucion",
+      "texto": "El denominador es la suma de las obligaciones reconocidas por las pensiones contributivas de las cinco clases y del complemento a mínimos de la ejecución del presupuesto de la Seguridad Social: la misma serie que usan «Financiación y déficit» y «La hucha», con los ejercicios de la ejecución.",
+      "ubicacion": "Página «Escala del gasto en pensiones»: denominador del conversor",
+      "datos": ["sistema/deficit-presupuestario-seguridad-social.json#obligaciones-no-financieras"],
+      "fuentes": [
+        {
+          "title": "Resumen Ejecución del Presupuesto de la Seguridad Social (Sistema de la Seguridad Social)",
+          "publisher": "Seguridad Social (Ministerio de Inclusión, Seguridad Social y Migraciones)",
+          "url": "https://www.seg-social.es/wps/portal/wss/internet/InformacionEconomicoFinanciera/393/394"
+        }
+      ],
+      "fetchedAt": "2026-12-02",
+      "estado": "verificada",
+      "revisionActuarial": "no-requiere",
+      "notas": "Cálculo propio sobre las dos filas de la ejecución; no se une a la serie de la liquidación de los años anteriores. Las filas «SUMA DE PENSIONES» y «COMPL. A MÍNIMOS PENSIONES CONTRIBUTIVAS» son filas de la tabla de ejecución (sistema/presupuesto-ss-ejecucion), que no tiene identificadores de elemento; se referencia la serie de obligaciones no financieras de la misma fuente."
+    },
+    {
+      "id": "web-rc-recaudacion-sec-base",
+      "texto": "Los ingresos por impuestos de la pestaña de recaudación son los de todas las Administraciones Públicas, con el criterio del SEC 2010; Eurostat los publica sin ajustar y rotula las cuatro categorías en inglés.",
+      "ubicacion": "Página «Escala del gasto en pensiones»: pestaña de saldo sobre ingresos por un impuesto",
+      "datos": [
+        "internacional/eurostat-recaudacion-espana.json#base-contable-gov-10a-taxag",
+        "internacional/eurostat-recaudacion-espana.json#registro-gov-10a-taxag",
+        "internacional/eurostat-recaudacion-espana.json#sector-gov-10a-taxag",
+        "internacional/eurostat-recaudacion-espana.json#sin-ajuste-gov-10a-taxag"
+      ],
+      "fuentes": [
+        {
+          "title": "Main national accounts tax aggregates (gov_10a_taxag): metadatos de referencia",
+          "publisher": "Eurostat",
+          "url": "https://ec.europa.eu/eurostat/cache/metadata/en/gov_10a_taxag_esms.htm"
+        }
+      ],
+      "fetchedAt": "2026-12-02",
+      "estado": "verificada",
+      "revisionActuarial": "no-requiere"
+    },
+    {
+      "id": "web-rc-saldo-sec-criterio",
+      "texto": "Solo la capacidad o necesidad de financiación SEC de los fondos de la Seguridad Social comparte criterio (sistema europeo de cuentas) con los ingresos por impuestos descargados; los saldos presupuestarios usan derechos y obligaciones reconocidos y los datos de la web no incluyen ingresos por impuestos con ese criterio ni con el de caja.",
+      "ubicacion": "Página «Escala del gasto en pensiones»: pestaña de saldo sobre ingresos por un impuesto",
+      "datos": [
+        "sistema/deficit-sec-fondos-seguridad-social.json#b9-mio-eur",
+        "internacional/eurostat-recaudacion-espana.json#registro-gov-10a-taxag"
+      ],
+      "fuentes": [
+        {
+          "title": "Main national accounts tax aggregates (gov_10a_taxag): metadatos de referencia",
+          "publisher": "Eurostat",
+          "url": "https://ec.europa.eu/eurostat/cache/metadata/en/gov_10a_taxag_esms.htm"
+        }
+      ],
+      "fetchedAt": "2026-12-02",
+      "estado": "verificada",
+      "revisionActuarial": "no-requiere",
+      "notas": "Cálculo propio: el resultado es «no convertible» cuando el criterio del saldo y el de los ingresos no coinciden."
+    },
+    {
+      "id": "web-rc-gf10-incluye-pensiones-denominador",
+      "texto": "La división de protección social incluye las pensiones del denominador (el gasto contributivo de la Seguridad Social con complemento a mínimos).",
+      "ubicacion": "Página «Escala del gasto en pensiones»: nota de perímetro de la división de protección social",
+      "datos": ["internacional/eurostat-cofog-espana.json#contenido-proteccion-social-cofog"],
+      "fuentes": [
+        {
+          "title": "Statistics Explained, glosario: Classification of the functions of government (COFOG)",
+          "publisher": "Eurostat",
+          "url": "https://ec.europa.eu/eurostat/statistics-explained/index.php?title=Glossary:Classification_of_the_functions_of_government_(COFOG)"
+        },
+        {
+          "title": "Resumen Ejecución del Presupuesto de la Seguridad Social (Sistema de la Seguridad Social)",
+          "publisher": "Seguridad Social (Ministerio de Inclusión, Seguridad Social y Migraciones)",
+          "url": "https://www.seg-social.es/wps/portal/wss/internet/InformacionEconomicoFinanciera/393/394"
+        }
+      ],
+      "fetchedAt": "2026-12-02",
+      "estado": "pendiente",
+      "revisionActuarial": "pendiente",
+      "preguntaActuarial": "¿Debe afirmarse que la totalidad del denominador (las cinco clases de pensión y el complemento a mínimos) está dentro de la división de protección social? Los textos descargados dicen qué grupos reúne la división (enfermedad e incapacidad, vejez, supervivientes…), pero no concilian esas partidas con las filas de la ejecución.",
+      "notas": "Afirmación sin verificar en su conjunto: la fuente dice qué grupos reúne la división, no que cada fila de la ejecución esté recogida en ella; la incapacidad permanente, la viudedad, la orfandad y el complemento a mínimos no se han conciliado con grupos concretos."
+    },
+    {
+      "id": "web-rc-numerador-denominador-perimetros",
+      "texto": "El numerador (gasto de todas las Administraciones Públicas por función, con el criterio del SEC) y el denominador (gasto contributivo de la Seguridad Social, con el criterio de la ejecución del presupuesto) tienen perímetros y criterios de registro distintos y la conversión no los concilia.",
+      "ubicacion": "Página «Escala del gasto en pensiones»: nota visible bajo el selector",
+      "datos": [
+        "internacional/eurostat-cofog-espana.json#criterio-contable-gov-10a-exp",
+        "sistema/deficit-presupuestario-seguridad-social.json#obligaciones-no-financieras"
+      ],
+      "fuentes": [
+        {
+          "title": "General government expenditure by function (COFOG) (gov_10a_exp): metadatos de referencia",
+          "publisher": "Eurostat",
+          "url": "https://ec.europa.eu/eurostat/cache/metadata/en/gov_10a_exp_esms.htm"
+        },
+        {
+          "title": "Resumen Ejecución del Presupuesto de la Seguridad Social (Sistema de la Seguridad Social)",
+          "publisher": "Seguridad Social (Ministerio de Inclusión, Seguridad Social y Migraciones)",
+          "url": "https://www.seg-social.es/wps/portal/wss/internet/InformacionEconomicoFinanciera/393/394"
+        }
+      ],
+      "fetchedAt": "2026-12-02",
+      "estado": "pendiente",
+      "revisionActuarial": "pendiente",
+      "preguntaActuarial": "¿Debe la nota decir además en qué difieren los dos criterios (por ejemplo, el tratamiento de las operaciones entre subsectores o de las cotizaciones imputadas) o basta con remitir a las definiciones?",
+      "notas": "La diferencia concreta entre los dos criterios no se ha cuantificado con las fuentes consultadas; la nota solo afirma que son distintos. Las filas «SUMA DE PENSIONES» y «COMPL. A MÍNIMOS PENSIONES CONTRIBUTIVAS» son filas de la tabla de ejecución (sistema/presupuesto-ss-ejecucion), que no tiene identificadores de elemento; se referencia la serie de obligaciones no financieras de la misma fuente."
+    },
+    {
+      "id": "web-rc-categorias-sec-impuestos-espana",
+      "texto": "Las categorías de impuestos del SEC de la fuente (renta de las personas físicas y los hogares, renta o beneficios de las sociedades, tipo IVA, impuestos especiales y sobre el consumo) no se ponen en correspondencia con los impuestos concretos del sistema tributario español.",
+      "ubicacion": "Página «Escala del gasto en pensiones»: pestaña de saldo sobre ingresos por un impuesto",
+      "datos": ["internacional/eurostat-recaudacion-espana.json#base-contable-gov-10a-taxag"],
+      "fuentes": [
+        {
+          "title": "Main national accounts tax aggregates (gov_10a_taxag)",
+          "publisher": "Eurostat",
+          "url": "https://ec.europa.eu/eurostat/databrowser/view/gov_10a_taxag/default/table?lang=en"
+        },
+        {
+          "title": "Main national accounts tax aggregates (gov_10a_taxag): metadatos de referencia",
+          "publisher": "Eurostat",
+          "url": "https://ec.europa.eu/eurostat/cache/metadata/en/gov_10a_taxag_esms.htm"
+        }
+      ],
+      "fetchedAt": "2026-12-02",
+      "estado": "pendiente",
+      "revisionActuarial": "pendiente",
+      "preguntaActuarial": "¿Puede decirse que la categoría de renta de personas físicas equivale al IRPF, la de sociedades al Impuesto sobre Sociedades, la de tipo IVA al IVA y la de impuestos especiales y sobre el consumo a los Impuestos Especiales? La fuente no establece la correspondencia y la web no la supone.",
+      "notas": "No se localizó una tabla de correspondencia oficial entre las categorías del SEC y las figuras impositivas españolas; tampoco consta qué parte de lo recaudado va a cada Administración."
+    },
+    {
+      "id": "web-rc-deficit-contributivo-definicion",
+      "texto": "La pestaña de recaudación muestra todas las definiciones de saldo del módulo de definiciones sin elegir una; el «déficit contributivo» no tiene una definición propia en el módulo y queda representado por las cuatro que ya existen.",
+      "ubicacion": "Página «Escala del gasto en pensiones»: pestaña de saldo sobre ingresos por un impuesto",
+      "datos": ["sistema/deficit-definiciones.json#saldo-presupuestario-no-financiero"],
+      "fuentes": [
+        {
+          "title": "Resumen Ejecución del Presupuesto de la Seguridad Social (Sistema de la Seguridad Social)",
+          "publisher": "Seguridad Social (Ministerio de Inclusión, Seguridad Social y Migraciones)",
+          "url": "https://www.seg-social.es/wps/portal/wss/internet/InformacionEconomicoFinanciera/393/394"
+        }
+      ],
+      "fetchedAt": "2026-12-02",
+      "estado": "pendiente",
+      "revisionActuarial": "pendiente",
+      "preguntaActuarial": "¿Qué definición o cálculo debe llamarse «déficit contributivo» (saldo no financiero, saldo no financiero menos transferencias del Estado u otro) para incluirlo con ese nombre en la pestaña?",
+      "notas": "Decisión pendiente de la consulta consolidada; la web no usa el nombre «déficit contributivo» sin su definición."
     }
   ]
 }

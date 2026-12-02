@@ -1,0 +1,52 @@
+{
+  "id": "saldo-sec-sobre-recaudacion",
+  "grupo": "deficit",
+  "termino": "Saldo SEC como porcentaje de los ingresos por un impuesto (cálculo propio)",
+  "texto": [
+    "Cálculo de esta web que divide la capacidad o necesidad de financiación de los fondos de la Seguridad Social, con el criterio del sistema europeo de cuentas, entre los ingresos por una categoría de impuestos del mismo año y con el mismo criterio. Un valor negativo indica necesidad de financiación; uno positivo, capacidad.",
+    "Solo se calcula cuando el saldo y los ingresos por impuestos son del mismo año y del mismo criterio de registro. Los saldos de la ejecución del presupuesto de la Seguridad Social usan otro criterio (derechos y obligaciones reconocidos) y no tienen ingresos por impuestos con ese criterio en los datos de esta web: no se convierten.",
+    "Es una escala de magnitud: el saldo de los fondos de la Seguridad Social y los ingresos por impuestos de todas las Administraciones Públicas tienen perímetros y finalidades distintos."
+  ],
+  "criterio": "Contabilidad nacional (SEC) en el numerador y en el denominador.",
+  "datos": [
+    "sistema/deficit-sec-fondos-seguridad-social.json#b9-mio-eur",
+    "internacional/eurostat-recaudacion-espana.json#registro-gov-10a-taxag"
+  ],
+  "formula": {
+    "titulo": "Saldo SEC sobre los ingresos por un impuesto",
+    "alcance": "completa",
+    "ecuaciones": [
+      {
+        "izquierda": { "tipo": "simbolo", "id": "r-s" },
+        "derecha": {
+          "tipo": "cociente",
+          "numerador": { "tipo": "simbolo", "id": "s-sec" },
+          "denominador": { "tipo": "simbolo", "id": "i-imp" }
+        }
+      }
+    ],
+    "simbolos": [
+      {
+        "id": "r-s",
+        "notacion": "R_t",
+        "nombre": "Saldo sobre los ingresos por impuestos",
+        "significado": "Cociente del saldo SEC y de los ingresos por la categoría de impuestos del mismo año; se muestra como porcentaje.",
+        "unidad": "porcentaje"
+      },
+      {
+        "id": "s-sec",
+        "notacion": "B_t",
+        "nombre": "Capacidad o necesidad de financiación",
+        "significado": "Saldo de los fondos de la Seguridad Social del año t con el criterio SEC; negativo si hay necesidad de financiación.",
+        "unidad": "millones de euros"
+      },
+      {
+        "id": "i-imp",
+        "notacion": "I_t",
+        "nombre": "Ingresos por impuestos",
+        "significado": "Ingresos de las Administraciones Públicas por la categoría de impuestos del año t, con el criterio SEC.",
+        "unidad": "millones de euros"
+      }
+    ]
+  }
+}

@@ -40,6 +40,9 @@ const Reformas = lazy(() => import('./reformas/Pagina'));
 /** «Mitos y realidades» se carga solo al visitarla: arrastra los cargadores de las páginas históricas. */
 const MitosYRealidades = lazy(() => import('./mitos-y-realidades/Pagina'));
 
+/** «Escala del gasto en pensiones» se carga solo al visitarla; los cuerpos de sus pestañas, al elegirlas. */
+const EscalaDelGasto = lazy(() => import('./escala-del-gasto/Pagina'));
+
 /**
  * «Metodología» se carga solo al visitarla: arrastra los recuentos calculados al compilar, el
  * registro de lecturas del motor y las tablas de datos.
@@ -58,5 +61,6 @@ export const PAGINAS: Record<SlugSeccion, ComponentType> = {
   proyecciones: Proyecciones,
   'otros-sistemas': OtrosSistemas,
   'mitos-y-realidades': MitosYRealidades,
+  'escala-del-gasto': EscalaDelGasto,
   metodologia: Metodologia,
 };

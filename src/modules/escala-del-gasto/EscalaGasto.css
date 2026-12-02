@@ -1,0 +1,68 @@
+/* Página «Escala del gasto en pensiones» (fase RC): solo tokens de src/styles/tokens.css. */
+
+.escala-panel {
+  padding-top: var(--espacio-5);
+}
+
+.escala-cargando {
+  font-family: var(--fuente-interfaz);
+  font-size: var(--texto-etiqueta);
+  color: var(--color-apagado);
+}
+
+.escala-cuerpo > * + * {
+  margin-top: var(--espacio-4);
+}
+
+.escala-controles {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--espacio-4);
+  margin-top: var(--espacio-5);
+}
+
+@media (min-width: 960px) {
+  .escala-controles {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: start;
+  }
+}
+
+.escala-notas {
+  border-top: var(--grosor-filete) solid var(--color-tinta);
+  border-bottom: var(--grosor-filete) solid var(--color-tinta);
+  padding: var(--espacio-4) 0;
+}
+
+.escala-notas h3 {
+  margin-bottom: var(--espacio-2);
+}
+
+.escala-notas ul {
+  display: grid;
+  gap: var(--espacio-2);
+  padding-left: var(--espacio-5);
+  font-family: var(--fuente-interfaz);
+  font-size: var(--texto-etiqueta);
+  line-height: var(--interlineado-etiqueta);
+  color: var(--color-tinta-2);
+}
+
+.escala-resultado {
+  font-family: var(--fuente-lectura);
+  font-weight: var(--peso-medio);
+}
+
+.escala-secundario,
+.escala-nota {
+  font-family: var(--fuente-interfaz);
+  font-size: var(--texto-etiqueta);
+  line-height: var(--interlineado-etiqueta);
+  color: var(--color-tinta-2);
+}
+
+.escala-importe {
+  margin-top: var(--espacio-7);
+  padding-top: var(--espacio-5);
+  border-top: var(--grosor-filete) solid var(--color-tinta);
+}
