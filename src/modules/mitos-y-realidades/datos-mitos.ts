@@ -12,6 +12,7 @@ import migracionesJson from '../../../data/demografia/migraciones-exterior-anual
 import hipotesisJson from '../../../data/demografia/proyecciones-hipotesis.json';
 import eurostatJson from '../../../data/internacional/eurostat-espana.json';
 import ocdeJson from '../../../data/internacional/ocde-espana.json';
+import ocdeEstudioJson from '../../../data/internacional/ocde-estudio-espana-2025-pensiones.json';
 import catalogoJson from '../../../data/mitos/afirmaciones-circulantes.json';
 import carreraJson from '../../../data/parametros/carrera-jubilacion-65.json';
 import edadOrdinariaJson from '../../../data/parametros/edad-ordinaria-jubilacion.json';
@@ -46,6 +47,10 @@ import {
   type PuntoAnual,
 } from '../../engine/series-historicas';
 import { gastoAproximadoPensiones, mesesDeGasto } from '../../engine/sistema-historico';
+import { partirPorTramos } from '../../engine/series-empalme';
+import { mesesDeFlujo } from '../../engine/transferencias';
+import { datosFilasHucha } from '../hucha/fuentes-hucha';
+import { etiquetaTramo } from '../hucha/tramos';
 import { cargarSerie, cargarSerieConCita, memorizar, validarArchivo } from '../historico/cargar';
 import { datosCotizantes } from '../historico/datos-cotizantes';
 import { datosFinanciacion } from '../historico/datos-financiacion';
@@ -63,6 +68,7 @@ import {
   EUROSTAT,
   IMPROPIOS,
   OCDE,
+  OCDE_ESTUDIO,
   PENSIONES_MINIMAS,
   PRESTAMOS,
   REGLA_REVALORIZACION,
@@ -143,6 +149,7 @@ export const datosMitos = memorizar(() => {
   const hipotesis = validarArchivo(hipotesisJson);
   const eurostat = validarArchivo(eurostatJson);
   const ocde = validarArchivo(ocdeJson);
+  const ocdeEstudio = validarArchivo(ocdeEstudioJson);
   const carrera = validarArchivo(carreraJson);
   const edadOrdinaria = validarArchivo(edadOrdinariaJson);
   const meiReglas = validarArchivo(meiReglasJson);
@@ -166,6 +173,15 @@ export const datosMitos = memorizar(() => {
   const mesesLiquidacion = mesesDeGasto(valorFondo.puntos, hucha.liquidacion.gastoPensiones.puntos);
   const mesesEjecucion = mesesDeGasto(valorFondo.puntos, gastoConComplemento);
   const mesesCatorcePagas = mesesDeGasto(valorFondo.puntos, gastoCatorcePagas);
+
+  // 1 (bis). Fondo en meses de las transferencias del Estado: la medida principal de «La hucha»
+  // (R8), con las mismas series y el mismo empalme; no se recalcula ninguna serie.
+  const empalmeTransferencias = hucha.transferenciasAnuales;
+  const mesesTransferenciasAnio = mesesDeFlujo(valorFondo.puntos, empalmeTransferencias.puntos, 12);
+  const tramosMeses = partirPorTramos(mesesTransferenciasAnio, empalmeTransferencias);
+  const tramoLiquidacion = tramosMeses.get('liquidacion') ?? [];
+  const tramoEjecucion = tramosMeses.get('ejecucion') ?? [];
+  const filasFuenteHucha = datosFilasHucha();
 
   // 2. Financiación: cotizaciones y transferencias sobre los ingresos no financieros.
   const derechos = financiacion.presupuesto.derechosNoFinancieros.puntos;
@@ -261,6 +277,20 @@ export const datosMitos = memorizar(() => {
       mesesLiquidacion,
       mesesEjecucion,
       mesesCatorcePagas,
+      mesesTransferencias: {
+        liquidacion: tramoLiquidacion,
+        ejecucion: tramoEjecucion,
+        etiquetaLiquidacion:
+          tramoLiquidacion.length === 0 ? '' : etiquetaTramo('Liquidación', tramoLiquidacion),
+        etiquetaEjecucion:
+          tramoEjecucion.length === 0 ? '' : etiquetaTramo('Ejecución', tramoEjecucion),
+        ultimo: mesesTransferenciasAnio.at(-1),
+        datos: [
+          valorFondo.dato,
+          filasFuenteHucha.transferenciasLiquidacion,
+          filasFuenteHucha.transferenciasEjecucion,
+        ] as readonly Dato[],
+      },
       datosMeses: [
         valorFondo.dato,
         hucha.liquidacion.gastoPensiones.dato,
@@ -270,7 +300,16 @@ export const datosMitos = memorizar(() => {
         hucha.pensionMediaPorClase.jubilacion.dato,
       ] as readonly Dato[],
     },
+    ocdeEstudio: {
+      brecha: cifra(ocdeEstudio, OCDE_ESTUDIO.brecha),
+      cobertura: cifra(ocdeEstudio, OCDE_ESTUDIO.cobertura),
+      transferenciasAntes: cifra(ocdeEstudio, OCDE_ESTUDIO.transferenciasAntes),
+      transferenciasDespues: cifra(ocdeEstudio, OCDE_ESTUDIO.transferenciasDespues),
+      figura: cifra(ocdeEstudio, OCDE_ESTUDIO.figura),
+      advertencia: cifra(ocdeEstudio, OCDE_ESTUDIO.advertencia),
+    },
     impuestos: {
+      deuda: hucha.deuda.finAno,
       cotizaciones: { puntos: cotizaciones, dato: financiacion.ejecucion.cotizaciones.dato },
       transferencias: financiacion.presupuesto.transferenciasEstado,
       derechos: financiacion.presupuesto.derechosNoFinancieros,

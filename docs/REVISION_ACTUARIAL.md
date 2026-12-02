@@ -72,9 +72,17 @@ Para marcar una revisión: poner `revisionActuarial: "revisada"` (o `"rechazada"
 
 **Datos**: internacional/eurostat-espana.json#pobreza-o-exclusion-total-y-ge65-pc, internacional/ocde-espana.json#oaip-total-y-ge66-z-pt-pop-sex-age
 
+### 7. `mito-mas-cotizantes-sistema-mas-sano`
+
+**Afirmación**: Afirmación circulante: «Cuantos más cotizantes por pensionista, más sano está el sistema de pensiones.» El catálogo muestra los datos y las definiciones que la condicionan; no emite veredicto.
+
+**Qué debe comprobar el actuario**: Comprobar en el artículo publicado de Garvey, Pérez-Salamero González, Ventura-Marco y Vidal-Meliá (Public Money & Management, 2023) que dice lo mismo que su documento de trabajo, la definición de la relación entre cotizantes y pensionistas de su tabla 7 y las hipótesis de valoración (tipo de descuento y revalorización de las pensiones en curso); decidir si la atribución es adecuada.
+
+**Datos**: sistema/garvey-balance-actuarial.json#ratio-cotizantes-pensionistas-2018, sistema/garvey-balance-actuarial.json#indicador-solvencia-2018
+
 ## Mortalidad en edades altas y supuestos de la OCDE
 
-### 7. `demografia-triangulacion-mortalidad-ine-tablas-recalculo-censo-2021`
+### 8. `demografia-triangulacion-mortalidad-ine-tablas-recalculo-censo-2021`
 
 **Afirmación**: Con el censo de 2021 se calcularon en 2023 nuevas series intercensales (2012-2020) y en noviembre de 2023 se publicaron las tablas de mortalidad sobre la nueva base poblacional.
 
@@ -82,7 +90,7 @@ Para marcar una revisión: poner `revisionActuarial: "revisada"` (o `"rechazada"
 
 **Datos**: demografia/triangulacion-mortalidad.json#ine-tablas-recalculo-censo-2021
 
-### 8. `internacional-ocde-supuestos-reposicion-ocde-pag-2025-politica-fiscal-constante`
+### 9. `internacional-ocde-supuestos-reposicion-ocde-pag-2025-politica-fiscal-constante`
 
 **Afirmación**: Impuestos y cotizaciones de la tasa neta: se supone que no cambian en el futuro; los parámetros de «valor» (mínimos exentos, topes de cotización) se ajustan cada año con el salario medio y los de «tipo» (escala del IRPF, tipos de cotización) no varían.
 

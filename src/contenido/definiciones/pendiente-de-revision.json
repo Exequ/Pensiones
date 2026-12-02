@@ -1,0 +1,10 @@
+{
+  "id": "pendiente-de-revision",
+  "grupo": "estado-de-la-web",
+  "termino": "Pendiente de revisión",
+  "texto": [
+    "Etiqueta que lleva una tarjeta de esta página cuando alguna de sus afirmaciones no se ha podido verificar todavía con una fuente consultada, o cuando su redacción espera todavía la revisión técnica del autor de la web.",
+    "La etiqueta se calcula a partir del registro de afirmaciones de la web. No dice si lo que muestra la tarjeta coincide o no con las fuentes: indica solo que esa revisión no ha terminado."
+  ],
+  "datos": []
+}

@@ -21,6 +21,8 @@ import {
 } from '../historico/formatos';
 import { Afirmacion, type Mito } from './Afirmacion';
 import { TablaConFuente } from './bloques';
+import { DefinicionMitos } from './DefinicionMitos';
+import { LineaOcde } from './LineaOcde';
 import { datosMitos } from './datos-mitos';
 
 interface TarjetaProps {
@@ -160,6 +162,42 @@ export function TarjetaHucha({ mito, indice, total }: TarjetaProps) {
           </>
         }
       />
+
+      <DefinicionMitos id="fondo-en-meses-de-gasto" />
+
+      {d.mesesTransferencias.ultimo === undefined ? null : (
+        <GraficoSeries
+          titulo="Valor del Fondo de Reserva, en meses de transferencias del Estado"
+          descripcion="Valor del Fondo al cierre del año dividido entre las transferencias corrientes del Estado del mismo año. Unidad: meses de transferencias."
+          series={[
+            {
+              clave: 'liquidacion',
+              etiqueta: d.mesesTransferencias.etiquetaLiquidacion,
+              puntos: d.mesesTransferencias.liquidacion,
+            },
+            {
+              clave: 'ejecucion',
+              etiqueta: d.mesesTransferencias.etiquetaEjecucion,
+              puntos: d.mesesTransferencias.ejecucion,
+            },
+          ].filter((serie) => serie.puntos.length > 0)}
+          unidadEje="Meses de transferencias"
+          incluirCero
+          decimales={2}
+          decimalesEje={1}
+          fuentes={d.mesesTransferencias.datos}
+          nota="Cálculo propio, el mismo que en la página «La hucha». Las transferencias son las corrientes del Estado y organismos autónomos de la liquidación del presupuesto (hasta el último año de ese tramo) y de la ejecución (desde el año de la ruptura de serie); las dos series no se unen en una sola línea."
+          comoLeerlo={
+            <p>
+              En {d.mesesTransferencias.ultimo.anio}, el valor del Fondo equivale a{' '}
+              {decimal2(d.mesesTransferencias.ultimo.valor)} meses de las transferencias corrientes
+              del Estado de ese año. Compara el tamaño del Fondo con otra magnitud del sistema; no
+              dice si esa relación es la adecuada ni existe una regla que la fije.
+            </p>
+          }
+        />
+      )}
+      <DefinicionMitos id="fondo-en-meses-de-transferencias" />
 
       <TablaConFuente
         titulo="Referencias del valor y de las retiradas del Fondo"
@@ -310,6 +348,30 @@ export function TarjetaImpuestos({ mito, indice, total }: TarjetaProps) {
         </p>
       </ComoLeerlo>
 
+      <GraficoSeries
+        titulo="Deuda de la Seguridad Social, a fin de año"
+        descripcion="Deuda del subsector Seguridad Social según el procedimiento de déficit excesivo. Unidad: miles de millones de euros."
+        series={[
+          { clave: 'deuda', etiqueta: 'Deuda de la Seguridad Social', puntos: d.deuda.puntos },
+        ]}
+        unidadEje="Miles de millones de euros"
+        divisorEje={1000}
+        decimalesEje={0}
+        incluirCero
+        fuentes={d.deuda.dato}
+        nota="Es el mismo dato que usa la página «La hucha». Los préstamos del Estado no son transferencias: son pasivos que se devuelven."
+        comoLeerlo={
+          <p>
+            La serie es la deuda del subsector Seguridad Social. El Banco de España atribuye su
+            variación a los préstamos que el Estado concede a la Tesorería General, y la serie no
+            desglosa por acreedor. No dice qué parte de la deuda se ha destinado a las pensiones
+            contributivas.
+          </p>
+        }
+      />
+
+      <LineaOcde con="transferencias" />
+
       <TablaConFuente
         titulo="Otras partidas que citan las fuentes, de naturaleza distinta"
         columnas={columnasPartidas}
@@ -415,6 +477,8 @@ export function TarjetaSaldo({ mito, indice, total }: TarjetaProps) {
           mismo.
         </p>
       </ComoLeerlo>
+
+      <LineaOcde con="brecha" />
 
       <p>
         Los datos recogen también una previsión de una fuente institucional que estimaba para{' '}

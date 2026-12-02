@@ -15,7 +15,11 @@ import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import path from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { ArchivoDatos, ArchivoMitos } from '../src/engine/esquema-datos.ts';
-import { FICHEROS_MITOS } from '../src/modules/mitos-y-realidades/ficheros.ts';
+import {
+  FICHEROS_GARVEY,
+  FICHEROS_MITOS,
+  FICHEROS_POBREZA,
+} from '../src/modules/mitos-y-realidades/ficheros.ts';
 import { SECCIONES } from '../src/modules/secciones.ts';
 import { textosConCifras } from './lib/textos-con-cifras.ts';
 import { valoracionesEn, veredictosEn } from './lib/valoraciones.ts';
@@ -45,7 +49,7 @@ describe('procedencia de los ficheros que usa la página', () => {
   it('el catálogo de afirmaciones se valida con su esquema', () => {
     expect(
       ArchivoMitos.parse(JSON.parse(leer('data/mitos/afirmaciones-circulantes.json'))).mitos,
-    ).toHaveLength(12);
+    ).toHaveLength(13);
   });
 
   const importesDeData = (ruta: string) =>
@@ -53,10 +57,34 @@ describe('procedencia de los ficheros que usa la página', () => {
 
   it('ningún componente de la página importa /data directamente', () => {
     for (const ruta of fuentesDe) {
-      if (ruta.endsWith('/datos-mitos.ts')) continue;
+      if (
+        ['/datos-mitos.ts', '/datos-pobreza.ts', '/datos-garvey.ts'].some((f) => ruta.endsWith(f))
+      )
+        continue;
       expect(importesDeData(ruta), ruta).toEqual([]);
     }
   });
+
+  it.each([
+    ['datos-pobreza.ts', FICHEROS_POBREZA],
+    ['datos-garvey.ts', FICHEROS_GARVEY],
+  ] as const)(
+    '%s (carga diferida) importa exactamente los ficheros que declara',
+    (modulo, declarados) => {
+      const importados = importesDeData(`${DIR}/${modulo}`)
+        .map((r) => r.replace(/^(\.\.\/)+/, ''))
+        .sort();
+      expect(importados).toEqual([...declarados].sort());
+      for (const ruta of declarados) {
+        const a = ArchivoDatos.parse(JSON.parse(leer(ruta)));
+        for (const e of [...(a.series ?? []), ...(a.data ?? [])]) {
+          expect(e.source.url, e.id).toMatch(/^https:\/\//);
+          expect(e.fetchedAt, e.id).toBeTruthy();
+          expect(confianzas, e.id).toContain(e.confidence);
+        }
+      }
+    },
+  );
 
   it('datos-mitos.ts importa exactamente los ficheros que declara', () => {
     const importados = importesDeData(`${DIR}/datos-mitos.ts`)
@@ -71,7 +99,11 @@ describe('sin cifras escritas a mano en los textos de la página', () => {
   // (algunos llevan un año o un código con cifras en el nombre).
   const ficheros = fuentesDe.filter(
     (r) =>
-      !r.endsWith('/datos-mitos.ts') && !r.endsWith('/ficheros.ts') && !r.endsWith('/ids-datos.ts'),
+      !r.endsWith('/datos-mitos.ts') &&
+      !r.endsWith('/datos-pobreza.ts') &&
+      !r.endsWith('/datos-garvey.ts') &&
+      !r.endsWith('/ficheros.ts') &&
+      !r.endsWith('/ids-datos.ts'),
   );
   it('hay ficheros que revisar', () => {
     expect(ficheros.length).toBeGreaterThan(8);
@@ -150,7 +182,10 @@ describe('catálogo de afirmaciones y tarjetas', () => {
       expect(m?.revisionActuarial, id).toBe('revisada');
       expect(m?.respuestaActuarial, id).toBe(respuesta);
     }
-    const pendientes = catalogo.mitos.filter((m) => m.revisionActuarial === 'pendiente');
+    // La afirmación nueva de la fase R11 («más cotizantes, sistema más sano») no está en la tanda 3.
+    const pendientes = catalogo.mitos.filter(
+      (m) => m.revisionActuarial === 'pendiente' && m.id !== 'mas-cotizantes-sistema-mas-sano',
+    );
     expect(pendientes.map((m) => m.id).sort()).toEqual(
       filas
         .filter((f) => f.estado === 'pendiente')
@@ -213,6 +248,7 @@ describe('claims de la página en docs/claims-web.json', () => {
     id: string;
     ubicacion: string;
     datos: string[];
+    estado?: string;
     revisionActuarial?: string;
     respuestaActuarial?: string;
     preguntaActuarial?: string;
@@ -227,6 +263,14 @@ describe('claims de la página en docs/claims-web.json', () => {
       const delas = web.filter((c) => c.ubicacion.includes(`afirmación ${i + 1} (`));
       expect(delas.length, m.id).toBeGreaterThan(0);
       for (const c of delas) {
+        // Una afirmación nueva de la tarjeta (fase R11) puede estar pendiente aunque la afirmación del
+        // catálogo esté revisada: la tarjeta lo muestra con la etiqueta «pendiente de revisión».
+        if (c.estado === 'pendiente' || c.revisionActuarial === 'pendiente') {
+          expect(m.afirmacionesPorRevisar, c.id).toContain(c.id);
+          continue;
+        }
+        // Las nuevas de la fase R11 que reutilizan datos de otras páginas no requieren revisión propia.
+        if (c.id.startsWith('web-mitos-r11-') && c.revisionActuarial === 'no-requiere') continue;
         expect(c.revisionActuarial, c.id).toBe(m.revisionActuarial);
         if (m.revisionActuarial === 'revisada') {
           expect(c.respuestaActuarial, c.id).toBe(m.respuestaActuarial);
@@ -234,6 +278,19 @@ describe('claims de la página en docs/claims-web.json', () => {
           expect(c.preguntaActuarial?.length, c.id).toBeGreaterThan(80);
         }
       }
+    });
+  });
+
+  it('la lista de afirmaciones por revisar de cada tarjeta es la que sale de docs/claims-web.json', () => {
+    const todas = (JSON.parse(leer('docs/claims-web.json')) as { claims: ClaimWeb[] }).claims;
+    catalogo.mitos.forEach((m, i) => {
+      const esperadas = todas
+        .filter((c) => c.ubicacion.startsWith('Página «Mitos y realidades»: afirmación '))
+        .filter((c) => c.ubicacion.includes(`afirmación ${i + 1} (`))
+        .filter((c) => c.estado === 'pendiente' || c.revisionActuarial === 'pendiente')
+        .map((c) => c.id)
+        .sort();
+      expect(m.afirmacionesPorRevisar, m.id).toEqual(esperadas);
     });
   });
 

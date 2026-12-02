@@ -18,6 +18,7 @@ export const GRUPOS_DEFINICION = [
   'fondo-de-reserva',
   'comparacion-internacional',
   'afiliacion-y-pensiones',
+  'estado-de-la-web',
 ] as const;
 export type GrupoDefinicion = (typeof GRUPOS_DEFINICION)[number];
 
@@ -30,31 +31,43 @@ export const PATRON_REF_DEFINICION =
 
 const Texto = z.string().trim().min(1);
 
-export const Definicion = z.strictObject({
-  /** Identificador estable: no cambia aunque cambie el texto (otras páginas lo usan). */
-  id: z.string().regex(PATRON_ID, { error: 'id con formato no válido' }),
-  grupo: z.enum(GRUPOS_DEFINICION),
-  /** Término que se define (lo que se lee en el encabezado del bloque). */
-  termino: Texto,
-  /** Párrafos de la explicación, con palabras propias: sin cifras, sin citas ni valoraciones. */
-  texto: z.array(Texto).min(1),
-  /** Qué incluye y qué no incluye la medida, y lo que las fuentes consultadas no detallan. */
-  perimetro: z
-    .strictObject({
-      incluye: z.array(Texto),
-      noIncluye: z.array(Texto),
-      sinDetalle: Texto.optional(),
-    })
-    .optional(),
-  /** Criterio contable o de medida (contabilidad presupuestaria, nacional, proyección…). */
-  criterio: Texto.optional(),
-  /** Datos que la sostienen; su fuente se abre en «Fuentes». */
-  datos: z
-    .array(z.string().regex(PATRON_REF_DEFINICION, { error: 'Referencia con formato no válido' }))
-    .min(1, { error: 'Cada definición se apoya en al menos un dato' }),
-  /** Fórmula del cálculo propio, solo con símbolos (sin cifras escritas). */
-  formula: FormulaEstructurada.optional(),
-});
+export const Definicion = z
+  .strictObject({
+    /** Identificador estable: no cambia aunque cambie el texto (otras páginas lo usan). */
+    id: z.string().regex(PATRON_ID, { error: 'id con formato no válido' }),
+    grupo: z.enum(GRUPOS_DEFINICION),
+    /** Término que se define (lo que se lee en el encabezado del bloque). */
+    termino: Texto,
+    /** Párrafos de la explicación, con palabras propias: sin cifras, sin citas ni valoraciones. */
+    texto: z.array(Texto).min(1),
+    /** Qué incluye y qué no incluye la medida, y lo que las fuentes consultadas no detallan. */
+    perimetro: z
+      .strictObject({
+        incluye: z.array(Texto),
+        noIncluye: z.array(Texto),
+        sinDetalle: Texto.optional(),
+      })
+      .optional(),
+    /** Criterio contable o de medida (contabilidad presupuestaria, nacional, proyección…). */
+    criterio: Texto.optional(),
+    /** Datos que la sostienen; su fuente se abre en «Fuentes». */
+    datos: z
+      .array(z.string().regex(PATRON_REF_DEFINICION, { error: 'Referencia con formato no válido' }))
+      .default([]),
+    /** Fórmula del cálculo propio, solo con símbolos (sin cifras escritas). */
+    formula: FormulaEstructurada.optional(),
+  })
+  .superRefine((d, ctx) => {
+    // Solo las definiciones del grupo «estado-de-la-web» (qué significa una etiqueta de la propia web)
+    // pueden no apoyarse en datos: las demás necesitan al menos uno.
+    if (d.datos.length === 0 && d.grupo !== 'estado-de-la-web') {
+      ctx.addIssue({
+        code: 'custom',
+        message: 'Cada definición se apoya en al menos un dato',
+        path: ['datos'],
+      });
+    }
+  });
 export type Definicion = z.infer<typeof Definicion>;
 
 /** Valida un registro y comprueba que su `id` coincide con el nombre del fichero. */

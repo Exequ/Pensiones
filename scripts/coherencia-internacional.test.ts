@@ -570,9 +570,9 @@ describe('estructura de los sistemas de pensiones (A3)', () => {
 
 describe('catálogo de afirmaciones circulantes (B)', () => {
   const c = ArchivoMitos.parse(leeJson('mitos', 'afirmaciones-circulantes'));
-  it('tiene entre 10 y 12 afirmaciones con identificadores únicos, pendientes o revisadas (con respuesta actuarial) y con la pregunta que se hizo', () => {
-    expect(c.mitos.length).toBe(12);
-    expect(new Set(c.mitos.map((m) => m.id)).size).toBe(12);
+  it('tiene entre 10 y 13 afirmaciones con identificadores únicos, pendientes o revisadas (con respuesta actuarial) y con la pregunta que se hizo', () => {
+    expect(c.mitos.length).toBe(13);
+    expect(new Set(c.mitos.map((m) => m.id)).size).toBe(13);
     for (const m of c.mitos) {
       expect(['pendiente', 'revisada']).toContain(m.revisionActuarial);
       expect(m.respuestaActuarial !== undefined).toBe(m.revisionActuarial === 'revisada');
@@ -602,7 +602,11 @@ describe('catálogo de afirmaciones circulantes (B)', () => {
     for (const m of c.mitos) {
       expect(m.enunciado.startsWith('«')).toBe(true);
       expect(m.enunciado.endsWith('»')).toBe(true);
-      for (const dfn of m.definiciones) expect(dfn.literal.length).toBeGreaterThan(30);
+      for (const dfn of m.definiciones) {
+        // Las definiciones sustituidas por el módulo (fase R11) no llevan literal: llevan el id.
+        if (dfn.definicionId === undefined) expect(dfn.literal?.length ?? 0).toBeGreaterThan(30);
+        else expect(dfn.literal).toBeUndefined();
+      }
     }
   });
   it('contiene las siete afirmaciones de ejemplo del encargo', () => {

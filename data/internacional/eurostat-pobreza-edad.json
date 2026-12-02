@@ -1,0 +1,442 @@
+{
+  "tipo": "datos",
+  "id": "eurostat-pobreza-edad",
+  "title": "Tasa de riesgo de pobreza por edad (Eurostat, EU-SILC), 2005-2025",
+  "description": "Tasa de riesgo de pobreza de Eurostat (ilc_li02, umbral por debajo del 60 % de la mediana de la renta equivalente) para las personas de 65 años o más y para todas las edades, en España y en la Unión Europea (27 países), con las definiciones de la propia fuente. Cada país usa su propio umbral nacional.",
+  "data": [
+    {
+      "id": "definicion-tasa-riesgo-pobreza",
+      "value": "Definición de la tasa de riesgo de pobreza de Eurostat: parte de las personas cuya renta disponible equivalente queda por debajo del umbral de riesgo de pobreza, fijado como un porcentaje de la mediana nacional.",
+      "unit": "texto",
+      "period": "2025",
+      "source": {
+        "title": "Statistics Explained, glosario: At-risk-of-poverty rate",
+        "publisher": "Eurostat",
+        "url": "https://ec.europa.eu/eurostat/statistics-explained/index.php?title=Glossary:At-risk-of-poverty_rate"
+      },
+      "fetchedAt": "2026-12-02",
+      "confidence": "alta",
+      "quote": "The at-risk-of-poverty rate is the share of people with an equivalised disposable income (after social transfer) below the at-risk-of-poverty threshold, which is set at 60 % of the national median equivalised disposable income after social transfers.",
+      "location": "Glosario de Statistics Explained, «At-risk-of-poverty rate», primer párrafo",
+      "notes": "Texto de la fuente en inglés. Descargado en la sesión el 2026-12-02 de https://ec.europa.eu/eurostat/statistics-explained/index.php?title=Glossary:At-risk-of-poverty_rate (SHA-256 del fichero leído: 8590e12eb11558030aa08c384dda8179eda768a7d87cff8c3c9adca87e3a2100)."
+    },
+    {
+      "id": "limite-indicador-pobreza",
+      "value": "Lo que no mide el indicador, según Eurostat.",
+      "unit": "texto",
+      "period": "2025",
+      "source": {
+        "title": "Statistics Explained, glosario: At-risk-of-poverty rate",
+        "publisher": "Eurostat",
+        "url": "https://ec.europa.eu/eurostat/statistics-explained/index.php?title=Glossary:At-risk-of-poverty_rate"
+      },
+      "fetchedAt": "2026-12-02",
+      "confidence": "alta",
+      "quote": "This indicator does not measure wealth or poverty, but low income in comparison to other residents in that country, which does not necessarily imply a low standard of living.",
+      "location": "Glosario de Statistics Explained, «At-risk-of-poverty rate», primer párrafo",
+      "notes": "Texto de la fuente en inglés. Descargado en la sesión el 2026-12-02 de https://ec.europa.eu/eurostat/statistics-explained/index.php?title=Glossary:At-risk-of-poverty_rate (SHA-256 del fichero leído: 8590e12eb11558030aa08c384dda8179eda768a7d87cff8c3c9adca87e3a2100)."
+    },
+    {
+      "id": "periodo-referencia-ingresos-glosario",
+      "value": "Periodo de referencia de los ingresos: un periodo fijo de doce meses, con excepciones.",
+      "unit": "texto",
+      "period": "2021",
+      "source": {
+        "title": "Statistics Explained, glosario: Equivalised disposable income",
+        "publisher": "Eurostat",
+        "url": "https://ec.europa.eu/eurostat/statistics-explained/index.php?title=Glossary:Equivalised_disposable_income"
+      },
+      "fetchedAt": "2026-12-02",
+      "confidence": "alta",
+      "quote": "The income reference period is a fixed 12-month period (such as the previous calendar or tax year) for all countries except UK for which the income reference period is the current year and Ireland (IE) for which the survey is continuous and income is collected for the last twelve months.",
+      "location": "Glosario de Statistics Explained, «Equivalised disposable income», último párrafo",
+      "notes": "Texto de la fuente en inglés. Descargado en la sesión el 2026-12-02 de https://ec.europa.eu/eurostat/statistics-explained/index.php?title=Glossary:Equivalised_disposable_income (SHA-256 del fichero leído: 5543f25a58ff97f2e75c37e17a35fe4103228412adbe760b2ded5c54c74b63b7)."
+    },
+    {
+      "id": "periodo-referencia-ingresos-eu-silc",
+      "value": "Periodo de referencia de los ingresos de EU-SILC: el año natural anterior.",
+      "unit": "texto",
+      "period": "2026",
+      "source": {
+        "title": "Income and living conditions (ilc_sieusilc): metadatos de referencia de EU-SILC",
+        "publisher": "Eurostat",
+        "url": "https://ec.europa.eu/eurostat/cache/metadata/en/ilc_sieusilc.htm"
+      },
+      "fetchedAt": "2026-12-02",
+      "confidence": "alta",
+      "quote": "For all countries, the reference period for income variables in EU-SILC is the previous calendar year.",
+      "location": "Metadatos de referencia de EU-SILC (ilc_sieusilc), apartado 5, «Reference Period»",
+      "notes": "Texto de la fuente en inglés. Descargado en la sesión el 2026-12-02 de https://ec.europa.eu/eurostat/cache/metadata/en/ilc_sieusilc.htm (SHA-256 del fichero leído: e7965d75a084f659de89c2a4da0fe9a09c2d0f455ccdb8135fe088af313468cd)."
+    },
+    {
+      "id": "comparabilidad-en-el-tiempo",
+      "value": "Desde 2005 la comparabilidad en el tiempo la asegura una fuente común, EU-SILC; entre 2001 y 2005 hay discontinuidad en las series.",
+      "unit": "texto",
+      "period": "2026",
+      "source": {
+        "title": "Income and living conditions (ilc_sieusilc): metadatos de referencia de EU-SILC",
+        "publisher": "Eurostat",
+        "url": "https://ec.europa.eu/eurostat/cache/metadata/en/ilc_sieusilc.htm"
+      },
+      "fetchedAt": "2026-12-02",
+      "confidence": "alta",
+      "quote": "Since 2005, comparability over time has been ensured by a common data source, EU-SILC. Due to the transition between the end of the European Community Household Panel (ECHP) and the start of the EU-SILC, there were disruptions in series between 2001 and 2005.",
+      "location": "Metadatos de referencia de EU-SILC (ilc_sieusilc), apartado 15.2, «Comparability - over time»",
+      "notes": "Texto de la fuente en inglés. Por eso solo se publican los años desde 2005. Descargado en la sesión el 2026-12-02 de https://ec.europa.eu/eurostat/cache/metadata/en/ilc_sieusilc.htm (SHA-256 del fichero leído: e7965d75a084f659de89c2a4da0fe9a09c2d0f455ccdb8135fe088af313468cd)."
+    },
+    {
+      "id": "escala-equivalencia",
+      "value": "Escala de equivalencia que usa Eurostat: la escala modificada de la OCDE.",
+      "unit": "texto",
+      "period": "2021",
+      "source": {
+        "title": "Statistics Explained, glosario: Equivalised disposable income",
+        "publisher": "Eurostat",
+        "url": "https://ec.europa.eu/eurostat/statistics-explained/index.php?title=Glossary:Equivalised_disposable_income"
+      },
+      "fetchedAt": "2026-12-02",
+      "confidence": "alta",
+      "quote": "using the so-called modified OECD equivalence scale",
+      "location": "Glosario de Statistics Explained, «Equivalised disposable income»",
+      "notes": "Texto de la fuente en inglés. Descargado en la sesión el 2026-12-02 de https://ec.europa.eu/eurostat/statistics-explained/index.php?title=Glossary:Equivalised_disposable_income (SHA-256 del fichero leído: 5543f25a58ff97f2e75c37e17a35fe4103228412adbe760b2ded5c54c74b63b7)."
+    }
+  ],
+  "series": [
+    {
+      "id": "riesgo-pobreza-ge65-es",
+      "title": "Tasa de riesgo de pobreza (umbral «Below 60%» de la «Median equivalised income»; 65 años o más; España)",
+      "unit": "% de la población de esa edad",
+      "source": {
+        "title": "At-risk-of-poverty rate by poverty threshold, age and sex - EU-SILC and ECHP surveys (ilc_li02)",
+        "publisher": "Eurostat",
+        "url": "https://ec.europa.eu/eurostat/databrowser/view/ilc_li02/default/table?lang=en"
+      },
+      "fetchedAt": "2026-12-02",
+      "confidence": "alta",
+      "naturaleza": "observado",
+      "notes": "Dataset ilc_li02 de Eurostat, filtro: periodicidad anual (A), estadístico «MED_EI» (Median equivalised income), umbral «B_60» (Below 60%), sexo T (total), unidad PC (Percentage), edad Y_GE65, geo ES. Las demás cifras del dataset (otros umbrales y la media en lugar de la mediana) no se descargan, para no mezclar umbrales. Descargado en la sesión el 2026-12-02 de https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/ilc_li02?geo=ES&geo=EU27_2020&age=Y_GE65&age=TOTAL&sex=T&unit=PC&format=JSON&lang=EN (SHA-256 del fichero leído: 8b5ac3b660c899c891eb0f53cdfc75262a3df863120cffe2d6b46a57e13dd6f2).",
+      "points": [
+        {
+          "period": "2005",
+          "value": 28.8
+        },
+        {
+          "period": "2006",
+          "value": 29.3
+        },
+        {
+          "period": "2007",
+          "value": 26.1
+        },
+        {
+          "period": "2008",
+          "value": 25.5
+        },
+        {
+          "period": "2009",
+          "value": 23.8
+        },
+        {
+          "period": "2010",
+          "value": 21.8
+        },
+        {
+          "period": "2011",
+          "value": 19.8
+        },
+        {
+          "period": "2012",
+          "value": 14.8
+        },
+        {
+          "period": "2013",
+          "value": 12.7
+        },
+        {
+          "period": "2014",
+          "value": 11.4
+        },
+        {
+          "period": "2015",
+          "value": 12.3
+        },
+        {
+          "period": "2016",
+          "value": 13.0
+        },
+        {
+          "period": "2017",
+          "value": 14.8
+        },
+        {
+          "period": "2018",
+          "value": 15.6
+        },
+        {
+          "period": "2019",
+          "value": 14.5
+        },
+        {
+          "period": "2020",
+          "value": 18.8
+        },
+        {
+          "period": "2021",
+          "value": 17.5
+        },
+        {
+          "period": "2022",
+          "value": 18.7
+        },
+        {
+          "period": "2023",
+          "value": 18.3
+        },
+        {
+          "period": "2024",
+          "value": 16.9
+        },
+        {
+          "period": "2025",
+          "value": 16.4
+        }
+      ]
+    },
+    {
+      "id": "riesgo-pobreza-total-es",
+      "title": "Tasa de riesgo de pobreza (umbral «Below 60%» de la «Median equivalised income»; todas las edades; España)",
+      "unit": "% de la población de esa edad",
+      "source": {
+        "title": "At-risk-of-poverty rate by poverty threshold, age and sex - EU-SILC and ECHP surveys (ilc_li02)",
+        "publisher": "Eurostat",
+        "url": "https://ec.europa.eu/eurostat/databrowser/view/ilc_li02/default/table?lang=en"
+      },
+      "fetchedAt": "2026-12-02",
+      "confidence": "alta",
+      "naturaleza": "observado",
+      "notes": "Dataset ilc_li02 de Eurostat, filtro: periodicidad anual (A), estadístico «MED_EI» (Median equivalised income), umbral «B_60» (Below 60%), sexo T (total), unidad PC (Percentage), edad TOTAL, geo ES. Las demás cifras del dataset (otros umbrales y la media en lugar de la mediana) no se descargan, para no mezclar umbrales. Descargado en la sesión el 2026-12-02 de https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/ilc_li02?geo=ES&geo=EU27_2020&age=Y_GE65&age=TOTAL&sex=T&unit=PC&format=JSON&lang=EN (SHA-256 del fichero leído: 8b5ac3b660c899c891eb0f53cdfc75262a3df863120cffe2d6b46a57e13dd6f2).",
+      "points": [
+        {
+          "period": "2005",
+          "value": 20.1
+        },
+        {
+          "period": "2006",
+          "value": 20.3
+        },
+        {
+          "period": "2007",
+          "value": 19.7
+        },
+        {
+          "period": "2008",
+          "value": 19.8
+        },
+        {
+          "period": "2009",
+          "value": 20.4
+        },
+        {
+          "period": "2010",
+          "value": 20.7
+        },
+        {
+          "period": "2011",
+          "value": 20.6
+        },
+        {
+          "period": "2012",
+          "value": 20.8
+        },
+        {
+          "period": "2013",
+          "value": 20.4
+        },
+        {
+          "period": "2014",
+          "value": 22.2
+        },
+        {
+          "period": "2015",
+          "value": 22.1
+        },
+        {
+          "period": "2016",
+          "value": 22.3
+        },
+        {
+          "period": "2017",
+          "value": 21.6
+        },
+        {
+          "period": "2018",
+          "value": 21.5
+        },
+        {
+          "period": "2019",
+          "value": 20.7
+        },
+        {
+          "period": "2020",
+          "value": 21.0
+        },
+        {
+          "period": "2021",
+          "value": 21.7
+        },
+        {
+          "period": "2022",
+          "value": 20.4
+        },
+        {
+          "period": "2023",
+          "value": 20.2
+        },
+        {
+          "period": "2024",
+          "value": 19.7
+        },
+        {
+          "period": "2025",
+          "value": 19.5
+        }
+      ]
+    },
+    {
+      "id": "riesgo-pobreza-ge65-ue27",
+      "title": "Tasa de riesgo de pobreza (umbral «Below 60%» de la «Median equivalised income»; 65 años o más; Unión Europea (27 países))",
+      "unit": "% de la población de esa edad",
+      "source": {
+        "title": "At-risk-of-poverty rate by poverty threshold, age and sex - EU-SILC and ECHP surveys (ilc_li02)",
+        "publisher": "Eurostat",
+        "url": "https://ec.europa.eu/eurostat/databrowser/view/ilc_li02/default/table?lang=en"
+      },
+      "fetchedAt": "2026-12-02",
+      "confidence": "alta",
+      "naturaleza": "observado",
+      "notes": "Dataset ilc_li02 de Eurostat, filtro: periodicidad anual (A), estadístico «MED_EI» (Median equivalised income), umbral «B_60» (Below 60%), sexo T (total), unidad PC (Percentage), edad Y_GE65, geo EU27_2020. Las demás cifras del dataset (otros umbrales y la media en lugar de la mediana) no se descargan, para no mezclar umbrales. Descargado en la sesión el 2026-12-02 de https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/ilc_li02?geo=ES&geo=EU27_2020&age=Y_GE65&age=TOTAL&sex=T&unit=PC&format=JSON&lang=EN (SHA-256 del fichero leído: 8b5ac3b660c899c891eb0f53cdfc75262a3df863120cffe2d6b46a57e13dd6f2).",
+      "points": [
+        {
+          "period": "2013",
+          "value": 13.3
+        },
+        {
+          "period": "2014",
+          "value": 13.2
+        },
+        {
+          "period": "2015",
+          "value": 13.7
+        },
+        {
+          "period": "2016",
+          "value": 14.3
+        },
+        {
+          "period": "2017",
+          "value": 14.7
+        },
+        {
+          "period": "2018",
+          "value": 15.5
+        },
+        {
+          "period": "2019",
+          "value": 16.0
+        },
+        {
+          "period": "2020",
+          "value": 17.0
+        },
+        {
+          "period": "2021",
+          "value": 16.7
+        },
+        {
+          "period": "2022",
+          "value": 17.3
+        },
+        {
+          "period": "2023",
+          "value": 16.6
+        },
+        {
+          "period": "2024",
+          "value": 16.6
+        },
+        {
+          "period": "2025",
+          "value": 16.3
+        }
+      ]
+    },
+    {
+      "id": "riesgo-pobreza-total-ue27",
+      "title": "Tasa de riesgo de pobreza (umbral «Below 60%» de la «Median equivalised income»; todas las edades; Unión Europea (27 países))",
+      "unit": "% de la población de esa edad",
+      "source": {
+        "title": "At-risk-of-poverty rate by poverty threshold, age and sex - EU-SILC and ECHP surveys (ilc_li02)",
+        "publisher": "Eurostat",
+        "url": "https://ec.europa.eu/eurostat/databrowser/view/ilc_li02/default/table?lang=en"
+      },
+      "fetchedAt": "2026-12-02",
+      "confidence": "alta",
+      "naturaleza": "observado",
+      "notes": "Dataset ilc_li02 de Eurostat, filtro: periodicidad anual (A), estadístico «MED_EI» (Median equivalised income), umbral «B_60» (Below 60%), sexo T (total), unidad PC (Percentage), edad TOTAL, geo EU27_2020. Las demás cifras del dataset (otros umbrales y la media en lugar de la mediana) no se descargan, para no mezclar umbrales. Descargado en la sesión el 2026-12-02 de https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/ilc_li02?geo=ES&geo=EU27_2020&age=Y_GE65&age=TOTAL&sex=T&unit=PC&format=JSON&lang=EN (SHA-256 del fichero leído: 8b5ac3b660c899c891eb0f53cdfc75262a3df863120cffe2d6b46a57e13dd6f2).",
+      "points": [
+        {
+          "period": "2013",
+          "value": 16.8
+        },
+        {
+          "period": "2014",
+          "value": 17.3
+        },
+        {
+          "period": "2015",
+          "value": 17.4
+        },
+        {
+          "period": "2016",
+          "value": 17.5
+        },
+        {
+          "period": "2017",
+          "value": 16.9
+        },
+        {
+          "period": "2018",
+          "value": 16.8
+        },
+        {
+          "period": "2019",
+          "value": 16.5
+        },
+        {
+          "period": "2020",
+          "value": 16.7
+        },
+        {
+          "period": "2021",
+          "value": 16.8
+        },
+        {
+          "period": "2022",
+          "value": 16.5
+        },
+        {
+          "period": "2023",
+          "value": 16.2
+        },
+        {
+          "period": "2024",
+          "value": 16.2
+        },
+        {
+          "period": "2025",
+          "value": 16.3
+        }
+      ]
+    }
+  ]
+}

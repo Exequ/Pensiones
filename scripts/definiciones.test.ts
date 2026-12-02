@@ -105,6 +105,7 @@ describe('módulo de definiciones', () => {
       'comparacion-internacional',
       'contabilidad',
       'deficit',
+      'estado-de-la-web',
       'fondo-de-reserva',
       'gasto-en-pensiones',
     ]);

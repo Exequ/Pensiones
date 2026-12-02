@@ -97,3 +97,28 @@
   gap: var(--espacio-3);
   margin-top: var(--espacio-5);
 }
+
+.mito-revision {
+  margin-top: var(--espacio-3);
+  font-family: var(--fuente-interfaz);
+  font-size: var(--texto-etiqueta);
+  line-height: var(--interlineado-etiqueta);
+}
+
+.mito-revision summary {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--objetivo-tactil);
+  padding: 0 var(--espacio-3);
+  border: var(--grosor-filete) solid var(--color-apagado);
+  color: var(--color-tinta-2);
+  cursor: pointer;
+}
+
+.mito-revision[open] > :not(summary) {
+  margin-top: var(--espacio-3);
+}
+
+.mito-ocde {
+  margin-top: var(--espacio-5);
+}

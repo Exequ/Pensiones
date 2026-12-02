@@ -134,7 +134,9 @@ describe('tabla de aplicación (docs/revision-actuarial/aplicacion-tanda3.json)'
     // (tabla 9 de la ficha de España, cinco preguntas de diseño y su origen, equivalencia de la medida
     // de la OCDE con su tabla 8.2, fuentes que no se pudieron consultar y capítulo de Vidal-Meliá),
     // más las ocho de la fase R14 (serie larga y su día de referencia, diciembre de 2021, efecto
-    // sustitución y sus factores, población × tasa, cortes no aditivos y contrato y jornada).
+    // sustitución y sus factores, población × tasa, cortes no aditivos y contrato y jornada), más las
+    // seis de la fase R11 (lectura de la OCDE en dos tarjetas, pobreza de Eurostat y del INE y la
+    // lectura de unos autores sobre el indicador de solvencia) y la afirmación nueva del catálogo.
     const web = [
       'web-mitos-jubilados-marco',
       'web-mitos-pobreza',
@@ -161,6 +163,13 @@ describe('tabla de aplicación (docs/revision-actuarial/aplicacion-tanda3.json)'
       'web-r14-poblacion-tasa',
       'web-r14-serie-larga-cociente',
       'web-r14-serie-larga-dia-uno',
+      'web-mitos-r11-ocde-transferencias',
+      'web-mitos-r11-ocde-brecha',
+      'web-mitos-r11-pobreza-eurostat',
+      'web-mitos-r11-pobreza-ine',
+      'web-mitos-r11-pobreza-misma-fuente',
+      'web-mitos-r11-solvencia-contrasintuitivo',
+      'mito-mas-cotizantes-sistema-mas-sano',
     ];
     // Cuarta tanda: salen de la lista las que cerró (docs/revision-actuarial/aplicacion-tanda4.json).
     expect(pendientes.map((c) => c.id).sort()).toEqual(

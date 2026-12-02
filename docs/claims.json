@@ -1870,6 +1870,26 @@
       "respuestaActuarial": "Tanda 3, parte B, n.º 29"
     },
     {
+      "id": "mito-mas-cotizantes-sistema-mas-sano",
+      "texto": "Afirmación circulante: «Cuantos más cotizantes por pensionista, más sano está el sistema de pensiones.» El catálogo muestra los datos y las definiciones que la condicionan; no emite veredicto.",
+      "ubicacion": "Catálogo de afirmaciones circulantes (Fase 1C)",
+      "datos": [
+        "sistema/garvey-balance-actuarial.json#ratio-cotizantes-pensionistas-2018",
+        "sistema/garvey-balance-actuarial.json#indicador-solvencia-2018"
+      ],
+      "fuentes": [
+        {
+          "title": "Garvey, A. M.; Pérez-Salamero González, J. M.; Ventura-Marco, M.; Vidal-Meliá, C.: «From “Table 29” to the actuarial balance sheet: is it really that big a leap?», documento de trabajo del ICAE n.º 2105 (marzo de 2021)",
+          "publisher": "Instituto Complutense de Análisis Económico (ICAE), Universidad Complutense de Madrid",
+          "url": "https://docta.ucm.es/entities/publication/e14015d6-dcbb-42c6-8608-b1de3fe3dfaf"
+        }
+      ],
+      "fetchedAt": "2026-11-11",
+      "estado": "pendiente",
+      "revisionActuarial": "pendiente",
+      "preguntaActuarial": "Comprobar en el artículo publicado de Garvey, Pérez-Salamero González, Ventura-Marco y Vidal-Meliá (Public Money & Management, 2023) que dice lo mismo que su documento de trabajo, la definición de la relación entre cotizantes y pensionistas de su tabla 7 y las hipótesis de valoración (tipo de descuento y revalorización de las pensiones en curso); decidir si la atribución es adecuada."
+    },
+    {
       "id": "norma-ley-26-1985",
       "texto": "Eleva la carencia de jubilación a quince años, amplía el periodo de cálculo de la base reguladora a los últimos ocho años (96 meses entre 112) y establece la revalorización anual según el IPC previsto.",
       "ubicacion": "Módulo «Reformas» (cronología)",
@@ -9486,6 +9506,209 @@
       "revisionActuarial": "pendiente",
       "preguntaActuarial": "¿Conviene mostrar también el cociente con la pensión de las bajas deflactada por la revalorización acumulada, o con altas y bajas por cohorte?",
       "notas": "Descripción del mecanismo con palabras propias: la revalorización anual de las pensiones en vigor consta en data/parametros/revalorizacion-general.json y la definición de altas, en la nota de la estadística PEN."
+    },
+    {
+      "id": "web-mitos-r11-hucha-meses-transferencias",
+      "texto": "Se muestra el valor del Fondo de Reserva en meses de las transferencias corrientes del Estado del mismo año, con el mismo cálculo y las mismas series que la página «La hucha» (liquidación hasta el último año de ese tramo y ejecución después, sin unirlas).",
+      "ubicacion": "Página «Mitos y realidades»: afirmación 1 (la hucha)",
+      "datos": [
+        "sistema/fondo-reserva-series.json#valor-fin-ano",
+        "sistema/deficit-presupuestario-seguridad-social.json#transferencias-estado-corrientes"
+      ],
+      "fuentes": [
+        {
+          "title": "Informe a las Cortes Generales del Fondo de Reserva de la Seguridad Social",
+          "publisher": "Seguridad Social (Ministerio de Inclusión, Seguridad Social y Migraciones)",
+          "url": "https://www.seg-social.es/"
+        }
+      ],
+      "fetchedAt": "2026-12-02",
+      "estado": "verificada",
+      "revisionActuarial": "no-requiere",
+      "notas": "Reutiliza el cargador de la página «La hucha» (fase R8, afirmación web-hucha-meses-transferencias)."
+    },
+    {
+      "id": "web-mitos-r11-impuestos-deuda",
+      "texto": "Se muestra la deuda del subsector Seguridad Social según el procedimiento de déficit excesivo a fin de año (Banco de España), que el propio Banco de España atribuye a los préstamos del Estado a la Tesorería General; la serie no desglosa por acreedor.",
+      "ubicacion": "Página «Mitos y realidades»: afirmación 2 (las pensiones y los impuestos)",
+      "datos": ["sistema/deuda-pde-seguridad-social.json#deuda-pde-fin-ano"],
+      "fuentes": [
+        {
+          "title": "Boletín Estadístico: Deuda PDE. Admón. Seguridad Social (DTNPDE2010_P00000_PS_ASG)",
+          "publisher": "Banco de España",
+          "url": "https://app.bde.es/bierest/resources/srdatosapp/listaSeries?idioma=es&series=DTNPDE2010_P00000_PS_ASG&rango=MAX"
+        }
+      ],
+      "fetchedAt": "2026-12-02",
+      "estado": "verificada",
+      "revisionActuarial": "no-requiere",
+      "notas": "Misma serie que la página «La hucha» (fase R8)."
+    },
+    {
+      "id": "web-mitos-r11-ocde-transferencias",
+      "texto": "Según el Estudio Económico de España 2025 de la OCDE, las cotizaciones cubren una parte de los pagos anuales por pensiones y el resto se cubre sobre todo con transferencias del Tesoro, que pasaron de una cifra en 2019 a otra en 2024 (cifras del documento, con su página en «Fuentes»).",
+      "ubicacion": "Página «Mitos y realidades»: afirmación 2 (las pensiones y los impuestos)",
+      "datos": [
+        "internacional/ocde-estudio-espana-2025-pensiones.json#cobertura-con-cotizaciones",
+        "internacional/ocde-estudio-espana-2025-pensiones.json#transferencias-tesoro-2019",
+        "internacional/ocde-estudio-espana-2025-pensiones.json#transferencias-tesoro-2024"
+      ],
+      "fuentes": [
+        {
+          "title": "OECD Economic Surveys: Spain 2025 (OECD Publishing, París, vol. 2025/22)",
+          "publisher": "OCDE (Organización para la Cooperación y el Desarrollo Económicos)",
+          "url": "https://doi.org/10.1787/abc5c435-en"
+        }
+      ],
+      "fetchedAt": "2026-12-02",
+      "estado": "verificada",
+      "revisionActuarial": "pendiente",
+      "preguntaActuarial": "¿Es correcto presentar como lectura de la OCDE la cobertura de los pagos por pensiones con cotizaciones y las transferencias del Tesoro, sin contrastarla con las transferencias de la ejecución del presupuesto de la Seguridad Social que muestra la tarjeta (el documento no detalla qué transferencias cuenta ni si «EU 15.6 billion» es una errata por euros)?",
+      "notas": "Las cifras se leen en el PDF aportado a mano (página 50 del PDF) y no se concilian con las de la ejecución del presupuesto: la OCDE no detalla su base."
+    },
+    {
+      "id": "web-mitos-r11-ocde-brecha",
+      "texto": "Según el Estudio Económico de España 2025 de la OCDE, que cita estimaciones de la AIReF y del FMI, la brecha entre el gasto en pensiones y las cotizaciones sociales se ampliará en las dos próximas décadas sin nuevas reformas, y si los déficits de pensiones se siguen cubriendo con ingresos generales, mantener las prestaciones se hará a costa de otras prioridades. Es una lectura de la OCDE.",
+      "ubicacion": "Página «Mitos y realidades»: afirmación 5 (déficit)",
+      "datos": [
+        "internacional/ocde-estudio-espana-2025-pensiones.json#brecha-gasto-cotizaciones",
+        "internacional/ocde-estudio-espana-2025-pensiones.json#advertencia-prioridades",
+        "internacional/ocde-estudio-espana-2025-pensiones.json#figura-financiacion-pensiones"
+      ],
+      "fuentes": [
+        {
+          "title": "OECD Economic Surveys: Spain 2025 (OECD Publishing, París, vol. 2025/22)",
+          "publisher": "OCDE (Organización para la Cooperación y el Desarrollo Económicos)",
+          "url": "https://doi.org/10.1787/abc5c435-en"
+        }
+      ],
+      "fetchedAt": "2026-12-02",
+      "estado": "verificada",
+      "revisionActuarial": "pendiente",
+      "preguntaActuarial": "¿Encaja la lectura de la OCDE sobre la brecha entre gasto en pensiones y cotizaciones en la tarjeta del saldo del sistema, dado que la OCDE cita a la AIReF y que habla de gasto y cotizaciones, no de las tres medidas de saldo que muestra la tarjeta?",
+      "notas": "La figura 1.17, panel B, se cita sin reproducir sus valores."
+    },
+    {
+      "id": "web-mitos-r11-pobreza-eurostat",
+      "texto": "Se muestra la tasa de riesgo de pobreza de Eurostat por edad (65 años o más y todas las edades) para España y la Unión Europea desde el primer año comparable de la encuesta; el umbral es un porcentaje de la mediana nacional de la renta disponible equivalente, y los ingresos son los del año natural anterior al de la encuesta (definiciones de Eurostat citadas en «Fuentes»).",
+      "ubicacion": "Página «Mitos y realidades»: afirmación 8 (pobreza de los mayores)",
+      "datos": [
+        "internacional/eurostat-pobreza-edad.json#definicion-tasa-riesgo-pobreza",
+        "internacional/eurostat-pobreza-edad.json#periodo-referencia-ingresos-eu-silc",
+        "internacional/eurostat-pobreza-edad.json#comparabilidad-en-el-tiempo"
+      ],
+      "fuentes": [
+        {
+          "title": "At-risk-of-poverty rate by poverty threshold, age and sex - EU-SILC and ECHP surveys (ilc_li02)",
+          "publisher": "Eurostat",
+          "url": "https://ec.europa.eu/eurostat/databrowser/view/ilc_li02/default/table?lang=en"
+        },
+        {
+          "title": "Statistics Explained, glosario: At-risk-of-poverty rate",
+          "publisher": "Eurostat",
+          "url": "https://ec.europa.eu/eurostat/statistics-explained/index.php?title=Glossary:At-risk-of-poverty_rate"
+        }
+      ],
+      "fetchedAt": "2026-12-02",
+      "estado": "verificada",
+      "revisionActuarial": "pendiente",
+      "preguntaActuarial": "¿Es adecuado presentar la tasa de riesgo de pobreza de Eurostat (umbral relativo a la mediana nacional) sin ajustar por la composición de los hogares de los mayores ni por el alquiler imputado, que los textos consultados de Eurostat no mencionan?"
+    },
+    {
+      "id": "web-mitos-r11-pobreza-ine",
+      "texto": "Se muestra la tasa de riesgo de pobreza de la Encuesta de Condiciones de Vida del INE para las personas de 65 y más años y para todas las edades, sin alquiler imputado, y para las de 65 y más con alquiler imputado en otro gráfico; el umbral es un porcentaje de la mediana de los ingresos por unidad de consumo, calculado con los ingresos del año anterior (metodología del INE, citada en «Fuentes»).",
+      "ubicacion": "Página «Mitos y realidades»: afirmación 8 (pobreza de los mayores)",
+      "datos": [
+        "demografia/ine-ecv-pobreza-edad.json#definicion-tasa-riesgo-pobreza-ine",
+        "demografia/ine-ecv-pobreza-edad.json#referencia-ingresos-ine",
+        "demografia/ine-ecv-pobreza-edad.json#alquiler-imputado-ine"
+      ],
+      "fuentes": [
+        {
+          "title": "Encuesta de Condiciones de Vida: tasa de riesgo de pobreza por edad y sexo (tabla 29281)",
+          "publisher": "Instituto Nacional de Estadística (INE)",
+          "url": "https://www.ine.es/jaxiT3/Tabla.htm?t=29281"
+        },
+        {
+          "title": "Encuesta de Condiciones de Vida: metodología (revisada en 2026)",
+          "publisher": "Instituto Nacional de Estadística (INE)",
+          "url": "https://www.ine.es/daco/daco42/condivi/ecv_metodo.pdf"
+        }
+      ],
+      "fetchedAt": "2026-12-02",
+      "estado": "verificada",
+      "revisionActuarial": "pendiente",
+      "preguntaActuarial": "¿Es correcto comparar la serie de mayores con la de todas las edades sin alquiler imputado (mismo umbral) y presentar aparte, sin compararla, la de mayores con alquiler imputado, que el INE publica con su propio umbral y sin la serie de todas las edades en la tabla consultada?",
+      "notas": "La tabla 29281 se descargó el mismo día; el INE rotula el año como el de la entrevista y la renta como la del año anterior."
+    },
+    {
+      "id": "web-mitos-r11-pobreza-misma-fuente",
+      "texto": "Cada gráfico de pobreza usa una sola fuente (Eurostat o INE) y esta web no concilia sus series; los dos primeros gráficos de cada fuente comparan mayores con todas las edades con el mismo umbral de esa fuente.",
+      "ubicacion": "Página «Mitos y realidades»: afirmación 8 (pobreza de los mayores)",
+      "datos": [
+        "internacional/eurostat-pobreza-edad.json#definicion-tasa-riesgo-pobreza",
+        "demografia/ine-ecv-pobreza-edad.json#definicion-tasa-riesgo-pobreza-ine"
+      ],
+      "fuentes": [
+        {
+          "title": "At-risk-of-poverty rate by poverty threshold, age and sex - EU-SILC and ECHP surveys (ilc_li02)",
+          "publisher": "Eurostat",
+          "url": "https://ec.europa.eu/eurostat/databrowser/view/ilc_li02/default/table?lang=en"
+        },
+        {
+          "title": "Encuesta de Condiciones de Vida: metodología (revisada en 2026)",
+          "publisher": "Instituto Nacional de Estadística (INE)",
+          "url": "https://www.ine.es/daco/daco42/condivi/ecv_metodo.pdf"
+        }
+      ],
+      "fetchedAt": "2026-12-02",
+      "estado": "pendiente",
+      "revisionActuarial": "pendiente",
+      "preguntaActuarial": "¿Debe afirmarse que, para la UE-27, la cifra de Eurostat de los mayores y la de todas las edades usan «el mismo umbral»? Los textos descargados describen el umbral nacional, pero no detallan cómo se calcula el agregado de la Unión Europea.",
+      "notas": "Afirmación sin verificar: la fuente descargada no dice cómo se construye el umbral del agregado europeo."
+    },
+    {
+      "id": "web-mitos-r11-solvencia-contrasintuitivo",
+      "texto": "Según un documento de trabajo de Garvey, Pérez-Salamero González, Ventura-Marco y Vidal-Meliá sobre el balance actuarial del sistema español, el indicador de solvencia (cociente entre activos y pasivos) empeora entre los dos años de su tabla de indicadores aunque mejora la relación entre cotizantes y pensionistas; los autores lo atribuyen a un desequilibrio actuarial estructural y lo obtienen con sus hipótesis de mejor estimación.",
+      "ubicacion": "Página «Mitos y realidades»: afirmación 13 (más cotizantes, sistema más sano)",
+      "datos": [
+        "sistema/garvey-balance-actuarial.json#relacion-contrasintuitiva",
+        "sistema/garvey-balance-actuarial.json#explicacion-desequilibrio",
+        "sistema/garvey-balance-actuarial.json#ratio-cotizantes-pensionistas-2018",
+        "sistema/garvey-balance-actuarial.json#indicador-solvencia-2018"
+      ],
+      "fuentes": [
+        {
+          "title": "Garvey, A. M.; Pérez-Salamero González, J. M.; Ventura-Marco, M.; Vidal-Meliá, C.: «From “Table 29” to the actuarial balance sheet: is it really that big a leap?», documento de trabajo del ICAE n.º 2105 (marzo de 2021)",
+          "publisher": "Instituto Complutense de Análisis Económico (ICAE), Universidad Complutense de Madrid",
+          "url": "https://docta.ucm.es/entities/publication/e14015d6-dcbb-42c6-8608-b1de3fe3dfaf"
+        }
+      ],
+      "fetchedAt": "2026-12-02",
+      "estado": "pendiente",
+      "revisionActuarial": "pendiente",
+      "preguntaActuarial": "¿Puede atribuirse esta lectura a los autores con la versión de documento de trabajo (ICAE, 2021), dado que no se ha podido leer el artículo publicado en Public Money & Management (2023)? ¿Qué hipótesis de valoración (tipo de descuento, revalorización de las pensiones en curso) condicionan que el indicador empeore aunque suba la relación entre cotizantes y pensionistas?",
+      "notas": "Afirmación sin verificar en el artículo publicado: el editor devuelve 403. Se lee en el documento de trabajo de 2021 de los mismos autores (páginas 23 a 26 del PDF); confianza como máximo «media»."
+    },
+    {
+      "id": "web-mitos-r11-solvencia-ratio-propia",
+      "texto": "La serie de afiliados por pensión que acompaña la tarjeta es la de la página «Cotizantes y pensionistas» (Principales Series del Ministerio de Trabajo) y no es la relación entre cotizantes y pensionistas de los autores: cuenta situaciones de alta y pensiones, no personas.",
+      "ubicacion": "Página «Mitos y realidades»: afirmación 13 (más cotizantes, sistema más sano)",
+      "datos": [
+        "sistema/mites-series-afiliados-pensiones.json#afiliados-ultimo-dia-diciembre",
+        "sistema/mites-series-afiliados-pensiones.json#pensiones-vigor-enero"
+      ],
+      "fuentes": [
+        {
+          "title": "Principales Series del Ministerio de Trabajo: afiliados y pensiones contributivas",
+          "publisher": "Ministerio de Trabajo y Economía Social, Subdirección General de Estadística",
+          "url": "https://expinterweb.mites.gob.es/series/"
+        }
+      ],
+      "fetchedAt": "2026-12-02",
+      "estado": "verificada",
+      "revisionActuarial": "no-requiere",
+      "notas": "Reutiliza el cargador de la fase R14."
     }
   ]
 }

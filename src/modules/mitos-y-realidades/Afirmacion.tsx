@@ -3,11 +3,23 @@ import { Link } from 'react-router-dom';
 import { Definition } from '../../components/Definition';
 import type { ArchivoMitos } from '../../engine/esquema-datos';
 import { buscarSeccion, type SlugSeccion } from '../secciones';
+import { DefinicionMitos } from './DefinicionMitos';
+import { mitoPendienteDeRevision } from './revision';
 
 export type Mito = ArchivoMitos['mitos'][number];
 
 export interface EnlaceSeccion {
   readonly slug: SlugSeccion;
+}
+
+/** Etiqueta discreta de estado, con su definición del módulo en un desplegable. */
+function EtiquetaPendiente({ idMito }: { readonly idMito: string }) {
+  return (
+    <details className="mito-revision">
+      <summary>Pendiente de revisión</summary>
+      <DefinicionMitos id="pendiente-de-revision" ancla={`${idMito}-pendiente-de-revision`} />
+    </details>
+  );
 }
 
 interface AfirmacionProps {
@@ -31,6 +43,7 @@ interface AfirmacionProps {
  */
 export function Afirmacion({ mito, indice, total, medible, children, enlaces }: AfirmacionProps) {
   const idTitulo = `${mito.id}-titulo`;
+  const pendiente = mitoPendienteDeRevision(mito);
   return (
     <section className="seccion prosa mito" id={mito.id} aria-labelledby={idTitulo}>
       <p className="mito-numero">
@@ -39,6 +52,7 @@ export function Afirmacion({ mito, indice, total, medible, children, enlaces }: 
       <h2 className="mito-titulo" id={idTitulo} tabIndex={-1}>
         {mito.enunciado}
       </h2>
+      {pendiente ? <EtiquetaPendiente idMito={mito.id} /> : null}
 
       <h3>Qué se puede medir</h3>
       {medible}
@@ -47,11 +61,15 @@ export function Afirmacion({ mito, indice, total, medible, children, enlaces }: 
 
       <h3>Definiciones alternativas</h3>
       <div className="mito-definiciones">
-        {mito.definiciones.map((d) => (
-          <Definition key={d.nombre} termino={d.nombre}>
-            {d.literal}
-          </Definition>
-        ))}
+        {mito.definiciones.map((d) =>
+          d.definicionId === undefined ? (
+            <Definition key={d.nombre} termino={d.nombre}>
+              {d.literal}
+            </Definition>
+          ) : (
+            <DefinicionMitos key={d.nombre} id={d.definicionId} />
+          ),
+        )}
       </div>
 
       <h3>Qué no se puede concluir con los datos</h3>

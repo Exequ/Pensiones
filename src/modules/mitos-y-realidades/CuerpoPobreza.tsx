@@ -1,0 +1,157 @@
+/**
+ * Gráficos de pobreza de la tarjeta «mayores en pobreza» (fase R11): uno por fuente oficial, sin
+ * mezclar fuentes ni umbrales en el mismo gráfico. Cada uno lleva la definición del indicador del
+ * módulo de definiciones, tomada de la propia fuente. Se carga de forma diferida.
+ */
+import { DefinitionById } from '../../components/DefinitionById';
+import { extremos } from '../../engine/series-historicas';
+import { ComoLeerlo } from '../historico/ComoLeerlo';
+import { GraficoSeries } from '../historico/GraficoSeries';
+import { puntosAPorcentaje } from '../historico/formatos';
+import { datosPobreza, fuentesDefinicionPobreza } from './datos-pobreza';
+
+export default function CuerpoPobreza() {
+  const { eurostat, ine } = datosPobreza();
+  const mayoresEs = extremos(eurostat.mayoresEspana.puntos);
+  const mayoresUe = extremos(eurostat.mayoresUnion.puntos);
+  const totalEs = extremos(eurostat.totalEspana.puntos);
+  const mayoresIne = extremos(ine.mayores.puntos);
+  const totalIne = extremos(ine.total.puntos);
+  const conAlquiler = extremos(ine.mayoresConAlquiler.puntos);
+
+  return (
+    <>
+      <GraficoSeries
+        titulo="Tasa de riesgo de pobreza por edad, en España y en la Unión Europea (Eurostat)"
+        descripcion="Porcentaje de las personas de cada edad por debajo del umbral de riesgo de pobreza. Unidad: porcentaje de la población de esa edad."
+        series={[
+          {
+            clave: 'mayores-es',
+            etiqueta: 'Mayores, España',
+            puntos: eurostat.mayoresEspana.puntos,
+          },
+          {
+            clave: 'total-es',
+            etiqueta: 'Todas las edades, España',
+            puntos: eurostat.totalEspana.puntos,
+          },
+          {
+            clave: 'mayores-ue',
+            etiqueta: 'Mayores, Unión Europea',
+            puntos: eurostat.mayoresUnion.puntos,
+          },
+          {
+            clave: 'total-ue',
+            etiqueta: 'Todas las edades, Unión Europea',
+            puntos: eurostat.totalUnion.puntos,
+          },
+        ]}
+        unidadEje="Porcentaje de la población de esa edad"
+        decimales={1}
+        decimalesEje={0}
+        incluirCero
+        alto={380}
+        fuentes={[
+          eurostat.mayoresEspana.dato,
+          eurostat.totalEspana.dato,
+          eurostat.mayoresUnion.dato,
+          eurostat.totalUnion.dato,
+        ]}
+        nota="Una sola fuente: Eurostat. El umbral es relativo y se fija con la mediana de cada país; la cifra de la Unión Europea es la que publica Eurostat para el conjunto. El gráfico siguiente es de otra fuente y no se une a este."
+        comoLeerlo={
+          <>
+            <p>
+              Para las personas mayores en España, la tasa pasa de{' '}
+              {puntosAPorcentaje(mayoresEs.primero.valor)} en {mayoresEs.primero.anio} a{' '}
+              {puntosAPorcentaje(mayoresEs.ultimo.valor)} en {mayoresEs.ultimo.anio}; para todas las
+              edades, de {puntosAPorcentaje(totalEs.primero.valor)} a{' '}
+              {puntosAPorcentaje(totalEs.ultimo.valor)}. En la Unión Europea, la de los mayores es
+              de {puntosAPorcentaje(mayoresUe.ultimo.valor)} en {mayoresUe.ultimo.anio}.
+            </p>
+            <p>
+              Al ser un umbral relativo, la tasa de un grupo depende de cómo evoluciona su renta
+              frente a la mediana del país, no solo de la cuantía de las pensiones. No hay en estos
+              datos la distribución de las pensiones por cuantía.
+            </p>
+          </>
+        }
+      />
+      <DefinitionById
+        id="tasa-de-riesgo-de-pobreza-eurostat"
+        fuentes={fuentesDefinicionPobreza}
+        ancla="definicion-pobreza-eurostat-mayores"
+      />
+
+      <GraficoSeries
+        titulo="Tasa de riesgo de pobreza por edad en España (INE, Encuesta de Condiciones de Vida)"
+        descripcion="Porcentaje de personas por debajo del umbral de riesgo de pobreza, sin alquiler imputado. Unidad: porcentaje de la población de esa edad."
+        series={[
+          { clave: 'mayores', etiqueta: 'Mayores', puntos: ine.mayores.puntos },
+          { clave: 'total', etiqueta: 'Todas las edades', puntos: ine.total.puntos },
+        ]}
+        unidadEje="Porcentaje de la población de esa edad"
+        decimales={1}
+        decimalesEje={0}
+        incluirCero
+        alto={340}
+        fuentes={[ine.mayores.dato, ine.total.dato]}
+        nota="Una sola fuente: INE. El año es el de la entrevista y la renta, la del año anterior. Medida sin alquiler imputado."
+        comoLeerlo={
+          <>
+            <p>
+              La tasa de las personas mayores pasa de {puntosAPorcentaje(mayoresIne.primero.valor)}{' '}
+              en {mayoresIne.primero.anio} a {puntosAPorcentaje(mayoresIne.ultimo.valor)} en{' '}
+              {mayoresIne.ultimo.anio}; la de todas las edades, de{' '}
+              {puntosAPorcentaje(totalIne.primero.valor)} a{' '}
+              {puntosAPorcentaje(totalIne.ultimo.valor)}.
+            </p>
+            <p>
+              Las dos series usan el mismo umbral, el del conjunto de la población, y por eso se
+              pueden comparar entre sí. Las cifras con umbral distinto (con alquiler imputado) están
+              en el gráfico siguiente.
+            </p>
+          </>
+        }
+      />
+      <DefinitionById
+        id="tasa-de-riesgo-de-pobreza-ine"
+        fuentes={fuentesDefinicionPobreza}
+        ancla="definicion-pobreza-ine-mayores"
+      />
+
+      <GraficoSeries
+        titulo="Tasa de riesgo de pobreza de las personas mayores en España, con alquiler imputado (INE)"
+        descripcion="Porcentaje de personas mayores por debajo del umbral calculado con la renta que incluye el alquiler imputado. Unidad: porcentaje de la población de esa edad."
+        series={[
+          {
+            clave: 'con-alquiler',
+            etiqueta: 'Mayores, con alquiler imputado',
+            puntos: ine.mayoresConAlquiler.puntos,
+          },
+        ]}
+        unidadEje="Porcentaje de la población de esa edad"
+        decimales={1}
+        decimalesEje={0}
+        incluirCero
+        alto={300}
+        fuentes={ine.mayoresConAlquiler.dato}
+        nota="Una sola fuente: INE. Es otra medida, con su propio umbral: no se compara con la del gráfico anterior."
+        comoLeerlo={
+          <p>
+            Con el alquiler imputado en la renta, la tasa de las personas mayores es de{' '}
+            {puntosAPorcentaje(conAlquiler.ultimo.valor)} en {conAlquiler.ultimo.anio}. El INE no
+            publica en la tabla consultada la misma medida para todas las edades, de modo que aquí
+            no hay referencia con el mismo umbral.
+          </p>
+        }
+      />
+      <ComoLeerlo>
+        <p>
+          Los tres gráficos miden renta baja en relación con una mediana, no la capacidad de compra
+          de una pensión concreta. Cada gráfico usa una sola fuente y esta web no concilia las
+          series de Eurostat con las del INE.
+        </p>
+      </ComoLeerlo>
+    </>
+  );
+}

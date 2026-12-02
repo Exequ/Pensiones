@@ -21,6 +21,11 @@ interface DefinitionByIdProps {
   ) => DatoRotulado | readonly DatoRotulado[] | undefined;
   /** Oculta la fórmula si la página la muestra en otro sitio. Por defecto se muestra. */
   readonly sinFormula?: boolean;
+  /**
+   * Ancla del bloque (por defecto la de la definición). Si la misma definición se pinta más de una
+   * vez en una página, cada copia lleva su ancla para que los identificadores no se repitan.
+   */
+  readonly ancla?: string;
 }
 
 /**
@@ -29,7 +34,7 @@ interface DefinitionByIdProps {
  * un cálculo propio y «Fuentes» con las citas y ubicaciones de los datos que la sostienen. No escribe
  * ninguna cifra. Con un id que no existe falla con un mensaje que lista los ids válidos.
  */
-export function DefinitionById({ id, fuentes, sinFormula = false }: DefinitionByIdProps) {
+export function DefinitionById({ id, fuentes, sinFormula = false, ancla }: DefinitionByIdProps) {
   const d = definicionPorId(id);
   const datos = d.datos.flatMap((ref) => {
     const r = fuentes(ref, id);
@@ -41,7 +46,7 @@ export function DefinitionById({ id, fuentes, sinFormula = false }: DefinitionBy
     d.formula === undefined || sinFormula ? null : resolverFormula(d.formula, () => undefined);
   const p = d.perimetro;
   return (
-    <div className="definicion-modulo" id={anclaDefinicion(id)}>
+    <div className="definicion-modulo" id={ancla ?? anclaDefinicion(id)}>
       <Definition termino={d.termino}>
         {d.texto.map((parrafo) => (
           <p key={parrafo}>{parrafo}</p>
@@ -79,7 +84,9 @@ export function DefinitionById({ id, fuentes, sinFormula = false }: DefinitionBy
           </dl>
         )}
         {formula === null ? null : <Formula formula={formula} />}
-        <SourceLine datos={datos} titulo={`Definición: ${d.termino}`} />
+        {datos.length === 0 ? null : (
+          <SourceLine datos={datos} titulo={`Definición: ${d.termino}`} />
+        )}
       </Definition>
     </div>
   );
