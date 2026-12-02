@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "descripcion": "Afirmaciones factuales de los textos de la página «Tu pensión» (Fases 3-A, 3-B1, 3-B2, 5-A, 5-C, 3-C2 y Ajustes de M4, «Cómo se calcula», «Reformas», «Metodología», las definiciones de gasto y déficit, «La hucha» y «Otros sistemas»). scripts/etl/fuentes_claims.py las añade a docs/claims.json; cada una se apoya en un dato de /data. No requieren revisión actuarial propia: explican reglas ya registradas en /data (las lecturas abiertas tienen sus preguntas en docs/REVISION_ACTUARIAL.md). Fase RI: una afirmación puede llevar categoria «interpretacion» (lectura de una caja «Interpretación»), con interpretacion (id del registro de src/contenido/interpretaciones), datosQueLaSostienen, estadoRevisionInterpretacion y, si resume una publicación, atribucion; el esquema (src/engine/esquema-datos.ts, Afirmacion) los exige juntos. Hoy no hay ninguna.",
+  "descripcion": "Afirmaciones factuales de los textos de la página «Tu pensión» (Fases 3-A, 3-B1, 3-B2, 5-A, 5-C, 3-C2 y Ajustes de M4, «Cómo se calcula», «Reformas», «Metodología», las definiciones de gasto y déficit, «La hucha», «Otros sistemas» y «Cotizantes y pensionistas» (fase R14)). scripts/etl/fuentes_claims.py las añade a docs/claims.json; cada una se apoya en un dato de /data. No requieren revisión actuarial propia: explican reglas ya registradas en /data (las lecturas abiertas tienen sus preguntas en docs/REVISION_ACTUARIAL.md). Fase RI: una afirmación puede llevar categoria «interpretacion» (lectura de una caja «Interpretación»), con interpretacion (id del registro de src/contenido/interpretaciones), datosQueLaSostienen, estadoRevisionInterpretacion y, si resume una publicación, atribucion; el esquema (src/engine/esquema-datos.ts, Afirmacion) los exige juntos. Hoy no hay ninguna.",
   "claims": [
     {
       "id": "web-tu-pension-base-sugerida",
@@ -5261,6 +5261,291 @@
       "revisionActuarial": "pendiente",
       "preguntaActuarial": "¿Hay otra fuente publicada del propio Vidal-Meliá y Domínguez-Fabián que defina las cuentas nocionales?",
       "notas": "No se cita: el capítulo 23 del libro (España: cuestiones sobre la introducción de cuentas nocionales) se leyó y no define el concepto; la definición se toma del capítulo 2 de E. Palmer. El enunciado de la afirmación pendiente es el del encargo."
+    },
+    {
+      "id": "web-r14-serie-larga-cociente",
+      "texto": "Afiliados a último día de diciembre por pensión contributiva en vigor el primer día de enero siguiente (Principales Series del Ministerio de Trabajo): 2,18 en 1982 y 2,07 en 2025; mínimo de 1,74 en 1996 y máximo de 2,30 en 2007.",
+      "ubicacion": "Página «Cotizantes y pensionistas», apartado «Afiliados por pensión: serie larga del Ministerio de Trabajo» (Fase R14)",
+      "datos": [
+        "sistema/mites-series-afiliados-pensiones.json#afiliados-ultimo-dia-diciembre",
+        "sistema/mites-series-afiliados-pensiones.json#pensiones-vigor-enero"
+      ],
+      "fuentes": [
+        {
+          "title": "Principales Series: Afiliación de Trabajadores al Sistema de la Seguridad Social (AFI). Trabajadores afiliados; regímenes: TOTAL; meses de 1982 a 2026",
+          "publisher": "Ministerio de Trabajo y Economía Social, Subdirección General de Estadística",
+          "url": "https://expinterweb.mites.gob.es/series/"
+        },
+        {
+          "title": "Principales Series: Pensiones Contributivas del sistema de la Seguridad Social (PEN). Pensiones; clase de pensión: TOTAL; regímenes: TOTAL; meses de 1981 a 2026",
+          "publisher": "Ministerio de Trabajo y Economía Social, Subdirección General de Estadística",
+          "url": "https://expinterweb.mites.gob.es/series/"
+        }
+      ],
+      "fetchedAt": "2026-12-02",
+      "estado": "verificada",
+      "revisionActuarial": "pendiente",
+      "preguntaActuarial": "¿Es adecuado mostrar la serie larga con la definición «último día de diciembre ÷ pensiones a 1 de enero siguiente» (la de la Alternativa 1) en lugar de una media anual?"
+    },
+    {
+      "id": "web-r14-serie-larga-dia-uno",
+      "texto": "Las pensiones en vigor de cada mes de las Principales Series son las del día 1 del mes: el valor de enero coincide con las pensiones a 1 de enero de la Seguridad Social en los años comunes salvo tres (diferencias de menos de una diezmilésima).",
+      "ubicacion": "Página «Cotizantes y pensionistas», apartado «Afiliados por pensión: serie larga del Ministerio de Trabajo» (Fase R14)",
+      "datos": [
+        "sistema/mites-series-afiliados-pensiones.json#pensiones-vigor-enero",
+        "sistema/relacion-afiliados-pensiones-alternativa-1.json#pensiones-vigor-1-enero-siguiente"
+      ],
+      "fuentes": [
+        {
+          "title": "Principales Series: Afiliación de Trabajadores al Sistema de la Seguridad Social (AFI). Trabajadores afiliados; regímenes: TOTAL; meses de 1982 a 2026",
+          "publisher": "Ministerio de Trabajo y Economía Social, Subdirección General de Estadística",
+          "url": "https://expinterweb.mites.gob.es/series/"
+        },
+        {
+          "title": "Principales Series: Pensiones Contributivas del sistema de la Seguridad Social (PEN). Pensiones; clase de pensión: TOTAL; regímenes: TOTAL; meses de 1981 a 2026",
+          "publisher": "Ministerio de Trabajo y Economía Social, Subdirección General de Estadística",
+          "url": "https://expinterweb.mites.gob.es/series/"
+        }
+      ],
+      "fetchedAt": "2026-12-02",
+      "estado": "verificada",
+      "revisionActuarial": "pendiente",
+      "notas": "La nota de la fuente no indica el día de referencia; se deduce del contraste, que se calcula en la web y se describe en las notas de la serie.",
+      "preguntaActuarial": "¿Es aceptable deducir el día de referencia (día 1 del mes) de la coincidencia con la serie de la Seguridad Social, sin nota de la fuente que lo diga?"
+    },
+    {
+      "id": "web-r14-serie-larga-orfandad",
+      "texto": "En octubre de 1996 cambió la forma de contar las pensiones de orfandad y en favor de familiares (beneficiarios en lugar de perceptores); el gráfico lo señala con una regla vertical.",
+      "ubicacion": "Página «Cotizantes y pensionistas», apartado «Afiliados por pensión: serie larga del Ministerio de Trabajo» (Fase R14)",
+      "datos": ["sistema/mites-series-afiliados-pensiones.json#nota-pensiones-orfandad-1996"],
+      "fuentes": [
+        {
+          "title": "Pensiones Contributivas del Sistema de la Seguridad Social (PEN). Fuentes y notas explicativas",
+          "publisher": "Ministerio de Trabajo y Economía Social, Subdirección General de Estadística",
+          "url": "https://expinterweb.mites.gob.es/series/pdf/80-FyN.pdf"
+        }
+      ],
+      "fetchedAt": "2026-12-02",
+      "estado": "verificada",
+      "revisionActuarial": "no-requiere"
+    },
+    {
+      "id": "web-r14-contraste-diciembre-2021",
+      "texto": "Los afiliados a último día de diciembre de las Principales Series coinciden con la serie «Afiliados último día» de la Seguridad Social en todos los años comunes salvo 2021, con una diferencia de −300.629 afiliados; la web no corrige ninguna de las dos fuentes.",
+      "ubicacion": "Página «Cotizantes y pensionistas», apartado «Afiliados por pensión: serie larga del Ministerio de Trabajo» (Fase R14)",
+      "datos": [
+        "sistema/mites-series-afiliados-pensiones.json#afiliados-ultimo-dia-diciembre",
+        "sistema/relacion-afiliados-pensiones-alternativa-1.json#afiliados-ultimo-dia-diciembre"
+      ],
+      "fuentes": [
+        {
+          "title": "Principales Series: Afiliación de Trabajadores al Sistema de la Seguridad Social (AFI). Trabajadores afiliados; regímenes: TOTAL; meses de 1982 a 2026",
+          "publisher": "Ministerio de Trabajo y Economía Social, Subdirección General de Estadística",
+          "url": "https://expinterweb.mites.gob.es/series/"
+        },
+        {
+          "title": "Principales Series: Pensiones Contributivas del sistema de la Seguridad Social (PEN). Pensiones; clase de pensión: TOTAL; regímenes: TOTAL; meses de 1981 a 2026",
+          "publisher": "Ministerio de Trabajo y Economía Social, Subdirección General de Estadística",
+          "url": "https://expinterweb.mites.gob.es/series/"
+        }
+      ],
+      "fetchedAt": "2026-12-02",
+      "estado": "verificada",
+      "revisionActuarial": "pendiente",
+      "preguntaActuarial": "¿Cuál de los dos valores de diciembre de 2021 debe usarse (la serie de la Seguridad Social da un valor próximo al de noviembre y al de enero siguientes)?",
+      "notas": "Discrepancia anotada en docs/DISCREPANCIAS.md."
+    },
+    {
+      "id": "web-r14-efecto-sustitucion-jubilacion",
+      "texto": "Pensión media de las altas de jubilación entre la de las bajas (PEN-10 y PEN-11 del Boletín de Estadísticas Laborales): 1,38 en 2016 y 1,23 en 2025.",
+      "ubicacion": "Página «Cotizantes y pensionistas», apartado «Efecto sustitución» (Fase R14)",
+      "datos": [
+        "sistema/mites-series-afiliados-pensiones.json#nota-pensiones-altas",
+        "sistema/mites-series-afiliados-pensiones.json#nota-pensiones-bajas"
+      ],
+      "fuentes": [
+        {
+          "title": "Boletín de Estadísticas Laborales: pensiones contributivas del sistema de la Seguridad Social (PEN-1, PEN-2, PEN-10, PEN-11, PEN-12, PEN-13)",
+          "publisher": "Ministerio de Trabajo y Economía Social (MITES), Boletín de Estadísticas Laborales",
+          "url": "https://www.mites.gob.es/estadisticas/bel/PEN/index.htm"
+        }
+      ],
+      "fetchedAt": "2026-12-02",
+      "estado": "verificada",
+      "revisionActuarial": "pendiente",
+      "preguntaActuarial": "¿Es correcto llamar «efecto sustitución» al cociente de importes medios de altas y bajas del mismo año, sin ajustar por revalorización?",
+      "notas": "Los importes medios están en la tabla data/sistema/mites-bel-pensiones (CSV, filas PEN-10 y PEN-11), que no tiene ids por fila."
+    },
+    {
+      "id": "web-r14-nacionalidad-total-espana",
+      "texto": "En la tabla 2m de PX-Web de afiliados, «TOTAL» es el total de afiliados de todas las nacionalidades y «724. España» los de nacionalidad española: la variable País es el país de nacionalidad según las notas explicativas, y el TOTAL coincide con los afiliados medios del total sistema en todos los meses.",
+      "ubicacion": "Página «Cotizantes y pensionistas», apartado «Afiliados por nacionalidad» (Fase R14)",
+      "datos": [
+        "sistema/afiliados-nacionalidad-pxweb.json#nota-pais-nacionalidad",
+        "sistema/afiliados-nacionalidad-pxweb.json#afiliados-medios-total"
+      ],
+      "fuentes": [
+        {
+          "title": "PX-Web Afiliados en alta laboral, tabla 2m «Afiliados Total Sistema por sexo, pais y regimen» (afiliados medios)",
+          "publisher": "Seguridad Social (Ministerio de Inclusión, Seguridad Social y Migraciones)",
+          "url": "https://w6.seg-social.es/PXWeb/pxweb/es/Afiliados%20en%20alta%20laboral/Afiliados%20en%20alta%20laboral__Afiliados%20Medios%20Extranjeros/2m.%20Afiliados%20Total%20Sistema%20por%20sexo,%20pais%20y%20regimen.px/"
+        },
+        {
+          "title": "Notas explicativas referentes a los PX-Web de afiliados en alta laboral (3 de febrero de 2026)",
+          "publisher": "Seguridad Social (Ministerio de Inclusión, Seguridad Social y Migraciones)",
+          "url": "https://www.seg-social.es/wps/wcm/connect/wss/3827e6b3-7a01-4258-94e7-c0a4d553e434/20260203+Notas+explicativas+PX+WEB.pdf?MOD=AJPERES"
+        }
+      ],
+      "fetchedAt": "2026-12-02",
+      "estado": "verificada",
+      "revisionActuarial": "no-requiere"
+    },
+    {
+      "id": "web-r14-nacionalidad-evolucion",
+      "texto": "Afiliados medios anuales de nacionalidad española: 15.135.312 en 2012 y 18.608.181 en 2025; resto (total menos nacionalidad española): 1.710.548 y 3.027.014.",
+      "ubicacion": "Página «Cotizantes y pensionistas», apartado «Afiliados por nacionalidad» (Fase R14)",
+      "datos": [
+        "sistema/afiliados-nacionalidad-pxweb.json#afiliados-medios-total",
+        "sistema/afiliados-nacionalidad-pxweb.json#afiliados-medios-espanola"
+      ],
+      "fuentes": [
+        {
+          "title": "PX-Web Afiliados en alta laboral, tabla 2m «Afiliados Total Sistema por sexo, pais y regimen» (afiliados medios)",
+          "publisher": "Seguridad Social (Ministerio de Inclusión, Seguridad Social y Migraciones)",
+          "url": "https://w6.seg-social.es/PXWeb/pxweb/es/Afiliados%20en%20alta%20laboral/Afiliados%20en%20alta%20laboral__Afiliados%20Medios%20Extranjeros/2m.%20Afiliados%20Total%20Sistema%20por%20sexo,%20pais%20y%20regimen.px/"
+        }
+      ],
+      "fetchedAt": "2026-12-02",
+      "estado": "verificada",
+      "revisionActuarial": "no-requiere"
+    },
+    {
+      "id": "web-r14-poblacion-tasa",
+      "texto": "La variación anual de los afiliados de cada grupo se reparte en una parte por la población (variación de la población × tasa media) y otra por la tasa (variación de la tasa × población media), con la población del INE a 1 de julio de todas las edades.",
+      "ubicacion": "Página «Cotizantes y pensionistas», apartado «Afiliados por nacionalidad» (Fase R14)",
+      "datos": [
+        "sistema/afiliados-nacionalidad-pxweb.json#afiliados-medios-espanola",
+        "demografia/poblacion-nacionalidad-ine.json#poblacion-1-julio-espanola",
+        "demografia/poblacion-nacionalidad-ine.json#poblacion-1-julio-extranjera"
+      ],
+      "fuentes": [
+        {
+          "title": "PX-Web Afiliados en alta laboral, tabla 2m «Afiliados Total Sistema por sexo, pais y regimen» (afiliados medios)",
+          "publisher": "Seguridad Social (Ministerio de Inclusión, Seguridad Social y Migraciones)",
+          "url": "https://w6.seg-social.es/PXWeb/pxweb/es/Afiliados%20en%20alta%20laboral/Afiliados%20en%20alta%20laboral__Afiliados%20Medios%20Extranjeros/2m.%20Afiliados%20Total%20Sistema%20por%20sexo,%20pais%20y%20regimen.px/"
+        },
+        {
+          "title": "Estadística Continua de Población: población residente por fecha, sexo, grupo de edad y nacionalidad (española/extranjera), tabla 59585",
+          "publisher": "Instituto Nacional de Estadística (INE)",
+          "url": "https://www.ine.es/jaxiT3/Tabla.htm?t=59585"
+        }
+      ],
+      "fetchedAt": "2026-12-02",
+      "estado": "verificada",
+      "revisionActuarial": "pendiente",
+      "preguntaActuarial": "Denominador de la tasa: ¿población de todas las edades, de 16 a 64 años o de 16 y más? ¿Población a 1 de julio o media de los trimestres? ¿Cómo tratar que el «resto» de la afiliación incluye apátridas y «no consta»?"
+    },
+    {
+      "id": "web-r14-cortes-no-aditivos",
+      "texto": "Las descomposiciones de la variación de los afiliados por cortes distintos (nacionalidad, edad, sexo o régimen) no se suman entre sí.",
+      "ubicacion": "Página «Cotizantes y pensionistas», apartado «Afiliados por nacionalidad» (Fase R14)",
+      "datos": ["sistema/afiliados-nacionalidad-pxweb.json#afiliados-medios-total"],
+      "fuentes": [
+        {
+          "title": "PX-Web Afiliados en alta laboral, tabla 2m «Afiliados Total Sistema por sexo, pais y regimen» (afiliados medios)",
+          "publisher": "Seguridad Social (Ministerio de Inclusión, Seguridad Social y Migraciones)",
+          "url": "https://w6.seg-social.es/PXWeb/pxweb/es/Afiliados%20en%20alta%20laboral/Afiliados%20en%20alta%20laboral__Afiliados%20Medios%20Extranjeros/2m.%20Afiliados%20Total%20Sistema%20por%20sexo,%20pais%20y%20regimen.px/"
+        }
+      ],
+      "fetchedAt": "2026-12-02",
+      "estado": "verificada",
+      "revisionActuarial": "pendiente",
+      "notas": "Criterio de la respuesta actuarial de la tanda B citado en el encargo de la fase R14; el texto literal de esa respuesta no está en docs/DECISIONES_ACTUARIALES.md.",
+      "preguntaActuarial": "¿Es esta la redacción de la advertencia de la tanda B sobre cortes no aditivos, y debe advertirse también del cambio de grupo por adquisición de la nacionalidad?"
+    },
+    {
+      "id": "web-r14-afiliados-no-cotizantes",
+      "texto": "La estadística de bases de cotización del Régimen General de la Seguridad Social cuenta como cotizantes a las personas físicas que han cotizado al menos un día del mes y clasifica las bases medias por tipo de contrato y por jornada.",
+      "ubicacion": "Página «Cotizantes y pensionistas», apartado «Afiliados por nacionalidad» (Fase R14)",
+      "datos": [
+        "sistema/afiliados-nacionalidad-pxweb.json#nota-cotizantes-personas",
+        "sistema/afiliados-nacionalidad-pxweb.json#nota-bases-contrato-jornada"
+      ],
+      "fuentes": [
+        {
+          "title": "Nota metodológica de bases de cotización",
+          "publisher": "Seguridad Social (Ministerio de Inclusión, Seguridad Social y Migraciones)",
+          "url": "https://www.seg-social.es/wps/wcm/connect/wss/b90009a0-41cb-41ba-93fa-bbd0d357407d/Nota%2Bmetodologica%2BBases.pdf?MOD=AJPERES"
+        }
+      ],
+      "fetchedAt": "2026-12-02",
+      "estado": "verificada",
+      "revisionActuarial": "no-requiere"
+    },
+    {
+      "id": "web-r14-factores-contrato-jornada",
+      "texto": "El tipo de contrato y la jornada influyen en la cotización media y en la relación entre afiliados y cotización.",
+      "ubicacion": "Página «Cotizantes y pensionistas», apartado «Afiliados por nacionalidad» (Fase R14)",
+      "datos": ["sistema/afiliados-nacionalidad-pxweb.json#nota-bases-contrato-jornada"],
+      "fuentes": [
+        {
+          "title": "Nota metodológica de bases de cotización",
+          "publisher": "Seguridad Social (Ministerio de Inclusión, Seguridad Social y Migraciones)",
+          "url": "https://www.seg-social.es/wps/wcm/connect/wss/b90009a0-41cb-41ba-93fa-bbd0d357407d/Nota%2Bmetodologica%2BBases.pdf?MOD=AJPERES"
+        }
+      ],
+      "fetchedAt": "2026-12-02",
+      "estado": "pendiente",
+      "revisionActuarial": "pendiente",
+      "preguntaActuarial": "¿Qué publicación oficial o institucional (Seguridad Social, Ministerio de Trabajo, INE, Banco de España, AIReF) afirma esta influencia?",
+      "notas": "No se ha encontrado en la sesión una publicación oficial que lo afirme; la nota metodológica de bases solo clasifica por contrato y jornada. El párrafo no se escribe en la web."
+    },
+    {
+      "id": "web-r14-sustitucion-serie-larga",
+      "texto": "El cociente entre la pensión media de las altas y la de las bajas antes del primer año del Boletín de Estadísticas Laborales descargado.",
+      "ubicacion": "Página «Cotizantes y pensionistas», apartado «Efecto sustitución» (Fase R14)",
+      "datos": [
+        "sistema/mites-series-afiliados-pensiones.json#nota-pensiones-altas",
+        "sistema/mites-series-afiliados-pensiones.json#nota-pensiones-bajas"
+      ],
+      "fuentes": [
+        {
+          "title": "Boletín de Estadísticas Laborales: pensiones contributivas del sistema de la Seguridad Social (PEN-1, PEN-2, PEN-10, PEN-11, PEN-12, PEN-13)",
+          "publisher": "Ministerio de Trabajo y Economía Social (MITES), Boletín de Estadísticas Laborales",
+          "url": "https://www.mites.gob.es/estadisticas/bel/PEN/index.htm"
+        }
+      ],
+      "fetchedAt": "2026-12-02",
+      "estado": "pendiente",
+      "revisionActuarial": "no-requiere",
+      "notas": "Las series anteriores de PEN-10 y PEN-11 están en los anuarios del Ministerio de Trabajo (www.mites.gob.es), que no se pudieron descargar desde el entorno de la sesión (certificado TLS incompleto). Ver docs/PENDIENTE_DATOS.md. Los importes medios están en la tabla data/sistema/mites-bel-pensiones (CSV, filas PEN-10 y PEN-11), que no tiene ids por fila."
+    },
+    {
+      "id": "web-r14-def-sustitucion-factores",
+      "texto": "La pensión media de las bajas lleva las revalorizaciones acumuladas desde su alta, y la de las altas refleja las carreras de cotización y las reglas de cálculo vigentes al reconocerla; el cociente no separa esos factores.",
+      "ubicacion": "Página «Cotizantes y pensionistas», módulo de definiciones, «efecto-sustitucion-pensiones» (Fase R14)",
+      "datos": [
+        "parametros/revalorizacion-general.json#2026",
+        "sistema/mites-series-afiliados-pensiones.json#nota-pensiones-altas"
+      ],
+      "fuentes": [
+        {
+          "title": "Real Decreto 2064/1999, de 30 de diciembre, sobre revalorización de las pensiones del sistema de la Seguridad Social para el ejercicio 2000.",
+          "publisher": "Boletín Oficial del Estado (BOE)",
+          "url": "https://www.boe.es/buscar/doc.php?id=BOE-A-1999-24922",
+          "docId": "BOE-A-1999-24922"
+        },
+        {
+          "title": "Pensiones Contributivas del Sistema de la Seguridad Social (PEN). Fuentes y notas explicativas",
+          "publisher": "Ministerio de Trabajo y Economía Social, Subdirección General de Estadística",
+          "url": "https://expinterweb.mites.gob.es/series/pdf/80-FyN.pdf"
+        }
+      ],
+      "fetchedAt": "2026-12-02",
+      "estado": "verificada",
+      "revisionActuarial": "pendiente",
+      "preguntaActuarial": "¿Conviene mostrar también el cociente con la pensión de las bajas deflactada por la revalorización acumulada, o con altas y bajas por cohorte?",
+      "notas": "Descripción del mecanismo con palabras propias: la revalorización anual de las pensiones en vigor consta en data/parametros/revalorizacion-general.json y la definición de altas, en la nota de la estadística PEN."
     }
   ]
 }

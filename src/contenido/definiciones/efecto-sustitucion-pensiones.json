@@ -1,0 +1,72 @@
+{
+  "id": "efecto-sustitucion-pensiones",
+  "grupo": "afiliacion-y-pensiones",
+  "termino": "Efecto sustitución: pensión media de las altas entre la de las bajas (cálculo propio)",
+  "texto": [
+    "Cociente entre la pensión media de las pensiones que se dan de alta en un año y la pensión media de las que se dan de baja en ese mismo año, de una misma clase. Las altas son pensiones que se reconocen por primera vez; las bajas son pensiones que se extinguen. Un cociente mayor que uno indica que las pensiones que entran en el año tienen, de media, un importe mayor que las que salen; menor que uno, lo contrario.",
+    "Compara dos grupos distintos de pensiones en un mismo año: no sigue a las mismas personas. La pensión de las bajas lleva las revalorizaciones acumuladas desde su alta, y la de las altas refleja las carreras de cotización y las reglas de cálculo vigentes al reconocerla. El cociente no separa esos factores ni dice cuánto cambia el gasto total, que depende también del número de altas y de bajas."
+  ],
+  "perimetro": {
+    "incluye": [
+      "Pensiones contributivas del Sistema, por clase, con el complemento a mínimos en el importe medio."
+    ],
+    "noIncluye": [
+      "Pagas extraordinarias y primeros pagos con atrasos.",
+      "Pensiones no contributivas y de Clases Pasivas."
+    ],
+    "sinDetalle": "La fuente publica el importe medio de las altas y de las bajas, no su distribución; no se puede saber qué parte del cociente se debe a cada tipo de pensión dentro de una clase."
+  },
+  "criterio": "Cálculo propio con el número y el importe medio de las altas y de las bajas que publica la estadística de pensiones del Ministerio de Trabajo.",
+  "datos": [
+    "sistema/mites-bel-pensiones.json",
+    "sistema/mites-series-afiliados-pensiones.json#nota-pensiones-altas",
+    "sistema/mites-series-afiliados-pensiones.json#nota-pensiones-bajas",
+    "sistema/mites-series-afiliados-pensiones.json#nota-pensiones-importe-medio"
+  ],
+  "formula": {
+    "titulo": "Pensión media de las altas entre la de las bajas",
+    "alcance": "completa",
+    "ecuaciones": [
+      {
+        "izquierda": {
+          "tipo": "simbolo",
+          "id": "s"
+        },
+        "derecha": {
+          "tipo": "cociente",
+          "numerador": {
+            "tipo": "simbolo",
+            "id": "m-altas"
+          },
+          "denominador": {
+            "tipo": "simbolo",
+            "id": "m-bajas"
+          }
+        }
+      }
+    ],
+    "simbolos": [
+      {
+        "id": "s",
+        "notacion": "S",
+        "nombre": "Cociente de sustitución",
+        "significado": "Pensión media de las altas entre la de las bajas, de una clase y un año; cálculo propio.",
+        "unidad": "razón"
+      },
+      {
+        "id": "m-altas",
+        "notacion": "m_alt",
+        "nombre": "Pensión media de las altas",
+        "significado": "Importe medio mensual de las pensiones dadas de alta en el año.",
+        "unidad": "euros al mes"
+      },
+      {
+        "id": "m-bajas",
+        "notacion": "m_baj",
+        "nombre": "Pensión media de las bajas",
+        "significado": "Importe medio mensual de las pensiones dadas de baja en el año.",
+        "unidad": "euros al mes"
+      }
+    ]
+  }
+}

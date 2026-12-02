@@ -132,7 +132,9 @@ describe('tabla de aplicación (docs/revision-actuarial/aplicacion-tanda3.json)'
     // a 2022; Fase R8), más la de las definiciones generales de reparto, capitalización y cuentas
     // nocionales (ahora con fuente; queda la redacción, Fase R10 y R10b), más las ocho de la fase R10b
     // (tabla 9 de la ficha de España, cinco preguntas de diseño y su origen, equivalencia de la medida
-    // de la OCDE con su tabla 8.2, fuentes que no se pudieron consultar y capítulo de Vidal-Meliá).
+    // de la OCDE con su tabla 8.2, fuentes que no se pudieron consultar y capítulo de Vidal-Meliá),
+    // más las ocho de la fase R14 (serie larga y su día de referencia, diciembre de 2021, efecto
+    // sustitución y sus factores, población × tasa, cortes no aditivos y contrato y jornada).
     const web = [
       'web-mitos-jubilados-marco',
       'web-mitos-pobreza',
@@ -151,6 +153,14 @@ describe('tabla de aplicación (docs/revision-actuarial/aplicacion-tanda3.json)'
       'web-r10b-eeuu-fuente-primaria',
       'web-r10b-mfa-paag-2021',
       'web-r10b-glosario-vidal-melia',
+      'web-r14-contraste-diciembre-2021',
+      'web-r14-cortes-no-aditivos',
+      'web-r14-def-sustitucion-factores',
+      'web-r14-efecto-sustitucion-jubilacion',
+      'web-r14-factores-contrato-jornada',
+      'web-r14-poblacion-tasa',
+      'web-r14-serie-larga-cociente',
+      'web-r14-serie-larga-dia-uno',
     ];
     // Cuarta tanda: salen de la lista las que cerró (docs/revision-actuarial/aplicacion-tanda4.json).
     expect(pendientes.map((c) => c.id).sort()).toEqual(

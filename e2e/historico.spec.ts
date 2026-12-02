@@ -1,6 +1,19 @@
 import AxeBuilder from '@axe-core/playwright';
-import { expect, test } from '@playwright/test';
+import { expect, test, type Page } from '@playwright/test';
 import { comprobarFuente, esperarPagina, url, vigilar } from './utilidades.ts';
+
+/** Lleva a la vista cada apartado de carga diferida y espera a que aparezca su contenido. */
+async function cargarDiferidos(page: Page): Promise<void> {
+  const diferidos = page.locator('.sistemas-diferida');
+  for (const d of await diferidos.all()) {
+    await d.scrollIntoViewIfNeeded();
+    await expect(d.locator('figure, table').first()).toBeVisible();
+  }
+  await page.waitForLoadState('networkidle');
+  await page.evaluate(() => {
+    window.scrollTo(0, 0);
+  });
+}
 
 /** Páginas históricas de la Fase 5-A y el mínimo de gráficos que debe tener cada una. */
 const PAGINAS = [
@@ -18,6 +31,9 @@ for (const { ruta, titulo, graficos } of PAGINAS) {
       await page.goto(url(ruta));
       await esperarPagina(page);
       await page.waitForLoadState('networkidle');
+      // Los apartados de carga diferida (fase R14) se cargan antes de contar los gráficos: si se
+      // cargaran durante el recorrido, cambiaría la posición de cada gráfico en la lista.
+      await cargarDiferidos(page);
 
       await expect(page.getByRole('heading', { level: 1 })).toHaveText(titulo);
       await expect(page.getByText('En construcción')).toHaveCount(0);

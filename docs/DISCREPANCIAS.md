@@ -364,3 +364,8 @@ Hallazgos al escribir la página. No se cambia el motor, las lecturas ni «Tu pe
 ## Ajustes actuariales 4 (2026-11-20): confianza de M4
 
 - **La descripción de M4 dice «Fiabilidad de M4: media» y sus salidas llevan ahora confianza «baja».** `docs/modelos/M4_descripcion.md` (apartado 3) asigna fiabilidad media; con el criterio de la cuarta revisión actuarial (`docs/DECISIONES.md`, «Criterio de confianza en tres conceptos») una salida de modelo solo es «media» si su contraste externo tiene una tolerancia escrita, y el contraste de M4 con el Ageing Report 2024 solo comprueba la tendencia (`modelos/m4/test_m4.py`, `test_contraste_ageing_tendencia`); además M4 usa salidas de M2 (baja). Los tres ficheros de `data/proyecciones/m4-*.json` pasan a «baja». No se toca `modelos/` ni `docs/modelos/`: queda para el chat de modelos (escribir una tolerancia del contraste o rebajar la fiabilidad de la descripción).
+
+## Fase R14 «Cotizantes» (2026-12-02)
+
+- **Afiliados a último día de diciembre de 2021.** Principales Series del Ministerio de Trabajo (AFI): 19.403.183; serie «Afiliados último día por regímenes» de la Seguridad Social (`data-raw/seg-social/AFI-UD`): 19.703.812 (diferencia −300.629). El resto de los años comunes (2008-2025) coincide. No se corrige ninguna fuente; el contraste se muestra en la página.
+- **Pensiones en vigor en enero de 2021, 2022 y 2023.** Las Principales Series dan 57, 51 y 43 pensiones más que las pensiones a 1 de enero de la Seguridad Social (menos de una diezmilésima). Se atribuye a revisiones de la fuente sin confirmarlo.

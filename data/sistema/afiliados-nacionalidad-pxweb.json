@@ -1,0 +1,234 @@
+{
+  "tipo": "datos",
+  "id": "afiliados-nacionalidad-pxweb",
+  "title": "Afiliados medios anuales por nacionalidad: total y nacionalidad española (2012-2025)",
+  "description": "Afiliados medios en alta laboral (situaciones de alta, no personas ni cotizantes efectivos), media de los doce meses de cada año, del total de nacionalidades y de los de nacionalidad española, de la tabla 2m de PX-Web de la Seguridad Social. El resto (total menos nacionalidad española: otras nacionalidades, apátridas y nacionalidad que no consta) se calcula en la web.",
+  "data": [
+    {
+      "id": "nota-pais-nacionalidad",
+      "value": "país de nacionalidad",
+      "unit": "texto",
+      "period": "2026",
+      "source": {
+        "title": "Notas explicativas referentes a los PX-Web de afiliados en alta laboral (3 de febrero de 2026)",
+        "publisher": "Seguridad Social (Ministerio de Inclusión, Seguridad Social y Migraciones)",
+        "url": "https://www.seg-social.es/wps/wcm/connect/wss/3827e6b3-7a01-4258-94e7-c0a4d553e434/20260203+Notas+explicativas+PX+WEB.pdf?MOD=AJPERES"
+      },
+      "fetchedAt": "2026-12-02",
+      "confidence": "alta",
+      "quote": "En los PX-Web referentes a afiliados extranjeros, la información se refiere a país de nacionalidad o, en su caso, territorio.",
+      "location": "Notas explicativas generales de los PX-Web, página 2",
+      "notes": "Descargado en la sesión el 2026-12-02 de https://www.seg-social.es/wps/wcm/connect/wss/3827e6b3-7a01-4258-94e7-c0a4d553e434/20260203+Notas+explicativas+PX+WEB.pdf?MOD=AJPERES (SHA-256 del fichero leído: 7f4c1e216e589c218e7b1ed97918a5e92c485c64776894a13eb6b99fc710dccb)."
+    },
+    {
+      "id": "nota-total-no-consta",
+      "value": "el total incluye «No consta»",
+      "unit": "texto",
+      "period": "2026",
+      "source": {
+        "title": "Notas explicativas referentes a los PX-Web de afiliados en alta laboral (3 de febrero de 2026)",
+        "publisher": "Seguridad Social (Ministerio de Inclusión, Seguridad Social y Migraciones)",
+        "url": "https://www.seg-social.es/wps/wcm/connect/wss/3827e6b3-7a01-4258-94e7-c0a4d553e434/20260203+Notas+explicativas+PX+WEB.pdf?MOD=AJPERES"
+      },
+      "fetchedAt": "2026-12-02",
+      "confidence": "alta",
+      "quote": "El Total incluye los valores de “No consta” en todos los PX-Web en los que aparece la variable Sexo",
+      "location": "Notas explicativas generales de los PX-Web, página 1",
+      "notes": "Descargado en la sesión el 2026-12-02 de https://www.seg-social.es/wps/wcm/connect/wss/3827e6b3-7a01-4258-94e7-c0a4d553e434/20260203+Notas+explicativas+PX+WEB.pdf?MOD=AJPERES (SHA-256 del fichero leído: 7f4c1e216e589c218e7b1ed97918a5e92c485c64776894a13eb6b99fc710dccb)."
+    },
+    {
+      "id": "nota-pais-apatridas-no-consta",
+      "value": "la variable País incluye «952. APATRIDAS» y «953. NO CONSTA»",
+      "unit": "texto",
+      "period": "2026",
+      "source": {
+        "title": "PX-Web Afiliados en alta laboral, tabla 2m «Afiliados Total Sistema por sexo, pais y regimen»: página de selección de variables",
+        "publisher": "Seguridad Social (Ministerio de Inclusión, Seguridad Social y Migraciones)",
+        "url": "https://w6.seg-social.es/PXWeb/pxweb/es/Afiliados%20en%20alta%20laboral/Afiliados%20en%20alta%20laboral__Afiliados%20Medios%20Extranjeros/2m.%20Afiliados%20Total%20Sistema%20por%20sexo,%20pais%20y%20regimen.px/"
+      },
+      "fetchedAt": "2026-12-02",
+      "confidence": "alta",
+      "quote": "952. APATRIDAS; 953. NO CONSTA",
+      "location": "Página de selección de la tabla 2m, lista de valores de la variable País",
+      "notes": "Los dos valores figuran en la lista de la variable País junto a TOTAL y 724. España; el resto que calcula la web (total menos nacionalidad española) los incluye. Descargado en la sesión el 2026-12-02 de https://w6.seg-social.es/PXWeb/pxweb/es/Afiliados%20en%20alta%20laboral/Afiliados%20en%20alta%20laboral__Afiliados%20Medios%20Extranjeros/2m.%20Afiliados%20Total%20Sistema%20por%20sexo,%20pais%20y%20regimen.px/ (SHA-256 del fichero leído: e9d4bcca910804516f01b28c6e78118e59899e6e969eb31f012771710a7bff27)."
+    },
+    {
+      "id": "nota-cotizantes-personas",
+      "value": "cotizantes: personas físicas",
+      "unit": "texto",
+      "period": "2026",
+      "source": {
+        "title": "Nota metodológica de bases de cotización",
+        "publisher": "Seguridad Social (Ministerio de Inclusión, Seguridad Social y Migraciones)",
+        "url": "https://www.seg-social.es/wps/wcm/connect/wss/b90009a0-41cb-41ba-93fa-bbd0d357407d/Nota%2Bmetodologica%2BBases.pdf?MOD=AJPERES"
+      },
+      "fetchedAt": "2026-12-02",
+      "confidence": "alta",
+      "quote": "El total de cotizantes se calcula como un conteo de las personas físicas que han cotizado al menos un día de alta en el periodo de referencia (el mes).",
+      "location": "Nota metodológica de bases de cotización, Régimen General, «Unidades de medida», página 4",
+      "notes": "Descargado en la sesión el 2026-12-02 de https://www.seg-social.es/wps/wcm/connect/wss/b90009a0-41cb-41ba-93fa-bbd0d357407d/Nota%2Bmetodologica%2BBases.pdf?MOD=AJPERES (SHA-256 del fichero leído: 2273304e28b4d49ca11d15e6c741481da87d98c08faed1b4a93ff2eebe1c58e7)."
+    },
+    {
+      "id": "nota-bases-contrato-jornada",
+      "value": "clasificación por tipo de contrato y jornada",
+      "unit": "texto",
+      "period": "2026",
+      "source": {
+        "title": "Nota metodológica de bases de cotización",
+        "publisher": "Seguridad Social (Ministerio de Inclusión, Seguridad Social y Migraciones)",
+        "url": "https://www.seg-social.es/wps/wcm/connect/wss/b90009a0-41cb-41ba-93fa-bbd0d357407d/Nota%2Bmetodologica%2BBases.pdf?MOD=AJPERES"
+      },
+      "fetchedAt": "2026-12-02",
+      "confidence": "alta",
+      "quote": "Tipo de Contrato: Indica el contrato dominante del cotizante, clasificándose en jornada completa y jornada parcial con subdivisiones por tipo de contrato indefinido, temporal, fijo discontinuo y sin tipo de contrato.",
+      "location": "Nota metodológica de bases de cotización, Régimen General, «Variables de clasificación», página 4",
+      "notes": "Descargado en la sesión el 2026-12-02 de https://www.seg-social.es/wps/wcm/connect/wss/b90009a0-41cb-41ba-93fa-bbd0d357407d/Nota%2Bmetodologica%2BBases.pdf?MOD=AJPERES (SHA-256 del fichero leído: 2273304e28b4d49ca11d15e6c741481da87d98c08faed1b4a93ff2eebe1c58e7)."
+    }
+  ],
+  "series": [
+    {
+      "id": "afiliados-medios-total",
+      "title": "Afiliados medios anuales, todas las nacionalidades (País = TOTAL)",
+      "unit": "afiliados",
+      "source": {
+        "title": "PX-Web Afiliados en alta laboral, tabla 2m «Afiliados Total Sistema por sexo, pais y regimen» (afiliados medios)",
+        "publisher": "Seguridad Social (Ministerio de Inclusión, Seguridad Social y Migraciones)",
+        "url": "https://w6.seg-social.es/PXWeb/pxweb/es/Afiliados%20en%20alta%20laboral/Afiliados%20en%20alta%20laboral__Afiliados%20Medios%20Extranjeros/2m.%20Afiliados%20Total%20Sistema%20por%20sexo,%20pais%20y%20regimen.px/"
+      },
+      "fetchedAt": "2026-11-30",
+      "confidence": "alta",
+      "naturaleza": "derivado",
+      "notes": "Fichero de descarga manual data-raw/seg-social/AFI/afiliados-medios-total-espana-2012-2026.csv (sesión del 2026-11-30, SHA-256 c3ef95af4c56149142fd6029c1c784ea29b9b413ef38bd1f3f3f57ee1ff188b1); tabla 2m «Afiliados Total Sistema por sexo, pais y regimen» de la carpeta «Afiliados Medios Extranjeros», selección País = TOTAL y 724. España, régimen y sexo totales. Media anual derivada: media aritmética de los doce meses publicados; solo años completos. Contraste: el TOTAL de la tabla coincide (diferencia máxima 0.90 afiliados, por redondeo) en los 178 meses comunes con los afiliados medios del total sistema de la serie de la Seguridad Social del repositorio (data/sistema/afiliacion-media-mensual-regimen), de modo que TOTAL es el total de afiliados de todas las nacionalidades. «El Total incluye los valores de “No consta” en todos los PX-Web en los que aparece la variable Sexo…» (notas generales).",
+      "points": [
+        {
+          "period": "2012",
+          "value": 16845859.7
+        },
+        {
+          "period": "2013",
+          "value": 16298011.2
+        },
+        {
+          "period": "2014",
+          "value": 16553786.2
+        },
+        {
+          "period": "2015",
+          "value": 17083765.9
+        },
+        {
+          "period": "2016",
+          "value": 17596979.7
+        },
+        {
+          "period": "2017",
+          "value": 18223083.3
+        },
+        {
+          "period": "2018",
+          "value": 18788079.2
+        },
+        {
+          "period": "2019",
+          "value": 19277818.2
+        },
+        {
+          "period": "2020",
+          "value": 18881311.1
+        },
+        {
+          "period": "2021",
+          "value": 19357309.4
+        },
+        {
+          "period": "2022",
+          "value": 20107667.6
+        },
+        {
+          "period": "2023",
+          "value": 20642597.3
+        },
+        {
+          "period": "2024",
+          "value": 21147912.4
+        },
+        {
+          "period": "2025",
+          "value": 21635194.4
+        }
+      ]
+    },
+    {
+      "id": "afiliados-medios-espanola",
+      "title": "Afiliados medios anuales de nacionalidad española (País = 724. España)",
+      "unit": "afiliados",
+      "source": {
+        "title": "PX-Web Afiliados en alta laboral, tabla 2m «Afiliados Total Sistema por sexo, pais y regimen» (afiliados medios)",
+        "publisher": "Seguridad Social (Ministerio de Inclusión, Seguridad Social y Migraciones)",
+        "url": "https://w6.seg-social.es/PXWeb/pxweb/es/Afiliados%20en%20alta%20laboral/Afiliados%20en%20alta%20laboral__Afiliados%20Medios%20Extranjeros/2m.%20Afiliados%20Total%20Sistema%20por%20sexo,%20pais%20y%20regimen.px/"
+      },
+      "fetchedAt": "2026-11-30",
+      "confidence": "alta",
+      "naturaleza": "derivado",
+      "notes": "Fichero de descarga manual data-raw/seg-social/AFI/afiliados-medios-total-espana-2012-2026.csv (sesión del 2026-11-30, SHA-256 c3ef95af4c56149142fd6029c1c784ea29b9b413ef38bd1f3f3f57ee1ff188b1); tabla 2m «Afiliados Total Sistema por sexo, pais y regimen» de la carpeta «Afiliados Medios Extranjeros», selección País = TOTAL y 724. España, régimen y sexo totales. Media anual derivada: media aritmética de los doce meses publicados; solo años completos. Según las notas explicativas de los PX-Web, la variable País de las tablas de afiliados extranjeros es el país de nacionalidad: «En los PX-Web referentes a afiliados extranjeros, la información se refiere a país de nacionalidad o, en su caso, territorio.»",
+      "points": [
+        {
+          "period": "2012",
+          "value": 15135311.5
+        },
+        {
+          "period": "2013",
+          "value": 14695587.6
+        },
+        {
+          "period": "2014",
+          "value": 14988133.7
+        },
+        {
+          "period": "2015",
+          "value": 15468730.9
+        },
+        {
+          "period": "2016",
+          "value": 15899430.8
+        },
+        {
+          "period": "2017",
+          "value": 16409610.4
+        },
+        {
+          "period": "2018",
+          "value": 16832101.6
+        },
+        {
+          "period": "2019",
+          "value": 17174026.8
+        },
+        {
+          "period": "2020",
+          "value": 16821962.4
+        },
+        {
+          "period": "2021",
+          "value": 17177703.9
+        },
+        {
+          "period": "2022",
+          "value": 17710443.1
+        },
+        {
+          "period": "2023",
+          "value": 18018172.0
+        },
+        {
+          "period": "2024",
+          "value": 18320871.1
+        },
+        {
+          "period": "2025",
+          "value": 18608180.9
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,510 @@
+{
+  "tipo": "datos",
+  "id": "mites-series-afiliados-pensiones",
+  "title": "Afiliados a último día de diciembre y pensiones en vigor en enero: Principales Series del Ministerio de Trabajo (1982-2026)",
+  "description": "Dos series de una misma fuente para el cociente de afiliados por pensión de serie larga: trabajadores afiliados a último día de diciembre (total de regímenes) y pensiones contributivas en vigor del mes de enero (todas las clases y regímenes). El cociente se calcula en la web (afiliados de diciembre del año t entre pensiones de enero del año t+1), con la misma definición que la «Alternativa 1» de relacion-afiliados-pensiones-alternativa-1.",
+  "data": [
+    {
+      "id": "nota-afiliados-ultimo-dia",
+      "value": "último día del mes",
+      "unit": "texto",
+      "period": "2026",
+      "source": {
+        "title": "Afiliación de Trabajadores al Sistema de la Seguridad Social (AFI). Fuentes y notas explicativas",
+        "publisher": "Ministerio de Trabajo y Economía Social, Subdirección General de Estadística",
+        "url": "https://expinterweb.mites.gob.es/series/pdf/60-FyN.pdf"
+      },
+      "fetchedAt": "2026-12-02",
+      "confidence": "alta",
+      "quote": "Las series de trabajadores afiliados a los distintos Regímenes de la Seguridad Social se obtienen con los datos mensuales que figuran en el fichero de afiliados el último día del mes.",
+      "location": "Fuentes y notas explicativas de AFI, página 2",
+      "notes": "Descargado en la sesión el 2026-12-02 de https://expinterweb.mites.gob.es/series/pdf/60-FyN.pdf (SHA-256 del fichero leído: a6a574a449bc705ba3e3f9988ea9d058f13cc7162d50948839c922a3dd0bbfd5)."
+    },
+    {
+      "id": "nota-afiliados-situaciones",
+      "value": "situaciones que generan obligación de cotizar",
+      "unit": "texto",
+      "period": "2026",
+      "source": {
+        "title": "Afiliación de Trabajadores al Sistema de la Seguridad Social (AFI). Fuentes y notas explicativas",
+        "publisher": "Ministerio de Trabajo y Economía Social, Subdirección General de Estadística",
+        "url": "https://expinterweb.mites.gob.es/series/pdf/60-FyN.pdf"
+      },
+      "fetchedAt": "2026-12-02",
+      "confidence": "alta",
+      "quote": "el número de afiliados no se corresponde necesariamente con el de trabajadores, sino con el de situaciones que generan obligación de cotizar",
+      "location": "Fuentes y notas explicativas de AFI, página 2",
+      "notes": "Descargado en la sesión el 2026-12-02 de https://expinterweb.mites.gob.es/series/pdf/60-FyN.pdf (SHA-256 del fichero leído: a6a574a449bc705ba3e3f9988ea9d058f13cc7162d50948839c922a3dd0bbfd5)."
+    },
+    {
+      "id": "nota-pensiones-orfandad-1996",
+      "value": "cambio de contabilización de orfandad y favor familiar",
+      "unit": "texto",
+      "period": "1996",
+      "source": {
+        "title": "Pensiones Contributivas del Sistema de la Seguridad Social (PEN). Fuentes y notas explicativas",
+        "publisher": "Ministerio de Trabajo y Economía Social, Subdirección General de Estadística",
+        "url": "https://expinterweb.mites.gob.es/series/pdf/80-FyN.pdf"
+      },
+      "fetchedAt": "2026-12-02",
+      "confidence": "alta",
+      "quote": "En octubre de 1996 se ha implantado un nuevo método de contabilización de las pensiones de Orfandad y Favor Familiar consistente en considerar como pensionistas a los beneficiarios de la misma en vez de a los perceptores",
+      "location": "Fuentes y notas explicativas de PEN, página 2",
+      "notes": "Descargado en la sesión el 2026-12-02 de https://expinterweb.mites.gob.es/series/pdf/80-FyN.pdf (SHA-256 del fichero leído: a82abd1f9b601f9cbfa97cc9c46af6f89e5b2cd5a3f07cbea8dc4a71c3ab21d0)."
+    },
+    {
+      "id": "nota-pensiones-definicion",
+      "value": "pensiones contributivas",
+      "unit": "texto",
+      "period": "2026",
+      "source": {
+        "title": "Pensiones Contributivas del Sistema de la Seguridad Social (PEN). Fuentes y notas explicativas",
+        "publisher": "Ministerio de Trabajo y Economía Social, Subdirección General de Estadística",
+        "url": "https://expinterweb.mites.gob.es/series/pdf/80-FyN.pdf"
+      },
+      "fetchedAt": "2026-12-02",
+      "confidence": "alta",
+      "quote": "En el Sistema de la Seguridad Social se denominan pensiones a las prestaciones periódicas vitalicias o de duración indeterminada.",
+      "location": "Fuentes y notas explicativas de PEN, página 1",
+      "notes": "Descargado en la sesión el 2026-12-02 de https://expinterweb.mites.gob.es/series/pdf/80-FyN.pdf (SHA-256 del fichero leído: a82abd1f9b601f9cbfa97cc9c46af6f89e5b2cd5a3f07cbea8dc4a71c3ab21d0)."
+    },
+    {
+      "id": "nota-pensiones-altas",
+      "value": "altas: pensiones reconocidas por primera vez",
+      "unit": "texto",
+      "period": "2026",
+      "source": {
+        "title": "Pensiones Contributivas del Sistema de la Seguridad Social (PEN). Fuentes y notas explicativas",
+        "publisher": "Ministerio de Trabajo y Economía Social, Subdirección General de Estadística",
+        "url": "https://expinterweb.mites.gob.es/series/pdf/80-FyN.pdf"
+      },
+      "fetchedAt": "2026-12-02",
+      "confidence": "alta",
+      "quote": "Las altas de pensiones recogen solamente las pensiones a las que se reconoce el derecho por primera vez.",
+      "location": "Fuentes y notas explicativas de PEN, página 2",
+      "notes": "Notas de la estadística de pensiones contributivas (PEN) del Ministerio de Trabajo, la misma de la que forman parte las tablas PEN-10 y PEN-11 del Boletín de Estadísticas Laborales. Descargado en la sesión el 2026-12-02 de https://expinterweb.mites.gob.es/series/pdf/80-FyN.pdf (SHA-256 del fichero leído: a82abd1f9b601f9cbfa97cc9c46af6f89e5b2cd5a3f07cbea8dc4a71c3ab21d0)."
+    },
+    {
+      "id": "nota-pensiones-bajas",
+      "value": "bajas definitivas",
+      "unit": "texto",
+      "period": "2026",
+      "source": {
+        "title": "Pensiones Contributivas del Sistema de la Seguridad Social (PEN). Fuentes y notas explicativas",
+        "publisher": "Ministerio de Trabajo y Economía Social, Subdirección General de Estadística",
+        "url": "https://expinterweb.mites.gob.es/series/pdf/80-FyN.pdf"
+      },
+      "fetchedAt": "2026-12-02",
+      "confidence": "alta",
+      "quote": "Las bajas de pensiones son todas ellas definitivas e incluyen las bajas por fallecimiento, y las bajas causadas por pérdida del derecho y por incomparecencia al cobro durante cuatro meses consecutivos",
+      "location": "Fuentes y notas explicativas de PEN, página 2",
+      "notes": "Notas de la estadística de pensiones contributivas (PEN) del Ministerio de Trabajo, la misma de la que forman parte las tablas PEN-10 y PEN-11 del Boletín de Estadísticas Laborales. Descargado en la sesión el 2026-12-02 de https://expinterweb.mites.gob.es/series/pdf/80-FyN.pdf (SHA-256 del fichero leído: a82abd1f9b601f9cbfa97cc9c46af6f89e5b2cd5a3f07cbea8dc4a71c3ab21d0)."
+    },
+    {
+      "id": "nota-pensiones-importe-medio",
+      "value": "importe medio con complemento a mínimos, sin pagas extraordinarias",
+      "unit": "texto",
+      "period": "2026",
+      "source": {
+        "title": "Pensiones Contributivas del Sistema de la Seguridad Social (PEN). Fuentes y notas explicativas",
+        "publisher": "Ministerio de Trabajo y Economía Social, Subdirección General de Estadística",
+        "url": "https://expinterweb.mites.gob.es/series/pdf/80-FyN.pdf"
+      },
+      "fetchedAt": "2026-12-02",
+      "confidence": "alta",
+      "quote": "En los importes de las pensiones medias está incluido el complemento al mínimo; no están incluidos los importes debido a los primeros pagos que incorporan atrasos ni las pagas extraordinarias.",
+      "location": "Fuentes y notas explicativas de PEN, página 2",
+      "notes": "Notas de la estadística de pensiones contributivas (PEN) del Ministerio de Trabajo, la misma de la que forman parte las tablas PEN-10 y PEN-11 del Boletín de Estadísticas Laborales. Descargado en la sesión el 2026-12-02 de https://expinterweb.mites.gob.es/series/pdf/80-FyN.pdf (SHA-256 del fichero leído: a82abd1f9b601f9cbfa97cc9c46af6f89e5b2cd5a3f07cbea8dc4a71c3ab21d0)."
+    }
+  ],
+  "series": [
+    {
+      "id": "afiliados-ultimo-dia-diciembre",
+      "title": "Trabajadores afiliados a último día de diciembre, total de regímenes (Principales Series, AFI)",
+      "unit": "afiliados",
+      "source": {
+        "title": "Principales Series: Afiliación de Trabajadores al Sistema de la Seguridad Social (AFI). Trabajadores afiliados; regímenes: TOTAL; meses de 1982 a 2026",
+        "publisher": "Ministerio de Trabajo y Economía Social, Subdirección General de Estadística",
+        "url": "https://expinterweb.mites.gob.es/series/"
+      },
+      "fetchedAt": "2026-12-02",
+      "confidence": "alta",
+      "naturaleza": "observado",
+      "notes": "Valor publicado del mes de diciembre de cada año. Fuentes y notas: «Las series de trabajadores afiliados a los distintos Regímenes de la Seguridad Social se obtienen con los datos mensuales que figuran en el fichero de afiliados el último día del mes.» y «el número de afiliados no se corresponde necesariamente con el de trabajadores, sino con el de situaciones que generan obligación de cotizar» (Fuentes y notas explicativas de AFI, https://expinterweb.mites.gob.es/series/pdf/60-FyN.pdf, página 2). Contraste con la serie «Afiliados último día» de la Seguridad Social (data/sistema/relacion-afiliados-pensiones-alternativa-1): mismo valor de diciembre en 17 de 18 años comunes; diferencias (Principales Series menos Seguridad Social) en 2021: -300629. Descargado en la sesión el 2026-12-02 de https://expinterweb.mites.gob.es/ibi_apps/WFServlet?IBIF_ex=SEFCNT01&OPC_PAD=10&OPC_PRN=1&VTIP_LLA=R&VINC_INF=&RND=r14&INFORME=NO&LGRUPOS=1&sel_10=0&TIENEGEO=N&ESTADISTICA=60&URL_INTERNET=&SELANA=0000000000001&SELCLA=0000000000001&SEL1RES=933&ANYO=1982&ANYO=1983&ANYO=1984&ANYO=1985&ANYO=1986&ANYO=1987&ANYO=1988&ANYO=1989&ANYO=1990&ANYO=1991&ANYO=1992&ANYO=1993&ANYO=1994&ANYO=1995&ANYO=1996&ANYO=1997&ANYO=1998&ANYO=1999&ANYO=2000&ANYO=2001&ANYO=2002&ANYO=2003&ANYO=2004&ANYO=2005&ANYO=2006&ANYO=2007&ANYO=2008&ANYO=2009&ANYO=2010&ANYO=2011&ANYO=2012&ANYO=2013&ANYO=2014&ANYO=2015&ANYO=2016&ANYO=2017&ANYO=2018&ANYO=2019&ANYO=2020&ANYO=2021&ANYO=2022&ANYO=2023&ANYO=2024&ANYO=2025&ANYO=2026&VAL_PER_INF=1&VAL_PER_INF=2&VAL_PER_INF=3&VAL_PER_INF=4&VAL_PER_INF=5&VAL_PER_INF=6&VAL_PER_INF=7&VAL_PER_INF=8&VAL_PER_INF=9&VAL_PER_INF=10&VAL_PER_INF=11&VAL_PER_INF=12&TIP_FOR=HTM&INFORME1=SI (SHA-256 del fichero leído: 0d0b205aa1a47280f439e2687c26287ba7e79f004009b51df3b253faf2888035).",
+      "points": [
+        {
+          "period": "1982",
+          "value": 10536760
+        },
+        {
+          "period": "1983",
+          "value": 10556470
+        },
+        {
+          "period": "1984",
+          "value": 10509584
+        },
+        {
+          "period": "1985",
+          "value": 10613294
+        },
+        {
+          "period": "1986",
+          "value": 10907708
+        },
+        {
+          "period": "1987",
+          "value": 11291912
+        },
+        {
+          "period": "1988",
+          "value": 11776915
+        },
+        {
+          "period": "1989",
+          "value": 12303372
+        },
+        {
+          "period": "1990",
+          "value": 12587743
+        },
+        {
+          "period": "1991",
+          "value": 12614033
+        },
+        {
+          "period": "1992",
+          "value": 12244737
+        },
+        {
+          "period": "1993",
+          "value": 11914195
+        },
+        {
+          "period": "1994",
+          "value": 12109602
+        },
+        {
+          "period": "1995",
+          "value": 12293553
+        },
+        {
+          "period": "1996",
+          "value": 12534661
+        },
+        {
+          "period": "1997",
+          "value": 13029432
+        },
+        {
+          "period": "1998",
+          "value": 13816294
+        },
+        {
+          "period": "1999",
+          "value": 14578326
+        },
+        {
+          "period": "2000",
+          "value": 15236218
+        },
+        {
+          "period": "2001",
+          "value": 15748752
+        },
+        {
+          "period": "2002",
+          "value": 16188390
+        },
+        {
+          "period": "2003",
+          "value": 16589561
+        },
+        {
+          "period": "2004",
+          "value": 17161920
+        },
+        {
+          "period": "2005",
+          "value": 18156182
+        },
+        {
+          "period": "2006",
+          "value": 18770259
+        },
+        {
+          "period": "2007",
+          "value": 19195755
+        },
+        {
+          "period": "2008",
+          "value": 18305613
+        },
+        {
+          "period": "2009",
+          "value": 17640018
+        },
+        {
+          "period": "2010",
+          "value": 17478095
+        },
+        {
+          "period": "2011",
+          "value": 17111792
+        },
+        {
+          "period": "2012",
+          "value": 16332488
+        },
+        {
+          "period": "2013",
+          "value": 16258042
+        },
+        {
+          "period": "2014",
+          "value": 16651884
+        },
+        {
+          "period": "2015",
+          "value": 17180590
+        },
+        {
+          "period": "2016",
+          "value": 17741897
+        },
+        {
+          "period": "2017",
+          "value": 18331107
+        },
+        {
+          "period": "2018",
+          "value": 18914563
+        },
+        {
+          "period": "2019",
+          "value": 19261636
+        },
+        {
+          "period": "2020",
+          "value": 18904852
+        },
+        {
+          "period": "2021",
+          "value": 19403183
+        },
+        {
+          "period": "2022",
+          "value": 20159317
+        },
+        {
+          "period": "2023",
+          "value": 20733042
+        },
+        {
+          "period": "2024",
+          "value": 21201126
+        },
+        {
+          "period": "2025",
+          "value": 21679951
+        }
+      ]
+    },
+    {
+      "id": "pensiones-vigor-enero",
+      "title": "Pensiones contributivas en vigor del mes de enero, todas las clases y regímenes (Principales Series, PEN)",
+      "unit": "pensiones",
+      "source": {
+        "title": "Principales Series: Pensiones Contributivas del sistema de la Seguridad Social (PEN). Pensiones; clase de pensión: TOTAL; regímenes: TOTAL; meses de 1981 a 2026",
+        "publisher": "Ministerio de Trabajo y Economía Social, Subdirección General de Estadística",
+        "url": "https://expinterweb.mites.gob.es/series/"
+      },
+      "fetchedAt": "2026-12-02",
+      "confidence": "alta",
+      "naturaleza": "observado",
+      "notes": "Valor publicado del mes de enero de cada año. Contraste con las pensiones en vigor a 1 de enero de la Seguridad Social (data/sistema/relacion-afiliados-pensiones-alternativa-1): mismo valor de enero en 15 de 18 años comunes; diferencias menores de una diezmilésima (Principales Series menos Seguridad Social) en 2021: 57, 2022: 51, 2023: 43. Por esa coincidencia, el dato de cada mes se lee como las pensiones en vigor el día 1 de ese mes; la nota de la fuente no indica el día de referencia. Fuentes y notas: «En el Sistema de la Seguridad Social se denominan pensiones a las prestaciones periódicas vitalicias o de duración indeterminada.». Cambio de definición: «En octubre de 1996 se ha implantado un nuevo método de contabilización de las pensiones de Orfandad y Favor Familiar consistente en considerar como pensionistas a los beneficiarios de la misma en vez de a los perceptores» (Fuentes y notas explicativas de PEN, https://expinterweb.mites.gob.es/series/pdf/80-FyN.pdf, página 2); la nota estima su efecto en el total de pensiones. Descargado en la sesión el 2026-12-02 de https://expinterweb.mites.gob.es/ibi_apps/WFServlet?IBIF_ex=SEFCNT01&OPC_PAD=24&OPC_PRN=3&VTIP_LLA=R&VINC_INF=&RND=r14&INFORME=NO&LGRUPOS=2&sel_10=0&TIENEGEO=N&ESTADISTICA=80&URL_INTERNET=&SELANA=0000000000040&SELCLA=0000000000146&SEL1RES=417&SEL2RES=451&ANYO=1981&ANYO=1982&ANYO=1983&ANYO=1984&ANYO=1985&ANYO=1986&ANYO=1987&ANYO=1988&ANYO=1989&ANYO=1990&ANYO=1991&ANYO=1992&ANYO=1993&ANYO=1994&ANYO=1995&ANYO=1996&ANYO=1997&ANYO=1998&ANYO=1999&ANYO=2000&ANYO=2001&ANYO=2002&ANYO=2003&ANYO=2004&ANYO=2005&ANYO=2006&ANYO=2007&ANYO=2008&ANYO=2009&ANYO=2010&ANYO=2011&ANYO=2012&ANYO=2013&ANYO=2014&ANYO=2015&ANYO=2016&ANYO=2017&ANYO=2018&ANYO=2019&ANYO=2020&ANYO=2021&ANYO=2022&ANYO=2023&ANYO=2024&ANYO=2025&ANYO=2026&VAL_PER_INF=1&VAL_PER_INF=2&VAL_PER_INF=3&VAL_PER_INF=4&VAL_PER_INF=5&VAL_PER_INF=6&VAL_PER_INF=7&VAL_PER_INF=8&VAL_PER_INF=9&VAL_PER_INF=10&VAL_PER_INF=11&VAL_PER_INF=12&TIP_FOR=HTM&INFORME1=SI (SHA-256 del fichero leído: 7a2a351874d8eb9d010aff6544fad69c3962085bce474c0c2c59134d53ef60b8).",
+      "points": [
+        {
+          "period": "1982",
+          "value": 4626612
+        },
+        {
+          "period": "1983",
+          "value": 4837643
+        },
+        {
+          "period": "1984",
+          "value": 5058211
+        },
+        {
+          "period": "1985",
+          "value": 5255999
+        },
+        {
+          "period": "1986",
+          "value": 5391577
+        },
+        {
+          "period": "1987",
+          "value": 5545492
+        },
+        {
+          "period": "1988",
+          "value": 5708849
+        },
+        {
+          "period": "1989",
+          "value": 5880479
+        },
+        {
+          "period": "1990",
+          "value": 6032267
+        },
+        {
+          "period": "1991",
+          "value": 6187135
+        },
+        {
+          "period": "1992",
+          "value": 6347973
+        },
+        {
+          "period": "1993",
+          "value": 6509765
+        },
+        {
+          "period": "1994",
+          "value": 6769903
+        },
+        {
+          "period": "1995",
+          "value": 6903083
+        },
+        {
+          "period": "1996",
+          "value": 7039678
+        },
+        {
+          "period": "1997",
+          "value": 7222993
+        },
+        {
+          "period": "1998",
+          "value": 7364232
+        },
+        {
+          "period": "1999",
+          "value": 7476202
+        },
+        {
+          "period": "2000",
+          "value": 7561781
+        },
+        {
+          "period": "2001",
+          "value": 7649392
+        },
+        {
+          "period": "2002",
+          "value": 7715679
+        },
+        {
+          "period": "2003",
+          "value": 7793805
+        },
+        {
+          "period": "2004",
+          "value": 7855750
+        },
+        {
+          "period": "2005",
+          "value": 7920695
+        },
+        {
+          "period": "2006",
+          "value": 8107269
+        },
+        {
+          "period": "2007",
+          "value": 8231379
+        },
+        {
+          "period": "2008",
+          "value": 8338439
+        },
+        {
+          "period": "2009",
+          "value": 8473927
+        },
+        {
+          "period": "2010",
+          "value": 8614876
+        },
+        {
+          "period": "2011",
+          "value": 8749054
+        },
+        {
+          "period": "2012",
+          "value": 8871435
+        },
+        {
+          "period": "2013",
+          "value": 9008348
+        },
+        {
+          "period": "2014",
+          "value": 9154617
+        },
+        {
+          "period": "2015",
+          "value": 9282732
+        },
+        {
+          "period": "2016",
+          "value": 9353988
+        },
+        {
+          "period": "2017",
+          "value": 9465328
+        },
+        {
+          "period": "2018",
+          "value": 9572422
+        },
+        {
+          "period": "2019",
+          "value": 9695870
+        },
+        {
+          "period": "2020",
+          "value": 9801016
+        },
+        {
+          "period": "2021",
+          "value": 9811124
+        },
+        {
+          "period": "2022",
+          "value": 9922051
+        },
+        {
+          "period": "2023",
+          "value": 10009149
+        },
+        {
+          "period": "2024",
+          "value": 10132479
+        },
+        {
+          "period": "2025",
+          "value": 10294786
+        },
+        {
+          "period": "2026",
+          "value": 10452674
+        }
+      ]
+    }
+  ]
+}

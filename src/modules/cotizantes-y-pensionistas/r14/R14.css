@@ -1,0 +1,11 @@
+/* Apartados de la fase R14 de «Cotizantes y pensionistas»: solo tokens de src/styles/tokens.css. */
+
+.cotizantes-r14 .sistemas-diferida {
+  min-height: var(--espacio-4);
+}
+
+.cotizantes-r14 .sistemas-cargando {
+  font-family: var(--fuente-interfaz);
+  font-size: var(--texto-etiqueta);
+  color: var(--color-apagado);
+}
