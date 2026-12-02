@@ -39,4 +39,4 @@ Ver `docs/PENDIENTE_DATOS.md` («Fase RC»): ingresos por impuestos con criterio
 
 ## Batería local
 
-Ver la sección siguiente, completada tras el último cambio de código.
+`npm run lint` (incluye `validate:data`), `npx tsc -b --force`, `npm test` (3.616 pruebas, todas correctas), `npm run build` y Playwright completo tras el último cambio de código: 802 correctas y 8 fallidas, las 8 conocidas de `e2e/sitio.spec.ts` (radios de los `INPUT` de `SegmentedPills`, rutas `/cotizantes-y-pensionistas`, `/diseno`, `/financiacion-y-deficit` y `/hucha`, en escritorio y móvil), que pasan en el CI. Todas las pruebas de `e2e/escala-rc.spec.ts` y todas las rutas de la página nueva pasan. Capturas revisadas a 1360 y 390 px de las dos pestañas.
