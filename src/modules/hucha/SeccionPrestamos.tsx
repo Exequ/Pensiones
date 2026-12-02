@@ -287,8 +287,8 @@ export function SeccionPrestamos() {
             la diferencia con la serie, y aquí no se ha verificado.
           </p>
           <p>
-            Son medidas distintas de un mismo fondo: la tabla no elige cuál es la correcta ni dice
-            cuánto del Fondo está invertido en cada tipo de activo.
+            Son medidas distintas de un mismo fondo: la tabla no dice cuánto del Fondo está
+            invertido en cada tipo de activo.
           </p>
         </ComoLeerlo>
       </div>

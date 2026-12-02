@@ -41,8 +41,8 @@ export default function ComoSeCalcula() {
           </p>
         </MarginNote>
         <p className="hist-aviso">
-          Esta página explica cómo funciona la norma; no valora si es adecuada ni recomienda ninguna
-          decisión personal. Para estimar un caso propio, está «Tu pensión».
+          Esta página explica cómo funciona la norma. Para estimar un caso propio, está «Tu
+          pensión».
         </p>
         <OnThisPage entradas={INDICE} />
         <Terminos />

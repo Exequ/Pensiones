@@ -44,9 +44,7 @@ export default function Reformas() {
           </p>
         </MarginNote>
         <p className="hist-aviso">
-          Esta página describe qué cambió cada norma, cuándo y sobre qué parámetro. No valora
-          ninguna norma ni atribuye intenciones o efectos que no consten en la norma o en un dato
-          consultado.
+          Esta página describe qué cambió cada norma, cuándo y sobre qué parámetro.
         </p>
         <OnThisPage entradas={INDICE} fijo={false} />
 

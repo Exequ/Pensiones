@@ -4569,7 +4569,7 @@
     },
     {
       "id": "web-hist-definiciones-saldo",
-      "texto": "Las fuentes descargadas ofrecen tres definiciones de saldo: el saldo presupuestario no financiero, el saldo presupuestario total (con operaciones financieras, entre ellas los préstamos del Estado) y la capacidad o necesidad de financiación de los fondos de la Seguridad Social en contabilidad nacional (subsector S.1314), con su cambio de perímetro por la sanidad; ninguna se presenta como la correcta. Eurostat indica que las convenciones contables son las del sistema europeo de cuentas y los metadatos descargados no detallan las entidades del subsector, por lo que no se afirma su perímetro ni que sea base devengo. Se muestra el saldo no financiero menos las transferencias corrientes del Estado y organismos autónomos con el rótulo «Saldo no financiero menos transferencias corrientes del Estado y OO. AA. (cálculo propio)»: es un cálculo propio que no equivale a ninguna definición publicada y que resta también la financiación de partidas que no son pensiones contributivas, por lo que no equivale al saldo del sistema contributivo. La única cifra de gastos impropios que se muestra es una estimación de 2020 de la AIReF y del Ministerio para 2023, citada por un artículo de la Revista de la Seguridad Social: fuente secundaria, confianza media, no dato observado, no se suma a ninguna serie de ejecución y está pendiente de contrastar con el Informe de evaluación y reforma del Pacto de Toledo de 2020 y con la AIReF.",
+      "texto": "Las fuentes descargadas ofrecen tres definiciones de saldo: el saldo presupuestario no financiero, el saldo presupuestario total (con operaciones financieras, entre ellas los préstamos del Estado) y la capacidad o necesidad de financiación de los fondos de la Seguridad Social en contabilidad nacional (subsector S.1314), con su cambio de perímetro por la sanidad. Eurostat indica que las convenciones contables son las del sistema europeo de cuentas y los metadatos descargados no detallan las entidades del subsector, por lo que no se afirma su perímetro ni que sea base devengo. Se muestra el saldo no financiero menos las transferencias corrientes del Estado y organismos autónomos con el rótulo «Saldo no financiero menos transferencias corrientes del Estado y OO. AA. (cálculo propio)»: es un cálculo propio que no equivale a ninguna definición publicada y que resta también la financiación de partidas que no son pensiones contributivas, por lo que no equivale al saldo del sistema contributivo. La única cifra de gastos impropios que se muestra es una estimación de 2020 de la AIReF y del Ministerio para 2023, citada por un artículo de la Revista de la Seguridad Social: fuente secundaria, confianza media, no dato observado, no se suma a ninguna serie de ejecución y está pendiente de contrastar con el Informe de evaluación y reforma del Pacto de Toledo de 2020 y con la AIReF.",
       "ubicacion": "Página «Financiación y déficit»: definiciones de saldo (Fase 5-A); Página «Financiación y déficit»: saldo con y sin transferencias del Estado; Página «Financiación y déficit»: gastos impropios",
       "datos": [
         "sistema/deficit-definiciones.json#saldo-presupuestario-no-financiero",
@@ -5594,7 +5594,7 @@
     },
     {
       "id": "web-sis-comparabilidad",
-      "texto": "Las medidas de la comparativa internacional (gasto sobre el PIB de la OCDE y de Eurostat, edad normal y efectiva de jubilación y tasas de reposición bruta y neta de la OCDE) se muestran con su definición, sus supuestos y las dos versiones de cada concepto, sin elegir ninguna; los países no son directamente comparables porque cada fuente delimita lo que mide, los sistemas combinan reparto, capitalización y cuentas nocionales con reglas distintas y las poblaciones y economías difieren. Los sistemas se pueden clasificar con dos ejes distintos: cómo se financia (reparto o capitalización) y cómo se fija la prestación (definida o de aportación definida); las cuentas nocionales son reparto con aportación definida.",
+      "texto": "Las medidas de la comparativa internacional (gasto sobre el PIB de la OCDE y de Eurostat, edad normal y efectiva de jubilación y tasas de reposición bruta y neta de la OCDE) se muestran con su definición, sus supuestos y las dos versiones de cada concepto; los países no son directamente comparables porque cada fuente delimita lo que mide, los sistemas combinan reparto, capitalización y cuentas nocionales con reglas distintas y las poblaciones y economías difieren. Los sistemas se pueden clasificar con dos ejes distintos: cómo se financia (reparto o capitalización) y cómo se fija la prestación (definida o de aportación definida); las cuentas nocionales son reparto con aportación definida.",
       "ubicacion": "Página «Otros sistemas» (Fase 5-C): comparabilidad y glosario",
       "datos": [
         "internacional/ocde-espana.json#pep-no-aplica-z-z-pt-b1gq",
@@ -5946,7 +5946,7 @@
     },
     {
       "id": "web-sis-perimetro-gasto",
-      "texto": "La OCDE y Eurostat miden el gasto público en pensiones sobre el PIB con delimitaciones propias, y el perímetro de cada una (prestaciones monetarias o también en especie, Clases Pasivas, no contributivas) no consta en las fuentes descargadas; por eso la web muestra las dos medidas sin elegir ninguna ni afirmar que midan el mismo concepto.",
+      "texto": "La OCDE y Eurostat miden el gasto público en pensiones sobre el PIB con delimitaciones propias, y el perímetro de cada una (prestaciones monetarias o también en especie, Clases Pasivas, no contributivas) no consta en las fuentes descargadas; por eso la web muestra las dos medidas por separado, sin afirmar que midan el mismo concepto.",
       "ubicacion": "Página «Otros sistemas» (Fase 5-C): gasto sobre el PIB",
       "datos": [
         "internacional/ocde-espana.json#pep-no-aplica-z-z-pt-b1gq",
@@ -6385,7 +6385,7 @@
     },
     {
       "id": "web-mitos-saldo",
-      "texto": "Se muestran tres medidas del saldo del sistema (presupuestario no financiero, presupuestario total y capacidad o necesidad de financiación SEC) en millones de euros, sus diferencias año a año (cálculo propio, sin conciliar) y una previsión institucional de déficit de gastos impropios; no se elige ninguna medida como «el déficit» ni se calcula el saldo contributivo ajustado.",
+      "texto": "Se muestran tres medidas del saldo del sistema (presupuestario no financiero, presupuestario total y capacidad o necesidad de financiación SEC) en millones de euros, sus diferencias año a año (cálculo propio, sin conciliar) y una previsión institucional de déficit de gastos impropios; no se calcula el saldo contributivo ajustado.",
       "ubicacion": "Página «Mitos y realidades»: afirmación 5 (déficit)",
       "datos": [
         "sistema/deficit-presupuestario-seguridad-social.json#saldo-presupuestario-no-financiero",
@@ -6847,7 +6847,7 @@
       "fetchedAt": "2026-11-16",
       "estado": "verificada",
       "revisionActuarial": "no-requiere",
-      "notas": "Transcripción de dos cifras contrastadas con dos documentos; no atribuye causa a la diferencia. La conciliación sigue pendiente en la afirmación param-mei-destino (n.º 46 de la tanda 3), con su pregunta reducida: falta la recaudación de caja por mes del MEI, que la liquidación no da."
+      "notas": "Transcripción de dos cifras contrastadas con dos documentos; la fuente no concilia las dos cifras. La conciliación sigue pendiente en la afirmación param-mei-destino (n.º 46 de la tanda 3), con su pregunta reducida: falta la recaudación de caja por mes del MEI, que la liquidación no da."
     },
     {
       "id": "web-como-jub-base-reguladora",
@@ -7737,7 +7737,7 @@
     },
     {
       "id": "web-def-sec-subsector",
-      "texto": "La capacidad o necesidad de financiación de los fondos de la Seguridad Social en contabilidad nacional es el saldo de todo el subsector (todos sus ingresos y gastos), no solo de las pensiones. Los metadatos consultados no detallan qué entidades componen el subsector en España, por lo que la web no afirma que su perímetro coincida con el del presupuesto del Sistema ni lo concilia con el saldo presupuestario.",
+      "texto": "La capacidad o necesidad de financiación de los fondos de la Seguridad Social en contabilidad nacional es el saldo de todo el subsector (todos sus ingresos y gastos), no solo de las pensiones. Los metadatos consultados no detallan qué entidades componen el subsector en España, por lo que no consta que su perímetro coincida con el del presupuesto del Sistema ni se concilia con el saldo presupuestario.",
       "ubicacion": "Página «Financiación y déficit» y módulo de definiciones (src/contenido/definiciones), definición «capacidad-necesidad-financiacion-sec» (Fase R7)",
       "datos": [
         "sistema/deficit-definiciones.json#necesidad-financiacion-sec-s1314",
@@ -8902,7 +8902,7 @@
     },
     {
       "id": "web-r10b-principios",
-      "texto": "Las cinco preguntas de diseño (cotizaciones de la carrera, esperanza de vida, revalorización de las bases, cotización por contingencias y revalorización de las pensiones causadas) se responden para Suecia y Estados Unidos con sus fuentes oficiales y para España con los datos de legislación vigente de la web (parámetros y normativa), sin veredictos.",
+      "texto": "Las cinco preguntas de diseño (cotizaciones de la carrera, esperanza de vida, revalorización de las bases, cotización por contingencias y revalorización de las pensiones causadas) se responden para Suecia y Estados Unidos con sus fuentes oficiales y para España con los datos de legislación vigente de la web (parámetros y normativa).",
       "ubicacion": "Página «Otros sistemas», apartado «Cinco preguntas de diseño» (Fase R10b)",
       "datos": [
         "internacional/principios-diseno.json#principio-swe-q1-1",
@@ -9291,7 +9291,7 @@
     },
     {
       "id": "web-r14-contraste-diciembre-2021",
-      "texto": "Los afiliados a último día de diciembre de las Principales Series coinciden con la serie «Afiliados último día» de la Seguridad Social en todos los años comunes salvo 2021, con una diferencia de −300.629 afiliados; la web no corrige ninguna de las dos fuentes.",
+      "texto": "Los afiliados a último día de diciembre de las Principales Series coinciden con la serie «Afiliados último día» de la Seguridad Social en todos los años comunes salvo 2021, con una diferencia de −300.629 afiliados.",
       "ubicacion": "Página «Cotizantes y pensionistas», apartado «Afiliados por pensión: serie larga del Ministerio de Trabajo» (Fase R14)",
       "datos": [
         "sistema/mites-series-afiliados-pensiones.json#afiliados-ultimo-dia-diciembre",
@@ -9643,7 +9643,7 @@
     },
     {
       "id": "web-mitos-r11-pobreza-misma-fuente",
-      "texto": "Cada gráfico de pobreza usa una sola fuente (Eurostat o INE) y esta web no concilia sus series; los dos primeros gráficos de cada fuente comparan mayores con todas las edades con el mismo umbral de esa fuente.",
+      "texto": "Cada gráfico de pobreza usa una sola fuente (Eurostat o INE) y las series de Eurostat y las del INE no están conciliadas; los dos primeros gráficos de cada fuente comparan mayores con todas las edades con el mismo umbral de esa fuente.",
       "ubicacion": "Página «Mitos y realidades»: afirmación 8 (pobreza de los mayores)",
       "datos": [
         "internacional/eurostat-pobreza-edad.json#definicion-tasa-riesgo-pobreza",
@@ -9914,12 +9914,12 @@
       "fetchedAt": "2026-12-02",
       "estado": "pendiente",
       "revisionActuarial": "pendiente",
-      "preguntaActuarial": "¿Puede decirse que la categoría de renta de personas físicas equivale al IRPF, la de sociedades al Impuesto sobre Sociedades, la de tipo IVA al IVA y la de impuestos especiales y sobre el consumo a los Impuestos Especiales? La fuente no establece la correspondencia y la web no la supone.",
+      "preguntaActuarial": "¿Puede decirse que la categoría de renta de personas físicas equivale al IRPF, la de sociedades al Impuesto sobre Sociedades, la de tipo IVA al IVA y la de impuestos especiales y sobre el consumo a los Impuestos Especiales? La fuente no establece la correspondencia.",
       "notas": "No se localizó una tabla de correspondencia oficial entre las categorías del SEC y las figuras impositivas españolas; tampoco consta qué parte de lo recaudado va a cada Administración."
     },
     {
       "id": "web-rc-deficit-contributivo-definicion",
-      "texto": "La pestaña de recaudación muestra todas las definiciones de saldo del módulo de definiciones sin elegir una; el «déficit contributivo» no tiene una definición propia en el módulo y queda representado por las cuatro que ya existen.",
+      "texto": "La pestaña de recaudación muestra todas las definiciones de saldo del módulo de definiciones; el «déficit contributivo» no tiene una definición propia en el módulo y queda representado por las cuatro que ya existen.",
       "ubicacion": "Página «Escala del gasto en pensiones»: pestaña de saldo sobre ingresos por un impuesto",
       "datos": ["sistema/deficit-definiciones.json#saldo-presupuestario-no-financiero"],
       "fuentes": [

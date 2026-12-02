@@ -51,10 +51,6 @@ export function GraficosJubilacion() {
               que se cobra. Cada línea es una versión de la escala. Las líneas más inclinadas
               indican que cada mes adicional suma más porcentaje.
             </p>
-            <p>
-              El gráfico solo describe cómo cambia el porcentaje con la cotización: no dice cuándo
-              conviene jubilarse ni valora ninguna versión de la escala.
-            </p>
           </>
         }
       />
@@ -111,7 +107,7 @@ export function GraficosJubilacion() {
               la jubilación y el vertical, el porcentaje de reducción, con una línea por tramo de
               cotización acumulada.
             </p>
-            <p>El cuadro es distinto del de la modalidad voluntaria; el gráfico no los valora.</p>
+            <p>El cuadro es distinto del de la modalidad voluntaria.</p>
           </>
         }
       />
@@ -134,8 +130,7 @@ export function GraficosJubilacion() {
               parte.
             </p>
             <p>
-              No incluye las otras formas de abono ni dice si compensa seguir trabajando: solo
-              describe cómo se calcula el porcentaje.
+              No incluye las otras formas de abono: solo describe cómo se calcula el porcentaje.
             </p>
           </>
         }

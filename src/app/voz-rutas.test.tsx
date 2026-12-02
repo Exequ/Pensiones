@@ -8,6 +8,7 @@
 import { cleanup, fireEvent, render, waitFor } from '@testing-library/react';
 import { createElement } from 'react';
 import { afterEach, describe, expect, it } from 'vitest';
+import { frasesMetaEn } from '../../scripts/lib/frases-meta.ts';
 import { ZONA_PERMITIDA, familiasExentasEn, vozEn } from '../../scripts/lib/voz.ts';
 import { App } from '../App';
 import { SECCIONES } from '../modules/secciones';
@@ -86,6 +87,11 @@ describe('voz de la web en todas las rutas', () => {
       const hallazgos = vozEn(texto, familiasExentasEn(rutaSola));
       expect(
         hallazgos.map((h) => `${h.nombre}: …${h.contexto}…`),
+        ruta,
+      ).toEqual([]);
+      // Fase RL: ninguna frase declara la postura de la propia web (`scripts/lib/frases-meta.ts`).
+      expect(
+        frasesMetaEn(texto).map((h) => `${h.nombre}: …${h.contexto}…`),
         ruta,
       ).toEqual([]);
     }, 60000);

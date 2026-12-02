@@ -91,7 +91,7 @@ export default function CuerpoSerieLarga() {
           {cp.distintos.length > 0
             ? `; difieren en ${listaDiferencias(cp.distintos)} pensiones`
             : ''}
-          . La web no corrige ninguna de las dos fuentes.
+          .
         </p>
         <DefinitionById id="afiliados-por-pension-serie-larga" fuentes={fuentesDefinicionR14} />
       </div>

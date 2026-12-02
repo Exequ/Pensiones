@@ -18,8 +18,7 @@ export function SeccionPerimetro() {
           Las medidas de gasto de este apartado no cubren lo mismo. La tabla recoge, para cada
           medida, lo que dicen los documentos de su fuente sobre qué prestaciones y qué regímenes
           entran en el gasto. La ubicación de cada afirmación (apartado y página del documento) está
-          en «Fuentes». Donde el documento no lo dice expresamente, la celda dice que no se indica y
-          la web no lo supone.
+          en «Fuentes». Donde el documento no lo dice expresamente, la celda dice que no se indica.
         </p>
       }
       Cuerpo={CuerpoPerimetro}

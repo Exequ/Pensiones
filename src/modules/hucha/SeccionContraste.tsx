@@ -143,7 +143,7 @@ export function SeccionContraste() {
           { clave: 'diferencia', titulo: 'Diferencia', tipo: 'numero', decimales: 2 },
         ]}
         filas={filasMei}
-        pie="Diferencia: derechos reconocidos menos dotación. La fuente no concilia las dos cifras y esta página no atribuye la diferencia a ninguna causa."
+        pie="Diferencia: derechos reconocidos menos dotación. La fuente no concilia las dos cifras."
       />
       <SourceLine
         datos={[c.dato, c.datoDotaciones]}

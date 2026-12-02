@@ -56,10 +56,7 @@ export default function EscalaDelGasto() {
             pestaña, el año y la división, para poder compartir lo que se está viendo.
           </p>
         </MarginNote>
-        <p className="hist-aviso">
-          Esta página convierte cifras publicadas a otra escala. No compara la finalidad de los
-          gastos ni valora las cifras.
-        </p>
+        <p className="hist-aviso">Esta página convierte cifras publicadas a otra escala.</p>
 
         <Pestanas<Pestana>
           etiqueta="Qué se quiere ver"

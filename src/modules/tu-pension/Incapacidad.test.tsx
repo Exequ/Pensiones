@@ -285,7 +285,9 @@ describe('panel de lecturas de incapacidad', () => {
       .closest('section')!;
     expect(comparacion).toHaveTextContent(/Has cambiado una lectura/);
     expect(within(comparacion).getByRole('table')).toBeInTheDocument();
-    expect(comparacion).toHaveTextContent('no una recomendación');
+    expect(comparacion).toHaveTextContent(
+      'la opción que aplica el cálculo mientras no se elige otra',
+    );
   });
 });
 

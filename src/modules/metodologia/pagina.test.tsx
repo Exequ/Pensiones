@@ -45,7 +45,7 @@ describe('estructura de la página', () => {
     const { container } = pintar();
     expect(container.querySelector('h1')?.textContent).toBe(seccion.titulo);
     expect(container.querySelector('.hist-aviso')?.textContent).toMatch(
-      /No defiende los resultados/,
+      /describe cómo se hace la web/,
     );
     expect(container.textContent).not.toMatch(/en construcci/i);
   });
@@ -311,12 +311,12 @@ describe('neutralidad y texto', () => {
     }
   });
 
-  it('dice qué no hace y no defiende los resultados', () => {
+  it('dice qué no hace la web', () => {
     const { container } = pintar();
     const limites = within(
       container.querySelector<HTMLElement>('#met-limites') ?? container.ownerDocument.body,
     );
     expect(limites.getByRole('heading', { level: 2 }).textContent).toBe('Qué no hace esta web');
-    expect(container.textContent).toMatch(/No defiende sus resultados ni los de ningún modelo/);
+    expect(container.textContent).not.toMatch(/No defiende/);
   });
 });

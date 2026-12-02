@@ -404,18 +404,7 @@ export const LIMITES: readonly Limite[] = [
     fichero: 'src/modules/secciones.ts',
     contiene: 'por qué el resultado es orientativo',
   },
-  {
-    texto:
-      'No valora las reformas ni les atribuye intenciones o efectos que no consten en la norma o en un dato descargado.',
-    fichero: 'src/modules/reformas/Pagina.tsx',
-    contiene: 'No valora',
-  },
-  {
-    texto:
-      'No emite veredictos sobre las afirmaciones que circulan: muestra los datos y las definiciones con las que se pueden contrastar.',
-    fichero: 'src/modules/secciones.ts',
-    contiene: 'La página no valora las afirmaciones',
-  },
+
   {
     texto:
       'No explica todavía la revalorización anual de las pensiones en curso, ni tiene una ficha propia de Clases Pasivas.',

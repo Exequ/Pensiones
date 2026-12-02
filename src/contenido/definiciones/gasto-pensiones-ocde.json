@@ -8,7 +8,7 @@
   "perimetro": {
     "incluye": [],
     "noIncluye": [],
-    "sinDetalle": "Los metadatos de la base de datos no detallan qué prestaciones ni qué regímenes incluye la medida, por lo que esta web no lo afirma para la serie. Lo que dice el informe de la OCDE sobre su indicador de gasto está en el apartado sobre qué incluye cada medida de la página «Otros sistemas»."
+    "sinDetalle": "Los metadatos de la base de datos no detallan qué prestaciones ni qué regímenes incluye la medida, por lo que no consta para la serie. Lo que dice el informe de la OCDE sobre su indicador de gasto está en el apartado sobre qué incluye cada medida de la página «Otros sistemas»."
   },
   "criterio": "Indicador publicado por la OCDE, en porcentaje del PIB.",
   "datos": ["internacional/ocde-espana.json#pep-no-aplica-z-z-pt-b1gq"]

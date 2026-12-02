@@ -44,8 +44,8 @@ export default function CuerpoSolvencia() {
         que esto contradice la idea extendida de que, cuando esa relación mejora, mejora la
         situación financiera del sistema, y lo explican por un desequilibrio actuarial estructural:
         a su juicio, lo que se espera que aporte una persona a lo largo de su vida laboral no guarda
-        equilibrio con lo que se espera que reciba. Es la lectura de los autores, bajo sus hipótesis
-        de mejor estimación, y esta web no la adopta ni la discute.
+        equilibrio con lo que se espera que reciba. Todo ello, bajo las hipótesis de mejor
+        estimación de los autores.
       </p>
       <TablaConFuente
         titulo="Relación entre cotizantes y pensionistas e indicador de solvencia, según los autores citados"

@@ -256,11 +256,11 @@ describe('criterio de la tanda B: ESSPROS, OCDE y Ageing Report son medidas dist
   it('las definiciones de las tres medidas no afirman un perímetro que los metadatos de las series no detallan', () => {
     for (const id of ['gasto-pensiones-ocde', 'gasto-pensiones-esspros-vejez-supervivientes']) {
       const p = definicionPorId(id).perimetro;
-      expect(p?.sinDetalle, id).toMatch(/no (?:lo )?afirma/);
+      expect(p?.sinDetalle, id).toMatch(/no consta/);
     }
     expect(definicionPorId('gasto-pensiones-ocde').perimetro?.incluye).toEqual([]);
     expect(definicionPorId('gasto-pensiones-ageing-report').perimetro?.sinDetalle).toMatch(
-      /no afirma/,
+      /no consta/,
     );
   });
 });

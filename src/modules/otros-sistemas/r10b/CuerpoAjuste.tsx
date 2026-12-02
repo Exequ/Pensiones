@@ -42,8 +42,8 @@ export default function CuerpoAjuste() {
         filas={filas}
         pie={
           <p>
-            La tabla describe cada mecanismo tal como lo recoge la fuente; no valora si funciona.
-            Donde la fuente no da un indicador o no dice qué parte ajusta, la celda lo indica.
+            La tabla describe cada mecanismo tal como lo recoge la fuente. Donde la fuente no da un
+            indicador o no dice qué parte ajusta, la celda lo indica.
           </p>
         }
       />

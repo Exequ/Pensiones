@@ -164,8 +164,7 @@ export function SeccionOrigen() {
       </h2>
       <p>
         Tres expresiones aparecen juntas en este debate y designan cosas distintas. Las fuentes las
-        clasifican de formas diferentes y esta página recoge lo que dice cada una, sin elegir una
-        clasificación como la correcta.
+        clasifican de formas diferentes y a continuación figura lo que dice cada una.
       </p>
       <DefinicionHucha id="transferencias-corrientes-del-estado" />
       <DefinicionHucha id="prestamos-del-estado-a-la-seguridad-social" />

@@ -148,8 +148,8 @@ export default function CuerpoPobreza() {
       <ComoLeerlo>
         <p>
           Los tres gráficos miden renta baja en relación con una mediana, no la capacidad de compra
-          de una pensión concreta. Cada gráfico usa una sola fuente y esta web no concilia las
-          series de Eurostat con las del INE.
+          de una pensión concreta. Cada gráfico usa una sola fuente y las series de Eurostat y las
+          del INE no están conciliadas.
         </p>
       </ComoLeerlo>
     </>

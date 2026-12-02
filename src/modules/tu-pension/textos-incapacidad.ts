@@ -22,7 +22,7 @@ export const TEXTOS_INCAPACIDAD: TextosPrestacion = {
   avisoIpcVacio:
     'Si dejas el campo vacío y la fecha del hecho causante necesita un IPC supuesto, el cálculo no podrá hacerse.',
   supuestosIntro:
-    'Una lectura abierta es una duda de interpretación de la norma que el cálculo no resuelve por sí sola: se aplica una opción por defecto y se deja constancia. Aquí aparecen las que afectan a la incapacidad permanente, con su estado. Puedes elegir otra opción en cualquiera de ellas para ver cuánto cambia tu resultado; ninguna opción se presenta como la correcta.',
+    'Una lectura abierta es una duda de interpretación de la norma que el cálculo no resuelve por sí sola: se aplica una opción por defecto y se deja constancia. Aquí aparecen las que afectan a la incapacidad permanente, con su estado. Puedes elegir otra opción en cualquiera de ellas para ver cuánto cambia tu resultado.',
   etiquetaMes: 'Mes del hecho causante',
   etiquetaAnio: 'Año del hecho causante',
   ayudaFecha:
@@ -60,7 +60,7 @@ export const TEXTOS_INCAPACIDAD_PROPIOS = {
   // Resultado: lecturas que intervienen
   intervienenTitulo: 'Lecturas abiertas que intervienen en tu resultado',
   intervienenIntro:
-    'En este resultado influyen dudas de interpretación de la norma que todavía no están decididas con firmeza. Se muestran con su estado y con el efecto de la alternativa, sin recomendar ninguna.',
+    'En este resultado influyen dudas de interpretación de la norma que todavía no están decididas con firmeza. Se muestran con su estado y con el efecto de la alternativa.',
   intervienenAnlTitulo: 'Accidente no laboral: meses sin cotizar dentro del periodo elegido',
   intervienenAnlIntro:
     'Con este origen, la forma de tratar los meses sin cotizar del periodo elegido puede cambiar la base reguladora. La lectura sigue abierta a revisión: su estado y su motivo se muestran debajo, junto con el efecto de la alternativa.',

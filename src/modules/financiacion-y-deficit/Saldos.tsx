@@ -61,9 +61,8 @@ export function Saldos({ unidad }: { unidad: Unidad }) {
       <p>
         «Déficit de la Seguridad Social» puede referirse a magnitudes distintas según qué ingresos y
         gastos se cuenten. Las fuentes consultadas ofrecen tres definiciones; se muestran lado a
-        lado, sin elegir ninguna como la correcta, y la cita de cada fuente está en «Fuentes». Un
-        saldo negativo significa que los gastos superan a los ingresos de esa definición (necesidad
-        de financiación).
+        lado y la cita de cada fuente está en «Fuentes». Un saldo negativo significa que los gastos
+        superan a los ingresos de esa definición (necesidad de financiación).
       </p>
 
       <div className="hist-definiciones">
@@ -135,8 +134,7 @@ export function Saldos({ unidad }: { unidad: Unidad }) {
               Las tres cifras difieren porque no miden lo mismo: el saldo total incluye las
               operaciones financieras (entre ellas los préstamos del Estado, que cuentan como
               ingreso), el no financiero no, y el SEC aplica criterios de contabilidad nacional a un
-              perímetro propio. Ninguna es una estimación mejor o peor de las otras. El gráfico no
-              dice cómo se financia la diferencia.
+              perímetro propio. El gráfico no dice cómo se financia la diferencia.
             </p>
           </>
         }

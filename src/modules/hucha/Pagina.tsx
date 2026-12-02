@@ -152,7 +152,7 @@ export default function Hucha() {
         </MarginNote>
         <p className="hist-aviso">
           Esta página describe cómo ha evolucionado el Fondo de Reserva y qué reglas lo rigen. No
-          contiene proyecciones ni valora si su nivel es suficiente.
+          contiene proyecciones.
         </p>
         <OnThisPage entradas={INDICE} />
 

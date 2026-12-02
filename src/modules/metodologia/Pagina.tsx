@@ -42,8 +42,7 @@ export default function Metodologia() {
           </p>
         </MarginNote>
         <p className="hist-aviso">
-          Esta página describe cómo se hace la web y en qué estado está su revisión. No defiende los
-          resultados de la web ni los de ningún modelo.
+          Esta página describe cómo se hace la web y en qué estado está su revisión.
         </p>
         <OnThisPage entradas={INDICE} />
         <SeccionDatos />

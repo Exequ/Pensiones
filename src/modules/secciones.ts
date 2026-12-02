@@ -69,14 +69,14 @@ export const SECCIONES = [
     titulo: 'Reformas',
     tituloNav: 'Reformas',
     resumen:
-      'Cronología de las normas que han modificado los parámetros de las pensiones contributivas, de las que hay texto o cita literal en las fuentes consultadas: qué cambió cada una, cuándo y sobre qué parámetro, con el texto normativo enlazado y sin valorarlas.',
+      'Cronología de las normas que han modificado los parámetros de las pensiones contributivas, de las que hay texto o cita literal en las fuentes consultadas: qué cambió cada una, cuándo y sobre qué parámetro, con el texto normativo enlazado.',
     previsto: [
       'Una ficha por norma, en orden cronológico y con la misma estructura: fecha de aprobación, de publicación y de entrada en vigor, qué cambia con la cita del artículo, parámetros afectados con el valor anterior y el posterior, y calendario de aplicación con su tabla (disponible).',
       'Gráficos de los parámetros que cambian con el calendario: edad ordinaria de jubilación, periodo de cálculo de la base reguladora y cotización con la que se alcanza el cien por cien de la base reguladora, con su tabla de datos (disponible).',
       'Enlaces a «Cómo se calcula», a «Tipos de pensión» y a la página de la hucha donde se explica cada parámetro (disponible).',
       'Normas que modificaron estos parámetros y cuyo texto no consta en las fuentes consultadas: no figuran como fichas.',
       'Fecha de entrada en vigor de las normas cuyo texto o metadatos no constan en las fuentes consultadas: la ficha dice que no consta y no la calcula (pendiente de datos).',
-      'Efectos estimados de cada norma según evaluaciones publicadas: fuera de esta página, que no los atribuye.',
+      'Efectos estimados de cada norma según evaluaciones publicadas: fuera de esta página.',
     ],
   },
   {
@@ -111,7 +111,7 @@ export const SECCIONES = [
       'Transferencias del Estado a la Seguridad Social por año, por trimestre y acumuladas desde un año de inicio elegible (disponible; el desglose anual por finalidad y los años anteriores al primero con datos están pendientes de datos).',
       'El Fondo de Reserva medido en meses o trimestres de transferencias del Estado: año completo como medida principal y cuarto trimestre como secundaria (disponible; no hay valor del Fondo más frecuente que el anual).',
       'Dos lecturas separadas: Fondo menos deuda, y deuda más transferencias acumuladas (apoyo financiero del Estado); la suma conjunta de las tres partidas, no aditivas, solo como opción desactivada por defecto, con anotaciones sobre los préstamos (disponible; no son cifras oficiales).',
-      'Contraste de la liquidación del último ejercicio con la ejecución del mismo ejercicio, con el Mecanismo de Equidad Intergeneracional frente a las dotaciones al Fondo (disponible; sin atribuir causa a las diferencias y sin la recaudación de caja por mes, pendiente de datos).',
+      'Contraste de la liquidación del último ejercicio con la ejecución del mismo ejercicio, con el Mecanismo de Equidad Intergeneracional frente a las dotaciones al Fondo (disponible; sin la recaudación de caja por mes, pendiente de datos).',
       'Proyecciones del Fondo y del sistema (fuera de esta fase).',
     ],
   },
@@ -168,10 +168,10 @@ export const SECCIONES = [
     titulo: 'Mitos y realidades',
     tituloNav: 'Mitos y realidades',
     resumen:
-      'Afirmaciones que circulan sobre las pensiones, tal como se formulan, con los datos y las definiciones que permiten contrastarlas. La página no valora las afirmaciones ni toma partido: muestra qué dicen los datos, con qué definición y qué cambia si se cambia la definición.',
+      'Afirmaciones que circulan sobre las pensiones, tal como se formulan, con los datos y las definiciones que permiten contrastarlas.',
     previsto: [
-      'Las doce afirmaciones del catálogo, en su orden y sin valorarlas, cada una con qué se puede medir, sus datos con su fuente y un texto «Cómo leerlo» (disponible).',
-      'Definiciones alternativas lado a lado, sin elegir una, y lo que los datos no permiten concluir (disponible).',
+      'Las afirmaciones del catálogo, en su orden, cada una con qué se puede medir, sus datos con su fuente y un texto «Cómo leerlo» (disponible).',
+      'Definiciones alternativas lado a lado y lo que los datos no permiten concluir (disponible).',
       'Enlaces a las páginas donde ya está cada dato: la hucha, la financiación, los cotizantes, otros sistemas y las proyecciones (disponible).',
       'Revalorización frente al IPC año a año, con la regla del primer año sin porcentaje general que recogen los textos del BOE consultados y sin acumulado mientras la serie de revalorización tenga huecos (disponible); el acumulado queda pendiente de datos.',
       'Lo cotizado frente a lo cobrado: solo el marco del cálculo, sin cifras, porque faltan los historiales de cotización (pendiente de datos).',

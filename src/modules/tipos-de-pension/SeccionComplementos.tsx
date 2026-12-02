@@ -172,7 +172,7 @@ export function SeccionComplementos() {
           { clave: 'anioPorcentaje', titulo: 'Último año, %', tipo: 'porcentaje', decimales: 2 },
         ]}
         filas={filasVariacion}
-        pie="La fuente publica estas variaciones sin explicarlas y esta página no les atribuye una causa. Los porcentajes están redondeados como en la fuente."
+        pie="La fuente publica estas variaciones sin explicarlas. Los porcentajes están redondeados como en la fuente."
       />
       <SourceLine
         datos={d.datoIndicadores}

@@ -109,8 +109,8 @@ export default function CuerpoRecaudacion({ anio, onAnio }: CuerpoRecaudacionPro
       <p>
         Esta pestaña expresa cada definición de saldo de la Seguridad Social como porcentaje de los
         ingresos por una categoría de impuestos. Se muestran a la vez todas las definiciones que la
-        web ya explica, sin elegir una. Solo se divide cuando el saldo y los ingresos son del mismo
-        año y tienen el mismo criterio de registro; si no, la celda dice «No convertible».
+        web ya explica. Solo se divide cuando el saldo y los ingresos son del mismo año y tienen el
+        mismo criterio de registro; si no, la celda dice «No convertible».
       </p>
       <div className="escala-controles">
         <Field etiqueta="Año" ayuda="Años con saldo SEC e ingresos por las cuatro categorías.">

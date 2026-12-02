@@ -83,7 +83,7 @@ describe('«Financiación y déficit»: saldos', () => {
     const texto = container.textContent;
     expect(texto).not.toMatch(/SEPE|FOGASA|Servicio Público de Empleo|Fondo de Garantía Salarial/);
     expect(texto).not.toMatch(/devengo/i);
-    expect(texto).toMatch(/no afirma que su perímetro coincida/);
+    expect(texto).toMatch(/no consta que su perímetro coincida/);
   });
 
   it('retira las lecturas que suman gastos impropios y deja solo su cifra como estimación, no dato observado', () => {

@@ -54,10 +54,7 @@ export function GraficosParametros() {
                 Cada línea vertical marca el año en que empieza el calendario que fija una de las
                 normas de las fichas.
               </p>
-              <p>
-                El gráfico describe cómo cambia el parámetro con el tiempo: no dice cómo afecta a la
-                pensión de una persona ni valora ninguna de las normas.
-              </p>
+              <p>El gráfico no dice cómo afecta el parámetro a la pensión de una persona.</p>
             </>
           }
         />

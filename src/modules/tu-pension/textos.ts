@@ -62,9 +62,9 @@ export const TEXTOS = {
   avisosTitulo: 'Avisos del cálculo',
   supuestosTitulo: 'Supuestos y lecturas',
   supuestosIntro:
-    'Una lectura abierta es una duda de interpretación de la norma que el cálculo no resuelve por sí solo: se aplica una opción por defecto y se deja constancia. Aquí aparecen las que afectan a la jubilación, con su estado. Puedes elegir otra opción en cualquiera de ellas para ver cuánto cambia tu resultado; ninguna opción se presenta como la correcta.',
+    'Una lectura abierta es una duda de interpretación de la norma que el cálculo no resuelve por sí solo: se aplica una opción por defecto y se deja constancia. Aquí aparecen las que afectan a la jubilación, con su estado. Puedes elegir otra opción en cualquiera de ellas para ver cuánto cambia tu resultado.',
   supuestosEstadoNota:
-    'El estado indica en qué punto está cada lectura: es información sobre la lectura, no una indicación de cuál elegir. Las lecturas provisionales y las pendientes se muestran igual que las decididas.',
+    'El estado indica en qué punto está cada lectura. Las lecturas provisionales y las pendientes se muestran igual que las decididas.',
   supuestosEfecto: 'Efecto en tu resultado',
   supuestosEfectoNota:
     'El efecto de cada alternativa se mide frente a tu elección actual, cambiando solo esa lectura.',
@@ -87,7 +87,7 @@ export const TEXTOS = {
   comparacionFilaPension: 'Pensión mensual bruta (por paga)',
   comparacionFilaBase: 'Base reguladora (euros al mes)',
   comparacionNota:
-    'Las lecturas por defecto son el punto de referencia de la comparación, no una recomendación ni la lectura correcta: son la opción que aplica el cálculo mientras no se elige otra.',
+    'Las lecturas por defecto son el punto de referencia de la comparación: son la opción que aplica el cálculo mientras no se elige otra.',
   // --- Enlace compartible (Fase 3-B2) ---
   enlaceTitulo: 'Compartir tu simulación',
   enlaceIntro:
@@ -134,7 +134,7 @@ export const TEXTOS = {
     'Las referencias salen de la carpeta de datos, con su fuente. La base mínima y la máxima son las del Régimen General de cada año. Para la base media hay varias definiciones de salario que no miden lo mismo.',
   definicionMediaEtiqueta: 'Definición de la «base media» (para los tramos con esa referencia)',
   neutralidadMedia:
-    'Estas definiciones difieren en ámbito y concepto (salario bruto, coste salarial, remuneración con cotizaciones del empleador, base de cotización con tope) y no son intercambiables. El simulador no recomienda ninguna; la elegida al principio es la que ya usa el valor inicial de la carrera simple.',
+    'Estas definiciones difieren en ámbito y concepto (salario bruto, coste salarial, remuneración con cotizaciones del empleador, base de cotización con tope) y no son intercambiables. La elegida al principio es la que ya usa el valor inicial de la carrera simple.',
   conversionAnual:
     'La serie original está en euros al año: se divide entre doce para obtener la base mensual.',
   conversionMensual: 'La serie original ya está en euros al mes.',

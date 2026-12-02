@@ -76,9 +76,9 @@ export default function CuerpoPerimetro() {
         filas={filas}
         pie={
           <p>
-            La celda recoge lo que dice el documento; cuando no lo dice expresamente, la web no lo
-            supone. Las prestaciones de ESSPROS se clasifican por función (vejez, invalidez,
-            supervivientes…), no por régimen.
+            La celda recoge lo que dice el documento; cuando no lo dice expresamente, lo indica. Las
+            prestaciones de ESSPROS se clasifican por función (vejez, invalidez, supervivientes…),
+            no por régimen.
           </p>
         }
       />
