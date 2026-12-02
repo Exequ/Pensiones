@@ -4,7 +4,7 @@ Escribe data/mitos/afirmaciones-circulantes.json. Cada afirmación remite a dato
 lista las definiciones alternativas que condicionan el resultado y dice lo que NO se puede concluir con los datos.
 Ejecutar con `python3 -I scripts/etl/mitos.py [salida.json]` (sin argumento, escribe el fichero versionado).
 """
-import json, os, subprocess, sys
+import json, os, re, subprocess, sys
 sys.path.insert(0, os.path.dirname(__file__))
 from comun import REPO
 
@@ -161,8 +161,61 @@ def aplica_revision():
         'La norma que fija la revalorización de 2012 y la regulación de la paga por desviación de 2001 a 2010, no comprobada en las fuentes consultadas (el real decreto de 2011 recoge un pago único ligado a 2010, sin llamarlo paga por desviación), sin las cuales no se puede publicar un acumulado frente al IPC.']
 
 
+# Definiciones del catálogo que se sustituyen por las del módulo src/contenido/definiciones (fase R11):
+# solo cuando la del módulo dice lo mismo. Las demás se mantienen y sus diferencias constan como dudas
+# actuariales en docs/DECISIONES_ACTUARIALES.md.
+SUSTITUCIONES = {
+    ('hucha-vaciada', 'Valor del Fondo de Reserva a 31 de diciembre'): 'fondo-de-reserva',
+    ('pensiones-con-impuestos', 'Transferencias corrientes del Estado'): 'transferencias-corrientes-del-estado',
+    ('pensiones-con-impuestos', 'Préstamos del Estado'): 'prestamos-del-estado-a-la-seguridad-social',
+    ('sistema-en-deficit', 'Saldo presupuestario no financiero'): 'saldo-presupuestario-no-financiero',
+    ('sistema-en-deficit', 'Saldo presupuestario total'): 'saldo-presupuestario-total',
+    ('edad-real-de-jubilacion-65', 'Edad efectiva de salida del mercado laboral (OCDE)'): 'edad-efectiva-de-salida-del-mercado-laboral-ocde',
+    ('pensiones-sustituyen-casi-todo-el-salario', 'Tasa de reposición bruta teórica (OCDE)'): 'tasa-de-reposicion-teorica-bruta-ocde',
+    ('pensiones-sustituyen-casi-todo-el-salario', 'Tasa de reposición neta teórica (OCDE)'): 'tasa-de-reposicion-teorica-neta-ocde',
+    ('pensiones-sustituyen-casi-todo-el-salario', 'Cociente empírico pensión media / salario medio'): 'cociente-pension-media-salario-medio',
+    ('espana-gasta-mas-que-europa', 'Prestaciones de vejez y supervivencia sobre el PIB (Eurostat, ESSPROS)'): 'gasto-pensiones-esspros-vejez-supervivientes',
+    ('espana-gasta-mas-que-europa', 'Gasto público en pensiones sobre el PIB (OCDE)'): 'gasto-pensiones-ocde',
+    ('espana-gasta-mas-que-europa', 'Pensiones contributivas del Sistema de la Seguridad Social sobre el PIB'): 'gasto-pensiones-contributivas-sin-complemento',
+}
+
+
+def sustituye_definiciones():
+    usadas = set()
+    for m in MITOS:
+        nuevas = []
+        for d in m['definiciones']:
+            clave = (m['id'], d['nombre'])
+            if clave in SUSTITUCIONES:
+                usadas.add(clave)
+                nuevas.append({'nombre': d['nombre'], 'definicionId': SUSTITUCIONES[clave]})
+            else:
+                nuevas.append(d)
+        m['definiciones'] = nuevas
+    if usadas != set(SUSTITUCIONES):
+        raise SystemExit(f'Sustituciones sin definición en el catálogo: {set(SUSTITUCIONES) - usadas}')
+
+
+def afirmaciones_por_revisar():
+    """Ids de las afirmaciones de docs/claims-web.json de cada tarjeta (por «afirmación N» de su ubicación)
+    que están sin verificar o con la revisión actuarial pendiente. La etiqueta de la tarjeta se deriva de aquí."""
+    claims = json.load(open(f'{REPO}/docs/claims-web.json', encoding='utf-8'))['claims']
+    por = {m['id']: [] for m in MITOS}
+    for c in claims:
+        n = re.search(r'Mitos y realidades».*afirmación (\d+)', c.get('ubicacion', ''))
+        if not n:
+            continue
+        m = MITOS[int(n.group(1)) - 1]
+        if c['estado'] == 'pendiente' or c.get('revisionActuarial') == 'pendiente':
+            por[m['id']].append(c['id'])
+    for m in MITOS:
+        m['afirmacionesPorRevisar'] = sorted(por[m['id']])
+
+
 def main():
     aplica_revision()
+    sustituye_definiciones()
+    afirmaciones_por_revisar()
     os.makedirs(OUT, exist_ok=True)
     out = {'tipo': 'mitos', 'id': 'afirmaciones-circulantes', 'title': 'Catálogo de afirmaciones frecuentes sobre las pensiones en España: datos y definiciones, sin veredicto',
            'description': 'Doce afirmaciones que circulan sobre las pensiones, formuladas de forma neutral. Para cada una: los datos de /data que permiten contrastarla, las definiciones alternativas que condicionan el resultado y lo que NO se puede concluir con los datos disponibles. '

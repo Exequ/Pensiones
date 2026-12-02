@@ -602,7 +602,11 @@ describe('catálogo de afirmaciones circulantes (B)', () => {
     for (const m of c.mitos) {
       expect(m.enunciado.startsWith('«')).toBe(true);
       expect(m.enunciado.endsWith('»')).toBe(true);
-      for (const dfn of m.definiciones) expect(dfn.literal.length).toBeGreaterThan(30);
+      for (const dfn of m.definiciones) {
+        // Las definiciones sustituidas por el módulo (fase R11) no llevan literal: llevan el id.
+        if (dfn.definicionId === undefined) expect(dfn.literal?.length ?? 0).toBeGreaterThan(30);
+        else expect(dfn.literal).toBeUndefined();
+      }
     }
   });
   it('contiene las siete afirmaciones de ejemplo del encargo', () => {

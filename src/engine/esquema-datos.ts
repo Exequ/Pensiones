@@ -374,12 +374,34 @@ const ReferenciaFichero = z.string().regex(PATRON_REFERENCIA_FICHERO, {
   error: 'Referencia con formato no válido (carpeta/fichero.json o carpeta/fichero.json#id)',
 });
 
-export const Definicion = z.strictObject({
-  nombre: textoObligatorio('definicion.nombre'),
-  /** Cómo se mide, con las palabras de la fuente o una explicación neutral. */
-  literal: textoObligatorio('definicion.literal'),
-  datos: z.array(ReferenciaFichero).optional(),
-});
+export const Definicion = z
+  .strictObject({
+    nombre: textoObligatorio('definicion.nombre'),
+    /** Cómo se mide, con las palabras de la fuente o una explicación neutral. */
+    literal: textoObligatorio('definicion.literal').optional(),
+    /**
+     * Id de la definición del módulo de definiciones (`src/contenido/definiciones/<id>.json`) que
+     * sustituye al texto escrito aquí (fase R11): en ese caso no hay `literal` ni `datos`.
+     */
+    definicionId: z.string().regex(PATRON_ID, { error: 'id con formato no válido' }).optional(),
+    datos: z.array(ReferenciaFichero).optional(),
+  })
+  .superRefine((d, ctx) => {
+    if ((d.literal === undefined) === (d.definicionId === undefined)) {
+      ctx.addIssue({
+        code: 'custom',
+        message: `La definición «${d.nombre}» lleva literal o definicionId, uno de los dos`,
+        path: ['literal'],
+      });
+    }
+    if (d.definicionId !== undefined && d.datos !== undefined) {
+      ctx.addIssue({
+        code: 'custom',
+        message: `La definición «${d.nombre}» del módulo no lleva datos propios`,
+        path: ['datos'],
+      });
+    }
+  });
 
 export const Mito = z
   .strictObject({
@@ -398,6 +420,13 @@ export const Mito = z
     /** Pregunta que se hizo al actuario (se conserva aunque la afirmación pase a revisada). */
     preguntaActuarial: textoObligatorio('preguntaActuarial'),
     respuestaActuarial: z.string().regex(PATRON_RESPUESTA_ACTUARIAL).optional(),
+    /**
+     * Afirmaciones de `docs/claims-web.json` de esta tarjeta que están sin verificar o con la
+     * revisión actuarial pendiente (fase R11). La calcula el generador del catálogo; la tarjeta
+     * muestra la etiqueta «pendiente de revisión» si la lista no está vacía o si la propia
+     * afirmación del catálogo está pendiente.
+     */
+    afirmacionesPorRevisar: z.array(z.string().regex(PATRON_ID)).default([]),
   })
   .superRefine((m, ctx) => {
     if ((m.revisionActuarial === 'revisada') !== (m.respuestaActuarial !== undefined)) {
