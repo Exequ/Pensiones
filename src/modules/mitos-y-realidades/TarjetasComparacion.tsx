@@ -2,6 +2,7 @@
  * Tarjetas de las afirmaciones que comparan magnitudes con umbrales, con el salario o con otros
  * países. Toda cifra sale de /data a través de `datos-mitos.ts`; los textos no llevan dígitos.
  */
+import { lazy } from 'react';
 import type { Columna } from '../../components/DataTable';
 import { formatearNumero } from '../../engine/formato';
 import { extremos, variacion } from '../../engine/series-historicas';
@@ -10,6 +11,7 @@ import { GraficoSeries } from '../historico/GraficoSeries';
 import { entero, puntosAPorcentaje } from '../historico/formatos';
 import { Afirmacion, type Mito } from './Afirmacion';
 import { FuentesDesplegables, TablaConFuente } from './bloques';
+import { BloqueDiferido } from './BloqueDiferido';
 import { datosMitos } from './datos-mitos';
 import { NIVEL_SALARIO_MEDIO, ROTULO_SALARIO } from './ids-datos';
 
@@ -20,6 +22,8 @@ interface TarjetaProps {
 }
 
 type FilaTexto = Record<string, string | number | null>;
+
+const CuerpoPobreza = lazy(() => import('./CuerpoPobreza'));
 
 const rotuloDe = (id: string): string =>
   ROTULO_SALARIO.find((r) => id.endsWith(r.sufijo))?.rotulo ?? id;
@@ -120,6 +124,7 @@ export function TarjetaPobreza({ mito, indice, total }: TarjetaProps) {
           </>
         }
       />
+      <BloqueDiferido Cuerpo={CuerpoPobreza} />
       <FuentesDesplegables
         datos={[...d.minimaJubilacion.datos, ...d.pnc.datos]}
         titulo="Normas de la pensión mínima de jubilación y de la pensión no contributiva de cada año"

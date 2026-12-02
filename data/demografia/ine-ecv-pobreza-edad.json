@@ -1,0 +1,338 @@
+{
+  "tipo": "datos",
+  "id": "ine-ecv-pobreza-edad",
+  "title": "Tasa de riesgo de pobreza por edad (INE, Encuesta de Condiciones de Vida), 2008-2025",
+  "description": "Tasa de riesgo de pobreza de la Encuesta de Condiciones de Vida del INE (tabla 29281) para las personas de 65 y más años y para todas las edades, con y sin alquiler imputado, con las definiciones de la metodología del INE. La renta es la del año anterior a la entrevista.",
+  "data": [
+    {
+      "id": "definicion-tasa-riesgo-pobreza-ine",
+      "value": "Definición de la tasa de riesgo de pobreza del INE: porcentaje de personas por debajo del umbral, fijado como un porcentaje de la mediana de los ingresos por unidad de consumo.",
+      "unit": "texto",
+      "period": "2026",
+      "source": {
+        "title": "Encuesta de Condiciones de Vida: metodología (revisada en 2026)",
+        "publisher": "Instituto Nacional de Estadística (INE)",
+        "url": "https://www.ine.es/daco/daco42/condivi/ecv_metodo.pdf"
+      },
+      "fetchedAt": "2026-12-02",
+      "confidence": "alta",
+      "quote": "Siguiendo los criterios recomendados por Eurostat, este umbral se fija en el 60% de la mediana de los ingresos por unidad de consumo de las personas. La tasa de riesgo de pobreza es el porcentaje de personas que está por debajo del umbral de pobreza.",
+      "location": "Metodología de la ECV, apartado 15.2, «Riesgo de pobreza», página 93 del documento",
+      "notes": "Texto de la fuente en español. Descargado en la sesión el 2026-12-02 de https://www.ine.es/daco/daco42/condivi/ecv_metodo.pdf (SHA-256 del fichero leído: 9274a5fc164474aa642d899f4a0ccbe495fa11244ab7b21b7b1161f516a34deb)."
+    },
+    {
+      "id": "referencia-ingresos-ine",
+      "value": "El umbral se calcula con la distribución de los ingresos del año anterior.",
+      "unit": "texto",
+      "period": "2026",
+      "source": {
+        "title": "Encuesta de Condiciones de Vida: metodología (revisada en 2026)",
+        "publisher": "Instituto Nacional de Estadística (INE)",
+        "url": "https://www.ine.es/daco/daco42/condivi/ecv_metodo.pdf"
+      },
+      "fetchedAt": "2026-12-02",
+      "confidence": "alta",
+      "quote": "El umbral de riesgo de pobreza se calcula cada año a partir de la distribución de los ingresos del año anterior.",
+      "location": "Metodología de la ECV, apartado 15.2, «Riesgo de pobreza», página 93 del documento",
+      "notes": "Texto de la fuente en español. Descargado en la sesión el 2026-12-02 de https://www.ine.es/daco/daco42/condivi/ecv_metodo.pdf (SHA-256 del fichero leído: 9274a5fc164474aa642d899f4a0ccbe495fa11244ab7b21b7b1161f516a34deb)."
+    },
+    {
+      "id": "limite-indicador-ine",
+      "value": "El indicador es relativo: no mide pobreza absoluta.",
+      "unit": "texto",
+      "period": "2026",
+      "source": {
+        "title": "Encuesta de Condiciones de Vida: metodología (revisada en 2026)",
+        "publisher": "Instituto Nacional de Estadística (INE)",
+        "url": "https://www.ine.es/daco/daco42/condivi/ecv_metodo.pdf"
+      },
+      "fetchedAt": "2026-12-02",
+      "confidence": "alta",
+      "quote": "El riesgo de pobreza es un indicador relativo que mide desigualdad. No mide pobreza absoluta, sino cuántas personas tienen ingresos bajos en relación al conjunto de la población.",
+      "location": "Metodología de la ECV, apartado 15.2, «Riesgo de pobreza», página 93 del documento",
+      "notes": "Texto de la fuente en español. Descargado en la sesión el 2026-12-02 de https://www.ine.es/daco/daco42/condivi/ecv_metodo.pdf (SHA-256 del fichero leído: 9274a5fc164474aa642d899f4a0ccbe495fa11244ab7b21b7b1161f516a34deb)."
+    },
+    {
+      "id": "alquiler-imputado-ine",
+      "value": "Qué es el alquiler imputado y que las tablas lo calculan también con él.",
+      "unit": "texto",
+      "period": "2026",
+      "source": {
+        "title": "Encuesta de Condiciones de Vida: metodología (revisada en 2026)",
+        "publisher": "Instituto Nacional de Estadística (INE)",
+        "url": "https://www.ine.es/daco/daco42/condivi/ecv_metodo.pdf"
+      },
+      "fetchedAt": "2026-12-02",
+      "confidence": "alta",
+      "quote": "El valor que se imputa es el equivalente al alquiler que se pagaría en el mercado por una vivienda similar a la ocupada, menos cualquier alquiler realmente abonado. En las tablas de INEbase, los distintos indicadores basados en la renta del hogar se calculan también considerando el alquiler imputado.",
+      "location": "Metodología de la ECV, apartado 10.4, «Alquiler imputado», página 92 del documento",
+      "notes": "Texto de la fuente en español. Descargado en la sesión el 2026-12-02 de https://www.ine.es/daco/daco42/condivi/ecv_metodo.pdf (SHA-256 del fichero leído: 9274a5fc164474aa642d899f4a0ccbe495fa11244ab7b21b7b1161f516a34deb)."
+    }
+  ],
+  "series": [
+    {
+      "id": "riesgo-pobreza-ge65-sin-alquiler",
+      "title": "Tasa de riesgo de pobreza (65 y más años, sin alquiler imputado; ambos sexos; total nacional)",
+      "unit": "% de la población de esa edad",
+      "source": {
+        "title": "Encuesta de Condiciones de Vida: tasa de riesgo de pobreza por edad y sexo (tabla 29281)",
+        "publisher": "Instituto Nacional de Estadística (INE)",
+        "url": "https://www.ine.es/jaxiT3/Tabla.htm?t=29281"
+      },
+      "fetchedAt": "2026-12-02",
+      "confidence": "alta",
+      "naturaleza": "observado",
+      "notes": "Serie ECV4736 de la tabla 29281 del INE: «Ambos sexos. 65 y más años. Total Nacional. Tasa de riesgo de pobreza (renta del año anterior a la entrevista). Base 2013.». El año es el de la entrevista; la renta es la del año anterior. Descargado en la sesión el 2026-12-02 de https://servicios.ine.es/wstempus/js/ES/DATOS_TABLA/29281?nult=40 (SHA-256 del fichero leído: d57b597275b97d296140375f823c4c2eea47645b6cff1bc7864e7933be979454).",
+      "points": [
+        {
+          "period": "2008",
+          "value": 25.5
+        },
+        {
+          "period": "2009",
+          "value": 23.8
+        },
+        {
+          "period": "2010",
+          "value": 21.8
+        },
+        {
+          "period": "2011",
+          "value": 19.8
+        },
+        {
+          "period": "2012",
+          "value": 14.8
+        },
+        {
+          "period": "2013",
+          "value": 12.7
+        },
+        {
+          "period": "2014",
+          "value": 11.4
+        },
+        {
+          "period": "2015",
+          "value": 12.3
+        },
+        {
+          "period": "2016",
+          "value": 13.0
+        },
+        {
+          "period": "2017",
+          "value": 14.8
+        },
+        {
+          "period": "2018",
+          "value": 15.6
+        },
+        {
+          "period": "2019",
+          "value": 14.5
+        },
+        {
+          "period": "2020",
+          "value": 18.8
+        },
+        {
+          "period": "2021",
+          "value": 17.5
+        },
+        {
+          "period": "2022",
+          "value": 18.7
+        },
+        {
+          "period": "2023",
+          "value": 18.3
+        },
+        {
+          "period": "2024",
+          "value": 16.9
+        },
+        {
+          "period": "2025",
+          "value": 16.4
+        }
+      ]
+    },
+    {
+      "id": "riesgo-pobreza-total-sin-alquiler",
+      "title": "Tasa de riesgo de pobreza (todas las edades, sin alquiler imputado; ambos sexos; total nacional)",
+      "unit": "% de la población de esa edad",
+      "source": {
+        "title": "Encuesta de Condiciones de Vida: tasa de riesgo de pobreza por edad y sexo (tabla 29281)",
+        "publisher": "Instituto Nacional de Estadística (INE)",
+        "url": "https://www.ine.es/jaxiT3/Tabla.htm?t=29281"
+      },
+      "fetchedAt": "2026-12-02",
+      "confidence": "alta",
+      "naturaleza": "observado",
+      "notes": "Serie ECV4740 de la tabla 29281 del INE: «Ambos sexos. Total. Total Nacional. Tasa de riesgo de pobreza (renta del año anterior a la entrevista). Base 2013.». El año es el de la entrevista; la renta es la del año anterior. Descargado en la sesión el 2026-12-02 de https://servicios.ine.es/wstempus/js/ES/DATOS_TABLA/29281?nult=40 (SHA-256 del fichero leído: d57b597275b97d296140375f823c4c2eea47645b6cff1bc7864e7933be979454).",
+      "points": [
+        {
+          "period": "2008",
+          "value": 19.8
+        },
+        {
+          "period": "2009",
+          "value": 20.4
+        },
+        {
+          "period": "2010",
+          "value": 20.7
+        },
+        {
+          "period": "2011",
+          "value": 20.6
+        },
+        {
+          "period": "2012",
+          "value": 20.8
+        },
+        {
+          "period": "2013",
+          "value": 20.4
+        },
+        {
+          "period": "2014",
+          "value": 22.2
+        },
+        {
+          "period": "2015",
+          "value": 22.1
+        },
+        {
+          "period": "2016",
+          "value": 22.3
+        },
+        {
+          "period": "2017",
+          "value": 21.6
+        },
+        {
+          "period": "2018",
+          "value": 21.5
+        },
+        {
+          "period": "2019",
+          "value": 20.7
+        },
+        {
+          "period": "2020",
+          "value": 21.0
+        },
+        {
+          "period": "2021",
+          "value": 21.7
+        },
+        {
+          "period": "2022",
+          "value": 20.4
+        },
+        {
+          "period": "2023",
+          "value": 20.2
+        },
+        {
+          "period": "2024",
+          "value": 19.7
+        },
+        {
+          "period": "2025",
+          "value": 19.5
+        }
+      ]
+    },
+    {
+      "id": "riesgo-pobreza-ge65-con-alquiler",
+      "title": "Tasa de riesgo de pobreza (65 y más años, con alquiler imputado; ambos sexos; total nacional)",
+      "unit": "% de la población de esa edad",
+      "source": {
+        "title": "Encuesta de Condiciones de Vida: tasa de riesgo de pobreza por edad y sexo (tabla 29281)",
+        "publisher": "Instituto Nacional de Estadística (INE)",
+        "url": "https://www.ine.es/jaxiT3/Tabla.htm?t=29281"
+      },
+      "fetchedAt": "2026-12-02",
+      "confidence": "alta",
+      "naturaleza": "observado",
+      "notes": "Serie ECV4735 de la tabla 29281 del INE: «Ambos sexos. 65 y más años. Total Nacional. Tasa de riesgo de pobreza (con alquiler imputado) (renta del año anterior a la entrevista). Base 2013.». El año es el de la entrevista; la renta es la del año anterior. Descargado en la sesión el 2026-12-02 de https://servicios.ine.es/wstempus/js/ES/DATOS_TABLA/29281?nult=40 (SHA-256 del fichero leído: d57b597275b97d296140375f823c4c2eea47645b6cff1bc7864e7933be979454).",
+      "points": [
+        {
+          "period": "2008",
+          "value": 12.0
+        },
+        {
+          "period": "2009",
+          "value": 11.6
+        },
+        {
+          "period": "2010",
+          "value": 10.3
+        },
+        {
+          "period": "2011",
+          "value": 9.6
+        },
+        {
+          "period": "2012",
+          "value": 7.5
+        },
+        {
+          "period": "2013",
+          "value": 6.8
+        },
+        {
+          "period": "2014",
+          "value": 5.9
+        },
+        {
+          "period": "2015",
+          "value": 6.3
+        },
+        {
+          "period": "2016",
+          "value": 6.3
+        },
+        {
+          "period": "2017",
+          "value": 8.9
+        },
+        {
+          "period": "2018",
+          "value": 9.6
+        },
+        {
+          "period": "2019",
+          "value": 8.2
+        },
+        {
+          "period": "2020",
+          "value": 11.0
+        },
+        {
+          "period": "2021",
+          "value": 10.0
+        },
+        {
+          "period": "2022",
+          "value": 10.9
+        },
+        {
+          "period": "2023",
+          "value": 10.2
+        },
+        {
+          "period": "2024",
+          "value": 9.9
+        },
+        {
+          "period": "2025",
+          "value": 9.3
+        }
+      ]
+    }
+  ]
+}

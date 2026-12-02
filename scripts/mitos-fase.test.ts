@@ -15,7 +15,7 @@ import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import path from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { ArchivoDatos, ArchivoMitos } from '../src/engine/esquema-datos.ts';
-import { FICHEROS_MITOS } from '../src/modules/mitos-y-realidades/ficheros.ts';
+import { FICHEROS_MITOS, FICHEROS_POBREZA } from '../src/modules/mitos-y-realidades/ficheros.ts';
 import { SECCIONES } from '../src/modules/secciones.ts';
 import { textosConCifras } from './lib/textos-con-cifras.ts';
 import { valoracionesEn, veredictosEn } from './lib/valoraciones.ts';
@@ -53,8 +53,23 @@ describe('procedencia de los ficheros que usa la página', () => {
 
   it('ningún componente de la página importa /data directamente', () => {
     for (const ruta of fuentesDe) {
-      if (ruta.endsWith('/datos-mitos.ts')) continue;
+      if (ruta.endsWith('/datos-mitos.ts') || ruta.endsWith('/datos-pobreza.ts')) continue;
       expect(importesDeData(ruta), ruta).toEqual([]);
+    }
+  });
+
+  it('datos-pobreza.ts (carga diferida) importa exactamente los ficheros que declara', () => {
+    const importados = importesDeData(`${DIR}/datos-pobreza.ts`)
+      .map((r) => r.replace(/^(\.\.\/)+/, ''))
+      .sort();
+    expect(importados).toEqual([...FICHEROS_POBREZA].sort());
+    for (const ruta of FICHEROS_POBREZA) {
+      const a = ArchivoDatos.parse(JSON.parse(leer(ruta)));
+      for (const e of [...(a.series ?? []), ...(a.data ?? [])]) {
+        expect(e.source.url, e.id).toMatch(/^https:\/\//);
+        expect(e.fetchedAt, e.id).toBeTruthy();
+        expect(confianzas, e.id).toContain(e.confidence);
+      }
     }
   });
 
@@ -71,7 +86,10 @@ describe('sin cifras escritas a mano en los textos de la página', () => {
   // (algunos llevan un año o un código con cifras en el nombre).
   const ficheros = fuentesDe.filter(
     (r) =>
-      !r.endsWith('/datos-mitos.ts') && !r.endsWith('/ficheros.ts') && !r.endsWith('/ids-datos.ts'),
+      !r.endsWith('/datos-mitos.ts') &&
+      !r.endsWith('/datos-pobreza.ts') &&
+      !r.endsWith('/ficheros.ts') &&
+      !r.endsWith('/ids-datos.ts'),
   );
   it('hay ficheros que revisar', () => {
     expect(ficheros.length).toBeGreaterThan(8);
@@ -213,6 +231,7 @@ describe('claims de la página en docs/claims-web.json', () => {
     id: string;
     ubicacion: string;
     datos: string[];
+    estado?: string;
     revisionActuarial?: string;
     respuestaActuarial?: string;
     preguntaActuarial?: string;
@@ -227,6 +246,12 @@ describe('claims de la página en docs/claims-web.json', () => {
       const delas = web.filter((c) => c.ubicacion.includes(`afirmación ${i + 1} (`));
       expect(delas.length, m.id).toBeGreaterThan(0);
       for (const c of delas) {
+        // Una afirmación nueva de la tarjeta (fase R11) puede estar pendiente aunque la afirmación del
+        // catálogo esté revisada: la tarjeta lo muestra con la etiqueta «pendiente de revisión».
+        if (c.estado === 'pendiente' || c.revisionActuarial === 'pendiente') {
+          expect(m.afirmacionesPorRevisar, c.id).toContain(c.id);
+          continue;
+        }
         expect(c.revisionActuarial, c.id).toBe(m.revisionActuarial);
         if (m.revisionActuarial === 'revisada') {
           expect(c.respuestaActuarial, c.id).toBe(m.respuestaActuarial);
@@ -234,6 +259,19 @@ describe('claims de la página en docs/claims-web.json', () => {
           expect(c.preguntaActuarial?.length, c.id).toBeGreaterThan(80);
         }
       }
+    });
+  });
+
+  it('la lista de afirmaciones por revisar de cada tarjeta es la que sale de docs/claims-web.json', () => {
+    const todas = (JSON.parse(leer('docs/claims-web.json')) as { claims: ClaimWeb[] }).claims;
+    catalogo.mitos.forEach((m, i) => {
+      const esperadas = todas
+        .filter((c) => c.ubicacion.startsWith('Página «Mitos y realidades»: afirmación '))
+        .filter((c) => c.ubicacion.includes(`afirmación ${i + 1} (`))
+        .filter((c) => c.estado === 'pendiente' || c.revisionActuarial === 'pendiente')
+        .map((c) => c.id)
+        .sort();
+      expect(m.afirmacionesPorRevisar, m.id).toEqual(esperadas);
     });
   });
 

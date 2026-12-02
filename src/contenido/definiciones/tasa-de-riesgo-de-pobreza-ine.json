@@ -1,0 +1,21 @@
+{
+  "id": "tasa-de-riesgo-de-pobreza-ine",
+  "grupo": "comparacion-internacional",
+  "termino": "Tasa de riesgo de pobreza (INE, Encuesta de Condiciones de Vida)",
+  "texto": [
+    "Porcentaje de personas por debajo del umbral de riesgo de pobreza, que el INE fija, siguiendo los criterios recomendados por Eurostat, como un porcentaje de la mediana de los ingresos por unidad de consumo de las personas. El umbral se calcula cada año con la distribución de los ingresos del año anterior. Es un indicador relativo: no mide pobreza absoluta, sino cuántas personas tienen ingresos bajos en relación con el conjunto de la población.",
+    "Las tablas del INE ofrecen la tasa de dos maneras: con la renta del hogar y con la renta del hogar más el alquiler imputado, que es el equivalente al alquiler de mercado de una vivienda similar menos el alquiler realmente pagado. Son dos medidas distintas, cada una con su propio umbral, y no se comparan entre sí."
+  ],
+  "perimetro": {
+    "incluye": [],
+    "noIncluye": [],
+    "sinDetalle": "El año de la tabla es el de la entrevista y la renta es la del año anterior a la entrevista, según el rótulo de la propia serie."
+  },
+  "criterio": "Indicador relativo del INE a partir de la Encuesta de Condiciones de Vida.",
+  "datos": [
+    "demografia/ine-ecv-pobreza-edad.json#definicion-tasa-riesgo-pobreza-ine",
+    "demografia/ine-ecv-pobreza-edad.json#referencia-ingresos-ine",
+    "demografia/ine-ecv-pobreza-edad.json#limite-indicador-ine",
+    "demografia/ine-ecv-pobreza-edad.json#alquiler-imputado-ine"
+  ]
+}

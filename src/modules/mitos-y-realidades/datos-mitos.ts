@@ -46,6 +46,10 @@ import {
   type PuntoAnual,
 } from '../../engine/series-historicas';
 import { gastoAproximadoPensiones, mesesDeGasto } from '../../engine/sistema-historico';
+import { partirPorTramos } from '../../engine/series-empalme';
+import { mesesDeFlujo } from '../../engine/transferencias';
+import { datosFilasHucha } from '../hucha/fuentes-hucha';
+import { etiquetaTramo } from '../hucha/tramos';
 import { cargarSerie, cargarSerieConCita, memorizar, validarArchivo } from '../historico/cargar';
 import { datosCotizantes } from '../historico/datos-cotizantes';
 import { datosFinanciacion } from '../historico/datos-financiacion';
@@ -167,6 +171,15 @@ export const datosMitos = memorizar(() => {
   const mesesEjecucion = mesesDeGasto(valorFondo.puntos, gastoConComplemento);
   const mesesCatorcePagas = mesesDeGasto(valorFondo.puntos, gastoCatorcePagas);
 
+  // 1 (bis). Fondo en meses de las transferencias del Estado: la medida principal de «La hucha»
+  // (R8), con las mismas series y el mismo empalme; no se recalcula ninguna serie.
+  const empalmeTransferencias = hucha.transferenciasAnuales;
+  const mesesTransferenciasAnio = mesesDeFlujo(valorFondo.puntos, empalmeTransferencias.puntos, 12);
+  const tramosMeses = partirPorTramos(mesesTransferenciasAnio, empalmeTransferencias);
+  const tramoLiquidacion = tramosMeses.get('liquidacion') ?? [];
+  const tramoEjecucion = tramosMeses.get('ejecucion') ?? [];
+  const filasFuenteHucha = datosFilasHucha();
+
   // 2. Financiación: cotizaciones y transferencias sobre los ingresos no financieros.
   const derechos = financiacion.presupuesto.derechosNoFinancieros.puntos;
   const cotizaciones = financiacion.ejecucion.cotizaciones.puntos;
@@ -261,6 +274,20 @@ export const datosMitos = memorizar(() => {
       mesesLiquidacion,
       mesesEjecucion,
       mesesCatorcePagas,
+      mesesTransferencias: {
+        liquidacion: tramoLiquidacion,
+        ejecucion: tramoEjecucion,
+        etiquetaLiquidacion:
+          tramoLiquidacion.length === 0 ? '' : etiquetaTramo('Liquidación', tramoLiquidacion),
+        etiquetaEjecucion:
+          tramoEjecucion.length === 0 ? '' : etiquetaTramo('Ejecución', tramoEjecucion),
+        ultimo: mesesTransferenciasAnio.at(-1),
+        datos: [
+          valorFondo.dato,
+          filasFuenteHucha.transferenciasLiquidacion,
+          filasFuenteHucha.transferenciasEjecucion,
+        ] as readonly Dato[],
+      },
       datosMeses: [
         valorFondo.dato,
         hucha.liquidacion.gastoPensiones.dato,
@@ -271,6 +298,7 @@ export const datosMitos = memorizar(() => {
       ] as readonly Dato[],
     },
     impuestos: {
+      deuda: hucha.deuda.finAno,
       cotizaciones: { puntos: cotizaciones, dato: financiacion.ejecucion.cotizaciones.dato },
       transferencias: financiacion.presupuesto.transferenciasEstado,
       derechos: financiacion.presupuesto.derechosNoFinancieros,

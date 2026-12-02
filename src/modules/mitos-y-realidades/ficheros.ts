@@ -24,3 +24,12 @@ export const FICHEROS_MITOS = [
   'data/parametros/revalorizacion-general.json',
   'data/parametros/revalorizacion-regla.json',
 ] as const;
+
+/**
+ * Ficheros de /data de los gráficos de pobreza (`datos-pobreza.ts`, carga diferida; fase R11): uno por
+ * fuente oficial.
+ */
+export const FICHEROS_POBREZA = [
+  'data/internacional/eurostat-pobreza-edad.json',
+  'data/demografia/ine-ecv-pobreza-edad.json',
+] as const;

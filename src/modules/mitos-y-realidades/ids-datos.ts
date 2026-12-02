@@ -122,3 +122,14 @@ export const ROTULO_SALARIO: readonly { readonly sufijo: string; readonly rotulo
   { sufijo: 'cn-puesto', rotulo: 'Remuneración (Contabilidad Nacional)' },
   { sufijo: 'base-media-x12', rotulo: 'Base media de cotización' },
 ];
+
+/** Series de los ficheros de pobreza por edad (fase R11): Eurostat (`eurostat-pobreza-edad`) e INE (`ine-ecv-pobreza-edad`). */
+export const POBREZA_EDAD = {
+  eurostatMayoresEspana: 'riesgo-pobreza-ge65-es',
+  eurostatMayoresUnion: 'riesgo-pobreza-ge65-ue27',
+  eurostatTotalEspana: 'riesgo-pobreza-total-es',
+  eurostatTotalUnion: 'riesgo-pobreza-total-ue27',
+  ineMayores: 'riesgo-pobreza-ge65-sin-alquiler',
+  ineTotal: 'riesgo-pobreza-total-sin-alquiler',
+  ineMayoresConAlquiler: 'riesgo-pobreza-ge65-con-alquiler',
+} as const;
