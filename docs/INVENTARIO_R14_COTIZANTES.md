@@ -29,4 +29,4 @@ Cálculos en `src/engine/cotizantes-r14.ts` (con pruebas); pruebas de la página
 
 ## Afirmaciones
 
-Catorce nuevas en `docs/claims-web.json` (`web-r14-*`): doce verificadas (siete con revisión actuarial pendiente) y dos pendientes (`web-r14-factores-contrato-jornada`, `web-r14-sustitucion-serie-larga`).
+Trece nuevas en `docs/claims-web.json` (`web-r14-*`): once verificadas (siete con revisión actuarial pendiente) y dos pendientes (`web-r14-factores-contrato-jornada`, `web-r14-sustitucion-serie-larga`).
