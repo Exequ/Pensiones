@@ -24,10 +24,11 @@ const CON_INDICE: readonly (readonly [string, string, boolean])[] = [
   ['/otros-sistemas', 'En esta página', false],
   ['/mitos-y-realidades', 'Afirmaciones', true],
   ['/metodologia', 'En esta página', true],
+  ['/fuentes', 'Organismos', true],
 ];
 
 /** Rutas sin índice: menos de tres `<h2>` de contenido, o «Tu pensión» (simulador). */
-const SIN_INDICE = ['/', '/tu-pension', '/fuentes', '/cambios', '/diseno'];
+const SIN_INDICE = ['/', '/tu-pension', '/cambios', '/diseno'];
 
 /** `<h2>` que no van en el índice: el cierre de cada página y las fichas de «Reformas». */
 const fueraDelIndice = (h: Element): boolean =>

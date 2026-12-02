@@ -1,0 +1,97 @@
+{
+  "claims": [
+    {
+      "id": "web-metodologia-procedencia",
+      "texto": "Cada dato de /data lleva una fuente con su dirección, una fecha de descarga y un nivel de confianza (alta, media o baja), y el formato de los datos rechaza el que no los tenga.",
+      "ubicacion": "Página «Metodología»: apartado «De dónde salen los datos» (Fase «Metodología»)",
+      "datos": ["parametros/periodo-calculo-base-reguladora.json#2037"],
+      "fuentes": [
+        {
+          "title": "Real Decreto Legislativo 8/2015, de 30 de octubre, por el que se aprueba el texto refundido de la Ley General de la Seguridad Social (texto consolidado)",
+          "publisher": "Boletín Oficial del Estado (BOE)",
+          "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2015-11724",
+          "docId": "BOE-A-2015-11724"
+        }
+      ],
+      "fetchedAt": "2026-11-17",
+      "estado": "verificada",
+      "revisionActuarial": "no-requiere",
+      "notas": "Descripción del formato de /data (data/README.md, «Formato») y de su validación (src/engine/esquema-datos.ts); el dato citado es un ejemplo de dato con fuente, fecha y confianza. No requiere revisión actuarial: no es una regla de cálculo."
+    },
+    {
+      "id": "web-metodologia-modelos-congelada",
+      "texto": "Las salidas publicadas de los modelos de proyección (M1 a M4) son proyecciones de modelo con la legislación congelada, y cada fichero indica su escenario, la fecha de ejecución y su confianza.",
+      "ubicacion": "Página «Metodología»: apartado «Los modelos de proyección» (Fase «Metodología»)",
+      "datos": [
+        "proyecciones/m1-backtest.json#m1-backtest",
+        "proyecciones/m2-cotizantes.json#m2-cotizantes",
+        "proyecciones/m3-resumen.json#m3-resumen",
+        "proyecciones/m4-financiero.json#m4-financiero"
+      ],
+      "fuentes": [
+        {
+          "title": "M1 · Modelo demográfico: código del modelo en el repositorio y salidas de su ejecución",
+          "publisher": "Elaboración propia: modelo de proyección",
+          "url": "https://github.com/Exequ/Pensiones/blob/15651e83ec29111cffee572346a9c746ee1e57e0/modelos/m1/m1_demografia.py"
+        },
+        {
+          "title": "M2 · Cotizantes y bases de cotización (v0): código del modelo en el repositorio y salidas de su ejecución",
+          "publisher": "Elaboración propia: modelo de proyección",
+          "url": "https://github.com/Exequ/Pensiones/blob/15651e83ec29111cffee572346a9c746ee1e57e0/modelos/m2/m2_cotizantes.py"
+        },
+        {
+          "title": "M3 · Pensiones contributivas en vigor: código del modelo en el repositorio y salidas de su ejecución",
+          "publisher": "Elaboración propia: modelo de proyección",
+          "url": "https://github.com/Exequ/Pensiones/blob/15651e83ec29111cffee572346a9c746ee1e57e0/modelos/m3/m3_pensiones.py"
+        },
+        {
+          "title": "M4 · Modelo financiero del sistema (v1): código del modelo en el repositorio y salidas de su ejecución",
+          "publisher": "Elaboración propia: modelo de proyección",
+          "url": "https://github.com/Exequ/Pensiones/blob/15651e83ec29111cffee572346a9c746ee1e57e0/modelos/m4/m4_financiero.py"
+        }
+      ],
+      "fetchedAt": "2026-11-17",
+      "estado": "verificada",
+      "revisionActuarial": "no-requiere",
+      "notas": "Metadatos de los ficheros de data/proyecciones (campos naturaleza, escenario.legislacion, fetchedAt y confidence), comprobados por scripts/metodologia-fase.test.ts. No requiere revisión actuarial: describe el estado de los ficheros, no una regla de cálculo."
+    },
+    {
+      "id": "web-metodologia-confianza-modelos",
+      "texto": "Las salidas de los modelos M1 y M3 llevan confianza media y las de M2 y M4, confianza baja. Ninguna proyección lleva confianza alta; una salida lleva «media» si sus entradas tienen confianza alta o media, si su contraste con una fuente externa está documentado con una tolerancia escrita y si tiene pruebas automáticas, y «baja» si falta algo de eso o el modelo es preliminar. El criterio es profesional, sin una norma que lo fije, y la confianza no expresa una probabilidad de acierto.",
+      "ubicacion": "Página «Metodología»: apartados «Qué significa la confianza y la revisión actuarial» y «Los modelos de proyección» (Fase «Metodología»)",
+      "datos": [
+        "proyecciones/m1-backtest.json#m1-backtest",
+        "proyecciones/m2-cotizantes.json#m2-cotizantes",
+        "proyecciones/m3-resumen.json#m3-resumen",
+        "proyecciones/m4-financiero.json#m4-financiero"
+      ],
+      "fuentes": [
+        {
+          "title": "M1 · Modelo demográfico: código del modelo en el repositorio y salidas de su ejecución",
+          "publisher": "Elaboración propia: modelo de proyección",
+          "url": "https://github.com/Exequ/Pensiones/blob/15651e83ec29111cffee572346a9c746ee1e57e0/modelos/m1/m1_demografia.py"
+        },
+        {
+          "title": "M2 · Cotizantes y bases de cotización (v0): código del modelo en el repositorio y salidas de su ejecución",
+          "publisher": "Elaboración propia: modelo de proyección",
+          "url": "https://github.com/Exequ/Pensiones/blob/15651e83ec29111cffee572346a9c746ee1e57e0/modelos/m2/m2_cotizantes.py"
+        },
+        {
+          "title": "M3 · Pensiones contributivas en vigor: código del modelo en el repositorio y salidas de su ejecución",
+          "publisher": "Elaboración propia: modelo de proyección",
+          "url": "https://github.com/Exequ/Pensiones/blob/15651e83ec29111cffee572346a9c746ee1e57e0/modelos/m3/m3_pensiones.py"
+        },
+        {
+          "title": "M4 · Modelo financiero del sistema (v1): código del modelo en el repositorio y salidas de su ejecución",
+          "publisher": "Elaboración propia: modelo de proyección",
+          "url": "https://github.com/Exequ/Pensiones/blob/15651e83ec29111cffee572346a9c746ee1e57e0/modelos/m4/m4_financiero.py"
+        }
+      ],
+      "fetchedAt": "2026-11-17",
+      "estado": "pendiente",
+      "revisionActuarial": "revisada",
+      "notas": "Criterio de la cuarta revisión actuarial (punto 1), escrito en docs/DECISIONES.md («Criterio de confianza en tres conceptos»). M4 pasa de media a baja: su contraste con el Ageing Report 2024 no tiene una tolerancia escrita y usa salidas de M2 (docs/AUDITORIA_CONFIANZA.md).",
+      "respuestaActuarial": "Tanda 4, parte A, n.º 1"
+    }
+  ]
+}

@@ -99,3 +99,12 @@ No se ha decidido nada: las dudas siguen abiertas y cada una consta en `docs/cla
 4. **Correspondencia de las categorías del SEC con los impuestos** (`web-rc-categorias-sec-impuestos-espana`): si la categoría de renta de personas físicas puede presentarse como el IRPF, la de sociedades como el Impuesto sobre Sociedades, la de tipo IVA como el IVA y la de impuestos especiales y sobre el consumo como los Impuestos Especiales.
 5. **Criterio de caja o de devengo**: los saldos presupuestarios (derechos y obligaciones reconocidos) no coinciden con el criterio del SEC ni con la caja; si debe descargarse la recaudación de la Agencia Tributaria (caja) o la ejecución del Estado (derechos reconocidos) para poder convertirlos.
 6. **Resultados mayores que el año**: la división de protección social da más días que los del año; si debe expresarse también en años o dejarse en días.
+
+## Fase R15 «Reformas: tres normas nuevas» (2026-12-02)
+
+No se ha decidido nada; dudas para la consulta consolidada:
+
+1. **Qué norma fija la revalorización de 2013.** El dato de `/data` (`revalorizacion-general#2013`) cita el artículo 5.1 del RDL 29/2012, que remite al RDL 28/2012 y a la Ley de Presupuestos para 2013; la página lo enseña en las fichas de los dos reales decretos-leyes. ¿Debe atribuirse solo a uno de ellos?
+2. **Revalorización de 2011.** El RDL 8/2010 suspende la revalorización de 2011 salvo las mínimas, el SOVI no concurrente y las no contributivas; la serie de revalorización no tiene porcentaje general de 2011. ¿Debe la serie registrar la suspensión como un incremento nulo, o mantener el hueco?
+3. **Revalorización de 2026.** El RDL 3/2026 (artículo 2.1) la fija y el RD 241/2026 (artículo 3) la aplica remitiendo a él; el dato de `/data` cita el RD 241/2026. ¿Qué norma debe figurar como origen del valor en la cronología?
+4. **Suspensión de la jubilación anticipada y parcial del RDL 29/2012.** La ficha la recoge como suspensión temporal de las reglas de la Ley 27/2011; no se ha comprobado en las fuentes consultadas qué norma posterior la sustituyó. ¿Debe enlazarse la ficha del RDL 29/2012 con la de esa norma si está en la cronología?

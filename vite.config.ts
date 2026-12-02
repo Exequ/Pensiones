@@ -8,6 +8,7 @@ import {
   FICHEROS_DE_ENTRADA,
   leerEntradasMetodologia,
 } from './scripts/lib/entradas-metodologia.ts';
+import { construirCatalogo, FICHEROS_DEL_CATALOGO } from './scripts/lib/catalogo-fuentes.ts';
 
 const RAIZ = path.dirname(fileURLToPath(import.meta.url));
 const MODULO_RECUENTOS = 'virtual:recuentos-metodologia';
@@ -33,10 +34,32 @@ function recuentosMetodologia(): Plugin {
   };
 }
 
+const MODULO_CATALOGO = 'virtual:catalogo-fuentes';
+
+/**
+ * Módulo virtual con el catálogo de la página «Fuentes» (fase R15): se calcula al compilar desde los
+ * ficheros de /data, el registro de afirmaciones y el grafo de importaciones de cada página. La
+ * página lo carga solo al visitarla.
+ */
+function catalogoFuentes(): Plugin {
+  const resuelto = `\0${MODULO_CATALOGO}`;
+  return {
+    name: 'catalogo-fuentes',
+    resolveId(origen) {
+      return origen === MODULO_CATALOGO ? resuelto : undefined;
+    },
+    load(id) {
+      if (id !== resuelto) return undefined;
+      for (const f of FICHEROS_DEL_CATALOGO) this.addWatchFile(path.join(RAIZ, f));
+      return `export default ${JSON.stringify(construirCatalogo(RAIZ))};`;
+    },
+  };
+}
+
 // La web se publica en https://exequ.github.io/Pensiones/, de ahí la ruta base.
 export default defineConfig({
   base: '/Pensiones/',
-  plugins: [react(), recuentosMetodologia()],
+  plugins: [react(), recuentosMetodologia(), catalogoFuentes()],
   build: {
     // Las fuentes se empaquetan como ficheros propios; nada se carga de dominios externos.
     assetsInlineLimit: 0,

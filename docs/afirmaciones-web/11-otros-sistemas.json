@@ -1,0 +1,38 @@
+{
+  "claims": [
+    {
+      "id": "web-sis-perimetro-gasto",
+      "texto": "La OCDE y Eurostat miden el gasto público en pensiones sobre el PIB con delimitaciones propias, y el perímetro de cada una (prestaciones monetarias o también en especie, Clases Pasivas, no contributivas) no consta en las fuentes descargadas; por eso la web muestra las dos medidas por separado, sin afirmar que midan el mismo concepto.",
+      "ubicacion": "Página «Otros sistemas» (Fase 5-C): gasto sobre el PIB",
+      "datos": [
+        "internacional/ocde-espana.json#pep-no-aplica-z-z-pt-b1gq",
+        "internacional/eurostat-espana.json#gasto-old-srv-no-aplica-no-aplica-pc-gdp"
+      ],
+      "fuentes": [
+        {
+          "title": "Pensions at a Glance: flujo SDMX DSD_PAG@DF_PAG (OECD.ELS.SPD), edición vigente",
+          "publisher": "OECD (Organización para la Cooperación y el Desarrollo Económicos)",
+          "url": "https://data-explorer.oecd.org/vis?df[ds]=dsDataExplorer&df[id]=DSD_PAG%40DF_PAG&df[ag]=OECD.ELS.SPD",
+          "docId": "OECD-DSD_PAG-DF_PAG"
+        },
+        {
+          "title": "Pensions at a Glance 2025: OECD and G20 Indicators",
+          "publisher": "OECD (Organización para la Cooperación y el Desarrollo Económicos)",
+          "url": "https://doi.org/10.1787/e40274c1-en",
+          "docId": "OECD-PAG-2025"
+        },
+        {
+          "title": "Eurostat: spr_exp_func, ilc_peps01n, lfsi_emp_a y lfsi_dwl_a",
+          "publisher": "Eurostat",
+          "url": "https://ec.europa.eu/eurostat/databrowser/view/spr_exp_func/default/table?lang=en",
+          "docId": "eurostat-int"
+        }
+      ],
+      "fetchedAt": "2026-11-16",
+      "estado": "pendiente",
+      "revisionActuarial": "revisada",
+      "notas": "Separada de web-sis-comparabilidad en los Ajustes actuariales 3. Cerrada en la cuarta tanda como «verificada sin perímetro»: el texto no afirma qué incluye cada medida; la descarga de los metadatos sigue anotada en docs/DESCARGAS_MANUALES.md.",
+      "respuestaActuarial": "Tanda 4, parte A, n.º 8. Verificada sin perímetro"
+    }
+  ]
+}

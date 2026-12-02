@@ -1,0 +1,31 @@
+{
+  "claims": [
+    {
+      "id": "web-fin-saldos-diferencia",
+      "texto": "En el último año con las tres medidas, el saldo presupuestario no financiero y la capacidad o necesidad de financiación SEC se diferencian en la cantidad que muestra la página (diferencia calculada de las dos series), y con las fuentes descargadas no se puede conciliar; el saldo total cuenta como ingreso los pasivos financieros, entre ellos los préstamos del Estado.",
+      "ubicacion": "Página «Financiación y déficit»: saldo según tres definiciones (Ajustes actuariales 3)",
+      "datos": [
+        "sistema/deficit-presupuestario-seguridad-social.json#saldo-presupuestario-no-financiero",
+        "sistema/deficit-presupuestario-seguridad-social.json#saldo-presupuestario-total",
+        "sistema/deficit-sec-fondos-seguridad-social.json#b9-mio-eur"
+      ],
+      "fuentes": [
+        {
+          "title": "Resumen Ejecución del Presupuesto de la Seguridad Social (Sistema de la Seguridad Social), a diciembre",
+          "publisher": "Seguridad Social (Ministerio de Inclusión, Seguridad Social y Migraciones)",
+          "url": "https://www.seg-social.es/wps/portal/wss/internet/InformacionEconomicoFinanciera/393/394"
+        },
+        {
+          "title": "Government revenue, expenditure and main aggregates (gov_10a_main), sector S.1314 Social security funds, España",
+          "publisher": "Eurostat",
+          "url": "https://ec.europa.eu/eurostat/databrowser/view/gov_10a_main/default/table"
+        }
+      ],
+      "fetchedAt": "2026-11-16",
+      "estado": "verificada",
+      "revisionActuarial": "revisada",
+      "respuestaActuarial": "Tanda 3, parte B, n.º 22",
+      "notas": "Cálculo desde /data (2025): 232.882,47 − 240.070,36 = −7.187,89; saldo total −1.797,69; SEC 262.691 − 268.303 = −5.612; diferencia 1.576 millones (n.º 60 y 61). No se escribe «devengo» ni se describe el perímetro del S.1314: no consta en las fuentes descargadas (Ajustes actuariales 2, 1.a)."
+    }
+  ]
+}

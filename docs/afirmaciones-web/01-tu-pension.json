@@ -1,0 +1,387 @@
+{
+  "claims": [
+    {
+      "id": "web-tu-pension-base-sugerida",
+      "texto": "El simulador propone como base mensual inicial la base media de cotización por contingencias comunes del Régimen General en el último año completo de la serie (media ponderada por cotizantes); es una referencia de los datos, no la base de la persona.",
+      "ubicacion": "Página «Tu pensión» (Fase 3-A)",
+      "datos": ["macro/salario-medio-definiciones.json#base-media-cotizacion-rg-ambos"],
+      "fuentes": [
+        {
+          "title": "Estadística de Bases de Cotización al Régimen General: tablas de bases medias y cotizantes",
+          "publisher": "Seguridad Social (Ministerio de Inclusión, Seguridad Social y Migraciones)",
+          "url": "https://www.seg-social.es/wps/portal/wss/internet/EstadisticasPresupuestosEstudios/Estadisticas/c9bd51e5-79bc-44f2-9618-14d6094eb585",
+          "docId": "TGSS-bases-medias-RG"
+        }
+      ],
+      "fetchedAt": "2026-11-11",
+      "estado": "pendiente"
+    },
+    {
+      "id": "web-tu-pension-ipc-supuesto",
+      "texto": "El IPC anual supuesto por defecto es el supuesto de inflación del escenario base de «Pensions at a Glance 2025» (OCDE); es un supuesto de cálculo y no una previsión de inflación para España.",
+      "ubicacion": "Página «Tu pensión» (Fase 3-A)",
+      "datos": ["internacional/ocde-supuestos-reposicion.json#ocde-pag-2025-inflacion-base"],
+      "fuentes": [
+        {
+          "title": "Pensions at a Glance 2025: OECD and G20 Indicators",
+          "publisher": "OECD (Organización para la Cooperación y el Desarrollo Económicos)",
+          "url": "https://doi.org/10.1787/e40274c1-en",
+          "docId": "OECD-PAG-2025"
+        }
+      ],
+      "fetchedAt": "2026-11-12",
+      "estado": "verificada"
+    },
+    {
+      "id": "web-tu-pension-actualizacion-ipc",
+      "texto": "En el cálculo de la base reguladora, los meses más recientes entran por su valor nominal y las bases anteriores se actualizan con el IPC hasta el mes de referencia que fija la norma (art. 209.1 TRLGSS).",
+      "ubicacion": "Página «Tu pensión» (Fase 3-A)",
+      "datos": ["parametros/actualizacion-bases.json#2026-meses-nominales"],
+      "fuentes": [
+        {
+          "title": "Real Decreto Legislativo 8/2015, texto refundido de la Ley General de la Seguridad Social (texto consolidado, versión descargada el 2026-11-11)",
+          "publisher": "Boletín Oficial del Estado (BOE)",
+          "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2015-11724"
+        }
+      ],
+      "fetchedAt": "2026-11-11",
+      "estado": "verificada"
+    },
+    {
+      "id": "web-tu-pension-lagunas",
+      "texto": "Los meses sin base dentro del periodo de cálculo se integran con la base mínima de cotización: los primeros meses con laguna, contados desde la jubilación hacia atrás, al cien por cien y el resto a un porcentaje menor (art. 209.1.b TRLGSS).",
+      "ubicacion": "Página «Tu pensión» (Fase 3-A)",
+      "datos": ["parametros/lagunas-integracion.json#2026-tramo1-meses"],
+      "fuentes": [
+        {
+          "title": "Real Decreto Legislativo 8/2015, texto refundido de la Ley General de la Seguridad Social (texto consolidado, versión descargada el 2026-11-11)",
+          "publisher": "Boletín Oficial del Estado (BOE)",
+          "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2015-11724"
+        }
+      ],
+      "fetchedAt": "2026-11-11",
+      "estado": "verificada"
+    },
+    {
+      "id": "web-tu-pension-lagunas-reforzada",
+      "texto": "Para las mujeres, la regla general aplica una integración de lagunas reforzada (DT 41.ª TRLGSS) cuando rige en el año de jubilación.",
+      "ubicacion": "Página «Tu pensión» (Fase 3-A)",
+      "datos": ["parametros/lagunas-integracion-brecha-genero.json#2026-tramo-a-desde-mes"],
+      "fuentes": [
+        {
+          "title": "Real Decreto Legislativo 8/2015, texto refundido de la Ley General de la Seguridad Social (texto consolidado, última actualización publicada el 21/10/2026; descargado el 2026-11-11)",
+          "publisher": "Boletín Oficial del Estado (BOE)",
+          "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2015-11724"
+        }
+      ],
+      "fetchedAt": "2026-11-11",
+      "estado": "verificada"
+    },
+    {
+      "id": "web-tu-pension-periodo-calculo",
+      "texto": "La regla general toma las bases de mayor importe de una ventana de meses anteriores a la jubilación y descarta las más bajas; la opción de 25 años (DT 4.ª.7 TRLGSS) toma todas las bases de su ventana; se aplica la que da la base reguladora más alta.",
+      "ubicacion": "Página «Tu pensión» (Fase 3-A)",
+      "datos": ["parametros/periodo-calculo-base-reguladora.json#2026"],
+      "fuentes": [
+        {
+          "title": "Real Decreto Legislativo 8/2015, de 30 de octubre, por el que se aprueba el texto refundido de la Ley General de la Seguridad Social (texto consolidado)",
+          "publisher": "Boletín Oficial del Estado (BOE)",
+          "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2015-11724",
+          "docId": "BOE-A-2015-11724"
+        }
+      ],
+      "fetchedAt": "2026-11-11",
+      "estado": "verificada"
+    },
+    {
+      "id": "web-tu-pension-porcentaje",
+      "texto": "El porcentaje de la base reguladora depende de los meses cotizados según una escala (art. 210.1 y DT 9.ª TRLGSS).",
+      "ubicacion": "Página «Tu pensión» (Fase 3-A)",
+      "datos": ["parametros/escala-jubilacion-tramos.json#2013-tramo1-pct"],
+      "fuentes": [
+        {
+          "title": "Real Decreto Legislativo 8/2015, texto refundido de la Ley General de la Seguridad Social (texto consolidado, última actualización publicada el 21/10/2026; descargado el 2026-11-11)",
+          "publisher": "Boletín Oficial del Estado (BOE)",
+          "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2015-11724"
+        }
+      ],
+      "fetchedAt": "2026-11-11",
+      "estado": "verificada"
+    },
+    {
+      "id": "web-tu-pension-pension-maxima",
+      "texto": "La pensión inicial está limitada por una cuantía máxima anual (art. 57 TRLGSS).",
+      "ubicacion": "Página «Tu pensión» (Fase 3-A)",
+      "datos": ["parametros/pension-maxima.json#2026"],
+      "fuentes": [
+        {
+          "title": "Real Decreto-ley 3/2026, de 3 de febrero, para la revalorización de las pensiones públicas y otras medidas urgentes en materia de Seguridad Social.",
+          "publisher": "Boletín Oficial del Estado (BOE)",
+          "url": "https://www.boe.es/buscar/doc.php?id=BOE-A-2026-2548",
+          "docId": "BOE-A-2026-2548"
+        }
+      ],
+      "fetchedAt": "2026-11-11",
+      "estado": "verificada"
+    },
+    {
+      "id": "web-tu-pension-minimos",
+      "texto": "El complemento a mínimos eleva la pensión contributiva hasta la cuantía mínima de su clase cuando se cumplen las condiciones (art. 59 TRLGSS).",
+      "ubicacion": "Página «Tu pensión» (Fase 3-A)",
+      "datos": ["parametros/pension-minima-jubilacion.json#2026-jub65-unipersonal"],
+      "fuentes": [
+        {
+          "title": "Real Decreto 241/2026, de 25 de marzo, sobre limitación de la cuantía inicial de las pensiones públicas y revalorización de las pensiones del sistema de la Seguridad Social, de las pensiones de Clases Pasivas del Estado y de otras prestaciones sociales públicas para el ejercicio 2026.",
+          "publisher": "Boletín Oficial del Estado (BOE)",
+          "url": "https://www.boe.es/buscar/doc.php?id=BOE-A-2026-6977",
+          "docId": "BOE-A-2026-6977"
+        }
+      ],
+      "fetchedAt": "2026-11-11",
+      "estado": "verificada"
+    },
+    {
+      "id": "web-tu-pension-hijos",
+      "texto": "El complemento por hijos se suma a la pensión y no cuenta para el límite de pensión máxima; el simulador lo aplica a las mujeres.",
+      "ubicacion": "Página «Tu pensión» (Fase 3-A)",
+      "datos": ["parametros/complemento-brecha-genero-reglas.json#computa-limite-pension-maxima"],
+      "fuentes": [
+        {
+          "title": "Real Decreto Legislativo 8/2015, texto refundido de la Ley General de la Seguridad Social (texto consolidado, última actualización publicada el 21/10/2026; descargado el 2026-11-11)",
+          "publisher": "Boletín Oficial del Estado (BOE)",
+          "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2015-11724"
+        }
+      ],
+      "fetchedAt": "2026-11-11",
+      "estado": "verificada"
+    },
+    {
+      "id": "web-tu-pension-carencia-edad",
+      "texto": "La jubilación ordinaria exige un periodo mínimo de cotización y una edad ordinaria que depende de los meses cotizados (art. 205 TRLGSS).",
+      "ubicacion": "Página «Tu pensión» (Fase 3-A)",
+      "datos": ["parametros/carencia-jubilacion.json#2026"],
+      "fuentes": [
+        {
+          "title": "Real Decreto Legislativo 8/2015, de 30 de octubre, por el que se aprueba el texto refundido de la Ley General de la Seguridad Social (texto consolidado)",
+          "publisher": "Boletín Oficial del Estado (BOE)",
+          "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2015-11724",
+          "docId": "BOE-A-2015-11724"
+        }
+      ],
+      "fetchedAt": "2026-11-11",
+      "estado": "verificada"
+    },
+    {
+      "id": "web-tu-pension-tramos-base-maxima",
+      "texto": "La base de cotización de cada mes está limitada por la base máxima de cotización del Régimen General de ese año, y la base mínima de cada año es la que sirve de referencia para integrar las lagunas.",
+      "ubicacion": "Página «Tu pensión», carrera por tramos (Fase 3-B1)",
+      "datos": ["parametros/base-maxima-rg.json#2026", "parametros/base-minima-rg.json#2026"],
+      "fuentes": [
+        {
+          "title": "Orden PJC/297/2026, de 30 de marzo, por la que se desarrollan las normas legales de cotización a la Seguridad Social, desempleo, protección por cese de actividad, Fondo de Garantía Salarial y formación profesional para el ejercicio 2026.",
+          "publisher": "Boletín Oficial del Estado (BOE)",
+          "url": "https://www.boe.es/buscar/doc.php?id=BOE-A-2026-7296",
+          "docId": "BOE-A-2026-7296"
+        }
+      ],
+      "fetchedAt": "2026-11-13",
+      "estado": "verificada"
+    },
+    {
+      "id": "web-tu-pension-tramos-definiciones-salario",
+      "texto": "Las definiciones de salario medio (base media de cotización, salario medio bruto, coste salarial y remuneración por asalariado) difieren en ámbito y concepto y no son intercambiables.",
+      "ubicacion": "Página «Tu pensión», referencias de base de los tramos (Fase 3-B1)",
+      "datos": [
+        "macro/salario-medio-definiciones.json#base-media-cotizacion-rg-ambos",
+        "macro/salario-medio-definiciones.json#eaes-ambos",
+        "macro/salario-medio-definiciones.json#etcl-coste-salarial-total",
+        "macro/salario-medio-definiciones.json#cn-remuneracion-por-asalariado-puesto"
+      ],
+      "fuentes": [
+        {
+          "title": "Estadística de Bases de Cotización al Régimen General: tablas de bases medias y cotizantes",
+          "publisher": "Seguridad Social (Ministerio de Inclusión, Seguridad Social y Migraciones)",
+          "url": "https://www.seg-social.es/wps/portal/wss/internet/EstadisticasPresupuestosEstudios/Estadisticas/c9bd51e5-79bc-44f2-9618-14d6094eb585",
+          "docId": "TGSS-bases-medias-RG"
+        },
+        {
+          "title": "Encuesta Anual de Estructura Salarial: salario medio bruto por sexo y edad (tabla 28189)",
+          "publisher": "Instituto Nacional de Estadística (INE)",
+          "url": "https://www.ine.es/jaxiT3/Tabla.htm?t=28189",
+          "docId": "INE-28189"
+        },
+        {
+          "title": "Encuesta Trimestral de Coste Laboral: coste salarial por trabajador, tipo de jornada y sectores (tabla 6038)",
+          "publisher": "Instituto Nacional de Estadística (INE)",
+          "url": "https://www.ine.es/jaxiT3/Tabla.htm?t=6038",
+          "docId": "INE-6038"
+        },
+        {
+          "title": "Contabilidad Nacional Anual de España, Revisión Estadística 2024: remuneración de asalariados y empleo",
+          "publisher": "Instituto Nacional de Estadística (INE)",
+          "url": "https://www.ine.es/dyngs/INEbase/operacion.htm?c=Estadistica_C&cid=1254736177057&menu=resultados&idp=1254735576581",
+          "docId": "INE-CNA-rem_empleo95_25"
+        }
+      ],
+      "fetchedAt": "2026-11-11",
+      "estado": "verificada"
+    },
+    {
+      "id": "web-tu-pension-lecturas-incrementos-maximos",
+      "texto": "La base máxima de cotización y el límite de la pensión máxima tienen un incremento adicional anual sobre la revalorización fijado por la norma (disposiciones transitorias 38.ª y 39.ª del TRLGSS); cómo se aplican esos incrementos año a año es una lectura abierta que el simulador deja elegir.",
+      "ubicacion": "Página «Tu pensión», selector de lecturas (Fase 3-B2)",
+      "datos": [
+        "parametros/base-maxima-incremento-futuro.json#2050",
+        "parametros/pension-maxima-incremento-futuro.json#2050"
+      ],
+      "fuentes": [
+        {
+          "title": "Real Decreto Legislativo 8/2015, texto refundido de la Ley General de la Seguridad Social (texto consolidado, versión descargada el 2026-11-11)",
+          "publisher": "Boletín Oficial del Estado (BOE)",
+          "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2015-11724"
+        }
+      ],
+      "fetchedAt": "2026-11-11",
+      "estado": "verificada"
+    },
+    {
+      "id": "web-tu-pension-lecturas-indice-precios",
+      "texto": "El cálculo usa por defecto el índice de precios al consumo mensual (índice general nacional) que publica el INE para actualizar las bases; las alternativas del selector parten de las medias anuales de ese índice.",
+      "ubicacion": "Página «Tu pensión», selector de lecturas (Fase 3-B2)",
+      "datos": ["parametros/ipc-indice-mensual.json#1992-01"],
+      "fuentes": [
+        {
+          "title": "Índice de Precios de Consumo (IPC). Nacional, índice general, base 1992 (serie IPC2401)",
+          "publisher": "Instituto Nacional de Estadística (INE)",
+          "url": "https://servicios.ine.es/wstempus/js/ES/DATOS_SERIE/IPC2401?nult=2000",
+          "docId": "IPC2401"
+        }
+      ],
+      "fetchedAt": "2026-11-13",
+      "estado": "verificada"
+    },
+    {
+      "id": "web-tu-pension-lecturas-demora",
+      "texto": "El complemento por jubilación demorada se calcula por fracciones de año completas de demora, y las fracciones superiores a un mínimo de meses se computan desde el segundo año completo; desde cuándo cuentan esas fracciones es una lectura abierta que el simulador deja elegir (art. 210.2 TRLGSS).",
+      "ubicacion": "Página «Tu pensión», selector de lecturas (Fase 3-B2)",
+      "datos": ["parametros/jubilacion-demora-reglas.json#fraccion-minima-meses"],
+      "fuentes": [
+        {
+          "title": "Real Decreto Legislativo 8/2015, texto refundido de la Ley General de la Seguridad Social (texto consolidado, última actualización publicada el 21/10/2026; descargado el 2026-11-11)",
+          "publisher": "Boletín Oficial del Estado (BOE)",
+          "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2015-11724"
+        }
+      ],
+      "fetchedAt": "2026-11-11",
+      "estado": "verificada"
+    },
+    {
+      "id": "web-tu-pension-incapacidad-grados",
+      "texto": "Los grados de incapacidad permanente que calcula el simulador son parcial, total, absoluta y gran incapacidad, con las definiciones de la disposición transitoria vigésima sexta del texto refundido de la Ley General de la Seguridad Social, que rigen mientras no haya una lista reglamentaria de enfermedades.",
+      "ubicacion": "Página «Tu pensión», incapacidad permanente (Fase 3-C1)",
+      "datos": [
+        "parametros/incapacidad-permanente-reglas.json#grado-parcial",
+        "parametros/incapacidad-permanente-reglas.json#grado-total",
+        "parametros/incapacidad-permanente-reglas.json#grado-absoluta",
+        "parametros/incapacidad-permanente-reglas.json#grado-gran-incapacidad",
+        "parametros/incapacidad-permanente-reglas.json#grados-aplicables-hasta-desarrollo"
+      ],
+      "fuentes": [
+        {
+          "title": "Real Decreto Legislativo 8/2015, texto refundido de la Ley General de la Seguridad Social (texto consolidado, última actualización publicada el 21/10/2026; descargado el 2026-11-11)",
+          "publisher": "Boletín Oficial del Estado (BOE)",
+          "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2015-11724"
+        }
+      ],
+      "fetchedAt": "2026-11-11",
+      "estado": "verificada"
+    },
+    {
+      "id": "web-tu-pension-incapacidad-parcial",
+      "texto": "La incapacidad permanente parcial no da una pensión periódica sino una cantidad a tanto alzado, igual a un número fijo de mensualidades de la base reguladora de la incapacidad temporal (art. 196.1 TRLGSS y art. 9 del Decreto 1646/1972).",
+      "ubicacion": "Página «Tu pensión», incapacidad permanente (Fase 3-C1)",
+      "datos": [
+        "parametros/incapacidad-permanente-reglas.json#parcial-mensualidades",
+        "parametros/incapacidad-permanente-reglas.json#parcial-tanto-alzado"
+      ],
+      "fuentes": [
+        {
+          "title": "Decreto 1646/1972, de 23 de junio, para la aplicación de la Ley 24/1972, de 21 de junio, en materia de prestaciones del Régimen General de la Seguridad Social",
+          "publisher": "Boletín Oficial del Estado (BOE)",
+          "url": "https://www.boe.es/buscar/act.php?id=BOE-A-1972-944"
+        },
+        {
+          "title": "Real Decreto Legislativo 8/2015, texto refundido de la Ley General de la Seguridad Social (texto consolidado, última actualización publicada el 21/10/2026; descargado el 2026-11-11)",
+          "publisher": "Boletín Oficial del Estado (BOE)",
+          "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2015-11724"
+        }
+      ],
+      "fetchedAt": "2026-11-11",
+      "estado": "verificada"
+    },
+    {
+      "id": "web-tu-pension-incapacidad-sin-alta",
+      "texto": "Sin alta o situación asimilada, la ley solo reconoce la incapacidad permanente absoluta y la gran incapacidad por contingencias comunes, con un periodo mínimo de cotización propio (art. 195.4 TRLGSS).",
+      "ubicacion": "Página «Tu pensión», incapacidad permanente (Fase 3-C1)",
+      "datos": ["parametros/incapacidad-permanente-reglas.json#carencia-sin-alta-meses"],
+      "fuentes": [
+        {
+          "title": "Real Decreto Legislativo 8/2015, texto refundido de la Ley General de la Seguridad Social (texto consolidado, última actualización publicada el 21/10/2026; descargado el 2026-11-11)",
+          "publisher": "Boletín Oficial del Estado (BOE)",
+          "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2015-11724"
+        }
+      ],
+      "fetchedAt": "2026-11-11",
+      "estado": "verificada"
+    },
+    {
+      "id": "web-tu-pension-incapacidad-trabajo",
+      "texto": "La pensión de incapacidad total es compatible con el salario de un trabajo en funciones distintas de las de la profesión habitual; en la absoluta y en la gran incapacidad, desde la fecha que fija la norma, el pago se suspende mientras se trabaja, salvo el complemento de gran incapacidad (art. 198 TRLGSS).",
+      "ubicacion": "Página «Tu pensión», incapacidad permanente (Fase 3-C1)",
+      "datos": [
+        "parametros/incapacidad-permanente-reglas.json#compatibilidad-total-salario",
+        "parametros/incapacidad-permanente-reglas.json#compatibilidad-absoluta-suspension-desde",
+        "parametros/incapacidad-permanente-reglas.json#compatibilidad-complemento-gi-no-se-suspende"
+      ],
+      "fuentes": [
+        {
+          "title": "Real Decreto Legislativo 8/2015, texto refundido de la Ley General de la Seguridad Social (texto consolidado, última actualización publicada el 21/10/2026; descargado el 2026-11-11)",
+          "publisher": "Boletín Oficial del Estado (BOE)",
+          "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2015-11724"
+        }
+      ],
+      "fetchedAt": "2026-11-11",
+      "estado": "verificada"
+    },
+    {
+      "id": "web-tu-pension-incapacidad-profesionales",
+      "texto": "En el accidente de trabajo y la enfermedad profesional, la base reguladora se calcula con el salario real según el reglamento de 1969; el simulador no la calcula porque la carrera de cotización no recoge esos conceptos, y por eso pide la base reguladora ya calculada (la de la resolución o la que la persona haya calculado por su cuenta).",
+      "ubicacion": "Página «Tu pensión», incapacidad permanente (Fase 3-C1; formulario de la base reguladora, ajustes actuariales 1)",
+      "datos": ["parametros/incapacidad-permanente-reglas.json#br-profesional-salario-real"],
+      "fuentes": [
+        {
+          "title": "Orden de 15 de abril de 1969 por la que se establecen normas para la aplicación y desarrollo de las prestaciones por invalidez en el Régimen General de la Seguridad Social (texto consolidado)",
+          "publisher": "Boletín Oficial del Estado (BOE)",
+          "url": "https://www.boe.es/buscar/act.php?id=BOE-A-1969-575"
+        }
+      ],
+      "fetchedAt": "2026-11-12",
+      "estado": "verificada"
+    },
+    {
+      "id": "web-tu-pension-incapacidad-grado-organismo",
+      "texto": "El grado de incapacidad permanente lo reconoce el organismo competente: el Instituto Nacional de la Seguridad Social declara la situación de incapacidad permanente (art. 200.1 TRLGSS) y la clasificación en grados depende del porcentaje de reducción de la capacidad de trabajo (art. 194 TRLGSS), que solo se aplica desde que se apruebe la lista reglamentaria de enfermedades; mientras tanto rigen las definiciones de la disposición transitoria vigésima sexta.",
+      "ubicacion": "Página «Tu pensión», aviso de la incapacidad permanente (Fase 3-C1; claim registrado en los ajustes actuariales 1)",
+      "datos": ["parametros/incapacidad-permanente-reglas.json#grados-aplicables-hasta-desarrollo"],
+      "fuentes": [
+        {
+          "title": "Real Decreto Legislativo 8/2015, texto refundido de la Ley General de la Seguridad Social (texto consolidado, última actualización publicada el 21/10/2026; descargado el 2026-11-11)",
+          "publisher": "Boletín Oficial del Estado (BOE)",
+          "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2015-11724"
+        }
+      ],
+      "fetchedAt": "2026-11-11",
+      "estado": "verificada"
+    }
+  ]
+}

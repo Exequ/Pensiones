@@ -1,3 +1,4 @@
+import { Link } from 'react-router-dom';
 import { DataTable } from '../../components/DataTable';
 import { Definition } from '../../components/Definition';
 import { formatearNumero } from '../../engine/formato';
@@ -82,8 +83,10 @@ export function SeccionDatos() {
         Puede haber datos más recientes que los mostrados; se intenta mantener la web actualizada.
       </p>
       <p>
-        La relación completa de fuentes está en el registro de fuentes del repositorio; la página
-        «Fuentes» de la web todavía no la reproduce.
+        La página <Link to="/fuentes">«Fuentes»</Link> reúne todas las fuentes de los datos y del
+        registro de afirmaciones, agrupadas por organismo y con las páginas que usan cada una; se
+        genera a partir de los datos cada vez que se publica la web. El registro de fuentes del
+        repositorio conserva además la relación por fichero.
       </p>
 
       <h3>Recuento actual</h3>

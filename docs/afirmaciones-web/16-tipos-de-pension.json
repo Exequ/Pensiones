@@ -1,0 +1,27 @@
+{
+  "claims": [
+    {
+      "id": "web-tipos-complementos-recuento",
+      "texto": "La Seguridad Social publica, a 1 de octubre de 2026, el número de pensiones contributivas en vigor con complemento por brecha de género y con complemento por maternidad, su importe medio mensual y su desglose por número de hijos, por comunidad autónoma, provincia y sexo; el fichero es un recuento a esa fecha y no contiene la brecha de género de las pensiones de jubilación publicada por año (disposición adicional 37.ª del texto refundido de la Ley General de la Seguridad Social).",
+      "ubicacion": "Página «Tipos de pensión»: Complementos por hijos (Fase 5-A4)",
+      "datos": ["parametros/complemento-brecha-genero.json#2026"],
+      "fuentes": [
+        {
+          "title": "Pensiones contributivas del Sistema de la Seguridad Social en vigor a 1 de octubre de 2026: complementos por brecha de género y por maternidad según comunidad autónoma y provincia",
+          "publisher": "Instituto Nacional de la Seguridad Social, Subdirección General de Gestión Económico-Presupuestaria y Estudios Económicos (Seguridad Social)",
+          "url": "https://www.seg-social.es/wps/portal/wss/internet/EstadisticasPresupuestosEstudios/Estadisticas/EST23/EST24"
+        },
+        {
+          "title": "Real Decreto 241/2026, de 25 de marzo, sobre limitación de la cuantía inicial de las pensiones públicas y revalorización de las pensiones del sistema de la Seguridad Social, de las pensiones de Clases Pasivas del Estado y de otras prestaciones sociales públicas para el ejercicio 2026.",
+          "publisher": "Boletín Oficial del Estado (BOE)",
+          "url": "https://www.boe.es/buscar/doc.php?id=BOE-A-2026-6977",
+          "docId": "BOE-A-2026-6977"
+        }
+      ],
+      "fetchedAt": "2026-11-16",
+      "estado": "verificada",
+      "revisionActuarial": "no-requiere",
+      "notas": "Los importes del desglose por hijos que figuran en el encabezado de las tablas del fichero (de uno a cuatro veces el importe por hijo) coinciden con el importe de 2026 de los datos ya cargados; lo comprueba el ETL scripts/etl/ss_complementos_genero.py. Las provincias suman cada comunidad y las comunidades suman el total en todas las tablas."
+    }
+  ]
+}

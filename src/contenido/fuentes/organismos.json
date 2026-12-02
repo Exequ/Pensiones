@@ -1,0 +1,149 @@
+{
+  "descripcion": "Tabla de correspondencia editable de la página «Fuentes»: cada fuente se asigna al primer organismo cuyo patrón de editor (expresión regular sobre source.publisher, sin distinguir mayúsculas) coincide; si ninguno coincide, al primero cuyo dominio coincide con el de la dirección; si tampoco, a «Otros». El nombre es el que muestra la página. Con «remision», la página no lista las fuentes del organismo y remite a la página indicada (la elaboración propia, a «Metodología»).",
+  "organismos": [
+    {
+      "id": "agencia-tributaria",
+      "nombre": "Agencia Estatal de Administración Tributaria",
+      "editores": ["^Agencia (Estatal de Administración )?Tributaria"],
+      "dominios": ["agenciatributaria.gob.es", "agenciatributaria.es"]
+    },
+    {
+      "id": "airef",
+      "nombre": "Autoridad Independiente de Responsabilidad Fiscal (AIReF)",
+      "editores": ["AIReF", "^Autoridad Independiente de Responsabilidad Fiscal"],
+      "dominios": ["airef.es"]
+    },
+    {
+      "id": "banco-de-espana",
+      "nombre": "Banco de España",
+      "editores": ["^Banco de España"],
+      "dominios": ["bde.es"]
+    },
+    {
+      "id": "banco-mundial",
+      "nombre": "Banco Mundial",
+      "editores": ["^Banco Mundial", "^World Bank"],
+      "dominios": ["worldbank.org"]
+    },
+    {
+      "id": "boe",
+      "nombre": "Boletín Oficial del Estado (BOE)",
+      "editores": ["^Boletín Oficial del Estado"],
+      "dominios": ["boe.es"]
+    },
+    {
+      "id": "comision-europea",
+      "nombre": "Comisión Europea (DG ECFIN) y Comité de Política Económica",
+      "editores": ["^Comisión Europea"],
+      "dominios": ["economy-finance.ec.europa.eu"]
+    },
+    {
+      "id": "crs",
+      "nombre": "Congressional Research Service (Estados Unidos)",
+      "editores": ["^Congressional Research Service"],
+      "dominios": ["everycrsreport.com"]
+    },
+    {
+      "id": "cpp-investments",
+      "nombre": "CPP Investments (Canadá)",
+      "editores": ["^CPP Investments"],
+      "dominios": ["cppinvestments.com"]
+    },
+    {
+      "id": "elaboracion-propia",
+      "nombre": "Elaboración propia",
+      "editores": ["elaboración propia"],
+      "dominios": ["exequ.github.io"],
+      "remision": "metodologia"
+    },
+    {
+      "id": "eurostat",
+      "nombre": "Eurostat",
+      "editores": ["^Eurostat"],
+      "dominios": ["ec.europa.eu"]
+    },
+    {
+      "id": "etk",
+      "nombre": "Finnish Centre for Pensions (Eläketurvakeskus, Finlandia)",
+      "editores": ["^Finnish Centre for Pensions"],
+      "dominios": ["etk.fi"]
+    },
+    {
+      "id": "igae",
+      "nombre": "Intervención General de la Administración del Estado (IGAE)",
+      "editores": ["^Intervención General de la Administración del Estado", "\\bIGAE\\b"],
+      "dominios": ["igae.pap.hacienda.gob.es"]
+    },
+    {
+      "id": "imserso",
+      "nombre": "Instituto de Mayores y Servicios Sociales (IMSERSO)",
+      "editores": ["IMSERSO"],
+      "dominios": ["imserso.es"]
+    },
+    {
+      "id": "ine",
+      "nombre": "Instituto Nacional de Estadística (INE)",
+      "editores": ["^Instituto Nacional de Estadística", "\\(INE\\)"],
+      "dominios": ["ine.es"]
+    },
+    {
+      "id": "inps",
+      "nombre": "Istituto Nazionale della Previdenza Sociale (INPS, Italia)",
+      "editores": ["^Istituto Nazionale della Previdenza Sociale"],
+      "dominios": ["inps.it"]
+    },
+    {
+      "id": "japon",
+      "nombre": "Ministerio de Sanidad, Trabajo y Bienestar de Japón",
+      "editores": ["de Japón$"],
+      "dominios": ["mhlw.go.jp"]
+    },
+    {
+      "id": "mites",
+      "nombre": "Ministerio de Trabajo y Economía Social",
+      "editores": ["^Ministerio de Trabajo y Economía Social"],
+      "dominios": ["mites.gob.es"]
+    },
+    {
+      "id": "osfi",
+      "nombre": "Office of the Chief Actuary, OSFI (Canadá)",
+      "editores": ["^Office of the Chief Actuary"],
+      "dominios": ["osfi-bsif.gc.ca"]
+    },
+    {
+      "id": "ocde",
+      "nombre": "Organización para la Cooperación y el Desarrollo Económicos (OCDE)",
+      "editores": ["^OECD", "^OCDE"],
+      "dominios": ["oecd.org"]
+    },
+    {
+      "id": "pensionsmyndigheten",
+      "nombre": "Pensionsmyndigheten (Agencia sueca de pensiones)",
+      "editores": ["^Pensionsmyndigheten"],
+      "dominios": ["pensionsmyndigheten.se"]
+    },
+    {
+      "id": "seguridad-social",
+      "nombre": "Seguridad Social",
+      "editores": [
+        "^Seguridad Social",
+        "\\(Seguridad Social\\)$",
+        "^Instituto Nacional de la Seguridad Social",
+        "^Ministerio de Inclusión, Seguridad Social y Migraciones"
+      ],
+      "dominios": ["seg-social.es"]
+    },
+    {
+      "id": "tribunal-de-cuentas",
+      "nombre": "Tribunal de Cuentas",
+      "editores": ["^Tribunal de Cuentas"],
+      "dominios": ["tcu.es"]
+    },
+    {
+      "id": "ucm",
+      "nombre": "Universidad Complutense de Madrid (Instituto Complutense de Análisis Económico)",
+      "editores": ["Universidad Complutense de Madrid"],
+      "dominios": ["ucm.es"]
+    }
+  ]
+}

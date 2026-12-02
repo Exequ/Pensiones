@@ -2,12 +2,18 @@ import { lazy, Suspense } from 'react';
 import { HashRouter, Route, Routes } from 'react-router-dom';
 import { Inicio } from './app/Inicio';
 import { Layout } from './app/Layout';
-import { Fuentes, NoEncontrada, RegistroCambios } from './app/PaginasAuxiliares';
+import { NoEncontrada } from './app/PaginasAuxiliares';
 import { PAGINAS } from './modules/paginas';
 import { SECCIONES } from './modules/secciones';
 
 // El laboratorio de diseño (y Observable Plot) se carga solo si se visita /diseno.
 const DesignLab = lazy(() => import('./design-lab/DesignLab'));
+
+/** «Fuentes» (con su catálogo, calculado al compilar) se carga solo si se visita. */
+const PaginaFuentes = lazy(() => import('./app/fuentes/PaginaFuentes'));
+
+/** «Registro de cambios» también se carga solo si se visita. */
+const PaginaCambios = lazy(() => import('./app/cambios/PaginaCambios'));
 
 /** Aviso mientras se descarga el módulo de una página (carga perezosa). */
 function Cargando() {
@@ -39,8 +45,22 @@ export function App() {
               />
             );
           })}
-          <Route path="fuentes" element={<Fuentes />} />
-          <Route path="cambios" element={<RegistroCambios />} />
+          <Route
+            path="fuentes"
+            element={
+              <Suspense fallback={<Cargando />}>
+                <PaginaFuentes />
+              </Suspense>
+            }
+          />
+          <Route
+            path="cambios"
+            element={
+              <Suspense fallback={<Cargando />}>
+                <PaginaCambios />
+              </Suspense>
+            }
+          />
           <Route
             path="diseno"
             element={

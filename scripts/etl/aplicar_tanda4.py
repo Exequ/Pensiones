@@ -13,6 +13,13 @@ fila los da) de las afirmaciones listadas. Es idempotente: ejecutarlo dos veces 
 Después se ejecuta scripts/etl/fuentes_claims.py, que lee los dos ficheros y escribe docs/claims.json.
 
 Ejecutar desde la raíz del repositorio con `python3 -I scripts/etl/aplicar_tanda4.py`.
+
+Fase R15: docs/claims-web.json ya no se edita a mano ni con este script: lo genera
+scripts/generar-claims-web.ts desde docs/afirmaciones-web/ (véase docs/AFIRMACIONES_WEB.md), y la
+cuarta tanda ya está aplicada en esos ficheros fuente. La parte de claims-web de este script queda como
+registro histórico; volver a ejecutarlo dejaría docs/claims-web.json distinto del generado y la prueba
+scripts/claims-web-generador.test.ts fallaría. La parte del catálogo de afirmaciones (mitos) sigue
+vigente: el generador de claims-web no la sustituye.
 """
 
 import json

@@ -1,0 +1,917 @@
+{
+  "claims": [
+    {
+      "id": "web-def-gasto-frente-financiacion",
+      "texto": "El gasto en pensiones (cuánto se paga en pensiones) y la financiación (de dónde sale el dinero) son magnitudes distintas: la ejecución del presupuesto de la Seguridad Social clasifica los gastos por lo que se paga, entre ellos cada clase de pensión, y los ingresos por su origen, de modo que no permite decir qué parte de las pensiones paga cada ingreso.",
+      "ubicacion": "Página «Financiación y déficit» y módulo de definiciones (src/contenido/definiciones), definición «gasto-frente-a-financiacion» (Fase R7)",
+      "datos": [
+        "sistema/deficit-presupuestario-seguridad-social.json#obligaciones-no-financieras",
+        "sistema/deficit-presupuestario-seguridad-social.json#derechos-no-financieros",
+        "sistema/deficit-presupuestario-seguridad-social.json#transferencias-estado-corrientes"
+      ],
+      "fuentes": [
+        {
+          "title": "Resumen Ejecución del Presupuesto de la Seguridad Social (Sistema de la Seguridad Social)",
+          "publisher": "Seguridad Social (Ministerio de Inclusión, Seguridad Social y Migraciones)",
+          "url": "https://www.seg-social.es/wps/portal/wss/internet/InformacionEconomicoFinanciera/393/394"
+        }
+      ],
+      "fetchedAt": "2026-11-11",
+      "estado": "verificada",
+      "revisionActuarial": "no-requiere",
+      "notas": "Coincide con el criterio de la respuesta actuarial del 19-11-2026 (tanda B), recogido en el encargo de la fase R7, y se apoya en las fuentes citadas."
+    },
+    {
+      "id": "web-def-gasto-contributivo",
+      "texto": "El gasto en pensiones contributivas del Sistema son las obligaciones reconocidas de la fila de la ejecución que suma las cinco clases (jubilación, incapacidad permanente, viudedad, orfandad y en favor de familiares); no incluye el complemento a mínimos, que la ejecución anota en una fila propia junto a las pensiones no contributivas, ni las pensiones no contributivas ni las de Clases Pasivas. La medida con complemento suma esa fila y la del complemento a mínimos; es la referencia de la web por convención, no una definición oficial.",
+      "ubicacion": "Página «Financiación y déficit» y módulo de definiciones (src/contenido/definiciones), definición «gasto-pensiones-contributivas-sin-complemento» y «gasto-pensiones-contributivas-con-complemento» (Fase R7)",
+      "datos": ["sistema/deficit-presupuestario-seguridad-social.json#obligaciones-no-financieras"],
+      "fuentes": [
+        {
+          "title": "Resumen Ejecución del Presupuesto de la Seguridad Social (Sistema de la Seguridad Social)",
+          "publisher": "Seguridad Social (Ministerio de Inclusión, Seguridad Social y Migraciones)",
+          "url": "https://www.seg-social.es/wps/portal/wss/internet/InformacionEconomicoFinanciera/393/394"
+        }
+      ],
+      "fetchedAt": "2026-11-11",
+      "estado": "verificada",
+      "revisionActuarial": "no-requiere",
+      "notas": "Filas «SUMA DE PENSIONES» (detalle del capítulo 4 de gastos) y «COMPL. A MÍNIMOS PENSIONES CONTRIBUTIVAS» (bloque «SUMA DE PENSIONES NO CONTR. Y COMPL. A MÍNIMOS DE PENSIONES CONTR.») de data/sistema/presupuesto-ss-ejecucion.csv; los rótulos se muestran en «Fuentes»."
+    },
+    {
+      "id": "web-def-gasto-esspros-ocde",
+      "texto": "Las medidas de Eurostat (estadística de protección social ESSPROS, funciones de vejez y de supervivientes) y de la OCDE (gasto público en pensiones) se publican en porcentaje del PIB; los datos consultados no delimitan qué administraciones, regímenes o prestaciones incluyen, y la incapacidad permanente no figura entre las series de Eurostat consultadas. Las medidas no son comparables entre sí sin conciliar su perímetro.",
+      "ubicacion": "Página «Financiación y déficit» y módulo de definiciones (src/contenido/definiciones), definición «gasto-pensiones-esspros-vejez», «gasto-pensiones-esspros-vejez-supervivientes» y «gasto-pensiones-ocde» (Fase R7)",
+      "datos": [
+        "internacional/eurostat-espana.json#gasto-old-no-aplica-no-aplica-pc-gdp",
+        "internacional/eurostat-espana.json#gasto-srv-no-aplica-no-aplica-pc-gdp",
+        "internacional/ocde-espana.json#pep-no-aplica-z-z-pt-b1gq"
+      ],
+      "fuentes": [
+        {
+          "title": "Expenditure on social benefits by function (spr_exp_func)",
+          "publisher": "Eurostat",
+          "url": "https://ec.europa.eu/eurostat/databrowser/view/spr_exp_func/default/table?lang=en",
+          "docId": "eurostat-spr_exp_func"
+        },
+        {
+          "title": "Pensions at a Glance: flujo SDMX DSD_PAG@DF_PAG (OECD.ELS.SPD), edición vigente",
+          "publisher": "OECD (Organización para la Cooperación y el Desarrollo Económicos)",
+          "url": "https://data-explorer.oecd.org/vis?df[ds]=dsDataExplorer&df[id]=DSD_PAG%40DF_PAG&df[ag]=OECD.ELS.SPD",
+          "docId": "OECD-DSD_PAG-DF_PAG"
+        }
+      ],
+      "fetchedAt": "2026-11-11",
+      "estado": "verificada",
+      "revisionActuarial": "no-requiere"
+    },
+    {
+      "id": "web-def-gasto-ageing-report",
+      "texto": "El gasto bruto en pensiones públicas sobre el PIB del Ageing Report de la Comisión Europea es una proyección publicada con su propia definición (la fuente publica además por separado el gasto en pensiones de vejez y anticipadas, de incapacidad, de supervivencia y otras); no se une a las series de la ejecución del presupuesto del Sistema ni se presenta como su continuación.",
+      "ubicacion": "Módulo de definiciones (src/contenido/definiciones), definición «gasto-pensiones-ageing-report» (Fase R7); no se muestra todavía en ninguna página",
+      "datos": [
+        "demografia/ageing-report-2024-espana.json#ageing-report-2024-ii-1-64",
+        "demografia/ageing-report-2024-espana.json#ageing-report-2024-ii-1-65",
+        "demografia/ageing-report-2024-espana.json#ageing-report-2024-ii-1-66",
+        "demografia/ageing-report-2024-espana.json#ageing-report-2024-ii-1-67",
+        "demografia/ageing-report-2024-espana.json#ageing-report-2024-ii-1-68"
+      ],
+      "fuentes": [
+        {
+          "title": "The 2024 Ageing Report: Economic and Budgetary Projections for the EU Member States (2022-2070), Statistical annex: cross-country tables",
+          "publisher": "Comisión Europea (DG ECFIN) y Comité de Política Económica (Grupo de Trabajo sobre Envejecimiento)",
+          "url": "https://economy-finance.ec.europa.eu/publications/2024-ageing-report-economic-and-budgetary-projections-eu-member-states-2022-2070_en",
+          "docId": "ip279"
+        }
+      ],
+      "fetchedAt": "2026-11-11",
+      "estado": "verificada",
+      "revisionActuarial": "no-requiere",
+      "notas": "Coincide con el criterio de la respuesta actuarial del 19-11-2026 (tanda B), recogido en el encargo de la fase R7, y se apoya en las fuentes citadas."
+    },
+    {
+      "id": "web-def-saldos-presupuestarios",
+      "texto": "El saldo presupuestario no financiero es la diferencia entre los derechos reconocidos netos y las obligaciones reconocidas por operaciones no financieras (incluye las transferencias del Estado como ingreso y deja fuera los préstamos), y el saldo presupuestario total, la diferencia entre el total de ingresos y el total de gastos, con las operaciones financieras (los préstamos del Estado figuran como ingreso). La Seguridad Social publica las sumas, no los saldos: ambos son diferencias calculadas por la web, que se muestran como fórmulas (S_nf = I_nf − G_nf; S = I − G), igual que el saldo no financiero menos las transferencias corrientes del Estado (S_t = S_nf − T) y el gasto sobre el PIB (g = G / Y).",
+      "ubicacion": "Página «Financiación y déficit» y módulo de definiciones (src/contenido/definiciones), definición «saldo-presupuestario-no-financiero», «saldo-presupuestario-total», «saldo-no-financiero-menos-transferencias» y «gasto-sobre-pib» (Fase R7)",
+      "datos": [
+        "sistema/deficit-definiciones.json#saldo-presupuestario-no-financiero",
+        "sistema/deficit-definiciones.json#saldo-presupuestario-total",
+        "sistema/deficit-presupuestario-seguridad-social.json#saldo-presupuestario-no-financiero",
+        "sistema/deficit-presupuestario-seguridad-social.json#saldo-presupuestario-total",
+        "sistema/deficit-presupuestario-seguridad-social.json#derechos-totales",
+        "sistema/deficit-presupuestario-seguridad-social.json#obligaciones-totales",
+        "sistema/deficit-presupuestario-seguridad-social.json#transferencias-estado-corrientes",
+        "macro/pib-ine.json#pib-corriente"
+      ],
+      "fuentes": [
+        {
+          "title": "Resumen Ejecución del Presupuesto de la Seguridad Social (Sistema de la Seguridad Social)",
+          "publisher": "Seguridad Social (Ministerio de Inclusión, Seguridad Social y Migraciones)",
+          "url": "https://www.seg-social.es/wps/portal/wss/internet/InformacionEconomicoFinanciera/393/394"
+        }
+      ],
+      "fetchedAt": "2026-11-11",
+      "estado": "verificada",
+      "revisionActuarial": "no-requiere",
+      "notas": "La coherencia de cada fórmula con las series la comprueba src/modules/financiacion-y-deficit/r7.test.tsx."
+    },
+    {
+      "id": "web-def-sec-subsector",
+      "texto": "La capacidad o necesidad de financiación de los fondos de la Seguridad Social en contabilidad nacional es el saldo de todo el subsector (todos sus ingresos y gastos), no solo de las pensiones. Los metadatos consultados no detallan qué entidades componen el subsector en España, por lo que no consta que su perímetro coincida con el del presupuesto del Sistema ni se concilia con el saldo presupuestario.",
+      "ubicacion": "Página «Financiación y déficit» y módulo de definiciones (src/contenido/definiciones), definición «capacidad-necesidad-financiacion-sec» (Fase R7)",
+      "datos": [
+        "sistema/deficit-definiciones.json#necesidad-financiacion-sec-s1314",
+        "sistema/deficit-definiciones.json#nota-espana-sanidad-2002",
+        "sistema/deficit-sec-fondos-seguridad-social.json#b9-mio-eur"
+      ],
+      "fuentes": [
+        {
+          "title": "Government revenue, expenditure and main aggregates (gov_10a_main): metadatos de referencia (ESMS)",
+          "publisher": "Eurostat",
+          "url": "https://ec.europa.eu/eurostat/cache/metadata/en/gov_10a_main_esms.htm"
+        },
+        {
+          "title": "Government revenue, expenditure and main aggregates (gov_10a_main), sector S.1314 Social security funds, España",
+          "publisher": "Eurostat",
+          "url": "https://ec.europa.eu/eurostat/databrowser/view/gov_10a_main/default/table"
+        }
+      ],
+      "fetchedAt": "2026-11-11",
+      "estado": "verificada",
+      "revisionActuarial": "no-requiere",
+      "notas": "Coincide con el criterio de la respuesta actuarial del 19-11-2026 (tanda B), recogido en el encargo de la fase R7, y se apoya en las fuentes citadas."
+    },
+    {
+      "id": "web-def-sec-sin-clases-pasivas",
+      "texto": "El subsector «fondos de la Seguridad Social» (S.1314) de la contabilidad nacional no incluye Clases Pasivas.",
+      "ubicacion": "Módulo de definiciones, definición «capacidad-necesidad-financiacion-sec» (Fase R7): no se muestra en la web hasta tener respaldo en una fuente",
+      "datos": ["sistema/deficit-definiciones.json#necesidad-financiacion-sec-s1314"],
+      "fuentes": [
+        {
+          "title": "Government revenue, expenditure and main aggregates (gov_10a_main): metadatos de referencia (ESMS)",
+          "publisher": "Eurostat",
+          "url": "https://ec.europa.eu/eurostat/cache/metadata/en/gov_10a_main_esms.htm"
+        }
+      ],
+      "fetchedAt": "2026-11-11",
+      "estado": "pendiente",
+      "revisionActuarial": "pendiente",
+      "preguntaActuarial": "La respuesta actuarial del 19-11-2026 (tanda B) afirma que el subsector S.1314 no incluye Clases Pasivas. Los metadatos ESMS de gov_10a_main descargados no enumeran las unidades del subsector en España. ¿Qué fuente oficial (IGAE, inventario de entes del sector público, notas metodológicas de las cuentas de las administraciones públicas) lo respalda, para poder mostrarlo en la definición?",
+      "notas": "Afirmación atribuida a la respuesta actuarial del 19-11-2026 (tanda B), recogida en el encargo de la fase R7; sin respaldo en las fuentes del repositorio (docs/DECISIONES_ACTUARIALES.md, «Fase R7»)."
+    },
+    {
+      "id": "web-def-derechos-reconocidos",
+      "texto": "La ejecución del presupuesto de la Seguridad Social publica para cada ingreso los derechos reconocidos netos y la recaudación neta, y para cada gasto las obligaciones reconocidas y los pagos realizados, que no coinciden. La web usa los derechos y las obligaciones reconocidos: las transferencias del Estado que muestra son derechos reconocidos netos, no recaudación ni pagos de caja. Las fuentes consultadas no definen en qué momento se reconoce un derecho o una obligación.",
+      "ubicacion": "Página «Financiación y déficit» y módulo de definiciones (src/contenido/definiciones), definición «derechos-reconocidos-netos» (Fase R7)",
+      "datos": [
+        "sistema/deficit-presupuestario-seguridad-social.json#transferencias-estado-corrientes",
+        "sistema/deficit-presupuestario-seguridad-social.json#derechos-no-financieros"
+      ],
+      "fuentes": [
+        {
+          "title": "Resumen Ejecución del Presupuesto de la Seguridad Social (Sistema de la Seguridad Social)",
+          "publisher": "Seguridad Social (Ministerio de Inclusión, Seguridad Social y Migraciones)",
+          "url": "https://www.seg-social.es/wps/portal/wss/internet/InformacionEconomicoFinanciera/393/394"
+        }
+      ],
+      "fetchedAt": "2026-11-11",
+      "estado": "verificada",
+      "revisionActuarial": "no-requiere",
+      "notas": "Coincide con el criterio de la respuesta actuarial del 19-11-2026 (tanda B), recogido en el encargo de la fase R7, y se apoya en las fuentes citadas. Columnas «derechos_u_obligaciones_meur» y «recaudacion_o_pagos_meur» de data/sistema/presupuesto-ss-ejecucion.csv (p. ej., ingresos no financieros de 2025: 232.882,47 frente a 231.108,37 millones). La definición del momento del reconocimiento queda pendiente de fuente (docs/PENDIENTE_DATOS.md)."
+    },
+    {
+      "id": "web-def-fondo-uno-solo",
+      "texto": "El Fondo de Reserva de la Seguridad Social es uno solo: no existe un fondo separado para el Mecanismo de Equidad Intergeneracional, cuya cotización finalista aporta recursos al mismo Fondo de Reserva.",
+      "ubicacion": "Página «La hucha» y módulo de definiciones (src/contenido/definiciones), definición «fondo-de-reserva» (Fase R8)",
+      "datos": [
+        "parametros/mei-destino.json#destino-fondo-reserva",
+        "sistema/fondo-reserva-series.json#dotaciones-mei-anuales"
+      ],
+      "fuentes": [
+        {
+          "title": "Real Decreto Legislativo 8/2015, de 30 de octubre, por el que se aprueba el texto refundido de la Ley General de la Seguridad Social (texto consolidado)",
+          "publisher": "Boletín Oficial del Estado (BOE)",
+          "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2015-11724"
+        },
+        {
+          "title": "Fondo de Reserva de la Seguridad Social: informes anuales a las Cortes Generales (tabla «Reserve Fund general performance» y «FRSS performance»)",
+          "publisher": "Seguridad Social (Ministerio de Inclusión, Seguridad Social y Migraciones)",
+          "url": "https://www.seg-social.es/wps/portal/wss/internet/EstadisticasPresupuestosEstudios/FondoReserva/39728/1726/1727"
+        }
+      ],
+      "fetchedAt": "2026-11-11",
+      "estado": "verificada",
+      "revisionActuarial": "no-requiere",
+      "notas": "Criterio 1 de la respuesta actuarial del 19-11-2026 (tanda B), verificado: la cotización «nutrirá el Fondo de Reserva» (art. 127 bis.1 TRLGSS); la tabla del Fondo tiene una sola columna de valor y el MEI figura como columna de dotaciones; el art. 118.4 y el 120.2 (data-raw/boe/trlgss-2015-consolidado.txt) integran lo recaudado por esa cotización en el Fondo de Reserva."
+    },
+    {
+      "id": "web-def-fondo-componentes",
+      "texto": "La dotación del Fondo de Reserva tiene tres componentes: los excedentes de ingresos de las entidades gestoras y servicios comunes, las aportaciones de las mutuas colaboradoras y la cotización finalista del Mecanismo de Equidad Intergeneracional. Según los datos, los excedentes de las entidades dotan el Fondo hasta 2010 y después no varían; las aportaciones de las mutuas no se producen todos los años (no hay ninguna entre 2019 y 2022); y la cotización del Mecanismo de Equidad Intergeneracional dota el Fondo desde 2023.",
+      "ubicacion": "Página «La hucha» y módulo de definiciones (src/contenido/definiciones), definición «fondo-de-reserva» (Fase R8)",
+      "datos": [
+        "sistema/fondo-reserva-series.json#valor-fin-ano",
+        "sistema/fondo-reserva-series.json#dotaciones-mei-anuales",
+        "parametros/mei-destino.json#destino-fondo-reserva"
+      ],
+      "fuentes": [
+        {
+          "title": "Fondo de Reserva de la Seguridad Social: informes anuales a las Cortes Generales (tabla «Reserve Fund general performance» y «FRSS performance»)",
+          "publisher": "Seguridad Social (Ministerio de Inclusión, Seguridad Social y Migraciones)",
+          "url": "https://www.seg-social.es/wps/portal/wss/internet/EstadisticasPresupuestosEstudios/FondoReserva/39728/1726/1727"
+        },
+        {
+          "title": "Real Decreto Legislativo 8/2015, de 30 de octubre, por el que se aprueba el texto refundido de la Ley General de la Seguridad Social (texto consolidado)",
+          "publisher": "Boletín Oficial del Estado (BOE)",
+          "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2015-11724"
+        }
+      ],
+      "fetchedAt": "2026-11-11",
+      "estado": "verificada",
+      "revisionActuarial": "no-requiere",
+      "notas": "Criterio 3 de la respuesta actuarial del 19-11-2026 (tanda B), verificado en parte. La dotación acumulada de la tabla (data/sistema/fondo-reserva-anual.csv) es la suma de los tres componentes en todos los años (±1 de redondeo), y el art. 118 (apartados 1 a 4) de la norma descargada (data-raw/boe/trlgss-2015-consolidado.txt) declara esos tres. Entidades: el último aumento es el de 2010; MEI: la primera aportación es la de 2023. «Mutuas cada año» lo contradicen los datos: la variación anual es cero entre 2019 y 2022 (y de 2 y 1 millones en 2017 y 2018); por la regla «verificación manda» la web dice «no se producen todos los años» (véase web-def-mutuas-cada-anio). Los años de la página se calculan de los datos (src/engine/fondo-reserva.ts) y los comprueba src/modules/hucha/r8.test.tsx."
+    },
+    {
+      "id": "web-def-mutuas-cada-anio",
+      "texto": "Las mutuas colaboradoras con la Seguridad Social aportan al Fondo de Reserva cada año.",
+      "ubicacion": "Página «La hucha» y módulo de definiciones (src/contenido/definiciones), definición «fondo-de-reserva» (Fase R8)",
+      "datos": ["sistema/fondo-reserva-series.json#valor-fin-ano"],
+      "fuentes": [
+        {
+          "title": "Fondo de Reserva de la Seguridad Social: informes anuales a las Cortes Generales (tabla «Reserve Fund general performance» y «FRSS performance»)",
+          "publisher": "Seguridad Social (Ministerio de Inclusión, Seguridad Social y Migraciones)",
+          "url": "https://www.seg-social.es/wps/portal/wss/internet/EstadisticasPresupuestosEstudios/FondoReserva/39728/1726/1727"
+        }
+      ],
+      "fetchedAt": "2026-11-11",
+      "estado": "pendiente",
+      "revisionActuarial": "pendiente",
+      "preguntaActuarial": "La respuesta actuarial del 19-11-2026 (tanda B) afirma que las mutuas aportan al Fondo de Reserva cada año. Los informes a las Cortes Generales recogen dotaciones de las mutuas acumuladas sin variación en 2019, 2020, 2021 y 2022 (y de uno o dos millones de euros en 2017 y 2018). ¿Se refiere la afirmación a la obligación legal de ingresar el excedente cada año (que puede ser cero), o hay una dotación de esos años que los informes no recogen? Con la respuesta se podrá decir si la afirmación es compatible con los datos.",
+      "notas": "Afirmación atribuida a la respuesta actuarial del 19-11-2026 (tanda B), recogida en el encargo de la fase R8. No se muestra en la web porque los datos la contradicen: las dotaciones acumuladas de las mutuas (data/sistema/fondo-reserva-anual.csv) no varían entre 2018 y 2022 (variación anual cero en 2019, 2020, 2021 y 2022). La web dice que no se producen todos los años (docs/DECISIONES_ACTUARIALES.md, «Fase R8»)."
+    },
+    {
+      "id": "web-def-fondo-limite-desembolso",
+      "texto": "A partir de 2033, la ley de presupuestos fija cada año el desembolso del Fondo de Reserva, como un porcentaje del PIB con un límite máximo que da el texto refundido para cada año de 2033 a 2053; la disposición de los activos se destina en exclusiva a las pensiones contributivas. Es un tope anual del desembolso, no una fecha de agotamiento del Fondo ni una fecha de uso libre; los datos del Fondo registran disposiciones entre 2012 y 2019, anteriores a ese año.",
+      "ubicacion": "Página «La hucha» y módulo de definiciones (src/contenido/definiciones), definición «fondo-de-reserva-limite-de-desembolso» (Fase R8)",
+      "datos": [
+        "parametros/fondo-reserva-desembolso-maximo.json#2033",
+        "sistema/fondo-reserva-series.json#disposiciones-anuales"
+      ],
+      "fuentes": [
+        {
+          "title": "Real Decreto Legislativo 8/2015, de 30 de octubre, por el que se aprueba el texto refundido de la Ley General de la Seguridad Social (texto consolidado)",
+          "publisher": "Boletín Oficial del Estado (BOE)",
+          "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2015-11724"
+        },
+        {
+          "title": "Fondo de Reserva de la Seguridad Social: informes anuales a las Cortes Generales (tabla «Reserve Fund general performance» y «FRSS performance»)",
+          "publisher": "Seguridad Social (Ministerio de Inclusión, Seguridad Social y Migraciones)",
+          "url": "https://www.seg-social.es/wps/portal/wss/internet/EstadisticasPresupuestosEstudios/FondoReserva/39728/1726/1727"
+        }
+      ],
+      "fetchedAt": "2026-11-11",
+      "estado": "verificada",
+      "revisionActuarial": "no-requiere",
+      "notas": "Criterio 2 de la respuesta actuarial del 19-11-2026 (tanda B), verificado: el art. 121.2 de la norma descargada (data-raw/boe/trlgss-2015-consolidado.txt) dice «desde 2033, el desembolso anual… con el límite máximo que se establece seguidamente» y el 121.1, que la disposición se destina «con carácter exclusivo» a las pensiones contributivas. La frase del dato «el RDL 2/2023 impide disposiciones hasta 2033 (según el informe del Fondo de Reserva de 2025, sección 4.3)» procede de un informe que no está en el repositorio y no se escribe en el cuerpo (consta en el dato)."
+    },
+    {
+      "id": "web-def-prestamos-recientes-no-vencidos",
+      "texto": "A fin de 2023, fecha de la declaración del Tribunal de Cuentas, ninguno de los préstamos que el Estado concedió a la Seguridad Social entre 2017 y 2023 había llegado al fin de su plazo máximo de cancelación, que es de diez años contados desde el año siguiente al de la concesión; el plazo máximo del primero de ellos termina en 2027.",
+      "ubicacion": "Página «La hucha» y módulo de definiciones (src/contenido/definiciones), definición «prestamos-del-estado-a-la-seguridad-social» (Fase R8)",
+      "datos": [
+        "sistema/tribunal-cuentas-cge2023-ss.json#condiciones-prestamos-tc2023",
+        "parametros/prestamos-estado-seguridad-social.json#2021-plazo-maximo-anios"
+      ],
+      "fuentes": [
+        {
+          "title": "Declaración sobre la Cuenta General del Estado del ejercicio 2023 (N.º 1.617), aprobada por el Pleno del Tribunal de Cuentas el 28 de abril de 2025",
+          "publisher": "Tribunal de Cuentas, publicada por las Cortes Generales (Congreso de los Diputados)",
+          "url": "https://www.congreso.es/docu/inf_fiscTC/LegXV/250-6.pdf"
+        },
+        {
+          "title": "Ley 11/2020, de 30 de diciembre, de Presupuestos Generales del Estado para el año 2021",
+          "publisher": "Boletín Oficial del Estado (BOE)",
+          "url": "https://www.boe.es/buscar/doc.php?id=BOE-A-2020-17339"
+        }
+      ],
+      "fetchedAt": "2026-11-14",
+      "estado": "verificada",
+      "revisionActuarial": "no-requiere",
+      "notas": "Criterio 4 (primera parte) de la respuesta actuarial del 19-11-2026 (tanda B), verificado con otra base que la indicada en el encargo: el fichero de plazo ampliado (RDL 3/2026) se refiere a préstamos de 1992, 1994 y 1995, no a los de 2017 a 2023; los vencimientos de estos están en el anexo de préstamos del Tribunal de Cuentas (data/sistema/tribunal-cuentas-cge2023-prestamos.csv: «10 años a partir de 2018» para el de 2017, y siguientes) y en las leyes de presupuestos. Se afirma solo a fin de 2023 (fecha de la declaración)."
+    },
+    {
+      "id": "web-def-prestamos-antiguos-sin-devolver",
+      "texto": "Según el Tribunal de Cuentas, los préstamos antiguos del Estado a la Seguridad Social no se han devuelto: los que carecen de plazo de vencimiento continúan sin reintegrarse y los que lo tienen se han prorrogado de forma reiterada. Un real decreto-ley de 2026 concede un nuevo plazo de cancelación de diez años a préstamos de 1992, 1994 y 1995. En las fuentes consultadas no consta ninguna cancelación ni conversión en transferencias.",
+      "ubicacion": "Página «La hucha» y módulo de definiciones (src/contenido/definiciones), definición «prestamos-del-estado-a-la-seguridad-social» (Fase R8)",
+      "datos": [
+        "sistema/prestamos-transferencias-tribunal-cuentas.json#prestamos-sin-devolver-y-prorrogados",
+        "parametros/prestamos-plazo-ampliado-2026.json#apartado-1-plazo-anios"
+      ],
+      "fuentes": [
+        {
+          "title": "Resolución de 20 de noviembre de 2024 (publicación del Dictamen de la Comisión Mixta y de la Declaración del Tribunal de Cuentas sobre la Cuenta General del Estado de 2022)",
+          "publisher": "Boletín Oficial del Estado (BOE), Cortes Generales",
+          "url": "https://www.boe.es/buscar/doc.php?id=BOE-A-2025-25090"
+        },
+        {
+          "title": "Real Decreto-ley 3/2026, de 3 de febrero, para la revalorización de las pensiones públicas y otras medidas urgentes en materia de Seguridad Social",
+          "publisher": "Boletín Oficial del Estado (BOE)",
+          "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2026-2548"
+        }
+      ],
+      "fetchedAt": "2026-11-14",
+      "estado": "verificada",
+      "revisionActuarial": "no-requiere",
+      "notas": "Criterio 4 (segunda parte) de la respuesta actuarial del 19-11-2026 (tanda B), verificado en la declaración del Tribunal de Cuentas sobre la Cuenta General de 2022 (apartado 4.28): «no han sido devueltos, ya que los que carecen de plazo de vencimiento continúan sin ser reintegrados y los que sí lo tienen han sido sistemáticamente prorrogados»."
+    },
+    {
+      "id": "web-def-transferencias-estado-recursos",
+      "texto": "El texto refundido de la Ley General de la Seguridad Social incluye entre los recursos del sistema las aportaciones del Estado consignadas en los presupuestos generales; dispone que la modalidad no contributiva se financia con aportaciones del Estado y que las prestaciones contributivas se financian básicamente con cotizaciones y otros recursos propios y, en su caso, con aportaciones del Estado para atenciones específicas; y clasifica entre las prestaciones no contributivas los complementos por mínimos de las pensiones. La ejecución del presupuesto clasifica las transferencias corrientes por el organismo de origen.",
+      "ubicacion": "Página «La hucha» y módulo de definiciones (src/contenido/definiciones), definición «transferencias-corrientes-del-estado» (Fase R8)",
+      "datos": [
+        "normativa/trlgss-financiacion.json#aportaciones-estado-presupuestos",
+        "normativa/trlgss-financiacion.json#no-contributiva-aportaciones-estado",
+        "normativa/trlgss-financiacion.json#contributivas-financiacion-basica",
+        "normativa/trlgss-financiacion.json#naturaleza-no-contributiva-minimos",
+        "sistema/deficit-presupuestario-seguridad-social.json#transferencias-estado-corrientes"
+      ],
+      "fuentes": [
+        {
+          "title": "Real Decreto Legislativo 8/2015, de 30 de octubre, por el que se aprueba el texto refundido de la Ley General de la Seguridad Social (texto consolidado)",
+          "publisher": "Boletín Oficial del Estado (BOE)",
+          "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2015-11724"
+        },
+        {
+          "title": "Resumen Ejecución del Presupuesto de la Seguridad Social (Sistema de la Seguridad Social)",
+          "publisher": "Seguridad Social (Ministerio de Inclusión, Seguridad Social y Migraciones)",
+          "url": "https://www.seg-social.es/wps/portal/wss/internet/InformacionEconomicoFinanciera/393/394"
+        }
+      ],
+      "fetchedAt": "2026-11-11",
+      "estado": "verificada",
+      "revisionActuarial": "no-requiere",
+      "notas": "Texto de la definición sin artículos ni citas literales; los literales y las ubicaciones constan en «Fuentes» de cada dato."
+    },
+    {
+      "id": "web-def-prestamos-pasivos-financieros",
+      "texto": "Los préstamos del Estado a la Seguridad Social no son transferencias: la ejecución del presupuesto los contabiliza como pasivos financieros de ingresos y el Banco de España los recoge en la deuda de la Seguridad Social, sin efecto en la deuda del conjunto de las Administraciones Públicas por ser operaciones entre subsectores. Según el Tribunal de Cuentas, se concedieron para cubrir gastos de gestión ordinaria cuando los recursos propios no bastaban; los recientes no devengan intereses.",
+      "ubicacion": "Página «La hucha» y módulo de definiciones (src/contenido/definiciones), definición «prestamos-del-estado-a-la-seguridad-social» (Fase R8)",
+      "datos": [
+        "sistema/deuda-pde-seguridad-social.json#deuda-pde-fin-ano",
+        "sistema/prestamos-transferencias-tribunal-cuentas.json#origen-prestamos-gestion-ordinaria",
+        "sistema/prestamos-transferencias-tribunal-cuentas.json#condiciones-prestamos-recientes"
+      ],
+      "fuentes": [
+        {
+          "title": "Boletín Estadístico: Deuda PDE. Admón. Seguridad Social (DTNPDE2010_P00000_PS_ASG), serie trimestral",
+          "publisher": "Banco de España",
+          "url": "https://app.bde.es/bie_www?SERIE=DTNPDE2010_P00000_PS_ASG"
+        },
+        {
+          "title": "Resolución de 20 de noviembre de 2024 (publicación del Dictamen de la Comisión Mixta y de la Declaración del Tribunal de Cuentas sobre la Cuenta General del Estado de 2022)",
+          "publisher": "Boletín Oficial del Estado (BOE), Cortes Generales",
+          "url": "https://www.boe.es/buscar/doc.php?id=BOE-A-2025-25090"
+        },
+        {
+          "title": "Resumen Ejecución del Presupuesto de la Seguridad Social (Sistema de la Seguridad Social)",
+          "publisher": "Seguridad Social (Ministerio de Inclusión, Seguridad Social y Migraciones)",
+          "url": "https://www.seg-social.es/wps/portal/wss/internet/InformacionEconomicoFinanciera/393/394"
+        }
+      ],
+      "fetchedAt": "2026-11-14",
+      "estado": "verificada",
+      "revisionActuarial": "no-requiere",
+      "notas": "Frases ya presentes en la página antes de la fase R8 (sección «De dónde procede el dinero»), ahora en el módulo de definiciones."
+    },
+    {
+      "id": "web-def-mei-derechos-recaudacion",
+      "texto": "Los derechos reconocidos netos del Mecanismo de Equidad Intergeneracional no son la recaudación, y la norma integra en el Fondo de Reserva lo que se recauda por esa cotización. La ejecución del presupuesto no publica la recaudación de esta cotización (la columna de recaudación está vacía en todas las filas de ese concepto), de modo que no se puede conciliar con las dotaciones.",
+      "ubicacion": "Página «La hucha» y módulo de definiciones (src/contenido/definiciones), definición «derechos-reconocidos-netos» (Fase R8)",
+      "datos": [
+        "parametros/mei-destino.json#destino-fondo-reserva",
+        "sistema/fondo-reserva-series.json#dotaciones-mei-anuales"
+      ],
+      "fuentes": [
+        {
+          "title": "Real Decreto Legislativo 8/2015, de 30 de octubre, por el que se aprueba el texto refundido de la Ley General de la Seguridad Social (texto consolidado)",
+          "publisher": "Boletín Oficial del Estado (BOE)",
+          "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2015-11724"
+        },
+        {
+          "title": "Resumen Ejecución del Presupuesto de la Seguridad Social (Sistema de la Seguridad Social)",
+          "publisher": "Seguridad Social (Ministerio de Inclusión, Seguridad Social y Migraciones)",
+          "url": "https://www.seg-social.es/wps/portal/wss/internet/InformacionEconomicoFinanciera/393/394"
+        }
+      ],
+      "fetchedAt": "2026-11-11",
+      "estado": "verificada",
+      "revisionActuarial": "no-requiere",
+      "notas": "Sustituye en «Un ejercicio con las dos fuentes» la frase sobre «el momento en que nace el derecho de cobro», que no tenía fuente descargada (Fase R8). Comprobado: art. 120.2 TRLGSS (data-raw/boe/trlgss-2015-consolidado.txt: «el importe que se recaude…»); columna recaudacion_o_pagos_meur de data/sistema/presupuesto-ss-ejecucion.csv vacía en todas las filas del concepto MECANISMO DE EQUIDAD INTERGENERACIONAL (de 2023 a 2026)."
+    },
+    {
+      "id": "web-def-lecturas-propias-hucha",
+      "texto": "«Fondo menos deuda» (valor del Fondo de Reserva menos la deuda de las Administraciones de Seguridad Social, a fin de año), «deuda más transferencias acumuladas» (la deuda más las transferencias del Estado acumuladas desde un año de inicio), «Fondo en meses de gasto en pensiones» y «Fondo en meses de transferencias» (valor del Fondo dividido entre el gasto, o las transferencias, medio mensual del periodo) son cálculos propios de esta web, sin equivalente oficial.",
+      "ubicacion": "Página «La hucha» y módulo de definiciones (src/contenido/definiciones), definición «fondo-menos-deuda» (Fase R8)",
+      "datos": [
+        "sistema/fondo-reserva-series.json#valor-fin-ano",
+        "sistema/deuda-pde-seguridad-social.json#deuda-pde-fin-ano",
+        "sistema/deficit-presupuestario-seguridad-social.json#transferencias-estado-corrientes"
+      ],
+      "fuentes": [
+        {
+          "title": "Fondo de Reserva de la Seguridad Social: informes anuales a las Cortes Generales (tabla «Reserve Fund general performance» y «FRSS performance»)",
+          "publisher": "Seguridad Social (Ministerio de Inclusión, Seguridad Social y Migraciones)",
+          "url": "https://www.seg-social.es/wps/portal/wss/internet/EstadisticasPresupuestosEstudios/FondoReserva/39728/1726/1727"
+        },
+        {
+          "title": "Boletín Estadístico: Deuda PDE. Admón. Seguridad Social (DTNPDE2010_P00000_PS_ASG), serie trimestral",
+          "publisher": "Banco de España",
+          "url": "https://app.bde.es/bie_www?SERIE=DTNPDE2010_P00000_PS_ASG"
+        },
+        {
+          "title": "Resumen Ejecución del Presupuesto de la Seguridad Social (Sistema de la Seguridad Social)",
+          "publisher": "Seguridad Social (Ministerio de Inclusión, Seguridad Social y Migraciones)",
+          "url": "https://www.seg-social.es/wps/portal/wss/internet/InformacionEconomicoFinanciera/393/394"
+        }
+      ],
+      "fetchedAt": "2026-11-14",
+      "estado": "verificada",
+      "revisionActuarial": "no-requiere",
+      "notas": "Las cuatro fórmulas de las definiciones reproducen los cálculos de la página con los datos (src/modules/hucha/r8.test.tsx, «fórmulas de los cálculos propios coherentes con los datos»)."
+    },
+    {
+      "id": "web-def-edad-normal-ocde",
+      "texto": "La edad normal de jubilación de la OCDE es la edad de acceso a todos los componentes obligatorios del sistema de pensiones, para una persona que entra en el mercado laboral a la edad de entrada del cálculo y tiene una carrera ininterrumpida; la OCDE la publica en una versión actual y otra futura y por separado para hombres y mujeres. No es la edad ordinaria de jubilación de la normativa española, que depende de los años cotizados.",
+      "ubicacion": "Página «Otros sistemas» y módulo de definiciones (src/contenido/definiciones), definición «edad-normal-de-jubilacion-ocde» (Fase R10)",
+      "datos": [
+        "internacional/ocde-supuestos-reposicion.json#ocde-pag-2025-definicion-edad-normal-jubilacion",
+        "internacional/ocde-supuestos-reposicion.json#ocde-pag-2025-carrera-completa"
+      ],
+      "fuentes": [
+        {
+          "title": "Pensions at a Glance 2025: OECD and G20 Indicators",
+          "publisher": "OECD (Organización para la Cooperación y el Desarrollo Económicos)",
+          "url": "https://doi.org/10.1787/e40274c1-en"
+        },
+        {
+          "title": "Pensions at a Glance: flujo SDMX DSD_PAG@DF_PAG (OECD.ELS.SPD), edición vigente",
+          "publisher": "OECD (Organización para la Cooperación y el Desarrollo Económicos)",
+          "url": "https://data-explorer.oecd.org/vis?df[ds]=dsDataExplorer&df[id]=DSD_PAG%40DF_PAG&df[ag]=OECD.ELS.SPD"
+        }
+      ],
+      "fetchedAt": "2026-11-12",
+      "estado": "verificada",
+      "revisionActuarial": "no-requiere",
+      "notas": "Sustituye en «Edad de jubilación» la nota «Definición de la OCDE: …» que copiaba el texto del dato y los párrafos «Cómo leerlo» sobre la edad normal (Fase R10). Comprobado: definición y nota del dato `ocde-pag-2025-definicion-edad-normal-jubilacion` («no es la edad ordinaria de jubilación de la normativa española, que depende de los años cotizados») y literales CRPLF22 y FRPLF22 de `ocde-pag-codigos`; hay series por sexo en `ocde-pag`."
+    },
+    {
+      "id": "web-def-elmea-ocde",
+      "texto": "La edad efectiva de salida del mercado laboral de la OCDE (medida ELMEA) es la edad media a la que las personas trabajadoras de 40 o más años salen de la población activa, estimada con los cambios en las tasas de actividad de cohortes sintéticas por grupos de edad; la fuente advierte de que las cifras absolutas de un país deben interpretarse con cautela y de que son robustas las comparaciones entre países o en el tiempo dentro de un país.",
+      "ubicacion": "Página «Otros sistemas» y módulo de definiciones (src/contenido/definiciones), definición «edad-efectiva-de-salida-del-mercado-laboral-ocde» (Fase R10)",
+      "datos": [
+        "internacional/ocde-supuestos-reposicion.json#ocde-pag-2025-definicion-edad-efectiva-salida"
+      ],
+      "fuentes": [
+        {
+          "title": "Pensions at a Glance 2025: OECD and G20 Indicators",
+          "publisher": "OECD (Organización para la Cooperación y el Desarrollo Económicos)",
+          "url": "https://doi.org/10.1787/e40274c1-en"
+        }
+      ],
+      "fetchedAt": "2026-11-12",
+      "estado": "verificada",
+      "revisionActuarial": "no-requiere",
+      "notas": "El literal de la medida («Effective labour market exit age») sale del cuerpo y de la descripción del gráfico y queda en «Fuentes» (Fase R10). Comprobado en el dato y su nota: definición para trabajadores de 40 o más años, estimación con los cambios en las tasas de actividad por cohorte sintética en grupos de cinco años y advertencia de la fuente. El método completo se remite a un documento que no está en el repositorio."
+    },
+    {
+      "id": "web-def-elmea-no-es-edad-de-cobro",
+      "texto": "La edad efectiva de salida del mercado laboral de la OCDE se refiere a la salida de la población activa: no es la edad a la que se empieza a cobrar una pensión ni una edad que fije una norma.",
+      "ubicacion": "Página «Otros sistemas» y módulo de definiciones (src/contenido/definiciones), definición «edad-efectiva-de-salida-del-mercado-laboral-ocde» (Fase R10)",
+      "datos": [
+        "internacional/ocde-supuestos-reposicion.json#ocde-pag-2025-definicion-edad-efectiva-salida"
+      ],
+      "fuentes": [
+        {
+          "title": "Pensions at a Glance 2025: OECD and G20 Indicators",
+          "publisher": "OECD (Organización para la Cooperación y el Desarrollo Económicos)",
+          "url": "https://doi.org/10.1787/e40274c1-en"
+        }
+      ],
+      "fetchedAt": "2026-11-12",
+      "estado": "verificada",
+      "revisionActuarial": "no-requiere",
+      "notas": "Se deduce de la definición de la fuente («average age of exit from the labour force for workers aged 40 and over»), que no habla de acceso a una pensión. Sustituye a la frase «la diferencia con la edad normal depende de las vías de salida (jubilación anticipada, incapacidad, desempleo o trabajo después de la edad normal)», sin fuente en el repositorio: los datos consultados no detallan las vías de salida y la frase no se escribe (Fase R10)."
+    },
+    {
+      "id": "web-def-tasa-reposicion-bruta-ocde",
+      "texto": "La tasa de reposición teórica bruta de la OCDE es la pensión bruta de una persona modelo en porcentaje de sus ingresos brutos individuales antes de jubilarse, para un nivel de ingresos expresado como múltiplo del salario medio. La persona modelo es una persona trabajadora soltera con carrera completa y un salario que crece como el salario medio; la carrera dura hasta la edad normal de jubilación del país; los supuestos económicos y de mortalidad los fija la OCDE. No es la pensión de ninguna persona real.",
+      "ubicacion": "Página «Otros sistemas» y módulo de definiciones (src/contenido/definiciones), definición «tasa-de-reposicion-teorica-bruta-ocde» (Fase R10)",
+      "datos": [
+        "internacional/ocde-supuestos-reposicion.json#ocde-pag-2025-trabajador-que-entra-en-2024",
+        "internacional/ocde-supuestos-reposicion.json#ocde-pag-2025-carrera-completa",
+        "internacional/ocde-supuestos-reposicion.json#ocde-pag-2025-duracion-carrera",
+        "internacional/ocde-supuestos-reposicion.json#ocde-pag-2025-salario-relativo-constante",
+        "internacional/ocde-supuestos-reposicion.json#ocde-pag-2025-salario-medio-definicion"
+      ],
+      "fuentes": [
+        {
+          "title": "Pensions at a Glance 2025: OECD and G20 Indicators",
+          "publisher": "OECD (Organización para la Cooperación y el Desarrollo Económicos)",
+          "url": "https://doi.org/10.1787/e40274c1-en"
+        },
+        {
+          "title": "Pensions at a Glance: flujo SDMX DSD_PAG@DF_PAG (OECD.ELS.SPD), edición vigente",
+          "publisher": "OECD (Organización para la Cooperación y el Desarrollo Económicos)",
+          "url": "https://data-explorer.oecd.org/vis?df[ds]=dsDataExplorer&df[id]=DSD_PAG%40DF_PAG&df[ag]=OECD.ELS.SPD"
+        }
+      ],
+      "fetchedAt": "2026-11-12",
+      "estado": "verificada",
+      "revisionActuarial": "no-requiere",
+      "notas": "Sustituye a los párrafos «La tasa de reposición compara la primera pensión con el salario previo…» (la «primera pensión» no estaba en la fuente; se dice «la pensión de una persona con sus ingresos individuales antes de jubilarse») (Fase R10). La unidad de la medida es «Percentage of gross pre-retirement earnings at the same income level» (`ocde-pag-codigos`, UNIT_MEASURE)."
+    },
+    {
+      "id": "web-def-tasa-reposicion-neta-ocde",
+      "texto": "La tasa de reposición teórica neta de la OCDE es el valor neto de la pensión de la persona modelo en porcentaje de sus ingresos netos individuales antes de jubilarse, tras descontar los impuestos personales sobre la renta y las cotizaciones sociales que pagan las personas trabajadoras y las pensionistas; por lo demás se mide como la tasa bruta.",
+      "ubicacion": "Página «Otros sistemas» y módulo de definiciones (src/contenido/definiciones), definición «tasa-de-reposicion-teorica-neta-ocde» (Fase R10)",
+      "datos": [
+        "internacional/ocde-supuestos-reposicion.json#ocde-pag-2025-tasa-neta-definicion",
+        "internacional/ocde-supuestos-reposicion.json#ocde-pag-2025-politica-fiscal-constante"
+      ],
+      "fuentes": [
+        {
+          "title": "Pensions at a Glance 2025: OECD and G20 Indicators",
+          "publisher": "OECD (Organización para la Cooperación y el Desarrollo Económicos)",
+          "url": "https://doi.org/10.1787/e40274c1-en"
+        }
+      ],
+      "fetchedAt": "2026-11-12",
+      "estado": "verificada",
+      "revisionActuarial": "no-requiere",
+      "notas": "Sustituye a la nota «Definición de la OCDE: …» del gráfico (Fase R10). Comprobado en el dato `ocde-pag-2025-tasa-neta-definicion`."
+    },
+    {
+      "id": "web-def-tasa-neta-mayor-o-menor-que-bruta",
+      "texto": "La tasa de reposición neta de la OCDE puede ser mayor o menor que la bruta.",
+      "ubicacion": "Página «Otros sistemas», «Cómo leerlo» de la tasa neta (Fase R10)",
+      "datos": [
+        "internacional/ocde-espana.json#gprr100-hombres-z-m-pt-earn-g-pre-ret-inc-2024",
+        "internacional/ocde-espana.json#nprr100-hombres-z-m-pt-earn-n-pre-ret-inc-2024"
+      ],
+      "fuentes": [
+        {
+          "title": "Pensions at a Glance: flujo SDMX DSD_PAG@DF_PAG (OECD.ELS.SPD), edición vigente",
+          "publisher": "OECD (Organización para la Cooperación y el Desarrollo Económicos)",
+          "url": "https://data-explorer.oecd.org/vis?df[ds]=dsDataExplorer&df[id]=DSD_PAG%40DF_PAG&df[ag]=OECD.ELS.SPD"
+        }
+      ],
+      "fetchedAt": "2026-11-12",
+      "estado": "verificada",
+      "revisionActuarial": "no-requiere",
+      "notas": "Comprobado con `data/internacional/ocde-pag.csv`: de las comparaciones por país, sexo, tipo de planes y nivel de salario, la neta es mayor en la mayoría y menor en seis (España e Italia con la mitad del salario medio). Se elimina la causa «según la fiscalidad de cada país», que la propia frase contradecía al decir que no hay datos de los impuestos y cotizaciones de los pensionistas de cada país (Fase R10)."
+    },
+    {
+      "id": "web-def-tasa-neta-impuestos-pensionistas-sin-detalle",
+      "texto": "El detalle de los impuestos y de las cotizaciones que pagan las personas pensionistas de cada país figura, según la OCDE, en fichas por país en línea y no en el informe, de modo que los datos consultados no permiten atribuir la diferencia entre la tasa bruta y la neta a una causa.",
+      "ubicacion": "Página «Otros sistemas» y módulo de definiciones (src/contenido/definiciones), definición «tasa-de-reposicion-teorica-neta-ocde» (Fase R10)",
+      "datos": [
+        "internacional/ocde-supuestos-reposicion.json#ocde-pag-2025-impuestos-pensionistas-en-perfiles"
+      ],
+      "fuentes": [
+        {
+          "title": "Pensions at a Glance 2025: OECD and G20 Indicators",
+          "publisher": "OECD (Organización para la Cooperación y el Desarrollo Económicos)",
+          "url": "https://doi.org/10.1787/e40274c1-en"
+        }
+      ],
+      "fetchedAt": "2026-11-12",
+      "estado": "verificada",
+      "revisionActuarial": "no-requiere",
+      "notas": "Comprobado en el dato `ocde-pag-2025-impuestos-pensionistas-en-perfiles` («Country Profiles» en línea, no en el informe); el hueco está en docs/PENDIENTE_DATOS.md. Pendiente para la fase R10b."
+    },
+    {
+      "id": "web-def-glosario-reparto",
+      "texto": "Un sistema de reparto usa las cotizaciones que se pagan en un periodo para abonar las pensiones de ese mismo periodo; si cuenta con un fondo colchón, los superávits de unos años financian los déficits de otros.",
+      "ubicacion": "Página «Otros sistemas» y módulo de definiciones, definición «reparto» (Fase R10b)",
+      "datos": [
+        "internacional/glosario-conceptos.json#glosario-reparto-orange",
+        "internacional/glosario-conceptos.json#glosario-reparto-ageing"
+      ],
+      "fuentes": [
+        {
+          "title": "Orange rapport 2025 (informe anual del sistema de pensiones sueco)",
+          "publisher": "Pensionsmyndigheten (Agencia sueca de pensiones)",
+          "url": "https://www.pensionsmyndigheten.se/statistik/publikationer/orange-rapport-2025/orange-rapport-2025.pdf"
+        },
+        {
+          "title": "2024 Ageing Report. Economic and budgetary projections for the EU Member States (2022-2070), Institutional Paper 279",
+          "publisher": "Comisión Europea (DG ECFIN) y Comité de Política Económica (Grupo de Trabajo sobre Envejecimiento)",
+          "url": "https://economy-finance.ec.europa.eu/system/files/2024-04/ip279_en.pdf"
+        }
+      ],
+      "fetchedAt": "2026-11-30",
+      "estado": "verificada",
+      "revisionActuarial": "no-requiere",
+      "notas": "Definición de la entrada «fördelningssystem» del glosario del Orange rapport 2025 de la agencia sueca de pensiones (confianza alta) contrastada con la descripción del Ageing Report 2024 (confianza media). Sustituye a la afirmación de la Fase R10, que solo verificaba el uso del término en las fichas. La redacción en español de la definición está en la consulta actuarial consolidada (véase `web-def-glosario-conceptos-generales`)."
+    },
+    {
+      "id": "web-def-glosario-capitalizacion",
+      "texto": "Un sistema de capitalización ahorra e invierte las cotizaciones por separado, para cada persona o para un colectivo, en lugar de destinarlas a pagar las pensiones del mismo periodo; la OCDE llama de capitalización de aportación definida a los planes cuyas cuentas individuales acumulan activos financieros.",
+      "ubicacion": "Página «Otros sistemas» y módulo de definiciones, definición «capitalizacion» (Fase R10b)",
+      "datos": [
+        "internacional/glosario-conceptos.json#glosario-capitalizacion-orange",
+        "internacional/glosario-conceptos.json#glosario-capitalizacion-paag"
+      ],
+      "fuentes": [
+        {
+          "title": "Orange rapport 2025 (informe anual del sistema de pensiones sueco)",
+          "publisher": "Pensionsmyndigheten (Agencia sueca de pensiones)",
+          "url": "https://www.pensionsmyndigheten.se/statistik/publikationer/orange-rapport-2025/orange-rapport-2025.pdf"
+        },
+        {
+          "title": "Pensions at a Glance 2025: OECD and G20 Indicators",
+          "publisher": "OECD (Organización para la Cooperación y el Desarrollo Económicos)",
+          "url": "https://doi.org/10.1787/e40274c1-en"
+        }
+      ],
+      "fetchedAt": "2026-11-30",
+      "estado": "verificada",
+      "revisionActuarial": "no-requiere",
+      "notas": "Entrada «fonderat system» del glosario del Orange rapport 2025 (confianza alta) contrastada con «Pensions at a Glance 2025» (media). Sustituye a la afirmación de la Fase R10."
+    },
+    {
+      "id": "web-def-glosario-cuentas-nocionales",
+      "texto": "Un esquema de cuentas nocionales es de aportación definida y de reparto: las cotizaciones se anotan en una cuenta individual con una tasa de rentabilidad, el saldo es un apunte contable que no se invierte en activos financieros y, al jubilarse, se convierte en pensión mensual con una fórmula basada en la esperanza de vida o la mortalidad, la indexación y el descuento.",
+      "ubicacion": "Página «Otros sistemas» y módulo de definiciones, definición «cuentas-nocionales» (Fase R10b)",
+      "datos": [
+        "internacional/glosario-conceptos.json#glosario-nocionales-palmer",
+        "internacional/glosario-conceptos.json#glosario-nocionales-palmer-cuentas",
+        "internacional/glosario-conceptos.json#glosario-nocionales-paag",
+        "internacional/glosario-conceptos.json#glosario-nocionales-paag-conversion",
+        "internacional/glosario-conceptos.json#glosario-nocionales-abcs"
+      ],
+      "fuentes": [
+        {
+          "title": "Pension Reform: Issues and Prospects for Non-Financial Defined Contribution (NDC) Schemes (R. Holzmann y E. Palmer, eds.)",
+          "publisher": "Banco Mundial",
+          "url": "https://openknowledge.worldbank.org/bitstreams/d7a68615-1e95-598d-a02c-2f79bfb662e2/download"
+        },
+        {
+          "title": "Pensions at a Glance 2025: OECD and G20 Indicators",
+          "publisher": "OECD (Organización para la Cooperación y el Desarrollo Económicos)",
+          "url": "https://doi.org/10.1787/e40274c1-en"
+        },
+        {
+          "title": "The ABCs of NDCs (R. Holzmann), Social Protection & Jobs Discussion Paper n.º 1908",
+          "publisher": "Banco Mundial",
+          "url": "https://documents1.worldbank.org/curated/en/349741556880626886/pdf/The-ABCs-of-NDCs.pdf"
+        }
+      ],
+      "fetchedAt": "2026-11-30",
+      "estado": "verificada",
+      "revisionActuarial": "no-requiere",
+      "notas": "Fuentes: capítulo 2 de Holzmann y Palmer (eds., Banco Mundial, 2006), documento de debate de Holzmann (Banco Mundial, 2019) y «Pensions at a Glance 2025» (OCDE). Ninguna es un glosario oficial, por lo que la confianza es media. Se leyó el capítulo 23 del mismo libro (Vidal-Meliá y Domínguez-Fabián, 2006): trata de España y no define el concepto, por lo que no se cita. Sustituye a la afirmación de la Fase R10."
+    },
+    {
+      "id": "web-def-glosario-pilares",
+      "texto": "El contenido de cada pilar no es el mismo en todos los países según las fichas: en Dinamarca el primer pilar incluye un pequeño régimen de capitalización además de una pensión pública de prestación definida; en Polonia los dos pilares de la parte obligatoria son el nocional y el de capitalización; en Alemania el primer pilar es el sistema público de reparto ligado a los ingresos; en Francia hay un segundo pilar de reparto para las personas empleadas del sector privado y en los Países Bajos un segundo pilar de pensión de empleo privada de capitalización.",
+      "ubicacion": "Página «Otros sistemas» y módulo de definiciones (src/contenido/definiciones), definición «pilares-de-un-sistema-de-pensiones» (Fase R10)",
+      "datos": [
+        "internacional/paises-sistemas.json#sistema-dnk-1",
+        "internacional/paises-sistemas.json#sistema-dnk-2",
+        "internacional/paises-sistemas.json#sistema-pol-1",
+        "internacional/paises-sistemas.json#sistema-deu-1",
+        "internacional/paises-sistemas.json#sistema-fra-2",
+        "internacional/paises-sistemas.json#sistema-nld-2"
+      ],
+      "fuentes": [
+        {
+          "title": "2024 Ageing Report, country fiche for Dinamarca",
+          "publisher": "Comisión Europea (DG ECFIN) y Comité de Política Económica (Grupo de Trabajo sobre Envejecimiento)",
+          "url": "https://economy-finance.ec.europa.eu/document/download/93eeaeab-e2bf-4e62-9cc9-bbb42c2f091e_en?filename=2024-ageing-report-country-fiche-Denmark.pdf"
+        },
+        {
+          "title": "2024 Ageing Report, country fiche for Polonia",
+          "publisher": "Comisión Europea (DG ECFIN) y Comité de Política Económica (Grupo de Trabajo sobre Envejecimiento)",
+          "url": "https://economy-finance.ec.europa.eu/document/download/568baf8e-3a50-4859-8507-f0d963411213_en?filename=2024-ageing-report-country-fiche-Poland.pdf"
+        },
+        {
+          "title": "2024 Ageing Report, country fiche for Alemania",
+          "publisher": "Comisión Europea (DG ECFIN) y Comité de Política Económica (Grupo de Trabajo sobre Envejecimiento)",
+          "url": "https://economy-finance.ec.europa.eu/document/download/e8f41d38-6d27-45b4-8919-c9348720fcfc_en?filename=2024-ageing-report-country-fiche-Germany.pdf"
+        },
+        {
+          "title": "2024 Ageing Report, country fiche for Francia",
+          "publisher": "Comisión Europea (DG ECFIN) y Comité de Política Económica (Grupo de Trabajo sobre Envejecimiento)",
+          "url": "https://economy-finance.ec.europa.eu/document/download/e412927a-ea31-406d-bb6c-c925914123e9_en?filename=2024-ageing-report-country-fiche-France.pdf"
+        },
+        {
+          "title": "2024 Ageing Report, country fiche for Países Bajos",
+          "publisher": "Comisión Europea (DG ECFIN) y Comité de Política Económica (Grupo de Trabajo sobre Envejecimiento)",
+          "url": "https://economy-finance.ec.europa.eu/document/download/610eea99-d6a4-4f2b-8d00-6fe0467c3b37_en?filename=2024-ageing-report-country-fiche-Netherlands.pdf"
+        }
+      ],
+      "fetchedAt": "2026-11-12",
+      "estado": "verificada",
+      "revisionActuarial": "no-requiere",
+      "notas": "Comprobado con las citas de las fichas (Fase R10). Sustituye a «el mismo término no significa exactamente lo mismo en todos los países», que solo se verifica para los pilares."
+    },
+    {
+      "id": "web-def-glosario-dos-ejes",
+      "texto": "Las fichas de los países combinan dos criterios para describir un sistema, cómo se financia (reparto o capitalización) y cómo se determina la prestación (prestación definida o aportación definida): Portugal, prestación definida con financiación de reparto; Suecia, un componente de aportación definida de capitalización y otro de aportación definida nocional de reparto.",
+      "ubicacion": "Página «Otros sistemas» y módulo de definiciones (src/contenido/definiciones), definición «ejes-de-clasificacion-de-los-sistemas» (Fase R10)",
+      "datos": [
+        "internacional/paises-sistemas.json#sistema-prt-1",
+        "internacional/paises-sistemas.json#sistema-swe-1"
+      ],
+      "fuentes": [
+        {
+          "title": "2024 Ageing Report, country fiche for Portugal",
+          "publisher": "Comisión Europea (DG ECFIN) y Comité de Política Económica (Grupo de Trabajo sobre Envejecimiento)",
+          "url": "https://economy-finance.ec.europa.eu/document/download/0617eec0-e5ba-4635-9443-c71a953fb0cc_en?filename=2024-ageing-report-country-fiche-Portugal.pdf"
+        },
+        {
+          "title": "2024 Ageing Report, country fiche for Suecia",
+          "publisher": "Comisión Europea (DG ECFIN) y Comité de Política Económica (Grupo de Trabajo sobre Envejecimiento)",
+          "url": "https://economy-finance.ec.europa.eu/document/download/1a05f725-4231-411e-bcde-7d567ddd7689_en?filename=2024-ageing-report-country-fiche-Sweden.pdf"
+        }
+      ],
+      "fetchedAt": "2026-11-12",
+      "estado": "verificada",
+      "revisionActuarial": "no-requiere",
+      "notas": "Se deduce del uso de los términos en las dos fichas («defined benefit (DB) system, working on a pay-as-you-go (PAYG) financing basis»; «NDC pay-as-you-go component and a fully funded, defined contribution (DC) pension component»). Sustituye a la definición «Dos ejes de clasificación» del glosario, que además decía que las cuentas nocionales son un sistema de reparto con aportación definida (Fase R10)."
+    },
+    {
+      "id": "web-def-glosario-conceptos-generales",
+      "texto": "Reparto, capitalización y cuentas nocionales se definen en la web con definiciones publicadas por una fuente institucional (glosario de la agencia sueca de pensiones, para reparto y capitalización) o académica e institucional (Banco Mundial y OCDE, para las cuentas nocionales).",
+      "ubicacion": "Página «Otros sistemas» y módulo de definiciones, definiciones «reparto», «capitalizacion» y «cuentas-nocionales» (Fase R10b)",
+      "datos": [
+        "internacional/glosario-conceptos.json#glosario-reparto-orange",
+        "internacional/glosario-conceptos.json#glosario-reparto-ageing",
+        "internacional/glosario-conceptos.json#glosario-capitalizacion-orange",
+        "internacional/glosario-conceptos.json#glosario-capitalizacion-paag",
+        "internacional/glosario-conceptos.json#glosario-nocionales-palmer",
+        "internacional/glosario-conceptos.json#glosario-nocionales-palmer-cuentas",
+        "internacional/glosario-conceptos.json#glosario-nocionales-paag",
+        "internacional/glosario-conceptos.json#glosario-nocionales-paag-conversion",
+        "internacional/glosario-conceptos.json#glosario-nocionales-abcs"
+      ],
+      "fuentes": [
+        {
+          "title": "Orange rapport 2025 (informe anual del sistema de pensiones sueco)",
+          "publisher": "Pensionsmyndigheten (Agencia sueca de pensiones)",
+          "url": "https://www.pensionsmyndigheten.se/statistik/publikationer/orange-rapport-2025/orange-rapport-2025.pdf"
+        },
+        {
+          "title": "2024 Ageing Report. Economic and budgetary projections for the EU Member States (2022-2070), Institutional Paper 279",
+          "publisher": "Comisión Europea (DG ECFIN) y Comité de Política Económica (Grupo de Trabajo sobre Envejecimiento)",
+          "url": "https://economy-finance.ec.europa.eu/system/files/2024-04/ip279_en.pdf"
+        },
+        {
+          "title": "Pensions at a Glance 2025: OECD and G20 Indicators",
+          "publisher": "OECD (Organización para la Cooperación y el Desarrollo Económicos)",
+          "url": "https://doi.org/10.1787/e40274c1-en"
+        },
+        {
+          "title": "Pension Reform: Issues and Prospects for Non-Financial Defined Contribution (NDC) Schemes (R. Holzmann y E. Palmer, eds.)",
+          "publisher": "Banco Mundial",
+          "url": "https://openknowledge.worldbank.org/bitstreams/d7a68615-1e95-598d-a02c-2f79bfb662e2/download"
+        },
+        {
+          "title": "The ABCs of NDCs (R. Holzmann), Social Protection & Jobs Discussion Paper n.º 1908",
+          "publisher": "Banco Mundial",
+          "url": "https://documents1.worldbank.org/curated/en/349741556880626886/pdf/The-ABCs-of-NDCs.pdf"
+        }
+      ],
+      "fetchedAt": "2026-11-30",
+      "estado": "verificada",
+      "revisionActuarial": "pendiente",
+      "preguntaActuarial": "¿Se acepta la redacción en español de las definiciones de reparto, capitalización y cuentas nocionales, y que la de cuentas nocionales se apoye en un capítulo académico del Banco Mundial y en «Pensions at a Glance 2025» (confianza media) por no haber un glosario oficial que las defina?",
+      "notas": "Cierra el hueco de la Fase R10: ahora hay una fuente que define cada concepto, citada con página en «Fuentes». Queda a la consulta actuarial la redacción en español de las tres definiciones y que las cuentas nocionales se apoyen en fuentes de confianza media (no hay glosario oficial que las defina)."
+    },
+    {
+      "id": "web-def-diferencia-con-espana",
+      "texto": "En las tablas de los gráficos de países, la diferencia de un país con España es su valor menos el de España en la misma medida y el mismo año; es un cálculo propio de esta web con los valores publicados por cada fuente.",
+      "ubicacion": "Página «Otros sistemas» y módulo de definiciones (src/contenido/definiciones), definición «diferencia-con-espana» (Fase R10)",
+      "datos": [
+        "internacional/ocde-espana.json#pep-no-aplica-z-z-pt-b1gq",
+        "internacional/eurostat-espana.json#gasto-old-srv-no-aplica-no-aplica-pc-gdp"
+      ],
+      "fuentes": [
+        {
+          "title": "Pensions at a Glance: flujo SDMX DSD_PAG@DF_PAG (OECD.ELS.SPD), edición vigente",
+          "publisher": "OECD (Organización para la Cooperación y el Desarrollo Económicos)",
+          "url": "https://data-explorer.oecd.org/vis?df[ds]=dsDataExplorer&df[id]=DSD_PAG%40DF_PAG&df[ag]=OECD.ELS.SPD"
+        },
+        {
+          "title": "Eurostat: spr_exp_func, ilc_peps01n, lfsi_emp_a y lfsi_dwl_a",
+          "publisher": "Eurostat",
+          "url": "https://ec.europa.eu/eurostat/databrowser/view/spr_exp_func/default/table?lang=en"
+        }
+      ],
+      "fetchedAt": "2026-11-12",
+      "estado": "verificada",
+      "revisionActuarial": "no-requiere",
+      "notas": "La fórmula reproduce lo que muestra la tabla (src/modules/otros-sistemas/r10.test.tsx, «Diferencia con España = valor del país − valor de España»). Sustituye al encabezado «Diferencia con España» sin definición (Fase R10)."
+    },
+    {
+      "id": "web-def-cociente-pension-media-salario-medio",
+      "texto": "Los cocientes entre la pensión media de jubilación (de las altas iniciales o de las pensiones en vigor), multiplicada por el número de pagas anuales, y el salario medio anual según cuatro definiciones son un cálculo propio de esta web; no son una tasa de reposición, porque comparan medias de colectivos distintos con carreras de distinta duración, no siguen a una persona ni a una carrera completa y no descuentan impuestos ni cotizaciones.",
+      "ubicacion": "Página «Otros sistemas» y módulo de definiciones (src/contenido/definiciones), definición «cociente-pension-media-salario-medio» (Fase R10)",
+      "datos": [
+        "internacional/contraste-espana.json#pension-altas-sobre-salario-eaes",
+        "internacional/contraste-espana.json#pension-vigor-sobre-salario-eaes"
+      ],
+      "fuentes": [
+        {
+          "title": "Altas y bajas de pensiones contributivas: evolución 2022-2026 (fichero EVO)",
+          "publisher": "Seguridad Social (Ministerio de Inclusión, Seguridad Social y Migraciones)",
+          "url": "https://www.seg-social.es/wps/portal/wss/internet/EstadisticasPresupuestosEstudios/Estadisticas/EST23/EST44"
+        },
+        {
+          "title": "Estadísticas de pensiones: pensiones contributivas en vigor (número y cuantía por sexo, régimen y clase, a 1 de diciembre)",
+          "publisher": "Seguridad Social (Ministerio de Inclusión, Seguridad Social y Migraciones)",
+          "url": "https://www.seg-social.es/wps/portal/wss/internet/EstadisticasPresupuestosEstudios/Estadisticas/EST23/EST24"
+        }
+      ],
+      "fetchedAt": "2026-11-12",
+      "estado": "verificada",
+      "revisionActuarial": "no-requiere",
+      "notas": "Comprobado en las notas de las series de `contraste-espana` («NO es una tasa de reposición…»). La fórmula reproduce las series con la pensión media de las altas y de las pensiones en vigor y el salario medio de la Encuesta Anual de Estructura Salarial (src/modules/otros-sistemas/r10.test.tsx). Se quitan «pensiones mínimas y topes» como causa, que no consta en las notas de los datos, y las etiquetas con «× 14 pagas» y los códigos de las definiciones de salario (Fase R10)."
+    },
+    {
+      "id": "web-def-carrera-ininterrumpida-edad-menor",
+      "texto": "Una carrera ininterrumpida desde la edad de entrada en el mercado laboral que supone la OCDE hasta la edad menor de jubilación de la normativa española tiene más meses que los meses cotizados que la normativa exige para jubilarse ordinariamente a esa edad, por lo que la edad de España en la OCDE y la edad ordinaria de la normativa responden a carreras distintas y no se contradicen.",
+      "ubicacion": "Página «Otros sistemas» y módulo de definiciones (src/contenido/definiciones), definición «carrera-ininterrumpida-hasta-la-edad-menor» (Fase R10)",
+      "datos": [
+        "internacional/contraste-espana.json#meses-carrera-completa-desde-22-hasta-65",
+        "internacional/contraste-espana.json#carrera-jubilacion-65-propia-2025",
+        "internacional/ocde-supuestos-reposicion.json#ocde-pag-entrada-mercado-laboral-22"
+      ],
+      "fuentes": [
+        {
+          "title": "Real Decreto Legislativo 8/2015, de 30 de octubre, por el que se aprueba el texto refundido de la Ley General de la Seguridad Social (texto consolidado)",
+          "publisher": "Boletín Oficial del Estado (BOE)",
+          "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2015-11724"
+        },
+        {
+          "title": "Pensions at a Glance: flujo SDMX DSD_PAG@DF_PAG (OECD.ELS.SPD), edición vigente",
+          "publisher": "OECD (Organización para la Cooperación y el Desarrollo Económicos)",
+          "url": "https://data-explorer.oecd.org/vis?df[ds]=dsDataExplorer&df[id]=DSD_PAG%40DF_PAG&df[ag]=OECD.ELS.SPD"
+        },
+        {
+          "title": "Pensions at a Glance 2025: OECD and G20 Indicators",
+          "publisher": "OECD (Organización para la Cooperación y el Desarrollo Económicos)",
+          "url": "https://doi.org/10.1787/e40274c1-en"
+        }
+      ],
+      "fetchedAt": "2026-11-12",
+      "estado": "verificada",
+      "revisionActuarial": "no-requiere",
+      "notas": "La fórmula (edad menor − edad de entrada) × meses por año reproduce el dato de `contraste-espana` (src/modules/otros-sistemas/r10.test.tsx). Los artículos que respaldan los meses cotizados están en el desplegable «Fuentes» (Fase R10)."
+    },
+    {
+      "id": "web-def-medidas-gasto-ocde-eurostat-distintas",
+      "texto": "La OCDE y Eurostat publican cada una su propia medida del gasto en pensiones sobre el PIB, con delimitaciones propias: no son dos estimaciones de la misma cifra y el perímetro de cada una no consta en las fuentes consultadas.",
+      "ubicacion": "Página «Otros sistemas», apartado de gasto, y módulo de definiciones, definiciones «gasto-pensiones-ocde» y «gasto-pensiones-esspros-vejez-supervivientes» (Fase R10)",
+      "datos": [
+        "internacional/ocde-espana.json#pep-no-aplica-z-z-pt-b1gq",
+        "internacional/eurostat-espana.json#gasto-old-srv-no-aplica-no-aplica-pc-gdp"
+      ],
+      "fuentes": [
+        {
+          "title": "Pensions at a Glance: flujo SDMX DSD_PAG@DF_PAG (OECD.ELS.SPD), edición vigente",
+          "publisher": "OECD (Organización para la Cooperación y el Desarrollo Económicos)",
+          "url": "https://data-explorer.oecd.org/vis?df[ds]=dsDataExplorer&df[id]=DSD_PAG%40DF_PAG&df[ag]=OECD.ELS.SPD"
+        },
+        {
+          "title": "Eurostat: spr_exp_func, ilc_peps01n, lfsi_emp_a y lfsi_dwl_a",
+          "publisher": "Eurostat",
+          "url": "https://ec.europa.eu/eurostat/databrowser/view/spr_exp_func/default/table?lang=en"
+        }
+      ],
+      "fetchedAt": "2026-11-12",
+      "estado": "verificada",
+      "revisionActuarial": "no-requiere",
+      "notas": "Criterio de la tanda B (19-11-2026) verificado: en los datos las dos series de España difieren en cada año con dato de ambas (por ejemplo, en 2020 la medida de la OCDE es 12,8 % del PIB y la suma de vejez y supervivencia de Eurostat, 13,81 %); la web no las une en una misma serie (cada gráfico toma una sola fuente: r10.test.tsx) y no usa el Ageing Report. Sustituye a «Cuánto gasta el sector público en pensiones… lo miden la OCDE y Eurostat», que las presentaba como dos medidas de lo mismo, y a los encabezados que las llamaban «gasto público en pensiones» (Fase R10). El perímetro del manual ESSPROS y de la «Table 9» del Ageing Report no está descargado: pendiente para la fase R10b."
+    },
+    {
+      "id": "web-def-escenario-alternativo-tres-paises",
+      "texto": "Los datos de esta web recogen la tasa bruta de la OCDE con el escenario alternativo solo para España, el Reino Unido y Estados Unidos.",
+      "ubicacion": "Página «Otros sistemas», «Cuánto cambia la tasa bruta con el escenario alternativo» (Fase R10)",
+      "datos": [
+        "internacional/ocde-supuestos-reposicion.json#ocde-pag-2025-tasa-bruta-reposicion-alternativo-esp"
+      ],
+      "fuentes": [
+        {
+          "title": "Pensions at a Glance 2025: OECD and G20 Indicators",
+          "publisher": "OECD (Organización para la Cooperación y el Desarrollo Económicos)",
+          "url": "https://doi.org/10.1787/e40274c1-en"
+        }
+      ],
+      "fetchedAt": "2026-11-12",
+      "estado": "verificada",
+      "revisionActuarial": "no-requiere",
+      "notas": "Corrige «La OCDE publica la tasa bruta con el escenario alternativo solo para tres países»: la tabla del informe puede traer más países y el repositorio solo recoge tres; lo comprobado es lo que hay en los datos de la web."
+    }
+  ]
+}
