@@ -1,0 +1,356 @@
+{
+  "tipo": "datos",
+  "id": "poblacion-nacionalidad-ine",
+  "title": "Población residente a 1 de julio por nacionalidad (española y extranjera), 2002-2026",
+  "description": "Población residente en España a 1 de julio de cada año, todas las edades, por nacionalidad española o extranjera, de la Estadística Continua de Población del INE (tabla 59585). Se usa como denominador de la tasa de afiliación de la descomposición «población × tasa».",
+  "series": [
+    {
+      "id": "poblacion-1-julio-total",
+      "title": "Población residente a 1 de julio, total de nacionalidades",
+      "unit": "personas",
+      "source": {
+        "title": "Estadística Continua de Población: población residente por fecha, sexo, grupo de edad y nacionalidad (española/extranjera), tabla 59585",
+        "publisher": "Instituto Nacional de Estadística (INE)",
+        "url": "https://www.ine.es/jaxiT3/Tabla.htm?t=59585"
+      },
+      "fetchedAt": "2026-12-02",
+      "confidence": "alta",
+      "naturaleza": "observado",
+      "notes": "Serie ECP4961 de la tabla 59585 (todas las edades, ambos sexos, Total Nacional), dato a 1 de julio de cada año. Datos provisionales según el INE: 2026. La suma de española y extranjera coincide con el total en todos los años (con una diferencia máxima de una persona, por redondeo). Descargado en la sesión el 2026-12-02 de https://servicios.ine.es/wstempus/js/ES/DATOS_TABLA/59585?tip=AM (SHA-256 del fichero leído: 16726f8b34ad6fc9682725cee70da2340324dcd2aba286094c26e5e8a979ac38).",
+      "points": [
+        {
+          "period": "2002",
+          "value": 41423520.0
+        },
+        {
+          "period": "2003",
+          "value": 42196231.0
+        },
+        {
+          "period": "2004",
+          "value": 42859172.0
+        },
+        {
+          "period": "2005",
+          "value": 43662613.0
+        },
+        {
+          "period": "2006",
+          "value": 44360521.0
+        },
+        {
+          "period": "2007",
+          "value": 45236004.0
+        },
+        {
+          "period": "2008",
+          "value": 45983169.0
+        },
+        {
+          "period": "2009",
+          "value": 46367550.0
+        },
+        {
+          "period": "2010",
+          "value": 46562483.0
+        },
+        {
+          "period": "2011",
+          "value": 46736257.0
+        },
+        {
+          "period": "2012",
+          "value": 46749303.0
+        },
+        {
+          "period": "2013",
+          "value": 46581124.0
+        },
+        {
+          "period": "2014",
+          "value": 46433050.0
+        },
+        {
+          "period": "2015",
+          "value": 46384379.0
+        },
+        {
+          "period": "2016",
+          "value": 46427100.0
+        },
+        {
+          "period": "2017",
+          "value": 46510461.0
+        },
+        {
+          "period": "2018",
+          "value": 46715383.0
+        },
+        {
+          "period": "2019",
+          "value": 47087778.0
+        },
+        {
+          "period": "2020",
+          "value": 47344852.0
+        },
+        {
+          "period": "2021",
+          "value": 47346836.0
+        },
+        {
+          "period": "2022",
+          "value": 47781354.0
+        },
+        {
+          "period": "2023",
+          "value": 48320520.0
+        },
+        {
+          "period": "2024",
+          "value": 48821936.0
+        },
+        {
+          "period": "2025",
+          "value": 49358208.0
+        },
+        {
+          "period": "2026",
+          "value": 49805419.0
+        }
+      ]
+    },
+    {
+      "id": "poblacion-1-julio-espanola",
+      "title": "Población residente a 1 de julio de nacionalidad española",
+      "unit": "personas",
+      "source": {
+        "title": "Estadística Continua de Población: población residente por fecha, sexo, grupo de edad y nacionalidad (española/extranjera), tabla 59585",
+        "publisher": "Instituto Nacional de Estadística (INE)",
+        "url": "https://www.ine.es/jaxiT3/Tabla.htm?t=59585"
+      },
+      "fetchedAt": "2026-12-02",
+      "confidence": "alta",
+      "naturaleza": "observado",
+      "notes": "Serie ECP4901 de la tabla 59585 (todas las edades, ambos sexos, Total Nacional), dato a 1 de julio de cada año. Datos provisionales según el INE: 2026. La suma de española y extranjera coincide con el total en todos los años (con una diferencia máxima de una persona, por redondeo). Descargado en la sesión el 2026-12-02 de https://servicios.ine.es/wstempus/js/ES/DATOS_TABLA/59585?tip=AM (SHA-256 del fichero leído: 16726f8b34ad6fc9682725cee70da2340324dcd2aba286094c26e5e8a979ac38).",
+      "points": [
+        {
+          "period": "2002",
+          "value": 39364640.0
+        },
+        {
+          "period": "2003",
+          "value": 39548800.0
+        },
+        {
+          "period": "2004",
+          "value": 39747771.0
+        },
+        {
+          "period": "2005",
+          "value": 39950570.0
+        },
+        {
+          "period": "2006",
+          "value": 40201609.0
+        },
+        {
+          "period": "2007",
+          "value": 40445398.0
+        },
+        {
+          "period": "2008",
+          "value": 40717715.0
+        },
+        {
+          "period": "2009",
+          "value": 40937366.0
+        },
+        {
+          "period": "2010",
+          "value": 41208701.0
+        },
+        {
+          "period": "2011",
+          "value": 41466799.0
+        },
+        {
+          "period": "2012",
+          "value": 41612622.0
+        },
+        {
+          "period": "2013",
+          "value": 41718434.0
+        },
+        {
+          "period": "2014",
+          "value": 41911668.0
+        },
+        {
+          "period": "2015",
+          "value": 41970012.0
+        },
+        {
+          "period": "2016",
+          "value": 42041287.0
+        },
+        {
+          "period": "2017",
+          "value": 42059663.0
+        },
+        {
+          "period": "2018",
+          "value": 42042431.0
+        },
+        {
+          "period": "2019",
+          "value": 42054137.0
+        },
+        {
+          "period": "2020",
+          "value": 41999670.0
+        },
+        {
+          "period": "2021",
+          "value": 41978121.0
+        },
+        {
+          "period": "2022",
+          "value": 41994341.0
+        },
+        {
+          "period": "2023",
+          "value": 42034958.0
+        },
+        {
+          "period": "2024",
+          "value": 42169185.0
+        },
+        {
+          "period": "2025",
+          "value": 42279250.0
+        },
+        {
+          "period": "2026",
+          "value": 42374065.0
+        }
+      ]
+    },
+    {
+      "id": "poblacion-1-julio-extranjera",
+      "title": "Población residente a 1 de julio de nacionalidad extranjera",
+      "unit": "personas",
+      "source": {
+        "title": "Estadística Continua de Población: población residente por fecha, sexo, grupo de edad y nacionalidad (española/extranjera), tabla 59585",
+        "publisher": "Instituto Nacional de Estadística (INE)",
+        "url": "https://www.ine.es/jaxiT3/Tabla.htm?t=59585"
+      },
+      "fetchedAt": "2026-12-02",
+      "confidence": "alta",
+      "naturaleza": "observado",
+      "notes": "Serie ECP701 de la tabla 59585 (todas las edades, ambos sexos, Total Nacional), dato a 1 de julio de cada año. Datos provisionales según el INE: 2026. La suma de española y extranjera coincide con el total en todos los años (con una diferencia máxima de una persona, por redondeo). Descargado en la sesión el 2026-12-02 de https://servicios.ine.es/wstempus/js/ES/DATOS_TABLA/59585?tip=AM (SHA-256 del fichero leído: 16726f8b34ad6fc9682725cee70da2340324dcd2aba286094c26e5e8a979ac38).",
+      "points": [
+        {
+          "period": "2002",
+          "value": 2058879.0
+        },
+        {
+          "period": "2003",
+          "value": 2647431.0
+        },
+        {
+          "period": "2004",
+          "value": 3111401.0
+        },
+        {
+          "period": "2005",
+          "value": 3712043.0
+        },
+        {
+          "period": "2006",
+          "value": 4158912.0
+        },
+        {
+          "period": "2007",
+          "value": 4790606.0
+        },
+        {
+          "period": "2008",
+          "value": 5265454.0
+        },
+        {
+          "period": "2009",
+          "value": 5430184.0
+        },
+        {
+          "period": "2010",
+          "value": 5353781.0
+        },
+        {
+          "period": "2011",
+          "value": 5269458.0
+        },
+        {
+          "period": "2012",
+          "value": 5136681.0
+        },
+        {
+          "period": "2013",
+          "value": 4862690.0
+        },
+        {
+          "period": "2014",
+          "value": 4521382.0
+        },
+        {
+          "period": "2015",
+          "value": 4414367.0
+        },
+        {
+          "period": "2016",
+          "value": 4385813.0
+        },
+        {
+          "period": "2017",
+          "value": 4450798.0
+        },
+        {
+          "period": "2018",
+          "value": 4672952.0
+        },
+        {
+          "period": "2019",
+          "value": 5033641.0
+        },
+        {
+          "period": "2020",
+          "value": 5345182.0
+        },
+        {
+          "period": "2021",
+          "value": 5368715.0
+        },
+        {
+          "period": "2022",
+          "value": 5787013.0
+        },
+        {
+          "period": "2023",
+          "value": 6285562.0
+        },
+        {
+          "period": "2024",
+          "value": 6652751.0
+        },
+        {
+          "period": "2025",
+          "value": 7078958.0
+        },
+        {
+          "period": "2026",
+          "value": 7431354.0
+        }
+      ]
+    }
+  ]
+}

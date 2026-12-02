@@ -11,6 +11,7 @@ import { Relacion } from './Relacion';
 import { Situacion } from './Situacion';
 import { OnThisPage } from '../../components/OnThisPage';
 import { INDICE } from './apartados';
+import { SeccionNacionalidad, SeccionSerieLarga, SeccionSustitucion } from './r14/Secciones';
 
 const seccion = buscarSeccion('cotizantes-y-pensionistas');
 
@@ -38,8 +39,11 @@ export default function CotizantesYPensionistas() {
         <OnThisPage entradas={INDICE} />
         <Evolucion />
         <Relacion />
+        <SeccionSerieLarga />
+        <SeccionNacionalidad />
         <Situacion />
         <AltasBajas />
+        <SeccionSustitucion />
         <ContenidoPagina contenidos={seccion.previsto} />
       </div>
     </article>

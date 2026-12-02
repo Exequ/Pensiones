@@ -1,0 +1,105 @@
+{
+  "id": "descomposicion-poblacion-por-tasa",
+  "grupo": "afiliacion-y-pensiones",
+  "termino": "Descomposición «población × tasa» de la afiliación (cálculo propio)",
+  "texto": [
+    "Los afiliados de un grupo son su población multiplicada por su tasa de afiliación, que es el cociente entre afiliados y población. La variación de un año a otro se reparte en dos partes que suman la variación exacta: la que corresponde al cambio de la población, valorada con la tasa media de los dos años, y la que corresponde al cambio de la tasa, valorada con la población media de los dos años.",
+    "La tasa combina dos fuentes con definiciones distintas: afiliados medios del año (situaciones de alta, con doble cómputo de quien tiene más de un empleo) y población residente a mitad de año de todas las edades. No es una tasa de empleo ni de actividad. El grupo de afiliados que no tienen la nacionalidad española incluye apátridas y nacionalidad que no consta, que la población del INE no delimita igual. Las descomposiciones de cortes distintos no se suman entre sí."
+  ],
+  "perimetro": {
+    "incluye": [
+      "Afiliados medios anuales de la Seguridad Social por nacionalidad.",
+      "Población residente a uno de julio por nacionalidad, del INE."
+    ],
+    "noIncluye": [
+      "La edad: la población es de todas las edades, de modo que la tasa recoge también la estructura por edades de cada grupo."
+    ],
+    "sinDetalle": "Las fuentes consultadas no publican la población con la misma delimitación de nacionalidad que la afiliación."
+  },
+  "criterio": "Cálculo propio con datos de dos fuentes (Seguridad Social e INE), con la población de todas las edades a uno de julio.",
+  "datos": [
+    "sistema/afiliados-nacionalidad-pxweb.json#afiliados-medios-total",
+    "demografia/poblacion-nacionalidad-ine.json#poblacion-1-julio-espanola",
+    "demografia/poblacion-nacionalidad-ine.json#poblacion-1-julio-extranjera"
+  ],
+  "formula": {
+    "titulo": "Variación de los afiliados en dos partes",
+    "alcance": "completa",
+    "ecuaciones": [
+      {
+        "izquierda": {
+          "tipo": "simbolo",
+          "id": "delta-a"
+        },
+        "derecha": {
+          "tipo": "suma",
+          "terminos": [
+            {
+              "tipo": "producto",
+              "factores": [
+                {
+                  "tipo": "simbolo",
+                  "id": "delta-p"
+                },
+                {
+                  "tipo": "simbolo",
+                  "id": "t-media"
+                }
+              ]
+            },
+            {
+              "tipo": "producto",
+              "factores": [
+                {
+                  "tipo": "simbolo",
+                  "id": "p-media"
+                },
+                {
+                  "tipo": "simbolo",
+                  "id": "delta-t"
+                }
+              ]
+            }
+          ]
+        }
+      }
+    ],
+    "simbolos": [
+      {
+        "id": "delta-a",
+        "notacion": "ΔA",
+        "nombre": "Variación de los afiliados",
+        "significado": "Afiliados medios del año menos los del año anterior, de un grupo.",
+        "unidad": "afiliados"
+      },
+      {
+        "id": "delta-p",
+        "notacion": "ΔP",
+        "nombre": "Variación de la población",
+        "significado": "Población del grupo a uno de julio del año menos la del año anterior.",
+        "unidad": "personas"
+      },
+      {
+        "id": "t-media",
+        "notacion": "T̄",
+        "nombre": "Tasa media",
+        "significado": "Media de la tasa de afiliación (afiliados entre población) de los dos años.",
+        "unidad": "afiliados por persona"
+      },
+      {
+        "id": "p-media",
+        "notacion": "P̄",
+        "nombre": "Población media",
+        "significado": "Media de la población del grupo de los dos años.",
+        "unidad": "personas"
+      },
+      {
+        "id": "delta-t",
+        "notacion": "ΔT",
+        "nombre": "Variación de la tasa",
+        "significado": "Tasa de afiliación del año menos la del año anterior.",
+        "unidad": "afiliados por persona"
+      }
+    ]
+  }
+}

@@ -101,6 +101,7 @@ describe('módulo de definiciones', () => {
     for (const id of IDS_ESTABLES) expect(ids, id).toContain(id);
     const grupos = new Set(DEFINICIONES.map((d) => d.grupo));
     expect([...grupos].sort()).toEqual([
+      'afiliacion-y-pensiones',
       'comparacion-internacional',
       'contabilidad',
       'deficit',
@@ -152,10 +153,13 @@ describe('módulo de definiciones', () => {
   it('las fórmulas son coherentes y no llevan ninguna cifra', () => {
     const conFormula = DEFINICIONES.filter((d) => d.formula !== undefined);
     expect(conFormula.map((d) => d.id).sort()).toEqual([
+      'afiliados-por-pension-serie-larga',
       'carrera-ininterrumpida-hasta-la-edad-menor',
       'cociente-pension-media-salario-medio',
+      'descomposicion-poblacion-por-tasa',
       'deuda-mas-transferencias-acumuladas',
       'diferencia-con-espana',
+      'efecto-sustitucion-pensiones',
       'fondo-en-meses-de-gasto',
       'fondo-en-meses-de-transferencias',
       'fondo-menos-deuda',

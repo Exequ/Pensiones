@@ -17,6 +17,7 @@ export const GRUPOS_DEFINICION = [
   'contabilidad',
   'fondo-de-reserva',
   'comparacion-internacional',
+  'afiliacion-y-pensiones',
 ] as const;
 export type GrupoDefinicion = (typeof GRUPOS_DEFINICION)[number];
 

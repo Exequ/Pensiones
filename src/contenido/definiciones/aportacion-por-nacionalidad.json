@@ -1,0 +1,22 @@
+{
+  "id": "aportacion-por-nacionalidad",
+  "grupo": "afiliacion-y-pensiones",
+  "termino": "Aportación de cada nacionalidad a la variación de los afiliados (cálculo propio)",
+  "texto": [
+    "Variación de un año a otro de los afiliados medios de nacionalidad española y del resto, que suman la variación del total. El resto es el total menos los de nacionalidad española: afiliados de otra nacionalidad, apátridas y aquellos cuya nacionalidad no consta. La media anual es la media de los doce meses publicados.",
+    "Los afiliados medios cuentan situaciones de alta, no personas ni cotizantes efectivos. La nacionalidad es la que consta en la afiliación y puede cambiar: quien adquiere la nacionalidad española pasa de un grupo al otro, y esa variación aparece como un aumento en un grupo y una disminución en el otro."
+  ],
+  "perimetro": {
+    "incluye": ["Afiliados medios en alta laboral de todos los regímenes."],
+    "noIncluye": [
+      "Otros cortes de la afiliación (edad, sexo, régimen o actividad), que reparten la misma variación de otra manera y no se suman con este."
+    ]
+  },
+  "criterio": "Cálculo propio con dos series de la misma tabla de la Seguridad Social.",
+  "datos": [
+    "sistema/afiliados-nacionalidad-pxweb.json#afiliados-medios-total",
+    "sistema/afiliados-nacionalidad-pxweb.json#afiliados-medios-espanola",
+    "sistema/afiliados-nacionalidad-pxweb.json#nota-pais-nacionalidad",
+    "sistema/afiliados-nacionalidad-pxweb.json#nota-pais-apatridas-no-consta"
+  ]
+}

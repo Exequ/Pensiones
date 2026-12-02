@@ -67,3 +67,13 @@ Dudas para la consulta consolidada (no se han decidido en la fase; cada una cons
 5. **Qué entra en cada perímetro**: si la medida «Public expenditure on pensions» de la base de datos de la OCDE equivale a la tabla 8.2 del informe (`web-r10b-ocde-pep-tabla-8-2`); la jubilación anticipada y la invalidez no constan para la OCDE («no se indica»); el manual ESSPROS no menciona las Clases Pasivas.
 6. **Fuentes secundarias**: cifras y fecha de agotamiento de los fondos fiduciarios de Estados Unidos desde el resumen del CRS (`web-r10b-eeuu-fuente-primaria`); respuestas de Estados Unidos que quedan en «no se indica» (`web-r10b-principios-eeuu-vacios`).
 7. **Ajuste automático**: la lista de países se apoya en el Ageing Report 2024, las fuentes nacionales y el libro blanco japonés de 2021; la edición de 2021 de «Pensions at a Glance» sobre mecanismos de ajuste no se pudo consultar (`web-r10b-mfa-paag-2021`). Canadá se presenta como mecanismo mixto.
+
+## Fase R14 «Cotizantes» (2026-12-02)
+
+No cambia ninguna lectura ni ningún valor por defecto. El encargo pide aplicar la respuesta de la tanda B sobre la descomposición «población × tasa» de la afiliación y la advertencia de que los cortes no son aditivos «tal cual» desde este fichero, pero ese texto no está aquí; se aplicó lo que dice el encargo con la opción más sencilla (detalle en `docs/DECISIONES.md`, «Fase R14»). Dudas para la consulta consolidada (cada una consta en `docs/claims-web.json` con revisión actuarial pendiente):
+
+1. **Denominador de la tasa de afiliación** (`web-r14-poblacion-tasa`): población de todas las edades (elegida), de 16 a 64 años o de 16 y más; fecha de 1 de julio (elegida) o media de los trimestres; cómo tratar que el «resto» de la afiliación incluye apátridas y nacionalidad que no consta.
+2. **Cortes no aditivos** (`web-r14-cortes-no-aditivos`): confirmar la redacción («las descomposiciones por cortes distintos no se suman entre sí») y si debe advertirse también del cambio de grupo por adquisición de la nacionalidad.
+3. **Serie larga** (`web-r14-serie-larga-cociente`): si la definición «último día de diciembre ÷ pensiones a 1 de enero siguiente» es la adecuada para la serie de los años ochenta o si conviene una media anual de los meses.
+4. **Diciembre de 2021** (`web-r14-contraste-diciembre-2021`): qué valor usar, el de las Principales Series o el de la Seguridad Social.
+5. **Efecto sustitución** (`web-r14-efecto-sustitucion-jubilacion`, `web-r14-def-sustitucion-factores`): si el nombre es adecuado para el cociente de importes medios del mismo año sin ajustar por revalorización, y si conviene mostrar una versión con la pensión de las bajas deflactada.

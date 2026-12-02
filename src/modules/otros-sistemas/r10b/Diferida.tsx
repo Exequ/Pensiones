@@ -42,6 +42,8 @@ interface SeccionDiferidaProps {
   readonly introduccion: ReactNode;
   /** Cuerpo de la sección: se descarga al acercarse a ella en la página. */
   readonly Cuerpo: LazyExoticComponent<ComponentType>;
+  /** Clase de la sección (por defecto, la de «Otros sistemas»). */
+  readonly claseSeccion?: string;
 }
 
 /**
@@ -49,10 +51,15 @@ interface SeccionDiferidaProps {
  * página» y los enlaces compartibles apuntan a ellos) y el cuerpo —con sus datos— cargado de forma
  * diferida cuando la sección se acerca a la pantalla.
  */
-export function SeccionDiferida({ apartado, introduccion, Cuerpo }: SeccionDiferidaProps) {
+export function SeccionDiferida({
+  apartado,
+  introduccion,
+  Cuerpo,
+  claseSeccion = 'sistemas-seccion',
+}: SeccionDiferidaProps) {
   const [cargar, ref] = useCercaDeLaPantalla();
   return (
-    <section className="seccion prosa sistemas-seccion" aria-labelledby={apartado.destino}>
+    <section className={`seccion prosa ${claseSeccion}`} aria-labelledby={apartado.destino}>
       <h2 id={apartado.destino} tabIndex={-1}>
         {apartado.titulo}
       </h2>

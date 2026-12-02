@@ -188,3 +188,11 @@ git diff --stat docs/                   # solo deben cambiar las afirmaciones cu
   ],
 }
 ```
+
+## Contenido (Fase R14: cotizantes)
+
+| Fichero                                    | Contenido                                                                                                                                                                                                                                                                                                                                        | Periodo   | Unidad               |
+| ------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | --------- | -------------------- |
+| `sistema/mites-series-afiliados-pensiones` | Afiliados a último día de diciembre y pensiones contributivas en vigor del mes de enero, de las Principales Series del Ministerio de Trabajo (AFI y PEN), con las notas de la fuente citadas (último día del mes, situaciones de cotización, altas, bajas, importes medios y cambio de 1996 en orfandad). Script `scripts/etl/r14_cotizantes.py` | 1982-2026 | afiliados; pensiones |
+| `sistema/afiliados-nacionalidad-pxweb`     | Afiliados medios anuales (media de los doce meses, derivada) del total y de nacionalidad española, tabla 2m de PX-Web (fichero manual de `data-raw/seg-social/AFI/`), con las notas sobre la nacionalidad y sobre los cotizantes                                                                                                                 | 2012-2025 | afiliados            |
+| `demografia/poblacion-nacionalidad-ine`    | Población residente a 1 de julio por nacionalidad española o extranjera, todas las edades (INE, tabla 59585)                                                                                                                                                                                                                                     | 2002-2026 | personas             |

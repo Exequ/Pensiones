@@ -1,0 +1,72 @@
+{
+  "id": "afiliados-por-pension-serie-larga",
+  "grupo": "afiliacion-y-pensiones",
+  "termino": "Afiliados por pensión, serie larga (cálculo propio)",
+  "texto": [
+    "Cociente entre los trabajadores afiliados a la Seguridad Social el último día de diciembre de un año y las pensiones contributivas en vigor el primer día de enero del año siguiente, las dos cifras de las «Principales Series» del Ministerio de Trabajo. Es la misma definición que la alternativa que usa el último día de diciembre y el primer día de enero en el apartado anterior, con otra fuente que empieza en la década de los ochenta.",
+    "El numerador cuenta situaciones de alta que obligan a cotizar, no personas: quien tiene dos empleos cuenta dos veces. El denominador cuenta pensiones, no pensionistas: quien cobra dos pensiones cuenta dos veces. Ninguno de los dos mide los cotizantes efectivos ni el importe de lo que se cotiza o se paga."
+  ],
+  "perimetro": {
+    "incluye": [
+      "Afiliados en alta laboral y situaciones asimiladas de todos los regímenes, a último día del mes.",
+      "Pensiones contributivas en vigor de todas las clases y regímenes del Sistema."
+    ],
+    "noIncluye": [
+      "Pensiones no contributivas y pensiones de Clases Pasivas.",
+      "Perceptores de prestaciones por desempleo que no figuran como afiliados en alta laboral."
+    ],
+    "sinDetalle": "La nota de la estadística de pensiones no indica el día del mes al que se refiere cada cifra; el día uno se deduce de que coincide con las pensiones a uno de enero que publica la Seguridad Social."
+  },
+  "criterio": "Cálculo propio con dos series publicadas por la misma fuente; no se empalma con las series de la Seguridad Social.",
+  "datos": [
+    "sistema/mites-series-afiliados-pensiones.json#afiliados-ultimo-dia-diciembre",
+    "sistema/mites-series-afiliados-pensiones.json#pensiones-vigor-enero",
+    "sistema/mites-series-afiliados-pensiones.json#nota-afiliados-situaciones"
+  ],
+  "formula": {
+    "titulo": "Afiliados por pensión, serie larga",
+    "alcance": "completa",
+    "ecuaciones": [
+      {
+        "izquierda": {
+          "tipo": "simbolo",
+          "id": "r"
+        },
+        "derecha": {
+          "tipo": "cociente",
+          "numerador": {
+            "tipo": "simbolo",
+            "id": "a-dic"
+          },
+          "denominador": {
+            "tipo": "simbolo",
+            "id": "p-ene"
+          }
+        }
+      }
+    ],
+    "simbolos": [
+      {
+        "id": "r",
+        "notacion": "R",
+        "nombre": "Afiliados por pensión",
+        "significado": "Cociente del año de referencia; cálculo propio.",
+        "unidad": "afiliados por pensión"
+      },
+      {
+        "id": "a-dic",
+        "notacion": "A_dic",
+        "nombre": "Afiliados a último día de diciembre",
+        "significado": "Trabajadores afiliados en alta el último día de diciembre del año de referencia, total de regímenes.",
+        "unidad": "afiliados"
+      },
+      {
+        "id": "p-ene",
+        "notacion": "P_ene",
+        "nombre": "Pensiones en vigor en enero",
+        "significado": "Pensiones contributivas en vigor el primer día de enero del año siguiente al de referencia.",
+        "unidad": "pensiones"
+      }
+    ]
+  }
+}
