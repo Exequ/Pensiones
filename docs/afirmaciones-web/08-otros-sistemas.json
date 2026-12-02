@@ -1,0 +1,220 @@
+{
+  "claims": [
+    {
+      "id": "web-sis-gasto-medidas",
+      "texto": "La OCDE (gasto público en pensiones) y Eurostat (prestaciones de vejez y de supervivencia) publican el gasto en pensiones sobre el PIB con delimitaciones distintas, y el perímetro de ninguna de las dos series está verificado en las fuentes descargadas; el cociente propio de las pensiones contributivas del Sistema es una tercera delimitación, y para España y un mismo año las tres cifras difieren sin que los datos descargados permitan reconciliarlas.",
+      "ubicacion": "Página «Otros sistemas» (Fase 5-C): gasto sobre el PIB",
+      "datos": [
+        "internacional/ocde-espana.json#pep-no-aplica-z-z-pt-b1gq",
+        "internacional/eurostat-espana.json#gasto-old-srv-no-aplica-no-aplica-pc-gdp",
+        "internacional/contraste-espana.json#gasto-pensiones-contributivas-sobre-pib"
+      ],
+      "fuentes": [
+        {
+          "title": "Pensions at a Glance: flujo SDMX DSD_PAG@DF_PAG (OECD.ELS.SPD), edición vigente",
+          "publisher": "OECD (Organización para la Cooperación y el Desarrollo Económicos)",
+          "url": "https://data-explorer.oecd.org/vis?df[ds]=dsDataExplorer&df[id]=DSD_PAG%40DF_PAG&df[ag]=OECD.ELS.SPD",
+          "docId": "OECD-DSD_PAG-DF_PAG"
+        },
+        {
+          "title": "Eurostat: spr_exp_func, ilc_peps01n, lfsi_emp_a y lfsi_dwl_a",
+          "publisher": "Eurostat",
+          "url": "https://ec.europa.eu/eurostat/databrowser/view/spr_exp_func/default/table?lang=en",
+          "docId": "eurostat-int"
+        }
+      ],
+      "fetchedAt": "2026-11-14",
+      "estado": "verificada",
+      "revisionActuarial": "no-requiere"
+    },
+    {
+      "id": "web-sis-edad-ocde",
+      "texto": "La edad normal de jubilación de la OCDE es la de acceso a todos los componentes obligatorios del sistema para quien entra en el mercado laboral a los 22 años y trabaja sin interrupción, y la edad efectiva de salida es la edad media de salida de la población activa de los trabajadores de 40 o más años; para España la OCDE da 65 años en 2024 y la normativa propia, 66 años y 8 meses para quien no alcanza 459 meses cotizados: son definiciones distintas y no se contradicen, porque una carrera de los 22 a los 65 años son 516 meses.",
+      "ubicacion": "Página «Otros sistemas» (Fase 5-C): edad de jubilación",
+      "datos": [
+        "internacional/contraste-espana.json#edad-jubilacion-ocde-hombres-2024",
+        "internacional/contraste-espana.json#edad-ordinaria-propia-2025",
+        "internacional/contraste-espana.json#carrera-jubilacion-65-propia-2025",
+        "internacional/contraste-espana.json#meses-carrera-completa-desde-22-hasta-65",
+        "internacional/ocde-supuestos-reposicion.json#ocde-pag-2025-definicion-edad-normal-jubilacion",
+        "internacional/ocde-supuestos-reposicion.json#ocde-pag-2025-definicion-edad-efectiva-salida"
+      ],
+      "fuentes": [
+        {
+          "title": "Pensions at a Glance 2025: OECD and G20 Indicators",
+          "publisher": "OECD (Organización para la Cooperación y el Desarrollo Económicos)",
+          "url": "https://doi.org/10.1787/e40274c1-en",
+          "docId": "OECD-PAG-2025"
+        },
+        {
+          "title": "Pensions at a Glance: flujo SDMX DSD_PAG@DF_PAG (OECD.ELS.SPD), edición vigente",
+          "publisher": "OECD (Organización para la Cooperación y el Desarrollo Económicos)",
+          "url": "https://data-explorer.oecd.org/vis?df[ds]=dsDataExplorer&df[id]=DSD_PAG%40DF_PAG&df[ag]=OECD.ELS.SPD",
+          "docId": "OECD-DSD_PAG-DF_PAG"
+        }
+      ],
+      "fetchedAt": "2026-11-14",
+      "estado": "verificada",
+      "revisionActuarial": "no-requiere"
+    },
+    {
+      "id": "web-sis-reposicion-supuestos",
+      "texto": "La tasa de reposición teórica de la OCDE modela a un trabajador soltero que entra en el mercado laboral a los 22 años en 2024 y se jubila tras una carrera completa con el mismo salario relativo; el escenario base supone inflación del 2 %, crecimiento real de los salarios del 1,25 %, tipo de descuento real del 1,5 % y rentabilidad real de los planes de capitalización del 2,5 %, y con el escenario alternativo la tasa bruta de España pasa de 80,4 % a 88,0 %.",
+      "ubicacion": "Página «Otros sistemas» (Fase 5-C): tasa de reposición",
+      "datos": [
+        "internacional/ocde-supuestos-reposicion.json#ocde-pag-2025-trabajador-que-entra-en-2024",
+        "internacional/ocde-supuestos-reposicion.json#ocde-pag-2025-inflacion-base",
+        "internacional/ocde-supuestos-reposicion.json#ocde-pag-2025-crecimiento-real-salarios-base",
+        "internacional/ocde-supuestos-reposicion.json#ocde-pag-2025-tipo-descuento-real-base",
+        "internacional/ocde-supuestos-reposicion.json#ocde-pag-2025-rentabilidad-real-fdc-base",
+        "internacional/ocde-supuestos-reposicion.json#ocde-pag-2025-tasa-bruta-reposicion-alternativo-esp",
+        "internacional/ocde-espana.json#gprr100-hombres-z-m-pt-earn-g-pre-ret-inc-2024"
+      ],
+      "fuentes": [
+        {
+          "title": "Pensions at a Glance 2025: OECD and G20 Indicators",
+          "publisher": "OECD (Organización para la Cooperación y el Desarrollo Económicos)",
+          "url": "https://doi.org/10.1787/e40274c1-en",
+          "docId": "OECD-PAG-2025"
+        },
+        {
+          "title": "Pensions at a Glance: flujo SDMX DSD_PAG@DF_PAG (OECD.ELS.SPD), edición vigente",
+          "publisher": "OECD (Organización para la Cooperación y el Desarrollo Económicos)",
+          "url": "https://data-explorer.oecd.org/vis?df[ds]=dsDataExplorer&df[id]=DSD_PAG%40DF_PAG&df[ag]=OECD.ELS.SPD",
+          "docId": "OECD-DSD_PAG-DF_PAG"
+        }
+      ],
+      "fetchedAt": "2026-11-14",
+      "estado": "verificada",
+      "revisionActuarial": "no-requiere"
+    },
+    {
+      "id": "web-sis-reposicion-espana",
+      "texto": "La tasa de reposición bruta teórica de la OCDE para España (80,4 % al salario medio) y la neta (86,3 %) no equivalen a los cocientes entre la pensión media por catorce pagas y el salario medio calculados con datos propios, que según la definición de salario y de pensión van de 51,5 % a 83,1 %; los datos descargados no permiten descomponer la diferencia.",
+      "ubicacion": "Página «Otros sistemas» (Fase 5-C): España frente a cocientes propios",
+      "datos": [
+        "internacional/ocde-espana.json#gprr100-hombres-z-m-pt-earn-g-pre-ret-inc-2024",
+        "internacional/ocde-espana.json#nprr100-hombres-z-m-pt-earn-n-pre-ret-inc-2024",
+        "internacional/contraste-espana.json#pension-altas-sobre-salario-eaes",
+        "internacional/contraste-espana.json#pension-altas-sobre-salario-base-media-x12",
+        "internacional/contraste-espana.json#pension-vigor-sobre-salario-cn-puesto"
+      ],
+      "fuentes": [
+        {
+          "title": "Pensions at a Glance: flujo SDMX DSD_PAG@DF_PAG (OECD.ELS.SPD), edición vigente",
+          "publisher": "OECD (Organización para la Cooperación y el Desarrollo Económicos)",
+          "url": "https://data-explorer.oecd.org/vis?df[ds]=dsDataExplorer&df[id]=DSD_PAG%40DF_PAG&df[ag]=OECD.ELS.SPD",
+          "docId": "OECD-DSD_PAG-DF_PAG"
+        },
+        {
+          "title": "Resumen Ejecución del Presupuesto de la Seguridad Social (Sistema de la Seguridad Social)",
+          "publisher": "Seguridad Social (Ministerio de Inclusión, Seguridad Social y Migraciones)",
+          "url": "https://www.seg-social.es/wps/portal/wss/internet/InformacionEconomicoFinanciera/393/394"
+        }
+      ],
+      "fetchedAt": "2026-11-14",
+      "estado": "verificada",
+      "revisionActuarial": "no-requiere"
+    },
+    {
+      "id": "web-sis-estructura",
+      "texto": "La página muestra, para cada país elegido, los rasgos de su sistema de pensiones con la cita literal en inglés de la ficha del Ageing Report 2024 o de «Pensions at a Glance 2025» y una etiqueta en español que la cita sustenta (confianza media); no son una descripción completa de cada sistema y se excluyen las dos citas que recogen una proyección publicada.",
+      "ubicacion": "Página «Otros sistemas» (Fase 5-C): estructura de los sistemas",
+      "datos": [
+        "internacional/paises-sistemas.json#sistema-esp-1",
+        "internacional/paises-sistemas.json#sistema-fra-1",
+        "internacional/paises-sistemas.json#sistema-fra-2",
+        "internacional/paises-sistemas.json#sistema-ita-1",
+        "internacional/paises-sistemas.json#sistema-swe-1",
+        "internacional/paises-sistemas.json#sistema-swe-2",
+        "internacional/paises-sistemas.json#sistema-pol-1",
+        "internacional/paises-sistemas.json#sistema-deu-1",
+        "internacional/paises-sistemas.json#sistema-deu-2",
+        "internacional/paises-sistemas.json#sistema-prt-1",
+        "internacional/paises-sistemas.json#sistema-prt-2",
+        "internacional/paises-sistemas.json#sistema-nld-1",
+        "internacional/paises-sistemas.json#sistema-nld-2",
+        "internacional/paises-sistemas.json#sistema-dnk-1",
+        "internacional/paises-sistemas.json#sistema-dnk-2",
+        "internacional/paises-sistemas.json#sistema-esp-2",
+        "internacional/paises-sistemas.json#sistema-esp-3",
+        "internacional/paises-sistemas.json#sistema-esp-4",
+        "internacional/paises-sistemas.json#sistema-esp-5",
+        "internacional/paises-sistemas.json#sistema-esp-6",
+        "internacional/paises-sistemas.json#sistema-esp-7",
+        "internacional/paises-sistemas.json#sistema-esp-8",
+        "internacional/paises-sistemas.json#sistema-gbr-1",
+        "internacional/paises-sistemas.json#sistema-gbr-2",
+        "internacional/paises-sistemas.json#sistema-gbr-3",
+        "internacional/paises-sistemas.json#sistema-gbr-4",
+        "internacional/paises-sistemas.json#sistema-gbr-5",
+        "internacional/paises-sistemas.json#sistema-usa-1",
+        "internacional/paises-sistemas.json#sistema-usa-2",
+        "internacional/paises-sistemas.json#sistema-usa-3",
+        "internacional/paises-sistemas.json#sistema-usa-4",
+        "internacional/paises-sistemas.json#sistema-usa-5",
+        "internacional/paises-sistemas.json#sistema-usa-6",
+        "internacional/paises-sistemas.json#sistema-usa-8"
+      ],
+      "fuentes": [
+        {
+          "title": "2024 Ageing Report, country fiche (fichas por país)",
+          "publisher": "Comisión Europea (DG ECFIN) y Comité de Política Económica (Grupo de Trabajo sobre Envejecimiento)",
+          "url": "https://economy-finance.ec.europa.eu/publications/2024-ageing-report-economic-and-budgetary-projections-eu-member-states-2022-2070_en"
+        },
+        {
+          "title": "Pensions at a Glance 2025: OECD and G20 Indicators",
+          "publisher": "OECD (Organización para la Cooperación y el Desarrollo Económicos)",
+          "url": "https://doi.org/10.1787/e40274c1-en",
+          "docId": "OECD-PAG-2025"
+        }
+      ],
+      "fetchedAt": "2026-11-14",
+      "estado": "verificada",
+      "revisionActuarial": "no-requiere"
+    },
+    {
+      "id": "web-sis-comparabilidad",
+      "texto": "Las medidas de la comparativa internacional (gasto sobre el PIB de la OCDE y de Eurostat, edad normal y efectiva de jubilación y tasas de reposición bruta y neta de la OCDE) se muestran con su definición, sus supuestos y las dos versiones de cada concepto; los países no son directamente comparables porque cada fuente delimita lo que mide, los sistemas combinan reparto, capitalización y cuentas nocionales con reglas distintas y las poblaciones y economías difieren. Los sistemas se pueden clasificar con dos ejes distintos: cómo se financia (reparto o capitalización) y cómo se fija la prestación (definida o de aportación definida); las cuentas nocionales son reparto con aportación definida.",
+      "ubicacion": "Página «Otros sistemas» (Fase 5-C): comparabilidad y glosario",
+      "datos": [
+        "internacional/ocde-espana.json#pep-no-aplica-z-z-pt-b1gq",
+        "internacional/eurostat-espana.json#gasto-old-srv-no-aplica-no-aplica-pc-gdp",
+        "internacional/ocde-supuestos-reposicion.json#ocde-pag-2025-tasa-neta-definicion",
+        "internacional/paises-sistemas.json#sistema-esp-1",
+        "internacional/paises-sistemas.json#sistema-ita-1",
+        "internacional/paises-sistemas.json#sistema-swe-1"
+      ],
+      "fuentes": [
+        {
+          "title": "Pensions at a Glance: flujo SDMX DSD_PAG@DF_PAG (OECD.ELS.SPD), edición vigente",
+          "publisher": "OECD (Organización para la Cooperación y el Desarrollo Económicos)",
+          "url": "https://data-explorer.oecd.org/vis?df[ds]=dsDataExplorer&df[id]=DSD_PAG%40DF_PAG&df[ag]=OECD.ELS.SPD",
+          "docId": "OECD-DSD_PAG-DF_PAG"
+        },
+        {
+          "title": "Pensions at a Glance 2025: OECD and G20 Indicators",
+          "publisher": "OECD (Organización para la Cooperación y el Desarrollo Económicos)",
+          "url": "https://doi.org/10.1787/e40274c1-en",
+          "docId": "OECD-PAG-2025"
+        },
+        {
+          "title": "Eurostat: spr_exp_func, ilc_peps01n, lfsi_emp_a y lfsi_dwl_a",
+          "publisher": "Eurostat",
+          "url": "https://ec.europa.eu/eurostat/databrowser/view/spr_exp_func/default/table?lang=en",
+          "docId": "eurostat-int"
+        },
+        {
+          "title": "2024 Ageing Report, country fiche (fichas por país)",
+          "publisher": "Comisión Europea (DG ECFIN) y Comité de Política Económica (Grupo de Trabajo sobre Envejecimiento)",
+          "url": "https://economy-finance.ec.europa.eu/publications/2024-ageing-report-economic-and-budgetary-projections-eu-member-states-2022-2070_en"
+        }
+      ],
+      "fetchedAt": "2026-11-14",
+      "estado": "verificada",
+      "revisionActuarial": "revisada",
+      "notas": "Respuesta actuarial: puntos 2, 3 y 4 revisados (4 con confianza media: las definiciones del glosario no proceden de una fuente descargada). El punto 1 (perímetro del gasto de la OCDE y de Eurostat) pasa a la afirmación web-sis-perimetro-gasto, pendiente. Lo verificado del punto 3: los 65 años de la OCDE corresponden a la rama de 38 años y 6 meses cotizados (data/internacional/contraste-espana.json).",
+      "respuestaActuarial": "Tanda 3, parte C, n.º 68"
+    }
+  ]
+}

@@ -1,0 +1,48 @@
+{
+  "claims": [
+    {
+      "id": "web-hucha-liquidacion-2025-contraste",
+      "texto": "La liquidación de 2025 del Sistema de la Seguridad Social da, en todas las partidas contrastadas, las mismas cifras de 2025 que la ejecución del presupuesto al cierre de 2025 (presupuesto, obligaciones y derechos reconocidos); por eso no se une a las liquidaciones de 2010 a 2016, y entre ambas no hay ejercicio común. En la comparativa de 2024 del mismo documento difieren cinco cifras del capítulo de transferencias corrientes de gastos respecto a la ejecución, sin causa atribuida.",
+      "ubicacion": "Página «Hucha»: Un ejercicio con las dos fuentes (Fase 5-A4)",
+      "datos": ["sistema/liquidacion-ss-series.json#gastos-total"],
+      "fuentes": [
+        {
+          "title": "Liquidación del presupuesto del Sistema de la Seguridad Social, ejercicio 2025 (PDF «SISTEMA DE LA S.S.»)",
+          "publisher": "Intervención General de la Seguridad Social, Ministerio de Inclusión, Seguridad Social y Migraciones (Seguridad Social)",
+          "url": "https://www.seg-social.es/wps/portal/wss/internet/InformacionEconomicoFinanciera/393/396"
+        },
+        {
+          "title": "Resumen Ejecución del Presupuesto de la Seguridad Social (Sistema de la Seguridad Social)",
+          "publisher": "Seguridad Social (Ministerio de Inclusión, Seguridad Social y Migraciones)",
+          "url": "https://www.seg-social.es/wps/portal/wss/internet/InformacionEconomicoFinanciera/393/394"
+        }
+      ],
+      "fetchedAt": "2026-11-16",
+      "estado": "verificada",
+      "revisionActuarial": "no-requiere",
+      "notas": "Contraste reproducible en scripts/etl/ssf_liquidacion_2025.py (datos en data/sistema/liquidacion-ss-2025-contraste); diferencias en docs/DISCREPANCIAS.md."
+    },
+    {
+      "id": "web-hucha-mei-derechos-dotaciones",
+      "texto": "Los derechos reconocidos del Mecanismo de Equidad Intergeneracional de 2024 y 2025 que da la liquidación de 2025 coinciden con los de la ejecución del presupuesto y son mayores que las dotaciones anuales al Fondo de Reserva con cargo a ese mecanismo que publican los informes a las Cortes Generales; la diferencia no se atribuye a ninguna causa.",
+      "ubicacion": "Página «Hucha»: Un ejercicio con las dos fuentes, tabla del Mecanismo de Equidad Intergeneracional (Fase 5-A4)",
+      "datos": ["sistema/fondo-reserva-series.json#dotaciones-mei-anuales"],
+      "fuentes": [
+        {
+          "title": "Liquidación del presupuesto del Sistema de la Seguridad Social, ejercicio 2025 (PDF «SISTEMA DE LA S.S.»)",
+          "publisher": "Intervención General de la Seguridad Social, Ministerio de Inclusión, Seguridad Social y Migraciones (Seguridad Social)",
+          "url": "https://www.seg-social.es/wps/portal/wss/internet/InformacionEconomicoFinanciera/393/396"
+        },
+        {
+          "title": "Fondo de Reserva de la Seguridad Social: informes anuales a las Cortes Generales (tabla «Reserve Fund general performance» y «FRSS performance»)",
+          "publisher": "Seguridad Social (Ministerio de Inclusión, Seguridad Social y Migraciones)",
+          "url": "https://www.seg-social.es/wps/portal/wss/internet/EstadisticasPresupuestosEstudios/FondoReserva/39728/1726/1727"
+        }
+      ],
+      "fetchedAt": "2026-11-16",
+      "estado": "verificada",
+      "revisionActuarial": "no-requiere",
+      "notas": "Transcripción de dos cifras contrastadas con dos documentos; la fuente no concilia las dos cifras. La conciliación sigue pendiente en la afirmación param-mei-destino (n.º 46 de la tanda 3), con su pregunta reducida: falta la recaudación de caja por mes del MEI, que la liquidación no da."
+    }
+  ]
+}

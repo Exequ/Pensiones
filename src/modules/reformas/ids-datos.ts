@@ -201,6 +201,19 @@ export const VALORES: readonly ValorConfig[] = [
     ],
   },
   {
+    norma: 'rdl-29-2012',
+    parametro: 'revalorizacion',
+    titulo: 'Incremento de las pensiones en el año que fija la norma',
+    filas: [
+      {
+        rotulo: 'Incremento general',
+        fichero: 'revalorizacion-general',
+        id: '2013',
+        formato: 'porcentaje',
+      },
+    ],
+  },
+  {
     norma: 'rdl-28-2018',
     parametro: 'revalorizacion',
     titulo: 'Incremento de las pensiones en el año que fija la norma',

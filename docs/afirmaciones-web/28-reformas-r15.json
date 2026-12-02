@@ -1,0 +1,92 @@
+{
+  "claims": [
+    {
+      "id": "web-reformas-rdl-8-2010",
+      "texto": "El Real Decreto-ley 8/2010, de 20 de mayo, suspende para el ejercicio de 2011 la revalorización de las pensiones contributivas del sistema de la Seguridad Social, salvo las pensiones mínimas, las del SOVI no concurrentes y las no contributivas, y la de las de Clases Pasivas salvo las mínimas (artículo 4); y permite hasta el 31 de diciembre de 2012 la jubilación parcial con las edades que fija su disposición transitoria segunda a los trabajadores afectados por expedientes de regulación de empleo o por convenios y acuerdos colectivos anteriores a su entrada en vigor.",
+      "ubicacion": "Página «Reformas»: ficha del RDL 8/2010 (fase R15)",
+      "datos": ["normativa/cronologia.json#rdl-8-2010"],
+      "fuentes": [
+        {
+          "title": "Real Decreto-ley 8/2010, de 20 de mayo, por el que se adoptan medidas extraordinarias para la reducción del déficit público.",
+          "publisher": "Boletín Oficial del Estado (BOE)",
+          "url": "https://www.boe.es/buscar/doc.php?id=BOE-A-2010-8228",
+          "docId": "BOE-A-2010-8228"
+        }
+      ],
+      "fetchedAt": "2026-12-02",
+      "estado": "verificada",
+      "revisionActuarial": "no-requiere",
+      "notas": "Leído en el PDF del BOE de data-raw/boe/RDL-8-2010.pdf; las citas las comprueba scripts/etl/cronologia_r15.py con pdftotext. Fechas de aprobación, publicación y vigencia comprobadas en los metadatos del BOE (diario_boe/xml.php) el 2026-12-02."
+    },
+    {
+      "id": "web-reformas-rdl-29-2012",
+      "texto": "El Real Decreto-ley 29/2012, de 28 de diciembre, además de medidas sobre el Sistema Especial para Empleados de Hogar, fija el incremento de las pensiones en 2013 (uno por ciento con carácter general y dos por ciento para las que no superan 1.000 euros mensuales, con un tramo intermedio) en su artículo 5; suspende durante tres meses la aplicación de las reglas de la Ley 27/2011 sobre jubilación anticipada y parcial, que se rigen mientras tanto por la legislación vigente a 31 de diciembre de 2012 (disposición adicional primera); y fija el calendario del límite de edad de la pensión de orfandad cuando sobrevive uno de los progenitores (disposición final primera).",
+      "ubicacion": "Página «Reformas»: ficha del RDL 29/2012 (fase R15)",
+      "datos": [
+        "normativa/cronologia.json#rdl-29-2012",
+        "parametros/revalorizacion-general.json#2013"
+      ],
+      "fuentes": [
+        {
+          "title": "Real Decreto-ley 29/2012, de 28 de diciembre, de mejora de gestión y protección social en el Sistema Especial para Empleados de Hogar y otras medidas de carácter económico y social.",
+          "publisher": "Boletín Oficial del Estado (BOE)",
+          "url": "https://www.boe.es/buscar/doc.php?id=BOE-A-2012-15764",
+          "docId": "BOE-A-2012-15764"
+        }
+      ],
+      "fetchedAt": "2026-12-02",
+      "estado": "verificada",
+      "revisionActuarial": "no-requiere",
+      "notas": "Texto completo en data-raw/boe/BOE-A-2012-15764.txt. El dato de revalorización de 2013 de /data ya citaba el artículo 5.1 de esta norma y figuraba también en la ficha del RDL 28/2012, a la que remite."
+    },
+    {
+      "id": "web-reformas-rdl-3-2026",
+      "texto": "El Real Decreto-ley 3/2026, de 3 de febrero, fija hasta la aprobación de la Ley de Presupuestos Generales del Estado el límite de la cuantía inicial de las pensiones causadas en 2026 (artículo 1), la revalorización general de las pensiones contributivas en 2026 con la media de las tasas de variación interanual del IPC de los doce meses previos a diciembre de 2025 (artículo 2.1), el tope máximo de las bases de cotización (artículo 3.1), la cotización del Mecanismo de Equidad Intergeneracional (artículo 3.2) y los tipos de la cotización adicional de solidaridad (artículo 3.3), y concede nuevos plazos de cancelación de préstamos del Estado a la Seguridad Social (disposición adicional segunda).",
+      "ubicacion": "Página «Reformas»: ficha del RDL 3/2026 (fase R15)",
+      "datos": ["normativa/cronologia.json#rdl-3-2026", "parametros/pension-maxima.json#2026"],
+      "fuentes": [
+        {
+          "title": "Real Decreto-ley 3/2026, de 3 de febrero, para la revalorización de las pensiones públicas y otras medidas urgentes en materia de Seguridad Social.",
+          "publisher": "Boletín Oficial del Estado (BOE)",
+          "url": "https://www.boe.es/buscar/doc.php?id=BOE-A-2026-2548",
+          "docId": "BOE-A-2026-2548"
+        }
+      ],
+      "fetchedAt": "2026-12-02",
+      "estado": "verificada",
+      "revisionActuarial": "no-requiere",
+      "notas": "Texto completo en data-raw/boe/BOE-A-2026-2548.txt. Los valores de 2026 de revalorización, base máxima, MEI y cotización de solidaridad de /data citan el RD 241/2026, la Orden PJC/297/2026 o el TRLGSS, y no se enlazan en la ficha de esta norma."
+    },
+    {
+      "id": "web-reformas-r15-vigencia",
+      "texto": "Entran en vigor el 25 de mayo de 2010 el RDL 8/2010 (día siguiente al de su publicación), el 1 de enero de 2013 el RDL 29/2012 (día siguiente al de su publicación) y el 4 de febrero de 2026 el RDL 3/2026 (el día de su publicación, con efectos desde el 1 de enero de 2026 y las excepciones de su disposición final cuarta); ninguno consta como derogado en los metadatos del BOE.",
+      "ubicacion": "Página «Reformas»: apartado «Entrada en vigor» de las fichas del RDL 8/2010, del RDL 29/2012 y del RDL 3/2026 (fase R15)",
+      "datos": [
+        "normativa/cronologia.json#rdl-8-2010",
+        "normativa/cronologia.json#rdl-29-2012",
+        "normativa/cronologia.json#rdl-3-2026"
+      ],
+      "fuentes": [
+        {
+          "title": "Real Decreto-ley 8/2010, de 20 de mayo (metadatos del BOE)",
+          "publisher": "Boletín Oficial del Estado (BOE)",
+          "url": "https://www.boe.es/diario_boe/xml.php?id=BOE-A-2010-8228"
+        },
+        {
+          "title": "Real Decreto-ley 29/2012, de 28 de diciembre (metadatos del BOE)",
+          "publisher": "Boletín Oficial del Estado (BOE)",
+          "url": "https://www.boe.es/diario_boe/xml.php?id=BOE-A-2012-15764"
+        },
+        {
+          "title": "Real Decreto-ley 3/2026, de 3 de febrero (metadatos del BOE)",
+          "publisher": "Boletín Oficial del Estado (BOE)",
+          "url": "https://www.boe.es/diario_boe/xml.php?id=BOE-A-2026-2548"
+        }
+      ],
+      "fetchedAt": "2026-12-02",
+      "estado": "verificada",
+      "revisionActuarial": "no-requiere",
+      "notas": "Campos fecha_vigencia y estatus_derogacion de los metadatos del BOE consultados el 2026-12-02; coinciden con las disposiciones finales de los textos."
+    }
+  ]
+}

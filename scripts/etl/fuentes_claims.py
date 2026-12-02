@@ -353,7 +353,7 @@ for _f in APLICACION_T4:
     else:
         assert _f['id'] in REVISION, _f['id']
         REVISION[_f['id']] = _f['preguntaReducida']
-# Afirmaciones de los textos de la web (Fase 3-A): se mantienen a mano en docs/claims-web.json
+# Afirmaciones de los textos de la web (Fase 3-A): docs/claims-web.json, generado desde docs/afirmaciones-web/ (fase R15)
 _ruta_web = f'{REPO}/docs/claims-web.json'
 # Revisión actuarial declarada en claims-web.json (revisada, rechazada, pendiente o no-requiere): se respeta.
 REVISION_WEB = {}

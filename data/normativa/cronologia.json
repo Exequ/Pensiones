@@ -473,6 +473,50 @@
       }
     },
     {
+      "id": "rdl-8-2010",
+      "titulo": "Real Decreto-ley 8/2010, de 20 de mayo, por el que se adoptan medidas extraordinarias para la reducción del déficit público.",
+      "rango": "Real Decreto-ley",
+      "fecha": "2010-05-20",
+      "fechaPublicacion": "2010-05-24",
+      "boeId": "BOE-A-2010-8228",
+      "fetchedAt": "2026-12-02",
+      "confidence": "alta",
+      "resumen": "Entre las medidas para reducir el déficit público, suspende la revalorización de las pensiones del ejercicio siguiente, salvo las mínimas, las del SOVI no concurrentes y las no contributivas, y mantiene durante un periodo transitorio la jubilación parcial con las reglas anteriores para quienes estaban afectados por expedientes de regulación de empleo o por convenios y acuerdos colectivos previos.",
+      "entradaEnVigor": {
+        "fecha": "2010-05-25",
+        "base": "metadatos-boe",
+        "cita": "Metadatos BOE: vigencia 2010-05-25",
+        "ubicacion": "Notas de la norma (metadatos del BOE consultados el 2026-12-02)."
+      },
+      "cambios": [
+        {
+          "parametro": "revalorizacion",
+          "antes": null,
+          "despues": "Se suspende la revalorización de las pensiones contributivas del ejercicio siguiente, excepto la de las pensiones mínimas, las del SOVI no concurrentes y las no contributivas; también la de las pensiones de Clases Pasivas, salvo las mínimas.",
+          "transicion": "Solo para el ejercicio siguiente al de la norma.",
+          "articulos": "Artículo 4",
+          "evidencia": "Se suspende para el ejercicio de 2011 la aplicación de lo previsto en el apartado 1.1 del artículo 48 de la ley General de la Seguridad Social, excepto para las pensiones mínimas del Sistema de la Seguridad Social, las pensiones del extinguido SOVI no concurrentes y las pensiones no contributivas."
+        },
+        {
+          "parametro": "jubilacion-parcial",
+          "antes": null,
+          "despues": "Las personas afectadas por expedientes de regulación de empleo o por convenios y acuerdos colectivos anteriores a la norma pueden acceder a la jubilación parcial con los requisitos del texto refundido y las edades que fija la propia disposición.",
+          "transicion": "Régimen transitorio, con la fecha límite que fija la disposición.",
+          "articulos": "Disposición transitoria segunda",
+          "evidencia": "podrán acogerse a la modalidad de jubilación parcial establecida en el artículo 166.2 del texto refundido de la Ley General de la Seguridad Social, aprobado por Real Decreto Legislativo 1/1994, de 20 de junio"
+        }
+      ],
+      "modulos": ["Reformas"],
+      "estado": "vigente",
+      "source": {
+        "title": "Real Decreto-ley 8/2010, de 20 de mayo, por el que se adoptan medidas extraordinarias para la reducción del déficit público.",
+        "publisher": "Boletín Oficial del Estado (BOE)",
+        "url": "https://www.boe.es/buscar/doc.php?id=BOE-A-2010-8228",
+        "docId": "BOE-A-2010-8228"
+      },
+      "notas": "Metadatos BOE: vigencia 2010-05-25; estatus de derogación «N». La norma se ha leído en el PDF del BOE; sus citas se comprueban al generar la cronología. Su disposición final fija la entrada en vigor el día siguiente al de su publicación."
+    },
+    {
       "id": "ley-27-2011",
       "titulo": "Ley 27/2011, de 1 de agosto, sobre actualización, adecuación y modernización del sistema de Seguridad Social.",
       "rango": "Ley",
@@ -613,6 +657,58 @@
         "publisher": "Boletín Oficial del Estado (BOE)",
         "url": "https://www.boe.es/buscar/doc.php?id=BOE-A-2012-14695",
         "docId": "BOE-A-2012-14695"
+      }
+    },
+    {
+      "id": "rdl-29-2012",
+      "titulo": "Real Decreto-ley 29/2012, de 28 de diciembre, de mejora de gestión y protección social en el Sistema Especial para Empleados de Hogar y otras medidas de carácter económico y social.",
+      "rango": "Real Decreto-ley",
+      "fecha": "2012-12-28",
+      "fechaPublicacion": "2012-12-31",
+      "boeId": "BOE-A-2012-15764",
+      "fetchedAt": "2026-12-02",
+      "confidence": "alta",
+      "resumen": "Además de medidas sobre el Sistema Especial para Empleados de Hogar, regula el incremento de las pensiones del año siguiente por tramos de cuantía, suspende durante un periodo transitorio las nuevas reglas de jubilación anticipada y parcial de la Ley 27/2011 y fija el calendario del límite de edad de la pensión de orfandad cuando sobrevive uno de los progenitores.",
+      "entradaEnVigor": {
+        "fecha": "2013-01-01",
+        "base": "disposicion-final",
+        "cita": "El presente real decreto-ley entrará en vigor el día siguiente al de su publicación en el «Boletín Oficial del Estado».",
+        "ubicacion": "Disposición final octava; coincide con la fecha de vigencia de los metadatos del BOE."
+      },
+      "textoDescargado": "data-raw/boe/BOE-A-2012-15764.txt",
+      "cambios": [
+        {
+          "parametro": "revalorizacion",
+          "antes": null,
+          "despues": "Incremento general de las pensiones del año siguiente, mayor para las de cuantía más baja, con un tramo intermedio para que ninguna pensión del tramo superior quede por debajo de la del tramo inferior.",
+          "transicion": "Solo para el año siguiente al de la norma.",
+          "articulos": "Artículo 5",
+          "evidencia": "se incrementarán en el año 2013 un uno por ciento, tomando como referencia la cuantía legalmente establecida a 31 de diciembre de 2012."
+        },
+        {
+          "parametro": "jubilacion-anticipada",
+          "antes": null,
+          "despues": "Se suspende durante un periodo transitorio la aplicación de las nuevas reglas de la Ley 27/2011 sobre jubilación anticipada y jubilación parcial; mientras tanto rige la legislación anterior.",
+          "transicion": "Suspensión temporal desde la entrada en vigor de la norma.",
+          "articulos": "Disposición adicional primera",
+          "evidencia": "la regulación de las modalidades de acceso anticipado a la jubilación, así como de la jubilación parcial, se regirá por lo establecido en la legislación vigente a 31 de diciembre de 2012"
+        },
+        {
+          "parametro": "orfandad",
+          "antes": null,
+          "despues": "Fija el calendario por el que se eleva el límite de edad de la pensión de orfandad cuando sobrevive uno de los progenitores; no se aplica a los huérfanos con la discapacidad que señala la norma.",
+          "transicion": "Elevación por etapas hasta la fecha que fija la disposición.",
+          "articulos": "Disposición final primera (disposición transitoria sexta bis del texto refundido)",
+          "evidencia": "cuando sobreviva uno de los progenitores, el límite de edad determinante de la condición de beneficiario de la pensión de orfandad, será aplicable a partir de 1 de enero de 2014."
+        }
+      ],
+      "modulos": ["Reformas"],
+      "estado": "vigente",
+      "source": {
+        "title": "Real Decreto-ley 29/2012, de 28 de diciembre, de mejora de gestión y protección social en el Sistema Especial para Empleados de Hogar y otras medidas de carácter económico y social.",
+        "publisher": "Boletín Oficial del Estado (BOE)",
+        "url": "https://www.boe.es/buscar/doc.php?id=BOE-A-2012-15764",
+        "docId": "BOE-A-2012-15764"
       }
     },
     {
@@ -1013,6 +1109,74 @@
         "publisher": "Boletín Oficial del Estado (BOE)",
         "url": "https://www.boe.es/buscar/doc.php?id=BOE-A-2025-7660",
         "docId": "BOE-A-2025-7660"
+      }
+    },
+    {
+      "id": "rdl-3-2026",
+      "titulo": "Real Decreto-ley 3/2026, de 3 de febrero, para la revalorización de las pensiones públicas y otras medidas urgentes en materia de Seguridad Social.",
+      "rango": "Real Decreto-ley",
+      "fecha": "2026-02-03",
+      "fechaPublicacion": "2026-02-04",
+      "boeId": "BOE-A-2026-2548",
+      "fetchedAt": "2026-12-02",
+      "confidence": "alta",
+      "resumen": "Hasta que se apruebe la Ley de Presupuestos Generales del Estado, fija la revalorización general de las pensiones contributivas con la media de las tasas de variación interanual del IPC, el límite de la cuantía inicial de las pensiones, el tope de las bases de cotización, la cotización del Mecanismo de Equidad Intergeneracional y los tipos de la cotización adicional de solidaridad; concede además nuevos plazos para cancelar préstamos del Estado a la Seguridad Social.",
+      "entradaEnVigor": {
+        "fecha": "2026-02-04",
+        "base": "disposicion-final",
+        "cita": "Este real decreto-ley entrará en vigor el mismo día de su publicación en el «Boletín Oficial del Estado», con efectos desde el día 1 de enero de 2026",
+        "ubicacion": "Disposición final cuarta, con las excepciones que enumera; coincide con la fecha de vigencia de los metadatos del BOE."
+      },
+      "textoDescargado": "data-raw/boe/BOE-A-2026-2548.txt",
+      "cambios": [
+        {
+          "parametro": "revalorizacion",
+          "antes": null,
+          "despues": "Revalorización general de las pensiones contributivas del año igual a la media de las tasas de variación interanual del IPC de los meses previos a diciembre del año anterior, conforme a la regla general de revalorización.",
+          "transicion": "Desde el uno de enero del año de la norma y hasta la aprobación de la Ley de Presupuestos Generales del Estado.",
+          "articulos": "Artículo 2.1",
+          "evidencia": "se revalorizarán en 2026 con carácter general el 2,7 por ciento respecto del importe que tuvieran a 31 de diciembre de 2025"
+        },
+        {
+          "parametro": "pension-maxima",
+          "antes": null,
+          "despues": "Fija el límite máximo de percepción de las pensiones públicas causadas en el año.",
+          "transicion": "Desde el uno de enero del año de la norma y hasta la aprobación de la Ley de Presupuestos Generales del Estado.",
+          "articulos": "Artículo 1",
+          "evidencia": "el límite máximo para la percepción de las pensiones públicas del sistema de la Seguridad Social y de Clases Pasivas del Estado causadas en 2026 será de 3.359,60 euros mensuales"
+        },
+        {
+          "parametro": "bases-cotizacion",
+          "antes": null,
+          "despues": "Fija el tope máximo de las bases de cotización y actualiza las bases mínimas en el mismo porcentaje que el salario mínimo interprofesional incrementado en un sexto.",
+          "transicion": "Desde el uno de enero del año de la norma y hasta la aprobación de la Ley de Presupuestos Generales del Estado.",
+          "articulos": "Artículo 3.1",
+          "evidencia": "las bases máximas de cada categoría profesional y el tope máximo de las bases de cotización se fija en 5.101,20 euros mensuales"
+        },
+        {
+          "parametro": "mei",
+          "antes": null,
+          "despues": "Fija la cotización del Mecanismo de Equidad Intergeneracional del año y su reparto entre la empresa y la persona trabajadora.",
+          "transicion": "Desde el uno de enero del año de la norma.",
+          "articulos": "Artículo 3.2",
+          "evidencia": "la cotización correspondiente al Mecanismo de Equidad Intergeneracional, de acuerdo con la disposición transitoria cuadragésima tercera del texto refundido de la Ley General de la Seguridad Social, será de 0,90 puntos porcentuales."
+        },
+        {
+          "parametro": "cuota-solidaridad",
+          "antes": null,
+          "despues": "Fija los tipos de la cotización adicional de solidaridad para los tramos de retribución que superan la base máxima.",
+          "transicion": "Desde el uno de enero del año de la norma.",
+          "articulos": "Artículo 3.3",
+          "evidencia": "la cotización adicional de solidaridad se determinará aplicando los siguientes tipos de cotización sobre las retribuciones"
+        }
+      ],
+      "modulos": ["Reformas"],
+      "estado": "vigente",
+      "source": {
+        "title": "Real Decreto-ley 3/2026, de 3 de febrero, para la revalorización de las pensiones públicas y otras medidas urgentes en materia de Seguridad Social.",
+        "publisher": "Boletín Oficial del Estado (BOE)",
+        "url": "https://www.boe.es/buscar/doc.php?id=BOE-A-2026-2548",
+        "docId": "BOE-A-2026-2548"
       }
     },
     {

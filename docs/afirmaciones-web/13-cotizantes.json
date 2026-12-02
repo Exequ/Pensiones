@@ -1,0 +1,22 @@
+{
+  "claims": [
+    {
+      "id": "web-cot-afiliado-definicion",
+      "texto": "Un afiliado es una situación de alta en la Seguridad Social (la fuente cuenta relaciones laborales en alta, con pluriempleo), no una persona: quien tiene más de un alta cuenta más de una vez, y la razón no es el número de cotizantes por pensionista.",
+      "ubicacion": "Página «Cotizantes y pensionistas»: relación entre afiliados y pensiones (Ajustes actuariales 3)",
+      "datos": ["sistema/relacion-afiliados-pensiones.json#afiliados-diciembre-por-pensionista"],
+      "fuentes": [
+        {
+          "title": "Pensionistas: serie histórica de pensionistas y pensiones (hoja «Pnes y ptas»)",
+          "publisher": "Seguridad Social (Ministerio de Inclusión, Seguridad Social y Migraciones)",
+          "url": "https://www.seg-social.es/wps/portal/wss/internet/EstadisticasPresupuestosEstudios/Estadisticas/EST23/26bce586-014b-4c4e-9484-009cee21e271"
+        }
+      ],
+      "fetchedAt": "2026-11-16",
+      "estado": "verificada",
+      "revisionActuarial": "revisada",
+      "respuestaActuarial": "Tanda 3, parte B, n.º 20",
+      "notas": "Texto de la respuesta actuarial n.º 20 y 65, limitado a lo que consta en /data («afiliados medios en alta», «relaciones laborales en alta, con pluriempleo»). No se afirma nada sobre perceptores de desempleo."
+    }
+  ]
+}

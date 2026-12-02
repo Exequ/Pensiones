@@ -1,0 +1,35 @@
+{
+  "claims": [
+    {
+      "id": "web-otros-sistemas-no-comparables",
+      "texto": "Los países no son directamente comparables: cada fuente delimita lo que mide de forma distinta (qué prestaciones y regímenes entran en el gasto, o qué persona modela una tasa de reposición), los sistemas combinan elementos de reparto, de capitalización y de cuentas nocionales con reglas de cálculo distintas, y los cocientes sobre el PIB cambian con el numerador y con el denominador.",
+      "ubicacion": "Página «Otros sistemas», apartado «Qué países se comparan y por qué no son directamente comparables» (Fase R10)",
+      "datos": [
+        "internacional/paises-sistemas.json#sistema-swe-1",
+        "internacional/ocde-espana.json#pep-no-aplica-z-z-pt-b1gq",
+        "internacional/eurostat-espana.json#gasto-old-srv-no-aplica-no-aplica-pc-gdp"
+      ],
+      "fuentes": [
+        {
+          "title": "Pensions at a Glance: flujo SDMX DSD_PAG@DF_PAG (OECD.ELS.SPD), edición vigente",
+          "publisher": "OECD (Organización para la Cooperación y el Desarrollo Económicos)",
+          "url": "https://data-explorer.oecd.org/vis?df[ds]=dsDataExplorer&df[id]=DSD_PAG%40DF_PAG&df[ag]=OECD.ELS.SPD"
+        },
+        {
+          "title": "Eurostat: spr_exp_func, ilc_peps01n, lfsi_emp_a y lfsi_dwl_a",
+          "publisher": "Eurostat",
+          "url": "https://ec.europa.eu/eurostat/databrowser/view/spr_exp_func/default/table?lang=en"
+        },
+        {
+          "title": "2024 Ageing Report, country fiche for Suecia",
+          "publisher": "Comisión Europea (DG ECFIN) y Comité de Política Económica (Grupo de Trabajo sobre Envejecimiento)",
+          "url": "https://economy-finance.ec.europa.eu/document/download/1a05f725-4231-411e-bcde-7d567ddd7689_en?filename=2024-ageing-report-country-fiche-Sweden.pdf"
+        }
+      ],
+      "fetchedAt": "2026-11-12",
+      "estado": "verificada",
+      "revisionActuarial": "no-requiere",
+      "notas": "Primera razón: las medidas de la OCDE y de Eurostat difieren (`web-def-medidas-gasto-ocde-eurostat-distintas`). Segunda: la ficha de Suecia combina un componente nocional de reparto con otro de capitalización; las fichas de España y de Estados Unidos recogen periodos de cálculo distintos (mejores años de la carrera). Tercera: es aritmética de un cociente. Frase de apertura, sin cambios de fondo."
+    }
+  ]
+}

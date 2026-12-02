@@ -1,0 +1,662 @@
+{
+  "claims": [
+    {
+      "id": "web-r10b-perimetro-essp",
+      "texto": "Según el manual ESSPROS (edición 2026), la función «vejez» recoge las prestaciones que sustituyen la renta al retirarse, incluida la pensión anticipada; las prejubilaciones por razones del mercado laboral o por capacidad reducida van a las funciones de desempleo e invalidez; las pensiones de invalidez por encima de la edad de referencia se registran como vejez; las de supervivientes siguen en su función; los regímenes no contributivos con mínimo garantizado se incluyen en la función correspondiente; los complementos familiares van a la función de familia.",
+      "ubicacion": "Página «Otros sistemas», apartado «Qué incluye cada medida del gasto», columna ESSPROS (Fase R10b)",
+      "datos": [
+        "internacional/perimetro-gasto.json#perimetro-essp-vejez-1",
+        "internacional/perimetro-gasto.json#perimetro-essp-vejez-2",
+        "internacional/perimetro-gasto.json#perimetro-essp-anticipada-1",
+        "internacional/perimetro-gasto.json#perimetro-essp-anticipada-2",
+        "internacional/perimetro-gasto.json#perimetro-essp-invalidez-1",
+        "internacional/perimetro-gasto.json#perimetro-essp-invalidez-2",
+        "internacional/perimetro-gasto.json#perimetro-essp-supervivencia-1",
+        "internacional/perimetro-gasto.json#perimetro-essp-supervivencia-2",
+        "internacional/perimetro-gasto.json#perimetro-essp-funcionarios-1",
+        "internacional/perimetro-gasto.json#perimetro-essp-funcionarios-2",
+        "internacional/perimetro-gasto.json#perimetro-essp-no-contributivas-1",
+        "internacional/perimetro-gasto.json#perimetro-essp-privadas-1",
+        "internacional/perimetro-gasto.json#perimetro-essp-complementos-1"
+      ],
+      "fuentes": [
+        {
+          "title": "ESSPROS Manual and user guidelines (edición 2026)",
+          "publisher": "Eurostat",
+          "url": "https://ec.europa.eu/eurostat/documents/3859598/23009546/KS-01-25-046-EN-N.pdf/5a1e58c5-1ff3-5503-0b39-efd1da3739cf?version=1.0"
+        }
+      ],
+      "fetchedAt": "2026-11-30",
+      "estado": "verificada",
+      "revisionActuarial": "no-requiere",
+      "notas": "Cada afirmación lleva su cita literal, apartado y página del PDF. La clasificación por función no es una clasificación por régimen."
+    },
+    {
+      "id": "web-r10b-perimetro-essp-clases-pasivas",
+      "texto": "El manual ESSPROS no menciona las Clases Pasivas españolas, por lo que no se indica cómo clasifica sus pensiones.",
+      "ubicacion": "Página «Otros sistemas», apartado «Qué incluye cada medida del gasto» (Fase R10b)",
+      "datos": ["internacional/perimetro-gasto.json#perimetro-essp-funcionarios-2"],
+      "fuentes": [
+        {
+          "title": "ESSPROS Manual and user guidelines (edición 2026)",
+          "publisher": "Eurostat",
+          "url": "https://ec.europa.eu/eurostat/documents/3859598/23009546/KS-01-25-046-EN-N.pdf/5a1e58c5-1ff3-5503-0b39-efd1da3739cf?version=1.0"
+        }
+      ],
+      "fetchedAt": "2026-11-30",
+      "estado": "verificada",
+      "revisionActuarial": "no-requiere",
+      "notas": "Comprobación del script ETL: la cadena «Clases Pasivas» no aparece en el texto extraído del PDF. Afirmación sobre el documento, no sobre el tratamiento real de las Clases Pasivas en la estadística."
+    },
+    {
+      "id": "web-r10b-perimetro-ageing",
+      "texto": "Según el Ageing Report 2024, el gasto público en pensiones se define de forma amplia: incluye las prestaciones de invalidez, la asistencia social que garantiza en la práctica una pensión mínima y, en general, los regímenes especiales; en España la proyección cubre Seguridad Social, Clases Pasivas y pensiones no relacionadas con ingresos, y las privadas se proyectan aparte.",
+      "ubicacion": "Página «Otros sistemas», apartado «Qué incluye cada medida del gasto», columna Ageing Report (Fase R10b)",
+      "datos": [
+        "internacional/perimetro-gasto.json#perimetro-awg-vejez-1",
+        "internacional/perimetro-gasto.json#perimetro-awg-vejez-2",
+        "internacional/perimetro-gasto.json#perimetro-awg-invalidez-1",
+        "internacional/perimetro-gasto.json#perimetro-awg-supervivencia-1",
+        "internacional/perimetro-gasto.json#perimetro-awg-funcionarios-1",
+        "internacional/perimetro-gasto.json#perimetro-awg-funcionarios-2",
+        "internacional/perimetro-gasto.json#perimetro-awg-no-contributivas-1",
+        "internacional/perimetro-gasto.json#perimetro-awg-privadas-1"
+      ],
+      "fuentes": [
+        {
+          "title": "2024 Ageing Report. Economic and budgetary projections for the EU Member States (2022-2070), Institutional Paper 279",
+          "publisher": "Comisión Europea (DG ECFIN) y Comité de Política Económica (Grupo de Trabajo sobre Envejecimiento)",
+          "url": "https://economy-finance.ec.europa.eu/system/files/2024-04/ip279_en.pdf"
+        },
+        {
+          "title": "2024 Ageing Report, country fiche for España",
+          "publisher": "Comisión Europea (DG ECFIN) y Comité de Política Económica (Grupo de Trabajo sobre Envejecimiento)",
+          "url": "https://economy-finance.ec.europa.eu/document/download/392994f2-c025-4066-bea8-f65cf4bcd411_en?filename=2024-ageing-report-country-fiche-Spain.pdf"
+        }
+      ],
+      "fetchedAt": "2026-11-30",
+      "estado": "verificada",
+      "revisionActuarial": "no-requiere",
+      "notas": "Confianza media: son descripciones del texto del informe y de la ficha de España. Cada frase lleva su cita y su página."
+    },
+    {
+      "id": "web-r10b-perimetro-ocde",
+      "texto": "El indicador de gasto público en pensiones de «Pensions at a Glance 2025» se refiere al gasto público en pensiones de vejez en efectivo y en prestaciones de supervivientes, con una columna aparte que añade las prestaciones no monetarias; el gasto privado se trata en otro indicador, y las proyecciones incluyen o excluyen regímenes y prestaciones según el país.",
+      "ubicacion": "Página «Otros sistemas», apartado «Qué incluye cada medida del gasto», columna OCDE (Fase R10b)",
+      "datos": [
+        "internacional/perimetro-gasto.json#perimetro-ocde-vejez-1",
+        "internacional/perimetro-gasto.json#perimetro-ocde-supervivencia-1",
+        "internacional/perimetro-gasto.json#perimetro-ocde-funcionarios-1",
+        "internacional/perimetro-gasto.json#perimetro-ocde-no-contributivas-1",
+        "internacional/perimetro-gasto.json#perimetro-ocde-privadas-1",
+        "internacional/perimetro-gasto.json#perimetro-ocde-complementos-1"
+      ],
+      "fuentes": [
+        {
+          "title": "Pensions at a Glance 2025: OECD and G20 Indicators",
+          "publisher": "OECD (Organización para la Cooperación y el Desarrollo Económicos)",
+          "url": "https://doi.org/10.1787/e40274c1-en"
+        }
+      ],
+      "fetchedAt": "2026-11-12",
+      "estado": "verificada",
+      "revisionActuarial": "no-requiere",
+      "notas": "Confianza media. Lo que el informe no dice (jubilación anticipada, invalidez) se muestra como «no se indica»."
+    },
+    {
+      "id": "web-r10b-ocde-pep-tabla-8-2",
+      "texto": "La medida «Public expenditure on pensions» de la base de datos de la OCDE que usa la web coincide con la serie de la tabla 8.2 de «Pensions at a Glance 2025» (gasto público en prestaciones de vejez y supervivientes en efectivo).",
+      "ubicacion": "Página «Otros sistemas», apartado «Qué incluye cada medida del gasto» (Fase R10b)",
+      "datos": [
+        "internacional/perimetro-gasto.json#perimetro-ocde-vejez-1",
+        "internacional/perimetro-gasto.json#perimetro-ocde-supervivencia-1"
+      ],
+      "fuentes": [
+        {
+          "title": "Pensions at a Glance 2025: OECD and G20 Indicators",
+          "publisher": "OECD (Organización para la Cooperación y el Desarrollo Económicos)",
+          "url": "https://doi.org/10.1787/e40274c1-en"
+        }
+      ],
+      "fetchedAt": "2026-11-12",
+      "estado": "pendiente",
+      "revisionActuarial": "pendiente",
+      "preguntaActuarial": "¿Puede darse por equivalente la medida «Public expenditure on pensions» de la base de datos de la OCDE y la serie de la tabla 8.2 del informe, o hay que verificarlo contra los metadatos de SOCX?",
+      "notas": "La web no lo afirma: los metadatos de la base no detallan la medida y el informe habla de «gasto en prestaciones en efectivo». El nombre del indicador coincide, pero la coincidencia de las series no está verificada."
+    },
+    {
+      "id": "web-r10b-tabla9-ageing-esp",
+      "texto": "La ficha de España del Ageing Report 2024 compara el gasto en pensiones de Eurostat con el de la definición del Grupo de Trabajo sobre Envejecimiento (2013-2021) y publica la diferencia, que es de uno o dos décimas del PIB como máximo.",
+      "ubicacion": "Página «Otros sistemas», apartado «Qué incluye cada medida del gasto», tabla de la ficha de España (Fase R10b)",
+      "datos": [
+        "internacional/perimetro-gasto.json#tabla9-eurostat-total",
+        "internacional/perimetro-gasto.json#tabla9-eurostat-publico",
+        "internacional/perimetro-gasto.json#tabla9-awg-publico",
+        "internacional/perimetro-gasto.json#tabla9-diferencia"
+      ],
+      "fuentes": [
+        {
+          "title": "2024 Ageing Report, country fiche for España",
+          "publisher": "Comisión Europea (DG ECFIN) y Comité de Política Económica (Grupo de Trabajo sobre Envejecimiento)",
+          "url": "https://economy-finance.ec.europa.eu/document/download/392994f2-c025-4066-bea8-f65cf4bcd411_en?filename=2024-ageing-report-country-fiche-Spain.pdf"
+        }
+      ],
+      "fetchedAt": "2026-11-11",
+      "estado": "verificada",
+      "revisionActuarial": "pendiente",
+      "preguntaActuarial": "¿Es adecuado mostrar juntas, en una tabla, las series de Eurostat y del Grupo de Trabajo sobre Envejecimiento que publica la ficha de España, pese al criterio de no mezclar medidas de fuentes distintas?",
+      "notas": "Valores extraídos del PDF por el script ETL (ficha-espana-2024.pdf, tabla 9). La tabla compara dos definiciones publicadas por el mismo documento: no se mezclan series de fuentes distintas, pero queda a la consulta actuarial si es adecuado mostrarlas juntas."
+    },
+    {
+      "id": "web-r10b-ficha-suecia",
+      "texto": "Suecia: cuentas nocionales de reparto más un componente obligatorio de capitalización, ambos con cuentas individuales; la cotización anotada en las cuentas es un porcentaje de los ingresos pensionables hasta un tope; la pensión inicial divide el capital por un divisor ligado a la esperanza de vida; el saldo y las pensiones se indexan con los ingresos; existe un fondo colchón (fondos AP) y un mecanismo de equilibrio con un índice de balance.",
+      "ubicacion": "Página «Otros sistemas», apartado «Fichas de Suecia, Italia, Estados Unidos y Canadá», Suecia (Fase R10b)",
+      "datos": [
+        "internacional/fichas-paises.json#ficha-swe-tipo-1",
+        "internacional/fichas-paises.json#ficha-swe-tipo-2",
+        "internacional/fichas-paises.json#ficha-swe-financiacion-1",
+        "internacional/fichas-paises.json#ficha-swe-cifra-tipo-total",
+        "internacional/fichas-paises.json#ficha-swe-cifra-tipo-nocional",
+        "internacional/fichas-paises.json#ficha-swe-cifra-tipo-capitalizacion",
+        "internacional/fichas-paises.json#ficha-swe-financiacion-2",
+        "internacional/fichas-paises.json#ficha-swe-inicial-1",
+        "internacional/fichas-paises.json#ficha-swe-inicial-2",
+        "internacional/fichas-paises.json#ficha-swe-revalorizacion-1",
+        "internacional/fichas-paises.json#ficha-swe-revalorizacion-2",
+        "internacional/fichas-paises.json#ficha-swe-cifra-indexacion-descuento",
+        "internacional/fichas-paises.json#ficha-swe-fondo-1",
+        "internacional/fichas-paises.json#ficha-swe-fondo-2",
+        "internacional/fichas-paises.json#ficha-swe-ajuste-1",
+        "internacional/fichas-paises.json#ficha-swe-ajuste-2",
+        "internacional/fichas-paises.json#ficha-swe-cifra-balanstal",
+        "internacional/fichas-paises.json#ficha-swe-ajuste-3"
+      ],
+      "fuentes": [
+        {
+          "title": "2024 Ageing Report, country fiche for Suecia",
+          "publisher": "Comisión Europea (DG ECFIN) y Comité de Política Económica (Grupo de Trabajo sobre Envejecimiento)",
+          "url": "https://economy-finance.ec.europa.eu/document/download/1a05f725-4231-411e-bcde-7d567ddd7689_en?filename=2024-ageing-report-country-fiche-Sweden.pdf"
+        },
+        {
+          "title": "Pensions at a Glance 2025: OECD and G20 Indicators",
+          "publisher": "OECD (Organización para la Cooperación y el Desarrollo Económicos)",
+          "url": "https://doi.org/10.1787/e40274c1-en"
+        },
+        {
+          "title": "Orange rapport 2025 (informe anual del sistema de pensiones sueco)",
+          "publisher": "Pensionsmyndigheten (Agencia sueca de pensiones)",
+          "url": "https://www.pensionsmyndigheten.se/statistik/publikationer/orange-rapport-2025/orange-rapport-2025.pdf"
+        }
+      ],
+      "fetchedAt": "2026-11-30",
+      "estado": "verificada",
+      "revisionActuarial": "no-requiere",
+      "notas": "Fuentes: ficha de Suecia del Ageing Report 2024 y Orange rapport 2025 (informe anual de Pensionsmyndigheten, en sueco). Las cifras se extraen del documento con el script ETL."
+    },
+    {
+      "id": "web-r10b-ficha-italia",
+      "texto": "Italia: sistema contributivo (cuentas nocionales) para quien no tenía cotizaciones a fin de 1995, sistema mixto para quien tenía menos de dieciocho años y retributivo hasta 2011 para quien tenía más, con el sistema contributivo para toda la antigüedad nueva desde 2012; el montante se revaloriza con la variación media quinquenal del PIB nominal y se convierte con un coeficiente según la edad.",
+      "ubicacion": "Página «Otros sistemas», apartado «Fichas de Suecia, Italia, Estados Unidos y Canadá», Italia (Fase R10b)",
+      "datos": [
+        "internacional/fichas-paises.json#ficha-ita-tipo-1",
+        "internacional/fichas-paises.json#ficha-ita-tipo-2",
+        "internacional/fichas-paises.json#ficha-ita-tipo-5",
+        "internacional/fichas-paises.json#ficha-ita-tipo-3",
+        "internacional/fichas-paises.json#ficha-ita-tipo-4",
+        "internacional/fichas-paises.json#ficha-ita-cifra-tipo-computo",
+        "internacional/fichas-paises.json#ficha-ita-financiacion-1",
+        "internacional/fichas-paises.json#ficha-ita-inicial-1",
+        "internacional/fichas-paises.json#ficha-ita-revalorizacion-1",
+        "internacional/fichas-paises.json#ficha-ita-revalorizacion-2",
+        "internacional/fichas-paises.json#ficha-ita-ajuste-1"
+      ],
+      "fuentes": [
+        {
+          "title": "Il calcolo della pensione (portale INPS, última actualización 3 de julio de 2025)",
+          "publisher": "Istituto Nazionale della Previdenza Sociale (INPS, Italia)",
+          "url": "https://www.inps.it/it/it/dettaglio-approfondimento.schede-informative.49949.il-calcolo-della-pensione.html"
+        },
+        {
+          "title": "Pensions at a Glance 2025: OECD and G20 Indicators",
+          "publisher": "OECD (Organización para la Cooperación y el Desarrollo Económicos)",
+          "url": "https://doi.org/10.1787/e40274c1-en"
+        },
+        {
+          "title": "2024 Ageing Report. Economic and budgetary projections for the EU Member States (2022-2070), Institutional Paper 279",
+          "publisher": "Comisión Europea (DG ECFIN) y Comité de Política Económica (Grupo de Trabajo sobre Envejecimiento)",
+          "url": "https://economy-finance.ec.europa.eu/system/files/2024-04/ip279_en.pdf"
+        }
+      ],
+      "fetchedAt": "2026-11-30",
+      "estado": "verificada",
+      "revisionActuarial": "no-requiere",
+      "notas": "Fuente principal: portal de INPS, «Il calcolo della pensione» (texto en italiano), con «Pensions at a Glance 2025» y el Ageing Report 2024. La ficha de Italia del Ageing Report no se pudo volver a descargar en la sesión (error 429), por lo que no se cita nada de ella en esta fase. No se indica fondo de reserva en las fuentes consultadas."
+    },
+    {
+      "id": "web-r10b-ficha-eeuu",
+      "texto": "Estados Unidos (OASDI): programa federal financiado principalmente con un impuesto sobre la nómina, con fondos fiduciarios; prestación definida con fórmula en la que la tasa de acumulación varía con los ingresos y con base en los mejores años de la carrera; revalorización de las pensiones en curso con los precios.",
+      "ubicacion": "Página «Otros sistemas», apartado «Fichas de Suecia, Italia, Estados Unidos y Canadá», Estados Unidos (Fase R10b)",
+      "datos": [
+        "internacional/fichas-paises.json#ficha-usa-tipo-1",
+        "internacional/fichas-paises.json#ficha-usa-tipo-2",
+        "internacional/fichas-paises.json#ficha-usa-financiacion-1",
+        "internacional/fichas-paises.json#ficha-usa-cifra-peso-impuesto-nomina",
+        "internacional/fichas-paises.json#ficha-usa-financiacion-2",
+        "internacional/fichas-paises.json#ficha-usa-cifra-cotizacion-total",
+        "internacional/fichas-paises.json#ficha-usa-inicial-1",
+        "internacional/fichas-paises.json#ficha-usa-inicial-2",
+        "internacional/fichas-paises.json#ficha-usa-revalorizacion-1",
+        "internacional/fichas-paises.json#ficha-usa-fondo-1",
+        "internacional/fichas-paises.json#ficha-usa-ajuste-1"
+      ],
+      "fuentes": [
+        {
+          "title": "Social Security: Selected Findings of the 2026 Annual Report (CRS Insight IF13256)",
+          "publisher": "Congressional Research Service (Estados Unidos)",
+          "url": "https://www.everycrsreport.com/reports/IF13256.html"
+        },
+        {
+          "title": "Pensions at a Glance 2025: OECD and G20 Indicators",
+          "publisher": "OECD (Organización para la Cooperación y el Desarrollo Económicos)",
+          "url": "https://doi.org/10.1787/e40274c1-en"
+        }
+      ],
+      "fetchedAt": "2026-11-30",
+      "estado": "verificada",
+      "revisionActuarial": "no-requiere",
+      "notas": "Fuentes: resumen del Servicio de Investigación del Congreso (CRS IF13256) sobre el Trustees Report de 2026 y «Pensions at a Glance 2025». Confianza media: el Trustees Report original (SSA) no era accesible desde el entorno (error 403)."
+    },
+    {
+      "id": "web-r10b-eeuu-fuente-primaria",
+      "texto": "Los datos de Estados Unidos (fichas, fondos fiduciarios, fecha de agotamiento y escenario) proceden de un resumen del CRS y no del Trustees Report de 2026 de la SSA.",
+      "ubicacion": "Página «Otros sistemas», fichas y fondos de Estados Unidos (Fase R10b)",
+      "datos": [
+        "internacional/fondos-reserva.json#fondo-usa-agotamiento-oasdi",
+        "internacional/fondos-reserva.json#fondo-usa-escenario",
+        "internacional/fondos-reserva.json#fondo-usa-cifra-reservas"
+      ],
+      "fuentes": [
+        {
+          "title": "Social Security: Selected Findings of the 2026 Annual Report (CRS Insight IF13256)",
+          "publisher": "Congressional Research Service (Estados Unidos)",
+          "url": "https://www.everycrsreport.com/reports/IF13256.html"
+        }
+      ],
+      "fetchedAt": "2026-11-30",
+      "estado": "pendiente",
+      "revisionActuarial": "pendiente",
+      "preguntaActuarial": "¿Es aceptable publicar, con confianza media, la fecha de agotamiento y las reservas de los fondos fiduciarios citando el resumen del CRS mientras no se pueda consultar el Trustees Report original?",
+      "notas": "Hasta poder consultar el Trustees Report en ssa.gov (acceso denegado desde el entorno), las cifras y la fecha se publican con confianza media citando el resumen del CRS."
+    },
+    {
+      "id": "web-r10b-ficha-canada",
+      "texto": "Canadá (CPP): plan base parcialmente financiado y plan adicional totalmente financiado; los ministros de Finanzas pueden modificar los tipos en la revisión trienal; la pensión es un porcentaje de la media de los ingresos de la vida laboral revalorizados con los salarios; las cotizaciones no necesarias para las prestaciones corrientes se transfieren a CPP Investments; las disposiciones de «tipos insuficientes» suben el tipo y pueden congelar la indexación; un informe suplementario evalúa una reducción propuesta del tipo base.",
+      "ubicacion": "Página «Otros sistemas», apartado «Fichas de Suecia, Italia, Estados Unidos y Canadá», Canadá (Fase R10b)",
+      "datos": [
+        "internacional/fichas-paises.json#ficha-can-tipo-1",
+        "internacional/fichas-paises.json#ficha-can-tipo-2",
+        "internacional/fichas-paises.json#ficha-can-financiacion-1",
+        "internacional/fichas-paises.json#ficha-can-cifra-tipo-base",
+        "internacional/fichas-paises.json#ficha-can-cifra-tipo-adicional-1",
+        "internacional/fichas-paises.json#ficha-can-cifra-tipo-adicional-2",
+        "internacional/fichas-paises.json#ficha-can-inicial-1",
+        "internacional/fichas-paises.json#ficha-can-inicial-2",
+        "internacional/fichas-paises.json#ficha-can-revalorizacion-1",
+        "internacional/fichas-paises.json#ficha-can-fondo-1",
+        "internacional/fichas-paises.json#ficha-can-ajuste-1",
+        "internacional/fichas-paises.json#ficha-can-ajuste-2",
+        "internacional/fichas-paises.json#ficha-can-financiacion-2",
+        "internacional/fichas-paises.json#ficha-can-cifra-tipo-base-propuesto",
+        "internacional/fichas-paises.json#ficha-can-cifra-tipo-minimo-base"
+      ],
+      "fuentes": [
+        {
+          "title": "Actuarial Report (32nd) on the Canada Pension Plan as at 31 December 2024 (revised version)",
+          "publisher": "Office of the Chief Actuary, OSFI (Canadá)",
+          "url": "https://www.osfi-bsif.gc.ca/sites/default/files/documents/cpp32-rev-ed-en.pdf"
+        },
+        {
+          "title": "Pensions at a Glance 2025: OECD and G20 Indicators",
+          "publisher": "OECD (Organización para la Cooperación y el Desarrollo Económicos)",
+          "url": "https://doi.org/10.1787/e40274c1-en"
+        },
+        {
+          "title": "CPP Investments, Fiscal 2026 Annual Report",
+          "publisher": "CPP Investments (Canada Pension Plan Investment Board)",
+          "url": "https://www.cppinvestments.com/wp-content/uploads/attachments/CPP-Investments-F26-Annual-Report-English.pdf"
+        },
+        {
+          "title": "33rd Actuarial Report supplementing the Revised 32nd Actuarial Report on the Canada Pension Plan as at 31 December 2024",
+          "publisher": "Office of the Chief Actuary, OSFI (Canadá)",
+          "url": "https://www.osfi-bsif.gc.ca/sites/default/files/documents/cpp33-rpc33-supplement-en.pdf"
+        }
+      ],
+      "fetchedAt": "2026-11-30",
+      "estado": "verificada",
+      "revisionActuarial": "no-requiere",
+      "notas": "Fuentes: 32.º informe actuarial del CPP (versión revisada) y 33.º informe suplementario de la Oficina del Actuario Jefe (OSFI), informe anual de CPP Investments y «Pensions at a Glance 2025». No se ha verificado si la modificación del 33.º informe está aprobada."
+    },
+    {
+      "id": "web-r10b-principios",
+      "texto": "Las cinco preguntas de diseño (cotizaciones de la carrera, esperanza de vida, revalorización de las bases, cotización por contingencias y revalorización de las pensiones causadas) se responden para Suecia y Estados Unidos con sus fuentes oficiales y para España con los datos de legislación vigente de la web (parámetros y normativa).",
+      "ubicacion": "Página «Otros sistemas», apartado «Cinco preguntas de diseño» (Fase R10b)",
+      "datos": [
+        "internacional/principios-diseno.json#principio-swe-q1-1",
+        "internacional/principios-diseno.json#principio-swe-q2-1",
+        "internacional/principios-diseno.json#principio-swe-q3-1",
+        "internacional/principios-diseno.json#principio-swe-q4-1",
+        "internacional/principios-diseno.json#principio-swe-q5-1",
+        "internacional/principios-diseno.json#principio-usa-q1-1",
+        "internacional/principios-diseno.json#principio-usa-q3-1",
+        "internacional/principios-diseno.json#principio-usa-q4-1",
+        "internacional/principios-diseno.json#principio-usa-q5-1",
+        "internacional/principios-diseno.json#principio-esp-q1-1",
+        "internacional/principios-diseno.json#principio-esp-q2-1",
+        "internacional/principios-diseno.json#principio-esp-q2-2",
+        "internacional/principios-diseno.json#principio-esp-q3-1",
+        "internacional/principios-diseno.json#principio-esp-q4-1",
+        "internacional/principios-diseno.json#principio-esp-q4-2",
+        "internacional/principios-diseno.json#principio-esp-q4-3",
+        "internacional/principios-diseno.json#principio-esp-q5-1"
+      ],
+      "fuentes": [
+        {
+          "title": "2024 Ageing Report, country fiche for Suecia",
+          "publisher": "Comisión Europea (DG ECFIN) y Comité de Política Económica (Grupo de Trabajo sobre Envejecimiento)",
+          "url": "https://economy-finance.ec.europa.eu/document/download/1a05f725-4231-411e-bcde-7d567ddd7689_en?filename=2024-ageing-report-country-fiche-Sweden.pdf"
+        },
+        {
+          "title": "Orange rapport 2025 (informe anual del sistema de pensiones sueco)",
+          "publisher": "Pensionsmyndigheten (Agencia sueca de pensiones)",
+          "url": "https://www.pensionsmyndigheten.se/statistik/publikationer/orange-rapport-2025/orange-rapport-2025.pdf"
+        },
+        {
+          "title": "Pensions at a Glance 2025: OECD and G20 Indicators",
+          "publisher": "OECD (Organización para la Cooperación y el Desarrollo Económicos)",
+          "url": "https://doi.org/10.1787/e40274c1-en"
+        },
+        {
+          "title": "Social Security: Selected Findings of the 2026 Annual Report (CRS Insight IF13256)",
+          "publisher": "Congressional Research Service (Estados Unidos)",
+          "url": "https://www.everycrsreport.com/reports/IF13256.html"
+        },
+        {
+          "title": "Real Decreto Legislativo 8/2015, de 30 de octubre, por el que se aprueba el texto refundido de la Ley General de la Seguridad Social (texto consolidado)",
+          "publisher": "Boletín Oficial del Estado (BOE)",
+          "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2015-11724"
+        },
+        {
+          "title": "Ley 21/2021, de 28 de diciembre, de garantía del poder adquisitivo de las pensiones y de otras medidas de refuerzo de la sostenibilidad financiera y social del sistema público de pensiones.",
+          "publisher": "Boletín Oficial del Estado (BOE)",
+          "url": "https://www.boe.es/buscar/doc.php?id=BOE-A-2021-21652"
+        },
+        {
+          "title": "Real Decreto-ley 2/2023, de 16 de marzo, de medidas urgentes para la ampliación de derechos de los pensionistas, la reducción de la brecha de género y el establecimiento de un nuevo marco de sostenibilidad del sistema público de pensiones.",
+          "publisher": "Boletín Oficial del Estado (BOE)",
+          "url": "https://www.boe.es/buscar/doc.php?id=BOE-A-2023-6967"
+        },
+        {
+          "title": "Real Decreto Legislativo 8/2015, texto refundido de la Ley General de la Seguridad Social (texto consolidado)",
+          "publisher": "Boletín Oficial del Estado (BOE)",
+          "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2015-11724"
+        },
+        {
+          "title": "Orden PJC/297/2026, de 30 de marzo, por la que se desarrollan las normas legales de cotización a la Seguridad Social, desempleo, protección por cese de actividad, Fondo de Garantía Salarial y formación profesional para el ejercicio 2026.",
+          "publisher": "Boletín Oficial del Estado (BOE)",
+          "url": "https://www.boe.es/buscar/doc.php?id=BOE-A-2026-7296"
+        },
+        {
+          "title": "Real Decreto Legislativo 8/2015, texto refundido de la Ley General de la Seguridad Social (texto consolidado con todas las versiones de cada precepto, última actualización publicada el 21/10/2026)",
+          "publisher": "Boletín Oficial del Estado (BOE)",
+          "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2015-11724"
+        }
+      ],
+      "fetchedAt": "2026-11-30",
+      "estado": "verificada",
+      "revisionActuarial": "pendiente",
+      "preguntaActuarial": "¿Se acepta la redacción descriptiva de cada celda de la tabla de las cinco preguntas, en particular la lectura de «revaloriza las bases con el rendimiento del sistema» (índice de ingresos, salarios o IPC según el país) y la de si el tipo de cotización especifica las contingencias?",
+      "notas": "Las respuestas de España se copian de data/parametros y data/normativa; las de Suecia y Estados Unidos citan Orange rapport 2025, la ficha de Suecia, «Pensions at a Glance 2025» y el resumen del CRS. Donde la fuente no responde (esperanza de vida en Estados Unidos), la tabla dice «no se indica»."
+    },
+    {
+      "id": "web-r10b-principios-origen-marco",
+      "texto": "El marco de las cinco preguntas de la tabla procede de una publicación concreta de Vidal-Meliá y coautores.",
+      "ubicacion": "Página «Otros sistemas», apartado «Cinco preguntas de diseño» (Fase R10b)",
+      "datos": ["internacional/principios-diseno.json#principio-swe-q1-1"],
+      "fuentes": [
+        {
+          "title": "2024 Ageing Report, country fiche for Suecia",
+          "publisher": "Comisión Europea (DG ECFIN) y Comité de Política Económica (Grupo de Trabajo sobre Envejecimiento)",
+          "url": "https://economy-finance.ec.europa.eu/document/download/1a05f725-4231-411e-bcde-7d567ddd7689_en?filename=2024-ageing-report-country-fiche-Sweden.pdf"
+        }
+      ],
+      "fetchedAt": "2026-11-30",
+      "estado": "pendiente",
+      "revisionActuarial": "pendiente",
+      "preguntaActuarial": "¿A qué publicación original debe atribuirse el marco de las cinco preguntas, o debe presentarse como criterio propio de la web?",
+      "notas": "No se atribuye: se localizó y leyó la versión de trabajo de Vidal-Meliá (Funcas, documento de trabajo 678/2012) de la evaluación de la reforma española de 2011 con Suecia como referencia (Journal of Pension Economics and Finance, 2014), que usa cuatro principios (equidad, transparencia, solvencia y comunicación), no las cinco preguntas. La tabla dice que el marco no se atribuye a ninguna publicación."
+    },
+    {
+      "id": "web-r10b-principios-eeuu-vacios",
+      "texto": "Las fuentes consultadas no responden a si el sistema de Estados Unidos tiene en cuenta la esperanza de vida al jubilarse ni detallan qué contingencias cubre exactamente el tipo de cotización más allá de que financia el programa OASDI.",
+      "ubicacion": "Página «Otros sistemas», apartado «Cinco preguntas de diseño», columna de Estados Unidos (Fase R10b)",
+      "datos": [
+        "internacional/principios-diseno.json#principio-usa-q4-1",
+        "internacional/principios-diseno.json#principio-usa-q3-1"
+      ],
+      "fuentes": [
+        {
+          "title": "Social Security: Selected Findings of the 2026 Annual Report (CRS Insight IF13256)",
+          "publisher": "Congressional Research Service (Estados Unidos)",
+          "url": "https://www.everycrsreport.com/reports/IF13256.html"
+        },
+        {
+          "title": "Pensions at a Glance 2025: OECD and G20 Indicators",
+          "publisher": "OECD (Organización para la Cooperación y el Desarrollo Económicos)",
+          "url": "https://doi.org/10.1787/e40274c1-en"
+        }
+      ],
+      "fetchedAt": "2026-11-30",
+      "estado": "pendiente",
+      "revisionActuarial": "pendiente",
+      "preguntaActuarial": "¿Se acepta dejar «no se indica» en la columna de Estados Unidos hasta poder consultar la fuente de la SSA?",
+      "notas": "Habría que consultar el Trustees Report y la normativa de la SSA, no accesibles desde el entorno."
+    },
+    {
+      "id": "web-r10b-mfa-suecia-alemania-finlandia",
+      "texto": "Suecia (mecanismo de equilibrio con índice de balance, que ajusta las pensiones y saldos), Alemania (factor de sostenibilidad y de cotización que ajustan el valor del punto de pensión, y tipo de cotización ligado al fondo de sostenibilidad) y Finlandia (coeficiente de esperanza de vida que ajusta la pensión inicial) tienen los mecanismos descritos en la tabla.",
+      "ubicacion": "Página «Otros sistemas», apartado «Países con mecanismo de ajuste automático» (Fase R10b)",
+      "datos": [
+        "internacional/ajuste-automatico.json#mfa-swe-mecanismo-1",
+        "internacional/ajuste-automatico.json#mfa-swe-indicador-1",
+        "internacional/ajuste-automatico.json#mfa-swe-parte-1",
+        "internacional/ajuste-automatico.json#mfa-swe-parte-2",
+        "internacional/ajuste-automatico.json#mfa-deu-mecanismo-1",
+        "internacional/ajuste-automatico.json#mfa-deu-indicador-1",
+        "internacional/ajuste-automatico.json#mfa-deu-parte-1",
+        "internacional/ajuste-automatico.json#mfa-deu-parte-2",
+        "internacional/ajuste-automatico.json#mfa-deu-parte-3",
+        "internacional/ajuste-automatico.json#mfa-fin-mecanismo-1",
+        "internacional/ajuste-automatico.json#mfa-fin-mecanismo-2",
+        "internacional/ajuste-automatico.json#mfa-fin-indicador-1",
+        "internacional/ajuste-automatico.json#mfa-fin-parte-1",
+        "internacional/ajuste-automatico.json#mfa-fin-parte-2"
+      ],
+      "fuentes": [
+        {
+          "title": "Orange rapport 2025 (informe anual del sistema de pensiones sueco)",
+          "publisher": "Pensionsmyndigheten (Agencia sueca de pensiones)",
+          "url": "https://www.pensionsmyndigheten.se/statistik/publikationer/orange-rapport-2025/orange-rapport-2025.pdf"
+        },
+        {
+          "title": "2024 Ageing Report, country fiche for Suecia",
+          "publisher": "Comisión Europea (DG ECFIN) y Comité de Política Económica (Grupo de Trabajo sobre Envejecimiento)",
+          "url": "https://economy-finance.ec.europa.eu/document/download/1a05f725-4231-411e-bcde-7d567ddd7689_en?filename=2024-ageing-report-country-fiche-Sweden.pdf"
+        },
+        {
+          "title": "2024 Ageing Report. Economic and budgetary projections for the EU Member States (2022-2070), Institutional Paper 279",
+          "publisher": "Comisión Europea (DG ECFIN) y Comité de Política Económica (Grupo de Trabajo sobre Envejecimiento)",
+          "url": "https://economy-finance.ec.europa.eu/system/files/2024-04/ip279_en.pdf"
+        },
+        {
+          "title": "2024 Ageing Report, country fiche for Alemania",
+          "publisher": "Comisión Europea (DG ECFIN) y Comité de Política Económica (Grupo de Trabajo sobre Envejecimiento)",
+          "url": "https://economy-finance.ec.europa.eu/document/download/e8f41d38-6d27-45b4-8919-c9348720fcfc_en?filename=2024-ageing-report-country-fiche-Germany.pdf"
+        },
+        {
+          "title": "Life expectancy coefficient and how it is determined",
+          "publisher": "Finnish Centre for Pensions (Eläketurvakeskus)",
+          "url": "https://www.etk.fi/en/finnish-pension-system/pension-security/life-expectancy-coefficient/"
+        }
+      ],
+      "fetchedAt": "2026-11-30",
+      "estado": "verificada",
+      "revisionActuarial": "no-requiere",
+      "notas": "Fuentes: Orange rapport 2025, fichas de Suecia y Alemania y tablas del Ageing Report 2024 y página del Centro Finlandés de Pensiones. Sin juicio sobre si funcionan."
+    },
+    {
+      "id": "web-r10b-mfa-japon",
+      "texto": "Japón ajusta el crecimiento de las pensiones con la indexación macroeconómica («macro-economic slide»), cuya tasa depende de la caída de la población cubierta y de la esperanza de vida, desde la reforma de 2004.",
+      "ubicacion": "Página «Otros sistemas», apartado «Países con mecanismo de ajuste automático», Japón (Fase R10b)",
+      "datos": [
+        "internacional/ajuste-automatico.json#mfa-jpn-mecanismo-1",
+        "internacional/ajuste-automatico.json#mfa-jpn-indicador-1",
+        "internacional/ajuste-automatico.json#mfa-jpn-indicador-2",
+        "internacional/ajuste-automatico.json#mfa-jpn-parte-1"
+      ],
+      "fuentes": [
+        {
+          "title": "Annual Health, Labour and Welfare Report, [11] Pension Security: Outline of Pension System (edición de 2021)",
+          "publisher": "Ministerio de Sanidad, Trabajo y Bienestar de Japón",
+          "url": "https://www.mhlw.go.jp/wp/hakusyo/kousei/21-2/dl/11_en.pdf"
+        }
+      ],
+      "fetchedAt": "2026-11-30",
+      "estado": "verificada",
+      "revisionActuarial": "no-requiere",
+      "notas": "Fuente: libro blanco del ministerio japonés, edición de 2021 (confianza media). No se ha comprobado si una edición posterior modifica la descripción."
+    },
+    {
+      "id": "web-r10b-mfa-canada",
+      "texto": "Canadá tiene un mecanismo mixto: si el informe actuarial trienal proyecta un tipo mínimo por encima del legal y los ministros no actúan, se aplican las disposiciones de «tipos insuficientes» (subida por etapas del tipo y posible congelación de la indexación).",
+      "ubicacion": "Página «Otros sistemas», apartado «Países con mecanismo de ajuste automático», Canadá (Fase R10b)",
+      "datos": [
+        "internacional/ajuste-automatico.json#mfa-can-mecanismo-1",
+        "internacional/ajuste-automatico.json#mfa-can-indicador-1",
+        "internacional/ajuste-automatico.json#mfa-can-parte-1",
+        "internacional/ajuste-automatico.json#mfa-can-parte-2"
+      ],
+      "fuentes": [
+        {
+          "title": "Actuarial Report (32nd) on the Canada Pension Plan as at 31 December 2024 (revised version)",
+          "publisher": "Office of the Chief Actuary, OSFI (Canadá)",
+          "url": "https://www.osfi-bsif.gc.ca/sites/default/files/documents/cpp32-rev-ed-en.pdf"
+        }
+      ],
+      "fetchedAt": "2026-11-30",
+      "estado": "verificada",
+      "revisionActuarial": "no-requiere",
+      "notas": "Fuente: 32.º informe actuarial del CPP (versión revisada), apéndice A."
+    },
+    {
+      "id": "web-r10b-mfa-paag-2021",
+      "texto": "La edición de 2021 de «Pensions at a Glance» sobre mecanismos de ajuste automático confirma la lista de países y mecanismos de la tabla.",
+      "ubicacion": "Página «Otros sistemas», apartado «Países con mecanismo de ajuste automático» (Fase R10b)",
+      "datos": ["internacional/ajuste-automatico.json#mfa-deu-mecanismo-1"],
+      "fuentes": [
+        {
+          "title": "2024 Ageing Report. Economic and budgetary projections for the EU Member States (2022-2070), Institutional Paper 279",
+          "publisher": "Comisión Europea (DG ECFIN) y Comité de Política Económica (Grupo de Trabajo sobre Envejecimiento)",
+          "url": "https://economy-finance.ec.europa.eu/system/files/2024-04/ip279_en.pdf"
+        }
+      ],
+      "fetchedAt": "2026-11-30",
+      "estado": "pendiente",
+      "revisionActuarial": "pendiente",
+      "preguntaActuarial": "¿Se aporta la edición de 2021 de «Pensions at a Glance» para contrastar la lista de países con ajuste automático?",
+      "notas": "No se pudo descargar (la OCDE responde 403 desde el entorno): la tabla no la cita. URL del informe: https://doi.org/10.1787/ca401ebd-en."
+    },
+    {
+      "id": "web-r10b-fondos",
+      "texto": "Los fondos colchón de Suecia (fondos AP, 2.234 mil millones de coronas al cierre de 2025), Canadá (CPP Investments, 793,3 mil millones de dólares canadienses a 31 de marzo de 2026) y Estados Unidos (fondos fiduciarios del OASDI, 2.561,3 mil millones de dólares al cierre de 2025) tienen las cifras, fechas y descripciones de la tabla.",
+      "ubicacion": "Página «Otros sistemas», apartado «Fondos colchón» (Fase R10b)",
+      "datos": [
+        "internacional/fondos-reserva.json#fondo-swe-descripcion",
+        "internacional/fondos-reserva.json#fondo-swe-composicion",
+        "internacional/fondos-reserva.json#fondo-swe-cifra-valor",
+        "internacional/fondos-reserva.json#fondo-can-descripcion",
+        "internacional/fondos-reserva.json#fondo-can-cifra-activos-netos",
+        "internacional/fondos-reserva.json#fondo-can-cifra-plan-base",
+        "internacional/fondos-reserva.json#fondo-can-cifra-plan-adicional",
+        "internacional/fondos-reserva.json#fondo-usa-descripcion",
+        "internacional/fondos-reserva.json#fondo-usa-cifra-reservas",
+        "internacional/fondos-reserva.json#fondo-usa-escenario",
+        "internacional/fondos-reserva.json#fondo-usa-agotamiento-oasdi",
+        "internacional/fondos-reserva.json#fondo-usa-agotamiento-oasi",
+        "internacional/fondos-reserva.json#fondo-usa-agotamiento-di",
+        "internacional/fondos-reserva.json#fondo-usa-cifra-prestaciones-pagables-2034"
+      ],
+      "fuentes": [
+        {
+          "title": "Orange rapport 2025 (informe anual del sistema de pensiones sueco)",
+          "publisher": "Pensionsmyndigheten (Agencia sueca de pensiones)",
+          "url": "https://www.pensionsmyndigheten.se/statistik/publikationer/orange-rapport-2025/orange-rapport-2025.pdf"
+        },
+        {
+          "title": "CPP Investments, Fiscal 2026 Annual Report",
+          "publisher": "CPP Investments (Canada Pension Plan Investment Board)",
+          "url": "https://www.cppinvestments.com/wp-content/uploads/attachments/CPP-Investments-F26-Annual-Report-English.pdf"
+        },
+        {
+          "title": "Social Security: Selected Findings of the 2026 Annual Report (CRS Insight IF13256)",
+          "publisher": "Congressional Research Service (Estados Unidos)",
+          "url": "https://www.everycrsreport.com/reports/IF13256.html"
+        }
+      ],
+      "fetchedAt": "2026-11-30",
+      "estado": "verificada",
+      "revisionActuarial": "no-requiere",
+      "notas": "Cifras extraídas de los documentos con el script ETL (Orange rapport 2025, informe anual del ejercicio fiscal 2026 de CPP Investments y resumen del CRS). Las de Estados Unidos, con confianza media (véase `web-r10b-eeuu-fuente-primaria`)."
+    },
+    {
+      "id": "web-r10b-fondos-eeuu-agotamiento",
+      "texto": "El resumen del CRS del informe de 2026 de los administradores proyecta, con las hipótesis intermedias, el agotamiento de las reservas de los fondos de vejez y supervivencia e incapacidad en conjunto en el tercer trimestre de 2034, del de vejez y supervivencia en el cuarto de 2032, y que el de incapacidad no se agota en 75 años.",
+      "ubicacion": "Página «Otros sistemas», apartado «Fondos colchón», Estados Unidos (Fase R10b)",
+      "datos": [
+        "internacional/fondos-reserva.json#fondo-usa-escenario",
+        "internacional/fondos-reserva.json#fondo-usa-agotamiento-oasdi",
+        "internacional/fondos-reserva.json#fondo-usa-agotamiento-oasi",
+        "internacional/fondos-reserva.json#fondo-usa-agotamiento-di",
+        "internacional/fondos-reserva.json#fondo-usa-cifra-prestaciones-pagables-2034"
+      ],
+      "fuentes": [
+        {
+          "title": "Social Security: Selected Findings of the 2026 Annual Report (CRS Insight IF13256)",
+          "publisher": "Congressional Research Service (Estados Unidos)",
+          "url": "https://www.everycrsreport.com/reports/IF13256.html"
+        }
+      ],
+      "fetchedAt": "2026-11-30",
+      "estado": "verificada",
+      "revisionActuarial": "no-requiere",
+      "notas": "Tal cual lo recoge el resumen del CRS, con su escenario. Confianza media por ser una fuente secundaria."
+    },
+    {
+      "id": "web-r10b-glosario-vidal-melia",
+      "texto": "La definición de cuentas nocionales se apoya en el capítulo de Vidal-Meliá y Domínguez-Fabián (2006) de Holzmann y Palmer (eds.).",
+      "ubicacion": "Página «Otros sistemas», módulo de definiciones, «cuentas-nocionales» (Fase R10b)",
+      "datos": ["internacional/glosario-conceptos.json#glosario-nocionales-palmer"],
+      "fuentes": [
+        {
+          "title": "Pension Reform: Issues and Prospects for Non-Financial Defined Contribution (NDC) Schemes (R. Holzmann y E. Palmer, eds.)",
+          "publisher": "Banco Mundial",
+          "url": "https://openknowledge.worldbank.org/bitstreams/d7a68615-1e95-598d-a02c-2f79bfb662e2/download"
+        }
+      ],
+      "fetchedAt": "2026-11-30",
+      "estado": "pendiente",
+      "revisionActuarial": "pendiente",
+      "preguntaActuarial": "¿Hay otra fuente publicada del propio Vidal-Meliá y Domínguez-Fabián que defina las cuentas nocionales?",
+      "notas": "No se cita: el capítulo 23 del libro (España: cuestiones sobre la introducción de cuentas nocionales) se leyó y no define el concepto; la definición se toma del capítulo 2 de E. Palmer. El enunciado de la afirmación pendiente es el del encargo."
+    }
+  ]
+}
