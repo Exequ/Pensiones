@@ -118,3 +118,7 @@
 .mito-revision[open] > :not(summary) {
   margin-top: var(--espacio-3);
 }
+
+.mito-ocde {
+  margin-top: var(--espacio-5);
+}

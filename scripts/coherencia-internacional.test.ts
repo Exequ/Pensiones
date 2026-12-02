@@ -570,9 +570,9 @@ describe('estructura de los sistemas de pensiones (A3)', () => {
 
 describe('catálogo de afirmaciones circulantes (B)', () => {
   const c = ArchivoMitos.parse(leeJson('mitos', 'afirmaciones-circulantes'));
-  it('tiene entre 10 y 12 afirmaciones con identificadores únicos, pendientes o revisadas (con respuesta actuarial) y con la pregunta que se hizo', () => {
-    expect(c.mitos.length).toBe(12);
-    expect(new Set(c.mitos.map((m) => m.id)).size).toBe(12);
+  it('tiene entre 10 y 13 afirmaciones con identificadores únicos, pendientes o revisadas (con respuesta actuarial) y con la pregunta que se hizo', () => {
+    expect(c.mitos.length).toBe(13);
+    expect(new Set(c.mitos.map((m) => m.id)).size).toBe(13);
     for (const m of c.mitos) {
       expect(['pendiente', 'revisada']).toContain(m.revisionActuarial);
       expect(m.respuestaActuarial !== undefined).toBe(m.revisionActuarial === 'revisada');

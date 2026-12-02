@@ -12,6 +12,7 @@ import migracionesJson from '../../../data/demografia/migraciones-exterior-anual
 import hipotesisJson from '../../../data/demografia/proyecciones-hipotesis.json';
 import eurostatJson from '../../../data/internacional/eurostat-espana.json';
 import ocdeJson from '../../../data/internacional/ocde-espana.json';
+import ocdeEstudioJson from '../../../data/internacional/ocde-estudio-espana-2025-pensiones.json';
 import catalogoJson from '../../../data/mitos/afirmaciones-circulantes.json';
 import carreraJson from '../../../data/parametros/carrera-jubilacion-65.json';
 import edadOrdinariaJson from '../../../data/parametros/edad-ordinaria-jubilacion.json';
@@ -67,6 +68,7 @@ import {
   EUROSTAT,
   IMPROPIOS,
   OCDE,
+  OCDE_ESTUDIO,
   PENSIONES_MINIMAS,
   PRESTAMOS,
   REGLA_REVALORIZACION,
@@ -147,6 +149,7 @@ export const datosMitos = memorizar(() => {
   const hipotesis = validarArchivo(hipotesisJson);
   const eurostat = validarArchivo(eurostatJson);
   const ocde = validarArchivo(ocdeJson);
+  const ocdeEstudio = validarArchivo(ocdeEstudioJson);
   const carrera = validarArchivo(carreraJson);
   const edadOrdinaria = validarArchivo(edadOrdinariaJson);
   const meiReglas = validarArchivo(meiReglasJson);
@@ -296,6 +299,14 @@ export const datosMitos = memorizar(() => {
         hucha.numeroPorClase.jubilacion.dato,
         hucha.pensionMediaPorClase.jubilacion.dato,
       ] as readonly Dato[],
+    },
+    ocdeEstudio: {
+      brecha: cifra(ocdeEstudio, OCDE_ESTUDIO.brecha),
+      cobertura: cifra(ocdeEstudio, OCDE_ESTUDIO.cobertura),
+      transferenciasAntes: cifra(ocdeEstudio, OCDE_ESTUDIO.transferenciasAntes),
+      transferenciasDespues: cifra(ocdeEstudio, OCDE_ESTUDIO.transferenciasDespues),
+      figura: cifra(ocdeEstudio, OCDE_ESTUDIO.figura),
+      advertencia: cifra(ocdeEstudio, OCDE_ESTUDIO.advertencia),
     },
     impuestos: {
       deuda: hucha.deuda.finAno,

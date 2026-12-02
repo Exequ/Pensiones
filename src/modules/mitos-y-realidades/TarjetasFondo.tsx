@@ -22,6 +22,7 @@ import {
 import { Afirmacion, type Mito } from './Afirmacion';
 import { TablaConFuente } from './bloques';
 import { DefinicionMitos } from './DefinicionMitos';
+import { LineaOcde } from './LineaOcde';
 import { datosMitos } from './datos-mitos';
 
 interface TarjetaProps {
@@ -369,6 +370,8 @@ export function TarjetaImpuestos({ mito, indice, total }: TarjetaProps) {
         }
       />
 
+      <LineaOcde con="transferencias" />
+
       <TablaConFuente
         titulo="Otras partidas que citan las fuentes, de naturaleza distinta"
         columnas={columnasPartidas}
@@ -474,6 +477,8 @@ export function TarjetaSaldo({ mito, indice, total }: TarjetaProps) {
           mismo.
         </p>
       </ComoLeerlo>
+
+      <LineaOcde con="brecha" />
 
       <p>
         Los datos recogen también una previsión de una fuente institucional que estimaba para{' '}

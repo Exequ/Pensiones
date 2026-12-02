@@ -133,3 +133,28 @@ export const POBREZA_EDAD = {
   ineTotal: 'riesgo-pobreza-total-sin-alquiler',
   ineMayoresConAlquiler: 'riesgo-pobreza-ge65-con-alquiler',
 } as const;
+
+/** Datos del fichero `garvey-balance-actuarial` (fase R11). */
+export const GARVEY = {
+  ratio: {
+    anterior: 'ratio-cotizantes-pensionistas-2017',
+    ultimo: 'ratio-cotizantes-pensionistas-2018',
+  },
+  solvencia: { anterior: 'indicador-solvencia-2017', ultimo: 'indicador-solvencia-2018' },
+  contrasintuitivo: 'relacion-contrasintuitiva',
+  explicacion: 'explicacion-desequilibrio',
+  periodoSupuestos: 'periodo-y-supuestos',
+  descuento: 'tipo-de-descuento',
+  definicionIndicador: 'definicion-indicador-solvencia',
+  criterioSolvencia: 'criterio-solvencia',
+} as const;
+
+/** Datos del fichero `ocde-estudio-espana-2025-pensiones` (fase R11). */
+export const OCDE_ESTUDIO = {
+  brecha: 'brecha-gasto-cotizaciones',
+  cobertura: 'cobertura-con-cotizaciones',
+  transferenciasAntes: 'transferencias-tesoro-2019',
+  transferenciasDespues: 'transferencias-tesoro-2024',
+  figura: 'figura-financiacion-pensiones',
+  advertencia: 'advertencia-prioridades',
+} as const;

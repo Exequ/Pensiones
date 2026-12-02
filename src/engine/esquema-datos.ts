@@ -445,8 +445,8 @@ export const ArchivoMitos = z.strictObject({
   description: textoObligatorio('description'),
   mitos: z
     .array(Mito)
-    .min(10, { error: 'El catálogo debe tener entre 10 y 12 afirmaciones' })
-    .max(12),
+    .min(10, { error: 'El catálogo debe tener entre 10 y 13 afirmaciones' })
+    .max(13),
 });
 export type ArchivoMitos = z.infer<typeof ArchivoMitos>;
 

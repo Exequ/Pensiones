@@ -2,7 +2,7 @@
   "tipo": "mitos",
   "id": "afirmaciones-circulantes",
   "title": "Catálogo de afirmaciones frecuentes sobre las pensiones en España: datos y definiciones, sin veredicto",
-  "description": "Doce afirmaciones que circulan sobre las pensiones, formuladas de forma neutral. Para cada una: los datos de /data que permiten contrastarla, las definiciones alternativas que condicionan el resultado y lo que NO se puede concluir con los datos disponibles. El catálogo no emite veredictos (verdadero o falso). Cada afirmación indica si su revisión actuarial está pendiente (con una pregunta concreta) o revisada (con la referencia a la respuesta).",
+  "description": "Trece afirmaciones que circulan sobre las pensiones, formuladas de forma neutral. Para cada una: los datos de /data que permiten contrastarla, las definiciones alternativas que condicionan el resultado y lo que NO se puede concluir con los datos disponibles. El catálogo no emite veredictos (verdadero o falso). Cada afirmación indica si su revisión actuarial está pendiente (con una pregunta concreta) o revisada (con la referencia a la respuesta).",
   "mitos": [
     {
       "id": "hucha-vaciada",
@@ -76,7 +76,7 @@
       "revisionActuarial": "revisada",
       "preguntaActuarial": "Comprobar la separación de fuentes de financiación (contributivas frente a no contributivas) y el desglose de las transferencias por finalidad; decidir cómo se atribuyen los complementos a mínimos y las reducciones de cuotas al calcular la proporción financiada con cotizaciones.",
       "respuestaActuarial": "Tanda 3, parte B, n.º 19",
-      "afirmacionesPorRevisar": []
+      "afirmacionesPorRevisar": ["web-mitos-r11-ocde-transferencias"]
     },
     {
       "id": "menos-cotizantes-por-pensionista",
@@ -207,7 +207,7 @@
       "revisionActuarial": "revisada",
       "preguntaActuarial": "Comprobar las definiciones de déficit (presupuestario no financiero, total, SEC 2010 y saldo contributivo ajustado de la AIReF) y su reconciliación (criterio de caja o devengo, sectorización, tratamiento de transferencias y préstamos); decidir cuál se usa en cada magnitud del modelo.",
       "respuestaActuarial": "Tanda 3, parte B, n.º 22",
-      "afirmacionesPorRevisar": []
+      "afirmacionesPorRevisar": ["web-mitos-r11-ocde-brecha"]
     },
     {
       "id": "edad-real-de-jubilacion-65",
@@ -338,7 +338,12 @@
       ],
       "revisionActuarial": "pendiente",
       "preguntaActuarial": "Comprobar la sensibilidad de las tasas de pobreza al umbral y a la escala de equivalencia, el tratamiento de la vivienda en propiedad y otro patrimonio, y la comparabilidad del indicador AROPE de Eurostat con el OAIP de la OCDE.",
-      "afirmacionesPorRevisar": ["web-mitos-pobreza"]
+      "afirmacionesPorRevisar": [
+        "web-mitos-pobreza",
+        "web-mitos-r11-pobreza-eurostat",
+        "web-mitos-r11-pobreza-ine",
+        "web-mitos-r11-pobreza-misma-fuente"
+      ]
     },
     {
       "id": "pensiones-sustituyen-casi-todo-el-salario",
@@ -492,6 +497,42 @@
       "preguntaActuarial": "Comprobar la contribución relativa de fecundidad, mortalidad, migración y empleo a la tasa de dependencia y al gasto en pensiones (análisis de sensibilidad del Ageing Report y variantes de EUROPOP2025) y qué hipótesis de empleo y productividad hacen falta para pasar de la dependencia demográfica a la económica.",
       "respuestaActuarial": "Tanda 3, parte B, n.º 29",
       "afirmacionesPorRevisar": []
+    },
+    {
+      "id": "mas-cotizantes-sistema-mas-sano",
+      "enunciado": "«Cuantos más cotizantes por pensionista, más sano está el sistema de pensiones.»",
+      "datos": [
+        "sistema/mites-series-afiliados-pensiones.json",
+        "sistema/garvey-balance-actuarial.json#ratio-cotizantes-pensionistas-2018",
+        "sistema/garvey-balance-actuarial.json#indicador-solvencia-2018"
+      ],
+      "definiciones": [
+        {
+          "nombre": "Afiliados por pensión, serie larga",
+          "definicionId": "afiliados-por-pension-serie-larga"
+        },
+        {
+          "nombre": "Indicador de solvencia (según los autores citados)",
+          "literal": "Cociente entre los activos y los pasivos del balance actuarial del sistema; los autores consideran solvente un sistema cuando es igual o mayor que uno. Es una definición de esos autores, no una cifra oficial del sistema.",
+          "datos": ["sistema/garvey-balance-actuarial.json#definicion-indicador-solvencia"]
+        },
+        {
+          "nombre": "Relación entre cotizantes y pensionistas (según los autores citados)",
+          "literal": "La cifra que da la tabla 7 del documento de los autores. Esta web no ha comprobado cómo la construyen, por lo que no la compara con el cociente de afiliados por pensión.",
+          "datos": ["sistema/garvey-balance-actuarial.json#ratio-cotizantes-pensionistas-2018"]
+        }
+      ],
+      "noSePuedeConcluir": [
+        "Si el sistema es más o menos sano: depende del indicador que se use. Esta tarjeta recoge un indicador y la lectura de unos autores, sin adoptarla.",
+        "Que el resultado de los autores valga para otros años o para otras hipótesis: se refiere al periodo de su tabla y a sus hipótesis de valoración, y su documento muestra que el indicador cambia con ellas.",
+        "Qué relación hay entre el cociente de afiliados por pensión de esta web y la relación entre cotizantes y pensionistas de los autores: las dos cuentan cosas distintas."
+      ],
+      "faltan": [
+        "El artículo publicado de los mismos autores, que no se ha podido leer: la tarjeta se apoya en su documento de trabajo."
+      ],
+      "revisionActuarial": "pendiente",
+      "preguntaActuarial": "Comprobar en el artículo publicado de Garvey, Pérez-Salamero González, Ventura-Marco y Vidal-Meliá (Public Money & Management, 2023) que dice lo mismo que su documento de trabajo, la definición de la relación entre cotizantes y pensionistas de su tabla 7 y las hipótesis de valoración (tipo de descuento y revalorización de las pensiones en curso); decidir si la atribución es adecuada.",
+      "afirmacionesPorRevisar": ["web-mitos-r11-solvencia-contrasintuitivo"]
     }
   ]
 }

@@ -13,7 +13,8 @@ OUT = f'{REPO}/data/mitos'
 
 def M(id_, enunciado, datos, definiciones, no_concluir, pregunta, faltan=None):
     m = {'id': id_, 'enunciado': enunciado, 'datos': datos,
-         'definiciones': [{'nombre': n, 'literal': l, **({'datos': d} if d else {})} for n, l, d in definiciones],
+         'definiciones': [({'nombre': n, 'literal': l, **({'datos': d} if d else {})} if l is not None else {'nombre': n, 'definicionId': d})
+                          for n, l, d in definiciones],
          'noSePuedeConcluir': no_concluir}
     if faltan:
         m['faltan'] = faltan
@@ -118,6 +119,16 @@ MITOS = [
        ('Dependencia económica', 'Relaciones entre población inactiva y empleada que publica el Ageing Report 2024 (tablas II.1.61 a II.1.63), que incorporan hipótesis de empleo.', None)],
       ['Que los nacimientos determinen por sí solos la sostenibilidad: el gasto depende también de la mortalidad, la migración, el empleo, la productividad y las reglas de cálculo.', 'El efecto de una variación de la fecundidad en el PIB no se puede estimar con los datos de la web sin un modelo.'],
       'Comprobar la contribución relativa de fecundidad, mortalidad, migración y empleo a la tasa de dependencia y al gasto en pensiones (análisis de sensibilidad del Ageing Report y variantes de EUROPOP2025) y qué hipótesis de empleo y productividad hacen falta para pasar de la dependencia demográfica a la económica.'),
+    M('mas-cotizantes-sistema-mas-sano', '«Cuantos más cotizantes por pensionista, más sano está el sistema de pensiones.»',
+      ['sistema/mites-series-afiliados-pensiones.json', 'sistema/garvey-balance-actuarial.json#ratio-cotizantes-pensionistas-2018', 'sistema/garvey-balance-actuarial.json#indicador-solvencia-2018'],
+      [('Afiliados por pensión, serie larga', None, 'afiliados-por-pension-serie-larga'),
+       ('Indicador de solvencia (según los autores citados)', 'Cociente entre los activos y los pasivos del balance actuarial del sistema; los autores consideran solvente un sistema cuando es igual o mayor que uno. Es una definición de esos autores, no una cifra oficial del sistema.', ['sistema/garvey-balance-actuarial.json#definicion-indicador-solvencia']),
+       ('Relación entre cotizantes y pensionistas (según los autores citados)', 'La cifra que da la tabla 7 del documento de los autores. Esta web no ha comprobado cómo la construyen, por lo que no la compara con el cociente de afiliados por pensión.', ['sistema/garvey-balance-actuarial.json#ratio-cotizantes-pensionistas-2018'])],
+      ['Si el sistema es más o menos sano: depende del indicador que se use. Esta tarjeta recoge un indicador y la lectura de unos autores, sin adoptarla.',
+       'Que el resultado de los autores valga para otros años o para otras hipótesis: se refiere al periodo de su tabla y a sus hipótesis de valoración, y su documento muestra que el indicador cambia con ellas.',
+       'Qué relación hay entre el cociente de afiliados por pensión de esta web y la relación entre cotizantes y pensionistas de los autores: las dos cuentan cosas distintas.'],
+      'Comprobar en el artículo publicado de Garvey, Pérez-Salamero González, Ventura-Marco y Vidal-Meliá (Public Money & Management, 2023) que dice lo mismo que su documento de trabajo, la definición de la relación entre cotizantes y pensionistas de su tabla 7 y las hipótesis de valoración (tipo de descuento y revalorización de las pensiones en curso); decidir si la atribución es adecuada.',
+      ['El artículo publicado de los mismos autores, que no se ha podido leer: la tarjeta se apoya en su documento de trabajo.']),
 ]
 
 
@@ -218,7 +229,7 @@ def main():
     afirmaciones_por_revisar()
     os.makedirs(OUT, exist_ok=True)
     out = {'tipo': 'mitos', 'id': 'afirmaciones-circulantes', 'title': 'Catálogo de afirmaciones frecuentes sobre las pensiones en España: datos y definiciones, sin veredicto',
-           'description': 'Doce afirmaciones que circulan sobre las pensiones, formuladas de forma neutral. Para cada una: los datos de /data que permiten contrastarla, las definiciones alternativas que condicionan el resultado y lo que NO se puede concluir con los datos disponibles. '
+           'description': 'Trece afirmaciones que circulan sobre las pensiones, formuladas de forma neutral. Para cada una: los datos de /data que permiten contrastarla, las definiciones alternativas que condicionan el resultado y lo que NO se puede concluir con los datos disponibles. '
                           'El catálogo no emite veredictos (verdadero o falso). Cada afirmación indica si su revisión actuarial está pendiente (con una pregunta concreta) o revisada (con la referencia a la respuesta).',
            'mitos': MITOS}
     destino = sys.argv[1] if len(sys.argv) > 1 else f'{OUT}/afirmaciones-circulantes.json'

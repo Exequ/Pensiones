@@ -10,9 +10,14 @@ import { describe, expect, it } from 'vitest';
 import { buscarSeccion } from '../secciones';
 import { definicionPorId } from '../../contenido/definiciones';
 import { catalogo, datosMitos } from './datos-mitos';
+import CuerpoPobreza from './CuerpoPobreza';
+import CuerpoSolvencia from './CuerpoSolvencia';
 import MitosYRealidades from './Pagina';
 import { mitoPendienteDeRevision } from './revision';
 import { TARJETAS } from './tarjetas';
+
+/** Tarjetas sin gráficos propios hasta que se descarga su cuerpo diferido. */
+const CON_CUERPO_DIFERIDO = ['mas-cotizantes-sistema-mas-sano'];
 
 function pintar() {
   return render(
@@ -53,11 +58,14 @@ describe('página «Mitos y realidades»', () => {
           d.definicionId === undefined ? d.nombre : definicionPorId(d.definicionId).termino,
         ),
       );
-      expect(
-        t.querySelectorAll('.como-leerlo').length,
-        `«Cómo leerlo» de ${mito.id}`,
-      ).toBeGreaterThan(0);
-      expect(t.querySelector('.linea-fuente'), `fuente de ${mito.id}`).not.toBeNull();
+      // Las tarjetas cuyo cuerpo es diferido (fase R11) se comprueban aparte, con su cuerpo.
+      if (!CON_CUERPO_DIFERIDO.includes(mito.id)) {
+        expect(
+          t.querySelectorAll('.como-leerlo').length,
+          `«Cómo leerlo» de ${mito.id}`,
+        ).toBeGreaterThan(0);
+        expect(t.querySelector('.linea-fuente'), `fuente de ${mito.id}`).not.toBeNull();
+      }
       expect(t.textContent).toContain('Qué se puede medir');
       expect(t.textContent).toContain('Definiciones alternativas');
       expect(t.textContent).toContain('Qué no se puede concluir con los datos');
@@ -139,6 +147,35 @@ describe('página «Mitos y realidades»', () => {
       if (mito.revisionActuarial === 'revisada')
         expect(mito.respuestaActuarial, mito.id).toMatch(/\S/);
     }
+  });
+});
+
+describe('cuerpos diferidos (fase R11)', () => {
+  it('los gráficos de pobreza llevan una sola fuente por gráfico, su definición y «Cómo leerlo»', () => {
+    const { container } = render(
+      <MemoryRouter>
+        <CuerpoPobreza />
+      </MemoryRouter>,
+    );
+    expect(container.querySelectorAll('figure').length).toBe(3);
+    expect(container.querySelectorAll('.definicion').length).toBe(2);
+    expect(container.querySelectorAll('.como-leerlo').length).toBeGreaterThan(0);
+    for (const f of container.querySelectorAll('figure')) {
+      expect(f.querySelector('figcaption'), f.textContent).not.toBeNull();
+    }
+  });
+
+  it('la tarjeta «más cotizantes, sistema más sano» atribuye la lectura y no la adopta', () => {
+    const { container } = render(
+      <MemoryRouter>
+        <CuerpoSolvencia />
+      </MemoryRouter>,
+    );
+    const texto = container.textContent;
+    expect(texto).toContain('Garvey');
+    expect(texto).toMatch(/esta web no la adopta/);
+    expect(container.querySelectorAll('table').length).toBeGreaterThan(0);
+    expect(container.querySelector('.linea-fuente')).not.toBeNull();
   });
 });
 

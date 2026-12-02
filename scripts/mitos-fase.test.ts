@@ -15,7 +15,11 @@ import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import path from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { ArchivoDatos, ArchivoMitos } from '../src/engine/esquema-datos.ts';
-import { FICHEROS_MITOS, FICHEROS_POBREZA } from '../src/modules/mitos-y-realidades/ficheros.ts';
+import {
+  FICHEROS_GARVEY,
+  FICHEROS_MITOS,
+  FICHEROS_POBREZA,
+} from '../src/modules/mitos-y-realidades/ficheros.ts';
 import { SECCIONES } from '../src/modules/secciones.ts';
 import { textosConCifras } from './lib/textos-con-cifras.ts';
 import { valoracionesEn, veredictosEn } from './lib/valoraciones.ts';
@@ -45,7 +49,7 @@ describe('procedencia de los ficheros que usa la página', () => {
   it('el catálogo de afirmaciones se valida con su esquema', () => {
     expect(
       ArchivoMitos.parse(JSON.parse(leer('data/mitos/afirmaciones-circulantes.json'))).mitos,
-    ).toHaveLength(12);
+    ).toHaveLength(13);
   });
 
   const importesDeData = (ruta: string) =>
@@ -53,25 +57,34 @@ describe('procedencia de los ficheros que usa la página', () => {
 
   it('ningún componente de la página importa /data directamente', () => {
     for (const ruta of fuentesDe) {
-      if (ruta.endsWith('/datos-mitos.ts') || ruta.endsWith('/datos-pobreza.ts')) continue;
+      if (
+        ['/datos-mitos.ts', '/datos-pobreza.ts', '/datos-garvey.ts'].some((f) => ruta.endsWith(f))
+      )
+        continue;
       expect(importesDeData(ruta), ruta).toEqual([]);
     }
   });
 
-  it('datos-pobreza.ts (carga diferida) importa exactamente los ficheros que declara', () => {
-    const importados = importesDeData(`${DIR}/datos-pobreza.ts`)
-      .map((r) => r.replace(/^(\.\.\/)+/, ''))
-      .sort();
-    expect(importados).toEqual([...FICHEROS_POBREZA].sort());
-    for (const ruta of FICHEROS_POBREZA) {
-      const a = ArchivoDatos.parse(JSON.parse(leer(ruta)));
-      for (const e of [...(a.series ?? []), ...(a.data ?? [])]) {
-        expect(e.source.url, e.id).toMatch(/^https:\/\//);
-        expect(e.fetchedAt, e.id).toBeTruthy();
-        expect(confianzas, e.id).toContain(e.confidence);
+  it.each([
+    ['datos-pobreza.ts', FICHEROS_POBREZA],
+    ['datos-garvey.ts', FICHEROS_GARVEY],
+  ] as const)(
+    '%s (carga diferida) importa exactamente los ficheros que declara',
+    (modulo, declarados) => {
+      const importados = importesDeData(`${DIR}/${modulo}`)
+        .map((r) => r.replace(/^(\.\.\/)+/, ''))
+        .sort();
+      expect(importados).toEqual([...declarados].sort());
+      for (const ruta of declarados) {
+        const a = ArchivoDatos.parse(JSON.parse(leer(ruta)));
+        for (const e of [...(a.series ?? []), ...(a.data ?? [])]) {
+          expect(e.source.url, e.id).toMatch(/^https:\/\//);
+          expect(e.fetchedAt, e.id).toBeTruthy();
+          expect(confianzas, e.id).toContain(e.confidence);
+        }
       }
-    }
-  });
+    },
+  );
 
   it('datos-mitos.ts importa exactamente los ficheros que declara', () => {
     const importados = importesDeData(`${DIR}/datos-mitos.ts`)
@@ -88,6 +101,7 @@ describe('sin cifras escritas a mano en los textos de la página', () => {
     (r) =>
       !r.endsWith('/datos-mitos.ts') &&
       !r.endsWith('/datos-pobreza.ts') &&
+      !r.endsWith('/datos-garvey.ts') &&
       !r.endsWith('/ficheros.ts') &&
       !r.endsWith('/ids-datos.ts'),
   );
@@ -168,7 +182,10 @@ describe('catálogo de afirmaciones y tarjetas', () => {
       expect(m?.revisionActuarial, id).toBe('revisada');
       expect(m?.respuestaActuarial, id).toBe(respuesta);
     }
-    const pendientes = catalogo.mitos.filter((m) => m.revisionActuarial === 'pendiente');
+    // La afirmación nueva de la fase R11 («más cotizantes, sistema más sano») no está en la tanda 3.
+    const pendientes = catalogo.mitos.filter(
+      (m) => m.revisionActuarial === 'pendiente' && m.id !== 'mas-cotizantes-sistema-mas-sano',
+    );
     expect(pendientes.map((m) => m.id).sort()).toEqual(
       filas
         .filter((f) => f.estado === 'pendiente')
@@ -252,6 +269,8 @@ describe('claims de la página en docs/claims-web.json', () => {
           expect(m.afirmacionesPorRevisar, c.id).toContain(c.id);
           continue;
         }
+        // Las nuevas de la fase R11 que reutilizan datos de otras páginas no requieren revisión propia.
+        if (c.id.startsWith('web-mitos-r11-') && c.revisionActuarial === 'no-requiere') continue;
         expect(c.revisionActuarial, c.id).toBe(m.revisionActuarial);
         if (m.revisionActuarial === 'revisada') {
           expect(c.respuestaActuarial, c.id).toBe(m.respuestaActuarial);

@@ -1,0 +1,168 @@
+{
+  "tipo": "datos",
+  "id": "garvey-balance-actuarial",
+  "title": "Balance actuarial del sistema español: relación cotizantes/pensionistas e indicador de solvencia (Garvey et al., documento de trabajo de 2021)",
+  "description": "Lo que dice el documento de trabajo de Garvey, Pérez-Salamero González, Ventura-Marco y Vidal-Meliá sobre el comportamiento del indicador de solvencia del sistema español de pensiones frente a la relación entre cotizantes y pensionistas, con sus hipótesis y los valores de su tabla 7. Fuente académica atribuida a los autores.",
+  "data": [
+    {
+      "id": "relacion-contrasintuitiva",
+      "value": "Los autores señalan que el indicador de solvencia empeora aunque mejora la relación entre cotizantes y pensionistas.",
+      "unit": "texto",
+      "period": "2018",
+      "source": {
+        "title": "Garvey, A. M.; Pérez-Salamero González, J. M.; Ventura-Marco, M.; Vidal-Meliá, C.: «From “Table 29” to the actuarial balance sheet: is it really that big a leap?», documento de trabajo del ICAE n.º 2105 (marzo de 2021)",
+        "publisher": "Instituto Complutense de Análisis Económico (ICAE), Universidad Complutense de Madrid",
+        "url": "https://docta.ucm.es/entities/publication/e14015d6-dcbb-42c6-8608-b1de3fe3dfaf"
+      },
+      "fetchedAt": "2026-12-02",
+      "confidence": "media",
+      "quote": "One thing we see that seems counterintuitive is that the solvency index worsens despite the fact that the ratio of contributors to pensioners improves over the period (Row 4 in Tables 7 and A2). This goes against the widely held belief that when this ratio improves, the system’s financial health improves due to the increase in its income and liquidity.",
+      "location": "Apartado de resultados del caso de España, página 26 del PDF",
+      "notes": "Resultado de los autores para el periodo de la tabla 7. Descargado en la sesión el 2026-12-02 de https://docta.ucm.es/bitstreams/a4f92ad2-a4ed-4fb3-b1d0-37e7d7db2ff3/download (SHA-256 del fichero leído: e771287eaaaddfbc63878a31a89637535a84f3454d3695482d4e150709e72783). Texto de la fuente en inglés. Es un documento de trabajo; el artículo publicado de los mismos autores (Public Money & Management, 2023) no se ha podido leer."
+    },
+    {
+      "id": "explicacion-desequilibrio",
+      "value": "Los autores lo atribuyen a un desequilibrio actuarial estructural del sistema.",
+      "unit": "texto",
+      "period": "2018",
+      "source": {
+        "title": "Garvey, A. M.; Pérez-Salamero González, J. M.; Ventura-Marco, M.; Vidal-Meliá, C.: «From “Table 29” to the actuarial balance sheet: is it really that big a leap?», documento de trabajo del ICAE n.º 2105 (marzo de 2021)",
+        "publisher": "Instituto Complutense de Análisis Económico (ICAE), Universidad Complutense de Madrid",
+        "url": "https://docta.ucm.es/entities/publication/e14015d6-dcbb-42c6-8608-b1de3fe3dfaf"
+      },
+      "fetchedAt": "2026-12-02",
+      "confidence": "media",
+      "quote": "This would be true if the system were actuarially balanced, i.e. if there were an equilibrium between the contributions that an individual is expected to make over the course of their working life and the benefits they will receive. The Spanish system suffers from a structural actuarial imbalance insofar as the relation between expected contributions and expected benefits “yields” too high an implicit internal rate of return (IRR) for the contributor.",
+      "location": "Apartado de resultados del caso de España, página 26 del PDF",
+      "notes": "Explicación de los autores, no un dato. Descargado en la sesión el 2026-12-02 de https://docta.ucm.es/bitstreams/a4f92ad2-a4ed-4fb3-b1d0-37e7d7db2ff3/download (SHA-256 del fichero leído: e771287eaaaddfbc63878a31a89637535a84f3454d3695482d4e150709e72783). Texto de la fuente en inglés. Es un documento de trabajo; el artículo publicado de los mismos autores (Public Money & Management, 2023) no se ha podido leer."
+    },
+    {
+      "id": "periodo-y-supuestos",
+      "value": "Resultados con las hipótesis de mejor estimación de los autores, para el periodo que indican.",
+      "unit": "texto",
+      "period": "2018",
+      "source": {
+        "title": "Garvey, A. M.; Pérez-Salamero González, J. M.; Ventura-Marco, M.; Vidal-Meliá, C.: «From “Table 29” to the actuarial balance sheet: is it really that big a leap?», documento de trabajo del ICAE n.º 2105 (marzo de 2021)",
+        "publisher": "Instituto Complutense de Análisis Económico (ICAE), Universidad Complutense de Madrid",
+        "url": "https://docta.ucm.es/entities/publication/e14015d6-dcbb-42c6-8608-b1de3fe3dfaf"
+      },
+      "fetchedAt": "2026-12-02",
+      "confidence": "media",
+      "quote": "According to our best estimate assumptions, it can be said that the Spanish pension system is partially insolvent because only part of the pension entitlements is backed up by assets, and that the system's sustainability has markedly deteriorated over the period 2015-2018.",
+      "location": "Resumen (abstract), primera página del PDF",
+      "notes": "La hipótesis de descuento se cita en el dato «tipo-de-descuento». Descargado en la sesión el 2026-12-02 de https://docta.ucm.es/bitstreams/a4f92ad2-a4ed-4fb3-b1d0-37e7d7db2ff3/download (SHA-256 del fichero leído: e771287eaaaddfbc63878a31a89637535a84f3454d3695482d4e150709e72783). Texto de la fuente en inglés. Es un documento de trabajo; el artículo publicado de los mismos autores (Public Money & Management, 2023) no se ha podido leer."
+    },
+    {
+      "id": "tipo-de-descuento",
+      "value": "Tipo de descuento de la valoración: el crecimiento medio anual del PIB de los años previos a la fecha de valoración.",
+      "unit": "texto",
+      "period": "2018",
+      "source": {
+        "title": "Garvey, A. M.; Pérez-Salamero González, J. M.; Ventura-Marco, M.; Vidal-Meliá, C.: «From “Table 29” to the actuarial balance sheet: is it really that big a leap?», documento de trabajo del ICAE n.º 2105 (marzo de 2021)",
+        "publisher": "Instituto Complutense de Análisis Económico (ICAE), Universidad Complutense de Madrid",
+        "url": "https://docta.ucm.es/entities/publication/e14015d6-dcbb-42c6-8608-b1de3fe3dfaf"
+      },
+      "fetchedAt": "2026-12-02",
+      "confidence": "media",
+      "quote": "the rate of average annual GDP growth for the 27 years immediately prior to the date the ABS was compiled is used as the discount rate.",
+      "location": "Apartado de resultados del caso de España, página 23 del PDF",
+      "notes": "Hipótesis de los autores. Descargado en la sesión el 2026-12-02 de https://docta.ucm.es/bitstreams/a4f92ad2-a4ed-4fb3-b1d0-37e7d7db2ff3/download (SHA-256 del fichero leído: e771287eaaaddfbc63878a31a89637535a84f3454d3695482d4e150709e72783). Texto de la fuente en inglés. Es un documento de trabajo; el artículo publicado de los mismos autores (Public Money & Management, 2023) no se ha podido leer."
+    },
+    {
+      "id": "definicion-indicador-solvencia",
+      "value": "El indicador de solvencia es el cociente entre los activos y los pasivos del sistema.",
+      "unit": "texto",
+      "period": "2018",
+      "source": {
+        "title": "Garvey, A. M.; Pérez-Salamero González, J. M.; Ventura-Marco, M.; Vidal-Meliá, C.: «From “Table 29” to the actuarial balance sheet: is it really that big a leap?», documento de trabajo del ICAE n.º 2105 (marzo de 2021)",
+        "publisher": "Instituto Complutense de Análisis Económico (ICAE), Universidad Complutense de Madrid",
+        "url": "https://docta.ucm.es/entities/publication/e14015d6-dcbb-42c6-8608-b1de3fe3dfaf"
+      },
+      "fetchedAt": "2026-12-02",
+      "confidence": "media",
+      "quote": "The system’s solvency indicator is the ratio between its assets and liabilities",
+      "location": "Apartado de metodología, página 11 del PDF",
+      "notes": "Definición de los autores. Descargado en la sesión el 2026-12-02 de https://docta.ucm.es/bitstreams/a4f92ad2-a4ed-4fb3-b1d0-37e7d7db2ff3/download (SHA-256 del fichero leído: e771287eaaaddfbc63878a31a89637535a84f3454d3695482d4e150709e72783). Texto de la fuente en inglés. Es un documento de trabajo; el artículo publicado de los mismos autores (Public Money & Management, 2023) no se ha podido leer."
+    },
+    {
+      "id": "criterio-solvencia",
+      "value": "Un sistema es solvente en la fecha de valoración si ese cociente es igual o mayor que uno.",
+      "unit": "texto",
+      "period": "2018",
+      "source": {
+        "title": "Garvey, A. M.; Pérez-Salamero González, J. M.; Ventura-Marco, M.; Vidal-Meliá, C.: «From “Table 29” to the actuarial balance sheet: is it really that big a leap?», documento de trabajo del ICAE n.º 2105 (marzo de 2021)",
+        "publisher": "Instituto Complutense de Análisis Económico (ICAE), Universidad Complutense de Madrid",
+        "url": "https://docta.ucm.es/entities/publication/e14015d6-dcbb-42c6-8608-b1de3fe3dfaf"
+      },
+      "fetchedAt": "2026-12-02",
+      "confidence": "media",
+      "quote": "system is said to be solvent at the valuation date when the ratio between its assets and liabilities is equal to or greater than 1.",
+      "location": "Apartado de metodología, página 10 del PDF",
+      "notes": "Definición de los autores. Descargado en la sesión el 2026-12-02 de https://docta.ucm.es/bitstreams/a4f92ad2-a4ed-4fb3-b1d0-37e7d7db2ff3/download (SHA-256 del fichero leído: e771287eaaaddfbc63878a31a89637535a84f3454d3695482d4e150709e72783). Texto de la fuente en inglés. Es un documento de trabajo; el artículo publicado de los mismos autores (Public Money & Management, 2023) no se ha podido leer."
+    },
+    {
+      "id": "ratio-cotizantes-pensionistas-2017",
+      "value": 2.11,
+      "unit": "cotizantes por pensionista",
+      "period": "2017",
+      "source": {
+        "title": "Garvey, A. M.; Pérez-Salamero González, J. M.; Ventura-Marco, M.; Vidal-Meliá, C.: «From “Table 29” to the actuarial balance sheet: is it really that big a leap?», documento de trabajo del ICAE n.º 2105 (marzo de 2021)",
+        "publisher": "Instituto Complutense de Análisis Económico (ICAE), Universidad Complutense de Madrid",
+        "url": "https://docta.ucm.es/entities/publication/e14015d6-dcbb-42c6-8608-b1de3fe3dfaf"
+      },
+      "fetchedAt": "2026-12-02",
+      "confidence": "media",
+      "quote": "Table 7: ABS and IS indicators for 2017 and 2018",
+      "location": "Tabla 7, filas 4 y 6, página 24 del PDF",
+      "notes": "Valor que da la tabla; los autores lo calculan con sus hipótesis de mejor estimación. Descargado en la sesión el 2026-12-02 de https://docta.ucm.es/bitstreams/a4f92ad2-a4ed-4fb3-b1d0-37e7d7db2ff3/download (SHA-256 del fichero leído: e771287eaaaddfbc63878a31a89637535a84f3454d3695482d4e150709e72783). Texto de la fuente en inglés. Es un documento de trabajo; el artículo publicado de los mismos autores (Public Money & Management, 2023) no se ha podido leer."
+    },
+    {
+      "id": "ratio-cotizantes-pensionistas-2018",
+      "value": 2.15,
+      "unit": "cotizantes por pensionista",
+      "period": "2018",
+      "source": {
+        "title": "Garvey, A. M.; Pérez-Salamero González, J. M.; Ventura-Marco, M.; Vidal-Meliá, C.: «From “Table 29” to the actuarial balance sheet: is it really that big a leap?», documento de trabajo del ICAE n.º 2105 (marzo de 2021)",
+        "publisher": "Instituto Complutense de Análisis Económico (ICAE), Universidad Complutense de Madrid",
+        "url": "https://docta.ucm.es/entities/publication/e14015d6-dcbb-42c6-8608-b1de3fe3dfaf"
+      },
+      "fetchedAt": "2026-12-02",
+      "confidence": "media",
+      "quote": "Table 7: ABS and IS indicators for 2017 and 2018",
+      "location": "Tabla 7, filas 4 y 6, página 24 del PDF",
+      "notes": "Valor que da la tabla; los autores lo calculan con sus hipótesis de mejor estimación. Descargado en la sesión el 2026-12-02 de https://docta.ucm.es/bitstreams/a4f92ad2-a4ed-4fb3-b1d0-37e7d7db2ff3/download (SHA-256 del fichero leído: e771287eaaaddfbc63878a31a89637535a84f3454d3695482d4e150709e72783). Texto de la fuente en inglés. Es un documento de trabajo; el artículo publicado de los mismos autores (Public Money & Management, 2023) no se ha podido leer."
+    },
+    {
+      "id": "indicador-solvencia-2017",
+      "value": 0.7839,
+      "unit": "cociente activos/pasivos (0 a 1)",
+      "period": "2017",
+      "source": {
+        "title": "Garvey, A. M.; Pérez-Salamero González, J. M.; Ventura-Marco, M.; Vidal-Meliá, C.: «From “Table 29” to the actuarial balance sheet: is it really that big a leap?», documento de trabajo del ICAE n.º 2105 (marzo de 2021)",
+        "publisher": "Instituto Complutense de Análisis Económico (ICAE), Universidad Complutense de Madrid",
+        "url": "https://docta.ucm.es/entities/publication/e14015d6-dcbb-42c6-8608-b1de3fe3dfaf"
+      },
+      "fetchedAt": "2026-12-02",
+      "confidence": "media",
+      "quote": "Table 7: ABS and IS indicators for 2017 and 2018",
+      "location": "Tabla 7, filas 4 y 6, página 24 del PDF",
+      "notes": "Valor que da la tabla; los autores lo calculan con sus hipótesis de mejor estimación. Descargado en la sesión el 2026-12-02 de https://docta.ucm.es/bitstreams/a4f92ad2-a4ed-4fb3-b1d0-37e7d7db2ff3/download (SHA-256 del fichero leído: e771287eaaaddfbc63878a31a89637535a84f3454d3695482d4e150709e72783). Texto de la fuente en inglés. Es un documento de trabajo; el artículo publicado de los mismos autores (Public Money & Management, 2023) no se ha podido leer."
+    },
+    {
+      "id": "indicador-solvencia-2018",
+      "value": 0.7757,
+      "unit": "cociente activos/pasivos (0 a 1)",
+      "period": "2018",
+      "source": {
+        "title": "Garvey, A. M.; Pérez-Salamero González, J. M.; Ventura-Marco, M.; Vidal-Meliá, C.: «From “Table 29” to the actuarial balance sheet: is it really that big a leap?», documento de trabajo del ICAE n.º 2105 (marzo de 2021)",
+        "publisher": "Instituto Complutense de Análisis Económico (ICAE), Universidad Complutense de Madrid",
+        "url": "https://docta.ucm.es/entities/publication/e14015d6-dcbb-42c6-8608-b1de3fe3dfaf"
+      },
+      "fetchedAt": "2026-12-02",
+      "confidence": "media",
+      "quote": "Table 7: ABS and IS indicators for 2017 and 2018",
+      "location": "Tabla 7, filas 4 y 6, página 24 del PDF",
+      "notes": "Valor que da la tabla; los autores lo calculan con sus hipótesis de mejor estimación. Descargado en la sesión el 2026-12-02 de https://docta.ucm.es/bitstreams/a4f92ad2-a4ed-4fb3-b1d0-37e7d7db2ff3/download (SHA-256 del fichero leído: e771287eaaaddfbc63878a31a89637535a84f3454d3695482d4e150709e72783). Texto de la fuente en inglés. Es un documento de trabajo; el artículo publicado de los mismos autores (Public Money & Management, 2023) no se ha podido leer."
+    }
+  ]
+}

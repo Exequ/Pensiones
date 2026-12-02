@@ -12,6 +12,7 @@ export const FICHEROS_MITOS = [
   'data/demografia/proyecciones-hipotesis.json',
   'data/internacional/eurostat-espana.json',
   'data/internacional/ocde-espana.json',
+  'data/internacional/ocde-estudio-espana-2025-pensiones.json',
   'data/mitos/afirmaciones-circulantes.json',
   'data/parametros/carrera-jubilacion-65.json',
   'data/parametros/edad-ordinaria-jubilacion.json',
@@ -33,3 +34,6 @@ export const FICHEROS_POBREZA = [
   'data/internacional/eurostat-pobreza-edad.json',
   'data/demografia/ine-ecv-pobreza-edad.json',
 ] as const;
+
+/** Fichero de /data de la tarjeta «más cotizantes, sistema más sano» (`datos-garvey.ts`, carga diferida; fase R11). */
+export const FICHEROS_GARVEY = ['data/sistema/garvey-balance-actuarial.json'] as const;

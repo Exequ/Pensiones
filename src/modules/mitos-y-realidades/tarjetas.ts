@@ -4,6 +4,7 @@ import { TarjetaIpc } from './TarjetaIpc';
 import { TarjetaGasto, TarjetaPobreza, TarjetaReposicion } from './TarjetasComparacion';
 import { TarjetaHucha, TarjetaImpuestos, TarjetaSaldo } from './TarjetasFondo';
 import { TarjetaCotizantes, TarjetaEdad, TarjetaJubilados } from './TarjetasPersonas';
+import { TarjetaSolvencia } from './TarjetaSolvencia';
 import { TarjetaNatalidad, TarjetaSostenibilidad } from './TarjetasSostenibilidad';
 
 interface PropsTarjeta {
@@ -26,4 +27,5 @@ export const TARJETAS: Readonly<Record<string, ComponentType<PropsTarjeta>>> = {
   'espana-gasta-mas-que-europa': TarjetaGasto,
   'pensiones-siempre-con-el-ipc': TarjetaIpc,
   'sin-nacimientos-no-hay-pensiones': TarjetaNatalidad,
+  'mas-cotizantes-sistema-mas-sano': TarjetaSolvencia,
 };
