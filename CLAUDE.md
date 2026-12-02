@@ -145,6 +145,9 @@ Playwright (colores calculados, sombras, radios, foco, 44 px, axe).
   borrado de la rama. El push a `main` despliega en GitHub Pages; hay que comprobar que el
   despliegue termina y que la URL responde.
 - Decisiones ante ambigüedades: la opción más sencilla, documentada en `docs/DECISIONES.md`.
+- Cada fase que cambie algo visible añade su entrada al registro de cambios
+  (`src/contenido/registro-cambios/registro-cambios.json`: fecha, tipo, páginas y texto para el
+  lector, sin nombres internos; `prs` con el número de la solicitud fusionada).
 
 ## h) Definición de «hecho»
 

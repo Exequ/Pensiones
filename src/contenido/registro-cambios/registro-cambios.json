@@ -1,0 +1,278 @@
+{
+  "descripcion": "Registro de cambios de la web, para quien la visita: una entrada por cambio relevante, con su fecha, el tipo (contenido, datos, función o corrección), las páginas afectadas y un texto breve en español llano, sin nombres internos ni de ficheros. «prs» es interno (no se muestra): números de las solicitudes de cambio fusionadas de las que procede la entrada; una prueba comprueba que la fecha coincide con la de su fusión. Cada fase que cambie algo visible añade aquí su entrada.",
+  "entradas": [
+    {
+      "fecha": "2026-12-02",
+      "tipo": "contenido",
+      "paginas": ["/fuentes", "/cambios", "/reformas"],
+      "texto": "Se publican las páginas «Fuentes», con todas las fuentes de la web agrupadas por organismo y las páginas en que se usa cada una, y «Registro de cambios». La cronología de «Reformas» incorpora nuevas normas."
+    },
+    {
+      "fecha": "2026-12-02",
+      "tipo": "correccion",
+      "paginas": [
+        "/mitos-y-realidades",
+        "/otros-sistemas",
+        "/financiacion-y-deficit",
+        "/hucha",
+        "/reformas",
+        "/como-se-calcula",
+        "/metodologia"
+      ],
+      "texto": "Se retiran de los textos las frases que hablaban de la postura de la propia web; se mantienen la atribución de cada lectura a quien la hace y los avisos que evitan malas lecturas de los datos.",
+      "prs": [65]
+    },
+    {
+      "fecha": "2026-12-02",
+      "tipo": "contenido",
+      "paginas": ["/escala-del-gasto"],
+      "texto": "Nueva página «Escala del gasto en pensiones»: expresa el gasto de cada función de las Administraciones Públicas, o un importe propio, como el tiempo de gasto en pensiones contributivas que tiene la misma cuantía, y los saldos de la Seguridad Social como porcentaje de los ingresos por impuestos.",
+      "prs": [64]
+    },
+    {
+      "fecha": "2026-12-02",
+      "tipo": "contenido",
+      "paginas": ["/mitos-y-realidades"],
+      "texto": "«Mitos y realidades» se amplía: más gráficos, datos de pobreza por edad, una lectura de la OCDE, una tarjeta sobre la relación entre cotizantes y pensionistas y la solvencia del sistema, y una etiqueta para las afirmaciones pendientes de revisión.",
+      "prs": [63]
+    },
+    {
+      "fecha": "2026-12-02",
+      "tipo": "contenido",
+      "paginas": ["/cotizantes-y-pensionistas"],
+      "texto": "«Cotizantes y pensionistas» añade la serie larga de afiliados por pensión del Ministerio de Trabajo, los afiliados por nacionalidad y el efecto sustitución (pensión media de las altas frente a la de las bajas).",
+      "prs": [62]
+    },
+    {
+      "fecha": "2026-11-30",
+      "tipo": "contenido",
+      "paginas": ["/otros-sistemas"],
+      "texto": "«Otros sistemas» se amplía con un glosario, el perímetro del gasto que mide cada fuente, fichas de Suecia, Italia, Estados Unidos y Canadá, preguntas de diseño comparadas, mecanismos de ajuste automático y fondos de reserva de otros países.",
+      "prs": [61]
+    },
+    {
+      "fecha": "2026-11-26",
+      "tipo": "contenido",
+      "paginas": ["/otros-sistemas"],
+      "texto": "«Otros sistemas» reúne sus definiciones en un módulo común, lleva las citas al desplegable «Fuentes» y muestra las fórmulas de los cálculos propios.",
+      "prs": [59]
+    },
+    {
+      "fecha": "2026-11-25",
+      "tipo": "contenido",
+      "paginas": ["/hucha"],
+      "texto": "«La hucha» reúne sus definiciones en un módulo común, lleva las citas al desplegable «Fuentes» y muestra las fórmulas de los cálculos propios.",
+      "prs": [58]
+    },
+    {
+      "fecha": "2026-11-23",
+      "tipo": "contenido",
+      "paginas": ["/financiacion-y-deficit"],
+      "texto": "«Financiación y déficit» explica cada definición de gasto y de déficit en un módulo común, que reutilizan otras páginas, y muestra sus fórmulas.",
+      "prs": [57]
+    },
+    {
+      "fecha": "2026-11-23",
+      "tipo": "contenido",
+      "paginas": ["/como-se-calcula"],
+      "texto": "«Cómo se calcula» añade las modalidades de la jubilación (anticipada, demorada, activa, flexible y parcial) y una tabla con el efecto de adelantar o retrasar la jubilación; las citas pasan al desplegable «Fuentes».",
+      "prs": [56]
+    },
+    {
+      "fecha": "2026-11-23",
+      "tipo": "contenido",
+      "paginas": ["/tipos-de-pension"],
+      "texto": "«Tipos de pensión» lleva las citas de la norma al desplegable «Fuentes» y muestra las fórmulas de forma legible.",
+      "prs": [55]
+    },
+    {
+      "fecha": "2026-11-20",
+      "tipo": "correccion",
+      "paginas": ["/tu-pension", "/como-se-calcula", "/metodologia"],
+      "texto": "Correcciones tras una revisión técnica de los datos y del cálculo: criterio de confianza de los datos y de los modelos, orden de aplicación de los límites en la orfandad y textos de algunas lecturas de la norma.",
+      "prs": [53]
+    },
+    {
+      "fecha": "2026-11-19",
+      "tipo": "funcion",
+      "paginas": [],
+      "texto": "Los gráficos se pueden ampliar a pantalla completa, con su tabla, su fuente y su explicación, y cada botón de fuente tiene un nombre propio.",
+      "prs": [52]
+    },
+    {
+      "fecha": "2026-11-19",
+      "tipo": "funcion",
+      "paginas": [],
+      "texto": "Nuevo menú agrupado por temas e índice «En esta página» en las páginas largas.",
+      "prs": [51]
+    },
+    {
+      "fecha": "2026-11-18",
+      "tipo": "funcion",
+      "paginas": [],
+      "texto": "Cada gráfico y cada tabla tiene un botón «Fuente» que abre el documento de origen, el organismo que lo publica y la cita.",
+      "prs": [50]
+    },
+    {
+      "fecha": "2026-11-17",
+      "tipo": "correccion",
+      "paginas": [],
+      "texto": "Los textos de toda la web se reescriben para citar las fuentes oficiales y no el trabajo interno de elaboración.",
+      "prs": [49]
+    },
+    {
+      "fecha": "2026-11-17",
+      "tipo": "contenido",
+      "paginas": ["/metodologia"],
+      "texto": "Se publica «Metodología»: de dónde salen los datos, cómo se comprueban, qué son las lecturas del motor de cálculo y los modelos de proyección, y cómo reproducir el trabajo.",
+      "prs": [48]
+    },
+    {
+      "fecha": "2026-11-17",
+      "tipo": "contenido",
+      "paginas": ["/reformas"],
+      "texto": "Se publica «Reformas»: cronología de las normas que han cambiado los parámetros de las pensiones contributivas, con una ficha por norma.",
+      "prs": [47]
+    },
+    {
+      "fecha": "2026-11-17",
+      "tipo": "contenido",
+      "paginas": ["/como-se-calcula"],
+      "texto": "Se publica «Cómo se calcula»: la cuantía de la jubilación, la incapacidad permanente, la viudedad y la orfandad, paso a paso y con ejemplos.",
+      "prs": [46]
+    },
+    {
+      "fecha": "2026-11-17",
+      "tipo": "datos",
+      "paginas": ["/tipos-de-pension", "/hucha", "/mitos-y-realidades"],
+      "texto": "Nuevos datos: la liquidación del presupuesto de la Seguridad Social del último ejercicio, los complementos por brecha de género y por maternidad y dos normas sobre la revalorización.",
+      "prs": [45]
+    },
+    {
+      "fecha": "2026-11-17",
+      "tipo": "contenido",
+      "paginas": ["/mitos-y-realidades"],
+      "texto": "Se publica «Mitos y realidades»: afirmaciones que circulan sobre las pensiones, con los datos y las definiciones que permiten contrastarlas.",
+      "prs": [44]
+    },
+    {
+      "fecha": "2026-11-16",
+      "tipo": "funcion",
+      "paginas": ["/tu-pension"],
+      "texto": "«Tu pensión» calcula también la pensión de viudedad y la de orfandad.",
+      "prs": [42]
+    },
+    {
+      "fecha": "2026-11-16",
+      "tipo": "correccion",
+      "paginas": ["/tu-pension"],
+      "texto": "Correcciones del motor de cálculo y de los textos tras una nueva revisión técnica.",
+      "prs": [39, 41]
+    },
+    {
+      "fecha": "2026-11-16",
+      "tipo": "contenido",
+      "paginas": ["/proyecciones"],
+      "texto": "El bloque financiero de «Proyecciones» añade escenarios de sensibilidad: qué cambia si cambian los supuestos de salarios o de precios.",
+      "prs": [37]
+    },
+    {
+      "fecha": "2026-11-16",
+      "tipo": "datos",
+      "paginas": ["/hucha"],
+      "texto": "«La hucha» incorpora las liquidaciones del presupuesto de años anteriores y las cifras del informe del Tribunal de Cuentas sobre los préstamos del Estado y el Fondo de Reserva.",
+      "prs": [36]
+    },
+    {
+      "fecha": "2026-11-15",
+      "tipo": "contenido",
+      "paginas": ["/otros-sistemas", "/tipos-de-pension"],
+      "texto": "Se publican «Otros sistemas», con la comparación internacional de gasto, edad de jubilación y tasa de reposición, y «Tipos de pensión», con las prestaciones, sus requisitos y cuántas pensiones hay de cada tipo.",
+      "prs": [32]
+    },
+    {
+      "fecha": "2026-11-15",
+      "tipo": "correccion",
+      "paginas": ["/proyecciones"],
+      "texto": "El bloque financiero de «Proyecciones» ajusta sus textos a lo que se ha podido verificar del modelo.",
+      "prs": [33, 34]
+    },
+    {
+      "fecha": "2026-11-14",
+      "tipo": "contenido",
+      "paginas": ["/proyecciones"],
+      "texto": "Se publica «Proyecciones», con los resultados de los modelos propios de población, pensiones, cotizantes y sistema financiero con la legislación actual congelada.",
+      "prs": [29, 30]
+    },
+    {
+      "fecha": "2026-11-14",
+      "tipo": "correccion",
+      "paginas": ["/tu-pension", "/financiacion-y-deficit", "/hucha", "/cotizantes-y-pensionistas"],
+      "texto": "Correcciones tras las primeras revisiones técnicas en «Tu pensión» y en las páginas de datos históricos.",
+      "prs": [27, 28]
+    },
+    {
+      "fecha": "2026-11-14",
+      "tipo": "contenido",
+      "paginas": ["/hucha"],
+      "texto": "«La hucha» sitúa el Fondo de Reserva frente a las transferencias del Estado y a la deuda de la Seguridad Social con el Estado.",
+      "prs": [25]
+    },
+    {
+      "fecha": "2026-11-14",
+      "tipo": "contenido",
+      "paginas": ["/financiacion-y-deficit", "/hucha", "/cotizantes-y-pensionistas"],
+      "texto": "Se publican las páginas de datos históricos y de situación actual del sistema: «Financiación y déficit», «La hucha» y «Cotizantes y pensionistas».",
+      "prs": [24]
+    },
+    {
+      "fecha": "2026-11-13",
+      "tipo": "funcion",
+      "paginas": ["/tu-pension"],
+      "texto": "«Tu pensión» permite elegir la prestación y calcula también la incapacidad permanente.",
+      "prs": [23]
+    },
+    {
+      "fecha": "2026-11-13",
+      "tipo": "funcion",
+      "paginas": ["/tu-pension"],
+      "texto": "«Tu pensión» muestra las lecturas alternativas de la norma con su efecto en el resultado y permite compartir la simulación con un enlace.",
+      "prs": [22]
+    },
+    {
+      "fecha": "2026-11-13",
+      "tipo": "funcion",
+      "paginas": ["/tu-pension"],
+      "texto": "«Tu pensión» admite una carrera de cotización por tramos, propone personas de ejemplo y dibuja las bases de cotización.",
+      "prs": [21]
+    },
+    {
+      "fecha": "2026-11-13",
+      "tipo": "contenido",
+      "paginas": ["/tu-pension"],
+      "texto": "Se publica «Tu pensión»: estimación de la pensión de jubilación ordinaria con una carrera de cotización simple, con el cálculo explicado paso a paso.",
+      "prs": [20]
+    },
+    {
+      "fecha": "2026-11-12",
+      "tipo": "funcion",
+      "paginas": [],
+      "texto": "Se construye el motor de cálculo de las pensiones contributivas (jubilación, incapacidad permanente, viudedad, orfandad y en favor de familiares), con mínimos, máximos y revalorización, que después usan «Tu pensión» y «Cómo se calcula».",
+      "prs": [11, 12, 13, 14]
+    },
+    {
+      "fecha": "2026-11-11",
+      "tipo": "datos",
+      "paginas": [],
+      "texto": "Se incorporan los primeros datos con su fuente: parámetros de la normativa, cronología de las reformas, prestaciones, estadísticas del sistema y de su financiación, demografía, macroeconomía, comparación internacional y el catálogo de afirmaciones que circulan.",
+      "prs": [2, 3, 4, 5, 6, 7, 8]
+    },
+    {
+      "fecha": "2026-11-11",
+      "tipo": "funcion",
+      "paginas": ["/"],
+      "texto": "Primera publicación de la web: portada, menú y páginas de sección todavía en construcción.",
+      "prs": [1]
+    }
+  ]
+}
