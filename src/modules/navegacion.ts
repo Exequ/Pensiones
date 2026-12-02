@@ -59,7 +59,7 @@ const DEFINICION: readonly DefinicionGrupo[] = [
   {
     id: 'comparar',
     titulo: 'Comparar y contrastar',
-    slugs: ['otros-sistemas', 'mitos-y-realidades'],
+    slugs: ['otros-sistemas', 'mitos-y-realidades', 'escala-del-gasto'],
   },
   { id: 'sobre-la-web', titulo: 'Sobre la web', slugs: ['metodologia', 'fuentes', 'cambios'] },
 ];

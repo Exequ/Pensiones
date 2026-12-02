@@ -65,6 +65,11 @@ const IDS_ESTABLES = [
   'diferencia-con-espana',
   'cociente-pension-media-salario-medio',
   'carrera-ininterrumpida-hasta-la-edad-menor',
+  // Fase RC («Escala del gasto en pensiones»).
+  'division-cofog',
+  'tiempo-equivalente-de-gasto-en-pensiones',
+  'recaudacion-por-impuestos-sec',
+  'saldo-sec-sobre-recaudacion',
 ] as const;
 
 /** Todos los textos visibles de una definición (término, párrafos, perímetro, criterio y fórmula). */
@@ -168,6 +173,8 @@ describe('módulo de definiciones', () => {
       'saldo-no-financiero-menos-transferencias',
       'saldo-presupuestario-no-financiero',
       'saldo-presupuestario-total',
+      'saldo-sec-sobre-recaudacion',
+      'tiempo-equivalente-de-gasto-en-pensiones',
     ]);
     for (const d of conFormula) {
       const f = d.formula!;

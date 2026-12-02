@@ -179,6 +179,23 @@ export const SECCIONES = [
     ],
   },
   {
+    slug: 'escala-del-gasto',
+    titulo: 'Escala del gasto en pensiones',
+    tituloNav: 'Escala del gasto',
+    resumen:
+      'Convierte un gasto anual en el tiempo de gasto en pensiones contributivas del mismo año que tiene la misma cuantía, en días, horas y minutos, para las divisiones del gasto de las Administraciones Públicas o para un importe propio, y expresa los saldos de la Seguridad Social como porcentaje de los ingresos por un impuesto. Es una escala de magnitud, con los perímetros y los criterios de cada cifra a la vista.',
+    previsto: [
+      'Las diez divisiones de la clasificación funcional del gasto de las Administraciones Públicas, por el orden de su código, como tiempo de gasto en pensiones del mismo año, en días, horas y minutos (disponible).',
+      'Selector de año, limitado a los años con el gasto de las diez divisiones y el gasto en pensiones, y selector de una sola división; el estado se guarda en la dirección de la página (disponible).',
+      'Un importe anual propio con su año de referencia, con el mismo cálculo y sin guardar lo escrito (disponible).',
+      'El gasto en pensiones del denominador es el contributivo con complemento a mínimos de la ejecución del presupuesto de la Seguridad Social, una sola serie; la página no ofrece otra (disponible).',
+      'Solo se convierten flujos anuales del mismo año: no se interpola ni se convierten saldos como la deuda o el valor de un fondo (disponible).',
+      'Todas las definiciones de saldo de la Seguridad Social como porcentaje de los ingresos por cuatro categorías de impuestos, cuando el año y el criterio de registro coinciden; las que usan otro criterio figuran como no convertibles (disponible).',
+      'Ingresos por impuestos con el criterio de caja de la Agencia Tributaria y con los derechos reconocidos del presupuesto del Estado, y la correspondencia de las categorías del SEC con los impuestos concretos: pendientes de datos.',
+      'La traducción de los rótulos de las divisiones y de las categorías al español: la fuente los publica en inglés (pendiente).',
+    ],
+  },
+  {
     slug: 'metodologia',
     titulo: 'Metodología',
     tituloNav: 'Metodología',

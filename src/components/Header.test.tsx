@@ -76,7 +76,7 @@ describe('menú agrupado', () => {
     }
   });
 
-  it('las trece rutas del menú están alcanzables: las once secciones, «Fuentes» y «Registro de cambios»', async () => {
+  it('las catorce rutas del menú están alcanzables: las doce secciones, «Fuentes» y «Registro de cambios»', async () => {
     const usuario = userEvent.setup();
     pintar();
     const destinos = new Set<string>();
@@ -90,7 +90,7 @@ describe('menú agrupado', () => {
       ...SECCIONES.map((s) => `/${s.slug}`),
       ...PAGINAS_SOBRE_LA_WEB.map((p) => `/${p.slug}`),
     ];
-    expect(esperadas).toHaveLength(13);
+    expect(esperadas).toHaveLength(14);
     expect([...destinos].sort()).toEqual([...esperadas].sort());
     expect(RUTAS_NAVEGACION.map((e) => e.ruta).sort()).toEqual([...esperadas].sort());
     expect([...destinos].some((d) => d.includes('diseno'))).toBe(false);

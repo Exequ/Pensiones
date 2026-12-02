@@ -32,7 +32,7 @@ describe('grupos del menú (única fuente de verdad)', () => {
         'El sistema por dentro',
         ['financiacion-y-deficit', 'hucha', 'cotizantes-y-pensionistas', 'proyecciones'],
       ],
-      ['Comparar y contrastar', ['otros-sistemas', 'mitos-y-realidades']],
+      ['Comparar y contrastar', ['otros-sistemas', 'mitos-y-realidades', 'escala-del-gasto']],
       ['Sobre la web', ['metodologia', 'fuentes', 'cambios']],
     ]);
   });

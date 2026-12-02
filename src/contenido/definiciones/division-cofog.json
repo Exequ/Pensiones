@@ -1,0 +1,24 @@
+{
+  "id": "division-cofog",
+  "grupo": "contabilidad",
+  "termino": "División de la clasificación funcional del gasto público (COFOG)",
+  "texto": [
+    "La clasificación funcional COFOG reparte el gasto de las Administraciones Públicas según el objetivo general al que sirve. Sus divisiones son el primer nivel de la clasificación; los niveles inferiores, los grupos y las clases, detallan los medios con los que se persigue ese objetivo. Una misma cuantía se clasifica por su finalidad, no por el organismo que la paga.",
+    "La división de protección social reúne, entre otros, los grupos de enfermedad e incapacidad, vejez y supervivientes. Por eso el gasto de esa división incluye el gasto en pensiones."
+  ],
+  "perimetro": {
+    "incluye": [
+      "El gasto del sector Administraciones Públicas en su conjunto: administración central, comunidades autónomas, entidades locales y fondos de la Seguridad Social."
+    ],
+    "noIncluye": [],
+    "sinDetalle": "Los textos consultados no detallan qué partidas concretas de cada división coinciden con las del gasto contributivo de la Seguridad Social que se usa como denominador."
+  },
+  "criterio": "Contabilidad nacional (sistema europeo de cuentas, SEC), con el gasto clasificado por función. Es un criterio distinto del de la contabilidad presupuestaria de la ejecución del presupuesto de la Seguridad Social.",
+  "datos": [
+    "internacional/eurostat-cofog-espana.json#definicion-cofog",
+    "internacional/eurostat-cofog-espana.json#niveles-cofog",
+    "internacional/eurostat-cofog-espana.json#contenido-proteccion-social-cofog",
+    "internacional/eurostat-cofog-espana.json#sector-administraciones-publicas",
+    "internacional/eurostat-cofog-espana.json#criterio-contable-gov-10a-exp"
+  ]
+}
