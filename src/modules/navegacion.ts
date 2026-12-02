@@ -8,7 +8,7 @@
  */
 import { SECCIONES, type SlugSeccion } from './secciones.ts';
 
-/** Páginas generales que no son secciones de contenido (siguen en construcción). */
+/** Páginas generales que no son secciones de contenido. */
 export const PAGINAS_SOBRE_LA_WEB = [
   { slug: 'fuentes', titulo: 'Fuentes' },
   { slug: 'cambios', titulo: 'Registro de cambios' },
