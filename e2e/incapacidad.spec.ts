@@ -117,7 +117,7 @@ test.describe('Tu pensión: incapacidad permanente', () => {
       .check();
     await expect(bloque.getByRole('status')).toContainText('Has cambiado una lectura');
     await expect(bloque.getByRole('table')).toBeVisible();
-    await expect(bloque).toContainText('no una recomendación');
+    await expect(bloque).toContainText('la opción que aplica el cálculo mientras no se elige otra');
     const despues = await pensionPrincipal(page).innerText();
     expect(despues).not.toBe(antes);
     // La columna de los valores por defecto conserva el resultado inicial.

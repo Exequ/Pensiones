@@ -32,7 +32,7 @@ export function SeccionModelos() {
         «Legislación congelada» significa que se mantienen las normas vigentes y no se supone
         ninguna reforma futura. Por eso las salidas son proyecciones de modelo, con supuestos
         explícitos, y no previsiones. Se ven en <Link to="/proyecciones">Proyecciones</Link>. Esta
-        página describe cómo están hechos los modelos; no defiende sus resultados.
+        página describe cómo están hechos los modelos.
       </p>
       <DataTable
         titulo="Salidas de los modelos en /data/proyecciones"

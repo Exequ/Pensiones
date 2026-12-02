@@ -51,8 +51,7 @@ export default function OtrosSistemas() {
         </MarginNote>
         <p className="hist-aviso">
           Esta página compara datos publicados por la OCDE, Eurostat y la Comisión Europea. Ordena
-          los países por la medida que se muestra, sin valorar qué sistema es mejor o peor, y no
-          contiene proyecciones propias.
+          los países por la medida que se muestra y no contiene proyecciones propias.
         </p>
         <OnThisPage entradas={INDICE} fijo={false} />
 

@@ -48,10 +48,9 @@ export default function MitosYRealidades() {
           </p>
         </MarginNote>
         <p className="hist-aviso">
-          Esta página no valora las afirmaciones ni toma partido por ninguna postura. Para cada una
-          muestra qué dicen los datos, con qué definición y qué cambia si se cambia la definición.
-          Las afirmaciones se reproducen tal como circulan y se presentan en el orden del catálogo,
-          sin ordenarlas por importancia.
+          Para cada afirmación se muestra qué dicen los datos, con qué definición y qué cambia si se
+          cambia la definición. Las afirmaciones se reproducen tal como circulan, en el orden del
+          catálogo.
         </p>
 
         <OnThisPage entradas={INDICE_AFIRMACIONES} titulo="Afirmaciones" />

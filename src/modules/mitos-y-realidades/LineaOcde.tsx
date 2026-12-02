@@ -28,7 +28,7 @@ export function LineaOcde({ con }: { readonly con: 'transferencias' | 'brecha' }
           FMI que cita, afirma que la brecha entre el gasto en pensiones y las cotizaciones sociales
           se ampliará en las dos próximas décadas si no hay nuevas reformas, y advierte de que, si
           los déficits se siguen cubriendo con ingresos generales, mantener las prestaciones se hará
-          a costa de otras prioridades. Es la lectura de ese organismo, no un dato de esta web.
+          a costa de otras prioridades.
         </p>
       )}
       <SourceLine

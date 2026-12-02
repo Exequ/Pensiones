@@ -53,8 +53,7 @@ export function Relacion() {
         denominador cuenta pensiones o personas, si los afiliados son los de un mes concreto o la
         media del año, y en qué fecha se toma cada cifra. La Seguridad Social no publica esta razón
         como tal en sus ficheros: son cocientes calculados a partir de datos publicados. Aquí se
-        muestran las seis definiciones disponibles, con la fecha de referencia de cada serie, sin
-        escoger ninguna como la correcta.
+        muestran las seis definiciones disponibles, con la fecha de referencia de cada serie.
       </p>
       <Definition termino="Razón entre afiliados y pensiones">
         Número de afiliados (numerador) dividido entre el de pensiones o pensionistas (denominador).
@@ -147,7 +146,7 @@ export function Relacion() {
           relacion.porPensionMediaAnual.dato,
           relacion.porPensionUltimoDia.dato,
         ]}
-        nota="Datos derivados (cociente de dos series publicadas). Las tres definiciones se muestran sin elegir una."
+        nota="Datos derivados (cociente de dos series publicadas)."
         comoLeerlo={
           <>
             <p>

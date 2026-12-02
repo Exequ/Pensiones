@@ -27,15 +27,15 @@ export function FinancieroComoFunciona({ d }: { d: DatosFinanciero }) {
         La descripción atribuye la diferencia a los complementos a mínimos, que el presupuesto
         contabiliza aparte, y al desfase entre contar las pensiones a una fecha del año y su
         promedio anual; es una hipótesis de su autor, no verificada contra la metodología de la
-        fuente, y esta página no la afirma. Lo que sí consta en los datos es que los complementos a
-        mínimos no están en la suma de pensiones de la ejecución y sí en el resto de gastos del año
-        base, que en el modelo evoluciona con el PIB y no con el número de pensiones. Cada año todas
-        las pensiones se revalorizan con el IPC; salen las bajas y entran las altas con una pensión
-        algo mayor, porque quienes se jubilan han cotizado más y mejor que quienes fallecen. Por
-        eso, en el modelo, la pensión media crece algo más que los precios. En la versión actual, la
-        pensión de las altas de jubilación sigue además las reglas de cálculo del modelo {MODELO.m5}
-        : la opción de años de cotización de la etapa transitoria, los topes de base y de pensión
-        máxima y la actualización de las bases con los precios.
+        fuente. Lo que sí consta en los datos es que los complementos a mínimos no están en la suma
+        de pensiones de la ejecución y sí en el resto de gastos del año base, que en el modelo
+        evoluciona con el PIB y no con el número de pensiones. Cada año todas las pensiones se
+        revalorizan con el IPC; salen las bajas y entran las altas con una pensión algo mayor,
+        porque quienes se jubilan han cotizado más y mejor que quienes fallecen. Por eso, en el
+        modelo, la pensión media crece algo más que los precios. En la versión actual, la pensión de
+        las altas de jubilación sigue además las reglas de cálculo del modelo {MODELO.m5}: la opción
+        de años de cotización de la etapa transitoria, los topes de base y de pensión máxima y la
+        actualización de las bases con los precios.
       </p>
       <p>
         Los ingresos son las cotizaciones más las transferencias del Estado y otros ingresos. Las

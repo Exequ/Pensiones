@@ -16,10 +16,7 @@ export function SeccionNeutralidad() {
       <h2 id="met-neutralidad-titulo" tabIndex={-1}>
         {tituloApartado('met-neutralidad')}
       </h2>
-      <p>
-        Esta página describe cómo se hace la web. No defiende sus resultados ni los de ningún
-        modelo.
-      </p>
+      <p>Esta página describe cómo se hace la web.</p>
       <h3>La política de neutralidad</h3>
       <ul>
         <li>
@@ -32,7 +29,12 @@ export function SeccionNeutralidad() {
         </li>
         <li>
           Las reformas se describen por lo que dice la norma, y las afirmaciones que circulan se
-          contrastan con datos y definiciones, sin dictar veredicto.
+          contrastan con datos y definiciones.
+        </li>
+        <li>
+          Las lecturas de terceros (organismos y autores de estudios) se atribuyen con «Según…» y su
+          fuente consta en «Fuentes»; los datos de cada página proceden de las fuentes que ella
+          cita.
         </li>
       </ul>
       <h3>Cómo se comprueba</h3>

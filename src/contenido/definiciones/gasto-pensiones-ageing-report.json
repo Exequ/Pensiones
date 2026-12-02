@@ -9,7 +9,7 @@
   "perimetro": {
     "incluye": [],
     "noIncluye": [],
-    "sinDetalle": "Los datos consultados no detallan qué regímenes entran en la medida, por lo que esta web no afirma que coincida con la del Sistema. Lo que dicen el informe y la ficha de España sobre qué cubre el gasto está en el apartado sobre qué incluye cada medida de la página «Otros sistemas»."
+    "sinDetalle": "Los datos consultados no detallan qué regímenes entran en la medida, por lo que no consta que coincida con la del Sistema. Lo que dicen el informe y la ficha de España sobre qué cubre el gasto está en el apartado sobre qué incluye cada medida de la página «Otros sistemas»."
   },
   "criterio": "Proyección publicada por la fuente, en porcentaje del PIB.",
   "datos": [

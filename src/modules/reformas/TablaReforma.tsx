@@ -44,7 +44,7 @@ export function TablaReforma({
             Cada fila es un año y cada columna, el valor que fija la norma para ese año, con el
             lugar de la norma donde figura. Los años futuros del calendario son valores que fija la
             norma, no observaciones. La tabla no dice cómo afecta cada valor a la pensión de una
-            persona ni valora el calendario.
+            persona.
           </p>
         ) : (
           <p>

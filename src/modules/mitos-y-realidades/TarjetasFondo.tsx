@@ -69,8 +69,8 @@ export function TarjetaHucha({ mito, indice, total }: TarjetaProps) {
           Los datos permiten ver cuánto vale el Fondo de Reserva al cierre de cada año, cuánto se
           retira de él cada año y a cuántos meses de gasto en pensiones contributivas equivale su
           valor. «Vaciado» puede referirse al valor frente a su máximo, al saldo actual o a los
-          meses de gasto que cubre: se muestran las tres referencias y no se elige ninguna. El valor
-          es el que publican los informes a las Cortes, a precio de adquisición.
+          meses de gasto que cubre: se muestran las tres referencias. El valor es el que publican
+          los informes a las Cortes, a precio de adquisición.
         </p>
       }
     >
@@ -426,7 +426,7 @@ export function TarjetaSaldo({ mito, indice, total }: TarjetaProps) {
           presupuestario de operaciones no financieras, el saldo presupuestario total (que añade las
           operaciones financieras, como los préstamos) y la capacidad o necesidad de financiación de
           la contabilidad nacional. El signo y la cuantía cambian con la definición y con el año.
-          Aquí se muestran las tres medidas lado a lado, con su definición, sin elegir ninguna.
+          Aquí se muestran las tres medidas lado a lado, con su definición.
         </p>
       }
     >

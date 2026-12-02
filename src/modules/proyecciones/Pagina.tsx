@@ -41,8 +41,7 @@ export default function Proyecciones() {
         </MarginNote>
         <p className="hist-aviso">
           Esta página muestra cálculos con la legislación actual congelada. Describe qué resulta de
-          cada supuesto y compara los resultados con lo observado y con otras proyecciones, sin
-          valorar las cifras.
+          cada supuesto y compara los resultados con lo observado y con otras proyecciones.
         </p>
         <OnThisPage entradas={INDICE} />
         <Introduccion />

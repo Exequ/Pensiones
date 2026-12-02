@@ -476,9 +476,9 @@ describe('«Tipos de pensión»: complementos por brecha de género y por matern
     );
   });
 
-  it('la variación publicada va con su aviso de que no se le atribuye causa', () => {
+  it('la variación publicada va con su aviso de que la fuente no la explica', () => {
     const { container } = pintar();
-    expect(seccion(container).textContent).toMatch(/no les atribuye una causa/);
+    expect(seccion(container).textContent).toMatch(/publica estas variaciones sin explicarlas/);
   });
 
   it('las provincias están en un desplegable con las provincias de las comunidades pluriprovinciales', () => {

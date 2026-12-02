@@ -37,7 +37,7 @@ export default function FinanciacionYDeficit() {
         </MarginNote>
         <p className="hist-aviso">
           Esta página describe qué se mide, cómo evoluciona y qué definiciones existen. No contiene
-          proyecciones ni valora si las cifras son altas, bajas o sostenibles.
+          proyecciones.
         </p>
         <OnThisPage entradas={INDICE} />
         <div className="hist-selector">

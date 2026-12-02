@@ -33,6 +33,16 @@ o documenta la decisión en `docs/DECISIONES.md`.
   mida (p. ej., distintas definiciones de déficit o de la ratio cotizantes/pensionistas).
 - Sin adjetivos valorativos ni tono panfletario. Explicar, no persuadir.
 - No usar símbolos institucionales (escudos, colores oficiales): no es una web del Gobierno.
+- **Neutral por el contenido, no declarándolo.** Prohibido escribir frases sobre la propia postura
+  de la web («esta web no adopta ni discute», «no se elige ninguno como el correcto», «sin
+  veredicto», «es solo la lectura de…», «la web no valora», «sin elegir una»…): no aportan nada al
+  lector. Las lecturas de terceros se atribuyen una vez con «Según X, …». Los avisos solo se
+  escriben cuando evitan una mala lectura de un dato concreto (perímetro distinto, ruptura de
+  serie, años que no coinciden, hipótesis o legislación congelada, magnitud que no es lo que
+  parece) y la etiqueta «pendiente de revisión» se mantiene. Si no se va a concluir, no se concluye.
+  La lista de patrones, editable, y cómo añadir excepciones justificadas están en
+  `scripts/lib/frases-meta.ts`; la vigilan `scripts/frases-meta.test.ts` y
+  `src/app/voz-rutas.test.tsx`.
 
 ## d) Idioma y formato
 

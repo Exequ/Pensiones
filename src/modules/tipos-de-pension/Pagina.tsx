@@ -53,9 +53,8 @@ export default function TiposDePension() {
           </p>
         </MarginNote>
         <p className="hist-aviso">
-          Esta página describe lo que dice la norma y cuántas pensiones hay; no valora si las
-          cuantías son suficientes ni calcula la pensión de nadie. Para estimar una pensión de
-          jubilación o de incapacidad permanente, está «Tu pensión».
+          Esta página describe lo que dice la norma y cuántas pensiones hay. Para estimar una
+          pensión de jubilación o de incapacidad permanente, está «Tu pensión».
         </p>
         <OnThisPage entradas={INDICE} />
 

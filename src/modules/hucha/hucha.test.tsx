@@ -411,8 +411,8 @@ describe('página «Hucha» (Fase 5-A3): finalidad, préstamos y Fondo según el
     expect(bloque?.textContent).toMatch(/Tribunal de Cuentas las cifra por su finalidad/);
     expect(bloque?.querySelector('.como-leerlo')).not.toBeNull();
     expectFuente(bloque ?? null);
-    // No se afirma la periodicidad de las transferencias.
-    expect(container.textContent).toMatch(/no la\s+afirma/);
+    // No se afirma la periodicidad de las transferencias: las fuentes no la recogen.
+    expect(container.textContent).toMatch(/no consta la pauta con que el Estado efectúa/);
     expect(container.textContent).not.toMatch(
       /transferencias (se efectúan|se abonan) (cada|mensual|trimestral)/i,
     );
@@ -544,7 +544,8 @@ describe('página «Hucha»: liquidación frente a ejecución (Fase 5-A4)', () =
     );
     expect(f).toHaveLength(2);
     expect(f[1]?.[1]).toBe(formatearNumero(mei[1]?.derechos ?? Number.NaN, { decimales: 2 }));
-    expect(t?.closest('section')?.textContent).toMatch(/no atribuye la diferencia a ninguna causa/);
+    expect(t?.closest('section')?.textContent).toMatch(/La fuente no concilia las dos cifras/);
+    expect(t?.closest('section')?.textContent).not.toMatch(/no atribuye la diferencia/);
     // Ajustes actuariales 4 (n.º 46): diferencia acumulada calculada desde /data (motor,
     // mei-conciliacion.ts), sin afirmar ningún desfase temporal.
     const d = diferenciaAcumuladaMei(mei);

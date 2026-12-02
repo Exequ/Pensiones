@@ -175,7 +175,7 @@ export function SeccionTransferencias() {
         ejecución son anuales y, dentro de cada año, acumulados a la fecha de cierre de cada
         trimestre; los flujos trimestrales de esta página son la diferencia entre dos acumulados
         consecutivos. En las fuentes consultadas no consta la pauta con que el Estado efectúa las
-        transferencias (mensual, trimestral u otra), por lo que esta página no la afirma.
+        transferencias (mensual, trimestral u otra).
       </p>
       <DefinicionHucha id="derechos-reconocidos-netos" />
       <p className="hist-aviso">

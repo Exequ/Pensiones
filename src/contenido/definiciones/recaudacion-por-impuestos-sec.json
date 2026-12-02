@@ -3,7 +3,7 @@
   "grupo": "contabilidad",
   "termino": "Ingresos por impuestos de las Administraciones Públicas (SEC)",
   "texto": [
-    "Ingresos por impuestos de todas las Administraciones Públicas, clasificados por categorías del sistema europeo de cuentas (SEC). Aquí se usan cuatro: impuestos sobre la renta de las personas físicas y los hogares, impuestos sobre la renta o los beneficios de las sociedades, impuestos de tipo IVA e impuestos especiales y sobre el consumo. Son categorías del SEC: la fuente no las pone en correspondencia con los impuestos concretos del sistema tributario español, y esta web tampoco."
+    "Ingresos por impuestos de todas las Administraciones Públicas, clasificados por categorías del sistema europeo de cuentas (SEC). Aquí se usan cuatro: impuestos sobre la renta de las personas físicas y los hogares, impuestos sobre la renta o los beneficios de las sociedades, impuestos de tipo IVA e impuestos especiales y sobre el consumo. Son categorías del SEC: la fuente no las pone en correspondencia con los impuestos concretos del sistema tributario español."
   ],
   "perimetro": {
     "incluye": [

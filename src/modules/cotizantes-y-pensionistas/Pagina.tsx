@@ -34,7 +34,7 @@ export default function CotizantesYPensionistas() {
         </MarginNote>
         <p className="hist-aviso">
           Esta página describe datos publicados: qué se mide, cómo ha evolucionado y qué
-          definiciones existen. No contiene proyecciones ni valora las cifras.
+          definiciones existen. No contiene proyecciones.
         </p>
         <OnThisPage entradas={INDICE} />
         <Evolucion />

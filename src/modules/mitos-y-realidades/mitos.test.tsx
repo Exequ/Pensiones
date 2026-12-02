@@ -165,7 +165,7 @@ describe('cuerpos diferidos (fase R11)', () => {
     }
   });
 
-  it('la tarjeta «más cotizantes, sistema más sano» atribuye la lectura y no la adopta', () => {
+  it('la tarjeta «más cotizantes, sistema más sano» atribuye la lectura a sus autores', () => {
     const { container } = render(
       <MemoryRouter>
         <CuerpoSolvencia />
@@ -173,7 +173,8 @@ describe('cuerpos diferidos (fase R11)', () => {
     );
     const texto = container.textContent;
     expect(texto).toContain('Garvey');
-    expect(texto).toMatch(/esta web no la adopta/);
+    expect(texto).toMatch(/Según su documento de trabajo/);
+    expect(texto).not.toMatch(/esta web no la adopta/);
     expect(container.querySelectorAll('table').length).toBeGreaterThan(0);
     expect(container.querySelector('.linea-fuente')).not.toBeNull();
   });

@@ -40,7 +40,9 @@ describe('estructura de la página', () => {
   it('tiene el título de la sección, el aviso de neutralidad y la línea del tiempo', () => {
     const { container } = pintar();
     expect(container.querySelector('h1')?.textContent).toBe(seccion.titulo);
-    expect(container.querySelector('.hist-aviso')?.textContent).toMatch(/No valora ninguna norma/);
+    expect(container.querySelector('.hist-aviso')?.textContent).toMatch(
+      /describe qué cambió cada norma, cuándo y sobre qué parámetro/,
+    );
     const items = container.querySelectorAll('.ref-linea-lista li');
     expect(items.length).toBe(cronologia().normas.length);
   });

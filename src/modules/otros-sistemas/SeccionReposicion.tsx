@@ -184,7 +184,7 @@ export function SeccionReposicion({ seleccion }: { readonly seleccion: ReadonlyS
         La tasa de reposición compara la pensión de una persona con sus ingresos individuales antes
         de jubilarse. La OCDE la calcula de forma teórica para una persona modelo y publica dos
         versiones: sobre ingresos brutos y sobre ingresos netos de impuestos y cotizaciones. Se
-        muestran las dos, lado a lado, sin elegir una.
+        muestran las dos, lado a lado.
       </p>
       <DefinicionesSistemas
         ids={['tasa-de-reposicion-teorica-bruta-ocde', 'tasa-de-reposicion-teorica-neta-ocde']}

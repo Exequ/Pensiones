@@ -1,8 +1,8 @@
 {
   "tipo": "mitos",
   "id": "afirmaciones-circulantes",
-  "title": "Catálogo de afirmaciones frecuentes sobre las pensiones en España: datos y definiciones, sin veredicto",
-  "description": "Trece afirmaciones que circulan sobre las pensiones, formuladas de forma neutral. Para cada una: los datos de /data que permiten contrastarla, las definiciones alternativas que condicionan el resultado y lo que NO se puede concluir con los datos disponibles. El catálogo no emite veredictos (verdadero o falso). Cada afirmación indica si su revisión actuarial está pendiente (con una pregunta concreta) o revisada (con la referencia a la respuesta).",
+  "title": "Catálogo de afirmaciones frecuentes sobre las pensiones en España: datos y definiciones",
+  "description": "Trece afirmaciones que circulan sobre las pensiones. Para cada una: los datos de /data que permiten contrastarla, las definiciones alternativas que condicionan el resultado y lo que NO se puede concluir con los datos disponibles. Cada afirmación indica si su revisión actuarial está pendiente (con una pregunta concreta) o revisada (con la referencia a la respuesta).",
   "mitos": [
     {
       "id": "hucha-vaciada",
@@ -523,7 +523,7 @@
         }
       ],
       "noSePuedeConcluir": [
-        "Si el sistema es más o menos sano: depende del indicador que se use. Esta tarjeta recoge un indicador y la lectura de unos autores, sin adoptarla.",
+        "Si el sistema es más o menos sano: depende del indicador que se use.",
         "Que el resultado de los autores valga para otros años o para otras hipótesis: se refiere al periodo de su tabla y a sus hipótesis de valoración, y su documento muestra que el indicador cambia con ellas.",
         "Qué relación hay entre el cociente de afiliados por pensión de esta web y la relación entre cotizantes y pensionistas de los autores: las dos cuentan cosas distintas."
       ],

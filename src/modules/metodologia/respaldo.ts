@@ -292,6 +292,11 @@ export const RESPALDO: Readonly<Record<IdApartado, readonly Respaldo[]>> = {
       contiene: 'La verificación manda',
     },
     {
+      fichero: 'scripts/lib/frases-meta.ts',
+      para: 'Lista editable de frases sobre la postura de la web que las pruebas rechazan, con sus excepciones justificadas.',
+      contiene: 'PATRONES_FRASES_META',
+    },
+    {
       fichero: 'docs/GUIA_DE_VOZ.md',
       para: 'Guía de voz de los textos de la web: expresiones que no aparecen fuera de esta página y cómo se sustituyen.',
       contiene: 'Expresiones prohibidas',
@@ -404,18 +409,7 @@ export const LIMITES: readonly Limite[] = [
     fichero: 'src/modules/secciones.ts',
     contiene: 'por qué el resultado es orientativo',
   },
-  {
-    texto:
-      'No valora las reformas ni les atribuye intenciones o efectos que no consten en la norma o en un dato descargado.',
-    fichero: 'src/modules/reformas/Pagina.tsx',
-    contiene: 'No valora',
-  },
-  {
-    texto:
-      'No emite veredictos sobre las afirmaciones que circulan: muestra los datos y las definiciones con las que se pueden contrastar.',
-    fichero: 'src/modules/secciones.ts',
-    contiene: 'La página no valora las afirmaciones',
-  },
+
   {
     texto:
       'No explica todavía la revalorización anual de las pensiones en curso, ni tiene una ficha propia de Clases Pasivas.',
