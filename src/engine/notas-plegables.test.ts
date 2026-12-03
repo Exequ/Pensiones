@@ -25,6 +25,13 @@ describe('dividirNota', () => {
     const d = dividirNota(t, 10);
     expect(d.visible.endsWith('ningún año.')).toBe(true);
   });
+  it('los avisos de ruptura de serie se quedan a la vista aunque no sean la primera frase', () => {
+    const t =
+      'Dato derivado: suma de las transferencias anuales del gráfico anterior. Año de inicio por defecto: el primero con datos de la serie publicada. Ruptura de serie: si el año de inicio es anterior al cambio, la suma incorpora importes de dos documentos distintos.';
+    const d = dividirNota(t, 10);
+    expect(d.visible).toMatch(/^Dato derivado: .*Ruptura de serie: /);
+    expect(d.resto).toBe('Año de inicio por defecto: el primero con datos de la serie publicada.');
+  });
   it('una nota larga de una sola frase se muestra entera', () => {
     const t = Array.from({ length: 40 }, () => 'palabra').join(' ') + '.';
     expect(dividirNota(t).resto).toBe('');
