@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { DataTable } from '../../components/DataTable';
 import { SegmentedPills } from '../../components/SegmentedPills';
+import { Collapsible } from '../../components/Collapsible';
 import { SourceLine } from '../../components/SourceLine';
 import { formatearPorcentaje } from '../../engine/formato';
 import { valorEn } from '../../engine/series-historicas';
@@ -201,10 +202,14 @@ export function FinancieroSaldos({ d }: { d: DatosFinanciero }) {
         Estas tres medidas no son idénticas a las que se muestran en la página{' '}
         <Link to="/financiacion-y-deficit">«Financiación y déficit»</Link> (saldo presupuestario no
         financiero de la Seguridad Social y necesidad de financiación en términos del sistema
-        europeo de cuentas), que se calculan con las definiciones de sus fuentes. El saldo no
-        financiero del modelo se calibra con la ejecución presupuestaria del último año observado,
-        pero se calcula con la estructura simplificada del modelo.
+        europeo de cuentas), que se calculan con las definiciones de sus fuentes.
       </p>
+      <Collapsible titulo="Más detalle">
+        <p>
+          El saldo no financiero del modelo se calibra con la ejecución presupuestaria del último
+          año observado, pero se calcula con la estructura simplificada del modelo.
+        </p>
+      </Collapsible>
     </>
   );
 }

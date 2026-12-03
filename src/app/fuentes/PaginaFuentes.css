@@ -5,6 +5,55 @@
   border-top: var(--grosor-filete) solid var(--color-tinta);
 }
 
+.fue-resumen {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--espacio-2);
+  min-height: var(--objetivo-tactil);
+  cursor: pointer;
+  list-style: none;
+}
+
+.fue-resumen::-webkit-details-marker {
+  display: none;
+}
+
+.fue-resumen h2 {
+  margin: 0;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.fue-resumen:hover h2 {
+  color: var(--color-acento);
+}
+
+.fue-cuenta {
+  font-family: var(--fuente-interfaz);
+  font-size: var(--texto-etiqueta);
+  font-weight: var(--peso-semi);
+  white-space: nowrap;
+  color: var(--color-apagado);
+}
+
+.fue-resumen::after {
+  content: '';
+  flex-shrink: 0;
+  width: 0.4em;
+  height: 0.4em;
+  margin-top: -0.2em;
+  margin-inline: 0.1em;
+  border-right: var(--grosor-filete) solid currentcolor;
+  border-bottom: var(--grosor-filete) solid currentcolor;
+  transform: rotate(45deg);
+}
+
+.fue-plegable[open] > .fue-resumen::after {
+  margin-top: 0.2em;
+  transform: rotate(-135deg);
+}
+
 .fue-organismo-meta {
   font-family: var(--fuente-interfaz);
   font-size: var(--texto-etiqueta);

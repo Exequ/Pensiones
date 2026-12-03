@@ -30,7 +30,15 @@ Componentes comunes nuevos: `TextoDividido`, `textoPlanoDeNota`, `dividirParrafo
 `frasesVisiblesNota`. Medidas y tabla por página en `docs/INVENTARIO_RT_textos.md`; decisiones y
 casos dudosos en `docs/DECISIONES.md` («Fase RT, segunda tanda»).
 
-## Batería local (tras el último cambio de código)
+## Hecho (tercera tanda, rama `fase/rt-texto-minimo-3`)
+
+«Fuentes» agrupa el catálogo en un desplegable cerrado por organismo (nombre y número de fuentes en
+el título; anclas y enlaces compartibles abren el suyo); «Reformas» comprobada (las tablas siguen,
+plegadas y accesibles); «Cómo se calcula» y «Proyecciones» con pocos pliegues más, porque dominan
+tablas, gráficos y controles necesarios. Medidas en `docs/INVENTARIO_RT_textos.md` («Tercera
+tanda») y decisiones en `docs/DECISIONES.md`.
+
+## Batería local (segunda tanda)
 
 `npm run lint` (incluye `validate:data` y `validate:claims-web`), `npx tsc -b --force`, `npm test`
 (3.684 pruebas, todas correctas), `npm run build` y Playwright completo: tras corregir diez pruebas de siete especificaciones que esperaban visible lo que ahora va plegado, 154
@@ -47,6 +55,9 @@ rutas.
   actuarial.
 
 ## Para la accesibilidad y la revisión móvil finales
+
+- «Fuentes»: probar con lector de pantalla el `<h2>` dentro del `summary` (se anuncia como botón con
+  encabezado) y que el foco que `irAEncabezado` pone en el `h2` es claro; revisión visual a 360 px.
 
 - Comprobar con lector de pantalla real (NVDA, VoiceOver) el anuncio de los `<details>` anidados en
   los apartados con definiciones dentro de «Definiciones y límites».

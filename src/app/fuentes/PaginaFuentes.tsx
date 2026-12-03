@@ -11,6 +11,7 @@ import { PAGINAS_SOBRE_LA_WEB } from '../../modules/navegacion';
 import { SECCIONES } from '../../modules/secciones';
 import { useTituloPagina } from '../useTituloPagina';
 import { anclaOrganismo, catalogo } from './catalogo';
+import '../../components/Collapsible.css';
 import './PaginaFuentes.css';
 
 const [FUENTES] = PAGINAS_SOBRE_LA_WEB;
@@ -25,27 +26,36 @@ function Organismo({ organismo }: { readonly organismo: OrganismoCatalogo }) {
   const n = organismo.fuentes.length;
   return (
     <section className="fue-organismo" aria-labelledby={ancla}>
-      <h2 id={ancla} tabIndex={-1}>
-        {organismo.nombre}
-      </h2>
-      <p className="fue-organismo-meta">
-        {formatearNumero(n)} {n === 1 ? 'fuente' : 'fuentes'} ·{' '}
-        <Link
-          to={{ pathname: '/fuentes', search: `?organismo=${organismo.id}` }}
-          className="fue-enlace-compartir"
-          aria-label={`Enlace directo a las fuentes de ${organismo.nombre}`}
-        >
-          Enlace directo
-        </Link>
-      </p>
-      {organismo.remision === undefined ? (
-        <ListaFuentes organismo={organismo} />
-      ) : (
-        <p>
-          Son los cálculos y los modelos propios de la web: cómo se hacen y con qué datos se explica
-          en <Link to={`/${organismo.remision}`}>«{tituloDePagina(organismo.remision)}»</Link>.
-        </p>
-      )}
+      <details className="plegable fue-plegable" data-plegable="">
+        <summary className="fue-resumen">
+          <h2 id={ancla} tabIndex={-1}>
+            {organismo.nombre}
+          </h2>{' '}
+          <span className="fue-cuenta">
+            {formatearNumero(n)} {n === 1 ? 'fuente' : 'fuentes'}
+          </span>
+        </summary>
+        <div className="plegable-contenido">
+          <p className="fue-organismo-meta">
+            <Link
+              to={{ pathname: '/fuentes', search: `?organismo=${organismo.id}` }}
+              className="fue-enlace-compartir"
+              aria-label={`Enlace directo a las fuentes de ${organismo.nombre}`}
+            >
+              Enlace directo
+            </Link>
+          </p>
+          {organismo.remision === undefined ? (
+            <ListaFuentes organismo={organismo} />
+          ) : (
+            <p>
+              Son los cálculos y los modelos propios de la web: cómo se hacen y con qué datos se
+              explica en{' '}
+              <Link to={`/${organismo.remision}`}>«{tituloDePagina(organismo.remision)}»</Link>.
+            </p>
+          )}
+        </div>
+      </details>
     </section>
   );
 }
@@ -111,9 +121,7 @@ export function ContenidoFuentes({ datos }: { readonly datos: CatalogoFuentes })
           <Kicker>Sobre la web</Kicker>
           <h1>{FUENTES.titulo}</h1>
           <Lead>
-            Documentos, estadísticas y normas de los que salen los datos de la web, agrupados por el
-            organismo que los publica, con la fecha de la última consulta y las páginas en que se
-            usan.
+            Documentos, estadísticas y normas de los que salen los datos de la web, por organismo.
           </Lead>
         </header>
         <MarginNote>

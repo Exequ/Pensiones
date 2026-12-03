@@ -2,6 +2,7 @@ import { Link } from 'react-router-dom';
 import { Collapsible } from '../../components/Collapsible';
 import { DataTable } from '../../components/DataTable';
 import { Formula } from '../../components/Formula';
+import { TextoDividido } from '../../components/TextoDividido';
 import { SourceLine } from '../../components/SourceLine';
 import { ETIQUETA_REQUISITO } from '../tipos-de-pension/ids-datos';
 import { DESTINO_MODALIDADES, ID_MODALIDADES, TITULO_MODALIDADES } from './anclas-modalidades';
@@ -22,7 +23,7 @@ function ModalidadJubilacion({ m }: { readonly m: DatosModalidad }) {
       </h3>
 
       <h4>Quién puede acogerse</h4>
-      <p>{m.textos.aQuienCubre}</p>
+      <TextoDividido texto={m.textos.aQuienCubre} />
       <SourceLine datos={m.fuentes.quien} titulo={`Quién puede acogerse: ${m.nombre}`} />
 
       <h4>Requisitos</h4>

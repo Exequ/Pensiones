@@ -1,6 +1,6 @@
 import AxeBuilder from '@axe-core/playwright';
 import { expect, test, type Page } from '@playwright/test';
-import { comprobarFuente, esperarPagina, url, vigilar } from './utilidades.ts';
+import { abrirPlegables, comprobarFuente, esperarPagina, url, vigilar } from './utilidades.ts';
 
 const RUTA = '/proyecciones';
 const ENCABEZADO = /^Sistema financiero/;
@@ -166,6 +166,8 @@ test.describe('bloque «Sistema financiero (M4)» de «Proyecciones»', () => {
 
   test('desde el bloque se enlaza a «Hucha» y a «Financiación y déficit»', async ({ page }) => {
     await abrirBloque(page);
+    // Fase RT: la frase que remite a «Hucha» está en «Más detalle».
+    await abrirPlegables(page);
     const seccion = bloque(page);
     await expect(seccion.getByRole('link', { name: '«Hucha»' })).toHaveAttribute(
       'href',

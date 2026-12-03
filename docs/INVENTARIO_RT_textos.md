@@ -666,3 +666,44 @@ otro.
   hipótesis, fiabilidad y límites de cada modelo, en «Más detalle»; la nota al margen queda en una
   frase.
 - **Fuentes.** La nota al margen deja la frase sobre cómo se genera la lista.
+
+## Tercera tanda: Fuentes, Reformas, Proyecciones y Cómo se calcula
+
+Medidas con `scripts/medir-textos.ts` sobre `main` en 2fd9758 («antes») y sobre la rama `fase/rt-texto-minimo-3` («después»), con el mismo método que las tandas anteriores.
+
+1360 px:
+
+| Página          | Lectura     | Tablas      | Etiquetas | Alto (px)       | Bloques plegados |
+| --------------- | ----------- | ----------- | --------- | --------------- | ---------------- |
+| Fuentes         | 9544 → 234  | 0 → 0       | 0 → 0     | 52.289 → 3689   | 0 → 20           |
+| Proyecciones    | 3514 → 3404 | 764 → 764   | 597 → 597 | 30.013 → 29.893 | 82 → 84          |
+| Cómo se calcula | 6029 → 5911 | 2357 → 2357 | 149 → 149 | 39.170 → 39.079 | 86 → 86          |
+| Reformas        | 2656 → 2656 | 0 → 0       | 70 → 70   | 19.860 → 19.860 | 52 → 52          |
+
+390 px:
+
+| Página          | Lectura     | Tablas      | Etiquetas | Alto (px)       | Bloques plegados |
+| --------------- | ----------- | ----------- | --------- | --------------- | ---------------- |
+| Fuentes         | 9439 → 129  | 0 → 0       | 0 → 0     | 73.916 → 4274   | 0 → 20           |
+| Proyecciones    | 3487 → 3377 | 764 → 764   | 514 → 514 | 36.873 → 36.597 | 82 → 84          |
+| Cómo se calcula | 5938 → 5820 | 2357 → 2357 | 103 → 103 | 52.636 → 52.454 | 86 → 86          |
+| Reformas        | 2640 → 2640 | 0 → 0       | 59 → 59   | 24.158 → 24.158 | 52 → 52          |
+
+«Fuentes»: 1.958 bloques de texto visibles → 25 (un desplegable cerrado por organismo; los 20 organismos agrupan 278 enlaces de fuentes y 1.064 enlaces a las páginas donde se usan; comprobado con Playwright que la lista de enlaces, su orden y los 20 encabezados con su ancla son idénticos antes y después). «Reformas» no cambia respecto de la segunda tanda.
+
+### Reformas: comprobación de tablas
+
+La medida de la segunda tanda pasó de 1.412 a 0 palabras de tablas visibles porque las tablas de cada ficha están dentro de «Más detalle» (cerrado). Comprobado con Playwright sobre la compilación de la segunda tanda (fa0fbfd) y la actual, con todos los desplegables abiertos: 19 tablas, 206 filas, 644 celdas, 257 `th` con `scope`, 19 con nombre accesible (título), 82 líneas de fuente y el mismo texto de tabla (8.589 caracteres) en las dos. No se perdió ninguna fila ni columna.
+
+### Diez bloques visibles más largos en el estado inicial (1360 y 390 px, misma lista)
+
+**Cómo se calcula** (todos tablas accesibles, salvo lo indicado): efecto de los meses (479 palabras), parámetros vigentes de jubilación (318), de incapacidad permanente (245), de viudedad (212) y de orfandad (212), requisitos de cinco modalidades (214, 212, 139, 115, 115). Los diez son tablas de datos necesarias. La lectura (5.911 palabras) se reparte en unos 370 bloques cortos: pasos del cálculo (ya con la primera frase a la vista), lecturas de interpretación (estado, motivo y opciones, que no se tocan) y descripciones de modalidades.
+
+**Proyecciones**: tabla de sensibilidades (243), definición de las tres medidas de saldo (119), escenarios (111), resultado por escenario (110), definición del modelo frente al histórico (70), y cinco párrafos de prosa de 70–87 palabras (candidatos a explicar la diferencia con el Ageing Report, aviso del cambio de definición del PIB, saldo, Fondo de Reserva). Dominan gráficos (597 palabras de etiquetas), tablas (764) y controles (692).
+
+### Qué se cambió y qué se dejó
+
+- **Fuentes.** Un `<details>` por organismo, cerrado; el `<h2>` con el ancla va dentro del `summary` y junto a él el número de fuentes. Un enlace a un ancla (índice «Organismos», `?organismo=`) abre el desplegable (`irAEncabezado`). El enlace compartible pasa al interior del desplegable. La apertura se reduce a una línea.
+- **Cómo se calcula.** La descripción de «Quién puede acogerse» de cada modalidad pasa a `TextoDividido`. Las notas «Definición:» de los gráficos de coeficientes pasan a texto plano (la lista de tramos era un componente y bloqueaba el pliegue): se ve la primera frase y el resto va a «Notas sobre los datos».
+- **Proyecciones.** En el Fondo de Reserva, la frase que remite a «Hucha» va a «Más detalle» y la descripción de la valoración deja visible solo su primera frase; en «Saldos», la frase sobre la calibración del saldo va a «Más detalle». Quedan visibles el aviso del PIB, los candidatos no verificados, las descripciones de cada modelo (una sola frase larga) y las frases de datos.
+- **No se tocó:** los motivos de las lecturas abiertas, las tablas, los gráficos y los controles.
