@@ -327,7 +327,7 @@ def fichas():
         t, 'apéndice A, «Contribution rates»', '', 'alta', '2024')
     c33 = documento('cpp33')
     q = 'This report confirms that if the base CPP is amended as per Division 5 of Part 3 of Bill C-30 – Spring Economic Update 2026 Implementation Act, the reduced statutory contribution rate of 9.5% for the year 2027 and thereafter is sufficient to finance the base CPP over the long term.'
-    add(c33, 'ficha-can-financiacion-2', 'Un informe actuarial suplementario evalúa el efecto de reducir el tipo legal del plan base si se modifica el plan según un proyecto de ley; esta web no ha verificado si esa modificación está aprobada.', q, 'apartado 1 «Highlights of the report»',
+    add(c33, 'ficha-can-financiacion-2', 'Un informe actuarial suplementario evalúa el efecto de reducir el tipo legal del plan base si se modifica el plan según un proyecto de ley; no consta en las fuentes consultadas si esa modificación está aprobada.', q, 'apartado 1 «Highlights of the report»',
         'El informe es condicional («if the base CPP is amended»); el tipo legal vigente en la fecha del informe sigue siendo el del apéndice A del informe 32.º.', 'alta', '2026')
     add(c33, 'ficha-can-cifra-tipo-base-propuesto', _num(q, r'rate of (\d+\.\d+)%'), q, 'apartado 1 «Highlights of the report»', 'Tipo legal base que resultaría desde 2027 si se aprobara la modificación; no es el tipo vigente.', 'alta', '2026', unidad='% de los ingresos cotizables')
     q = 'The minimum contribution rate (MCR) to sustain the base Plan is 9.21% of contributory earnings'

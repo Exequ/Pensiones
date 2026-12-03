@@ -23,6 +23,7 @@ import {
 } from '../historico/formatos';
 import { datosCotizantes } from '../historico/datos-cotizantes';
 import { APARTADOS } from './apartados';
+import { Collapsible } from '../../components/Collapsible';
 
 type Deflactor = 'diciembre' | 'media-anual';
 
@@ -129,9 +130,14 @@ export function Evolucion() {
         <p>
           Los dos extremos de la relación son, por un lado, las personas afiliadas en alta a la
           Seguridad Social y, por otro, las pensiones contributivas en vigor y las personas que las
-          perciben. Son magnitudes distintas: una persona puede cobrar más de una pensión, por lo
-          que el número de pensiones es mayor que el de pensionistas.
+          perciben.
         </p>
+        <Collapsible titulo="Más detalle">
+          <p>
+            Son magnitudes distintas: una persona puede cobrar más de una pensión, por lo que el
+            número de pensiones es mayor que el de pensionistas.
+          </p>
+        </Collapsible>
 
         <GraficoSeries
           titulo="Afiliados en alta en diciembre, por régimen"

@@ -64,13 +64,23 @@ export function TarjetaHucha({ mito, indice, total }: TarjetaProps) {
       indice={indice}
       total={total}
       enlaces={[{ slug: 'hucha' }, { slug: 'proyecciones' }]}
-      medible={
+      detalle={
+        <>
+          <DefinicionMitos id="fondo-en-meses-de-gasto" />
+        </>
+      }
+      resumen={
         <p>
           Los datos permiten ver cuánto vale el Fondo de Reserva al cierre de cada año, cuánto se
           retira de él cada año y a cuántos meses de gasto en pensiones contributivas equivale su
-          valor. «Vaciado» puede referirse al valor frente a su máximo, al saldo actual o a los
-          meses de gasto que cubre: se muestran las tres referencias. El valor es el que publican
-          los informes a las Cortes, a precio de adquisición.
+          valor.
+        </p>
+      }
+      medible={
+        <p>
+          «Vaciado» puede referirse al valor frente a su máximo, al saldo actual o a los meses de
+          gasto que cubre: se muestran las tres referencias. El valor es el que publican los
+          informes a las Cortes, a precio de adquisición.
         </p>
       }
     >
@@ -134,18 +144,17 @@ export function TarjetaHucha({ mito, indice, total }: TarjetaProps) {
         decimalesEje={1}
         incluirCero
         fuentes={d.datosMeses}
-        nota={
-          <>
-            Referencia: obligaciones reconocidas de las pensiones contributivas con el complemento a
-            mínimos, de las liquidaciones del presupuesto (hasta el último año con ese documento) y
-            de la ejecución del presupuesto (después); son dos documentos de origen y no se unen en
-            una sola línea. Contraste: pensiones en vigor por su pensión media en catorce pagas. Es
-            el mismo cálculo que en la página «La hucha». Los años anteriores a{' '}
-            {primerAnioLiquidacion} no se calculan: no hay serie de gasto en los datos.
-          </>
-        }
+        nota="Cálculo propio, el mismo que en la página «La hucha». Liquidaciones y ejecución son dos documentos de origen y no se unen en una sola línea."
         comoLeerlo={
           <>
+            <p>
+              Referencia: obligaciones reconocidas de las pensiones contributivas con el complemento
+              a mínimos, de las liquidaciones del presupuesto (hasta el último año con ese
+              documento) y de la ejecución del presupuesto (después); son dos documentos de origen y
+              no se unen en una sola línea. Contraste: pensiones en vigor por su pensión media en
+              catorce pagas. Es el mismo cálculo que en la página «La hucha». Los años anteriores a{' '}
+              {primerAnioLiquidacion} no se calculan: no hay serie de gasto en los datos.
+            </p>
             {ultimoMesesEjecucion === undefined || ultimoMesesCatorce === undefined ? null : (
               <p>
                 En {ultimoMesesEjecucion.anio}, el valor del Fondo equivale a{' '}
@@ -162,8 +171,6 @@ export function TarjetaHucha({ mito, indice, total }: TarjetaProps) {
           </>
         }
       />
-
-      <DefinicionMitos id="fondo-en-meses-de-gasto" />
 
       {d.mesesTransferencias.ultimo === undefined ? null : (
         <GraficoSeries
@@ -273,13 +280,17 @@ export function TarjetaImpuestos({ mito, indice, total }: TarjetaProps) {
       indice={indice}
       total={total}
       enlaces={[{ slug: 'financiacion-y-deficit' }, { slug: 'hucha' }]}
-      medible={
+      resumen={
         <p>
           Los datos permiten comparar, año a año, los ingresos por cotizaciones sociales con las
           transferencias corrientes del Estado en la ejecución del presupuesto de la Seguridad
           Social, y ver otras partidas que se asocian a la financiación con impuestos (gastos
-          «impropios» y préstamos), que son operaciones de naturaleza distinta y no se suman. La
-          ejecución no desglosa las transferencias por finalidad: no se sabe qué parte de las
+          «impropios» y préstamos), que son operaciones de naturaleza distinta y no se suman.
+        </p>
+      }
+      medible={
+        <p>
+          La ejecución no desglosa las transferencias por finalidad: no se sabe qué parte de las
           pensiones contributivas financian.
         </p>
       }
@@ -420,13 +431,32 @@ export function TarjetaSaldo({ mito, indice, total }: TarjetaProps) {
       indice={indice}
       total={total}
       enlaces={[{ slug: 'financiacion-y-deficit' }, { slug: 'hucha' }, { slug: 'proyecciones' }]}
-      medible={
+      detalle={
+        <>
+          <p>
+            Los datos recogen también una previsión de una fuente institucional que estimaba para{' '}
+            {d.deficitEstimado2023.periodo} un déficit de{' '}
+            {millonesEuros(d.deficitEstimado2023.valor)}. {d.deficitEstimado2023.notas}
+          </p>
+          <p>
+            La capacidad o necesidad de financiación en contabilidad nacional equivale en{' '}
+            {ultimoAnio} a {puntosAPorcentaje(valorEn(d.secPib.puntos, ultimoAnio) ?? 0, 1)} del
+            PIB.
+          </p>
+        </>
+      }
+      resumen={
         <p>
           Los datos permiten calcular tres saldos con definiciones distintas: el saldo
           presupuestario de operaciones no financieras, el saldo presupuestario total (que añade las
           operaciones financieras, como los préstamos) y la capacidad o necesidad de financiación de
-          la contabilidad nacional. El signo y la cuantía cambian con la definición y con el año.
-          Aquí se muestran las tres medidas lado a lado, con su definición.
+          la contabilidad nacional.
+        </p>
+      }
+      medible={
+        <p>
+          El signo y la cuantía cambian con la definición y con el año. Aquí se muestran las tres
+          medidas lado a lado, con su definición.
         </p>
       }
     >
@@ -479,16 +509,6 @@ export function TarjetaSaldo({ mito, indice, total }: TarjetaProps) {
       </ComoLeerlo>
 
       <LineaOcde con="brecha" />
-
-      <p>
-        Los datos recogen también una previsión de una fuente institucional que estimaba para{' '}
-        {d.deficitEstimado2023.periodo} un déficit de {millonesEuros(d.deficitEstimado2023.valor)}.{' '}
-        {d.deficitEstimado2023.notas}
-      </p>
-      <p className="texto-interfaz">
-        La capacidad o necesidad de financiación en contabilidad nacional equivale en {ultimoAnio} a{' '}
-        {puntosAPorcentaje(valorEn(d.secPib.puntos, ultimoAnio) ?? 0, 1)} del PIB.
-      </p>
     </Afirmacion>
   );
 }

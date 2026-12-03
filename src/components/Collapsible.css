@@ -1,0 +1,77 @@
+/* Desplegable de apoyo (fase RT): el aspecto del botón «Fuentes» (etiqueta subrayada en tinta 2),
+   con un indicador de estado. Filetes de 1 px, sin radios, sombras, animaciones ni transiciones. */
+
+.plegable-titulo {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--espacio-2);
+  min-height: var(--objetivo-tactil);
+  font-family: var(--fuente-interfaz);
+  font-size: var(--texto-etiqueta-s);
+  font-weight: var(--peso-semi);
+  line-height: var(--interlineado-etiqueta);
+  color: var(--color-tinta-2);
+  text-decoration: underline;
+  text-decoration-thickness: var(--grosor-filete);
+  text-underline-offset: 0.18em;
+  cursor: pointer;
+  list-style: none;
+}
+
+.plegable-titulo::-webkit-details-marker {
+  display: none;
+}
+
+.plegable-titulo:hover {
+  color: var(--color-acento);
+}
+
+/* Indicador de estado (plegado o desplegado): no es decorativo. */
+.plegable-titulo::after {
+  content: '';
+  flex-shrink: 0;
+  width: 0.4em;
+  height: 0.4em;
+  margin-top: -0.2em;
+  /* El cuadrado girado ocupa más que su caja: margen para que no desborde un título a todo el ancho. */
+  margin-inline: 0.1em;
+  border-right: var(--grosor-filete) solid currentcolor;
+  border-bottom: var(--grosor-filete) solid currentcolor;
+  transform: rotate(45deg);
+}
+
+.plegable[open] > .plegable-titulo::after {
+  margin-top: 0.2em;
+  transform: rotate(-135deg);
+}
+
+.plegable-contenido {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--espacio-3);
+  padding: var(--espacio-2) 0 var(--espacio-4);
+}
+
+.plegable-contenido > * {
+  margin: 0;
+}
+
+.plegable-contenido h4,
+.plegable-contenido h5 {
+  margin-top: var(--espacio-2);
+  font-family: var(--fuente-interfaz);
+  font-size: var(--texto-etiqueta-s);
+  font-weight: var(--peso-semi);
+  letter-spacing: var(--tracking-kicker);
+  text-transform: uppercase;
+  color: var(--color-tinta-2);
+}
+
+.plegable-contenido ul,
+.plegable-contenido ol {
+  padding-left: 1.25em;
+}
+
+.plegable-contenido li + li {
+  margin-top: var(--espacio-2);
+}

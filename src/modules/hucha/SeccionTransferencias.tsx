@@ -16,6 +16,7 @@ import { anioDeId, periodoDeId } from './rango';
 import { SelectorAnioInicio } from './SelectorAnioInicio';
 import { etiquetaTramo } from './tramos';
 import { APARTADOS } from './apartados';
+import { Collapsible } from '../../components/Collapsible';
 
 /** «a. Transferencias del Estado a la Seguridad Social»: flujo anual, trimestral y acumulado. */
 export function SeccionTransferencias() {
@@ -169,14 +170,18 @@ export function SeccionTransferencias() {
       </h2>
       <p>
         La cifra que se usa aquí son los derechos reconocidos netos de transferencias corrientes
-        cuyo origen es el Estado y sus organismos autónomos. Proceden de dos documentos de la
-        Seguridad Social: las liquidaciones del presupuesto de cada ejercicio (en PDF) y la
-        ejecución del presupuesto, de la que se toma la cifra de cierre de cada año. Los datos de la
-        ejecución son anuales y, dentro de cada año, acumulados a la fecha de cierre de cada
-        trimestre; los flujos trimestrales de esta página son la diferencia entre dos acumulados
-        consecutivos. En las fuentes consultadas no consta la pauta con que el Estado efectúa las
-        transferencias (mensual, trimestral u otra).
+        cuyo origen es el Estado y sus organismos autónomos.
       </p>
+      <Collapsible titulo="Más detalle">
+        <p>
+          Proceden de dos documentos de la Seguridad Social: las liquidaciones del presupuesto de
+          cada ejercicio (en PDF) y la ejecución del presupuesto, de la que se toma la cifra de
+          cierre de cada año. Los datos de la ejecución son anuales y, dentro de cada año,
+          acumulados a la fecha de cierre de cada trimestre; los flujos trimestrales de esta página
+          son la diferencia entre dos acumulados consecutivos. En las fuentes consultadas no consta
+          la pauta con que el Estado efectúa las transferencias (mensual, trimestral u otra).
+        </p>
+      </Collapsible>
       <DefinicionHucha id="derechos-reconocidos-netos" />
       <p className="hist-aviso">
         Ruptura de serie: hasta {ultimaLiquidacion} la cifra es la de la liquidación y desde{' '}
@@ -318,13 +323,18 @@ export function SeccionTransferencias() {
       <h3 id="finalidad">Lo que se conoce por finalidad</h3>
       <p>
         Ni las liquidaciones ni la ejecución separan las transferencias por finalidad: las
-        clasifican por el organismo de origen. El Tribunal de Cuentas, en cambio, las cifra por su
-        finalidad en dos declaraciones sobre la Cuenta General del Estado, la de{' '}
-        {anioDeId(ID.tcSaldoDeuda)} y la de {anioDeId(ID23.saldoDeuda)}, con un concepto de
-        transferencias corrientes aportadas por el Estado que no coincide con el de la ejecución
-        (véase la sección anterior). Las dos declaraciones se muestran por separado porque cubren
-        periodos distintos; el desglose anual por finalidad figura como pendiente de datos.
+        clasifican por el organismo de origen.
       </p>
+      <Collapsible titulo="Más detalle">
+        <p>
+          El Tribunal de Cuentas, en cambio, las cifra por su finalidad en dos declaraciones sobre
+          la Cuenta General del Estado, la de {anioDeId(ID.tcSaldoDeuda)} y la de{' '}
+          {anioDeId(ID23.saldoDeuda)}, con un concepto de transferencias corrientes aportadas por el
+          Estado que no coincide con el de la ejecución (véase la sección anterior). Las dos
+          declaraciones se muestran por separado porque cubren periodos distintos; el desglose anual
+          por finalidad figura como pendiente de datos.
+        </p>
+      </Collapsible>
       <div className="hist-definiciones">
         <DataTable
           titulo="Transferencias corrientes del Estado por finalidad, según el Tribunal de Cuentas"

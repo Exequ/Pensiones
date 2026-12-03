@@ -33,7 +33,7 @@ describe('grupos del menú (única fuente de verdad)', () => {
         ['financiacion-y-deficit', 'hucha', 'cotizantes-y-pensionistas', 'proyecciones'],
       ],
       ['Comparar y contrastar', ['otros-sistemas', 'mitos-y-realidades', 'escala-del-gasto']],
-      ['Sobre la web', ['metodologia', 'fuentes', 'cambios']],
+      ['Sobre la web', ['metodologia', 'fuentes']],
     ]);
   });
 
@@ -55,10 +55,6 @@ describe('grupos del menú (única fuente de verdad)', () => {
   });
 
   it('el pie repite el grupo «Sobre la web»', () => {
-    expect(grupoSobreLaWeb().enlaces.map((e) => e.titulo)).toEqual([
-      'Metodología',
-      'Fuentes',
-      'Registro de cambios',
-    ]);
+    expect(grupoSobreLaWeb().enlaces.map((e) => e.titulo)).toEqual(['Metodología', 'Fuentes']);
   });
 });

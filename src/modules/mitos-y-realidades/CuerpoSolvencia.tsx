@@ -39,13 +39,9 @@ export default function CuerpoSolvencia() {
       <p>
         Un grupo de autores académicos (Garvey, Pérez-Salamero González, Ventura-Marco y
         Vidal-Meliá) calcula para el sistema español un indicador de solvencia a partir de un
-        balance actuarial. Según su documento de trabajo, en los años que muestra la tabla el
-        indicador baja aunque sube la relación entre cotizantes y pensionistas. Los autores señalan
-        que esto contradice la idea extendida de que, cuando esa relación mejora, mejora la
-        situación financiera del sistema, y lo explican por un desequilibrio actuarial estructural:
-        a su juicio, lo que se espera que aporte una persona a lo largo de su vida laboral no guarda
-        equilibrio con lo que se espera que reciba. Todo ello, bajo las hipótesis de mejor
-        estimación de los autores.
+        balance actuarial. Según su documento de trabajo, bajo sus hipótesis de mejor estimación, en
+        los años que muestra la tabla el indicador baja aunque sube la relación entre cotizantes y
+        pensionistas.
       </p>
       <TablaConFuente
         titulo="Relación entre cotizantes y pensionistas e indicador de solvencia, según los autores citados"
@@ -55,6 +51,12 @@ export default function CuerpoSolvencia() {
         pie="Valores de la tabla de indicadores del documento de los autores, con sus hipótesis. No son datos oficiales del sistema ni cálculos de esta web."
       />
       <ComoLeerlo>
+        <p>
+          Los autores señalan que esto contradice la idea extendida de que, cuando esa relación
+          mejora, mejora la situación financiera del sistema, y lo explican por un desequilibrio
+          actuarial estructural: a su juicio, lo que se espera que aporte una persona a lo largo de
+          su vida laboral no guarda equilibrio con lo que se espera que reciba.
+        </p>
         <p>
           El indicador es el cociente entre los activos y los pasivos del balance actuarial: un
           valor por debajo de uno quiere decir que, con esas hipótesis, los activos no cubren los

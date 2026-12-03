@@ -10,13 +10,14 @@ import {
   ROTULO_TIPO,
   type RegistroCambios,
 } from '../../engine/registro-cambios';
-import { PAGINAS_SOBRE_LA_WEB } from '../../modules/navegacion';
+import { PAGINA_REGISTRO_CAMBIOS, PAGINAS_SOBRE_LA_WEB } from '../../modules/navegacion';
 import { SECCIONES } from '../../modules/secciones';
 import { useTituloPagina } from '../useTituloPagina';
 import { registro } from './registro';
 import './PaginaCambios.css';
 
-const [FUENTES, CAMBIOS] = PAGINAS_SOBRE_LA_WEB;
+const [FUENTES] = PAGINAS_SOBRE_LA_WEB;
+const CAMBIOS = PAGINA_REGISTRO_CAMBIOS;
 
 /** Nombre corto de una página por su ruta («/hucha» → «La «hucha»»). */
 function tituloDeRuta(ruta: string): string {

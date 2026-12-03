@@ -3,6 +3,7 @@
  * mezclar fuentes ni umbrales en el mismo gráfico. Cada uno lleva la definición del indicador del
  * módulo de definiciones, tomada de la propia fuente. Se carga de forma diferida.
  */
+import { Collapsible } from '../../components/Collapsible';
 import { DefinitionById } from '../../components/DefinitionById';
 import { extremos } from '../../engine/series-historicas';
 import { ComoLeerlo } from '../historico/ComoLeerlo';
@@ -76,11 +77,13 @@ export default function CuerpoPobreza() {
           </>
         }
       />
-      <DefinitionById
-        id="tasa-de-riesgo-de-pobreza-eurostat"
-        fuentes={fuentesDefinicionPobreza}
-        ancla="definicion-pobreza-eurostat-mayores"
-      />
+      <Collapsible titulo="Definición">
+        <DefinitionById
+          id="tasa-de-riesgo-de-pobreza-eurostat"
+          fuentes={fuentesDefinicionPobreza}
+          ancla="definicion-pobreza-eurostat-mayores"
+        />
+      </Collapsible>
 
       <GraficoSeries
         titulo="Tasa de riesgo de pobreza por edad en España (INE, Encuesta de Condiciones de Vida)"
@@ -113,11 +116,13 @@ export default function CuerpoPobreza() {
           </>
         }
       />
-      <DefinitionById
-        id="tasa-de-riesgo-de-pobreza-ine"
-        fuentes={fuentesDefinicionPobreza}
-        ancla="definicion-pobreza-ine-mayores"
-      />
+      <Collapsible titulo="Definición">
+        <DefinitionById
+          id="tasa-de-riesgo-de-pobreza-ine"
+          fuentes={fuentesDefinicionPobreza}
+          ancla="definicion-pobreza-ine-mayores"
+        />
+      </Collapsible>
 
       <GraficoSeries
         titulo="Tasa de riesgo de pobreza de las personas mayores en España, con alquiler imputado (INE)"

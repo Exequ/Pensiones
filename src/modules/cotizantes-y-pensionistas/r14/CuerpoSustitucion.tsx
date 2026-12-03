@@ -5,6 +5,7 @@ import { GraficoSeries } from '../../historico/GraficoSeries';
 import { decimal2, euros } from '../../historico/formatos';
 import { CLASES_BEL, datosR14, type ClaseBel } from './datos-r14';
 import { fuentesDefinicionR14 } from './fuentes-r14';
+import { BloqueDefiniciones } from '../../historico/BloqueDefiniciones';
 
 /** Pensión media de las altas entre la de las bajas, por clase (PEN-10 y PEN-11 del BEL). */
 export default function CuerpoSustitucion() {
@@ -73,9 +74,9 @@ export default function CuerpoSustitucion() {
           </p>
         }
       />
-      <div className="hist-definiciones">
+      <BloqueDefiniciones>
         <DefinitionById id="efecto-sustitucion-pensiones" fuentes={fuentesDefinicionR14} />
-      </div>
+      </BloqueDefiniciones>
     </>
   );
 }

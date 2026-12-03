@@ -16,6 +16,9 @@ import OtrosSistemas from '../otros-sistemas/Pagina';
 import Proyecciones from '../proyecciones/Pagina';
 import TiposDePension from '../tipos-de-pension/Pagina';
 import { textoSinInterpretaciones } from '../../test/interpretaciones';
+import { esperarDiferidos } from '../../test/diferidos';
+import ComoSeCalcula from '../como-se-calcula/Pagina';
+import EscalaDelGasto from '../escala-del-gasto/Pagina';
 
 describe.each([
   { nombre: 'Hucha', Pagina: Hucha },
@@ -26,14 +29,21 @@ describe.each([
   { nombre: 'Tipos de pensión', Pagina: TiposDePension },
   // El bloque financiero se carga bajo demanda y no está en el primer renderizado de la página.
   { nombre: 'Proyecciones: bloque «Sistema financiero (M4)»', Pagina: Financiero },
+  // Fase RT: dos páginas más con texto propio de datos.
+  { nombre: 'Cómo se calcula', Pagina: ComoSeCalcula },
+  { nombre: 'Escala del gasto', Pagina: EscalaDelGasto },
 ])('neutralidad de la página «$nombre»', ({ Pagina }) => {
-  it('el texto renderizado no contiene palabras de valoración', () => {
+  // Fase RT: se espera a los apartados diferidos (en «Otros sistemas», «Cotizantes» y «Escala del
+  // gasto»), que antes se pintaban después de la comprobación; el contenido plegado está en el DOM.
+  it('el texto renderizado, con los apartados diferidos y lo plegado, no contiene palabras de valoración', async () => {
     const { container } = render(
       <MemoryRouter>
         <Pagina />
       </MemoryRouter>,
     );
+    await esperarDiferidos(container);
     expect(container.textContent.length).toBeGreaterThan(1000);
+    expect(container.textContent).not.toMatch(/Cargando/);
     expect(valoracionesEn(textoSinInterpretaciones(container))).toEqual([]);
-  });
+  }, 60000);
 });

@@ -7,11 +7,12 @@
  */
 import AxeBuilder from '@axe-core/playwright';
 import { expect, test, type Page } from '@playwright/test';
-import { esperarPagina, url, vigilar } from './utilidades.ts';
+import { esperarPagina, url, vigilar, abrirPlegables } from './utilidades.ts';
 
 async function abrirPagina(page: Page): Promise<void> {
   await page.goto(url('/financiacion-y-deficit'));
   await esperarPagina(page);
+  await abrirPlegables(page);
   await expect(page.locator('.definicion-modulo')).toHaveCount(12);
 }
 

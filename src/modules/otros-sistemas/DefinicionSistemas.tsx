@@ -1,5 +1,6 @@
 import { DefinitionById } from '../../components/DefinitionById';
 import { fuentesDefinicionSistemas } from './fuentes-sistemas';
+import { BloqueDefiniciones } from '../historico/BloqueDefiniciones';
 
 /** Definición del módulo de definiciones con las fuentes que carga la página (fase R10). */
 export function DefinicionSistemas({ id }: { readonly id: string }) {
@@ -9,10 +10,10 @@ export function DefinicionSistemas({ id }: { readonly id: string }) {
 /** Varias definiciones seguidas, en el orden dado. */
 export function DefinicionesSistemas({ ids }: { readonly ids: readonly string[] }) {
   return (
-    <div className="hist-definiciones">
+    <BloqueDefiniciones>
       {ids.map((id) => (
         <DefinicionSistemas key={id} id={id} />
       ))}
-    </div>
+    </BloqueDefiniciones>
   );
 }

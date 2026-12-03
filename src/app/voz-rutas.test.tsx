@@ -5,12 +5,13 @@
  * Recorre las rutas del HashRouter con la aplicación completa (cabecera, pie y banner incluidos). La
  * prueba del detector, de la lista y de las cadenas de código está en `scripts/voz-web.test.ts`.
  */
-import { cleanup, fireEvent, render, waitFor } from '@testing-library/react';
+import { cleanup, fireEvent, render } from '@testing-library/react';
 import { createElement } from 'react';
 import { afterEach, describe, expect, it } from 'vitest';
 import { frasesMetaEn } from '../../scripts/lib/frases-meta.ts';
 import { ZONA_PERMITIDA, familiasExentasEn, vozEn } from '../../scripts/lib/voz.ts';
 import { App } from '../App';
+import { esperarDiferidos } from '../test/diferidos';
 import { SECCIONES } from '../modules/secciones';
 
 afterEach(() => {
@@ -45,17 +46,21 @@ function textosVisibles(raiz: HTMLElement): string {
   return partes.join('\n');
 }
 
+/** Enlaces al «Registro de cambios» de cada ruta (fase RT: ninguna página lo enlaza). */
+const ENLACES_A_CAMBIOS = new Map<string, string[]>();
+
 async function textoDeRuta(ruta: string): Promise<string> {
   window.location.hash = `#${ruta}`;
   const { container } = render(createElement(App));
-  await waitFor(
-    () => {
-      if (container.textContent.includes('Cargando…')) throw new Error('pendiente');
-    },
-    { timeout: 30000 },
+  // Fase RT: espera también a los apartados diferidos de cada página («Cargando el apartado…»,
+  // «Cargando los gráficos…»…). El contenido plegado (`<details>`) está en el DOM y se recorre.
+  await esperarDiferidos(container);
+  ENLACES_A_CAMBIOS.set(
+    ruta,
+    [...container.querySelectorAll('a[href]')]
+      .map((a) => a.getAttribute('href') ?? '')
+      .filter((h) => /\/cambios(\?|#|$)/.test(h)),
   );
-  // Las páginas con tablas y gráficos terminan de pintar tras la carga perezosa.
-  await new Promise((r) => setTimeout(r, 150));
   return [textosVisibles(container), ...textosDeDesplegables(container)].join('\n');
 }
 
@@ -89,6 +94,10 @@ describe('voz de la web en todas las rutas', () => {
         hallazgos.map((h) => `${h.nombre}: …${h.contexto}…`),
         ruta,
       ).toEqual([]);
+      // Fase RT: el «Registro de cambios» ya no se enlaza (ni menú, ni pie, ni portada, ni páginas).
+      // (La propia página, que sigue en su ruta, puede citarse a sí misma en sus entradas.)
+      if (ruta !== '/cambios')
+        expect(ENLACES_A_CAMBIOS.get(ruta), `${ruta}: enlace al registro de cambios`).toEqual([]);
       // Fase RL: ninguna frase declara la postura de la propia web (`scripts/lib/frases-meta.ts`).
       expect(
         frasesMetaEn(texto).map((h) => `${h.nombre}: …${h.contexto}…`),

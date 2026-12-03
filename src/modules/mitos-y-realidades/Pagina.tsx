@@ -1,7 +1,6 @@
 import { useTituloPagina } from '../../app/useTituloPagina';
 import { Kicker } from '../../components/Kicker';
 import { Lead } from '../../components/Lead';
-import { MarginNote } from '../../components/MarginNote';
 import { ContenidoPagina } from '../historico/ContenidoPagina';
 import '../historico/Historico.css';
 import { antetituloSeccion, buscarSeccion } from '../secciones';
@@ -41,18 +40,6 @@ export default function MitosYRealidades() {
           <h1>{seccion.titulo}</h1>
           <Lead>{seccion.resumen}</Lead>
         </header>
-        <MarginNote>
-          <p>
-            Cada gráfico y cada tabla lleva su fuente. Los cálculos propios se señalan como tales y
-            se pueden reproducir con los datos de la web.
-          </p>
-        </MarginNote>
-        <p className="hist-aviso">
-          Para cada afirmación se muestra qué dicen los datos, con qué definición y qué cambia si se
-          cambia la definición. Las afirmaciones se reproducen tal como circulan, en el orden del
-          catálogo.
-        </p>
-
         <OnThisPage entradas={INDICE_AFIRMACIONES} titulo="Afirmaciones" />
 
         {mitos.map((mito, i) => {

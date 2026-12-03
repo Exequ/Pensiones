@@ -105,8 +105,31 @@ HTML semántico (`button`, `a`, `label`, `table` con `th scope`); las tablas son
 (Observable Plot con estilo de la casa: ejes en tinta de 1 px, rejilla tenue o ninguna,
 etiquetas directas en vez de leyendas, colores con `token()`), `SourceLine` (recibe `Dato`s y
 genera «Fuente: título (organismo) · descargado el AAAA-MM-DD · confianza: alta»),
-`Definition`, `DataTable`, `MarginNote`, `Footer`, `UnderConstruction`. D3 solo si un gráfico
-concreto lo exige, y siempre dentro de `Chart`.
+`Definition`, `DataTable`, `MarginNote`, `Footer`, `UnderConstruction`, `Collapsible`. D3 solo si
+un gráfico concreto lo exige, y siempre dentro de `Chart`.
+
+**Texto mínimo y lectura fácil** (fase RT, `docs/INVENTARIO_RT_textos.md`):
+
+- Estructura de cada página, apartado o tarjeta: título, **una** frase que dice qué muestra y el
+  gráfico o la tabla. Todo lo demás va plegado o se quita.
+- Regla de longitud: ningún bloque de texto explicativo visible de más de tres líneas antes del
+  gráfico o la tabla que describe, y no más de un par de líneas de texto visible tras el gráfico.
+- Visible solo lo imprescindible para no malinterpretar el dato, en una línea (perímetros
+  distintos, ruptura de serie, proyección con legislación vigente…), la atribución «Según X…», la
+  etiqueta «pendiente de revisión», el título y la fuente corta (`SourceLine`).
+- Desplegables: `Collapsible` (un `<details>` nativo, cerrado por defecto, con el aspecto del botón
+  «Fuentes»; el contenido sigue en el DOM y `irAEncabezado` abre el desplegable que contiene el
+  destino de un enlace). Títulos fijos: «Cómo leerlo» (lo pinta `HowToRead`, y por tanto `Chart`),
+  «Definiciones y límites» (uno por tarjeta de «Mitos y realidades»: qué se puede medir,
+  definiciones, qué no se puede concluir, qué falta), «Definiciones» (`BloqueDefiniciones`),
+  «Definición: término» (toda `Definition` o `DefinitionById` suelta se pliega sola; dentro de un
+  desplegable no abre otro), «Notas sobre los datos» (resto de una nota o un pie largos) y «Más
+  detalle» (notas metodológicas, contexto, listas largas y el cierre «Qué cubre esta página»).
+- Notas de gráfico y pies de tabla en cadena: si pasan de `UMBRAL_PALABRAS_NOTA` palabras
+  (`src/engine/notas-plegables.ts`), se ve la primera frase (escribe el aviso primero) y el resto se
+  pliega.
+- Se quita lo que repite el gráfico, el título o el eje, lo dicho dos veces, la jerga de proceso
+  interno, las introducciones que no aportan («Cada gráfico lleva su tabla y su fuente…»).
 
 Las comprobaciones automáticas están en `npm run lint` (`check:estilos`, `check:contraste`) y en
 Playwright (colores calculados, sombras, radios, foco, 44 px, axe).
@@ -150,9 +173,6 @@ Playwright (colores calculados, sombras, radios, foco, 44 px, axe).
   borrado de la rama. El push a `main` despliega en GitHub Pages; hay que comprobar que el
   despliegue termina y que la URL responde.
 - Decisiones ante ambigüedades: la opción más sencilla, documentada en `docs/DECISIONES.md`.
-- Cada fase que cambie algo visible añade su entrada al registro de cambios
-  (`src/contenido/registro-cambios/registro-cambios.json`: fecha, tipo, páginas y texto para el
-  lector, sin nombres internos; `prs` con el número de la solicitud fusionada).
 
 ## h) Definición de «hecho»
 

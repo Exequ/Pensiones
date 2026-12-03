@@ -1,5 +1,6 @@
 import { DataTable } from '../../components/DataTable';
 import { MarginNote } from '../../components/MarginNote';
+import { ComoLeerlo } from '../historico/ComoLeerlo';
 import { SourceLine } from '../../components/SourceLine';
 import {
   diferencia,
@@ -18,6 +19,7 @@ import { UnidadFinanciera, type Unidad } from './unidad';
 import { APARTADOS } from './apartados';
 import { DefinicionFinanciacion } from './DefinicionFinanciacion';
 import { DEFINICIONES_SALDO, ROTULO_SALDO_SIN_TRANSFERENCIAS } from './definiciones-pagina';
+import { BloqueDefiniciones } from '../historico/BloqueDefiniciones';
 
 /** Definiciones de saldo, gastos impropios y lectura del saldo con y sin transferencias. */
 export function Saldos({ unidad }: { unidad: Unidad }) {
@@ -60,16 +62,20 @@ export function Saldos({ unidad }: { unidad: Unidad }) {
       </h2>
       <p>
         «Déficit de la Seguridad Social» puede referirse a magnitudes distintas según qué ingresos y
-        gastos se cuenten. Las fuentes consultadas ofrecen tres definiciones; se muestran lado a
-        lado y la cita de cada fuente está en «Fuentes». Un saldo negativo significa que los gastos
-        superan a los ingresos de esa definición (necesidad de financiación).
+        gastos se cuenten: se muestran tres definiciones lado a lado. Un saldo negativo significa
+        que los gastos superan a los ingresos de esa definición.
       </p>
 
-      <div className="hist-definiciones">
+      <BloqueDefiniciones>
+        <p>
+          Las fuentes consultadas ofrecen tres definiciones; la cita de cada fuente está en
+          «Fuentes». Un saldo negativo significa que los gastos superan a los ingresos de esa
+          definición (necesidad de financiación).
+        </p>
         {DEFINICIONES_SALDO.map((id) => (
           <DefinicionFinanciacion key={id} id={id} />
         ))}
-      </div>
+      </BloqueDefiniciones>
       {notaSanidad === undefined ? null : (
         <MarginNote etiqueta="Ruptura de serie">
           <p>
@@ -176,7 +182,9 @@ export function Saldos({ unidad }: { unidad: Unidad }) {
       <h3 id="saldo-sin-transferencias">
         Saldo no financiero menos las transferencias corrientes del Estado
       </h3>
-      <DefinicionFinanciacion id="saldo-no-financiero-menos-transferencias" />
+      <BloqueDefiniciones>
+        <DefinicionFinanciacion id="saldo-no-financiero-menos-transferencias" />
+      </BloqueDefiniciones>
       <p className="hist-aviso">
         Advertencia: la resta quita también la financiación de partidas que no son pensiones
         contributivas (por ejemplo, las prestaciones que la ley clasifica como de naturaleza no
@@ -229,10 +237,8 @@ export function Saldos({ unidad }: { unidad: Unidad }) {
 
       <h3 id="gastos-impropios">Gastos impropios: una estimación de {anioEstimacion ?? ''}</h3>
       <p>
-        La expresión «gastos impropios» no tiene una definición única en las fuentes consultadas. La
-        fuente que la usa la describe así: {enumeracionImpropios ?? ''}. Qué gastos deben
-        financiarse con cotizaciones y cuáles con impuestos es una cuestión sobre la que existen
-        planteamientos distintos; aquí solo se recoge la cifra de la fuente.
+        La expresión «gastos impropios» no tiene una definición única en las fuentes consultadas;
+        aquí solo se recoge la cifra de la fuente.
       </p>
       {estimacion === undefined ? null : (
         <div className="hist-definiciones">
@@ -255,13 +261,21 @@ export function Saldos({ unidad }: { unidad: Unidad }) {
             datos={[estimacion.dato]}
             titulo={`Gastos impropios: estimación de ${anioEstimacion ?? ''}, no dato observado`}
           />
-          <p className="como-leerlo-texto">
-            Es una estimación de {anioEstimacion ?? ''} de la AIReF y del Ministerio, anterior al
-            ejercicio al que se refiere, citada por un artículo de la Revista de la Seguridad
-            Social: no es un dato observado y la fuente no es primaria. No se suma ni se compara con
-            ninguna serie de ejecución de esta página. Está pendiente de contrastar con el Informe
-            de evaluación y reforma del Pacto de Toledo de {anioEstimacion ?? ''} y con la AIReF.
-          </p>
+          <ComoLeerlo>
+            <p>
+              La fuente que usa la expresión la describe así: {enumeracionImpropios ?? ''}. Qué
+              gastos deben financiarse con cotizaciones y cuáles con impuestos es una cuestión sobre
+              la que existen planteamientos distintos.
+            </p>
+            <p>
+              Es una estimación de {anioEstimacion ?? ''} de la AIReF y del Ministerio, anterior al
+              ejercicio al que se refiere, citada por un artículo de la Revista de la Seguridad
+              Social: no es un dato observado y la fuente no es primaria. No se suma ni se compara
+              con ninguna serie de ejecución de esta página. Está pendiente de contrastar con el
+              Informe de evaluación y reforma del Pacto de Toledo de {anioEstimacion ?? ''} y con la
+              AIReF.
+            </p>
+          </ComoLeerlo>
         </div>
       )}
     </section>

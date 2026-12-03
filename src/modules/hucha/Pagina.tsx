@@ -2,7 +2,6 @@ import { useTituloPagina } from '../../app/useTituloPagina';
 import { DataTable } from '../../components/DataTable';
 import { Kicker } from '../../components/Kicker';
 import { Lead } from '../../components/Lead';
-import { MarginNote } from '../../components/MarginNote';
 import { SourceLine } from '../../components/SourceLine';
 import { Dato } from '../../engine/esquema-datos';
 import type { DatoRotulado } from '../../components/fuentes';
@@ -37,6 +36,7 @@ import { SeccionPrestamos } from './SeccionPrestamos';
 import { SeccionTransferencias } from './SeccionTransferencias';
 import { APARTADOS, INDICE } from './apartados';
 import { OnThisPage } from '../../components/OnThisPage';
+import { Collapsible } from '../../components/Collapsible';
 
 const seccion = buscarSeccion('hucha');
 
@@ -144,16 +144,6 @@ export default function Hucha() {
           <h1>{seccion.titulo}</h1>
           <Lead>{seccion.resumen}</Lead>
         </header>
-        <MarginNote>
-          <p>
-            Cada gráfico lleva su tabla de datos y su fuente. Los cálculos propios se señalan como
-            tales.
-          </p>
-        </MarginNote>
-        <p className="hist-aviso">
-          Esta página describe cómo ha evolucionado el Fondo de Reserva y qué reglas lo rigen. No
-          contiene proyecciones.
-        </p>
         <OnThisPage entradas={INDICE} />
 
         <section className="seccion prosa" aria-labelledby={APARTADOS.valor.destino}>
@@ -161,12 +151,14 @@ export default function Hucha() {
             {APARTADOS.valor.titulo}
           </h2>
           <DefinicionHucha id="fondo-de-reserva" />
-          <p>
-            Según los datos, los excedentes de las entidades gestoras dotan el Fondo hasta{' '}
-            {dotacion.ultimoAnioEntidades}; {textoMutuas}; y la cotización del Mecanismo de Equidad
-            Intergeneracional lo dota desde {dotacion.primerAnioMei}. El valor del Fondo se publica
-            a fecha de cierre de cada año.
-          </p>
+          <Collapsible titulo="Más detalle">
+            <p>
+              Según los datos, los excedentes de las entidades gestoras dotan el Fondo hasta{' '}
+              {dotacion.ultimoAnioEntidades}; {textoMutuas}; y la cotización del Mecanismo de
+              Equidad Intergeneracional lo dota desde {dotacion.primerAnioMei}. El valor del Fondo
+              se publica a fecha de cierre de cada año.
+            </p>
+          </Collapsible>
           <GraficoSeries
             titulo="Valor del Fondo de Reserva al cierre de cada año"
             descripcion="Valor a precio de adquisición al cierre de cada año. Unidad: miles de millones de euros."
@@ -237,11 +229,15 @@ export default function Hucha() {
           </h2>
           <p>
             Una forma de medir el tamaño del Fondo es compararlo con el gasto: cuántos meses de
-            gasto en pensiones contributivas equivale su valor. El resultado depende de cómo se mida
-            el gasto. La referencia es el gasto contributivo con complemento a mínimos; como
-            contraste se muestra un cálculo aproximado a partir del número de pensiones, de la
-            pensión media y de catorce pagas.
+            gasto en pensiones contributivas equivale su valor.
           </p>
+          <Collapsible titulo="Más detalle">
+            <p>
+              El resultado depende de cómo se mida el gasto. La referencia es el gasto contributivo
+              con complemento a mínimos; como contraste se muestra un cálculo aproximado a partir
+              del número de pensiones, de la pensión media y de catorce pagas.
+            </p>
+          </Collapsible>
           <DefinicionHucha id="gasto-pensiones-contributivas-con-complemento" />
           <DefinicionHucha id="fondo-en-meses-de-gasto" />
           <p className="hist-aviso">

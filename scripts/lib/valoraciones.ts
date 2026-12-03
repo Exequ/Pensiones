@@ -342,6 +342,59 @@ export const PALABRAS_DE_VALORACION_REFORMAS = [
   'generosa',
 ] as const;
 
+/**
+ * Excepciones justificadas (fase RT): usos factuales de un término de la lista dentro de un dato de
+ * una fuente (el nombre de una disposición, el término con que la fuente describe una proyección o
+ * el estado de una lectura). Cada una es un fragmento exacto, sin tildes y en minúsculas, que se
+ * descarta antes de buscar, y lleva su motivo. La lista de palabras no se debilita: el mismo término
+ * fuera de estos fragmentos se sigue marcando. Lo comprueba `scripts/valoraciones-excepciones.test.ts`.
+ */
+export const EXCEPCIONES_VALORACIONES: readonly {
+  readonly fragmento: string;
+  readonly motivo: string;
+}[] = [
+  {
+    fragmento: '«tipos insuficientes»',
+    motivo:
+      'Otros sistemas (Canadá): nombre de las disposiciones de la ley canadiense que cita la fuente, entre comillas.',
+  },
+  {
+    fragmento: 'si se agotan los fondos',
+    motivo:
+      'Otros sistemas (Estados Unidos): supuesto que describe la fuente para los fondos fiduciarios (dato de fichas-paises).',
+  },
+  {
+    fragmento: 'previo al agotamiento',
+    motivo:
+      'Otros sistemas (Estados Unidos): agotamiento proyectado de los fondos fiduciarios, término de la fuente.',
+  },
+  {
+    fragmento: 'fecha de agotamiento proyectada',
+    motivo:
+      'Otros sistemas (Estados Unidos): título del dato de la fuente (fecha proyectada de agotamiento de las reservas).',
+  },
+  {
+    fragmento: 'agotamiento de las reservas',
+    motivo:
+      'Otros sistemas (Estados Unidos): concepto de la tabla de fondos, tal como lo recoge la fuente.',
+  },
+  {
+    fragmento: 'tras el agotamiento',
+    motivo:
+      'Otros sistemas (Estados Unidos): parte de las prestaciones que cubrirían los ingresos, según la fuente.',
+  },
+  {
+    fragmento: 'no cambia una vez confirmado',
+    motivo:
+      'Otros sistemas (Suecia): el divisor se fija para cada cohorte; dato de ajuste-automatico.',
+  },
+  {
+    fragmento: 'confirmada el 14-11-2026',
+    motivo:
+      'Cómo se calcula: estado de una lectura de interpretación (fecha en que se confirmó); depende de una duda actuarial abierta y no se reescribe en la fase RT.',
+  },
+];
+
 const normalizar = (t: string): string =>
   t
     .normalize('NFD')
@@ -354,10 +407,11 @@ export function valoracionesEn(texto: string): string[] {
   // estructural» es la condición literal que fija la norma para disponer del Fondo de Reserva (cita de
   // la cronología de /data), no valoraciones. Fuera de esas expresiones, «déficit estructural» se marca.
   // «Mitos y realidades» es el nombre de la sección y el título de su página: no es un veredicto.
-  const t = normalizar(texto)
+  let t = normalizar(texto)
     .replaceAll('deficit excesivo', '')
     .replaceAll('contributivas en deficit estructural', '')
     .replaceAll(NOMBRE_SECCION_MITOS, '');
+  for (const e of EXCEPCIONES_VALORACIONES) t = t.replaceAll(e.fragmento, '');
   return PALABRAS_DE_VALORACION.filter((p) => new RegExp(`(^|[^a-z])${p}`).test(t));
 }
 

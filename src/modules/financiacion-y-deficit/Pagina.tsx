@@ -2,7 +2,6 @@ import { useState } from 'react';
 import { useTituloPagina } from '../../app/useTituloPagina';
 import { Kicker } from '../../components/Kicker';
 import { Lead } from '../../components/Lead';
-import { MarginNote } from '../../components/MarginNote';
 import { SegmentedPills } from '../../components/SegmentedPills';
 import { antetituloSeccion, buscarSeccion } from '../secciones';
 import { ContenidoPagina } from '../historico/ContenidoPagina';
@@ -29,16 +28,6 @@ export default function FinanciacionYDeficit() {
           <h1>{seccion.titulo}</h1>
           <Lead>{seccion.resumen}</Lead>
         </header>
-        <MarginNote>
-          <p>
-            Cada gráfico lleva su tabla de datos y su fuente. Los cálculos propios se señalan como
-            tales y se explican bajo el gráfico.
-          </p>
-        </MarginNote>
-        <p className="hist-aviso">
-          Esta página describe qué se mide, cómo evoluciona y qué definiciones existen. No contiene
-          proyecciones.
-        </p>
         <OnThisPage entradas={INDICE} />
         <div className="hist-selector">
           <SegmentedPills

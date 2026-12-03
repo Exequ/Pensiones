@@ -6,13 +6,14 @@
  */
 import AxeBuilder from '@axe-core/playwright';
 import { expect, test, type Page } from '@playwright/test';
-import { esperarPagina, url, vigilar } from './utilidades.ts';
+import { esperarPagina, url, vigilar, abrirPlegables } from './utilidades.ts';
 
 const APARTADOS = ['serie-larga', 'nacionalidad', 'efecto-sustitucion'] as const;
 
 async function abrir(page: Page): Promise<void> {
   await page.goto(url('/cotizantes-y-pensionistas'));
   await esperarPagina(page);
+  await abrirPlegables(page);
 }
 
 async function cargarApartados(page: Page): Promise<void> {
@@ -22,6 +23,7 @@ async function cargarApartados(page: Page): Promise<void> {
       page.locator(`section[aria-labelledby="${id}"] .sistemas-diferida figure`).first(),
     ).toBeVisible();
   }
+  await abrirPlegables(page);
 }
 
 async function sinDesborde(page: Page): Promise<void> {

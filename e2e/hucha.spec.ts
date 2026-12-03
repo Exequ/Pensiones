@@ -1,6 +1,6 @@
 import AxeBuilder from '@axe-core/playwright';
 import { expect, test } from '@playwright/test';
-import { esperarPagina, url, vigilar } from './utilidades.ts';
+import { abrirPlegables, esperarPagina, url, vigilar } from './utilidades.ts';
 
 /** Fase 5-A2: la página «Hucha» frente a las transferencias del Estado. */
 
@@ -195,6 +195,9 @@ test.describe('página «Hucha»: liquidaciones, ruptura de serie y Tribunal de 
     const opciones = await selector.locator('option').allTextContents();
     expect(opciones.length).toBeGreaterThan(9);
     await selector.selectOption(opciones[0] ?? '');
+    // Fase RT: el aviso corto de ruptura sigue en la nota del gráfico; el detalle, en «Cómo leerlo».
+    await expect(page.getByText(/Ruptura de serie: si el año de inicio/).first()).toBeVisible();
+    await abrirPlegables(page);
     await expect(page.getByText(/cruza la ruptura de serie/).first()).toBeVisible();
     await selector.selectOption(opciones.at(-1) ?? '');
     await expect(

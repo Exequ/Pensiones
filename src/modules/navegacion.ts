@@ -8,11 +8,14 @@
  */
 import { SECCIONES, type SlugSeccion } from './secciones.ts';
 
-/** Páginas generales que no son secciones de contenido. */
-export const PAGINAS_SOBRE_LA_WEB = [
-  { slug: 'fuentes', titulo: 'Fuentes' },
-  { slug: 'cambios', titulo: 'Registro de cambios' },
-] as const;
+/** Páginas generales que no son secciones de contenido y van en el menú. */
+export const PAGINAS_SOBRE_LA_WEB = [{ slug: 'fuentes', titulo: 'Fuentes' }] as const;
+
+/**
+ * «Registro de cambios» (fase RT): la ruta y su fichero de entradas siguen, pero la página no se
+ * enlaza desde el menú, la portada, el pie ni ninguna otra página.
+ */
+export const PAGINA_REGISTRO_CAMBIOS = { slug: 'cambios', titulo: 'Registro de cambios' } as const;
 
 export type SlugSobreLaWeb = (typeof PAGINAS_SOBRE_LA_WEB)[number]['slug'];
 
@@ -61,7 +64,7 @@ const DEFINICION: readonly DefinicionGrupo[] = [
     titulo: 'Comparar y contrastar',
     slugs: ['otros-sistemas', 'mitos-y-realidades', 'escala-del-gasto'],
   },
-  { id: 'sobre-la-web', titulo: 'Sobre la web', slugs: ['metodologia', 'fuentes', 'cambios'] },
+  { id: 'sobre-la-web', titulo: 'Sobre la web', slugs: ['metodologia', 'fuentes'] },
 ];
 
 /** Título de una ruta del menú: el corto de la sección o el de la página general. */

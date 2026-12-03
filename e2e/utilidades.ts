@@ -154,3 +154,15 @@ export async function abrirIndice(page: Page, nombre = 'En esta página'): Promi
   await expect(indice.getByRole('link').first()).toBeVisible();
   return indice;
 }
+
+/**
+ * Fase RT: abre todos los desplegables de apoyo («Cómo leerlo», «Definiciones»…), como hace quien
+ * quiere leer el detalle. Para las pruebas que comprueban el contenido de lo plegado; el estado
+ * inicial (todo cerrado) lo comprueba `e2e/plegables-rt.spec.ts`.
+ */
+export async function abrirPlegables(page: Page): Promise<void> {
+  await page.evaluate(() => {
+    for (const d of document.querySelectorAll<HTMLDetailsElement>('details[data-plegable]'))
+      d.open = true;
+  });
+}

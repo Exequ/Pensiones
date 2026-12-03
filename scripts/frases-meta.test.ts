@@ -45,6 +45,8 @@ const FRASES_QUITADAS: readonly string[] = [
   'La lectura de los autores no se adopta ni se discute en esta tarjeta.',
   'La tabla tampoco recomienda ninguna.',
   'Ni opinamos ni valoramos las cifras: no elegimos ninguna.',
+  // Fase RT: lo que la web ha comprobado o no de una cifra ajena se dice por el contenido de la cifra.
+  'Esta web no ha comprobado cómo la construyen, por lo que no la compara con el cociente de afiliados por pensión.',
 ];
 
 /** Frases que se conservan: atribución, avisos de datos, hipótesis y etiquetas. No deben marcarse. */
@@ -64,7 +66,6 @@ const FRASES_CONSERVADAS: readonly string[] = [
   'El Tribunal indica que ingresos del MEI están en la reserva; no afirma que esa partida explique toda la diferencia.',
   'La tabla no indica qué cambio es más probable ni si alguno llegará a aplicarse.',
   'Las listas de términos de veredicto y de valoración que usan las pruebas.',
-  'Esta web no ha comprobado cómo la construyen, por lo que no la compara con el cociente de afiliados por pensión.',
   'Cálculo de esta web que expresa el valor del Fondo de Reserva en meses de gasto.',
 ];
 

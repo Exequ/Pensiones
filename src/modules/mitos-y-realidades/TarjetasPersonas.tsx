@@ -45,18 +45,20 @@ export function TarjetaCotizantes({ mito, indice, total }: TarjetaProps) {
       indice={indice}
       total={total}
       enlaces={[{ slug: 'cotizantes-y-pensionistas' }, { slug: 'proyecciones' }]}
+      resumen={
+        <p>
+          Los datos permiten calcular cuántos afiliados hay por cada pensionista o por cada pensión
+          con tres definiciones distintas, y ver dos proyecciones publicadas por la Comisión
+          Europea: el ratio de apoyo y la dependencia de los mayores.
+        </p>
+      }
       medible={
-        <>
-          <p>
-            Los datos permiten calcular cuántos afiliados hay por cada pensionista o por cada
-            pensión con tres definiciones distintas, y ver dos proyecciones publicadas por la
-            Comisión Europea: el ratio de apoyo y la dependencia de los mayores. «Afiliado» es una
-            situación de alta en la Seguridad Social, no una persona: quien tiene más de un alta
-            cuenta más de una vez. Tampoco es lo mismo que «cotizante»: las medidas que añaden a los
-            desempleados con prestación y los convenios especiales, o que evitan el doble cómputo,
-            no están en los datos.
-          </p>
-        </>
+        <p>
+          «Afiliado» es una situación de alta en la Seguridad Social, no una persona: quien tiene
+          más de un alta cuenta más de una vez. Tampoco es lo mismo que «cotizante»: las medidas que
+          añaden a los desempleados con prestación y los convenios especiales, o que evitan el doble
+          cómputo, no están en los datos.
+        </p>
       }
     >
       <GraficoSeries
@@ -192,14 +194,18 @@ export function TarjetaJubilados({ mito, indice, total }: TarjetaProps) {
       indice={indice}
       total={total}
       enlaces={[{ slug: 'como-se-calcula' }, { slug: 'otros-sistemas' }]}
+      resumen={
+        <p>
+          Con los datos de la web no se puede comparar lo cotizado con lo cobrado, y la tarjeta no
+          contiene ninguna cifra de uno ni de otro.
+        </p>
+      }
       medible={
         <p>
-          Con los datos de este proyecto no se puede comparar lo cotizado con lo cobrado, y esta
-          tarjeta no contiene ninguna cifra de uno ni de otro. Para hacerlo sería necesario
-          calcular, por cohorte, el cociente entre el valor actual de las prestaciones esperadas y
-          el valor actual de las cotizaciones, y eso exige historiales de cotización individuales
-          que no constan en las fuentes consultadas. Se describe el cálculo, las decisiones que
-          contiene y qué piezas hay y cuáles faltan.
+          Para hacerlo sería necesario calcular, por cohorte, el cociente entre el valor actual de
+          las prestaciones esperadas y el valor actual de las cotizaciones, y eso exige historiales
+          de cotización individuales que no constan en las fuentes consultadas. Se describe el
+          cálculo, las decisiones que contiene y qué piezas hay y cuáles faltan.
         </p>
       }
     >
@@ -265,13 +271,18 @@ export function TarjetaEdad({ mito, indice, total }: TarjetaProps) {
         { slug: 'como-se-calcula' },
         { slug: 'otros-sistemas' },
       ]}
-      medible={
+      resumen={
         <p>
           Los datos permiten comparar cuatro edades que responden a preguntas distintas: la edad
           ordinaria legal de jubilación de cada año, la edad media de las altas de jubilación, la
           edad efectiva de salida del mercado laboral que estima la OCDE y la edad de jubilación
-          actual de la OCDE para una carrera completa. No hay una única edad «real»: cada medida
-          tiene su definición y su población de referencia.
+          actual de la OCDE para una carrera completa.
+        </p>
+      }
+      medible={
+        <p>
+          No hay una única edad «real»: cada medida tiene su definición y su población de
+          referencia.
         </p>
       }
     >

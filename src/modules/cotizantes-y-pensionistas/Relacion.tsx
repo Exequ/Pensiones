@@ -12,6 +12,7 @@ import {
   MARCA_MISMA_FECHA,
 } from './definiciones-relacion';
 import { APARTADOS } from './apartados';
+import { Collapsible } from '../../components/Collapsible';
 
 /** Relación entre afiliados y pensiones o pensionistas con las definiciones disponibles. */
 export function Relacion() {
@@ -49,12 +50,17 @@ export function Relacion() {
       </h2>
       <p>
         La relación entre afiliados y pensiones se calcula dividiendo una cifra de afiliados entre
-        una de pensiones o de pensionistas. El resultado depende de tres elecciones: si el
-        denominador cuenta pensiones o personas, si los afiliados son los de un mes concreto o la
-        media del año, y en qué fecha se toma cada cifra. La Seguridad Social no publica esta razón
-        como tal en sus ficheros: son cocientes calculados a partir de datos publicados. Aquí se
-        muestran las seis definiciones disponibles, con la fecha de referencia de cada serie.
+        una de pensiones o de pensionistas.
       </p>
+      <Collapsible titulo="Más detalle">
+        <p>
+          El resultado depende de tres elecciones: si el denominador cuenta pensiones o personas, si
+          los afiliados son los de un mes concreto o la media del año, y en qué fecha se toma cada
+          cifra. La Seguridad Social no publica esta razón como tal en sus ficheros: son cocientes
+          calculados a partir de datos publicados. Aquí se muestran las seis definiciones
+          disponibles, con la fecha de referencia de cada serie.
+        </p>
+      </Collapsible>
       <Definition termino="Razón entre afiliados y pensiones">
         Número de afiliados (numerador) dividido entre el de pensiones o pensionistas (denominador).
         Una razón de {decimal2(pD?.valor ?? 0)}, por ejemplo, significa que hay esa cantidad de
@@ -107,10 +113,15 @@ export function Relacion() {
       <p>
         Los afiliados son los de los regímenes de la Seguridad Social y las pensiones son las
         contributivas del Sistema de la Seguridad Social, que gestionan el Instituto Nacional de la
-        Seguridad Social y el Instituto Social de la Marina. El Régimen de Clases Pasivas del Estado
-        es otro régimen, con su propia norma, y sus pensiones no figuran en estas series: la razón
-        no recoge a ese colectivo ni en el numerador ni en el denominador.
+        Seguridad Social y el Instituto Social de la Marina.
       </p>
+      <Collapsible titulo="Más detalle">
+        <p>
+          El Régimen de Clases Pasivas del Estado es otro régimen, con su propia norma, y sus
+          pensiones no figuran en estas series: la razón no recoge a ese colectivo ni en el
+          numerador ni en el denominador.
+        </p>
+      </Collapsible>
       <p>
         No se muestra la definición con cotizantes efectivos (sin suspendidos ni convenio especial):
         los datos de afiliación consultados no separan esas situaciones, por lo que queda como dato

@@ -1,6 +1,6 @@
 import AxeBuilder from '@axe-core/playwright';
 import { expect, test, type Page } from '@playwright/test';
-import { esperarPagina, url, vigilar } from './utilidades.ts';
+import { esperarPagina, url, vigilar, abrirPlegables } from './utilidades.ts';
 
 /** Ajustes actuariales 2: rotulado, avisos, deflactor y lecturas de la Hucha en las tres páginas. */
 
@@ -105,6 +105,7 @@ test.describe('Ajustes actuariales 2: las tres páginas', () => {
   }) => {
     await page.goto(url('/financiacion-y-deficit'));
     await esperarPagina(page);
+    await abrirPlegables(page);
     await expect(
       figura(page, 'De dónde proceden los ingresos no financieros').locator('thead'),
     ).toContainText('Resto (por diferencia)');

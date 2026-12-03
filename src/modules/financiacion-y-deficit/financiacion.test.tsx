@@ -47,8 +47,11 @@ describe('«Financiación y déficit»: ingresos', () => {
   it('describe la fila del complemento a mínimos según la ejecución, con los rótulos de la fuente en «Fuentes»', () => {
     const { container } = pintar();
     const f = figura(container, 'Gasto en pensiones contributivas por clase');
-    expect(f.textContent).toMatch(/fila propia/);
-    expect(f.textContent).toMatch(/no forma parte de la fila que suma las pensiones/);
+    // Fase RT: el resto de la nota larga está en el «Cómo leerlo» plegado del mismo bloque.
+    expect(f.closest('.bloque-grafico')?.textContent).toMatch(/fila propia/);
+    expect(f.closest('.bloque-grafico')?.textContent).toMatch(
+      /no forma parte de la fila que suma las pensiones/,
+    );
     // Fase R7: el rótulo literal de las filas no está en el cuerpo, sino en el desplegable.
     expect(container.textContent).not.toMatch(/«suma de pensiones»|SUMA DE PENSIONES/i);
     expect(container.textContent).not.toMatch(/COMPL\. A MÍNIMOS/);

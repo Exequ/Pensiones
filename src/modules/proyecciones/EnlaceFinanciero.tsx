@@ -1,4 +1,5 @@
 import { Link } from 'react-router-dom';
+import { Collapsible } from '../../components/Collapsible';
 import { ANCLA_FINANCIERO, RUTA_PROYECCIONES } from './ids-financiero';
 import { apartadoEnlaceFinanciero } from './apartados';
 
@@ -17,31 +18,45 @@ export function EnlaceFinanciero({ origen }: { origen: Origen }) {
         {apartado.titulo}
       </h2>
       {origen === 'hucha' ? (
-        <p>
-          La página{' '}
-          <Link to={RUTA_PROYECCIONES} state={{ ancla: ANCLA_FINANCIERO }}>
-            «Proyecciones»
-          </Link>{' '}
-          muestra, en el bloque «Sistema financiero», el Fondo de Reserva tal como lo calcula un
-          modelo propio con la legislación actual congelada: valor a fin de año, dotaciones,
-          disposiciones, límite legal de disposición y financiación adicional. El histórico de esta
-          página es el registrado por la fuente, con el Fondo a precio de adquisición; el modelo
-          parte de ese valor y lo hace crecer con una rentabilidad nominal constante, por lo que las
-          dos partes no usan exactamente la misma valoración.
-        </p>
+        <>
+          <p>
+            La página{' '}
+            <Link to={RUTA_PROYECCIONES} state={{ ancla: ANCLA_FINANCIERO }}>
+              «Proyecciones»
+            </Link>{' '}
+            muestra, en el bloque «Sistema financiero», el Fondo de Reserva tal como lo calcula un
+            modelo propio con la legislación actual congelada.
+          </p>
+          <Collapsible titulo="Más detalle">
+            <p>
+              El modelo muestra el valor a fin de año, las dotaciones, las disposiciones, el límite
+              legal de disposición y la financiación adicional. El histórico de esta página es el
+              registrado por la fuente, con el Fondo a precio de adquisición; el modelo parte de ese
+              valor y lo hace crecer con una rentabilidad nominal constante, por lo que las dos
+              partes no usan exactamente la misma valoración.
+            </p>
+          </Collapsible>
+        </>
       ) : (
-        <p>
-          Los saldos de esta página se calculan con las definiciones de sus fuentes (saldo
-          presupuestario no financiero y necesidad de financiación en términos del sistema europeo
-          de cuentas). La página{' '}
-          <Link to={RUTA_PROYECCIONES} state={{ ancla: ANCLA_FINANCIERO }}>
-            «Proyecciones»
-          </Link>
-          , en su bloque «Sistema financiero», muestra tres medidas de saldo de un modelo propio
-          (cotizaciones menos pensiones, saldo sin transferencias y saldo no financiero) y el gasto
-          en pensiones sobre el PIB: no son idénticas a las de esta página y usan un PIB aproximado,
-          distinto del del INE, en la parte proyectada.
-        </p>
+        <>
+          <p>
+            La página{' '}
+            <Link to={RUTA_PROYECCIONES} state={{ ancla: ANCLA_FINANCIERO }}>
+              «Proyecciones»
+            </Link>
+            , en su bloque «Sistema financiero», muestra tres medidas de saldo de un modelo propio y
+            el gasto en pensiones sobre el PIB: no son idénticas a las de esta página.
+          </p>
+          <Collapsible titulo="Más detalle">
+            <p>
+              Los saldos de esta página se calculan con las definiciones de sus fuentes (saldo
+              presupuestario no financiero y necesidad de financiación en términos del sistema
+              europeo de cuentas). Las del modelo son cotizaciones menos pensiones, saldo sin
+              transferencias y saldo no financiero, y usan un PIB aproximado, distinto del del INE,
+              en la parte proyectada.
+            </p>
+          </Collapsible>
+        </>
       )}
     </section>
   );

@@ -6,7 +6,7 @@
  */
 import AxeBuilder from '@axe-core/playwright';
 import { expect, test, type Locator, type Page } from '@playwright/test';
-import { esperarPagina, url, vigilar } from './utilidades.ts';
+import { esperarPagina, url, vigilar, abrirPlegables } from './utilidades.ts';
 
 const RUTAS_FUENTES = [
   { ruta: '/financiacion-y-deficit', titulo: 'Financiación y déficit' },
@@ -22,7 +22,8 @@ async function primerBoton(
   page: Page,
   dentroDe = 'figure.grafico, .tabla-datos, main',
 ): Promise<Locator> {
-  const boton = page.locator(dentroDe).locator('.linea-fuente-boton').first();
+  // Fase RT: el primero que se ve sin abrir nada (los de las definiciones están plegados).
+  const boton = page.locator(dentroDe).locator('.linea-fuente-boton:visible').first();
   await boton.scrollIntoViewIfNeeded();
   await expect(boton).toBeVisible();
   return boton;
@@ -181,6 +182,7 @@ test.describe('contenido del desplegable', () => {
   }) => {
     await page.goto(url('/financiacion-y-deficit'));
     await esperarPagina(page);
+    await abrirPlegables(page);
     // Fase R7: cada definición del módulo tiene su propio «Fuentes»; los literales que R1 quitó del
     // cuerpo se ven en el de su definición, tal como constan en los datos (el saldo total, con el par
     // completo de rótulos).

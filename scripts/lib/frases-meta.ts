@@ -105,6 +105,10 @@ export const PATRONES_FRASES_META: readonly PatronFraseMeta[] = [
     patron:
       /\bsin atribuir (?:una |ninguna )?causa\b|\bno (?:les |la |lo |los |las )?atribuye\b.{0,40}\b(?:ninguna|una) causa\b/,
   },
+  {
+    nombre: '«esta web no ha comprobado / verificado…» (fase RT)',
+    patron: /\b(?:esta|la) (?:web|pagina|tarjeta) no ha (?:comprobado|verificado)\b/,
+  },
 ];
 
 export interface ExcepcionFraseMeta {
