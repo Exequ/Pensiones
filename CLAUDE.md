@@ -140,7 +140,12 @@ Playwright (colores calculados, sombras, radios, foco, 44 px, axe).
 
 - Una rama y un PR por fase (`feat/fase-N-nombre`), commits pequeños con mensajes claros.
 - El PR describe qué se hizo, cómo se probó y las limitaciones conocidas.
-- CI en cada PR: lint, typecheck, tests, validate:data, build y Playwright.
+- CI en cada PR: lint, typecheck, tests, validate:data, build y Playwright, en trabajos paralelos
+  (pruebas de unidad en tres fragmentos y Playwright en seis, con `--shard`); los trabajos de
+  síntesis «Lint, tipos, tests, datos y compilación» e «Interfaz (Playwright)» solo pasan si pasan
+  todos sus fragmentos (fase R17a, `docs/RENDIMIENTO_R17a.md`). El peso de cada ruta se mide con
+  `npx tsx scripts/medir-peso.ts salida.json` (tras `npm run build`) y la composición de los
+  fragmentos de `dist/`, con `npx tsx scripts/analizar-chunks.ts salida.json`.
 - Con el CI en verde y todos los criterios de aceptación cumplidos: merge (squash) a `main` y
   borrado de la rama. El push a `main` despliega en GitHub Pages; hay que comprobar que el
   despliegue termina y que la URL responde.
