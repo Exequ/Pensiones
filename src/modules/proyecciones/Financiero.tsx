@@ -13,6 +13,7 @@ import { FinancieroSensibilidades } from './FinancieroSensibilidades';
 import { MODELO } from './ids-datos';
 import { ANCLA_FINANCIERO, ESCENARIO_BASE } from './ids-financiero';
 import { APARTADOS } from './apartados';
+import { TextoDividido } from '../../components/TextoDividido';
 
 /**
  * Bloque «Sistema financiero (M4)» de la página «Proyecciones» (Fase 5-B2). Se carga bajo demanda
@@ -40,19 +41,19 @@ export default function Financiero() {
       <h2 id={APARTADOS.financiero.destino} tabIndex={-1}>
         {APARTADOS.financiero.titulo}
       </h2>
-      <p>
+      <TextoDividido>
         El modelo {MODELO.m4} junta la población ({MODELO.m1}), los cotizantes y las bases de
         cotización ({MODELO.m2}) y las pensiones en vigor ({MODELO.m3}) para calcular el gasto en
         pensiones contributivas, las cotizaciones, el MEI, tres medidas de saldo, el Fondo de
         Reserva y la financiación adicional. El escenario de referencia es el de los demás modelos
         (crecimiento real de los salarios del {g} e IPC del {ipc}, con la legislación congelada); el
         selector de más abajo permite ver otros cuatro escenarios de sensibilidad.
-      </p>
-      <p>
+      </TextoDividido>
+      <TextoDividido>
         Los importes están en euros corrientes (con inflación). Donde existe, se muestra el
         histórico observado, con línea continua, y la proyección del modelo, con trazo discontinuo.
         Un cálculo propio no es una previsión: describe qué resultaría con esos supuestos.
-      </p>
+      </TextoDividido>
       <FinancieroEscenarios d={d} escenario={escenario} onCambio={setEscenario} />
       <FinancieroSensibilidades d={d} />
       <FinancieroGasto d={d} />

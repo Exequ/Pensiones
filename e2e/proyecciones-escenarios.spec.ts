@@ -105,8 +105,10 @@ test.describe('escenarios de sensibilidad de M4 en «Proyecciones»', () => {
     });
     await expect(calibracion.locator('tbody tr')).toHaveCount(6);
     await expect(bloque(page)).toContainText('hipótesis de su autor que no se ha verificado');
-    const plegable = bloque(page).locator('details', { hasText: 'punto de partida' }).first();
-    await plegable.locator('summary').click();
+    const plegable = bloque(page)
+      .locator('details:has(> summary:has-text("punto de partida"))')
+      .first();
+    await plegable.locator('summary').first().click();
     await expect(plegable.getByRole('table')).toBeVisible();
     await expect(plegable).toContainText('NO la calcula el modelo');
   });

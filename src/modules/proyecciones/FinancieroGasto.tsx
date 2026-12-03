@@ -22,6 +22,7 @@ import {
   type UnidadImporte,
   type UnidadPension,
 } from './series-financiero';
+import { TextoDividido } from '../../components/TextoDividido';
 
 const OPCIONES_UNIDAD = [
   { valor: 'euros', etiqueta: 'Euros corrientes' },
@@ -74,12 +75,12 @@ export function FinancieroGasto({ d }: { d: DatosFinanciero }) {
   return (
     <>
       <h3 id="proy-fin-gasto">Gasto en pensiones contributivas</h3>
-      <p>
+      <TextoDividido>
         El modelo calcula el gasto como el número de pensiones de cada clase por la pensión media,
         por catorce pagas y por un factor de calibración de cada clase (se calcula más abajo). El
         histórico es el gasto en pensiones de la ejecución del presupuesto de la Seguridad Social,
         que es la misma magnitud con la que el modelo se calibra en el último año observado.
-      </p>
+      </TextoDividido>
       <div className="proy-controles">
         <SegmentedPills
           leyenda="Unidad"
@@ -126,18 +127,18 @@ export function FinancieroGasto({ d }: { d: DatosFinanciero }) {
         }
         comoLeerlo={
           <>
-            <p>
+            <TextoDividido>
               Cada punto es el gasto de un año en pensiones contributivas. La línea continua es lo
               ejecutado y la discontinua, el cálculo del modelo con sus supuestos. En euros
               corrientes, la cifra incluye el efecto de la inflación supuesta; en porcentaje del
               PIB, se compara con el tamaño de la economía de cada tramo.
-            </p>
-            <p>
+            </TextoDividido>
+            <TextoDividido>
               No dice si la cifra es alta o baja ni qué ocurrirá: es el resultado de los supuestos
               del escenario. En porcentaje del PIB, los dos tramos usan un PIB distinto, así que la
               comparación directa entre el último año observado y el primero proyectado mezcla dos
               definiciones.
-            </p>
+            </TextoDividido>
           </>
         }
       />
@@ -171,12 +172,12 @@ export function FinancieroGasto({ d }: { d: DatosFinanciero }) {
       </details>
 
       <h3 id="proy-fin-pension">Pensión media</h3>
-      <p>
+      <TextoDividido>
         El modelo revaloriza todas las pensiones con el IPC y hace que las altas entren con una
         pensión algo mayor que las bajas; el resultado es la pensión media de jubilación y la de
         todas las clases. Se muestran en euros corrientes y, con el selector, en euros constantes de{' '}
         {base}.
-      </p>
+      </TextoDividido>
       <div className="proy-controles">
         <SegmentedPills
           leyenda="Tipo de euros"
@@ -211,16 +212,16 @@ export function FinancieroGasto({ d }: { d: DatosFinanciero }) {
         }
         comoLeerlo={
           <>
-            <p>
+            <TextoDividido>
               Cada línea es la pensión media mensual de un grupo de pensiones. En euros corrientes
               crece con la inflación; en euros constantes se descuenta el efecto de los precios y se
               ve cuánto cambia la pensión media por encima o por debajo de ellos.
-            </p>
-            <p>
+            </TextoDividido>
+            <TextoDividido>
               No es la pensión de una persona concreta ni la de quien se jubila cada año: es el
               promedio de todas las pensiones en vigor. Las líneas continuas son observadas y las
               discontinuas, del modelo.
-            </p>
+            </TextoDividido>
           </>
         }
       />

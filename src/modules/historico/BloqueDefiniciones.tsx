@@ -1,5 +1,6 @@
 import type { ReactNode } from 'react';
 import { Collapsible } from '../../components/Collapsible';
+import { useDentroDePlegable } from '../../components/plegable';
 
 /**
  * Definiciones de un apartado (y sus notas de perímetro), plegadas tras «Definiciones» (fase RT): no
@@ -13,6 +14,8 @@ export function BloqueDefiniciones({
   readonly titulo?: string;
   readonly children: ReactNode;
 }) {
+  // Dentro de otro desplegable no se abre uno más: las definiciones se pintan directamente.
+  if (useDentroDePlegable()) return <div className="hist-definiciones">{children}</div>;
   return (
     <Collapsible titulo={titulo} className="hist-bloque-definiciones">
       <div className="hist-definiciones">{children}</div>

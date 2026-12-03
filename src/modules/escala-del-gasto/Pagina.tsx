@@ -3,7 +3,6 @@ import { useSearchParams } from 'react-router-dom';
 import { useTituloPagina } from '../../app/useTituloPagina';
 import { Kicker } from '../../components/Kicker';
 import { Lead } from '../../components/Lead';
-import { MarginNote } from '../../components/MarginNote';
 import { ContenidoPagina } from '../historico/ContenidoPagina';
 import '../historico/Historico.css';
 import { antetituloSeccion, buscarSeccion } from '../secciones';
@@ -50,13 +49,6 @@ export default function EscalaDelGasto() {
           <h1>{seccion.titulo}</h1>
           <Lead>{seccion.resumen}</Lead>
         </header>
-        <MarginNote>
-          <p>
-            Cada resultado lleva su fuente y sus definiciones. La dirección de la página recuerda la
-            pestaña, el año y la división, para poder compartir lo que se está viendo.
-          </p>
-        </MarginNote>
-        <p className="hist-aviso">Esta página convierte cifras publicadas a otra escala.</p>
 
         <Pestanas<Pestana>
           etiqueta="Qué se quiere ver"

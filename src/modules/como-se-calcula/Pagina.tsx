@@ -2,7 +2,6 @@ import { Fragment } from 'react';
 import { useTituloPagina } from '../../app/useTituloPagina';
 import { Kicker } from '../../components/Kicker';
 import { Lead } from '../../components/Lead';
-import { MarginNote } from '../../components/MarginNote';
 import { ContenidoPagina } from '../historico/ContenidoPagina';
 import '../historico/Historico.css';
 import { antetituloSeccion, buscarSeccion } from '../secciones';
@@ -33,17 +32,6 @@ export default function ComoSeCalcula() {
           <h1>{seccion.titulo}</h1>
           <Lead>{seccion.resumen}</Lead>
         </header>
-        <MarginNote>
-          <p>
-            Cada parámetro lleva su fuente; los artículos de cada paso están en «Fuentes», en cada
-            bloque. Los ejemplos son supuestos ilustrativos y sus resultados los calcula el motor de
-            la web.
-          </p>
-        </MarginNote>
-        <p className="hist-aviso">
-          Esta página explica cómo funciona la norma. Para estimar un caso propio, está «Tu
-          pensión».
-        </p>
         <OnThisPage entradas={INDICE} />
         <Terminos />
         {ESQUEMAS.map((e) => (

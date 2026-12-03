@@ -185,12 +185,16 @@ export function SeccionTransferencias() {
       <DefinicionHucha id="derechos-reconocidos-netos" />
       <p className="hist-aviso">
         Ruptura de serie: hasta {ultimaLiquidacion} la cifra es la de la liquidación y desde{' '}
-        {anioRuptura}, la de la ejecución. Los dos documentos rotulan la partida de forma distinta
-        (la liquidación suma la del Estado y la de sus organismos autónomos administrativos; la
-        ejecución da una sola) y no comparten ningún ejercicio, de modo que no se ha podido
-        contrastar que midan lo mismo. Por eso se dibujan y se tabulan como dos tramos, y los
-        cálculos que cruzan la ruptura lo indican.
+        {anioRuptura}, la de la ejecución.
       </p>
+      <Collapsible titulo="Más detalle">
+        <p>
+          Los dos documentos rotulan la partida de forma distinta (la liquidación suma la del Estado
+          y la de sus organismos autónomos administrativos; la ejecución da una sola) y no comparten
+          ningún ejercicio, de modo que no se ha podido contrastar que midan lo mismo. Por eso se
+          dibujan y se tabulan como dos tramos, y los cálculos que cruzan la ruptura lo indican.
+        </p>
+      </Collapsible>
 
       <GraficoSeries
         titulo="Transferencias corrientes del Estado y organismos autónomos a la Seguridad Social, por año"
@@ -358,9 +362,14 @@ export function SeccionTransferencias() {
         <p className="hucha-pie" id="finalidad-definicion">
           Definición: la ejecución del presupuesto clasifica las transferencias por su origen (el
           Estado y sus organismos autónomos) y el Tribunal de Cuentas las cifra por su finalidad.
-          Las filas «de ellas» son partes del total de su misma declaración; la fila de aportaciones
-          no contributivas el Tribunal la cita aparte, como importe adicional a las anteriores.
         </p>
+        <Collapsible titulo="Notas sobre los datos">
+          <p>
+            Las filas «de ellas» son partes del total de su misma declaración; la fila de
+            aportaciones no contributivas el Tribunal la cita aparte, como importe adicional a las
+            anteriores.
+          </p>
+        </Collapsible>
         <ComoLeerlo>
           <p>
             En la declaración de {anioDeId(ID23.saldoDeuda)}, el total de{' '}

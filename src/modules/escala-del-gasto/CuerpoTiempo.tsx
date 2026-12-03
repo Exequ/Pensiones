@@ -18,6 +18,7 @@ import { DEFINICIONES_ESCALA_TIEMPO, fuentesDefinicionEscalaTiempo } from './fue
 import { NOTA_MAGNITUD, NotasDeLectura } from './Notas';
 import { leerImporte, tiempoEnFrase } from './formato-tiempo';
 import { BloqueDefiniciones } from '../historico/BloqueDefiniciones';
+import { TextoDividido } from '../../components/TextoDividido';
 
 /** Un millón de euros en euros: factor de unidades entre el importe propio y las series (en millones). */
 const EUROS_POR_MILLON = 1_000_000;
@@ -119,12 +120,12 @@ export default function CuerpoTiempo({ anio, concepto, onAnio, onConcepto }: Cue
       <h2 id={APARTADOS.tiempo.destino} tabIndex={-1}>
         {APARTADOS.tiempo.titulo}
       </h2>
-      <p>
+      <TextoDividido>
         Cada división de la clasificación funcional del gasto público se expresa aquí como el tiempo
         de gasto en pensiones contributivas del mismo año que tiene la misma cuantía: el gasto de la
         división dividido entre lo que se gasta en pensiones en un día medio de ese año. Se elige el
         año y, si se quiere, una sola división; también se puede introducir un importe propio.
-      </p>
+      </TextoDividido>
       <div className="escala-controles">
         <Field
           etiqueta="Año"
@@ -236,10 +237,10 @@ function ImportePropio() {
   return (
     <section className="escala-importe" aria-labelledby={`${id}-titulo`}>
       <h3 id={`${id}-titulo`}>Importe propio</h3>
-      <p>
+      <TextoDividido>
         Escribe un gasto anual en euros y el año al que se refiere: se convierte con el gasto en
         pensiones de ese año. Lo que se escribe no se guarda ni se envía.
-      </p>
+      </TextoDividido>
       <div className="escala-controles">
         <Field
           etiqueta="Importe anual (euros)"

@@ -1,8 +1,10 @@
+import { Collapsible } from '../../components/Collapsible';
 import { DataTable } from '../../components/DataTable';
 import { SourceLine } from '../../components/SourceLine';
 import { formatearFechaIso, formatearPorcentaje } from '../../engine/formato';
 import { datosProyecciones } from './datos-proyecciones';
 import { APARTADOS } from './apartados';
+import { TextoDividido } from '../../components/TextoDividido';
 
 /** Escenario de referencia, leído de los metadatos de las salidas de los modelos. */
 function escenarioDeReferencia() {
@@ -39,18 +41,18 @@ export function Introduccion() {
       <h2 id={APARTADOS.queEs.destino} tabIndex={-1}>
         {APARTADOS.queEs.titulo}
       </h2>
-      <p>
+      <TextoDividido>
         Las cifras proyectadas de esta página salen de modelos propios que calculan qué ocurriría si
         se mantuvieran unos supuestos explícitos, con la legislación actual congelada: se supone que
         no habrá reformas y que cada grupo de personas se comporta como en el último año observado.
         Un modelo no observa el futuro: aplica sus supuestos a los datos de partida y devuelve el
         resultado.
-      </p>
-      <p>
+      </TextoDividido>
+      <TextoDividido>
         No es una predicción ni un pronóstico oficial, y ninguna de las cifras es un dato observado.
         Cambiar un supuesto cambia el resultado: por eso cada gráfico indica qué supone, qué mide y
         qué no dice, y cada modelo tiene un apartado que explica cómo funciona.
-      </p>
+      </TextoDividido>
       <h3 id="proy-escenario">Escenario de referencia</h3>
       <p>
         Todos los modelos se ejecutaron con el mismo escenario. Salvo la demografía, de la que se
@@ -72,22 +74,24 @@ export function Introduccion() {
         ))}
       </ul>
       <h3 id="proy-distinguir">Cómo distinguir lo observado de lo proyectado</h3>
-      <ul className="hist-estado-lista">
-        <li>Los datos observados se dibujan con línea continua.</li>
-        <li>
-          Las proyecciones se dibujan con trazo discontinuo, desde una regla vertical rotulada
-          «Proyección», y su fuente indica que son una proyección de modelo propio (o una proyección
-          publicada por una institución).
-        </li>
-        <li>
-          Lo posterior al horizonte de presentación de la demografía se dibuja con trazo punteado,
-          sobre fondo sombreado, y se rotula «ilustrativo».
-        </li>
-        <li>
-          Las tablas de datos indican en cada fila si el año es observado o proyectado, y los
-          indicadores de confianza de las fuentes son los de cada dato.
-        </li>
-      </ul>
+      <Collapsible titulo="Más detalle">
+        <ul className="hist-estado-lista">
+          <li>Los datos observados se dibujan con línea continua.</li>
+          <li>
+            Las proyecciones se dibujan con trazo discontinuo, desde una regla vertical rotulada
+            «Proyección», y su fuente indica que son una proyección de modelo propio (o una
+            proyección publicada por una institución).
+          </li>
+          <li>
+            Lo posterior al horizonte de presentación de la demografía se dibuja con trazo punteado,
+            sobre fondo sombreado, y se rotula «ilustrativo».
+          </li>
+          <li>
+            Las tablas de datos indican en cada fila si el año es observado o proyectado, y los
+            indicadores de confianza de las fuentes son los de cada dato.
+          </li>
+        </ul>
+      </Collapsible>
       <SourceLine
         datos={[d.m1.contraste.dato, d.m2.cotizantes.dato, d.m3.resumen.dato]}
         titulo="Escenario de referencia de las salidas de los modelos"

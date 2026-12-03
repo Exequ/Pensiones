@@ -304,6 +304,7 @@ export function GraficoProyeccion({
             observado ni una previsión. {nota}
           </>
         }
+        frasesVisiblesNota={2}
         comoLeerlo={comoLeerlo}
       />
     </div>

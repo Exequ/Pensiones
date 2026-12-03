@@ -13,6 +13,7 @@ import {
   fuentesDefinicionEscalaRecaudacion,
 } from './fuentes-recaudacion';
 import { BloqueDefiniciones } from '../historico/BloqueDefiniciones';
+import { TextoDividido } from '../../components/TextoDividido';
 
 const MOTIVO: Readonly<Record<MotivoSaldoNoConvertible, string>> = {
   'anios-distintos': 'Los años no coinciden',
@@ -107,12 +108,12 @@ export default function CuerpoRecaudacion({ anio, onAnio }: CuerpoRecaudacionPro
       <h2 id={APARTADOS.recaudacion.destino} tabIndex={-1}>
         {APARTADOS.recaudacion.titulo}
       </h2>
-      <p>
+      <TextoDividido>
         Esta pestaña expresa cada definición de saldo de la Seguridad Social como porcentaje de los
         ingresos por una categoría de impuestos. Se muestran a la vez todas las definiciones que la
         web ya explica. Solo se divide cuando el saldo y los ingresos son del mismo año y tienen el
         mismo criterio de registro; si no, la celda dice «No convertible».
-      </p>
+      </TextoDividido>
       <div className="escala-controles">
         <Field etiqueta="Año" ayuda="Años con saldo SEC e ingresos por las cuatro categorías.">
           {(atributos) => (

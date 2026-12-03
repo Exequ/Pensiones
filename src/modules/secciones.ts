@@ -100,7 +100,7 @@ export const SECCIONES = [
     titulo: 'La «hucha» de las pensiones',
     tituloNav: 'La «hucha»',
     resumen:
-      'El Fondo de Reserva de la Seguridad Social: para qué se creó, cómo se ha dotado y cómo se ha usado, cuántos meses de gasto en pensiones representa su valor y cómo se sitúa frente a las transferencias del Estado y a la deuda de la Seguridad Social con el Estado.',
+      'El Fondo de Reserva de la Seguridad Social: para qué se creó, cómo se ha dotado y cómo se ha usado, y cuántos meses de gasto en pensiones representa su valor.',
     previsto: [
       'Evolución del valor del Fondo de Reserva (disponible).',
       'Dotaciones y disposiciones, año a año (disponible).',
@@ -154,7 +154,7 @@ export const SECCIONES = [
     titulo: 'Otros sistemas',
     tituloNav: 'Otros sistemas',
     resumen:
-      'Cómo se organizan y qué miden las pensiones en otros países: gasto público sobre el PIB, edad de jubilación, tasa de reposición teórica y estructura de los sistemas (reparto, capitalización, cuentas nocionales y pilares), con datos de la OCDE, Eurostat y la Comisión Europea y las definiciones de cada medida.',
+      'Cómo se organizan y qué miden las pensiones en otros países, con datos de la OCDE, Eurostat y la Comisión Europea y las definiciones de cada medida.',
     previsto: [
       'Gasto en pensiones sobre el PIB según la OCDE y según Eurostat, como medidas distintas mostradas lado a lado, por país y en su evolución (disponible).',
       'Edad normal de jubilación de la OCDE, actual y futura, y edad efectiva de salida del mercado laboral, con el contraste de la edad de la normativa española (disponible).',
@@ -183,7 +183,7 @@ export const SECCIONES = [
     titulo: 'Escala del gasto en pensiones',
     tituloNav: 'Escala del gasto',
     resumen:
-      'Convierte un gasto anual en el tiempo de gasto en pensiones contributivas del mismo año que tiene la misma cuantía, en días, horas y minutos, para las divisiones del gasto de las Administraciones Públicas o para un importe propio, y expresa los saldos de la Seguridad Social como porcentaje de los ingresos por un impuesto. Es una escala de magnitud, con los perímetros y los criterios de cada cifra a la vista.',
+      'Convierte un gasto anual en el tiempo de gasto en pensiones contributivas del mismo año que tiene la misma cuantía, y expresa los saldos de la Seguridad Social como porcentaje de los ingresos por un impuesto. Es una escala de magnitud, con los perímetros y los criterios de cada cifra a la vista.',
     previsto: [
       'Las diez divisiones de la clasificación funcional del gasto de las Administraciones Públicas, por el orden de su código, como tiempo de gasto en pensiones del mismo año, en días, horas y minutos (disponible).',
       'Selector de año, limitado a los años con el gasto de las diez divisiones y el gasto en pensiones, y selector de una sola división; el estado se guarda en la dirección de la página (disponible).',

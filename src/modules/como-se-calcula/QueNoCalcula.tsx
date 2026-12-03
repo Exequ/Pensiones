@@ -1,3 +1,4 @@
+import { Collapsible } from '../../components/Collapsible';
 import { quitarCitas } from '../../engine/citas-normativas';
 import { LIMITACIONES_MOTOR } from '../../engine/limitaciones';
 import type { Esquema } from './esquemas';
@@ -13,15 +14,17 @@ const MOTOR: Record<Esquema['id'], 'jubilacion' | 'incapacidad' | 'supervivencia
 export function QueNoCalcula({ esquema }: { readonly esquema: Esquema }) {
   const limitaciones = LIMITACIONES_MOTOR.filter((l) => l.motor === MOTOR[esquema.id]);
   return (
-    <ul className="como-no-calcula">
-      {esquema.noCalcula.map((t) => (
-        <li key={t}>{quitarCitas(t)}</li>
-      ))}
-      {limitaciones.map((l) => (
-        <li key={l.regla}>
-          <strong>{quitarCitas(l.regla)}.</strong> {quitarCitas(l.motivo)}
-        </li>
-      ))}
-    </ul>
+    <Collapsible titulo="Más detalle">
+      <ul className="como-no-calcula">
+        {esquema.noCalcula.map((t) => (
+          <li key={t}>{quitarCitas(t)}</li>
+        ))}
+        {limitaciones.map((l) => (
+          <li key={l.regla}>
+            <strong>{quitarCitas(l.regla)}.</strong> {quitarCitas(l.motivo)}
+          </li>
+        ))}
+      </ul>
+    </Collapsible>
   );
 }

@@ -3,6 +3,7 @@ import { recuentos } from './recuentos';
 import { REPOSITORIO } from './respaldo';
 import { Respaldo } from './Respaldo';
 import { tituloApartado } from './apartados';
+import { TextoDividido } from '../../components/TextoDividido';
 
 /** Apartado «Cómo reproducirlo». */
 export function SeccionReproducir() {
@@ -23,11 +24,11 @@ export function SeccionReproducir() {
         </a>
         .{reproduccion.node !== null ? ` Requiere Node.js ${reproduccion.node} o posterior.` : ''}
       </p>
-      <p>
+      <TextoDividido>
         La web se ha desarrollado con ayuda de un asistente de inteligencia artificial (Claude Code,
         de Anthropic). Ese asistente ejecutó las sensibilidades del modelo financiero del sistema
         con el código de los modelos del repositorio, no el autor en local.
-      </p>
+      </TextoDividido>
       <h3>Comprobar el repositorio</h3>
       <p>Estos son los comandos de las reglas del proyecto, con su descripción:</p>
       <ul className="met-comandos">
@@ -38,17 +39,17 @@ export function SeccionReproducir() {
         ))}
       </ul>
       <h3>Regenerar los datos</h3>
-      <p>
+      <TextoDividido>
         Los scripts de extracción ({formatearNumero(etl.ficheros)} en la carpeta de extracción) se
         ejecutan desde la raíz del repositorio con Python en modo aislado y leen los documentos ya
         descargados. Los documentos brutos de hasta cinco megabytes están en el repositorio; los
         mayores no se versionan y se localizan por su dirección y su huella.
-      </p>
-      <p>
+      </TextoDividido>
+      <TextoDividido>
         El registro de fuentes y de afirmaciones se regenera con los comandos siguientes. La
         regeneración es reproducible: ejecutada dos veces da la misma salida, que coincide con lo
         versionado, y una prueba automática lo comprueba.
-      </p>
+      </TextoDividido>
       <div
         className="met-bloque"
         role="region"

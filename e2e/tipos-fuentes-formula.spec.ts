@@ -12,7 +12,7 @@ import {
   DESTINO_MODALIDADES,
   TITULO_MODALIDADES,
 } from '../src/modules/como-se-calcula/anclas-modalidades.ts';
-import { esperarPagina, url, vigilar } from './utilidades.ts';
+import { abrirPlegables, esperarPagina, url, vigilar } from './utilidades.ts';
 
 const FICHAS = [
   { ancla: 'jubilacion', titulo: 'Jubilación' },
@@ -75,6 +75,8 @@ test.describe('«Tipos de pensión»: citas en «Fuentes» y fórmula', () => {
 
   test('la fórmula de la jubilación es visible, tiene leyenda y no desborda', async ({ page }) => {
     await abrirPagina(page);
+    // Las leyendas de la fórmula van en «Más detalle» (fase RT).
+    await abrirPlegables(page);
     const figura = page.locator('#ficha-jubilacion figure.formula');
     await figura.scrollIntoViewIfNeeded();
     await expect(figura.locator('math').first()).toBeVisible();

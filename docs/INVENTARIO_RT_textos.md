@@ -560,3 +560,109 @@ Una fila por bloque visible antes de la fase con más de quince palabras (no se 
 | Afiliados por nacionalidad, aportación de cada grupo a…            | 30       | plegar   | Apoyo no imprescindible en la primera lectura (definición, «Cómo leerlo», nota o detalle). |
 | Efecto sustitución: pensión media de las altas frente…             | 29       | mantener | Imprescindible para leer el dato: frase de apertura, aviso corto, atribución o dato.       |
 | Por qué la ratio por sí sola no…                                   | 19       | plegar   | Apoyo no imprescindible en la primera lectura (definición, «Cómo leerlo», nota o detalle). |
+
+## Segunda tanda: medidas por tipo de texto
+
+Desde esta tanda `scripts/medir-textos.ts` separa las palabras visibles de `<main>` en **lectura**
+(texto que se lee de corrido: párrafos, notas, leads, avisos y listas), **tablas** (celdas,
+cabeceras y pies de tabla) y **etiquetas** (títulos y ejes de gráficos, rótulos de controles y
+resúmenes de desplegables); la columna «interfaz» (botones, índices, enlaces) no se suma a la
+lectura. La columna «Palabras» de la tabla de arriba es la suma de todas, por eso la primera tanda
+parecía quitar más prosa de la que quitó: en las cuatro primeras páginas, entre el 21 % y el 48 %
+de las palabras visibles que quedan son tablas y etiquetas, no explicación. Antes = `main` en
+`1e3b56a` (primera tanda fusionada); después = esta rama. Se cuenta solo lo visible: lo plegado no
+entra (Chromium devuelve rectángulos para los hijos de un `<details>` cerrado, de modo que se
+excluye por ancestro).
+
+### Segunda pasada sobre las cuatro primeras páginas (1360 px)
+
+Los diez bloques visibles más largos de cada página, clasificados:
+
+| Página                    | Qué domina el texto visible                                                                                                                                                                                   | Resultado de la pasada                                                                                                                                                                                                   |
+| ------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| Mitos y realidades        | Tablas de datos (siete de los diez bloques más largos) y, en lectura, el resumen de cada tarjeta (534 palabras) y la primera frase de las notas de gráfico (478): son los avisos que evitan una mala lectura. | Sin cambios: lo que queda es lo imprescindible.                                                                                                                                                                          |
+| Financiación y déficit    | Etiquetas de gráfico (la leyenda de los saldos) y los avisos de ruptura de serie y de perímetro.                                                                                                              | Sin cambios.                                                                                                                                                                                                             |
+| La «hucha»                | Tablas desplazables (seis de los diez) y los avisos de ruptura de serie.                                                                                                                                      | Aviso de la transferencia reducido a la frase que evita la mala lectura, con el resto en «Más detalle»; pie de la finalidad con el resto en «Notas sobre los datos»; lead más corto (lectura de 1.873 a 1.621 palabras). |
+| Cotizantes y pensionistas | La tabla de definiciones de la relación (273 palabras) y las notas en JSX que no se dividían.                                                                                                                 | Notas JSX divididas (cambio común, véase abajo), nota al margen y párrafo de la pensión media con el resto en «Más detalle» (lectura de 1.561 a 1.480).                                                                  |
+
+### Cambio común que afecta a las cuatro
+
+`Chart` y `DataTable` solo dividían las notas y pies que eran cadenas; las que eran JSX con texto
+plano (la mayoría de las de «Hucha» y «Cotizantes») se mostraban enteras. `textoPlanoDeNota`
+(`src/components/textoNota.ts`) las aplana y se dividen igual; si la nota lleva otros elementos
+(enlaces, `<strong>`) no se divide. `frasesVisiblesNota` permite que la nota de `GraficoProyeccion`
+mantenga a la vista dos frases (el aviso fijo de proyección y el primer aviso de la nota propia). El
+nuevo `TextoDividido` aplica el mismo criterio a los párrafos de explicación de más de 28 palabras:
+quedan a la vista las primeras frases hasta 14 palabras y las que empiezan por «Ruptura de serie»,
+«No es» o «No son»; el resto va a «Más detalle». Dentro de un desplegable no se divide.
+
+### Lectura, tablas, etiquetas y alto por página, antes → después
+
+1360 px:
+
+| Página                    | Lectura        | Tablas        | Etiquetas | Alto (px)       | Bloques plegados |
+| ------------------------- | -------------- | ------------- | --------- | --------------- | ---------------- |
+| Portada                   | 608 → 546      | 0 → 0         | 0 → 0     | 2.570 → 2.486   | 0 → 0            |
+| Tu pensión                | 2.907 → 2.545  | 0 → 0         | 0 → 0     | 9.370 → 8.900   | 0 → 3            |
+| Tipos de pensión          | 2.761 → 1.639  | 2.058 → 2.058 | 0 → 0     | 23.250 → 22.122 | 5 → 26           |
+| Cómo se calcula           | 12.318 → 6.029 | 3.123 → 2.357 | 149 → 149 | 53.724 → 39.170 | 33 → 86          |
+| Reformas                  | 13.750 → 2.656 | 1.412 → 0     | 70 → 70   | 58.143 → 19.860 | 27 → 52          |
+| Financiación y déficit    | 699 → 699      | 28 → 28       | 189 → 189 | 7.858 → 7.858   | 21 → 21          |
+| La «hucha»                | 1.873 → 1.621  | 1.678 → 1.678 | 375 → 375 | 22.448 → 22.305 | 55 → 57          |
+| Cotizantes y pensionistas | 1.561 → 1.480  | 551 → 551     | 390 → 390 | 19.589 → 19.574 | 49 → 51          |
+| Proyecciones              | 4.186 → 3.514  | 764 → 764     | 597 → 597 | 30.247 → 30.013 | 64 → 82          |
+| Otros sistemas            | 3.372 → 2.837  | 3.343 → 3.343 | 175 → 175 | 28.445 → 27.770 | 27 → 32          |
+| Mitos y realidades        | 2.532 → 2.532  | 1.057 → 1.057 | 611 → 611 | 30.632 → 30.632 | 81 → 81          |
+| Escala del gasto          | 516 → 320      | 114 → 114     | 0 → 0     | 3.299 → 3.085   | 2 → 5            |
+| Metodología               | 5.061 → 2.681  | 3.647 → 3.647 | 0 → 0     | 37.916 → 31.363 | 11 → 45          |
+| Fuentes                   | 9.561 → 9.544  | 0 → 0         | 0 → 0     | 52.289 → 52.289 | 0 → 0            |
+
+390 px:
+
+| Página                    | Lectura        | Tablas        | Etiquetas | Alto (px)       | Bloques plegados |
+| ------------------------- | -------------- | ------------- | --------- | --------------- | ---------------- |
+| Portada                   | 608 → 546      | 0 → 0         | 0 → 0     | 3.926 → 3.737   | 0 → 0            |
+| Tu pensión                | 2.907 → 2.545  | 0 → 0         | 0 → 0     | 14.063 → 13.125 | 0 → 3            |
+| Tipos de pensión          | 2.738 → 1.616  | 2.058 → 2.058 | 0 → 0     | 32.399 → 29.566 | 5 → 26           |
+| Cómo se calcula           | 12.227 → 5.938 | 3.123 → 2.357 | 103 → 103 | 79.315 → 52.636 | 33 → 86          |
+| Reformas                  | 13.734 → 2.640 | 1.412 → 0     | 59 → 59   | 79.751 → 24.158 | 27 → 52          |
+| Financiación y déficit    | 665 → 665      | 28 → 28       | 180 → 180 | 9.235 → 9.235   | 21 → 21          |
+| La «hucha»                | 1.773 → 1.521  | 1.678 → 1.678 | 330 → 330 | 30.371 → 29.924 | 55 → 57          |
+| Cotizantes y pensionistas | 1.499 → 1.418  | 551 → 551     | 325 → 325 | 22.088 → 21.965 | 49 → 51          |
+| Proyecciones              | 4.159 → 3.487  | 764 → 764     | 514 → 514 | 38.099 → 36.873 | 64 → 82          |
+| Otros sistemas            | 3.306 → 2.771  | 3.343 → 3.343 | 167 → 167 | 38.881 → 37.248 | 27 → 32          |
+| Mitos y realidades        | 2.425 → 2.425  | 1.057 → 1.057 | 536 → 536 | 36.216 → 36.216 | 81 → 81          |
+| Escala del gasto          | 516 → 320      | 114 → 114     | 0 → 0     | 4.466 → 3.888   | 2 → 5            |
+| Metodología               | 4.950 → 2.570  | 3.647 → 3.647 | 0 → 0     | 56.370 → 45.676 | 11 → 45          |
+| Fuentes                   | 9.456 → 9.439  | 0 → 0         | 0 → 0     | 73.955 → 73.916 | 0 → 0            |
+
+«Bloques plegados» es el número de `<details>` de la página. «Fuentes» no cambia: es un catálogo
+(un enlace y dos rótulos por fuente), no prosa; solo pierde la segunda frase de la nota al margen.
+«Financiación y déficit» y «Mitos y realidades» no cambian en la segunda pasada. «Histórico» no es
+una ruta: sus componentes compartidos (`BloqueDefiniciones`, `ContenidoPagina`, `hist-aviso`) ya
+estaban tratados en la primera tanda; `BloqueDefiniciones` deja de abrir un desplegable dentro de
+otro.
+
+### Qué se plegó o quitó, por página
+
+- **Otros sistemas.** Introducciones de los apartados de gasto, edad, reposición y estructura
+  reducidas a lo imprescindible, con el resto en «Más detalle» (queda íntegra a la vista la frase
+  que distingue las medidas de la OCDE y de Eurostat, que comprueba `r10.test.tsx`).
+- **Cómo se calcula.** Ejemplos cerrados por defecto (ninguno abierto), «Qué no calcula» y
+  modalidades con la primera frase a la vista, tablas de efecto con el pie dividido, lecturas
+  decididas con opciones y efecto en «Más detalle». Las lecturas pendientes y provisionales se
+  muestran enteras, con sus motivos tal como están (véase «Casos dudosos» en `DECISIONES.md`).
+- **Tipos de pensión.** Cada ficha: lo que es, requisitos y fórmula a la vista; duración,
+  compatibilidades y límites en «Más detalle».
+- **Reformas.** En cada ficha solo quedan la norma (rango, fechas), el resumen de «Qué cambia» y la
+  fuente; el detalle de cambios, valores antes y después, calendario y enlaces va en «Más detalle».
+  Se quitan la nota al margen y el párrafo sobre el orden de las fichas (redundantes con el índice).
+- **Proyecciones.** Sesenta párrafos pasan a `TextoDividido`; la introducción se reduce.
+- **Escala del gasto.** Lead y notas de lectura: queda a la vista la nota de magnitud y la de que
+  numerador y denominador no son el mismo gasto; el resto, en «Más detalle».
+- **Tu pensión** (solo textos de apoyo, sin tocar el flujo): introducción del panel de supuestos,
+  textos de ayuda y enlace compartible con el resto plegado.
+- **Metodología.** Veintitrés párrafos con `TextoDividido`; «Dónde consta» de cada apartado y las
+  hipótesis, fiabilidad y límites de cada modelo, en «Más detalle»; la nota al margen queda en una
+  frase.
+- **Fuentes.** La nota al margen deja la frase sobre cómo se genera la lista.

@@ -1,5 +1,7 @@
 import { Collapsible } from './Collapsible';
 import { dividirNota } from '../engine/notas-plegables';
+import { textoPlanoDeNota } from './textoNota';
+import { useDentroDePlegable } from './plegable';
 import { useId, type ReactNode } from 'react';
 import { formatearCelda, type TipoColumna, type ValorCelda } from './formatoCeldas';
 import './DataTable.css';
@@ -44,7 +46,10 @@ export function DataTable<F extends Record<string, ValorCelda>>({
 }: DataTableProps<F>) {
   const idTitulo = useId();
   // Fase RT: de un pie largo se ve la primera frase; el resto va plegado («Notas sobre los datos»).
-  const pieDividido = typeof pie === 'string' && pie !== '' ? dividirNota(pie) : null;
+  const textoPie = typeof pie === 'string' ? pie : textoPlanoDeNota(pie);
+  const dentro = useDentroDePlegable();
+  const pieDividido =
+    !dentro && textoPie !== null && textoPie.trim() !== '' ? dividirNota(textoPie) : null;
   return (
     <div className="tabla-datos">
       <div

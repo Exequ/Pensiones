@@ -4,6 +4,7 @@ import { etiquetaGrado, GRADOS_INTERPRETACION } from '../../engine/interpretacio
 import { formatearNumero } from '../../engine/formato';
 import { Respaldo } from './Respaldo';
 import { tituloApartado } from './apartados';
+import { TextoDividido } from '../../components/TextoDividido';
 
 const ETIQUETA_ESTADO = {
   'pendiente-de-revision': 'Pendiente de revisión',
@@ -27,13 +28,13 @@ export function SeccionInterpretaciones() {
       <h2 id="met-interpretaciones-titulo" tabIndex={-1}>
         {tituloApartado('met-interpretaciones')}
       </h2>
-      <p>
+      <TextoDividido>
         Junto a algunos datos, la web puede mostrar cajas rotuladas «Interpretación» con una lectura
         experta de esos datos. Cada caja va después del gráfico, la tabla o la cifra que interpreta,
         con un marco y un rótulo propios, para que el lector distinga siempre los datos de su
         interpretación. Fuera de las cajas, la web solo muestra datos, definiciones y relaciones
         calculadas.
-      </p>
+      </TextoDividido>
 
       <h3>Dos tipos</h3>
       <ul>

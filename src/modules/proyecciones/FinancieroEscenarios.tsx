@@ -12,6 +12,7 @@ import {
   rentabilidadImplicita,
   rentabilidadReal,
 } from './series-financiero';
+import { TextoDividido } from '../../components/TextoDividido';
 
 const pct = (fraccion: number): string => formatearPorcentaje(fraccion, { maxDecimales: 2 });
 
@@ -63,13 +64,13 @@ export function FinancieroEscenarios({ d, escenario, onCambio }: Props) {
   return (
     <>
       <h3 id="proy-fin-escenarios">Escenarios de sensibilidad</h3>
-      <p>
+      <TextoDividido>
         El modelo {MODELO.m4} se ha calculado en {d.escenarios.length} escenarios que combinan dos
         hipótesis: el crecimiento real de los salarios y el IPC. Cada escenario cambia solo una de
         ellas respecto al base; el resto de palancas del modelo es el mismo en todos. El selector
         elige el escenario que muestran los gráficos y las tablas de este bloque. Al abrir la página
         está seleccionado el escenario base, que es el de los demás modelos.
-      </p>
+      </TextoDividido>
       <div className="proy-controles">
         <SegmentedPills
           leyenda={`Escenario de ${MODELO.m4}`}
@@ -151,11 +152,11 @@ export function FinancieroEscenarios({ d, escenario, onCambio }: Props) {
 
       <details className="grafico-datos">
         <summary>Ver el punto de partida: datos observados de {d.filaObservada.anio}</summary>
-        <p>
+        <TextoDividido>
           La salida de {MODELO.m4} incluye una fila de {d.filaObservada.anio} que no calcula el
           modelo: son datos observados, iguales en todos los escenarios. Así se obtiene cada
           magnitud, según el LEEME de la salida:
-        </p>
+        </TextoDividido>
         <ul className="hist-estado-lista">
           {d.filaObservada.descripcion.map((linea) => (
             <li key={linea}>{linea}</li>
@@ -190,13 +191,13 @@ export function FinancieroEscenarios({ d, escenario, onCambio }: Props) {
       </details>
 
       <ComoLeerlo>
-        <p>
+        <TextoDividido>
           Cada escenario es un cálculo con dos hipótesis: cuánto crecen los salarios por encima de
           los precios y cuánto suben los precios. En el modelo, las dos intervienen en la pensión de
           las altas, en las bases de cotización y en el PIB aproximado, y las pensiones en vigor se
           revalorizan con el IPC. Las tablas dicen cuánto resulta en cada escenario con esos
           supuestos; no dicen cuál es más probable ni cuál debería esperarse.
-        </p>
+        </TextoDividido>
         <ul className="hist-estado-lista">
           {d.escenarios.map((e) => {
             const rentabilidad = rentabilidadImplicita(d, e.id);
@@ -210,13 +211,13 @@ export function FinancieroEscenarios({ d, escenario, onCambio }: Props) {
             );
           })}
         </ul>
-        <p>
+        <TextoDividido>
           Los resultados en porcentaje del PIB dependen también del denominador: el PIB aproximado
           de cada escenario crece de forma distinta. Por eso la tabla compara en euros el valor del
           Fondo y en euros constantes la pensión media, además de los porcentajes del PIB. La salida
           es un cálculo propio, no una previsión, y hereda la incertidumbre de {MODELO.m2},{' '}
           {MODELO.m1} y {MODELO.m3}.
-        </p>
+        </TextoDividido>
       </ComoLeerlo>
     </>
   );

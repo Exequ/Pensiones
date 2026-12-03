@@ -1,5 +1,6 @@
 import { useRef, useState } from 'react';
 import { Field } from '../../components/Field';
+import { TextoDividido } from '../../components/TextoDividido';
 import { TEXTOS } from './textos';
 
 interface EnlaceCompartibleProps {
@@ -34,7 +35,7 @@ export function EnlaceCompartible({ enlace, tramosOmitidos }: EnlaceCompartibleP
   return (
     <section className="seccion tp-enlace" aria-labelledby="tp-enlace-titulo">
       <h2 id="tp-enlace-titulo">{TEXTOS.enlaceTitulo}</h2>
-      <p>{TEXTOS.enlaceIntro}</p>
+      <TextoDividido texto={TEXTOS.enlaceIntro} />
       <Field etiqueta={TEXTOS.enlaceCampo} ayuda={TEXTOS.enlacePrivacidad}>
         {(atributos) => (
           <textarea

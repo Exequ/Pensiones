@@ -5,6 +5,7 @@ import { formatearNumero } from '../../engine/formato';
 import { recuentos } from './recuentos';
 import { Respaldo } from './Respaldo';
 import { tituloApartado } from './apartados';
+import { TextoDividido } from '../../components/TextoDividido';
 
 const ORGANISMOS_MOSTRADOS = 6;
 
@@ -34,14 +35,14 @@ export function SeccionDatos() {
       <h2 id="met-datos-titulo" tabIndex={-1}>
         {tituloApartado('met-datos')}
       </h2>
-      <p>
+      <TextoDividido>
         Las cifras de la web salen de ficheros de la carpeta de datos del repositorio (/data), no de
         los textos de las páginas. En general, cada fichero se genera con un script de extracción a
         partir de documentos que se descargan de su fuente original (el Boletín Oficial del Estado,
         la Seguridad Social, el INE, Eurostat, la OCDE, la Comisión Europea) durante el trabajo.
         Algunos ficheros, como los perfiles de ejemplo de «Tu pensión», son de elaboración propia y
         lo dicen en su fuente.
-      </p>
+      </TextoDividido>
       <div className="met-definiciones">
         <Definition termino="Fuente">
           Documento del que sale un dato: su título, el organismo que lo publica y su dirección. Sin
@@ -66,19 +67,19 @@ export function SeccionDatos() {
           como derivado en su título, en su descripción o en sus notas.
         </Definition>
       </div>
-      <p>
+      <TextoDividido>
         Si una fuente no se puede descargar, el hueco no se rellena con estimaciones: se anota en el
         registro de datos pendientes con la dirección exacta, la fecha y el motivo. Cuando una
         página convierte euros corrientes en euros constantes, lo dice y nombra el índice de precios
         que usa.
-      </p>
-      <p>
+      </TextoDividido>
+      <TextoDividido>
         En cada gráfico, tabla o bloque, el botón «Fuente» o «Fuentes» abre el título de la fuente
         con su enlace, el organismo que la publica y, si constan en el dato, el identificador del
         documento, la naturaleza y la cita. Junto al botón se ve siempre la naturaleza del dato
         cuando el dato la declara, para que una proyección de modelo no se lea como un dato
         observado.
-      </p>
+      </TextoDividido>
       <p>
         Puede haber datos más recientes que los mostrados; se intenta mantener la web actualizada.
       </p>

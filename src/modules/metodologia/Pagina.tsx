@@ -36,10 +36,7 @@ export default function Metodologia() {
           <Lead>{seccion.resumen}</Lead>
         </header>
         <MarginNote>
-          <p>
-            Cada apartado termina con los ficheros del repositorio donde consta lo que afirma. Los
-            recuentos no están escritos a mano: se calculan al compilar la web desde esos ficheros.
-          </p>
+          <p>Cada apartado termina con los ficheros del repositorio donde consta lo que afirma.</p>
         </MarginNote>
         <p className="hist-aviso">
           Esta página describe cómo se hace la web y en qué estado está su revisión.

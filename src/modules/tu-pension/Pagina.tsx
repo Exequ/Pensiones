@@ -1,8 +1,8 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { useTituloPagina } from '../../app/useTituloPagina';
+import { Collapsible } from '../../components/Collapsible';
 import { Kicker } from '../../components/Kicker';
 import { Lead } from '../../components/Lead';
-import { MarginNote } from '../../components/MarginNote';
 import { normalizarEleccion } from '../../engine/comparar-lecturas';
 import { LIMITACIONES_MOTOR } from '../../engine/limitaciones';
 import { antetituloSeccion, buscarSeccion } from '../secciones';
@@ -429,9 +429,6 @@ export default function TuPension() {
             <strong>{TEXTOS.avisoTitulo}.</strong> {textos.aviso}
           </p>
         </aside>
-        <MarginNote>
-          <p>{TEXTOS.nota}</p>
-        </MarginNote>
         {avisosEnlace.length > 0 ? (
           <aside className="tp-aviso tp-aviso-enlace" aria-labelledby="tp-aviso-enlace-titulo">
             <h2 id="tp-aviso-enlace-titulo">{TEXTOS.enlaceAvisoTitulo}</h2>
@@ -547,13 +544,15 @@ export default function TuPension() {
         <section className="seccion" aria-labelledby="tp-limitaciones">
           <h2 id="tp-limitaciones">{TEXTOS.limitacionesTitulo}</h2>
           <p>{textos.limitacionesIntro}</p>
-          <ul className="tp-limitaciones">
-            {limitaciones.map((l) => (
-              <li key={l.regla}>
-                <strong>{l.regla}.</strong> {l.motivo}
-              </li>
-            ))}
-          </ul>
+          <Collapsible titulo="Más detalle">
+            <ul className="tp-limitaciones">
+              {limitaciones.map((l) => (
+                <li key={l.regla}>
+                  <strong>{l.regla}.</strong> {l.motivo}
+                </li>
+              ))}
+            </ul>
+          </Collapsible>
         </section>
       </div>
     </article>

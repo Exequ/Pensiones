@@ -2,6 +2,7 @@ import type { DatosFinanciero } from './datos-financiero';
 import { ComoFunciona, ListaVariables } from './Comunes';
 import { MODELO } from './ids-datos';
 import { COL4 } from './ids-financiero';
+import { TextoDividido } from '../../components/TextoDividido';
 
 /**
  * «Cómo funciona este modelo» de M4, redactado a partir de `docs/modelos/M4_descripcion.md` sin
@@ -37,7 +38,7 @@ export function FinancieroComoFunciona({ d }: { d: DatosFinanciero }) {
         de años de cotización de la etapa transitoria, los topes de base y de pensión máxima y la
         actualización de las bases con los precios.
       </p>
-      <p>
+      <TextoDividido>
         Los ingresos son las cotizaciones más las transferencias del Estado y otros ingresos. Las
         cotizaciones incluyen el MEI, que en el presupuesto es una partida de las cotizaciones
         sociales: las cotizaciones sin el MEI del año base se escalan con la masa de bases de{' '}
@@ -49,8 +50,8 @@ export function FinancieroComoFunciona({ d }: { d: DatosFinanciero }) {
         Vital, personal y otros). Se muestran tres medidas: cotizaciones menos pensiones, saldo sin
         transferencias (cotizaciones menos gasto en pensiones menos resto de gastos, es decir, sin
         las transferencias del Estado ni otros ingresos) y saldo no financiero (con todo).
-      </p>
-      <p>
+      </TextoDividido>
+      <TextoDividido>
         El Fondo de Reserva se nutre del MEI (la dotación es una proporción constante del MEI).
         Parte de un valor a precio de adquisición al inicio y crece con una rentabilidad nominal
         constante supuesta, más la dotación y menos la disposición; no es valor de mercado. A partir
@@ -58,7 +59,7 @@ export function FinancieroComoFunciona({ d }: { d: DatosFinanciero }) {
         porcentaje del PIB; lo que no cubre aparece como financiación adicional. El modelo se
         calibra con la ejecución presupuestaria del último año observado: reproduce el gasto en
         pensiones por clase y el saldo de ese año.
-      </p>
+      </TextoDividido>
       <p>
         <strong>Datos de entrada.</strong> La ejecución presupuestaria de la Seguridad Social, las
         pensiones en vigor, las altas y las bajas, el Fondo de Reserva, los parámetros del MEI y del

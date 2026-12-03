@@ -2,6 +2,7 @@ import { Link } from 'react-router-dom';
 import { Collapsible } from '../../components/Collapsible';
 import { ANCLA_FINANCIERO, RUTA_PROYECCIONES } from './ids-financiero';
 import { apartadoEnlaceFinanciero } from './apartados';
+import { TextoDividido } from '../../components/TextoDividido';
 
 type Origen = 'hucha' | 'financiacion';
 
@@ -28,13 +29,13 @@ export function EnlaceFinanciero({ origen }: { origen: Origen }) {
             modelo propio con la legislación actual congelada.
           </p>
           <Collapsible titulo="Más detalle">
-            <p>
+            <TextoDividido>
               El modelo muestra el valor a fin de año, las dotaciones, las disposiciones, el límite
               legal de disposición y la financiación adicional. El histórico de esta página es el
               registrado por la fuente, con el Fondo a precio de adquisición; el modelo parte de ese
               valor y lo hace crecer con una rentabilidad nominal constante, por lo que las dos
               partes no usan exactamente la misma valoración.
-            </p>
+            </TextoDividido>
           </Collapsible>
         </>
       ) : (
@@ -48,13 +49,13 @@ export function EnlaceFinanciero({ origen }: { origen: Origen }) {
             el gasto en pensiones sobre el PIB: no son idénticas a las de esta página.
           </p>
           <Collapsible titulo="Más detalle">
-            <p>
+            <TextoDividido>
               Los saldos de esta página se calculan con las definiciones de sus fuentes (saldo
               presupuestario no financiero y necesidad de financiación en términos del sistema
               europeo de cuentas). Las del modelo son cotizaciones menos pensiones, saldo sin
               transferencias y saldo no financiero, y usan un PIB aproximado, distinto del del INE,
               en la parte proyectada.
-            </p>
+            </TextoDividido>
           </Collapsible>
         </>
       )}

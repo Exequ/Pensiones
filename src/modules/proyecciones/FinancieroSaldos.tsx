@@ -20,6 +20,7 @@ import {
   type UnidadImporte,
 } from './series-financiero';
 import { NotaPib } from './FinancieroGasto';
+import { TextoDividido } from '../../components/TextoDividido';
 
 const OPCIONES_UNIDAD = [
   { valor: 'euros', etiqueta: 'Euros corrientes' },
@@ -74,12 +75,12 @@ export function FinancieroSaldos({ d }: { d: DatosFinanciero }) {
   return (
     <>
       <h3 id="proy-fin-ingresos">Cotizaciones, MEI y gasto en pensiones</h3>
-      <p>
+      <TextoDividido>
         Las cotizaciones del modelo son las del último año observado escaladas con la masa de bases
         de cotización de {MODELO.m2}, más el Mecanismo de Equidad Intergeneracional (MEI) con su
         tipo legal. En la salida, el MEI forma parte de las cotizaciones: se dibuja aparte solo para
         ver su peso. El gasto es el del gráfico anterior. Todo en euros corrientes.
-      </p>
+      </TextoDividido>
       <GraficoProyeccion
         titulo={tituloConEscenario(
           d,
@@ -96,17 +97,17 @@ export function FinancieroSaldos({ d }: { d: DatosFinanciero }) {
         nota="El histórico es la ejecución del presupuesto de la Seguridad Social (derechos y obligaciones reconocidos). En la ejecución, el MEI es una de las partidas del capítulo de cotizaciones sociales."
         comoLeerlo={
           <>
-            <p>
+            <TextoDividido>
               La línea de cotizaciones y la del gasto en pensiones permiten ver la distancia entre
               ambas cada año; el MEI es una parte de las cotizaciones con un tipo que aumenta
               durante varios años y después se mantiene hasta el último año de su vigencia en el
               modelo.
-            </p>
-            <p>
+            </TextoDividido>
+            <TextoDividido>
               No incluye el resto de gastos ni las transferencias del Estado: esos conceptos
               intervienen en las medidas de saldo del gráfico siguiente. Tampoco dice cómo se
               financiaría la diferencia entre ambas líneas.
-            </p>
+            </TextoDividido>
           </>
         }
       />
@@ -167,17 +168,17 @@ export function FinancieroSaldos({ d }: { d: DatosFinanciero }) {
         nota="Lo observado de las tres medidas se calcula con la ejecución del presupuesto de la Seguridad Social con las mismas definiciones que usa el modelo en su calibración (cotizaciones, gasto en pensiones y obligaciones no financieras). No son idénticas a las definiciones de saldo de la página «Financiación y déficit»."
         comoLeerlo={
           <>
-            <p>
+            <TextoDividido>
               Cada color es una medida de saldo; el valor negativo indica que los gastos incluidos
               en esa medida superan a los ingresos incluidos. Las tres miden cosas distintas: añadir
               o quitar conceptos cambia el resultado aunque los datos de partida sean los mismos.
-            </p>
-            <p>
+            </TextoDividido>
+            <TextoDividido>
               No dice cuál es la medida correcta ni cómo se cubriría un saldo negativo: la
               financiación se trata en el apartado del Fondo de Reserva. La del Ageing Report, en
               porcentaje del PIB, es la que la descripción del modelo considera próxima a
               «cotizaciones menos pensiones», con una definición de gasto y de PIB propias.
-            </p>
+            </TextoDividido>
           </>
         }
       />

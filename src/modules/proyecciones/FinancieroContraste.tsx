@@ -7,6 +7,7 @@ import { GraficoProyeccion } from './GraficoProyeccion';
 import type { SerieProyectada } from './grafico-proyeccion';
 import { MODELO } from './ids-datos';
 import { contrasteAgeing, filasCandidatos, tituloConEscenario } from './series-financiero';
+import { TextoDividido } from '../../components/TextoDividido';
 
 /** Gráfico f: gasto en pensiones sobre el PIB del modelo y del Ageing Report en índice, y candidatos a explicar la diferencia. */
 export function FinancieroContraste({ d }: { d: DatosFinanciero }) {
@@ -49,7 +50,7 @@ export function FinancieroContraste({ d }: { d: DatosFinanciero }) {
   return (
     <>
       <h3 id="proy-fin-ageing">Contraste con el Ageing Report de la Comisión Europea</h3>
-      <p>
+      <TextoDividido>
         El Ageing Report proyecta el gasto en pensiones públicas de España en porcentaje del PIB. Se
         compara con el gasto de {MODELO.m4} en índice, con el primer año proyectado igual a{' '}
         {BASE_INDICE}, porque las dos series no miden lo mismo: según la descripción de {MODELO.m4},
@@ -57,7 +58,7 @@ export function FinancieroContraste({ d }: { d: DatosFinanciero }) {
         calcula las pensiones contributivas; además, el PIB de cada una es distinto. Los niveles no
         son comparables; sí lo es cuánto crece cada serie respecto al primer año. La cobertura del
         Ageing Report que describe el modelo no se ha comprobado aquí con la fuente.
-      </p>
+      </TextoDividido>
       <GraficoProyeccion
         titulo={tituloConEscenario(
           d,
@@ -72,16 +73,16 @@ export function FinancieroContraste({ d }: { d: DatosFinanciero }) {
         nota="El Ageing Report es una proyección de la Comisión Europea y del Comité de Política Económica, con su escenario de referencia y sus propios supuestos. El PIB del modelo es un indicador aproximado; el del Ageing Report, el de su propio escenario macroeconómico."
         comoLeerlo={
           <>
-            <p>
+            <TextoDividido>
               Las dos curvas parten del mismo valor y muestran cuánto crece cada serie respecto al
               primer año. La distancia entre ellas, en puntos de índice, está en la tabla de
               diferencias.
-            </p>
-            <p>
+            </TextoDividido>
+            <TextoDividido>
               No dice cuál de las dos proyecciones es más acertada: tienen supuestos, cobertura y
               PIB distintos. Tampoco explica por qué difieren: los candidatos que cita la
               descripción del modelo no se han verificado.
-            </p>
+            </TextoDividido>
           </>
         }
       />

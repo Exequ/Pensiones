@@ -140,7 +140,7 @@ test.describe('bloque «Sistema financiero (M4)» de «Proyecciones»', () => {
     await abrirBloque(page);
     const plegable = bloque(page).locator('details.proy-funciona');
     await expect(plegable).not.toHaveAttribute('open', '');
-    await plegable.locator('summary').focus();
+    await plegable.locator('summary').first().focus();
     await page.keyboard.press('Enter');
     await expect(plegable).toHaveAttribute('open', '');
     await expect(plegable).toContainText('Qué se puede cambiar en el código');

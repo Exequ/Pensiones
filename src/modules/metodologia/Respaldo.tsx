@@ -1,3 +1,4 @@
+import { Collapsible } from '../../components/Collapsible';
 import { REPOSITORIO, RESPALDO, type IdApartado } from './respaldo';
 
 /** Enlace a un fichero del repositorio (rama principal). */
@@ -16,14 +17,16 @@ export function Respaldo({ apartado }: { apartado: IdApartado }) {
   return (
     <div className="met-respaldo">
       <h3 id={`met-${apartado}-respaldo`}>Dónde consta</h3>
-      <ul aria-labelledby={`met-${apartado}-respaldo`}>
-        {entradas.map((r) => (
-          <li key={`${r.fichero}|${r.contiene}`}>
-            <EnlaceFichero fichero={r.fichero} />{' '}
-            <span className="met-respaldo-para">{r.para}</span>
-          </li>
-        ))}
-      </ul>
+      <Collapsible titulo="Más detalle">
+        <ul aria-labelledby={`met-${apartado}-respaldo`}>
+          {entradas.map((r) => (
+            <li key={`${r.fichero}|${r.contiene}`}>
+              <EnlaceFichero fichero={r.fichero} />{' '}
+              <span className="met-respaldo-para">{r.para}</span>
+            </li>
+          ))}
+        </ul>
+      </Collapsible>
     </div>
   );
 }

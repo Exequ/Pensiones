@@ -4,6 +4,7 @@ import { formatearNumero } from '../../engine/formato';
 import { ComoLeerlo } from '../historico/ComoLeerlo';
 import type { DatosFinanciero } from './datos-financiero';
 import { MODELO } from './ids-datos';
+import { TextoDividido } from '../../components/TextoDividido';
 
 const factor = (v: number): string => formatearNumero(v, { decimales: 3 });
 
@@ -28,14 +29,14 @@ export function FinancieroCalibracion({ d }: { d: DatosFinanciero }) {
   return (
     <>
       <h3 id="proy-fin-calibracion">Del número de pensiones al gasto: el factor de calibración</h3>
-      <p>
+      <TextoDividido>
         La descripción de {MODELO.m4} dice que el gasto en pensiones es el número de pensiones de
         cada clase por la pensión media, por catorce pagas y por un factor de calibración de cada
         clase, que se obtiene con el último año observado y se mantiene constante. Este factor
         existe porque el producto de pensiones por pensión media por pagas no coincide con el gasto
         que declara la ejecución del presupuesto. La tabla calcula el cociente de {c.anio} con los
         datos consultados.
-      </p>
+      </TextoDividido>
       <DataTable
         titulo={`Gasto de la ejecución del presupuesto de ${c.anio} frente a pensiones por pensión media por catorce pagas`}
         columnas={[
@@ -74,32 +75,32 @@ export function FinancieroCalibracion({ d }: { d: DatosFinanciero }) {
         datos={c.fuentes}
         titulo={`Gasto de la ejecución del presupuesto de ${c.anio} frente a pensiones por pensión media por catorce pagas`}
       />
-      <p>
+      <TextoDividido>
         Los complementos a mínimos de las pensiones contributivas figuran en la ejecución como una
         partida aparte, fuera de la suma de pensiones:{' '}
         {formatearNumero(c.complementos.importe, { decimales: 2 })} millones de euros en {c.anio}.
         Si se sumaran al gasto en pensiones, el cociente del conjunto sería{' '}
         {factor(c.complementos.factorConComplementos)} en lugar de {factor(c.total.factor)}.
-      </p>
+      </TextoDividido>
       <SourceLine datos={[c.complementos.dato]} titulo="Complementos a mínimos en la ejecución" />
       <ComoLeerlo>
-        <p>
+        <TextoDividido>
           Un cociente menor que uno quiere decir que el gasto que declara la ejecución es menor que
           el producto de pensiones por pensión media por pagas. La salida de {MODELO.m4} mantiene un
           cociente casi constante en el conjunto de los años que calcula.
-        </p>
-        <p>
+        </TextoDividido>
+        <TextoDividido>
           La descripción del modelo atribuye la diferencia a los complementos a mínimos, que la
           ejecución contabiliza aparte, y supone que la pensión media estadística los incluye. Es
           una hipótesis de su autor que no se ha verificado contra la metodología de la fuente: que
           el cociente se acerque a uno al sumar los complementos es una coincidencia aritmética, no
           una confirmación. Tampoco se ha verificado el origen del resto de la diferencia.
-        </p>
-        <p>
+        </TextoDividido>
+        <TextoDividido>
           Lo que sí consta en los datos es que los complementos a mínimos no están en la suma de
           pensiones de la ejecución y sí en el resto de gastos del año base (el gasto no financiero
           menos esa suma), que en el modelo evoluciona con el PIB y no con el número de pensiones.
-        </p>
+        </TextoDividido>
       </ComoLeerlo>
     </>
   );

@@ -2,7 +2,7 @@ import AxeBuilder from '@axe-core/playwright';
 import { expect, test, type Page } from '@playwright/test';
 import { readFileSync } from 'node:fs';
 import path from 'node:path';
-import { esperarPagina, url, vigilar } from './utilidades.ts';
+import { abrirPlegables, esperarPagina, url, vigilar } from './utilidades.ts';
 
 /**
  * Fase «Reformas»: la página carga sin errores, se recorre con el teclado, no desborda en móvil con
@@ -61,6 +61,8 @@ test.describe('página «Reformas»', () => {
 
   test('todas las fichas tienen los mismos apartados, fechas, cita y fuente', async ({ page }) => {
     await abrirPagina(page);
+    // Las citas, los parámetros y los enlaces de cada ficha van en «Más detalle» (fase RT).
+    await abrirPlegables(page);
     const fichas = page.locator('article.ref-ficha');
     for (let i = 0; i < IDS.length; i++) {
       const f = fichas.nth(i);
@@ -97,11 +99,13 @@ test.describe('página «Reformas»', () => {
     page,
   }) => {
     await abrirPagina(page);
+    await abrirPlegables(page);
     const ficha = page.locator('#ref-ley-27-2011');
     await ficha.getByRole('link', { name: 'Tipos de pensión' }).click();
     await expect(page).toHaveURL(/#\/tipos-de-pension$/);
     await page.goBack();
     await esperarPagina(page);
+    await abrirPlegables(page);
     await page.locator('#ref-ley-27-2011').getByRole('link', { name: 'Cómo se calcula' }).click();
     await expect(page).toHaveURL(/#\/como-se-calcula$/);
     await expect(page.getByRole('heading', { level: 1, name: 'Cómo se calcula' })).toBeVisible();
@@ -122,6 +126,10 @@ test.describe('página «Reformas»', () => {
 
   test('las tablas de cada ficha se abren con «Cómo leerlo» y tienen fuente', async ({ page }) => {
     await abrirPagina(page);
+    // Solo se abre el «Más detalle» de la ficha: el «Cómo leerlo» de la tabla se abre con el teclado.
+    await page.locator('#ref-ley-27-2011 > details[data-plegable]').evaluate((d) => {
+      (d as HTMLDetailsElement).open = true;
+    });
     const tabla = page.locator('#ref-ley-27-2011 .ref-tabla').first();
     await expect(tabla.locator('table')).toBeVisible();
     await expect(tabla.locator('.linea-fuente')).toBeVisible();

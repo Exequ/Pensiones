@@ -6,6 +6,7 @@ import { SourceLine } from './SourceLine';
 import { HowToRead } from './HowToRead';
 import { Collapsible } from './Collapsible';
 import { dividirNota } from '../engine/notas-plegables';
+import { textoPlanoDeNota } from './textoNota';
 import { crearGrupoDialogos, useDialogoModal, useDialogoUnico } from './dialogoModal';
 import { aplicarEstiloCasa } from './estiloGrafico';
 import './Chart.css';
@@ -35,6 +36,8 @@ interface ChartProps<F extends Record<string, ValorCelda>> {
   fuentes?: Dato | readonly Dato[];
   /** Nota adicional bajo el gráfico (p. ej., «Datos ficticios»). */
   nota?: ReactNode;
+  /** Frases de la nota que se ven sin abrir nada (por defecto, la primera). */
+  frasesVisiblesNota?: number;
   /**
    * «Cómo leerlo»: qué mide, qué significa subir o bajar y qué no dice. Se pinta después de la figura
    * y se repite en el gráfico ampliado.
@@ -129,13 +132,18 @@ export function Chart<F extends Record<string, ValorCelda>>({
   fuentes,
   nota,
   comoLeerlo,
+  frasesVisiblesNota = 1,
 }: ChartProps<F>) {
   const botonAmpliar = useRef<HTMLButtonElement>(null);
   const { abierto, abrir, cerrar } = useDialogoUnico(GRUPO_GRAFICOS, botonAmpliar);
   // Fase RT: de una nota larga se ve la primera frase (el aviso); el resto va en el desplegable de
   // debajo del gráfico («Cómo leerlo», o «Notas sobre los datos» si no hay «Cómo leerlo»). El
   // gráfico ampliado muestra la nota entera.
-  const notaDividida = typeof nota === 'string' ? dividirNota(nota) : null;
+  const textoNota = typeof nota === 'string' ? nota : textoPlanoDeNota(nota);
+  const notaDividida =
+    textoNota !== null && textoNota.trim() !== ''
+      ? dividirNota(textoNota, undefined, frasesVisiblesNota)
+      : null;
   const notaVisible = notaDividida ? notaDividida.visible : nota;
   const restoNota =
     notaDividida && notaDividida.resto !== '' ? (

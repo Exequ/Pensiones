@@ -18,6 +18,7 @@ import {
   seriesFondoValor,
   tituloConEscenario,
 } from './series-financiero';
+import { TextoDividido } from '../../components/TextoDividido';
 
 const MIL = 1000;
 
@@ -58,7 +59,7 @@ export function FinancieroFondo({ d }: { d: DatosFinanciero }) {
         <Link to="/hucha">«Hucha»</Link> muestra la evolución histórica del Fondo, sus dotaciones y
         disposiciones y las reglas de disposición; aquí se añade lo que resulta del modelo.
       </p>
-      <p>
+      <TextoDividido>
         El Fondo se valora a precio de adquisición en el histórico. Según la descripción del modelo,
         la proyección parte de un valor a precio de adquisición
         {valorInicial === undefined
@@ -78,7 +79,7 @@ export function FinancieroFondo({ d }: { d: DatosFinanciero }) {
         })}
         . El valor a precio de adquisición no equivale al valor de mercado, y la rentabilidad real
         puede ser distinta de la que resulta de mezclar las dos valoraciones.
-      </p>
+      </TextoDividido>
 
       <GraficoProyeccion
         titulo={tituloConEscenario(
@@ -95,16 +96,16 @@ export function FinancieroFondo({ d }: { d: DatosFinanciero }) {
         nota="El histórico está a precio de adquisición, no a valor de mercado. La proyección parte del valor a precio de adquisición del último año observado y crece con una rentabilidad nominal constante: tampoco es valor de mercado."
         comoLeerlo={
           <>
-            <p>
+            <TextoDividido>
               Cada punto es el valor del Fondo a fin de año. En el modelo, el valor sube con las
               dotaciones del MEI y baja con las disposiciones; el rendimiento se suma al valor del
               año anterior.
-            </p>
-            <p>
+            </TextoDividido>
+            <TextoDividido>
               No dice si el valor es suficiente para algún fin ni qué pasaría después del último año
               calculado: el modelo no calcula más allá. El tramo observado y el proyectado no usan
               exactamente la misma valoración.
-            </p>
+            </TextoDividido>
           </>
         }
       />
@@ -140,16 +141,16 @@ export function FinancieroFondo({ d }: { d: DatosFinanciero }) {
         nota="El límite legal está dado en porcentaje del PIB y solo tiene valor en los años que fija la norma; su traducción a euros usa el PIB aproximado del modelo, no el del INE, y es una proyección. Las disposiciones del histórico se muestran en valor absoluto (la fuente las registra con signo negativo)."
         comoLeerlo={
           <>
-            <p>
+            <TextoDividido>
               La línea de disposiciones del modelo se compara con la del límite legal: cuando
               coinciden, la disposición del modelo es la máxima que la norma permite ese año. Las
               dotaciones siguen al MEI, por lo que su tendencia es la del propio MEI.
-            </p>
-            <p>
+            </TextoDividido>
+            <TextoDividido>
               No dice si un límite es adecuado: es el que figura en la norma recogida en los datos.
               Tampoco dice qué se haría ante una necesidad mayor que el límite; el modelo la
               registra como financiación adicional.
-            </p>
+            </TextoDividido>
           </>
         }
       />
@@ -209,11 +210,11 @@ export function FinancieroFondo({ d }: { d: DatosFinanciero }) {
         nota="La financiación adicional es la que define el modelo: la parte de la necesidad que el Fondo no cubre. No es un dato observado ni indica de dónde procedería."
         comoLeerlo={
           <>
-            <p>
+            <TextoDividido>
               Cada año, el modelo calcula la necesidad de financiación; el Fondo cubre una parte,
               hasta el límite legal, y el resto es la financiación adicional. Antes del primer año
               en que el Fondo puede usarse, toda la necesidad figura como financiación adicional.
-            </p>
+            </TextoDividido>
             <p>
               No dice cómo se cubriría esa financiación ni quién la aportaría: la salida solo la
               calcula como diferencia. Tampoco hay histórico comparable con esta definición.
@@ -222,13 +223,13 @@ export function FinancieroFondo({ d }: { d: DatosFinanciero }) {
         }
       />
       {ultimaAdicional === undefined || ultimoAnioAdicional === undefined ? null : (
-        <p>
+        <TextoDividido>
           En {ultimoAnioAdicional}, el último año calculado, el modelo estima una disposición del
           Fondo de {decimal1((valorEn(disposicion, ultimoAnioAdicional) ?? 0) / MIL)} miles de
           millones de euros y una financiación adicional de {decimal1(ultimaAdicional / MIL)} miles
           de millones. La financiación adicional se registra año a año: sumar importes de años
           distintos mezclaría euros de fechas distintas.
-        </p>
+        </TextoDividido>
       )}
     </>
   );

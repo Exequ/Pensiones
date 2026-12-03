@@ -20,21 +20,31 @@ estado de verificación cambia.
 4. **Páginas editadas una a una:** Mitos y realidades (las trece tarjetas), Financiación y déficit,
    La hucha, Cotizantes y pensionistas.
 
+## Hecho (segunda tanda, rama `fase/rt-texto-minimo-2`)
+
+Segunda pasada sobre Mitos, Financiación, La hucha y Cotizantes (con medida separada de lectura,
+tablas y etiquetas) y revisión bloque a bloque de Otros sistemas, Cómo se calcula, Tipos de
+pensión, Reformas, Proyecciones, Escala del gasto, Tu pensión (solo textos de apoyo), Metodología
+y Fuentes. «Histórico» no es una ruta: sus componentes compartidos ya estaban tratados.
+Componentes comunes nuevos: `TextoDividido`, `textoPlanoDeNota`, `dividirParrafo`,
+`frasesVisiblesNota`. Medidas y tabla por página en `docs/INVENTARIO_RT_textos.md`; decisiones y
+casos dudosos en `docs/DECISIONES.md` («Fase RT, segunda tanda»).
+
 ## Batería local (tras el último cambio de código)
 
-`npm run lint` (incluye `validate:data`), `npx tsc -b --force`, `npm test` (3.684 pruebas, todas
-correctas), `npm run build` y Playwright completo: 806 correctas y 8 fallidas, las 8 conocidas de
-`e2e/sitio.spec.ts` (radios de los `INPUT` de `SegmentedPills`), que pasan en el CI.
+`npm run lint` (incluye `validate:data` y `validate:claims-web`), `npx tsc -b --force`, `npm test`
+(3.684 pruebas, todas correctas), `npm run build` y Playwright completo: tras corregir diez pruebas de siete especificaciones que esperaban visible lo que ahora va plegado, 154
+pruebas de esas especificaciones correctas; las 8 fallidas de `e2e/sitio.spec.ts` (radios de los `INPUT` de `SegmentedPills`) son las
+conocidas y pasan en el CI. Sin desbordes a 360 px con todos los desplegables abiertos en las 14
+rutas.
 
-## Pendiente (siguiente tanda), en este orden
+## Pendiente
 
-Otros sistemas, Cómo se calcula, Tipos de pensión, Reformas, Proyecciones, Escala del gasto, Tu
-pensión (solo textos de apoyo), Histórico, Metodología y Fuentes. Ya se benefician de los cambios
-comunes (véase la tabla del inventario), pero falta la revisión bloque a bloque: párrafos de
-apertura de más de tres líneas, notas al margen e introducciones que repiten («Cada gráfico lleva
-su tabla…»), y explicaciones tras los gráficos. En «Cómo se calcula», los motivos de las lecturas
-abiertas llevan jerga de proceso y dependen de dudas actuariales: no se tocan sin la revisión
-actuarial.
+- Nada de la lista de páginas queda sin revisar. Se puede seguir reduciendo en «Mitos y realidades»
+  (resumen de cada tarjeta) y en «Otros sistemas» (tablas), pero son contenido, no texto de apoyo.
+- En «Cómo se calcula» los motivos de las lecturas abiertas (provisionales y pendientes) siguen
+  completos y con su jerga de proceso: dependen de dudas actuariales y no se tocan sin la revisión
+  actuarial.
 
 ## Para la accesibilidad y la revisión móvil finales
 
@@ -42,4 +52,10 @@ actuarial.
   los apartados con definiciones dentro de «Definiciones y límites».
 - Ningún enlace de la web apunta hoy dentro de un desplegable; si se añaden, probar el caso real en
   Playwright (hoy lo prueba la unidad con `InternalLink`).
-- Revisar a 360 px los títulos largos de «Definición: término».
+- Revisar a 360 px los títulos largos de «Definición: término» (comprobado sin desborde con todo
+  abierto en las 14 rutas; falta la revisión visual con lector de pantalla).
+- Probar con NVDA y VoiceOver los `<details>` anidados de «Más detalle» dentro de «Cómo leerlo»,
+  «Definiciones y límites» y las fichas de «Reformas», y que el foco sigue el enlace de una lectura
+  plegada (la prueba de «Cómo se calcula» abre antes los desplegables).
+- Comprobar con teclado que la nota de los gráficos de «Proyecciones» (dos frases visibles) se lee
+  completa antes del gráfico.

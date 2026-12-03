@@ -119,8 +119,7 @@ export function ContenidoFuentes({ datos }: { readonly datos: CatalogoFuentes })
         <MarginNote>
           <p>
             {formatearNumero(datos.totalFuentes)} fuentes de{' '}
-            {formatearNumero(datos.organismos.length)} organismos. La lista se genera a partir de
-            los datos de la web cada vez que se publica.
+            {formatearNumero(datos.organismos.length)} organismos.
           </p>
         </MarginNote>
         {datos.organismos.length === 0 ? (

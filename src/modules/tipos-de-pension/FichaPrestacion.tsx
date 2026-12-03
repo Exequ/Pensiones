@@ -1,8 +1,10 @@
 import { Link } from 'react-router-dom';
+import { Collapsible } from '../../components/Collapsible';
 import { DataTable } from '../../components/DataTable';
 import { Formula } from '../../components/Formula';
 import { InternalLink } from '../../components/InternalLink';
 import { SourceLine } from '../../components/SourceLine';
+import { TextoDividido } from '../../components/TextoDividido';
 import type { DatoRotulado } from '../../components/fuentes';
 import { formatearEuros, formatearNumero, formatearPorcentaje } from '../../engine/formato';
 import {
@@ -73,16 +75,20 @@ export function FichaPrestacion({ ficha }: { readonly ficha: DatosFicha }) {
           descripcion: r.descripcion,
         }))}
       />
-      <p className="tipos-pie">
-        Duración: {ficha.textos.duracion} Compatibilidades: {ficha.textos.compatibilidades}
-      </p>
+      <Collapsible titulo="Más detalle">
+        <p className="tipos-pie">
+          Duración: {ficha.textos.duracion} Compatibilidades: {ficha.textos.compatibilidades}
+        </p>
+      </Collapsible>
       <SourceLine
         datos={ficha.fuentes.requisitos}
         titulo={`Requisitos principales: ${config.titulo}`}
       />
 
       <h4>Cómo se calcula la cuantía, según la norma</h4>
-      {ficha.formula?.alcance === 'completa' ? null : <p>{ficha.textos.formula}</p>}
+      {ficha.formula?.alcance === 'completa' ? null : (
+        <TextoDividido texto={ficha.textos.formula} />
+      )}
       {ficha.formula ? <Formula formula={ficha.formula} /> : null}
       {ficha.porcentajes.length > 0 ? (
         <>
@@ -103,7 +109,9 @@ export function FichaPrestacion({ ficha }: { readonly ficha: DatosFicha }) {
           />
         </>
       ) : null}
-      <p className="tipos-pie">Límites: {ficha.textos.limites}</p>
+      <Collapsible titulo="Más detalle">
+        <p className="tipos-pie">Límites: {ficha.textos.limites}</p>
+      </Collapsible>
       <SourceLine
         datos={ficha.fuentes.calculo}
         titulo={`Cálculo de la cuantía y límites: ${config.titulo}`}

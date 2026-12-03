@@ -1,4 +1,5 @@
 import { Definition } from '../../components/Definition';
+import { BloqueDefiniciones } from '../historico/BloqueDefiniciones';
 import { ID_TERMINOS, TITULO_TERMINOS } from './apartados';
 
 /**
@@ -62,17 +63,16 @@ export function Terminos() {
       <h2 id={`${ID_TERMINOS}-titulo`} tabIndex={-1}>
         {TITULO_TERMINOS}
       </h2>
-      <p>
-        Antes de empezar, estas son las palabras que se repiten en las cuatro prestaciones. Cada una
-        se define aquí una vez.
-      </p>
-      <div className="como-definiciones">
-        {TERMINOS.map((t) => (
-          <Definition key={t.termino} termino={t.termino}>
-            {t.texto}
-          </Definition>
-        ))}
-      </div>
+      <p>Las palabras que se repiten en las cuatro prestaciones se definen aquí una vez.</p>
+      <BloqueDefiniciones>
+        <div className="como-definiciones">
+          {TERMINOS.map((t) => (
+            <Definition key={t.termino} termino={t.termino}>
+              {t.texto}
+            </Definition>
+          ))}
+        </div>
+      </BloqueDefiniciones>
     </section>
   );
 }
