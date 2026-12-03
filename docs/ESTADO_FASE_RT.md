@@ -33,9 +33,8 @@ casos dudosos en `docs/DECISIONES.md` («Fase RT, segunda tanda»).
 ## Batería local (tras el último cambio de código)
 
 `npm run lint` (incluye `validate:data` y `validate:claims-web`), `npx tsc -b --force`, `npm test`
-(3.684 pruebas, todas correctas), `npm run build` y Playwright completo: tras corregir nueve
-especificaciones que esperaban visible lo que ahora va plegado, 154 pruebas de esas especificaciones
-correctas; las 8 fallidas de `e2e/sitio.spec.ts` (radios de los `INPUT` de `SegmentedPills`) son las
+(3.684 pruebas, todas correctas), `npm run build` y Playwright completo: tras corregir diez pruebas de siete especificaciones que esperaban visible lo que ahora va plegado, 154
+pruebas de esas especificaciones correctas; las 8 fallidas de `e2e/sitio.spec.ts` (radios de los `INPUT` de `SegmentedPills`) son las
 conocidas y pasan en el CI. Sin desbordes a 360 px con todos los desplegables abiertos en las 14
 rutas.
 
