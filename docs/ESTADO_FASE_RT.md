@@ -20,6 +20,12 @@ estado de verificación cambia.
 4. **Páginas editadas una a una:** Mitos y realidades (las trece tarjetas), Financiación y déficit,
    La hucha, Cotizantes y pensionistas.
 
+## Batería local (tras el último cambio de código)
+
+`npm run lint` (incluye `validate:data`), `npx tsc -b --force`, `npm test` (3.684 pruebas, todas
+correctas), `npm run build` y Playwright completo: 806 correctas y 8 fallidas, las 8 conocidas de
+`e2e/sitio.spec.ts` (radios de los `INPUT` de `SegmentedPills`), que pasan en el CI.
+
 ## Pendiente (siguiente tanda), en este orden
 
 Otros sistemas, Cómo se calcula, Tipos de pensión, Reformas, Proyecciones, Escala del gasto, Tu

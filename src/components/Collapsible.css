@@ -33,6 +33,8 @@
   width: 0.4em;
   height: 0.4em;
   margin-top: -0.2em;
+  /* El cuadrado girado ocupa más que su caja: margen para que no desborde un título a todo el ancho. */
+  margin-inline: 0.1em;
   border-right: var(--grosor-filete) solid currentcolor;
   border-bottom: var(--grosor-filete) solid currentcolor;
   transform: rotate(45deg);
