@@ -1,5 +1,6 @@
 /// <reference types="vitest/config" />
 import react from '@vitejs/plugin-react';
+import { readFileSync } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { defineConfig, type Plugin } from 'vite';
@@ -9,6 +10,7 @@ import {
   leerEntradasMetodologia,
 } from './scripts/lib/entradas-metodologia.ts';
 import { construirCatalogo, FICHEROS_DEL_CATALOGO } from './scripts/lib/catalogo-fuentes.ts';
+import { moduloJsonCompacto } from './scripts/lib/json-compacto.ts';
 
 const RAIZ = path.dirname(fileURLToPath(import.meta.url));
 const MODULO_RECUENTOS = 'virtual:recuentos-metodologia';
@@ -56,10 +58,42 @@ function catalogoFuentes(): Plugin {
   };
 }
 
+const PREFIJO_JSON_COMPACTO = '\0json-compacto:';
+
+/**
+ * Ficheros JSON de /data como módulos compactos (fase R17a): cada objeto y cada cadena larga que se
+ * repite (sobre todo el objeto `source` de cada dato) se declara una vez y se reutiliza, con el mismo
+ * valor que el fichero (`scripts/lib/json-compacto.ts`). Solo al compilar; las pruebas de unidad
+ * importan los ficheros tal cual.
+ */
+function jsonCompacto(): Plugin {
+  const carpetaDatos = path.join(RAIZ, 'data') + path.sep;
+  return {
+    name: 'json-compacto',
+    apply: 'build',
+    enforce: 'pre',
+    async resolveId(origen, importador, opciones) {
+      if (!origen.endsWith('.json')) return null;
+      const resuelto = await this.resolve(origen, importador, { ...opciones, skipSelf: true });
+      if (!resuelto || resuelto.external) return null;
+      if (!resuelto.id.startsWith(carpetaDatos) || !resuelto.id.endsWith('.json')) return null;
+      // El id cambia «.json» por «.js»: si acabara en «.json», lo trataría el complemento JSON de Vite.
+      // El fragmento conserva así el nombre del fichero (sin «.json»).
+      return `${PREFIJO_JSON_COMPACTO}${resuelto.id.slice(0, -'.json'.length)}.js`;
+    },
+    load(id) {
+      if (!id.startsWith(PREFIJO_JSON_COMPACTO)) return null;
+      const fichero = `${id.slice(PREFIJO_JSON_COMPACTO.length, -'.js'.length)}.json`;
+      this.addWatchFile(fichero);
+      return moduloJsonCompacto(readFileSync(fichero, 'utf8'));
+    },
+  };
+}
+
 // La web se publica en https://exequ.github.io/Pensiones/, de ahí la ruta base.
 export default defineConfig({
   base: '/Pensiones/',
-  plugins: [react(), recuentosMetodologia(), catalogoFuentes()],
+  plugins: [react(), recuentosMetodologia(), catalogoFuentes(), jsonCompacto()],
   build: {
     // Las fuentes se empaquetan como ficheros propios; nada se carga de dominios externos.
     assetsInlineLimit: 0,

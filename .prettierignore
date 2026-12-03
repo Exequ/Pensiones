@@ -2,6 +2,8 @@ dist
 node_modules
 coverage
 playwright-report
+blob-report
+blob-todos
 test-results
 capturas
 package-lock.json
