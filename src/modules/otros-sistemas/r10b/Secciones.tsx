@@ -1,4 +1,5 @@
 import { lazy } from 'react';
+import { Collapsible } from '../../../components/Collapsible';
 import { APARTADOS } from '../apartados';
 import { SeccionDiferida } from './Diferida';
 
@@ -14,12 +15,19 @@ export function SeccionPerimetro() {
     <SeccionDiferida
       apartado={APARTADOS.perimetro}
       introduccion={
-        <p>
-          Las medidas de gasto de este apartado no cubren lo mismo. La tabla recoge, para cada
-          medida, lo que dicen los documentos de su fuente sobre qué prestaciones y qué regímenes
-          entran en el gasto. La ubicación de cada afirmación (apartado y página del documento) está
-          en «Fuentes». Donde el documento no lo dice expresamente, la celda dice que no se indica.
-        </p>
+        <>
+          <p>
+            Las medidas de gasto de este apartado no cubren lo mismo. La tabla recoge, para cada
+            medida, lo que dicen los documentos de su fuente sobre qué prestaciones y qué regímenes
+            entran en el gasto.
+          </p>
+          <Collapsible titulo="Más detalle">
+            <p>
+              La ubicación de cada afirmación (apartado y página del documento) está en «Fuentes».
+              Donde el documento no lo dice expresamente, la celda dice que no se indica.
+            </p>
+          </Collapsible>
+        </>
       }
       Cuerpo={CuerpoPerimetro}
     />
@@ -35,8 +43,7 @@ export function SeccionFichas() {
         <p>
           Descripción de cuatro sistemas tal como la recogen sus fuentes oficiales o las
           instituciones internacionales: tipo de sistema, financiación, cálculo de la pensión
-          inicial, revalorización, fondo de reserva y mecanismo de ajuste. No contiene valoraciones
-          ni comparaciones entre países. Cada frase lleva su cita y su ubicación en «Fuentes».
+          inicial, revalorización, fondo de reserva y mecanismo de ajuste.
         </p>
       }
       Cuerpo={CuerpoFichas}
@@ -52,8 +59,8 @@ export function SeccionPrincipios() {
       introduccion={
         <p>
           Cinco preguntas descriptivas sobre el diseño de tres sistemas. Cada celda recoge la
-          característica del sistema según su fuente, sin decir si es mejor o peor ni si cumple o no
-          cumple algo. Cuando la fuente no responde a la pregunta, la celda lo indica.
+          característica del sistema según su fuente; cuando la fuente no responde a la pregunta, la
+          celda lo indica.
         </p>
       }
       Cuerpo={CuerpoPrincipios}
@@ -67,12 +74,19 @@ export function SeccionAjuste() {
     <SeccionDiferida
       apartado={APARTADOS.ajuste}
       introduccion={
-        <p>
-          Algunos sistemas ajustan de forma automática las cotizaciones, las pensiones o ambas
-          cuando cambian ciertos indicadores. La tabla describe qué mecanismo recoge la fuente de
-          cada país, qué indicador lo activa y qué parte ajusta. En Canadá el mecanismo es mixto: se
-          activa por defecto si los ministros de Finanzas no actúan.
-        </p>
+        <>
+          <p>
+            Algunos sistemas ajustan de forma automática las cotizaciones, las pensiones o ambas
+            cuando cambian ciertos indicadores. La tabla describe qué mecanismo recoge la fuente de
+            cada país, qué indicador lo activa y qué parte ajusta.
+          </p>
+          <Collapsible titulo="Más detalle">
+            <p>
+              En Canadá el mecanismo es mixto: se activa por defecto si los ministros de Finanzas no
+              actúan.
+            </p>
+          </Collapsible>
+        </>
       }
       Cuerpo={CuerpoAjuste}
     />
@@ -88,8 +102,7 @@ export function SeccionFondos() {
         <p>
           Descripción y cifra más reciente de los fondos de reserva de tres sistemas, cada una con
           su fecha, su unidad y su fuente. Las monedas y las fechas son distintas, de modo que las
-          cifras no se comparan entre sí. El fondo de reserva español se describe en su propia
-          página.
+          cifras no se comparan entre sí.
         </p>
       }
       Cuerpo={CuerpoFondos}

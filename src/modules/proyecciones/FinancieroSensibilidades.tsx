@@ -7,6 +7,7 @@ import type { DatosFinanciero } from './datos-financiero';
 import { MODELO } from './ids-datos';
 import { ESCENARIO_BASE } from './ids-financiero';
 import { aniosSensibilidades, tablaSensibilidades } from './series-financiero';
+import { TextoDividido } from '../../components/TextoDividido';
 
 /**
  * Sensibilidades de M4: cada caso cambia una sola palanca respecto al escenario base. La tabla se muestra
@@ -33,13 +34,13 @@ export function FinancieroSensibilidades({ d }: { d: DatosFinanciero }) {
   return (
     <>
       <h3 id="proy-fin-sensibilidades">Sensibilidades: una palanca cada vez</h3>
-      <p>
+      <TextoDividido>
         Además de los escenarios de crecimiento de los salarios y de IPC, el modelo {MODELO.m4} se
         ha calculado en {s.casos.length} casos que cambian cada uno una sola palanca respecto al
         escenario base; la palanca y su valor figuran en la tabla. La tabla muestra, para el año
         elegido, el gasto en pensiones y el saldo no financiero de cada caso y su diferencia con el
         caso base. Es una proyección de modelo propio, no una previsión.
-      </p>
+      </TextoDividido>
       <div className="proy-controles">
         <SelectorAnio
           etiqueta="Año de las sensibilidades"

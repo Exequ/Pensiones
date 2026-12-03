@@ -64,8 +64,7 @@ export function SeccionEdad({ seleccion }: { readonly seleccion: ReadonlySet<str
         Esta sección muestra tres edades distintas: la edad normal de jubilación que modela la OCDE
         para una carrera sin interrupciones, en su versión actual y en la futura, y la edad efectiva
         de salida del mercado laboral, que es una medida estadística de la OCDE y no una edad fijada
-        por una norma. Cada una se define debajo. Al final se contrasta la edad de España en la OCDE
-        con la de su propia normativa.
+        por una norma.
       </p>
       <DefinicionesSistemas
         ids={['edad-normal-de-jubilacion-ocde', 'edad-efectiva-de-salida-del-mercado-laboral-ocde']}

@@ -35,7 +35,7 @@ function esAbreviatura(palabra: string): boolean {
 const AVISO_SIEMPRE_VISIBLE = /^(?:Ruptura de serie|No es |No son )/u;
 
 /** Frases de una nota (corta en el punto final, salvo abreviaturas). */
-function frases(texto: string): string[] {
+export function dividirEnFrases(texto: string): string[] {
   const salida: string[] = [];
   const fin = /\.\s+(?=[«"(]?[A-ZÁÉÍÓÚÑ¿¡0-9])/gu;
   let desde = 0;
@@ -54,16 +54,44 @@ function frases(texto: string): string[] {
 }
 
 /**
- * Divide una nota larga: a la vista, la primera frase y los avisos que nunca se pliegan
- * (`AVISO_SIEMPRE_VISIBLE`); plegado, el resto, en su orden.
+ * Divide un párrafo largo (fase RT, segunda tanda): a la vista, las primeras frases hasta reunir al
+ * menos `minimo` palabras (un aviso de una sola palabra no basta) y las frases que nunca se pliegan;
+ * plegado, el resto en su orden. Un texto de `umbral` palabras o menos se muestra entero.
  */
-export function dividirNota(texto: string, umbral = UMBRAL_PALABRAS_NOTA): NotaDividida {
+export function dividirParrafo(texto: string, umbral: number, minimo: number): NotaDividida {
   const limpio = texto.trim();
   if (contarPalabras(limpio) <= umbral) return { visible: limpio, resto: '' };
-  const lista = frases(limpio);
+  const lista = dividirEnFrases(limpio);
+  const visibles: string[] = [];
+  const plegadas: string[] = [];
+  let palabras = 0;
+  for (const f of lista) {
+    if (palabras < minimo || AVISO_SIEMPRE_VISIBLE.test(f)) {
+      visibles.push(f);
+      palabras += contarPalabras(f);
+    } else plegadas.push(f);
+  }
+  if (plegadas.length === 0) return { visible: limpio, resto: '' };
+  return { visible: visibles.join(' '), resto: plegadas.join(' ') };
+}
+
+/**
+ * Divide una nota larga: a la vista, las primeras `frasesVisibles` frases (una por defecto) y los avisos que nunca se pliegan
+ * (`AVISO_SIEMPRE_VISIBLE`); plegado, el resto, en su orden.
+ */
+export function dividirNota(
+  texto: string,
+  umbral = UMBRAL_PALABRAS_NOTA,
+  frasesVisibles = 1,
+): NotaDividida {
+  const limpio = texto.trim();
+  if (contarPalabras(limpio) <= umbral) return { visible: limpio, resto: '' };
+  const lista = dividirEnFrases(limpio);
   if (lista.length < 2) return { visible: limpio, resto: '' };
-  const visibles = lista.filter((f, i) => i === 0 || AVISO_SIEMPRE_VISIBLE.test(f));
-  const resto = lista.filter((f, i) => !(i === 0 || AVISO_SIEMPRE_VISIBLE.test(f)));
+  const sePliega = (f: string, i: number): boolean =>
+    i >= frasesVisibles && !AVISO_SIEMPRE_VISIBLE.test(f);
+  const visibles = lista.filter((f, i) => !sePliega(f, i));
+  const resto = lista.filter(sePliega);
   if (resto.length === 0) return { visible: limpio, resto: '' };
   return { visible: visibles.join(' '), resto: resto.join(' ') };
 }

@@ -1,4 +1,5 @@
 import { Link } from 'react-router-dom';
+import { Collapsible } from '../../components/Collapsible';
 import { DataTable } from '../../components/DataTable';
 import { Formula } from '../../components/Formula';
 import { SourceLine } from '../../components/SourceLine';
@@ -36,15 +37,17 @@ function ModalidadJubilacion({ m }: { readonly m: DatosModalidad }) {
           descripcion: r.descripcion,
         }))}
       />
-      <p className="como-pie-modalidad">
-        Duración: {m.textos.duracion} Compatibilidades: {m.textos.compatibilidades}
-      </p>
       <SourceLine datos={m.fuentes.requisitos} titulo={`Requisitos de la modalidad: ${m.nombre}`} />
 
       <h4>Cómo se calcula la cuantía</h4>
       {m.formula?.alcance === 'completa' ? null : <p>{m.textos.formula}</p>}
       {m.formula ? <Formula formula={m.formula} /> : null}
-      <p className="como-pie-modalidad">Límites: {m.textos.limites}</p>
+      <Collapsible titulo="Más detalle">
+        <p className="como-pie-modalidad">
+          Duración: {m.textos.duracion} Compatibilidades: {m.textos.compatibilidades}
+        </p>
+        <p className="como-pie-modalidad">Límites: {m.textos.limites}</p>
+      </Collapsible>
       <SourceLine datos={m.fuentes.calculo} titulo={`Cálculo y límites: ${m.nombre}`} />
       <SourceLine datos={m.fuentes.norma} titulo={`Norma de la modalidad: ${m.nombre}`} />
     </article>
@@ -70,8 +73,7 @@ export function Modalidades() {
       <p>
         La sección anterior explica la jubilación a la edad ordinaria. Estas son las demás
         modalidades: para cada una, quién puede acogerse, qué se exige, cómo se calcula la cuantía y
-        qué límites tiene. Las normas de cada bloque están en «Fuentes». Al final, una tabla recoge
-        cuánto cambia la pensión según los meses que se adelanta o se retrasa la jubilación.
+        qué límites tiene.
       </p>
       {modalidades.map((m) => (
         <ModalidadJubilacion key={m.id} m={m} />

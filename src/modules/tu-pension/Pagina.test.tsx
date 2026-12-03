@@ -86,7 +86,10 @@ describe('página «Tu pensión»', () => {
     expect(textos).toContain('Estado: Provisional');
     expect(textos).toContain('Estado: Decidida');
     // Desde la Fase 3-B2 cada lectura es un grupo de opciones con una elegida (la de por defecto).
-    const grupos = within(panel).getAllByRole('group');
+    // Los <details> también tienen el rol «group»: se cuentan solo los grupos de opciones.
+    const grupos = within(panel)
+      .getAllByRole('group')
+      .filter((g) => g.tagName !== 'DETAILS');
     expect(grupos.length).toBeGreaterThan(5);
     for (const g of grupos) {
       expect(

@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useState } from 'react';
+import { Collapsible } from '../../components/Collapsible';
 import { SourceLine } from '../../components/SourceLine';
 import type { MotorOfrecido } from '../../engine/comparar-lecturas';
 import { filasDelPanel, type LecturaVista } from '../tu-pension/supuestos';
@@ -77,37 +78,21 @@ export function LecturasQueInfluyen({
     <div className="como-lecturas">
       <p>
         Una lectura abierta es una duda de interpretación de la norma. El cálculo usa su valor por
-        defecto y el estado dice cuánta firmeza tiene esa decisión. Se muestran todas las lecturas
-        de esta prestación; el efecto en los ejemplos está medido con el motor, cambiando solo esa
-        lectura.
+        defecto y el estado dice cuánta firmeza tiene esa decisión.
       </p>
+      <Collapsible titulo="Más detalle">
+        <p>
+          Se muestran todas las lecturas de esta prestación; el efecto en los ejemplos está medido
+          con el motor, cambiando solo esa lectura.
+        </p>
+      </Collapsible>
       <ul className="como-lecturas-lista">
-        {filas.map(({ lectura: l, efectos }) => (
-          <li key={l.id} className={`como-lectura como-lectura-${l.estado}`}>
-            <h4 id={idLectura(motor, l.id)} tabIndex={-1}>
-              {sinCitasDeLectura(l.titulo)}
-            </h4>
+        {filas.map(({ lectura: l, efectos }) => {
+          // Una lectura decidida ya no depende de una duda abierta: sus opciones y su efecto van plegados.
+          // Las provisionales y las pendientes se muestran enteras, tal como están.
+          const lecturaFirme = l.estado === 'decidida';
+          const opcionesYEfecto = (
             <dl className="como-lectura-datos">
-              <div>
-                <dt>Estado</dt>
-                <dd>
-                  <span className="como-etiqueta-estado">{l.etiquetaEstado}.</span>{' '}
-                  {sinCitasDeLectura(l.explicacionEstado)}
-                </dd>
-              </div>
-              <div>
-                <dt>Motivo de la decisión</dt>
-                <dd>
-                  {l.motivo === null ? (
-                    'Sin decidir todavía.'
-                  ) : (
-                    <>
-                      {sinCitasDeLectura(l.motivo)} (
-                      <time dateTime={l.fechaEstado}>{l.fechaEstado}</time>)
-                    </>
-                  )}
-                </dd>
-              </div>
               <div>
                 <dt>Opciones</dt>
                 <dd>
@@ -141,15 +126,49 @@ export function LecturasQueInfluyen({
                 </dd>
               </div>
             </dl>
-            <SourceLine
-              datos={datosDeUbicacion(
-                sinCitasDeLectura(l.titulo),
-                ubicacionDeLectura(textoDeLectura(l)),
+          );
+          return (
+            <li key={l.id} className={`como-lectura como-lectura-${l.estado}`}>
+              <h4 id={idLectura(motor, l.id)} tabIndex={-1}>
+                {sinCitasDeLectura(l.titulo)}
+              </h4>
+              <dl className="como-lectura-datos">
+                <div>
+                  <dt>Estado</dt>
+                  <dd>
+                    <span className="como-etiqueta-estado">{l.etiquetaEstado}.</span>{' '}
+                    {sinCitasDeLectura(l.explicacionEstado)}
+                  </dd>
+                </div>
+                <div>
+                  <dt>Motivo de la decisión</dt>
+                  <dd>
+                    {l.motivo === null ? (
+                      'Sin decidir todavía.'
+                    ) : (
+                      <>
+                        {sinCitasDeLectura(l.motivo)} (
+                        <time dateTime={l.fechaEstado}>{l.fechaEstado}</time>)
+                      </>
+                    )}
+                  </dd>
+                </div>
+              </dl>
+              {lecturaFirme ? (
+                <Collapsible titulo="Más detalle">{opcionesYEfecto}</Collapsible>
+              ) : (
+                opcionesYEfecto
               )}
-              titulo={`Normas de la lectura: ${sinCitasDeLectura(l.titulo)} (${motor})`}
-            />
-          </li>
-        ))}
+              <SourceLine
+                datos={datosDeUbicacion(
+                  sinCitasDeLectura(l.titulo),
+                  ubicacionDeLectura(textoDeLectura(l)),
+                )}
+                titulo={`Normas de la lectura: ${sinCitasDeLectura(l.titulo)} (${motor})`}
+              />
+            </li>
+          );
+        })}
       </ul>
       {aplicadasDeJubilacion.length > 0 ? (
         <div className="como-lecturas-jubilacion">

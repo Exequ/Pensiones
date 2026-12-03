@@ -1,5 +1,6 @@
 import { Fragment, useId, type ReactNode } from 'react';
 import type { FormulaResuelta, NodoMath } from '../engine/formulas';
+import { PlegableSiSuelto } from './Collapsible';
 import './Formula.css';
 
 /**
@@ -150,47 +151,49 @@ export function Formula({ formula }: FormulaProps) {
           </math>
         ))}
       </div>
-      <p className="formula-leyenda-titulo">Qué significa cada símbolo</p>
-      <dl className="formula-leyenda">
-        {formula.simbolos.map((s) => (
-          <div key={s.id}>
-            <dt>
-              <math role="math" aria-label={s.notacion.replace('_', ' sub ')}>
-                <Notacion texto={s.notacion} />
-              </math>
-            </dt>
-            <dd>
-              <strong>{s.nombre}.</strong> {s.significado}
-              {s.unidad === null ? null : (
-                <span className="formula-unidad"> Unidad: {s.unidad}.</span>
-              )}
-            </dd>
-          </div>
-        ))}
-      </dl>
-      {formula.cifras.length > 0 ? (
-        <>
-          <p className="formula-leyenda-titulo">Qué significa cada cifra</p>
-          <dl className="formula-leyenda">
-            {formula.cifras.map((c) => (
-              <div key={`${c.referencia.fichero}#${c.referencia.id}`}>
-                <dt>{c.texto}</dt>
-                <dd>
-                  {c.descripcion}.
-                  {c.transitorio === undefined ? null : (
-                    <>
-                      {' '}
-                      Es el valor del texto de la norma cuando se aplica por completo (desde{' '}
-                      {c.periodo}); en {c.transitorio.periodo} el valor transitorio es{' '}
-                      {c.transitorio.texto}.
-                    </>
-                  )}
-                </dd>
-              </div>
-            ))}
-          </dl>
-        </>
-      ) : null}
+      <PlegableSiSuelto titulo="Más detalle">
+        <p className="formula-leyenda-titulo">Qué significa cada símbolo</p>
+        <dl className="formula-leyenda">
+          {formula.simbolos.map((s) => (
+            <div key={s.id}>
+              <dt>
+                <math role="math" aria-label={s.notacion.replace('_', ' sub ')}>
+                  <Notacion texto={s.notacion} />
+                </math>
+              </dt>
+              <dd>
+                <strong>{s.nombre}.</strong> {s.significado}
+                {s.unidad === null ? null : (
+                  <span className="formula-unidad"> Unidad: {s.unidad}.</span>
+                )}
+              </dd>
+            </div>
+          ))}
+        </dl>
+        {formula.cifras.length > 0 ? (
+          <>
+            <p className="formula-leyenda-titulo">Qué significa cada cifra</p>
+            <dl className="formula-leyenda">
+              {formula.cifras.map((c) => (
+                <div key={`${c.referencia.fichero}#${c.referencia.id}`}>
+                  <dt>{c.texto}</dt>
+                  <dd>
+                    {c.descripcion}.
+                    {c.transitorio === undefined ? null : (
+                      <>
+                        {' '}
+                        Es el valor del texto de la norma cuando se aplica por completo (desde{' '}
+                        {c.periodo}); en {c.transitorio.periodo} el valor transitorio es{' '}
+                        {c.transitorio.texto}.
+                      </>
+                    )}
+                  </dd>
+                </div>
+              ))}
+            </dl>
+          </>
+        ) : null}
+      </PlegableSiSuelto>
       {formula.notas.length > 0 ? (
         <ul className="formula-notas">
           {formula.notas.map((n) => (

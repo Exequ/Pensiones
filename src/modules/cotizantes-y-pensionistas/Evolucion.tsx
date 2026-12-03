@@ -257,11 +257,16 @@ export function Evolucion() {
         </h2>
         <p>
           La pensión media es el importe mensual medio de las pensiones en vigor de cada clase a
-          principios de diciembre. Se puede ver en euros de cada año (corrientes) o en euros de un
-          año base (constantes), que descuentan la variación de los precios. Como el dato es un
-          valor a principios de diciembre, el deflactor de referencia es el IPC de diciembre; el IPC
-          medio anual está disponible como variante.
+          principios de diciembre.
         </p>
+        <Collapsible titulo="Más detalle">
+          <p>
+            Se puede ver en euros de cada año (corrientes) o en euros de un año base (constantes),
+            que descuentan la variación de los precios. Como el dato es un valor a principios de
+            diciembre, el deflactor de referencia es el IPC de diciembre; el IPC medio anual está
+            disponible como variante.
+          </p>
+        </Collapsible>
         <div className="hist-selector">
           <SegmentedPills
             leyenda="Precios"

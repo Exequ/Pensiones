@@ -6,6 +6,7 @@ import { recuentos } from './recuentos';
 import { Respaldo } from './Respaldo';
 import { tituloApartado } from './apartados';
 import { InternalLink } from '../../components/InternalLink';
+import { TextoDividido } from '../../components/TextoDividido';
 
 /** Apartado «Qué significa la confianza y la revisión actuarial». */
 export function SeccionConfianza() {
@@ -21,13 +22,13 @@ export function SeccionConfianza() {
       <h2 id="met-confianza-titulo" tabIndex={-1}>
         {tituloApartado('met-confianza')}
       </h2>
-      <p>
+      <TextoDividido>
         Hay tres conceptos distintos que no se mezclan: la confianza de cada dato, el estado de cada
         lectura de la norma y la confianza de las salidas de los modelos. Aparte está la revisión
         actuarial de las afirmaciones y de las reglas de cálculo. Cada uno se registra por separado.
         El criterio es profesional, sin una norma que lo fije, y ningún nivel de confianza expresa
         una probabilidad de acierto.
-      </p>
+      </TextoDividido>
 
       <h3>Confianza del dato</h3>
       <Definition termino="Confianza del dato (alta, media o baja)">
@@ -60,20 +61,20 @@ export function SeccionConfianza() {
       </p>
 
       <h3>Confianza de las salidas de los modelos</h3>
-      <p>
+      <TextoDividido>
         Ninguna proyección lleva confianza alta. Lleva «media» si sus entradas tienen confianza alta
         o media, si su contraste con una fuente externa está documentado con una tolerancia escrita
         y si tiene pruebas automáticas; «baja» si falta algo de eso o si el modelo es una versión
         preliminar. Toda salida es una proyección condicionada a sus supuestos y se lee junto a sus
         sensibilidades cuando las hay.
-      </p>
+      </TextoDividido>
 
       <h3>Estado de cada afirmación</h3>
-      <p>
+      <TextoDividido>
         Las afirmaciones de los textos de la web y de los datos se registran una a una, con su
         fuente. Una afirmación queda «verificada» si la confianza de su fuente es alta; si no, queda
         «pendiente». Es un estado de la fuente, distinto de la revisión actuarial.
-      </p>
+      </TextoDividido>
       <DataTable
         titulo="Afirmaciones registradas por estado de la fuente"
         columnas={[
@@ -94,13 +95,13 @@ export function SeccionConfianza() {
         Se pide cuando la afirmación no es la transcripción literal de una norma o de una cifra
         publicada.
       </Definition>
-      <p>
+      <TextoDividido>
         Cada afirmación tiene uno de estos estados de revisión: «no requiere revisión», «revisada»
         (con la referencia a la respuesta que la respalda), «rechazada» o «pendiente» (con la
         pregunta que falta por responder). La revisión es una opinión experta, no una fuente: una
         corrección solo se aplica si se comprueba en un documento descargado o recalculando desde
         /data.
-      </p>
+      </TextoDividido>
       <DataTable
         titulo="Afirmaciones registradas por estado de revisión actuarial"
         columnas={[
@@ -116,13 +117,13 @@ export function SeccionConfianza() {
       />
 
       <h3>Calendario y estado de cada tanda</h3>
-      <p>
+      <TextoDividido>
         Una tanda es una ronda de preguntas al revisor y de respuestas que se incorporan al
         registro. La documentación del repositorio recoge{' '}
         {referenciaUnica.map((g) => `«${g.referencia}»`).join(' y ')} y la tercera tanda
         {t3.fecha !== null ? ` (respuestas del ${t3.fecha})` : ''}; no identifica con ese nombre una
         primera y una segunda tanda, y esa falta queda anotada como pendiente.
-      </p>
+      </TextoDividido>
       <DataTable
         titulo="Afirmaciones revisadas, según la referencia de su respuesta"
         columnas={[

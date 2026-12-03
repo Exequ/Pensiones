@@ -1,3 +1,4 @@
+import { Collapsible } from '../../components/Collapsible';
 import { useMemo, useState } from 'react';
 import { DataTable } from '../../components/DataTable';
 import { SegmentedPills } from '../../components/SegmentedPills';
@@ -183,8 +184,7 @@ export function SeccionReposicion({ seleccion }: { readonly seleccion: ReadonlyS
       <p>
         La tasa de reposición compara la pensión de una persona con sus ingresos individuales antes
         de jubilarse. La OCDE la calcula de forma teórica para una persona modelo y publica dos
-        versiones: sobre ingresos brutos y sobre ingresos netos de impuestos y cotizaciones. Se
-        muestran las dos, lado a lado.
+        versiones: sobre ingresos brutos y sobre ingresos netos de impuestos y cotizaciones.
       </p>
       <DefinicionesSistemas
         ids={['tasa-de-reposicion-teorica-bruta-ocde', 'tasa-de-reposicion-teorica-neta-ocde']}
@@ -287,9 +287,14 @@ export function SeccionReposicion({ seleccion }: { readonly seleccion: ReadonlyS
       <h3 id="reposicion-supuestos">Supuestos de la OCDE a la vista</h3>
       <p>
         Estos son los supuestos con los que la OCDE calcula las tasas anteriores, tal como los
-        publica en su informe sobre pensiones. El escenario alternativo se usa solo para comprobar
-        cómo cambia el resultado con otros supuestos económicos.
+        publica en su informe sobre pensiones.
       </p>
+      <Collapsible titulo="Más detalle">
+        <p>
+          El escenario alternativo se usa solo para comprobar cómo cambia el resultado con otros
+          supuestos económicos.
+        </p>
+      </Collapsible>
       <div className="sistemas-tabla">
         <DataTable
           titulo="Supuestos del cálculo de la tasa de reposición teórica de la OCDE"
@@ -323,10 +328,15 @@ export function SeccionReposicion({ seleccion }: { readonly seleccion: ReadonlyS
       <h3 id="reposicion-sensibilidad">Cuánto cambia la tasa bruta con el escenario alternativo</h3>
       <p>
         Los datos de esta web recogen la tasa bruta con el escenario alternativo solo para tres
-        países. La cifra de cada país depende de cómo revaloriza los ingresos pasados y, por tanto,
-        de los supuestos de crecimiento.{' '}
-        {String(d.supuesto(SUPUESTO_DEFINICION.sensibilidadEspana).valor)}
+        países.
       </p>
+      <Collapsible titulo="Más detalle">
+        <p>
+          La cifra de cada país depende de cómo revaloriza los ingresos pasados y, por tanto, de los
+          supuestos de crecimiento.{' '}
+          {String(d.supuesto(SUPUESTO_DEFINICION.sensibilidadEspana).valor)}
+        </p>
+      </Collapsible>
       <div className="sistemas-tabla">
         <DataTable
           titulo="Tasa bruta de reposición del escenario base y del alternativo, hombres, carrera completa al salario medio"
@@ -373,8 +383,7 @@ export function SeccionReposicion({ seleccion }: { readonly seleccion: ReadonlyS
       <p>
         La tasa teórica de la OCDE no equivale a los cocientes que se pueden calcular con datos
         reales de España: estos comparan medias de colectivos distintos, con carreras de distinta
-        duración, y varían según la definición de salario medio. Se ponen juntos para ver el orden
-        de magnitud, no para decidir cuál de ellas es la tasa de reposición.
+        duración, y varían según la definición de salario medio.
       </p>
       <div className="sistemas-tabla">
         <DataTable

@@ -168,7 +168,6 @@ export const TEXTOS = {
   graficoPrevioAlta: 'Previo al primer alta (no cuenta)',
   graficoComoLeerPrevio:
     'Los cuadrados son meses anteriores al primer alta que, con la lectura elegida, no cuentan.',
-  nota: 'Cada cifra del resultado sale del motor de cálculo del proyecto, que lee las normas y los parámetros de la carpeta de datos; las fuentes están en «Metodología» y en «Fuentes».',
 } as const;
 
 /**

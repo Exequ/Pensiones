@@ -1,4 +1,5 @@
 import type { ReactNode } from 'react';
+import { TextoDividido } from '../../components/TextoDividido';
 import { TEXTOS } from './textos';
 import type { LecturaVista } from './supuestos';
 
@@ -32,7 +33,7 @@ export function PanelSupuestos({
   return (
     <section className="seccion tp-supuestos" aria-labelledby="tp-supuestos">
       <h2 id="tp-supuestos">{TEXTOS.supuestosTitulo}</h2>
-      <p>{introduccion ?? TEXTOS.supuestosIntro}</p>
+      <TextoDividido texto={introduccion ?? TEXTOS.supuestosIntro} />
       <p className="campo-ayuda">{TEXTOS.supuestosEstadoNota}</p>
       <div className="tp-restablecer">
         <button type="button" className="tp-boton-secundario" onClick={onRestablecer}>

@@ -12,6 +12,7 @@ import type { SerieProyectada } from './grafico-proyeccion';
 import { COL, MODELO } from './ids-datos';
 import { puntosDeColumna, valoresDe } from './series';
 import { APARTADOS } from './apartados';
+import { TextoDividido } from '../../components/TextoDividido';
 
 const descripcionDe = (tabla: TablaModelo, id: string): string =>
   tabla.archivo.columnas.find((c) => c.id === id)?.descripcion ?? id;
@@ -171,12 +172,12 @@ export function Demografia() {
       <h2 id={APARTADOS.demografia.destino} tabIndex={-1}>
         {APARTADOS.demografia.titulo}
       </h2>
-      <p>
+      <TextoDividido>
         El modelo {MODELO.m1} proyecta la población por sexo y edad con las hipótesis de fecundidad,
         mortalidad y migración de las proyecciones del INE. Aquí se compara con la propia proyección
         del INE, se comprueba hacia atrás con la población ya observada y se muestran los escenarios
         que resultan de cambiar una hipótesis cada vez.
-      </p>
+      </TextoDividido>
       {horizonte === undefined ? null : (
         <p className="hist-aviso">
           El horizonte de presentación del modelo llega hasta {horizonte}. Lo posterior se muestra
@@ -196,12 +197,12 @@ export function Demografia() {
         nota="La población observada es la suma de las edades simples de la Estadística Continua de Población."
         comoLeerlo={
           <>
-            <p>
+            <TextoDividido>
               Mide cuántas personas del grupo de mayores hay a primero de enero, según el modelo y
               según el INE. Las dos curvas parten de la misma población y se separan porque el
               modelo es una versión simplificada del método del INE; la diferencia por año está en
               la tabla.
-            </p>
+            </TextoDividido>
             <p>
               No dice cuántas personas cobrarán pensión ni cuántas trabajarán: es un recuento de
               población por edad. Lo posterior al horizonte de presentación es ilustrativo.
@@ -279,11 +280,11 @@ export function Demografia() {
         nota="Esta prueba compara el modelo con datos ya observados: no es una proyección."
         comoLeerlo={
           <>
-            <p>
+            <TextoDividido>
               Mide cuánto se aparta el modelo de la población que después se observó cuando se le
               dan las tasas reales de esos años. Un valor positivo significa que el modelo daba más
               población que la observada y uno negativo, menos.
-            </p>
+            </TextoDividido>
             <p>
               No mide el acierto de una proyección hacia el futuro, porque en el futuro las tasas no
               se conocen: solo comprueba que la mecánica del modelo reproduce el pasado.
@@ -293,11 +294,11 @@ export function Demografia() {
       />
 
       <h3 id="proy-escenarios">Escenarios demográficos</h3>
-      <p>
+      <TextoDividido>
         Cada escenario cambia una sola hipótesis de las proyecciones del INE. El rótulo «{base}» es
         el modelo ejecutado con las hipótesis base del INE. Los rótulos son los de la salida del
         modelo.
-      </p>
+      </TextoDividido>
       <div className="hist-selector">
         <SegmentedPills
           leyenda="Escenario demográfico"
@@ -343,11 +344,11 @@ export function Demografia() {
         nota="La salida del modelo redondea esta razón a tres decimales."
         comoLeerlo={
           <>
-            <p>
+            <TextoDividido>
               Muestra cómo cambia la razón entre mayores y personas en edad de trabajar al cambiar
               la hipótesis elegida. Cada hipótesis actúa por un camino distinto y con distinto
               retraso: la migración modifica antes el grupo en edad de trabajar que la fecundidad.
-            </p>
+            </TextoDividido>
             <p>No dice cuántas personas trabajan ni cuántas cobran una pensión.</p>
           </>
         }

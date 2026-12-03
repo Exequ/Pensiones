@@ -26,9 +26,7 @@ export function SeccionEstructura({ seleccion }: { readonly seleccion: ReadonlyS
       <p>
         Las fuentes describen cada sistema con las mismas palabras clave: reparto, capitalización,
         cuentas nocionales y pilares. Una ficha puede combinar varios de esos elementos en un mismo
-        sistema, y el contenido de un pilar no es el mismo en todos los países. Debajo se define
-        cada término con una definición publicada por una fuente institucional o académica y, para
-        cada país elegido, lo que dicen las fichas, con su cita en el desplegable «Fuentes».
+        sistema, y el contenido de un pilar no es el mismo en todos los países.
       </p>
       <DefinicionesSistemas
         ids={[

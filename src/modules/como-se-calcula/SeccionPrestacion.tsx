@@ -4,6 +4,7 @@ import type { MotorOfrecido } from '../../engine/comparar-lecturas';
 import { EjemploPasoAPaso } from './EjemploPasoAPaso';
 import { ejemplosDe } from './ejemplos';
 import { EsquemaPasos } from './EsquemaPasos';
+import { TextoDividido } from '../../components/TextoDividido';
 import type { Esquema } from './esquemas';
 import { GraficosJubilacion } from './GraficosJubilacion';
 import {
@@ -41,7 +42,7 @@ export function SeccionPrestacion({ esquema }: { readonly esquema: Esquema }) {
       </h2>
 
       <h3 id={`${id}-quien`}>Quién la cobra</h3>
-      <p>{esquema.quien}</p>
+      <TextoDividido texto={esquema.quien} />
       <p className="texto-interfaz">
         <Link to="/tipos-de-pension">Ver «Tipos de pensión»</Link>
       </p>
@@ -50,10 +51,7 @@ export function SeccionPrestacion({ esquema }: { readonly esquema: Esquema }) {
       <EsquemaPasos esquema={esquema} />
 
       <h3 id={`${id}-parametros`}>Parámetros vigentes</h3>
-      <p>
-        Estos son los valores que intervienen en el cálculo de {esquema.titulo.toLowerCase()}. Cada
-        uno lleva su fuente; la ubicación en la norma está en «Fuentes».
-      </p>
+      <p>Estos son los valores que intervienen en el cálculo de {esquema.titulo.toLowerCase()}.</p>
       <TablaParametros
         titulo={`Parámetros vigentes: ${esquema.titulo}`}
         parametros={PARAMETROS[esquema.id]}
@@ -69,11 +67,10 @@ export function SeccionPrestacion({ esquema }: { readonly esquema: Esquema }) {
       <h3 id={`${id}-ejemplos`}>Ejemplos calculados con el motor</h3>
       <p>
         Cada ejemplo parte de unos supuestos ilustrativos y muestra, paso a paso, lo que devuelve el
-        motor de cálculo de la web. Los resultados no están escritos en la página: se calculan al
-        abrirla.
+        motor de cálculo de la web.
       </p>
-      {ejemplos.map((e, i) => (
-        <EjemploPasoAPaso key={e.id} ejemplo={e} esquema={esquema} abierto={i === 0} />
+      {ejemplos.map((e) => (
+        <EjemploPasoAPaso key={e.id} ejemplo={e} esquema={esquema} />
       ))}
 
       <h3 id={`${id}-lecturas`}>Lecturas que influyen</h3>

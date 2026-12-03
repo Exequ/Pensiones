@@ -1,8 +1,8 @@
 import { useState } from 'react';
 import { useTituloPagina } from '../../app/useTituloPagina';
+import { Collapsible } from '../../components/Collapsible';
 import { Kicker } from '../../components/Kicker';
 import { Lead } from '../../components/Lead';
-import { MarginNote } from '../../components/MarginNote';
 import { ContenidoPagina } from '../historico/ContenidoPagina';
 import { DefinicionesSistemas } from './DefinicionSistemas';
 import '../historico/Historico.css';
@@ -43,16 +43,6 @@ export default function OtrosSistemas() {
           <h1>{seccion.titulo}</h1>
           <Lead>{seccion.resumen}</Lead>
         </header>
-        <MarginNote>
-          <p>
-            Cada gráfico lleva su tabla de datos y su fuente. Cuando la OCDE y Eurostat publican dos
-            medidas, se muestran lado a lado.
-          </p>
-        </MarginNote>
-        <p className="hist-aviso">
-          Esta página compara datos publicados por la OCDE, Eurostat y la Comisión Europea. Ordena
-          los países por la medida que se muestra y no contiene proyecciones propias.
-        </p>
         <OnThisPage entradas={INDICE} fijo={false} />
 
         <section
@@ -64,25 +54,31 @@ export default function OtrosSistemas() {
           </h2>
           <p>
             Elige los países que quieres ver; la selección se aplica a todos los gráficos de la
-            página. España va siempre en el color de resaltado. Las medias de la OCDE y de la Unión
-            Europea son agregados de las propias fuentes.
+            página.
           </p>
           <SelectorPaises seleccion={seleccion} onCambio={setSeleccion} />
           <p>
-            Los países no son directamente comparables por tres razones, que se repiten en cada
-            gráfico. Primera, cada fuente delimita lo que mide de forma distinta: qué prestaciones y
-            regímenes entran en el gasto, o qué persona modela una tasa de reposición. Segunda, los
-            sistemas combinan elementos de reparto, de capitalización y de cuentas nocionales con
-            reglas de cálculo distintas. Tercera, las poblaciones y las economías difieren, y los
-            cocientes sobre el PIB cambian con el numerador y con el denominador. Cuando una medida
-            tiene dos versiones, se muestran las dos, y las medidas de fuentes distintas no se
-            mezclan en una misma serie.
+            Los países no son directamente comparables: cada fuente delimita lo que mide de forma
+            distinta y los sistemas difieren.
           </p>
-          <p>
-            Cada tabla de los gráficos de países incluye la diferencia de cada país con España en la
-            misma medida, que se define aquí.
-          </p>
-          <DefinicionesSistemas ids={['diferencia-con-espana']} />
+          <Collapsible titulo="Más detalle">
+            <p>
+              Los países no son directamente comparables por tres razones, que se repiten en cada
+              gráfico. Primera, cada fuente delimita lo que mide de forma distinta: qué prestaciones
+              y regímenes entran en el gasto, o qué persona modela una tasa de reposición. Segunda,
+              los sistemas combinan elementos de reparto, de capitalización y de cuentas nocionales
+              con reglas de cálculo distintas. Tercera, las poblaciones y las economías difieren, y
+              los cocientes sobre el PIB cambian con el numerador y con el denominador. Cuando una
+              medida tiene dos versiones, se muestran las dos, y las medidas de fuentes distintas no
+              se mezclan en una misma serie.
+            </p>
+            <p>
+              España va siempre en el color de resaltado. Las medias de la OCDE y de la Unión
+              Europea son agregados de las propias fuentes. Cada tabla de los gráficos de países
+              incluye la diferencia de cada país con España en la misma medida, que se define aquí.
+            </p>
+            <DefinicionesSistemas ids={['diferencia-con-espana']} />
+          </Collapsible>
         </section>
 
         <SeccionGasto seleccion={seleccion} />

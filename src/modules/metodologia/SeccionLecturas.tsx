@@ -7,6 +7,7 @@ import { ETIQUETA_ESTADO, EXPLICACION_ESTADO } from '../tu-pension/supuestos';
 import { recuentos } from './recuentos';
 import { Respaldo } from './Respaldo';
 import { tituloApartado } from './apartados';
+import { TextoDividido } from '../../components/TextoDividido';
 
 const ETIQUETA_MOTOR: Readonly<Record<string, string>> = {
   jubilacion: 'Jubilación',
@@ -30,11 +31,11 @@ export function SeccionLecturas() {
       <h2 id="met-lecturas-titulo" tabIndex={-1}>
         {tituloApartado('met-lecturas')}
       </h2>
-      <p>
+      <TextoDividido>
         El motor de cálculo es el programa del proyecto que calcula una pensión a partir de las
         normas y de los parámetros de /data. Cuando una norma admite más de una interpretación, el
         motor no elige en silencio: la deja como una lectura abierta.
-      </p>
+      </TextoDividido>
       <Definition termino="Lectura abierta">
         Duda de interpretación de la norma que el motor no decide por su cuenta. Está implementada
         como una opción explícita, con un valor por defecto (la lectura más sencilla, documentada) y

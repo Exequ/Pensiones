@@ -22,11 +22,9 @@ function pasosDelEsquema(esquema: Esquema, idMotor: string): string {
 export function EjemploPasoAPaso({
   ejemplo,
   esquema,
-  abierto = false,
 }: {
   readonly ejemplo: EjemploCalculado;
   readonly esquema: Esquema;
-  readonly abierto?: boolean;
 }) {
   const idBase = `ejemplo-${ejemplo.id}`;
   const referencias = ejemplo.pasos.flatMap((p) => p.parametros.map((r) => ({ paso: p, ref: r })));
@@ -41,7 +39,7 @@ export function EjemploPasoAPaso({
     datosDeUbicacion(quitarCitas(p.titulo), p.articulo),
   );
   return (
-    <details className="como-ejemplo" id={idBase} {...(abierto ? { open: true } : {})}>
+    <details className="como-ejemplo" id={idBase}>
       <summary>
         <span className="como-ejemplo-titulo">{ejemplo.titulo}</span>
         <span className="como-ejemplo-resumen">

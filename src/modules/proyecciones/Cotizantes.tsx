@@ -10,6 +10,7 @@ import type { SerieProyectada } from './grafico-proyeccion';
 import { COL, MODELO } from './ids-datos';
 import { puntosDeColumna } from './series';
 import { APARTADOS } from './apartados';
+import { TextoDividido } from '../../components/TextoDividido';
 
 const MILLON = 1_000_000;
 const descripcionDe = (tabla: TablaModelo, id: string): string =>
@@ -140,12 +141,12 @@ export function Cotizantes() {
       <h2 id={APARTADOS.cotizantes.destino} tabIndex={-1}>
         {APARTADOS.cotizantes.titulo}
       </h2>
-      <p>
+      <TextoDividido>
         El modelo {MODELO.m2} aplica a la población proyectada por {MODELO.m1} las tasas de
         afiliación y de cotización del último año observado, que mantiene constantes, y hace crecer
         la base media de cotización con el salario real (g) y los precios (IPC) del escenario de
         referencia. Es la primera versión del modelo.
-      </p>
+      </TextoDividido>
 
       <GraficoProyeccion
         titulo="Afiliados y cotizantes del Régimen General: observado y proyección"
@@ -158,17 +159,17 @@ export function Cotizantes() {
         nota="Los cotizantes observados son un cálculo propio sobre la estadística de bases de cotización, solo en los años con los doce meses publicados."
         comoLeerlo={
           <>
-            <p>
+            <TextoDividido>
               Con las tasas de afiliación y de cotización constantes, el número de afiliados y de
               cotizantes sigue a la población de cada sexo y edad: si baja la población de un tramo,
               bajan sus cotizantes.
-            </p>
-            <p>
+            </TextoDividido>
+            <TextoDividido>
               No es una previsión del empleo: responde a «qué pasaría si cada edad se comportara
               como en el último año observado». No modela el ciclo económico ni el paro. Los
               afiliados incluyen autónomos y demás regímenes y se miden en diciembre; los cotizantes
               del Régimen General son una media anual, y no son la misma cosa.
-            </p>
+            </TextoDividido>
           </>
         }
       />
@@ -184,28 +185,28 @@ export function Cotizantes() {
         nota={`El observado en euros constantes se ha deflactado con el IPC medio anual del INE; la proyección en euros de ${anioBaseReal} es la que calcula el modelo con su IPC supuesto.`}
         comoLeerlo={
           <>
-            <p>
+            <TextoDividido>
               La base crece en euros corrientes por los salarios y por los precios; en euros
               constantes se descuenta el efecto de los precios, y las dos líneas coinciden en el año
               base. La recaudación del Régimen General es esta base por el tipo de cotización
               vigente.
-            </p>
-            <p>
+            </TextoDividido>
+            <TextoDividido>
               No es el ingreso total de la Seguridad Social: solo cubre las contingencias comunes
               del Régimen General y sirve como orden de magnitud. No incluye autónomos ni otros
               regímenes, no aplica topes de base y mantiene la legislación congelada.
-            </p>
+            </TextoDividido>
           </>
         }
       />
 
       <h3 id="proy-relacion">Afiliados por pensión</h3>
-      <p>
+      <TextoDividido>
         El cociente entre afiliados y pensiones depende de qué fechas se comparen. El modelo usa
         afiliados de diciembre y pensiones de octubre del mismo año; el histórico de «Cotizantes y
         pensionistas» ofrece varias definiciones, y la más próxima compara los afiliados de
         diciembre con las pensiones de primero de diciembre.
-      </p>
+      </TextoDividido>
       <DataTable
         titulo="Definición del modelo frente a la definición más próxima del histórico"
         columnas={[
@@ -231,22 +232,22 @@ export function Cotizantes() {
               Indica cuántos afiliados hay por cada pensión contributiva. Baja si las pensiones
               crecen más deprisa que los afiliados.
             </p>
-            <p>
+            <TextoDividido>
               No mide la situación financiera del sistema: no incluye cuantías, edades de jubilación
               ni otras fuentes de ingreso. Cuenta pensiones, no pensionistas, y depende de la fecha
               de referencia de cada término.
-            </p>
+            </TextoDividido>
           </>
         }
       />
 
       <h3 id="proy-cotizantes-ageing">Contraste con el Ageing Report de la Comisión Europea</h3>
-      <p>
+      <TextoDividido>
         El Ageing Report publica la relación de cotizantes por cada cien pensionistas. Se compara
         con los afiliados por pensión del modelo en índice, con el año de inicio igual a{' '}
         {BASE_INDICE}, porque las dos series tienen numeradores y denominadores distintos (afiliados
         y pensiones en el modelo; cotizantes y pensionistas en el Ageing Report).
-      </p>
+      </TextoDividido>
       <GraficoProyeccion
         titulo={`Afiliados por pensión del modelo y cotizantes por pensionista del Ageing Report: índice, año de inicio = ${BASE_INDICE}`}
         descripcion={`Cada serie dividida por su valor en ${anioInicio} y multiplicada por cien. Unidad: índice.`}
@@ -258,11 +259,11 @@ export function Cotizantes() {
         nota="El Ageing Report es una proyección con sus propios supuestos de empleo, productividad y demografía."
         comoLeerlo={
           <>
-            <p>
+            <TextoDividido>
               Muestra cuánto cambia cada relación respecto al año de inicio. Si las dos curvas
               descienden, ambas indican menos afiliados o cotizantes por pensión o pensionista que
               en el año de inicio; la diferencia entre ellas, en puntos de índice, está en la tabla.
-            </p>
+            </TextoDividido>
             <p>
               No dice cuál de las dos es más acertada: las definiciones y los supuestos son
               distintos, y la comparación en índice solo contrasta la forma de la evolución.

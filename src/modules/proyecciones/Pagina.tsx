@@ -2,7 +2,6 @@ import { lazy, Suspense } from 'react';
 import { useTituloPagina } from '../../app/useTituloPagina';
 import { Kicker } from '../../components/Kicker';
 import { Lead } from '../../components/Lead';
-import { MarginNote } from '../../components/MarginNote';
 import { antetituloSeccion, buscarSeccion } from '../secciones';
 import { ContenidoPagina } from '../historico/ContenidoPagina';
 import '../historico/Historico.css';
@@ -33,16 +32,6 @@ export default function Proyecciones() {
           <h1>{seccion.titulo}</h1>
           <Lead>{seccion.resumen}</Lead>
         </header>
-        <MarginNote>
-          <p>
-            Todo lo que se muestra como proyección es el resultado de un modelo propio con supuestos
-            explícitos: no es un dato observado, una predicción ni un pronóstico oficial.
-          </p>
-        </MarginNote>
-        <p className="hist-aviso">
-          Esta página muestra cálculos con la legislación actual congelada. Describe qué resulta de
-          cada supuesto y compara los resultados con lo observado y con otras proyecciones.
-        </p>
         <OnThisPage entradas={INDICE} />
         <Introduccion />
         <Demografia />

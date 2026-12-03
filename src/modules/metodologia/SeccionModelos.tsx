@@ -1,4 +1,5 @@
 import { Link } from 'react-router-dom';
+import { Collapsible } from '../../components/Collapsible';
 import { InternalLink } from '../../components/InternalLink';
 import { DataTable } from '../../components/DataTable';
 import { formatearNumero } from '../../engine/formato';
@@ -6,6 +7,7 @@ import { EnlaceFichero, Respaldo } from './Respaldo';
 import { TEXTOS_MODELOS } from './modelos';
 import { recuentos } from './recuentos';
 import { tituloApartado } from './apartados';
+import { TextoDividido } from '../../components/TextoDividido';
 
 /** Apartado «Los modelos de proyección». */
 export function SeccionModelos() {
@@ -20,14 +22,14 @@ export function SeccionModelos() {
       <h2 id="met-modelos-titulo" tabIndex={-1}>
         {tituloApartado('met-modelos')}
       </h2>
-      <p>
+      <TextoDividido>
         Los modelos son programas propios, escritos en Python, que ejecuta el autor en local: no
         forman parte de la web ni de su integración continua. Hay {formatearNumero(modelos.length)}{' '}
         descritos en el repositorio ({modelos[0]?.modelo} a {modelos[modelos.length - 1]?.modelo}).
         La web publica las salidas de {formatearNumero(conSalidas.length)} de ellos, con su fecha de
         ejecución, su escenario y su confianza. Los demás tienen descripción y código, pero ninguna
         salida en /data.
-      </p>
+      </TextoDividido>
       <p>
         «Legislación congelada» significa que se mantienen las normas vigentes y no se supone
         ninguna reforma futura. Por eso las salidas son proyecciones de modelo, con supuestos
@@ -69,25 +71,27 @@ export function SeccionModelos() {
             <h3 id={`${id}-titulo`}>{m.titulo}</h3>
             <h4>Qué responde</h4>
             <p>{t.responde}</p>
-            <h4>Hipótesis</h4>
-            <ul>
-              {t.hipotesis.map((h) => (
-                <li key={h}>{h}</li>
-              ))}
-            </ul>
-            <h4>Fiabilidad indicada</h4>
-            <p>{t.fiabilidad}</p>
             <p>
               {m.ficheros > 0
                 ? `Confianza de sus ficheros en /data: ${m.confianza ?? 'no uniforme'} (${formatearNumero(m.ficheros)} ficheros, ejecutado el ${m.ejecutadoEl ?? 'sin fecha'}).`
                 : 'Sin ficheros ni metadatos de confianza en /data.'}
             </p>
-            <h4>Límites</h4>
-            <ul>
-              {t.limites.map((l) => (
-                <li key={l}>{l}</li>
-              ))}
-            </ul>
+            <Collapsible titulo="Más detalle">
+              <h4>Hipótesis</h4>
+              <ul>
+                {t.hipotesis.map((h) => (
+                  <li key={h}>{h}</li>
+                ))}
+              </ul>
+              <h4>Fiabilidad indicada</h4>
+              <p>{t.fiabilidad}</p>
+              <h4>Límites</h4>
+              <ul>
+                {t.limites.map((l) => (
+                  <li key={l}>{l}</li>
+                ))}
+              </ul>
+            </Collapsible>
             <p className="met-modelo-descripcion">
               Descripción completa:{' '}
               <EnlaceFichero fichero={`docs/modelos/${m.modelo}_descripcion.md`} />

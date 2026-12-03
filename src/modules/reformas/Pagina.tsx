@@ -3,7 +3,7 @@ import { useTituloPagina } from '../../app/useTituloPagina';
 import { Definition } from '../../components/Definition';
 import { Kicker } from '../../components/Kicker';
 import { Lead } from '../../components/Lead';
-import { MarginNote } from '../../components/MarginNote';
+import { Collapsible } from '../../components/Collapsible';
 import { formatearNumero } from '../../engine/formato';
 import { ContenidoPagina } from '../historico/ContenidoPagina';
 import '../historico/Historico.css';
@@ -37,12 +37,6 @@ export default function Reformas() {
           <h1>{seccion.titulo}</h1>
           <Lead>{seccion.resumen}</Lead>
         </header>
-        <MarginNote>
-          <p>
-            Cada ficha cita el artículo o la disposición de la norma, con su texto literal, y cada
-            valor lleva su fuente.
-          </p>
-        </MarginNote>
         <p className="hist-aviso">
           Esta página describe qué cambió cada norma, cuándo y sobre qué parámetro.
         </p>
@@ -54,34 +48,43 @@ export default function Reformas() {
           </h2>
           <p>
             La cronología reúne las normas de las que hay texto o cita literal en las fuentes
-            consultadas: {formatearNumero(fichas.length)} normas, de las que{' '}
-            {formatearNumero(conTexto)} tienen su texto completo y {formatearNumero(conVigor)}{' '}
-            tienen una fecha de entrada en vigor respaldada por un texto o un dato. No es un listado
-            exhaustivo: puede haber otras normas que modificaran estos parámetros y que no figuran
-            porque su texto no consta en las fuentes consultadas.
+            consultadas: {formatearNumero(fichas.length)} normas. No es un listado exhaustivo: puede
+            haber otras normas que modificaran estos parámetros y que no figuran porque su texto no
+            consta en las fuentes consultadas.
           </p>
-          <p>
-            El orden es cronológico, por fecha de aprobación, y no indica importancia. Todas las
-            fichas tienen los mismos apartados y el mismo nivel de detalle.
+          <p className="ref-aviso">
+            El cambio de un parámetro no equivale a un efecto sobre la pensión de una persona: el
+            importe depende de la carrera de cotización y de las demás reglas aplicables.
           </p>
-          <div className="ref-definiciones">
-            <Definition termino="Aprobación y publicación">
-              La fecha de aprobación es la de la norma; la de publicación, la del día en que aparece
-              en el Boletín Oficial del Estado.
-            </Definition>
-            <Definition termino="Entrada en vigor">
-              Día desde el que la norma es aplicable, según su disposición final o los metadatos del
-              BOE. Si no consta en las fuentes consultadas, la ficha lo dice y no se calcula.
-            </Definition>
-            <Definition termino="Parámetro">
-              Cifra o regla que fija una norma y que usa el cálculo de una pensión, como el periodo
-              de cálculo de la base reguladora o la edad ordinaria de jubilación.
-            </Definition>
-            <Definition termino="Calendario de aplicación">
-              Cuando una norma no aplica el cambio de golpe, la sucesión de valores por año que
-              fija. La tabla recoge los años con dato.
-            </Definition>
-          </div>
+          <Collapsible titulo="Más detalle">
+            <p>
+              De las {formatearNumero(fichas.length)} normas, {formatearNumero(conTexto)} tienen su
+              texto completo y {formatearNumero(conVigor)} tienen una fecha de entrada en vigor
+              respaldada por un texto o un dato.
+            </p>
+            <p>
+              El orden es cronológico, por fecha de aprobación, y no indica importancia. Todas las
+              fichas tienen los mismos apartados y el mismo nivel de detalle.
+            </p>
+            <div className="ref-definiciones">
+              <Definition termino="Aprobación y publicación">
+                La fecha de aprobación es la de la norma; la de publicación, la del día en que
+                aparece en el Boletín Oficial del Estado.
+              </Definition>
+              <Definition termino="Entrada en vigor">
+                Día desde el que la norma es aplicable, según su disposición final o los metadatos
+                del BOE. Si no consta en las fuentes consultadas, la ficha lo dice y no se calcula.
+              </Definition>
+              <Definition termino="Parámetro">
+                Cifra o regla que fija una norma y que usa el cálculo de una pensión, como el
+                periodo de cálculo de la base reguladora o la edad ordinaria de jubilación.
+              </Definition>
+              <Definition termino="Calendario de aplicación">
+                Cuando una norma no aplica el cambio de golpe, la sucesión de valores por año que
+                fija. La tabla recoge los años con dato.
+              </Definition>
+            </div>
+          </Collapsible>
         </section>
 
         <LineaDelTiempo reformas={fichas} />

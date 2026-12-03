@@ -1476,3 +1476,46 @@ Inventario previo: `docs/INVENTARIO_R10_OTROS.md`. Rama `feat/r10-otros-sistemas
 - **Registro de cambios.** Deja de enlazarse (menú, pie, portada y cualquier página; la prueba de voz de todas las rutas comprueba que ninguna lo enlaza). La ruta `/cambios`, su página y `src/contenido/registro-cambios/registro-cambios.json` siguen; no se añaden entradas. `PAGINA_REGISTRO_CAMBIOS` sale de `PAGINAS_SOBRE_LA_WEB`. Se retira de `CLAUDE.md` la regla que pedía una entrada por fase.
 - **Pruebas que leían texto ahora plegado.** Se cambian para leer el bloque del gráfico (figura más su «Cómo leerlo») en lugar de solo la figura, o el `summary` en lugar de la antigua etiqueta de «Cómo leerlo»; ninguna comprobación se retira. La prueba de teclado de los desplegables está en Playwright (`e2e/plegables-rt.spec.ts`), porque jsdom no activa `summary` con Intro; la de que un enlace con ancla a contenido plegado lo abre, en `src/components/Collapsible.test.tsx` con `InternalLink` real (ningún enlace de la web apunta hoy dentro de un desplegable, así que no hay un caso real que recorrer en Playwright).
 - **Medida.** `scripts/medir-textos.ts` (Playwright sobre `vite preview`, 1360 y 390 px, la página recorrida hasta el final sin pulsar nada): palabras visibles de `<main>` (`innerText`, que no cuenta lo plegado), alto de la página y bloques de texto visibles. La línea base es la compilación de `main` en el commit de fusión de R17a.
+
+## Fase RT, segunda tanda (2026-12-03)
+
+- **Medida.** `scripts/medir-textos.ts` separa lectura, tablas, etiquetas e interfaz. La columna
+  «Palabras» de la primera tanda sumaba todo, y por eso sobrestimaba la prosa que quedaba. No se
+  corrigen las cifras antiguas de la tabla de resumen (son correctas como total); el inventario
+  añade la tabla por tipo de texto.
+- **`TextoDividido`.** Un párrafo de más de 28 palabras (`UMBRAL_PALABRAS_PARRAFO`) deja a la vista
+  las primeras frases hasta reunir 14 palabras y las que empiezan por «Ruptura de serie», «No es» o
+  «No son»; el resto va a «Más detalle». Es el mismo criterio que `dividirNota` para las notas de
+  gráfico, con un mínimo de palabras porque un párrafo cuya primera frase es de tres palabras no
+  informa. Dentro de un desplegable, o si el párrafo lleva enlaces u otros elementos, no se divide.
+- **Notas JSX.** `Chart` y `DataTable` dividen también las notas que son JSX de solo texto
+  (`textoPlanoDeNota`). Una nota con enlaces se muestra entera: no se pierde ningún enlace ni se
+  parte una frase por la mitad.
+- **Gráficos de «Proyecciones».** La nota lleva delante el aviso fijo («Proyección de modelo propio
+  o proyección publicada por una institución: no es un dato observado ni una previsión.»), de modo
+  que dividir por la primera frase plegaba el aviso propio del gráfico (por ejemplo, el cambio de
+  definición del denominador del PIB). `frasesVisiblesNota={2}` mantiene a la vista las dos.
+- **Frases que no se acortan porque las comprueban pruebas de fondo.** La frase de «Otros sistemas»
+  («no son dos estimaciones de la misma cifra, y el apartado siguiente recoge lo que dice cada
+  documento sobre su perímetro»), la de «Cotizantes» («no una indicación de que esa definición sea
+  más adecuada») y la de «Escala del gasto» («sus perímetros y sus criterios de registro son
+  distintos») se dejan a la vista con su redacción: son avisos de magnitud o perímetro.
+- **Pruebas.** Las pruebas de unidad que leían un texto ahora dividido comparan sin los títulos de
+  desplegable ni los espacios (el texto completo sigue comprobándose); la de «Tu pensión» cuenta
+  solo los grupos de opciones (un `<details>` también tiene rol `group`). Las de Playwright que
+  esperaban visible contenido plegado abren antes los desplegables (`abrirPlegables`), salvo la de
+  «Reformas» que prueba el teclado en «Cómo leerlo» y abre solo el «Más detalle» de la ficha.
+- **Reformas.** Se mantiene el aviso «Esta página describe qué cambió cada norma…», que comprueba
+  una prueba y cuesta una línea. Se quitan la nota al margen y el párrafo sobre el orden de las
+  fichas.
+- **«Dónde consta» en Metodología.** Se pliega la lista de ficheros de cada apartado y se deja el
+  encabezado: el apartado es el único sitio donde consta el respaldo, y sigue en el DOM.
+- **Caso dudoso que se deja como está.** Los motivos de las lecturas provisionales y pendientes de
+  «Cómo se calcula» y los textos de `src/engine/config/lecturas-por-defecto.json` no se tocan
+  (dependen de dudas actuariales abiertas). Las lecturas ya decididas pliegan sus opciones y su
+  efecto, no su estado ni su motivo.
+- **Fuentes.** No se pliega el catálogo: cada fuente es un dato (enlace, fecha de consulta y
+  páginas), no prosa.
+- **Un solo PR.** Las diez páginas dependen de los mismos componentes nuevos (`TextoDividido`,
+  `textoPlanoDeNota`, `frasesVisiblesNota`) y de los mismos cambios en `Chart` y `DataTable`; partirlas
+  en PR distintos obligaba a apilar ramas con el mismo código común. Se revisa por commits.

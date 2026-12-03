@@ -12,7 +12,7 @@ import {
   ID_MODALIDADES,
   TITULO_MODALIDADES,
 } from '../src/modules/como-se-calcula/anclas-modalidades.ts';
-import { abrirIndice, esperarPagina, url, vigilar } from './utilidades.ts';
+import { abrirIndice, abrirPlegables, esperarPagina, url, vigilar } from './utilidades.ts';
 
 const RUTA = '/como-se-calcula';
 const TITULO_TABLA =
@@ -67,6 +67,8 @@ test.describe('«Cómo se calcula»: citas, modalidades, fórmula y tabla del ef
     page,
   }) => {
     await abrirPagina(page);
+    // Las leyendas de la fórmula van en «Más detalle» (fase RT).
+    await abrirPlegables(page);
     const apartado = page.locator(`#${ID_MODALIDADES}`);
     await expect(
       apartado.getByRole('heading', { level: 2, name: TITULO_MODALIDADES }),
@@ -113,6 +115,8 @@ test.describe('«Cómo se calcula»: citas, modalidades, fórmula y tabla del ef
     page,
   }) => {
     await abrirPagina(page);
+    // El enlace está en la nota de la tabla, plegada tras «Notas sobre los datos».
+    await abrirPlegables(page);
     const antes = await page.evaluate(() => window.location.hash);
     await page
       .locator('.como-efecto')

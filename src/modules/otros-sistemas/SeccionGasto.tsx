@@ -1,4 +1,5 @@
 import { useMemo, useState } from 'react';
+import { Collapsible } from '../../components/Collapsible';
 import { DataTable } from '../../components/DataTable';
 import { SegmentedPills } from '../../components/SegmentedPills';
 import { SourceLine } from '../../components/SourceLine';
@@ -90,10 +91,14 @@ export function SeccionGasto({ seleccion }: { readonly seleccion: ReadonlySet<st
         La OCDE y Eurostat publican cada una su propia medida del gasto en pensiones en proporción
         al PIB. Son medidas distintas, con delimitaciones propias: no son dos estimaciones de la
         misma cifra, y el apartado siguiente recoge lo que dice cada documento sobre su perímetro.
-        Aquí se muestran las dos, cada una ordenada por sus propios valores, sin mezclarlas en una
-        misma serie. España, en el color de resaltado; las medias, con contorno. El gasto en
-        pensiones tampoco es la financiación de las pensiones: responden a preguntas distintas.
       </p>
+      <Collapsible titulo="Más detalle">
+        <p>
+          Aquí se muestran las dos, cada una ordenada por sus propios valores, sin mezclarlas en una
+          misma serie. España, en el color de resaltado; las medias, con contorno. El gasto en
+          pensiones tampoco es la financiación de las pensiones: responden a preguntas distintas.
+        </p>
+      </Collapsible>
       <DefinicionesSistemas
         ids={[
           'gasto-pensiones-ocde',
@@ -175,9 +180,7 @@ export function SeccionGasto({ seleccion }: { readonly seleccion: ReadonlySet<st
       <h3 id="gasto-espana">España según cada delimitación</h3>
       <p>
         Para el año elegido, el gasto sobre el PIB de España no es una única cifra: depende de qué
-        se cuente. La tercera fila es un cálculo propio de esta web, el gasto en pensiones
-        contributivas del Sistema sobre el PIB, con los datos que se muestran en la página
-        «Financiación y déficit».
+        se cuente. La tercera fila es un cálculo propio con los datos de «Financiación y déficit».
       </p>
       <div className="sistemas-tabla">
         <DataTable

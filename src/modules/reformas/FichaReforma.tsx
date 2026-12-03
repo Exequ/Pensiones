@@ -1,4 +1,5 @@
 import { Link } from 'react-router-dom';
+import { Collapsible } from '../../components/Collapsible';
 import { SourceLine } from '../../components/SourceLine';
 import type { ReformaVista, TablaVista } from './datos-reformas';
 import { ETIQUETA_DESTINO, RUTA_DESTINO } from './ids-datos';
@@ -55,15 +56,16 @@ export function FichaReforma({ reforma }: { readonly reforma: ReformaVista }) {
               <time dateTime={vigor.fecha ?? undefined}>{reforma.entradaEnVigor}</time>
             )}{' '}
             <span className="ref-base">({BASE_VIGOR[vigor.base]})</span>
-            <br />
-            <span className="ref-base">
-              {vigor.cita === null ? null : (
-                <>
-                  Cita: <span className="ref-literal">«{vigor.cita}»</span>.{' '}
-                </>
-              )}
-              {vigor.ubicacion}
-            </span>
+            <Collapsible titulo="Más detalle">
+              <span className="ref-base">
+                {vigor.cita === null ? null : (
+                  <>
+                    Cita: <span className="ref-literal">«{vigor.cita}»</span>.{' '}
+                  </>
+                )}
+                {vigor.ubicacion}
+              </span>
+            </Collapsible>
           </dd>
         </div>
         <div>
@@ -78,103 +80,105 @@ export function FichaReforma({ reforma }: { readonly reforma: ReformaVista }) {
 
       <h3 id={`${id}-cambia`}>Qué cambia</h3>
       <p className="ref-resumen">{norma.resumen}</p>
-      <ul className="ref-cambios">
-        {reforma.cambios.map((c) => (
-          <li key={c.parametro} className="ref-cambio">
-            <h4>{c.rotulo}</h4>
-            <p className="ref-cita-articulo">
-              <span className="ref-etiqueta">Artículo o disposición:</span> {c.articulos}
-            </p>
-            <p>
-              <span className="ref-etiqueta">Antes:</span>{' '}
-              {c.antes ?? 'No consta en el texto de la cronología.'}
-            </p>
-            <p>
-              <span className="ref-etiqueta">Después:</span> {c.despues}
-            </p>
-            <blockquote className="ref-cita">
-              <p>{c.evidencia}</p>
-            </blockquote>
-          </li>
-        ))}
-      </ul>
-
-      <h3 id={`${id}-parametros`}>Parámetros afectados: valor antes y valor después</h3>
-      <p className="ref-aviso">
-        El cambio de un parámetro no equivale a un efecto sobre la pensión de una persona: el
-        importe depende de la carrera de cotización y de las demás reglas aplicables.
-      </p>
-      <ul className="ref-parametros">
-        {reforma.cambios.map((c) => {
-          const tablas = tablasPorParametro(c.parametro);
-          return (
-            <li key={c.parametro}>
+      <Collapsible titulo="Más detalle">
+        <ul className="ref-cambios">
+          {reforma.cambios.map((c) => (
+            <li key={c.parametro} className="ref-cambio">
               <h4>{c.rotulo}</h4>
-              {tablas.length === 0 ? (
-                <p>No hay valores de este parámetro para esta norma.</p>
-              ) : (
-                tablas.map((t) => (
-                  <div key={t.clave}>
-                    {t.tipo === 'calendario' ? (
-                      <ul className="ref-antes-despues">
-                        <li>
-                          <span className="ref-etiqueta">Antes:</span>{' '}
-                          {t.antes === '' ? 'no consta para el año anterior.' : t.antes}
-                        </li>
-                        <li>
-                          <span className="ref-etiqueta">Después:</span> {t.despues}
-                        </li>
-                      </ul>
-                    ) : (
-                      <>
+              <p className="ref-cita-articulo">
+                <span className="ref-etiqueta">Artículo o disposición:</span> {c.articulos}
+              </p>
+              <p>
+                <span className="ref-etiqueta">Antes:</span>{' '}
+                {c.antes ?? 'No consta en el texto de la cronología.'}
+              </p>
+              <p>
+                <span className="ref-etiqueta">Después:</span> {c.despues}
+              </p>
+              <blockquote className="ref-cita">
+                <p>{c.evidencia}</p>
+              </blockquote>
+            </li>
+          ))}
+        </ul>
+
+        <h3 id={`${id}-parametros`}>Parámetros afectados: valor antes y valor después</h3>
+        <p className="ref-aviso">
+          El cambio de un parámetro no equivale a un efecto sobre la pensión de una persona: el
+          importe depende de la carrera de cotización y de las demás reglas aplicables.
+        </p>
+        <ul className="ref-parametros">
+          {reforma.cambios.map((c) => {
+            const tablas = tablasPorParametro(c.parametro);
+            return (
+              <li key={c.parametro}>
+                <h4>{c.rotulo}</h4>
+                {tablas.length === 0 ? (
+                  <p>No hay valores de este parámetro para esta norma.</p>
+                ) : (
+                  tablas.map((t) => (
+                    <div key={t.clave}>
+                      {t.tipo === 'calendario' ? (
                         <ul className="ref-antes-despues">
                           <li>
-                            <span className="ref-etiqueta">Antes:</span> el valor anterior no
-                            consta.
+                            <span className="ref-etiqueta">Antes:</span>{' '}
+                            {t.antes === '' ? 'no consta para el año anterior.' : t.antes}
                           </li>
                           <li>
                             <span className="ref-etiqueta">Después:</span> {t.despues}
                           </li>
                         </ul>
-                        <TablaReforma tabla={t} norma={reforma.nombre} />
-                      </>
-                    )}
-                  </div>
-                ))
-              )}
-            </li>
-          );
-        })}
-      </ul>
+                      ) : (
+                        <>
+                          <ul className="ref-antes-despues">
+                            <li>
+                              <span className="ref-etiqueta">Antes:</span> el valor anterior no
+                              consta.
+                            </li>
+                            <li>
+                              <span className="ref-etiqueta">Después:</span> {t.despues}
+                            </li>
+                          </ul>
+                          <TablaReforma tabla={t} norma={reforma.nombre} />
+                        </>
+                      )}
+                    </div>
+                  ))
+                )}
+              </li>
+            );
+          })}
+        </ul>
 
-      <h3 id={`${id}-calendario`}>Calendario de aplicación</h3>
-      <ul className="ref-transiciones">
-        {reforma.cambios.map((c) => (
-          <li key={c.parametro}>
-            <span className="ref-etiqueta">{c.rotulo}:</span> {c.transicion}
-          </li>
-        ))}
-      </ul>
-      {reforma.tablas.filter((t) => t.tipo === 'calendario').length === 0 ? (
-        <p>No hay un calendario de esta norma con valores.</p>
-      ) : (
-        reforma.tablas
-          .filter((t) => t.tipo === 'calendario')
-          .map((t) => <TablaReforma key={t.clave} tabla={t} norma={reforma.nombre} />)
-      )}
-
-      <h3 id={`${id}-enlaces`}>Dónde se explica en esta web</h3>
-      {reforma.enlaces.length === 0 ? (
-        <p>Ninguna de las páginas de esta web explica todavía los parámetros de esta norma.</p>
-      ) : (
-        <ul className="ref-enlaces">
-          {reforma.enlaces.map((d) => (
-            <li key={d}>
-              <Link to={RUTA_DESTINO[d]}>{ETIQUETA_DESTINO[d]}</Link>
+        <h3 id={`${id}-calendario`}>Calendario de aplicación</h3>
+        <ul className="ref-transiciones">
+          {reforma.cambios.map((c) => (
+            <li key={c.parametro}>
+              <span className="ref-etiqueta">{c.rotulo}:</span> {c.transicion}
             </li>
           ))}
         </ul>
-      )}
+        {reforma.tablas.filter((t) => t.tipo === 'calendario').length === 0 ? (
+          <p>No hay un calendario de esta norma con valores.</p>
+        ) : (
+          reforma.tablas
+            .filter((t) => t.tipo === 'calendario')
+            .map((t) => <TablaReforma key={t.clave} tabla={t} norma={reforma.nombre} />)
+        )}
+
+        <h3 id={`${id}-enlaces`}>Dónde se explica en esta web</h3>
+        {reforma.enlaces.length === 0 ? (
+          <p>Ninguna de las páginas de esta web explica todavía los parámetros de esta norma.</p>
+        ) : (
+          <ul className="ref-enlaces">
+            {reforma.enlaces.map((d) => (
+              <li key={d}>
+                <Link to={RUTA_DESTINO[d]}>{ETIQUETA_DESTINO[d]}</Link>
+              </li>
+            ))}
+          </ul>
+        )}
+      </Collapsible>
 
       <SourceLine datos={reforma.fuente} titulo={reforma.nombre} />
     </article>

@@ -13,6 +13,7 @@ import type { SerieProyectada } from './grafico-proyeccion';
 import { COL, MODELO } from './ids-datos';
 import { aniosDe, pensionesPorEdadYSexo, puntosDeColumna, totalDeClase } from './series';
 import { APARTADOS } from './apartados';
+import { TextoDividido } from '../../components/TextoDividido';
 
 const OPCIONES_CLASE = ['total', ...CLASES_PENSION] as const;
 type ClaseOTotal = (typeof OPCIONES_CLASE)[number];
@@ -97,12 +98,12 @@ export function Pensiones() {
       <h2 id={APARTADOS.pensiones.destino} tabIndex={-1}>
         {APARTADOS.pensiones.titulo}
       </h2>
-      <p>
+      <TextoDividido>
         El modelo {MODELO.m3} cuenta cuántas pensiones contributivas habrá cada año si la proporción
         de personas de cada edad y sexo que cobra cada clase de pensión se mantiene como en la foto
         de la Seguridad Social del último dato de partida. Cuenta pensiones, no personas, y no
         calcula importes.
-      </p>
+      </TextoDividido>
 
       <GraficoProyeccion
         titulo="Pensiones contributivas en vigor: total, observado y proyección"
@@ -124,16 +125,16 @@ export function Pensiones() {
         nota="El empalme entre lo observado y lo proyectado cambia de fecha de referencia (diciembre frente a octubre)."
         comoLeerlo={
           <>
-            <p>
+            <TextoDividido>
               Cuenta pensiones contributivas en vigor. Con prevalencias constantes, el número de
               pensiones sigue a la población de cada edad y sexo: crece si aumentan las edades en
               las que hay más pensiones y se mantiene la proporción de cada grupo que las cobra.
-            </p>
-            <p>
+            </TextoDividido>
+            <TextoDividido>
               No dice cuánto cuestan: no hay importes. Una pensión no es una persona, porque una
               misma persona puede cobrar más de una. Tampoco recoge reformas, cambios en la edad
               efectiva de jubilación ni cambios de comportamiento.
-            </p>
+            </TextoDividido>
           </>
         }
       />
@@ -150,17 +151,17 @@ export function Pensiones() {
         fuentes={fuentesPensiones}
         comoLeerlo={
           <>
-            <p>
+            <TextoDividido>
               Cada línea es una clase de pensión. El modelo mantiene constante la proporción de
               personas de cada edad y sexo que cobra cada clase, de modo que cada clase evoluciona
               según la población de las edades en las que es más frecuente.
-            </p>
-            <p>
+            </TextoDividido>
+            <TextoDividido>
               No dice que una clase vaya a sustituir a otra: por ejemplo, el modelo no reduce la
               viudedad cuando sube la jubilación, y las pensiones de incapacidad que pasan a
               jubilación a edad ordinaria solo aparecen porque la foto de partida las muestra en el
               grupo de edad correspondiente.
-            </p>
+            </TextoDividido>
           </>
         }
       />
@@ -194,24 +195,24 @@ export function Pensiones() {
               y {entero(totalMujeres)} de mujeres, {entero(totalElegido)} en total. Dentro de cada
               grupo de edad se reparten como la población proyectada por {MODELO.m1}.
             </p>
-            <p>
+            <TextoDividido>
               No dice cuántas pensiones cobra cada persona ni cuánto: los grupos son de cinco años y
               no hay importes. Cambiar de año mueve la población por edades, no la proporción de
               cada grupo que cobra la pensión, que es la del año de partida.
-            </p>
+            </TextoDividido>
           </>
         }
       />
 
       <h3 id="proy-pensiones-ageing">Contraste con el Ageing Report de la Comisión Europea</h3>
-      <p>
+      <TextoDividido>
         La Comisión Europea publica una proyección de los pensionistas de España. Se compara con las
         pensiones del modelo en índice, con el año de inicio igual a {BASE_INDICE}, porque las dos
         series miden cosas distintas: el modelo cuenta pensiones y el Ageing Report, pensionistas.
         {fraccionConstante
           ? ' El modelo aplica una fracción constante para estimar los pensionistas, así que su índice de pensionistas coincide con el de pensiones.'
           : ''}
-      </p>
+      </TextoDividido>
       <GraficoProyeccion
         titulo={`Pensiones del modelo y pensionistas del Ageing Report: índice, año de inicio = ${BASE_INDICE}`}
         descripcion={`Cada serie dividida por su valor en ${anioInicio} y multiplicada por cien. Unidad: índice.`}

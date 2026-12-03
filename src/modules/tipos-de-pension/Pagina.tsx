@@ -1,8 +1,8 @@
 import { useTituloPagina } from '../../app/useTituloPagina';
+import { Collapsible } from '../../components/Collapsible';
 import { DataTable } from '../../components/DataTable';
 import { Kicker } from '../../components/Kicker';
 import { Lead } from '../../components/Lead';
-import { MarginNote } from '../../components/MarginNote';
 import { SourceLine } from '../../components/SourceLine';
 import { ContenidoPagina } from '../historico/ContenidoPagina';
 import '../historico/Historico.css';
@@ -45,17 +45,6 @@ export default function TiposDePension() {
           <h1>{seccion.titulo}</h1>
           <Lead>{seccion.resumen}</Lead>
         </header>
-        <MarginNote>
-          <p>
-            Los requisitos y las cuantías son los que figuran en las normas consultadas; los
-            artículos y las citas están en «Fuentes», en cada bloque de cada ficha. Los importes por
-            paga son un cálculo derivado.
-          </p>
-        </MarginNote>
-        <p className="hist-aviso">
-          Esta página describe lo que dice la norma y cuántas pensiones hay. Para estimar una
-          pensión de jubilación o de incapacidad permanente, está «Tu pensión».
-        </p>
         <OnThisPage entradas={INDICE} />
 
         <section className="seccion prosa" aria-labelledby={APARTADOS.panorama.destino}>
@@ -65,10 +54,15 @@ export default function TiposDePension() {
           <p>
             Las contributivas se cuentan en diciembre del último año publicado y las no
             contributivas, en la nómina del último mes de la fuente. Los dos recuentos son de
-            pensiones, no de personas, y vienen de fuentes distintas: la pensión media de las
-            contributivas es la que publica la Seguridad Social y la de las no contributivas es el
-            importe bruto de la nómina entre el número de pensiones.
+            pensiones, no de personas.
           </p>
+          <Collapsible titulo="Más detalle">
+            <p>
+              Vienen de fuentes distintas: la pensión media de las contributivas es la que publica
+              la Seguridad Social y la de las no contributivas es el importe bruto de la nómina
+              entre el número de pensiones.
+            </p>
+          </Collapsible>
           <DataTable
             titulo="Pensiones en vigor y pensión media de cada prestación"
             columnas={[
@@ -92,9 +86,8 @@ export default function TiposDePension() {
             {APARTADOS.fichas.titulo}
           </h2>
           <p>
-            Cada ficha resume qué es la prestación, quién puede cobrarla y qué exige. Las normas,
-            con sus artículos y el enlace al texto del BOE, están en «Fuentes», debajo de cada
-            bloque. Las cuantías mínimas y máximas son las vigentes en {d.anioCuantias}.
+            Cada ficha resume qué es la prestación, quién puede cobrarla y qué exige. Las cuantías
+            mínimas y máximas son las vigentes en {d.anioCuantias}.
           </p>
           {d.fichas.map((f) => (
             <FichaPrestacion key={f.config.id} ficha={f} />

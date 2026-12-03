@@ -1,6 +1,6 @@
 import AxeBuilder from '@axe-core/playwright';
 import { expect, test, type Page } from '@playwright/test';
-import { esperarPagina, url, vigilar } from './utilidades.ts';
+import { abrirPlegables, esperarPagina, url, vigilar } from './utilidades.ts';
 
 /** Total por enfermedad común: nacida en marzo de 1981, 26 años cotizados a 2.000 €, hecho causante en marzo de 2026. */
 async function rellenar(page: Page, grado = 'Total', origen = 'Enfermedad común') {
@@ -50,6 +50,7 @@ test.describe('Tu pensión: incapacidad permanente', () => {
     await expect(
       page.getByRole('heading', { name: 'Qué no tiene en cuenta el cálculo' }),
     ).toBeVisible();
+    await abrirPlegables(page);
     await expect(page.getByText(/contingencias profesionales/).first()).toBeVisible();
     expect(registro.errores, 'errores de consola').toEqual([]);
     expect(registro.externas, 'peticiones externas').toEqual([]);

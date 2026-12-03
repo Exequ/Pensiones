@@ -4,6 +4,7 @@ import { formatearNumero } from '../../engine/formato';
 import { recuentos } from './recuentos';
 import { Respaldo } from './Respaldo';
 import { tituloApartado } from './apartados';
+import { TextoDividido } from '../../components/TextoDividido';
 
 /** Apartado «Cómo se comprueban». */
 export function SeccionComprobaciones() {
@@ -17,35 +18,35 @@ export function SeccionComprobaciones() {
       <h2 id="met-comprobaciones-titulo" tabIndex={-1}>
         {tituloApartado('met-comprobaciones')}
       </h2>
-      <p>
+      <TextoDividido>
         Una cifra no se publica solo porque tenga fuente: antes pasa por comprobaciones automáticas
         y, en una muestra, por un contraste con una segunda fuente. Estas comprobaciones tienen
         límites, y cada informe de verificación recoge los suyos.
-      </p>
+      </TextoDividido>
 
       <h3>Validación del formato</h3>
-      <p>
+      <TextoDividido>
         El comando de validación de datos falla si a un dato le falta la fuente con su dirección, la
         fecha de descarga o la confianza, o si un fichero no sigue el formato. Se ejecuta en cada
         cambio.
-      </p>
+      </TextoDividido>
 
       <h3>Coherencia entre cifras</h3>
-      <p>
+      <TextoDividido>
         Las pruebas automáticas comprueban reglas que el formato no puede expresar: que las sumas
         por clase, régimen y sexo igualen al total, que no falten años en una serie, que los
         cocientes estén en rango y que las citas copiadas de una norma figuren en el texto
         descargado.
-      </p>
+      </TextoDividido>
 
       <h3>Segunda fuente</h3>
-      <p>
+      <TextoDividido>
         Para una muestra de {formatearNumero(auditoria.series)} series se buscó una segunda fuente
         independiente y se compararon los valores
         {auditoria.fecha !== null ? ` (registro del ${auditoria.fecha})` : ''}. Las series para las
         que no se localizó una segunda fuente constan como «sin contraste independiente», y el
         detalle de cada contraste está en el registro de la auditoría.
-      </p>
+      </TextoDividido>
       <DataTable
         titulo="Series contrastadas con una segunda fuente, por resultado"
         columnas={[
@@ -71,10 +72,10 @@ export function SeccionComprobaciones() {
       />
 
       <h3>Discrepancias entre fuentes</h3>
-      <p>
+      <TextoDividido>
         Cuando dos fuentes no coinciden, la diferencia se anota en el registro de discrepancias con
         su causa cuando se conoce y con el criterio aplicado, y no se esconde.
-      </p>
+      </TextoDividido>
 
       <h3>Casos de oro del motor de cálculo</h3>
       <Definition termino="Caso de oro">
@@ -84,22 +85,22 @@ export function SeccionComprobaciones() {
         Estos últimos comprueban que el motor aplica la lectura del proyecto, pero no son una
         validación independiente.
       </Definition>
-      <p>
+      <TextoDividido>
         Hoy hay {formatearNumero(casosOro.total)} casos de oro:{' '}
         {formatearNumero(casosOro.independientes)} independientes y{' '}
         {formatearNumero(casosOro.derivados)} derivados de la norma. Además, el motor se contrasta
         con casos generados por una versión simplificada del modelo de reposición, sin ajustar el
         motor para que coincida.
-      </p>
+      </TextoDividido>
 
       <h3>Pruebas automáticas y revisión de cada cambio</h3>
-      <p>
+      <TextoDividido>
         El repositorio tiene {formatearNumero(pruebas.ficheros)} ficheros de pruebas automáticas. En
         cada cambio se ejecutan, en un servicio de integración continua, la revisión de estilo, la
         comprobación de tipos, las pruebas, la validación de datos, la compilación y las pruebas de
         la interfaz en navegador (errores de consola, peticiones externas, desbordes y
         accesibilidad).
-      </p>
+      </TextoDividido>
       <Respaldo apartado="comprobaciones" />
     </section>
   );
