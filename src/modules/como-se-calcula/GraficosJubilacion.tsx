@@ -4,13 +4,10 @@ import { GraficoSeries } from '../historico/GraficoSeries';
 import { datosAnticipo, datosDemora, datosEscala } from './graficos';
 
 /** Qué tiempo cotizado corresponde a cada tramo del gráfico (las etiquetas directas son cortas). */
-function TramosDelCuadro({ textos }: { readonly textos: readonly string[] }) {
-  return (
-    <>
-      Tramos de cotización acumulada:{' '}
-      {textos.map((t, i) => `tramo ${formatearNumero(i + 1)}, ${t}`).join('; ')}.
-    </>
-  );
+function tramosDelCuadro(textos: readonly string[]): string {
+  return `Tramos de cotización acumulada: ${textos
+    .map((t, i) => `tramo ${formatearNumero(i + 1)}, ${t}`)
+    .join('; ')}.`;
 }
 
 /**
@@ -67,7 +64,7 @@ export function GraficosJubilacion() {
           <>
             Definición: el coeficiente se aplica sobre la pensión resultante de aplicar el
             porcentaje por meses cotizados. Hay una serie por tramo de cotización acumulada.{' '}
-            <TramosDelCuadro textos={voluntaria.descripcionSeries ?? []} />
+            {tramosDelCuadro(voluntaria.descripcionSeries ?? [])}
           </>
         }
         comoLeerlo={
@@ -97,7 +94,7 @@ export function GraficosJubilacion() {
           <>
             Definición: es el cuadro que se aplica cuando el cese en el trabajo no se debe a la
             voluntad de la persona trabajadora y se cumplen los demás requisitos de la modalidad.{' '}
-            <TramosDelCuadro textos={involuntaria.descripcionSeries ?? []} />
+            {tramosDelCuadro(involuntaria.descripcionSeries ?? [])}
           </>
         }
         comoLeerlo={

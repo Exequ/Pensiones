@@ -2,7 +2,8 @@ import { render, screen, within } from '@testing-library/react';
 import { MemoryRouter } from 'react-router-dom';
 import { describe, expect, it } from 'vitest';
 import type { CatalogoFuentes } from '../../engine/catalogo-fuentes';
-import { catalogo } from './catalogo';
+import { irAEncabezado } from '../../components/anclas';
+import { anclaOrganismo, catalogo } from './catalogo';
 import { ContenidoFuentes } from './PaginaFuentes';
 
 const pintar = (datos: CatalogoFuentes, ruta = '/fuentes') =>
@@ -55,6 +56,43 @@ describe('página «Fuentes»', () => {
         .getByRole('link', { name: /Enlace directo a las fuentes de Instituto Nacional/ })
         .getAttribute('href'),
     ).toBe('/fuentes?organismo=ine');
+  });
+
+  it('un desplegable cerrado por organismo, con su nombre y el número de fuentes en el título', () => {
+    const { container } = pintar(catalogo);
+    const plegables = container.querySelectorAll<HTMLDetailsElement>('details.fue-plegable');
+    expect(plegables.length).toBe(catalogo.organismos.length);
+    for (const [i, d] of plegables.entries()) {
+      const o = catalogo.organismos[i];
+      expect(d.open).toBe(false);
+      const titulo = d.querySelector('summary')?.textContent ?? '';
+      expect(titulo).toContain(o?.nombre ?? '');
+      expect(titulo).toMatch(/\d+ fuentes?$/);
+      // Todos los enlaces del organismo siguen en el DOM, en su orden.
+      const hrefs = [...d.querySelectorAll<HTMLAnchorElement>('a.fue-titulo')].map((a) =>
+        a.getAttribute('href'),
+      );
+      expect(hrefs).toEqual((o?.remision === undefined ? o?.fuentes : [])?.map((f) => f.url));
+    }
+  });
+
+  it('cada ancla de organismo abre su desplegable (enlace del índice y enlace compartible)', () => {
+    const { container, unmount } = pintar(catalogo);
+    for (const o of catalogo.organismos) {
+      const destino = container.querySelector(`#${anclaOrganismo(o.id)}`);
+      const d = destino?.closest('details');
+      expect(d?.open, o.id).toBe(false);
+      expect(irAEncabezado(anclaOrganismo(o.id))).toBe(true);
+      expect(d?.open, o.id).toBe(true);
+    }
+    unmount();
+    for (const o of catalogo.organismos) {
+      const r = pintar(catalogo, `/fuentes?organismo=${o.id}`);
+      const d = r.container.querySelector(`#${anclaOrganismo(o.id)}`)?.closest('details');
+      expect(d?.open, o.id).toBe(true);
+      expect(r.container.querySelectorAll('details.fue-plegable[open]').length).toBe(1);
+      r.unmount();
+    }
   });
 
   it('sin fuentes muestra un estado vacío', () => {

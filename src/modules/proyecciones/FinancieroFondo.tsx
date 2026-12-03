@@ -1,5 +1,6 @@
 import { Link } from 'react-router-dom';
 import { DataTable } from '../../components/DataTable';
+import { Collapsible } from '../../components/Collapsible';
 import { SourceLine } from '../../components/SourceLine';
 import { formatearNumero, formatearPorcentaje } from '../../engine/formato';
 import { valorEn } from '../../engine/series-historicas';
@@ -55,11 +56,16 @@ export function FinancieroFondo({ d }: { d: DatosFinanciero }) {
       <p>
         En el modelo, el Fondo de Reserva se nutre del MEI y, a partir del primer año en que la ley
         lo permite, puede usarse para cubrir déficit con un límite anual expresado en porcentaje del
-        PIB. Lo que el Fondo no cubre aparece como financiación adicional. La página{' '}
-        <Link to="/hucha">«Hucha»</Link> muestra la evolución histórica del Fondo, sus dotaciones y
-        disposiciones y las reglas de disposición; aquí se añade lo que resulta del modelo.
+        PIB. Lo que el Fondo no cubre aparece como financiación adicional.
       </p>
-      <TextoDividido>
+      <Collapsible titulo="Más detalle">
+        <p>
+          La página <Link to="/hucha">«Hucha»</Link> muestra la evolución histórica del Fondo, sus
+          dotaciones y disposiciones y las reglas de disposición; aquí se añade lo que resulta del
+          modelo.
+        </p>
+      </Collapsible>
+      <TextoDividido minimo={8}>
         El Fondo se valora a precio de adquisición en el histórico. Según la descripción del modelo,
         la proyección parte de un valor a precio de adquisición
         {valorInicial === undefined

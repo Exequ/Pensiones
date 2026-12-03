@@ -1519,3 +1519,38 @@ Inventario previo: `docs/INVENTARIO_R10_OTROS.md`. Rama `feat/r10-otros-sistemas
 - **Un solo PR.** Las diez páginas dependen de los mismos componentes nuevos (`TextoDividido`,
   `textoPlanoDeNota`, `frasesVisiblesNota`) y de los mismos cambios en `Chart` y `DataTable`; partirlas
   en PR distintos obligaba a apilar ramas con el mismo código común. Se revisa por commits.
+
+## Fase RT, tercera tanda (2026-12-03)
+
+Rama `fase/rt-texto-minimo-3`, desde `main` en 2fd9758 (PR #69; CI y despliegue en verde). Solo
+presentación y redacción: ninguna cifra, serie, fuente ni significado cambia.
+
+- **Reformas: qué ocurrió con las tablas.** La medida de la segunda tanda pasó de 1.412 a 0
+  palabras de tablas porque `FichaReforma` envolvió «Qué cambia» y lo que sigue (parámetros,
+  calendario, enlaces) en un `Collapsible` «Más detalle» cerrado, y la medida cuenta solo texto
+  visible. No se quitó nada: se comparó con Playwright la compilación de la segunda tanda
+  (fa0fbfd) con la actual, con los desplegables abiertos: 19 tablas, 206 filas, 644 celdas, 257
+  `th` con `scope`, 19 con nombre accesible, 82 líneas de fuente y el mismo texto de tablas en
+  ambas. El diff de `FichaReforma.tsx` solo añade los `Collapsible`. Las tablas siguen accesibles
+  con teclado (el `summary` es el elemento nativo) y los enlaces con ancla de dentro (`-parametros`,
+  `-calendario`, `-enlaces`) abren el desplegable. No hay nada que restituir.
+- **Fuentes: un desplegable por organismo.** `<details>` nativo cerrado; el `<h2>` con el ancla va
+  dentro del `summary` (HTML válido) junto con el número de fuentes, de modo que `irAEncabezado`
+  abre el desplegable al llegar por el índice «Organismos» o por `?organismo=` sin cambiar el
+  componente de anclas. El texto del `<h2>` sigue siendo el nombre del organismo (lo exige la
+  prueba del índice). El «Enlace directo» pasa dentro del desplegable. No se añade buscador ni
+  filtro (no existía). Se conservan los 278 enlaces, su orden, las fechas de consulta y las
+  páginas de uso. Las anclas son por organismo (no hay anclas por fuente concreta); no se crean.
+  La apertura pasa a una línea («Documentos, estadísticas y normas de los que salen los datos de la
+  web, por organismo.»).
+- **Cómo se calcula y Proyecciones: qué dominaba.** Los diez bloques más largos de «Cómo se
+  calcula» son tablas de datos necesarias (efecto de los meses, parámetros, requisitos de modalidad);
+  se dejan. Su prosa son pasos ya divididos, lecturas de interpretación (no se tocan) y las
+  descripciones de modalidad, que ahora se dividen. En «Proyecciones» dominan gráficos, tablas y
+  controles, más descripciones de modelo de una sola frase larga; se pliegan solo dos frases de
+  apoyo en el Fondo y una en Saldos. Se dejan visibles el aviso del cambio de definición del PIB y
+  los «candidatos no verificados».
+- **Notas «Definición:» de los gráficos de coeficientes.** La lista de tramos era un componente y
+  `textoPlanoDeNota` no podía dividir la nota: pasa a cadena de texto, con el mismo contenido.
+- **Pruebas.** Nueva prueba de unidad (desplegable cerrado por organismo, enlaces y orden, cada
+  ancla abre el suyo) y `e2e/fuentes-plegables.spec.ts` (índice, enlace compartible, axe y 360 px).
