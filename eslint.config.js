@@ -28,7 +28,16 @@ const LIBRERIAS_PROHIBIDAS = [
 
 export default defineConfig(
   {
-    ignores: ['dist', 'node_modules', 'coverage', 'playwright-report', 'test-results', 'capturas'],
+    ignores: [
+      'dist',
+      'node_modules',
+      'coverage',
+      'playwright-report',
+      'blob-report',
+      'blob-todos',
+      'test-results',
+      'capturas',
+    ],
   },
   js.configs.recommended,
   ...tseslint.configs.strictTypeChecked,

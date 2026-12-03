@@ -13,11 +13,40 @@ concurrency:
 permissions:
   contents: read
 
+# Fase R17a: las comprobaciones se reparten en trabajos paralelos (lint y compilación; pruebas de
+# unidad en tres fragmentos; Playwright en seis fragmentos). Los dos trabajos de síntesis conservan
+# los nombres de siempre («Lint, tipos, tests, datos y compilación» e «Interfaz (Playwright)») y solo
+# pasan si pasan todos sus fragmentos.
+
 jobs:
-  verificar:
-    name: Lint, tipos, tests, datos y compilación
+  estaticas:
+    name: Lint, tipos, datos y compilación
     runs-on: ubuntu-latest
     timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - name: Lint (ESLint, Prettier, estilos y contraste)
+        run: npm run lint
+      - name: Tipos
+        run: npm run typecheck
+      - name: Validación de datos
+        run: npm run validate:data
+      - name: Compilación
+        run: npm run build
+
+  unidad:
+    name: Tests unitarios (${{ matrix.fragmento }}/3)
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        fragmento: [1, 2, 3]
     steps:
       # Historial completo: la prueba del registro de cambios compara sus fechas con las de las
       # fusiones en `main` (git log).
@@ -35,23 +64,32 @@ jobs:
         timeout-minutes: 2
         continue-on-error: true
         run: command -v pdftotext || sudo apt-get install -y --no-install-recommends poppler-utils
-      - name: Lint (ESLint, Prettier, estilos y contraste)
-        run: npm run lint
-      - name: Tipos
-        run: npm run typecheck
       - name: Tests unitarios
-        run: npm test
-      - name: Validación de datos
-        run: npm run validate:data
-      - name: Compilación
-        run: npm run build
+        run: npx vitest run --shard=${{ matrix.fragmento }}/3
 
-  interfaz:
-    name: Interfaz (Playwright)
+  verificar:
+    name: Lint, tipos, tests, datos y compilación
+    needs: [estaticas, unidad]
+    if: ${{ always() }}
     runs-on: ubuntu-latest
-    # El recorrido completo de Playwright (escritorio y móvil) ya tardaba cerca de 19 minutos con el
-    # límite anterior de 20; se amplía para que no dependa de un plazo ajustado.
-    timeout-minutes: 35
+    timeout-minutes: 5
+    steps:
+      - name: Resultado de lint, tipos, datos, compilación y tests unitarios
+        env:
+          ESTATICAS: ${{ needs.estaticas.result }}
+          UNIDAD: ${{ needs.unidad.result }}
+        run: |
+          echo "Lint, tipos, datos y compilación: $ESTATICAS · tests unitarios: $UNIDAD"
+          test "$ESTATICAS" = success && test "$UNIDAD" = success
+
+  e2e:
+    name: Playwright (${{ matrix.fragmento }}/6)
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    strategy:
+      fail-fast: false
+      matrix:
+        fragmento: [1, 2, 3, 4, 5, 6]
     steps:
       - uses: actions/checkout@v5
       - uses: actions/setup-node@v5
@@ -65,18 +103,61 @@ jobs:
         timeout-minutes: 5
         run: npx playwright install chromium
       - name: Pruebas de interfaz
-        run: npm run test:e2e
+        run: npm run test:e2e -- --shard=${{ matrix.fragmento }}/6
       - name: Capturas (1360 px y 390 px)
         if: ${{ !cancelled() }}
         uses: actions/upload-artifact@v4
         with:
-          name: capturas
+          name: capturas-${{ matrix.fragmento }}
           path: capturas/
           if-no-files-found: ignore
+          retention-days: 7
+      - name: Informe parcial de Playwright
+        if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: blob-${{ matrix.fragmento }}
+          path: blob-report/
+          if-no-files-found: ignore
+          retention-days: 2
+
+  interfaz:
+    name: Interfaz (Playwright)
+    needs: e2e
+    if: ${{ always() }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+      - name: Reunir los informes de los fragmentos
+        uses: actions/download-artifact@v4
+        with:
+          pattern: blob-*
+          path: blob-todos
+          merge-multiple: true
+      # Sin checkout ni `npm ci`: basta con Playwright, en la versión fijada en package.json (la de los
+      # informes de los fragmentos); `merge-reports` sin `--config` no lee la configuración del proyecto.
+      - name: Informe conjunto (lista y HTML)
+        run: npx --yes -p @playwright/test@1.63.0 playwright merge-reports --reporter list,html ./blob-todos
       - name: Informe de Playwright
-        if: ${{ failure() }}
+        if: ${{ needs.e2e.result != 'success' }}
         uses: actions/upload-artifact@v4
         with:
           name: informe-playwright
           path: playwright-report/
           retention-days: 7
+      - name: Capturas (1360 px y 390 px)
+        uses: actions/upload-artifact/merge@v4
+        with:
+          name: capturas
+          pattern: capturas-*
+          delete-merged: true
+        continue-on-error: true
+      - name: Resultado de los fragmentos
+        env:
+          E2E: ${{ needs.e2e.result }}
+        run: |
+          echo "Fragmentos de Playwright: $E2E"
+          test "$E2E" = success

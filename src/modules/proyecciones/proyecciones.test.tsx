@@ -6,6 +6,7 @@ import { valoracionesEn } from '../../../scripts/lib/valoraciones.ts';
 import { expectFuente, textoDeFuentes } from '../../test/fuentes';
 import { buscarSeccion } from '../secciones';
 import { datosProyecciones } from './datos-proyecciones';
+import { ANCLA_FINANCIERO } from './ids-financiero';
 import Pagina from './Pagina';
 import { textoSinInterpretaciones } from '../../test/interpretaciones';
 
@@ -189,7 +190,12 @@ describe('página «Proyecciones»', () => {
   it('cada bloque lleva un apartado plegable «Cómo funciona este modelo», cerrado al empezar', async () => {
     const usuario = userEvent.setup();
     const { container } = pintar();
-    const plegables = [...container.querySelectorAll('details.proy-funciona')];
+    // Los tres bloques de M1, M2 y M3. El de M4 (bloque financiero, con su propio plegable, que
+    // comprueba financiero.test.tsx) se carga de forma diferida y puede estar ya pintado o no según
+    // lo que hayan tardado las pruebas anteriores (fase R17a: la cuenta fallaba a veces con 4).
+    const plegables = [...container.querySelectorAll('details.proy-funciona')].filter(
+      (p) => p.closest(`section[aria-labelledby="${ANCLA_FINANCIERO}"]`) === null,
+    );
     expect(plegables).toHaveLength(3);
     for (const p of plegables) {
       expect(p.hasAttribute('open')).toBe(false);

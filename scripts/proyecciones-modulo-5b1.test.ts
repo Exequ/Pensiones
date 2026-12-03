@@ -75,7 +75,8 @@ describe('la página lee /data solo a través de datos-proyecciones.ts', () => {
       .map((r) =>
         r
           .replace(/^(\.\.\/)+/, '')
-          .replace(/\?raw$/, '')
+          // `?raw` o, desde la fase R17a, el filtro de filas (`?columna=valor&filas`).
+          .replace(/\?.*$/, '')
           .replace(/\.csv$/, '.json'),
       )
       .sort();

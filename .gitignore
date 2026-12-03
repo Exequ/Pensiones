@@ -2,6 +2,8 @@ node_modules
 dist
 coverage
 playwright-report
+blob-report
+blob-todos
 test-results
 capturas
 *.tsbuildinfo

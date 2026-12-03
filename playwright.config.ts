@@ -10,7 +10,9 @@ export default defineConfig({
   fullyParallel: true,
   forbidOnly: Boolean(process.env.CI),
   retries: process.env.CI ? 1 : 0,
-  reporter: process.env.CI ? [['list'], ['html', { open: 'never' }]] : 'list',
+  // En el CI, cada fragmento (`--shard`) deja un informe «blob» que el trabajo de síntesis reúne en el
+  // informe HTML (fase R17a).
+  reporter: process.env.CI ? [['list'], ['blob']] : 'list',
   use: {
     baseURL: `http://localhost:${PUERTO}/Pensiones/`,
     trace: 'off',

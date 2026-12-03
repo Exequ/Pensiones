@@ -12,6 +12,7 @@ import { formatearNumero } from '../../engine/formato';
 import { textoDeFuentes } from '../../test/fuentes';
 import { datosFinanciero } from './datos-financiero';
 import Financiero from './Financiero';
+import { FinancieroSensibilidades } from './FinancieroSensibilidades';
 import { aniosSensibilidades, rotuloPalanca, tablaSensibilidades } from './series-financiero';
 import { textoSinInterpretaciones } from '../../test/interpretaciones';
 
@@ -231,15 +232,24 @@ describe('selector de año', () => {
 });
 
 describe('textos de las sensibilidades', () => {
+  // El año es estado propio de `FinancieroSensibilidades` (no cambia nada fuera de él): basta con
+  // pintar ese apartado en cada año. El texto del bloque completo lo recorren, con cada escenario, las
+  // pruebas de `financiero-escenarios.test.tsx` (fase R17a: con el bloque completo, esta prueba
+  // agotaba los cinco segundos con la máquina cargada).
   it('ningún año produce palabras de valoración, valores vacíos ni cifras no numéricas', async () => {
     const usuario = userEvent.setup();
-    const { container } = pintar();
+    const { container } = render(
+      <MemoryRouter>
+        <FinancieroSensibilidades d={d} />
+      </MemoryRouter>,
+    );
     const selector = screen.getByRole('combobox', { name: 'Año de las sensibilidades' });
     for (const anio of anios) {
       await usuario.selectOptions(selector, String(anio));
       const texto = textoSinInterpretaciones(container);
       expect(valoracionesEn(texto), String(anio)).toEqual([]);
       expect(texto, String(anio)).not.toMatch(/NaN|undefined|Infinity|\[object/);
+      expect(texto, String(anio)).toContain(`Sensibilidades de M4 en ${anio}:`);
     }
-  });
+  }, 20_000);
 });
