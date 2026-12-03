@@ -8,7 +8,8 @@
  * Régimen General) llevan naturaleza «derivado» y su cálculo en las notas.
  */
 import ageingJson from '../../../data/demografia/ageing-report-2024-espana.json';
-import baseMediaCsv from '../../../data/macro/base-media-cotizacion-rg-mensual.csv?raw';
+// Solo las filas que se usan (fase R17a, `scripts/lib/csv-filtrado.ts`): el resultado es el mismo.
+import baseMediaCsv from '../../../data/macro/base-media-cotizacion-rg-mensual.csv?sexo=ambos&tramo_edad=total&filas';
 import baseMediaJson from '../../../data/macro/base-media-cotizacion-rg-mensual.json';
 import ipcJson from '../../../data/parametros/ipc-indice-medio-anual.json';
 import afiliacionJson from '../../../data/sistema/afiliacion-anual.json';
@@ -19,7 +20,7 @@ import m2CotizantesJson from '../../../data/proyecciones/m2-cotizantes.json';
 import m2RelacionJson from '../../../data/proyecciones/m2-relacion-pensiones.json';
 import m3PensionesJson from '../../../data/proyecciones/m3-pensiones.json';
 import m3ResumenJson from '../../../data/proyecciones/m3-resumen.json';
-import poblacionCsv from '../../../data/demografia/poblacion-edad-sexo.csv?raw';
+import poblacionCsv from '../../../data/demografia/poblacion-edad-sexo.csv?sexo=ambos&filas';
 import poblacionJson from '../../../data/demografia/poblacion-edad-sexo.json';
 import proyeccionesIneJson from '../../../data/demografia/proyecciones-poblacion.json';
 import numeroPensionesJson from '../../../data/sistema/pensiones-vigor-numero.json';

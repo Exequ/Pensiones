@@ -14,7 +14,7 @@ permissions:
   contents: read
 
 # Fase R17a: las comprobaciones se reparten en trabajos paralelos (lint y compilación; pruebas de
-# unidad en tres fragmentos; Playwright en cuatro fragmentos). Los dos trabajos de síntesis conservan
+# unidad en tres fragmentos; Playwright en seis fragmentos). Los dos trabajos de síntesis conservan
 # los nombres de siempre («Lint, tipos, tests, datos y compilación» e «Interfaz (Playwright)») y solo
 # pasan si pasan todos sus fragmentos.
 
@@ -30,7 +30,7 @@ jobs:
           node-version: 22
           cache: npm
       - run: npm ci
-      - name: Lint (ESLint, Prettier, estilos, contraste y datos)
+      - name: Lint (ESLint, Prettier, estilos y contraste)
         run: npm run lint
       - name: Tipos
         run: npm run typecheck
@@ -83,13 +83,13 @@ jobs:
           test "$ESTATICAS" = success && test "$UNIDAD" = success
 
   e2e:
-    name: Playwright (${{ matrix.fragmento }}/4)
+    name: Playwright (${{ matrix.fragmento }}/6)
     runs-on: ubuntu-latest
     timeout-minutes: 25
     strategy:
       fail-fast: false
       matrix:
-        fragmento: [1, 2, 3, 4]
+        fragmento: [1, 2, 3, 4, 5, 6]
     steps:
       - uses: actions/checkout@v5
       - uses: actions/setup-node@v5
@@ -103,7 +103,7 @@ jobs:
         timeout-minutes: 5
         run: npx playwright install chromium
       - name: Pruebas de interfaz
-        run: npm run test:e2e -- --shard=${{ matrix.fragmento }}/4
+        run: npm run test:e2e -- --shard=${{ matrix.fragmento }}/6
       - name: Capturas (1360 px y 390 px)
         if: ${{ !cancelled() }}
         uses: actions/upload-artifact@v4

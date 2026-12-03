@@ -10,6 +10,7 @@ import {
   leerEntradasMetodologia,
 } from './scripts/lib/entradas-metodologia.ts';
 import { construirCatalogo, FICHEROS_DEL_CATALOGO } from './scripts/lib/catalogo-fuentes.ts';
+import { condicionesDeConsulta, filtrarCsv, SUFIJO_FILAS } from './scripts/lib/csv-filtrado.ts';
 import { moduloJsonCompacto } from './scripts/lib/json-compacto.ts';
 
 const RAIZ = path.dirname(fileURLToPath(import.meta.url));
@@ -90,10 +91,38 @@ function jsonCompacto(): Plugin {
   };
 }
 
+const PREFIJO_CSV_FILTRADO = '\0csv-filtrado:';
+
+/**
+ * CSV de /data con solo las filas que usa una página (fase R17a): `fichero.csv?columna=valor&filas`
+ * devuelve el texto con la cabecera y las filas que cumplen las condiciones
+ * (`scripts/lib/csv-filtrado.ts`). Al compilar y en las pruebas de unidad.
+ */
+function csvFiltrado(): Plugin {
+  return {
+    name: 'csv-filtrado',
+    enforce: 'pre',
+    async resolveId(origen, importador, opciones) {
+      if (!origen.endsWith(SUFIJO_FILAS)) return null;
+      const [ruta = '', consulta = ''] = origen.split('?');
+      const resuelto = await this.resolve(ruta, importador, { ...opciones, skipSelf: true });
+      if (!resuelto || resuelto.external || !resuelto.id.endsWith('.csv')) return null;
+      return `${PREFIJO_CSV_FILTRADO}${resuelto.id}?${consulta}`;
+    },
+    load(id) {
+      if (!id.startsWith(PREFIJO_CSV_FILTRADO)) return null;
+      const [fichero = '', consulta = ''] = id.slice(PREFIJO_CSV_FILTRADO.length).split('?');
+      this.addWatchFile(fichero);
+      const texto = filtrarCsv(readFileSync(fichero, 'utf8'), condicionesDeConsulta(consulta));
+      return `export default ${JSON.stringify(texto)};`;
+    },
+  };
+}
+
 // La web se publica en https://exequ.github.io/Pensiones/, de ahí la ruta base.
 export default defineConfig({
   base: '/Pensiones/',
-  plugins: [react(), recuentosMetodologia(), catalogoFuentes(), jsonCompacto()],
+  plugins: [react(), recuentosMetodologia(), catalogoFuentes(), jsonCompacto(), csvFiltrado()],
   build: {
     // Las fuentes se empaquetan como ficheros propios; nada se carga de dominios externos.
     assetsInlineLimit: 0,
