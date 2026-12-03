@@ -128,20 +128,19 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
-      - uses: actions/checkout@v5
       - uses: actions/setup-node@v5
         with:
           node-version: 22
-          cache: npm
-      - run: npm ci
       - name: Reunir los informes de los fragmentos
         uses: actions/download-artifact@v4
         with:
           pattern: blob-*
           path: blob-todos
           merge-multiple: true
+      # Sin checkout ni `npm ci`: basta con Playwright, en la versión fijada en package.json (la de los
+      # informes de los fragmentos); `merge-reports` sin `--config` no lee la configuración del proyecto.
       - name: Informe conjunto (lista y HTML)
-        run: npx playwright merge-reports --reporter list,html ./blob-todos
+        run: npx --yes -p @playwright/test@1.63.0 playwright merge-reports --reporter list,html ./blob-todos
       - name: Informe de Playwright
         if: ${{ needs.e2e.result != 'success' }}
         uses: actions/upload-artifact@v4

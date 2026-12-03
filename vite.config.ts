@@ -136,6 +136,10 @@ export default defineConfig({
     environment: 'jsdom',
     include: ['src/**/*.test.{ts,tsx}', 'scripts/**/*.test.ts'],
     setupFiles: ['./src/test/setup.ts'],
+    // Fase R17a: margen para las pruebas que pintan páginas enteras con la máquina cargada (el
+    // límite por defecto, cinco segundos, se agotaba a veces sin fallo real). Un bloqueo de verdad
+    // sigue fallando por plazo.
+    testTimeout: 15_000,
     css: false,
   },
 });
