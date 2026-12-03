@@ -123,7 +123,7 @@ MITOS = [
       ['sistema/mites-series-afiliados-pensiones.json', 'sistema/garvey-balance-actuarial.json#ratio-cotizantes-pensionistas-2018', 'sistema/garvey-balance-actuarial.json#indicador-solvencia-2018'],
       [('Afiliados por pensión, serie larga', None, 'afiliados-por-pension-serie-larga'),
        ('Indicador de solvencia (según los autores citados)', 'Cociente entre los activos y los pasivos del balance actuarial del sistema; los autores consideran solvente un sistema cuando es igual o mayor que uno. Es una definición de esos autores, no una cifra oficial del sistema.', ['sistema/garvey-balance-actuarial.json#definicion-indicador-solvencia']),
-       ('Relación entre cotizantes y pensionistas (según los autores citados)', 'La cifra que da la tabla 7 del documento de los autores. Esta web no ha comprobado cómo la construyen, por lo que no la compara con el cociente de afiliados por pensión.', ['sistema/garvey-balance-actuarial.json#ratio-cotizantes-pensionistas-2018'])],
+       ('Relación entre cotizantes y pensionistas (según los autores citados)', 'Cifra de la tabla 7 del documento de los autores; mide algo distinto del cociente de afiliados por pensión.', ['sistema/garvey-balance-actuarial.json#ratio-cotizantes-pensionistas-2018'])],
       ['Si el sistema es más o menos sano: depende del indicador que se use.',
        'Que el resultado de los autores valga para otros años o para otras hipótesis: se refiere al periodo de su tabla y a sus hipótesis de valoración, y su documento muestra que el indicador cambia con ellas.',
        'Qué relación hay entre el cociente de afiliados por pensión de esta web y la relación entre cotizantes y pensionistas de los autores: las dos cuentan cosas distintas.'],

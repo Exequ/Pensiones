@@ -13,6 +13,7 @@ import { APARTADOS } from './apartados';
 import { DefinicionFinanciacion } from './DefinicionFinanciacion';
 
 import { DEFINICIONES_GASTO } from './definiciones-pagina';
+import { BloqueDefiniciones } from '../historico/BloqueDefiniciones';
 
 type VarianteComplemento = 'con' | 'sin' | 'ambas';
 
@@ -58,24 +59,28 @@ export function GastoPib() {
         {APARTADOS.gastoPib.titulo}
       </h2>
       <p>
-        Para comparar el gasto en pensiones a lo largo del tiempo se suele dividir entre el PIB. El
-        resultado cambia según qué prestaciones se incluyan en el numerador: solo las pensiones
-        contributivas de la Seguridad Social, con o sin el complemento a mínimos, las prestaciones
-        de vejez y supervivencia de la estadística europea de protección social (ESSPROS), o el
-        gasto público en pensiones que recoge la OCDE.
+        El gasto en pensiones sobre el PIB cambia según qué prestaciones se incluyan en el
+        numerador: se muestran varias medidas, con perímetros distintos.
       </p>
-      <p>
-        La referencia por defecto para el gasto contributivo propio es la que incluye el complemento
-        a mínimos; la variante sin complemento está disponible en el selector. Las medidas de
-        Eurostat no son comparables con el gasto contributivo propio: este incluye la clase
-        «incapacidad permanente», que no figura entre las series de Eurostat consultadas. Qué
-        incluye cada medida:
-      </p>
-      <div className="hist-definiciones">
+      <BloqueDefiniciones>
+        <p>
+          Para comparar el gasto en pensiones a lo largo del tiempo se suele dividir entre el PIB.
+          El resultado cambia según qué prestaciones se incluyan en el numerador: solo las pensiones
+          contributivas de la Seguridad Social, con o sin el complemento a mínimos, las prestaciones
+          de vejez y supervivencia de la estadística europea de protección social (ESSPROS), o el
+          gasto público en pensiones que recoge la OCDE.
+        </p>
+        <p>
+          La referencia por defecto para el gasto contributivo propio es la que incluye el
+          complemento a mínimos; la variante sin complemento está disponible en el selector. Las
+          medidas de Eurostat no son comparables con el gasto contributivo propio: este incluye la
+          clase «incapacidad permanente», que no figura entre las series de Eurostat consultadas.
+          Qué incluye cada medida:
+        </p>
         {DEFINICIONES_GASTO.map((id) => (
           <DefinicionFinanciacion key={id} id={id} />
         ))}
-      </div>
+      </BloqueDefiniciones>
       <div className="hist-selector">
         <SegmentedPills
           leyenda="Gasto contributivo propio (obligaciones reconocidas)"

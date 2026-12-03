@@ -1,0 +1,52 @@
+import type { ReactNode } from 'react';
+import { DentroDePlegable, useDentroDePlegable } from './plegable';
+import './Collapsible.css';
+
+interface CollapsibleProps {
+  /** Título corto del desplegable (el texto del `summary`, que es su nombre accesible). */
+  readonly titulo: string;
+  readonly children: ReactNode;
+  /** `id` opcional del desplegable (para enlazarlo). */
+  readonly id?: string;
+  /** Clase adicional del contenedor. */
+  readonly className?: string;
+}
+
+/**
+ * Pliega su contenido tras `titulo` si no está ya dentro de un desplegable (fase RT); dentro de uno,
+ * lo pinta tal cual. Lo usan las definiciones, que nunca se ven desplegadas al cargar la página.
+ */
+export function PlegableSiSuelto({
+  titulo,
+  children,
+}: {
+  readonly titulo: string;
+  readonly children: ReactNode;
+}) {
+  const dentro = useDentroDePlegable();
+  if (dentro) return <>{children}</>;
+  return <Collapsible titulo={titulo}>{children}</Collapsible>;
+}
+
+/**
+ * Desplegable de apoyo (fase RT): lo que no es imprescindible en la primera lectura («Cómo leerlo»,
+ * «Definiciones y límites», «Más detalle»…) va plegado, con el mismo aspecto que el botón «Fuentes».
+ * Es un `<details>` nativo: cerrado por defecto, se abre con el teclado (Intro o Espacio sobre el
+ * `summary`), su nombre accesible es el título y el contenido está siempre en el DOM (lo encuentran
+ * la búsqueda del navegador, los lectores de pantalla al abrirlo y las pruebas de voz). Un enlace a un
+ * encabezado de dentro lo abre (`irAEncabezado` en `anclas.ts`). Sin animación ni transición.
+ */
+export function Collapsible({ titulo, children, id, className }: CollapsibleProps) {
+  return (
+    <details
+      className={className === undefined ? 'plegable' : `plegable ${className}`}
+      data-plegable=""
+      {...(id === undefined ? {} : { id })}
+    >
+      <summary className="plegable-titulo">{titulo}</summary>
+      <div className="plegable-contenido">
+        <DentroDePlegable.Provider value>{children}</DentroDePlegable.Provider>
+      </div>
+    </details>
+  );
+}

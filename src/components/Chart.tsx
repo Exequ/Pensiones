@@ -4,6 +4,8 @@ import type { Dato } from '../engine/esquema-datos';
 import { DataTable, type Columna, type ValorCelda } from './DataTable';
 import { SourceLine } from './SourceLine';
 import { HowToRead } from './HowToRead';
+import { Collapsible } from './Collapsible';
+import { dividirNota } from '../engine/notas-plegables';
 import { crearGrupoDialogos, useDialogoModal, useDialogoUnico } from './dialogoModal';
 import { aplicarEstiloCasa } from './estiloGrafico';
 import './Chart.css';
@@ -130,6 +132,15 @@ export function Chart<F extends Record<string, ValorCelda>>({
 }: ChartProps<F>) {
   const botonAmpliar = useRef<HTMLButtonElement>(null);
   const { abierto, abrir, cerrar } = useDialogoUnico(GRUPO_GRAFICOS, botonAmpliar);
+  // Fase RT: de una nota larga se ve la primera frase (el aviso); el resto va en el desplegable de
+  // debajo del gráfico («Cómo leerlo», o «Notas sobre los datos» si no hay «Cómo leerlo»). El
+  // gráfico ampliado muestra la nota entera.
+  const notaDividida = typeof nota === 'string' ? dividirNota(nota) : null;
+  const notaVisible = notaDividida ? notaDividida.visible : nota;
+  const restoNota =
+    notaDividida && notaDividida.resto !== '' ? (
+      <p className="grafico-nota">{notaDividida.resto}</p>
+    ) : null;
   const tablaDatos = (
     <DataTable
       titulo={tabla.titulo ?? titulo}
@@ -162,10 +173,19 @@ export function Chart<F extends Record<string, ValorCelda>>({
           <summary>Ver los datos del gráfico en una tabla</summary>
           {tablaDatos}
         </details>
-        {nota ? <p className="grafico-nota">{nota}</p> : null}
+        {notaVisible ? <p className="grafico-nota">{notaVisible}</p> : null}
         {fuentes ? <SourceLine datos={fuentes} titulo={titulo} /> : null}
       </figure>
-      {comoLeerlo ? <HowToRead>{comoLeerlo}</HowToRead> : null}
+      {comoLeerlo ? (
+        <HowToRead>
+          {restoNota}
+          {comoLeerlo}
+        </HowToRead>
+      ) : restoNota ? (
+        <Collapsible titulo="Notas sobre los datos" className="grafico-notas">
+          {restoNota}
+        </Collapsible>
+      ) : null}
       {abierto ? (
         <DialogoGrafico titulo={titulo} onCerrar={cerrar}>
           {descripcion ? <p className="grafico-dialogo-descripcion">{descripcion}</p> : null}

@@ -13,6 +13,7 @@ import { ID, ID23 } from './ids-datos';
 import { anioDeId, periodoDeId } from './rango';
 import { etiquetaTramo } from './tramos';
 import { APARTADOS } from './apartados';
+import { Collapsible } from '../../components/Collapsible';
 
 /**
  * Nombre de la norma de una línea del anexo, sin los artículos ni las disposiciones (van a «Fuentes»)
@@ -143,27 +144,31 @@ export function SeccionPrestamos() {
       <h2 id={APARTADOS.prestamos.destino} tabIndex={-1}>
         {APARTADOS.prestamos.titulo}
       </h2>
-      <p>
-        La declaración del Tribunal de Cuentas sobre la Cuenta General del Estado de{' '}
-        {anioDeclaracion} incluye, en su {anexo}, cada préstamo concedido por el Estado a la
-        Seguridad Social, con la norma que lo autoriza, su importe y su vencimiento. El saldo del
-        endeudamiento frente al Estado a fin de {anioDeclaracion} que da el Tribunal es de{' '}
-        {millonesEuros(cifra(ID23.saldoDeuda))}: {millonesEuros(cifra(ID23.prestamosAntiguos))} de
-        préstamos concedidos entre {periodoDeId(ID23.prestamosAntiguos)} y{' '}
-        {millonesEuros(cifra(ID23.prestamosRecientes))} de los concedidos entre{' '}
-        {periodoDeId(ID23.prestamosRecientes)}. El anexo incluye además el préstamo de{' '}
-        {anioDeId(ID23.prestamoPosterior)}, de {millonesEuros(cifra(ID23.prestamoPosterior))}, que
-        figura como desembolsado después de esa fecha y no forma parte de ese saldo.
-      </p>
-      <p>
-        El anexo no indica la fecha de concesión de cada préstamo. Para los de los últimos años se
-        asigna a cada uno el año anterior al de inicio de su plazo de cancelación, porque el
-        Tribunal indica que el plazo máximo de diez años empieza el año siguiente al de la
-        concesión. Ese año es el año en que la ejecución del presupuesto registra el préstamo como
-        pasivo financiero de ingresos (la serie de pasivos financieros de la ejecución figura en el
-        gráfico y en la tabla), pero no es una fecha publicada en el anexo. Para los préstamos de
-        los años noventa no se asigna año.
-      </p>
+      <Collapsible titulo="Más detalle">
+        <p>
+          La declaración del Tribunal de Cuentas sobre la Cuenta General del Estado de{' '}
+          {anioDeclaracion} incluye, en su {anexo}, cada préstamo concedido por el Estado a la
+          Seguridad Social, con la norma que lo autoriza, su importe y su vencimiento. El saldo del
+          endeudamiento frente al Estado a fin de {anioDeclaracion} que da el Tribunal es de{' '}
+          {millonesEuros(cifra(ID23.saldoDeuda))}: {millonesEuros(cifra(ID23.prestamosAntiguos))} de
+          préstamos concedidos entre {periodoDeId(ID23.prestamosAntiguos)} y{' '}
+          {millonesEuros(cifra(ID23.prestamosRecientes))} de los concedidos entre{' '}
+          {periodoDeId(ID23.prestamosRecientes)}. El anexo incluye además el préstamo de{' '}
+          {anioDeId(ID23.prestamoPosterior)}, de {millonesEuros(cifra(ID23.prestamoPosterior))}, que
+          figura como desembolsado después de esa fecha y no forma parte de ese saldo.
+        </p>
+      </Collapsible>
+      <p>El anexo no indica la fecha de concesión de cada préstamo.</p>
+      <Collapsible titulo="Más detalle">
+        <p>
+          Para los de los últimos años se asigna a cada uno el año anterior al de inicio de su plazo
+          de cancelación, porque el Tribunal indica que el plazo máximo de diez años empieza el año
+          siguiente al de la concesión. Ese año es el año en que la ejecución del presupuesto
+          registra el préstamo como pasivo financiero de ingresos (la serie de pasivos financieros
+          de la ejecución figura en el gráfico y en la tabla), pero no es una fecha publicada en el
+          anexo. Para los préstamos de los años noventa no se asigna año.
+        </p>
+      </Collapsible>
       <GraficoSeries
         titulo="Préstamos concedidos por el Estado y pasivos financieros de ingresos, por año"
         descripcion={`Préstamos por año de registro como pasivo financiero (${anexo} del Tribunal de Cuentas, año deducido del plazo de cancelación) y pasivos financieros de ingresos de la liquidación y de la ejecución. Unidad: miles de millones de euros.`}
@@ -256,9 +261,14 @@ export function SeccionPrestamos() {
       <p>
         El Tribunal de Cuentas cifra el saldo de la reserva patrimonial del Fondo en el balance de
         la Tesorería General con un criterio contable distinto del precio de adquisición con el que
-        se registra el valor del Fondo en la serie de la Seguridad Social. Las dos cifras no
-        coinciden y con los datos consultados no se puede conciliarlas partida a partida.
+        se registra el valor del Fondo en la serie de la Seguridad Social.
       </p>
+      <Collapsible titulo="Más detalle">
+        <p>
+          Las dos cifras no coinciden y con los datos consultados no se puede conciliarlas partida a
+          partida.
+        </p>
+      </Collapsible>
       <div className="hist-definiciones">
         <DataTable
           titulo="El Fondo de Reserva a fin de año según la serie de la Seguridad Social y según el Tribunal de Cuentas"

@@ -4,6 +4,7 @@ import { GraficoSeries } from '../../historico/GraficoSeries';
 import { decimal2, entero } from '../../historico/formatos';
 import { datosR14 } from './datos-r14';
 import { fuentesDefinicionR14 } from './fuentes-r14';
+import { BloqueDefiniciones } from '../../historico/BloqueDefiniciones';
 
 /** Cociente de afiliados por pensión con las «Principales Series» del Ministerio de Trabajo. */
 export default function CuerpoSerieLarga() {
@@ -77,7 +78,7 @@ export default function CuerpoSerieLarga() {
           </p>
         }
       />
-      <div className="hist-definiciones">
+      <BloqueDefiniciones>
         <p className="como-leerlo-texto">
           Contraste con la Seguridad Social: los afiliados de diciembre coinciden con la serie de
           afiliados a último día de la Seguridad Social en{' '}
@@ -94,7 +95,7 @@ export default function CuerpoSerieLarga() {
           .
         </p>
         <DefinitionById id="afiliados-por-pension-serie-larga" fuentes={fuentesDefinicionR14} />
-      </div>
+      </BloqueDefiniciones>
     </>
   );
 }

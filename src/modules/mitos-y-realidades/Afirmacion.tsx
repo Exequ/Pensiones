@@ -1,5 +1,6 @@
 import type { ReactNode } from 'react';
 import { Link } from 'react-router-dom';
+import { Collapsible } from '../../components/Collapsible';
 import { Definition } from '../../components/Definition';
 import type { ArchivoMitos } from '../../engine/esquema-datos';
 import { buscarSeccion, type SlugSeccion } from '../secciones';
@@ -27,8 +28,15 @@ interface AfirmacionProps {
   /** Posición en el catálogo (desde cero) y número de afirmaciones del catálogo. */
   readonly indice: number;
   readonly total: number;
-  /** «Qué se puede medir»: qué datos hay y con qué definición. */
-  readonly medible: ReactNode;
+  /** Una frase visible bajo el título: qué muestran los datos de la tarjeta. */
+  readonly resumen: ReactNode;
+  /** «Qué se puede medir» (plegado): el detalle de qué datos hay y con qué definición. */
+  readonly medible?: ReactNode;
+  /**
+   * Definiciones de los cálculos de la tarjeta y notas extensas (fase RT): van al desplegable
+   * «Definiciones y límites», bajo «Más detalle».
+   */
+  readonly detalle?: ReactNode;
   /** Gráficos, tablas y «Cómo leerlo». */
   readonly children: ReactNode;
   /** Páginas de la web donde ya está el dato. */
@@ -36,12 +44,22 @@ interface AfirmacionProps {
 }
 
 /**
- * Tarjeta de una afirmación circulante. La estructura es la misma para las doce, en el orden del
- * catálogo: la afirmación tal como circula, qué se puede medir, los datos con su fuente y su
- * «Cómo leerlo», las definiciones alternativas lado a lado, lo que los datos no permiten concluir y
- * lo que falta. No hay veredicto: la página no dice si la afirmación es cierta.
+ * Tarjeta de una afirmación circulante. La estructura es la misma para todas, en el orden del
+ * catálogo (fase RT): la afirmación tal como circula, una frase con lo que muestran los datos, los
+ * gráficos y las tablas con su fuente (y su «Cómo leerlo» plegado), y un único desplegable
+ * «Definiciones y límites» con lo que se puede medir, las definiciones alternativas lado a lado, lo
+ * que los datos no permiten concluir y lo que falta. Después, los enlaces a otras páginas.
  */
-export function Afirmacion({ mito, indice, total, medible, children, enlaces }: AfirmacionProps) {
+export function Afirmacion({
+  mito,
+  indice,
+  total,
+  resumen,
+  medible,
+  detalle,
+  children,
+  enlaces,
+}: AfirmacionProps) {
   const idTitulo = `${mito.id}-titulo`;
   const pendiente = mitoPendienteDeRevision(mito);
   return (
@@ -54,41 +72,52 @@ export function Afirmacion({ mito, indice, total, medible, children, enlaces }: 
       </h2>
       {pendiente ? <EtiquetaPendiente idMito={mito.id} /> : null}
 
-      <h3>Qué se puede medir</h3>
-      {medible}
+      <div className="mito-resumen">{resumen}</div>
 
       {children}
 
-      <h3>Definiciones alternativas</h3>
-      <div className="mito-definiciones">
-        {mito.definiciones.map((d) =>
-          d.definicionId === undefined ? (
-            <Definition key={d.nombre} termino={d.nombre}>
-              {d.literal}
-            </Definition>
-          ) : (
-            <DefinicionMitos key={d.nombre} id={d.definicionId} />
-          ),
-        )}
-      </div>
-
-      <h3>Qué no se puede concluir con los datos</h3>
-      <ul>
-        {mito.noSePuedeConcluir.map((t) => (
-          <li key={t}>{t}</li>
-        ))}
-      </ul>
-
-      {mito.faltan && mito.faltan.length > 0 ? (
-        <>
-          <h3>Qué falta en los datos</h3>
-          <ul>
-            {mito.faltan.map((t) => (
-              <li key={t}>{t}</li>
-            ))}
-          </ul>
-        </>
-      ) : null}
+      <Collapsible titulo="Definiciones y límites" className="mito-detalle">
+        {medible ? (
+          <>
+            <h4>Qué se puede medir</h4>
+            {medible}
+          </>
+        ) : null}
+        {detalle ? (
+          <>
+            <h4>Más detalle</h4>
+            {detalle}
+          </>
+        ) : null}
+        <h4>Definiciones alternativas</h4>
+        <div className="mito-definiciones">
+          {mito.definiciones.map((d) =>
+            d.definicionId === undefined ? (
+              <Definition key={d.nombre} termino={d.nombre}>
+                {d.literal}
+              </Definition>
+            ) : (
+              <DefinicionMitos key={d.nombre} id={d.definicionId} />
+            ),
+          )}
+        </div>
+        <h4>Qué no se puede concluir con los datos</h4>
+        <ul>
+          {mito.noSePuedeConcluir.map((t) => (
+            <li key={t}>{t}</li>
+          ))}
+        </ul>
+        {mito.faltan && mito.faltan.length > 0 ? (
+          <>
+            <h4>Qué falta en los datos</h4>
+            <ul>
+              {mito.faltan.map((t) => (
+                <li key={t}>{t}</li>
+              ))}
+            </ul>
+          </>
+        ) : null}
+      </Collapsible>
 
       {enlaces.length > 0 ? (
         <>

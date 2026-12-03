@@ -11,6 +11,7 @@ import { DefinicionHucha } from './DefinicionHucha';
 import { datosFilasHucha } from './fuentes-hucha';
 import { etiquetaTramo } from './tramos';
 import { APARTADOS } from './apartados';
+import { Collapsible } from '../../components/Collapsible';
 
 type Unidad = 'meses' | 'trimestres';
 
@@ -53,19 +54,25 @@ export function SeccionFondoTransferencias() {
       <p>
         Otra forma de situar el tamaño del Fondo es compararlo con las transferencias que el Estado
         envía a la Seguridad Social: cuántos meses o trimestres de transferencias equivale su valor.
-        El resultado depende del periodo con el que se midan las transferencias, por lo que se
-        muestran dos definiciones: las transferencias de todo el año, que es la medida principal, y
-        las del último trimestre del año, que es la secundaria.
       </p>
+      <Collapsible titulo="Más detalle">
+        <p>
+          El resultado depende del periodo con el que se midan las transferencias, por lo que se
+          muestran dos definiciones: las transferencias de todo el año, que es la medida principal,
+          y las del último trimestre del año, que es la secundaria.
+        </p>
+      </Collapsible>
       <DefinicionHucha id="fondo-en-meses-de-transferencias" />
-      <p className="hist-aviso">
-        Los flujos trimestrales no son un dato publicado por trimestre: son diferencias entre
-        acumulados de la ejecución (derechos reconocidos netos, definidos en «
-        {APARTADOS.transferencias.titulo}»). Los derechos reconocidos de cada trimestre no se
-        reparten por igual a lo largo del año (véase el gráfico por trimestre de la sección
-        anterior), de modo que un trimestre aislado puede no ser representativo del resto. El Fondo
-        se valora a precio de adquisición.
-      </p>
+      <Collapsible titulo="Más detalle">
+        <p className="hist-aviso">
+          Los flujos trimestrales no son un dato publicado por trimestre: son diferencias entre
+          acumulados de la ejecución (derechos reconocidos netos, definidos en «
+          {APARTADOS.transferencias.titulo}»). Los derechos reconocidos de cada trimestre no se
+          reparten por igual a lo largo del año (véase el gráfico por trimestre de la sección
+          anterior), de modo que un trimestre aislado puede no ser representativo del resto. El
+          Fondo se valora a precio de adquisición.
+        </p>
+      </Collapsible>
       <div className="hist-selector">
         <SegmentedPills
           leyenda="Unidad de la comparación"

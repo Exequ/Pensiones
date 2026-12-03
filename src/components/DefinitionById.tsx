@@ -1,6 +1,7 @@
 import { definicionPorId } from '../contenido/definiciones';
 import { anclaDefinicion } from '../engine/definiciones';
 import { resolverFormula } from '../engine/formulas';
+import { PlegableSiSuelto } from './Collapsible';
 import { Definition } from './Definition';
 import { Formula } from './Formula';
 import { SourceLine } from './SourceLine';
@@ -45,7 +46,9 @@ export function DefinitionById({ id, fuentes, sinFormula = false, ancla }: Defin
   const formula =
     d.formula === undefined || sinFormula ? null : resolverFormula(d.formula, () => undefined);
   const p = d.perimetro;
-  return (
+  // Fase RT: suelta, la definición va plegada; el ancla queda dentro del desplegable, de modo que un
+  // enlace a ella lo abre.
+  const cuerpo = (
     <div className="definicion-modulo" id={ancla ?? anclaDefinicion(id)}>
       <Definition termino={d.termino}>
         {d.texto.map((parrafo) => (
@@ -90,4 +93,5 @@ export function DefinitionById({ id, fuentes, sinFormula = false, ancla }: Defin
       </Definition>
     </div>
   );
+  return <PlegableSiSuelto titulo={`Definición: ${d.termino}`}>{cuerpo}</PlegableSiSuelto>;
 }

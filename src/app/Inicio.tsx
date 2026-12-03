@@ -9,7 +9,7 @@ import './Inicio.css';
 
 /**
  * Secciones de cada grupo del menú, en su orden (los grupos salen de `GRUPOS_NAVEGACION`). Las
- * páginas generales («Fuentes», «Registro de cambios») no tienen resumen y van en el pie.
+ * páginas generales («Fuentes») no tienen resumen y van en el pie.
  */
 const GRUPOS_INDICE = GRUPOS_NAVEGACION.map((grupo) => ({
   grupo,

@@ -41,14 +41,18 @@ export function TarjetaPobreza({ mito, indice, total }: TarjetaProps) {
       indice={indice}
       total={total}
       enlaces={[{ slug: 'tipos-de-pension' }, { slug: 'otros-sistemas' }]}
-      medible={
+      resumen={
         <p>
           Los datos permiten ver dos indicadores de riesgo de pobreza de las personas mayores (el de
           pobreza o exclusión social de Eurostat y la pobreza de renta de la OCDE) y las cuantías de
-          la pensión mínima de jubilación y de la pensión no contributiva. El resultado depende del
-          indicador, del umbral, de la edad que se considere y de lo que se compute como renta.
-          Umbral, contenido exacto del indicador y tratamiento del alquiler de la vivienda en
-          propiedad: perímetro no verificado en las fuentes consultadas.
+          la pensión mínima de jubilación y de la pensión no contributiva.
+        </p>
+      }
+      medible={
+        <p>
+          El resultado depende del indicador, del umbral, de la edad que se considere y de lo que se
+          compute como renta. Umbral, contenido exacto del indicador y tratamiento del alquiler de
+          la vivienda en propiedad: perímetro no verificado en las fuentes consultadas.
         </p>
       }
     >
@@ -179,14 +183,18 @@ export function TarjetaReposicion({ mito, indice, total }: TarjetaProps) {
       indice={indice}
       total={total}
       enlaces={[{ slug: 'otros-sistemas' }, { slug: 'como-se-calcula' }, { slug: 'tu-pension' }]}
-      medible={
+      resumen={
         <p>
           Los datos permiten ver dos tipos de medida: la tasa de reposición teórica de la OCDE
           (pensión de una persona con carrera completa desde su entrada en el mercado laboral,
           frente a sus ingresos previos, con parámetros de un año) y cocientes empíricos entre la
-          pensión media y varios salarios medios, que comparan colectivos y no una carrera. Dan
-          cifras distintas porque responden a preguntas distintas, y el cociente empírico cambia con
-          el salario que se tome como denominador.
+          pensión media y varios salarios medios, que comparan colectivos y no una carrera.
+        </p>
+      }
+      medible={
+        <p>
+          Dan cifras distintas porque responden a preguntas distintas, y el cociente empírico cambia
+          con el salario que se tome como denominador.
         </p>
       }
     >
@@ -269,13 +277,18 @@ export function TarjetaGasto({ mito, indice, total }: TarjetaProps) {
       indice={indice}
       total={total}
       enlaces={[{ slug: 'otros-sistemas' }, { slug: 'financiacion-y-deficit' }]}
-      medible={
+      resumen={
         <p>
           Los datos permiten ver cuatro medidas de gasto sobre el PIB con perímetros distintos: las
           prestaciones de vejez y supervivencia de Eurostat (para España y para la Unión Europea),
           el gasto público en pensiones de la OCDE y las pensiones contributivas del Sistema de la
-          Seguridad Social. «Más que la media europea» depende de la medida, del año y de qué países
-          entran en la media. Los datos no ajustan por la estructura de edades de la población.
+          Seguridad Social.
+        </p>
+      }
+      medible={
+        <p>
+          «Más que la media europea» depende de la medida, del año y de qué países entran en la
+          media. Los datos no ajustan por la estructura de edades de la población.
         </p>
       }
     >

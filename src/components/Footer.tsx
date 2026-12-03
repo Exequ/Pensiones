@@ -2,7 +2,7 @@ import { Link } from 'react-router-dom';
 import { grupoSobreLaWeb } from '../modules/navegacion';
 import './Footer.css';
 
-/** Pie con los enlaces del grupo «Sobre la web» del menú: Metodología, Fuentes y Registro de cambios. */
+/** Pie con los enlaces del grupo «Sobre la web» del menú: Metodología y Fuentes. */
 export function Footer() {
   return (
     <footer className="pie">

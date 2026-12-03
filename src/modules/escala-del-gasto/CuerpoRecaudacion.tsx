@@ -12,6 +12,7 @@ import {
   DEFINICIONES_ESCALA_RECAUDACION,
   fuentesDefinicionEscalaRecaudacion,
 } from './fuentes-recaudacion';
+import { BloqueDefiniciones } from '../historico/BloqueDefiniciones';
 
 const MOTIVO: Readonly<Record<MotivoSaldoNoConvertible, string>> = {
   'anios-distintos': 'Los años no coinciden',
@@ -192,14 +193,14 @@ export default function CuerpoRecaudacion({ anio, onAnio }: CuerpoRecaudacionPro
       </div>
 
       <h3>Definiciones</h3>
-      <div className="hist-definiciones">
+      <BloqueDefiniciones>
         {DEFINICIONES_ESCALA_RECAUDACION.map((id) => (
           <DefinitionById key={id} id={id} fuentes={fuentesDefinicionEscalaRecaudacion} />
         ))}
         {DEFINICIONES_DE_SALDO.map((id) => (
           <DefinitionById key={id} id={id} fuentes={fuentesDefinicionEscalaRecaudacion} />
         ))}
-      </div>
+      </BloqueDefiniciones>
     </div>
   );
 }

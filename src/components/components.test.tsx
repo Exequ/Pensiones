@@ -60,7 +60,7 @@ describe('Header', () => {
 });
 
 describe('Footer', () => {
-  it('enlaza Metodología, Fuentes y Registro de cambios', () => {
+  it('enlaza Metodología y Fuentes (no el «Registro de cambios»)', () => {
     render(
       <MemoryRouter>
         <Footer />
@@ -71,7 +71,7 @@ describe('Footer', () => {
       within(nav)
         .getAllByRole('link')
         .map((a) => a.textContent),
-    ).toEqual(['Metodología', 'Fuentes', 'Registro de cambios']);
+    ).toEqual(['Metodología', 'Fuentes']);
   });
 });
 

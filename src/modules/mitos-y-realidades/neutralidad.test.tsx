@@ -18,6 +18,7 @@ import { buscarSeccion } from '../secciones';
 import { catalogo } from './datos-mitos';
 import MitosYRealidades from './Pagina';
 import { textoSinInterpretaciones } from '../../test/interpretaciones';
+import { esperarDiferidos } from '../../test/diferidos';
 
 const seccion = buscarSeccion('mitos-y-realidades');
 
@@ -48,19 +49,22 @@ describe('detector de términos de veredicto', () => {
 describe('neutralidad de la página «Mitos y realidades»', () => {
   const mitos = catalogo().mitos;
 
-  it('el texto renderizado no contiene términos de veredicto ni palabras de valoración', () => {
+  it('el texto renderizado (con los bloques diferidos y lo plegado) no contiene términos de veredicto ni palabras de valoración', async () => {
     const { container } = render(
       <MemoryRouter>
         <MitosYRealidades />
       </MemoryRouter>,
     );
+    // Fase RT: se espera a los bloques diferidos de las tarjetas.
+    await esperarDiferidos(container);
+    expect(container.textContent).not.toMatch(/Cargando/);
     let texto = textoSinInterpretaciones(container);
     expect(texto.length).toBeGreaterThan(5000);
     // Las afirmaciones, tal como circulan, se comprueban aparte.
     for (const m of mitos) texto = texto.replaceAll(m.enunciado, '');
     expect(veredictosEn(texto)).toEqual([]);
     expect(valoracionesEn(texto)).toEqual([]);
-  });
+  }, 60000);
 
   it('las afirmaciones tal como circulan no contienen términos de veredicto', () => {
     for (const m of mitos) expect(veredictosEn(m.enunciado), m.id).toEqual([]);

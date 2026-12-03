@@ -97,15 +97,20 @@ export function TarjetaIpc({ mito, indice, total }: TarjetaProps) {
       indice={indice}
       total={total}
       enlaces={[{ slug: 'como-se-calcula' }, { slug: 'reformas' }]}
+      resumen={
+        <p>
+          Los datos permiten comparar, año a año, el porcentaje con el que se revalorizaron las
+          pensiones con dos medidas del IPC (la variación de la media anual y la variación de
+          diciembre).
+        </p>
+      }
       medible={
         <>
           <p>
-            Los datos permiten comparar, año a año, el porcentaje con el que se revalorizaron las
-            pensiones con dos medidas del IPC (la variación de la media anual y la variación de
-            diciembre). La regla vigente de la Ley General de la Seguridad Social usa otra: la media
-            de los IPC interanuales de los meses que fija la regla hasta un último mes de medición
-            (los datos de la regla se muestran más abajo). La regla ha cambiado a lo largo del
-            periodo: la cronología de reformas está en la página «Reformas».
+            La regla vigente de la Ley General de la Seguridad Social usa otra: la media de los IPC
+            interanuales de los meses que fija la regla hasta un último mes de medición (los datos
+            de la regla se muestran más abajo). La regla ha cambiado a lo largo del periodo: la
+            cronología de reformas está en la página «Reformas».
           </p>
           <p>
             Esta tarjeta no muestra ningún acumulado de la revalorización frente al IPC: la serie de

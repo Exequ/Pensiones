@@ -1,7 +1,6 @@
 import { useTituloPagina } from '../../app/useTituloPagina';
 import { Kicker } from '../../components/Kicker';
 import { Lead } from '../../components/Lead';
-import { MarginNote } from '../../components/MarginNote';
 import { antetituloSeccion, buscarSeccion } from '../secciones';
 import { ContenidoPagina } from '../historico/ContenidoPagina';
 import '../historico/Historico.css';
@@ -26,16 +25,6 @@ export default function CotizantesYPensionistas() {
           <h1>{seccion.titulo}</h1>
           <Lead>{seccion.resumen}</Lead>
         </header>
-        <MarginNote>
-          <p>
-            Cada gráfico lleva su tabla de datos y su fuente. Los datos derivados (cocientes,
-            índices) se señalan como tales.
-          </p>
-        </MarginNote>
-        <p className="hist-aviso">
-          Esta página describe datos publicados: qué se mide, cómo ha evolucionado y qué
-          definiciones existen. No contiene proyecciones.
-        </p>
         <OnThisPage entradas={INDICE} />
         <Evolucion />
         <Relacion />

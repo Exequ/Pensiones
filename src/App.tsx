@@ -12,7 +12,7 @@ const DesignLab = lazy(() => import('./design-lab/DesignLab'));
 /** «Fuentes» (con su catálogo, calculado al compilar) se carga solo si se visita. */
 const PaginaFuentes = lazy(() => import('./app/fuentes/PaginaFuentes'));
 
-/** «Registro de cambios» también se carga solo si se visita. */
+/** «Registro de cambios» también se carga solo si se visita (fase RT: la ruta sigue, sin enlaces). */
 const PaginaCambios = lazy(() => import('./app/cambios/PaginaCambios'));
 
 /** Aviso mientras se descarga el módulo de una página (carga perezosa). */

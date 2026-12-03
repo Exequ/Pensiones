@@ -140,7 +140,10 @@ describe('«Cotizantes y pensionistas»: pensión media en euros constantes', ()
     );
     expect(celdas2[1]).toBe(euros2(conMedia));
     // La fuente del deflactor aparece junto al gráfico y no se usa el deflactor del consumo de los hogares.
-    expect(f.textContent).toMatch(/no se usa el deflactor del consumo de los hogares/);
+    // Fase RT: el resto de la nota larga está en el «Cómo leerlo» plegado del mismo bloque.
+    expect(f.closest('.bloque-grafico')?.textContent).toMatch(
+      /no se usa el deflactor del consumo de los hogares/,
+    );
   });
 
   it('lleva las advertencias sobre la media', () => {

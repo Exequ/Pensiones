@@ -8,6 +8,8 @@ import { GraficoSeries } from '../../historico/GraficoSeries';
 import { entero } from '../../historico/formatos';
 import { datosR14 } from './datos-r14';
 import { fuentesDefinicionR14 } from './fuentes-r14';
+import { BloqueDefiniciones } from '../../historico/BloqueDefiniciones';
+import { Collapsible } from '../../../components/Collapsible';
 
 const GRUPOS = [
   { valor: 'espanola', etiqueta: 'Nacionalidad española' },
@@ -148,17 +150,21 @@ export default function CuerpoNacionalidad() {
           </p>
         }
       />
-      <div className="hist-definiciones">
+      <BloqueDefiniciones>
         <DefinitionById id="aportacion-por-nacionalidad" fuentes={fuentesDefinicionR14} />
-      </div>
+      </BloqueDefiniciones>
 
       <h3>Población y tasa de afiliación</h3>
       <p>
         La variación de los afiliados de cada grupo se reparte entre el cambio de su población
-        residente y el cambio de su tasa de afiliación (afiliados entre población). La población es
-        la del INE a uno de julio, de todas las edades. La tabla combina dos fuentes con
-        definiciones distintas; la definición recoge sus límites.
+        residente y el cambio de su tasa de afiliación (afiliados entre población).
       </p>
+      <Collapsible titulo="Más detalle">
+        <p>
+          La población es la del INE a uno de julio, de todas las edades. La tabla combina dos
+          fuentes con definiciones distintas; la definición recoge sus límites.
+        </p>
+      </Collapsible>
       <div className="hist-selector">
         <SegmentedPills
           leyenda="Grupo"
@@ -175,18 +181,20 @@ export default function CuerpoNacionalidad() {
         filas={filasTabla.filter((f) => f.variacion !== null)}
       />
       <SourceLine datos={fuentesTabla} titulo={tituloTabla} />
-      <div className="hist-definiciones">
+      <BloqueDefiniciones>
         <DefinitionById id="descomposicion-poblacion-por-tasa" fuentes={fuentesDefinicionR14} />
-      </div>
+      </BloqueDefiniciones>
 
       <h3>Afiliados y cotizantes</h3>
-      <p>
-        Los afiliados de este apartado no son cotizantes efectivos. La estadística de bases de
-        cotización del Régimen General de la Seguridad Social cuenta como cotizantes a las personas
-        que han cotizado al menos un día del mes, y clasifica las bases medias por tipo de contrato
-        y por jornada completa o parcial. Las fuentes de esta página no desglosan los afiliados por
-        contrato ni por jornada.
-      </p>
+      <p>Los afiliados de este apartado no son cotizantes efectivos.</p>
+      <Collapsible titulo="Más detalle">
+        <p>
+          La estadística de bases de cotización del Régimen General de la Seguridad Social cuenta
+          como cotizantes a las personas que han cotizado al menos un día del mes, y clasifica las
+          bases medias por tipo de contrato y por jornada completa o parcial. Las fuentes de esta
+          página no desglosan los afiliados por contrato ni por jornada.
+        </p>
+      </Collapsible>
       <SourceLine datos={n.notas.slice(2)} titulo="Afiliados y cotizantes" />
     </>
   );

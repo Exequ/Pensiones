@@ -67,7 +67,7 @@ describen qué hay dentro, sin cifras ni valoraciones:
 | «Cómo funciona»         | Tipos de pensión, Cómo se calcula, Reformas                               |
 | «El sistema por dentro» | Financiación y déficit, La «hucha», Cotizantes/pensionistas, Proyecciones |
 | «Comparar y contrastar» | Otros sistemas, Mitos y realidades                                        |
-| «Sobre la web»          | Metodología, Fuentes, Registro de cambios                                 |
+| «Sobre la web»          | Metodología, Fuentes (el «Registro de cambios» no se enlaza, fase RT)     |
 
 Los enlaces del menú usan el título corto de cada sección (`tituloNav`). El índice de cada página se
 llama «En esta página» (en «Mitos y realidades», «Afirmaciones») y sus entradas repiten exactamente el

@@ -17,6 +17,7 @@ import { TODAS_LAS_DIVISIONES } from './estado-url';
 import { DEFINICIONES_ESCALA_TIEMPO, fuentesDefinicionEscalaTiempo } from './fuentes-escala';
 import { NOTA_MAGNITUD, NotasDeLectura } from './Notas';
 import { leerImporte, tiempoEnFrase } from './formato-tiempo';
+import { BloqueDefiniciones } from '../historico/BloqueDefiniciones';
 
 /** Un millón de euros en euros: factor de unidades entre el importe propio y las series (en millones). */
 const EUROS_POR_MILLON = 1_000_000;
@@ -198,7 +199,7 @@ export default function CuerpoTiempo({ anio, concepto, onAnio, onConcepto }: Cue
       <ImportePropio />
 
       <h3>Definiciones</h3>
-      <div className="hist-definiciones">
+      <BloqueDefiniciones>
         {DEFINICIONES_ESCALA_TIEMPO.map((id) => (
           <DefinitionById key={id} id={id} fuentes={fuentesDefinicionEscalaTiempo} />
         ))}
@@ -206,7 +207,7 @@ export default function CuerpoTiempo({ anio, concepto, onAnio, onConcepto }: Cue
           id="gasto-pensiones-contributivas-con-complemento"
           fuentes={fuentesDefinicionEscalaTiempo}
         />
-      </div>
+      </BloqueDefiniciones>
     </div>
   );
 }

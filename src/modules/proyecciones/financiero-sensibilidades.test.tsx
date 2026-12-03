@@ -159,7 +159,8 @@ describe('tabla «Sensibilidades» del bloque financiero', () => {
       (c) => titulo.compareDocumentPosition(c) & Node.DOCUMENT_POSITION_FOLLOWING,
     )!;
     // El primer «Cómo leerlo» posterior al encabezado es el de las sensibilidades (el de los escenarios va antes).
-    expect(seccion.querySelector('.como-leerlo-etiqueta')).toHaveTextContent('Cómo leerlo');
+    // Fase RT: «Cómo leerlo» es un desplegable; su título es el `summary`.
+    expect(seccion.querySelector('summary')).toHaveTextContent('Cómo leerlo');
     const texto = seccion.textContent;
     expect(texto).toMatch(/Cada fila cambia solo una palanca/);
     expect(texto).toMatch(/Los casos no se\s+combinan/);

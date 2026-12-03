@@ -64,14 +64,19 @@ export function TarjetaSostenibilidad({ mito, indice, total }: TarjetaProps) {
       indice={indice}
       total={total}
       enlaces={[{ slug: 'proyecciones' }, { slug: 'financiacion-y-deficit' }, { slug: 'reformas' }]}
+      resumen={
+        <p>
+          Los datos permiten ver el gasto proyectado sobre el PIB en dos fuentes, el balance del
+          sistema en una y el criterio que fija la ley para activar un aumento automático de la
+          cotización del Mecanismo de Equidad Intergeneracional.
+        </p>
+      }
       medible={
         <p>
           «Sostenibilidad» no tiene una definición única: puede referirse al gasto sobre el PIB, al
           saldo del sistema, a la adecuación de las prestaciones o a la capacidad de financiación
-          con las reglas vigentes. Los datos permiten ver el gasto proyectado sobre el PIB en dos
-          fuentes, el balance del sistema en una y el criterio que fija la ley para activar un
-          aumento automático de la cotización del Mecanismo de Equidad Intergeneracional. Las
-          proyecciones no son predicciones: son escenarios con hipótesis explícitas.
+          con las reglas vigentes. Las proyecciones no son predicciones: son escenarios con
+          hipótesis explícitas.
         </p>
       }
     >
@@ -175,14 +180,19 @@ export function TarjetaNatalidad({ mito, indice, total }: TarjetaProps) {
       indice={indice}
       total={total}
       enlaces={[{ slug: 'proyecciones' }, { slug: 'cotizantes-y-pensionistas' }]}
-      medible={
+      resumen={
         <p>
           Los datos permiten ver cómo ha evolucionado el número medio de hijos por mujer, cómo lo
           proyectan el INE y la Comisión Europea y cómo evolucionan, en esas mismas proyecciones,
-          las tasas de dependencia. La dependencia demográfica (población por edades) y la
-          dependencia económica (población inactiva entre población empleada) no son lo mismo: la
-          segunda incorpora hipótesis de empleo. El gasto en pensiones depende además de la
-          mortalidad, la migración, el empleo, la productividad y las reglas de cálculo.
+          las tasas de dependencia.
+        </p>
+      }
+      medible={
+        <p>
+          La dependencia demográfica (población por edades) y la dependencia económica (población
+          inactiva entre población empleada) no son lo mismo: la segunda incorpora hipótesis de
+          empleo. El gasto en pensiones depende además de la mortalidad, la migración, el empleo, la
+          productividad y las reglas de cálculo.
         </p>
       }
     >

@@ -518,7 +518,7 @@
         },
         {
           "nombre": "Relación entre cotizantes y pensionistas (según los autores citados)",
-          "literal": "La cifra que da la tabla 7 del documento de los autores. Esta web no ha comprobado cómo la construyen, por lo que no la compara con el cociente de afiliados por pensión.",
+          "literal": "Cifra de la tabla 7 del documento de los autores; mide algo distinto del cociente de afiliados por pensión.",
           "datos": ["sistema/garvey-balance-actuarial.json#ratio-cotizantes-pensionistas-2018"]
         }
       ],

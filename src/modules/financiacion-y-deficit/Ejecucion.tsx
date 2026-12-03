@@ -13,6 +13,7 @@ import { datosFilasEjecucion, datosFinanciacion } from '../historico/datos-finan
 import { UnidadFinanciera, type Unidad } from './unidad';
 import { APARTADOS } from './apartados';
 import { DefinicionFinanciacion } from './DefinicionFinanciacion';
+import { BloqueDefiniciones } from '../historico/BloqueDefiniciones';
 
 /** Ingresos y gastos no financieros, composición de los ingresos y gasto en pensiones por clase. */
 export function Ejecucion({ unidad }: { unidad: Unidad }) {
@@ -63,16 +64,20 @@ export function Ejecucion({ unidad }: { unidad: Unidad }) {
         {APARTADOS.ejecucion.titulo}
       </h2>
       <p>
-        El Sistema de la Seguridad Social presenta su presupuesto con una clasificación económica de
-        ingresos y gastos. Las cifras de cada año son las de la ejecución a fin de ejercicio por
-        operaciones no financieras, es decir, sin activos ni pasivos financieros. Son importes
-        reconocidos en la contabilidad presupuestaria, no cobros ni pagos, y el gasto y su
-        financiación se presentan por separado:
+        Ejecución del presupuesto del Sistema de la Seguridad Social a fin de ejercicio, por
+        operaciones no financieras: importes reconocidos, no cobros ni pagos.
       </p>
-      <div className="hist-definiciones">
+      <BloqueDefiniciones>
+        <p>
+          El Sistema de la Seguridad Social presenta su presupuesto con una clasificación económica
+          de ingresos y gastos. Las cifras de cada año son las de la ejecución a fin de ejercicio
+          por operaciones no financieras, es decir, sin activos ni pasivos financieros. Son importes
+          reconocidos en la contabilidad presupuestaria, no cobros ni pagos, y el gasto y su
+          financiación se presentan por separado:
+        </p>
         <DefinicionFinanciacion id="derechos-reconocidos-netos" />
         <DefinicionFinanciacion id="gasto-frente-a-financiacion" />
-      </div>
+      </BloqueDefiniciones>
 
       <GraficoSeries
         titulo="Ingresos y gastos no financieros del Sistema"

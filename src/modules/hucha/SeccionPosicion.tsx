@@ -23,6 +23,7 @@ import { anioDeId, rangoDeId } from './rango';
 import { SelectorAnioInicio } from './SelectorAnioInicio';
 import { etiquetaTramo } from './tramos';
 import { APARTADOS } from './apartados';
+import { Collapsible } from '../../components/Collapsible';
 
 interface Anotacion {
   readonly anio: number;
@@ -251,13 +252,18 @@ export function SeccionPosicion() {
       </p>
       <p>
         Los préstamos del Estado, las transferencias del Estado y el Fondo de Reserva no son
-        partidas aditivas. Los préstamos son un pasivo a devolver (la deuda, según el Banco de
-        España, que atribuye su variación reciente a los préstamos del Estado); las transferencias
-        son un flujo no reembolsable; y el Fondo es un activo acumulado, a precio de adquisición.
-        Son fuentes distintas con las que se financia el mismo gasto del sistema, y sumarlas como si
-        fueran del mismo tipo mezcla un activo, un pasivo y un flujo. Por eso se ofrecen dos
-        lecturas separadas, cada una con su definición y su signo.
+        partidas aditivas.
       </p>
+      <Collapsible titulo="Más detalle">
+        <p>
+          Los préstamos son un pasivo a devolver (la deuda, según el Banco de España, que atribuye
+          su variación reciente a los préstamos del Estado); las transferencias son un flujo no
+          reembolsable; y el Fondo es un activo acumulado, a precio de adquisición. Son fuentes
+          distintas con las que se financia el mismo gasto del sistema, y sumarlas como si fueran
+          del mismo tipo mezcla un activo, un pasivo y un flujo. Por eso se ofrecen dos lecturas
+          separadas, cada una con su definición y su signo.
+        </p>
+      </Collapsible>
 
       <h3 id="fondo-menos-deuda">Primera lectura: Fondo menos deuda</h3>
       <DefinicionHucha id="fondo-menos-deuda" />
@@ -443,9 +449,14 @@ export function SeccionPosicion() {
       <p>
         La serie del Banco de España es la deuda PDE de las Administraciones de Seguridad Social: no
         desglosa por acreedor, pero el propio Banco atribuye su variación reciente a los préstamos
-        concedidos por el Estado. Las anotaciones recogen hechos con fuente que cambian cómo leer la
-        deuda y las transferencias acumuladas.
+        concedidos por el Estado.
       </p>
+      <Collapsible titulo="Más detalle">
+        <p>
+          Las anotaciones recogen hechos con fuente que cambian cómo leer la deuda y las
+          transferencias acumuladas.
+        </p>
+      </Collapsible>
       <GraficoSeries
         titulo="Deuda PDE de las Administraciones de Seguridad Social, saldo a fin de año"
         descripcion="Saldo al cierre de cada año de la deuda según el Protocolo de Déficit Excesivo. Las letras remiten a la tabla de anotaciones. Unidad: miles de millones de euros."

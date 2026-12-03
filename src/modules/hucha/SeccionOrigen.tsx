@@ -9,6 +9,7 @@ import { DefinicionHucha } from './DefinicionHucha';
 import { ID, ID23 } from './ids-datos';
 import { rangoDeId } from './rango';
 import { APARTADOS } from './apartados';
+import { Collapsible } from '../../components/Collapsible';
 
 type FilaClasificacion = {
   clasificacion: string;
@@ -184,15 +185,24 @@ export function SeccionOrigen() {
       <p>
         La tabla pone, para el mismo periodo, las cifras de la ejecución del presupuesto y las del
         Tribunal de Cuentas, con el periodo de su declaración anterior y con el de la más reciente.
-        No coinciden, y con los datos consultados no se puede conciliar una cifra con otra partida a
-        partida.
       </p>
+      <Collapsible titulo="Más detalle">
+        <p>
+          No coinciden, y con los datos consultados no se puede conciliar una cifra con otra partida
+          a partida.
+        </p>
+      </Collapsible>
       <p id="origen-clasificacion">
         Lo que sí consta es que los dos criterios de clasificación no son el mismo: la ejecución del
         presupuesto clasifica las transferencias por su origen y el Tribunal de Cuentas las cifra
-        por su finalidad. La causa completa de la diferencia entre las dos cifras no está verificada
-        con los datos consultados.
+        por su finalidad.
       </p>
+      <Collapsible titulo="Más detalle">
+        <p>
+          La causa completa de la diferencia entre las dos cifras no está verificada con los datos
+          consultados.
+        </p>
+      </Collapsible>
       <div className="hist-definiciones">
         <DataTable
           titulo="Importes del mismo periodo según la clasificación de cada fuente"

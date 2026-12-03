@@ -8,6 +8,7 @@ import { datosHucha, type FilaContraste2025 } from '../historico/datos-hucha';
 import { decimal2, entero } from '../historico/formatos';
 import { TABLA_CONTRASTE } from './ids-datos';
 import { APARTADOS } from './apartados';
+import { Collapsible } from '../../components/Collapsible';
 
 /** Partidas que se muestran, con su rótulo: (tabla, patrón de la partida de la liquidación, rótulo). */
 const PARTIDAS: readonly (readonly [string, RegExp, string])[] = [
@@ -87,21 +88,26 @@ export function SeccionContraste() {
       </h2>
       <p>
         Para el último ejercicio, la Seguridad Social publica la liquidación del presupuesto del
-        sistema en un documento y la ejecución al cierre de diciembre en otro. Esta sección compara
-        las dos, partida por partida. De las {entero(delUltimo.length)} cifras del ejercicio{' '}
-        {ultimo} que se pueden casar, coinciden {entero(delUltimo.filter((f) => f.coincide).length)}
-        ; en {anterior} coinciden {entero(delAnterior.filter((f) => f.coincide).length)} de{' '}
-        {entero(delAnterior.length)}, y las {entero(difieren.length)} que difieren son del capítulo
-        de transferencias corrientes de gastos
-        {totalContributivas ? (
-          <>
-            {' '}
-            (la suma de las prestaciones contributivas difiere en{' '}
-            {decimal2(totalContributivas.diferencia)} millones de euros)
-          </>
-        ) : null}
-        . Los datos no permiten atribuir esa diferencia a una causa.
+        sistema en un documento y la ejecución al cierre de diciembre en otro.
       </p>
+      <Collapsible titulo="Más detalle">
+        <p>
+          Esta sección compara las dos, partida por partida. De las {entero(delUltimo.length)}{' '}
+          cifras del ejercicio {ultimo} que se pueden casar, coinciden{' '}
+          {entero(delUltimo.filter((f) => f.coincide).length)} ; en {anterior} coinciden{' '}
+          {entero(delAnterior.filter((f) => f.coincide).length)} de {entero(delAnterior.length)}, y
+          las {entero(difieren.length)} que difieren son del capítulo de transferencias corrientes
+          de gastos{' '}
+          {totalContributivas ? (
+            <>
+              {' '}
+              (la suma de las prestaciones contributivas difiere en{' '}
+              {decimal2(totalContributivas.diferencia)} millones de euros){' '}
+            </>
+          ) : null}{' '}
+          . Los datos no permiten atribuir esa diferencia a una causa.
+        </p>
+      </Collapsible>
       <SegmentedPills<number>
         leyenda="Ejercicio"
         opciones={anios.map((a) => ({ valor: a, etiqueta: String(a) }))}

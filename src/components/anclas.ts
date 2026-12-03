@@ -39,12 +39,28 @@ export function movimientoReducido(): boolean {
 }
 
 /**
+ * Abre los desplegables (`<details>`) que contienen un elemento, del más externo al más interno, para
+ * que un enlace o un índice que apunta a contenido plegado lo muestre (fase RT). Devuelve cuántos ha
+ * abierto.
+ */
+export function abrirPlegablesQueContienen(elemento: Element): number {
+  const cerrados: HTMLDetailsElement[] = [];
+  for (let p = elemento.parentElement; p; p = p.parentElement) {
+    if (p instanceof HTMLDetailsElement && !p.open) cerrados.push(p);
+  }
+  if (elemento instanceof HTMLDetailsElement && !elemento.open) cerrados.unshift(elemento);
+  for (const d of cerrados.reverse()) d.open = true;
+  return cerrados.length;
+}
+
+/**
  * Desplaza la página hasta el elemento `id` y le pasa el foco, sin cambiar la dirección. Con
  * movimiento reducido, el desplazamiento es inmediato. Devuelve `false` si el elemento no existe.
  */
 export function irAEncabezado(id: string): boolean {
   const destino = document.getElementById(id);
   if (!destino) return false;
+  abrirPlegablesQueContienen(destino);
   if (!destino.hasAttribute('tabindex')) destino.setAttribute('tabindex', '-1');
   // jsdom no implementa `scrollIntoView`.
   if (typeof destino.scrollIntoView === 'function') {
