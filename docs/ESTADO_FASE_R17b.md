@@ -23,8 +23,11 @@ significado de una afirmación cambia.
 3. **Encabezados** sin saltos de nivel en «Mitos y realidades» y «Cómo se calcula».
 4. **Tablas anchas**: región con nombre, foco e indicación «Desplaza la tabla en horizontal…» solo
    cuando desbordan.
-5. **Objetivos táctiles** de 44 px de alto en los enlaces sueltos.
-6. **Pruebas permanentes** en `e2e/accesibilidad-r17b.spec.ts`: axe en las catorce rutas en los dos
+5. **Anclas**: el índice de una página larga deja el destino arriba aunque lo diferido alargue la
+   página durante el desplazamiento suave (antes la última tarjeta de «Mitos» quedaba fuera de la
+   pantalla).
+6. **Objetivos táctiles** de 44 px de alto en los enlaces sueltos.
+7. **Pruebas permanentes** en `e2e/accesibilidad-r17b.spec.ts`: axe en las catorce rutas en los dos
    estados (escritorio y 360 px), sin desbordes ni objetivos pequeños a 360, 390 y 768 px, tablas
    anchas con región e indicación, teclado en los desplegables (Tab, Intro, Espacio, foco visible de
    3 px y orden lógico en los anidados de «Reformas»), encabezados sin saltos y anclas que abren el

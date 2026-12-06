@@ -217,7 +217,9 @@ test.describe('teclado y lectores de pantalla en los desplegables (fase R17b)', 
           'a[href], button, summary, input, select, [tabindex="0"]',
         ),
       ].filter((x) => x.getClientRects().length > 0);
-      return lista.indexOf(el.querySelector<HTMLElement>('details summary') as HTMLElement);
+      return lista.indexOf(
+        el.querySelector<HTMLElement>(':scope details > summary') as HTMLElement,
+      );
     });
     expect(pasos).toBeGreaterThan(0);
     for (let i = 0; i < pasos; i += 1) await page.keyboard.press('Tab');
@@ -261,8 +263,9 @@ test.describe('anclas y enlaces compartibles (fase R17b)', () => {
   }) => {
     await page.goto(url('/como-se-calcula'));
     await esperarPagina(page);
-    const enlace = page.getByRole('link', { name: 'ver la lectura y su estado' }).first();
-    // El enlace puede estar plegado: se abre lo que lo contiene, como haría quien lee.
+    // El enlace puede estar plegado (fuera del árbol de accesibilidad): se busca por su texto y se abre
+    // lo que lo contiene, como haría quien lee.
+    const enlace = page.locator('a', { hasText: 'ver la lectura y su estado' }).first();
     await enlace.evaluate((el) => {
       for (let p = el.parentElement; p; p = p.parentElement)
         if (p instanceof HTMLDetailsElement) p.open = true;

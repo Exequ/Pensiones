@@ -59,6 +59,28 @@ export function abrirPlegablesQueContienen(elemento: Element): number {
  */
 export const EVENTO_DESTINO = 'pensiones:destino';
 
+/** Distancia máxima (px) desde arriba a la que se da por bien colocado el encabezado de destino. */
+export const MARGEN_SUPERIOR_ANCLA = 200;
+
+/**
+ * Fase R17b: si al terminar el desplazamiento suave el destino no ha quedado arriba (lo diferido que
+ * se carga al pasar por encima mueve el contenido), se recoloca de golpe una vez. Solo escucha el
+ * `scrollend` de ese desplazamiento: pasado el plazo, deja de escuchar y no mueve nada.
+ */
+function recolocarAlTerminar(destino: HTMLElement): void {
+  const recolocar = () => {
+    window.removeEventListener('scrollend', recolocar);
+    window.clearTimeout(plazo);
+    const arriba = destino.getBoundingClientRect().top;
+    if (arriba < 0 || arriba > MARGEN_SUPERIOR_ANCLA)
+      destino.scrollIntoView({ behavior: 'instant', block: 'start' });
+  };
+  const plazo = window.setTimeout(() => {
+    window.removeEventListener('scrollend', recolocar);
+  }, 3000);
+  window.addEventListener('scrollend', recolocar);
+}
+
 /**
  * Desplaza la página hasta el elemento `id` y le pasa el foco, sin cambiar la dirección. Con
  * movimiento reducido, el desplazamiento es inmediato. Devuelve `false` si el elemento no existe.
@@ -71,10 +93,9 @@ export function irAEncabezado(id: string): boolean {
   if (!destino.hasAttribute('tabindex')) destino.setAttribute('tabindex', '-1');
   // jsdom no implementa `scrollIntoView`.
   if (typeof destino.scrollIntoView === 'function') {
-    destino.scrollIntoView({
-      behavior: movimientoReducido() ? 'instant' : 'smooth',
-      block: 'start',
-    });
+    const suave = !movimientoReducido();
+    destino.scrollIntoView({ behavior: suave ? 'smooth' : 'instant', block: 'start' });
+    if (suave) recolocarAlTerminar(destino);
   }
   destino.focus({ preventScroll: true });
   return true;

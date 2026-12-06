@@ -1597,3 +1597,9 @@ aria-expanded aria-controls>` dentro, cuyo nombre es solo el del organismo; el n
 - **Etiquetas directas de las series a 360 px.** En los gráficos de series históricas las
   etiquetas largas se salían del SVG. `partirEtiqueta` las parte en líneas según el ancho disponible
   (estimación de 6,8 px por carácter a 13 px) y el gráfico reserva la altura de todas las líneas.
+- **Anclas en páginas largas.** Con desplazamiento suave, el índice «Afirmaciones» de «Mitos y
+  realidades» dejaba la última tarjeta unos dos mil píxeles por debajo de la pantalla (lo que se
+  carga al pasar por encima alarga la página durante el desplazamiento); el foco sí llegaba.
+  `irAEncabezado` escucha el `scrollend` de ese desplazamiento y, si el destino no ha quedado
+  arriba (a menos de `MARGEN_SUPERIOR_ANCLA` px), lo recoloca de golpe una vez. Con movimiento
+  reducido el salto ya era inmediato.
