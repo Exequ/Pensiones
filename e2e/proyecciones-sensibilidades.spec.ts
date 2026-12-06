@@ -82,9 +82,19 @@ test.describe('sensibilidades de M4 en «Proyecciones»', () => {
       return { desborda: raiz.scrollWidth > raiz.clientWidth };
     });
     expect(medidas).toEqual({ desborda: false });
-    // La tabla desplazable es un control con foco por teclado (no se corta sin remedio).
-    const region = bloque(page).getByRole('region', { name: /^Sensibilidades de M4 en / });
-    await expect(region).toHaveAttribute('tabindex', '0');
+    // La tabla, si es más ancha que su sitio, es una región con foco por teclado (no se corta sin
+    // remedio). Fase R17b: si cabe, no es región ni se alcanza con el tabulador (no hay nada que
+    // desplazar).
+    const marco = tabla(page).locator(
+      'xpath=ancestor::div[contains(@class,"tabla-datos-desplazable")][1]',
+    );
+    const desborda = await marco.evaluate((el) => el.scrollWidth > el.clientWidth + 1);
+    if (desborda) {
+      const region = bloque(page).getByRole('region', { name: /^Sensibilidades de M4 en / });
+      await expect(region).toHaveAttribute('tabindex', '0');
+    } else {
+      await expect(marco).not.toHaveAttribute('tabindex', '0');
+    }
   });
 
   test('cumple WCAG 2.1 AA (axe) con el selector en uso y los plegables abiertos', async ({

@@ -1,9 +1,6 @@
 import { useEffect } from 'react';
 import { useLocation } from 'react-router-dom';
-import { irAEncabezado } from './anclas';
-
-/** Distancia máxima (px) desde arriba a la que se da por bien colocado el encabezado de destino. */
-const MARGEN_SUPERIOR = 200;
+import { irAEncabezado, MARGEN_SUPERIOR_ANCLA } from './anclas';
 
 /**
  * Páginas que reciben enlaces a uno de sus apartados desde otra página (`InternalLink` con `pagina`):
@@ -19,7 +16,8 @@ export function useAnclaPendiente(): void {
     irAEncabezado(ancla);
     const id = window.setTimeout(() => {
       const arriba = document.getElementById(ancla)?.getBoundingClientRect().top;
-      if (arriba !== undefined && (arriba < 0 || arriba > MARGEN_SUPERIOR)) irAEncabezado(ancla);
+      if (arriba !== undefined && (arriba < 0 || arriba > MARGEN_SUPERIOR_ANCLA))
+        irAEncabezado(ancla);
     }, 400);
     return () => {
       window.clearTimeout(id);

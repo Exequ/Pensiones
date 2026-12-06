@@ -6,7 +6,15 @@ import { CATEGORICOS, CATEGORICOS_TEXTO, token } from '../../components/estiloGr
 import type { Dato } from '../../engine/esquema-datos';
 import { formatearNumero } from '../../engine/formato';
 import type { PuntoAnual } from '../../engine/series-historicas';
-import { GLIFOS_LINEA, TRAZO_ANOTACION, TRAZOS, ticksAnuales, tramoDelEje } from './grafico-series';
+import {
+  ANCHO_CARACTER_ETIQUETA,
+  GLIFOS_LINEA,
+  partirEtiqueta,
+  TRAZO_ANOTACION,
+  TRAZOS,
+  ticksAnuales,
+  tramoDelEje,
+} from './grafico-series';
 
 export interface SerieGrafico {
   /** Clave estable (columna de la tabla de datos). */
@@ -37,6 +45,9 @@ export interface RupturaGrafico {
 export type TipoGrafico = 'lineas' | 'barras-apiladas' | 'barras-agrupadas';
 
 const ALTO_ETIQUETA = 18;
+/** Tamaño (px) del texto de los gráficos (`estiloGrafico`) y separación de la etiqueta del eje. */
+const TAMANO_ETIQUETA = 13;
+const DESPLAZAMIENTO_ETIQUETA = 6;
 
 interface GraficoSeriesProps {
   titulo: string;
@@ -132,27 +143,42 @@ export function GraficoSeries({
     const anios = series.flatMap((s) => s.puntos.map((p) => p.anio));
     return ({ ancho }: { ancho: number }): Plot.PlotOptions => {
       const estrecho = ancho < 520;
+      const margenIzquierdo = estrecho ? 56 : 68;
+      // Fase R17b: cada etiqueta directa cabe en el ancho del gráfico; si no, ocupa varias líneas.
+      const maxCaracteres = Math.floor(
+        (ancho - margenIzquierdo - DESPLAZAMIENTO_ETIQUETA - 4) / ANCHO_CARACTER_ETIQUETA,
+      );
+      const lineasEtiqueta = series.map((s, i) => {
+        const glifo = tipo === 'lineas' ? (GLIFOS_LINEA[i] ?? '━') : '■';
+        return partirEtiqueta(`${glifo} ${s.etiqueta}`, maxCaracteres);
+      });
+      const totalLineas = lineasEtiqueta.reduce((n, l) => n + l.length, 0);
       const dominioY = tramoDelEje({
         series: series.map((s) => s.puntos.map((p) => p.valor)),
         apilado: tipo === 'barras-apiladas',
         incluirCero: cero,
-        alturaReservadaPx: 10 + ALTO_ETIQUETA * series.length,
+        alturaReservadaPx: 10 + ALTO_ETIQUETA * totalLineas,
         alturaTotalPx: alto - 64,
       });
+      let lineasAntes = 0;
       const etiquetas = series.map((s, i) => {
         const color = CATEGORICOS_TEXTO[s.color ?? i] ?? token('tinta');
-        const glifo = tipo === 'lineas' ? (GLIFOS_LINEA[i] ?? '━') : '■';
-        return Plot.text([`${glifo} ${s.etiqueta}`], {
+        const lineas = lineasEtiqueta[i] ?? [s.etiqueta];
+        const marca = Plot.text([lineas.join('\n')], {
           frameAnchor: 'top-left',
-          dx: 6,
-          dy: 4 + i * ALTO_ETIQUETA,
+          dx: DESPLAZAMIENTO_ETIQUETA,
+          dy: 4 + lineasAntes * ALTO_ETIQUETA,
           fill: color,
           fontWeight: 600,
           textAnchor: 'start',
+          lineAnchor: 'top',
+          lineHeight: ALTO_ETIQUETA / TAMANO_ETIQUETA,
         });
+        lineasAntes += lineas.length;
+        return marca;
       });
       const base: Plot.PlotOptions = {
-        marginLeft: estrecho ? 56 : 68,
+        marginLeft: margenIzquierdo,
         marginRight: etiquetasX ? 40 : 24,
         y: {
           label: unidadEje,

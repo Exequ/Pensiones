@@ -1,6 +1,6 @@
-import { useEffect } from 'react';
+import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
-import { irAEncabezado } from '../../components/anclas';
+import { EVENTO_DESTINO, irAEncabezado } from '../../components/anclas';
 import { Kicker } from '../../components/Kicker';
 import { Lead } from '../../components/Lead';
 import { MarginNote } from '../../components/MarginNote';
@@ -21,20 +21,76 @@ function tituloDePagina(ruta: string): string {
   return SECCIONES.find((s) => s.slug === ruta)?.tituloNav ?? ruta;
 }
 
-function Organismo({ organismo }: { readonly organismo: OrganismoCatalogo }) {
+/**
+ * Un organismo del catálogo, plegado (fase R17b). Patrón de acordeón de WAI-ARIA: el `<h2>` contiene
+ * un botón con `aria-expanded` y `aria-controls`, y el panel sigue en el DOM aunque esté cerrado. El
+ * número de fuentes va junto al encabezado (descripción del botón), fuera de él: el texto del `<h2>`
+ * es el nombre del organismo, el mismo que su entrada del índice. Toda la fila abre el desplegable. Así
+ * el encabezado se encuentra con la navegación por encabezados de cualquier lector de pantalla (un
+ * `<h2>` dentro de `<summary>` es HTML válido, pero el `summary` es un botón y algunos lectores
+ * aplanan lo que contiene) y el botón anuncia nombre y estado. El panel cerrado lleva
+ * `hidden="until-found"`: la búsqueda del navegador lo abre donde se admite (evento `beforematch`).
+ * Un enlace al ancla (índice «Organismos» o `?organismo=`) lo abre con el evento de `irAEncabezado`.
+ */
+function Organismo({
+  organismo,
+  abiertoAlCargar,
+}: {
+  readonly organismo: OrganismoCatalogo;
+  readonly abiertoAlCargar: boolean;
+}) {
   const ancla = anclaOrganismo(organismo.id);
+  const idPanel = `${ancla}-fuentes`;
+  const idCuenta = `${ancla}-cuenta`;
   const n = organismo.fuentes.length;
+  const [abierto, setAbierto] = useState(abiertoAlCargar);
+  const encabezado = useRef<HTMLHeadingElement>(null);
+  const panel = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    const h = encabezado.current;
+    const p = panel.current;
+    const abrir = () => {
+      setAbierto(true);
+    };
+    h?.addEventListener(EVENTO_DESTINO, abrir);
+    p?.addEventListener('beforematch', abrir);
+    return () => {
+      h?.removeEventListener(EVENTO_DESTINO, abrir);
+      p?.removeEventListener('beforematch', abrir);
+    };
+  }, []);
+
+  // React no admite aún el valor «until-found» de `hidden`: se pone a mano antes de pintar.
+  useLayoutEffect(() => {
+    const p = panel.current;
+    if (p === null) return;
+    if (abierto) p.removeAttribute('hidden');
+    else p.setAttribute('hidden', 'until-found');
+  }, [abierto]);
+
   return (
     <section className="fue-organismo" aria-labelledby={ancla}>
-      <details className="plegable fue-plegable" data-plegable="">
-        <summary className="fue-resumen">
-          <h2 id={ancla} tabIndex={-1}>
+      <div className="fue-cabecera" data-abierto={abierto ? '' : undefined}>
+        <h2 id={ancla} ref={encabezado} tabIndex={-1} className="fue-encabezado">
+          <button
+            type="button"
+            className="fue-resumen"
+            aria-expanded={abierto}
+            aria-controls={idPanel}
+            aria-describedby={idCuenta}
+            onClick={() => {
+              setAbierto((a) => !a);
+            }}
+          >
             {organismo.nombre}
-          </h2>{' '}
-          <span className="fue-cuenta">
-            {formatearNumero(n)} {n === 1 ? 'fuente' : 'fuentes'}
-          </span>
-        </summary>
+          </button>
+        </h2>
+        <span className="fue-cuenta" id={idCuenta}>
+          {formatearNumero(n)} {n === 1 ? 'fuente' : 'fuentes'}
+        </span>
+      </div>
+      <div id={idPanel} ref={panel} className="fue-panel" data-plegable-panel="">
         <div className="plegable-contenido">
           <p className="fue-organismo-meta">
             <Link
@@ -55,7 +111,7 @@ function Organismo({ organismo }: { readonly organismo: OrganismoCatalogo }) {
             </p>
           )}
         </div>
-      </details>
+      </div>
     </section>
   );
 }
@@ -138,7 +194,7 @@ export function ContenidoFuentes({ datos }: { readonly datos: CatalogoFuentes })
           <>
             <OnThisPage entradas={indice} titulo="Organismos" />
             {datos.organismos.map((o) => (
-              <Organismo key={o.id} organismo={o} />
+              <Organismo key={o.id} organismo={o} abiertoAlCargar={o.id === pedido} />
             ))}
           </>
         )}

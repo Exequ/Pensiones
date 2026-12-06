@@ -56,8 +56,11 @@
   margin: 0;
 }
 
+/* `.plegable-subtitulo`: subtítulo de un desplegable con el nivel que le toca en la página (fase R17b:
+   en «Mitos y realidades» eran `h4` tras un `h2`), con el aspecto de los `h4` de los desplegables. */
 .plegable-contenido h4,
-.plegable-contenido h5 {
+.plegable-contenido h5,
+.plegable-contenido .plegable-subtitulo {
   margin-top: var(--espacio-2);
   font-family: var(--fuente-interfaz);
   font-size: var(--texto-etiqueta-s);
@@ -65,6 +68,10 @@
   letter-spacing: var(--tracking-kicker);
   text-transform: uppercase;
   color: var(--color-tinta-2);
+}
+
+.plegable-contenido .plegable-subtitulo {
+  line-height: inherit;
 }
 
 .plegable-contenido ul,

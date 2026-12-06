@@ -10,6 +10,34 @@ export const TRAZO_ANOTACION = '2 3';
 /** Glifos de la etiqueta directa de cada línea, con el mismo trazo. */
 export const GLIFOS_LINEA = ['━', '╍', '┅', '╌', '┈'] as const;
 
+/**
+ * Ancho medio (px) de un carácter de las etiquetas directas (Public Sans seminegrita de 13 px), con
+ * margen: medido en Chromium, unos 6,3 px; se usa algo más para que la estimación no se quede corta.
+ */
+export const ANCHO_CARACTER_ETIQUETA = 6.8;
+
+/**
+ * Parte una etiqueta directa en líneas de como mucho `maxCaracteres` caracteres, por palabras (fase
+ * R17b: a 360 px algunas etiquetas se salían del gráfico). Una palabra más larga que el máximo va
+ * sola en su línea. Con un máximo menor que uno, devuelve la etiqueta entera.
+ */
+export function partirEtiqueta(texto: string, maxCaracteres: number): string[] {
+  const palabras = texto.split(/\s+/).filter((p) => p !== '');
+  if (maxCaracteres < 1 || palabras.length === 0) return [texto];
+  const lineas: string[] = [];
+  let actual = '';
+  for (const palabra of palabras) {
+    if (actual === '') actual = palabra;
+    else if (actual.length + 1 + palabra.length <= maxCaracteres) actual += ` ${palabra}`;
+    else {
+      lineas.push(actual);
+      actual = palabra;
+    }
+  }
+  lineas.push(actual);
+  return lineas;
+}
+
 /** Años enteros para el eje, con un paso que no supere `maximoMarcas` marcas; incluye el último año. */
 export function ticksAnuales(primero: number, ultimo: number, maximoMarcas: number): number[] {
   if (ultimo <= primero) return [primero];

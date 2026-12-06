@@ -5,31 +5,48 @@
   border-top: var(--grosor-filete) solid var(--color-tinta);
 }
 
-.fue-resumen {
+/* Fase R17b: el `<h2>` contiene el botón del desplegable (patrón de acordeón) y el número de fuentes
+   va al lado. Mismo aspecto que el `summary` anterior: nombre en la escala de `h2`, número de fuentes
+   en etiqueta y el indicador al final; toda la fila es pulsable (el `::before` del botón la cubre). */
+.fue-cabecera {
+  position: relative;
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   gap: var(--espacio-2);
   min-height: var(--objetivo-tactil);
-  cursor: pointer;
-  list-style: none;
 }
 
-.fue-resumen::-webkit-details-marker {
-  display: none;
-}
-
-.fue-resumen h2 {
+.fue-encabezado {
   margin: 0;
   min-width: 0;
-  overflow-wrap: anywhere;
 }
 
-.fue-resumen:hover h2 {
+.fue-resumen {
+  display: inline;
+  min-width: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  text-align: start;
+  overflow-wrap: anywhere;
+  cursor: pointer;
+}
+
+.fue-resumen::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+}
+
+.fue-cabecera:hover .fue-resumen {
   color: var(--color-acento);
 }
 
 .fue-cuenta {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--espacio-2);
   font-family: var(--fuente-interfaz);
   font-size: var(--texto-etiqueta);
   font-weight: var(--peso-semi);
@@ -37,19 +54,21 @@
   color: var(--color-apagado);
 }
 
-.fue-resumen::after {
+/* Indicador de estado (plegado o desplegado): no es decorativo. Va tras el número de fuentes, en el
+   color del nombre, como en el `summary` anterior. */
+.fue-cabecera::after {
   content: '';
   flex-shrink: 0;
   width: 0.4em;
   height: 0.4em;
   margin-top: -0.2em;
   margin-inline: 0.1em;
-  border-right: var(--grosor-filete) solid currentcolor;
-  border-bottom: var(--grosor-filete) solid currentcolor;
+  border-right: var(--grosor-filete) solid var(--color-tinta);
+  border-bottom: var(--grosor-filete) solid var(--color-tinta);
   transform: rotate(45deg);
 }
 
-.fue-plegable[open] > .fue-resumen::after {
+.fue-cabecera[data-abierto]::after {
   margin-top: 0.2em;
   transform: rotate(-135deg);
 }

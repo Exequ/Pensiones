@@ -51,7 +51,7 @@ export function EjemploPasoAPaso({
         <p>{ejemplo.descripcion}</p>
         <p className="como-ilustrativo">{ejemplosCalculo().nota}</p>
 
-        <h5>Qué entra</h5>
+        <h4 className="como-subtitulo">Qué entra</h4>
         <DataTable
           titulo={`Datos de entrada: ${ejemplo.titulo}`}
           ocultarTitulo
@@ -65,7 +65,7 @@ export function EjemploPasoAPaso({
           }))}
         />
 
-        <h5>Requisitos que se comprueban</h5>
+        <h4 className="como-subtitulo">Requisitos que se comprueban</h4>
         <DataTable
           titulo={`Requisitos: ${ejemplo.titulo}`}
           ocultarTitulo
@@ -87,7 +87,7 @@ export function EjemploPasoAPaso({
           titulo={`Normas de los requisitos: ${ejemplo.titulo}`}
         />
 
-        <h5>Cálculo paso a paso</h5>
+        <h4 className="como-subtitulo">Cálculo paso a paso</h4>
         <DataTable
           titulo={`Pasos del cálculo: ${ejemplo.titulo}`}
           ocultarTitulo
@@ -131,7 +131,7 @@ export function EjemploPasoAPaso({
         </p>
         {ejemplo.avisos.length > 0 ? (
           <>
-            <h5>Avisos del motor</h5>
+            <h4 className="como-subtitulo">Avisos del motor</h4>
             <ul className="como-avisos">
               {ejemplo.avisos.map((a) => (
                 <li key={a}>{quitarCitas(a)}</li>

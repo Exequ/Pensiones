@@ -106,6 +106,16 @@ a:hover {
 
 /* Utilidades */
 
+/* Enlace que va solo en su línea (no dentro de un texto): objetivo táctil de 44 px de alto. Fase R17b:
+   la regla estaba en la hoja de `UnderConstruction`, que no se carga en todas las páginas, y «Volver al
+   índice» medía 16 px de alto. */
+.enlace-volver,
+.enlace-suelto {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--objetivo-tactil);
+}
+
 .visualmente-oculto {
   position: absolute;
   width: 1px;

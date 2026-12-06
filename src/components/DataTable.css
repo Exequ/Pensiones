@@ -2,6 +2,15 @@
   overflow-x: auto;
 }
 
+/* Fase R17b: indicación de que la tabla se desplaza (solo cuando es más ancha que su sitio). */
+.tabla-datos-aviso {
+  margin: 0 0 var(--espacio-2);
+  font-family: var(--fuente-interfaz);
+  font-size: var(--texto-etiqueta-s);
+  line-height: var(--interlineado-etiqueta);
+  color: var(--color-apagado);
+}
+
 .tabla-datos table {
   width: 100%;
   border-collapse: collapse;

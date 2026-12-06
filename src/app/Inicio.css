@@ -53,6 +53,11 @@
 }
 
 .indice-seccion a {
+  /* Fase R17b: objetivo táctil de al menos 24 px de alto sin mover la maquetación (el relleno se
+     compensa con un margen negativo). */
+  display: inline-block;
+  padding-block: var(--espacio-1);
+  margin-block: calc(-1 * var(--espacio-1));
   color: var(--color-tinta);
   text-decoration: none;
 }

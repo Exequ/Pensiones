@@ -21,9 +21,3 @@
 .articulo > .seccion {
   margin-top: var(--espacio-5);
 }
-
-.enlace-volver {
-  display: inline-flex;
-  align-items: center;
-  min-height: var(--objetivo-tactil);
-}
