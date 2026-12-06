@@ -141,7 +141,7 @@ export function TarjetaIpc({ mito, indice, total }: TarjetaProps) {
         resumen={`Ver las normas de cada año de la revalorización (${d.revalorizacion.datos.length} datos)`}
       />
 
-      <h4>{`La regla de ${String(r.anio)} según el texto de la norma`}</h4>
+      <h3>{`La regla de ${String(r.anio)} según el texto de la norma`}</h3>
       <TablaConFuente
         titulo={`Revalorización de las pensiones en ${String(r.anio)} según el texto de las normas, sin porcentaje general`}
         columnas={[

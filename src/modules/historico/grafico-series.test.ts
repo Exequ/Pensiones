@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { ticksAnuales, tramoDelEje } from './grafico-series';
+import { partirEtiqueta, ticksAnuales, tramoDelEje } from './grafico-series';
 
 describe('ticksAnuales', () => {
   it('años enteros con paso uniforme y sin pasar del máximo de marcas', () => {
@@ -61,5 +61,28 @@ describe('tramoDelEje', () => {
 
   it('sin datos devuelve un tramo válido', () => {
     expect(tramoDelEje({ ...base, series: [] })).toEqual([0, 1]);
+  });
+});
+
+describe('partirEtiqueta', () => {
+  it('deja entera una etiqueta que cabe', () => {
+    expect(partirEtiqueta('■ Cotizaciones sociales', 40)).toEqual(['■ Cotizaciones sociales']);
+  });
+  it('parte por palabras sin pasar del máximo y sin perder texto', () => {
+    const texto = '■ Transferencias corrientes del Estado y OO. AA.';
+    const lineas = partirEtiqueta(texto, 20);
+    expect(lineas.length).toBeGreaterThan(1);
+    for (const l of lineas) expect(l.length).toBeLessThanOrEqual(20);
+    expect(lineas.join(' ')).toBe(texto);
+  });
+  it('una palabra más larga que el máximo va sola en su línea', () => {
+    expect(partirEtiqueta('a supercalifragilístico b', 5)).toEqual([
+      'a',
+      'supercalifragilístico',
+      'b',
+    ]);
+  });
+  it('con un máximo menor que uno devuelve la etiqueta entera', () => {
+    expect(partirEtiqueta('x y', 0)).toEqual(['x y']);
   });
 });

@@ -2,7 +2,8 @@ import { Collapsible } from './Collapsible';
 import { dividirNota } from '../engine/notas-plegables';
 import { textoPlanoDeNota } from './textoNota';
 import { useDentroDePlegable } from './plegable';
-import { useId, type ReactNode } from 'react';
+import { useId, useRef, type ReactNode } from 'react';
+import { useDesbordaHorizontal } from './useDesbordaHorizontal';
 import { formatearCelda, type TipoColumna, type ValorCelda } from './formatoCeldas';
 import './DataTable.css';
 
@@ -45,6 +46,12 @@ export function DataTable<F extends Record<string, ValorCelda>>({
   pie,
 }: DataTableProps<F>) {
   const idTitulo = useId();
+  const idAviso = useId();
+  const desplazable = useRef<HTMLDivElement>(null);
+  // Fase R17b: solo una tabla más ancha que la pantalla es una región con nombre, se alcanza con el
+  // tabulador (para desplazarla con las flechas) y lleva la indicación visible. Las demás no añaden
+  // regiones a la lista de puntos de referencia del lector de pantalla.
+  const desborda = useDesbordaHorizontal(desplazable);
   // Fase RT: de un pie largo se ve la primera frase; el resto va plegado («Notas sobre los datos»).
   const textoPie = typeof pie === 'string' ? pie : textoPlanoDeNota(pie);
   const dentro = useDentroDePlegable();
@@ -52,11 +59,22 @@ export function DataTable<F extends Record<string, ValorCelda>>({
     !dentro && textoPie !== null && textoPie.trim() !== '' ? dividirNota(textoPie) : null;
   return (
     <div className="tabla-datos">
+      {desborda ? (
+        <p className="tabla-datos-aviso" id={idAviso}>
+          Desplaza la tabla en horizontal para ver todas las columnas.
+        </p>
+      ) : null}
       <div
+        ref={desplazable}
         className="tabla-datos-desplazable"
-        role="region"
-        aria-labelledby={idTitulo}
-        tabIndex={0}
+        {...(desborda
+          ? {
+              role: 'region',
+              'aria-labelledby': idTitulo,
+              'aria-describedby': idAviso,
+              tabIndex: 0,
+            }
+          : {})}
       >
         <table>
           <caption id={idTitulo} className={ocultarTitulo ? 'visualmente-oculto' : undefined}>

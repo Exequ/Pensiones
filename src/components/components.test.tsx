@@ -178,6 +178,39 @@ describe('DataTable', () => {
     expect(celda).toHaveClass('num');
     expect(within(tabla).getByText('12,5 %')).toBeInTheDocument();
     expect(within(tabla).getByText('—')).toBeInTheDocument();
-    expect(screen.getByRole('region', { name: 'Casos' })).toHaveAttribute('tabindex', '0');
+    // Fase R17b: sin desborde (jsdom no maqueta), la tabla no es una región ni lleva indicación.
+    expect(screen.queryByRole('region', { name: 'Casos' })).toBeNull();
+    expect(screen.queryByText(/Desplaza la tabla en horizontal/)).toBeNull();
+  });
+
+  it('DataTable más ancha que su sitio: región con nombre, foco con el tabulador e indicación', () => {
+    const ancho = Object.getOwnPropertyDescriptor(HTMLElement.prototype, 'scrollWidth');
+    const visible = Object.getOwnPropertyDescriptor(HTMLElement.prototype, 'clientWidth');
+    Object.defineProperty(HTMLElement.prototype, 'scrollWidth', {
+      configurable: true,
+      get: () => 900,
+    });
+    Object.defineProperty(HTMLElement.prototype, 'clientWidth', {
+      configurable: true,
+      get: () => 300,
+    });
+    try {
+      render(
+        <DataTable
+          titulo="Casos anchos"
+          columnas={[{ clave: 'a', titulo: 'Caso' }]}
+          filas={[{ a: 'A' }]}
+        />,
+      );
+      const region = screen.getByRole('region', { name: 'Casos anchos' });
+      expect(region).toHaveAttribute('tabindex', '0');
+      const aviso = screen.getByText(
+        'Desplaza la tabla en horizontal para ver todas las columnas.',
+      );
+      expect(region.getAttribute('aria-describedby')).toBe(aviso.id);
+    } finally {
+      if (ancho) Object.defineProperty(HTMLElement.prototype, 'scrollWidth', ancho);
+      if (visible) Object.defineProperty(HTMLElement.prototype, 'clientWidth', visible);
+    }
   });
 });

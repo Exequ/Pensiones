@@ -1554,3 +1554,46 @@ presentación y redacción: ninguna cifra, serie, fuente ni significado cambia.
   `textoPlanoDeNota` no podía dividir la nota: pasa a cadena de texto, con el mismo contenido.
 - **Pruebas.** Nueva prueba de unidad (desplegable cerrado por organismo, enlaces y orden, cada
   ancla abre el suyo) y `e2e/fuentes-plegables.spec.ts` (índice, enlace compartible, axe y 360 px).
+
+## Fase R17b, accesibilidad y móvil (2026-12-06)
+
+Rama `fase/r17b-accesibilidad-movil`, desde `main` en bcc0e62 (PR #70; CI y despliegue en verde).
+Solo presentación, semántica y pruebas: ninguna cifra, serie, fuente ni significado cambia.
+
+- **Auditoría.** `scripts/auditar-accesibilidad.ts` recorre las catorce rutas a 1360, 768, 390 y
+  360 px, en estado inicial y con todos los desplegables abiertos: axe (WCAG 2.0, 2.1 y 2.2 A/AA y
+  buenas prácticas), desbordes, texto cortado, objetivos de menos de 24 × 24 px y contenedores
+  desplazables sin foco. Antes de la fase no había infracciones WCAG de axe; sí avisos de buena
+  práctica (`heading-order`, `landmark-unique`), objetivos pequeños y etiquetas de gráfico que
+  salían del SVG a 360 px. Tras la fase, cero en todo. La prueba permanente es
+  `e2e/accesibilidad-r17b.spec.ts` (los dos estados en todas las rutas, en escritorio y a 360 px).
+- **Fuentes: acordeón en vez de `<details>`.** El `<h2>` dentro de `<summary>` es HTML válido, pero
+  Chromium expone el `summary` como un botón y aplana su contenido: el encabezado deja de estar en
+  la navegación por encabezados de algunos lectores de pantalla, y el nombre del botón incluía el
+  número de fuentes. Se adopta el patrón de acordeón de WAI-ARIA: `<h2>` con un `<button
+aria-expanded aria-controls>` dentro, cuyo nombre es solo el del organismo; el número de fuentes
+  va fuera del encabezado y se asocia con `aria-describedby`. El panel cerrado lleva
+  `hidden="until-found"`, así que la búsqueda del navegador lo abre (evento `beforematch`), y
+  `irAEncabezado` emite `EVENTO_DESTINO` en el encabezado para que el índice «Organismos» y
+  `?organismo=` lo abran. El aspecto no cambia (toda la fila es pulsable; el cheurón es el mismo).
+- **Resto de desplegables: `<details>` nativo.** «Cómo leerlo», «Definiciones y límites», «Más
+  detalle» y los anidados de las fichas de «Reformas» no tienen encabezado dentro del `summary`;
+  Chromium los expone con nombre y estado (comprobado con el árbol de accesibilidad) y funcionan con
+  Intro, Espacio y Tab. Se dejan como están.
+- **Jerarquía de encabezados.** En «Mitos y realidades» los subtítulos plegados («Qué se puede
+  medir»…) pasan de `h4` a `h3` (no había `h3` entre el `h2` de la tarjeta y ellos), con la clase
+  `plegable-subtitulo` para conservar el aspecto; en la tarjeta del IPC el `h4` pasa a `h3` y toma el
+  estilo de `.mito h3` (cambio visual menor). En «Cómo se calcula» los `h5` del ejemplo paso a paso
+  pasan a `h4` con la clase `como-subtitulo`.
+- **Tablas anchas.** `DataTable` mide si la tabla desborda su marco (`useDesbordaHorizontal`, con
+  `ResizeObserver`). Solo entonces el marco es una región con nombre (el título de la tabla), entra
+  en el orden del tabulador y muestra encima «Desplaza la tabla en horizontal para ver todas las
+  columnas.». Antes todas las tablas eran regiones con foco, aunque cupieran: había regiones
+  repetidas con el mismo nombre (`landmark-unique`) y paradas de tabulador sin nada que desplazar.
+- **Objetivos táctiles.** Los enlaces sueltos (no dentro de un párrafo) alcanzan 44 px de alto con
+  la utilidad `.enlace-suelto` (antes `.enlace-volver`, ahora en `base.css`); los del índice de la
+  portada ganan relleno vertical compensado con margen negativo (la maqueta no se mueve). Los
+  enlaces dentro de un texto quedan fuera, como permite WCAG 2.5.8.
+- **Etiquetas directas de las series a 360 px.** En los gráficos de series históricas las
+  etiquetas largas se salían del SVG. `partirEtiqueta` las parte en líneas según el ancho disponible
+  (estimación de 6,8 px por carácter a 13 px) y el gráfico reserva la altura de todas las líneas.

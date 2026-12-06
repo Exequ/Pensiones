@@ -54,6 +54,12 @@ export function abrirPlegablesQueContienen(elemento: Element): number {
 }
 
 /**
+ * Evento que `irAEncabezado` lanza sobre el destino antes de llevar el foco: lo escucha un componente
+ * que pliega su contenido con estado propio (los organismos de «Fuentes», fase R17b) para abrirse.
+ */
+export const EVENTO_DESTINO = 'pensiones:destino';
+
+/**
  * Desplaza la página hasta el elemento `id` y le pasa el foco, sin cambiar la dirección. Con
  * movimiento reducido, el desplazamiento es inmediato. Devuelve `false` si el elemento no existe.
  */
@@ -61,6 +67,7 @@ export function irAEncabezado(id: string): boolean {
   const destino = document.getElementById(id);
   if (!destino) return false;
   abrirPlegablesQueContienen(destino);
+  destino.dispatchEvent(new Event(EVENTO_DESTINO));
   if (!destino.hasAttribute('tabindex')) destino.setAttribute('tabindex', '-1');
   // jsdom no implementa `scrollIntoView`.
   if (typeof destino.scrollIntoView === 'function') {

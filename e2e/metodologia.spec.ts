@@ -126,8 +126,21 @@ test.describe('página «Metodología»', () => {
     await abrirPagina(page);
     const regiones = page.locator('.tabla-datos-desplazable');
     expect(await regiones.count()).toBeGreaterThanOrEqual(12);
-    await regiones.first().focus();
-    await expect(regiones.first()).toBeFocused();
+    // Fase R17b: toda tabla más ancha que su sitio es una región con nombre y foco por teclado; las
+    // que caben no lo son. En móvil hay al menos una que se desplaza.
+    const estados = await regiones.evaluateAll((els) =>
+      els.map((el) => ({
+        desborda: el.scrollWidth > el.clientWidth + 1,
+        region: el.getAttribute('role') === 'region' && el.getAttribute('tabindex') === '0',
+      })),
+    );
+    for (const e of estados) expect(e.region).toBe(e.desborda);
+    const anchas = page.locator('.tabla-datos-desplazable[role="region"]');
+    if ((page.viewportSize()?.width ?? 0) < 960) expect(await anchas.count()).toBeGreaterThan(0);
+    if ((await anchas.count()) > 0) {
+      await anchas.first().focus();
+      await expect(anchas.first()).toBeFocused();
+    }
   });
 
   test('axe de la página completa, sin infracciones de WCAG AA', async ({ page }) => {

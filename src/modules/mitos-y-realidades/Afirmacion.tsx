@@ -79,17 +79,17 @@ export function Afirmacion({
       <Collapsible titulo="Definiciones y límites" className="mito-detalle">
         {medible ? (
           <>
-            <h4>Qué se puede medir</h4>
+            <h3 className="plegable-subtitulo">Qué se puede medir</h3>
             {medible}
           </>
         ) : null}
         {detalle ? (
           <>
-            <h4>Más detalle</h4>
+            <h3 className="plegable-subtitulo">Más detalle</h3>
             {detalle}
           </>
         ) : null}
-        <h4>Definiciones alternativas</h4>
+        <h3 className="plegable-subtitulo">Definiciones alternativas</h3>
         <div className="mito-definiciones">
           {mito.definiciones.map((d) =>
             d.definicionId === undefined ? (
@@ -101,7 +101,7 @@ export function Afirmacion({
             ),
           )}
         </div>
-        <h4>Qué no se puede concluir con los datos</h4>
+        <h3 className="plegable-subtitulo">Qué no se puede concluir con los datos</h3>
         <ul>
           {mito.noSePuedeConcluir.map((t) => (
             <li key={t}>{t}</li>
@@ -109,7 +109,7 @@ export function Afirmacion({
         </ul>
         {mito.faltan && mito.faltan.length > 0 ? (
           <>
-            <h4>Qué falta en los datos</h4>
+            <h3 className="plegable-subtitulo">Qué falta en los datos</h3>
             <ul>
               {mito.faltan.map((t) => (
                 <li key={t}>{t}</li>

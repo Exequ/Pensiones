@@ -20,7 +20,9 @@
   line-height: var(--interlineado-etiqueta);
 }
 
-.como-seccion h5 {
+/* `.como-subtitulo`: los apartados de los ejemplos (fase R17b: eran `h5` tras un `h3`). */
+.como-seccion h5,
+.como-seccion .como-subtitulo {
   letter-spacing: var(--tracking-kicker);
   text-transform: uppercase;
   color: var(--color-tinta-2);

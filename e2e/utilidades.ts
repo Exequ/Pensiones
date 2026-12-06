@@ -164,5 +164,12 @@ export async function abrirPlegables(page: Page): Promise<void> {
   await page.evaluate(() => {
     for (const d of document.querySelectorAll<HTMLDetailsElement>('details[data-plegable]'))
       d.open = true;
+    // Fase R17b: acordeones de «Fuentes» (botón con `aria-expanded` que controla un panel).
+    for (const b of document.querySelectorAll<HTMLButtonElement>(
+      'button[aria-expanded="false"][aria-controls]',
+    )) {
+      const panel = document.getElementById(b.getAttribute('aria-controls') ?? '');
+      if (panel?.hasAttribute('data-plegable-panel')) b.click();
+    }
   });
 }

@@ -44,7 +44,9 @@ export function SeccionPrestacion({ esquema }: { readonly esquema: Esquema }) {
       <h3 id={`${id}-quien`}>Quién la cobra</h3>
       <TextoDividido texto={esquema.quien} />
       <p className="texto-interfaz">
-        <Link to="/tipos-de-pension">Ver «Tipos de pensión»</Link>
+        <Link to="/tipos-de-pension" className="enlace-suelto">
+          Ver «Tipos de pensión»
+        </Link>
       </p>
 
       <h3 id={`${id}-esquema`}>Cómo se calcula, paso a paso</h3>
