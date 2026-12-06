@@ -34,7 +34,8 @@ async function esperarServidor(): Promise<void> {
 async function recorrer(page: Page): Promise<void> {
   for (let i = 0; i < 300; i += 1) {
     const fin = await page.evaluate(() => {
-      window.scrollBy(0, window.innerHeight);
+      // Sin desplazamiento suave (`scroll-behavior: smooth`): cada paso debe llegar de verdad.
+      window.scrollBy({ top: window.innerHeight, behavior: 'instant' });
       return window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 2;
     });
     await page.waitForTimeout(40);
@@ -43,7 +44,7 @@ async function recorrer(page: Page): Promise<void> {
   await page.waitForLoadState('networkidle');
   await page.waitForTimeout(300);
   await page.evaluate(() => {
-    window.scrollTo(0, 0);
+    window.scrollTo({ top: 0, behavior: 'instant' });
   });
 }
 
@@ -137,9 +138,13 @@ async function axe(page: Page): Promise<string[]> {
 async function principal(): Promise<void> {
   const salidaJson = process.argv[2];
   const anchos = (process.argv[3] ?? '1360,768,390,360').split(',').map(Number);
-  const servidor = spawn('npx', ['vite', 'preview', '--port', String(PUERTO), '--strictPort'], {
-    stdio: 'ignore',
-  });
+  const servidor = spawn(
+    'node_modules/.bin/vite',
+    ['preview', '--port', String(PUERTO), '--strictPort'],
+    {
+      stdio: 'ignore',
+    },
+  );
   const resultado: Record<string, Record<string, Record<string, string[]>>> = {};
   try {
     await esperarServidor();

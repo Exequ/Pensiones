@@ -22,7 +22,8 @@ const RUTAS_R17B = ['/', ...SECCIONES.map((s) => `/${s.slug}`), '/fuentes'] as c
 async function recorrer(page: Page): Promise<void> {
   for (let i = 0; i < 300; i += 1) {
     const fin = await page.evaluate(() => {
-      window.scrollBy(0, window.innerHeight);
+      // Sin desplazamiento suave (`scroll-behavior: smooth`): cada paso debe llegar de verdad.
+      window.scrollBy({ top: window.innerHeight, behavior: 'instant' });
       return window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 2;
     });
     if (fin) break;
@@ -30,7 +31,7 @@ async function recorrer(page: Page): Promise<void> {
   await page.waitForLoadState('networkidle');
   await expect(page.getByText(/^Cargando /)).toHaveCount(0);
   await page.evaluate(() => {
-    window.scrollTo(0, 0);
+    window.scrollTo({ top: 0, behavior: 'instant' });
   });
 }
 

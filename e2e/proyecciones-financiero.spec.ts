@@ -1,6 +1,14 @@
 import AxeBuilder from '@axe-core/playwright';
 import { expect, test, type Page } from '@playwright/test';
-import { abrirPlegables, comprobarFuente, esperarPagina, url, vigilar } from './utilidades.ts';
+import {
+  abrirPlegables,
+  comprobarFuente,
+  esperarPagina,
+  url,
+  vigilar,
+  cargarBloqueFinanciero,
+  abrirIndice,
+} from './utilidades.ts';
 
 const RUTA = '/proyecciones';
 const ENCABEZADO = /^Sistema financiero/;
@@ -17,6 +25,7 @@ async function abrirBloque(page: Page): Promise<void> {
   await page.goto(url(RUTA));
   await esperarPagina(page);
   await page.getByRole('heading', { name: ENCABEZADO }).waitFor();
+  await cargarBloqueFinanciero(page);
 }
 
 const bloque = (page: Page) =>
@@ -62,8 +71,29 @@ test.describe('bloque «Sistema financiero (M4)» de «Proyecciones»', () => {
     expect(trozos, 'el trozo del bloque no debe cargarse en otras páginas').toEqual([]);
     await page.goto(url(RUTA));
     await esperarPagina(page);
-    await page.getByRole('heading', { name: ENCABEZADO }).waitFor();
+    await page.waitForLoadState('networkidle');
+    // Fase R17b: al abrir la página el bloque no se descarga; su encabezado ya está (índice y lectores
+    // de pantalla) y el bloque llega al acercarse a él.
+    await expect(page.getByRole('heading', { name: ENCABEZADO })).toHaveCount(1);
+    expect(trozos, 'el trozo del bloque se descarga al acercarse a él').toEqual([]);
+    await cargarBloqueFinanciero(page);
     expect(trozos.length).toBeGreaterThan(0);
+  });
+
+  test('la entrada del índice carga el bloque y deja el foco en su encabezado', async ({
+    page,
+  }) => {
+    await page.goto(url(RUTA));
+    await esperarPagina(page);
+    const indice = await abrirIndice(page);
+    await indice.getByRole('link', { name: ENCABEZADO }).click();
+    const titulo = page.getByRole('heading', { name: ENCABEZADO });
+    await expect(page.getByText('Cargando el bloque financiero…')).toHaveCount(0, {
+      timeout: 30_000,
+    });
+    await expect(bloque(page).locator('figure.grafico').first()).toBeAttached();
+    await expect(titulo).toBeFocused();
+    await expect(titulo).toBeInViewport();
   });
 
   test('el selector de unidad del gasto cambia las curvas y señala el cambio de PIB', async ({
@@ -161,6 +191,8 @@ test.describe('bloque «Sistema financiero (M4)» de «Proyecciones»', () => {
       const titulo = page.getByRole('heading', { name: ENCABEZADO });
       await expect(titulo).toBeVisible();
       await expect(titulo).toBeInViewport();
+      // Fase R17b: el foco sigue al enlace (teclado y lectores de pantalla).
+      await expect(titulo).toBeFocused();
     });
   }
 

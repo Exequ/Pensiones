@@ -1603,3 +1603,45 @@ aria-expanded aria-controls>` dentro, cuyo nombre es solo el del organismo; el n
   `irAEncabezado` escucha el `scrollend` de ese desplazamiento y, si el destino no ha quedado
   arriba (a menos de `MARGEN_SUPERIOR_ANCLA` px), lo recoloca de golpe una vez. Con movimiento
   reducido el salto ya era inmediato.
+
+## Fase R17b, peso de carga y Zod (2026-12-06)
+
+Rama `fase/r17b-peso-carga`, desde `main` en d77dca8 (PR #71 fusionado; CI y despliegue en verde).
+
+- **Medida.** `scripts/medir-peso.ts` desplazaba la página con `scrollBy` y la hoja de estilos pide
+  `scroll-behavior: smooth` (si no se ha pedido movimiento reducido): cada paso interrumpía el
+  anterior y en las páginas largas el recorrido no llegaba al final, de modo que «tras recorrer»
+  no contaba todo lo diferido. Ahora el paso es instantáneo, igual en la auditoría de accesibilidad
+  y en `e2e/accesibilidad-r17b.spec.ts`. Los dos scripts lanzan `vite preview` directamente (con
+  `npx` quedaba vivo el servidor al terminar y la medida siguiente leía la compilación anterior).
+  Las medidas de antes se repiten con el script corregido sobre bcc0e62. Con el recorrido completo,
+  la auditoría encontró una etiqueta que salía del gráfico a 390 y 360 px en «Cotizantes y
+  pensionistas» (la de la ruptura de serie de orfandad, al final de la página): va a la izquierda de
+  la regla si cabe, si no a la derecha, y si no cabe en ningún lado se parte en líneas
+  (`colocarEtiquetaRegla`). Tras el cambio, cero hallazgos en las catorce rutas y los cuatro
+  anchos.
+- **«Proyecciones»: bloque financiero diferido de verdad.** Ya estaba en un trozo aparte
+  (`React.lazy`), pero se pedía al montar la página. Ahora se pide al acercarse (a 900 px de la
+  pantalla, `useCercaDeLaPantalla`) o cuando se llega por un enlace a él. Mientras, una reserva con
+  el mismo `h2` y su ancla (está en el índice y en la navegación por encabezados) y el aviso
+  «Cargando el bloque financiero…», con al menos una pantalla de alto para que la página no salte.
+  Si el foco está en el encabezado de la reserva, pasa al del bloque al cargarse. Al cargar: de
+  742,8 a 587,8 kB con gzip (−21 %) y de 48 a 43 peticiones. Las pruebas de neutralidad y de frases
+  meta del bloque siguen cubriéndolo: las de unidad lo montan entero y las de Playwright esperan a
+  que se cargue (`cargarBloqueFinanciero`).
+- **«Mitos y realidades»: no se difiere.** Lo pesado son los módulos de datos (fuentes de sistemas,
+  financiación, hucha, Ageing Report), que usa también el resumen visible de cada tarjeta; diferir
+  el contenido plegado no los quita de la carga inicial sin partir esos módulos, y el índice
+  «Afirmaciones», las anclas y la búsqueda del navegador necesitan las tarjetas en el DOM. El
+  ahorro sería pequeño frente al riesgo.
+- **«Cómo se calcula», «Otros sistemas» y «Cotizantes»: sin cambios.** En «Cómo se calcula» pesan
+  los supuestos y las tablas de supervivencia del motor, que usan los ejemplos calculados de la
+  página; «Otros sistemas» y «Cotizantes» ya difieren lo que está más abajo (el peso tras recorrer
+  es mayor que al cargar).
+- **Zod en la web: se queda; piloto en los scripts.** Quitar Zod de la compilación exigiría
+  cambiar la validación en tiempo de ejecución de unos cuarenta módulos de datos (y del motor de
+  definiciones, que importan muchas páginas); validar solo unos pocos ficheros en los scripts
+  no quita ni un byte mientras otro módulo lo importe. El piloto es útil por sí mismo:
+  `scripts/lib/esquemas-csv.ts` valida con Zod, en `npm run validate:data`, la cabecera, el tipo de
+  cada celda y las claves repetidas de tres CSV que la web lee tal cual (indicadores de Eurostat,
+  PAG de la OCDE y población por edad y sexo). No entra en `dist/`.

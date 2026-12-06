@@ -173,3 +173,15 @@ export async function abrirPlegables(page: Page): Promise<void> {
     }
   });
 }
+
+/**
+ * Fase R17b: el bloque «Sistema financiero» de «Proyecciones» se descarga al acercarse a él. Lleva su
+ * encabezado (que está siempre) a la pantalla y espera a que el bloque haya sustituido a su reserva.
+ */
+export async function cargarBloqueFinanciero(page: Page): Promise<void> {
+  const titulo = page.getByRole('heading', { name: /^Sistema financiero/ });
+  await titulo.scrollIntoViewIfNeeded();
+  await expect(page.getByText('Cargando el bloque financiero…')).toHaveCount(0, {
+    timeout: 30_000,
+  });
+}

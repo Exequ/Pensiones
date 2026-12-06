@@ -1,6 +1,6 @@
 import AxeBuilder from '@axe-core/playwright';
 import { expect, test, type Page } from '@playwright/test';
-import { esperarPagina, url, vigilar } from './utilidades.ts';
+import { esperarPagina, url, vigilar, cargarBloqueFinanciero } from './utilidades.ts';
 
 /**
  * Motor: cambios de la revisión actuarial 3. Lo que ve la persona: la lectura nueva de la salvaguarda
@@ -70,6 +70,7 @@ test.describe('Motor: cambios de la revisión actuarial 3', () => {
   }) => {
     await page.goto(url('/proyecciones'));
     await esperarPagina(page);
+    await cargarBloqueFinanciero(page);
     const tabla = page.getByRole('table', { name: /^Sensibilidades de M4 en / });
     await expect(tabla).toContainText(
       'tasas de afiliación y de cotización de las mujeres de 25 a 64 años igualan a las de los hombres de su tramo',

@@ -1,6 +1,6 @@
 import AxeBuilder from '@axe-core/playwright';
 import { expect, test, type Page } from '@playwright/test';
-import { esperarPagina, url, vigilar } from './utilidades.ts';
+import { esperarPagina, url, vigilar, cargarBloqueFinanciero } from './utilidades.ts';
 
 /**
  * Ajustes actuariales 3 (tercera tanda de la revisión actuarial): textos de las páginas tocadas.
@@ -37,6 +37,8 @@ test.describe('Ajustes actuariales 3: páginas tocadas', () => {
       await page.goto(url(ruta));
       await esperarPagina(page);
       await page.waitForLoadState('networkidle');
+      // Fase R17b: el bloque financiero se carga al acercarse a él; axe lo recorre también.
+      if (ruta === '/proyecciones') await cargarBloqueFinanciero(page);
       await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
       expect(registro.errores, 'errores de consola').toEqual([]);
       expect(registro.externas, 'peticiones a dominios externos').toEqual([]);
@@ -49,6 +51,7 @@ test.describe('Ajustes actuariales 3: páginas tocadas', () => {
       await page.goto(url(ruta));
       await esperarPagina(page);
       await page.waitForLoadState('networkidle');
+      if (ruta === '/proyecciones') await cargarBloqueFinanciero(page);
       const desborda = await page.evaluate(
         () => document.documentElement.scrollWidth > document.documentElement.clientWidth,
       );
@@ -111,6 +114,7 @@ test.describe('Ajustes actuariales 3: páginas tocadas', () => {
   }) => {
     await page.goto(url('/proyecciones'));
     await esperarPagina(page);
+    await cargarBloqueFinanciero(page);
     const tabla = page.getByRole('table', { name: /^Sensibilidades de M4 en / });
     await expect(tabla).toContainText('tasas de afiliación y de cotización de 55 a 64 años');
     await expect(tabla).toContainText('el número de pensiones de M3 no cambia');

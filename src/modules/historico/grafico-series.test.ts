@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { partirEtiqueta, ticksAnuales, tramoDelEje } from './grafico-series';
+import { colocarEtiquetaRegla, partirEtiqueta, ticksAnuales, tramoDelEje } from './grafico-series';
 
 describe('ticksAnuales', () => {
   it('años enteros con paso uniforme y sin pasar del máximo de marcas', () => {
@@ -84,5 +84,21 @@ describe('partirEtiqueta', () => {
   });
   it('con un máximo menor que uno devuelve la etiqueta entera', () => {
     expect(partirEtiqueta('x y', 0)).toEqual(['x y']);
+  });
+});
+
+describe('colocarEtiquetaRegla (fase R17b)', () => {
+  const texto = 'Cambio en el recuento de orfandad';
+  it('a la izquierda de la regla si cabe en una línea', () => {
+    expect(colocarEtiquetaRegla(texto, 400, 50)).toEqual({ lado: 'izquierda', lineas: [texto] });
+  });
+  it('a la derecha si a la izquierda no cabe y a la derecha sí', () => {
+    expect(colocarEtiquetaRegla(texto, 100, 400)).toEqual({ lado: 'derecha', lineas: [texto] });
+  });
+  it('partida en líneas en el lado con más sitio si no cabe en ninguno', () => {
+    const r = colocarEtiquetaRegla(texto, 150, 60);
+    expect(r.lado).toBe('izquierda');
+    expect(r.lineas.join(' ')).toBe(texto);
+    for (const l of r.lineas) expect(l.length).toBeLessThanOrEqual(Math.floor(150 / 6.8));
   });
 });

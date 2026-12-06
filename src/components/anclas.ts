@@ -76,7 +76,8 @@ function recolocarAlTerminar(destino: HTMLElement): void {
       destino.scrollIntoView({ behavior: 'instant', block: 'start' });
   };
   const plazo = window.setTimeout(() => {
-    window.removeEventListener('scrollend', recolocar);
+    // En las pruebas (jsdom) el entorno puede haberse desmontado ya cuando vence el plazo.
+    if (typeof window !== 'undefined') window.removeEventListener('scrollend', recolocar);
   }, 3000);
   window.addEventListener('scrollend', recolocar);
 }

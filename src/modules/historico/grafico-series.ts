@@ -38,6 +38,24 @@ export function partirEtiqueta(texto: string, maxCaracteres: number): string[] {
   return lineas;
 }
 
+/**
+ * Fase R17b: lado y líneas de la etiqueta de una regla vertical (ruptura de serie). Va a la izquierda
+ * de la regla si cabe en una línea; si no, a la derecha si allí cabe; si no cabe en ningún lado, se
+ * parte en líneas en el lado con más sitio. Los espacios son los píxeles libres a cada lado.
+ */
+export function colocarEtiquetaRegla(
+  texto: string,
+  espacioIzquierdaPx: number,
+  espacioDerechaPx: number,
+): { readonly lado: 'izquierda' | 'derecha'; readonly lineas: string[] } {
+  const caben = (px: number) => Math.floor(px / ANCHO_CARACTER_ETIQUETA);
+  if (texto.length <= caben(espacioIzquierdaPx)) return { lado: 'izquierda', lineas: [texto] };
+  if (texto.length <= caben(espacioDerechaPx)) return { lado: 'derecha', lineas: [texto] };
+  const lado = espacioIzquierdaPx >= espacioDerechaPx ? 'izquierda' : 'derecha';
+  const px = lado === 'izquierda' ? espacioIzquierdaPx : espacioDerechaPx;
+  return { lado, lineas: partirEtiqueta(texto, caben(px)) };
+}
+
 /** Años enteros para el eje, con un paso que no supere `maximoMarcas` marcas; incluye el último año. */
 export function ticksAnuales(primero: number, ultimo: number, maximoMarcas: number): number[] {
   if (ultimo <= primero) return [primero];
