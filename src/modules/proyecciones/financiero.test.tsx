@@ -46,6 +46,16 @@ describe('bloque «Sistema financiero (M4)»', () => {
     expect(
       await screen.findByRole('heading', { name: /^Sistema financiero/ }, { timeout: 40_000 }),
     ).toBeInTheDocument();
+    // Fase R17b: el encabezado está desde el principio (reserva); el bloque llega después.
+    expect(
+      await screen.findByRole(
+        'heading',
+        { name: /^Gasto en pensiones contributivas$/ },
+        { timeout: 40_000 },
+      ),
+    ).toBeInTheDocument();
+    expect(screen.queryByText('Cargando el bloque financiero…')).toBeNull();
+    expect(screen.getAllByRole('heading', { name: /^Sistema financiero/ })).toHaveLength(1);
     // Los bloques anteriores siguen ahí.
     expect(screen.getByRole('heading', { name: /^Cotizantes y bases/ })).toBeInTheDocument();
   }, 60_000);

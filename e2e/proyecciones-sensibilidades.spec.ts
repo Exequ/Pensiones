@@ -1,6 +1,6 @@
 import AxeBuilder from '@axe-core/playwright';
 import { expect, test, type Page } from '@playwright/test';
-import { esperarPagina, url, vigilar } from './utilidades.ts';
+import { esperarPagina, url, vigilar, cargarBloqueFinanciero } from './utilidades.ts';
 
 const RUTA = '/proyecciones';
 const ENCABEZADO = /^Sistema financiero/;
@@ -11,6 +11,7 @@ async function abrirBloque(page: Page): Promise<void> {
   await page.goto(url(RUTA));
   await esperarPagina(page);
   await page.getByRole('heading', { name: ENCABEZADO }).waitFor();
+  await cargarBloqueFinanciero(page);
 }
 
 const bloque = (page: Page) =>

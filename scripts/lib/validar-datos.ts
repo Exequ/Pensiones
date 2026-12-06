@@ -18,6 +18,7 @@ import {
   RegistroAfirmaciones,
   type ArchivoExtraccionPdf as TipoExtraccionPdf,
 } from '../../src/engine/esquema-datos.ts';
+import { ESQUEMAS_CSV, validarCsvConEsquema } from './esquemas-csv.ts';
 import { comprobarFormula, type ValorReferencia } from '../../src/engine/formulas.ts';
 
 export interface ErrorValidacion {
@@ -420,6 +421,18 @@ export async function validarDirectorio(
         fichero: path.relative(raiz, csv),
         ruta: '(csv)',
         mensaje: 'CSV sin JSON hermano con fuente, fecha de descarga y confianza',
+      });
+    }
+  }
+  // Fase R17b (piloto): filas de algunos CSV que la web lee tal cual, con esquemas Zod.
+  for (const [relativoCsv, esquema] of Object.entries(ESQUEMAS_CSV)) {
+    const csv = path.join(directorio, relativoCsv);
+    if (!existsSync(csv)) continue;
+    for (const e of validarCsvConEsquema(await readFile(csv, 'utf8'), esquema)) {
+      errores.push({
+        fichero: path.relative(raiz, csv),
+        ruta: e.linea > 0 ? `(csv) línea ${String(e.linea)}` : '(csv)',
+        mensaje: e.mensaje,
       });
     }
   }

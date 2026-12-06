@@ -46,7 +46,8 @@ async function esperarServidor(): Promise<void> {
 async function recorrer(page: Page): Promise<void> {
   for (let i = 0; i < 200; i += 1) {
     const fin = await page.evaluate(() => {
-      window.scrollBy(0, window.innerHeight);
+      // Sin desplazamiento suave (`scroll-behavior: smooth`): cada paso debe llegar de verdad.
+      window.scrollBy({ top: window.innerHeight, behavior: 'instant' });
       return window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 2;
     });
     await page.waitForTimeout(60);
@@ -95,9 +96,13 @@ async function medirRuta(page: Page, ruta: string): Promise<PesoRuta> {
 }
 
 async function principal(): Promise<void> {
-  const servidor = spawn('npx', ['vite', 'preview', '--port', String(PUERTO), '--strictPort'], {
-    stdio: 'ignore',
-  });
+  const servidor = spawn(
+    'node_modules/.bin/vite',
+    ['preview', '--port', String(PUERTO), '--strictPort'],
+    {
+      stdio: 'ignore',
+    },
+  );
   try {
     await esperarServidor();
     const navegador = await chromium.launch();

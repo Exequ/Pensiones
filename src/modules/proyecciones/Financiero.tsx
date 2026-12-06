@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useState, type RefObject } from 'react';
 import { useLocation } from 'react-router-dom';
 import { formatearPorcentaje } from '../../engine/formato';
 import { datosFinanciero } from './datos-financiero';
@@ -14,24 +14,43 @@ import { MODELO } from './ids-datos';
 import { ANCLA_FINANCIERO, ESCENARIO_BASE } from './ids-financiero';
 import { APARTADOS } from './apartados';
 import { TextoDividido } from '../../components/TextoDividido';
+import { irAEncabezado, MARGEN_SUPERIOR_ANCLA } from '../../components/anclas';
 
 /**
  * Bloque «Sistema financiero (M4)» de la página «Proyecciones» (Fase 5-B2). Se carga bajo demanda
  * (`lazy` en `Pagina.tsx`): arrastra la salida del modelo y los datos observados con los que se compara.
  */
-export default function Financiero() {
+export default function Financiero({
+  tituloEnfocadoRef,
+}: {
+  /** `true` si el encabezado de la reserva tenía el foco al llegar el bloque (`Pagina.tsx`). */
+  readonly tituloEnfocadoRef?: RefObject<boolean>;
+}) {
   const [escenario, setEscenario] = useState<string>(ESCENARIO_BASE);
   const d = datosFinanciero(escenario);
   const { state } = useLocation() as { state: { ancla?: string } | null };
   const ancla = state?.ancla;
 
   // Con HashRouter un ancla normal cambiaría de ruta: los enlaces de otras páginas llevan el ancla en el
-  // estado de la navegación y el bloque se desplaza a sí mismo cuando ya está cargado.
+  // estado de la navegación y el bloque se desplaza a sí mismo cuando ya está cargado. Fase R17b: además
+  // lleva el foco al encabezado (`irAEncabezado`), para que el teclado y el lector de pantalla sigan
+  // en el destino, y lo recoloca una vez si los gráficos, al dibujarse, lo han movido.
   useEffect(() => {
-    if (ancla === ANCLA_FINANCIERO) {
-      document.getElementById(ANCLA_FINANCIERO)?.scrollIntoView();
-    }
-  }, [ancla]);
+    // El encabezado de la reserva tenía el foco: se devuelve al del bloque, sin desplazar la página.
+    if (tituloEnfocadoRef?.current === true && ancla !== ANCLA_FINANCIERO)
+      document.getElementById(ANCLA_FINANCIERO)?.focus({ preventScroll: true });
+    if (tituloEnfocadoRef) tituloEnfocadoRef.current = false;
+    if (ancla !== ANCLA_FINANCIERO) return;
+    irAEncabezado(ANCLA_FINANCIERO);
+    const id = window.setTimeout(() => {
+      const arriba = document.getElementById(ANCLA_FINANCIERO)?.getBoundingClientRect().top;
+      if (arriba !== undefined && (arriba < 0 || arriba > MARGEN_SUPERIOR_ANCLA))
+        irAEncabezado(ANCLA_FINANCIERO);
+    }, 400);
+    return () => {
+      window.clearTimeout(id);
+    };
+  }, [ancla, tituloEnfocadoRef]);
 
   const g = formatearPorcentaje(d.escenario.g, { maxDecimales: 2 });
   const ipc = formatearPorcentaje(d.escenario.ipc, { maxDecimales: 2 });

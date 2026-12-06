@@ -46,3 +46,9 @@
 .proy-sensibilidades tbody th[scope='row'] {
   min-width: 16rem;
 }
+
+/* Fase R17b: reserva del bloque financiero diferido; alto aproximado para que, al cargarse, el
+   contenido de debajo no salte de golpe dentro de la pantalla. */
+.proy-financiero-reserva {
+  min-height: 100vh;
+}

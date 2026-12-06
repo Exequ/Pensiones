@@ -1,6 +1,13 @@
 import AxeBuilder from '@axe-core/playwright';
 import { expect, test, type Page } from '@playwright/test';
-import { comprobarFuente, esperarPagina, irPorMenu, url, vigilar } from './utilidades.ts';
+import {
+  comprobarFuente,
+  esperarPagina,
+  irPorMenu,
+  url,
+  vigilar,
+  cargarBloqueFinanciero,
+} from './utilidades.ts';
 
 const RUTA = '/proyecciones';
 
@@ -20,6 +27,7 @@ test.describe('página «Proyecciones»', () => {
     await page.goto(url(RUTA));
     await esperarPagina(page);
     await page.waitForLoadState('networkidle');
+    await cargarBloqueFinanciero(page);
 
     await expect(page.getByRole('heading', { level: 1 })).toHaveText('Proyecciones');
     await expect(page.getByText('En construcción')).toHaveCount(0);
@@ -143,7 +151,7 @@ test.describe('página «Proyecciones»', () => {
     await page.goto(url(RUTA));
     await esperarPagina(page);
     // El bloque financiero se carga bajo demanda: se espera a que esté para medir también sus controles.
-    await page.getByRole('heading', { name: /^Sistema financiero/ }).waitFor();
+    await cargarBloqueFinanciero(page);
     const pequenos = await page.evaluate(() =>
       [
         ...document.querySelectorAll<HTMLElement>(
@@ -163,7 +171,7 @@ test.describe('página «Proyecciones»', () => {
     test.setTimeout(120_000);
     await page.goto(url(RUTA));
     await esperarPagina(page);
-    await page.getByRole('heading', { name: /^Sistema financiero/ }).waitFor();
+    await cargarBloqueFinanciero(page);
     await page
       .getByRole('group', { name: 'Escenario demográfico' })
       .getByRole('radio', { name: 'migración -50 %' })

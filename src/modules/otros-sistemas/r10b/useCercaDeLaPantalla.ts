@@ -4,8 +4,11 @@ import { useEffect, useRef, useState } from 'react';
  * Devuelve `true` cuando el elemento está cerca de la zona visible (o enseguida, si el navegador no
  * tiene `IntersectionObserver`). Una vez cargado no se vuelve a descargar.
  */
-export function useCercaDeLaPantalla(): [boolean, React.RefObject<HTMLDivElement | null>] {
-  const ref = useRef<HTMLDivElement>(null);
+export function useCercaDeLaPantalla<T extends HTMLElement = HTMLDivElement>(): [
+  boolean,
+  React.RefObject<T | null>,
+] {
+  const ref = useRef<T>(null);
   const [cerca, setCerca] = useState(() => typeof IntersectionObserver === 'undefined');
   useEffect(() => {
     const el = ref.current;

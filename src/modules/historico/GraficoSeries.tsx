@@ -9,6 +9,7 @@ import type { PuntoAnual } from '../../engine/series-historicas';
 import {
   ANCHO_CARACTER_ETIQUETA,
   GLIFOS_LINEA,
+  colocarEtiquetaRegla,
   partirEtiqueta,
   TRAZO_ANOTACION,
   TRAZOS,
@@ -177,9 +178,10 @@ export function GraficoSeries({
         lineasAntes += lineas.length;
         return marca;
       });
+      const margenDerecho = etiquetasX ? 40 : 24;
       const base: Plot.PlotOptions = {
         marginLeft: margenIzquierdo,
-        marginRight: etiquetasX ? 40 : 24,
+        marginRight: margenDerecho,
         y: {
           label: unidadEje,
           domain: dominioY,
@@ -248,19 +250,29 @@ export function GraficoSeries({
                     rupturas.map((r) => r.anio - 0.5),
                     { stroke: token('acento'), strokeDasharray: TRAZO_ANOTACION },
                   ),
-                  Plot.text(
-                    rupturas.map((r) => ({ x: r.anio - 0.5, texto: r.etiqueta })),
-                    {
+                  // Fase R17b: la etiqueta no sale del gráfico en pantallas estrechas.
+                  ...rupturas.map((r) => {
+                    const anchoTrazado = ancho - margenIzquierdo - margenDerecho;
+                    const fraccion =
+                      maximo > minimo ? (r.anio - 0.5 - minimo) / (maximo - minimo) : 0.5;
+                    const { lado, lineas } = colocarEtiquetaRegla(
+                      r.etiqueta,
+                      fraccion * anchoTrazado - DESPLAZAMIENTO_ETIQUETA - 2,
+                      (1 - fraccion) * anchoTrazado + margenDerecho - DESPLAZAMIENTO_ETIQUETA - 2,
+                    );
+                    return Plot.text([{ x: r.anio - 0.5, texto: lineas.join('\n') }], {
                       x: 'x',
                       text: 'texto',
                       frameAnchor: 'bottom',
                       dy: -6,
-                      dx: -6,
-                      textAnchor: 'end',
+                      dx: lado === 'izquierda' ? -DESPLAZAMIENTO_ETIQUETA : DESPLAZAMIENTO_ETIQUETA,
+                      textAnchor: lado === 'izquierda' ? 'end' : 'start',
+                      lineAnchor: 'bottom',
+                      lineHeight: ALTO_ETIQUETA / TAMANO_ETIQUETA,
                       fill: token('acento'),
                       fontWeight: 600,
-                    },
-                  ),
+                    });
+                  }),
                 ]),
             ...etiquetas,
           ],
