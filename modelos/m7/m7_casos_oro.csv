@@ -1,0 +1,65 @@
+id,descripcion,magnitud,valor_esperado,tol_rel,tol_abs,origen,nota
+EX-A60,"Hombre INE 2020, ä_60 prepagable al 2 % real, α = 0",anualidad,17.962223781887364,1e-12,0,"Excel tema 4, hoja «Cálculo para ine 2020 h», celda L5",
+EX-A65,"Hombre INE 2020, ä_65 prepagable al 2 % real, α = 0",anualidad,15.39358693718021,1e-12,0,"Excel tema 4, hoja «Cálculo para ine 2020 h», celda B5",
+EX-A70,"Hombre INE 2020, ä_70 prepagable al 2 % real, α = 0",anualidad,12.817528568961455,1e-12,0,"Excel tema 4, hoja «Cálculo para ine 2020 h», celda Y5",
+EX-K60S,"Capital nocional a 60, sin dividendo por supervivencia (hombre, c = 24 %, r = 2 %)",capital_eur,312656.67395836057,1e-9,0,"Excel tema 4, hoja RESUMEN, celda B3",
+EX-P60S,"Pensión anual a 60, sin dividendo (hombre)",pension_anual_eur,17406.345548018133,1e-9,0,"Excel tema 4, hoja RESUMEN, celda B5",
+EX-K60D,"Capital nocional a 60, con dividendo por supervivencia (hombre, c = 24 %, r = 2 %)",capital_eur,331357.222939475,1e-9,0,"Excel tema 4, hoja RESUMEN, celda E3",
+EX-P60D,"Pensión anual a 60, con dividendo (hombre)",pension_anual_eur,18447.449879430125,1e-9,0,"Excel tema 4, hoja RESUMEN, celda E5",
+EX-K65S,"Capital nocional a 65, sin dividendo por supervivencia (hombre, c = 24 %, r = 2 %)",capital_eur,387358.22214671946,1e-9,0,"Excel tema 4, hoja RESUMEN, celda C3",
+EX-P65S,"Pensión anual a 65, sin dividendo (hombre)",pension_anual_eur,25163.610257147484,1e-9,0,"Excel tema 4, hoja RESUMEN, celda C5",
+EX-K65D,"Capital nocional a 65, con dividendo por supervivencia (hombre, c = 24 %, r = 2 %)",capital_eur,428822.9025733617,1e-9,0,"Excel tema 4, hoja RESUMEN, celda F3",
+EX-P65D,"Pensión anual a 65, con dividendo (hombre)",pension_anual_eur,27857.24369007353,1e-9,0,"Excel tema 4, hoja RESUMEN, celda F5",
+EX-K70S,"Capital nocional a 70, sin dividendo por supervivencia (hombre, c = 24 %, r = 2 %)",capital_eur,469757.73332370835,1e-9,0,"Excel tema 4, hoja RESUMEN, celda D3","Valor CORREGIDO. El Excel da K = 469554.670360 y P = 36633.791595: en la fila 39 (edad 50) el producto de capitalización omite un factor 1,02 (acaba en AA57 y no en AA58). Comprobación: modelo − 0,24·W50·(1,02^20 − 1,02^19) = valor del Excel."
+EX-P70S,"Pensión anual a 70, sin dividendo (hombre)",pension_anual_eur,36649.63419400989,1e-9,0,"Excel tema 4, hoja RESUMEN, celda D5","Valor CORREGIDO. El Excel da K = 469554.670360 y P = 36633.791595: en la fila 39 (edad 50) el producto de capitalización omite un factor 1,02 (acaba en AA57 y no en AA58). Comprobación: modelo − 0,24·W50·(1,02^20 − 1,02^19) = valor del Excel."
+EX-K70D,"Capital nocional a 70, con dividendo por supervivencia (hombre, c = 24 %, r = 2 %)",capital_eur,557013.554096596,1e-9,0,"Excel tema 4, hoja RESUMEN, celda G3","Valor CORREGIDO. El Excel da K = 556770.086855 y P = 43438.177950: en la fila 39 (edad 50) el producto de capitalización omite un factor 1,02 (acaba en AA57 y no en AA58). Comprobación: modelo − 0,24·W50·(1,02^20 − 1,02^19)/20p50 = valor del Excel."
+EX-P70D,"Pensión anual a 70, con dividendo (hombre)",pension_anual_eur,43457.17281609525,1e-9,0,"Excel tema 4, hoja RESUMEN, celda G5","Valor CORREGIDO. El Excel da K = 556770.086855 y P = 43438.177950: en la fila 39 (edad 50) el producto de capitalización omite un factor 1,02 (acaba en AA57 y no en AA58). Comprobación: modelo − 0,24·W50·(1,02^20 − 1,02^19)/20p50 = valor del Excel."
+EX-SM65,Salario medio de carrera 20-64,eur,23858.979641108086,1e-12,0,"Excel tema 4, hoja RESUMEN, C6",
+EX-US65,Último salario (edad 64),eur,33033.469361997304,1e-12,0,"Excel tema 4, hoja RESUMEN, C7",
+EX-DIV60,Efecto dividendo a 60 (K con / K sin − 1),ratio,0.059811769710071516,1e-9,0,"Excel tema 4, hoja RESUMEN, E10",
+EX-DIV65,Efecto dividendo a 65,ratio,0.1070447922774096,1e-9,0,"Excel tema 4, hoja RESUMEN, F10",
+EX-DIV70,Efecto dividendo a 70 (corregido),ratio,0.18574642753727688,1e-9,0,"Excel tema 4, hoja RESUMEN, G10","El Excel da 0,185740707 con el error de la fila 39"
+EX-ANT60,"Pensión a 60 / pensión a 65, sin dividendo",ratio,0.6917268774290456,1e-9,0,"Excel tema 4, hoja RESUMEN, L3",
+EX-EFAH60,"Efecto ahorro a 60 (K60 / K65, sin dividendo)",ratio,0.8071512519487344,1e-9,0,"Excel tema 4, hoja RESUMEN, L4",
+EX-EFAC60,Efecto actuarial a 60 (ä65 / ä60),ratio,0.8569978374672461,1e-12,0,"Excel tema 4, hoja RESUMEN, L5",
+EX-PM60S,"Mujer, pensión a 60, sin dividendo",pension_anual_eur,15037.977283829094,1e-9,0,"Excel tema 4, hoja RESUMEN, B17","Necesita la tabla INE 2020 mujeres (no está en el Excel: vínculo externo [1]). Tolerancia 1e-9 si la tabla del repo coincide con la del Excel; si no, documentar la diferencia."
+EX-PM65S,"Mujer, pensión a 65, sin dividendo",pension_anual_eur,21392.014716349775,1e-9,0,"Excel tema 4, hoja RESUMEN, C17","Necesita la tabla INE 2020 mujeres (no está en el Excel: vínculo externo [1]). Tolerancia 1e-9 si la tabla del repo coincide con la del Excel; si no, documentar la diferencia."
+EX-PM70S,"Mujer, pensión a 70, sin dividendo (corregida)",pension_anual_eur,30777.71576337084,1e-9,0,"Excel tema 4, hoja RESUMEN, D17","El Excel da 30.764,41 con el mismo error de la fila 39. ä70 de mujeres implícito: 15,262917"
+EX-PM60D,"Mujer, pensión a 60, con dividendo",pension_anual_eur,15485.152521493294,1e-9,0,"Excel tema 4, hoja RESUMEN, E17","Necesita la tabla INE 2020 mujeres (no está en el Excel: vínculo externo [1]). Tolerancia 1e-9 si la tabla del repo coincide con la del Excel; si no, documentar la diferencia."
+EX-PM65D,"Mujer, pensión a 65, con dividendo",pension_anual_eur,22455.916622666522,1e-9,0,"Excel tema 4, hoja RESUMEN, F17","Necesita la tabla INE 2020 mujeres (no está en el Excel: vínculo externo [1]). Tolerancia 1e-9 si la tabla del repo coincide con la del Excel; si no, documentar la diferencia."
+EX-PM70D,"Mujer, pensión a 70, con dividendo",pension_anual_eur,33242.210920058664,6e-4,0,"Excel tema 4, hoja RESUMEN, G17","Necesita la tabla INE 2020 mujeres (no está en el Excel: vínculo externo [1]). Tolerancia 1e-9 si la tabla del repo coincide con la del Excel; si no, documentar la diferencia. Valor del Excel con el error de la fila 39: comprobar modelo − ΔP(error) = valor."
+DV-TA60S,TIR a priori de la pensión del Excel a 60 sin dividendo,tir,0.018084707505022384,0,1e-9,Derivado con m7_ref_excel.py (no figura en el Excel),Identidad: con dividendo debe salir 2 % exacto
+DV-TJ60S,TIR a la jubilación de la pensión del Excel a 60 sin dividendo,tir,0.02,0,1e-9,Derivado con m7_ref_excel.py (no figura en el Excel),Identidad: sin dividendo debe salir 2 % exacto
+DV-MA60S,"MWR a priori al 2 % real, pensión a 60 sin dividendo",mwr,0.9435637804565672,1e-9,0,Derivado con m7_ref_excel.py (no figura en el Excel),
+DV-MJ60S,"MWR a la jubilación al 2 % real, pensión a 60 sin dividendo",mwr,1.0,1e-9,0,Derivado con m7_ref_excel.py (no figura en el Excel),
+DV-TA60D,TIR a priori de la pensión del Excel a 60 con dividendo,tir,0.02,0,1e-9,Derivado con m7_ref_excel.py (no figura en el Excel),Identidad: con dividendo debe salir 2 % exacto
+DV-TJ60D,TIR a la jubilación de la pensión del Excel a 60 con dividendo,tir,0.021923744312243802,0,1e-9,Derivado con m7_ref_excel.py (no figura en el Excel),Identidad: sin dividendo debe salir 2 % exacto
+DV-MA60D,"MWR a priori al 2 % real, pensión a 60 con dividendo",mwr,1.0,1e-9,0,Derivado con m7_ref_excel.py (no figura en el Excel),
+DV-MJ60D,"MWR a la jubilación al 2 % real, pensión a 60 con dividendo",mwr,1.0598117697100715,1e-9,0,Derivado con m7_ref_excel.py (no figura en el Excel),
+DV-TA65S,TIR a priori de la pensión del Excel a 65 sin dividendo,tir,0.01675799067716071,0,1e-9,Derivado con m7_ref_excel.py (no figura en el Excel),Identidad: con dividendo debe salir 2 % exacto
+DV-TJ65S,TIR a la jubilación de la pensión del Excel a 65 sin dividendo,tir,0.02,0,1e-9,Derivado con m7_ref_excel.py (no figura en el Excel),Identidad: sin dividendo debe salir 2 % exacto
+DV-MA65S,"MWR a priori al 2 % real, pensión a 65 sin dividendo",mwr,0.9033058165088359,1e-9,0,Derivado con m7_ref_excel.py (no figura en el Excel),
+DV-MJ65S,"MWR a la jubilación al 2 % real, pensión a 65 sin dividendo",mwr,1.0,1e-9,0,Derivado con m7_ref_excel.py (no figura en el Excel),
+DV-TA65D,TIR a priori de la pensión del Excel a 65 con dividendo,tir,0.02,0,1e-9,Derivado con m7_ref_excel.py (no figura en el Excel),Identidad: con dividendo debe salir 2 % exacto
+DV-TJ65D,TIR a la jubilación de la pensión del Excel a 65 con dividendo,tir,0.02325128251477509,0,1e-9,Derivado con m7_ref_excel.py (no figura en el Excel),Identidad: sin dividendo debe salir 2 % exacto
+DV-MA65D,"MWR a priori al 2 % real, pensión a 65 con dividendo",mwr,1.0,1e-9,0,Derivado con m7_ref_excel.py (no figura en el Excel),
+DV-MJ65D,"MWR a la jubilación al 2 % real, pensión a 65 con dividendo",mwr,1.1070447922774096,1e-9,0,Derivado con m7_ref_excel.py (no figura en el Excel),
+DV-TA70S,TIR a priori de la pensión del Excel a 70 sin dividendo,tir,0.014771960339840011,0,1e-9,Derivado con m7_ref_excel.py (no figura en el Excel),Identidad: con dividendo debe salir 2 % exacto
+DV-TJ70S,TIR a la jubilación de la pensión del Excel a 70 sin dividendo,tir,0.02,0,1e-9,Derivado con m7_ref_excel.py (no figura en el Excel),Identidad: sin dividendo debe salir 2 % exacto
+DV-MA70S,"MWR a priori al 2 % real, pensión a 70 sin dividendo",mwr,0.8433506327967094,1e-9,0,Derivado con m7_ref_excel.py (no figura en el Excel),
+DV-MJ70S,"MWR a la jubilación al 2 % real, pensión a 70 sin dividendo",mwr,1.0,1e-9,0,Derivado con m7_ref_excel.py (no figura en el Excel),
+DV-TA70D,TIR a priori de la pensión del Excel a 70 con dividendo,tir,0.02,0,1e-9,Derivado con m7_ref_excel.py (no figura en el Excel),Identidad: con dividendo debe salir 2 % exacto
+DV-TJ70D,TIR a la jubilación de la pensión del Excel a 70 con dividendo,tir,0.025218191894691704,0,1e-9,Derivado con m7_ref_excel.py (no figura en el Excel),Identidad: sin dividendo debe salir 2 % exacto
+DV-MA70D,"MWR a priori al 2 % real, pensión a 70 con dividendo",mwr,1.0,1e-9,0,Derivado con m7_ref_excel.py (no figura en el Excel),
+DV-MJ70D,"MWR a la jubilación al 2 % real, pensión a 70 con dividendo",mwr,1.1857464275372769,1e-9,0,Derivado con m7_ref_excel.py (no figura en el Excel),
+DV-MA65S-0,"MWR a priori, pensión a 65 sin dividendo, descuento 0% real",mwr,1.673029596755422,1e-9,0,Derivado con m7_ref_excel.py (no figura en el Excel),
+DV-MJ65S-0,"MWR a la jubilación, pensión a 65 sin dividendo, descuento 0% real",mwr,1.8399670540631232,1e-9,0,Derivado con m7_ref_excel.py (no figura en el Excel),
+DV-MA65S-1,"MWR a priori, pensión a 65 sin dividendo, descuento 1% real",mwr,1.233329397597502,1e-9,0,Derivado con m7_ref_excel.py (no figura en el Excel),
+DV-MJ65S-1,"MWR a la jubilación, pensión a 65 sin dividendo, descuento 1% real",mwr,1.360960669166562,1e-9,0,Derivado con m7_ref_excel.py (no figura en el Excel),
+DV-MA65S-3,"MWR a priori, pensión a 65 sin dividendo, descuento 3% real",mwr,0.6571211587117604,1e-9,0,Derivado con m7_ref_excel.py (no figura en el Excel),
+DV-MJ65S-3,"MWR a la jubilación, pensión a 65 sin dividendo, descuento 3% real",mwr,0.7296724594619152,1e-9,0,Derivado con m7_ref_excel.py (no figura en el Excel),
+DV-VIU1,"Anualidad reversionaria ä_65|63 al 2 % (k ≥ 1), tabla de hombres para ambos (solo prueba)",anualidad,3.95982699516334,1e-12,0,Derivado con m7_ref_excel.py (no figura en el Excel),Debe coincidir con ä_63 − ä_65:63 (vidas independientes)
+DV-VIU2,"MWR a la jubilación al 2 % de la pensión a 65 sin dividendo con viudedad del 52 % (BR = pensión, cónyuge 2 años menor, misma tabla)",mwr,1.1337641477511364,1e-9,0,Derivado con m7_ref_excel.py (no figura en el Excel),
+PN-KTOT,Factor k sobre q_x (65+) de INE 2020 hombres que reproduce la pensión de pensionistas TOT del tema 4,factor,0.6610177188826525,0,1e-6,Derivado con m7_ref_excel.py (no figura en el Excel),"Objetivo: pensión a 65 sin dividendo = 22111.75 € (tema 4, tablas VVRP15-20, cifra tomada del resumen ANALISIS_TEMARIO_MASTER: verificar en la diapositiva)"
+PN-KQ1,Factor k sobre q_x (65+) de INE 2020 hombres que reproduce la pensión de pensionistas Q1 del tema 4,factor,0.8548658538710141,0,1e-6,Derivado con m7_ref_excel.py (no figura en el Excel),"Objetivo: pensión a 65 sin dividendo = 23915.53 € (tema 4, tablas VVRP15-20, cifra tomada del resumen ANALISIS_TEMARIO_MASTER: verificar en la diapositiva)"
+PN-KQ4,Factor k sobre q_x (65+) de INE 2020 hombres que reproduce la pensión de pensionistas Q4 del tema 4,factor,0.5626227980551961,0,1e-6,Derivado con m7_ref_excel.py (no figura en el Excel),"Objetivo: pensión a 65 sin dividendo = 21113.69 € (tema 4, tablas VVRP15-20, cifra tomada del resumen ANALISIS_TEMARIO_MASTER: verificar en la diapositiva)"
