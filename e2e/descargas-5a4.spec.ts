@@ -139,7 +139,7 @@ test.describe('«Mitos y realidades»: la regla de 2011 en la tarjeta del IPC', 
     await abrir(page, '/mitos-y-realidades');
     const t = page.locator(TARJETA_IPC);
     const tabla = t.locator('table', {
-      has: page.locator('caption', { hasText: /sin porcentaje general/ }),
+      has: page.locator('caption', { hasText: /general nula y excepciones/ }),
     });
     await expect(tabla).toHaveCount(1);
     await expect(tabla.locator('tbody tr')).toHaveCount(3);

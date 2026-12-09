@@ -1713,3 +1713,15 @@ Rama `fase/m7-cobrado-cotizado`, desde `main` tras fusionar la rama `datos/m7-es
 - **Tolerancias**: las del CSV de oro y las de la sección 9; en mujeres, 1e-3 porque la tabla del
   repositorio no coincide con la del Excel (9.1.4). Fallan EX-PM70S, EX-PM70D y el ä65 implícito del
   cuartil alto de mujeres; no se han debilitado (`docs/DISCREPANCIAS.md`, «Fase M7»).
+
+## Fase RA2 «Consulta actuarial consolidada» (2026-12-09)
+
+Tabla de respuestas y qué se aplica en `docs/DECISIONES_ACTUARIALES.md`, sección «Consulta consolidada 9-dic-2026».
+
+- **Denominador de la descomposición de R14 (B20).** La respuesta pide la población de 16 a 64 años. La tabla 59585 del INE solo publica grupos quinquenales, así que se usa de 15 a 64 años (suma de 15-19 a 60-64), calculada en `scripts/etl/r14_cotizantes.py` con el mismo fichero descargado el 2-12-2026 (mismo SHA-256 que el de las series de todas las edades, que se conservan en el fichero). El texto de la web lo dice sin dígitos («de los quince a los sesenta y cuatro años») y la afirmación `web-r14-poblacion-tasa` lo recoge. La población de 16 a 64 años por nacionalidad queda en `docs/PENDIENTE_DATOS.md`.
+- **Afiliados de diciembre de 2021 (B24).** El cociente de la serie larga usa el valor de la Seguridad Social donde difiere de las Principales Series (solo 2021). El contraste con las Principales Series sigue calculándose con los puntos originales.
+- **Revalorización de 2011 y de 2026 (B40, B41).** 2011 se registra como 0 % con las excepciones; solo falta 2012. 2026 cita el RDL 3/2026 (art. 2.1), no el RD 241/2026. `scripts/etl/revalorizacion_pensiones.py` se ha adaptado, pero no se ha re-ejecutado (depende de descargas de `data-raw/` que son de solo lectura): el fichero de datos se editó con las mismas citas literales que el script produciría.
+- **Definiciones (B7, B28).** Una definición nueva para la proyección de la OCDE y otra para el límite de desembolso del Fondo; el importe retirado cada año pasa a llamarse «Importe retirado del Fondo cada año». El criterio de devengo se añade a la definición del SEC con el apartado 1.101 del SEC 2010.
+- **B36 y B37.** La web no usa «equivale» para las categorías de impuestos ni el nombre «déficit contributivo» sin definición: no hay texto que cambiar y las afirmaciones pasan a revisadas.
+- **Contraste con la OCDE (B13).** Verificación numérica en `scripts/etl/ocde_pep_tabla_8_2.py`: sin diferencias, la equivalencia pasa a verificada.
+- **SIN FUENTE.** No se aplica nada marcado así salvo pruebas y descargas pedidas; cada hueco está en `docs/PENDIENTE_DATOS.md`, sección «Consulta 9-dic».

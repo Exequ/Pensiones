@@ -129,9 +129,9 @@
       ],
       "fetchedAt": "2026-11-11",
       "estado": "verificada",
-      "revisionActuarial": "pendiente",
-      "preguntaActuarial": "¿Es correcto presentar el cambio de la pensión por la demora como los puntos adicionales de la base reguladora divididos entre el máximo de la escala (equivalente a un porcentaje por años cotizados del cien por cien), y la lectura de la fracción de año de demora que usa la tabla (desde el segundo año completo) es la que debe mostrarse, o conviene añadir columnas con otros porcentajes por años cotizados?",
-      "notas": "El porcentaje adicional es el del art. 210.2.a TRLGSS calculado con tiempoDemora y porcentajeAdicional del motor y la lectura por defecto de jubilacion.fraccionDemora. El cambio relativo es un cálculo derivado (puntos adicionales entre el máximo de la escala del año de los datos) que no consta en la norma."
+      "revisionActuarial": "revisada",
+      "notas": "Consulta del 9-12-2026, B2: OK. El 4 % se suma al porcentaje de la escala (art. 210.2.a), así que el cambio relativo es 4 ÷ p; la tabla lleva la línea «con un porcentaje menor, el mismo adicional supone un cambio relativo mayor». La pensión máxima, en nota.",
+      "respuestaActuarial": "Consulta del 9-12-2026, n.º B2"
     }
   ]
 }

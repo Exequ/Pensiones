@@ -6,7 +6,7 @@ import { NO_SE_INDICA, unir } from './texto';
 const PREGUNTAS = [
   ['q1', '¿Cuenta todas las cotizaciones de la carrera?'],
   ['q2', '¿Tiene en cuenta la esperanza de vida al jubilarse?'],
-  ['q3', '¿Revaloriza las bases con el rendimiento del sistema?'],
+  ['q3', '¿Con qué índice se revalorizan las bases de cotización?'],
   ['q4', '¿El tipo de cotización especifica qué contingencias cubre?'],
   ['q5', '¿Cómo se revalorizan las pensiones ya causadas?'],
 ] as const;
@@ -43,7 +43,7 @@ export default function CuerpoPrincipios() {
           <p>
             Cada celda describe una característica del sistema según su fuente. Las respuestas de
             España proceden de los datos de legislación vigente de esta web (parámetros y
-            normativa). El marco de las cinco preguntas no se atribuye a ninguna publicación.
+            normativa). Las cinco preguntas son un criterio propio de esta web.
           </p>
         }
       />

@@ -3,6 +3,9 @@
  * identificadores (algunos llevan cifras, porque así los nombra la fuente): ningún texto visible.
  */
 
+/** Fichero de /data del Ageing Report 2024. */
+export const ARCHIVO_AGEING = 'demografia/ageing-report-2024-espana.json';
+
 /** Series del Ageing Report 2024 (`ageing-report-2024-espana`). */
 export const AGEING = {
   dependenciaMayores: 'ageing-report-2024-ii-1-59',

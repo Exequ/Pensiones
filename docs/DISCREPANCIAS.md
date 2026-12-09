@@ -367,7 +367,7 @@ Hallazgos al escribir la página. No se cambia el motor, las lecturas ni «Tu pe
 
 ## Fase R14 «Cotizantes» (2026-12-02)
 
-- **Afiliados a último día de diciembre de 2021.** Principales Series del Ministerio de Trabajo (AFI): 19.403.183; serie «Afiliados último día por regímenes» de la Seguridad Social (`data-raw/seg-social/AFI-UD`): 19.703.812 (diferencia −300.629). El resto de los años comunes (2008-2025) coincide. No se corrige ninguna fuente; el contraste se muestra en la página.
+- **Afiliados a último día de diciembre de 2021.** Principales Series del Ministerio de Trabajo (AFI): 19.403.183; serie «Afiliados último día por regímenes» de la Seguridad Social (`data-raw/seg-social/AFI-UD`): 19.703.812 (diferencia −300.629). El resto de los años comunes (2008-2025) coincide. No se corrige ninguna fuente: cada una conserva su valor. **Decisión de la consulta actuarial del 9-12-2026 (B24):** en la serie larga de afiliados por pensión se usa el valor de la Seguridad Social (19.703.812) para diciembre de 2021, por ser la fuente primaria de la afiliación y coherente con los valores de noviembre de 2021 y de enero de 2022; la diferencia con las Principales Series (−300.629) se muestra en la página.
 - **Pensiones en vigor en enero de 2021, 2022 y 2023.** Las Principales Series dan 57, 51 y 43 pensiones más que las pensiones a 1 de enero de la Seguridad Social (menos de una diezmilésima). Se atribuye a revisiones de la fuente sin confirmarlo.
 
 ## Fase M7 «Cobrado frente a cotizado» (2026-12-09)

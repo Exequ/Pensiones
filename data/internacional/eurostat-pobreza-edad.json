@@ -99,6 +99,22 @@
       "quote": "using the so-called modified OECD equivalence scale",
       "location": "Glosario de Statistics Explained, «Equivalised disposable income»",
       "notes": "Texto de la fuente en inglés. Descargado en la sesión el 2026-12-02 de https://ec.europa.eu/eurostat/statistics-explained/index.php?title=Glossary:Equivalised_disposable_income (SHA-256 del fichero leído: 5543f25a58ff97f2e75c37e17a35fe4103228412adbe760b2ded5c54c74b63b7)."
+    },
+    {
+      "id": "agregado-ue-media-ponderada-nacional",
+      "value": "Los agregados europeos (por ejemplo, la UE-27) se calculan como la media aritmética de las cifras nacionales ponderada por la población.",
+      "unit": "texto",
+      "period": "2026",
+      "source": {
+        "title": "Income and living conditions (ilc_sieusilc): metadatos de referencia de EU-SILC",
+        "publisher": "Eurostat",
+        "url": "https://ec.europa.eu/eurostat/cache/metadata/en/ilc_sieusilc.htm"
+      },
+      "fetchedAt": "2026-12-09",
+      "confidence": "alta",
+      "quote": "Estimates at aggregate level (e.g. EU-27) are calculated as the population-weighted arithmetic average of individual national figures.",
+      "location": "ESMS ilc_sieusilc, apartado 18.5 «Data compilation»",
+      "notes": "Texto de la fuente en inglés (metadatos de la encuesta europea de ingresos y condiciones de vida). El umbral de riesgo de pobreza es nacional; el agregado de la UE-27 combina las tasas nacionales, cada una con su umbral, y no tiene un umbral único. Descargado en la sesión el 2026-12-09 de https://ec.europa.eu/eurostat/cache/metadata/en/ilc_sieusilc.htm. Consulta actuarial del 9-12-2026 (B31)."
     }
   ],
   "series": [

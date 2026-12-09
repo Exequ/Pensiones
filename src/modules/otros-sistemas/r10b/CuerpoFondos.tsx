@@ -1,5 +1,6 @@
 import { DataTable, type Columna } from '../../../components/DataTable';
 import { SourceLine } from '../../../components/SourceLine';
+import { formatearFechaIso } from '../../../engine/formato';
 import { datosFondos } from './datos-fondos';
 import { elemento, rotulado } from './items';
 import { cifraConUnidad, unir } from './texto';
@@ -100,8 +101,10 @@ export default function CuerpoFondos() {
         filas={filasUsa}
         pie={
           <p>
-            Es una proyección publicada por los administradores del programa y recogida por un
-            resumen del Servicio de Investigación del Congreso; no es una estimación de esta web.
+            Es una proyección de los administradores del programa (informe de 2026), según el
+            resumen del Servicio de Investigación del Congreso (CRS) del{' '}
+            {formatearFechaIso(String(cifra('fondo-usa-fecha-resumen-crs').valor))}; no es una
+            estimación de esta web.
           </p>
         }
       />

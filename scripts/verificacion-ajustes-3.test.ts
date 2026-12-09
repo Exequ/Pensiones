@@ -119,63 +119,17 @@ describe('tabla de aplicación (docs/revision-actuarial/aplicacion-tanda3.json)'
     );
     expect(pendientes.length).toBeLessThan(69);
     expect(pendientes.length).toBeLessThanOrEqual(70);
-    // Las pendientes son las de la tabla de la tanda 3 más las tres de la página «Mitos y realidades»
-    // (afirmaciones 21, 25 y 27 del catálogo, que siguen pendientes): cada una con su pregunta reducida
-    // y sin agrupar con otras.
-    // Más la de la página «Cómo se calcula» (orden del límite conjunto y del complemento a mínimos)
-    // y la de «Metodología» (criterio de confianza de las salidas de los modelos, por confirmar),
-    // más la de la tabla del efecto de los meses de «Cómo se calcula» (cambio de la pensión por la
-    // demora respecto del máximo de la escala y lectura de la fracción de año; Fase R6), más la del
-    // subsector de los fondos de la Seguridad Social sin Clases Pasivas (respuesta actuarial del
-    // 19-11-2026 sin respaldo en las fuentes del repositorio; Fase R7), más la de las mutuas que
-    // aportan al Fondo de Reserva «cada año» (la misma respuesta, contradicha por los datos de 2019
-    // a 2022; Fase R8), más la de las definiciones generales de reparto, capitalización y cuentas
-    // nocionales (ahora con fuente; queda la redacción, Fase R10 y R10b), más las ocho de la fase R10b
-    // (tabla 9 de la ficha de España, cinco preguntas de diseño y su origen, equivalencia de la medida
-    // de la OCDE con su tabla 8.2, fuentes que no se pudieron consultar y capítulo de Vidal-Meliá),
-    // más las ocho de la fase R14 (serie larga y su día de referencia, diciembre de 2021, efecto
-    // sustitución y sus factores, población × tasa, cortes no aditivos y contrato y jornada), más las
-    // seis de la fase R11 (lectura de la OCDE en dos tarjetas, pobreza de Eurostat y del INE y la
-    // lectura de unos autores sobre el indicador de solvencia) y la afirmación nueva del catálogo.
+    // Las pendientes son las de la tabla de la tanda 3 más las afirmaciones web que siguen sin respuesta
+    // tras la consulta consolidada del 9-12-2026 (Fase RA2): pobreza (umbrales y metadatos), subsector
+    // de los fondos de la Seguridad Social sin Clases Pasivas (B5), redacción literal de la edad de
+    // jubilación de la OCDE (B28 d) y mecanismos de ajuste automático de Pensions at a Glance 2021
+    // (B19), más la afirmación del catálogo sobre más cotizantes y sistema más sano.
     const web = [
-      'web-mitos-jubilados-marco',
       'web-mitos-pobreza',
-      'web-mitos-gasto-europa',
-      'web-como-sv-orden-limites',
-      'web-como-efecto-meses-demora',
-      'web-metodologia-confianza-modelos',
       'web-def-sec-sin-clases-pasivas',
-      'web-def-mutuas-cada-anio',
-      'web-def-glosario-conceptos-generales',
-      'web-r10b-tabla9-ageing-esp',
-      'web-r10b-principios',
-      'web-r10b-ocde-pep-tabla-8-2',
-      'web-r10b-principios-origen-marco',
-      'web-r10b-principios-eeuu-vacios',
-      'web-r10b-eeuu-fuente-primaria',
+      'web-def-edad-jubilacion-ocde-literal',
       'web-r10b-mfa-paag-2021',
-      'web-r10b-glosario-vidal-melia',
-      'web-r14-contraste-diciembre-2021',
-      'web-r14-cortes-no-aditivos',
-      'web-r14-def-sustitucion-factores',
-      'web-r14-efecto-sustitucion-jubilacion',
-      'web-r14-factores-contrato-jornada',
-      'web-r14-poblacion-tasa',
-      'web-r14-serie-larga-cociente',
-      'web-r14-serie-larga-dia-uno',
-      'web-mitos-r11-ocde-transferencias',
-      'web-mitos-r11-ocde-brecha',
-      'web-mitos-r11-pobreza-eurostat',
-      'web-mitos-r11-pobreza-ine',
-      'web-mitos-r11-pobreza-misma-fuente',
-      'web-mitos-r11-solvencia-contrasintuitivo',
       'mito-mas-cotizantes-sistema-mas-sano',
-      // Fase RC: perímetro de la división de protección social, perímetros y criterios del numerador y
-      // del denominador, correspondencia de las categorías del SEC con los impuestos y nombre del déficit.
-      'web-rc-gf10-incluye-pensiones-denominador',
-      'web-rc-numerador-denominador-perimetros',
-      'web-rc-categorias-sec-impuestos-espana',
-      'web-rc-deficit-contributivo-definicion',
     ];
     // Cuarta tanda: salen de la lista las que cerró (docs/revision-actuarial/aplicacion-tanda4.json).
     expect(pendientes.map((c) => c.id).sort()).toEqual(
@@ -354,12 +308,12 @@ describe('recálculo desde /data de las cifras de la parte A (parámetros)', () 
     }
   });
 
-  it('n.º 28: la serie de revalorización general no tiene 2011 ni 2012', () => {
+  it('n.º 28: la serie de revalorización general no tiene 2012 (2011 se registra como 0 % desde la consulta del 9-12-2026)', () => {
     const rev = parametro('revalorizacion-general');
     const faltan = Array.from({ length: 27 }, (_, i) => 2000 + i).filter(
       (a) => !rev.has(String(a)),
     );
-    expect(faltan).toEqual([2011, 2012]);
+    expect(faltan).toEqual([2012]);
   });
 });
 

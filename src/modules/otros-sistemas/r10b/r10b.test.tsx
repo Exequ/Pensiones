@@ -179,13 +179,13 @@ describe('apartados de carga diferida', () => {
     expect(filas.map((f) => f.querySelector('th, td')?.textContent)).toEqual([
       '¿Cuenta todas las cotizaciones de la carrera?',
       '¿Tiene en cuenta la esperanza de vida al jubilarse?',
-      '¿Revaloriza las bases con el rendimiento del sistema?',
+      '¿Con qué índice se revalorizan las bases de cotización?',
       '¿El tipo de cotización especifica qué contingencias cubre?',
       '¿Cómo se revalorizan las pensiones ya causadas?',
     ]);
     expect(filas[1]?.textContent).toMatch(/No se indica/);
     expect(plano(s.querySelector('table')?.textContent ?? '')).not.toMatch(VEREDICTO);
-    expect(plano(s.textContent)).toMatch(/no se atribuye a ninguna publicación/);
+    expect(plano(s.textContent)).toMatch(/son un criterio propio de esta web/);
   });
 
   it('las respuestas de España se copian de data/parametros y data/normativa con su cita original', () => {

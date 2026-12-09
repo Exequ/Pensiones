@@ -1,0 +1,16 @@
+{
+  "id": "gasto-pensiones-ocde-proyectado",
+  "grupo": "gasto-en-pensiones",
+  "termino": "Gasto público en pensiones proyectado (OCDE)",
+  "texto": [
+    "Proyección del gasto público en pensiones que publica la OCDE en su serie de indicadores de pensiones, en porcentaje del PIB. Es una proyección con las hipótesis de la OCDE, no una cifra observada, y es distinta de la del Ageing Report de la Comisión Europea, que tiene su propia definición.",
+    "El nombre del indicador en la fuente está en «Fuentes»."
+  ],
+  "perimetro": {
+    "incluye": [],
+    "noIncluye": [],
+    "sinDetalle": "Los metadatos de la base de datos no detallan qué prestaciones ni qué regímenes incluye la medida, por lo que no consta para la serie. No consta que coincida con el gasto bruto en pensiones públicas del Ageing Report."
+  },
+  "criterio": "Proyección publicada por la OCDE, en porcentaje del PIB.",
+  "datos": ["internacional/ocde-espana.json#ppep-no-aplica-z-z-pt-b1gq"]
+}

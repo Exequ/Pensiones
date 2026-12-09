@@ -2596,6 +2596,23 @@
       "notes": "Net pension wealth at 50% of average wage. Sexo: hombres; opcionalidad: _Z. Literal de la fuente.",
       "quote": "ESP: NPW50 = 15.9 (2024)",
       "location": "flujo DSD_PAG@DF_PAG, área ESP"
+    },
+    {
+      "id": "pep-coincide-tabla-8-2",
+      "value": "Los valores de la medida «Public expenditure on pensions» de la base de datos coinciden con los de la tabla 8.2 del informe, sobre el gasto público en prestaciones en efectivo de vejez y de supervivientes, en todos los años que tienen en común (57 valores de España, de otros once países y de la media de la OCDE).",
+      "unit": "texto",
+      "period": "2025",
+      "source": {
+        "title": "Pensions at a Glance 2025: OECD and G20 Indicators",
+        "publisher": "OECD (Organización para la Cooperación y el Desarrollo Económicos)",
+        "url": "https://doi.org/10.1787/e40274c1-en",
+        "docId": "paag"
+      },
+      "fetchedAt": "2026-11-12",
+      "confidence": "alta",
+      "notes": "Cálculo propio: comparación, en los años comunes, de la medida PEP de la base de datos de la OCDE (ocde-pag.csv, % del PIB) con las columnas de «% of GDP» de la tabla 8.2 (1990, 2000, 2010, 2020 y último año). Resultado: 57 valores comunes, ninguno distinto (docs/CONTRASTE_OCDE_PEP.md, scripts/etl/ocde_pep_tabla_8_2.py). Los años últimos de Francia, Reino Unido y Estados Unidos no están en la base de datos y no se comparan. Consulta actuarial del 9-12-2026 (B13).",
+      "quote": "Table 8.2 Public expenditure on cash old-age and survivor benefits",
+      "location": "capítulo 8, tabla 8.2; p. 223 del informe (pág. 225 del PDF)"
     }
   ]
 }

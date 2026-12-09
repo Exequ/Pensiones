@@ -79,6 +79,9 @@ import {
 export { FICHEROS_MITOS };
 
 /** Catálogo de afirmaciones validado con el esquema de /data. */
+/** Dato (con su cita) de una serie del Ageing Report 2024, para las definiciones del módulo. */
+export const datoAgeing = (id: string) => cargarSerie(validarArchivo(ageingJson), id).dato;
+
 export const catalogo = memorizar(() => ArchivoMitos.parse(catalogoJson));
 
 /** Serie con su `Dato` de fuente, o varias fuentes cuando cada año procede de una norma distinta. */

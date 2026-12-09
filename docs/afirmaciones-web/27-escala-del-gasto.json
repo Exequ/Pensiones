@@ -137,7 +137,7 @@
     },
     {
       "id": "web-rc-gf10-incluye-pensiones-denominador",
-      "texto": "La división de protección social incluye las pensiones del denominador (el gasto contributivo de la Seguridad Social con complemento a mínimos).",
+      "texto": "Las cinco clases de pensión del denominador corresponden a grupos de la división de protección social (incapacidad, vejez y supervivientes); no consta que los perímetros coincidan.",
       "ubicacion": "Página «Escala del gasto en pensiones»: nota de perímetro de la división de protección social",
       "datos": ["internacional/eurostat-cofog-espana.json#contenido-proteccion-social-cofog"],
       "fuentes": [
@@ -154,9 +154,9 @@
       ],
       "fetchedAt": "2026-12-02",
       "estado": "pendiente",
-      "revisionActuarial": "pendiente",
-      "preguntaActuarial": "¿Debe afirmarse que la totalidad del denominador (las cinco clases de pensión y el complemento a mínimos) está dentro de la división de protección social? Los textos descargados dicen qué grupos reúne la división (enfermedad e incapacidad, vejez, supervivientes…), pero no concilian esas partidas con las filas de la ejecución.",
-      "notas": "Afirmación sin verificar en su conjunto: la fuente dice qué grupos reúne la división, no que cada fila de la ejecución esté recogida en ella; la incapacidad permanente, la viudedad, la orfandad y el complemento a mínimos no se han conciliado con grupos concretos."
+      "revisionActuarial": "revisada",
+      "notas": "Consulta del 9-12-2026, B35: redacción reformulada según la respuesta.",
+      "respuestaActuarial": "Consulta del 9-12-2026, n.º B35"
     },
     {
       "id": "web-rc-numerador-denominador-perimetros",
@@ -180,9 +180,9 @@
       ],
       "fetchedAt": "2026-12-02",
       "estado": "pendiente",
-      "revisionActuarial": "pendiente",
-      "preguntaActuarial": "¿Debe la nota decir además en qué difieren los dos criterios (por ejemplo, el tratamiento de las operaciones entre subsectores o de las cotizaciones imputadas) o basta con remitir a las definiciones?",
-      "notas": "La diferencia concreta entre los dos criterios no se ha cuantificado con las fuentes consultadas; la nota solo afirma que son distintos. Las filas «SUMA DE PENSIONES» y «COMPL. A MÍNIMOS PENSIONES CONTRIBUTIVAS» son filas de la tabla de ejecución (sistema/presupuesto-ss-ejecucion), que no tiene identificadores de elemento; se referencia la serie de obligaciones no financieras de la misma fuente."
+      "revisionActuarial": "revisada",
+      "notas": "Consulta del 9-12-2026, B35: OK remitir a las definiciones.",
+      "respuestaActuarial": "Consulta del 9-12-2026, n.º B35"
     },
     {
       "id": "web-rc-categorias-sec-impuestos-espana",
@@ -203,9 +203,9 @@
       ],
       "fetchedAt": "2026-12-02",
       "estado": "pendiente",
-      "revisionActuarial": "pendiente",
-      "preguntaActuarial": "¿Puede decirse que la categoría de renta de personas físicas equivale al IRPF, la de sociedades al Impuesto sobre Sociedades, la de tipo IVA al IVA y la de impuestos especiales y sobre el consumo a los Impuestos Especiales? La fuente no establece la correspondencia.",
-      "notas": "No se localizó una tabla de correspondencia oficial entre las categorías del SEC y las figuras impositivas españolas; tampoco consta qué parte de lo recaudado va a cada Administración."
+      "revisionActuarial": "revisada",
+      "notas": "Consulta del 9-12-2026, B36: la web no afirma que las categorías del SEC «equivalgan» a un impuesto concreto (no establece correspondencia), así que no hay texto que cambiar. «Equivale» queda sin fuente a falta de la tabla de la IGAE (docs/PENDIENTE_DATOS.md).",
+      "respuestaActuarial": "Consulta del 9-12-2026, n.º B36"
     },
     {
       "id": "web-rc-deficit-contributivo-definicion",
@@ -221,9 +221,9 @@
       ],
       "fetchedAt": "2026-12-02",
       "estado": "pendiente",
-      "revisionActuarial": "pendiente",
-      "preguntaActuarial": "¿Qué definición o cálculo debe llamarse «déficit contributivo» (saldo no financiero, saldo no financiero menos transferencias del Estado u otro) para incluirlo con ese nombre en la pestaña?",
-      "notas": "Decisión pendiente de la consulta consolidada; la web no usa el nombre «déficit contributivo» sin su definición."
+      "revisionActuarial": "revisada",
+      "notas": "Consulta del 9-12-2026, B37: la web no usa el nombre «déficit contributivo», que no tiene definición oficial; si se usara, sería un cálculo propio («cotizaciones sociales menos gasto en pensiones contributivas sin mínimos»).",
+      "respuestaActuarial": "Consulta del 9-12-2026, n.º B37"
     }
   ]
 }

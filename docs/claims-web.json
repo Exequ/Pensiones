@@ -16,7 +16,9 @@
         }
       ],
       "fetchedAt": "2026-11-11",
-      "estado": "pendiente"
+      "estado": "pendiente",
+      "revisionActuarial": "revisada",
+      "respuestaActuarial": "Consulta del 9-12-2026, n.º B44"
     },
     {
       "id": "web-tu-pension-ipc-supuesto",
@@ -1881,7 +1883,9 @@
       ],
       "fetchedAt": "2026-11-15",
       "estado": "pendiente",
-      "notas": "Sin verificar: se anota en docs/PENDIENTE_DATOS.md. Relacionada con web-hist-complemento-pension (la pensión media incluye los complementos), que sigue pendiente. Falta la nota metodológica del importe medio de la estadística de pensiones en vigor."
+      "notas": "Consulta del 9-12-2026, B46: OK presentada como hipótesis; depende de B45 (nota metodológica de la Estadística de Pensiones, pendiente).",
+      "revisionActuarial": "revisada",
+      "respuestaActuarial": "Consulta del 9-12-2026, n.º B46"
     },
     {
       "id": "web-fin-saldo-sin-transferencias",
@@ -2687,10 +2691,11 @@
     },
     {
       "id": "web-mitos-ipc-sin-acumulado",
-      "texto": "La página no muestra ningún acumulado de la revalorización frente al IPC porque la serie de revalorización de los datos no tiene porcentaje general de los años de 2011 a 2012 (calculados en la página como los años del intervalo sin dato; de 2011 hay una regla en los BOE descargados, sin porcentaje general, y de 2012 no hay norma descargada) y, según la revisión actuarial, en los primeros años de la serie solo recoge la revalorización inicial, sin la paga por desviación; este último extremo no se ha comprobado en las fuentes descargadas, salvo un pago único ligado a 2010 en el real decreto de 2011.",
+      "texto": "La página no muestra ningún acumulado de la revalorización frente al IPC porque la serie de revalorización de los datos no tiene porcentaje general de 2012 (no hay norma descargada); la de 2011 es nula (suspensión del Real Decreto-ley 8/2010, con las excepciones de las pensiones mínimas, las del SOVI no concurrentes y las no contributivas) y, según la revisión actuarial, en los primeros años de la serie solo recoge la revalorización inicial, sin la paga por desviación; este último extremo no se ha comprobado en las fuentes descargadas, salvo un pago único ligado a 2010 en el real decreto de 2011.",
       "ubicacion": "Página «Mitos y realidades»: afirmación 11 (revalorización e IPC)",
       "datos": [
         "parametros/revalorizacion-general.json#2010",
+        "parametros/revalorizacion-general.json#2011",
         "parametros/revalorizacion-general.json#2013",
         "normativa/revalorizacion-2011-regla.json#pago-unico-referencia-2010"
       ],
@@ -2717,8 +2722,8 @@
       "fetchedAt": "2026-11-11",
       "estado": "verificada",
       "revisionActuarial": "revisada",
-      "respuestaActuarial": "Tanda 3, parte B, n.º 28",
-      "notas": "Huecos anotados en docs/PENDIENTE_DATOS.md y docs/DESCARGAS_MANUALES.md (BOE de 2011 y 2012 y paga por desviación)."
+      "respuestaActuarial": "Consulta del 9-12-2026, n.º B40",
+      "notas": "Consulta del 9-12-2026, B40: 2011 se registra como 0 % de revalorización general, con las excepciones anotadas en el dato. Solo falta 2012. Huecos anotados en docs/PENDIENTE_DATOS.md y docs/DESCARGAS_MANUALES.md."
     },
     {
       "id": "web-mitos-natalidad",
@@ -3379,7 +3384,7 @@
     },
     {
       "id": "web-reformas-revalorizacion",
-      "texto": "En /data, el incremento general de las pensiones es del 1 % en 2013 (RDL 28/2012; el dato cita el RDL 29/2012, art. 5.1, que remite a aquel), del 1,6 % en 2019 (RDL 28/2018), del 2,8 % en 2025 (RD 316/2025) y del 2,7 % en 2026 (RD 241/2026).",
+      "texto": "En /data, el incremento general de las pensiones es del 1 % en 2013 (RDL 28/2012; el dato cita el RDL 29/2012, art. 5.1, que remite a aquel), del 1,6 % en 2019 (RDL 28/2018), del 2,8 % en 2025 (RD 316/2025) y del 2,7 % en 2026 (fijado por el art. 2.1 del RDL 3/2026 y aplicado por el RD 241/2026).",
       "ubicacion": "Página «Reformas»: fichas del RDL 28/2012, del RDL 28/2018, del RD 316/2025 y del RD 241/2026 (Fase «Reformas»)",
       "datos": [
         "parametros/revalorizacion-general.json#2013",
@@ -3402,12 +3407,19 @@
           "title": "Real Decreto 241/2026, de 25 de marzo",
           "publisher": "Boletín Oficial del Estado (BOE)",
           "url": "https://www.boe.es/buscar/doc.php?id=BOE-A-2026-6977"
+        },
+        {
+          "title": "Real Decreto-ley 3/2026 (art. 2.1)",
+          "publisher": "Boletín Oficial del Estado (BOE)",
+          "url": "https://www.boe.es/buscar/doc.php?id=BOE-A-2026-2548",
+          "docId": "BOE-A-2026-2548"
         }
       ],
       "fetchedAt": "2026-11-17",
       "estado": "verificada",
-      "revisionActuarial": "no-requiere",
-      "notas": "La ficha no compara los porcentajes de distintos años ni con el IPC: muestra el valor que fija cada norma para su año."
+      "revisionActuarial": "revisada",
+      "notas": "Consulta del 9-12-2026, B41: el valor de 2026 cita el RDL 3/2026 (art. 2.1), que lo fija con rango de ley; el RD 241/2026 lo aplica. B39 (2013): sin decidir, falta leer el RDL 28/2012 y la Ley de Presupuestos para 2013 (docs/PENDIENTE_DATOS.md).",
+      "respuestaActuarial": "Consulta del 9-12-2026, n.º B41"
     },
     {
       "id": "web-reformas-demora",
@@ -3656,9 +3668,9 @@
       ],
       "fetchedAt": "2026-11-11",
       "estado": "verificada",
-      "revisionActuarial": "pendiente",
-      "preguntaActuarial": "¿Es correcto presentar el cambio de la pensión por la demora como los puntos adicionales de la base reguladora divididos entre el máximo de la escala (equivalente a un porcentaje por años cotizados del cien por cien), y la lectura de la fracción de año de demora que usa la tabla (desde el segundo año completo) es la que debe mostrarse, o conviene añadir columnas con otros porcentajes por años cotizados?",
-      "notas": "El porcentaje adicional es el del art. 210.2.a TRLGSS calculado con tiempoDemora y porcentajeAdicional del motor y la lectura por defecto de jubilacion.fraccionDemora. El cambio relativo es un cálculo derivado (puntos adicionales entre el máximo de la escala del año de los datos) que no consta en la norma."
+      "revisionActuarial": "revisada",
+      "notas": "Consulta del 9-12-2026, B2: OK. El 4 % se suma al porcentaje de la escala (art. 210.2.a), así que el cambio relativo es 4 ÷ p; la tabla lleva la línea «con un porcentaje menor, el mismo adicional supone un cambio relativo mayor». La pensión máxima, en nota.",
+      "respuestaActuarial": "Consulta del 9-12-2026, n.º B2"
     },
     {
       "id": "web-def-gasto-frente-financiacion",
@@ -3817,7 +3829,7 @@
       "estado": "pendiente",
       "revisionActuarial": "pendiente",
       "preguntaActuarial": "La respuesta actuarial del 19-11-2026 (tanda B) afirma que el subsector S.1314 no incluye Clases Pasivas. Los metadatos ESMS de gov_10a_main descargados no enumeran las unidades del subsector en España. ¿Qué fuente oficial (IGAE, inventario de entes del sector público, notas metodológicas de las cuentas de las administraciones públicas) lo respalda, para poder mostrarlo en la definición?",
-      "notas": "Afirmación atribuida a la respuesta actuarial del 19-11-2026 (tanda B), recogida en el encargo de la fase R7; sin respaldo en las fuentes del repositorio (docs/DECISIONES_ACTUARIALES.md, «Fase R7»)."
+      "notas": "Afirmación atribuida a la respuesta actuarial del 19-11-2026 (tanda B), recogida en el encargo de la fase R7; sin respaldo en las fuentes del repositorio (docs/DECISIONES_ACTUARIALES.md, «Fase R7»). Consulta del 9-12-2026, B5: SIN FUENTE; no se muestra. La tabla de sectorización del Banco de España describe el S.1314 sin nombrar Clases Pasivas, pero no decirlo no es negarlo. La prueba con datos (gasto en vejez de la Administración Central frente al gasto de Clases Pasivas) no se puede hacer con los datos del repositorio, que no incluyen el gasto de Clases Pasivas (docs/PENDIENTE_DATOS.md)."
     },
     {
       "id": "web-def-derechos-reconocidos",
@@ -3892,7 +3904,7 @@
     },
     {
       "id": "web-def-mutuas-cada-anio",
-      "texto": "Las mutuas colaboradoras con la Seguridad Social aportan al Fondo de Reserva cada año.",
+      "texto": "Las mutuas colaboradoras con la Seguridad Social aportan al Fondo de Reserva cuando hay excedente, y en algunos años no hubo aportación (los datos no recogen dotación de las mutuas entre 2019 y 2022).",
       "ubicacion": "Página «La hucha» y módulo de definiciones (src/contenido/definiciones), definición «fondo-de-reserva» (Fase R8)",
       "datos": ["sistema/fondo-reserva-series.json#valor-fin-ano"],
       "fuentes": [
@@ -3903,10 +3915,10 @@
         }
       ],
       "fetchedAt": "2026-11-11",
-      "estado": "pendiente",
-      "revisionActuarial": "pendiente",
-      "preguntaActuarial": "La respuesta actuarial del 19-11-2026 (tanda B) afirma que las mutuas aportan al Fondo de Reserva cada año. Los informes a las Cortes Generales recogen dotaciones de las mutuas acumuladas sin variación en 2019, 2020, 2021 y 2022 (y de uno o dos millones de euros en 2017 y 2018). ¿Se refiere la afirmación a la obligación legal de ingresar el excedente cada año (que puede ser cero), o hay una dotación de esos años que los informes no recogen? Con la respuesta se podrá decir si la afirmación es compatible con los datos.",
-      "notas": "Afirmación atribuida a la respuesta actuarial del 19-11-2026 (tanda B), recogida en el encargo de la fase R8. No se muestra en la web porque los datos la contradicen: las dotaciones acumuladas de las mutuas (data/sistema/fondo-reserva-anual.csv) no varían entre 2018 y 2022 (variación anual cero en 2019, 2020, 2021 y 2022). La web dice que no se producen todos los años (docs/DECISIONES_ACTUARIALES.md, «Fase R8»)."
+      "estado": "verificada",
+      "revisionActuarial": "revisada",
+      "notas": "Consulta del 9-12-2026, B8: la respuesta rectifica la del 19-11-2026. La definición del Fondo y el texto de «La hucha» usan esta redacción, con el intervalo de años que se calcula a partir de los datos (data/sistema/fondo-reserva-anual.csv).",
+      "respuestaActuarial": "Consulta del 9-12-2026, n.º B8"
     },
     {
       "id": "web-def-fondo-limite-desembolso",
@@ -4444,9 +4456,9 @@
       ],
       "fetchedAt": "2026-11-30",
       "estado": "verificada",
-      "revisionActuarial": "pendiente",
-      "preguntaActuarial": "¿Se acepta la redacción en español de las definiciones de reparto, capitalización y cuentas nocionales, y que la de cuentas nocionales se apoye en un capítulo académico del Banco Mundial y en «Pensions at a Glance 2025» (confianza media) por no haber un glosario oficial que las defina?",
-      "notas": "Cierra el hueco de la Fase R10: ahora hay una fuente que define cada concepto, citada con página en «Fuentes». Queda a la consulta actuarial la redacción en español de las tres definiciones y que las cuentas nocionales se apoyen en fuentes de confianza media (no hay glosario oficial que las defina)."
+      "revisionActuarial": "revisada",
+      "notas": "Cierra el hueco de la Fase R10: ahora hay una fuente que define cada concepto, citada con página en «Fuentes». Queda a la consulta actuarial la redacción en español de las tres definiciones y que las cuentas nocionales se apoyen en fuentes de confianza media (no hay glosario oficial que las defina).",
+      "respuestaActuarial": "Consulta del 9-12-2026, n.º B12"
     },
     {
       "id": "web-def-diferencia-con-espana",
@@ -4572,6 +4584,82 @@
       "estado": "verificada",
       "revisionActuarial": "no-requiere",
       "notas": "Corrige «La OCDE publica la tasa bruta con el escenario alternativo solo para tres países»: la tabla del informe puede traer más países y el repositorio solo recoge tres; lo comprobado es lo que hay en los datos de la web."
+    },
+    {
+      "id": "web-def-sec-devengo",
+      "texto": "El SEC registra los flujos por devengo (cuando se genera el derecho o la obligación) y no por caja; eso distingue el saldo en contabilidad nacional del saldo de caja.",
+      "ubicacion": "Definición «capacidad-necesidad-financiacion-sec» (módulo de definiciones) y página «Mitos y realidades» (Fase RA2)",
+      "datos": ["sistema/deficit-definiciones.json#sec-registro-por-devengo"],
+      "fuentes": [
+        {
+          "title": "European system of accounts: ESA 2010 (Eurostat, edición de 2013)",
+          "publisher": "Eurostat (Comisión Europea)",
+          "url": "https://ec.europa.eu/eurostat/documents/3859598/5925693/KS-02-13-269-EN.PDF"
+        }
+      ],
+      "fetchedAt": "2026-12-09",
+      "estado": "verificada",
+      "revisionActuarial": "revisada",
+      "respuestaActuarial": "Consulta del 9-12-2026, n.º B7",
+      "notas": "Consulta del 9-12-2026, B7: el criterio de devengo no se quita de «Mitos» y se añade a la definición del módulo. La cita es el apartado 1.101 del SEC 2010, descargado el 9-12-2026."
+    },
+    {
+      "id": "web-def-fondo-disposiciones-dos-conceptos",
+      "texto": "El importe retirado del Fondo de Reserva cada año es un dato, y el límite máximo de desembolso anual que fijan la ley y la ley de presupuestos es una norma: son dos definiciones distintas con nombres distintos.",
+      "ubicacion": "Página «Mitos y realidades», tarjeta del Fondo de Reserva, y módulo de definiciones (Fase RA2)",
+      "datos": ["parametros/fondo-reserva-desembolso-maximo.json#2033"],
+      "fuentes": [
+        {
+          "title": "Fondo de Reserva de la Seguridad Social: informes anuales a las Cortes Generales",
+          "publisher": "Seguridad Social (Ministerio de Inclusión, Seguridad Social y Migraciones)",
+          "url": "https://www.seg-social.es/wps/portal/wss/internet/EstadisticasPresupuestosEstudios/FondoReserva/39728/1726/1727"
+        }
+      ],
+      "fetchedAt": "2026-12-09",
+      "estado": "verificada",
+      "revisionActuarial": "revisada",
+      "respuestaActuarial": "Consulta del 9-12-2026, n.º B28",
+      "notas": "Consulta del 9-12-2026, B28 (b): la definición «Importe retirado del Fondo cada año» y la del límite de desembolso (art. 121.2 del texto refundido) se mantienen con nombres distintos."
+    },
+    {
+      "id": "web-def-gasto-ocde-proyectado",
+      "texto": "La proyección del gasto público en pensiones de la OCDE tiene una definición propia, separada de la del Ageing Report.",
+      "ubicacion": "Página «Mitos y realidades» y módulo de definiciones (Fase RA2)",
+      "datos": ["internacional/ocde-espana.json#ppep-no-aplica-z-z-pt-b1gq"],
+      "fuentes": [
+        {
+          "title": "Pensions at a Glance: flujo SDMX DSD_PAG@DF_PAG (OECD.ELS.SPD), edición vigente",
+          "publisher": "OECD (Organización para la Cooperación y el Desarrollo Económicos)",
+          "url": "https://data-explorer.oecd.org/vis?df[ds]=dsDataExplorer&df[id]=DSD_PAG%40DF_PAG&df[ag]=OECD.ELS.SPD",
+          "docId": "OECD-DSD_PAG-DF_PAG"
+        }
+      ],
+      "fetchedAt": "2026-12-09",
+      "estado": "verificada",
+      "revisionActuarial": "revisada",
+      "respuestaActuarial": "Consulta del 9-12-2026, n.º B28",
+      "notas": "Consulta del 9-12-2026, B28 (c): definición separada de «gasto-pensiones-ageing-report»."
+    },
+    {
+      "id": "web-def-edad-jubilacion-ocde-literal",
+      "texto": "La definición de la edad de jubilación de la OCDE reproduce la redacción literal de «Pensions at a Glance».",
+      "ubicacion": "Módulo de definiciones, definición de la edad de jubilación de la OCDE (Fase RA2)",
+      "datos": [
+        "internacional/ocde-supuestos-reposicion.json#ocde-pag-2025-definicion-edad-normal-jubilacion"
+      ],
+      "fuentes": [
+        {
+          "title": "Pensions at a Glance 2025: OECD and G20 Indicators",
+          "publisher": "OECD (Organización para la Cooperación y el Desarrollo Económicos)",
+          "url": "https://doi.org/10.1787/e40274c1-en",
+          "docId": "OECD-PAG-2025"
+        }
+      ],
+      "fetchedAt": "2026-12-09",
+      "estado": "pendiente",
+      "revisionActuarial": "pendiente",
+      "preguntaActuarial": "B28 (d): la respuesta pide usar la redacción literal de «Pensions at a Glance», que está en el repositorio, y la deja sin fuente hasta comprobarla. ¿Puede confirmarse el texto literal con la página del informe que se cite?",
+      "notas": "Consulta del 9-12-2026, B28 (d): SIN FUENTE; no se cambia la definición vigente hasta comprobar la redacción (docs/PENDIENTE_DATOS.md)."
     },
     {
       "id": "web-otros-sistemas-no-comparables",
@@ -4711,10 +4799,7 @@
       "id": "web-r10b-ocde-pep-tabla-8-2",
       "texto": "La medida «Public expenditure on pensions» de la base de datos de la OCDE que usa la web coincide con la serie de la tabla 8.2 de «Pensions at a Glance 2025» (gasto público en prestaciones de vejez y supervivientes en efectivo).",
       "ubicacion": "Página «Otros sistemas», apartado «Qué incluye cada medida del gasto» (Fase R10b)",
-      "datos": [
-        "internacional/perimetro-gasto.json#perimetro-ocde-vejez-1",
-        "internacional/perimetro-gasto.json#perimetro-ocde-supervivencia-1"
-      ],
+      "datos": ["internacional/ocde-espana.json#pep-coincide-tabla-8-2"],
       "fuentes": [
         {
           "title": "Pensions at a Glance 2025: OECD and G20 Indicators",
@@ -4723,10 +4808,10 @@
         }
       ],
       "fetchedAt": "2026-11-12",
-      "estado": "pendiente",
-      "revisionActuarial": "pendiente",
-      "preguntaActuarial": "¿Puede darse por equivalente la medida «Public expenditure on pensions» de la base de datos de la OCDE y la serie de la tabla 8.2 del informe, o hay que verificarlo contra los metadatos de SOCX?",
-      "notas": "La web no lo afirma: los metadatos de la base no detallan la medida y el informe habla de «gasto en prestaciones en efectivo». El nombre del indicador coincide, pero la coincidencia de las series no está verificada."
+      "estado": "verificada",
+      "revisionActuarial": "revisada",
+      "notas": "Consulta del 9-12-2026, B13: contraste numérico de la medida de la base de datos con la tabla 8.2 en los años comunes (57 valores comunes de los países de la tabla y de la media de la OCDE, ninguna diferencia): scripts/etl/ocde_pep_tabla_8_2.py y docs/CONTRASTE_OCDE_PEP.md.",
+      "respuestaActuarial": "Consulta del 9-12-2026, n.º B13"
     },
     {
       "id": "web-r10b-tabla9-ageing-esp",
@@ -4747,9 +4832,9 @@
       ],
       "fetchedAt": "2026-11-11",
       "estado": "verificada",
-      "revisionActuarial": "pendiente",
-      "preguntaActuarial": "¿Es adecuado mostrar juntas, en una tabla, las series de Eurostat y del Grupo de Trabajo sobre Envejecimiento que publica la ficha de España, pese al criterio de no mezclar medidas de fuentes distintas?",
-      "notas": "Valores extraídos del PDF por el script ETL (ficha-espana-2024.pdf, tabla 9). La tabla compara dos definiciones publicadas por el mismo documento: no se mezclan series de fuentes distintas, pero queda a la consulta actuarial si es adecuado mostrarlas juntas."
+      "revisionActuarial": "revisada",
+      "notas": "Valores extraídos del PDF por el script ETL (ficha-espana-2024.pdf, tabla 9). La tabla compara dos definiciones publicadas por el mismo documento: no se mezclan series de fuentes distintas, pero queda a la consulta actuarial si es adecuado mostrarlas juntas.",
+      "respuestaActuarial": "Consulta del 9-12-2026, n.º B14"
     },
     {
       "id": "web-r10b-ficha-suecia",
@@ -4872,12 +4957,13 @@
     },
     {
       "id": "web-r10b-eeuu-fuente-primaria",
-      "texto": "Los datos de Estados Unidos (fichas, fondos fiduciarios, fecha de agotamiento y escenario) proceden de un resumen del CRS y no del Trustees Report de 2026 de la SSA.",
+      "texto": "Los datos de Estados Unidos (fichas, fondos fiduciarios, fecha de agotamiento y escenario) proceden del resumen del Servicio de Investigación del Congreso (CRS) de la fecha que consta en la web, basado en el informe de los administradores del programa de 2026, y no del propio informe; la fecha de agotamiento es una proyección de esos administradores.",
       "ubicacion": "Página «Otros sistemas», fichas y fondos de Estados Unidos (Fase R10b)",
       "datos": [
         "internacional/fondos-reserva.json#fondo-usa-agotamiento-oasdi",
         "internacional/fondos-reserva.json#fondo-usa-escenario",
-        "internacional/fondos-reserva.json#fondo-usa-cifra-reservas"
+        "internacional/fondos-reserva.json#fondo-usa-cifra-reservas",
+        "internacional/fondos-reserva.json#fondo-usa-fecha-resumen-crs"
       ],
       "fuentes": [
         {
@@ -4888,9 +4974,9 @@
       ],
       "fetchedAt": "2026-11-30",
       "estado": "pendiente",
-      "revisionActuarial": "pendiente",
-      "preguntaActuarial": "¿Es aceptable publicar, con confianza media, la fecha de agotamiento y las reservas de los fondos fiduciarios citando el resumen del CRS mientras no se pueda consultar el Trustees Report original?",
-      "notas": "Hasta poder consultar el Trustees Report en ssa.gov (acceso denegado desde el entorno), las cifras y la fecha se publican con confianza media citando el resumen del CRS."
+      "revisionActuarial": "revisada",
+      "notas": "Consulta del 9-12-2026, B15: se publica con confianza media y con la atribución «según el resumen del CRS de [fecha]». El informe original sigue pendiente (docs/PENDIENTE_DATOS.md).",
+      "respuestaActuarial": "Consulta del 9-12-2026, n.º B15"
     },
     {
       "id": "web-r10b-ficha-canada",
@@ -5017,13 +5103,13 @@
       ],
       "fetchedAt": "2026-11-30",
       "estado": "verificada",
-      "revisionActuarial": "pendiente",
-      "preguntaActuarial": "¿Se acepta la redacción descriptiva de cada celda de la tabla de las cinco preguntas, en particular la lectura de «revaloriza las bases con el rendimiento del sistema» (índice de ingresos, salarios o IPC según el país) y la de si el tipo de cotización especifica las contingencias?",
-      "notas": "Las respuestas de España se copian de data/parametros y data/normativa; las de Suecia y Estados Unidos citan Orange rapport 2025, la ficha de Suecia, «Pensions at a Glance 2025» y el resumen del CRS. Donde la fuente no responde (esperanza de vida en Estados Unidos), la tabla dice «no se indica»."
+      "revisionActuarial": "revisada",
+      "notas": "Consulta del 9-12-2026, B16: el rótulo de la fila de revalorización de las bases es «¿Con qué índice se revalorizan las bases de cotización?». La fila de contingencias se mantiene.",
+      "respuestaActuarial": "Consulta del 9-12-2026, n.º B16"
     },
     {
       "id": "web-r10b-principios-origen-marco",
-      "texto": "El marco de las cinco preguntas de la tabla procede de una publicación concreta de Vidal-Meliá y coautores.",
+      "texto": "Las cinco preguntas de la tabla son un criterio propio de esta web y no se atribuyen a ninguna publicación; la publicación localizada de Vidal-Meliá y coautores usa cuatro principios (equidad, transparencia, solvencia y comunicación).",
       "ubicacion": "Página «Otros sistemas», apartado «Cinco preguntas de diseño» (Fase R10b)",
       "datos": ["internacional/principios-diseno.json#principio-swe-q1-1"],
       "fuentes": [
@@ -5035,9 +5121,9 @@
       ],
       "fetchedAt": "2026-11-30",
       "estado": "pendiente",
-      "revisionActuarial": "pendiente",
-      "preguntaActuarial": "¿A qué publicación original debe atribuirse el marco de las cinco preguntas, o debe presentarse como criterio propio de la web?",
-      "notas": "No se atribuye: se localizó y leyó la versión de trabajo de Vidal-Meliá (Funcas, documento de trabajo 678/2012) de la evaluación de la reforma española de 2011 con Suecia como referencia (Journal of Pension Economics and Finance, 2014), que usa cuatro principios (equidad, transparencia, solvencia y comunicación), no las cinco preguntas. La tabla dice que el marco no se atribuye a ninguna publicación."
+      "revisionActuarial": "revisada",
+      "notas": "Consulta del 9-12-2026, B17: presentado como criterio propio, sin atribución. El pie de la tabla dice «Las cinco preguntas son un criterio propio de esta web.»",
+      "respuestaActuarial": "Consulta del 9-12-2026, n.º B17"
     },
     {
       "id": "web-r10b-principios-eeuu-vacios",
@@ -5061,9 +5147,9 @@
       ],
       "fetchedAt": "2026-11-30",
       "estado": "pendiente",
-      "revisionActuarial": "pendiente",
-      "preguntaActuarial": "¿Se acepta dejar «no se indica» en la columna de Estados Unidos hasta poder consultar la fuente de la SSA?",
-      "notas": "Habría que consultar el Trustees Report y la normativa de la SSA, no accesibles desde el entorno."
+      "revisionActuarial": "revisada",
+      "notas": "Habría que consultar el Trustees Report y la normativa de la SSA, no accesibles desde el entorno.",
+      "respuestaActuarial": "Consulta del 9-12-2026, n.º B18"
     },
     {
       "id": "web-r10b-mfa-suecia-alemania-finlandia",
@@ -5258,9 +5344,9 @@
       ],
       "fetchedAt": "2026-11-30",
       "estado": "pendiente",
-      "revisionActuarial": "pendiente",
-      "preguntaActuarial": "¿Hay otra fuente publicada del propio Vidal-Meliá y Domínguez-Fabián que defina las cuentas nocionales?",
-      "notas": "No se cita: el capítulo 23 del libro (España: cuestiones sobre la introducción de cuentas nocionales) se leyó y no define el concepto; la definición se toma del capítulo 2 de E. Palmer. El enunciado de la afirmación pendiente es el del encargo."
+      "revisionActuarial": "revisada",
+      "notas": "Consulta del 9-12-2026, B19: OK con el capítulo de Vidal-Meliá y Domínguez-Fabián (2006) de Holzmann y Palmer (eds.), con confianza media. La parte de Pensions at a Glance 2021 sigue sin fuente (web-r10b-mfa-paag-2021).",
+      "respuestaActuarial": "Consulta del 9-12-2026, n.º B19"
     },
     {
       "id": "web-r14-serie-larga-cociente",
@@ -5284,8 +5370,9 @@
       ],
       "fetchedAt": "2026-12-02",
       "estado": "verificada",
-      "revisionActuarial": "pendiente",
-      "preguntaActuarial": "¿Es adecuado mostrar la serie larga con la definición «último día de diciembre ÷ pensiones a 1 de enero siguiente» (la de la Alternativa 1) en lugar de una media anual?"
+      "revisionActuarial": "revisada",
+      "respuestaActuarial": "Consulta del 9-12-2026, n.º B22",
+      "notas": "Consulta del 9-12-2026, B22: son dos stocks a fechas coherentes (último día de diciembre y primer día de enero). La media anual como alternativa queda como posible nota; no se muestra."
     },
     {
       "id": "web-r14-serie-larga-dia-uno",
@@ -5309,9 +5396,9 @@
       ],
       "fetchedAt": "2026-12-02",
       "estado": "verificada",
-      "revisionActuarial": "pendiente",
+      "revisionActuarial": "revisada",
       "notas": "La nota de la fuente no indica el día de referencia; se deduce del contraste, que se calcula en la web y se describe en las notas de la serie.",
-      "preguntaActuarial": "¿Es aceptable deducir el día de referencia (día 1 del mes) de la coincidencia con la serie de la Seguridad Social, sin nota de la fuente que lo diga?"
+      "respuestaActuarial": "Consulta del 9-12-2026, n.º B23"
     },
     {
       "id": "web-r14-serie-larga-orfandad",
@@ -5331,7 +5418,7 @@
     },
     {
       "id": "web-r14-contraste-diciembre-2021",
-      "texto": "Los afiliados a último día de diciembre de las Principales Series coinciden con la serie «Afiliados último día» de la Seguridad Social en todos los años comunes salvo 2021, con una diferencia de −300.629 afiliados.",
+      "texto": "Los afiliados a último día de diciembre de las Principales Series coinciden con la serie «Afiliados último día» de la Seguridad Social en todos los años comunes salvo 2021, con una diferencia de −300.629 afiliados; la web usa en 2021 el valor de la Seguridad Social, fuente primaria de la afiliación.",
       "ubicacion": "Página «Cotizantes y pensionistas», apartado «Afiliados por pensión: serie larga del Ministerio de Trabajo» (Fase R14)",
       "datos": [
         "sistema/mites-series-afiliados-pensiones.json#afiliados-ultimo-dia-diciembre",
@@ -5351,9 +5438,9 @@
       ],
       "fetchedAt": "2026-12-02",
       "estado": "verificada",
-      "revisionActuarial": "pendiente",
-      "preguntaActuarial": "¿Cuál de los dos valores de diciembre de 2021 debe usarse (la serie de la Seguridad Social da un valor próximo al de noviembre y al de enero siguientes)?",
-      "notas": "Discrepancia anotada en docs/DISCREPANCIAS.md."
+      "revisionActuarial": "revisada",
+      "notas": "Consulta del 9-12-2026, B24: se usa el valor de la Seguridad Social (19.703.812) por ser la fuente primaria y coherente con noviembre y con enero. Diferencia anotada en docs/DISCREPANCIAS.md.",
+      "respuestaActuarial": "Consulta del 9-12-2026, n.º B24"
     },
     {
       "id": "web-r14-efecto-sustitucion-jubilacion",
@@ -5372,9 +5459,9 @@
       ],
       "fetchedAt": "2026-12-02",
       "estado": "verificada",
-      "revisionActuarial": "pendiente",
-      "preguntaActuarial": "¿Es correcto llamar «efecto sustitución» al cociente de importes medios de altas y bajas del mismo año, sin ajustar por revalorización?",
-      "notas": "Los importes medios están en la tabla data/sistema/mites-bel-pensiones (CSV, filas PEN-10 y PEN-11), que no tiene ids por fila."
+      "revisionActuarial": "revisada",
+      "notas": "Consulta del 9-12-2026, B25: OK el nombre, con la nota de que el cociente no se ajusta por la revalorización de las pensiones (añadida a la web).",
+      "respuestaActuarial": "Consulta del 9-12-2026, n.º B25"
     },
     {
       "id": "web-r14-nacionalidad-total-espana",
@@ -5421,12 +5508,11 @@
     },
     {
       "id": "web-r14-poblacion-tasa",
-      "texto": "La variación anual de los afiliados de cada grupo se reparte en una parte por la población (variación de la población × tasa media) y otra por la tasa (variación de la tasa × población media), con la población del INE a 1 de julio de todas las edades.",
+      "texto": "La variación anual de los afiliados de cada grupo se reparte en una parte por la población (variación de la población × tasa media) y otra por la tasa (variación de la tasa × población media), con la población del INE a 1 de julio en edad de trabajar (grupos quinquenales de 15 a 64 años).",
       "ubicacion": "Página «Cotizantes y pensionistas», apartado «Afiliados por nacionalidad» (Fase R14)",
       "datos": [
-        "sistema/afiliados-nacionalidad-pxweb.json#afiliados-medios-espanola",
-        "demografia/poblacion-nacionalidad-ine.json#poblacion-1-julio-espanola",
-        "demografia/poblacion-nacionalidad-ine.json#poblacion-1-julio-extranjera"
+        "demografia/poblacion-nacionalidad-ine.json#poblacion-1-julio-15-64-espanola",
+        "demografia/poblacion-nacionalidad-ine.json#poblacion-1-julio-15-64-extranjera"
       ],
       "fuentes": [
         {
@@ -5442,12 +5528,13 @@
       ],
       "fetchedAt": "2026-12-02",
       "estado": "verificada",
-      "revisionActuarial": "pendiente",
-      "preguntaActuarial": "Denominador de la tasa: ¿población de todas las edades, de 16 a 64 años o de 16 y más? ¿Población a 1 de julio o media de los trimestres? ¿Cómo tratar que el «resto» de la afiliación incluye apátridas y «no consta»?"
+      "revisionActuarial": "revisada",
+      "respuestaActuarial": "Consulta del 9-12-2026, n.º B20",
+      "notas": "Consulta del 9-12-2026, B20: el denominador pasa de todas las edades a la población en edad de trabajar. La respuesta pide de 16 a 64 años; la tabla 59585 del INE solo publica grupos quinquenales, de modo que el rango disponible más próximo es de 15 a 64 años (suma de los grupos de 15-19 a 60-64), calculado en scripts/etl/r14_cotizantes.py. La población de 16 a 64 años por nacionalidad queda en docs/PENDIENTE_DATOS.md."
     },
     {
       "id": "web-r14-cortes-no-aditivos",
-      "texto": "Las descomposiciones de la variación de los afiliados por cortes distintos (nacionalidad, edad, sexo o régimen) no se suman entre sí.",
+      "texto": "Las descomposiciones de la variación de los afiliados por cortes distintos (nacionalidad, edad, sexo o régimen) no se suman entre sí, y la adquisición de la nacionalidad pasa afiliados de un grupo a otro sin que cambie el total.",
       "ubicacion": "Página «Cotizantes y pensionistas», apartado «Afiliados por nacionalidad» (Fase R14)",
       "datos": ["sistema/afiliados-nacionalidad-pxweb.json#afiliados-medios-total"],
       "fuentes": [
@@ -5459,9 +5546,9 @@
       ],
       "fetchedAt": "2026-12-02",
       "estado": "verificada",
-      "revisionActuarial": "pendiente",
+      "revisionActuarial": "revisada",
       "notas": "Criterio de la respuesta actuarial de la tanda B citado en el encargo de la fase R14; el texto literal de esa respuesta no está en docs/DECISIONES_ACTUARIALES.md.",
-      "preguntaActuarial": "¿Es esta la redacción de la advertencia de la tanda B sobre cortes no aditivos, y debe advertirse también del cambio de grupo por adquisición de la nacionalidad?"
+      "respuestaActuarial": "Consulta del 9-12-2026, n.º B21"
     },
     {
       "id": "web-r14-afiliados-no-cotizantes",
@@ -5495,10 +5582,10 @@
         }
       ],
       "fetchedAt": "2026-12-02",
-      "estado": "pendiente",
-      "revisionActuarial": "pendiente",
-      "preguntaActuarial": "¿Qué publicación oficial o institucional (Seguridad Social, Ministerio de Trabajo, INE, Banco de España, AIReF) afirma esta influencia?",
-      "notas": "No se ha encontrado en la sesión una publicación oficial que lo afirme; la nota metodológica de bases solo clasifica por contrato y jornada. El párrafo no se escribe en la web."
+      "estado": "retirada",
+      "revisionActuarial": "revisada",
+      "notas": "Consulta del 9-12-2026, B27: SIN FUENTE; la frase se quita hasta tener una publicación que lo diga. No se escribe en la web.",
+      "respuestaActuarial": "Consulta del 9-12-2026, n.º B27"
     },
     {
       "id": "web-r14-sustitucion-serie-larga",
@@ -5543,9 +5630,9 @@
       ],
       "fetchedAt": "2026-12-02",
       "estado": "verificada",
-      "revisionActuarial": "pendiente",
-      "preguntaActuarial": "¿Conviene mostrar también el cociente con la pensión de las bajas deflactada por la revalorización acumulada, o con altas y bajas por cohorte?",
-      "notas": "Descripción del mecanismo con palabras propias: la revalorización anual de las pensiones en vigor consta en data/parametros/revalorizacion-general.json y la definición de altas, en la nota de la estadística PEN."
+      "revisionActuarial": "revisada",
+      "notas": "Consulta del 9-12-2026, B26: OK sin versión deflactada; haría falta la revalorización por cohorte, que no se publica.",
+      "respuestaActuarial": "Consulta del 9-12-2026, n.º B26"
     },
     {
       "id": "web-mitos-r11-hucha-meses-transferencias",
@@ -5602,9 +5689,9 @@
       ],
       "fetchedAt": "2026-12-02",
       "estado": "verificada",
-      "revisionActuarial": "pendiente",
-      "preguntaActuarial": "¿Es correcto presentar como lectura de la OCDE la cobertura de los pagos por pensiones con cotizaciones y las transferencias del Tesoro, sin contrastarla con las transferencias de la ejecución del presupuesto de la Seguridad Social que muestra la tarjeta (el documento no detalla qué transferencias cuenta ni si «EU 15.6 billion» es una errata por euros)?",
-      "notas": "Las cifras se leen en el PDF aportado a mano (página 50 del PDF) y no se concilian con las de la ejecución del presupuesto: la OCDE no detalla su base."
+      "revisionActuarial": "revisada",
+      "notas": "Consulta del 9-12-2026, B33: OK como lectura atribuida. La cifra «EU 15.6 billion» se reproduce como figura del documento, sin corregirla ni conciliarla con la ejecución.",
+      "respuestaActuarial": "Consulta del 9-12-2026, n.º B33"
     },
     {
       "id": "web-mitos-r11-ocde-brecha",
@@ -5624,9 +5711,9 @@
       ],
       "fetchedAt": "2026-12-02",
       "estado": "verificada",
-      "revisionActuarial": "pendiente",
-      "preguntaActuarial": "¿Encaja la lectura de la OCDE sobre la brecha entre gasto en pensiones y cotizaciones en la tarjeta del saldo del sistema, dado que la OCDE cita a la AIReF y que habla de gasto y cotizaciones, no de las tres medidas de saldo que muestra la tarjeta?",
-      "notas": "La figura 1.17, panel B, se cita sin reproducir sus valores."
+      "revisionActuarial": "revisada",
+      "notas": "La figura 1.17, panel B, se cita sin reproducir sus valores.",
+      "respuestaActuarial": "Consulta del 9-12-2026, n.º B33"
     },
     {
       "id": "web-mitos-r11-pobreza-eurostat",
@@ -5651,8 +5738,8 @@
       ],
       "fetchedAt": "2026-12-02",
       "estado": "verificada",
-      "revisionActuarial": "pendiente",
-      "preguntaActuarial": "¿Es adecuado presentar la tasa de riesgo de pobreza de Eurostat (umbral relativo a la mediana nacional) sin ajustar por la composición de los hogares de los mayores ni por el alquiler imputado, que los textos consultados de Eurostat no mencionan?"
+      "revisionActuarial": "revisada",
+      "respuestaActuarial": "Consulta del 9-12-2026, n.º B31"
     },
     {
       "id": "web-mitos-r11-pobreza-ine",
@@ -5677,16 +5764,17 @@
       ],
       "fetchedAt": "2026-12-02",
       "estado": "verificada",
-      "revisionActuarial": "pendiente",
-      "preguntaActuarial": "¿Es correcto comparar la serie de mayores con la de todas las edades sin alquiler imputado (mismo umbral) y presentar aparte, sin compararla, la de mayores con alquiler imputado, que el INE publica con su propio umbral y sin la serie de todas las edades en la tabla consultada?",
-      "notas": "La tabla 29281 se descargó el mismo día; el INE rotula el año como el de la entrevista y la renta como la del año anterior."
+      "revisionActuarial": "revisada",
+      "notas": "Consulta del 9-12-2026, B31: INE con y sin alquiler imputado, OK como está.",
+      "respuestaActuarial": "Consulta del 9-12-2026, n.º B31"
     },
     {
       "id": "web-mitos-r11-pobreza-misma-fuente",
-      "texto": "Cada gráfico de pobreza usa una sola fuente (Eurostat o INE) y las series de Eurostat y las del INE no están conciliadas; los dos primeros gráficos de cada fuente comparan mayores con todas las edades con el mismo umbral de esa fuente.",
+      "texto": "Cada gráfico de pobreza usa una sola fuente (Eurostat o INE) y las series de Eurostat y las del INE no están conciliadas; en cada fuente, los dos primeros gráficos comparan mayores con todas las edades con el mismo umbral nacional, y la cifra de la Unión Europea no tiene un umbral único: es la media de las cifras nacionales ponderada por la población.",
       "ubicacion": "Página «Mitos y realidades»: afirmación 8 (pobreza de los mayores)",
       "datos": [
         "internacional/eurostat-pobreza-edad.json#definicion-tasa-riesgo-pobreza",
+        "internacional/eurostat-pobreza-edad.json#agregado-ue-media-ponderada-nacional",
         "demografia/ine-ecv-pobreza-edad.json#definicion-tasa-riesgo-pobreza-ine"
       ],
       "fuentes": [
@@ -5702,10 +5790,10 @@
         }
       ],
       "fetchedAt": "2026-12-02",
-      "estado": "pendiente",
-      "revisionActuarial": "pendiente",
-      "preguntaActuarial": "¿Debe afirmarse que, para la UE-27, la cifra de Eurostat de los mayores y la de todas las edades usan «el mismo umbral»? Los textos descargados describen el umbral nacional, pero no detallan cómo se calcula el agregado de la Unión Europea.",
-      "notas": "Afirmación sin verificar: la fuente descargada no dice cómo se construye el umbral del agregado europeo."
+      "estado": "verificada",
+      "revisionActuarial": "revisada",
+      "notas": "Consulta del 9-12-2026, B31: el metadato ESMS ilc_sieusilc (apartado 18.5) de Eurostat establece que el agregado de la UE es la media de las cifras nacionales ponderada por la población. Los porcentajes del umbral (Eurostat y OCDE) con sus metadatos siguen pendientes (web-mitos-pobreza).",
+      "respuestaActuarial": "Consulta del 9-12-2026, n.º B31"
     },
     {
       "id": "web-mitos-r11-solvencia-contrasintuitivo",
@@ -5726,9 +5814,9 @@
       ],
       "fetchedAt": "2026-12-02",
       "estado": "pendiente",
-      "revisionActuarial": "pendiente",
-      "preguntaActuarial": "¿Puede atribuirse esta lectura a los autores con la versión de documento de trabajo (ICAE, 2021), dado que no se ha podido leer el artículo publicado en Public Money & Management (2023)? ¿Qué hipótesis de valoración (tipo de descuento, revalorización de las pensiones en curso) condicionan que el indicador empeore aunque suba la relación entre cotizantes y pensionistas?",
-      "notas": "Afirmación sin verificar en el artículo publicado: el editor devuelve 403. Se lee en el documento de trabajo de 2021 de los mismos autores (páginas 23 a 26 del PDF); confianza como máximo «media»."
+      "revisionActuarial": "revisada",
+      "notas": "Consulta del 9-12-2026, B32: OK atribuido al documento de trabajo n.º 2105 del ICAE (2021), con el año. Las hipótesis que lo condicionan quedan sin fuente hasta disponer del artículo publicado en 2023 (docs/PENDIENTE_DATOS.md).",
+      "respuestaActuarial": "Consulta del 9-12-2026, n.º B32"
     },
     {
       "id": "web-mitos-r11-solvencia-ratio-propia",
@@ -5887,7 +5975,7 @@
     },
     {
       "id": "web-rc-gf10-incluye-pensiones-denominador",
-      "texto": "La división de protección social incluye las pensiones del denominador (el gasto contributivo de la Seguridad Social con complemento a mínimos).",
+      "texto": "Las cinco clases de pensión del denominador corresponden a grupos de la división de protección social (incapacidad, vejez y supervivientes); no consta que los perímetros coincidan.",
       "ubicacion": "Página «Escala del gasto en pensiones»: nota de perímetro de la división de protección social",
       "datos": ["internacional/eurostat-cofog-espana.json#contenido-proteccion-social-cofog"],
       "fuentes": [
@@ -5904,9 +5992,9 @@
       ],
       "fetchedAt": "2026-12-02",
       "estado": "pendiente",
-      "revisionActuarial": "pendiente",
-      "preguntaActuarial": "¿Debe afirmarse que la totalidad del denominador (las cinco clases de pensión y el complemento a mínimos) está dentro de la división de protección social? Los textos descargados dicen qué grupos reúne la división (enfermedad e incapacidad, vejez, supervivientes…), pero no concilian esas partidas con las filas de la ejecución.",
-      "notas": "Afirmación sin verificar en su conjunto: la fuente dice qué grupos reúne la división, no que cada fila de la ejecución esté recogida en ella; la incapacidad permanente, la viudedad, la orfandad y el complemento a mínimos no se han conciliado con grupos concretos."
+      "revisionActuarial": "revisada",
+      "notas": "Consulta del 9-12-2026, B35: redacción reformulada según la respuesta.",
+      "respuestaActuarial": "Consulta del 9-12-2026, n.º B35"
     },
     {
       "id": "web-rc-numerador-denominador-perimetros",
@@ -5930,9 +6018,9 @@
       ],
       "fetchedAt": "2026-12-02",
       "estado": "pendiente",
-      "revisionActuarial": "pendiente",
-      "preguntaActuarial": "¿Debe la nota decir además en qué difieren los dos criterios (por ejemplo, el tratamiento de las operaciones entre subsectores o de las cotizaciones imputadas) o basta con remitir a las definiciones?",
-      "notas": "La diferencia concreta entre los dos criterios no se ha cuantificado con las fuentes consultadas; la nota solo afirma que son distintos. Las filas «SUMA DE PENSIONES» y «COMPL. A MÍNIMOS PENSIONES CONTRIBUTIVAS» son filas de la tabla de ejecución (sistema/presupuesto-ss-ejecucion), que no tiene identificadores de elemento; se referencia la serie de obligaciones no financieras de la misma fuente."
+      "revisionActuarial": "revisada",
+      "notas": "Consulta del 9-12-2026, B35: OK remitir a las definiciones.",
+      "respuestaActuarial": "Consulta del 9-12-2026, n.º B35"
     },
     {
       "id": "web-rc-categorias-sec-impuestos-espana",
@@ -5953,9 +6041,9 @@
       ],
       "fetchedAt": "2026-12-02",
       "estado": "pendiente",
-      "revisionActuarial": "pendiente",
-      "preguntaActuarial": "¿Puede decirse que la categoría de renta de personas físicas equivale al IRPF, la de sociedades al Impuesto sobre Sociedades, la de tipo IVA al IVA y la de impuestos especiales y sobre el consumo a los Impuestos Especiales? La fuente no establece la correspondencia.",
-      "notas": "No se localizó una tabla de correspondencia oficial entre las categorías del SEC y las figuras impositivas españolas; tampoco consta qué parte de lo recaudado va a cada Administración."
+      "revisionActuarial": "revisada",
+      "notas": "Consulta del 9-12-2026, B36: la web no afirma que las categorías del SEC «equivalgan» a un impuesto concreto (no establece correspondencia), así que no hay texto que cambiar. «Equivale» queda sin fuente a falta de la tabla de la IGAE (docs/PENDIENTE_DATOS.md).",
+      "respuestaActuarial": "Consulta del 9-12-2026, n.º B36"
     },
     {
       "id": "web-rc-deficit-contributivo-definicion",
@@ -5971,9 +6059,9 @@
       ],
       "fetchedAt": "2026-12-02",
       "estado": "pendiente",
-      "revisionActuarial": "pendiente",
-      "preguntaActuarial": "¿Qué definición o cálculo debe llamarse «déficit contributivo» (saldo no financiero, saldo no financiero menos transferencias del Estado u otro) para incluirlo con ese nombre en la pestaña?",
-      "notas": "Decisión pendiente de la consulta consolidada; la web no usa el nombre «déficit contributivo» sin su definición."
+      "revisionActuarial": "revisada",
+      "notas": "Consulta del 9-12-2026, B37: la web no usa el nombre «déficit contributivo», que no tiene definición oficial; si se usara, sería un cálculo propio («cotizaciones sociales menos gasto en pensiones contributivas sin mínimos»).",
+      "respuestaActuarial": "Consulta del 9-12-2026, n.º B37"
     },
     {
       "id": "web-reformas-rdl-8-2010",

@@ -185,7 +185,7 @@
     },
     {
       "id": "web-reformas-revalorizacion",
-      "texto": "En /data, el incremento general de las pensiones es del 1 % en 2013 (RDL 28/2012; el dato cita el RDL 29/2012, art. 5.1, que remite a aquel), del 1,6 % en 2019 (RDL 28/2018), del 2,8 % en 2025 (RD 316/2025) y del 2,7 % en 2026 (RD 241/2026).",
+      "texto": "En /data, el incremento general de las pensiones es del 1 % en 2013 (RDL 28/2012; el dato cita el RDL 29/2012, art. 5.1, que remite a aquel), del 1,6 % en 2019 (RDL 28/2018), del 2,8 % en 2025 (RD 316/2025) y del 2,7 % en 2026 (fijado por el art. 2.1 del RDL 3/2026 y aplicado por el RD 241/2026).",
       "ubicacion": "Página «Reformas»: fichas del RDL 28/2012, del RDL 28/2018, del RD 316/2025 y del RD 241/2026 (Fase «Reformas»)",
       "datos": [
         "parametros/revalorizacion-general.json#2013",
@@ -208,12 +208,19 @@
           "title": "Real Decreto 241/2026, de 25 de marzo",
           "publisher": "Boletín Oficial del Estado (BOE)",
           "url": "https://www.boe.es/buscar/doc.php?id=BOE-A-2026-6977"
+        },
+        {
+          "title": "Real Decreto-ley 3/2026 (art. 2.1)",
+          "publisher": "Boletín Oficial del Estado (BOE)",
+          "url": "https://www.boe.es/buscar/doc.php?id=BOE-A-2026-2548",
+          "docId": "BOE-A-2026-2548"
         }
       ],
       "fetchedAt": "2026-11-17",
       "estado": "verificada",
-      "revisionActuarial": "no-requiere",
-      "notas": "La ficha no compara los porcentajes de distintos años ni con el IPC: muestra el valor que fija cada norma para su año."
+      "revisionActuarial": "revisada",
+      "notas": "Consulta del 9-12-2026, B41: el valor de 2026 cita el RDL 3/2026 (art. 2.1), que lo fija con rango de ley; el RD 241/2026 lo aplica. B39 (2013): sin decidir, falta leer el RDL 28/2012 y la Ley de Presupuestos para 2013 (docs/PENDIENTE_DATOS.md).",
+      "respuestaActuarial": "Consulta del 9-12-2026, n.º B41"
     },
     {
       "id": "web-reformas-demora",

@@ -4,7 +4,7 @@
   "termino": "División de la clasificación funcional del gasto público (COFOG)",
   "texto": [
     "La clasificación funcional COFOG reparte el gasto de las Administraciones Públicas según el objetivo general al que sirve. Sus divisiones son el primer nivel de la clasificación; los niveles inferiores, los grupos y las clases, detallan los medios con los que se persigue ese objetivo. Una misma cuantía se clasifica por su finalidad, no por el organismo que la paga.",
-    "La división de protección social reúne, entre otros, los grupos de enfermedad e incapacidad, vejez y supervivientes. Por eso el gasto de esa división incluye el gasto en pensiones."
+    "La división de protección social reúne, entre otros, los grupos de enfermedad e incapacidad, vejez y supervivientes. Las cinco clases de pensión del denominador corresponden a grupos de esa división (incapacidad, vejez y supervivientes); no consta que los perímetros coincidan."
   ],
   "perimetro": {
     "incluye": [

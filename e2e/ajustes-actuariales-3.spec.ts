@@ -70,7 +70,7 @@ test.describe('Ajustes actuariales 3: páginas tocadas', () => {
     await expect(seccion).toContainText('quien tiene más de un alta cuenta más de una vez');
   });
 
-  test('financiación y déficit: la diferencia entre el saldo no financiero y el SEC no se concilia y no se habla de devengo', async ({
+  test('financiación y déficit: la diferencia entre el saldo no financiero y el SEC no se concilia; el devengo solo figura como criterio del SEC', async ({
     page,
   }) => {
     await page.goto(url('/financiacion-y-deficit'));
@@ -80,7 +80,12 @@ test.describe('Ajustes actuariales 3: páginas tocadas', () => {
       'Con las fuentes consultadas no se puede conciliar esa diferencia',
     );
     await expect(seccion).toContainText('que cuentan como ingreso');
-    await expect(seccion).not.toContainText(/devengo/i);
+    // Consulta del 9-12-2026 (B7): la definición del SEC dice que registra por devengo, sin atribuirle
+    // la diferencia entre las dos definiciones de saldo.
+    await expect(seccion).toContainText(/por devengo/i);
+    await expect(seccion).not.toContainText(
+      /se explica por el devengo|por la diferencia de devengo/i,
+    );
   });
 
   test('hucha: el año de los préstamos se deduce del plazo de cancelación y coincide con el registro en la ejecución', async ({

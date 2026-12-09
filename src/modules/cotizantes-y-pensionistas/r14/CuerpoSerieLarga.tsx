@@ -15,7 +15,12 @@ export default function CuerpoSerieLarga() {
   const maximo = primero && ratio.cociente.reduce((m, p) => (p.valor > m.valor ? p : m), primero);
   const orfandad = ratio.notas.find((n) => /orfandad/i.test(n.quote ?? ''));
   const anioOrfandad = orfandad === undefined ? undefined : Number(orfandad.period);
-  const fuentes = [ratio.afiliados.dato, ratio.pensiones.dato, ...ratio.notas];
+  const fuentes = [
+    ratio.afiliados.dato,
+    ratio.contrasteAfiliados.datoSeguridadSocial,
+    ratio.pensiones.dato,
+    ...ratio.notas,
+  ];
   const ca = ratio.contrasteAfiliados;
   const cp = ratio.contrastePensiones;
   const listaDiferencias = (d: typeof ca.distintos) =>
@@ -37,7 +42,8 @@ export default function CuerpoSerieLarga() {
         nota={
           <p>
             Dato derivado. Las dos series son de la misma fuente y con la misma definición en todos
-            los años; la regla vertical señala el cambio en la forma de contar las pensiones de
+            los años (con el valor de la Seguridad Social donde difiere el de las Principales
+            Series); la regla vertical señala el cambio en la forma de contar las pensiones de
             orfandad y en favor de familiares que describe la nota de la fuente (cita en «Fuentes»).
           </p>
         }
@@ -69,7 +75,11 @@ export default function CuerpoSerieLarga() {
         ]}
         unidadEje="Millones"
         divisorEje={1_000_000}
-        fuentes={[ratio.afiliados.dato, ratio.pensiones.dato]}
+        fuentes={[
+          ratio.afiliados.dato,
+          ratio.contrasteAfiliados.datoSeguridadSocial,
+          ratio.pensiones.dato,
+        ]}
         comoLeerlo={
           <p>
             La serie de pensiones de cada año es la de enero; en el cociente, los afiliados de
@@ -84,7 +94,7 @@ export default function CuerpoSerieLarga() {
           afiliados a último día de la Seguridad Social en{' '}
           {entero(ca.comunes - ca.distintos.length)} de {entero(ca.comunes)} años comunes
           {ca.distintos.length > 0
-            ? `; difieren en ${listaDiferencias(ca.distintos)} afiliados (esta fuente menos la Seguridad Social)`
+            ? `; difieren en ${listaDiferencias(ca.distintos)} afiliados (Principales Series menos Seguridad Social). En esos años la serie usa el valor de la Seguridad Social, fuente primaria de la afiliación`
             : ''}
           . Las pensiones de enero coinciden con las pensiones en vigor a uno de enero de la
           Seguridad Social en {entero(cp.comunes - cp.distintos.length)} de {entero(cp.comunes)}{' '}

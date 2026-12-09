@@ -406,10 +406,11 @@
     },
     {
       "id": "web-mitos-ipc-sin-acumulado",
-      "texto": "La página no muestra ningún acumulado de la revalorización frente al IPC porque la serie de revalorización de los datos no tiene porcentaje general de los años de 2011 a 2012 (calculados en la página como los años del intervalo sin dato; de 2011 hay una regla en los BOE descargados, sin porcentaje general, y de 2012 no hay norma descargada) y, según la revisión actuarial, en los primeros años de la serie solo recoge la revalorización inicial, sin la paga por desviación; este último extremo no se ha comprobado en las fuentes descargadas, salvo un pago único ligado a 2010 en el real decreto de 2011.",
+      "texto": "La página no muestra ningún acumulado de la revalorización frente al IPC porque la serie de revalorización de los datos no tiene porcentaje general de 2012 (no hay norma descargada); la de 2011 es nula (suspensión del Real Decreto-ley 8/2010, con las excepciones de las pensiones mínimas, las del SOVI no concurrentes y las no contributivas) y, según la revisión actuarial, en los primeros años de la serie solo recoge la revalorización inicial, sin la paga por desviación; este último extremo no se ha comprobado en las fuentes descargadas, salvo un pago único ligado a 2010 en el real decreto de 2011.",
       "ubicacion": "Página «Mitos y realidades»: afirmación 11 (revalorización e IPC)",
       "datos": [
         "parametros/revalorizacion-general.json#2010",
+        "parametros/revalorizacion-general.json#2011",
         "parametros/revalorizacion-general.json#2013",
         "normativa/revalorizacion-2011-regla.json#pago-unico-referencia-2010"
       ],
@@ -436,8 +437,8 @@
       "fetchedAt": "2026-11-11",
       "estado": "verificada",
       "revisionActuarial": "revisada",
-      "respuestaActuarial": "Tanda 3, parte B, n.º 28",
-      "notas": "Huecos anotados en docs/PENDIENTE_DATOS.md y docs/DESCARGAS_MANUALES.md (BOE de 2011 y 2012 y paga por desviación)."
+      "respuestaActuarial": "Consulta del 9-12-2026, n.º B40",
+      "notas": "Consulta del 9-12-2026, B40: 2011 se registra como 0 % de revalorización general, con las excepciones anotadas en el dato. Solo falta 2012. Huecos anotados en docs/PENDIENTE_DATOS.md y docs/DESCARGAS_MANUALES.md."
     },
     {
       "id": "web-mitos-natalidad",
