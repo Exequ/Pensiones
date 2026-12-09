@@ -1737,4 +1737,3 @@ Tabla de respuestas y qué se aplica en `docs/DECISIONES_ACTUARIALES.md`, secci�
 - **Viudedad (A5)**: el cónyuge tiene pensión propia (así no cumple los requisitos del 60 %) y la situación para los mínimos es «cónyuge no a cargo». La variante del 60 % supone cónyuge sin pensión propia desde los 65 años.
 - **Contraste con el tema 9 (A10)**: siete variantes una a una; la convención mensual reparte el año en doce pagos y interpola linealmente la supervivencia. El factor de cotizaciones equivalente se da como diagnóstico, no como ajuste.
 - **Prueba 9.4 con complemento**: `test_viudedad` iguala también la pensión de jubilación de las dos versiones, porque con complemento la situación «cónyuge no a cargo» tiene un mínimo menor que la unipersonal. No debilita la prueba: aísla el efecto de la viudedad.
-

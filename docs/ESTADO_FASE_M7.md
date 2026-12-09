@@ -60,4 +60,3 @@ La consulta actuarial del 9-dic-2026 cambia M7 así (decisiones en `docs/DECISIO
 - **A4, A5, A6**: principal sin complemento; cónyuge con pensión propia y variante del 60 %; k con la media INE 2015-2019.
 - **A10**: contraste con el tema 9 descompuesto; quedan 0,27-0,31 puntos sin explicar. **Confianza baja.**
 - Pruebas: 3 fallan (las mismas que antes); el resto pasa, con 9 pruebas nuevas.
-

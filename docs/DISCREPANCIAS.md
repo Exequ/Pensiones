@@ -392,15 +392,15 @@ Ninguna diferencia se ha corregido ajustando el modelo ni las tolerancias.
 
 Ninguna diferencia se ha corregido ajustando el modelo ni las tolerancias. La configuración es la del tema 9: alta a los 30 años en 1986, jubilación a los 67 en 2023, tabla INE 2020 de periodo, pensión constante en términos reales, sin viudedad ni complemento. (El contraste de M7 ya usaba la tabla INE 2020 de periodo y no la de cohorte: `contraste_tema9` sustituye la mortalidad de cada persona por esa tabla.) Las cifras del tema son las del resumen del temario, sin verificar en la diapositiva (SIN FUENTE), y solo existen para las personas de base mínima y máxima: ocho comparaciones (dos medidas × dos personas × dos sexos). Salida: `modelos/m7/m7_contraste_tema9.csv` y `modelos/m7/m7_contraste_tema9_factor.csv`.
 
-| Variante, una a una (diferencia de la TIR de M7 con la del tema, en puntos; media de las ocho comparaciones y rango) | Media | Rango |
-| --- | --- | --- |
-| 0 · M7 antes de la consulta (datos desde 2000, 18,5 %, pagos anuales) | −0,41 | −0,43 a −0,39 |
-| 1 · solo cotizaciones 1986-1999 de las órdenes del BOE (A9) | −0,45 | −0,47 a −0,43 |
-| 2 · solo tipo imputable año a año (A1) | −0,23 | −0,25 a −0,21 |
-| 3 · solo pagos mensuales | −0,48 | −0,51 a −0,44 |
-| 4 · A9 + A1 (configuración actual de M7) | −0,29 | −0,31 a −0,27 |
-| 5 · A9 + A1 + pagos mensuales | −0,36 | −0,39 a −0,33 |
-| 6 · A9 + 18,5 % + pagos mensuales | −0,52 | −0,55 a −0,49 |
+| Variante, una a una (diferencia de la TIR de M7 con la del tema, en puntos; media de las ocho comparaciones y rango) | Media | Rango         |
+| -------------------------------------------------------------------------------------------------------------------- | ----- | ------------- |
+| 0 · M7 antes de la consulta (datos desde 2000, 18,5 %, pagos anuales)                                                | −0,41 | −0,43 a −0,39 |
+| 1 · solo cotizaciones 1986-1999 de las órdenes del BOE (A9)                                                          | −0,45 | −0,47 a −0,43 |
+| 2 · solo tipo imputable año a año (A1)                                                                               | −0,23 | −0,25 a −0,21 |
+| 3 · solo pagos mensuales                                                                                             | −0,48 | −0,51 a −0,44 |
+| 4 · A9 + A1 (configuración actual de M7)                                                                             | −0,29 | −0,31 a −0,27 |
+| 5 · A9 + A1 + pagos mensuales                                                                                        | −0,36 | −0,39 a −0,33 |
+| 6 · A9 + 18,5 % + pagos mensuales                                                                                    | −0,52 | −0,55 a −0,49 |
 
 Lectura de cada causa candidata (la que apuntaba la consulta, por orden):
 
