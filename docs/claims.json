@@ -2532,6 +2532,22 @@
       "respuestaActuarial": "Tanda 3, parte A, n.º 31"
     },
     {
+      "id": "param-base-maxima-rg-1986-1999",
+      "texto": "Base máxima de cotización del Régimen General, 1986-1999 (grupo 1): 2402,73 (euros/mes) en 1999.",
+      "ubicacion": "Datos de parámetros (módulo «Cómo se calcula» y «Metodología»)",
+      "datos": ["parametros/base-maxima-rg-1986-1999.json#1999"],
+      "fuentes": [
+        {
+          "title": "Orden de 15 de enero de 1999 por la que se desarrollan las normas de cotización a la Seguridad Social, Desempleo, Fondo de Garantía Salarial y Formación Profesional, contenidas en la Ley 49/1998, de 30 de diciembre, de Presupuestos Generales del Estado para 1999.",
+          "publisher": "Boletín Oficial del Estado (BOE)",
+          "url": "https://www.boe.es/buscar/doc.php?id=BOE-A-1999-1132",
+          "docId": "BOE-A-1999-1132"
+        }
+      ],
+      "fetchedAt": "2026-11-11",
+      "estado": "verificada"
+    },
+    {
       "id": "param-base-maxima-rg",
       "texto": "Base máxima de cotización del Régimen General: 5101,2 (euros/mes) en 2026.",
       "ubicacion": "Datos de parámetros (módulo «Cómo se calcula» y «Metodología»)",
@@ -2542,6 +2558,22 @@
           "publisher": "Boletín Oficial del Estado (BOE)",
           "url": "https://www.boe.es/buscar/doc.php?id=BOE-A-2026-7296",
           "docId": "BOE-A-2026-7296"
+        }
+      ],
+      "fetchedAt": "2026-11-11",
+      "estado": "verificada"
+    },
+    {
+      "id": "param-base-minima-rg-1986-1999",
+      "texto": "Base mínima de cotización del Régimen General, 1986-1999 (grupos 4 a 7): 485,74 (euros/mes) en 1999.",
+      "ubicacion": "Datos de parámetros (módulo «Cómo se calcula» y «Metodología»)",
+      "datos": ["parametros/base-minima-rg-1986-1999.json#1999"],
+      "fuentes": [
+        {
+          "title": "Orden de 15 de enero de 1999 por la que se desarrollan las normas de cotización a la Seguridad Social, Desempleo, Fondo de Garantía Salarial y Formación Profesional, contenidas en la Ley 49/1998, de 30 de diciembre, de Presupuestos Generales del Estado para 1999.",
+          "publisher": "Boletín Oficial del Estado (BOE)",
+          "url": "https://www.boe.es/buscar/doc.php?id=BOE-A-1999-1132",
+          "docId": "BOE-A-1999-1132"
         }
       ],
       "fetchedAt": "2026-11-11",
@@ -3690,6 +3722,22 @@
       "preguntaActuarial": "(e) El desarrollo reglamentario del art. 226.2 (hijos y hermanos de pensionistas mayores de 45 años) no se ha localizado. La parte (a) queda como lectura provisional con su alternativa (cuarta tanda)."
     },
     {
+      "id": "param-tipo-cc-empresa-1986-1999",
+      "texto": "Tipo de cotización por contingencias comunes, 1986-1999: empresa: 23,6 (%) en 1999.",
+      "ubicacion": "Datos de parámetros (módulo «Cómo se calcula» y «Metodología»)",
+      "datos": ["parametros/tipo-cc-empresa-1986-1999.json#1999"],
+      "fuentes": [
+        {
+          "title": "Orden de 15 de enero de 1999 por la que se desarrollan las normas de cotización a la Seguridad Social, Desempleo, Fondo de Garantía Salarial y Formación Profesional, contenidas en la Ley 49/1998, de 30 de diciembre, de Presupuestos Generales del Estado para 1999.",
+          "publisher": "Boletín Oficial del Estado (BOE)",
+          "url": "https://www.boe.es/buscar/doc.php?id=BOE-A-1999-1132",
+          "docId": "BOE-A-1999-1132"
+        }
+      ],
+      "fetchedAt": "2026-11-11",
+      "estado": "verificada"
+    },
+    {
       "id": "param-tipo-cc-empresa",
       "texto": "Tipo de cotización por contingencias comunes: empresa: 23,6 (%) en 2026.",
       "ubicacion": "Datos de parámetros (módulo «Cómo se calcula» y «Metodología»)",
@@ -3700,6 +3748,22 @@
           "publisher": "Boletín Oficial del Estado (BOE)",
           "url": "https://www.boe.es/buscar/doc.php?id=BOE-A-2026-7296",
           "docId": "BOE-A-2026-7296"
+        }
+      ],
+      "fetchedAt": "2026-11-11",
+      "estado": "verificada"
+    },
+    {
+      "id": "param-tipo-cc-trabajador-1986-1999",
+      "texto": "Tipo de cotización por contingencias comunes, 1986-1999: trabajador: 4,7 (%) en 1999.",
+      "ubicacion": "Datos de parámetros (módulo «Cómo se calcula» y «Metodología»)",
+      "datos": ["parametros/tipo-cc-trabajador-1986-1999.json#1999"],
+      "fuentes": [
+        {
+          "title": "Orden de 15 de enero de 1999 por la que se desarrollan las normas de cotización a la Seguridad Social, Desempleo, Fondo de Garantía Salarial y Formación Profesional, contenidas en la Ley 49/1998, de 30 de diciembre, de Presupuestos Generales del Estado para 1999.",
+          "publisher": "Boletín Oficial del Estado (BOE)",
+          "url": "https://www.boe.es/buscar/doc.php?id=BOE-A-1999-1132",
+          "docId": "BOE-A-1999-1132"
         }
       ],
       "fetchedAt": "2026-11-11",

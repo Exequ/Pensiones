@@ -7,6 +7,9 @@ que regenera python m7_cobrado_cotizado.py)
 from __future__ import annotations
 
 import csv
+import tempfile
+from dataclasses import replace
+from pathlib import Path
 import json
 import math
 import re
@@ -212,8 +215,8 @@ def test_tablas_ine2020_repositorio_frente_al_excel(tablas_coinciden):
 
 
 def test_k_mujeres_calibrados(ctx):
-    """2.6: k de mujeres con la tabla INE 2020 mujeres del repositorio reproduce las tres pensiones del tema 4."""
-    q_m = m.q_desde_lx(m.lx_excel(ctx.mort.periodo[(2020, "mujeres")]))
+    """2.6 y A6: k de mujeres calibrado con la media de las tablas INE 2015-2019 reproduce las tres pensiones del tema 4."""
+    q_m = m.tabla_media(ctx.mort, "mujeres", m.ANIOS_K)
     lx = {}
     with open(AQUI / "lx_ine2020_hombres_excel_tema4.csv", newline="") as fh:
         for r in csv.DictReader(fh):
@@ -301,6 +304,7 @@ def test_viudedad(ctx, p, s, mo, t, c):
     f1, _ = m.flujos_persona(ctx, m.PERSONA_1961, p, s, mo, True, t, c)
     f0, _ = m.flujos_persona(ctx, m.PERSONA_1961, p, s, mo, False, t, c)
     f0.C = f1.C
+    f0.P = f1.P  # con complemento, la situación familiar con cónyuge (no a cargo) tiene mínimo menor que la unipersonal (A5)
     for i in m.TIPOS_DESCUENTO:
         assert f1.mwr_j(i) >= f0.mwr_j(i) and f1.mwr_a(i) >= f0.mwr_a(i)
         assert f1.vpv(i) > 0
@@ -379,11 +383,13 @@ def test_motor_reproducible(ctx, tmp_path):
 
 
 def test_ventana_y_anios_sin_dato(ctx):
-    """2026: la ventana empieza en 2000 (primer año de las bases mínima y máxima). 2023 (configuración del tema 9):
-    la ventana llega a 1997-1999, con el tratamiento de años sin dato (valor real de 2000); se documenta. Ninguna
-    ventana llega a años sin IPC ni sin base media (retropolada desde 1995)."""
+    """Con las series 1986-1999 de las órdenes del BOE (A9) ninguna ventana llega a años sin dato de bases. Antes de A9 la
+    de 2023 (configuración del tema 9) llegaba a 1997-1999 con el valor real de 2000. Ninguna ventana llega a años sin IPC
+    ni sin base media (retropolada desde 1995)."""
     assert m.anios_retro_en_ventana(ctx.d, m.PERSONA_1961) == []
-    assert m.anios_retro_en_ventana(ctx.d, m.PERSONA_TEMA9) == [1997, 1998, 1999]
+    assert m.anios_retro_en_ventana(ctx.d, m.PERSONA_TEMA9) == []
+    antes = m.DatosM7.cargar(con_1986_1999=False)
+    assert m.anios_retro_en_ventana(antes, m.PERSONA_TEMA9) == [1997, 1998, 1999]
     for per in (m.PERSONA_1961, m.PERSONA_TEMA9):
         T = per.anio_jub
         v = max(int(m._valor_en(ctx.d.periodo, T)),
@@ -438,3 +444,148 @@ def test_salidas_escritas():
     r = pd.read_csv(AQUI / "m7_resultados.csv")
     s = pd.read_csv(AQUI / "m7_resumen.csv")
     assert len(r) == 144 and len(s) == 12
+    v = pd.read_csv(AQUI / "m7_variantes.csv")
+    assert set(v.variante) == {"tipo del tema 9 (18,5 % constante)", "complemento a mínimos (persona A)",
+                               "pensionistas, k de la media INE 2015-2019 (principal)", "pensionistas, k de la tabla INE 2018",
+                               "pensionistas, k de la tabla INE 2020 (calibración anterior)",
+                               "viudedad del 60 % desde que el cónyuge cumple 65 años"}
+    t9 = pd.read_csv(AQUI / "m7_contraste_tema9.csv")
+    assert len(t9) == 6 * len(m.VARIANTES_TEMA9)
+
+
+# ------------------------------------------------------------------------------------------------
+# Consulta actuarial del 9-dic-2026 (fase RA2): A9, A1, A6, A5, A10
+# ------------------------------------------------------------------------------------------------
+def test_a9_series_1986_1999_de_las_ordenes(ctx):
+    """A9: bases y tipos 1986-1999 de data/parametros/*-1986-1999.json; valores de pesetas verificados a mano contra el BOE."""
+    d = ctx.d
+    assert min(d.base_min) == min(d.base_max) == min(d.tipo_emp) == min(d.tipo_trab) == 1986
+    assert all(y in d.tipo_emp and y in d.tipo_trab and y in d.base_min and y in d.base_max for y in range(1986, 2000))
+    pts = 166.386
+    # bases en pesetas/mes de la tabla del artículo de bases de cada norma (grupos 4-7 y grupo 1)
+    esperado = {1986: (46830, 247590), 1992: (65670, 321420), 1999: (80820, 399780)}
+    for y, (mn, mx) in esperado.items():
+        assert d.base_min[y] == pytest.approx(mn / pts, abs=0.006)
+        assert d.base_max[y] == pytest.approx(mx / pts, abs=0.006)
+    # tipos: 28,8 % hasta 1992; 29,3 % en 1993-1994; 28,3 % desde 1995 (1996 arrastrado de 1995)
+    assert [round(d.tipo_total(y), 4) for y in (1986, 1992, 1993, 1994, 1995, 1996, 1999)] == [0.288, 0.288, 0.293, 0.293, 0.283, 0.283, 0.283]
+    # los valores de 2000 en adelante no cambian al añadir los años anteriores
+    antes = m.DatosM7.cargar(con_1986_1999=False)
+    assert all(d.base_min[y] == antes.base_min[y] and d.base_max[y] == antes.base_max[y] for y in antes.base_min)
+
+
+def test_a9_sin_ipc_anterior_a_1992_valor_real_plano(ctx):
+    """A9: sin IPC antes de 1992, la base real de 1986-1991 es la de 1992 (no falla ni inventa un deflactor)."""
+    d = ctx.d
+    assert d.real_con_retro(d.base_min, 1986) == d.real_con_retro(d.base_min, 1992)
+    assert d.real_con_retro(d.base_max, 1990) == d.real_con_retro(d.base_max, 1992)
+    assert d.real_con_retro(d.base_min, 1993) != d.real_con_retro(d.base_min, 1992)
+
+
+def test_a9_retropolacion_base_media_usa_tasas_no_niveles(ctx):
+    """A9: la base media anterior a 2018 es CN(año)/CN(2018) × base media de 2018: multiplicar toda la serie de la CN por
+    una constante no la cambia (usa tasas), mientras que sumarle una constante sí (un nivel la cambiaría)."""
+    d = ctx.d
+    y0 = min(d.base_media_obs)
+    for y in (1996, 2005, 2017):
+        assert d.base_media_nominal(y) == pytest.approx(d.base_media_obs[y0] * d.cn_rem[y] / d.cn_rem[y0], rel=1e-14)
+    d2 = replace(d, cn_rem={y: 3.7 * v for y, v in d.cn_rem.items()})
+    assert all(d2.base_media_nominal(y) == pytest.approx(d.base_media_nominal(y), rel=1e-12) for y in range(1995, y0))
+
+
+def test_a1_tipo_imputable_ano_a_ano(ctx):
+    """A1: tipo total del año × obligaciones de jubilación / obligaciones de prestaciones contributivas; con viudedad, el
+    numerador suma las de viudedad; antes del primer año con dato (2010), el cociente del primero."""
+    d = ctx.d
+    assert min(d.ratio_jub) == 2010 and max(d.ratio_jub) == 2025
+    # 2025 a mano: 134.543,87 / (182.513,98 + 23.797,97) y (134.543,87 + 28.170,35) / (...) de la ejecución del cuarto trimestre
+    total = 182513.98 + 23797.97
+    assert d.ratio_jub[2025] == pytest.approx(134543.87 / total, rel=1e-12)
+    assert d.ratio_jub_viu[2025] == pytest.approx((134543.87 + 28170.35) / total, rel=1e-12)
+    # 2015 a mano, de la liquidación: jubilación 76.522,95 / total prestaciones contributivas 116.987,02
+    assert d.ratio_jub[2015] == pytest.approx(76522.95 / 116987.02, rel=1e-12)
+    assert d.tipo_imputable(2025) == pytest.approx(d.tipo_total(2025) * d.ratio_jub[2025], rel=1e-14)
+    assert d.tipo_imputable(1990) == pytest.approx(d.tipo_total(1990) * d.ratio_jub[2010], rel=1e-14)
+    assert all(d.tipo_imputable(y, True) > d.tipo_imputable(y) for y in range(1986, 2026))
+    assert all(0.55 < r < 0.70 for r in d.ratio_jub.values())
+    # el tipo imputable queda por debajo del total y la cotización con él es menor en cada edad
+    fi, _ = m.flujos_persona(ctx, m.PERSONA_1961, "B", "hombres", "ine_cohorte", False, "imputable", False)
+    ft, _ = m.flujos_persona(ctx, m.PERSONA_1961, "B", "hombres", "ine_cohorte", False, "total", False)
+    assert all(fi.C[e] < ft.C[e] for e in fi.C)
+
+
+def test_a6_k_de_la_media_2015_2019(ctx):
+    """A6: k calibrado con la media de las tablas INE 2015-2019: reproduce las tres ä65 objetivo con esa tabla, y es mayor
+    (menos rebaja de la mortalidad) que el calibrado con la tabla de 2020, de mortalidad anormalmente alta."""
+    assert m.ANIOS_K == (2015, 2016, 2017, 2018, 2019)
+    lx = {}
+    with open(AQUI / "lx_ine2020_hombres_excel_tema4.csv", newline="") as fh:
+        for r in csv.DictReader(fh):
+            lx[int(r["edad"])] = float(r["lx"])
+    K65 = m.flujos_excel(m.q_desde_lx(lx), 65).vcj(0.02)
+    for sexo in m.SEXOS:
+        q = m.tabla_media(ctx.mort, sexo, m.ANIOS_K)
+        for g, P in m.OBJETIVOS_PENSIONISTAS[sexo].items():
+            k = ctx.k[(sexo, g)]
+            assert K65 / m.anualidad(m.con_pensionistas(q, k, 65), 65, 0.02) == pytest.approx(P, abs=0.005)
+            assert ctx.k_2020[(sexo, g)] < k < 1
+            assert ctx.k_2018[(sexo, g)] != k
+    # la tabla media es la media aritmética de las q por edad (hasta el cierre del Excel, edad 100)
+    media = np.mean([ctx.mort.periodo[(a, "hombres")][:100] for a in m.ANIOS_K], axis=0)
+    assert m.tabla_media(ctx.mort, "hombres", m.ANIOS_K)[70] == pytest.approx(media[70], rel=1e-9)
+
+
+def test_a5_situacion_familiar_y_viudedad_60(ctx):
+    """A5: el cónyuge tiene pensión propia (no a cargo); la variante del 60 % desde que el cónyuge cumple 65 años (RD 900/2018)
+    da más VPV que el 52 % siempre y, si el cónyuge nunca llegara a 65, lo mismo."""
+    assert m.situacion_familiar(True) == "conyuge-no-a-cargo" and m.situacion_familiar(False) == "unipersonal"
+    for p in m.PERSONAS:
+        for s in m.SEXOS:
+            f52, _ = m.flujos_persona(ctx, m.PERSONA_1961, p, s, "ine_cohorte", True, "imputable", False)
+            f60, _ = m.flujos_persona(ctx, m.PERSONA_1961, p, s, "ine_cohorte", True, "imputable", False, viudedad_65=True)
+            assert f60.V == f52.V and f60.V65 >= f52.V
+            for i in m.TIPOS_DESCUENTO:
+                assert f60.vpv(i) > f52.vpv(i)
+            sin_efecto = m.vp_viudedad_tramos(f52.V, f60.V65, f52.q, f52.R, f52.q_cony, f52.y, 0.02, edad_corte=500)
+            assert sin_efecto == pytest.approx(f52.vpv(0.02), rel=1e-14)
+            desde_ya = m.vp_viudedad_tramos(f52.V, f60.V65, f52.q, f52.R, f52.q_cony, f52.y, 0.02, edad_corte=0)
+            assert desde_ya == pytest.approx(f60.V65 / f52.V * f52.vpv(0.02), rel=1e-12)
+
+
+@pytest.mark.parametrize("i", [0.0, 0.02])
+def test_a10_convencion_mensual(ctx, i):
+    """A10: con i = 0 y supervivencia lineal, ä^(12) = ä − 11/24 · (1 − p_final); las cotizaciones mensuales reparten el año
+    en doce pagos (suma igual a la anual con i = 0); a un tipo positivo, valen menos a la edad R que las anuales al inicio."""
+    q = ctx.mort.cohorte("hombres", 1961, 25)
+    p = m.supervivencia(q, 65)
+    if i == 0.0:
+        assert m.anualidad_mensual(q, 65, 0.0) == pytest.approx(m.anualidad(q, 65, 0.0) - 11 / 24 * (1 - p[-1]), rel=1e-12)
+        C = {t: 1000.0 for t in range(25, 65)}
+        assert m.vc_jub_mensual(C, 65, 0.0) == pytest.approx(m.vc_jub(C, 65, 0.0), rel=1e-12)
+    else:
+        C = {t: 1000.0 for t in range(25, 65)}
+        assert m.vc_jub_mensual(C, 65, i) < m.vc_jub(C, 65, i)
+        assert m.anualidad_mensual(q, 65, i) < m.anualidad(q, 65, i)
+
+
+def test_a10_contraste_con_variantes(ctx):
+    """A10: el contraste con el tema 9 se hace con la mortalidad INE 2020 de periodo (alta a los 30 en 1986, jubilación a los
+    67 en 2023) y las variantes del contraste son una a una; la de «antes» reproduce las salidas de M7 previas a la consulta."""
+    with tempfile.TemporaryDirectory() as tmp:
+        antes = m.preparar(d=m.DatosM7.cargar(con_1986_1999=False), carpeta=Path(tmp))
+        t9 = m.contraste_tema9(ctx, antes)
+    assert m.PERSONA_TEMA9.edad_alta == 30 and m.PERSONA_TEMA9.anio_alta == 1986 and m.PERSONA_TEMA9.anio_jub == 2023
+    base = t9[t9.variante.str.startswith("0 ·")].set_index(["persona", "sexo"])
+    # valores del contraste de M7 antes de la consulta (m7_contraste_tema9.csv de la versión 1)
+    assert base.loc[("A", "hombres"), "tir_apriori"] == pytest.approx(0.02175408923, abs=1e-9)
+    assert base.loc[("C", "mujeres"), "tir_jub"] == pytest.approx(0.02868328081, abs=1e-9)
+    # con A1 (tipo imputable menor que el 18,5 %) la TIR sube; los pagos mensuales y las cotizaciones reales de 1986-1999 la bajan
+    v = {k: g.set_index(["persona", "sexo"]) for k, g in t9.groupby(t9.variante.str[0])}
+    for clave in base.index:
+        assert v["2"].loc[clave, "tir_apriori"] > base.loc[clave, "tir_apriori"]
+        assert v["3"].loc[clave, "tir_apriori"] < base.loc[clave, "tir_apriori"]
+        # la persona B (base media, entre la mínima y la máxima) no cambia con las series de bases mínima y máxima de 1986-1999
+        if clave[0] == "B":
+            assert v["1"].loc[clave, "tir_apriori"] == pytest.approx(base.loc[clave, "tir_apriori"], abs=1e-12)
+        else:
+            assert v["1"].loc[clave, "tir_apriori"] < base.loc[clave, "tir_apriori"]

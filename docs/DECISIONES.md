@@ -1725,3 +1725,15 @@ Tabla de respuestas y qué se aplica en `docs/DECISIONES_ACTUARIALES.md`, secci�
 - **B36 y B37.** La web no usa «equivale» para las categorías de impuestos ni el nombre «déficit contributivo» sin definición: no hay texto que cambiar y las afirmaciones pasan a revisadas.
 - **Contraste con la OCDE (B13).** Verificación numérica en `scripts/etl/ocde_pep_tabla_8_2.py`: sin diferencias, la equivalencia pasa a verificada.
 - **SIN FUENTE.** No se aplica nada marcado así salvo pruebas y descargas pedidas; cada hueco está en `docs/PENDIENTE_DATOS.md`, sección «Consulta 9-dic».
+
+## Fase RA2, M7 (2026-12-09)
+
+- **Series 1986-1999 en ficheros aparte** (`data/parametros/*-1986-1999.json`) y no en los de 2000 en adelante: así no cambia lo que muestran la web ni sus pruebas de conteo. M7 los une al cargar; `DatosM7.cargar(con_1986_1999=False)` reproduce los datos anteriores y solo sirve para el contraste con el tema 9.
+- **Pesetas a euros con 166,386**, el cambio implícito en el anexo de equivalencias de la Orden de 2000 (82.470 pesetas = 495,65 euros). La base mínima es la de los grupos 4-7 y la máxima la del grupo 1 (el tope del Régimen General), como en los ficheros de 2000 en adelante.
+- **1996**: la orden no enumera los tipos, prorroga la de 1995 en lo que no se oponga a sus artículos, que no tratan los tipos; se arrastra el de 1995 con confianza media. **1990**: la orden fija las bases desde el 1 de febrero.
+- **Sin IPC antes de 1992**: valor real plano (el de 1992) para 1986-1991. Es la misma convención de «primer valor disponible» que ya usaba M7, ahora con el primer año con IPC en lugar del primer año de la serie. No afecta a la pensión.
+- **Tipo imputable (A1)**: denominador = todas las prestaciones contributivas del Sistema (suma de pensiones + suma de subsidios y otras prestaciones), porque es el único agregado homogéneo entre liquidaciones y ejecución. Incluye las prestaciones por contingencias profesionales y, hasta 2014, el complemento a mínimos; ambas limitaciones constan en el LEEME de M7. Alternativa descartada: restar las profesionales donde se pueden identificar (solo desde 2017), por inconsistente entre años.
+- **k de pensionistas (A6)**: media aritmética de las q por edad de las tablas INE de periodo 2015-2019, con el cierre del Excel del tema 4; objetivos de ä65 sin cambio. Alternativa (media de las lx) no usada: la consulta pide la «media de tablas» y no se ha medido la diferencia.
+- **Viudedad (A5)**: el cónyuge tiene pensión propia (así no cumple los requisitos del 60 %) y la situación para los mínimos es «cónyuge no a cargo». La variante del 60 % supone cónyuge sin pensión propia desde los 65 años.
+- **Contraste con el tema 9 (A10)**: siete variantes una a una; la convención mensual reparte el año en doce pagos y interpola linealmente la supervivencia. El factor de cotizaciones equivalente se da como diagnóstico, no como ajuste.
+- **Prueba 9.4 con complemento**: `test_viudedad` iguala también la pensión de jubilación de las dos versiones, porque con complemento la situación «cónyuge no a cargo» tiene un mínimo menor que la unipersonal. No debilita la prueba: aísla el efecto de la viudedad.

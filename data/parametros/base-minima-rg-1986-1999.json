@@ -1,0 +1,246 @@
+{
+  "tipo": "datos",
+  "id": "base-minima-rg-1986-1999",
+  "title": "Base mínima de cotización del Régimen General, 1986-1999 (grupos 4 a 7)",
+  "description": "Base mínima mensual de los grupos de cotización 4 a 7 del Régimen General, en euros (cuantía legal en pesetas dividida entre 166,386). Años 1986-1999 (Fase RA2); los de 2000 en adelante están en el fichero sin sufijo.",
+  "data": [
+    {
+      "id": "1986",
+      "value": 281.45,
+      "unit": "euros/mes",
+      "period": "1986",
+      "source": {
+        "title": "Real Decreto 2475/1985, de 27 de diciembre, sobre cotización a la Seguridad Social, Desempleo y Fondo de Garantía salarial en 1986.",
+        "publisher": "Boletín Oficial del Estado (BOE)",
+        "url": "https://www.boe.es/buscar/doc.php?id=BOE-A-1986-8",
+        "docId": "BOE-A-1986-8"
+      },
+      "fetchedAt": "2026-12-09",
+      "confidence": "alta",
+      "notes": "Valor legal: 46.830 pesetas/mes; convertido a euros con 166,386 pesetas por euro. Grupos de cotización 4 a 7 (los grupos 8 a 11 se expresan por día).",
+      "quote": "4 AYUDANTES NO TITULADOS 46.830 157.800",
+      "location": "Artículo 5"
+    },
+    {
+      "id": "1987",
+      "value": 295.52,
+      "unit": "euros/mes",
+      "period": "1987",
+      "source": {
+        "title": "Real Decreto 41/1987, de 16 de enero, sobre cotización a la Seguridad Social, Desempleo, Fondo de Garantía Salarial y Formación Profesional en 1987.",
+        "publisher": "Boletín Oficial del Estado (BOE)",
+        "url": "https://www.boe.es/buscar/doc.php?id=BOE-A-1987-1092",
+        "docId": "BOE-A-1987-1092"
+      },
+      "fetchedAt": "2026-12-09",
+      "confidence": "alta",
+      "notes": "Valor legal: 49.170 pesetas/mes; convertido a euros con 166,386 pesetas por euro. Grupos de cotización 4 a 7 (los grupos 8 a 11 se expresan por día).",
+      "quote": "4 AYUDANTES NO TITULADOS 49.170 165.690",
+      "location": "Artículo 5"
+    },
+    {
+      "id": "1988",
+      "value": 308.86,
+      "unit": "euros/mes",
+      "period": "1988",
+      "source": {
+        "title": "Orden de 27 de enero de 1988 por la que se desarrollan las normas básicas de cotización a la Seguridad Social, Desempleo, Fondo de Garantía Salarial y Formación Profesional, contenidas en el Real Decreto 1683/1987, de 30 de diciembre.",
+        "publisher": "Boletín Oficial del Estado (BOE)",
+        "url": "https://www.boe.es/buscar/doc.php?id=BOE-A-1988-2409",
+        "docId": "BOE-A-1988-2409"
+      },
+      "fetchedAt": "2026-12-09",
+      "confidence": "alta",
+      "notes": "Valor legal: 51.390 pesetas/mes; convertido a euros con 166,386 pesetas por euro. Grupos de cotización 4 a 7 (los grupos 8 a 11 se expresan por día).",
+      "quote": "4 AYUDANTES NO TITULADOS 51.390 170.670",
+      "location": "Artículo 3"
+    },
+    {
+      "id": "1989",
+      "value": 327.43,
+      "unit": "euros/mes",
+      "period": "1989",
+      "source": {
+        "title": "Orden de 18 de enero de 1989 por la que se desarrollan las normas básicas de cotización a la Seguridad Social, Desempleo, Fondo de Garantía Salarial y Formación Profesional, contenidas en el Real Decreto 24/1989, de 13 de enero.",
+        "publisher": "Boletín Oficial del Estado (BOE)",
+        "url": "https://www.boe.es/buscar/doc.php?id=BOE-A-1989-1483",
+        "docId": "BOE-A-1989-1483"
+      },
+      "fetchedAt": "2026-12-09",
+      "confidence": "alta",
+      "notes": "Valor legal: 54.480 pesetas/mes; convertido a euros con 166,386 pesetas por euro. Grupos de cotización 4 a 7 (los grupos 8 a 11 se expresan por día).",
+      "quote": "4 AYUDANTES NO TITULADOS 54.480 175.800",
+      "location": "Artículo 3"
+    },
+    {
+      "id": "1990",
+      "value": 350.69,
+      "unit": "euros/mes",
+      "period": "1990",
+      "source": {
+        "title": "Orden de 24 de febrero de 1990 por la que se desarrollan las normas básicas de cotización a la Seguridad Social, Desempleo, Fondo de Garantía Salarial y Formación Profesional, contenidas en el Real Decreto 234/1990, de 23 de febrero.",
+        "publisher": "Boletín Oficial del Estado (BOE)",
+        "url": "https://www.boe.es/buscar/doc.php?id=BOE-A-1990-5067",
+        "docId": "BOE-A-1990-5067"
+      },
+      "fetchedAt": "2026-12-09",
+      "confidence": "alta",
+      "notes": "Valor legal: 58.350 pesetas/mes; convertido a euros con 166,386 pesetas por euro. Grupos de cotización 4 a 7 (los grupos 8 a 11 se expresan por día). La orden fija las bases «a partir de 1 de febrero de 1990»; no se ha descargado la norma que rigió en enero de 1990, así que el valor del año es el vigente desde febrero.",
+      "quote": "4 AYUDANTES NO TITULADOS 58.350 291.540",
+      "location": "Artículo 3"
+    },
+    {
+      "id": "1991",
+      "value": 373.41,
+      "unit": "euros/mes",
+      "period": "1991",
+      "source": {
+        "title": "Orden de 22 de enero de 1991 por la que se desarrollan las normas de cotización a la Seguridad Social, desempleo, fondo de garantía salarial y formación profesional, contenidas en el Real Decreto 9/1991, de 11 de enero.",
+        "publisher": "Boletín Oficial del Estado (BOE)",
+        "url": "https://www.boe.es/buscar/doc.php?id=BOE-A-1991-1817",
+        "docId": "BOE-A-1991-1817"
+      },
+      "fetchedAt": "2026-12-09",
+      "confidence": "alta",
+      "notes": "Valor legal: 62.130 pesetas/mes; convertido a euros con 166,386 pesetas por euro. Grupos de cotización 4 a 7 (los grupos 8 a 11 se expresan por día).",
+      "quote": "4 AYUDANTES NO TITULADOS 62.130 306.120",
+      "location": "Artículo 3"
+    },
+    {
+      "id": "1992",
+      "value": 394.68,
+      "unit": "euros/mes",
+      "period": "1992",
+      "source": {
+        "title": "Orden de 16 de enero de 1992 por la que se desarrollan las normas de cotización a la Seguridad Social, desempleo, fondo de garantía salarial y formación profesional, contenidas en la Ley 31/1991, de 30 de diciembre, de Presupuestos Generales del Estado para 1992.",
+        "publisher": "Boletín Oficial del Estado (BOE)",
+        "url": "https://www.boe.es/buscar/doc.php?id=BOE-A-1992-1212",
+        "docId": "BOE-A-1992-1212"
+      },
+      "fetchedAt": "2026-12-09",
+      "confidence": "alta",
+      "notes": "Valor legal: 65.670 pesetas/mes; convertido a euros con 166,386 pesetas por euro. Grupos de cotización 4 a 7 (los grupos 8 a 11 se expresan por día).",
+      "quote": "4 Ayudantes no titulados 65.670 321.420",
+      "location": "Artículo 3"
+    },
+    {
+      "id": "1993",
+      "value": 410.55,
+      "unit": "euros/mes",
+      "period": "1993",
+      "source": {
+        "title": "Orden de 18 de enero de 1993 por la que se desarrollan las normas de cotización a la Seguridad Social, Desempleo, Fondo de Garantía Salarial y Formación Profesional, contenidas en la Ley 39/1992, de 29 de diciembre, de Presupuestos Generales del Estado para 1993.",
+        "publisher": "Boletín Oficial del Estado (BOE)",
+        "url": "https://www.boe.es/buscar/doc.php?id=BOE-A-1993-1381",
+        "docId": "BOE-A-1993-1381"
+      },
+      "fetchedAt": "2026-12-09",
+      "confidence": "alta",
+      "notes": "Valor legal: 68.310 pesetas/mes; convertido a euros con 166,386 pesetas por euro. Grupos de cotización 4 a 7 (los grupos 8 a 11 se expresan por día).",
+      "quote": "4 Ayudantes no Titulados 68.310 338.130",
+      "location": "Artículo 3"
+    },
+    {
+      "id": "1994",
+      "value": 424.8,
+      "unit": "euros/mes",
+      "period": "1994",
+      "source": {
+        "title": "Orden de 19 de enero de 1994 por la que se desarrollan las normas de cotización a la Seguridad Social, Desempleo, Fondo de Garantía Salarial y Formación Profesional, contenidas en la ley 21/1993, de 29 de diciembre, de Presupuestos Generales del Estado para 1994.",
+        "publisher": "Boletín Oficial del Estado (BOE)",
+        "url": "https://www.boe.es/buscar/doc.php?id=BOE-A-1994-1413",
+        "docId": "BOE-A-1994-1413"
+      },
+      "fetchedAt": "2026-12-09",
+      "confidence": "alta",
+      "notes": "Valor legal: 70.680 pesetas/mes; convertido a euros con 166,386 pesetas por euro. Grupos de cotización 4 a 7 (los grupos 8 a 11 se expresan por día).",
+      "quote": "4 Ayudantes no titulados 70.680 349.950",
+      "location": "Artículo 3"
+    },
+    {
+      "id": "1995",
+      "value": 439.58,
+      "unit": "euros/mes",
+      "period": "1995",
+      "source": {
+        "title": "Orden de 18 de enero de 1995 por la que se desarrollan las normas de cotización a la Seguridad Social, Desempleo, Fondo de Garantía Salarial y Formación Profesional, contenidas en la Ley 41/1994, de 30 de diciembre, de Presupuestos Generales del Estado para 1995.",
+        "publisher": "Boletín Oficial del Estado (BOE)",
+        "url": "https://www.boe.es/buscar/doc.php?id=BOE-A-1995-1739",
+        "docId": "BOE-A-1995-1739"
+      },
+      "fetchedAt": "2026-12-09",
+      "confidence": "alta",
+      "notes": "Valor legal: 73.140 pesetas/mes; convertido a euros con 166,386 pesetas por euro. Grupos de cotización 4 a 7 (los grupos 8 a 11 se expresan por día).",
+      "quote": "4 Ayudantes no titulados 73.140 362.190",
+      "location": "Artículo 3"
+    },
+    {
+      "id": "1996",
+      "value": 454.91,
+      "unit": "euros/mes",
+      "period": "1996",
+      "source": {
+        "title": "Orden de 11 de enero de 1996 sobre cotización a la Seguridad Social, desempleo, Fondo de Garantía Salarial y Formación Profesional para 1996.",
+        "publisher": "Boletín Oficial del Estado (BOE)",
+        "url": "https://www.boe.es/buscar/doc.php?id=BOE-A-1996-906",
+        "docId": "BOE-A-1996-906"
+      },
+      "fetchedAt": "2026-12-09",
+      "confidence": "alta",
+      "notes": "Valor legal: 75.690 pesetas/mes; convertido a euros con 166,386 pesetas por euro. Grupos de cotización 4 a 7 (los grupos 8 a 11 se expresan por día).",
+      "quote": "4 Ayudantes no titulados 75.690 374.880",
+      "location": "Artículo 3"
+    },
+    {
+      "id": "1997",
+      "value": 467.17,
+      "unit": "euros/mes",
+      "period": "1997",
+      "source": {
+        "title": "Orden de 27 de enero de 1997 por la que se desarrollan las normas de cotización a la Seguridad Social, desempleo, Fondo de Garantía Salarial y Formación Profesional, contenidas en la Ley 12/1996, de 30 de diciembre, de Presupuestos Generales del Estado para 1997.",
+        "publisher": "Boletín Oficial del Estado (BOE)",
+        "url": "https://www.boe.es/buscar/doc.php?id=BOE-A-1997-1701",
+        "docId": "BOE-A-1997-1701"
+      },
+      "fetchedAt": "2026-12-09",
+      "confidence": "alta",
+      "notes": "Valor legal: 77.730 pesetas/mes; convertido a euros con 166,386 pesetas por euro. Grupos de cotización 4 a 7 (los grupos 8 a 11 se expresan por día).",
+      "quote": "4 Ayudantes no titulados 77.730 384.630",
+      "location": "Artículo 3"
+    },
+    {
+      "id": "1998",
+      "value": 477.08,
+      "unit": "euros/mes",
+      "period": "1998",
+      "source": {
+        "title": "Orden de 26 de enero de 1998 por la que se desarrollan las normas de cotización a la Seguridad Social, Desempleo, Fondo de Garantía Salarial y Formación Profesional, contenidas en la Ley 65/1997, de 30 de diciembre, de Presupuestos Generales del Estado para 1998.",
+        "publisher": "Boletín Oficial del Estado (BOE)",
+        "url": "https://www.boe.es/buscar/doc.php?id=BOE-A-1998-1806",
+        "docId": "BOE-A-1998-1806"
+      },
+      "fetchedAt": "2026-12-09",
+      "confidence": "alta",
+      "notes": "Valor legal: 79.380 pesetas/mes; convertido a euros con 166,386 pesetas por euro. Grupos de cotización 4 a 7 (los grupos 8 a 11 se expresan por día).",
+      "quote": "4 Ayudantes no titulados 79.380 392.700",
+      "location": "Artículo 3"
+    },
+    {
+      "id": "1999",
+      "value": 485.74,
+      "unit": "euros/mes",
+      "period": "1999",
+      "source": {
+        "title": "Orden de 15 de enero de 1999 por la que se desarrollan las normas de cotización a la Seguridad Social, Desempleo, Fondo de Garantía Salarial y Formación Profesional, contenidas en la Ley 49/1998, de 30 de diciembre, de Presupuestos Generales del Estado para 1999.",
+        "publisher": "Boletín Oficial del Estado (BOE)",
+        "url": "https://www.boe.es/buscar/doc.php?id=BOE-A-1999-1132",
+        "docId": "BOE-A-1999-1132"
+      },
+      "fetchedAt": "2026-12-09",
+      "confidence": "alta",
+      "notes": "Valor legal: 80.820 pesetas/mes; convertido a euros con 166,386 pesetas por euro. Grupos de cotización 4 a 7 (los grupos 8 a 11 se expresan por día).",
+      "quote": "4 Ayudantes no Titulados. 80.820 399.780",
+      "location": "Artículo 3"
+    }
+  ]
+}

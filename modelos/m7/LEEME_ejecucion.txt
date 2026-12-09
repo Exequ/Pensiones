@@ -1,17 +1,20 @@
 LEEME de la ejecución de M7 (2026-12-09)
 
-Commit del repositorio en la ejecución: 7f11b9265154c45f1e2ecf0ec5b9ae3b4f73f79e (más los cambios sin confirmar de la rama de M7).
+Commit del repositorio en la ejecución: b50558c5f5fc9167c182ada1312c63c2c1cf47ec (más los cambios sin confirmar de la rama de M7).
 Versión de la especificación: M7_especificacion.md, versión 1 (9-dic-2026).
 
 PARÁMETROS (todos provisionales salvo indicación; sección 11 de la especificación)
 - Euros constantes de 2026 con el IPC medio anual (data/parametros/ipc-indice-mensual.json); para 2026, media de los 10 meses publicados (S1).
-- Tipo imputable a jubilación: 0.185 constante [CONSULTA S5].
-- Con viudedad, tipo imputable × 1.209377 = (gasto jubilación + viudedad) / gasto jubilación, obligaciones reconocidas de 2025 de data/sistema/presupuesto-ss-ejecucion.csv, el filtro de M4 [CONSULTA S6].
+- Tipo imputable a jubilación, año a año [CONSULTA A1, 9-dic-2026]: tipo de contingencias comunes total del año × (obligaciones de jubilación / obligaciones de las prestaciones contributivas del Sistema: suma de pensiones + suma de subsidios y otras prestaciones; el complemento a mínimos queda fuera desde 2015 porque la ejecución lo recoge aparte). Es un reparto propio de M7: ninguna norma separa qué parte de la cotización por contingencias comunes financia la jubilación. Con viudedad, el numerador suma las obligaciones de viudedad. Años con dato: 2010-2025 (liquidaciones 2010-2016, comparativa de 2017 y ejecución del cuarto trimestre 2018-2025). Antes de 2010 (AVISO): el cociente del primer año (0.6107). Limitaciones: el denominador incluye las prestaciones por contingencias profesionales que la fuente no separa (el tipo imputable queda algo bajo); hasta 2014 el complemento a mínimos está dentro de las cinco clases de pensión y no se puede separar (numerador y denominador lo incluyen).
+  Cociente jubilación / prestaciones contributivas por año: 2010 0.6107; 2011 0.6201; 2012 0.6317; 2013 0.6426; 2014 0.6468; 2015 0.6541; 2016 0.6560; 2017 0.6570; 2018 0.6633; 2019 0.6535; 2020 0.6249; 2021 0.6253; 2022 0.6469; 2023 0.6569; 2024 0.6559; 2025 0.6521.
+- Variante «tema 9»: 0.185 constante (cifra del resumen del temario, sin verificar en la diapositiva) y, con viudedad, × 1.209377 = (gasto jubilación + viudedad) / gasto jubilación de 2025 (data/sistema/presupuesto-ss-ejecucion.csv). Solo en m7_variantes.csv y m7_contraste_tema9.csv.
 - Tipo total: contingencias comunes de empresa y trabajador del año (tipo-cc-empresa + tipo-cc-trabajador); MEI fuera [CONSULTA S7].
 - Tipos de descuento reales: 0%, 1%, 2% [CONSULTA S8].
 - Complemento a mínimos: las medidas se dan sin él y con él; m7_resumen.csv usa «sin» [CONSULTA S9].
-- Viudedad: 52% de la base reguladora de la jubilación, con el tope de la pensión máxima, desde el aniversario siguiente al fallecimiento; cónyuge 2 años menor (persona hombre) o mayor (persona mujer), vidas independientes, sin pensión propia ni rentas; sin complemento a mínimos en la viudedad [CONSULTA 2.5, S10].
-- Situación familiar para los mínimos: unipersonal sin viudedad; cónyuge a cargo con viudedad (S10).
+- Viudedad: 52% de la base reguladora de la jubilación, con el tope de la pensión máxima, desde el aniversario siguiente al fallecimiento; cónyuge 2 años menor (persona hombre) o mayor (persona mujer; diferencia de edad SIN FUENTE: el dato está en el INE, Movimiento Natural de la Población, por descargar), vidas independientes, cónyuge con pensión propia [CONSULTA A5, 9-dic-2026]: así no cumple los requisitos del 60 % (RD 900/2018, art. 2: 65 años o más, sin otro derecho a pensión pública, ingresos bajo el límite). Sin complemento a mínimos en la viudedad. Se excluye la viudedad causada antes de la jubilación: la medida a priori queda algo baja por esa exclusión.
+  Variante: 60% desde que el cónyuge cumple 65 años (cónyuge sin pensión propia ni rentas), con el mismo tope; en m7_variantes.csv.
+- Situación familiar para los mínimos: unipersonal sin viudedad; cónyuge no a cargo con viudedad (el cónyuge tiene pensión propia).
+- Complemento a mínimos [CONSULTA A4]: medida principal SIN complemento (lo paga el Estado, no las cotizaciones; el cociente mide lo cobrado por lo cotizado); la persona A se da también con él en m7_variantes.csv.
 - Base mínima: la serie base-minima-rg (grupos 4 a 7, mensual; los grupos 8 a 11 tienen la misma base diaria) [CONSULTA S14].
 - Sin hijos (S12), sin rentas, lecturas por defecto del motor (src/engine/config/lecturas-por-defecto.json).
 
@@ -20,19 +23,20 @@ MORTALIDAD
   Años sin tabla tratados así: anteriores a 1975: tabla de 1975 (ninguno usado); entre la última observada (2024) y la primera proyectada (2026): la de 2024 [2025]; posteriores a 2075: la de 2075.
 - Tramo abierto (100 y más): q = 1 − exp(−1/e100) constante hasta 119 años, donde q = 1 (decisión de M7).
 - INE de periodo: tabla de 2024 (último año publicado en data/demografia).
-- Pensionistas (aproximación provisional, k·q desde R) [CONSULTA 2.6]: hombres alto: k = 0.562623; hombres bajo: k = 0.854866; hombres total: k = 0.661018; mujeres alto: k = 0.541555; mujeres bajo: k = 0.786503; mujeres total: k = 0.631796. Hombres con la tabla del Excel; mujeres con la tabla INE 2020 mujeres del repositorio y el cierre del Excel (lx × 0,4 desde 101). Persona A: grupo bajo; B: total; C: alto. Cónyuge: k «total» de su sexo desde su edad al jubilarse la persona.
+- Pensionistas (aproximación provisional, k·q desde R) [CONSULTA 2.6, A6]: k calibrado con la MEDIA de las tablas INE de periodo 2015-2019 (media aritmética de las q por edad, con el cierre del Excel: lx × 0,4 desde 101): hombres alto: k = 0.618449; hombres bajo: k = 0.943085; hombres total: k = 0.727843; mujeres alto: k = 0.596776; mujeres bajo: k = 0.871167; mujeres total: k = 0.697873. Antes (tabla INE 2020, año de mortalidad anormalmente alta): hombres alto: k = 0.562623; hombres bajo: k = 0.854866; hombres total: k = 0.661018; mujeres alto: k = 0.541555; mujeres bajo: k = 0.786503; mujeres total: k = 0.631796. Con la tabla de 2018 sola: hombres alto: k = 0.622045; hombres bajo: k = 0.949658; hombres total: k = 0.732401; mujeres alto: k = 0.599855; mujeres bajo: k = 0.876262; mujeres total: k = 0.701688. Objetivo: ä65 = K65/P con la pensión del tema 4 y las tablas VVRP15-20 (no están en el repositorio). LIMITACIÓN: una sola ä65 fija un único punto de la tabla, no su forma por edades. Persona A: grupo bajo; B: total; C: alto. Cónyuge: k «total» de su sexo desde su edad al jubilarse la persona.
 
 DATOS QUE FALTAN Y TRATAMIENTO (docs/PENDIENTE_DATOS.md)
-- Bases mínima y máxima: primer año en data/parametros 2000 y 2000; tipos de cotización 2000. Años 1986-1999: el valor real (euros de 2026) del primer año disponible; el tipo del primer año.
-- Base media del RG: primer año completo 2018; 1995-2017 retropolada con la remuneración por asalariado (puestos) de la Contabilidad Nacional del INE (data/macro/salario-medio-definiciones.json); 1986-1994: valor real de 1995. La base media retropolada entra en la ventana de la base reguladora de la persona B.
+- Bases mínima (grupos 4-7) y máxima (grupo 1) y tipos de contingencias comunes 1986-1999 [A9]: de las órdenes anuales de cotización del BOE (y, en 1986 y 1987, de los reales decretos 2475/1985 y 41/1987), en pesetas, convertidas con 166,386 pesetas por euro (data/parametros/*-1986-1999.json; descargas en data-raw/boe/LEEME-ra2.txt). El tipo de 1996 se arrastra del de 1995 porque la orden de 1996 prorroga la de 1995 (confianza media). La orden de 1990 fija las bases desde el 1 de febrero de 1990. IPC: no hay índice anterior a 1992 en el repositorio, así que las bases de 1986-1991 se pasan a euros de 2026 con el deflactor de 1992 (valor real plano; AVISO, subestima esos años); descarga pendiente (docs/PENDIENTE_DATOS.md). La ventana de la base reguladora de 2026 empieza en 2001: la pensión no cambia.
+- Base media del RG: primer año completo 2018; 1995-2017 retropolada con la remuneración por asalariado (puestos) de la Contabilidad Nacional del INE (data/macro/salario-medio-definiciones.json); 1986-1994: valor real de 1995. La retropolación usa la TASA acumulada de la remuneración por asalariado (nivel de 2018 × CN(año)/CN(2018)), no su nivel; escalar la serie de la CN no cambia la base media (prueba en test_m7.py). La base media retropolada entra en la ventana de la base reguladora de la persona B y mueve también su pensión.
 - IPC: índice mensual desde 1992; los años anteriores solo intervienen a través del valor real constante.
 - Tipos de cotización: años intermedios sin dato [2020]: el del año anterior (el anterior y el siguiente coinciden).
-- Pensión inicial: al motor se le pasan las bases nominales = base real / deflactor del año; en los años sin dato, el valor real del primer año disponible. Ventana de 2026 (cohorte de 1961): años con tratamiento en la ventana []; ventana de 2023 (configuración del tema 9): [1997, 1998, 1999]. Antes de 1992 (sin IPC) se pasa la base de 1992, que solo cuenta como mes cotizado.
+- Mortalidad de 2025 con la tabla de 2024 y, después de 2075, la de 2075 (consulta A9: de acuerdo).
+- Pensión inicial: al motor se le pasan las bases nominales = base real / deflactor del año; en los años sin dato, el valor real del primer año disponible. Ventana de 2026 (cohorte de 1961): años con tratamiento en la ventana []; ventana de 2023 (configuración del tema 9): []. Antes de 1992 (sin IPC) se pasa la base de 1992, que solo cuenta como mes cotizado.
 - Tablas de pensionistas VVRP15-20: no están en el repositorio (aproximación k·q).
 
 PENSIÓN INICIAL: motor de la web (scripts/m7-pension-inicial-motor.ts, salida m7_pension_inicial_motor.csv); M5 no admite bases nominales históricas (S13). Recalculada en Python en test_m7.py (9.4).
 
-SALIDAS: m7_resultados.csv (144 filas), m7_resumen.csv (12 filas), m7_contraste_tema9.csv (6 filas).
+SALIDAS: m7_resultados.csv (144 filas), m7_resumen.csv (12 filas), m7_variantes.csv (104 filas), m7_contraste_tema9.csv (42 filas: 7 variantes × 6), m7_contraste_tema9_factor.csv.
 
 FICHEROS USADOS (SHA-256, 16 primeros caracteres)
 - data/parametros/base-minima-rg.json  eacc3e957bebabf7
@@ -57,6 +61,12 @@ FICHEROS USADOS (SHA-256, 16 primeros caracteres)
 - data/sistema/presupuesto-ss-ejecucion.csv  4be5c8e9adcf7d05
 - data/demografia/mortalidad-ine.csv  481738d26bab096f
 - data/demografia/proyecciones-mortalidad.csv  a60bf6d8debf0d28
+- data/sistema/liquidacion-ss-extraccion.csv  d93e3f6d623e22e9
+- data/sistema/presupuesto-ss-ejecucion.csv  4be5c8e9adcf7d05
+- data/parametros/base-minima-rg-1986-1999.json  8901fef6c8f6c51d
+- data/parametros/base-maxima-rg-1986-1999.json  035a397bfe98db73
+- data/parametros/tipo-cc-empresa-1986-1999.json  39fbf49b90b99aaa
+- data/parametros/tipo-cc-trabajador-1986-1999.json  c5fc252c53de1aef
 - modelos/m7/lx_ine2020_hombres_excel_tema4.csv  9fd97d6e6454681f
-- modelos/m7/m7_pension_inicial_motor.csv  4075c545f089392c
-- modelos/m7/m7_motor_entrada.json  610d74e8865a6b5a
+- modelos/m7/m7_pension_inicial_motor.csv  6d62df47fda65d47
+- modelos/m7/m7_motor_entrada.json  173339e3faac4837

@@ -1,0 +1,233 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<documento fecha_actualizacion="20251217132601">
+  <metadatos>
+    <identificador>BOE-A-1986-8</identificador>
+    <origen_legislativo codigo="1">Estatal</origen_legislativo>
+    <departamento codigo="4440">Ministerio de Trabajo y Seguridad Social</departamento>
+    <rango codigo="1340">Real Decreto</rango>
+    <fecha_disposicion>19851227</fecha_disposicion>
+    <numero_oficial>2475/1985</numero_oficial>
+    <titulo>Real Decreto 2475/1985, de 27 de diciembre, sobre cotización a la Seguridad Social, Desempleo y Fondo de Garantía salarial en 1986.</titulo>
+    <diario codigo="BOE">Boletín Oficial del Estado</diario>
+    <fecha_publicacion>19860102</fecha_publicacion>
+    <diario_numero>2</diario_numero>
+    <seccion>1</seccion>
+    <subseccion/>
+    <pagina_inicial>729</pagina_inicial>
+    <pagina_final>731</pagina_final>
+    <suplemento_pagina_inicial/>
+    <suplemento_pagina_final/>
+    <url_pdf>https://www.boe.es/boe/dias/1986/01/02/pdfs/A00729-00731.pdf</url_pdf>
+    <url_epub/>
+    <url_pdf_catalan/>
+    <url_pdf_euskera/>
+    <url_pdf_gallego/>
+    <url_pdf_valenciano/>
+    <estatus_legislativo>L</estatus_legislativo>
+    <fecha_vigencia>19860122</fecha_vigencia>
+    <estatus_derogacion>N</estatus_derogacion>
+    <fecha_derogacion/>
+    <judicialmente_anulada>N</judicialmente_anulada>
+    <fecha_anulacion/>
+    <vigencia_agotada>S</vigencia_agotada>
+    <estado_consolidacion codigo="0"/>
+    <letra_imagen>A</letra_imagen>
+    <suplemento_letra_imagen/>
+    <url_eli>https://www.boe.es/eli/es/rd/1985/12/27/2475</url_eli>
+  </metadatos>
+  <metadata-eli>
+    <rdf:RDF xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#" xmlns:eli="http://data.europa.eu/eli/ontology#">
+      <eli:LegalResource rdf:about="https://www.boe.es/eli/es/rd/1985/12/27/2475">
+        <eli:jurisdiction rdf:resource="http://www.elidata.es/mdr/authority/jurisdiction/1/es"/>
+        <eli:type_document rdf:resource="http://www.elidata.es/mdr/authority/resource-type/1/rd"/>
+        <eli:id_local rdf:datatype="http://www.w3.org/2001/XMLSchema#string">BOE-A-1986-8</eli:id_local>
+        <eli:date_document rdf:datatype="http://www.w3.org/2001/XMLSchema#date">1985-12-27</eli:date_document>
+        <eli:number rdf:datatype="http://www.w3.org/2001/XMLSchema#string">2475</eli:number>
+        <eli:is_about rdf:resource="https://www.boe.es/legislacion/eli/materias/40"/>
+        <eli:is_about rdf:resource="https://www.boe.es/legislacion/eli/materias/158"/>
+        <eli:is_about rdf:resource="https://www.boe.es/legislacion/eli/materias/618"/>
+        <eli:is_about rdf:resource="https://www.boe.es/legislacion/eli/materias/1617"/>
+        <eli:is_about rdf:resource="https://www.boe.es/legislacion/eli/materias/1754"/>
+        <eli:is_about rdf:resource="https://www.boe.es/legislacion/eli/materias/2483"/>
+        <eli:is_about rdf:resource="https://www.boe.es/legislacion/eli/materias/3158"/>
+        <eli:is_about rdf:resource="https://www.boe.es/legislacion/eli/materias/3754"/>
+        <eli:is_about rdf:resource="https://www.boe.es/legislacion/eli/materias/4955"/>
+        <eli:is_about rdf:resource="https://www.boe.es/legislacion/eli/materias/5938"/>
+        <eli:is_about rdf:resource="https://www.boe.es/legislacion/eli/materias/6499"/>
+        <eli:is_about rdf:resource="https://www.boe.es/legislacion/eli/materias/6909"/>
+        <eli:has_member>
+          <eli:LegalResource rdf:about="https://www.boe.es/eli/es/rd/1985/12/27/2475/dof">
+            <eli:jurisdiction rdf:resource="http://www.elidata.es/mdr/authority/jurisdiction/1/es"/>
+            <eli:type_document rdf:resource="http://www.elidata.es/mdr/authority/resource-type/1/rd"/>
+            <eli:id_local rdf:datatype="http://www.w3.org/2001/XMLSchema#string">BOE-A-1986-8</eli:id_local>
+            <eli:date_document rdf:datatype="http://www.w3.org/2001/XMLSchema#date">1985-12-27</eli:date_document>
+            <eli:number rdf:datatype="http://www.w3.org/2001/XMLSchema#string">2475</eli:number>
+            <eli:is_about rdf:resource="https://www.boe.es/legislacion/eli/materias/40"/>
+            <eli:is_about rdf:resource="https://www.boe.es/legislacion/eli/materias/158"/>
+            <eli:is_about rdf:resource="https://www.boe.es/legislacion/eli/materias/618"/>
+            <eli:is_about rdf:resource="https://www.boe.es/legislacion/eli/materias/1617"/>
+            <eli:is_about rdf:resource="https://www.boe.es/legislacion/eli/materias/1754"/>
+            <eli:is_about rdf:resource="https://www.boe.es/legislacion/eli/materias/2483"/>
+            <eli:is_about rdf:resource="https://www.boe.es/legislacion/eli/materias/3158"/>
+            <eli:is_about rdf:resource="https://www.boe.es/legislacion/eli/materias/3754"/>
+            <eli:is_about rdf:resource="https://www.boe.es/legislacion/eli/materias/4955"/>
+            <eli:is_about rdf:resource="https://www.boe.es/legislacion/eli/materias/5938"/>
+            <eli:is_about rdf:resource="https://www.boe.es/legislacion/eli/materias/6499"/>
+            <eli:is_about rdf:resource="https://www.boe.es/legislacion/eli/materias/6909"/>
+            <eli:version rdf:resource="http://www.elidata.es/mdr/authority/version/dof"/>
+            <eli:corrected_by rdf:resource="https://www.boe.es/eli/es/rd/1985/12/27/2475/corrigendum/19860130/dof"/>
+            <eli:is_member_of rdf:resource="https://www.boe.es/eli/es/rd/1985/12/27/2475"/>
+            <eli:is_realized_by>
+              <eli:LegalExpression rdf:about="https://www.boe.es/eli/es/rd/1985/12/27/2475/dof/spa">
+                <eli:language rdf:resource="http://www.elidata.es/mdr/authority/language/spa"/>
+                <eli:title rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Real Decreto 2475/1985, de 27 de diciembre, sobre cotización a la Seguridad Social, Desempleo y Fondo de Garantía salarial en 1986.</eli:title>
+                <eli:publisher_agent rdf:resource="https://www.boe.es"/>
+                <eli:date_publication rdf:datatype="http://www.w3.org/2001/XMLSchema#date">1986-01-02</eli:date_publication>
+                <eli:realizes rdf:resource="https://www.boe.es/eli/es/rd/1985/12/27/2475/dof"/>
+                <eli:is_embodied_by>
+                  <eli:Format rdf:about="https://www.boe.es/eli/es/rd/1985/12/27/2475/dof/spa/html">
+                    <eli:format rdf:resource="http://www.iana.org/assignments/media-types/text/html"/>
+                    <eli:embodies rdf:resource="https://www.boe.es/eli/es/rd/1985/12/27/2475/dof/spa"/>
+                  </eli:Format>
+                </eli:is_embodied_by>
+                <eli:is_embodied_by>
+                  <eli:Format rdf:about="https://www.boe.es/eli/es/rd/1985/12/27/2475/dof/spa/pdf">
+                    <eli:format rdf:resource="http://www.iana.org/assignments/media-types/application/pdf"/>
+                    <eli:embodies rdf:resource="https://www.boe.es/eli/es/rd/1985/12/27/2475/dof/spa"/>
+                  </eli:Format>
+                </eli:is_embodied_by>
+                <eli:is_embodied_by>
+                  <eli:Format rdf:about="https://www.boe.es/eli/es/rd/1985/12/27/2475/dof/spa/xml">
+                    <eli:format rdf:resource="http://www.iana.org/assignments/media-types/application/xml"/>
+                    <eli:embodies rdf:resource="https://www.boe.es/eli/es/rd/1985/12/27/2475/dof/spa"/>
+                  </eli:Format>
+                </eli:is_embodied_by>
+              </eli:LegalExpression>
+            </eli:is_realized_by>
+          </eli:LegalResource>
+        </eli:has_member>
+      </eli:LegalResource>
+    </rdf:RDF>
+  </metadata-eli>
+  <analisis>
+    <materias>
+      <materia codigo="40" orden="1">Accidentes de trabajo y enfermedades profesionales</materia>
+      <materia codigo="158" orden="2">Agricultura</materia>
+      <materia codigo="618" orden="3">Carbón</materia>
+      <materia codigo="1617" orden="4">Construcciones</materia>
+      <materia codigo="1754" orden="5">Cotización a la Seguridad Social</materia>
+      <materia codigo="2483" orden="6">Desempleo</materia>
+      <materia codigo="3158" orden="7">Empleados de Hogar</materia>
+      <materia codigo="3754" orden="8">Fondo de Garantía Salarial</materia>
+      <materia codigo="4955" orden="9">Minas</materia>
+      <materia codigo="5938" orden="10">Regímenes especiales de la Seguridad Social</materia>
+      <materia codigo="6499" orden="11">Seguridad Social</materia>
+      <materia codigo="6909" orden="12">Trabajadores</materia>
+    </materias>
+    <notas>
+      <nota codigo="151" orden="900">Esta disposición ha dejado de estar vigente</nota>
+    </notas>
+    <referencias>
+      <anteriores>
+        <anterior referencia="BOE-A-1980-411" orden="2015">
+          <palabra codigo="270">MODIFICA</palabra>
+          <texto>el anejo I del Real Decreto 2930/1979, de 29 de diciembre</texto>
+        </anterior>
+        <anterior referencia="BOE-A-1985-16119" orden="5020">
+          <palabra codigo="330">CITA</palabra>
+          <texto>Ley 26/1985, de 31 de julio</texto>
+        </anterior>
+        <anterior referencia="BOE-A-1985-317" orden="5020">
+          <palabra codigo="330">CITA</palabra>
+          <texto>Real Decreto 1/1985, de 5 de enero</texto>
+        </anterior>
+        <anterior referencia="BOE-A-1979-12502" orden="5020">
+          <palabra codigo="330">CITA</palabra>
+          <texto>Real Decreto 1134/1979, de 4 de mayo</texto>
+        </anterior>
+        <anterior referencia="BOE-A-1973-282" orden="5020">
+          <palabra codigo="330">CITA</palabra>
+          <texto>Decreto 298/1973, de 8 de febrero</texto>
+        </anterior>
+        <anterior referencia="BOE-A-1970-1066" orden="5020">
+          <palabra codigo="330">CITA</palabra>
+          <texto>Orden de 24 de septiembre de 1970</texto>
+        </anterior>
+      </anteriores>
+      <posteriores>
+        <posterior referencia="BOE-A-1986-2453" orden="3">
+          <palabra codigo="202">CORRECCIÓN de erratas</palabra>
+          <texto>en BOE núm. 26, de 30 de enero de 1986</texto>
+        </posterior>
+        <posterior referencia="BOE-A-1986-2687" orden="">
+          <palabra codigo="490">SE DESARROLLA</palabra>
+          <texto>, por Orden de 28 de enero de 1986</texto>
+        </posterior>
+        <posterior referencia="BOE-A-1987-1092" orden="">
+          <palabra codigo="331">SE DICTA EN RELACIÓN</palabra>
+          <texto>, revisando normas: Real Decreto 41/1987, de 16 de enero</texto>
+        </posterior>
+      </posteriores>
+    </referencias>
+    <alertas>
+      <alerta codigo="125" orden="1">Seguridad Social</alerta>
+    </alertas>
+  </analisis>
+  <texto>
+    <p class="parrafo">APROBADOS LOS PRESUPUESTOS GENERALES DEL ESTADO PARA 1986, EN LOS QUE SE INCLUYEN LOS DE LA SEGURIDAD SOCIAL, SE HACE PRECISO REVISAR LAS NORMAS SOBRE COTIZACION A ESTA ULTIMA, ESTABLECIDAS EN EL REAL DECRETO 1/1985, DE 5 DE LO ESTABLECIDO EN EL PRESENTE REAL DECRETO SE ENMARCA DENTRO DEL OBJETIVO PRIORITARIO DEL GOBIERNO DE FAVORECER UNA POLITICA DE GENERACION DE NUEVO EMPLEO, A CUYOS EFECTOS LAS CATEGORIAS, BASES Y TOPES DE COTIZACION SE MODIFICAN EN FUNCION DE LAS PREVISIONES DE LA EVOLUCION GENERAL DE LOS SALARIOS, EN LINEA CON LO ESTABLECIDO EN EL ACUERDO ECONOMICO Y SOCIAL PARA LOS AÑOS 1985 Y 1986.</p>
+    <p class="parrafo">ESTAS MODIFICACIONES SUPONEN UNA DISMINUCION DE LA PRESION FISCAL EN EL REGIMEN GENERAL Y REGIMENES ESPECIALES, MEDIDA EN TERMINOS DE PRODUCTO INTERIOR BRUTO, RESPECTO DE LA EXISTENCIA EN EL EJERCICIO DE 1985.</p>
+    <p class="parrafo">LAS MODIFICACIONES INTRODUCIDAS EN LA COTIZACION AL REGIMEN ESPECIAL AGRARIO OBEDECEN, AL IGUAL QUE EN EL EJERCICIO ANTERIOR, A LA FINALIDAD DE APROXIMAR GRADUALMENTE SUS TIPOS A LOS DEL REGIMEN GENERAL LOGRANDO, ASIMISMO, UNA MAYOR COBERTURA FINANCIERA DE SUS DEFICIT.</p>
+    <p class="parrafo">TRANSITORIAMENTE, LOS REGIMENES DE TRABAJADORES FERROVIARIOS, DE ARTISTAS, DE TOREROS, DE REPRESENTANTES DE COMERCIO, DE ESCRITORES DE LIBROS Y DE JUGADORES PROFESIONALES DE FUTBOL, CUYA INTEGRACION EN EL REGIMEN GENERAL O EN OTROS ESPECIALES ESTA PREVISTA EN LA DISPOSICION ADICIONAL SEGUNDA DE LA LEY 26/1985, DE 31 DE JULIO, DE MEDIDAS URGENTES PARA LA RACIONALIZACION DE LA ESTRUCTURA Y DE LA ACCION PROTECTORA DE LA SEGURIDAD SOCIAL, CONTINUARAN COTIZANDO MIENTRAS NO SE PRODUZCA DICHA INTEGRACION, CONFORME A LO ESTABLECIDO EN EL REAL DECRETO 1/1985, DE 5 DE ENERO.</p>
+    <p class="parrafo">ASIMISMO, SE MANTIENE LA REDUCCION DE UN 10 POR 100 EN LAS VIGENTES TARIFAS DE PRIMAS DE ACCIDENTES DE TRABAJO Y ENFERMEDADES PROFESIONALES, SALVO EN EL REGIMEN ESPECIAL AGRARIO DE LA SEGURIDAD SOCIAL, DONDE LA REDUCCION OPERA SOBRE EL SISTEMA DE PRIMAS MINIMAS DE COTIZACION PARA DICHAS CONTINGENCIAS, EN RAZON DE LAS ESPECIALES CIRCUNSTANCIAS DE EMPLEO QUE CONCURREN EN EL SECTOR. LA COTIZACION POR ACCIDENTES DE TRABAJO Y ENFERMEDADES PROFESIONALES DE LAS EMPRESAS DEL SECTOR DE LA CONSTRUCCION SE UNIFICA, REFUNDIENDO A TAL EFECTO EN UNO SOLO LOS EPIGRAFES 97 AL 100 DE LAS VIGENTES TARIFAS APROBADAS POR REAL DECRETO 2930/1979, DE 29 DE DICIEMBRE.</p>
+    <p class="parrafo">EN SU VIRTUD, A PROPUESTA DEL MINISTRO DE TRABAJO Y SEGURIDAD SOCIAL Y PREVIA DELIBERACION DEL CONSEJO DE MINISTROS EN SU REUNION DEL DIA 27 DE DICIEMBRE DE 1985, DISPONGO:</p>
+    <p class="parrafo">ARTICULO 1. LA COTIZACION A LA SEGURIDAD SOCIAL, DESEMPLEO Y FONDO DE GARANTIA SALARIAL SE LLEVARA A CABO DURANTE 1986 DE CONFORMIDAD CON LO DISPUESTO EN EL PRESENTE REAL DECRETO.</p>
+    <p class="parrafo">SEGURIDAD SOCIAL ART. 2. EL TOPE MAXIMO DE LA BASE DE COTIZACION A CADA UNO DE LOS REGIMENES DE LA SEGURIDAD SOCIAL QUE LO TENGAN ESTABLECIDO SERA DE 247.590 PESETAS MENSUALES.</p>
+    <p class="parrafo">ART. 3. EL TOPE MINIMO DE COTIZACION POR LAS CONTINGENCIAS DE ACCIDENTES DE TRABAJO Y ENFERMEDADES PROFESIONALES SERA EQUIVALENTE AL SALARIO MINIMO INTERPROFESIONAL VIGENTE EN CADA MOMENTO, INCREMENTADO CON EL PRORRATEO DE LAS PERCEPCIONES DE VENCIMIENTO SUPERIOR AL MENSUAL QUE PERCIBA EL TRABAJADOR SIN QUE PUEDA SER INFERIOR A LAS CUANTIAS SIGUIENTES:</p>
+    <p class="parrafo">PARA LOS TRABAJADORES QUE TENGAN CUMPLIDA LA EDAD DE DIECIOCHO AÑOS, O SEAN MAYORES DE DICHA EDAD: 46.830 PESETAS MENSUALES.</p>
+    <p class="parrafo">PARA LOS TRABAJADORES DE DIECISIETE AÑOS: 28.710 PESETAS MENSUALES.</p>
+    <p class="parrafo">PARA LOS TRABAJADORES MENORES DE DIECISIETE AÑOS: 18.090 PESETAS MENSUALES.</p>
+    <p class="parrafo">REGIMEN GENERAL ART. 4. LA BASE DE COTIZACION PARA TODAS LAS CONTINGENCIAS Y SITUACIONES PROTEGIDAS VENDRA DETERMINADA, DE CONFORMIDAD CON LO ESTABLECIDO EN EL ARTICULO 73 DE LA LEY GENERAL DE LA SEGURIDAD SOCIAL, POR LAS RETRIBUCIONES SALARIALES QUE CON CARACTER MENSUAL TENGA DERECHO A PERCIBIR EL TRABAJADOR, O LAS QUE REALMENTE PERCIBA DE SER ESTAS SUPERIORES.</p>
+    <p class="parrafo">LAS PERCEPCIONES DE VENCIMIENTO SUPERIOR AL MENSUAL SE PRORRATEARAN A LO DE LOS DOCE MESES DEL AÑO.</p>
+    <p class="parrafo">ART. 5. LA COTIZACION PARA TODAS LAS CONTINGENCIAS Y SITUACIONES PROTEGIDAS POR EL REGIMEN GENERAL DE LA SEGURIDAD SOCIAL, EXCEPTUADO LA DE ACCIDENTES DE TRABAJO Y ENFERMEDADES PROFESIONALES, ESTARA LIMITADA PARA CADA GRUPO DE CATEGORIAS PROFESIONALES POR LAS BASES MINIMAS Y MAXIMAS SIGUIENTES:</p>
+    <p class="parrafo">GRUPO BASES MINIMAS BASES MAXIMAS DE CATEGORIAS PROFESIONALES COTIZACION PESETAS MES PESETAS MES 1 INGENIEROS Y LICENCIADOS 72.990 247.590 2 INGENIEROS TECNICOS, PERITOS Y AYUDANTES TITULADOS 60.540 205.230 3 JEFES ADMINISTRATIVOS Y DE TALLER 52.620 178.590 4 AYUDANTES NO TITULADOS 46.830 157.800 5 OFICIALES ADMINISTRATIVOS 46.830 146.070 6 SUBALTERNOS 46.830 133.710 7 AUXILIARES ADMINISTRATIVOS 46.830 133.710 PESETAS DIA PESETAS DIA 8 OFICIALES DE 1. Y 2.</p>
+    <p class="parrafo">1.561 4.769 9 OFICIALES DE 3. Y ESPECIALISTAS 1.561 4.653 10 PEONES 1.561 4.457 11 TRABAJADORES DE DIECISIETE AÑOS 12 TRABAJADORES MENORES DE DIECISIETE AÑOS 603 1.714 ART. 6. LOS TIPOS DE COTIZACION AL REGIMEN GENERAL DE LA SEGURIDAD SOCIAL SERAN LOS SIGUIENTES: A) PARA LAS CONTINGENCIAS COMUNES, EL 28,8 POR 100, DEL QUE EL 24 POR 100 SERA A CARGO DE LA EMPRESA Y EL 4,8 POR 100 SERA A CARGO DEL TRABAJADOR.</p>
+    <p class="parrafo">B) PARA LAS CONTINGENCIAS DE ACCIDENTES DE TRABAJO Y ENFERMEDADES PROFESIONALES, SALVO EN EL REGIMEN ESPECIAL AGRARIO DE LA SEGURIDAD SOCIAL, EN EL QUE SE ESTARA A LO DISPUESTO EN LA DISPOSICION ADICIONAL CUARTA, SE APLICARA, REDUCIDA EN UN 10 POR 100, LA TARIFA DE PRIMAS APROBADA POR REAL DECRETO 2930/1979, DE 29 DE DICIEMBRE, PRIMAS QUE CONTINUARAN SIENDO A CARGO EXCLUSIVO DE LA EMPRESA.</p>
+    <p class="parrafo">ART. 7. LA REMUNERACION QUE OBTENGAN LOS TRABAJADORES POR EL CONCEPTO DE HORAS EXTRAORDINARIAS CONTINUARA SUJETA A UNA COTIZACION ADICIONAL QUE NO SERA COMPUTABLE A EFECTOS DE DETERMINAR LA BASE REGULADORA DE LAS PRESTACIONES.</p>
+    <p class="parrafo">LA COTIZACION ADICIONAL POR LAS HORAS EXTRAORDINARIAS MOTIVADAS POR CAUSA DE FUERZA MAYOR Y LAS ESTRUCTURALES A QUE SE REFIERE LA ORDEN DE 1 DE MARZO DE 1983 SE EFECTUARA AL 14 POR 100; EL 12 POR 100 A CARGO DE LA EMPRESA Y EL 2 POR 100 A CARGO DEL TRABAJADOR.</p>
+    <p class="parrafo">LA COTIZACION ADICIONAL POR LAS HORAS EXTRAORDINARIAS QUE NO TENGAN LA CONSIDERACION REFERIDA EN EL PARRAFO ANTERIOR SE EFECTUARA AL 28,8 POR 100.</p>
+    <p class="parrafo">EL 24 POR 100 A CARGO DE LA EMPRESA Y EL 4,8 POR 100 A CARGO DEL TRABAJADOR.</p>
+    <p class="parrafo">REGIMEN ESPECIAL AGRARIO ART. 8. LA COTIZACION AL REGIMEN ESPECIAL AGRARIO DE LA SEGURIDAD SOCIAL SE REALIZARA DE ACUERDO CON LO SEÑALADO EN LOS NUMEROS SIGUIENTES:</p>
+    <p class="parrafo">1. LA CUOTA EMPRESARIAL POR CADA JORNADA TEORICA CONTINUA FIJADA EN 55,64 PESETAS.</p>
+    <p class="parrafo">2. LA COTIZACION POR JORNADAS REALES A CARGO DE LA EMPRESA, ESTABLECIDA POR REAL DECRETO 1134/1979, DE 4 DE MAYO, SE OBTENDRA APLICANDO EL 6 POR 100 SOBRE LA BASE DE COTIZACION CORRESPONDIENTE A LOS TRABAJADORES POR CADA JORNADA QUE ESTOS REALICEN.</p>
+    <p class="parrafo">3. EL TIPO DE COTIZACION DE LOS TRABAJADORES POR CUENTA AJENA SERA DEL 9 POR 100 Y EL DE LOS TRABAJADORES POR CUENTA PROPIA EL 15 POR 100.</p>
+    <p class="parrafo">EL MINISTERIO DE TRABAJO Y SEGURIDAD SOCIAL ADAPTARA LAS BASES DE COTIZACION DEL REGIMEN ESPECIAL AGRARIO DE LA SEGURIDAD SOCIAL A LAS BASES MINIMAS ESTICULO 5.</p>
+    <p class="parrafo">REGIMEN ESPECIAL DE LA SEGURIDAD SOCIAL DE LOS TRABAJADORES POR CUENTA PROPIA O AUTONOMOS ART. 9. 1. LA BASE MINIMA DE COTIZACION, A PARTIR DE 1 DE ENERO DE 1986, SERA DE 46.830 PESETAS MENSUALES.</p>
+    <p class="parrafo">LA BASE MAXIMA DE COTIZACION, A PARTIR DE LA INDICADA FECHA, SERA DE 247.590 PESETAS MENSUALES.</p>
+    <p class="parrafo">2. LA BASE DE COTIZACION PARA LOS TRABAJADORES QUE EN 1 DE ENERO DE 1986 SEAN MENORES DE CINCUENTA Y CINCO AÑOS DE EDAD SERA LA ELEGIDA POR ESTOS, DENTRO DE LOS LIMITES COMPRENDIDOS ENTRE LAS BASES MINIMA Y MAXIMA, REDONDEADA A MULTIPLO DE 3.000.</p>
+    <p class="parrafo">3. EL LIMITE MAXIMO DE LA BASE DE COTIZACION PARA LOS TRABAJADORES QUE EN 1 DE ENERO DE 1986 TENGAN CUMPLIDA LA EDAD DE CINCUENTA Y CINCO O MAS AÑOS QUEDA FIJADO EN 129.000 PESETAS MENSUALES, SALVO LO DISPUESTO EN EL ARTICULO 26 DE LA ORDEN DE 24 DE SEPTIEMBRE DE 1970, EN LA REDACCION DADA POR LA DISPOSICION ADICIONAL TERCERA DE LA ORDEN DE 15 DE ENERO DE 1985. 4. EL TIPO DE COTIZACION A ESTE REGIMEN ESPECIAL DE LA SEGURIDAD SOCIAL SERA, A PARTIR DE 1 DE ENERO DE 1986, EL 28,8 POR 100.</p>
+    <p class="parrafo">REGIMEN ESPECIAL DE LA SEGURIDAD SOCIAL DE LOS EMPLEADOS DE HOGAR ART. 10. LA BASE DE COTIZACION, A PARTIR DE 1 DE ENERO DE 1986, SERA DE 46.830 PESETAS MENSUALES.</p>
+    <p class="parrafo">EL TIPO DE COTIZACION A ESTE REGIMEN ESPECIAL DE LA SEGURIDAD SOCIAL SERA, A PARTIR DE 1 DE ENERO DE 1986, EL 20 POR 100; EL 16,5 POR 100 A CARGO DEL EMPLEADOR Y EL 3,5 POR 100 A CARGO DEL TRABAJADOR. CUANDO EL EMPLEADO DE HOGAR PRESTE SUS SERVICIOS, CON CARACTER PARCIAL O DISCONTINUO A UNO O MAS EMPLEADORES, SERA DE SU EXCLUSIVO CARGO EL TIPO DE COTIZACION SEÑALADO ANTERIORMENTE.</p>
+    <p class="parrafo">OTROS REGIMENES ESPECIALES ART. 11. LO DISPUESTO EN LOS ARTICULOS 4. AL 7., AMBOS INCLUSIVE, SERA DE APLICACION AL REGIMEN ESPECIAL DE LA SEGURIDAD SOCIAL DE LOS TRABAJADORES DEL MAR.</p>
+    <p class="parrafo">DESEMPLEO Y FONDO DE GARANTIA SALARIAL ART. 12. 1.</p>
+    <p class="parrafo">LA BASE DE COTIZACION PARA DESEMPLEO Y FONDO DE GARANTIA SALARIAL SERA LA CORRESPONDIENTE A LAS CONTINGENCIAS DE ACCIDENTES DE TRABAJO Y ENFERMEDADES PROFESIONALES.</p>
+    <p class="parrafo">2. POR LO QUE SE REFIERE A LAS BASES DE COTIZACION PARA DESEMPLEO EN EL REGIMEN ESPECIAL DE LA SEGURIDAD SOCIAL DE LOS TRABAJADORES DEL MAR, SERA TAMBIEN DE APLICACION LO DISPUESTO EN EL ARTICULO 19.6 DEL DECRETO 2864/1974, DE 30 DE AGOSTO, Y EN LAS NORMAS DE DESARROLLO DE DICHO PRECEPTO.</p>
+    <p class="parrafo">ART. 13. LOS TIPOS DE COTIZACION PARA DESEMPLEO Y FONDO DE GARANTIA SALARIAL SERAN LOS SIGUIENTES:</p>
+    <p class="parrafo">DESEMPLEO: EL 6,3 POR 100, DEL QUE EL 5,2 POR 100 SERA A CARGO DE LA EMPRESA Y EL 1,1 POR 100 A CARGO DEL TRABAJADOR.</p>
+    <p class="parrafo">FONDO DE GARANTIA SALARIAL: EL 1,1 POR 100, A CARGO DE LA EMPRESA.</p>
+    <p class="parrafo">DISPOSICIONES ADICIONALES PRIMERA. CUANDO EN VIRTUD DE DISPOSICION LEGAL, CONVENIO COLECTIVO O SENTENCIA JUDICIAL SE ABONEN SALARIOS DE CARACTER RETROACTIVO, LAS LIQUIDACIONES QUE HAN DE EFECTUARSE A LA SEGURIDAD SOCIAL COMO CONSECUENCIA DE LOS MISMOS SE CALCULARAN MENSUALMENTE CONFORME A LAS BASES, TOPES, TIPOS Y DEMAS CONDICIONES VIGENTES EN LAS FECHAS A QUE CORRESPONDEN DICHOS SALARIOS.</p>
+    <p class="parrafo">DE IGUAL FORMA SE LIQUIDARAN AQUELLAS GRATIFICACIONES QUE NO PUEDAN SER OBJETO DE CUANTIFICACION ANTICIPADA, TOTAL O PARCIALMENTE, A EFECTOS DEL PRORRATEO A QUE SE REFIERE EL ARTICULO 4.</p>
+    <p class="parrafo">SEGUNDA. A EFECTOS DE LA NORMALIZACION DE LAS BASES DE COTIZACION PARA LAS CONTINGENCIAS Y SITUACIONES AMPARADAS POR LA ACCION PROTECTORA DEL REGIMEN ESPECIAL DE LA MINERIA DEL CARBON, A EXCEPCION DE LAS DE ACCIDENTES DE TRABAJO Y ENFERMEDADES PROFESIONALES, SE TOTALIZARAN, DE ACUERDO CON LO DISPUESTO EN EL NUMERO 2 DEL ARTICULO 3. DEL DECRETO 298/1973, DE 8 DE FEBRERO, LAS BASES CORRESPONDIENTES A ACCIDENTES DE TRABAJO Y ENFERMEDADES PROFESIONALES QUE HUBIERAN CORRESPONDIDO AL PERIODO DEL AÑO TRANSCURRIDO HASTA EL 30 DE JUNIO DEL AÑO ANTERIOR.</p>
+    <p class="parrafo">TERCERA. LA BASE DE COTIZACION, POR LAS CONTINGENCIAS DE QUE SE TRATE, PARA AQUELLOS TRABAJADORES QUE SE ENCUENTREN EN SITUACION DE DESEMPLEO PERCIBIENDO PRESTACIONES DE NIVEL CONTRIBUTIVO SERA EQUIVALENTE AL PROMEDIO DE LAS BASES DE LOS UTIMOS SEIS MESES DE OCUPACION COTIZADA.</p>
+    <p class="parrafo">CUARTA. 1. QUEDAN EXENTOS DEL SISTEMA DE PRIMAS MINIMAS EN LA COTIZACION POR ACCIDENTES DE TRABAJO Y ENFERMEDADES PROFESIONALES PREVISTO EN LA NORMA DUODECIMA DEL ANEJO II DEL REAL DECRETO 2930/1979, DE 29 DE DICIEMBRE, LOS TITULARES DE EXPLOTACIONES AGRARIAS CON BASE IMPONIBLE POR CONTRIBUCION TERRITORIAL RUSTICA Y PECUARIA IGUAL O INFERIOR A 50.000 PESETAS ANUALES.</p>
+    <p class="parrafo">2. CONTINUARA VIGENTE EL REGIMEN EXISTENTE EN LAS PROVINCIAS DE VALENCIA, ALICANTE, CASTELLON Y MURCIA A LA ENTRADA EN VIGOR DEL PRESENTE REAL DECRETO.</p>
+    <p class="parrafo">QUINTA. QUEDAN REFUNDIDOS EN UNO SOLO LOS EPIGRAFES 97 AL 100, AMBOS INCLUSIVE, DE LA DIVISION V, CONSTRUCCION, CONTENIDOS EN EL ANEJO I DEL REAL DECRETO 2930/1979, DE 29 DE DICIEMBRE, POR EL QUE SE APRUEBA LA TARIFA DE PRIMAS DE COTIZACION POR ACCIDENTES DE TRABAJO Y ENFERMEDADES PROFESIONALES.</p>
+    <p class="parrafo">LOS TIPOS DE COTIZACION DEL NUEVO EPIGRAFE 97 SERAN DEL 4,56 POR 100 PARA INCAPACIDAD LABORAL TRANSITORIA Y DEL 3,89 POR 100 PARA INVALIDEZ, MUERTE Y SUPERVIVENCIA.</p>
+    <p class="parrafo">COTIZARAN POR ESTE EPIGRAFE TODAS LAS EMPRESAS DEL SECTOR DE LA CONSTRUCCION POR LA TOTALIDAD DE SU PERSONAL, EXCLUIDOS LOS DIRECTIVOS, TECNICOS EN TRABAJOS EXCLUSIVOS DE OFICINAS Y EMPLEADOS DE OFICINA, QUE SEGUIRAN COTIZANDO POR EL EPIGRAFE 113 DEL CITADO ANEJO I.</p>
+    <p class="parrafo">SEXTA. LA COTIZACION POR JORNADAS REALES DETERMINARA LA OBLIGACION DE LAS EMPRESAS AGRARIAS DE SOLICITAR SU INSCRIPCION COMO TALES EN EL REGIMEN ESPECIAL AGRARIO DE LA SEGURIDAD SOCIAL.</p>
+    <p class="parrafo">DISPOSICION TRANSITORIA MIENTRAS NO SE LLEVE A EFECTO LA INTEGRACION DE LOS REGIMENES ESPECIALES DE LA SEGURIDAD SOCIAL DE TRABAJADORES FERROVIARIOS, ARTISTAS, TOREROS, REPRESENTANTES DE COMERCIO, ESCRITORES DE LIBROS Y DE LOS JUGADORES PROFESIONALES DE FUTBOL, PREVISTA EN LA DISPOSICION ADICIONAL SEGUNDA DE LA LEY 26/1985, DE 31 DE JULIO, LA COTIZACION A DICHOS REGIMENES SE EFECTUARA DE ACUERDO CON LO DISPUESTO EN EL REAL DECRETO 1/1985, DE 5 DE ENERO, Y EN LA ORDEN DE 15 DE ENERO DE 1985, QUE DESARROLLA EL MISMO.</p>
+    <p class="parrafo">DISPOSICION FINAL SE FACULTA AL MINISTRO DE TRABAJO Y SEGURIDAD SOCIAL PARA DICTAR LAS DISPOSICIONES NECESARIAS PARA LA APLICACION Y DESARROLLO DE LO ESTABLECIDO EN EL PRESENTE REAL DECRETO.</p>
+    <p class="parrafo">DADO EN MADRID A 27 DE DICIEMBRE DE 1985.</p>
+    <p class="parrafo">JUAN CARLOS R.</p>
+    <p class="parrafo">EL MINISTRO DE TRABAJO Y SEGURIDAD SOCIAL,JOAQUIN ALMUNIA AMANN</p>
+  </texto>
+</documento>
