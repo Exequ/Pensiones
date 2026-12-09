@@ -1645,3 +1645,71 @@ Rama `fase/r17b-peso-carga`, desde `main` en d77dca8 (PR #71 fusionado; CI y des
   `scripts/lib/esquemas-csv.ts` valida con Zod, en `npm run validate:data`, la cabecera, el tipo de
   cada celda y las claves repetidas de tres CSV que la web lee tal cual (indicadores de Eurostat,
   PAG de la OCDE y población por edad y sexo). No entra en `dist/`.
+
+## Fase M7 «Cobrado frente a cotizado» (2026-12-09)
+
+Rama `fase/m7-cobrado-cotizado`, desde `main` tras fusionar la rama `datos/m7-especificacion`
+([Exequ/Pensiones#73](https://github.com/Exequ/Pensiones/pull/73)). Implementa
+`modelos/m7/M7_especificacion.md` (versión 1) en `modelos/m7/`. No cambia la web, ni `data/`, ni
+`data-raw/`, ni ningún resultado de M1 a M5.
+
+- **Pensión inicial: del motor de la web, no de M5 (S13).** M5 v1 y v2 construyen la carrera como
+  «salario relativo × salario medio de la EAES» con un IPC constante de escenario y solo admiten
+  jubilaciones desde 2026: no aceptan bases nominales históricas. El motor sí (carrera con
+  `basesPorAnio`, IPC mensual del INE). `scripts/m7-pension-inicial-motor.ts` llama a
+  `calcularJubilacionConParametros` con las lecturas por defecto, sin hijos y sin rentas, y devuelve
+  base reguladora, porcentaje, regla aplicada y pensión sin y con mínimos. Está en `scripts/` y no en
+  `modelos/m7/` porque ESLint revisa todo `.ts` con el proyecto de tipos y `modelos/` no está en
+  ningún `tsconfig`. M7 recalcula la pensión en Python (reglas general y de 25 años, IPC mensual,
+  suelo de uno en el factor, escala de M5, tope y mínimo) y la prueba 9.4 exige ±0,01 €/mes: la
+  diferencia máxima es de 1,4e-12 €.
+- **M1: función nueva `exportar_qx_proyectadas`** (qx de la tabla del INE por año proyectado, sexo y
+  edad; tramo abierto con 1 − exp(−1/e100) como M1; con `lexis=True`, la media que usa M1). Los 7
+  tests de M1 pasan antes y después y los tres CSV de salida (`m1_backtest`, `m1_contraste_ine`,
+  `m1_escenarios`) y la salida de consola son idénticos byte a byte.
+- **Mortalidad.** Cohorte: q de la edad a = q de la tabla del año nacimiento + a, sin la media de
+  qₓ y qₓ₊₁ (2.6). 2025 no tiene tabla observada ni proyectada: se usa la de 2024. Después de 2075
+  (último año proyectado; la especificación dice 2076), la de 2075. Tramo abierto de 100 y más:
+  q = 1 − exp(−1/e100) constante hasta los 119 años y q = 1 a los 119 (decisión de M7; el Excel usa
+  lx × 0,4). Periodo: la tabla de 2024. Pensionistas: q' = min(1, k·q) desde R, salvo la edad de
+  cierre (q = 1), que no se reabre, igual que en `m7_ref_excel.py`.
+- **k de las mujeres** (2.6), con la tabla INE 2020 mujeres del repositorio y el cierre del Excel
+  (lx × 0,4 desde 101, el mismo con que se calcularon los de los hombres), contra 19.297,23 €,
+  20.246,90 € y 18.684,57 €: total 0,631796; cuartil bajo 0,786503; cuartil alto 0,541555. Los de
+  los hombres, recalculados por M7 con la tabla del Excel: 0,661018; 0,854866; 0,562623 (los del CSV
+  de oro, a 1e-6).
+- **Datos que faltan** (`docs/PENDIENTE_DATOS.md`): bases mínima y máxima y tipos de cotización antes
+  de 2000 → el valor real de 2000 (el tipo de 2000), la misma regla que la especificación da a la
+  mortalidad anterior a la primera tabla; tipos de 2020 → los de 2019; base media del RG antes de
+  2018 → retropolada con la remuneración por asalariado de la Contabilidad Nacional (desde 1995) y,
+  antes, valor real de 1995. Las bases mínima y máxima anteriores a 2000 no entran en la ventana de
+  la pensión de 2026; en la de 2023 (contraste con el tema 9) entran 1997-1999. La base media
+  retropolada de 2000 a 2017 sí entra en la ventana de la persona B (en 2026 y en 2023).
+- **Perfil por edad de la persona B**: base media del tramo de edad de 2025 (hombres y mujeres
+  sumados, porque las dos versiones de cada persona tienen la misma carrera) entre la base media
+  total de 2025, con la definición de M2 (suma de bases entre suma de cotizantes de los doce meses).
+- **Valores provisionales de los [CONSULTA]** (sin decidir; `docs/DECISIONES_ACTUARIALES.md`, «M7
+  (consulta)»): tipo imputable del 18,5 % constante (S5); con viudedad, × (gasto de jubilación +
+  viudedad) / gasto de jubilación de 2025, obligaciones reconocidas de la ejecución con el filtro de
+  M4 = 1,209377 (S6); MEI fuera (S7); descuentos del 0, 1 y 2 % (S8); medidas sin y con complemento,
+  y `m7_resumen.csv` sin complemento (S9); viudedad del 52 % de la base reguladora de la jubilación
+  con el tope de la pensión máxima, cónyuge dos años menor (persona hombre) o mayor (persona mujer),
+  vidas independientes (2.5, S10); base mínima de los grupos 4 a 7 de `data/parametros` (S14);
+  primera tabla disponible antes de 1975 (no se usa en la cohorte de 1961); FdEA = MWR, en las dos
+  medidas, sin elegir el nombre de la web (11.7).
+- **Decisiones de implementación** (no son [CONSULTA] de la especificación; también provisionales):
+  situación familiar para los mínimos unipersonal sin viudedad y cónyuge a cargo con viudedad; sin
+  complemento a mínimos en la viudedad; con la mortalidad de pensionistas, el cónyuge lleva el k
+  «total» de su sexo desde su edad al jubilarse la persona; edad de recuperación sin descuento y sin
+  mortalidad, contando el pago de la edad R.
+- **Salidas versionadas.** `modelos/README.md` decía que los CSV no se versionan; el encargo pide
+  dejar M7 ejecutado con sus salidas, así que `m7_resultados.csv`, `m7_resumen.csv`,
+  `m7_contraste_tema9.csv`, la entrada y salida del motor y `LEEME_ejecucion.txt` se guardan (y el
+  README lo dice).
+- **Cohorte prospectiva de 2001 (prioridad 2): no implementada.** Exigiría que M5 aceptara la carrera
+  de M7 o reproducir M5 v2 entero; la prueba de concordancia correspondiente queda marcada como
+  omitida con el motivo. **M6**: su prueba de concordancia se exige «cuando M6 use las tablas del
+  INE»; usa Gompertz, y una prueba comprueba esa condición.
+- **Tolerancias**: las del CSV de oro y las de la sección 9; en mujeres, 1e-3 porque la tabla del
+  repositorio no coincide con la del Excel (9.1.4). Fallan EX-PM70S, EX-PM70D y el ä65 implícito del
+  cuartil alto de mujeres; no se han debilitado (`docs/DISCREPANCIAS.md`, «Fase M7»).

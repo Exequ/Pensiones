@@ -160,6 +160,28 @@ def proyectar(d: Datos, anio0=2026, anio_fin=2076, *, mult_fecundidad=1.0, mejor
     return pob_h, nacs
 
 
+def exportar_qx_proyectadas(d: Datos, anios=None, *, mejora_extra=0.0, anio0=2026, lexis=False) -> pd.DataFrame:
+    """Probabilidades de muerte proyectadas por año, sexo y edad (columnas anio, sexo, edad, qx), para otros modelos
+    (M7 y, más adelante, M6). No interviene en ningún cálculo de M1.
+    lexis=False: qx de la tabla del INE entre edades exactas (lo que necesita una tabla de cohorte de personas nacidas
+    el 1 de enero); lexis=True: la media de q[x] y q[x+1] que usa M1 para la población a 1 de enero.
+    mejora_extra: la misma palanca de proyectar() (reducción anual adicional acumulada desde anio0).
+    La edad 100 es el tramo abierto, con q = 1 - exp(-1/e100) como en M1."""
+    anios = sorted(d.mproj.anio.unique()) if anios is None else anios
+    filas = []
+    for t in anios:
+        m = d.mproj[d.mproj.anio == t]
+        for s in SEXOS:
+            df = m[m.sexo == s].set_index("edad").reindex(EDADES)
+            q = (df.qx_por_mil / 1000).to_numpy(float).copy()
+            q[100] = 1 - np.exp(-1 / float(df.ex.iloc[100]))
+            if lexis:
+                q[:100] = (q[:100] + q[1:101]) / 2
+            q = np.clip(q * (1 - mejora_extra) ** max(int(t) - anio0 + 1, 0), 0, 1)
+            filas.append(pd.DataFrame({"anio": int(t), "sexo": s, "edad": EDADES, "qx": q}))
+    return pd.concat(filas, ignore_index=True)
+
+
 def contraste(d: Datos, prop_h=PROP_HOMBRES_NAC):
     """Motor con hipótesis del INE frente a la población proyectada por el INE."""
     pob_h, nacs = proyectar(d, prop_h=prop_h)

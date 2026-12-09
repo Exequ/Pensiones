@@ -1,0 +1,440 @@
+"""Pruebas de M7 (sección 9 de M7_especificacion.md): 9.1 a 9.4. La 9.5 (tema 9) no es bloqueante y está en
+m7_contraste_tema9.csv y docs/DISCREPANCIAS.md.
+
+Uso: python -m pytest -q test_m7.py   (desde modelos/m7; necesita la salida del motor m7_pension_inicial_motor.csv,
+que regenera python m7_cobrado_cotizado.py)
+"""
+from __future__ import annotations
+
+import csv
+import json
+import math
+import re
+import shutil
+import subprocess
+
+import numpy as np
+import pandas as pd
+import pytest
+
+import m7_cobrado_cotizado as m
+
+AQUI = m.AQUI
+
+
+def cerca(modelo: float, esperado: float, tol_rel: float, tol_abs: float) -> bool:
+    return abs(modelo - esperado) <= max(tol_abs, tol_rel * abs(esperado))
+
+
+# ------------------------------------------------------------------------------------------------
+# Datos comunes
+# ------------------------------------------------------------------------------------------------
+@pytest.fixture(scope="module")
+def ctx():
+    return m.preparar(regenerar_motor=False)
+
+
+@pytest.fixture(scope="module")
+def lx_excel():
+    lx = {}
+    with open(AQUI / "lx_ine2020_hombres_excel_tema4.csv", newline="") as fh:
+        for r in csv.DictReader(fh):
+            lx[int(r["edad"])] = float(r["lx"])
+    return lx
+
+
+@pytest.fixture(scope="module")
+def q_h(lx_excel):
+    return m.q_desde_lx(lx_excel)
+
+
+@pytest.fixture(scope="module")
+def tablas_coinciden(ctx, lx_excel):
+    """9.1.4: ¿coincide la tabla INE 2020 hombres del repositorio con la del Excel (1e-9)?"""
+    t = ctx.d.m1.mort
+    t = t[(t.anio == 2020) & (t.edicion == "1991-2024") & (t.sexo == "hombres")].sort_values("edad")
+    return all(abs(lx - lx_excel[int(e)]) <= 1e-9 * max(1.0, lx_excel[int(e)]) for e, lx in zip(t.edad, t.lx))
+
+
+@pytest.fixture(scope="module")
+def q_m(ctx):
+    """Tabla INE 2020 mujeres del repositorio con el cierre del Excel (lx × 0,4 desde 101)."""
+    return m.q_desde_lx(m.lx_excel(ctx.mort.periodo[(2020, "mujeres")]))
+
+
+CASOS = list(csv.DictReader(open(AQUI / "m7_casos_oro.csv", newline="", encoding="utf-8")))
+POR_ID = {c["id"]: c for c in CASOS}
+
+
+def test_casos_oro_completos():
+    assert len(CASOS) == 64
+    assert len(POR_ID) == 64
+
+
+# ------------------------------------------------------------------------------------------------
+# Paso 1: comprobación independiente del error del Excel (9.1.3), con openpyxl en solo lectura
+# ------------------------------------------------------------------------------------------------
+XLSX = next(AQUI.glob("Tema 4*.xlsx"))
+
+
+def test_error_excel_fila_39_confirmado():
+    openpyxl = pytest.importorskip("openpyxl")
+    import warnings
+    with warnings.catch_warnings():
+        warnings.simplefilter("ignore")
+        wb = openpyxl.load_workbook(XLSX, read_only=True, data_only=False)
+        wv = openpyxl.load_workbook(XLSX, read_only=True, data_only=True)
+    ws, wsv = wb["Cálculo para ine 2020 h"], wv["Cálculo para ine 2020 h"]
+    irregulares = []
+    for r in range(9, 59):
+        refs = [int(n) for _, n in re.findall(r"([A-Z]+)(\d+)", ws[f"AB{r}"].value)]
+        if refs != list(range(r, 59)):
+            irregulares.append((r, refs[0], refs[-1]))
+    assert irregulares == [(39, 39, 57)]  # fila 39: AA39·…·AA57, sin AA58
+    assert wsv["Y39"].value == 50 and wsv["AA58"].value == pytest.approx(1.02)
+    # las otras dos hojas de cálculo (60 y 65) no tienen filas irregulares
+    for col, fin, filas in (("E", 53, range(9, 54)), ("O", 48, range(9, 49))):
+        for r in filas:
+            refs = [int(n) for _, n in re.findall(r"([A-Z]+)(\d+)", ws[f"{col}{r}"].value)]
+            assert refs == list(range(r, fin + 1)), (col, r)
+
+
+def test_excel_reproducido_con_y_sin_error(q_h):
+    """El modelo reproduce el Excel a 60 y 65; a 70, modelo − error = valor del Excel (con y sin dividendo)."""
+    w = m.perfil_excel()
+    a70 = m.anualidad(q_h, 70, 0.02)
+    f70 = m.flujos_excel(q_h, 70)
+    error = 0.24 * w[50] * (1.02 ** 20 - 1.02 ** 19)
+    k_sin = f70.vcj(0.02)
+    k_con = f70.vca(0.02)  # capital con dividendo = VC_A (2.4)
+    k_con_excel = sum(0.24 * w[t] * 1.02 ** (70 - t) / m.tpx(q_h, t, 70 - t) for t in range(20, 70))
+    assert k_con == pytest.approx(k_con_excel, rel=1e-12)
+    excel = {"D3": 469554.670359906, "G3": 556770.0868546854, "D5": 36633.791595125855, "G5": 43438.17794976037}
+    assert cerca(k_sin - error, excel["D3"], 1e-12, 0)
+    assert cerca(k_con_excel - error / m.tpx(q_h, 50, 20), excel["G3"], 1e-12, 0)
+    assert cerca((k_sin - error) / a70, excel["D5"], 1e-12, 0)
+    assert cerca((k_con_excel - error / m.tpx(q_h, 50, 20)) / a70, excel["G5"], 1e-12, 0)
+
+
+def test_script_de_referencia_coincide_con_el_csv():
+    """m7_ref_excel.py --csv regenera exactamente los casos de oro (en una carpeta temporal)."""
+    import importlib.util
+    spec = importlib.util.spec_from_file_location("m7_ref_excel", AQUI / "m7_ref_excel.py")
+    ref = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(ref)
+    import tempfile
+    with tempfile.TemporaryDirectory() as tmp:
+        ruta = f"{tmp}/oro.csv"
+        assert ref.casos_oro(ruta) == 64
+        nuevos = {r["id"]: r for r in csv.DictReader(open(ruta, newline="", encoding="utf-8"))}
+    for c in CASOS:
+        assert float(nuevos[c["id"]]["valor_esperado"]) == pytest.approx(float(c["valor_esperado"]), rel=1e-13, abs=1e-15)
+
+
+# ------------------------------------------------------------------------------------------------
+# 9.1 Reproducción del Excel del tema 4 y 9.2 derivados, desde m7_casos_oro.csv
+# ------------------------------------------------------------------------------------------------
+def valor_modelo(caso_id: str, q_h, q_m, tablas_coinciden) -> tuple[float, float, float]:
+    """(valor del modelo M7, tol_rel, tol_abs) para un caso de oro."""
+    c = POR_ID[caso_id]
+    tol_rel, tol_abs = float(c["tol_rel"]), float(c["tol_abs"])
+    w = m.perfil_excel()
+    mt = re.fullmatch(r"EX-A(\d+)", caso_id)
+    if mt:
+        return m.anualidad(q_h, int(mt[1]), 0.02), tol_rel, tol_abs
+    mt = re.fullmatch(r"EX-(K|P)(\d+)(S|D)", caso_id)
+    if mt:
+        R, f = int(mt[2]), m.flujos_excel(q_h, int(mt[2]))
+        K = f.vcj(0.02) if mt[3] == "S" else f.vca(0.02)
+        if mt[1] == "K":
+            return K, tol_rel, tol_abs
+        return (f.pension_equiv_j(0.02) if mt[3] == "S" else f.pension_equiv_a(0.02)), tol_rel, tol_abs
+    if caso_id == "EX-SM65":
+        return sum(w[e] for e in range(20, 65)) / 45, tol_rel, tol_abs
+    if caso_id == "EX-US65":
+        return w[64], tol_rel, tol_abs
+    mt = re.fullmatch(r"EX-DIV(\d+)", caso_id)
+    if mt:
+        R = int(mt[1])
+        f = m.flujos_excel(q_h, R)
+        return f.vca(0.02) / f.vcj(0.02) - 1, tol_rel, tol_abs
+    if caso_id == "EX-ANT60":
+        return m.flujos_excel(q_h, 60).pension_equiv_j(0.02) / m.flujos_excel(q_h, 65).pension_equiv_j(0.02), tol_rel, tol_abs
+    if caso_id == "EX-EFAH60":
+        return m.flujos_excel(q_h, 60).vcj(0.02) / m.flujos_excel(q_h, 65).vcj(0.02), tol_rel, tol_abs
+    if caso_id == "EX-EFAC60":
+        return m.anualidad(q_h, 65, 0.02) / m.anualidad(q_h, 60, 0.02), tol_rel, tol_abs
+    mt = re.fullmatch(r"EX-PM(\d+)(S|D)", caso_id)
+    if mt:
+        # 9.1.4: tolerancia 1e-9 solo si la tabla de hombres del repositorio coincide con la del Excel; si no, 1e-3
+        if not tablas_coinciden:
+            tol_rel = 1e-3
+        R = int(mt[1])
+        fm = m.flujos_excel(q_m, R)
+        P = fm.pension_equiv_j(0.02) if mt[2] == "S" else fm.pension_equiv_a(0.02)
+        if caso_id == "EX-PM70D":  # valor del Excel con el error de la fila 39: modelo − ΔP(error)
+            P -= 0.24 * w[50] * (1.02 ** 20 - 1.02 ** 19) / m.tpx(q_m, 50, 20) / m.anualidad(q_m, 70, 0.02)
+        return P, tol_rel, tol_abs
+    mt = re.fullmatch(r"DV-(TA|TJ|MA|MJ)(\d+)(S|D)(?:-(\d))?", caso_id)
+    if mt:
+        R = int(mt[2])
+        base = m.flujos_excel(q_h, R)
+        P = base.pension_equiv_j(0.02) if mt[3] == "S" else base.pension_equiv_a(0.02)
+        f = m.flujos_excel(q_h, R, P)
+        i = 0.02 if mt[4] is None else int(mt[4]) / 100
+        return {"TA": f.tir_a, "TJ": f.tir_j}[mt[1]]() if mt[1] in ("TA", "TJ") else \
+            {"MA": f.mwr_a, "MJ": f.mwr_j}[mt[1]](i), tol_rel, tol_abs
+    if caso_id == "DV-VIU1":
+        return m.anualidad_reversionaria(q_h, 65, q_h, 63, 0.02), tol_rel, tol_abs
+    if caso_id == "DV-VIU2":
+        P = m.flujos_excel(q_h, 65).pension_equiv_j(0.02)
+        f = m.flujos_excel(q_h, 65, P)
+        f.V, f.q_cony, f.y = 0.52 * P, q_h, 63
+        return f.mwr_j(0.02), tol_rel, tol_abs
+    mt = re.fullmatch(r"PN-K(TOT|Q1|Q4)", caso_id)
+    if mt:
+        P = {"TOT": 22111.75, "Q1": 23915.53, "Q4": 21113.69}[mt[1]]
+        return m.calibrar_k(q_h, 65, m.flujos_excel(q_h, 65).vcj(0.02) / P), tol_rel, tol_abs
+    raise KeyError(caso_id)
+
+
+@pytest.mark.parametrize("caso_id", [c["id"] for c in CASOS])
+def test_caso_de_oro(caso_id, q_h, q_m, tablas_coinciden):
+    valor, tol_rel, tol_abs = valor_modelo(caso_id, q_h, q_m, tablas_coinciden)
+    esperado = float(POR_ID[caso_id]["valor_esperado"])
+    assert cerca(valor, esperado, tol_rel, tol_abs), (caso_id, valor, esperado, tol_rel, tol_abs)
+
+
+def test_tablas_ine2020_repositorio_frente_al_excel(tablas_coinciden):
+    """9.1.4: la tabla del repositorio (edición 1991-2024) no es la del Excel; se documenta en DISCREPANCIAS
+    y los casos de mujeres usan 1e-3 (lo decide la propia especificación)."""
+    assert tablas_coinciden is False
+
+
+def test_k_mujeres_calibrados(ctx):
+    """2.6: k de mujeres con la tabla INE 2020 mujeres del repositorio reproduce las tres pensiones del tema 4."""
+    q_m = m.q_desde_lx(m.lx_excel(ctx.mort.periodo[(2020, "mujeres")]))
+    lx = {}
+    with open(AQUI / "lx_ine2020_hombres_excel_tema4.csv", newline="") as fh:
+        for r in csv.DictReader(fh):
+            lx[int(r["edad"])] = float(r["lx"])
+    K65 = m.flujos_excel(m.q_desde_lx(lx), 65).vcj(0.02)
+    for g, P in m.OBJETIVOS_PENSIONISTAS["mujeres"].items():
+        k = ctx.k[("mujeres", g)]
+        assert 0 < k < 1
+        assert K65 / m.anualidad(m.con_pensionistas(q_m, k, 65), 65, 0.02) == pytest.approx(P, abs=0.005)
+
+
+@pytest.mark.parametrize("g,a", [("total", 20.0733), ("bajo", 19.1317), ("alto", 20.7315)])
+def test_a65_implicitos_mujeres_de_la_especificacion(g, a):
+    """2.6: ä65 implícitos que da la especificación (K65 / P, cuatro decimales)."""
+    lx = {}
+    with open(AQUI / "lx_ine2020_hombres_excel_tema4.csv", newline="") as fh:
+        for r in csv.DictReader(fh):
+            lx[int(r["edad"])] = float(r["lx"])
+    K65 = m.flujos_excel(m.q_desde_lx(lx), 65).vcj(0.02)
+    assert K65 / m.OBJETIVOS_PENSIONISTAS["mujeres"][g] == pytest.approx(a, abs=5e-5)
+
+
+# ------------------------------------------------------------------------------------------------
+# 9.3 Propiedades sobre las personas tipo, todas las combinaciones
+# ------------------------------------------------------------------------------------------------
+@pytest.fixture(scope="module")
+def res(ctx):
+    return m.recorrer(ctx)
+
+
+def combinaciones():
+    return [(p, s, mo, v, t, c) for p in m.PERSONAS for s in m.SEXOS for mo in m.MORTALIDADES
+            for v in (False, True) for t in m.TIPOS_COTIZACION for c in (False, True)]
+
+
+def test_recorrido_completo(res):
+    assert len(res) == 3 * 2 * 3 * 2 * 2 * 2
+    assert not res[[c for c in res.columns if c.startswith(("mwr", "tir", "vc", "vp", "pension_equiv"))]].isna().any().any()
+    columnas = ["cohorte", "persona", "sexo", "mortalidad", "viudedad", "tipo_cotizacion", "complemento_minimos",
+                "edad_alta", "edad_jubilacion", "anios_cotizados", "base_reguladora_mensual", "pension_mensual_sin_tope",
+                "pension_mensual", "complemento_mensual", "pension_anual", "cotizado_total", "e_R", "a_R_2"]
+    for n in (0, 1, 2):
+        columnas += [f"vp_jub_{n}", f"vp_viu_{n}", f"vc_jub_{n}", f"vc_apriori_{n}", f"mwr_jub_{n}", f"mwr_apriori_{n}",
+                     f"pension_equiv_jub_{n}", f"pension_equiv_apriori_{n}"]
+    columnas += ["tir_jub", "tir_apriori", "edad_recuperacion"]
+    assert set(columnas) <= set(res.columns)
+
+
+@pytest.mark.parametrize("comb", combinaciones())
+def test_propiedades(ctx, comb):
+    p, s, mo, v, t, c = comb
+    f, _ = m.flujos_persona(ctx, m.PERSONA_1961, p, s, mo, v, t, c)
+    tj, ta = f.tir_j(), f.tir_a()
+    # 1. MWR(TIR) = 1
+    assert f.mwr_j(tj) == pytest.approx(1, abs=1e-9)
+    assert f.mwr_a(ta) == pytest.approx(1, abs=1e-9)
+    # 2. a priori ≤ a la jubilación
+    for i in m.TIPOS_DESCUENTO:
+        assert f.mwr_a(i) <= f.mwr_j(i)
+    assert ta <= tj
+    # 3. MWR decrece al subir i
+    for g in (f.mwr_j, f.mwr_a):
+        vals = [g(i) for i in (-0.02, 0.0, 0.01, 0.02, 0.03, 0.05)]
+        assert all(a > b for a, b in zip(vals, vals[1:]))
+    # 5. cotizaciones × 2 → MWR / 2
+    f2, _ = m.flujos_persona(ctx, m.PERSONA_1961, p, s, mo, v, t, c, mult=2.0)
+    for i in m.TIPOS_DESCUENTO:
+        assert f2.mwr_j(i) == pytest.approx(f.mwr_j(i) / 2, rel=1e-14)
+        assert f2.mwr_a(i) == pytest.approx(f.mwr_a(i) / 2, rel=1e-14)
+    # 9. pensión nocional de comprobación
+    if not v:
+        for i in m.TIPOS_DESCUENTO:
+            fa = m.Flujos(C=f.C, P=f.pension_equiv_a(i), V=0, q=f.q, q_ine=f.q_ine, x=f.x, R=f.R)
+            fj = m.Flujos(C=f.C, P=f.pension_equiv_j(i), V=0, q=f.q, q_ine=f.q_ine, x=f.x, R=f.R)
+            assert fa.mwr_a(i) == pytest.approx(1, abs=1e-12)
+            assert fj.mwr_j(i) == pytest.approx(1, abs=1e-12)
+            # identidad de 2.3: MWR_J = P_R / P*_J sin viudedad
+            assert f.mwr_j(i) == pytest.approx(f.P / f.pension_equiv_j(i), rel=1e-12)
+
+
+@pytest.mark.parametrize("p,s,mo,t,c", [(p, s, mo, t, c) for p in m.PERSONAS for s in m.SEXOS for mo in m.MORTALIDADES
+                                        for t in m.TIPOS_COTIZACION for c in (False, True)])
+def test_viudedad(ctx, p, s, mo, t, c):
+    """4. Con viudedad ≥ sin (mismas cotizaciones); con porcentaje 0 o cónyuge muerto al inicio, VPV = 0."""
+    f1, _ = m.flujos_persona(ctx, m.PERSONA_1961, p, s, mo, True, t, c)
+    f0, _ = m.flujos_persona(ctx, m.PERSONA_1961, p, s, mo, False, t, c)
+    f0.C = f1.C
+    for i in m.TIPOS_DESCUENTO:
+        assert f1.mwr_j(i) >= f0.mwr_j(i) and f1.mwr_a(i) >= f0.mwr_a(i)
+        assert f1.vpv(i) > 0
+    fz, _ = m.flujos_persona(ctx, m.PERSONA_1961, p, s, mo, True, t, c, pct_viudedad=0.0)
+    assert all(fz.vpv(i) == 0.0 for i in m.TIPOS_DESCUENTO)
+    q_muerto = f1.q_cony.copy()
+    q_muerto[f1.y] = 1.0
+    assert all(m.vp_viudedad(f1.V, f1.q, f1.R, q_muerto, f1.y, i) == 0.0 for i in m.TIPOS_DESCUENTO)
+
+
+@pytest.mark.parametrize("s", m.SEXOS)
+@pytest.mark.parametrize("v", [False, True])
+def test_persona_c_pension_maxima(ctx, s, v):
+    """6. Persona C: pensión inicial = pensión máxima de 2026 de data/parametros (al céntimo)."""
+    f, info = m.flujos_persona(ctx, m.PERSONA_1961, "C", s, "ine_cohorte", v, "total", False)
+    assert info["pension_mensual"] == pytest.approx(ctx.d.pension_max[2026], abs=0.005)
+    assert info["pension_mensual_sin_tope"] > ctx.d.pension_max[2026]
+
+
+@pytest.mark.parametrize("p,s,v,t,c", [(p, s, v, t, c) for p in m.PERSONAS for s in m.SEXOS for v in (False, True)
+                                       for t in m.TIPOS_COTIZACION for c in (False, True)])
+def test_pensionistas_suben(ctx, p, s, v, t, c):
+    """7. Con la mortalidad de pensionistas (k < 1), MWR y TIR suben respecto al INE de cohorte."""
+    fi, _ = m.flujos_persona(ctx, m.PERSONA_1961, p, s, "ine_cohorte", v, t, c)
+    fp, _ = m.flujos_persona(ctx, m.PERSONA_1961, p, s, "pensionistas", v, t, c)
+    assert ctx.k[(s, m.GRUPO_PENSIONISTA[p])] < 1
+    for i in m.TIPOS_DESCUENTO:
+        assert fp.mwr_j(i) > fi.mwr_j(i) and fp.mwr_a(i) > fi.mwr_a(i)
+    assert fp.tir_j() > fi.tir_j() and fp.tir_a() > fi.tir_a()
+
+
+@pytest.mark.parametrize("p,mo,t,c", [(p, mo, t, c) for p in m.PERSONAS for mo in ("ine_cohorte", "ine_periodo")
+                                      for t in m.TIPOS_COTIZACION for c in (False, True)])
+def test_mujer_mayor_que_hombre(ctx, p, mo, t, c):
+    """8. Mismas cotizaciones, sin viudedad, mortalidad del INE: MWR de la mujer > MWR del hombre."""
+    fh, _ = m.flujos_persona(ctx, m.PERSONA_1961, p, "hombres", mo, False, t, c)
+    fm, _ = m.flujos_persona(ctx, m.PERSONA_1961, p, "mujeres", mo, False, t, c)
+    assert fh.C == fm.C
+    for i in m.TIPOS_DESCUENTO:
+        assert fm.mwr_j(i) > fh.mwr_j(i) and fm.mwr_a(i) > fh.mwr_a(i)
+
+
+# ------------------------------------------------------------------------------------------------
+# 9.4 Concordancia con otros modelos
+# ------------------------------------------------------------------------------------------------
+@pytest.mark.parametrize("per", [m.PERSONA_1961, m.PERSONA_TEMA9], ids=lambda p: p.id)
+@pytest.mark.parametrize("p", m.PERSONAS)
+@pytest.mark.parametrize("s", ["hombre", "mujer"])
+@pytest.mark.parametrize("v", [False, True])
+def test_pension_inicial_igual_al_motor(ctx, per, p, s, v):
+    """Pensión inicial de M7 (recálculo en Python) = motor de la web ± 0,01 €/mes, con y sin mínimos."""
+    py = m.pension_inicial_python(ctx.d, per, p, v)
+    mot = ctx.motor[f"{per.id}-{p}-{s}-{'viu' if v else 'sola'}"]
+    assert mot["cumple_requisitos"] == "true"
+    assert int(mot["meses_cotizados"]) == py["meses"]
+    assert float(mot["porcentaje"]) == py["porcentaje"]
+    assert mot["regla_base_reguladora"] == py["regla"]
+    assert py["base_reguladora"] == pytest.approx(float(mot["base_reguladora_mensual"]), abs=0.01)
+    assert py["pension"] == pytest.approx(float(mot["pension_mensual_sin_minimos"]), abs=0.01)
+    assert py["pension"] + py["complemento"] == pytest.approx(float(mot["pension_mensual_con_minimos"]), abs=0.01)
+
+
+def test_entrada_del_motor_al_dia(ctx):
+    """La salida del motor que se lee corresponde a las carreras que M7 construye ahora."""
+    guardada = json.loads((AQUI / "m7_motor_entrada.json").read_text(encoding="utf-8"))
+    nueva = m.casos_motor(ctx.d, [m.PERSONA_1961, m.PERSONA_TEMA9])
+    assert guardada == json.loads(json.dumps(nueva))
+    assert {c["id"] for c in nueva} == set(ctx.motor)
+
+
+@pytest.mark.skipif(shutil.which("npx") is None, reason="sin Node: no se puede ejecutar el motor")
+def test_motor_reproducible(ctx, tmp_path):
+    """El motor, ejecutado ahora, da exactamente la salida guardada."""
+    m.ejecutar_motor(m.casos_motor(ctx.d, [m.PERSONA_1961, m.PERSONA_TEMA9]), tmp_path / "e.json", tmp_path / "s.csv")
+    assert (tmp_path / "s.csv").read_text() == (AQUI / "m7_pension_inicial_motor.csv").read_text()
+
+
+def test_ventana_y_anios_sin_dato(ctx):
+    """2026: la ventana empieza en 2000 (primer año de las bases mínima y máxima). 2023 (configuración del tema 9):
+    la ventana llega a 1997-1999, con el tratamiento de años sin dato (valor real de 2000); se documenta. Ninguna
+    ventana llega a años sin IPC ni sin base media (retropolada desde 1995)."""
+    assert m.anios_retro_en_ventana(ctx.d, m.PERSONA_1961) == []
+    assert m.anios_retro_en_ventana(ctx.d, m.PERSONA_TEMA9) == [1997, 1998, 1999]
+    for per in (m.PERSONA_1961, m.PERSONA_TEMA9):
+        T = per.anio_jub
+        v = max(int(m._valor_en(ctx.d.periodo, T)),
+                int(ctx.d.op25["ventana"].get(T, 0)) if ctx.d.op25["aplicable"].get(T, 0) == 1 else 0)
+        primero = (T * 12 - 1 - v) // 12
+        assert primero >= min(ctx.d.ipc_anual) and primero >= min(ctx.d.anios_base_media())
+
+
+@pytest.mark.parametrize("s", m.SEXOS)
+def test_esperanza_vida_periodo_ine(ctx, s):
+    """e65 de periodo de M7 (último año publicado) = la del INE de ese año ± 0,05 años."""
+    q = ctx.mort.de_periodo(s, ctx.anio_periodo)
+    assert m.esperanza_vida(q, 65) == pytest.approx(ctx.mort.ex_ine[(ctx.anio_periodo, s, 65)], abs=0.05)
+
+
+@pytest.mark.skip(reason="Cohorte prospectiva de 2001 (prioridad 2) no implementada en v1: docs/ESTADO_FASE_M7.md")
+def test_cohorte_prospectiva_igual_a_m5():
+    pass
+
+
+def test_m6_nocional_condicion():
+    """9.4: la concordancia con M6 se exige «cuando M6 use las tablas del INE». M6 usa aún Gompertz: se comprueba
+    que la condición no se cumple (si cambia, esta prueba falla y hay que escribir la de concordancia)."""
+    texto = (AQUI.parent / "m5" / "m6_nocional.py").read_text(encoding="utf-8")
+    assert "ompertz" in texto
+
+
+# ------------------------------------------------------------------------------------------------
+# M1: la exportación de qx no cambia M1 y es la tabla del INE
+# ------------------------------------------------------------------------------------------------
+def test_m1_exporta_qx_de_la_tabla(ctx):
+    d = ctx.d.m1
+    q = m.exportar_qx_proyectadas(d, [2030])
+    t = d.mproj[(d.mproj.anio == 2030) & (d.mproj.sexo == "hombres")].sort_values("edad")
+    v = q[(q.sexo == "hombres")].sort_values("edad").qx.to_numpy()
+    assert np.allclose(v[:100], t.qx_por_mil.to_numpy()[:100] / 1000, rtol=0, atol=1e-15)
+    assert v[100] == pytest.approx(1 - math.exp(-1 / float(t.ex.iloc[100])))
+    # con lexis=True coincide con lo que usa M1 en sus proyecciones
+    ql = m.exportar_qx_proyectadas(d, [2030], lexis=True)
+    assert np.allclose(ql[ql.sexo == "hombres"].sort_values("edad").qx.to_numpy(), d.q_proy(2030)["hombres"], atol=1e-15)
+
+
+def test_cohorte_usa_la_tabla_de_cada_anio(ctx):
+    q = ctx.mort.cohorte("mujeres", 1961)
+    assert q[30] == ctx.mort.periodo[(1991, "mujeres")][30]
+    assert q[25] == ctx.mort.periodo[(1986, "mujeres")][25]
+    assert q[70] == ctx.mort.proy[(2031, "mujeres")][70]
+    assert q[64] == ctx.mort.periodo[(2024, "mujeres")][64]  # 2025: sin tabla, la de 2024
+
+
+def test_salidas_escritas():
+    r = pd.read_csv(AQUI / "m7_resultados.csv")
+    s = pd.read_csv(AQUI / "m7_resumen.csv")
+    assert len(r) == 144 and len(s) == 12
