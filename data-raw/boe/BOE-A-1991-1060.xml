@@ -1,0 +1,883 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<documento fecha_actualizacion="20260709112601">
+  <metadatos>
+    <identificador>BOE-A-1991-1060</identificador>
+    <origen_legislativo codigo="1">Estatal</origen_legislativo>
+    <departamento codigo="4440">Ministerio de Trabajo y Seguridad Social</departamento>
+    <rango codigo="1340">Real Decreto</rango>
+    <fecha_disposicion>19910111</fecha_disposicion>
+    <numero_oficial>9/1991</numero_oficial>
+    <titulo>Real Decreto 9/1991, de 11 de enero, por el que se establecen las normas de cotización a la Seguridad Social, Desempleo, Fondo de Garantí Salarial y Formación Profesional en 1991.</titulo>
+    <diario codigo="BOE">Boletín Oficial del Estado</diario>
+    <fecha_publicacion>19910116</fecha_publicacion>
+    <diario_numero>14</diario_numero>
+    <seccion>1</seccion>
+    <subseccion/>
+    <pagina_inicial>1445</pagina_inicial>
+    <pagina_final>1448</pagina_final>
+    <suplemento_pagina_inicial/>
+    <suplemento_pagina_final/>
+    <url_pdf>https://www.boe.es/boe/dias/1991/01/16/pdfs/A01445-01448.pdf</url_pdf>
+    <url_epub/>
+    <url_pdf_catalan/>
+    <url_pdf_euskera/>
+    <url_pdf_gallego/>
+    <url_pdf_valenciano/>
+    <estatus_legislativo>L</estatus_legislativo>
+    <fecha_vigencia>19910116</fecha_vigencia>
+    <estatus_derogacion>N</estatus_derogacion>
+    <fecha_derogacion/>
+    <judicialmente_anulada>N</judicialmente_anulada>
+    <fecha_anulacion/>
+    <vigencia_agotada>N</vigencia_agotada>
+    <estado_consolidacion codigo="0"/>
+    <letra_imagen>A</letra_imagen>
+    <suplemento_letra_imagen/>
+    <url_eli>https://www.boe.es/eli/es/rd/1991/01/11/9</url_eli>
+  </metadatos>
+  <metadata-eli>
+    <rdf:RDF xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#" xmlns:eli="http://data.europa.eu/eli/ontology#">
+      <eli:LegalResource rdf:about="https://www.boe.es/eli/es/rd/1991/01/11/9">
+        <eli:jurisdiction rdf:resource="http://www.elidata.es/mdr/authority/jurisdiction/1/es"/>
+        <eli:type_document rdf:resource="http://www.elidata.es/mdr/authority/resource-type/1/rd"/>
+        <eli:id_local rdf:datatype="http://www.w3.org/2001/XMLSchema#string">BOE-A-1991-1060</eli:id_local>
+        <eli:date_document rdf:datatype="http://www.w3.org/2001/XMLSchema#date">1991-01-11</eli:date_document>
+        <eli:number rdf:datatype="http://www.w3.org/2001/XMLSchema#string">9</eli:number>
+        <eli:is_about rdf:resource="https://www.boe.es/legislacion/eli/materias/40"/>
+        <eli:is_about rdf:resource="https://www.boe.es/legislacion/eli/materias/1754"/>
+        <eli:is_about rdf:resource="https://www.boe.es/legislacion/eli/materias/2483"/>
+        <eli:is_about rdf:resource="https://www.boe.es/legislacion/eli/materias/3754"/>
+        <eli:is_about rdf:resource="https://www.boe.es/legislacion/eli/materias/3805"/>
+        <eli:is_about rdf:resource="https://www.boe.es/legislacion/eli/materias/5938"/>
+        <eli:is_about rdf:resource="https://www.boe.es/legislacion/eli/materias/6499"/>
+        <eli:is_about rdf:resource="https://www.boe.es/legislacion/eli/materias/6909"/>
+        <eli:has_member>
+          <eli:LegalResource rdf:about="https://www.boe.es/eli/es/rd/1991/01/11/9/dof">
+            <eli:jurisdiction rdf:resource="http://www.elidata.es/mdr/authority/jurisdiction/1/es"/>
+            <eli:type_document rdf:resource="http://www.elidata.es/mdr/authority/resource-type/1/rd"/>
+            <eli:id_local rdf:datatype="http://www.w3.org/2001/XMLSchema#string">BOE-A-1991-1060</eli:id_local>
+            <eli:date_document rdf:datatype="http://www.w3.org/2001/XMLSchema#date">1991-01-11</eli:date_document>
+            <eli:number rdf:datatype="http://www.w3.org/2001/XMLSchema#string">9</eli:number>
+            <eli:is_about rdf:resource="https://www.boe.es/legislacion/eli/materias/40"/>
+            <eli:is_about rdf:resource="https://www.boe.es/legislacion/eli/materias/1754"/>
+            <eli:is_about rdf:resource="https://www.boe.es/legislacion/eli/materias/2483"/>
+            <eli:is_about rdf:resource="https://www.boe.es/legislacion/eli/materias/3754"/>
+            <eli:is_about rdf:resource="https://www.boe.es/legislacion/eli/materias/3805"/>
+            <eli:is_about rdf:resource="https://www.boe.es/legislacion/eli/materias/5938"/>
+            <eli:is_about rdf:resource="https://www.boe.es/legislacion/eli/materias/6499"/>
+            <eli:is_about rdf:resource="https://www.boe.es/legislacion/eli/materias/6909"/>
+            <eli:version rdf:resource="http://www.elidata.es/mdr/authority/version/dof"/>
+            <eli:is_member_of rdf:resource="https://www.boe.es/eli/es/rd/1991/01/11/9"/>
+            <eli:is_realized_by>
+              <eli:LegalExpression rdf:about="https://www.boe.es/eli/es/rd/1991/01/11/9/dof/spa">
+                <eli:language rdf:resource="http://www.elidata.es/mdr/authority/language/spa"/>
+                <eli:title rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Real Decreto 9/1991, de 11 de enero, por el que se establecen las normas de cotización a la Seguridad Social, Desempleo, Fondo de Garantí Salarial y Formación Profesional en 1991.</eli:title>
+                <eli:publisher_agent rdf:resource="https://www.boe.es"/>
+                <eli:date_publication rdf:datatype="http://www.w3.org/2001/XMLSchema#date">1991-01-16</eli:date_publication>
+                <eli:realizes rdf:resource="https://www.boe.es/eli/es/rd/1991/01/11/9/dof"/>
+                <eli:is_embodied_by>
+                  <eli:Format rdf:about="https://www.boe.es/eli/es/rd/1991/01/11/9/dof/spa/html">
+                    <eli:format rdf:resource="http://www.iana.org/assignments/media-types/text/html"/>
+                    <eli:embodies rdf:resource="https://www.boe.es/eli/es/rd/1991/01/11/9/dof/spa"/>
+                  </eli:Format>
+                </eli:is_embodied_by>
+                <eli:is_embodied_by>
+                  <eli:Format rdf:about="https://www.boe.es/eli/es/rd/1991/01/11/9/dof/spa/pdf">
+                    <eli:format rdf:resource="http://www.iana.org/assignments/media-types/application/pdf"/>
+                    <eli:embodies rdf:resource="https://www.boe.es/eli/es/rd/1991/01/11/9/dof/spa"/>
+                  </eli:Format>
+                </eli:is_embodied_by>
+                <eli:is_embodied_by>
+                  <eli:Format rdf:about="https://www.boe.es/eli/es/rd/1991/01/11/9/dof/spa/xml">
+                    <eli:format rdf:resource="http://www.iana.org/assignments/media-types/application/xml"/>
+                    <eli:embodies rdf:resource="https://www.boe.es/eli/es/rd/1991/01/11/9/dof/spa"/>
+                  </eli:Format>
+                </eli:is_embodied_by>
+              </eli:LegalExpression>
+            </eli:is_realized_by>
+          </eli:LegalResource>
+        </eli:has_member>
+      </eli:LegalResource>
+    </rdf:RDF>
+  </metadata-eli>
+  <analisis>
+    <materias>
+      <materia codigo="40" orden="1">Accidentes de trabajo y enfermedades profesionales</materia>
+      <materia codigo="1754" orden="2">Cotización a la Seguridad Social</materia>
+      <materia codigo="2483" orden="3">Desempleo</materia>
+      <materia codigo="3754" orden="4">Fondo de Garantía Salarial</materia>
+      <materia codigo="3805" orden="5">Formación profesional</materia>
+      <materia codigo="5938" orden="6">Regímenes especiales de la Seguridad Social</materia>
+      <materia codigo="6499" orden="7">Seguridad Social</materia>
+      <materia codigo="6909" orden="8">Trabajadores</materia>
+    </materias>
+    <notas>
+      <nota codigo="38" orden="230">Efectos desde el 1 de enero de 1991.</nota>
+    </notas>
+    <referencias>
+      <anteriores>
+        <anterior referencia="BOE-A-1973-282" orden="2015">
+          <palabra codigo="270">MODIFICA</palabra>
+          <texto>escala establecida en el art. 9 del Real Decreto 298/1973, de 8 de febrero</texto>
+        </anterior>
+        <anterior referencia="BOE-A-1970-1000" orden="2015">
+          <palabra codigo="270">MODIFICA</palabra>
+          <texto>acción Protectora establecida en el Decreto 2530/1970, de 20 de agosto</texto>
+        </anterior>
+        <anterior referencia="BOE-A-1990-31180" orden="3060">
+          <palabra codigo="440">DE CONFORMIDAD con</palabra>
+          <texto>Ley 31/1990, de 31 de diciembre</texto>
+        </anterior>
+        <anterior referencia="BOE-A-1974-1165" orden="3060">
+          <palabra codigo="440">DE CONFORMIDAD con</palabra>
+          <texto>el art. 73 de la Ley General de la Seguridad social, texto refundido aprobado por Decreto 2065/1974, de 30 de mayo</texto>
+        </anterior>
+        <anterior referencia="BOE-A-1990-4868" orden="3070">
+          <palabra codigo="331">EN RELACIÓN con</palabra>
+          <texto>el Real Decreto 234/1990, de 23 de febrero</texto>
+        </anterior>
+        <anterior referencia="BOE-A-1990-15347" orden="5020">
+          <palabra codigo="330">CITA</palabra>
+          <texto>Ley 4/1990, de 29 de junio</texto>
+        </anterior>
+        <anterior referencia="BOE-A-1986-33763" orden="5020">
+          <palabra codigo="330">CITA</palabra>
+          <texto>Real Decreto 2621/1986, de 24 de diciembre</texto>
+        </anterior>
+        <anterior referencia="BOE-A-1986-23968" orden="5020">
+          <palabra codigo="330">CITA</palabra>
+          <texto>Real Decreto 1809/1986, de 29 de junio</texto>
+        </anterior>
+        <anterior referencia="BOE-A-1986-9317" orden="5020">
+          <palabra codigo="330">CITA</palabra>
+          <texto>Real Decreto 716/1986, de 7 de marzo</texto>
+        </anterior>
+        <anterior referencia="BOE-A-1985-1607" orden="5020">
+          <palabra codigo="330">CITA</palabra>
+          <texto>Orden de 15 de enero de 1985</texto>
+        </anterior>
+        <anterior referencia="BOE-A-1983-6885" orden="5020">
+          <palabra codigo="330">CITA</palabra>
+          <texto>Orden de 1 de marzo de 1983</texto>
+        </anterior>
+        <anterior referencia="BOE-A-1982-16409" orden="5020">
+          <palabra codigo="330">CITA</palabra>
+          <texto>Real Decreto 1445/1982, de 25 de junio</texto>
+        </anterior>
+        <anterior referencia="BOE-A-1980-411" orden="5020">
+          <palabra codigo="330">CITA</palabra>
+          <texto>Real Decreto 2930/1979, de 29 de diciembre</texto>
+        </anterior>
+        <anterior referencia="BOE-A-1979-12502" orden="5020">
+          <palabra codigo="330">CITA</palabra>
+          <texto>Real Decreto 1134/1979, de 4 de mayo</texto>
+        </anterior>
+        <anterior referencia="BOE-A-1974-1625" orden="5020">
+          <palabra codigo="330">CITA</palabra>
+          <texto>texto refundido aprobado por Decreto 2864/1974, de 30 de agosto</texto>
+        </anterior>
+        <anterior referencia="BOE-A-1972-907" orden="5020">
+          <palabra codigo="330">CITA</palabra>
+          <texto>Ley 24/1972, de 21 de junio</texto>
+        </anterior>
+        <anterior referencia="BOE-A-1970-1066" orden="5020">
+          <palabra codigo="330">CITA</palabra>
+          <texto>Orden de 24 de septiembre de 1970</texto>
+        </anterior>
+        <anterior referencia="BOE-A-1969-1574" orden="5020">
+          <palabra codigo="330">CITA</palabra>
+          <texto>Ley 116/1969, de 30 de diciembre</texto>
+        </anterior>
+      </anteriores>
+      <posteriores>
+        <posterior referencia="BOE-A-1991-1817" orden="2">
+          <palabra codigo="490">SE DESARROLLA</palabra>
+          <texto>por Orden de 22 de enero de 1991</texto>
+        </posterior>
+        <posterior referencia="BOE-A-1991-30920" orden="1">
+          <palabra codigo="331">SE DICTA EN RELACIÓN</palabra>
+          <texto>, fijando las Bases de Cotización por Contingencias Comunes para la Mineria del Carbon: Real Decreto 1843/1991, de 30 de diciembre</texto>
+        </posterior>
+      </posteriores>
+    </referencias>
+    <alertas>
+      <alerta codigo="125" orden="1">Seguridad Social</alerta>
+      <alerta codigo="131" orden="2">Trabajo y empleo</alerta>
+    </alertas>
+  </analisis>
+  <texto>
+    <p class="parrafo_2">El inicio de un nuevo ejercicio económico obliga a revisar las normas de cotización a la Seguridad Social, Desempleo, Fondo de Garantía Salarial y Formación Profesional establecidas en el Real Decreto 234/1990, de 23 de febrero.</p>
+    <p class="parrafo">A través del presente Real Decreto se modifican los topes y bases máximas de cotización, en función de las previsiones de inflación para 1991. Las bases mínimas que están afectadas por la cuantía del Salario Mínimo Interprofesional se incrementan en el mismo porcentaje que aquél. De otra parte se mantienen los tipos de cotización a la Seguridad Social, Desempleo, Fondo de Garantia Salarial y Formación Profesional vigentes en 1990, para el Régimen General y Regímenes Especiales asimilados</p>
+    <p class="parrafo">Las medidas anteriores suponen el cumplimiento del Acuerdo suscrito, en su momento, entre el Gobierno y las Organizaciones Empresariales respecto al establecimiento de un cuadro de cotizaciones del Régimen General para toda la legislatura, bajo el principio de neutralidad.</p>
+    <p class="parrafo">Las variaciones de los tipos de cotización en algunos Regímenes Especiales responden al propósito de ir logrando una equiparación, en términos homogéneos, del esfuerzo contributivo realizado en los Regímenes Especiales en relación con el que se produce en el Régimen General.</p>
+    <p class="parrafo">A su vez y en lo que respecta a la cotización en el Régimen Especial de la Seguridad Social de los Trabajadores por cuenta propia o autónomos, la cuota a ingresar se reduce, mediante la aplicación del coeficiente reductor correspondiente, como consecuencia de que la acción protectora dispensada en dicho Régimen Especial no abarca la contingencia de invalidez provisional.</p>
+    <p class="parrafo">Las modificaciones introducidas en las bases de cotización del Régimen Especial de Trabajadores del Mar, como continuación de las adoptadas en 1990, tienden a lograr de forma efectiva la homogeneidad de la cotización con la establecida en el Régimen General, homogeneidad que ya establecían sus Leyes reguladoras, superando los problemas del procedimiento vigente con anterioridad y los consecuentes desequilibrios regionales. No obstante, se mantiene el proceso paulatino de acomodación de la cotización en el caso de los trabajadores retribuidos por el sistema de «a la parte», proceso que, sin romper los principios de aplicación general, sin embargo tiene en cuenta la situación actual respecto a la cotización a la Seguridad Social.</p>
+    <p class="parrafo">Por otra parte, el Real Decreto aborda otras materias, distintas de las normas básicas de cotización a la Seguridad Social, como son la modificación de determinados aspectos de la regulación contenida, en materia de pensiones, en el Régimen de Autónomos. Tales modificaciones se concretan en la eliminación del requisito de que el beneficiario tenga cuarenta y cinco años de edad para poder causar pensiones de invalidez permanente, en el grado de incapacidad permanente total para la profesión habitual, así como en establecer que las pensiones de invalidez permanente, derivadas de accidente, y las prestaciones de muerte y supervivencia se determinen de acuerdo con las condiciones y requisitos establecidos en el Régimen General. Con las medidas anteriores la acción protectora, en materia de pensiones, del Régimen Especial de Autónomos se homogeneiza con la vigente en el Régimen General, en consonancia con el proceso de equiparación del esfuerzo contributivo realizado en este Régimen Especial en relación con el soportado en los Regímenes de trabajadores por cuenta ajena.</p>
+    <p class="parrafo">Por último, se modifican los coeficientes reductores de la edad de jubilación aplicables a determinadas categorías profesionales incluidas en el campo de aplicación del Régimen Especial de la Minería del Carbón, modificación que se justifica en las condiciones de peligrosidad y penosidad con que desarrollan su actividad los trabajadores mencionados.</p>
+    <p class="parrafo">En su virtud, a propuesta del Ministro de Trabajo y Seguridad Social, y previa deliberación del Consejo de Ministros en su reunión del día 11 de enero de 1991,</p>
+    <p class="centro_redonda">DISPONGO:</p>
+    <p class="articulo">Artículo 1.°</p>
+    <p class="parrafo">La cotización a la Seguridad Social, Desempleo, Fondo de Garantía Salarial y Formación Profesional se llevará a cabo, a partir del 1 de enero de 1991, de conformidad con lo dispuesto en el presente Real Decreto.</p>
+    <p class="centro_redonda">Seguridad Social</p>
+    <p class="articulo">Art. 2.°</p>
+    <p class="parrafo">El tope máximo de la base de cotización a cada uno de los Regímenes de la Seguridad Social que lo tengan establecido será, a partir de 1 de enero de 1991, de 306.120 pesetas mensuales.</p>
+    <p class="articulo">Art. 3.°</p>
+    <p class="parrafo">A partir del 1 de enero de 1991, el tope mínimo de cotización por las contingencias de accidentes de trabajo y enfermedades profesionales será equivalente al Salario Mínimo Interprofesional vigente en cada momento, incrementado con el prorrateo de las percepciones de vencimiento superior al mensual que perciba el trabajador, sin que pueda ser inferior a las cuantías siguientes:</p>
+    <p class="parrafo_2">Para los trabajadores que tengan cumplida la edad de dieciocho años o sean mayores de dicha edad: 62.130 pesetas mensuales.</p>
+    <p class="parrafo">Para los trabajadores menores de dieciocho años: 41.010 pesetas mensuales.</p>
+    <p class="centro_redonda">Régimen General</p>
+    <p class="articulo">Art. 4.°</p>
+    <p class="parrafo">La base de cotización para todas las contingencias y situaciones protegidas vendrá determinada, de conformidad con lo establecido en el artículo 73 del Texto refundido de la Ley General de la Seguridad Social, aprobado por Decreto 2065/1974, de 30 de mayo, por las retribuciones salariales que con carácter mensual tenga derecho a percibir el trabajador, o las que realmente perciba de ser éstas superiores.</p>
+    <p class="parrafo">Las percepciones de vencimiento superior al mensual se prorratearán a lo largo de los doce meses del año.</p>
+    <p class="articulo">Art. 5.°</p>
+    <p class="parrafo">La cotización para todas las contingencias y situaciones protegidas por el Régimen General de la Seguridad Social, exceptuadas las de accidentes de trabajo y enfermedades profesionales, estará limitada, para cada grupo de categorías profesionales, por las bases mínimas y máximas siguientes:</p>
+    <table class="tabla">
+      <tr>
+        <td>
+          <p class="cabeza_tabla">Grupo <br/>de <br/>cotización</p>
+        </td>
+        <td>
+          <p class="cabeza_tabla">Categorías profesionales</p>
+        </td>
+        <td>
+          <p class="cabeza_tabla">Bases <br/>mínimas <br/>- <br/>Ptas/mes</p>
+        </td>
+        <td>
+          <p class="cabeza_tabla">Bases <br/>máximas <br/>- <br/>Ptas/mes</p>
+        </td>
+      </tr>
+      <tr>
+        <td>
+          <p class="cuerpo_tabla_centro">1</p>
+        </td>
+        <td>
+          <p class="cuerpo_tabla_izq">Ingenieros y Licenciados</p>
+        </td>
+        <td>
+          <p class="cuerpo_tabla_centro">92.820</p>
+        </td>
+        <td>
+          <p class="cuerpo_tabla_centro">306.120</p>
+        </td>
+      </tr>
+      <tr>
+        <td>
+          <p class="cuerpo_tabla_centro">2</p>
+        </td>
+        <td>
+          <p class="cuerpo_tabla_izq">Ingenieros técnicos, Peritos y Ayudantes titulados</p>
+        </td>
+        <td>
+          <p class="cuerpo_tabla_centro">76.980</p>
+        </td>
+        <td>
+          <p class="cuerpo_tabla_centro">306.120</p>
+        </td>
+      </tr>
+      <tr>
+        <td>
+          <p class="cuerpo_tabla_centro">3</p>
+        </td>
+        <td>
+          <p class="cuerpo_tabla_izq">Jefes Administrativos y de Taller</p>
+        </td>
+        <td>
+          <p class="cuerpo_tabla_centro">66.900</p>
+        </td>
+        <td>
+          <p class="cuerpo_tabla_centro">306.120</p>
+        </td>
+      </tr>
+      <tr>
+        <td>
+          <p class="cuerpo_tabla_centro">4</p>
+        </td>
+        <td>
+          <p class="cuerpo_tabla_izq">Ayudantes no titulados</p>
+        </td>
+        <td>
+          <p class="cuerpo_tabla_centro">62.130</p>
+        </td>
+        <td>
+          <p class="cuerpo_tabla_centro">306.120</p>
+        </td>
+      </tr>
+      <tr>
+        <td>
+          <p class="cuerpo_tabla_centro">5</p>
+        </td>
+        <td>
+          <p class="cuerpo_tabla_izq">Oficiales Administrativos</p>
+        </td>
+        <td>
+          <p class="cuerpo_tabla_centro">62.130</p>
+        </td>
+        <td>
+          <p class="cuerpo_tabla_centro">195.120</p>
+        </td>
+      </tr>
+      <tr>
+        <td>
+          <p class="cuerpo_tabla_centro">6</p>
+        </td>
+        <td>
+          <p class="cuerpo_tabla_izq">Subalternos</p>
+        </td>
+        <td>
+          <p class="cuerpo_tabla_centro">62.130</p>
+        </td>
+        <td>
+          <p class="cuerpo_tabla_centro">172.620</p>
+        </td>
+      </tr>
+      <tr>
+        <td>
+          <p class="cuerpo_tabla_centro">7</p>
+        </td>
+        <td>
+          <p class="cuerpo_tabla_izq">Auxiliares Administrativos</p>
+        </td>
+        <td>
+          <p class="cuerpo_tabla_centro">62.130</p>
+        </td>
+        <td>
+          <p class="cuerpo_tabla_centro">172.620</p>
+        </td>
+      </tr>
+      <tr>
+        <td>
+          <p class="cuerpo_tabla_centro">   </p>
+        </td>
+        <td>
+          <p class="cuerpo_tabla_centro">   </p>
+        </td>
+        <td>
+          <p class="cuerpo_tabla_centro">Ptas/día</p>
+        </td>
+        <td>
+          <p class="cuerpo_tabla_centro">Ptas/día</p>
+        </td>
+      </tr>
+      <tr>
+        <td>
+          <p class="cuerpo_tabla_centro">8</p>
+        </td>
+        <td>
+          <p class="cuerpo_tabla_izq">Oficiales de primera y segunda</p>
+        </td>
+        <td>
+          <p class="cuerpo_tabla_centro">2.071</p>
+        </td>
+        <td>
+          <p class="cuerpo_tabla_centro">5.896</p>
+        </td>
+      </tr>
+      <tr>
+        <td>
+          <p class="cuerpo_tabla_centro">9</p>
+        </td>
+        <td>
+          <p class="cuerpo_tabla_izq">Oficiales de tercera y Especialistas</p>
+        </td>
+        <td>
+          <p class="cuerpo_tabla_centro">2.071</p>
+        </td>
+        <td>
+          <p class="cuerpo_tabla_centro">5.896</p>
+        </td>
+      </tr>
+      <tr>
+        <td>
+          <p class="cuerpo_tabla_centro">10</p>
+        </td>
+        <td>
+          <p class="cuerpo_tabla_izq">Peones</p>
+        </td>
+        <td>
+          <p class="cuerpo_tabla_centro">2.071</p>
+        </td>
+        <td>
+          <p class="cuerpo_tabla_centro">5.754</p>
+        </td>
+      </tr>
+      <tr>
+        <td>
+          <p class="cuerpo_tabla_centro">11</p>
+        </td>
+        <td>
+          <p class="cuerpo_tabla_izq">Trabajadores menores de dieciocho años</p>
+        </td>
+        <td>
+          <p class="cuerpo_tabla_centro">1.367</p>
+        </td>
+        <td>
+          <p class="cuerpo_tabla_centro">3.364</p>
+        </td>
+      </tr>
+    </table>
+    <p class="articulo">Art. 6.°</p>
+    <p class="parrafo">Los tipos de cotización al Régimen General de la Seguridad Social serán los siguientes:</p>
+    <p class="parrafo_2">a) Para las contingencias comunes, el 28,8 por 100, del que el 24 por 100 será a cargo a la Empresa y el 4,8 por 100 será a cargo del trabajador.</p>
+    <p class="parrafo">b) Para las contingencias de accidentes de trabajo y enfermedades profesionales, salvo en el Régimen Especial Agrario de la Seguridad Social, en el que se estará a lo dispuesto en la disposición adicional novena, se aplicará, reducida en un 10 por 100, la tarifa de primas aprobada por Real Decreto 2930/1979, de 29 de diciembre, primas que continuarán siendo a cargo exclusivo de la Empresa.</p>
+    <p class="articulo">Art. 7.°</p>
+    <p class="parrafo">La remuneración que obtengan los trabajadores por el concepto de horas extraordinarias continuará sujeta a una cotización adicional, que no será computable a efectos de determinar la base reguladora de las prestaciones.</p>
+    <p class="parrafo">La cotización adicional por horas extraordinarias, motivadas por causa de fuerza mayor y las estructurales a que se refiere la Orden de 1 de marzo de 1983, se efectuará al 14 por 100; el 12 por 100, será a cargo de la Empresa, y el 2 por 100, a cargo del trabajador.</p>
+    <p class="parrafo">La cotización adicional por las horas extraordinarias que no tengan la consideración referida en el párrafo anterior se efectuará al 28,8 por 100. El 24 por 100 será a cargo de la Empresa y el 4,8 por 100, a cargo del trabajador.</p>
+    <p class="centro_redonda">Régimen Especial Agrario</p>
+    <p class="articulo">Art. 8.°</p>
+    <p class="parrafo">La cotización al Régimen Especial Agrario de la Seguridad Social se realizará, a partir del 1 de enero de 1991, de acuerdo con lo señalado en los números siguientes:	.</p>
+    <p class="parrafo_2">1. La cuota empresarial por cada jornada teórica continua fijada en 55,64 pesetas.</p>
+    <p class="parrafo">2. La cotización por jornadas reales a cargo de la Empresa, establecida por Real Decreto 1134/1979, de 4 de mayo, se obtendrá aplicando el 12 por 100 sobre la base de cotización correspondiente a los trabajadores por cada jornada que éstos realicen.</p>
+    <p class="parrafo">3. El tipo de cotización de los trabajadores por cuenta ajena será del 10,5 por 100 y el de los trabajadores por cuenta propia el 17,25 por 100.</p>
+    <p class="parrafo">4. El Ministerio de Trabajo y Seguridad Social adoptará las bases de cotización del Régimen Especial Agrario de la Seguridad Social a las bases mínimas establecidas en el artículo 5.°</p>
+    <p class="centro_redonda">Régimen Especial de la Seguridad Social de los Trabajadores por Cuenta Propia o Autónomos</p>
+    <p class="articulo">Art. 9.°</p>
+    <p class="parrafo">1. En el Régimen Especial de la Seguridad Social de los Trabajadores por Cuenta Propia o Autónomos, las bases mínima y máxima de cotización serán las siguientes:</p>
+    <p class="parrafo_2">Base máxima: 306.120 pesetas mensuales.</p>
+    <p class="parrafo">Base miníma: 66.780 pesetas mensuales.</p>
+    <p class="parrafo_2">2. La base de cotización de los trabajadores que, en 1 de enero de 1991, sean menores de cincuenta y cinco años de edad, será la elegida por éstos, dentro de los límites comprendidos entre las bases mínima y máxima, redondeada a múltiplo de 3.000.</p>
+    <p class="parrafo">3. El límite máximo de la base de cotización para los trabajadores que, en 1 de enero de 1991, tengan cumplida la edad de cincuenta y cinco o más años, queda fijado en 162.000 pesetas mensuales, salvo lo dispuesto en el artículo 26 de la Orden de 24 de septiembre de 1970, en la redacción dada por la disposición adicional tercera de la Orden de 15 de enero de 1985.</p>
+    <p class="parrafo">4. El tipo de cotización a este Régimen Especial de la Seguridad Social será del 28,8 por 100.</p>
+    <p class="parrafo">5. La cuota a ingresar se minorará mediante la aplicación del coeficiente reductor del 0,49 por 100.</p>
+    <p class="centro_redonda">Régimen Especial de la Seguridad Social de los Empleados de Hogar</p>
+    <p class="articulo">Art. 10.</p>
+    <p class="parrafo">En el Régimen Especial de la Seguridad Social de Empleados de Hogar, la base de cotización será de 62.130 pesetas mensuales.</p>
+    <p class="parrafo">El tipo de cotización a este Régimen Especial de la Seguridad Social será el 22 por 100; el 18,3 por 100 a cargo del empleador y el 3,7 por 100 a cargo del trabajador. Cuando el empleado de hogar preste sus servicios con carácter parcial o discontinuo a uno o más empleadores, será de su exclusivo cargo el tipo de cotización señalado anteriormente.</p>
+    <p class="centro_redonda">Régimen Especial de Trabajadores del Mar</p>
+    <p class="articulo">Art. 11.</p>
+    <p class="parrafo">Lo establecido en los artículos 4.° al 7.°, ambos inclusive, será de aplicación al Régimen Especial de la Seguridad Social de los Trabajadores del Mar, sin perjuicio, en su caso, y para la cotización por contingencias comunes, de lo dispuesto en el artículo 19.6 del Decreto 2864/1974, de 30 de agosto, por el que se aprueba el Texto refundido de las Leyes 116/1969, de 30 de diciembre y 24/1972, de 21 de junio, así como lo señalado en la disposición adicional sexta de este Real Decreto.</p>
+    <p class="centro_redonda">Desempleo, Fondo de Garantía Salarial y Formación Profesional</p>
+    <p class="articulo">Art. 12.</p>
+    <p class="parrafo">1. La base de cotización para Desempleo, Fondo de Garantía Salarial y Formación Profesional, para todos Regímenes de la Seguridad Social que tengan cubiertas tales contingencias, será la correspondiente a las contingencias de accidentes de trabajo y enfermedades profesionales.</p>
+    <p class="parrafo">2. A las bases de cotización para Desempleo en el Régimen Especial de la Seguridad Social de los Trabajadores del Mar, será también de aplicación lo dispuesto en el artículo 19.6 del Decreto 2864/1974, de 30 de agosto, y en las normas de desarrollo de dicho precepto, sin perjuicio de lo señalado en la disposición adicional sexta de este Real Decreto.</p>
+    <p class="articulo">Art. 13.</p>
+    <p class="parrafo">A partir del 1 de enero de 1991, los tipos de cotización para Desempleo, Fondo de Garantía Salarial y Formación Profesional serán los siguientes:</p>
+    <p class="parrafo_2">Desempleo: El 6,3 por 100, del que el 5,2 por 100 será a cargo de la Empresa y el 1,1 por 100 a cargo del trabajador.</p>
+    <p class="parrafo">Fondo de Garantía Salarial: El 0,4 por 100 a cargo de la Empresa. Formación Profesional: El 0,7 por 100, del que el 0,6 por 100 será a cargo de la Empresa y el 0,1 por 100 a cargo del trabajador.</p>
+    <p class="capitulo">[precepto]DISPOSICIONES ADICIONALES</p>
+    <p class="articulo">Primera.</p>
+    <p class="parrafo">Cuando en virtud de disposición legal, Convenio Colectivo, sentencia judicial o cualquier otro título se abonen salarios con carácter retroactivo, las liquidaciones que han de efectuarse a la Seguridad Social, Desempleo, Fondo de Garantía Salarial y Formación Profesional como consecuencia de los mismos se calcularán mensualmente conforme a las bases, topes, tipos y demás condiciones vigentes en las fechas a que corresponden dichos salarios. De igual forma se liquidarán aquellas gratificaciones que no puedan ser objeto de cuantificación anticipada, total o parcialmente, a efectos del prorrateo a que se refiere el artículo 4.°</p>
+    <p class="articulo">Segunda.</p>
+    <p class="parrafo">Se incluyen en el apartado b) de la escala de coeficientes reductores de la edad de jubilación del Régimen Especial de la Minería del Carbón establecida en el artículo 9.° del Decreto 298/1973, de 8 de febrero, a los trabajadores que ostenten las categorías profesionales de Caballista de Interior y de Frenero o Enganchador de Interior.</p>
+    <p class="articulo">Tercera.</p>
+    <p class="parrafo">1. A partir del 1 de enero de 1991 la base máxima de cotización por contingencias comunes aplicable a los representantes de comercio será de 109.590 pesetas mensuales.</p>
+    <p class="parrafo">2. Los representantes de comercio que, en 31 de diciembre de 1990, vinieran cotizando por una base superior a la que se establece en el número anterior podrán seguir manteniendo aquélla o incrementarla en el mismo porcentaje en que hayan aumentado las bases máximas del Régimen General.</p>
+    <p class="parrafo">La parte de cuota que corresponda al exceso de la base elegida a que se refiere el párrafo anterior, sobre la base máxima fijada en el número 1, correrá a cargo del propio representante de comercio.</p>
+    <p class="parrafo">3. Las cuotas de los representantes de comercio se ingresarán dentro del mes siguiente al que corresponda su devengo.</p>
+    <p class="articulo">Cuarta.</p>
+    <p class="parrafo">1. Las bases máximas de cotización por contingencias comunes de los artistas, integrados en el Régimen General de la Seguridad Social en virtud del Real Decreto 2621/1986, de 24 de diciembre, serán, a partir del 1 de enero de 1991, las siguientes:</p>
+    <p class="parrafo_2">1.1 Trabajos de teatro, circo, música, variedad y folklore, incluidos los que se realizan para radio y televisión o mediante grabaciones:</p>
+    <table class="tabla">
+      <tr>
+        <td>
+          <p class="cabeza_tabla">Categoría profesional</p>
+        </td>
+        <td>
+          <p class="cabeza_tabla">Grupo <br/>de <br/>cotización</p>
+        </td>
+        <td>
+          <p class="cabeza_tabla">Pesetas/mes</p>
+        </td>
+      </tr>
+      <tr>
+        <td>
+          <p class="cuerpo_tabla_izq">Directores, Directores coreográficos, de Escena y artísticos, Primeros Maestros Directores y Presentadores de Radio y Televisión</p>
+        </td>
+        <td>
+          <p class="cuerpo_tabla_centro">1</p>
+        </td>
+        <td>
+          <p class="cuerpo_tabla_centro">195.330</p>
+        </td>
+      </tr>
+      <tr>
+        <td>
+          <p class="cuerpo_tabla_izq">Segundos y Terceros Maestros Directores, Primeros y Segundos Maestros sustitutos y Directores de Orquesta</p>
+        </td>
+        <td>
+          <p class="cuerpo_tabla_centro">2</p>
+        </td>
+        <td>
+          <p class="cuerpo_tabla_centro">195.330</p>
+        </td>
+      </tr>
+      <tr>
+        <td>
+          <p class="cuerpo_tabla_izq">Maestros coreográficos, Maestros de Coro, Maestros apuntadores, Directores de Banda, Regidores, Apuntadores y Locutores de Radio y Televisión .</p>
+        </td>
+        <td>
+          <p class="cuerpo_tabla_centro">3</p>
+        </td>
+        <td>
+          <p class="cuerpo_tabla_centro">138.900</p>
+        </td>
+      </tr>
+      <tr>
+        <td>
+          <p class="cuerpo_tabla_izq">Actores, Cantantes líricos y de Música Ligera, Caricatos, Animadores de Salas de Fiestas, Bailarines, Músicos y Artistas de Circo, Variedades y Folklore</p>
+        </td>
+        <td>
+          <p class="cuerpo_tabla_centro">3</p>
+        </td>
+        <td>
+          <p class="cuerpo_tabla_centro">138.900</p>
+        </td>
+      </tr>
+      <tr>
+        <td>
+          <p class="cuerpo_tabla_izq">Adjuntos de Dirección</p>
+        </td>
+        <td>
+          <p class="cuerpo_tabla_centro">5</p>
+        </td>
+        <td>
+          <p class="cuerpo_tabla_centro">117.090</p>
+        </td>
+      </tr>
+      <tr>
+        <td>
+          <p class="cuerpo_tabla_izq">Secretarios de Dirección</p>
+        </td>
+        <td>
+          <p class="cuerpo_tabla_centro">7</p>
+        </td>
+        <td>
+          <p class="cuerpo_tabla_centro">106.920</p>
+        </td>
+      </tr>
+    </table>
+    <p class="parrafo_2">1.2 Trabajos de producción, doblaje o sincronización de películas (tanto en las modalidades de largometraje, cortometraje o publicidad) o para televisión:</p>
+    <table class="tabla">
+      <tr>
+        <td>
+          <p class="cabeza_tabla">Categoría profesional</p>
+        </td>
+        <td>
+          <p class="cabeza_tabla">Grupo <br/>de <br/>cotización</p>
+        </td>
+        <td>
+          <p class="cabeza_tabla">Pesetas/mes</p>
+        </td>
+      </tr>
+      <tr>
+        <td>
+          <p class="cuerpo_tabla_izq">Directores</p>
+        </td>
+        <td>
+          <p class="cuerpo_tabla_centro">1</p>
+        </td>
+        <td>
+          <p class="cuerpo_tabla_centro">195.330</p>
+        </td>
+      </tr>
+      <tr>
+        <td>
+          <p class="cuerpo_tabla_izq">Directores de Fotografía</p>
+        </td>
+        <td>
+          <p class="cuerpo_tabla_centro">2</p>
+        </td>
+        <td>
+          <p class="cuerpo_tabla_centro">195.330</p>
+        </td>
+      </tr>
+      <tr>
+        <td>
+          <p class="cuerpo_tabla_izq">Directores de Producción y Actores</p>
+        </td>
+        <td>
+          <p class="cuerpo_tabla_centro">3</p>
+        </td>
+        <td>
+          <p class="cuerpo_tabla_centro">138.900</p>
+        </td>
+      </tr>
+      <tr>
+        <td>
+          <p class="cuerpo_tabla_izq">Decoradores</p>
+        </td>
+        <td>
+          <p class="cuerpo_tabla_centro">4</p>
+        </td>
+        <td>
+          <p class="cuerpo_tabla_centro">117.090</p>
+        </td>
+      </tr>
+      <tr>
+        <td>
+          <p class="cuerpo_tabla_izq">Montadores, Técnicos de Doblaje, Jefes técnicos y Adaptadores de Diálogo, Segundos Operadores, Maquilladores, Ayudantes técnicos, Primer Ayudante de Producción, Fotógrafo (foto fija), Figurinistas, Jefes de Sonido y Ayudantes de Dirección</p>
+        </td>
+        <td>
+          <p class="cuerpo_tabla_centro">5</p>
+        </td>
+        <td>
+          <p class="cuerpo_tabla_centro">117.090</p>
+        </td>
+      </tr>
+      <tr>
+        <td>
+          <p class="cuerpo_tabla_izq">Ayudantes de Operador, Ayudantes maquilladores, Segundo Ayudante de Producción, Secretarios de Rodaje, Ayudantes decoradores, Peluqueros, Ayudantes de Peluquería, Ayudantes de Sonido, Secretario de Producción en Rodaje, Ayudantes de Montaje, Auxiliares de Dirección, Auxiliares de Maquillador y Auxiliares de Producción, Comparsería y Figuración</p>
+        </td>
+        <td>
+          <p class="cuerpo_tabla_centro">7</p>
+        </td>
+        <td>
+          <p class="cuerpo_tabla_centro">106.920</p>
+        </td>
+      </tr>
+    </table>
+    <p class="parrafo_2">Conforme a lo previsto en el artículo 8.°. 3, del Real Decreto 2621/1986, de 24 de diciembre, el tope máximo de las bases de cotización en razón de las actividades realizadas por un artista, para una o varias Empresas, tendrá carácter anual y quedará integrado por la suma de las bases mensuales máximas correspondientes a cada grupo de cotización en que esté encuadrado el artista.</p>
+    <p class="parrafo">2. Las bases de cotización a cuenta para determinar la cotización de los artistas, previstas en el apartado b), número 4, artículo 8.° del Real Decreto 2621/1986, de 24 de diciembre, serán, a partir del 1 de enero de 1991 y para cada grupo de cotización, las siguientes:</p>
+    <table class="tabla">
+      <tr>
+        <td>
+          <p class="cuerpo_tabla_centro">   </p>
+        </td>
+        <td>
+          <p class="cabeza_tabla">Pesetas/día</p>
+        </td>
+      </tr>
+      <tr>
+        <td>
+          <p class="cuerpo_tabla_izq">Grupo 1</p>
+        </td>
+        <td>
+          <p class="cuerpo_tabla_centro">6.425</p>
+        </td>
+      </tr>
+      <tr>
+        <td>
+          <p class="cuerpo_tabla_izq">Grupo 2</p>
+        </td>
+        <td>
+          <p class="cuerpo_tabla_centro">6.425</p>
+        </td>
+      </tr>
+      <tr>
+        <td>
+          <p class="cuerpo_tabla_izq">Grupo 3</p>
+        </td>
+        <td>
+          <p class="cuerpo_tabla_centro">4.570</p>
+        </td>
+      </tr>
+      <tr>
+        <td>
+          <p class="cuerpo_tabla_izq">Grupo 4</p>
+        </td>
+        <td>
+          <p class="cuerpo_tabla_centro">3.850</p>
+        </td>
+      </tr>
+      <tr>
+        <td>
+          <p class="cuerpo_tabla_izq">Grupo 5</p>
+        </td>
+        <td>
+          <p class="cuerpo_tabla_centro">3.850</p>
+        </td>
+      </tr>
+      <tr>
+        <td>
+          <p class="cuerpo_tabla_izq">Grupo 7</p>
+        </td>
+        <td>
+          <p class="cuerpo_tabla_centro">3.515</p>
+        </td>
+      </tr>
+    </table>
+    <p class="articulo">Quinta.</p>
+    <p class="parrafo">1. Las bases máximas de cotización por contingencias comunes de los profesionales taurinos, integrados en el Régimen General de la Seguridad Social, en virtud de lo establecido en el Real Decreto 2621/1986, de 24 de diciembre, serán, a partir del 1 de enero de 1991, las siguientes:</p>
+    <table class="tabla">
+      <tr>
+        <td>
+          <p class="cabeza_tabla">Categoría profesional</p>
+        </td>
+        <td>
+          <p class="cabeza_tabla">Grupo <br/>de <br/>cotización</p>
+        </td>
+        <td>
+          <p class="cabeza_tabla">Ptas./mes</p>
+        </td>
+      </tr>
+      <tr>
+        <td>
+          <p class="cuerpo_tabla_izq">Matadores de toros y rejoneadores clasificados en los grupos «A» y «B»</p>
+        </td>
+        <td>
+          <p class="cuerpo_tabla_centro">1</p>
+        </td>
+        <td>
+          <p class="cuerpo_tabla_centro">223.470</p>
+        </td>
+      </tr>
+      <tr>
+        <td>
+          <p class="cuerpo_tabla_izq">Matadores de toros y rejoneadores clasificados en el grupo «C»</p>
+        </td>
+        <td>
+          <p class="cuerpo_tabla_centro">3</p>
+        </td>
+        <td>
+          <p class="cuerpo_tabla_centro">202.050</p>
+        </td>
+      </tr>
+      <tr>
+        <td>
+          <p class="cuerpo_tabla_izq">Picadores y banderilleros que acompañan a matadores de toros del grupo «A»</p>
+        </td>
+        <td>
+          <p class="cuerpo_tabla_centro">2</p>
+        </td>
+        <td>
+          <p class="cuerpo_tabla_centro">223.470</p>
+        </td>
+      </tr>
+      <tr>
+        <td>
+          <p class="cuerpo_tabla_izq">Restantes picadores y banderilleros</p>
+        </td>
+        <td>
+          <p class="cuerpo_tabla_centro">3</p>
+        </td>
+        <td>
+          <p class="cuerpo_tabla_centro">202.050</p>
+        </td>
+      </tr>
+      <tr>
+        <td>
+          <p class="cuerpo_tabla_izq">Mozos de estoque y ayudantes, puntilleros, novilleros y toreros cómicos</p>
+        </td>
+        <td>
+          <p class="cuerpo_tabla_centro">7</p>
+        </td>
+        <td>
+          <p class="cuerpo_tabla_centro">126.000</p>
+        </td>
+      </tr>
+    </table>
+    <p class="parrafo_2">Conforme a lo previsto en el artículo 14.3 del Real Decreto 2621/1986, de 24 de diciembre, el tope de cotización para los profesionales taurinos tendrá carácter anual y quedará integrado por la suma de las bases máximas mensuales, correspondientes a cada grupo de cotización en el que cada categoría profesional esté encuadrada.</p>
+    <p class="parrafo">2.	Los profesionales taurinos que, en 31 de diciembre de 1990, vinieran cotizando por una base de cotización que excediera de la prevista en el número anterior, podrán seguir manteniendo aquélla o incrementarla en el mismo porcentaje en que hayan aumentado las bases máximas de cotización en el Régimen General de la Seguridad Social.</p>
+    <p class="parrafo">La parte de cuota que corresponda al exceso de la base de cotización elegida, a que se refiere el párrafo anterior, sobre la base máxima de cotización establecida para cada grupo de cotización, correrá a cargo exclusivo del propio profesional taurino.</p>
+    <p class="parrafo">3.	Las bases de cotización a cuenta, para determinar la cotización por los profesionales taurinos, a que se refiere el apartado b), número 4, del artículo 14 del Real Decreto 2621/1986, de 24 de diciembre, serán, a partir de 1 de enero de 1991 y para cada grupo de cotización, las siguientes:</p>
+    <table class="tabla">
+      <tr>
+        <td>
+          <p class="cuerpo_tabla_centro">   </p>
+        </td>
+        <td>
+          <p class="cabeza_tabla">Ptas./día</p>
+        </td>
+      </tr>
+      <tr>
+        <td>
+          <p class="cuerpo_tabla_izq">Grupo 1</p>
+        </td>
+        <td>
+          <p class="cuerpo_tabla_centro">69.000</p>
+        </td>
+      </tr>
+      <tr>
+        <td>
+          <p class="cuerpo_tabla_izq">Grupo 2</p>
+        </td>
+        <td>
+          <p class="cuerpo_tabla_centro">63.000</p>
+        </td>
+      </tr>
+      <tr>
+        <td>
+          <p class="cuerpo_tabla_izq">Grupo 3</p>
+        </td>
+        <td>
+          <p class="cuerpo_tabla_centro">43.600</p>
+        </td>
+      </tr>
+      <tr>
+        <td>
+          <p class="cuerpo_tabla_izq">Grupo 7</p>
+        </td>
+        <td>
+          <p class="cuerpo_tabla_centro">18.100</p>
+        </td>
+      </tr>
+    </table>
+    <p class="articulo">Sexta.</p>
+    <p class="parrafo">1. La base mínima de cotización, según categorías profesionales, y por todas las contingencias y situaciones protegidas en el Régimen Especial del Mar, de los trabajadores retribuidos por el sistema «a la parte», incluidos en los grupos primero y segundo, a los que se refiere el artículo 19.5 del Decreto 2864/1974, de 30 de agosto, será equivalente a las remuneraciones fijadas por la correspondiente Dirección Provincial de Trabajo y Seguridad Social, para el ejercicio 1989.</p>
+    <p class="parrafo">Dichas bases no podrán ser inferiores a las bases de cotización que para las distintas provincias, modalidades de pesca y categorías profesionales, se fijen, de conformidad con lo establecido en el número 4 de esta disposición, para los trabajadores incluidos en el grupo tercero de los establecidos en el artículo 19.5 del Decreto 2864/1974, de 30 de agosto.</p>
+    <p class="parrafo">2. El tope máximo de cotización, para todas las contingencias y situaciones protegidas por el Régimen Especial del Mar, por los trabajadores incluidos en los grupos señalados en el número anterior queda limitado al resultado de incrementar las remuneraciones fijadas por la correspondiente Dirección Provincial del Ministerio de Trabajo y Seguridad Social, para el ejercicio 1989, en los siguientes porcentajes:</p>
+    <table class="tabla">
+      <tr>
+        <td>
+          <p class="cabeza_tabla">Grupo <br/>de clasificación</p>
+        </td>
+        <td>
+          <p class="cabeza_tabla">Tope máximo <br/>porcentaje <br/>sobre la base <br/>fijada en 1989</p>
+        </td>
+      </tr>
+      <tr>
+        <td>
+          <p class="cuerpo_tabla_izq">Primero</p>
+        </td>
+        <td>
+          <p class="cuerpo_tabla_centro">75</p>
+        </td>
+      </tr>
+      <tr>
+        <td>
+          <p class="cuerpo_tabla_izq">Segundo A)</p>
+        </td>
+        <td>
+          <p class="cuerpo_tabla_centro">50</p>
+        </td>
+      </tr>
+      <tr>
+        <td>
+          <p class="cuerpo_tabla_izq">Segundo B)</p>
+        </td>
+        <td>
+          <p class="cuerpo_tabla_centro">40</p>
+        </td>
+      </tr>
+    </table>
+    <p class="parrafo">No obstante, los trabajadores que en 31 de diciembre de 1990 vinieran cotizando por unas bases superiores a las resultantes de aplicar lo dispuesto en el párrafo anterior, podrán mantener las mismas o incrementarlas en el mismo porcentaje en que hayan variado las bases máximas aplicables en el Régimen General.</p>
+    <p class="parrafo">En ningún caso, la cuantía de las bases máximas resultantes de lo dispuesto en los párrafos anteriores podrá ser superior a la de las bases máximas contempladas en el artículo 5.° de este Real Decreto.</p>
+    <p class="parrafo">3. Cuando se liquiden y abonen salarios a los trabajadores contemplados en los números anteriores en fechas distintas a las del devengo, se aplicarán las siguientes reglas:</p>
+    <p class="parrafo_2">1.ª En ningún caso, la base mensual podrá ser inferior al tope mínimo que se señala en el número 1 de esta disposición.</p>
+    <p class="parrafo">2.ª Las liquidaciones complementarias que procedan, sobre las efectuadas en cada mes, se practicarán conforme a las bases, topes, tipos y demás condiciones vigentes en las fechas a que correspondan los salarios percibidos.</p>
+    <p class="parrafo_2">4. Las bases de cotización, para todas las contingencias y situaciones protegidas en el Régimen Especial del Mar, de los trabajadores incluidos en el grupo 3.º de los establecidos en el artículo 19.5 del Decreto 2864/1974, de 30 de agosto, se determinarán por las Direcciones Provinciales del Ministerio de Trabajo y Seguridad Social, a propuesta de las Direcciones correspondientes del Instituto Social de la Marina, oídas las Organizaciones Sindicales y Empresariales representativas, las Cofradías de Pescadores y Organizaciones de Productores Pesqueros, en las que esté representada la pesca costera local y de bajura.</p>
+    <p class="parrafo">La determinación se efectuará por provincias, modalidades de pesca y categorías profesionales, sobre la base de los valores medios de las remuneraciones percibidas en el año inmediatamente precedente.</p>
+    <p class="parrafo">Las bases así determinadas serán únicas, sin que se tomen en consideración los topes mínimos y máximos previstos para las restantes actividades. No obstante, dichas bases no podrán ser inferiores a las bases mínimas señaladas, para las distintas categorías profesionales, en el artículo 5.° de este Real Decreto.</p>
+    <p class="articulo">Séptima.</p>
+    <p class="parrafo">La base de cotización, por las contingencias de que se trate, para aquellos trabajadores que se encuentren en situación de desempleo percibiendo prestaciones de nivel contributivo, será equivalente al promedio de las bases de los últimos seis meses de ocupación cotizada.</p>
+    <p class="articulo">Octava.</p>
+    <p class="parrafo">Los trabajadores por cuenta propia, incluidos en el Régimen Especial Agrario de la Seguridad Social que deseen cambiar de Entidad para la cobertura de accidentes de trabajo, deberán solicitarlo, de forma expresa, antes del día primero del mes de octubre de cada año, surtiendo efectos la elección a partir del día primero del mes de enero siguiente y por todo el año natural.</p>
+    <p class="articulo">Novena.</p>
+    <p class="parrafo">1. Quedan exentos del sistema de primas mínimas en la cotización por accidentes de trabajo y enfermedades profesionales previsto en la norma duodécima del anejo II del Real Decreto 2930/1979, de 29 de diciembre, los titulares de explotaciones agrarias que, en 31 de diciembre de 1989, tuvieran una base imponible por Contribución Territorial Rústica y Pecuaria igual o inferior a 50.000 pesetas anuales.</p>
+    <p class="parrafo">2. Continuará vigente el régimen existente en las provincias de Valencia, Alicante, Castellón y Murcia a la entrada en vigor del presente Real Decreto.</p>
+    <p class="articulo">Décima.</p>
+    <p class="parrafo">1. Las Administraciones Públicas que, conforme a lo establecido en el artículo 38 del Real Decreto 1445/1982, de 25 de junio, en la redacción dada por el Real Decreto 1809/1986, de 29 de junio, utilicen trabajadores desempleados para la realización de trabajos de colaboración social, vendrán obligados a formalizar la cobertura de las contingencias de accidentes de trabajo y enfermedades profesionales por dichos trabajadores y a ingresar las cuotas correspondientes a las citadas contingencias.</p>
+    <p class="parrafo">2. La base de cotización por las contingencias señaladas en el número anterior se calculará conforme al promedio de la base de cotización por dichas contingencias en los últimos seis meses de ocupación efectiva.</p>
+    <p class="parrafo">A la base así calculada, se aplicará el tipo de cotización del 1,5 por 100.</p>
+    <p class="articulo">Undécima.</p>
+    <p class="parrafo">El empresario es el sujeto responsable del cumplimiento de la obligación de cotizar por los salarios de tramitación abonados como consecuencia de procesos seguidos por despido o extinción del contrato de trabajo por causas objetivas, sin perjuicio de su derecho a reclamar del Estado el importe de dichas cotizaciones, de conformidad con lo dispuesto en la disposición adicional segunda de la Ley 4/1990, de 29 de junio, de Presupuestos Generales del Estado para 1990.</p>
+    <p class="articulo">Duodécima.</p>
+    <p class="parrafo">El ingreso de las cuotas de la Seguridad Social se justificará mediante los documentos de cotización reglamentariamente establecidos, los cuales contendrán los datos a que se refiere el artículo 26 del Real Decreto 716/1986, de 7 de marzo, así como el código de cuenta de cotización asignado por la Tesorería General de la Seguridad Social a los empresarios y demás sujetos responsables.</p>
+    <p class="articulo">Decimotercera.</p>
+    <p class="parrafo">Se introducen las siguientes modificaciones en la acción protectora del Régimen Especial de la Seguridad Social de los trabajadores por cuenta propia o autónomos:</p>
+    <p class="parrafo_2">1. Para el acceso a las pensiones de invalidez permanente por incapacidad permanente total para la profesión habitual, queda suprimido el requisito de que el beneficiario tenga cumplidos los cuarenta y cinco años de edad en la fecha en que se entienda causada la pensión.</p>
+    <p class="parrafo">2. Para el acceso a las pensiones de invalidez permanente derivadas de accidente, estando el trabajador en alta o en situación asimilada a la de alta, no se exigirá ningún período previo de cotización, determinándose la base reguladora de tales pensiones conforme a las reglas establecidas en el Régimen General.</p>
+    <p class="parrafo">3. Las prestaciones de muerte y supervivencia serán reconocidas en los mismos términos que en el Régimen General, en lo relativo a sujetos causantes, baneficiarios, períodos previos de cotización, cálculo de la base reguladora y porcentaje a aplicar sobre ésta para hallar la cuantía de la prestación.</p>
+    <p class="capitulo">DISPOSICIÓN TRANSITORIA</p>
+    <p class="parrafo">Si al iniciarse el ejercicio 1992 no se hubiese promulgado el correspondiente Real Decreto que apruebe, para dicho año, las normas de cotización a la Seguridad Social, Desempleo, Fondo de Garantía Salarial y Formación Profesional, se aplicarán provisionalmente las normas contenidas en el presente Real Decreto y en las normas de desarrollo.</p>
+    <p class="capitulo">[precepto]DISPOSICIONES FINALES</p>
+    <p class="articulo">Primera.</p>
+    <p class="parrafo">El presente Real Decreto entrará en vigor el día de su publicación en el «Boletín Oficial del Estado» con efectos, en lo que respecta a las cotizaciones sociales, desde el día 1 de enero de 1991.</p>
+    <p class="articulo">Segunda.</p>
+    <p class="parrafo">Se faculta al Ministro de Trabajo y Seguridad Social para dictar las disposiciones necesarias para la aplicación y desarrollo de lo establecido en el presente Real Decreto.</p>
+    <p class="parrafo_2">Dado en Madrid a 11 de enero de 1991.</p>
+    <p class="firma_rey">JUAN CARLOS R.</p>
+    <p class="firma_ministro">El Ministro de Trabajo y Seguridad Social,</p>
+    <p class="firma_ministro">LUIS MARTÍNEZ NOVAL</p>
+  </texto>
+</documento>

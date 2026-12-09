@@ -12,7 +12,8 @@ Fuente de verdad: `M7_especificacion.md` (versión 1). Texto para el lector: `M7
 | `m7_motor_entrada.json`, `m7_pension_inicial_motor.csv` | Carreras que M7 pasa al motor de la web y pensión inicial que devuelve (`scripts/m7-pension-inicial-motor.ts`) |
 | `m7_resultados.csv` | 144 filas: persona × sexo × mortalidad × viudedad × tipo de cotización × complemento a mínimos |
 | `m7_resumen.csv` | 12 filas: persona × sexo × viudedad, mortalidad INE de cohorte, sin complemento, rango de tipo |
-| `m7_contraste_tema9.csv` | Configuración del tema 9 (sección 9.5, no bloqueante) |
+| `m7_contraste_tema9.csv`, `m7_contraste_tema9_factor.csv` | Configuración del tema 9 (sección 9.5, no bloqueante) con siete variantes una a una (A10), y factor de cotizaciones que reproduciría la TIR del tema |
+| `m7_variantes.csv` | Variantes de la consulta del 9-dic-2026: 18,5 % del tema 9, complemento a mínimos de la persona A, viudedad del 60 % desde que el cónyuge cumple 65 años y k de pensionistas calibrados con 2018 o con 2020 |
 | `LEEME_ejecucion.txt` | Parámetros de la ejecución, tratamiento de los datos que faltan, versión y huellas de los ficheros |
 
 ## Ejecución
@@ -36,3 +37,7 @@ python m7_ref_excel.py                     # comprobación del Excel (script de 
 ## Estado
 
 Versión 1, provisional: todos los puntos [CONSULTA] llevan el valor por defecto de la especificación (`docs/DECISIONES_ACTUARIALES.md`, «M7 (consulta)»). La cohorte prospectiva de 2001 (prioridad 2) no está implementada. Detalle en `docs/ESTADO_FASE_M7.md`.
+
+### Consulta actuarial del 9-dic-2026 (fase RA2)
+
+Cambios sobre la versión 1: bases mínima y máxima y tipos de 1986-1999 de las órdenes del BOE (A9, `data/parametros/*-1986-1999.json`); tipo imputable año a año (A1); k de pensionistas con la media de las tablas INE de periodo 2015-2019 (A6); viudedad del 52 % con cónyuge con pensión propia y variante del 60 % (A5); principal sin complemento a mínimos (A4); contraste con el tema 9 descompuesto (A10, `docs/DISCREPANCIAS.md`). **Confianza baja**: el contraste con el tema 9 sigue 0,27-0,31 puntos por debajo y no se explica. Las tres pruebas que fallan (EX-PM70S, EX-PM70D y el ä65 implícito del cuartil alto de mujeres) son las mismas de la versión 1.

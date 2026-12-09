@@ -12,8 +12,11 @@ Implementa `M7_especificacion.md` (versión 1, 9-dic-2026), que es la fuente de 
     año de edad).
   - Mortalidad (2.6): INE de cohorte (por defecto), INE de periodo del último año publicado y
     pensionistas (aproximación provisional q' = min(1, k·q) desde R).
-Lo que no consta en los datos del repositorio (series anteriores a 2000, base media anterior a 2018)
-se trata como dice el LEEME de la ejecución y docs/PENDIENTE_DATOS.md; no se inventa ninguna cifra.
+Lo que no consta en los datos del repositorio (IPC anterior a 1992, tipo imputable anterior a 2010, base media
+anterior a 2018) se trata como dice el LEEME de la ejecución y docs/PENDIENTE_DATOS.md; no se inventa ninguna cifra.
+Cambios de la consulta actuarial del 9-dic-2026 (fase RA2): bases y tipos 1986-1999 de las órdenes del BOE (A9), tipo
+imputable año a año (A1), k de pensionistas con la media INE 2015-2019 (A6), viudedad con cónyuge con pensión propia y
+variante del 60 % (A5), contraste con el tema 9 con variantes (A10).
 
 Uso (desde esta carpeta): python m7_cobrado_cotizado.py            (regenera la pensión del motor)
                           python m7_cobrado_cotizado.py --sin-motor (usa m7_pension_inicial_motor.csv)
@@ -26,7 +29,8 @@ import json
 import math
 import subprocess
 import sys
-from dataclasses import dataclass, field
+import tempfile
+from dataclasses import dataclass, field, replace
 from datetime import date
 from pathlib import Path
 
@@ -49,10 +53,13 @@ ANIO_REF = 2026  # euros constantes de 2026 (S1)
 # Parámetros provisionales de la especificación (sección 3 y 11). Cada uno es un [CONSULTA] o un
 # valor «decidido aquí» de la especificación; no son datos de una fuente y constan en el LEEME.
 # ----------------------------------------------------------------------------------------------
-TIPO_IMPUTABLE_JUBILACION = 0.185  # S5, provisional: «18,5 % constante, media del tema 9 (verificar)»
+TIPO_IMPUTABLE_JUBILACION = 0.185  # variante «tema 9» (A1): 18,5 % constante, cifra del resumen del temario sin verificar
 PCT_VIUDEDAD = 0.52  # 2.5 y S10, provisional
 DIF_EDAD_CONYUGE = 2  # S10, provisional: mujer 2 años menor / marido 2 años mayor
 TIPOS_DESCUENTO = (0.0, 0.01, 0.02)  # S8, provisional
+ANIOS_K = (2015, 2016, 2017, 2018, 2019)  # A6: tablas INE de periodo con las que se calibra k (media de q)
+PCT_VIUDEDAD_65 = 0.60  # A5, variante: RD 900/2018, art. 3 (cónyuge de 65 años o más sin otra pensión pública ni rentas)
+EDAD_VIUDEDAD_65 = 65  # A5: RD 900/2018, art. 2.a)
 INTERVALO_TIR = (-0.05, 0.20)  # 2.3
 # k de pensionistas de los hombres (2.6, calculados con la tabla del Excel; casos PN-K del CSV de oro)
 OBJETIVOS_PENSIONISTAS = {  # pensión a 65 sin dividendo del tema 4 con tablas VVRP15-20 (2.6)
@@ -67,7 +74,7 @@ EXCEL_C, EXCEL_R, EXCEL_X, EXCEL_W0 = 0.24, 0.02, 20, 12000.0
 NACIMIENTO, EDAD_ALTA, ANIOS_COTIZADOS, EDAD_JUB = 1961, 25, 40, 65
 PERSONAS = ("A", "B", "C")
 MORTALIDADES = ("ine_cohorte", "ine_periodo", "pensionistas")
-TIPOS_COTIZACION = ("imputable", "total")
+TIPOS_COTIZACION = ("imputable", "total")  # imputable = año a año (A1); la variante «tema9» solo en variantes y contraste
 
 
 # ==============================================================================================
@@ -87,6 +94,36 @@ def _por_id(nombre: str) -> dict[str, float]:
 
 def huella(ruta: Path) -> str:
     return hashlib.sha256(ruta.read_bytes()).hexdigest()[:16]
+
+
+def ratios_jubilacion(reg) -> tuple[dict[int, float], dict[int, float], dict[int, str]]:
+    """A1. Por año: (obligaciones de jubilación) y (jubilación + viudedad), cada una dividida entre las obligaciones de
+    todas las prestaciones contributivas del Sistema (suma de pensiones + suma de subsidios y otras prestaciones;
+    el complemento a mínimos figura aparte, en las prestaciones no contributivas, desde 2015; hasta 2014 está dentro
+    de las cinco clases de pensión y la fuente no lo separa).
+    Fuentes: liquidaciones 2010-2016 (data/sistema/liquidacion-ss-extraccion.csv, obligaciones reconocidas del propio
+    ejercicio), comparativa de 2017 y ejecución del cuarto trimestre de 2018-2025 (data/sistema/presupuesto-ss-ejecucion.csv)."""
+    jub: dict[int, float] = {}
+    viu: dict[int, float] = {}
+    tot: dict[int, float] = {}
+    origen: dict[int, str] = {}
+    liq = pd.read_csv(reg(RAIZ / "sistema" / "liquidacion-ss-extraccion.csv"))
+    liq = liq[(liq.tabla == "gastos-cap4") & (liq.tipo_pagina == "liquidacion") & (liq.columna == "obligaciones_reconocidas")
+              & (liq.periodo == liq.ejercicio_pdf) & ~liq.seccion.str.contains("NO CONTR", case=False)]
+    for y, g in liq.groupby("ejercicio_pdf"):
+        v = {r.partida: float(r.valor) for r in g.itertuples()}
+        jub[int(y)], viu[int(y)], tot[int(y)] = v["Jubilación"], v["Viudedad"], v["TOTAL PRESTACIONES CONTRIBUTIVAS"]
+        origen[int(y)] = "liquidación del Sistema (obligaciones reconocidas)"
+    ej = pd.read_csv(reg(RAIZ / "sistema" / "presupuesto-ss-ejecucion.csv"))
+    ej = ej[ej.tabla == "gastos-cap4"]
+    for y in range(2017, 2026):
+        g = ej[(ej.ejercicio == y) & (ej.periodo == f"{y}-T4") & (ej.columna == ("comparativa" if y == 2017 else "principal"))]
+        v = {r.concepto: float(r.derechos_u_obligaciones_meur) for r in g.itertuples()}
+        jub[y], viu[y] = v["JUBILACIÓN"], v["VIUDEDAD"]
+        tot[y] = v["SUMA DE PENSIONES"] + v["SUMA DE SUBSIDIOS Y OTRAS PRESTACIONES"]
+        origen[y] = ("ejecución del Sistema, columna comparativa del cuarto trimestre de 2017" if y == 2017
+                     else "ejecución del Sistema, cuarto trimestre (obligaciones reconocidas)")
+    return ({y: jub[y] / tot[y] for y in sorted(jub)}, {y: (jub[y] + viu[y]) / tot[y] for y in sorted(jub)}, origen)
 
 
 @dataclass
@@ -112,16 +149,29 @@ class DatosM7:
     actualizacion: dict[str, float]
     factor_minimo: str
     gasto_clase_2025: dict[str, float]
+    ratio_jub: dict[int, float]  # A1: obligaciones de jubilación / obligaciones de las prestaciones contributivas
+    ratio_jub_viu: dict[int, float]  # A1: (jubilación + viudedad) / prestaciones contributivas
+    origen_ratio: dict[int, str]
     m1: DatosM1
     ficheros: list[Path] = field(default_factory=list)
 
     @classmethod
-    def cargar(cls) -> "DatosM7":
+    def cargar(cls, con_1986_1999: bool = True) -> "DatosM7":
+        """`con_1986_1999=False` reproduce los datos de M7 antes de la consulta del 9-dic-2026 (series desde 2000):
+        solo para el contraste con el tema 9 (A10), que mide qué parte de la diferencia se debe a esos años."""
         ficheros = []
 
         def reg(p: Path) -> Path:
             ficheros.append(p)
             return p
+
+        def serie(nombre: str) -> dict[int, float]:
+            """Serie anual de data/parametros; con los años 1986-1999 (A9) del fichero `<nombre>-1986-1999`."""
+            out = _por_anio(nombre)
+            if con_1986_1999:
+                reg(RAIZ / "parametros" / f"{nombre}-1986-1999.json")
+                out = {**_por_anio(f"{nombre}-1986-1999"), **out}
+            return out
 
         for n in ("base-minima-rg", "base-maxima-rg", "tipo-cc-empresa", "tipo-cc-trabajador", "ipc-indice-mensual",
                   "pension-maxima", "pension-minima-jubilacion", "periodo-calculo-base-reguladora",
@@ -155,18 +205,19 @@ class DatosM7:
                  for c, n in (("jubilacion", "JUBILACIÓN"), ("viudedad", "VIUDEDAD"))}
         for n in ("mortalidad-ine.csv", "proyecciones-mortalidad.csv"):
             reg(RAIZ / "demografia" / n)
+        ratios = ratios_jubilacion(reg)
         return cls(
-            base_min=_por_anio("base-minima-rg"), base_max=_por_anio("base-maxima-rg"),
-            tipo_emp={k: v / 100 for k, v in _por_anio("tipo-cc-empresa").items()},
-            tipo_trab={k: v / 100 for k, v in _por_anio("tipo-cc-trabajador").items()},
+            base_min=serie("base-minima-rg"), base_max=serie("base-maxima-rg"),
+            tipo_emp={k: v / 100 for k, v in serie("tipo-cc-empresa").items()},
+            tipo_trab={k: v / 100 for k, v in serie("tipo-cc-trabajador").items()},
             ipc_mensual=ipcm, ipc_anual=ipc_anual, meses_ipc_ref=meses_ref, base_media_obs=base_media, cn_rem=cn_rem,
             perfil=perfil, pension_max=_por_anio("pension-maxima"), minimas=_por_id("pension-minima-jubilacion"),
             periodo=_por_anio("periodo-calculo-base-reguladora"), divisor=_por_anio("divisor-base-reguladora"),
             escala={int(x["period"]): x["value"] for x in _json("escala-porcentajes-jubilacion")["data"]},
             carrera65=_por_anio("carrera-jubilacion-65"), edad_ord=_por_anio("edad-ordinaria-jubilacion"),
             op25={n: _por_anio(f"opcion-25-anos-{n}") for n in ("aplicable", "ventana", "divisor")},
-            actualizacion=act, factor_minimo=fmin, gasto_clase_2025=gasto, m1=DatosM1(RAIZ / "demografia"),
-            ficheros=ficheros)
+            actualizacion=act, factor_minimo=fmin, gasto_clase_2025=gasto, ratio_jub=ratios[0], ratio_jub_viu=ratios[1],
+            origen_ratio=ratios[2], m1=DatosM1(RAIZ / "demografia"), ficheros=ficheros)
 
     # ---------------- series con tratamiento de los años sin dato ----------------
     def deflactor(self, anio: int) -> float:
@@ -180,7 +231,7 @@ class DatosM7:
         """Valor real (euros de 2026) de una serie nominal. Años anteriores al primer dato: el valor real del
         primer año disponible (tratamiento de docs/PENDIENTE_DATOS.md, el mismo que la especificación da a las
         tablas de mortalidad anteriores a la primera tabla, 2.6 y 11.9)."""
-        y = max(anio, self.primer_anio(serie))
+        y = max(anio, self.primer_anio(serie), min(self.ipc_anual))
         return serie[y] * self.deflactor(y)
 
     def base_media_nominal(self, anio: int) -> float | None:
@@ -201,6 +252,13 @@ class DatosM7:
         (docs/PENDIENTE_DATOS.md; 2019 y 2021 tienen el mismo tipo)."""
         y = max(anio, min(self.tipo_emp))
         return _valor_en(self.tipo_emp, y) + _valor_en(self.tipo_trab, y)
+
+    def tipo_imputable(self, anio: int, viudedad: bool = False) -> float:
+        """A1: tipo de contingencias comunes total del año × (obligaciones de jubilación [más viudedad] / obligaciones de
+        las prestaciones contributivas). Años sin dato (antes de 2010): el primer año disponible, con aviso en el LEEME;
+        después del último (2025): el último."""
+        y = min(max(anio, min(self.ratio_jub)), max(self.ratio_jub))
+        return self.tipo_total(anio) * (self.ratio_jub_viu if viudedad else self.ratio_jub)[y]
 
     def anios_sin_tipo(self) -> list[int]:
         return [y for y in range(min(self.tipo_emp), max(self.tipo_emp)) if y not in self.tipo_emp or y not in self.tipo_trab]
@@ -360,6 +418,41 @@ def vp_viudedad(V: float, q_causante, R, q_conyuge, y, i) -> float:
     return V * anualidad_reversionaria(q_causante, R, q_conyuge, y, i) if V else 0.0
 
 
+def vp_viudedad_tramos(V: float, V65: float, q_causante, R, q_conyuge, y, i, edad_corte: int = EDAD_VIUDEDAD_65) -> float:
+    """A5, variante del 60 %: V mientras el cónyuge tiene menos de `edad_corte` años y V65 desde que la cumple
+    (RD 900/2018, art. 2.a y 3); mismas vidas independientes que `anualidad_reversionaria`."""
+    pR, py = supervivencia(q_causante, R), supervivencia(q_conyuge, y)
+    n = min(len(pR), len(py))
+    k = np.arange(n)
+    t = (1 + i) ** -k * py[:n] * (1 - pR[:n])
+    antes = (y + k) < edad_corte
+    return float(V * t[1:][antes[1:]].sum() + V65 * t[1:][~antes[1:]].sum())
+
+
+# Convención de pagos mensuales (A10, solo para medir el efecto de la convención): cada importe anual se reparte en
+# doce pagos iguales al inicio de cada mes y la supervivencia entre edades enteras se interpola linealmente.
+def _s_lineal(p: np.ndarray, t: float) -> float:
+    k = int(math.floor(t))
+    if k >= len(p) - 1:
+        return float(p[-1]) if k == len(p) - 1 and t == k else 0.0
+    return float(p[k] - (t - k) * (p[k] - p[k + 1]))
+
+
+def anualidad_mensual(q: np.ndarray, R: int, i: float) -> float:
+    p = supervivencia(q, R)
+    return sum(_s_lineal(p, k + j / 12) * (1 + i) ** -(k + j / 12) / 12 for k in range(len(p)) for j in range(12))
+
+
+def vc_jub_mensual(C: dict[int, float], R: int, i: float) -> float:
+    return sum(c / 12 * (1 + i) ** (R - t - j / 12) for t, c in C.items() for j in range(12))
+
+
+def vc_apriori_mensual(C: dict[int, float], q: np.ndarray, x: int, R: int, i: float) -> float:
+    p = supervivencia(q, x)  # p[n] = npx desde la edad x
+    pR = tpx(q, x, R - x)
+    return sum(c / 12 * (1 + i) ** (R - t - j / 12) * _s_lineal(p, t - x + j / 12) / pR for t, c in C.items() for j in range(12))
+
+
 def biseccion(f, a=INTERVALO_TIR[0], b=INTERVALO_TIR[1], tol=1e-12) -> float:
     fa, fb = f(a), f(b)
     if fa == 0:
@@ -390,19 +483,27 @@ class Flujos:
     R: int
     q_cony: np.ndarray | None = None
     y: int | None = None
+    V65: float = 0.0  # pensión de viudedad desde que el cónyuge cumple 65 años (variante del 60 %); 0 = sin cambio
+    mensual: bool = False  # convención de pagos mensuales (solo A10)
 
     def vp(self, i: float) -> float:
+        if self.mensual:
+            return self.P * anualidad_mensual(self.q, self.R, i)
         return vp_jub(self.P, self.q, self.R, i)
 
     def vpv(self, i: float) -> float:
         if self.q_cony is None or not self.V:
             return 0.0
+        if self.V65:
+            return vp_viudedad_tramos(self.V, self.V65, self.q, self.R, self.q_cony, self.y, i)
         return vp_viudedad(self.V, self.q, self.R, self.q_cony, self.y, i)
 
     def vcj(self, i: float) -> float:
-        return vc_jub(self.C, self.R, i)
+        return vc_jub_mensual(self.C, self.R, i) if self.mensual else vc_jub(self.C, self.R, i)
 
     def vca(self, i: float) -> float:
+        if self.mensual:
+            return vc_apriori_mensual(self.C, self.q_ine, self.x, self.R, i)
         return vc_apriori(self.C, self.q_ine, self.x, self.R, i)
 
     def mwr_j(self, i: float) -> float:
@@ -417,11 +518,14 @@ class Flujos:
     def tir_a(self) -> float:
         return biseccion(lambda i: self.vp(i) + self.vpv(i) - self.vca(i))
 
+    def _anualidad(self, i: float) -> float:
+        return anualidad_mensual(self.q, self.R, i) if self.mensual else anualidad(self.q, self.R, i)
+
     def pension_equiv_j(self, i: float) -> float:
-        return self.vcj(i) / anualidad(self.q, self.R, i)
+        return self.vcj(i) / self._anualidad(i)
 
     def pension_equiv_a(self, i: float) -> float:
-        return self.vca(i) / anualidad(self.q, self.R, i)
+        return self.vca(i) / self._anualidad(i)
 
     def edad_recuperacion(self, i: float = 0.0) -> float:
         """Primera edad s ≥ R en que la suma de pensiones cobradas desde R supera la de cotizaciones (sin
@@ -470,14 +574,25 @@ def calibrar_k(q: np.ndarray, R: int, objetivo: float, i: float = 0.02) -> float
     return (a + b) / 2
 
 
-def k_pensionistas(mort: Mortalidad, q_excel_h: np.ndarray) -> dict[tuple[str, str], float]:
-    """k por sexo y grupo: hombres con la tabla del Excel; mujeres con la tabla INE 2020 mujeres del repositorio
-    (con el cierre del Excel). Objetivo ä65 = K65 / P (K65 de los hombres sin dividendo: el mismo capital)."""
+def tabla_media(mort: Mortalidad, sexo: str, anios: tuple[int, ...]) -> np.ndarray:
+    """A6: q de la media aritmética de las q de las tablas INE de periodo de `anios` (por edad), con el cierre del Excel
+    del tema 4 (lx × 0,4 desde 101 hasta 110), igual que la tabla que usa la calibración con la tabla de 2020."""
+    q = np.mean([mort.periodo[(a, sexo)][:100] for a in anios], axis=0)
+    return q_desde_lx(lx_excel(q))
+
+
+def k_pensionistas(mort: Mortalidad, q_excel_h: np.ndarray, anios: tuple[int, ...] | None = ANIOS_K
+                   ) -> dict[tuple[str, str], float]:
+    """k por sexo y grupo. Objetivo ä65 = K65 / P, con K65 el capital de las hipótesis del Excel del tema 4 y P la pensión
+    del tema 4 con las tablas de pensionistas (OBJETIVOS_PENSIONISTAS). A6 (consulta del 9-dic-2026): k se calibra con la
+    media de las tablas INE de periodo de `anios` (2015-2019: las tablas de pensionistas son de 2015-2020 y 2020 es un año
+    de mortalidad anormalmente alta). `anios=None`: calibración anterior (hombres con la tabla INE 2020 del Excel,
+    mujeres con la tabla INE 2020 mujeres del repositorio), solo para comparar. Una sola ä65 fija un punto de la tabla,
+    no su forma por edades."""
     K65 = flujos_excel(q_excel_h, 65).vcj(EXCEL_R)
-    tabla_m = mort.periodo[(2020, "mujeres")]
-    q_m = q_desde_lx(lx_excel(tabla_m))
     out = {}
-    for s, q in (("hombres", q_excel_h), ("mujeres", q_m)):
+    for s in SEXOS:
+        q = tabla_media(mort, s, anios) if anios else (q_excel_h if s == "hombres" else q_desde_lx(lx_excel(mort.periodo[(2020, s)])))
         for g, P in OBJETIVOS_PENSIONISTAS[s].items():
             out[(s, g)] = calibrar_k(q, 65, K65 / P)
     return out
@@ -539,12 +654,15 @@ def anios_retro_en_ventana(d: DatosM7, per: "Persona") -> list[int]:
 
 
 def cotizaciones(d: DatosM7, persona: str, per: Persona, tipo: str, viudedad: bool, mult: float = 1.0) -> dict[int, float]:
-    """C_t real por edad (paso 4): 12 × base × tipo. Tipo imputable (S5) × factor S6 si hay viudedad, o tipo
-    total de contingencias comunes (empresa + trabajador; sin MEI, S7)."""
+    """C_t real por edad (paso 4): 12 × base × tipo. «imputable»: tipo imputable año a año (A1; con viudedad, el de
+    jubilación más viudedad); «total»: tipo de contingencias comunes (empresa + trabajador; sin MEI, S7);
+    «tema9»: 18,5 % constante × factor S6 con viudedad (variante y contraste con el tema 9)."""
     out = {}
     for edad in per.edades():
         anio = per.nacimiento + edad
         if tipo == "imputable":
+            c = d.tipo_imputable(anio, viudedad)
+        elif tipo == "tema9":
             c = TIPO_IMPUTABLE_JUBILACION * (d.factor_viudedad_s6() if viudedad else 1.0)
         else:
             c = d.tipo_total(anio)
@@ -553,8 +671,9 @@ def cotizaciones(d: DatosM7, persona: str, per: Persona, tipo: str, viudedad: bo
 
 
 def situacion_familiar(viudedad: bool) -> str:
-    """Provisional (S10: cónyuge sin pensión propia ni rentas): con cónyuge, «cónyuge a cargo»."""
-    return "conyuge-a-cargo" if viudedad else "unipersonal"
+    """A5 (consulta del 9-dic-2026): el cónyuge tiene pensión propia (así no cumple los requisitos del 60 % del RD 900/2018),
+    luego no está a cargo: «cónyuge no a cargo» con viudedad y «unipersonal» sin ella."""
+    return "conyuge-no-a-cargo" if viudedad else "unipersonal"
 
 
 def casos_motor(d: DatosM7, personas: list[Persona]) -> list[dict]:
@@ -638,7 +757,7 @@ def pension_inicial_python(d: DatosM7, per: Persona, pid: str, viudedad: bool) -
     pmax = d.pension_max[T]
     pension = min(sin_tope, pmax)
     clase = "jub65" if per.edad_jub >= 65 else "jub-menor65"
-    minimo = d.minimas[f"{T}-{clase}-{situacion_familiar(viudedad).replace('conyuge-a-cargo', 'conyuge-cargo')}"] / pagas
+    minimo = d.minimas[f"{T}-{clase}-{situacion_familiar(viudedad).replace('conyuge-a-cargo', 'conyuge-cargo').replace('conyuge-no-a-cargo', 'conyuge-no-cargo')}"] / pagas
     return {"base_reguladora": base_reg, "regla": regla, "porcentaje": pct, "sin_tope": sin_tope, "pension": pension,
             "complemento": max(0.0, minimo - pension), "meses": meses}
 
@@ -653,6 +772,8 @@ class Contexto:
     k: dict[tuple[str, str], float]
     motor: dict[str, dict]
     anio_periodo: int
+    k_2018: dict[tuple[str, str], float] | None = None  # A6: k con la tabla INE 2018 sola
+    k_2020: dict[tuple[str, str], float] | None = None  # A6: k anteriores (tabla INE 2020), solo para comparar
 
 
 def conyuge(sexo: str, per: Persona) -> tuple[str, int, int]:
@@ -676,7 +797,8 @@ def mortalidad_de(ctx: Contexto, opcion: str, sexo: str, nacimiento: int, R: int
 
 
 def flujos_persona(ctx: Contexto, per: Persona, pid: str, sexo: str, mort: str, viudedad: bool, tipo: str,
-                   complemento: bool, pct_viudedad: float = PCT_VIUDEDAD, mult: float = 1.0) -> tuple[Flujos, dict]:
+                   complemento: bool, pct_viudedad: float = PCT_VIUDEDAD, mult: float = 1.0,
+                   viudedad_65: bool = False, mensual: bool = False) -> tuple[Flujos, dict]:
     d = ctx.d
     m = ctx.motor[f"{per.id}-{pid}-{'hombre' if sexo == 'hombres' else 'mujer'}-{'viu' if viudedad else 'sola'}"]
     br = float(m["base_reguladora_mensual"])
@@ -686,21 +808,25 @@ def flujos_persona(ctx: Contexto, per: Persona, pid: str, sexo: str, mort: str, 
     sin_tope = br * float(m["porcentaje"]) / 100
     q, q_ine = mortalidad_de(ctx, mort, sexo, per.nacimiento, per.edad_jub, GRUPO_PENSIONISTA[pid], per.edad_alta)
     R = per.edad_jub
-    q_c, y, V = None, None, 0.0
+    q_c, y, V, V65 = None, None, 0.0, 0.0
     if viudedad:
         s_c, nac_c, y = conyuge(sexo, per)
         q_c, _ = mortalidad_de(ctx, mort, s_c, nac_c, y, "total", y)
         V = pagas * min(pct_viudedad * br, d.pension_max[per.anio_jub])
+        if viudedad_65:
+            V65 = pagas * min(PCT_VIUDEDAD_65 * br, d.pension_max[per.anio_jub])
     C = cotizaciones(d, pid, per, tipo, viudedad, mult)
-    f = Flujos(C=C, P=pagas * pension_mensual, V=V, q=q, q_ine=q_ine, x=per.edad_alta, R=R, q_cony=q_c, y=y)
+    f = Flujos(C=C, P=pagas * pension_mensual, V=V, q=q, q_ine=q_ine, x=per.edad_alta, R=R, q_cony=q_c, y=y, V65=V65,
+               mensual=mensual)
     info = {"base_reguladora_mensual": br, "pension_mensual_sin_tope": sin_tope, "pension_mensual": sin_min,
             "complemento_mensual": con_min - sin_min if complemento else 0.0, "pension_anual": f.P,
             "estado_motor": m["estado"]}
     return f, info
 
 
-def fila(ctx: Contexto, per: Persona, pid: str, sexo: str, mort: str, viudedad: bool, tipo: str, complemento: bool) -> dict:
-    f, info = flujos_persona(ctx, per, pid, sexo, mort, viudedad, tipo, complemento)
+def fila(ctx: Contexto, per: Persona, pid: str, sexo: str, mort: str, viudedad: bool, tipo: str, complemento: bool,
+         **kw) -> dict:
+    f, info = flujos_persona(ctx, per, pid, sexo, mort, viudedad, tipo, complemento, **kw)
     r = {"cohorte": per.nacimiento, "persona": pid, "sexo": sexo, "mortalidad": mort, "viudedad": "si" if viudedad else "no",
          "tipo_cotizacion": tipo, "complemento_minimos": "con" if complemento else "sin",
          "edad_alta": per.edad_alta, "edad_jubilacion": per.edad_jub, "anios_cotizados": per.anios, **info,
@@ -723,18 +849,20 @@ PERSONA_1961 = Persona("c1961", NACIMIENTO, EDAD_ALTA, ANIOS_COTIZADOS, EDAD_JUB
 PERSONA_TEMA9 = Persona("tema9", 1956, 30, 37, 67)
 
 
-def preparar(regenerar_motor: bool = True) -> Contexto:
-    d = DatosM7.cargar()
+def preparar(regenerar_motor: bool = True, d: DatosM7 | None = None, carpeta: Path = AQUI) -> Contexto:
+    d = d or DatosM7.cargar()
     mort = Mortalidad(d.m1)
     lx = {}
     with open(AQUI / "lx_ine2020_hombres_excel_tema4.csv", newline="") as fh:
         for r in csv.DictReader(fh):
             lx[int(r["edad"])] = float(r["lx"])
-    k = k_pensionistas(mort, q_desde_lx(lx))
-    entrada, salida = AQUI / "m7_motor_entrada.json", AQUI / "m7_pension_inicial_motor.csv"
+    q_h = q_desde_lx(lx)
+    k = k_pensionistas(mort, q_h)
+    entrada, salida = carpeta / "m7_motor_entrada.json", carpeta / "m7_pension_inicial_motor.csv"
     if regenerar_motor:
         ejecutar_motor(casos_motor(d, [PERSONA_1961, PERSONA_TEMA9]), entrada, salida)
-    return Contexto(d, mort, k, leer_motor(salida), anio_periodo=mort.obs[-1])
+    return Contexto(d, mort, k, leer_motor(salida), anio_periodo=mort.obs[-1],
+                    k_2018=k_pensionistas(mort, q_h, anios=(2018,)), k_2020=k_pensionistas(mort, q_h, anios=None))
 
 
 def recorrer(ctx: Contexto, per: Persona = PERSONA_1961) -> pd.DataFrame:
@@ -759,20 +887,102 @@ def resumen(res: pd.DataFrame) -> pd.DataFrame:
     return pd.DataFrame(filas)
 
 
-def contraste_tema9(ctx: Contexto) -> pd.DataFrame:
-    """9.5: tipo imputable constante, INE 2020 (de periodo, la del repositorio), pensión constante real."""
+# TIR real del tema 9 según el resumen del temario (M7_especificacion.md, 9.5; SIN verificar en la diapositiva):
+# (a priori, a la jubilación) de la persona de base mínima (A) y máxima (C). No hay cifra publicada para la intermedia.
+REF_TEMA9 = {("A", "hombres"): (0.0258, 0.0301), ("C", "hombres"): (0.0234, 0.0276),
+             ("A", "mujeres"): (0.0334, 0.0353), ("C", "mujeres"): (0.0310, 0.0329)}
+# (nombre, datos, tipo de cotización, pagos mensuales). Datos «antes»: series desde 2000, como M7 antes de la consulta.
+VARIANTES_TEMA9 = (
+    ("0 · M7 antes de la consulta (datos desde 2000, 18,5 %, pagos anuales)", "antes", "tema9", False),
+    ("1 · solo cotizaciones 1986-1999 de las órdenes del BOE (A9)", "ahora", "tema9", False),
+    ("2 · solo tipo imputable año a año (A1)", "antes", "imputable", False),
+    ("3 · solo pagos mensuales", "antes", "tema9", True),
+    ("4 · A9 + A1", "ahora", "imputable", False),
+    ("5 · A9 + A1 + pagos mensuales", "ahora", "imputable", True),
+    ("6 · A9 + 18,5 % + pagos mensuales", "ahora", "tema9", True),
+)
+
+
+def contraste_tema9(ctx: Contexto, ctx_antes: Contexto) -> pd.DataFrame:
+    """9.5 y A10: configuración del tema 9 (alta a los 30 en 1986, jubilación a los 67 en 2023, INE 2020 de periodo,
+    pensión constante real) con cada variante, una a una, para descomponer la diferencia con el tema."""
     filas = []
     q2020 = {s: ctx.mort.de_periodo(s, 2020) for s in SEXOS}
-    for pid in PERSONAS:
-        for s in SEXOS:
-            f, info = flujos_persona(ctx, PERSONA_TEMA9, pid, s, "ine_cohorte", False, "imputable", False)
-            f.q = f.q_ine = q2020[s]
-            filas.append({"persona": pid, "sexo": s, "pension_mensual": info["pension_mensual"],
-                          "tir_apriori": f.tir_a(), "tir_jub": f.tir_j()})
+    for nombre, datos, tipo, mensual in VARIANTES_TEMA9:
+        c = ctx if datos == "ahora" else ctx_antes
+        for pid in PERSONAS:
+            for s in SEXOS:
+                f, info = flujos_persona(c, PERSONA_TEMA9, pid, s, "ine_cohorte", False, tipo, False, mensual=mensual)
+                f.q = f.q_ine = q2020[s]
+                ra, rj = REF_TEMA9.get((pid, s), (math.nan, math.nan))
+                ta, tj = f.tir_a(), f.tir_j()
+                filas.append({"variante": nombre, "persona": pid, "sexo": s, "pension_mensual": info["pension_mensual"],
+                              "tir_apriori": ta, "tir_jub": tj, "ref_tema9_apriori": ra, "ref_tema9_jub": rj,
+                              "dif_apriori_pp": (ta - ra) * 100, "dif_jub_pp": (tj - rj) * 100})
     return pd.DataFrame(filas)
 
 
-def escribir_leeme(ctx: Contexto, res: pd.DataFrame, t9: pd.DataFrame) -> None:
+def factor_equivalente_tema9(ctx: Contexto) -> pd.DataFrame:
+    """A10: factor por el que habría que multiplicar las cotizaciones de M7 (datos de ahora) para que su TIR coincida con la
+    del tema 9 en las ocho comparaciones. Es un diagnóstico de la diferencia que queda, no un ajuste de M7: si fuera
+    uniforme, apuntaría a una causa sistemática en el flujo de cotizaciones (o en la cifra de referencia)."""
+    q2020 = {s: ctx.mort.de_periodo(s, 2020) for s in SEXOS}
+    filas = []
+    for nombre, tipo in (("A9 + A1 (tipo imputable año a año)", "imputable"), ("solo A9 (18,5 % constante)", "tema9")):
+        for (pid, s), refs in REF_TEMA9.items():
+            r = {"variante": nombre, "persona": pid, "sexo": s}
+            for k, (etq, ref) in enumerate((("apriori", refs[0]), ("jub", refs[1]))):
+                def dif(mult):
+                    f, _ = flujos_persona(ctx, PERSONA_TEMA9, pid, s, "ine_cohorte", False, tipo, False, mult=mult)
+                    f.q = f.q_ine = q2020[s]
+                    return (f.tir_a() if k == 0 else f.tir_j()) - ref
+                a, b = 0.5, 1.5
+                for _ in range(60):
+                    m = (a + b) / 2
+                    a, b = (m, b) if dif(m) > 0 else (a, m)
+                r[f"factor_{etq}"] = (a + b) / 2
+            filas.append(r)
+    return pd.DataFrame(filas)
+
+
+def variantes(ctx: Contexto) -> pd.DataFrame:
+    """Variantes de la consulta del 9-dic-2026 sobre las 12 filas principales (mortalidad INE de cohorte, sin complemento):
+    18,5 % del tema 9 (A1), complemento a mínimos de la persona A (A4), viudedad del 60 % desde que el cónyuge cumple 65
+    años (A5) y k de pensionistas calibrados de otro modo (A6)."""
+    per = PERSONA_1961
+    filas = []
+
+    def anota(nombre, pid, s, mo, v, t, c, c_ctx=ctx, **kw):
+        r = fila(c_ctx, per, pid, s, mo, v, t, c, **kw)
+        filas.append({"variante": nombre, "persona": pid, "sexo": s, "viudedad": "si" if v else "no", "tipo_cotizacion": t,
+                      "mortalidad": mo, "complemento_minimos": "con" if c else "sin",
+                      "pension_mensual": r["pension_mensual"], "complemento_mensual": r["complemento_mensual"],
+                      "tir_jub": r["tir_jub"], "tir_apriori": r["tir_apriori"],
+                      "mwr_jub_2": r["mwr_jub_2"], "mwr_apriori_2": r["mwr_apriori_2"]})
+
+    for pid in PERSONAS:
+        for s in SEXOS:
+            for v in (False, True):
+                anota("tipo del tema 9 (18,5 % constante)", pid, s, "ine_cohorte", v, "tema9", False)
+                for t in TIPOS_COTIZACION:
+                    anota("pensionistas, k de la media INE 2015-2019 (principal)", pid, s, "pensionistas", v, t, False)
+                    anota("pensionistas, k de la tabla INE 2018", pid, s, "pensionistas", v, t, False,
+                          c_ctx=replace(ctx, k=ctx.k_2018))
+                    anota("pensionistas, k de la tabla INE 2020 (calibración anterior)", pid, s, "pensionistas", v, t, False,
+                          c_ctx=replace(ctx, k=ctx.k_2020))
+    for s in SEXOS:
+        for v in (False, True):
+            for t in TIPOS_COTIZACION:
+                anota("complemento a mínimos (persona A)", "A", s, "ine_cohorte", v, t, True)
+    for pid in PERSONAS:
+        for s in SEXOS:
+            for t in TIPOS_COTIZACION:
+                anota("viudedad del 60 % desde que el cónyuge cumple 65 años", pid, s, "ine_cohorte", True, t, False,
+                      viudedad_65=True)
+    return pd.DataFrame(filas)
+
+
+def escribir_leeme(ctx: Contexto, res: pd.DataFrame, t9: pd.DataFrame, var: pd.DataFrame) -> None:
     d, mort = ctx.d, ctx.mort
     commit = subprocess.run(["git", "rev-parse", "HEAD"], cwd=RAIZ_REPO, capture_output=True, text=True).stdout.strip()
     ficheros = d.ficheros + [AQUI / "lx_ine2020_hombres_excel_tema4.csv", AQUI / "m7_pension_inicial_motor.csv",
@@ -783,16 +993,35 @@ def escribir_leeme(ctx: Contexto, res: pd.DataFrame, t9: pd.DataFrame) -> None:
          "PARÁMETROS (todos provisionales salvo indicación; sección 11 de la especificación)",
          f"- Euros constantes de {ANIO_REF} con el IPC medio anual (data/parametros/ipc-indice-mensual.json); para {ANIO_REF}, "
          f"media de los {d.meses_ipc_ref} meses publicados (S1).",
-         f"- Tipo imputable a jubilación: {TIPO_IMPUTABLE_JUBILACION:.3f} constante [CONSULTA S5].",
-         f"- Con viudedad, tipo imputable × {d.factor_viudedad_s6():.6f} = (gasto jubilación + viudedad) / gasto jubilación, "
-         "obligaciones reconocidas de 2025 de data/sistema/presupuesto-ss-ejecucion.csv, el filtro de M4 [CONSULTA S6].",
+         "- Tipo imputable a jubilación, año a año [CONSULTA A1, 9-dic-2026]: tipo de contingencias comunes total del año × "
+         "(obligaciones de jubilación / obligaciones de las prestaciones contributivas del Sistema: suma de pensiones + suma de "
+         "subsidios y otras prestaciones; el complemento a mínimos queda fuera desde 2015 porque la ejecución lo recoge aparte). "
+         "Es un reparto propio de M7: ninguna norma separa qué parte de la cotización por contingencias comunes financia la "
+         f"jubilación. Con viudedad, el numerador suma las obligaciones de viudedad. Años con dato: {min(d.ratio_jub)}-{max(d.ratio_jub)} "
+         "(liquidaciones 2010-2016, comparativa de 2017 y ejecución del cuarto trimestre 2018-2025). "
+         f"Antes de {min(d.ratio_jub)} (AVISO): el cociente del primer año ({d.ratio_jub[min(d.ratio_jub)]:.4f}). "
+         "Limitaciones: el denominador incluye las prestaciones por contingencias profesionales que la fuente no separa "
+         "(el tipo imputable queda algo bajo); hasta 2014 el complemento a mínimos está dentro de las cinco clases de pensión y "
+         "no se puede separar (numerador y denominador lo incluyen).",
+         "  Cociente jubilación / prestaciones contributivas por año: " +
+         "; ".join(f"{y} {d.ratio_jub[y]:.4f}" for y in sorted(d.ratio_jub)) + ".",
+         f"- Variante «tema 9»: {TIPO_IMPUTABLE_JUBILACION:.3f} constante (cifra del resumen del temario, sin verificar en la "
+         f"diapositiva) y, con viudedad, × {d.factor_viudedad_s6():.6f} = (gasto jubilación + viudedad) / gasto jubilación de 2025 "
+         "(data/sistema/presupuesto-ss-ejecucion.csv). Solo en m7_variantes.csv y m7_contraste_tema9.csv.",
          "- Tipo total: contingencias comunes de empresa y trabajador del año (tipo-cc-empresa + tipo-cc-trabajador); MEI fuera [CONSULTA S7].",
          f"- Tipos de descuento reales: {', '.join(f'{i:.0%}' for i in TIPOS_DESCUENTO)} [CONSULTA S8].",
          "- Complemento a mínimos: las medidas se dan sin él y con él; m7_resumen.csv usa «sin» [CONSULTA S9].",
          f"- Viudedad: {PCT_VIUDEDAD:.0%} de la base reguladora de la jubilación, con el tope de la pensión máxima, desde el aniversario "
-         f"siguiente al fallecimiento; cónyuge {DIF_EDAD_CONYUGE} años menor (persona hombre) o mayor (persona mujer), vidas "
-         "independientes, sin pensión propia ni rentas; sin complemento a mínimos en la viudedad [CONSULTA 2.5, S10].",
-         "- Situación familiar para los mínimos: unipersonal sin viudedad; cónyuge a cargo con viudedad (S10).",
+         f"siguiente al fallecimiento; cónyuge {DIF_EDAD_CONYUGE} años menor (persona hombre) o mayor (persona mujer; diferencia de edad "
+         "SIN FUENTE: el dato está en el INE, Movimiento Natural de la Población, por descargar), vidas independientes, "
+         "cónyuge con pensión propia [CONSULTA A5, 9-dic-2026]: así no cumple los requisitos del 60 % (RD 900/2018, art. 2: 65 años o más, "
+         "sin otro derecho a pensión pública, ingresos bajo el límite). Sin complemento a mínimos en la viudedad. Se excluye la viudedad "
+         "causada antes de la jubilación: la medida a priori queda algo baja por esa exclusión.",
+         f"  Variante: {PCT_VIUDEDAD_65:.0%} desde que el cónyuge cumple {EDAD_VIUDEDAD_65} años (cónyuge sin pensión propia ni rentas), con el "
+         "mismo tope; en m7_variantes.csv.",
+         "- Situación familiar para los mínimos: unipersonal sin viudedad; cónyuge no a cargo con viudedad (el cónyuge tiene pensión propia).",
+         "- Complemento a mínimos [CONSULTA A4]: medida principal SIN complemento (lo paga el Estado, no las cotizaciones; el cociente mide lo "
+         "cobrado por lo cotizado); la persona A se da también con él en m7_variantes.csv.",
          "- Base mínima: la serie base-minima-rg (grupos 4 a 7, mensual; los grupos 8 a 11 tienen la misma base diaria) [CONSULTA S14].",
          "- Sin hijos (S12), sin rentas, lecturas por defecto del motor (src/engine/config/lecturas-por-defecto.json).", "",
          "MORTALIDAD",
@@ -803,19 +1032,32 @@ def escribir_leeme(ctx: Contexto, res: pd.DataFrame, t9: pd.DataFrame) -> None:
          f"{sorted(mort.anios_usados['sin_tabla_entre'])}; posteriores a {mort.anios_proy[-1]}: la de {mort.anios_proy[-1]}.",
          f"- Tramo abierto (100 y más): q = 1 − exp(−1/e100) constante hasta {OMEGA - 1} años, donde q = 1 (decisión de M7).",
          f"- INE de periodo: tabla de {ctx.anio_periodo} (último año publicado en data/demografia).",
-         "- Pensionistas (aproximación provisional, k·q desde R) [CONSULTA 2.6]: " +
+         "- Pensionistas (aproximación provisional, k·q desde R) [CONSULTA 2.6, A6]: k calibrado con la MEDIA de las tablas INE de "
+         f"periodo {ANIOS_K[0]}-{ANIOS_K[-1]} (media aritmética de las q por edad, con el cierre del Excel: lx × 0,4 desde 101): " +
          "; ".join(f"{s} {g}: k = {v:.6f}" for (s, g), v in sorted(ctx.k.items())) +
-         ". Hombres con la tabla del Excel; mujeres con la tabla INE 2020 mujeres del repositorio y el cierre del Excel "
-         "(lx × 0,4 desde 101). Persona A: grupo bajo; B: total; C: alto. Cónyuge: k «total» de su sexo desde su edad al jubilarse la persona.", "",
+         ". Antes (tabla INE 2020, año de mortalidad anormalmente alta): " +
+         "; ".join(f"{s} {g}: k = {v:.6f}" for (s, g), v in sorted(ctx.k_2020.items())) +
+         ". Con la tabla de 2018 sola: " + "; ".join(f"{s} {g}: k = {v:.6f}" for (s, g), v in sorted(ctx.k_2018.items())) +
+         ". Objetivo: ä65 = K65/P con la pensión del tema 4 y las tablas VVRP15-20 (no están en el repositorio). LIMITACIÓN: una sola "
+         "ä65 fija un único punto de la tabla, no su forma por edades. Persona A: grupo bajo; B: total; C: alto. Cónyuge: k «total» de "
+         "su sexo desde su edad al jubilarse la persona.", "",
          "DATOS QUE FALTAN Y TRATAMIENTO (docs/PENDIENTE_DATOS.md)",
-         f"- Bases mínima y máxima: primer año en data/parametros {min(d.base_min)} y {min(d.base_max)}; tipos de cotización {min(d.tipo_emp)}. "
-         f"Años {PERSONA_1961.anio_alta}-{min(d.base_min) - 1}: el valor real (euros de 2026) del primer año disponible; el tipo del primer año.",
+         f"- Bases mínima (grupos 4-7) y máxima (grupo 1) y tipos de contingencias comunes {min(d.base_min)}-1999 [A9]: de las órdenes anuales de "
+         "cotización del BOE (y, en 1986 y 1987, de los reales decretos 2475/1985 y 41/1987), en pesetas, convertidas con 166,386 pesetas por euro "
+         "(data/parametros/*-1986-1999.json; descargas en data-raw/boe/LEEME-ra2.txt). El tipo de 1996 se arrastra del de 1995 porque la orden "
+         "de 1996 prorroga la de 1995 (confianza media). La orden de 1990 fija las bases desde el 1 de febrero de 1990. "
+         f"IPC: no hay índice anterior a {min(d.ipc_anual)} en el repositorio, así que las bases de {min(d.base_min)}-{min(d.ipc_anual) - 1} "
+         f"se pasan a euros de 2026 con el deflactor de {min(d.ipc_anual)} (valor real plano; AVISO, subestima esos años); descarga pendiente "
+         "(docs/PENDIENTE_DATOS.md). La ventana de la base reguladora de 2026 empieza en 2001: la pensión no cambia.",
          f"- Base media del RG: primer año completo {min(d.base_media_obs)}; {min(d.cn_rem)}-{min(d.base_media_obs) - 1} retropolada con la "
          f"remuneración por asalariado (puestos) de la Contabilidad Nacional del INE (data/macro/salario-medio-definiciones.json); "
-         f"{PERSONA_1961.anio_alta}-{min(d.cn_rem) - 1}: valor real de {min(d.cn_rem)}. La base media retropolada entra en la ventana "
-         "de la base reguladora de la persona B.",
+         f"{PERSONA_1961.anio_alta}-{min(d.cn_rem) - 1}: valor real de {min(d.cn_rem)}. La retropolación usa la TASA acumulada de la "
+         "remuneración por asalariado (nivel de 2018 × CN(año)/CN(2018)), no su nivel; escalar la serie de la CN no cambia la base "
+         "media (prueba en test_m7.py). La base media retropolada entra en la ventana de la base reguladora de la persona B y mueve "
+         "también su pensión.",
          f"- IPC: índice mensual desde {min(d.ipc_anual)}; los años anteriores solo intervienen a través del valor real constante.",
          f"- Tipos de cotización: años intermedios sin dato {d.anios_sin_tipo()}: el del año anterior (el anterior y el siguiente coinciden).",
+         "- Mortalidad de 2025 con la tabla de 2024 y, después de 2075, la de 2075 (consulta A9: de acuerdo).",
          "- Pensión inicial: al motor se le pasan las bases nominales = base real / deflactor del año; en los años sin dato, el "
          "valor real del primer año disponible. Ventana de 2026 (cohorte de 1961): años con tratamiento en la ventana "
          f"{anios_retro_en_ventana(d, PERSONA_1961)}; ventana de 2023 (configuración del tema 9): {anios_retro_en_ventana(d, PERSONA_TEMA9)}. "
@@ -823,7 +1065,8 @@ def escribir_leeme(ctx: Contexto, res: pd.DataFrame, t9: pd.DataFrame) -> None:
          "- Tablas de pensionistas VVRP15-20: no están en el repositorio (aproximación k·q).", "",
          "PENSIÓN INICIAL: motor de la web (scripts/m7-pension-inicial-motor.ts, salida m7_pension_inicial_motor.csv); "
          "M5 no admite bases nominales históricas (S13). Recalculada en Python en test_m7.py (9.4).", "",
-         f"SALIDAS: m7_resultados.csv ({len(res)} filas), m7_resumen.csv (12 filas), m7_contraste_tema9.csv ({len(t9)} filas).", "",
+         f"SALIDAS: m7_resultados.csv ({len(res)} filas), m7_resumen.csv (12 filas), m7_variantes.csv ({len(var)} filas), "
+         f"m7_contraste_tema9.csv ({len(t9)} filas: {len(VARIANTES_TEMA9)} variantes × 6), m7_contraste_tema9_factor.csv.", "",
          "FICHEROS USADOS (SHA-256, 16 primeros caracteres)"]
     for p in ficheros:
         L.append(f"- {p.relative_to(RAIZ_REPO)}  {huella(p)}")
@@ -836,12 +1079,18 @@ def main(argv: list[str]) -> None:
     res.to_csv(AQUI / "m7_resultados.csv", index=False, float_format="%.10g")
     rs = resumen(res)
     rs.to_csv(AQUI / "m7_resumen.csv", index=False, float_format="%.10g")
-    t9 = contraste_tema9(ctx)
+    with tempfile.TemporaryDirectory() as tmp:
+        ctx_antes = preparar(regenerar_motor=True, d=DatosM7.cargar(con_1986_1999=False), carpeta=Path(tmp))
+        t9 = contraste_tema9(ctx, ctx_antes)
     t9.to_csv(AQUI / "m7_contraste_tema9.csv", index=False, float_format="%.10g")
-    escribir_leeme(ctx, res, t9)
-    with pd.option_context("display.width", 200, "display.max_columns", 30):
+    fe = factor_equivalente_tema9(ctx)
+    fe.to_csv(AQUI / "m7_contraste_tema9_factor.csv", index=False, float_format="%.10g")
+    var = variantes(ctx)
+    var.to_csv(AQUI / "m7_variantes.csv", index=False, float_format="%.10g")
+    escribir_leeme(ctx, res, t9, var)
+    with pd.option_context("display.width", 220, "display.max_columns", 30):
         print(rs.round(4).to_string(index=False))
-        print("\nContraste con el tema 9 (9.5)")
+        print("\nContraste con el tema 9 (9.5 y A10)")
         print(t9.round(5).to_string(index=False))
 
 

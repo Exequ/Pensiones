@@ -1,0 +1,1895 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<documento fecha_actualizacion="20251218192601">
+  <metadatos>
+    <identificador>BOE-A-1999-1132</identificador>
+    <origen_legislativo codigo="1">Estatal</origen_legislativo>
+    <departamento codigo="4430">Ministerio de Trabajo y Asuntos Sociales</departamento>
+    <rango codigo="1350">Orden</rango>
+    <fecha_disposicion>19990115</fecha_disposicion>
+    <numero_oficial/>
+    <titulo>Orden de 15 de enero de 1999 por la que se desarrollan las normas de cotización a la Seguridad Social, Desempleo, Fondo de Garantía Salarial y Formación Profesional, contenidas en la Ley 49/1998, de 30 de diciembre, de Presupuestos Generales del Estado para 1999.</titulo>
+    <diario codigo="BOE">Boletín Oficial del Estado</diario>
+    <fecha_publicacion>19990116</fecha_publicacion>
+    <diario_numero>14</diario_numero>
+    <seccion>1</seccion>
+    <subseccion/>
+    <pagina_inicial>2188</pagina_inicial>
+    <pagina_final>2204</pagina_final>
+    <suplemento_pagina_inicial/>
+    <suplemento_pagina_final/>
+    <url_pdf>https://www.boe.es/boe/dias/1999/01/16/pdfs/A02188-02204.pdf</url_pdf>
+    <url_epub/>
+    <url_pdf_catalan/>
+    <url_pdf_euskera/>
+    <url_pdf_gallego/>
+    <url_pdf_valenciano/>
+    <estatus_legislativo>L</estatus_legislativo>
+    <fecha_vigencia>19990117</fecha_vigencia>
+    <estatus_derogacion>N</estatus_derogacion>
+    <fecha_derogacion/>
+    <judicialmente_anulada>N</judicialmente_anulada>
+    <fecha_anulacion/>
+    <vigencia_agotada>S</vigencia_agotada>
+    <estado_consolidacion codigo="0"/>
+    <letra_imagen>A</letra_imagen>
+    <suplemento_letra_imagen/>
+    <url_eli>https://www.boe.es/eli/es/o/1999/01/15/(1)</url_eli>
+  </metadatos>
+  <metadata-eli>
+    <rdf:RDF xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#" xmlns:eli="http://data.europa.eu/eli/ontology#">
+      <eli:LegalResource rdf:about="https://www.boe.es/eli/es/o/1999/01/15/(1)">
+        <eli:jurisdiction rdf:resource="http://www.elidata.es/mdr/authority/jurisdiction/1/es"/>
+        <eli:type_document rdf:resource="http://www.elidata.es/mdr/authority/resource-type/1/o"/>
+        <eli:id_local rdf:datatype="http://www.w3.org/2001/XMLSchema#string">BOE-A-1999-1132</eli:id_local>
+        <eli:date_document rdf:datatype="http://www.w3.org/2001/XMLSchema#date">1999-01-15</eli:date_document>
+        <eli:number rdf:datatype="http://www.w3.org/2001/XMLSchema#string">(1)</eli:number>
+        <eli:is_about rdf:resource="https://www.boe.es/legislacion/eli/materias/1667"/>
+        <eli:is_about rdf:resource="https://www.boe.es/legislacion/eli/materias/1754"/>
+        <eli:is_about rdf:resource="https://www.boe.es/legislacion/eli/materias/5135"/>
+        <eli:is_about rdf:resource="https://www.boe.es/legislacion/eli/materias/5935"/>
+        <eli:is_about rdf:resource="https://www.boe.es/legislacion/eli/materias/5938"/>
+        <eli:is_about rdf:resource="https://www.boe.es/legislacion/eli/materias/6230"/>
+        <eli:has_member>
+          <eli:LegalResource rdf:about="https://www.boe.es/eli/es/o/1999/01/15/(1)/dof">
+            <eli:jurisdiction rdf:resource="http://www.elidata.es/mdr/authority/jurisdiction/1/es"/>
+            <eli:type_document rdf:resource="http://www.elidata.es/mdr/authority/resource-type/1/o"/>
+            <eli:id_local rdf:datatype="http://www.w3.org/2001/XMLSchema#string">BOE-A-1999-1132</eli:id_local>
+            <eli:date_document rdf:datatype="http://www.w3.org/2001/XMLSchema#date">1999-01-15</eli:date_document>
+            <eli:number rdf:datatype="http://www.w3.org/2001/XMLSchema#string">(1)</eli:number>
+            <eli:is_about rdf:resource="https://www.boe.es/legislacion/eli/materias/1667"/>
+            <eli:is_about rdf:resource="https://www.boe.es/legislacion/eli/materias/1754"/>
+            <eli:is_about rdf:resource="https://www.boe.es/legislacion/eli/materias/5135"/>
+            <eli:is_about rdf:resource="https://www.boe.es/legislacion/eli/materias/5935"/>
+            <eli:is_about rdf:resource="https://www.boe.es/legislacion/eli/materias/5938"/>
+            <eli:is_about rdf:resource="https://www.boe.es/legislacion/eli/materias/6230"/>
+            <eli:version rdf:resource="http://www.elidata.es/mdr/authority/version/dof"/>
+            <eli:corrected_by rdf:resource="https://www.boe.es/eli/es/o/1999/01/15/(1)/corrigendum/19990327/dof"/>
+            <eli:is_member_of rdf:resource="https://www.boe.es/eli/es/o/1999/01/15/(1)"/>
+            <eli:is_realized_by>
+              <eli:LegalExpression rdf:about="https://www.boe.es/eli/es/o/1999/01/15/(1)/dof/spa">
+                <eli:language rdf:resource="http://www.elidata.es/mdr/authority/language/spa"/>
+                <eli:title rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Orden de 15 de enero de 1999 por la que se desarrollan las normas de cotización a la Seguridad Social, Desempleo, Fondo de Garantía Salarial y Formación Profesional, contenidas en la Ley 49/1998, de 30 de diciembre, de Presupuestos Generales del Estado para 1999.</eli:title>
+                <eli:publisher_agent rdf:resource="https://www.boe.es"/>
+                <eli:date_publication rdf:datatype="http://www.w3.org/2001/XMLSchema#date">1999-01-16</eli:date_publication>
+                <eli:realizes rdf:resource="https://www.boe.es/eli/es/o/1999/01/15/(1)/dof"/>
+                <eli:is_embodied_by>
+                  <eli:Format rdf:about="https://www.boe.es/eli/es/o/1999/01/15/(1)/dof/spa/html">
+                    <eli:format rdf:resource="http://www.iana.org/assignments/media-types/text/html"/>
+                    <eli:embodies rdf:resource="https://www.boe.es/eli/es/o/1999/01/15/(1)/dof/spa"/>
+                  </eli:Format>
+                </eli:is_embodied_by>
+                <eli:is_embodied_by>
+                  <eli:Format rdf:about="https://www.boe.es/eli/es/o/1999/01/15/(1)/dof/spa/pdf">
+                    <eli:format rdf:resource="http://www.iana.org/assignments/media-types/application/pdf"/>
+                    <eli:embodies rdf:resource="https://www.boe.es/eli/es/o/1999/01/15/(1)/dof/spa"/>
+                  </eli:Format>
+                </eli:is_embodied_by>
+                <eli:is_embodied_by>
+                  <eli:Format rdf:about="https://www.boe.es/eli/es/o/1999/01/15/(1)/dof/spa/xml">
+                    <eli:format rdf:resource="http://www.iana.org/assignments/media-types/application/xml"/>
+                    <eli:embodies rdf:resource="https://www.boe.es/eli/es/o/1999/01/15/(1)/dof/spa"/>
+                  </eli:Format>
+                </eli:is_embodied_by>
+              </eli:LegalExpression>
+            </eli:is_realized_by>
+          </eli:LegalResource>
+        </eli:has_member>
+      </eli:LegalResource>
+    </rdf:RDF>
+  </metadata-eli>
+  <analisis>
+    <materias>
+      <materia codigo="1667" orden="1">Contratos de trabajo</materia>
+      <materia codigo="1754" orden="3">Cotización a la Seguridad Social</materia>
+      <materia codigo="5135" orden="4">Mutuas de Accidentes de Trabajo y Enfermedades Profesionales de la Seguridad Social</materia>
+      <materia codigo="5935" orden="5">Régimen General de la Seguridad Social</materia>
+      <materia codigo="5938" orden="6">Regímenes especiales de la Seguridad Social</materia>
+      <materia codigo="6230" orden="">Retribuciones</materia>
+    </materias>
+    <notas>
+      <nota codigo="38" orden="230">Efectos desde el  1 de enero de 1999.</nota>
+      <nota codigo="151" orden="335">Esta disposición ha dejado de estar vigente</nota>
+    </notas>
+    <referencias>
+      <anteriores>
+        <anterior referencia="BOE-A-1998-30154" orden="3060">
+          <palabra codigo="440">DE CONFORMIDAD con</palabra>
+          <texto>art. 91 de la Ley 49/1998, de 30 de diciembre</texto>
+        </anterior>
+        <anterior referencia="BOE-A-1996-1579" orden="3060">
+          <palabra codigo="440">DE CONFORMIDAD con</palabra>
+          <texto>Disposición final única del Reglamento aprobado por Real Decreto 2064/1995, de 22 de diciembre</texto>
+        </anterior>
+        <anterior referencia="BOE-A-1994-14960" orden="5020">
+          <palabra codigo="330">CITA</palabra>
+          <texto>Ley General de la Seguridad Social, texto refundido aprobado por Real Decreto Legislativo 1/1994, de 20 de junio</texto>
+        </anterior>
+        <anterior referencia="BOE-A-1980-411" orden="5020">
+          <palabra codigo="330">CITA</palabra>
+          <texto>Real Decreto 2930/1979, de 29 de diciembre</texto>
+        </anterior>
+      </anteriores>
+      <posteriores>
+        <posterior referencia="BOE-A-1999-7130" orden="2">
+          <palabra codigo="201">CORRECCIÓN de errores</palabra>
+          <texto>BOE num. 74, de 27 de marzo de 1999</texto>
+        </posterior>
+        <posterior referencia="BOE-A-1999-16746" orden="1">
+          <palabra codigo="203">SE CORRIGEN errores</palabra>
+          <texto>, por Orden de 26 de julio de 1999</texto>
+        </posterior>
+      </posteriores>
+    </referencias>
+    <alertas/>
+  </analisis>
+  <texto>
+    <p class="parrafo">El artículo 91 de la Ley 49/1998, de 30 de diciembre, de Presupuestos Generales del Estado para 1999, establece las bases y tipos de cotización a la Seguridad Social, Desempleo, Fondo de Garantía Salarial y Formación Profesional para el ejercicio 1999, facultando en su apartado once al Ministro de Trabajo y Asuntos Sociales para dictar las normas necesarias para la aplicación y desarrollo de lo previsto en el mismo.</p>
+    <p class="parrafo">A dicha finalidad responde la presente Orden, mediante la cual se desarrollan las previsiones legales en materia de cotizaciones sociales para el ejercicio 1999. A través de la misma no sólo se reproducen las bases y tipos de cotización reflejados en el texto legal citado, sino que, en desarrollo de las facultades atribuidas por el artículo 110 del texto refundido de la Ley General de la Seguridad Social, aprobado por Real Decreto Legislativo 1/1994, de 20 de junio, y por el apartado tres.6 del artículo 91 de la Ley 49/1998, de 30 de diciembre, se adaptan las bases de cotización establecidas con carácter general a los supuestos de contratos a tiempo parcial, así como a la cotización en el Régimen Especial Agrario de la Seguridad Social.</p>
+    <p class="parrafo">En materia de accidentes de trabajo y enfermedades profesionales, seguirá siendo de aplicación la vigente tarifa de primas, aprobada por Real Decreto 2930/1979, de 29 de diciembre.</p>
+    <p class="parrafo">A su vez y de conformidad con lo dispuesto en el Reglamento General sobre Cotización y Liquidación de otros Derechos de la Seguridad Social, aprobado por Real Decreto 2064/1995, de 22 de diciembre, en la presente Orden se fijan los coeficientes aplicables para determinar la cotización a la Seguridad Social en supuestos específicos, como son los de Convenio Especial, colaboración en la gestión de la Seguridad Social o exclusión de alguna contingencia. De igual modo, se establecen las cuantías a satisfacer por la dispensación de la prestación de asistencia sanitaria de la Seguridad Social a colectivos ajenos a la misma.</p>
+    <p class="parrafo">Por último, se ha considerado conveniente incluir, en anexo a la presente Orden, una tabla de equivalencias en euros de las magnitudes relativas a la cotización, reflejadas en la misma en pesetas, puesto que, de acuerdo con el artículo 3 de la Ley 46/1998, de 17 de diciembre, sobre introducción del euro, desde 1 de enero de 1999, la moneda del sistema monetario nacional es el euro. No obstante, debe advertirse que dicha inclusión se realiza a efectos meramente informativos, dado que no se han determinado el momento, procedimiento y condiciones para que pueda emplearse la unidad de cuenta euro en las relaciones con la Seguridad Social y en los pagos resultantes de las cotizaciones a la misma, según lo dispuesto en el artículo 34 de la citada Ley.</p>
+    <p class="parrafo">En su virtud y en uso de las atribuciones conferidas en el artículo 91 de la Ley 49/1998, de 30 de diciembre, de Presupuestos Generales del Estado para 1999, y en la disposición final única del Reglamento General sobre Cotización y Liquidación de otros Derechos de la Seguridad Social, de acuerdo con el Consejo de Estado, he dispuesto:</p>
+    <p class="capitulo_num">CAPÍTULO I</p>
+    <p class="capitulo_tit">Cotización a la Seguridad Social</p>
+    <p class="seccion">Sección 1.ª Régimen General</p>
+    <p class="articulo">Artículo 1. Determinación de la base de cotización.</p>
+    <p class="parrafo">1. La base de cotización, para todas las contingencias y situaciones comprendidas en la acción protectora del Régimen General de la Seguridad Social, vendrá determinada por la remuneración total, cualquiera que sea su forma o denominación, que mensualmente tenga derecho a percibir el trabajador o asimilado o la que efectivamente perciba, de ser ésta superior, por razón del trabajo que realice por cuenta ajena, sin otras excepciones que las correspondientes a los conceptos no computables determinados en el número 2 del artículo 109 del texto refundido de la Ley General de la Seguridad Social, aprobado por Real Decreto Legislativo 1/1994, de 20 de junio, en los términos establecidos en el artículo 23 del Reglamento General sobre Cotización y Liquidación de otros Derechos de la Seguridad Social, aprobado por Real Decreto 2064/1995, de 22 de diciembre, en la redacción efectuada por Real Decreto 1426/1997, de 15 de septiembre.</p>
+    <p class="parrafo">2. Para determinar la base de cotización correspondiente a cada mes por las contingencias comunes, se aplicarán las siguientes normas:</p>
+    <p class="parrafo_2">Primera.–Se computará la remuneración devengada en el mes a que se refiere la cotización.</p>
+    <p class="parrafo">Segunda.–A la remuneración computada conforme a la norma anterior se añadirá la parte proporcional de las gratificaciones extraordinarias establecidas y de aquellos otros conceptos retributivos que tengan una periodicidad en su devengo superior a la mensual o que no tengan carácter periódico y se satisfagan dentro del ejercicio económico de 1999. A tal efecto, el importe anual estimado de dichas gratificaciones extraordinarias y demás conceptos retributivos se dividirá por 365, y el cociente que resulte se multiplicará por el número de días que comprenda el período de cotización de cada mes. En el caso de que la remuneración que corresponda al trabajador tenga carácter mensual, el indicado importe anual se dividirá por 12.</p>
+    <p class="parrafo">Tercera.–Si la base de cotización que resulte de acuerdo con las normas anteriores no estuviese comprendida entre la cuantía de la base mínima y de la máxima correspondiente al grupo de cotización de la categoría profesional del trabajador, conforme a la tabla establecida en el artículo 3, se cotizará por la base mínima o máxima, según que la resultante sea inferior a aquélla o superior a ésta. La indicada base mínima será de aplicación cualquiera que fuese el número de horas trabajadas diariamente, excepto en aquellos supuestos en que por disposición legal se establece lo contrario.</p>
+    <p class="parrafo">Cuarta.–De conformidad con lo establecido en el número 2 del artículo 8 del Reglamento General sobre Cotización y Liquidación de otros Derechos de la Seguridad Social, el importe de la base diaria de cotización se normalizará ajustándolo al múltiplo de 100 más próximo por defecto o por exceso; si dicho importe equidistara de dos múltiplos consecutivos, se aplicará el inferior. El resultado normalizado se multiplicará por el número de días que comprenda el período de cotización de cada mes. En el caso de que la remuneración que corresponda al trabajador tenga carácter mensual, el importe de la base mensual de cotización se normalizará ajustándolo al múltiplo de 3.000 más próximo, en la forma indicada para la base diaria. No procederá la normalización cuando el importe de la base de cotización coincida con el de la base mínima o con el de la máxima correspondiente.</p>
+    <p class="parrafo_2">3. Para determinar la base de cotización correspondiente a cada mes por las contingencias de accidentes de trabajo y enfermedades profesionales, se aplicarán las normas primera, segunda y cuarta del número anterior. La cantidad que así resulte no podrá ser superior al tope máximo ni inferior al tope mínimo correspondiente, previstos ambos en el artículo 2, cualquiera que sea el número de horas trabajadas diariamente, excepto en aquellos supuestos en que por disposición legal se establece lo contrario.</p>
+    <p class="articulo">Artículo 2. Topes máximo y mínimo de cotización.</p>
+    <p class="parrafo">1. El tope máximo de la base de cotización al Régimen General de la Seguridad Social será, a partir del 1 de enero de 1999, de 399.780 pesetas mensuales.</p>
+    <p class="parrafo">2. A partir de la fecha indicada en el número 1, el tope mínimo de cotización para las contingencias de accidente de trabajo y enfermedad profesional será equivalente al salario mínimo interprofesional vigente en cada momento, incrementado por el prorrateo de las percepciones de vencimiento superior al mensual que perciba el trabajador, sin que pueda ser inferior a 80.820 pesetas mensuales.</p>
+    <p class="articulo">Artículo 3. Bases máximas y mínimas de cotización.</p>
+    <p class="parrafo">Conforme a lo establecido en el artículo 91 de la Ley 49/1998, de 30 de diciembre, la cotización al Régimen General de la Seguridad Social por contingencias comunes estará limitada para cada grupo de categorías profesionales por las bases mínimas y máximas siguientes:</p>
+    <table class="tabla">
+      <thead>
+        <tr>
+          <th class="cabeza_tabla">Grupo de cotización</th>
+          <th class="cabeza_tabla">Categorías profesionales</th>
+          <th>
+            <p class="cabeza_tabla">Bases mínimas</p>
+            <p class="cabeza_tabla">—</p>
+            <p class="cabeza_tabla">Pesetas/mes</p>
+          </th>
+          <th>
+            <p class="cabeza_tabla">Bases máximas</p>
+            <p class="cabeza_tabla">—</p>
+            <p class="cabeza_tabla">Pesetas/mes</p>
+          </th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td class="cuerpo_tabla_centro">1</td>
+          <td class="cuerpo_tabla_izq">Ingenieros y Licenciados. Personal de alta dirección no incluido en el artículo 1.3.c) del Estatuto de los Trabajadores.</td>
+          <td class="cuerpo_tabla_centro">120.570</td>
+          <td class="cuerpo_tabla_centro">399.780</td>
+        </tr>
+        <tr>
+          <td class="cuerpo_tabla_centro">2</td>
+          <td class="cuerpo_tabla_izq">Ingenieros Técnicos, Peritos y Ayudantes Titulados.</td>
+          <td class="cuerpo_tabla_centro">99.990</td>
+          <td class="cuerpo_tabla_centro">399.780</td>
+        </tr>
+        <tr>
+          <td class="cuerpo_tabla_centro">3</td>
+          <td class="cuerpo_tabla_izq">Jefes Administrativos y de Taller.</td>
+          <td class="cuerpo_tabla_centro">86.940</td>
+          <td class="cuerpo_tabla_centro">399.780</td>
+        </tr>
+        <tr>
+          <td class="cuerpo_tabla_centro">4</td>
+          <td class="cuerpo_tabla_izq">Ayudantes no Titulados.</td>
+          <td class="cuerpo_tabla_centro">80.820</td>
+          <td class="cuerpo_tabla_centro">399.780</td>
+        </tr>
+        <tr>
+          <td class="cuerpo_tabla_centro">5</td>
+          <td class="cuerpo_tabla_izq">Oficiales Administrativos.</td>
+          <td class="cuerpo_tabla_centro">80.820</td>
+          <td class="cuerpo_tabla_centro">345.180</td>
+        </tr>
+        <tr>
+          <td class="cuerpo_tabla_centro">6</td>
+          <td class="cuerpo_tabla_izq">Subalternos.</td>
+          <td class="cuerpo_tabla_centro">80.820</td>
+          <td class="cuerpo_tabla_centro">345.180</td>
+        </tr>
+        <tr>
+          <td class="cuerpo_tabla_centro">7</td>
+          <td class="cuerpo_tabla_izq">Auxiliares Administrativos.</td>
+          <td class="cuerpo_tabla_centro">80.820</td>
+          <td class="cuerpo_tabla_centro">345.180</td>
+        </tr>
+      </tbody>
+    </table>
+    <table class="tabla">
+      <thead>
+        <tr>
+          <th class="cabeza_tabla">Grupo de cotización</th>
+          <th class="cabeza_tabla">Categorías profesionales</th>
+          <th>
+            <p class="cabeza_tabla">Bases mínimas</p>
+            <p class="cabeza_tabla">—</p>
+            <p class="cabeza_tabla">Pesetas/día</p>
+          </th>
+          <th>
+            <p class="cabeza_tabla">Bases máximas</p>
+            <p class="cabeza_tabla">—</p>
+            <p class="cabeza_tabla">Pesetas/día</p>
+          </th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td class="cuerpo_tabla_centro">8</td>
+          <td class="cuerpo_tabla_izq">Oficiales de primera y segunda.</td>
+          <td class="cuerpo_tabla_centro">2.694</td>
+          <td class="cuerpo_tabla_centro">11.506</td>
+        </tr>
+        <tr>
+          <td class="cuerpo_tabla_centro">9</td>
+          <td class="cuerpo_tabla_izq">Oficiales de tercera y Especialistas.</td>
+          <td class="cuerpo_tabla_centro">2.694</td>
+          <td class="cuerpo_tabla_centro">11.506</td>
+        </tr>
+        <tr>
+          <td class="cuerpo_tabla_centro">10</td>
+          <td class="cuerpo_tabla_izq">Peones.</td>
+          <td class="cuerpo_tabla_centro">2.694</td>
+          <td class="cuerpo_tabla_centro">11.506</td>
+        </tr>
+        <tr>
+          <td class="cuerpo_tabla_centro">11</td>
+          <td class="cuerpo_tabla_izq">Trabajadores menores de dieciocho años, cualquiera que sea su categoría profesional.</td>
+          <td class="cuerpo_tabla_centro">2.694</td>
+          <td class="cuerpo_tabla_centro">11.506</td>
+        </tr>
+      </tbody>
+    </table>
+    <p class="articulo">Artículo 4. Tipos de cotización.</p>
+    <p class="parrafo">A partir del 1 de enero de 1999, los tipos de cotización al Régimen General de la Seguridad Social serán los siguientes:</p>
+    <p class="parrafo_2">1. Para las contingencias comunes, el 28,3 por 100, del que el 23,6 por 100 será a cargo de la empresa, y el 4,7 por 100 a cargo del trabajador.</p>
+    <p class="parrafo">2. Para las contingencias de accidentes de trabajo y enfermedades profesionales se aplicarán, reducidos en un 10 por 100, los porcentajes de la tarifa de primas aprobada por Real Decreto 2930/1979, de 29 de diciembre, siendo a cargo exclusivo de la empresa.</p>
+    <p class="articulo">Artículo 5. Cotización adicional por horas extraordinarias.</p>
+    <p class="parrafo">Conforme a lo dispuesto en el artículo 91 de la Ley 49/1998, de 30 de diciembre, la remuneración que obtengan los trabajadores por el concepto de horas extraordinarias queda sujeta a una cotización adicional que no será computable a efectos de determinar la base reguladora de las prestaciones.</p>
+    <p class="parrafo">La cotización adicional por las horas extraordinarias motivadas por fuerza mayor, se efectuará aplicando el tipo del 14 por 100, del que el 12 por 100 será a cargo de la empresa y el 2 por 100 a cargo del trabajador.</p>
+    <p class="parrafo">La cotización adicional por las horas extraordinarias que no tengan la consideración referida en el párrafo anterior, se efectuará aplicando el tipo del 28,3 por 100; del que el 23,6 por 100 será a cargo de la empresa y el 4,7 por 100 a cargo del trabajador.</p>
+    <p class="articulo">Artículo 6. Cotización durante las situaciones de incapacidad temporal y de maternidad.</p>
+    <p class="parrafo">1. La obligación de cotizar permanece durante las situaciones de incapacidad temporal y de disfrute de los períodos de descanso por maternidad, aunque éstos supongan una causa de suspensión de la relación laboral.</p>
+    <p class="parrafo">2. En las situaciones señaladas en el número anterior, la base de cotización aplicable para las contingencias comunes será la correspondiente al mes anterior al de la fecha de la incapacidad o del inicio del disfrute de los períodos de descanso por maternidad.</p>
+    <p class="parrafo">Para la aplicación de lo dispuesto en el párrafo anterior, se tendrán en cuenta las siguientes reglas:</p>
+    <p class="parrafo_2">Primera.–En el supuesto de remuneración que se satisfaga con carácter diario o cuando, teniendo dicho carácter, el trabajador no hubiere permanecido en alta en la empresa durante todo el mes natural anterior, el importe de la base de cotización de dicho mes se dividirá por el número de días a que se refiera la cotización. El cociente resultante será la base diaria de cotización, que se multiplicará por el número de días en que el trabajador permanezca en situación de incapacidad temporal o de disfrute de los períodos de descanso por maternidad para determinar la base de cotización durante dicha situación, previa normalización de la base diaria en la forma prevista en la norma cuarta del número 2 del artículo 1.</p>
+    <p class="parrafo">Segunda.–Cuando el trabajador tuviera remuneración mensual y hubiese permanecido en alta en la empresa durante todo el mes natural anterior al de la iniciación de dicha situación, la base de cotización de ese mes se dividirá por 30. Si no hubiera permanecido en alta en la empresa durante todo el mes natural anterior, el importe de la base de cotización de dicho mes se dividirá por el número de días a que se refiere la cotización. En ambos casos, el cociente resultante, debidamente normalizado conforme a lo previsto en la norma cuarta del número 2 del artículo 1, será la base diaria de cotización, que se multiplicará por 30, de permanecer todo el mes en la situación de incapacidad temporal o de disfrute de los períodos de descanso por maternidad, o por la diferencia existente entre dicha cifra y el número de días que realmente haya trabajado en dicho mes.</p>
+    <p class="parrafo">Tercera.–Cuando el trabajador hubiera ingresado en la empresa en el mismo mes en que haya iniciado la situación de incapacidad temporal o de disfrute de los períodos de descanso por maternidad, se aplicará a ese mes lo establecido en las reglas precedentes.</p>
+    <p class="parrafo_2">3. Lo dispuesto en el número anterior será de aplicación para calcular la base de cotización, a efectos de las contingencias de accidentes de trabajo y enfermedades profesionales, durante las situaciones de incapacidad temporal y maternidad. No obstante, y a fin de determinar la cotización que por el concepto de horas extraordinarias corresponde efectuar, se tendrá en cuenta el promedio de las efectivamente realizadas y cotizadas durante el año inmediatamente anterior a la fecha de iniciación de dicha situación.</p>
+    <p class="parrafo">A tal efecto, el número de horas realizadas se dividirá por 12 ó 365, según que la remuneración del trabajador se satisfaga o no con carácter mensual.</p>
+    <p class="parrafo">4. Salvo en los supuestos en que por disposición legal se establece lo contrario, en ningún caso la base de cotización por contingencias comunes, en las situaciones a que se refiere el presente artículo, podrá ser inferior a la base mínima vigente en cada momento correspondiente a la categoría profesional del trabajador. A tal efecto, el subsidio por incapacidad temporal o por maternidad se actualizará a partir de la fecha de entrada en vigor de la nueva base mínima de cotización.</p>
+    <p class="parrafo">5. A efectos de la cotización por accidentes de trabajo y enfermedades profesionales, mientras el trabajador se encuentre en situación de incapacidad temporal o maternidad, las empresas podrán aplicar los porcentajes correspondientes al epígrafe 126 de la tarifa de primas vigente, cualquiera que fuese la categoría profesional y la actividad del trabajador.</p>
+    <p class="articulo">Artículo 7. Cotización en la situación de alta sin percibo de remuneración.</p>
+    <p class="parrafo">1. Cuando el trabajador permanezca en alta en el Régimen General y se mantenga la obligación de cotizar conforme a lo dispuesto en el número 2 del artículo 106 del texto refundido de la Ley General de la Seguridad Social, sin que perciba remuneración computable, se tomará como base de cotización la mínima correspondiente al grupo de su categoría profesional. A efectos de cotización por las contingencias de accidentes de trabajo y enfermedades profesionales se tendrá en cuenta el tope mínimo de cotización establecido en el número 2 del artículo 2.</p>
+    <p class="parrafo">2. Lo dispuesto en el número anterior no será de aplicación a las situaciones contempladas en la Orden del Ministerio de Trabajo y Seguridad Social de 27 de octubre de 1992.</p>
+    <p class="articulo">Artículo 8. Base de cotización en la situación de desempleo.</p>
+    <p class="parrafo">1. La base de cotización por contingencias comunes de aquellos trabajadores que se encuentren en situación legal de desempleo y por los que exista obligación de cotizar, será equivalente al promedio de las bases de los últimos seis meses de ocupación cotizada por dichas contingencias anteriores a la situación legal de desempleo o al momento en que cesó la obligación de cotizar.</p>
+    <p class="parrafo">2. En los casos de suspensión y reducción de jornada, la base de cotización de dichos trabajadores, para las contingencias de accidentes de trabajo y enfermedades profesionales, será el promedio de las bases de los últimos seis meses de ocupación cotizada por tales conceptos anteriores a la situación legal de desempleo o al momento en que cesó la obligación de cotizar.</p>
+    <p class="parrafo">3. Dichas bases de cotización se normalizarán conforme a lo previsto en la norma cuarta del número 2 del artículo 1.</p>
+    <p class="parrafo">4. La reanudación de la prestación por desempleo, en los supuestos de suspensión del derecho, supondrá la reanudación de la obligación de cotizar por la base de cotización correspondiente al momento del nacimiento del derecho.</p>
+    <p class="parrafo">5. Cuando se hubiere extinguido el derecho a la prestación por desempleo y, en aplicación del número 3 del artículo 210 del Texto Refundido de la Ley General de la Seguridad Social, el trabajador opte por reabrir el derecho inicial por el período que le restaba y las bases y tipos que le correspondían, la base de cotización a la Seguridad Social, durante la percepción de dicha prestación, será la correspondiente al derecho inicial por el que opta.</p>
+    <p class="articulo">Artículo 9. Cotización en la situación de pluriempleo.</p>
+    <p class="parrafo">1. Cuando el trabajador se encuentre en situación de pluriempleo se aplicarán las siguientes normas:</p>
+    <p class="parrafo_2">A) Para las contingencias comunes:</p>
+    <p class="parrafo_2">Primera.–El tope máximo de las bases de cotización, establecido en 399.780 pesetas mensuales, se distribuirá entre todas las empresas en proporción a la remuneración abonada al trabajador en cada una de ellas.</p>
+    <p class="parrafo">Segunda.–Cada una de las empresas cotizará por los conceptos retributivos computables que satisfaga al trabajador, con el límite que corresponda a la fracción del tope máximo que se le asigne, siempre que éste no sea superior a la base máxima correspondiente al grupo de cotización de su categoría profesional.</p>
+    <p class="parrafo">Tercera.–La base de cotización correspondiente a cada empresa se normalizará de acuerdo con lo que se dispone en la norma cuarta del número 2 del artículo 1.</p>
+    <p class="parrafo">Cuarta.–La base mínima correspondiente al trabajador, según su categoría profesional, se distribuirá entre las distintas empresas y será aplicada para cada una de ellas en forma análoga a la señalada para el tope máximo. Si al trabajador le correspondieran diferentes bases mínimas de cotización por su clasificación laboral se tomará para su distribución la base mínima de superior cuantía.</p>
+    <p class="parrafo_2">B) Para las contingencias de accidentes de trabajo y enfermedades profesionales:</p>
+    <p class="parrafo_2">Primera.–El tope máximo de la base de cotización, establecido en 399.780 pesetas mensuales, se distribuirá entre todas las empresas en proporción a la remuneración abonada al trabajador en cada una de ellas.</p>
+    <p class="parrafo">Segunda.–El tope mínimo de cotización se distribuirá entre las distintas empresas y será aplicado para cada una de ellas, en forma análoga a la señalada para el tope máximo.</p>
+    <p class="parrafo">Tercera.–La base de cotización será para cada empresa la que resulte conforme a lo señalado en el artículo 1, con los límites que se le hayan asignado, según las normas primera y segunda inmediatamente anteriores.</p>
+    <p class="parrafo_2">2. Los prorrateos indicados en el número anterior se llevarán a cabo, a petición de las empresas o trabajadores afectados o, en su caso, de oficio, por las Direcciones Provinciales de la Tesorería General de la Seguridad Social o Administraciones de la misma, con la salvedad prevista en el número 3 del presente artículo. La distribución así determinada tendrá efectos a partir de la liquidación de cuotas que corresponda al mes en que se acredite la existencia de la situación de pluriempleo, salvo que se trate de períodos en los que hubiera prescrito la obligación de cotizar.</p>
+    <p class="parrafo">3. Las Direcciones Provinciales de la Tesorería General de la Seguridad Social o Administraciones de la misma, de oficio o a instancia del trabajador o empresario afectados, podrán rectificar la distribución entre las distintas empresas, efectuada conforme a lo dispuesto en el número 1, cuando de acuerdo con dicha distribución se produzcan desviaciones en las bases de cotización resultantes.</p>
+    <p class="articulo">Artículo 10. Cotización de los representantes de comercio.</p>
+    <p class="parrafo">1. De conformidad con lo previsto en el artículo 91 de la Ley 49/1998, de 30 de diciembre, la base máxima de cotización por contingencias comunes aplicable a partir del 1 de enero de 1999, a los representantes de comercio, será de 251.130 pesetas mensuales.</p>
+    <p class="parrafo">2. No obstante lo anterior, los representantes de comercio que, en 31 de diciembre de 1998, vinieran cotizando por una base superior a la que se establece en el número anterior, podrán seguir manteniendo aquélla o incrementarla en el mismo porcentaje en que hayan aumentado las bases máximas de cotización en el Régimen General. La parte de cuota que corresponda al exceso de la base elegida sobre la base máxima fijada en el número 1, correrá a cargo del propio representante de comercio.</p>
+    <p class="articulo">Artículo 11. Cotización de los artistas.</p>
+    <p class="parrafo">1. Las bases máximas de cotización por contingencias comunes de los artistas serán, a partir del 1 de enero de 1999, las siguientes:</p>
+    <p class="parrafo_2">1.1 Trabajos de teatro, circo, música, variedades y folclore, incluidos los que se realicen para radio y televisión o mediante grabaciones:</p>
+    <table class="tabla">
+      <thead>
+        <tr>
+          <th class="cabeza_tabla">Categoría profesional</th>
+          <th class="cabeza_tabla">Grupo cotización</th>
+          <th class="cabeza_tabla">Pesetas/mes</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td class="cuerpo_tabla_izq">Directores, directores coreográficos, de escena y artísticos, primeros maestros directores y presentadores de radio y televisión.</td>
+          <td class="cuerpo_tabla_centro">1</td>
+          <td class="cuerpo_tabla_centro">344.520</td>
+        </tr>
+        <tr>
+          <td class="cuerpo_tabla_izq">Segundos y terceros maestros directores, primeros y segundos maestros sustitutos, y directores de orquesta.</td>
+          <td class="cuerpo_tabla_centro">2</td>
+          <td class="cuerpo_tabla_centro">344.520</td>
+        </tr>
+        <tr>
+          <td class="cuerpo_tabla_izq">Maestros coreográficos, maestros de coro, maestros apuntadores, directores de banda, regidores, apuntadores y locutores de radio y televisión.</td>
+          <td class="cuerpo_tabla_centro">3</td>
+          <td class="cuerpo_tabla_centro">291.930</td>
+        </tr>
+        <tr>
+          <td class="cuerpo_tabla_izq">Actores, cantantes líricos y de música ligera, caricatos, animadores de salas de fiesta, bailarines, músicos y artistas de circo, variedades y folclore.</td>
+          <td class="cuerpo_tabla_centro">3</td>
+          <td class="cuerpo_tabla_centro">291.930</td>
+        </tr>
+        <tr>
+          <td class="cuerpo_tabla_izq">Adjuntos de dirección.</td>
+          <td class="cuerpo_tabla_centro">5</td>
+          <td class="cuerpo_tabla_centro">265.410</td>
+        </tr>
+        <tr>
+          <td class="cuerpo_tabla_izq">Secretarios de dirección.</td>
+          <td class="cuerpo_tabla_centro">7</td>
+          <td class="cuerpo_tabla_centro">250.350</td>
+        </tr>
+      </tbody>
+    </table>
+    <p class="parrafo_2">1.2 Trabajos de producción, doblaje o sincronización de películas (tanto en las modalidades de largometraje, cortometraje o publicidad) o para televisión:</p>
+    <table class="tabla">
+      <thead>
+        <tr>
+          <th class="cabeza_tabla">Categoría profesional</th>
+          <th class="cabeza_tabla">Grupo cotización</th>
+          <th class="cabeza_tabla">Pesetas/mes</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td class="cuerpo_tabla_izq">Directores.</td>
+          <td class="cuerpo_tabla_centro">1</td>
+          <td class="cuerpo_tabla_centro">344.520</td>
+        </tr>
+        <tr>
+          <td class="cuerpo_tabla_izq">Directores de fotografía.</td>
+          <td class="cuerpo_tabla_centro">2</td>
+          <td class="cuerpo_tabla_centro">344.520</td>
+        </tr>
+        <tr>
+          <td class="cuerpo_tabla_izq">Directores de producción y actores.</td>
+          <td class="cuerpo_tabla_centro">3</td>
+          <td class="cuerpo_tabla_centro">291.930</td>
+        </tr>
+        <tr>
+          <td class="cuerpo_tabla_izq">Decoradores.</td>
+          <td class="cuerpo_tabla_centro">4</td>
+          <td class="cuerpo_tabla_centro">265.410</td>
+        </tr>
+        <tr>
+          <td class="cuerpo_tabla_izq">Montadores, técnicos de doblaje, jefes técnicos y adaptadores de diálogo, segundos operadores, maquilladores, ayudantes técnicos, primer ayudante de producción, fotógrafo (foto fija), figurinistas, jefes de sonido y ayudantes de dirección.</td>
+          <td class="cuerpo_tabla_centro">5</td>
+          <td class="cuerpo_tabla_centro">265.410</td>
+        </tr>
+        <tr>
+          <td class="cuerpo_tabla_izq">Ayudantes de operador, ayudantes maquilladores, segundos ayudantes de producción, secretarios de rodaje, ayudantes decoradores, peluqueros, ayudantes de peluquería, ayudantes de sonido, secretario de producción en rodaje, ayudantes de montaje, auxiliares de dirección, auxiliares de maquillador y auxiliares de producción, comparsería y figuración.</td>
+          <td class="cuerpo_tabla_centro">7</td>
+          <td class="cuerpo_tabla_centro">250.350</td>
+        </tr>
+      </tbody>
+    </table>
+    <p class="parrafo_2">Conforme a lo previsto en el artículo 91, apartado dos, número 5.1, de la Ley 49/1998, de 30 de diciembre, de Presupuestos Generales del Estado para 1999, así como en el número 4 del artículo 32 del Reglamento General sobre Cotización y Liquidación de otros Derechos de la Seguridad Social, el tope máximo de las bases de cotización en razón de las actividades realizadas por un artista, para una o varias empresas, tendrá carácter anual y quedará integrado por la suma de las bases mensuales máximas correspondientes a cada grupo de cotización en que esté encuadrado el artista.</p>
+    <p class="parrafo_2">2. Las bases de cotización a cuenta para determinar la cotización de los artistas, previstas en el párrafo b) del número 5 del artículo 32 del Reglamento General citado en el número anterior, serán, a partir del 1 de enero de 1999 y para cada grupo de cotización, las siguientes:</p>
+    <table class="tabla">
+      <thead>
+        <tr>
+          <th class="cabeza_tabla">Grupo de cotización</th>
+          <th class="cabeza_tabla">Pesetas/día</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td class="cuerpo_tabla_centro">1</td>
+          <td class="cuerpo_tabla_centro">11.328</td>
+        </tr>
+        <tr>
+          <td class="cuerpo_tabla_centro">2</td>
+          <td class="cuerpo_tabla_centro">11.328</td>
+        </tr>
+        <tr>
+          <td class="cuerpo_tabla_centro">3</td>
+          <td class="cuerpo_tabla_centro">9.601</td>
+        </tr>
+        <tr>
+          <td class="cuerpo_tabla_centro">4</td>
+          <td class="cuerpo_tabla_centro">8.723</td>
+        </tr>
+        <tr>
+          <td class="cuerpo_tabla_centro">5</td>
+          <td class="cuerpo_tabla_centro">8.723</td>
+        </tr>
+        <tr>
+          <td class="cuerpo_tabla_centro">7</td>
+          <td class="cuerpo_tabla_centro">8.228</td>
+        </tr>
+      </tbody>
+    </table>
+    <p class="articulo">Artículo 12. Cotización de los profesionales taurinos.</p>
+    <p class="parrafo">1. De conformidad con lo dispuesto en el artículo 91 de la Ley 49/1998, de 30 de diciembre, de Presupuestos Generales del Estado para 1999, las bases máximas de cotización por contingencias comunes de los profesionales taurinos serán, a partir del 1 de enero de 1999, las siguientes:</p>
+    <table class="tabla">
+      <thead>
+        <tr>
+          <th class="cabeza_tabla">Categoría profesional</th>
+          <th class="cabeza_tabla">Grupo cotización</th>
+          <th class="cabeza_tabla">Pesetas/mes</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td class="cuerpo_tabla_izq">Matadores de toros y rejoneadores, clasificados en los grupos «A» y «B».</td>
+          <td class="cuerpo_tabla_centro">1</td>
+          <td class="cuerpo_tabla_centro">399.780</td>
+        </tr>
+        <tr>
+          <td class="cuerpo_tabla_izq">Matadores de toros y rejoneadores, clasificados en el grupo «C».</td>
+          <td class="cuerpo_tabla_centro">3</td>
+          <td class="cuerpo_tabla_centro">376.890</td>
+        </tr>
+        <tr>
+          <td class="cuerpo_tabla_izq">Picadores y banderilleros que acompañan a matadores de toros del grupo «A».</td>
+          <td class="cuerpo_tabla_centro">2</td>
+          <td class="cuerpo_tabla_centro">388.200</td>
+        </tr>
+        <tr>
+          <td class="cuerpo_tabla_izq">Restantes picadores y banderilleros.</td>
+          <td class="cuerpo_tabla_centro">3</td>
+          <td class="cuerpo_tabla_centro">376.890</td>
+        </tr>
+        <tr>
+          <td class="cuerpo_tabla_izq">Mozos de estoque y ayudantes, puntilleros, novilleros y toreros cómicos.</td>
+          <td class="cuerpo_tabla_centro">7</td>
+          <td class="cuerpo_tabla_centro">284.910</td>
+        </tr>
+      </tbody>
+    </table>
+    <p class="parrafo_2">Conforme a lo previsto en el artículo 91, apartado dos, número 6.1, de la Ley 49/1998, de 30 de diciembre, de Presupuestos Generales del Estado para 1999, y en el número 4 del artículo 33 del Reglamento General sobre Cotización y Liquidación de otros Derechos de la Seguridad Social, el tope máximo de las bases de cotización para los profesionales taurinos tendrá carácter anual y quedará integrado por la suma de las bases máximas mensuales correspondientes a cada grupo de cotización en el que cada categoría profesional esté encuadrada.</p>
+    <p class="parrafo">2. Los profesionales taurinos que, en 31 de diciembre de 1998, vinieran cotizando por una base de cotización que exceda de la prevista en el número anterior, podrán seguir manteniendo aquélla o incrementarla en el mismo porcentaje en que hayan aumentado las bases máximas de cotización en el Régimen General de la Seguridad Social.</p>
+    <p class="parrafo">La parte de cuota que corresponda al exceso de la base de cotización elegida, a que se refiere el párrafo anterior, sobre la base máxima de cotización establecida para cada grupo de cotización, correrá a cargo exclusivo del propio profesional taurino.</p>
+    <p class="parrafo">3. Las bases de cotización a cuenta para determinar la cotización por los profesionales taurinos, previstas en el artículo 33, número 5, apartado b), del Reglamento General sobre Cotización y Liquidación de otros Derechos de la Seguridad Social, serán, a partir del 1 de enero de 1999 y para cada grupo de cotización, las siguientes:</p>
+    <table class="tabla">
+      <thead>
+        <tr>
+          <th class="cabeza_tabla">Grupo de cotización</th>
+          <th class="cabeza_tabla">Pesetas/día</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td class="cuerpo_tabla_centro">1</td>
+          <td class="cuerpo_tabla_centro">128.000</td>
+        </tr>
+        <tr>
+          <td class="cuerpo_tabla_centro">2</td>
+          <td class="cuerpo_tabla_centro">116.000</td>
+        </tr>
+        <tr>
+          <td class="cuerpo_tabla_centro">3</td>
+          <td class="cuerpo_tabla_centro">85.000</td>
+        </tr>
+        <tr>
+          <td class="cuerpo_tabla_centro">7</td>
+          <td class="cuerpo_tabla_centro">42.000</td>
+        </tr>
+      </tbody>
+    </table>
+    <p class="seccion">Sección 2.ª Régimen Especial Agrario</p>
+    <p class="articulo">Artículo 13. Bases y tipos de cotización.</p>
+    <p class="parrafo">1. A partir del 1 de enero de 1999, el tipo de cotización de los trabajadores por cuenta ajena será el 11,5 por 100 y el de los trabajadores por cuenta propia el 18,75 por 100.</p>
+    <p class="parrafo">2. De conformidad con lo establecido en el artículo 91 de la Ley 49/1998, de 30 de diciembre, las bases mensuales y la cuota fija mensual resultante aplicables para los trabajadores por cuenta ajena, serán, a partir del 1 de enero de 1999, las siguientes:</p>
+    <table class="tabla">
+      <thead>
+        <tr>
+          <th class="cabeza_tabla">Grupo de cotización</th>
+          <th class="cabeza_tabla">Categorías profesionales</th>
+          <th>
+            <p class="cabeza_tabla">Base de cotización</p>
+            <p class="cabeza_tabla">—</p>
+            <p class="cabeza_tabla">Pesetas/mes</p>
+          </th>
+          <th>
+            <p class="cabeza_tabla">Cuota fija</p>
+            <p class="cabeza_tabla">—</p>
+            <p class="cabeza_tabla">Pesetas/mes</p>
+          </th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td class="cuerpo_tabla_centro">1</td>
+          <td class="cuerpo_tabla_izq">Ingenieros y Licenciados. Personal de alta dirección no incluido en el artículo 1.3.c) del Estatuto de los Trabajadores.</td>
+          <td class="cuerpo_tabla_centro">125.700</td>
+          <td class="cuerpo_tabla_centro">14.456</td>
+        </tr>
+        <tr>
+          <td class="cuerpo_tabla_centro">2</td>
+          <td class="cuerpo_tabla_izq">Ingenieros Técnicos, Peritos y Ayudantes Titulados.</td>
+          <td class="cuerpo_tabla_centro">104.280</td>
+          <td class="cuerpo_tabla_centro">11.992</td>
+        </tr>
+        <tr>
+          <td class="cuerpo_tabla_centro">3</td>
+          <td class="cuerpo_tabla_izq">Jefes Administrativos y de Taller.</td>
+          <td class="cuerpo_tabla_centro">90.660</td>
+          <td class="cuerpo_tabla_centro">10.426</td>
+        </tr>
+        <tr>
+          <td class="cuerpo_tabla_centro">4</td>
+          <td class="cuerpo_tabla_izq">Ayudantes no Titulados.</td>
+          <td class="cuerpo_tabla_centro">84.150</td>
+          <td class="cuerpo_tabla_centro">9.677</td>
+        </tr>
+        <tr>
+          <td class="cuerpo_tabla_centro">5</td>
+          <td class="cuerpo_tabla_izq">Oficiales Administrativos.</td>
+          <td class="cuerpo_tabla_centro">84.150</td>
+          <td class="cuerpo_tabla_centro">9.677</td>
+        </tr>
+        <tr>
+          <td class="cuerpo_tabla_centro">6</td>
+          <td class="cuerpo_tabla_izq">Subalternos.</td>
+          <td class="cuerpo_tabla_centro">84.150</td>
+          <td class="cuerpo_tabla_centro">9.677</td>
+        </tr>
+        <tr>
+          <td class="cuerpo_tabla_centro">7</td>
+          <td class="cuerpo_tabla_izq">Auxiliares Administrativos.</td>
+          <td class="cuerpo_tabla_centro">84.150</td>
+          <td class="cuerpo_tabla_centro">9.677</td>
+        </tr>
+        <tr>
+          <td class="cuerpo_tabla_centro">8</td>
+          <td class="cuerpo_tabla_izq">Oficiales de primera y segunda.</td>
+          <td class="cuerpo_tabla_centro">84.150</td>
+          <td class="cuerpo_tabla_centro">9.677</td>
+        </tr>
+        <tr>
+          <td class="cuerpo_tabla_centro">9</td>
+          <td class="cuerpo_tabla_izq">Oficiales de tercera y Especialistas.</td>
+          <td class="cuerpo_tabla_centro">84.150</td>
+          <td class="cuerpo_tabla_centro">9.677</td>
+        </tr>
+        <tr>
+          <td class="cuerpo_tabla_centro">10</td>
+          <td class="cuerpo_tabla_izq">Trabajadores mayores de dieciocho años no cualificados.</td>
+          <td class="cuerpo_tabla_centro">84.150</td>
+          <td class="cuerpo_tabla_centro">9.677</td>
+        </tr>
+        <tr>
+          <td class="cuerpo_tabla_centro">11</td>
+          <td class="cuerpo_tabla_izq">Trabajadores menores de dieciocho años, cualquiera que sea su categoría profesional.</td>
+          <td class="cuerpo_tabla_centro">84.150</td>
+          <td class="cuerpo_tabla_centro">9.677</td>
+        </tr>
+      </tbody>
+    </table>
+    <p class="parrafo_2">3. La base de cotización y la cuota fija mensual de los trabajadores por cuenta propia por contingencias comunes serán, a partir del 1 de enero de 1999, las siguientes:</p>
+    <p class="parrafo_2">Base de cotización: 89.490 pesetas/mes.</p>
+    <p class="parrafo">Cuota fija mensual: 16.779 pesetas/mes.</p>
+    <p class="parrafo_2">La cuota fija mensual de los trabajadores por cuenta propia para la cobertura de las contingencias de incapacidad permanente y muerte y supervivencia derivadas de accidentes de trabajo y enfermedades profesionales será, a partir del 1 de enero de 1999, de 895 pesetas.</p>
+    <p class="parrafo">4. Los trabajadores por cuenta propia acogidos a la mejora voluntaria de incapacidad temporal, conforme a lo establecido en el artículo 46 del Reglamento General sobre inscripción de empresas y afiliación, altas, bajas y variaciones de datos de trabajadores en la Seguridad Social, aprobado por Real Decreto 84/1996, de 26 de enero, abonarán mensualmente, y a partir del 1 de enero de 1999, una cuota de 1.969 pesetas, resultantes de aplicar a la base de cotización el tipo del 2,2 por 100 por enfermedad común y accidente no laboral, más otra de 447 pesetas, correspondiente al 0,5 por 100 sobre dicha base, por accidentes de trabajo y enfermedades profesionales. Dichas cuotas se ingresarán conjuntamente con las obligatorias.</p>
+    <p class="parrafo">5. Las bases diarias de cotización por jornadas reales, correspondientes a cada uno de los grupos de trabajadores que realicen labores agrarias por cuenta ajena serán, a partir de 1 de enero de 1999, las siguientes:</p>
+    <table class="tabla">
+      <thead>
+        <tr>
+          <th class="cabeza_tabla">Grupo de cotización</th>
+          <th class="cabeza_tabla">Categorías profesionales</th>
+          <th>
+            <p class="cabeza_tabla">Base diaria de cotización</p>
+            <p class="cabeza_tabla">—</p>
+            <p class="cabeza_tabla">Pesetas</p>
+          </th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td class="cuerpo_tabla_centro">1</td>
+          <td class="cuerpo_tabla_izq">Ingenieros y Licenciados. Personal de alta dirección no incluido en el artículo 1.3.c) del Estatuto de los Trabajadores.</td>
+          <td class="cuerpo_tabla_centro">5.592</td>
+        </tr>
+        <tr>
+          <td class="cuerpo_tabla_centro">2</td>
+          <td class="cuerpo_tabla_izq">Ingenieros técnicos, Peritos y Ayudantes titulados.</td>
+          <td class="cuerpo_tabla_centro">4.638</td>
+        </tr>
+        <tr>
+          <td class="cuerpo_tabla_centro">3</td>
+          <td class="cuerpo_tabla_izq">Jefes Administrativos y de Taller.</td>
+          <td class="cuerpo_tabla_centro">4.032</td>
+        </tr>
+        <tr>
+          <td class="cuerpo_tabla_centro">4</td>
+          <td class="cuerpo_tabla_izq">Ayudantes no titulados.</td>
+          <td class="cuerpo_tabla_centro">3.743</td>
+        </tr>
+        <tr>
+          <td class="cuerpo_tabla_centro">5</td>
+          <td class="cuerpo_tabla_izq">Oficiales Administrativos.</td>
+          <td class="cuerpo_tabla_centro">3.743</td>
+        </tr>
+        <tr>
+          <td class="cuerpo_tabla_centro">6</td>
+          <td class="cuerpo_tabla_izq">Subalternos.</td>
+          <td class="cuerpo_tabla_centro">3.743</td>
+        </tr>
+        <tr>
+          <td class="cuerpo_tabla_centro">7</td>
+          <td class="cuerpo_tabla_izq">Auxiliares Administrativos.</td>
+          <td class="cuerpo_tabla_centro">3.743</td>
+        </tr>
+        <tr>
+          <td class="cuerpo_tabla_centro">8</td>
+          <td class="cuerpo_tabla_izq">Oficiales de primera y segunda.</td>
+          <td class="cuerpo_tabla_centro">3.743</td>
+        </tr>
+        <tr>
+          <td class="cuerpo_tabla_centro">9</td>
+          <td class="cuerpo_tabla_izq">Oficiales de tercera y Especialistas.</td>
+          <td class="cuerpo_tabla_centro">3.743</td>
+        </tr>
+        <tr>
+          <td class="cuerpo_tabla_centro">10</td>
+          <td class="cuerpo_tabla_izq">Trabajadores mayores de dieciocho años no cualificados.</td>
+          <td class="cuerpo_tabla_centro">3.743</td>
+        </tr>
+        <tr>
+          <td class="cuerpo_tabla_centro">11</td>
+          <td class="cuerpo_tabla_izq">Trabajadores menores de dieciocho años, cualquiera que sea su categoría profesional.</td>
+          <td class="cuerpo_tabla_centro">3.743</td>
+        </tr>
+      </tbody>
+    </table>
+    <p class="parrafo_2">La cotización por cada jornada real se obtendrá aplicando el 15,5 por 100 a la base de cotización señalada en el cuadro anterior.</p>
+    <p class="parrafo">6. En la cotización por accidentes de trabajo y enfermedades profesionales se estará a lo establecido en el Real Decreto 2930/1979, de 29 de diciembre.</p>
+    <p class="parrafo">De conformidad con lo establecido en el artículo 91 de la Ley 49/1998, de 30 de diciembre, las empresas que, con anterioridad al 26 de enero de 1996, viniesen cotizando por la modalidad de cuotas por hectáreas podrán mantener, durante el ejercicio 1999, dicha modalidad de cotización.</p>
+    <p class="parrafo">7. En el supuesto de trabajadores por cuenta ajena del Régimen Especial Agrario de la Seguridad Social, en situación de desempleo, el Instituto Nacional de Empleo consignará el importe de la cotización a su cargo, que se deducirá de la cuota a satisfacer por aquéllos en el Boletín de Cotización TC-1/9, aprobado por Resolución de la Dirección General de la Tesorería General de la Seguridad Social, de 3 de enero de 1997.</p>
+    <p class="seccion">Sección 3.ª Régimen Especial de los Trabajadores por Cuenta Propia o Autónomos</p>
+    <p class="articulo">Artículo 14. Bases y tipos de cotización.</p>
+    <p class="parrafo">A partir de 1 de enero de 1999, el tipo y las bases de cotización a este Régimen Especial serán los siguientes:</p>
+    <p class="parrafo_2">1. Tipo de cotización: El 28,3 por 100.</p>
+    <p class="parrafo">No obstante, cuando el trabajador por cuenta propia o autónomo haya optado por no acogerse a la cobertura de la protección por incapacidad temporal, el tipo de cotización será el 26,5 por 100.</p>
+    <p class="parrafo">2. Bases de cotización:</p>
+    <p class="parrafo_2">2.1 Base mínima de cotización: 113.340 pesetas mensuales.</p>
+    <p class="parrafo">2.2 Base máxima de cotización: 399.780 pesetas mensuales.</p>
+    <p class="parrafo_2">3. La base de cotización para los trabajadores que, en 1 de enero de 1999, sean menores de cincuenta años de edad, será la elegida por éstos, dentro de los límites comprendidos entre las bases mínima y máxima, redondeada a múltiplo de 3.000.</p>
+    <p class="parrafo">4. Los trabajadores cuya alta en el Régimen Especial de la Seguridad Social de los Trabajadores por Cuenta Propia o Autónomos se haya practicado de oficio, como consecuencia, a su vez, de una baja de oficio en el Régimen General de la Seguridad Social o en otro Régimen de trabajadores por cuenta ajena, podrán optar, cualquiera que sea su edad en el momento de causar alta, entre mantener la base de cotización por la que venían cotizando en el Régimen en que causaron baja, redondeada a múltiplo de 3.000, o elegir una base de cotización aplicando las reglas generales previstas, a tales efectos, en aquel Régimen Especial.</p>
+    <p class="parrafo">5. Sin perjuicio de lo establecido en el número anterior, y de conformidad con lo establecido en el artículo 91 de la Ley 49/1998, de 30 de diciembre, los trabajadores que, en 1 de enero de 1999, tengan cumplida la edad de cincuenta o más años podrán elegir entre la base mínima que se establece en el número 2.1 de este artículo o la que deseen, hasta un límite máximo de 213.000 pesetas mensuales, salvo que con anterioridad vinieran cotizando por una base de cuantía superior, en cuyo caso, podrán mantener dicha base de cotización o incrementarla, como máximo, en el mismo porcentaje en que haya aumentado la base máxima de cotización a este Régimen.</p>
+    <p class="parrafo">6. Si la cantidad resultante del redondeo a que se refieren los números anteriores fuese superior a la base máxima de cotización o inferior a la base mínima, fijadas en el número 2 de este artículo, se tomará la base máxima o mínima, respectivamente.</p>
+    <p class="seccion">Sección 4.ª Régimen Especial de los Empleados de Hogar</p>
+    <p class="articulo">Artículo 15. Base y tipo de cotización.</p>
+    <p class="parrafo">El tipo y la base de cotización a este Régimen Especial de la Seguridad Social serán, a partir, de 1 de enero de 1999, los siguientes:</p>
+    <p class="parrafo_2">Base de cotización: 84.150 pesetas mensuales.</p>
+    <p class="parrafo">Tipo de cotización: 22 por 100.</p>
+    <p class="parrafo_2">Cuando, de conformidad con la normativa vigente, proceda la distribución del tipo de cotización señalado anteriormente, ésta se realizará de la siguiente forma: A cargo del empleador el 18,3 por 100 y del empleado de hogar el 3,7 por 100. Cuando el empleado de hogar preste sus servicios con carácter parcial o discontinuo a uno o más empleadores, será de su exclusivo cargo el tipo de cotización señalado anteriormente.</p>
+    <p class="seccion">Sección 5.ª Régimen Especial de la Seguridad Social de los Trabajadores del Mar</p>
+    <p class="articulo">Artículo 16. Normas aplicables.</p>
+    <p class="parrafo">De conformidad con lo establecido en el artículo 91, apartado seis, de la Ley 49/1998, de 30 de diciembre, lo previsto en la sección 1.a de este capítulo será de aplicación al Régimen Especial de la Seguridad Social de los Trabajadores del Mar, sin perjuicio, en su caso y para la cotización por contingencias comunes, de lo dispuesto en la Orden de 22 de noviembre de 1974, y de lo establecido para la cotización de los trabajadores incluidos en los grupos segundo y tercero, a los que se refiere el artículo 19.5 del texto refundido de las Leyes 116/1969, de 30 de diciembre, y 24/1972, de 21 de junio, aprobado por Decreto 2864/1974, de 30 de agosto.</p>
+    <p class="seccion">Sección 6.ª Coeficientes reductores de la cotización aplicables a las empresas excluidas de alguna contingencia y a las empresas colaboradoras</p>
+    <p class="articulo">Artículo 17. Coeficientes aplicables a las empresas excluidas de alguna contingencia.</p>
+    <p class="parrafo">Desde el 1 de enero de 1999, los coeficientes reductores que han de aplicarse a las cuotas devengadas por las empresas excluidas de alguna contingencia serán los siguientes:</p>
+    <p class="parrafo_2">a) En las empresas excluidas de la contingencia de protección a la familia, el coeficiente será: 0,005, del que será por cuenta de la empresa el 0,004, y por cuenta del trabajador, el 0,001.</p>
+    <p class="parrafo">b) En las empresas excluidas de las contingencias de jubilación y de incapacidad permanente y muerte y supervivencia, derivadas de enfermedad común y accidente no laboral, el coeficiente será: 0,758, del que será por cuenta de la empresa el 0,632, y por cuenta del trabajador el 0,126.</p>
+    <p class="parrafo">c) En las empresas excluidas de la contingencia de incapacidad temporal derivada de enfermedad común o accidente no laboral, el coeficiente será el: 0,05, del que será el 0,04 por cuenta de la empresa, y el 0,01 por cuenta del trabajador.</p>
+    <p class="parrafo">d) En las empresas excluidas de la contingencia de asistencia sanitaria por enfermedad común, maternidad y accidente no laboral, el coeficiente será: 0,085, corriendo a cargo de la empresa el 0,071, y por cuenta del trabajador el 0,014.</p>
+    <p class="parrafo">e) En las empresas excluidas de la contingencia de asistencia sanitaria en las que, asimismo, se asuman los gastos derivados de la prestación farmacéutica, se reducirá, además del coeficiente 0,085, el coeficiente 0,03, del que el 0,025 será por cuenta de la empresa, y el 0,005 por cuenta del trabajador.</p>
+    <p class="articulo">Artículo 18. Coeficientes aplicables a las empresas autorizadas a colaborar voluntariamente en la gestión de la Seguridad Social.</p>
+    <p class="parrafo">1. De acuerdo con lo establecido en los artículos 9 y 15 ter, apartado 2, de la Orden ministerial de 25 de noviembre de 1966, por la que se regula la colaboración de las empresas en la gestión del Régimen General de la Seguridad Social, desde el día 1 de enero de 1999, el coeficiente reductor aplicable a las empresas autorizadas para colaborar voluntariamente en la gestión de la prestación económica de incapacidad temporal derivada de enfermedad común o accidente no laboral, en las modalidades previstas en el artículo 77.1, letras b) y d), de la Ley General de la Seguridad Social, será el 0,05 sobre la cuota que les correspondería satisfacer de no existir la colaboración.</p>
+    <p class="parrafo">2. La compensación económica por la gestión de la prestación de asistencia sanitaria que deben percibir las empresas acogidas a la modalidad de colaboración establecida en el artículo 77.1.b) de la Ley General de la Seguridad Social, será la que determine la Administración Sanitaria, de acuerdo con lo previsto en la disposición transitoria sexta de la Ley 66/1997, de 30 de diciembre, de Medidas Fiscales, Administrativas y del Orden Social, sin que puedan aplicar a estos efectos coeficientes reductores sobre la cuota íntegra de Seguridad Social.</p>
+    <p class="articulo">Artículo 19. Aplicación de los coeficientes reductores.</p>
+    <p class="parrafo">El importe a deducir de la cotización en los supuestos referidos en los artículos anteriores, se determinará multiplicando por los coeficientes señalados o suma de los mismos, en su caso, la cuota íntegra resultante de aplicar el tipo único vigente a las correspondientes bases de cotización.</p>
+    <p class="seccion">Sección 7.ª Financiación de las funciones y actividades atribuidas a las Mutuas de Accidentes de Trabajo y Enfermedades Profesionales de la Seguridad Social en relación con la cobertura de la prestación económica de incapacidad temporal</p>
+    <p class="articulo">Artículo 20. Determinación de la fracción de cuota.</p>
+    <p class="parrafo">1. La fracción de cuota a que se refiere el artículo 71.2 del Reglamento General sobre colaboración de las Mutuas de Accidentes de Trabajo y Enfermedades Profesionales de la Seguridad Social, aprobado por Real Decreto 1993/1995, de 7 de diciembre, que deben percibir las citadas entidades colaboradoras para la financiación de la cobertura de la prestación económica de incapacidad temporal derivada de contingencias comunes de los trabajadores al servicio de aquellas de sus empresas asociadas que hayan optado por formalizar esta cobertura con las mismas, se determinará, para el ejercicio de 1999, aplicando el coeficiente del 0,055 a la cuota íntegra obtenida para dichas empresas como resultado de aplicar el tipo único vigente de cotización por contingencias comunes a las correspondientes bases de cotización.</p>
+    <p class="parrafo">2. La fracción de cuota prevista en el artículo 76.2 del Reglamento de colaboración citado en el número anterior, que deben percibir las Mutuas de Accidentes de Trabajo y Enfermedades Profesionales de la Seguridad Social para la financiación de la cobertura de la prestación económica por incapacidad temporal de los trabajadores incluidos en el Régimen Especial de los Trabajadores por Cuenta Propia o Autónomos y de los trabajadores por cuenta propia incluidos en el Régimen Especial Agrario de la Seguridad Social, se fija para el ejercicio de 1999:</p>
+    <p class="parrafo_2">En el Régimen Especial de los Trabajadores por Cuenta Propia o Autónomos, en el resultado de aplicar el tipo del 1,8 por 100 a las correspondientes bases de cotización.</p>
+    <p class="parrafo">En el Régimen Especial Agrario de la Seguridad Social, en una cuantía fija mensual de 1.969 pesetas por contingencias comunes y de 447 pesetas por contingencias profesionales.</p>
+    <p class="seccion">Sección 8.ª Coeficientes aplicables para determinar la cotización en los supuestos de Convenio Especial y otras situaciones asimiladas a la de alta</p>
+    <p class="articulo">Artículo 21. Coeficientes aplicables.</p>
+    <p class="parrafo">En el Convenio Especial y otras situaciones asimiladas a la de alta, se aplicarán, a partir de 1 de enero de 1999, los siguientes coeficientes:</p>
+    <p class="parrafo_2">a) Cuando el Convenio Especial tenga por objeto la cobertura de todas las prestaciones derivadas de contingencias comunes a excepción de los subsidios por incapacidad temporal y maternidad, el 0,94.</p>
+    <p class="parrafo">b) Cuando el Convenio Especial se hubiera suscrito con anterioridad a 1 de enero de 1998 y tenga por objeto la cobertura de las prestaciones de jubilación, incapacidad permanente y muerte y supervivencia, derivadas de contingencias comunes, y servicios sociales, el 0,77.</p>
+    <p class="parrafo">c) En los supuestos de Convenio Especial suscrito con anterioridad a 1 de enero de 1998 por trabajadores contratados a tiempo parcial y por trabajadores que reduzcan la jornada por cuidado de menor o minusválido, el 0,77. Si el Convenio Especial se hubiera suscrito con posterioridad a 1 de enero de 1998, en los indicados supuestos o durante la situación de alta especial motivada por huelga legal o cierre patronal, el 0,94.</p>
+    <p class="parrafo">d) En los supuestos regulados por el artículo 11 de la Orden de 18 de julio de 1991 y en la Orden de 4 de agosto de 1992, sobre suscripción de Convenio Especial por trabajadores perceptores del subsidio de desempleo con derecho a cotización por la contingencia de jubilación:</p>
+    <p class="parrafo_2">Por la totalidad de la base de cotización elegida por el interesado, para la cobertura de las contingencias de incapacidad permanente, muerte y supervivencia y servicios sociales, el 0,29.</p>
+    <p class="parrafo">Por la diferencia entre dicha base de cotización elegida y aquélla por la que cotice en cada momento el Instituto Nacional de Empleo, para la cobertura de la contingencia de jubilación, el 0,56.</p>
+    <p class="parrafo_2">e) En los Convenios Especiales regulados por el Real Decreto 2805/1979, de 7 de diciembre, sobre inclusión en el Régimen General de la Seguridad Social de los españoles no residentes en territorio nacional que ostenten la condición de funcionarios o empleados de organizaciones internacionales intergubernamentales, el 0,94.</p>
+    <p class="parrafo">f) En los supuestos de Convenio Especial suscrito por quienes pasen a prestar servicios en la Administración de la Unión Europea para la cobertura de las prestaciones por incapacidad permanente, el 0,43.</p>
+    <p class="parrafo">g) En los Convenios Especiales regulados por el Real Decreto 996/1986, de 25 de abril, por el que se regula la suscripción de Convenio Especial de emigrantes e hijos de emigrantes, el 0,77.</p>
+    <p class="articulo">Artículo 22. Determinación de la cuota.</p>
+    <p class="parrafo">Para determinar la cotización en los supuestos señalados en el artículo anterior, se actuará de la siguiente forma:</p>
+    <p class="parrafo_2">a) Se calculará la cuota íntegra aplicando a la base de cotización que corresponda el tipo único de cotización vigente en el Régimen General.</p>
+    <p class="parrafo">b) El resultado obtenido se multiplicará por el coeficiente que en cada caso corresponda, constituyendo el producto que resulte la cuota a ingresar.</p>
+    <p class="seccion">Sección 9.ª Cotización por asistencia sanitaria en supuestos especiales</p>
+    <p class="articulo">Artículo 23. Determinación de las cuotas.</p>
+    <p class="parrafo">a) La cuota de asistencia médico-farmacéutica por enfermedad común que corresponde satisfacer a los colectivos ajenos y en aplicación de Convenios Internacionales, salvo las excepciones que pudieran contenerse en los mismos, será, a partir del 1 de enero de 1999, de 11.760 pesetas mensuales.</p>
+    <p class="parrafo">La cuota por asistencia médico-farmacéutica por accidente de trabajo y enfermedad profesional, en los supuestos a que se refiere el párrafo anterior, se fija, a partir del 1 de enero de 1999, en 630 pesetas mensuales.</p>
+    <p class="parrafo">La Tesorería General de la Seguridad Social aplicará a los conciertos en vigor y a los que se suscriban, a partir del 1 de enero de 1999, la cuota o fracción de cuota, en función de la prestación que en cada uno de ellos se establezca.</p>
+    <p class="parrafo">La cuota fijada en los párrafos anteriores será de aplicación, a partir del 1 de enero de 1999, en los Convenios Especiales previstos en la Orden de 18 de febrero de 1981, por la que se establece el Convenio en materia de asistencia sanitaria en el Régimen General de la Seguridad Social en favor de los españoles emigrantes que retornen al territorio nacional, en el Real Decreto 1564/1998, de 17 de julio, por el que se regula el Convenio Especial de asistencia sanitaria a favor de los trabajadores españoles que realizan una actividad por cuenta propia en el extranjero, y en el Real Decreto 1658/1998, de 24 de julio, por el que se regula el Convenio Especial en materia de asistencia sanitaria en el Régimen General de la Seguridad Social en favor de los españoles residentes en territorio nacional que ostenten la condición de funcionarios o empleados de organizaciones internacionales intergubernamentales.</p>
+    <p class="parrafo">b) A partir del 1 de enero de 1999, se fija en 5.987 pesetas mensuales, por beneficiario, la cuota en concepto de asistencia médico-farmacéutica y servicios sociales en los supuestos previstos en el Decreto 670/1976, de 5 de marzo; en la Ley 5/1979, de 18 de septiembre; en la Ley 35/1980, de 26 de junio; en la Ley 6/1982, de 29 de marzo; y en el título II de la Ley 37/1984, de 22 de octubre; supuestos todos ellos a los que se refiere el artículo 54 de la Ley 37/1988, de 28 de diciembre, de Presupuestos Generales del Estado para 1989.</p>
+    <p class="parrafo">c) La cuota que corresponde satisfacer en concepto de asistencia sanitaria, en favor de los trabajadores emigrantes y sus familiares residentes en el territorio nacional a que se refiere el Decreto 1075/1970, de 9 de abril, será, a partir del 1 de enero de 1999, de 7.544 pesetas, de la que el Ministerio de Trabajo y Asuntos Sociales se reintegrará, a cargo del trabajador, 1.144 pesetas.</p>
+    <p class="seccion">Sección 10. Coeficientes aplicables para determinar las aportaciones a cargo de las Mutuas de Accidentes de Trabajo y Enfermedades Profesionales de la Seguridad Social y empresas colaboradoras para el sostenimiento de los Servicios Comunes y Sociales</p>
+    <p class="articulo">Artículo 24. Coeficientes aplicables.</p>
+    <p class="parrafo">1. Las aportaciones de las Mutuas de Accidentes de Trabajo y Enfermedades Profesionales de la Seguridad Social al sostenimiento de los Servicios Comunes y Sociales de la Seguridad Social, a que se refiere el artículo 75 del Reglamento General sobre Cotización y Liquidación de otros Derechos de la Seguridad Social, aprobado por Real Decreto 2064/1995, de 22 de diciembre, se determinarán aplicando el coeficiente del 26,40 por 100.</p>
+    <p class="parrafo">La Tesorería General de la Seguridad Social aplicará el coeficiente señalado en el apartado anterior sobre las cuotas ingresadas que correspondan a cada una de las Mutuas afectadas, una vez descontada la parte relativa al reaseguro obligatorio.</p>
+    <p class="parrafo">2. Se fija en el 31,30 por 100 el coeficiente para determinar la cantidad que deben ingresar las empresas autorizadas a colaborar en la gestión de la asistencia sanitaria e incapacidad temporal derivadas de las contingencias de accidentes de trabajo y enfermedades profesionales, en concepto de aportación al sostenimiento de los Servicios Comunes y Sociales de la Seguridad Social y de contribución a los demás gastos generales y a las exigencias de solidaridad nacional.</p>
+    <p class="parrafo">El citado coeficiente se aplicará a las cuotas de accidentes de trabajo y enfermedades profesionales recaudadas por incapacidad permanente y muerte y supervivencia.</p>
+    <p class="seccion">Sección 11. Coeficientes aplicables para determinar la cotización en supuestos de desempleo de nivel asistencial</p>
+    <p class="articulo">Artículo 25. Determinación de los coeficientes.</p>
+    <p class="parrafo">Para determinar la cotización que corresponda efectuar por los trabajadores beneficiarios del subsidio de desempleo, a que se refiere el artículo 218 del texto Refundido de la Ley General de la Seguridad Social, se aplicarán los siguientes coeficientes reductores, a deducir de la cuota íntegra resultante:</p>
+    <p class="parrafo_2">a) En los supuestos previstos en el número 1 de dicho precepto, el 0,69.</p>
+    <p class="parrafo">b) En los supuestos previstos en los números 2 y 3 del mismo artículo, el 0,35.</p>
+    <p class="capitulo_num">CAPÍTULO II</p>
+    <p class="capitulo_tit">Cotización para Desempleo, Fondo de Garantía Salarial y Formación Profesional</p>
+    <p class="articulo">Artículo 26. Bases y tipos de cotización.</p>
+    <p class="parrafo">1. La base de cotización para Desempleo, Fondo de Garantía Salarial y Formación Profesional, en todos los Regímenes de la Seguridad Social que tengan cubiertas tales contingencias, a excepción del Régimen Especial Agrario, será la correspondiente a las contingencias de accidentes de trabajo y enfermedades profesionales.</p>
+    <p class="parrafo">Con independencia de su inclusión en la base de cotización por desempleo, en el cálculo de la base reguladora de la prestación se excluirá la retribución por horas extraordinarias, según dispone el apartado 1 del artículo 211 del texto refundido de la Ley General de la Seguridad Social.</p>
+    <p class="parrafo">2. Los tipos de cotización para Desempleo, Fondo de Garantía Salarial y Formación Profesional serán, a partir de 1 de enero de 1999, los siguientes:</p>
+    <p class="parrafo_2">2.1 Desempleo:</p>
+    <p class="parrafo_2">2.1.1 Contratación indefinida, incluidos los contratos indefinidos a tiempo parcial y fijos discontinuos, así como la contratación de duración determinada en las modalidades de contrato formativo de trabajo en prácticas, de relevo, de interinidad excepto los bonificados al amparo del Real Decreto-ley 11/1998, de 4 de septiembre, y contratos, cualquiera que sea la modalidad utilizada, realizados con trabajadores discapacitados que tengan reconocida una disminución de su capacidad física o psíquica no inferior al 33 por 100: 7,8 por 100, del que el 6,2 por 100 será a cargo de la empresa y el 1,6 por 100, a cargo del trabajador.</p>
+    <p class="parrafo">2.1.2 Contratación de duración determinada:</p>
+    <p class="parrafo_2">2.1.2.1 Contratación de duración determinada a tiempo completo: 8,3 por 100, del que el 6,7 por 100 será a cargo del empresario y el 1,6 por 100, a cargo del trabajador.</p>
+    <p class="parrafo">2.1.2.2 Contratación de duración determinada a tiempo parcial: 9,3 por 100, del que el 7,7 por 100 será a cargo del empresario y el 1,6 por 100, a cargo del trabajador.</p>
+    <p class="parrafo_2">Cuando la contratación de duración determinada, a tiempo completo o parcial, se realice por empresas de trabajo temporal para poner a disposición de las empresas usuarias a los trabajadores contratados: 9,3 por 100, del que el 7,7 por 100 será a cargo del empresario y el 1,6 por 100, a cargo del trabajador.</p>
+    <p class="parrafo">Si el contrato de puesta a disposición se realiza con un trabajador minusválido, se aplicará el tipo previsto en el apartado 2.1.1 anterior.</p>
+    <p class="parrafo_2">2.1.3 Transformación de la contratación de duración determinada en contratación de duración indefinida.</p>
+    <p class="parrafo">Cuando el contrato de duración determinada, a tiempo completo o parcial, se transforme en un contrato de duración indefinida, se aplicará el tipo de cotización previsto en el apartado 2.1.1 anterior desde el día de la fecha de la transformación.</p>
+    <p class="parrafo">2.1.4 Socios trabajadores de cooperativas de trabajo asociado: Los socios trabajadores de cooperativas de trabajo asociado incluidos en Regímenes de Seguridad Social que tienen prevista la cotización por desempleo cotizarán al tipo previsto en el apartado 2.1.1 anterior.</p>
+    <p class="parrafo_2">2.2 Fondo de Garantía Salarial: El 0,4 por 100, a cargo de la empresa.</p>
+    <p class="parrafo">2.3 Formación Profesional: El 0,7 por 100, del que el 0,6 por 100 será a cargo de la empresa, y el 0,1 por 100, a cargo del trabajador.</p>
+    <p class="articulo">Artículo 27. Bases y tipos en el Régimen Especial Agrario de la Seguridad Social.</p>
+    <p class="parrafo">1. La cotización para la contingencia de Desempleo de los trabajadores por cuenta ajena de carácter fijo, incluidos en el Régimen Especial Agrario de la Seguridad Social, se obtendrá aplicando a la base mensual de cotización por jornadas reales, fijada en el número 5 del artículo 13 de la presente Orden, el 7,8 por 100, del que el 6,2 por 100 será a cargo de la empresa y el 1,6 por 100, a cargo del trabajador.</p>
+    <p class="parrafo">2. La cotización a favor del Fondo de Garantía Salarial de los trabajadores por cuenta ajena, incluidos en el Régimen Especial citado en el número anterior, se obtendrá aplicando a la base mensual de cotización por jornadas reales el 0,4 por 100, a cargo exclusivo de la empresa.</p>
+    <p class="articulo">Artículo 28. Normas aplicables en el Régimen Especial de los Trabajadores del Mar.</p>
+    <p class="parrafo">En el Régimen Especial de la Seguridad Social de los Trabajadores del Mar, a la base de cotización para Desempleo, determinada conforme a lo dispuesto en el artículo 26 de la presente Orden, le serán de aplicación los coeficientes correctores a los que se refieren el número 6 del artículo 19 del texto refundido aprobado por Decreto 2864/1974, de 30 de agosto, y la Orden de 22 de noviembre de 1974, sin perjuicio de lo señalado en el artículo 16 de esta Orden.</p>
+    <p class="capitulo_num">CAPÍTULO III</p>
+    <p class="capitulo_tit">Cotización en los supuestos de contratos a tiempo parcial</p>
+    <p class="articulo">Artículo 29. Bases de cotización.</p>
+    <p class="parrafo">1. La cotización a la Seguridad Social, Desempleo, Fondo de Garantía Salarial y Formación Profesional derivada de los contratos de trabajo a tiempo parcial, se efectuará en razón de la remuneración efectivamente percibida en función de las horas trabajadas en el mes que se considere.</p>
+    <p class="parrafo">2. Para determinar la base de cotización mensual correspondiente a las contingencias comunes, se aplicarán las siguientes normas:</p>
+    <p class="parrafo_2">Primera.–Se computará la remuneración devengada por las horas ordinarias y complementarias en el mes a que se refiere la cotización, cualquiera que sea su forma o denominación, con independencia de que haya sido satisfecha diaria, semanal o mensualmente.</p>
+    <p class="parrafo">Segunda.–A dicha remuneración se adicionará la parte proporcional que corresponda en concepto de domingos y festivos, pagas extraordinarias y aquellos otros conceptos retributivos que tengan una periodicidad en su devengo superior a la mensual o que no tengan carácter periódico y se satisfagan dentro del ejercicio económico de 1999.</p>
+    <p class="parrafo">Tercera.–La base mensual de cotización, obtenida de la aplicación de las normas anteriores, será redondeada al múltiplo de 3.000 más próximo. En caso de equidistancia, se tomará el inferior.</p>
+    <p class="parrafo">Cuarta.–Si la base de cotización mensual, calculada conforme a las normas anteriores, fuese inferior a las bases mínimas que resulten de lo dispuesto en los artículos 30 y 31 de esta Orden o superior a las máximas establecidas con carácter general para los distintos grupos de categorías profesionales, se tomarán éstas o aquéllas, respectivamente, como bases de cotización.</p>
+    <p class="parrafo_2">3. Para determinar la base de cotización por las contingencias de accidentes de trabajo y enfermedades profesionales, así como para Desempleo, Fondo de Garantía Salarial y Formación Profesional, se computará, asimismo, la remuneración correspondiente a las horas extraordinarias realizadas motivadas por fuerza mayor, teniéndose en cuenta las normas primera, segunda y tercera del número anterior. En ningún caso, la base así obtenida podrá ser superior, a partir de 1 de enero de 1999, al tope máximo señalado en el número 1 del artículo 2, ni inferior a 403 pesetas por cada hora trabajada.</p>
+    <p class="parrafo">Con independencia de su inclusión en la base de cotización por desempleo, en el cálculo de la base reguladora de la prestación se excluirá la retribución por estas horas extraordinarias, según dispone el apartado 1 del artículo 211 del texto refundido de la Ley General de la Seguridad Social.</p>
+    <p class="parrafo">4. Conforme a lo dispuesto en el artículo 91 de la Ley 49/1998, de 30 de diciembre, la remuneración que obtengan los trabajadores a tiempo parcial por el concepto de horas extraordinarias motivadas por fuerza mayor a las que se refiere el artículo 35.3 de la Ley del Estatuto de los Trabajadores queda sujeta a la cotización adicional regulada en el artículo 5 de la presente Orden.</p>
+    <p class="articulo">Artículo 30. Base mínima de cotización mensual.</p>
+    <p class="parrafo">La base mínima mensual de cotización será el resultado de multiplicar el número de horas realmente trabajadas por la base horaria que se establece en el artículo siguiente. Dicho resultado será redondeado al múltiplo de 3.000 más próximo.</p>
+    <p class="articulo">Artículo 31. Bases mínimas por horas.</p>
+    <p class="parrafo">A partir de 1 de enero de 1999, las bases mínimas de cotización por contingencias comunes aplicables a los contratos de trabajo a tiempo parcial serán las siguientes:</p>
+    <table class="tabla">
+      <thead>
+        <tr>
+          <th class="cabeza_tabla">Grupo de cotización</th>
+          <th class="cabeza_tabla">Categorías profesionales</th>
+          <th>
+            <p class="cabeza_tabla">Base mínima por hora</p>
+            <p class="cabeza_tabla">—</p>
+            <p class="cabeza_tabla">Pesetas</p>
+          </th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td class="cuerpo_tabla_centro">1</td>
+          <td class="cuerpo_tabla_izq">Ingenieros y Licenciados. Personal de alta dirección no incluido en el artículo 1.3.c) del Estatuto de los Trabajadores.</td>
+          <td class="cuerpo_tabla_centro">603</td>
+        </tr>
+        <tr>
+          <td class="cuerpo_tabla_centro">2</td>
+          <td class="cuerpo_tabla_izq">Ingenieros Técnicos, Peritos y Ayudantes titulados.</td>
+          <td class="cuerpo_tabla_centro">500</td>
+        </tr>
+        <tr>
+          <td class="cuerpo_tabla_centro">3</td>
+          <td class="cuerpo_tabla_izq">Jefes administrativos y de Taller.</td>
+          <td class="cuerpo_tabla_centro">435</td>
+        </tr>
+        <tr>
+          <td class="cuerpo_tabla_centro">4</td>
+          <td class="cuerpo_tabla_izq">Ayudantes no titulados.</td>
+          <td class="cuerpo_tabla_centro">403</td>
+        </tr>
+        <tr>
+          <td class="cuerpo_tabla_centro">5</td>
+          <td class="cuerpo_tabla_izq">Oficiales administrativos.</td>
+          <td class="cuerpo_tabla_centro">403</td>
+        </tr>
+        <tr>
+          <td class="cuerpo_tabla_centro">6</td>
+          <td class="cuerpo_tabla_izq">Subalternos.</td>
+          <td class="cuerpo_tabla_centro">403</td>
+        </tr>
+        <tr>
+          <td class="cuerpo_tabla_centro">7</td>
+          <td class="cuerpo_tabla_izq">Auxiliares administrativos.</td>
+          <td class="cuerpo_tabla_centro">403</td>
+        </tr>
+        <tr>
+          <td class="cuerpo_tabla_centro">8</td>
+          <td class="cuerpo_tabla_izq">Oficiales de primera y segunda.</td>
+          <td class="cuerpo_tabla_centro">403</td>
+        </tr>
+        <tr>
+          <td class="cuerpo_tabla_centro">9</td>
+          <td class="cuerpo_tabla_izq">Oficiales de tercera y Especialistas.</td>
+          <td class="cuerpo_tabla_centro">403</td>
+        </tr>
+        <tr>
+          <td class="cuerpo_tabla_centro">10</td>
+          <td class="cuerpo_tabla_izq">Trabajadores mayores de dieciocho años no cualificados.</td>
+          <td class="cuerpo_tabla_centro">403</td>
+        </tr>
+        <tr>
+          <td class="cuerpo_tabla_centro">11</td>
+          <td class="cuerpo_tabla_izq">Trabajadores menores de dieciocho años, cualquiera que sea su categoría profesional.</td>
+          <td class="cuerpo_tabla_centro">403</td>
+        </tr>
+      </tbody>
+    </table>
+    <p class="articulo">Artículo 32. Cotización en los supuestos de incapacidad temporal y maternidad.</p>
+    <p class="parrafo">Para la determinación de la base de cotización correspondiente a la situación de incapacidad temporal y a los períodos de disfrute de los descansos por maternidad, se dividirá el importe de las bases de cotización acreditadas en la empresa durante los tres meses inmediatamente anteriores a la fecha del hecho causante entre el número de días efectivamente trabajados y, por tanto, cotizados en dicho período.</p>
+    <p class="parrafo">El importe resultante constituirá la base diaria de cotización, que se aplicará exclusivamente a los días del mes a que se refiere la cotización, en que el trabajador hubiera estado obligado a prestar servicio efectivo en la empresa, caso de no hallarse en dicha situación.</p>
+    <p class="articulo">Artículo 33. Cotización en la situación de pluriempleo.</p>
+    <p class="parrafo">Cuando el trabajador preste sus servicios en dos o más empresas en régimen de contratación a tiempo parcial, cada una de ellas cotizará en razón de la remuneración que le abone. Si la suma de las retribuciones percibidas sobrepasase el tope máximo de cotización a la Seguridad Social, éste se distribuirá en proporción a las abonadas al trabajador en cada una de las empresas.</p>
+    <p class="articulo">Artículo 34. Cotización en el Régimen Especial Agrario en los supuestos de contratos a tiempo parcial.</p>
+    <p class="parrafo">Lo dispuesto en este capítulo no será de aplicación para la determinación de la cotización, en función de las jornadas reales realizadas, de los trabajadores por cuenta ajena incluidos en el campo de aplicación del Régimen Especial Agrario de la Seguridad Social, contratados a tiempo parcial, respecto de los cuales se estará a lo establecido en el número 5 del artículo 13 de la presente Orden.</p>
+    <p class="capitulo_num">CAPÍTULO IV</p>
+    <p class="capitulo_tit">Cotización en los contratos para la formación y de aprendizaje</p>
+    <p class="articulo">Artículo 35. Determinación de las cuotas.</p>
+    <p class="parrafo">1. De conformidad con lo establecido en el apartado diez del artículo 91 de la Ley 49/1998, de 30 de diciembre, de Presupuestos Generales del Estado para 1999, la cotización a la Seguridad Social y demás contingencias protegidas por los trabajadores que hubieran celebrado un contrato para la formación, o de aprendizaje con anterioridad a 17 de mayo de 1997, se efectuará, durante 1999, de acuerdo con lo siguiente:</p>
+    <p class="parrafo_2">a) La cotización a la Seguridad Social consistirá en una cuota única mensual, distribuida de la siguiente forma:</p>
+    <p class="parrafo_2">En los contratos para la formación, 4.667 pesetas por contingencias comunes, de las que 3.891 pesetas corresponderán al empresario y 776 pesetas, al trabajador.</p>
+    <p class="parrafo">En los contratos de aprendizaje, 3.809 pesetas por contingencias comunes, de las que 3.176 pesetas corresponderán al empresario y 633 pesetas, al trabajador.</p>
+    <p class="parrafo">En ambas modalidades de contratos, 535 pesetas por contingencias profesionales, a cargo del empresario, de las que 300 pesetas corresponderán a incapacidad temporal y 235 pesetas a incapacidad permanente, muerte y supervivencia.</p>
+    <p class="parrafo_2">b) La cuota al Fondo de Garantía Salarial será de 298 pesetas/mes, a cargo del empresario.</p>
+    <p class="parrafo">c) A efectos de cotización por Formación Profesional, se abonará una cuota mensual de 165 pesetas, de las que 142 pesetas corresponderán al empresario y 23 pesetas, al trabajador.</p>
+    <p class="parrafo_2">2. Las retribuciones que perciban los trabajadores que hubieran celebrado un contrato para la formación, o de aprendizaje, en concepto de horas extraordinarias, estarán sujetas a la cotización adicional regulada en el artículo 5 de esta Orden.</p>
+    <p class="articulo">Disposición adicional primera. Cotización en los supuestos de abono de salarios con carácter retroactivo.</p>
+    <p class="parrafo">1. Cuando hayan de abonarse salarios con carácter retroactivo, el ingreso de las liquidaciones que hayan de efectuarse a la Seguridad Social, Desempleo, Fondo de Garantía Salarial y Formación Profesional, como consecuencia de los mismos, se realizará en los plazos señalados en el artículo 66.3 de la Orden de 22 de febrero de 1996, por la que se desarrolla el Reglamento General de Recaudación de los Recursos del Sistema de la Seguridad Social, aprobado por el Real Decreto 1637/1995, de 6 de octubre.</p>
+    <p class="parrafo">En dichos supuestos, el ingreso se efectuará mediante la correspondiente liquidación complementaria, a cuyo fin se tomarán las bases, topes, tipos y condiciones vigentes en los meses a que los citados salarios correspondan.</p>
+    <p class="parrafo">2. De igual forma se liquidarán aquellas gratificaciones que no puedan ser objeto de cuantificación anticipada total o parcialmente, a efectos del prorrateo establecido en el artículo 1 de la presente Orden, a cuyo fin las empresas deberán formalizar una liquidación complementaria por las diferencias de cotización relativas a los meses del año ya transcurridos, e incrementar, en la parte que corresponda, las cotizaciones pendientes de ingresar durante el ejercicio económico de 1999.</p>
+    <p class="parrafo">3. Las liquidaciones complementarias a que se refieren los números anteriores se confeccionarán con detalle separado de cada uno de los meses transcurridos.</p>
+    <p class="articulo">Disposición adicional segunda. Cotización por contingencias profesionales en los supuestos de suspensión de la relación laboral o percepción de prestaciones por desempleo parcial.</p>
+    <p class="parrafo">1. La cotización por accidentes de trabajo y enfermedades profesionales por aquellos trabajadores que tengan suspendida la relación laboral por causas económicas, técnicas, organizativas o de producción o derivadas de fuerza mayor, a que se refiere el artículo 47 del texto refundido de la Ley del Estatuto de los Trabajadores, que se encuentren en situación de desempleo total, se efectuará aplicando los porcentajes correspondientes al epígrafe 126 de la tarifa de primas vigente, cualquiera que fuese la categoría profesional y la actividad del trabajador.</p>
+    <p class="parrafo">2. El epígrafe señalado en el número anterior será de aplicación también en los supuestos de trabajadores que vinieran percibiendo prestaciones por desempleo parcial, a cuyo fin aquél se aplicará a la fracción de la base de cotización por dichas contingencias correspondiente a la parte de jornada que dejen de realizar.</p>
+    <p class="articulo">Disposición adicional tercera. Cotización en los supuestos de guarda legal.</p>
+    <p class="parrafo">La cotización por los trabajadores que, por razones de guarda legal y en virtud de lo dispuesto en el número 5 del artículo 37 del texto refundido de la Ley del Estatuto de los Trabajadores, realicen una jornada reducida, se efectuará en función de las retribuciones que perciban sin que, en ningún caso, la base de cotización pueda ser inferior a la cantidad resultante de multiplicar las horas realmente trabajadas en el mes a que se refiere la cotización por las bases mínimas horarias señaladas en el artículo 31 de esta Orden.</p>
+    <p class="articulo">Disposición adicional cuarta. Cotización en el Régimen Especial para la Minería del Carbón.</p>
+    <p class="parrafo">1. En el Régimen Especial para la Minería del Carbón, la cotización por la diferencia que exista, en su caso, entre la base normalizada y la base máxima de la categoría profesional del trabajador de ser aquélla superior, se efectuará aplicando el coeficiente de 0,77.</p>
+    <p class="parrafo">2. La cotización por contingencias comunes, respecto de los trabajadores pertenecientes a categorías o especialidades profesionales de nueva creación, que no tengan asignada la correspondiente base normalizada, y hasta que ésta se determine, se realizará en función de la base de cotización por accidentes de trabajo y enfermedades profesionales.</p>
+    <p class="parrafo">La diferencia que exista, en su caso, entre la base de cotización por accidentes de trabajo y enfermedades profesionales y la base máxima de cotización aplicable al grupo en que esté encuadrada la categoría o especialidad profesional, de ser ésta superior, se efectuará aplicando a dicha diferencia el coeficiente a que se refiere el número 1 anterior.</p>
+    <p class="parrafo">Los criterios anteriores serán también de aplicación a los supuestos de categorías o especialidades profesionales que, habiendo desaparecido, vuelvan a crearse de nuevo.</p>
+    <p class="parrafo">3. La cotización en el Convenio Especial suscrito en el Régimen Especial para la Minería del Carbón, se efectuará del siguiente modo:</p>
+    <p class="parrafo_2">3.1 Categorías o especialidades profesionales que tienen fijada base normalizada de cotización, en el momento de suscripción del Convenio Especial.</p>
+    <p class="parrafo">En los supuestos señalados, se aplicarán las siguientes reglas:</p>
+    <p class="parrafo_2">Primera.–La base inicial de cotización correspondiente al Convenio Especial será la base normalizada vigente en el momento de la suscripción del Convenio, para la categoría o especialidad profesional a la que pertenecía el trabajador. Las sucesivas bases de cotización serán equivalentes a las bases normalizadas que, en cada ejercicio económico, se fijen para la respectiva categoría o especialidad profesional.</p>
+    <p class="parrafo">Segunda.–Si la base normalizada de la categoría o especialidad profesional de que se trate tuviese, en el ejercicio económico correspondiente, un importe inferior a la base del Convenio Especial, ésta permanecerá inalterable hasta que la base normalizada que se fije sea de una cuantía igual o superior a la del Convenio Especial.</p>
+    <p class="parrafo">Tercera.–En el supuesto de que desaparezca la categoría o especialidad profesional a la que perteneció, en su momento, el trabajador que suscribió el Convenio Especial, la base de cotización del Convenio Especial podrá ser actualizada de acuerdo con lo establecido en el número 4 del artículo 6.º de la Orden de 18 de julio de 1991, por la que se regula el Convenio Especial en el sistema de la Seguridad Social, pudiendo incrementarse dicha base, como máximo, en el porcentaje de variación de la base mínima de cotización en el Régimen General.</p>
+    <p class="parrafo">A partir del momento en que vuelva a fijarse la base normalizada de cotización para la categoría o especialidad profesional correspondiente, al crearse de nuevo, la base de cotización en el Convenio Especial será dicha base normalizada, sin perjuicio de lo señalado en la regla segunda.</p>
+    <p class="parrafo_2">3.2 Categorías o especialidades profesionales de nueva creación, que no tienen fijada base normalizada, en el momento de la suscripción del Convenio Especial.</p>
+    <p class="parrafo">En los supuestos indicados, la base de cotización, en el momento de suscripción del Convenio Especial, será la que resulte de aplicar el procedimiento establecido en el apartado b) del número 3 del artículo 6.º de la Orden de 18 de julio de 1991. La base inicial, así determinada, será sustituida por la base normalizada que, para la categoría o especialidad profesional, se fije por el Ministerio de Trabajo y Asuntos Sociales.</p>
+    <p class="parrafo_2">4. A efectos de determinar la cotización por los pensionistas de incapacidad permanente, en los supuestos referidos en los artículos 20 y 22 de la Orden de 3 de abril de 1973, para la aplicación y desarrollo del Decreto 298/1973, de 8 de febrero, y cuando no exista base normalizada de cotización correspondiente a la categoría o especialidad profesional que ocupaban los pensionistas, en todos o en alguno de los períodos que han de tomarse en cuenta para el cálculo de la pensión de jubilación y a efectos de determinar las cantidades a deducir de la pensión de jubilación, se aplicarán las siguientes reglas:</p>
+    <p class="parrafo_2">Primera: Se tendrá en cuenta, como base de cotización y por los períodos indicados, la base de cotización fijada para la categoría o especialidad profesional de que se trate, antes de su desaparición.</p>
+    <p class="parrafo">Segunda: La citada base de cotización se incrementará aplicando a la misma el porcentaje de incremento que haya experimentado la base mínima de cotización en el Régimen General, correspondiente al grupo de cotización en que estuviese encuadrada la categoría o especialidad profesional a las que perteneciese, en su momento, el trabajador.</p>
+    <p class="articulo">Disposición adicional quinta. Cotización por contingencias profesionales de los trabajadores desempleados que realicen trabajos de colaboración social.</p>
+    <p class="parrafo">1. De acuerdo con lo establecido en la disposición adicional quinta del Reglamento General sobre Cotización y Liquidación de otros Derechos de la Seguridad Social, las Administraciones Públicas que, conforme a lo establecido en el artículo 38 del Real Decreto 1445/1982, de 25 de junio, en la redacción dada por el Real Decreto 1809/1986, de 28 de junio, utilicen trabajadores desempleados para la realización de trabajos de colaboración social, vendrán obligadas a formalizar la cobertura de las contingencias de accidentes de trabajo y enfermedades profesionales por dichos trabajadores, y a ingresar las cuotas correspondientes a las citadas contingencias.</p>
+    <p class="parrafo">2. La base de cotización por las contingencias señaladas en el número anterior se calculará conforme al promedio de la base de cotización por dichas contingencias, en los últimos seis meses de ocupación efectiva, sin perjuicio de la aplicación, en su caso, de lo previsto en los números 4 y 5 del artículo 8 de la presente Orden.</p>
+    <p class="parrafo">En los supuestos de trabajadores perceptores del subsidio de desempleo, la base de cotización será equivalente al tope mínimo de cotización a que se refiere el artículo 2 de la presente Orden.</p>
+    <p class="parrafo">3. A la base de cotización, calculada de conformidad con lo previsto en el número anterior, se aplicará el tipo de cotización del 1,5 por 100, del que el 0,8 por 100 corresponderá a la incapacidad temporal y el 0,7 por 100 a I.M.S.</p>
+    <p class="articulo">Disposición adicional sexta. Cotización por los salarios de tramitación.</p>
+    <p class="parrafo">El empresario es el sujeto responsable del cumplimiento de la obligación de cotizar por los salarios de tramitación abonados como consecuencia de procesos seguidos por despido o extinción del contrato de trabajo por causas objetivas, sin perjuicio de su derecho a reclamar del Estado el importe de dichos salarios y demás compensaciones que pudieran corresponderle, en los términos previstos en el artículo 57, número 2, del texto refundido de la Ley del Estatuto de los Trabajadores, y en el Real Decreto 924/1982, de 17 de abril, sobre reclamaciones al Estado por salarios de tramitación en juicios de despido, y demás disposiciones complementarias.</p>
+    <p class="articulo">Disposición adicional séptima. Cotización en supuestos de Convenio Especial suscritos por perceptores de subsidio de desempleo.</p>
+    <p class="parrafo">En los supuestos a los que se refiere la letra d) del artículo 21 de la presente Orden, si el Convenio Especial se hubiera suscrito con anterioridad a 1 de enero de 1998, se aplicarán los siguientes coeficientes:</p>
+    <p class="parrafo_2">Por la totalidad de la base de cotización elegida por el interesado, para la cobertura de las contingencias de incapacidad permanente, muerte y supervivencia y servicios sociales, el 0,33.</p>
+    <p class="parrafo">Por la diferencia entre dicha base de cotización elegida y aquella por la que cotice en cada momento el Instituto Nacional de Empleo, para la cobertura de la contingencia de jubilación, el 0,40.</p>
+    <p class="articulo">Disposición adicional octava. Código de cuenta de cotización para consejeros y administradores de sociedades mercantiles capitalistas y de sociedades laborales.</p>
+    <p class="parrafo">Para la inclusión en el Régimen de la Seguridad Social que corresponda de los consejeros y administradores de sociedades mercantiles capitalistas y de sociedades laborales, asimilados a trabajadores por cuenta ajena por el artículo 97.2.k) de la Ley General de la Seguridad Social y por el artículo 21.2 de la Ley 4/1997, de 24 de marzo, de Sociedades Laborales, en la redacción efectuada por el artículo 34 de la Ley 50/1998, de 30 de diciembre, de Medidas Fiscales, Administrativas y del Orden Social, las empresas deberán solicitar un código de cuenta de cotización específico.</p>
+    <p class="articulo">Disposición transitoria primera. Opción de bases de cotización, en determinados supuestos, en el Régimen Especial de Trabajadores por Cuenta Propia o Autónomos.</p>
+    <p class="parrafo">Los trabajadores comprendidos en el Régimen Especial de la Seguridad Social de los Trabajadores por Cuenta Propia o Autónomos que, en la fecha de surtir efectos las nuevas bases de cotización establecidas por el artículo 91 de la Ley 49/1998, de 30 de diciembre, de Presupuestos Generales del Estado para 1999, hubieran optado por las bases máximas permitidas hasta ese momento, podrán elegir, hasta el último día del mes siguiente al de la publicación de la presente Orden en el «Boletín Oficial del Estado», cualquier base de cotización de las comprendidas entre aquella por la que vinieran cotizando y el límite máximo que les sea de aplicación, redondeada a múltiplo de 3.000. La nueva base elegida surtirá efectos a partir de 1 de enero de 1999.</p>
+    <p class="articulo">Disposición transitoria segunda. Ingreso de diferencias de cotización.</p>
+    <p class="parrafo">1. Las diferencias de cotización que se hubieran podido producir por la aplicación de lo dispuesto en esta Orden respecto de las cotizaciones que, a partir de 1 de enero de 1999, se hubieran efectuado, podrán ser ingresadas, sin recargo de mora, en el plazo que finaliza el último día del segundo mes siguiente al de la publicación de esta Orden en el «Boletín Oficial del Estado».</p>
+    <p class="parrafo">2. Asimismo, las diferencias de cotización que se produzcan como consecuencia de lo que se establece en la disposición transitoria primera, cuando los trabajadores a los que se refiere la misma opten por una base de cotización superior a aquella por la que vinieren cotizando, se podrán ingresar, sin recargo de mora, hasta el último día del mes siguiente a aquel en que finalice el plazo de opción que se fija en la disposición señalada.</p>
+    <p class="articulo">Disposición transitoria tercera. Determinación provisional de las bases de cotización aplicables en los Regímenes Especiales de la Seguridad Social de los Trabajadores del Mar y para la Minería del Carbón.</p>
+    <p class="parrafo">La cotización por los trabajadores incluidos en los grupos segundo y tercero del Régimen Especial de la Seguridad Social de los Trabajadores del Mar, respecto de todas las contingencias, y por los trabajadores incluidos en el Régimen Especial de la Seguridad Social para la Minería del Carbón, respecto de contingencias comunes, se efectuará sobre las bases establecidas para 1998, hasta que, de conformidad con lo dispuesto en el artículo 91, apartados seis y siete, de la Ley 49/1998, de 30 de diciembre, se aprueben las bases de cotización que han de regir en el presente ejercicio, sin perjuicio de las regularizaciones a que, con posterioridad, hubiere lugar.</p>
+    <p class="articulo">Disposición transitoria cuarta. Declaración de actuaciones de los artistas y de los profesionales taurinos.</p>
+    <p class="parrafo">Los profesionales taurinos y los artistas deberán formalizar la declaración anual de actuaciones realizadas correspondientes al ejercicio 1998 dentro del plazo que finalizará el último día del mes siguiente al de la publicación de la presente Orden en el «Boletín Oficial del Estado».</p>
+    <p class="articulo">Disposición transitoria quinta. Subsistencia hasta el 31 de diciembre de 1999 de la recaudación por Asociaciones Profesionales en los Sistemas Especiales.</p>
+    <p class="parrafo">Las empresas incluidas en los Sistemas Especiales a que se refiere la regla primera del artículo 89 de la Orden de 22 de febrero de 1996, por la que se desarrolla el Reglamento General de Recaudación de los Recursos del Sistema de la Seguridad Social, aprobado por el Real Decreto 1637/1995, de 6 de octubre, que vinieren ingresando las cuotas de la Seguridad Social a través de la Asociación Empresarial a que pertenezcan para que ésta las ingrese, a su vez, en la correspondiente entidad colaboradora y a nombre de la Tesorería General de la Seguridad Social dentro del segundo mes siguiente al de su devengo, podrán seguir efectuando, a través de la respectiva Asociación Profesional, el ingreso de las cuotas devengadas hasta el 31 de diciembre de 1999, a partir de cuya fecha la cotización y recaudación de las cuotas en tales Sistemas Especiales se sujetará a lo dispuesto en el artículo 89 de la Orden citada.</p>
+    <p class="articulo">Disposición transitoria sexta. Vigencia limitada de determinadas normas relativas a los contratos a tiempo parcial.</p>
+    <p class="parrafo">Lo dispuesto en el artículo 32 de la presente Orden será de aplicación hasta que se aprueben las normas reglamentarias previstas en la disposición final primera del Real Decreto-ley 15/1998, de 27 de noviembre, de medidas urgentes para la mejora del mercado de trabajo en relación con el trabajo a tiempo parcial y el fomento de su estabilidad.</p>
+    <p class="articulo">Disposición final primera. Entrada en vigor.</p>
+    <p class="parrafo">La presente Orden entrará en vigor al día siguiente de su publicación en el «Boletín Oficial del Estado», con efectos desde el día 1 de enero de 1999.</p>
+    <p class="articulo">Disposición final segunda. Facultades de aplicación y desarrollo.</p>
+    <p class="parrafo">Se faculta a la Dirección General de Ordenación de la Seguridad Social para resolver cuantas cuestiones de índole general puedan plantearse en la aplicación de la presente Orden.</p>
+    <p class="parrafo_2">Madrid, 15 de enero de 1999.</p>
+    <p class="firma_ministro">ARENAS BOCANEGRA</p>
+    <p class="parrafo">Excmo. Sr. Secretario de Estado de la Seguridad Social e Ilmos. Sres. Subsecretario y Secretario General de Empleo.</p>
+    <p class="anexo_num">ANEXO</p>
+    <p class="anexo_tit">Equivalencias en pesetas/euros de los importes contenidos en la Orden de cotización a la Seguridad Social para 1999</p>
+    <p class="centro_cursiva">I. Régimen General</p>
+    <p class="articulo">(Artículo 2). Topes máximo y mínimo de cotización.</p>
+    <table class="tabla">
+      <thead>
+        <tr>
+          <th class="cabeza_tabla"> </th>
+          <th class="cabeza_tabla">Pesetas/mes</th>
+          <th class="cabeza_tabla">Euros/mes</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td class="cuerpo_tabla_izq">Tope máximo.</td>
+          <td class="cuerpo_tabla_centro">399.780</td>
+          <td class="cuerpo_tabla_centro">2.402,73</td>
+        </tr>
+        <tr>
+          <td class="cuerpo_tabla_izq">Tope mínimo.</td>
+          <td class="cuerpo_tabla_centro">80.820</td>
+          <td class="cuerpo_tabla_centro">485,74</td>
+        </tr>
+      </tbody>
+    </table>
+    <p class="articulo">(Artículo 3). Bases máximas y mínimas de cotización.</p>
+    <table class="tabla">
+      <thead>
+        <tr>
+          <th class="cabeza_tabla">Grupo de cotización</th>
+          <th class="cabeza_tabla">Categorías profesionales</th>
+          <th>
+            <p class="cabeza_tabla">Bases mínimas</p>
+            <p class="cabeza_tabla">—</p>
+            <p class="cabeza_tabla">Pts./mes</p>
+          </th>
+          <th>
+            <p class="cabeza_tabla">Bases mínimas</p>
+            <p class="cabeza_tabla">—</p>
+            <p class="cabeza_tabla">Euros/mes</p>
+          </th>
+          <th>
+            <p class="cabeza_tabla">Bases máximas</p>
+            <p class="cabeza_tabla">—</p>
+            <p class="cabeza_tabla">Pts./mes</p>
+          </th>
+          <th>
+            <p class="cabeza_tabla">Bases máximas</p>
+            <p class="cabeza_tabla">—</p>
+            <p class="cabeza_tabla">Euros/mes</p>
+          </th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td class="cuerpo_tabla_centro">1</td>
+          <td class="cuerpo_tabla_izq">Ingenieros y Licenciados. Personal de alta dirección no incluido en el artículo 1.3.c) del Estatuto de los Trabajadores.</td>
+          <td class="cuerpo_tabla_centro">120.570</td>
+          <td class="cuerpo_tabla_centro">724,64</td>
+          <td class="cuerpo_tabla_centro">399.780</td>
+          <td class="cuerpo_tabla_centro">2.402,73</td>
+        </tr>
+        <tr>
+          <td class="cuerpo_tabla_centro">2</td>
+          <td class="cuerpo_tabla_izq">Ingenieros Técnicos, Peritos y Ayudantes Titulados.</td>
+          <td class="cuerpo_tabla_centro">99.990</td>
+          <td class="cuerpo_tabla_centro">600,95</td>
+          <td class="cuerpo_tabla_centro">399.780</td>
+          <td class="cuerpo_tabla_centro">2.402,73</td>
+        </tr>
+        <tr>
+          <td class="cuerpo_tabla_centro">3</td>
+          <td class="cuerpo_tabla_izq">Jefes Administrativos y de Taller.</td>
+          <td class="cuerpo_tabla_centro">86.940</td>
+          <td class="cuerpo_tabla_centro">522,52</td>
+          <td class="cuerpo_tabla_centro">399.780</td>
+          <td class="cuerpo_tabla_centro">2.402,73</td>
+        </tr>
+        <tr>
+          <td class="cuerpo_tabla_centro">4</td>
+          <td class="cuerpo_tabla_izq">Ayudantes no Titulados.</td>
+          <td class="cuerpo_tabla_centro">80.820</td>
+          <td class="cuerpo_tabla_centro">485,74</td>
+          <td class="cuerpo_tabla_centro">399.780</td>
+          <td class="cuerpo_tabla_centro">2.402,73</td>
+        </tr>
+        <tr>
+          <td class="cuerpo_tabla_centro">5</td>
+          <td class="cuerpo_tabla_izq">Oficiales Administrativos.</td>
+          <td class="cuerpo_tabla_centro">80.820</td>
+          <td class="cuerpo_tabla_centro">485,74</td>
+          <td class="cuerpo_tabla_centro">345.180</td>
+          <td class="cuerpo_tabla_centro">2.074,57</td>
+        </tr>
+        <tr>
+          <td class="cuerpo_tabla_centro">6</td>
+          <td class="cuerpo_tabla_izq">Subalternos.</td>
+          <td class="cuerpo_tabla_centro">80.820</td>
+          <td class="cuerpo_tabla_centro">485,74</td>
+          <td class="cuerpo_tabla_centro">345.180</td>
+          <td class="cuerpo_tabla_centro">2.074,57</td>
+        </tr>
+        <tr>
+          <td class="cuerpo_tabla_centro">7</td>
+          <td class="cuerpo_tabla_izq">Auxiliares Administrativos.</td>
+          <td class="cuerpo_tabla_centro">80.820</td>
+          <td class="cuerpo_tabla_centro">485,74</td>
+          <td class="cuerpo_tabla_centro">345.180</td>
+          <td class="cuerpo_tabla_centro">2.074,57</td>
+        </tr>
+      </tbody>
+    </table>
+    <table class="tabla">
+      <thead>
+        <tr>
+          <th class="cabeza_tabla">Grupo de cotización</th>
+          <th class="cabeza_tabla">Categorías profesionales</th>
+          <th>
+            <p class="cabeza_tabla">Bases mínimas</p>
+            <p class="cabeza_tabla">—</p>
+            <p class="cabeza_tabla">Pts./día</p>
+          </th>
+          <th>
+            <p class="cabeza_tabla">Bases mínimas</p>
+            <p class="cabeza_tabla">—</p>
+            <p class="cabeza_tabla">Euros/día</p>
+          </th>
+          <th>
+            <p class="cabeza_tabla">Bases máximas</p>
+            <p class="cabeza_tabla">—</p>
+            <p class="cabeza_tabla">Pts./día</p>
+          </th>
+          <th>
+            <p class="cabeza_tabla">Bases máximas</p>
+            <p class="cabeza_tabla">—</p>
+            <p class="cabeza_tabla">Euros/día</p>
+          </th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td class="cuerpo_tabla_centro">8</td>
+          <td class="cuerpo_tabla_izq">Oficiales de primera y segunda.</td>
+          <td class="cuerpo_tabla_centro">2.694</td>
+          <td class="cuerpo_tabla_centro">16,19</td>
+          <td class="cuerpo_tabla_centro">11.506</td>
+          <td class="cuerpo_tabla_centro">69,15</td>
+        </tr>
+        <tr>
+          <td class="cuerpo_tabla_centro">9</td>
+          <td class="cuerpo_tabla_izq">Oficiales de tercera y Especialistas.</td>
+          <td class="cuerpo_tabla_centro">2.694</td>
+          <td class="cuerpo_tabla_centro">16,19</td>
+          <td class="cuerpo_tabla_centro">11.506</td>
+          <td class="cuerpo_tabla_centro">69,15</td>
+        </tr>
+        <tr>
+          <td class="cuerpo_tabla_centro">10</td>
+          <td class="cuerpo_tabla_izq">Peones.</td>
+          <td class="cuerpo_tabla_centro">2.694</td>
+          <td class="cuerpo_tabla_centro">16,19</td>
+          <td class="cuerpo_tabla_centro">11.506</td>
+          <td class="cuerpo_tabla_centro">69,15</td>
+        </tr>
+        <tr>
+          <td class="cuerpo_tabla_centro">11</td>
+          <td class="cuerpo_tabla_izq">Trabajadores menores de dieciocho años, cualquiera que sea su categoría profesional.</td>
+          <td class="cuerpo_tabla_centro">2.694</td>
+          <td class="cuerpo_tabla_centro">16,19</td>
+          <td class="cuerpo_tabla_centro">11.506</td>
+          <td class="cuerpo_tabla_centro">69,15</td>
+        </tr>
+      </tbody>
+    </table>
+    <p class="articulo">(Artículo 10). Cotización de los representantes de comercio.</p>
+    <p class="parrafo">Base máxima: 251.130 pesetas mensuales (1.509,32 euros mensuales).</p>
+    <p class="articulo">(Artículo 11). Cotización de los artistas.</p>
+    <p class="parrafo">1. Bases máximas de cotización por contingencias comunes.</p>
+    <p class="parrafo_2">1.1 Trabajos de teatro, circo, música, variedades y folclore, incluidos los que se realicen para radio y televisión o mediante grabaciones:</p>
+    <table class="tabla">
+      <thead>
+        <tr>
+          <th class="cabeza_tabla">Categoría profesional</th>
+          <th class="cabeza_tabla">Grupo cotización</th>
+          <th class="cabeza_tabla">Pesetas/mes</th>
+          <th class="cabeza_tabla">Euros/mes</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td class="cuerpo_tabla_izq">Directores, directores coreográficos, de escena y artísticos, primeros maestros directores y presentadores de radio y televisión.</td>
+          <td class="cuerpo_tabla_centro">1</td>
+          <td class="cuerpo_tabla_centro">344.520</td>
+          <td class="cuerpo_tabla_centro">2.070,61</td>
+        </tr>
+        <tr>
+          <td class="cuerpo_tabla_izq">Segundos y terceros maestros directores, primeros y segundos maestros sustitutos, y directores de orquesta.</td>
+          <td class="cuerpo_tabla_centro">2</td>
+          <td class="cuerpo_tabla_centro">344.520</td>
+          <td class="cuerpo_tabla_centro">2.070,61</td>
+        </tr>
+        <tr>
+          <td class="cuerpo_tabla_izq">Maestros coreográficos, maestros de coro, maestros apuntadores, directores de banda, regidores, apuntadores y locutores de radio y televisión.</td>
+          <td class="cuerpo_tabla_centro">3</td>
+          <td class="cuerpo_tabla_centro">291.930</td>
+          <td class="cuerpo_tabla_centro">1.754,53</td>
+        </tr>
+        <tr>
+          <td class="cuerpo_tabla_izq">Actores, cantantes líricos y de música ligera, caricatos, animadores de salas de fiesta, bailarines, músicos y artistas de circo, variedades y folclore.</td>
+          <td class="cuerpo_tabla_centro">3</td>
+          <td class="cuerpo_tabla_centro">291.930</td>
+          <td class="cuerpo_tabla_centro">1.754,53</td>
+        </tr>
+        <tr>
+          <td class="cuerpo_tabla_izq">Adjuntos de dirección.</td>
+          <td class="cuerpo_tabla_centro">5</td>
+          <td class="cuerpo_tabla_centro">265.410</td>
+          <td class="cuerpo_tabla_centro">1.595,15</td>
+        </tr>
+        <tr>
+          <td class="cuerpo_tabla_izq">Secretarios de dirección.</td>
+          <td class="cuerpo_tabla_centro">7</td>
+          <td class="cuerpo_tabla_centro">250.350</td>
+          <td class="cuerpo_tabla_centro">1.504,63</td>
+        </tr>
+      </tbody>
+    </table>
+    <p class="parrafo_2">1.2 Trabajos de producción, doblaje o sincronización de películas (tanto en las modalidades de largometraje, cortometraje o publicidad) o para televisión:</p>
+    <table class="tabla">
+      <thead>
+        <tr>
+          <th class="cabeza_tabla">Categoría profesional</th>
+          <th class="cabeza_tabla">Grupo cotización</th>
+          <th class="cabeza_tabla">Pesetas/mes</th>
+          <th class="cabeza_tabla">Euros/mes</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td class="cuerpo_tabla_izq">Directores.</td>
+          <td class="cuerpo_tabla_centro">1</td>
+          <td class="cuerpo_tabla_centro">344.520</td>
+          <td class="cuerpo_tabla_centro">2.070,61</td>
+        </tr>
+        <tr>
+          <td class="cuerpo_tabla_izq">Directores de fotografía.</td>
+          <td class="cuerpo_tabla_centro">2</td>
+          <td class="cuerpo_tabla_centro">344.520</td>
+          <td class="cuerpo_tabla_centro">2.070,61</td>
+        </tr>
+        <tr>
+          <td class="cuerpo_tabla_izq">Directores de producción y actores.</td>
+          <td class="cuerpo_tabla_centro">3</td>
+          <td class="cuerpo_tabla_centro">291.930</td>
+          <td class="cuerpo_tabla_centro">1.754,53</td>
+        </tr>
+        <tr>
+          <td class="cuerpo_tabla_izq">Decoradores.</td>
+          <td class="cuerpo_tabla_centro">4</td>
+          <td class="cuerpo_tabla_centro">265.410</td>
+          <td class="cuerpo_tabla_centro">1.595,15</td>
+        </tr>
+        <tr>
+          <td class="cuerpo_tabla_izq">Montadores, técnicos de doblaje, jefes técnicos y adaptadores de diálogo, segundos operadores, maquilladores, ayudantes técnicos, primer ayudante de producción, fotógrafo (foto fija), figurinistas, jefes de sonido y ayudantes de dirección.</td>
+          <td class="cuerpo_tabla_centro">5</td>
+          <td class="cuerpo_tabla_centro">265.410</td>
+          <td class="cuerpo_tabla_centro">1.595,15</td>
+        </tr>
+        <tr>
+          <td class="cuerpo_tabla_izq">Ayudantes de operador, ayudantes maquilladores, segundos ayudantes de producción, secretarios de rodaje, ayudantes decoradores, peluqueros, ayudantes de peluquería, ayudantes de sonido, secretario de producción en rodaje, ayudantes de montaje, auxiliares de dirección, auxiliares de maquillador y auxiliares de producción, comparsería y figuración.</td>
+          <td class="cuerpo_tabla_centro">7</td>
+          <td class="cuerpo_tabla_centro">250.350</td>
+          <td class="cuerpo_tabla_centro">1.504,63</td>
+        </tr>
+      </tbody>
+    </table>
+    <p class="parrafo_2">2. Bases de cotización a cuenta.</p>
+    <table class="tabla">
+      <thead>
+        <tr>
+          <th class="cabeza_tabla">Grupo de cotización</th>
+          <th class="cabeza_tabla">Pesetas/día</th>
+          <th class="cabeza_tabla">Euros/día</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td class="cuerpo_tabla_centro">1</td>
+          <td class="cuerpo_tabla_centro">11.328</td>
+          <td class="cuerpo_tabla_centro">68,08</td>
+        </tr>
+        <tr>
+          <td class="cuerpo_tabla_centro">2</td>
+          <td class="cuerpo_tabla_centro">11.328</td>
+          <td class="cuerpo_tabla_centro">68,08</td>
+        </tr>
+        <tr>
+          <td class="cuerpo_tabla_centro">3</td>
+          <td class="cuerpo_tabla_centro">9.601</td>
+          <td class="cuerpo_tabla_centro">57,70</td>
+        </tr>
+        <tr>
+          <td class="cuerpo_tabla_centro">4</td>
+          <td class="cuerpo_tabla_centro">8.723</td>
+          <td class="cuerpo_tabla_centro">52,43</td>
+        </tr>
+        <tr>
+          <td class="cuerpo_tabla_centro">5</td>
+          <td class="cuerpo_tabla_centro">8.723</td>
+          <td class="cuerpo_tabla_centro">52,43</td>
+        </tr>
+        <tr>
+          <td class="cuerpo_tabla_centro">7</td>
+          <td class="cuerpo_tabla_centro">8.228</td>
+          <td class="cuerpo_tabla_centro">49,45</td>
+        </tr>
+      </tbody>
+    </table>
+    <p class="articulo">(Artículo 12). Cotización de los profesionales taurinos.</p>
+    <p class="parrafo_2">Bases máximas de cotización.</p>
+    <table class="tabla">
+      <thead>
+        <tr>
+          <th class="cabeza_tabla">Categoría profesional</th>
+          <th class="cabeza_tabla">Grupo cotización</th>
+          <th class="cabeza_tabla">Pesetas/mes</th>
+          <th class="cabeza_tabla">Euros/mes</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td class="cuerpo_tabla_izq">Matadores de toros y rejoneadores, clasificados en los grupos A y B.</td>
+          <td class="cuerpo_tabla_centro">1</td>
+          <td class="cuerpo_tabla_centro">399.780</td>
+          <td class="cuerpo_tabla_centro">2.402,73</td>
+        </tr>
+        <tr>
+          <td class="cuerpo_tabla_izq">Matadores de toros y rejoneadores, clasificados en el grupo C.</td>
+          <td class="cuerpo_tabla_centro">3</td>
+          <td class="cuerpo_tabla_centro">376.890</td>
+          <td class="cuerpo_tabla_centro">2.265,15</td>
+        </tr>
+        <tr>
+          <td class="cuerpo_tabla_izq">Picadores y banderilleros que acompañan a matadores de toros del grupo A.</td>
+          <td class="cuerpo_tabla_centro">2</td>
+          <td class="cuerpo_tabla_centro">388.200</td>
+          <td class="cuerpo_tabla_centro">2.333,13</td>
+        </tr>
+        <tr>
+          <td class="cuerpo_tabla_izq">Restantes picadores y banderilleros.</td>
+          <td class="cuerpo_tabla_centro">3</td>
+          <td class="cuerpo_tabla_centro">376.890</td>
+          <td class="cuerpo_tabla_centro">2.265,15</td>
+        </tr>
+        <tr>
+          <td class="cuerpo_tabla_izq">Mozos de estoque y ayudantes, puntilleros, novilleros y toreros cómicos.</td>
+          <td class="cuerpo_tabla_centro">7</td>
+          <td class="cuerpo_tabla_centro">284.910</td>
+          <td class="cuerpo_tabla_centro">1.712,34</td>
+        </tr>
+      </tbody>
+    </table>
+    <p class="parrafo_2">Bases de cotización a cuenta</p>
+    <table class="tabla">
+      <thead>
+        <tr>
+          <th class="cabeza_tabla">Grupo de cotización</th>
+          <th class="cabeza_tabla">Pesetas/día</th>
+          <th class="cabeza_tabla">Euros/día</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td class="cuerpo_tabla_centro">1</td>
+          <td class="cuerpo_tabla_centro">128.000</td>
+          <td class="cuerpo_tabla_centro">769,30</td>
+        </tr>
+        <tr>
+          <td class="cuerpo_tabla_centro">2</td>
+          <td class="cuerpo_tabla_centro">116.000</td>
+          <td class="cuerpo_tabla_centro">697,17</td>
+        </tr>
+        <tr>
+          <td class="cuerpo_tabla_centro">3</td>
+          <td class="cuerpo_tabla_centro">85.000</td>
+          <td class="cuerpo_tabla_centro">510,86</td>
+        </tr>
+        <tr>
+          <td class="cuerpo_tabla_centro">7</td>
+          <td class="cuerpo_tabla_centro">42.000</td>
+          <td class="cuerpo_tabla_centro">252,43</td>
+        </tr>
+      </tbody>
+    </table>
+    <p class="centro_cursiva">II. Régimen Especial Agrario</p>
+    <p class="parrafo_2">Trabajadores por cuenta ajena.</p>
+    <p class="articulo">(Artículo 13). Bases mensuales y cuota fija mensual por contingencias comunes.</p>
+    <table class="tabla">
+      <thead>
+        <tr>
+          <th class="cabeza_tabla">Grupo de cotización</th>
+          <th class="cabeza_tabla">Categorías profesionales</th>
+          <th>
+            <p class="cabeza_tabla">Base de cotización</p>
+            <p class="cabeza_tabla">—</p>
+            <p class="cabeza_tabla">Pts./mes</p>
+          </th>
+          <th>
+            <p class="cabeza_tabla">Base de cotización</p>
+            <p class="cabeza_tabla">—</p>
+            <p class="cabeza_tabla">Euros/mes</p>
+          </th>
+          <th>
+            <p class="cabeza_tabla">Cuota fija</p>
+            <p class="cabeza_tabla">—</p>
+            <p class="cabeza_tabla">Pts./mes</p>
+          </th>
+          <th>
+            <p class="cabeza_tabla">Cuota fija</p>
+            <p class="cabeza_tabla">—</p>
+            <p class="cabeza_tabla">Euros/mes</p>
+          </th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td class="cuerpo_tabla_centro">1</td>
+          <td class="cuerpo_tabla_izq">Ingenieros y Licenciados. Personal de alta dirección no incluido en el artículo 1.3.c) del Estatuto de los Trabajadores.</td>
+          <td class="cuerpo_tabla_centro">125.700</td>
+          <td class="cuerpo_tabla_centro">755,47</td>
+          <td class="cuerpo_tabla_centro">14.456</td>
+          <td class="cuerpo_tabla_centro">86,88</td>
+        </tr>
+        <tr>
+          <td class="cuerpo_tabla_centro">2</td>
+          <td class="cuerpo_tabla_izq">Ingenieros Técnicos, Peritos y Ayudantes Titulados.</td>
+          <td class="cuerpo_tabla_centro">104.280</td>
+          <td class="cuerpo_tabla_centro">626,74</td>
+          <td class="cuerpo_tabla_centro">11.992</td>
+          <td class="cuerpo_tabla_centro">72,07</td>
+        </tr>
+        <tr>
+          <td class="cuerpo_tabla_centro">3</td>
+          <td class="cuerpo_tabla_izq">Jefes Administrativos y de Taller.</td>
+          <td class="cuerpo_tabla_centro">90.660</td>
+          <td class="cuerpo_tabla_centro">544,88</td>
+          <td class="cuerpo_tabla_centro">10.426</td>
+          <td class="cuerpo_tabla_centro">62,66</td>
+        </tr>
+        <tr>
+          <td class="cuerpo_tabla_centro">4</td>
+          <td class="cuerpo_tabla_izq">Ayudantes no Titulados.</td>
+          <td class="cuerpo_tabla_centro">84.150</td>
+          <td class="cuerpo_tabla_centro">505,75</td>
+          <td class="cuerpo_tabla_centro">9.677</td>
+          <td class="cuerpo_tabla_centro">58,16</td>
+        </tr>
+        <tr>
+          <td class="cuerpo_tabla_centro">5</td>
+          <td class="cuerpo_tabla_izq">Oficiales Administrativos.</td>
+          <td class="cuerpo_tabla_centro">84.150</td>
+          <td class="cuerpo_tabla_centro">505,75</td>
+          <td class="cuerpo_tabla_centro">9.677</td>
+          <td class="cuerpo_tabla_centro">58,16</td>
+        </tr>
+        <tr>
+          <td class="cuerpo_tabla_centro">6</td>
+          <td class="cuerpo_tabla_izq">Subalternos.</td>
+          <td class="cuerpo_tabla_centro">84.150</td>
+          <td class="cuerpo_tabla_centro">505,75</td>
+          <td class="cuerpo_tabla_centro">9.677</td>
+          <td class="cuerpo_tabla_centro">58,16</td>
+        </tr>
+        <tr>
+          <td class="cuerpo_tabla_centro">7</td>
+          <td class="cuerpo_tabla_izq">Auxiliares Administrativos.</td>
+          <td class="cuerpo_tabla_centro">84.150</td>
+          <td class="cuerpo_tabla_centro">505,75</td>
+          <td class="cuerpo_tabla_centro">9.677</td>
+          <td class="cuerpo_tabla_centro">58,16</td>
+        </tr>
+        <tr>
+          <td class="cuerpo_tabla_centro">8</td>
+          <td class="cuerpo_tabla_izq">Oficiales de primera y segunda.</td>
+          <td class="cuerpo_tabla_centro">84.150</td>
+          <td class="cuerpo_tabla_centro">505,75</td>
+          <td class="cuerpo_tabla_centro">9.677</td>
+          <td class="cuerpo_tabla_centro">58,16</td>
+        </tr>
+        <tr>
+          <td class="cuerpo_tabla_centro">9</td>
+          <td class="cuerpo_tabla_izq">Oficiales de tercera y Especialistas.</td>
+          <td class="cuerpo_tabla_centro">84.150</td>
+          <td class="cuerpo_tabla_centro">505,75</td>
+          <td class="cuerpo_tabla_centro">9.677</td>
+          <td class="cuerpo_tabla_centro">58,16</td>
+        </tr>
+        <tr>
+          <td class="cuerpo_tabla_centro">10</td>
+          <td class="cuerpo_tabla_izq">Trabajadores mayores de dieciocho años no cualificados.</td>
+          <td class="cuerpo_tabla_centro">84.150</td>
+          <td class="cuerpo_tabla_centro">505,75</td>
+          <td class="cuerpo_tabla_centro">9.677</td>
+          <td class="cuerpo_tabla_centro">58,16</td>
+        </tr>
+        <tr>
+          <td class="cuerpo_tabla_centro">11</td>
+          <td class="cuerpo_tabla_izq">Trabajadores menores de dieciocho años, cualquiera que sea su categoría profesional.</td>
+          <td class="cuerpo_tabla_centro">84.150</td>
+          <td class="cuerpo_tabla_centro">505,75</td>
+          <td class="cuerpo_tabla_centro">9.677</td>
+          <td class="cuerpo_tabla_centro">58,16</td>
+        </tr>
+      </tbody>
+    </table>
+    <p class="parrafo_2">Bases diarias de cotización por jornadas reales.</p>
+    <table class="tabla">
+      <thead>
+        <tr>
+          <th class="cabeza_tabla">Grupo de cotización</th>
+          <th class="cabeza_tabla">Categorías profesionales</th>
+          <th>
+            <p class="cabeza_tabla">Base diaria de cotización</p>
+            <p class="cabeza_tabla">—</p>
+            <p class="cabeza_tabla">Pesetas</p>
+          </th>
+          <th>
+            <p class="cabeza_tabla">Base diaria de cotización</p>
+            <p class="cabeza_tabla">—</p>
+            <p class="cabeza_tabla">Euros</p>
+          </th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td class="cuerpo_tabla_centro">1</td>
+          <td class="cuerpo_tabla_izq">Ingenieros y Licenciados. Personal de alta dirección no incluido en el artículo 1.3.c) del Estatuto de los Trabajadores.</td>
+          <td class="cuerpo_tabla_centro">5.592</td>
+          <td class="cuerpo_tabla_centro">33,61</td>
+        </tr>
+        <tr>
+          <td class="cuerpo_tabla_centro">2</td>
+          <td class="cuerpo_tabla_izq">Ingenieros Técnicos, Peritos y Ayudantes Titulados.</td>
+          <td class="cuerpo_tabla_centro">4.638</td>
+          <td class="cuerpo_tabla_centro">27,87</td>
+        </tr>
+        <tr>
+          <td class="cuerpo_tabla_centro">3</td>
+          <td class="cuerpo_tabla_izq">Jefes Administrativos y de Taller.</td>
+          <td class="cuerpo_tabla_centro">4.032</td>
+          <td class="cuerpo_tabla_centro">24,23</td>
+        </tr>
+        <tr>
+          <td class="cuerpo_tabla_centro">4</td>
+          <td class="cuerpo_tabla_izq">Ayudantes no Titulados.</td>
+          <td class="cuerpo_tabla_centro">3.743</td>
+          <td class="cuerpo_tabla_centro">22,50</td>
+        </tr>
+        <tr>
+          <td class="cuerpo_tabla_centro">5</td>
+          <td class="cuerpo_tabla_izq">Oficiales Administrativos.</td>
+          <td class="cuerpo_tabla_centro">3.743</td>
+          <td class="cuerpo_tabla_centro">22,50</td>
+        </tr>
+        <tr>
+          <td class="cuerpo_tabla_centro">6</td>
+          <td class="cuerpo_tabla_izq">Subalternos.</td>
+          <td class="cuerpo_tabla_centro">3.743</td>
+          <td class="cuerpo_tabla_centro">22,50</td>
+        </tr>
+        <tr>
+          <td class="cuerpo_tabla_centro">7</td>
+          <td class="cuerpo_tabla_izq">Auxiliares Administrativos.</td>
+          <td class="cuerpo_tabla_centro">3.743</td>
+          <td class="cuerpo_tabla_centro">22,50</td>
+        </tr>
+        <tr>
+          <td class="cuerpo_tabla_centro">8</td>
+          <td class="cuerpo_tabla_izq">Oficiales de primera y segunda.</td>
+          <td class="cuerpo_tabla_centro">3.743</td>
+          <td class="cuerpo_tabla_centro">22,50</td>
+        </tr>
+        <tr>
+          <td class="cuerpo_tabla_centro">9</td>
+          <td class="cuerpo_tabla_izq">Oficiales de tercera y Especialistas.</td>
+          <td class="cuerpo_tabla_centro">3.743</td>
+          <td class="cuerpo_tabla_centro">22,50</td>
+        </tr>
+        <tr>
+          <td class="cuerpo_tabla_centro">10</td>
+          <td class="cuerpo_tabla_izq">Trabajadores mayores de dieciocho años no cualificados.</td>
+          <td class="cuerpo_tabla_centro">3.743</td>
+          <td class="cuerpo_tabla_centro">22,50</td>
+        </tr>
+        <tr>
+          <td class="cuerpo_tabla_centro">11</td>
+          <td class="cuerpo_tabla_izq">Trabajadores menores de dieciocho años, cualquiera que sea su categoría profesional.</td>
+          <td class="cuerpo_tabla_centro">3.743</td>
+          <td class="cuerpo_tabla_centro">22,50</td>
+        </tr>
+      </tbody>
+    </table>
+    <p class="parrafo_2">Trabajadores por cuenta propia.</p>
+    <table class="tabla">
+      <thead>
+        <tr>
+          <th class="cabeza_tabla"> </th>
+          <th class="cabeza_tabla">Pesetas/mes</th>
+          <th class="cabeza_tabla">Euros/mes</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td class="cuerpo_tabla_izq">Base mensual de cotización.</td>
+          <td class="cuerpo_tabla_centro">89.490</td>
+          <td class="cuerpo_tabla_centro">537,85</td>
+        </tr>
+        <tr>
+          <td class="cuerpo_tabla_izq">Cuota fija mensual por contingencias comunes.</td>
+          <td class="cuerpo_tabla_centro">16.779</td>
+          <td class="cuerpo_tabla_centro">100,84</td>
+        </tr>
+        <tr>
+          <td class="cuerpo_tabla_izq">Cuota fija mensual por contingencias profesionales.</td>
+          <td class="cuerpo_tabla_centro">895</td>
+          <td class="cuerpo_tabla_centro">5,38</td>
+        </tr>
+      </tbody>
+    </table>
+    <p class="parrafo_2">Cuota por la mejora voluntaria de incapacidad temporal.</p>
+    <table class="tabla">
+      <thead>
+        <tr>
+          <th class="cabeza_tabla"> </th>
+          <th class="cabeza_tabla">Pesetas/mes</th>
+          <th class="cabeza_tabla">Euros/mes</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td class="cuerpo_tabla_izq">Por enfermedad común.</td>
+          <td class="cuerpo_tabla_centro">1.969</td>
+          <td class="cuerpo_tabla_centro">11,83</td>
+        </tr>
+        <tr>
+          <td class="cuerpo_tabla_izq">Por accidente de trabajo y enfermedad profesional.</td>
+          <td class="cuerpo_tabla_centro">447</td>
+          <td class="cuerpo_tabla_centro">2,69</td>
+        </tr>
+      </tbody>
+    </table>
+    <p class="centro_cursiva">III. Régimen Especial de los Trabajadores por Cuenta Propia o Autónomos</p>
+    <p class="articulo">Artículo 14. Bases de cotización.</p>
+    <table class="tabla">
+      <thead>
+        <tr>
+          <th class="cabeza_tabla"> </th>
+          <th class="cabeza_tabla">Pesetas/mes</th>
+          <th class="cabeza_tabla">Euros/mes</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td class="cuerpo_tabla_izq">Base máxima de cotización.</td>
+          <td class="cuerpo_tabla_centro">399.780</td>
+          <td class="cuerpo_tabla_centro">2.402,73</td>
+        </tr>
+        <tr>
+          <td class="cuerpo_tabla_izq">Base mínima de cotización.</td>
+          <td class="cuerpo_tabla_centro">113.340</td>
+          <td class="cuerpo_tabla_centro">681,19</td>
+        </tr>
+      </tbody>
+    </table>
+    <p class="parrafo_2">Base máxima de cotización para trabajadores con cincuenta o más años cumplidos en 1 de enero de 1999: 213.000 pesetas mensuales (1.280,16 euros mensuales).</p>
+    <p class="centro_cursiva">IV. Régimen Especial de los Empleados de Hogar</p>
+    <p class="articulo">Artículo 15. Bases de cotización.</p>
+    <table class="tabla">
+      <thead>
+        <tr>
+          <th class="cabeza_tabla"> </th>
+          <th class="cabeza_tabla">Pesetas/mes</th>
+          <th class="cabeza_tabla">Euros/mes</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td class="cuerpo_tabla_izq">Base de cotización.</td>
+          <td class="cuerpo_tabla_centro">84.150</td>
+          <td class="cuerpo_tabla_centro">505,75</td>
+        </tr>
+      </tbody>
+    </table>
+    <p class="centro_cursiva">V. Financiación de las funciones y actividades atribuidas a las mutuas de accidentes de trabajo y enfermedades profesionales de la Seguridad Social en relación con la cobertura de la prestación económica de incapacidad temporal</p>
+    <p class="articulo">Artículo 20.2.</p>
+    <p class="parrafo">Para los trabajadores por cuenta propia incluidos en el Régimen Especial Agrario de la Seguridad Social.</p>
+    <table class="tabla">
+      <thead>
+        <tr>
+          <th class="cabeza_tabla"> </th>
+          <th class="cabeza_tabla">Pesetas/mes</th>
+          <th class="cabeza_tabla">Euros/mes</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td class="cuerpo_tabla_izq">Por contingencias comunes.</td>
+          <td class="cuerpo_tabla_centro">1.969</td>
+          <td class="cuerpo_tabla_centro">11,83</td>
+        </tr>
+        <tr>
+          <td class="cuerpo_tabla_izq">Por contingencias profesionales.</td>
+          <td class="cuerpo_tabla_centro">447</td>
+          <td class="cuerpo_tabla_centro">2,69</td>
+        </tr>
+      </tbody>
+    </table>
+    <p class="centro_cursiva">VI. Cotización por asistencia sanitaria en supuestos especiales</p>
+    <p class="articulo">Artículo 23.</p>
+    <table class="tabla">
+      <thead>
+        <tr>
+          <th class="cabeza_tabla"> </th>
+          <th class="cabeza_tabla">Pesetas/mes</th>
+          <th class="cabeza_tabla">Euros/mes</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td class="cuerpo_tabla_izq">a) Cuota asistencia médico-farmacéutica por enfermedad común.</td>
+          <td class="cuerpo_tabla_centro">11.760</td>
+          <td class="cuerpo_tabla_centro">70,68</td>
+        </tr>
+        <tr>
+          <td class="cuerpo_tabla_izq">  Cuota asistencia médico-farmacéutica por accidente de trabajo y enfermedad profesional.</td>
+          <td class="cuerpo_tabla_centro">630</td>
+          <td class="cuerpo_tabla_centro">3,79</td>
+        </tr>
+        <tr>
+          <td class="cuerpo_tabla_izq">b) Supuestos contemplados en el artículo 54 de la Ley 37/1988, de 28 de diciembre, de Presupuestos Generales del Estado para 1989.</td>
+          <td class="cuerpo_tabla_centro"> </td>
+          <td class="cuerpo_tabla_centro"> </td>
+        </tr>
+        <tr>
+          <td class="cuerpo_tabla_izq">  Cuota de asistencia médico-farmacéutica y de servicios sociales.</td>
+          <td class="cuerpo_tabla_centro">5.987</td>
+          <td class="cuerpo_tabla_centro">35,98</td>
+        </tr>
+        <tr>
+          <td class="cuerpo_tabla_izq">c) Asistencia sanitaria en favor de trabajadores emigrantes y sus familias residentes en territorio nacional.</td>
+          <td class="cuerpo_tabla_centro"> </td>
+          <td class="cuerpo_tabla_centro"> </td>
+        </tr>
+        <tr>
+          <td class="cuerpo_tabla_izq">  Cuota mensual.</td>
+          <td class="cuerpo_tabla_centro">7.544</td>
+          <td class="cuerpo_tabla_centro">45,34</td>
+        </tr>
+        <tr>
+          <td class="cuerpo_tabla_izq">  Reintegro del Ministerio de Trabajo y Asuntos Sociales a cargo del trabajador.</td>
+          <td class="cuerpo_tabla_centro">1.144</td>
+          <td class="cuerpo_tabla_centro">6,88</td>
+        </tr>
+      </tbody>
+    </table>
+    <p class="centro_cursiva">VII. Cotización en los supuestos de contratos a tiempo parcial</p>
+    <p class="articulo">(Artículo 29).</p>
+    <p class="parrafo">Tope mínimo por hora: 403 pesetas (2,42 euros).</p>
+    <p class="articulo">(Artículo 31). Bases mínimas por horas.</p>
+    <table class="tabla">
+      <thead>
+        <tr>
+          <th class="cabeza_tabla">Grupo de cotización</th>
+          <th class="cabeza_tabla">Categorías profesionales</th>
+          <th>
+            <p class="cabeza_tabla">Base mínima por hora</p>
+            <p class="cabeza_tabla">—</p>
+            <p class="cabeza_tabla">Pesetas</p>
+          </th>
+          <th>
+            <p class="cabeza_tabla">Base mínima por hora</p>
+            <p class="cabeza_tabla">—</p>
+            <p class="cabeza_tabla">Euros</p>
+          </th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td class="cuerpo_tabla_centro">1</td>
+          <td class="cuerpo_tabla_izq">Ingenieros y Licenciados. Personal de alta dirección no incluido en el artículo 1.3.c) del Estatuto de los Trabajadores.</td>
+          <td class="cuerpo_tabla_centro">603</td>
+          <td class="cuerpo_tabla_centro">3,62</td>
+        </tr>
+        <tr>
+          <td class="cuerpo_tabla_centro">2</td>
+          <td class="cuerpo_tabla_izq">Ingenieros técnicos, Peritos y Ayudantes titulados.</td>
+          <td class="cuerpo_tabla_centro">500</td>
+          <td class="cuerpo_tabla_centro">3,01</td>
+        </tr>
+        <tr>
+          <td class="cuerpo_tabla_centro">3</td>
+          <td class="cuerpo_tabla_izq">Jefes Administrativos y de Taller.</td>
+          <td class="cuerpo_tabla_centro">435</td>
+          <td class="cuerpo_tabla_centro">2,61</td>
+        </tr>
+        <tr>
+          <td class="cuerpo_tabla_centro">4</td>
+          <td class="cuerpo_tabla_izq">Ayudantes no titulados.</td>
+          <td class="cuerpo_tabla_centro">403</td>
+          <td class="cuerpo_tabla_centro">2,42</td>
+        </tr>
+        <tr>
+          <td class="cuerpo_tabla_centro">5</td>
+          <td class="cuerpo_tabla_izq">Oficiales administrativos.</td>
+          <td class="cuerpo_tabla_centro">403</td>
+          <td class="cuerpo_tabla_centro">2,42</td>
+        </tr>
+        <tr>
+          <td class="cuerpo_tabla_centro">6</td>
+          <td class="cuerpo_tabla_izq">Subalternos.</td>
+          <td class="cuerpo_tabla_centro">403</td>
+          <td class="cuerpo_tabla_centro">2,42</td>
+        </tr>
+        <tr>
+          <td class="cuerpo_tabla_centro">7</td>
+          <td class="cuerpo_tabla_izq">Auxiliares administrativos.</td>
+          <td class="cuerpo_tabla_centro">403</td>
+          <td class="cuerpo_tabla_centro">2,42</td>
+        </tr>
+        <tr>
+          <td class="cuerpo_tabla_centro">8</td>
+          <td class="cuerpo_tabla_izq">Oficiales de primera y de segunda.</td>
+          <td class="cuerpo_tabla_centro">403</td>
+          <td class="cuerpo_tabla_centro">2,42</td>
+        </tr>
+        <tr>
+          <td class="cuerpo_tabla_centro">9</td>
+          <td class="cuerpo_tabla_izq">Oficiales de tercera y Especialistas.</td>
+          <td class="cuerpo_tabla_centro">403</td>
+          <td class="cuerpo_tabla_centro">2,42</td>
+        </tr>
+        <tr>
+          <td class="cuerpo_tabla_centro">10</td>
+          <td class="cuerpo_tabla_izq">Trabajadores mayores de dieciocho años no cualificados.</td>
+          <td class="cuerpo_tabla_centro">403</td>
+          <td class="cuerpo_tabla_centro">2,42</td>
+        </tr>
+        <tr>
+          <td class="cuerpo_tabla_centro">11</td>
+          <td class="cuerpo_tabla_izq">Trabajadores menores de dieciocho años, cualquiera que sea su categoría profesional.</td>
+          <td class="cuerpo_tabla_centro">403</td>
+          <td class="cuerpo_tabla_centro">2,42</td>
+        </tr>
+      </tbody>
+    </table>
+    <p class="centro_cursiva">VIII. Cotización en los contratos para la formación y de aprendizaje</p>
+    <p class="articulo">(Artículo 36). Determinación de las cuotas.</p>
+    <table class="tabla">
+      <thead>
+        <tr>
+          <th class="cabeza_tabla"> </th>
+          <th class="cabeza_tabla">Pesetas/mes</th>
+          <th class="cabeza_tabla">Euros/mes</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td class="cuerpo_tabla_izq">a) Cotización a la Seguridad Social:</td>
+          <td class="cuerpo_tabla_centro"> </td>
+          <td class="cuerpo_tabla_centro"> </td>
+        </tr>
+        <tr>
+          <td class="cuerpo_tabla_izq">  Contratos para la formación:</td>
+          <td class="cuerpo_tabla_centro"> </td>
+          <td class="cuerpo_tabla_centro"> </td>
+        </tr>
+        <tr>
+          <td class="cuerpo_tabla_izq">  Por contingencias comunes:</td>
+          <td class="cuerpo_tabla_der">4.667</td>
+          <td class="cuerpo_tabla_der">28,05</td>
+        </tr>
+        <tr>
+          <td class="cuerpo_tabla_izq">   A cargo del empresario.</td>
+          <td class="cuerpo_tabla_der">3.891</td>
+          <td class="cuerpo_tabla_der">23,39</td>
+        </tr>
+        <tr>
+          <td class="cuerpo_tabla_izq">   A cargo del trabajador.</td>
+          <td class="cuerpo_tabla_der">776</td>
+          <td class="cuerpo_tabla_der">4,66</td>
+        </tr>
+        <tr>
+          <td class="cuerpo_tabla_izq">  Contratos de aprendizaje:</td>
+          <td class="cuerpo_tabla_der"> </td>
+          <td class="cuerpo_tabla_der"> </td>
+        </tr>
+        <tr>
+          <td class="cuerpo_tabla_izq">  Por contingencias comunes:</td>
+          <td class="cuerpo_tabla_der">3.809</td>
+          <td class="cuerpo_tabla_der">22,89</td>
+        </tr>
+        <tr>
+          <td class="cuerpo_tabla_izq">   A cargo del empresario.</td>
+          <td class="cuerpo_tabla_der">3.176</td>
+          <td class="cuerpo_tabla_der">19,09</td>
+        </tr>
+        <tr>
+          <td class="cuerpo_tabla_izq">   A cargo del trabajador.</td>
+          <td class="cuerpo_tabla_der">633</td>
+          <td class="cuerpo_tabla_der">3,80</td>
+        </tr>
+        <tr>
+          <td class="cuerpo_tabla_izq">  Para ambas modalidades de contratos:</td>
+          <td class="cuerpo_tabla_der"> </td>
+          <td class="cuerpo_tabla_der"> </td>
+        </tr>
+        <tr>
+          <td class="cuerpo_tabla_izq">  Por contingencias profesionales a cargo del empresario:</td>
+          <td class="cuerpo_tabla_der">535</td>
+          <td class="cuerpo_tabla_der">3,22</td>
+        </tr>
+        <tr>
+          <td class="cuerpo_tabla_izq">   Por incapacidad temporal.</td>
+          <td class="cuerpo_tabla_der">300</td>
+          <td class="cuerpo_tabla_der">1,80</td>
+        </tr>
+        <tr>
+          <td class="cuerpo_tabla_izq">   Por incapacidad permanente y muerte y supervivencia.</td>
+          <td class="cuerpo_tabla_der">235</td>
+          <td class="cuerpo_tabla_der">1,41</td>
+        </tr>
+        <tr>
+          <td class="cuerpo_tabla_izq">b) Cuota del Fondo de Garantía Salarial, a cargo del empresario.</td>
+          <td class="cuerpo_tabla_der">298</td>
+          <td class="cuerpo_tabla_der">1,79</td>
+        </tr>
+        <tr>
+          <td class="cuerpo_tabla_izq">c) Cuota por Formación Profesional:</td>
+          <td class="cuerpo_tabla_der">165</td>
+          <td class="cuerpo_tabla_der">0,99</td>
+        </tr>
+        <tr>
+          <td class="cuerpo_tabla_izq">  A cargo del empresario.</td>
+          <td class="cuerpo_tabla_der">142</td>
+          <td class="cuerpo_tabla_der">0,85</td>
+        </tr>
+        <tr>
+          <td class="cuerpo_tabla_izq">  A cargo del trabajador.</td>
+          <td class="cuerpo_tabla_der">23</td>
+          <td class="cuerpo_tabla_der">0,14</td>
+        </tr>
+      </tbody>
+    </table>
+    <p class="centro_redonda"> </p>
+  </texto>
+</documento>

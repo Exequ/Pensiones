@@ -1,0 +1,246 @@
+{
+  "tipo": "datos",
+  "id": "tipo-cc-trabajador-1986-1999",
+  "title": "Tipo de cotización por contingencias comunes, 1986-1999: trabajador",
+  "description": "Tipo a cargo de la persona trabajadora por contingencias comunes en el Régimen General. Años 1986-1999 (Fase RA2); los de 2000 en adelante están en el fichero sin sufijo.",
+  "data": [
+    {
+      "id": "1986",
+      "value": 4.8,
+      "unit": "%",
+      "period": "1986",
+      "source": {
+        "title": "Real Decreto 2475/1985, de 27 de diciembre, sobre cotización a la Seguridad Social, Desempleo y Fondo de Garantía salarial en 1986.",
+        "publisher": "Boletín Oficial del Estado (BOE)",
+        "url": "https://www.boe.es/buscar/doc.php?id=BOE-A-1986-8",
+        "docId": "BOE-A-1986-8"
+      },
+      "fetchedAt": "2026-12-09",
+      "confidence": "alta",
+      "notes": "Tipo por contingencias comunes del Régimen General; tipo total 28,8 % (empresa 24 + trabajador 4,8).",
+      "quote": "CONTINGENCIAS COMUNES, EL 28,8 POR 100, DEL QUE EL 24 POR 100 SERA A CARGO DE LA EMPRESA Y EL 4,8 POR 100 SERA A CARGO DEL TRABAJADOR",
+      "location": "Artículo 6"
+    },
+    {
+      "id": "1987",
+      "value": 4.8,
+      "unit": "%",
+      "period": "1987",
+      "source": {
+        "title": "Real Decreto 41/1987, de 16 de enero, sobre cotización a la Seguridad Social, Desempleo, Fondo de Garantía Salarial y Formación Profesional en 1987.",
+        "publisher": "Boletín Oficial del Estado (BOE)",
+        "url": "https://www.boe.es/buscar/doc.php?id=BOE-A-1987-1092",
+        "docId": "BOE-A-1987-1092"
+      },
+      "fetchedAt": "2026-12-09",
+      "confidence": "alta",
+      "notes": "Tipo por contingencias comunes del Régimen General; tipo total 28,8 % (empresa 24 + trabajador 4,8).",
+      "quote": "CONTINGENCIAS COMUNES, EL 28,8 POR 100, DEL QUE EL 24 POR 100 SERA A CARGO DE LA EMPRESA Y EL 4,8 POR 100 SERA A CARGO DEL TRABAJADOR",
+      "location": "Artículo 6"
+    },
+    {
+      "id": "1988",
+      "value": 4.8,
+      "unit": "%",
+      "period": "1988",
+      "source": {
+        "title": "Orden de 27 de enero de 1988 por la que se desarrollan las normas básicas de cotización a la Seguridad Social, Desempleo, Fondo de Garantía Salarial y Formación Profesional, contenidas en el Real Decreto 1683/1987, de 30 de diciembre.",
+        "publisher": "Boletín Oficial del Estado (BOE)",
+        "url": "https://www.boe.es/buscar/doc.php?id=BOE-A-1988-2409",
+        "docId": "BOE-A-1988-2409"
+      },
+      "fetchedAt": "2026-12-09",
+      "confidence": "alta",
+      "notes": "Tipo por contingencias comunes del Régimen General; tipo total 28,8 % (empresa 24 + trabajador 4,8).",
+      "quote": "CONTINGENCIAS COMUNES, EL 28,8 POR 100, DEL QUE EL 24 POR 100 SERA A CARGO DE LA EMPRESA, Y EL 4,8 POR 100, A CARGO DEL TRABAJADOR",
+      "location": "Artículo 4"
+    },
+    {
+      "id": "1989",
+      "value": 4.8,
+      "unit": "%",
+      "period": "1989",
+      "source": {
+        "title": "Orden de 18 de enero de 1989 por la que se desarrollan las normas básicas de cotización a la Seguridad Social, Desempleo, Fondo de Garantía Salarial y Formación Profesional, contenidas en el Real Decreto 24/1989, de 13 de enero.",
+        "publisher": "Boletín Oficial del Estado (BOE)",
+        "url": "https://www.boe.es/buscar/doc.php?id=BOE-A-1989-1483",
+        "docId": "BOE-A-1989-1483"
+      },
+      "fetchedAt": "2026-12-09",
+      "confidence": "alta",
+      "notes": "Tipo por contingencias comunes del Régimen General; tipo total 28,8 % (empresa 24 + trabajador 4,8).",
+      "quote": "CONTINGENCIAS COMUNES EL 28,8 POR 100, DEL QUE EL 24 POR 100 SERA A CARGO DE LA EMPRESA Y EL 4,8 POR 100 A CARGO DEL TRABAJADOR",
+      "location": "Artículo 4"
+    },
+    {
+      "id": "1990",
+      "value": 4.8,
+      "unit": "%",
+      "period": "1990",
+      "source": {
+        "title": "Orden de 24 de febrero de 1990 por la que se desarrollan las normas básicas de cotización a la Seguridad Social, Desempleo, Fondo de Garantía Salarial y Formación Profesional, contenidas en el Real Decreto 234/1990, de 23 de febrero.",
+        "publisher": "Boletín Oficial del Estado (BOE)",
+        "url": "https://www.boe.es/buscar/doc.php?id=BOE-A-1990-5067",
+        "docId": "BOE-A-1990-5067"
+      },
+      "fetchedAt": "2026-12-09",
+      "confidence": "alta",
+      "notes": "Tipo por contingencias comunes del Régimen General; tipo total 28,8 % (empresa 24 + trabajador 4,8).",
+      "quote": "CONTINGENCIAS COMUNES, EL 28,8 POR 100; DEL QUE EL 24 POR 100 SERA A CARGO DE LA EMPRESA, Y EL 4,8 POR 100 A CARGO DEL TRABAJADOR",
+      "location": "Artículo 4"
+    },
+    {
+      "id": "1991",
+      "value": 4.8,
+      "unit": "%",
+      "period": "1991",
+      "source": {
+        "title": "Orden de 22 de enero de 1991 por la que se desarrollan las normas de cotización a la Seguridad Social, desempleo, fondo de garantía salarial y formación profesional, contenidas en el Real Decreto 9/1991, de 11 de enero.",
+        "publisher": "Boletín Oficial del Estado (BOE)",
+        "url": "https://www.boe.es/buscar/doc.php?id=BOE-A-1991-1817",
+        "docId": "BOE-A-1991-1817"
+      },
+      "fetchedAt": "2026-12-09",
+      "confidence": "alta",
+      "notes": "Tipo por contingencias comunes del Régimen General; tipo total 28,8 % (empresa 24 + trabajador 4,8).",
+      "quote": "CONTINGENCIAS COMUNES, EL 28,8 POR 100, DEL QUE EL 24 POR 100 SERA A CARGO DE LA EMPRESA Y EL 4,8 POR 100 A CARGO DEL TRABAJADOR",
+      "location": "Artículo 4"
+    },
+    {
+      "id": "1992",
+      "value": 4.8,
+      "unit": "%",
+      "period": "1992",
+      "source": {
+        "title": "Orden de 16 de enero de 1992 por la que se desarrollan las normas de cotización a la Seguridad Social, desempleo, fondo de garantía salarial y formación profesional, contenidas en la Ley 31/1991, de 30 de diciembre, de Presupuestos Generales del Estado para 1992.",
+        "publisher": "Boletín Oficial del Estado (BOE)",
+        "url": "https://www.boe.es/buscar/doc.php?id=BOE-A-1992-1212",
+        "docId": "BOE-A-1992-1212"
+      },
+      "fetchedAt": "2026-12-09",
+      "confidence": "alta",
+      "notes": "Tipo por contingencias comunes del Régimen General; tipo total 28,8 % (empresa 24 + trabajador 4,8).",
+      "quote": "contingencias comunes, el 28,8 por 100, del que el 24 por 100 será a cargo de la Empresa, y el 4,8 por 100 a cargo del trabajador",
+      "location": "Artículo 4"
+    },
+    {
+      "id": "1993",
+      "value": 4.9,
+      "unit": "%",
+      "period": "1993",
+      "source": {
+        "title": "Orden de 18 de enero de 1993 por la que se desarrollan las normas de cotización a la Seguridad Social, Desempleo, Fondo de Garantía Salarial y Formación Profesional, contenidas en la Ley 39/1992, de 29 de diciembre, de Presupuestos Generales del Estado para 1993.",
+        "publisher": "Boletín Oficial del Estado (BOE)",
+        "url": "https://www.boe.es/buscar/doc.php?id=BOE-A-1993-1381",
+        "docId": "BOE-A-1993-1381"
+      },
+      "fetchedAt": "2026-12-09",
+      "confidence": "alta",
+      "notes": "Tipo por contingencias comunes del Régimen General; tipo total 29,3 % (empresa 24,4 + trabajador 4,9).",
+      "quote": "contingencias comunes, el 29,3 por 100, del que el 24,4 por 100 será a cargo de la Empresa, y el 4,9 por 100 a cargo del trabajador",
+      "location": "Artículo 4"
+    },
+    {
+      "id": "1994",
+      "value": 4.9,
+      "unit": "%",
+      "period": "1994",
+      "source": {
+        "title": "Orden de 19 de enero de 1994 por la que se desarrollan las normas de cotización a la Seguridad Social, Desempleo, Fondo de Garantía Salarial y Formación Profesional, contenidas en la ley 21/1993, de 29 de diciembre, de Presupuestos Generales del Estado para 1994.",
+        "publisher": "Boletín Oficial del Estado (BOE)",
+        "url": "https://www.boe.es/buscar/doc.php?id=BOE-A-1994-1413",
+        "docId": "BOE-A-1994-1413"
+      },
+      "fetchedAt": "2026-12-09",
+      "confidence": "alta",
+      "notes": "Tipo por contingencias comunes del Régimen General; tipo total 29,3 % (empresa 24,4 + trabajador 4,9).",
+      "quote": "contingencias comunes, el 29,3 por 100, del que el 24,4 por 100 será a cargo de la Empresa, y el 4,9 por 100 a cargo del trabajador",
+      "location": "Artículo 4"
+    },
+    {
+      "id": "1995",
+      "value": 4.7,
+      "unit": "%",
+      "period": "1995",
+      "source": {
+        "title": "Orden de 18 de enero de 1995 por la que se desarrollan las normas de cotización a la Seguridad Social, Desempleo, Fondo de Garantía Salarial y Formación Profesional, contenidas en la Ley 41/1994, de 30 de diciembre, de Presupuestos Generales del Estado para 1995.",
+        "publisher": "Boletín Oficial del Estado (BOE)",
+        "url": "https://www.boe.es/buscar/doc.php?id=BOE-A-1995-1739",
+        "docId": "BOE-A-1995-1739"
+      },
+      "fetchedAt": "2026-12-09",
+      "confidence": "alta",
+      "notes": "Tipo por contingencias comunes del Régimen General; tipo total 28,3 % (empresa 23,6 + trabajador 4,7).",
+      "quote": "contingencias comunes, el 28,3 por 100, del que el 23,6 por 100 será a cargo de la empresa, y el 4,7 por 100 a cargo del trabajador",
+      "location": "Artículo 4"
+    },
+    {
+      "id": "1996",
+      "value": 4.7,
+      "unit": "%",
+      "period": "1996",
+      "source": {
+        "title": "Orden de 11 de enero de 1996 sobre cotización a la Seguridad Social, desempleo, Fondo de Garantía Salarial y Formación Profesional para 1996.",
+        "publisher": "Boletín Oficial del Estado (BOE)",
+        "url": "https://www.boe.es/buscar/doc.php?id=BOE-A-1996-906",
+        "docId": "BOE-A-1996-906"
+      },
+      "fetchedAt": "2026-12-09",
+      "confidence": "media",
+      "notes": "Tipo por contingencias comunes del Régimen General; tipo total 28,3 % (empresa 23,6 + trabajador 4,7). La orden de 1996 no enumera los tipos: prorroga durante 1996 la orden de 1995 en lo que no se oponga a sus artículos, y estos no tratan los tipos; se arrastra el tipo de 1995.",
+      "quote": "Se prorroga, durante 1996, la vigencia de la Orden del Ministerio de Trabajo y Seguridad Social, de 18 de enero de 1995, por la que se desarrollan las normas de cotización a la Seguridad Social, desempleo, Fondo de Garantía Salarial y Formación Profesional, contenidas en el artículo 105 de la Ley 41/1994, en lo que no se oponga al contenido de los artículos siguientes",
+      "location": "Artículo 1"
+    },
+    {
+      "id": "1997",
+      "value": 4.7,
+      "unit": "%",
+      "period": "1997",
+      "source": {
+        "title": "Orden de 27 de enero de 1997 por la que se desarrollan las normas de cotización a la Seguridad Social, desempleo, Fondo de Garantía Salarial y Formación Profesional, contenidas en la Ley 12/1996, de 30 de diciembre, de Presupuestos Generales del Estado para 1997.",
+        "publisher": "Boletín Oficial del Estado (BOE)",
+        "url": "https://www.boe.es/buscar/doc.php?id=BOE-A-1997-1701",
+        "docId": "BOE-A-1997-1701"
+      },
+      "fetchedAt": "2026-12-09",
+      "confidence": "alta",
+      "notes": "Tipo por contingencias comunes del Régimen General; tipo total 28,3 % (empresa 23,6 + trabajador 4,7).",
+      "quote": "contingencias comunes, el 28,3 por 100, del que el 23,6 por 100 será a cargo de la empresa, y el 4,7 por 100 a cargo del trabajador",
+      "location": "Artículo 4"
+    },
+    {
+      "id": "1998",
+      "value": 4.7,
+      "unit": "%",
+      "period": "1998",
+      "source": {
+        "title": "Orden de 26 de enero de 1998 por la que se desarrollan las normas de cotización a la Seguridad Social, Desempleo, Fondo de Garantía Salarial y Formación Profesional, contenidas en la Ley 65/1997, de 30 de diciembre, de Presupuestos Generales del Estado para 1998.",
+        "publisher": "Boletín Oficial del Estado (BOE)",
+        "url": "https://www.boe.es/buscar/doc.php?id=BOE-A-1998-1806",
+        "docId": "BOE-A-1998-1806"
+      },
+      "fetchedAt": "2026-12-09",
+      "confidence": "alta",
+      "notes": "Tipo por contingencias comunes del Régimen General; tipo total 28,3 % (empresa 23,6 + trabajador 4,7).",
+      "quote": "contingencias comunes, el 28,3 por 100, del que el 23,6 por 100 será a cargo de la empresa, y el 4,7 por 100 a cargo del trabajador",
+      "location": "Artículo 4"
+    },
+    {
+      "id": "1999",
+      "value": 4.7,
+      "unit": "%",
+      "period": "1999",
+      "source": {
+        "title": "Orden de 15 de enero de 1999 por la que se desarrollan las normas de cotización a la Seguridad Social, Desempleo, Fondo de Garantía Salarial y Formación Profesional, contenidas en la Ley 49/1998, de 30 de diciembre, de Presupuestos Generales del Estado para 1999.",
+        "publisher": "Boletín Oficial del Estado (BOE)",
+        "url": "https://www.boe.es/buscar/doc.php?id=BOE-A-1999-1132",
+        "docId": "BOE-A-1999-1132"
+      },
+      "fetchedAt": "2026-12-09",
+      "confidence": "alta",
+      "notes": "Tipo por contingencias comunes del Régimen General; tipo total 28,3 % (empresa 23,6 + trabajador 4,7).",
+      "quote": "contingencias comunes, el 28,3 por 100, del que el 23,6 por 100 será a cargo de la empresa, y el 4,7 por 100 a cargo del trabajador",
+      "location": "Artículo 4"
+    }
+  ]
+}

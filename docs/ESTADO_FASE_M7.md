@@ -50,3 +50,14 @@ Puntos que no coinciden con la implementación, para el autor:
 - §6 y §7: «Personas tipo: pendiente» y «Contra el simulador / contra un cálculo publicado:
   pendiente de la primera ejecución»: ya hay resultados (`m7_resumen.csv`) y contraste
   (`docs/DISCREPANCIAS.md`).
+
+## Actualización de la fase RA2 (2026-12-09)
+
+La consulta actuarial del 9-dic-2026 cambia M7 así (decisiones en `docs/DECISIONES.md`, «Fase RA2, M7»; diferencias en `docs/DISCREPANCIAS.md`):
+
+- **A9**: bases y tipos de 1986-1999 de las órdenes del BOE (en `data-raw/boe/`), ya en `data/parametros`. Ya no faltan; sigue faltando el IPC anterior a 1992 (valor real plano de esos años).
+- **A1**: tipo imputable año a año (cociente jubilación / prestaciones contributivas × tipo total); el 18,5 % es una variante.
+- **A4, A5, A6**: principal sin complemento; cónyuge con pensión propia y variante del 60 %; k con la media INE 2015-2019.
+- **A10**: contraste con el tema 9 descompuesto; quedan 0,27-0,31 puntos sin explicar. **Confianza baja.**
+- Pruebas: 3 fallan (las mismas que antes); el resto pasa, con 9 pruebas nuevas.
+

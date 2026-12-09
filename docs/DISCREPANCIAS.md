@@ -387,3 +387,25 @@ Ninguna diferencia se ha corregido ajustando el modelo ni las tolerancias.
    | Jubilación, mujeres | 3,14 %          | 3,01 %         | 2,87 %          | de 3,53 % a 3,29 %           |
 
    Mismo orden de magnitud y mismo orden entre personas (mínima > media > máxima; mujer > hombre; a la jubilación > a priori). M7 sale entre 0,39 y 0,43 puntos por debajo del tema en las ocho comparaciones de los extremos; la amplitud entre la base mínima y la máxima es parecida (0,27 puntos en M7, 0,24 en el tema). Causas posibles, sin comprobar: bases de 1986-1999 con valor real constante, tipo imputable constante frente al del tema, la base intermedia del tema (no es la base media × perfil), la tabla INE 2020 de otra edición y las cifras del tema tomadas del resumen del temario (la especificación pide verificarlas en la diapositiva).
+
+## Consulta actuarial 9-dic-2026 (fase RA2): M7 frente al tema 9 (A10), con la causa descompuesta
+
+Ninguna diferencia se ha corregido ajustando el modelo ni las tolerancias. La configuración es la del tema 9: alta a los 30 años en 1986, jubilación a los 67 en 2023, tabla INE 2020 de periodo, pensión constante en términos reales, sin viudedad ni complemento. (El contraste de M7 ya usaba la tabla INE 2020 de periodo y no la de cohorte: `contraste_tema9` sustituye la mortalidad de cada persona por esa tabla.) Las cifras del tema son las del resumen del temario, sin verificar en la diapositiva (SIN FUENTE), y solo existen para las personas de base mínima y máxima: ocho comparaciones (dos medidas × dos personas × dos sexos). Salida: `modelos/m7/m7_contraste_tema9.csv` y `modelos/m7/m7_contraste_tema9_factor.csv`.
+
+| Variante, una a una (diferencia de la TIR de M7 con la del tema, en puntos; media de las ocho comparaciones y rango) | Media | Rango |
+| --- | --- | --- |
+| 0 · M7 antes de la consulta (datos desde 2000, 18,5 %, pagos anuales) | −0,41 | −0,43 a −0,39 |
+| 1 · solo cotizaciones 1986-1999 de las órdenes del BOE (A9) | −0,45 | −0,47 a −0,43 |
+| 2 · solo tipo imputable año a año (A1) | −0,23 | −0,25 a −0,21 |
+| 3 · solo pagos mensuales | −0,48 | −0,51 a −0,44 |
+| 4 · A9 + A1 (configuración actual de M7) | −0,29 | −0,31 a −0,27 |
+| 5 · A9 + A1 + pagos mensuales | −0,36 | −0,39 a −0,33 |
+| 6 · A9 + 18,5 % + pagos mensuales | −0,52 | −0,55 a −0,49 |
+
+Lectura de cada causa candidata (la que apuntaba la consulta, por orden):
+
+1. **Cotizaciones de 1986-1999 con datos reales (A9).** Empeora la diferencia (−0,04 puntos), no la reduce: con las bases de las órdenes anuales, la base mínima en euros de 2026 de 1992-1999 (924 a 951 euros) y la máxima (4.577 a 4.655) son mayores que el valor real de 2000 que se usaba antes (916 y 4.528): ambas crecieron menos que los precios, así que se cotiza más y la TIR baja. La persona de base media no cambia (su base está entre la mínima y la máxima). Para 1986-1991 no hay IPC en el repositorio y se usa el valor real de 1992 (`docs/PENDIENTE_DATOS.md`): sesgo no medido.
+2. **Tipo imputable año a año (A1) frente al 18,5 %.** Reduce la diferencia en 0,18 puntos: el cociente jubilación/prestaciones contributivas es 0,61-0,66 y, con el tipo total de cada año (28,3-29,3 %), el tipo imputable queda entre el 17,3 % y el 18,8 % en 1986-2022, por debajo del 18,5 % salvo en los últimos años.
+3. **Convención de pagos mensuales frente a anuales.** Empeora la diferencia (−0,07 puntos): doce pagos mensuales de pensión valen menos que un pago anual al inicio del año, más que lo que se retrasan las cotizaciones.
+
+Quedan entre −0,27 y −0,31 puntos (−0,33 a −0,39 con pagos mensuales). **La diferencia no se explica**: es uniforme en las ocho comparaciones, lo que apunta a una causa sistemática en el flujo de cotizaciones o en la cifra de referencia. Diagnóstico (no es un ajuste): el factor por el que habría que multiplicar las cotizaciones de M7 para reproducir el tema es 0,91-0,92 con el tipo año a año y 0,87-0,88 con el 18,5 % (`m7_contraste_tema9_factor.csv`), casi igual en las ocho comparaciones, es decir, el tema capitalizaría unas cotizaciones un 8-9 % menores. Causas posibles sin comprobar, a falta de la diapositiva: otra definición de la base real, otro tipo imputable efectivo, otra pensión inicial o una cifra del resumen distinta de la publicada. **M7 mantiene la confianza «baja»** (criterio de `docs/DECISIONES.md`, «Criterio de confianza en tres conceptos») hasta que el contraste cuadre o se explique.
