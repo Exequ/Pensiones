@@ -108,3 +108,24 @@ No se ha decidido nada; dudas para la consulta consolidada:
 2. **Revalorización de 2011.** El RDL 8/2010 suspende la revalorización de 2011 salvo las mínimas, el SOVI no concurrente y las no contributivas; la serie de revalorización no tiene porcentaje general de 2011. ¿Debe la serie registrar la suspensión como un incremento nulo, o mantener el hueco?
 3. **Revalorización de 2026.** El RDL 3/2026 (artículo 2.1) la fija y el RD 241/2026 (artículo 3) la aplica remitiendo a él; el dato de `/data` cita el RD 241/2026. ¿Qué norma debe figurar como origen del valor en la cronología?
 4. **Suspensión de la jubilación anticipada y parcial del RDL 29/2012.** La ficha la recoge como suspensión temporal de las reglas de la Ley 27/2011; no se ha comprobado en las fuentes consultadas qué norma posterior la sustituyó. ¿Debe enlazarse la ficha del RDL 29/2012 con la de esa norma si está en la cronología?
+
+## M7 (consulta)
+
+Dudas abiertas de `modelos/m7/M7_especificacion.md`, sección 11, copiadas como pendientes. M7 v1 se ha ejecutado con el valor por defecto de cada una, marcado como provisional en `modelos/m7/LEEME_ejecucion.txt` y en `docs/DECISIONES.md` («Fase M7»). No se ha decidido ninguna.
+
+1. **Pendiente. Tipo imputable a jubilación** (S5) y a jubilación más supervivencia (S6): método año a año (por ejemplo, gasto de la clase entre gasto de las prestaciones financiadas con contingencias comunes) o el 18,5 % constante del tema 9.
+2. **Pendiente. Qué cotización cuenta**: con la de la empresa (por defecto) o solo la del trabajador como medida principal; MEI fuera (por defecto) o dentro (S7).
+3. **Pendiente. Tipos de descuento** (S8): 0 %, 1 % y 2 % reales, o otros (crecimiento real observado de la base media, rendimiento real de la deuda pública).
+4. **Pendiente. Complemento a mínimos** (S9): dentro de la medida principal o solo como variante.
+5. **Pendiente. Viudedad** (2.5 y S10): porcentaje (52 % o 60 %), base reguladora del causante pensionista, diferencia de edad de 2 años, vidas independientes, y si en v2 se añade la viudedad por fallecimiento antes de jubilarse.
+6. **Pendiente. Mortalidad de pensionistas** (2.6): fuente de las tablas VVRP15-20, validez de la aproximación k·q mientras no estén, y la correspondencia cuartil-persona.
+7. **Pendiente. Nombre en la web**: cuál de las dos medidas se llama FdEA (a la jubilación o a priori) y si coincide con la definición publicada que cita la web (Devesa et al., 2025).
+8. **Pendiente. Base mínima de referencia** (S14): grupos 4 a 11 o 1 a 3.
+9. **Pendiente. Años anteriores a la primera tabla del INE** del repositorio para la cohorte de 1961: usar la primera tabla disponible (por defecto) u otra fuente.
+
+Dudas nuevas surgidas al implementar (tampoco decididas; valor provisional aplicado entre paréntesis):
+
+10. **Series anteriores a 2000** (bases mínima y máxima, tipos de cotización) y **base media anterior a 2018**: el valor real del primer año disponible (2000) y la retropolación de la base media con la remuneración por asalariado de la Contabilidad Nacional desde 1995 (`docs/PENDIENTE_DATOS.md`). ¿Es aceptable o hace falta descargar las Órdenes de cotización de 1986-1999 y la base media histórica?
+11. **Viudedad de la persona A**: el 52 % de su base reguladora queda por debajo de la mínima de viudedad; M7 no aplica complemento a mínimos a la viudedad (tampoco en la variante «con»). ¿Debe aplicarse, y con qué clase de mínima?
+12. **Mortalidad de pensionistas del cónyuge** (el k «total» de su sexo desde su edad al jubilarse la persona) y **tabla con que se calibran los k de las mujeres** (INE 2020 mujeres del repositorio con el cierre del Excel, lx × 0,4 desde 101).
+13. **Situación familiar para los mínimos**: unipersonal sin viudedad y cónyuge a cargo con viudedad.
