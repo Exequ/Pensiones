@@ -22,8 +22,9 @@
       ],
       "fetchedAt": "2026-12-02",
       "estado": "verificada",
-      "revisionActuarial": "pendiente",
-      "preguntaActuarial": "¿Es adecuado mostrar la serie larga con la definición «último día de diciembre ÷ pensiones a 1 de enero siguiente» (la de la Alternativa 1) en lugar de una media anual?"
+      "revisionActuarial": "revisada",
+      "respuestaActuarial": "Consulta del 9-12-2026, n.º B22",
+      "notas": "Consulta del 9-12-2026, B22: son dos stocks a fechas coherentes (último día de diciembre y primer día de enero). La media anual como alternativa queda como posible nota; no se muestra."
     },
     {
       "id": "web-r14-serie-larga-dia-uno",
@@ -47,9 +48,9 @@
       ],
       "fetchedAt": "2026-12-02",
       "estado": "verificada",
-      "revisionActuarial": "pendiente",
+      "revisionActuarial": "revisada",
       "notas": "La nota de la fuente no indica el día de referencia; se deduce del contraste, que se calcula en la web y se describe en las notas de la serie.",
-      "preguntaActuarial": "¿Es aceptable deducir el día de referencia (día 1 del mes) de la coincidencia con la serie de la Seguridad Social, sin nota de la fuente que lo diga?"
+      "respuestaActuarial": "Consulta del 9-12-2026, n.º B23"
     },
     {
       "id": "web-r14-serie-larga-orfandad",
@@ -69,7 +70,7 @@
     },
     {
       "id": "web-r14-contraste-diciembre-2021",
-      "texto": "Los afiliados a último día de diciembre de las Principales Series coinciden con la serie «Afiliados último día» de la Seguridad Social en todos los años comunes salvo 2021, con una diferencia de −300.629 afiliados.",
+      "texto": "Los afiliados a último día de diciembre de las Principales Series coinciden con la serie «Afiliados último día» de la Seguridad Social en todos los años comunes salvo 2021, con una diferencia de −300.629 afiliados; la web usa en 2021 el valor de la Seguridad Social, fuente primaria de la afiliación.",
       "ubicacion": "Página «Cotizantes y pensionistas», apartado «Afiliados por pensión: serie larga del Ministerio de Trabajo» (Fase R14)",
       "datos": [
         "sistema/mites-series-afiliados-pensiones.json#afiliados-ultimo-dia-diciembre",
@@ -89,9 +90,9 @@
       ],
       "fetchedAt": "2026-12-02",
       "estado": "verificada",
-      "revisionActuarial": "pendiente",
-      "preguntaActuarial": "¿Cuál de los dos valores de diciembre de 2021 debe usarse (la serie de la Seguridad Social da un valor próximo al de noviembre y al de enero siguientes)?",
-      "notas": "Discrepancia anotada en docs/DISCREPANCIAS.md."
+      "revisionActuarial": "revisada",
+      "notas": "Consulta del 9-12-2026, B24: se usa el valor de la Seguridad Social (19.703.812) por ser la fuente primaria y coherente con noviembre y con enero. Diferencia anotada en docs/DISCREPANCIAS.md.",
+      "respuestaActuarial": "Consulta del 9-12-2026, n.º B24"
     },
     {
       "id": "web-r14-efecto-sustitucion-jubilacion",
@@ -110,9 +111,9 @@
       ],
       "fetchedAt": "2026-12-02",
       "estado": "verificada",
-      "revisionActuarial": "pendiente",
-      "preguntaActuarial": "¿Es correcto llamar «efecto sustitución» al cociente de importes medios de altas y bajas del mismo año, sin ajustar por revalorización?",
-      "notas": "Los importes medios están en la tabla data/sistema/mites-bel-pensiones (CSV, filas PEN-10 y PEN-11), que no tiene ids por fila."
+      "revisionActuarial": "revisada",
+      "notas": "Consulta del 9-12-2026, B25: OK el nombre, con la nota de que el cociente no se ajusta por la revalorización de las pensiones (añadida a la web).",
+      "respuestaActuarial": "Consulta del 9-12-2026, n.º B25"
     },
     {
       "id": "web-r14-nacionalidad-total-espana",
@@ -159,12 +160,11 @@
     },
     {
       "id": "web-r14-poblacion-tasa",
-      "texto": "La variación anual de los afiliados de cada grupo se reparte en una parte por la población (variación de la población × tasa media) y otra por la tasa (variación de la tasa × población media), con la población del INE a 1 de julio de todas las edades.",
+      "texto": "La variación anual de los afiliados de cada grupo se reparte en una parte por la población (variación de la población × tasa media) y otra por la tasa (variación de la tasa × población media), con la población del INE a 1 de julio en edad de trabajar (grupos quinquenales de 15 a 64 años).",
       "ubicacion": "Página «Cotizantes y pensionistas», apartado «Afiliados por nacionalidad» (Fase R14)",
       "datos": [
-        "sistema/afiliados-nacionalidad-pxweb.json#afiliados-medios-espanola",
-        "demografia/poblacion-nacionalidad-ine.json#poblacion-1-julio-espanola",
-        "demografia/poblacion-nacionalidad-ine.json#poblacion-1-julio-extranjera"
+        "demografia/poblacion-nacionalidad-ine.json#poblacion-1-julio-15-64-espanola",
+        "demografia/poblacion-nacionalidad-ine.json#poblacion-1-julio-15-64-extranjera"
       ],
       "fuentes": [
         {
@@ -180,12 +180,13 @@
       ],
       "fetchedAt": "2026-12-02",
       "estado": "verificada",
-      "revisionActuarial": "pendiente",
-      "preguntaActuarial": "Denominador de la tasa: ¿población de todas las edades, de 16 a 64 años o de 16 y más? ¿Población a 1 de julio o media de los trimestres? ¿Cómo tratar que el «resto» de la afiliación incluye apátridas y «no consta»?"
+      "revisionActuarial": "revisada",
+      "respuestaActuarial": "Consulta del 9-12-2026, n.º B20",
+      "notas": "Consulta del 9-12-2026, B20: el denominador pasa de todas las edades a la población en edad de trabajar. La respuesta pide de 16 a 64 años; la tabla 59585 del INE solo publica grupos quinquenales, de modo que el rango disponible más próximo es de 15 a 64 años (suma de los grupos de 15-19 a 60-64), calculado en scripts/etl/r14_cotizantes.py. La población de 16 a 64 años por nacionalidad queda en docs/PENDIENTE_DATOS.md."
     },
     {
       "id": "web-r14-cortes-no-aditivos",
-      "texto": "Las descomposiciones de la variación de los afiliados por cortes distintos (nacionalidad, edad, sexo o régimen) no se suman entre sí.",
+      "texto": "Las descomposiciones de la variación de los afiliados por cortes distintos (nacionalidad, edad, sexo o régimen) no se suman entre sí, y la adquisición de la nacionalidad pasa afiliados de un grupo a otro sin que cambie el total.",
       "ubicacion": "Página «Cotizantes y pensionistas», apartado «Afiliados por nacionalidad» (Fase R14)",
       "datos": ["sistema/afiliados-nacionalidad-pxweb.json#afiliados-medios-total"],
       "fuentes": [
@@ -197,9 +198,9 @@
       ],
       "fetchedAt": "2026-12-02",
       "estado": "verificada",
-      "revisionActuarial": "pendiente",
+      "revisionActuarial": "revisada",
       "notas": "Criterio de la respuesta actuarial de la tanda B citado en el encargo de la fase R14; el texto literal de esa respuesta no está en docs/DECISIONES_ACTUARIALES.md.",
-      "preguntaActuarial": "¿Es esta la redacción de la advertencia de la tanda B sobre cortes no aditivos, y debe advertirse también del cambio de grupo por adquisición de la nacionalidad?"
+      "respuestaActuarial": "Consulta del 9-12-2026, n.º B21"
     },
     {
       "id": "web-r14-afiliados-no-cotizantes",
@@ -233,10 +234,10 @@
         }
       ],
       "fetchedAt": "2026-12-02",
-      "estado": "pendiente",
-      "revisionActuarial": "pendiente",
-      "preguntaActuarial": "¿Qué publicación oficial o institucional (Seguridad Social, Ministerio de Trabajo, INE, Banco de España, AIReF) afirma esta influencia?",
-      "notas": "No se ha encontrado en la sesión una publicación oficial que lo afirme; la nota metodológica de bases solo clasifica por contrato y jornada. El párrafo no se escribe en la web."
+      "estado": "retirada",
+      "revisionActuarial": "revisada",
+      "notas": "Consulta del 9-12-2026, B27: SIN FUENTE; la frase se quita hasta tener una publicación que lo diga. No se escribe en la web.",
+      "respuestaActuarial": "Consulta del 9-12-2026, n.º B27"
     },
     {
       "id": "web-r14-sustitucion-serie-larga",
@@ -281,9 +282,9 @@
       ],
       "fetchedAt": "2026-12-02",
       "estado": "verificada",
-      "revisionActuarial": "pendiente",
-      "preguntaActuarial": "¿Conviene mostrar también el cociente con la pensión de las bajas deflactada por la revalorización acumulada, o con altas y bajas por cohorte?",
-      "notas": "Descripción del mecanismo con palabras propias: la revalorización anual de las pensiones en vigor consta en data/parametros/revalorizacion-general.json y la definición de altas, en la nota de la estadística PEN."
+      "revisionActuarial": "revisada",
+      "notas": "Consulta del 9-12-2026, B26: OK sin versión deflactada; haría falta la revalorización por cohorte, que no se publica.",
+      "respuestaActuarial": "Consulta del 9-12-2026, n.º B26"
     }
   ]
 }

@@ -2,7 +2,7 @@
   "tipo": "datos",
   "id": "poblacion-nacionalidad-ine",
   "title": "Población residente a 1 de julio por nacionalidad (española y extranjera), 2002-2026",
-  "description": "Población residente en España a 1 de julio de cada año, todas las edades, por nacionalidad española o extranjera, de la Estadística Continua de Población del INE (tabla 59585). Se usa como denominador de la tasa de afiliación de la descomposición «población × tasa».",
+  "description": "Población residente en España a 1 de julio de cada año, por nacionalidad española o extranjera, de la Estadística Continua de Población del INE (tabla 59585): todas las edades y de 15 a 64 años. La de 15 a 64 años es el denominador de la tasa de afiliación de la descomposición «población × tasa».",
   "series": [
     {
       "id": "poblacion-1-julio-total",
@@ -349,6 +349,354 @@
         {
           "period": "2026",
           "value": 7431354.0
+        }
+      ]
+    },
+    {
+      "id": "poblacion-1-julio-15-64-total",
+      "title": "Población residente de 15 a 64 años a 1 de julio, total de nacionalidades",
+      "unit": "personas",
+      "source": {
+        "title": "Estadística Continua de Población: población residente por fecha, sexo, grupo de edad y nacionalidad (española/extranjera), tabla 59585",
+        "publisher": "Instituto Nacional de Estadística (INE)",
+        "url": "https://www.ine.es/jaxiT3/Tabla.htm?t=59585"
+      },
+      "fetchedAt": "2026-12-02",
+      "confidence": "alta",
+      "naturaleza": "derivado",
+      "notes": "Suma de las series ECP4949, ECP4946, ECP4943, ECP4940, ECP4937, ECP4934, ECP4931, ECP4928, ECP4925, ECP4922 de la tabla 59585 (grupos quinquenales de 15-19 a 60-64 años, ambos sexos, Total Nacional), dato a 1 de julio de cada año. La tabla solo publica grupos quinquenales, por lo que no se puede aislar el rango de 16 a 64 años. Datos provisionales según el INE: 2026. Descargado en la sesión el 2026-12-02 de https://servicios.ine.es/wstempus/js/ES/DATOS_TABLA/59585?tip=AM (SHA-256 del fichero leído: 16726f8b34ad6fc9682725cee70da2340324dcd2aba286094c26e5e8a979ac38).",
+      "points": [
+        {
+          "period": "2002",
+          "value": 28401511.0
+        },
+        {
+          "period": "2003",
+          "value": 28966655.0
+        },
+        {
+          "period": "2004",
+          "value": 29501721.0
+        },
+        {
+          "period": "2005",
+          "value": 30120189.0
+        },
+        {
+          "period": "2006",
+          "value": 30553423.0
+        },
+        {
+          "period": "2007",
+          "value": 31188434.0
+        },
+        {
+          "period": "2008",
+          "value": 31647962.0
+        },
+        {
+          "period": "2009",
+          "value": 31756903.0
+        },
+        {
+          "period": "2010",
+          "value": 31705433.0
+        },
+        {
+          "period": "2011",
+          "value": 31644056.0
+        },
+        {
+          "period": "2012",
+          "value": 31499118.0
+        },
+        {
+          "period": "2013",
+          "value": 31188720.0
+        },
+        {
+          "period": "2014",
+          "value": 30913280.0
+        },
+        {
+          "period": "2015",
+          "value": 30780706.0
+        },
+        {
+          "period": "2016",
+          "value": 30733068.0
+        },
+        {
+          "period": "2017",
+          "value": 30727303.0
+        },
+        {
+          "period": "2018",
+          "value": 30840972.0
+        },
+        {
+          "period": "2019",
+          "value": 31111726.0
+        },
+        {
+          "period": "2020",
+          "value": 31327221.0
+        },
+        {
+          "period": "2021",
+          "value": 31320534.0
+        },
+        {
+          "period": "2022",
+          "value": 31627745.0
+        },
+        {
+          "period": "2023",
+          "value": 32033167.0
+        },
+        {
+          "period": "2024",
+          "value": 32389942.0
+        },
+        {
+          "period": "2025",
+          "value": 32746943.0
+        },
+        {
+          "period": "2026",
+          "value": 33075338.0
+        }
+      ]
+    },
+    {
+      "id": "poblacion-1-julio-15-64-espanola",
+      "title": "Población residente de 15 a 64 años a 1 de julio de nacionalidad española",
+      "unit": "personas",
+      "source": {
+        "title": "Estadística Continua de Población: población residente por fecha, sexo, grupo de edad y nacionalidad (española/extranjera), tabla 59585",
+        "publisher": "Instituto Nacional de Estadística (INE)",
+        "url": "https://www.ine.es/jaxiT3/Tabla.htm?t=59585"
+      },
+      "fetchedAt": "2026-12-02",
+      "confidence": "alta",
+      "naturaleza": "derivado",
+      "notes": "Suma de las series ECP4889, ECP4886, ECP4883, ECP4880, ECP4877, ECP4874, ECP4871, ECP4868, ECP4865, ECP4862 de la tabla 59585 (grupos quinquenales de 15-19 a 60-64 años, ambos sexos, Total Nacional), dato a 1 de julio de cada año. La tabla solo publica grupos quinquenales, por lo que no se puede aislar el rango de 16 a 64 años. Datos provisionales según el INE: 2026. Descargado en la sesión el 2026-12-02 de https://servicios.ine.es/wstempus/js/ES/DATOS_TABLA/59585?tip=AM (SHA-256 del fichero leído: 16726f8b34ad6fc9682725cee70da2340324dcd2aba286094c26e5e8a979ac38).",
+      "points": [
+        {
+          "period": "2002",
+          "value": 26734081.0
+        },
+        {
+          "period": "2003",
+          "value": 26821088.0
+        },
+        {
+          "period": "2004",
+          "value": 26969503.0
+        },
+        {
+          "period": "2005",
+          "value": 27064537.0
+        },
+        {
+          "period": "2006",
+          "value": 27136009.0
+        },
+        {
+          "period": "2007",
+          "value": 27244165.0
+        },
+        {
+          "period": "2008",
+          "value": 27323047.0
+        },
+        {
+          "period": "2009",
+          "value": 27320929.0
+        },
+        {
+          "period": "2010",
+          "value": 27362751.0
+        },
+        {
+          "period": "2011",
+          "value": 27389924.0
+        },
+        {
+          "period": "2012",
+          "value": 27380484.0
+        },
+        {
+          "period": "2013",
+          "value": 27327770.0
+        },
+        {
+          "period": "2014",
+          "value": 27352856.0
+        },
+        {
+          "period": "2015",
+          "value": 27313187.0
+        },
+        {
+          "period": "2016",
+          "value": 27297973.0
+        },
+        {
+          "period": "2017",
+          "value": 27245772.0
+        },
+        {
+          "period": "2018",
+          "value": 27184802.0
+        },
+        {
+          "period": "2019",
+          "value": 27165617.0
+        },
+        {
+          "period": "2020",
+          "value": 27133796.0
+        },
+        {
+          "period": "2021",
+          "value": 27116554.0
+        },
+        {
+          "period": "2022",
+          "value": 27097820.0
+        },
+        {
+          "period": "2023",
+          "value": 27086601.0
+        },
+        {
+          "period": "2024",
+          "value": 27136307.0
+        },
+        {
+          "period": "2025",
+          "value": 27144670.0
+        },
+        {
+          "period": "2026",
+          "value": 27155396.0
+        }
+      ]
+    },
+    {
+      "id": "poblacion-1-julio-15-64-extranjera",
+      "title": "Población residente de 15 a 64 años a 1 de julio de nacionalidad extranjera",
+      "unit": "personas",
+      "source": {
+        "title": "Estadística Continua de Población: población residente por fecha, sexo, grupo de edad y nacionalidad (española/extranjera), tabla 59585",
+        "publisher": "Instituto Nacional de Estadística (INE)",
+        "url": "https://www.ine.es/jaxiT3/Tabla.htm?t=59585"
+      },
+      "fetchedAt": "2026-12-02",
+      "confidence": "alta",
+      "naturaleza": "derivado",
+      "notes": "Suma de las series ECP689, ECP686, ECP683, ECP680, ECP677, ECP674, ECP671, ECP668, ECP665, ECP662 de la tabla 59585 (grupos quinquenales de 15-19 a 60-64 años, ambos sexos, Total Nacional), dato a 1 de julio de cada año. La tabla solo publica grupos quinquenales, por lo que no se puede aislar el rango de 16 a 64 años. Datos provisionales según el INE: 2026. Descargado en la sesión el 2026-12-02 de https://servicios.ine.es/wstempus/js/ES/DATOS_TABLA/59585?tip=AM (SHA-256 del fichero leído: 16726f8b34ad6fc9682725cee70da2340324dcd2aba286094c26e5e8a979ac38).",
+      "points": [
+        {
+          "period": "2002",
+          "value": 1667432.0
+        },
+        {
+          "period": "2003",
+          "value": 2145569.0
+        },
+        {
+          "period": "2004",
+          "value": 2532218.0
+        },
+        {
+          "period": "2005",
+          "value": 3055653.0
+        },
+        {
+          "period": "2006",
+          "value": 3417414.0
+        },
+        {
+          "period": "2007",
+          "value": 3944269.0
+        },
+        {
+          "period": "2008",
+          "value": 4324916.0
+        },
+        {
+          "period": "2009",
+          "value": 4435971.0
+        },
+        {
+          "period": "2010",
+          "value": 4342682.0
+        },
+        {
+          "period": "2011",
+          "value": 4254131.0
+        },
+        {
+          "period": "2012",
+          "value": 4118634.0
+        },
+        {
+          "period": "2013",
+          "value": 3860950.0
+        },
+        {
+          "period": "2014",
+          "value": 3560424.0
+        },
+        {
+          "period": "2015",
+          "value": 3467519.0
+        },
+        {
+          "period": "2016",
+          "value": 3435095.0
+        },
+        {
+          "period": "2017",
+          "value": 3481531.0
+        },
+        {
+          "period": "2018",
+          "value": 3656170.0
+        },
+        {
+          "period": "2019",
+          "value": 3946109.0
+        },
+        {
+          "period": "2020",
+          "value": 4193425.0
+        },
+        {
+          "period": "2021",
+          "value": 4203980.0
+        },
+        {
+          "period": "2022",
+          "value": 4529925.0
+        },
+        {
+          "period": "2023",
+          "value": 4946566.0
+        },
+        {
+          "period": "2024",
+          "value": 5253635.0
+        },
+        {
+          "period": "2025",
+          "value": 5602273.0
+        },
+        {
+          "period": "2026",
+          "value": 5919942.0
         }
       ]
     }

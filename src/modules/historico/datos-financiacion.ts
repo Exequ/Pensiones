@@ -100,6 +100,8 @@ export interface DatosFinanciacion {
     readonly eurostatVejez: SerieCargada;
     readonly eurostatSupervivencia: SerieCargada;
     readonly ocde: SerieCargada;
+    readonly ocdeProyectado: SerieCargada;
+    readonly ocdeCoincideTabla: Dato;
   };
   readonly definiciones: readonly DefinicionDeficit[];
   readonly previsiones: readonly DatoPrevision[];
@@ -178,6 +180,8 @@ export const datosFinanciacion = memorizar((): DatosFinanciacion => {
       eurostatVejez: cargarSerie(eurostat, 'gasto-old-no-aplica-no-aplica-pc-gdp'),
       eurostatSupervivencia: cargarSerie(eurostat, 'gasto-srv-no-aplica-no-aplica-pc-gdp'),
       ocde: cargarSerieConCita(ocde, 'pep-no-aplica-z-z-pt-b1gq'),
+      ocdeProyectado: cargarSerieConCita(ocde, 'ppep-no-aplica-z-z-pt-b1gq'),
+      ocdeCoincideTabla: datoDeArchivo(ocde, 'pep-coincide-tabla-8-2'),
     },
     definiciones: (definiciones.data ?? []).map((d) => ({
       id: d.id,
@@ -202,6 +206,8 @@ const ROTULO_CITA_DEFINICION: Readonly<Record<string, string>> = {
   'saldo-presupuestario-total': 'Rótulos de la fuente para los totales de ingresos y gastos',
   [ID_DEFINICION_SEC]: 'Definición del saldo en los metadatos de Eurostat',
   [ID_NOTA_SANIDAD]: 'Nota de Eurostat sobre el cambio de perímetro del subsector',
+  'sec-registro-por-devengo':
+    'Principio de registro por devengo del sistema europeo de cuentas (ESA 2010)',
 };
 
 /**
@@ -286,7 +292,13 @@ export function fuentesDefinicionFinanciacion(
           ? d.gastoSobrePib.eurostatSupervivencia.dato
           : undefined;
     case 'internacional/ocde-espana.json':
-      return id === 'pep-no-aplica-z-z-pt-b1gq' ? d.gastoSobrePib.ocde.dato : undefined;
+      return id === 'pep-no-aplica-z-z-pt-b1gq'
+        ? d.gastoSobrePib.ocde.dato
+        : id === 'ppep-no-aplica-z-z-pt-b1gq'
+          ? d.gastoSobrePib.ocdeProyectado.dato
+          : id === 'pep-coincide-tabla-8-2'
+            ? d.gastoSobrePib.ocdeCoincideTabla
+            : undefined;
     case 'macro/pib-ine.json':
       return id === 'pib-corriente' ? d.pib.dato : undefined;
     default:

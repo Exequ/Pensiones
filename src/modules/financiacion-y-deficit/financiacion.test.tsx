@@ -81,11 +81,11 @@ describe('«Financiación y déficit»: saldos', () => {
     expect(container.textContent).not.toMatch(/saldo contributivo ajustado/i);
   });
 
-  it('la definición del SEC no afirma lo que no se ha verificado (perímetro con SEPE o FOGASA, base devengo)', () => {
+  it('la definición del SEC no afirma lo que no se ha verificado (perímetro con SEPE o FOGASA) y dice que registra por devengo, con la cita del ESA 2010', () => {
     const { container } = pintar();
     const texto = container.textContent;
     expect(texto).not.toMatch(/SEPE|FOGASA|Servicio Público de Empleo|Fondo de Garantía Salarial/);
-    expect(texto).not.toMatch(/devengo/i);
+    expect(texto).toMatch(/por devengo/i);
     expect(texto).toMatch(/no consta que su perímetro coincida/);
   });
 

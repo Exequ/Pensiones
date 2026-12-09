@@ -71,7 +71,10 @@ export interface AltasBajasClase {
 
 export interface DatosR14 {
   readonly ratio: {
+    /** Afiliados de diciembre: los de las Principales Series, con el valor de la Seguridad Social donde difieren. */
     readonly afiliados: SerieCargada;
+    /** Los afiliados de diciembre tal como los publican las Principales Series. */
+    readonly afiliadosMites: readonly PuntoAnual[];
     readonly pensiones: SerieCargada;
     /** Afiliados de diciembre del año t ÷ pensiones de enero del año t+1 (cálculo propio). */
     readonly cociente: readonly PuntoAnual[];
@@ -130,6 +133,13 @@ export const datosR14 = memorizar((): DatosR14 => {
   const alternativa1 = validarArchivo(alternativa1Json);
   const ssAfiliados = cargarSerie(alternativa1, 'afiliados-ultimo-dia-diciembre');
   const ssPensiones = cargarSerie(alternativa1, 'pensiones-vigor-1-enero-siguiente');
+  // Consulta actuarial del 9-12-2026 (B24): donde las Principales Series y la Seguridad Social difieren,
+  // se usa el valor de la Seguridad Social, fuente primaria de la afiliación.
+  const valorSs = new Map(ssAfiliados.puntos.map((p) => [p.anio, p.valor]));
+  const afiliadosUsados: PuntoAnual[] = afiliados.puntos.map((p) => ({
+    anio: p.anio,
+    valor: valorSs.get(p.anio) ?? p.valor,
+  }));
   // Las pensiones a 1 de enero de la Seguridad Social se fechan con el año anterior (t para enero de t+1).
   const contrastar = (
     largo: readonly PuntoAnual[],
@@ -168,8 +178,8 @@ export const datosR14 = memorizar((): DatosR14 => {
   const total = cargarSerie(nacionalidad, 'afiliados-medios-total');
   const espanola = cargarSerie(nacionalidad, 'afiliados-medios-espanola');
   const filas = afiliadosPorNacionalidad(total.puntos, espanola.puntos);
-  const pobEsp = cargarSerie(poblacion, 'poblacion-1-julio-espanola');
-  const pobExt = cargarSerie(poblacion, 'poblacion-1-julio-extranjera');
+  const pobEsp = cargarSerie(poblacion, 'poblacion-1-julio-15-64-espanola');
+  const pobExt = cargarSerie(poblacion, 'poblacion-1-julio-15-64-extranjera');
   const resto = filas.map((f) => ({ anio: f.anio, valor: f.resto }));
 
   const archivos = {
@@ -191,9 +201,10 @@ export const datosR14 = memorizar((): DatosR14 => {
 
   return {
     ratio: {
-      afiliados,
+      afiliados: { ...afiliados, puntos: afiliadosUsados },
+      afiliadosMites: afiliados.puntos,
       pensiones,
-      cociente: afiliadosPorPensionDiciembreEnero(afiliados.puntos, pensiones.puntos),
+      cociente: afiliadosPorPensionDiciembreEnero(afiliadosUsados, pensiones.puntos),
       notas: notas(mites, [
         'nota-afiliados-ultimo-dia',
         'nota-afiliados-situaciones',

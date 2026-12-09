@@ -67,6 +67,22 @@
       "notes": "Ruptura de perímetro del subsector S.1314 en España.",
       "quote": "ES Health competencies were transferred from Social security funds (S.1314) to State government (S.1312) in 2002.",
       "location": "ESMS gov_10a_main, notas por país"
+    },
+    {
+      "id": "sec-registro-por-devengo",
+      "value": "Flows shall be recorded on an accrual basis; that is, when economic value is created, transformed or extinguished",
+      "unit": "definición literal",
+      "period": "2013",
+      "source": {
+        "title": "European system of accounts: ESA 2010 (Eurostat, edición de 2013)",
+        "publisher": "Eurostat (Comisión Europea)",
+        "url": "https://ec.europa.eu/eurostat/documents/3859598/5925693/KS-02-13-269-EN.PDF"
+      },
+      "fetchedAt": "2026-12-09",
+      "confidence": "alta",
+      "notes": "Principio de registro del sistema europeo de cuentas: por devengo, no por caja. Es lo que distingue la capacidad o necesidad de financiación del SEC de un saldo de caja. El §1.103 admite relajarlo para impuestos y otros flujos de las administraciones públicas, que en sus cuentas se registran a menudo por caja. Consulta actuarial del 9-12-2026 (B7).",
+      "quote": "Flows shall be recorded on an accrual basis; that is, when economic value is created, transformed or extinguished",
+      "location": "ESA 2010, capítulo 1, apartado «Time of recording», §1.101"
     }
   ]
 }

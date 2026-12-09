@@ -55,7 +55,9 @@
       ],
       "fetchedAt": "2026-11-15",
       "estado": "pendiente",
-      "notas": "Sin verificar: se anota en docs/PENDIENTE_DATOS.md. Relacionada con web-hist-complemento-pension (la pensión media incluye los complementos), que sigue pendiente. Falta la nota metodológica del importe medio de la estadística de pensiones en vigor."
+      "notas": "Consulta del 9-12-2026, B46: OK presentada como hipótesis; depende de B45 (nota metodológica de la Estadística de Pensiones, pendiente).",
+      "revisionActuarial": "revisada",
+      "respuestaActuarial": "Consulta del 9-12-2026, n.º B46"
     },
     {
       "id": "web-fin-saldo-sin-transferencias",

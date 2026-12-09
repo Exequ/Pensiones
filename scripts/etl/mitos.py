@@ -27,7 +27,8 @@ MITOS = [
     M('hucha-vaciada', '«La hucha de las pensiones se ha vaciado.»',
       ['sistema/fondo-reserva-series.json#valor-fin-ano', 'sistema/fondo-reserva-series.json#disposiciones-anuales', 'sistema/fondo-reserva-anual.json', 'parametros/fondo-reserva-desembolso-maximo.json', 'parametros/mei-destino.json#destino-fondo-reserva'],
       [('Valor del Fondo de Reserva a 31 de diciembre', 'Valor acumulado que publican los informes a las Cortes (a precio de adquisición, no a precio de mercado), con las dotaciones, rendimientos y disposiciones de cada año.', ['sistema/fondo-reserva-series.json#valor-fin-ano']),
-       ('Disposiciones del Fondo', 'Importes que se han retirado del Fondo para pagar prestaciones, por año.', ['sistema/fondo-reserva-series.json#disposiciones-anuales']),
+       ('Importe retirado del Fondo cada año', 'Importes que se han retirado del Fondo para pagar prestaciones, por año.', ['sistema/fondo-reserva-series.json#disposiciones-anuales']),
+       ('Disposición del Fondo y límite anual del desembolso', None, 'fondo-de-reserva-limite-de-desembolso'),
        ('Reservas de la Seguridad Social en sentido amplio', 'La afirmación puede referirse al Fondo de Reserva o a otros activos de la Seguridad Social; en los datos de la web solo está el Fondo de Reserva.', None)],
       ['Si el nivel actual del Fondo es o no suficiente: no hay en los datos de la web un criterio de suficiencia ni los pagos futuros previstos.', 'El valor a precio de mercado, que puede diferir del valor de adquisición.', 'Qué parte de la evolución se debe a disposiciones y cuál a otros motivos más allá de las series publicadas.'],
       'Comprobar el criterio de valoración (precio de adquisición) y la secuencia dotaciones, rendimientos y disposiciones del Fondo de Reserva; decidir con qué referencia (valor máximo, saldo actual, años de gasto cubiertos) se formula «vaciado» y calcular los meses de gasto en pensiones que cubre el valor de cada año.'),
@@ -78,7 +79,8 @@ MITOS = [
       'Comprobar qué mide cada edad (legal, de alta, efectiva de salida del mercado laboral, de la OCDE para carrera completa), con la dependencia de la carrera cotizada y las modalidades anticipadas, y decidir cuál debe alimentar la edad de jubilación del modelo.'),
     M('pensiones-publicas-insostenibles', '«Las pensiones públicas son insostenibles.»',
       ['demografia/ageing-report-2024-espana.json#ageing-report-2024-ii-1-64', 'demografia/ageing-report-2024-espana.json#ageing-report-2024-ii-1-74', 'internacional/ocde-espana.json#ppep-no-aplica-z-z-pt-b1gq', 'demografia/proyecciones-hipotesis.json#tasa-dependencia-proyectada', 'parametros/mei-tipo-total.json', 'internacional/eurostat-espana.json#gasto-old-srv-no-aplica-no-aplica-pc-gdp'],
-      [('Gasto en pensiones públicas sobre el PIB proyectado', 'Gasto bruto de las pensiones públicas en porcentaje del PIB, según el Ageing Report 2024 (escenario de referencia y variantes) y la OCDE (PPEP).', ['demografia/ageing-report-2024-espana.json#ageing-report-2024-ii-1-64', 'internacional/ocde-espana.json#ppep-no-aplica-z-z-pt-b1gq']),
+      [('Gasto bruto en pensiones públicas proyectado (Ageing Report 2024)', None, 'gasto-pensiones-ageing-report'),
+       ('Gasto público en pensiones proyectado (OCDE)', None, 'gasto-pensiones-ocde-proyectado'),
        ('Balance del sistema de pensiones', 'Cotizaciones menos gasto bruto de pensiones, en % del PIB, según el Ageing Report 2024.', ['demografia/ageing-report-2024-espana.json#ageing-report-2024-ii-1-74']),
        ('Sostenibilidad', 'No hay una definición única: puede referirse al gasto sobre PIB, al saldo financiero, a la adecuación de las prestaciones o a la capacidad de financiación con las reglas vigentes.', None)],
       ['Que el sistema sea o no sostenible: depende de la definición, de las hipótesis demográficas y económicas y de las reformas futuras.', 'Las proyecciones no son predicciones: son escenarios con hipótesis explícitas.'],
@@ -167,7 +169,7 @@ def aplica_revision():
                   'parametros/mei-reglas.json#da2-rdl-2023-aumento-mei-decimas-del-exceso']})
     # n.º 28: el acumulado no se publica mientras la serie tenga huecos
     por['pensiones-siempre-con-el-ipc']['noSePuedeConcluir'].append(
-        'El acumulado de la revalorización frente al IPC: no se calcula ni se muestra porque la serie de revalorización no tiene porcentaje general de 2011 (los BOE de 2011 suspenden la revalorización de las pensiones contributivas, con excepciones, sin enunciar un porcentaje general) ni de 2012 (no consta la norma en las fuentes consultadas).')
+        'El acumulado de la revalorización frente al IPC: no se calcula ni se muestra porque la serie de revalorización no tiene porcentaje general de 2012 (no consta la norma en las fuentes consultadas); el de 2011 es 0 % por la suspensión del Real Decreto-ley 8/2010, con excepciones.')
     por['pensiones-siempre-con-el-ipc']['faltan'] = por['pensiones-siempre-con-el-ipc'].get('faltan', []) + [
         'La norma que fija la revalorización de 2012 y la regulación de la paga por desviación de 2001 a 2010, no comprobada en las fuentes consultadas (el real decreto de 2011 recoge un pago único ligado a 2010, sin llamarlo paga por desviación), sin las cuales no se puede publicar un acumulado frente al IPC.']
 

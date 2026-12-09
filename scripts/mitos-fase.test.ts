@@ -269,6 +269,12 @@ describe('claims de la página en docs/claims-web.json', () => {
           expect(m.afirmacionesPorRevisar, c.id).toContain(c.id);
           continue;
         }
+        // Las afirmaciones que cerró la consulta consolidada del 9-12-2026 (Fase RA2) llevan su propia
+        // respuesta, distinta de la del catálogo.
+        if (c.respuestaActuarial?.startsWith('Consulta del 9-12-2026, n.º ') === true) {
+          expect(c.revisionActuarial, c.id).toBe('revisada');
+          continue;
+        }
         // Las nuevas de la fase R11 que reutilizan datos de otras páginas no requieren revisión propia.
         if (c.id.startsWith('web-mitos-r11-') && c.revisionActuarial === 'no-requiere') continue;
         expect(c.revisionActuarial, c.id).toBe(m.revisionActuarial);

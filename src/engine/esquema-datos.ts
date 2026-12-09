@@ -211,7 +211,7 @@ export const EstadoRevisionActuarial = z.enum([
 
 /** Referencia a la respuesta actuarial de una afirmación revisada (tanda, parte y número de pregunta). */
 export const PATRON_RESPUESTA_ACTUARIAL =
-  /^(?:Tanda [1-9], parte [A-C], n\.º [1-9]\d*|Revisión del 14-11-2026)(?:\. .+)?$/;
+  /^(?:Tanda [1-9], parte [A-C], n\.º [1-9]\d*|Revisión del 14-11-2026|Consulta del 9-12-2026, n\.º [AB][1-9]\d*)(?:\. .+)?$/;
 
 /**
  * Atribución de una interpretación a un documento publicado (fase RI). Excepción de fuentes del autor
@@ -268,7 +268,7 @@ const CamposAfirmacion = z.strictObject({
     .string()
     .regex(PATRON_RESPUESTA_ACTUARIAL, {
       error:
-        'respuestaActuarial debe empezar por «Tanda N, parte X, n.º M» o «Revisión del 14-11-2026»',
+        'respuestaActuarial debe empezar por «Tanda N, parte X, n.º M», «Revisión del 14-11-2026» o «Consulta del 9-12-2026, n.º AN o BN»',
     })
     .optional(),
   notas: z.string().trim().min(1).optional(),

@@ -335,10 +335,41 @@ def ine_poblacion():
                                  + (f'Datos provisionales según el INE: {", ".join(provisionales)}. ' if provisionales else '')
                                  + 'La suma de española y extranjera coincide con el total en todos los años (con una diferencia máxima de una persona, por redondeo). ' + nota_descarga('ine-59585')),
                        'points': [{'period': str(a), 'value': val[a]} for a in anios]})
+    # Población en edad de trabajar (consulta actuarial del 9-12-2026, B20): la tabla 59585 solo publica grupos quinquenales,
+    # así que el rango disponible más próximo a 16-64 años es de 15 a 64 (grupos de 15-19 a 60-64).
+    grupos = [f'De {a} a {a + 4} años' for a in range(15, 65, 5)]
+    nac = {'total': 'Total', 'espanola': 'Española', 'extranjera': 'Extranjera'}
+    por_edad = {}
+    for k, n in nac.items():
+        suma, codigos, tipos = {}, [], {}
+        for g in grupos:
+            nombre = f'Total Nacional. {n}. {g}. Total. Población. Número.'
+            fila = [s for s in d if s['Nombre'].strip() == nombre]
+            assert len(fila) == 1, nombre
+            codigos.append(fila[0]['COD'])
+            for p in fila[0]['Data']:
+                if p['T3_Periodo'].strip() == '1 de julio de' and p['Valor'] is not None:
+                    suma.setdefault(p['Anyo'], []).append(p['Valor'])
+                    tipos.setdefault(p['Anyo'], set()).add(p['T3_TipoDato'])
+        por_edad[k] = ({a: sum(v) for a, v in suma.items() if len(v) == len(grupos)}, codigos, tipos)
+    anios2 = sorted(set(por_edad['total'][0]) & set(por_edad['espanola'][0]) & set(por_edad['extranjera'][0]))
+    for a in anios2:
+        assert abs(por_edad['espanola'][0][a] + por_edad['extranjera'][0][a] - por_edad['total'][0][a]) <= 10, a
+    for k in ('total', 'espanola', 'extranjera'):
+        val, codigos, tipos = por_edad[k]
+        provisionales = [str(a) for a in anios2 if any('rovisional' in (t or '') for t in tipos[a])]
+        series.append({'id': f'poblacion-1-julio-15-64-{k}', 'title': titulos[k].replace('residente a 1 de julio', 'residente de 15 a 64 años a 1 de julio'),
+                       'unit': 'personas', 'source': fuente('ine-59585'), 'fetchedAt': FECHA, 'confidence': 'alta', 'naturaleza': 'derivado',
+                       'notes': (f'Suma de las series {", ".join(codigos)} de la tabla 59585 (grupos quinquenales de 15-19 a 60-64 años, ambos sexos, Total Nacional), '
+                                 'dato a 1 de julio de cada año. La tabla solo publica grupos quinquenales, por lo que no se puede aislar el rango de 16 a 64 años. '
+                                 + (f'Datos provisionales según el INE: {", ".join(provisionales)}. ' if provisionales else '')
+                                 + nota_descarga('ine-59585')),
+                       'points': [{'period': str(a), 'value': val[a]} for a in anios2]})
     escribe('demografia', 'poblacion-nacionalidad-ine',
             f'Población residente a 1 de julio por nacionalidad (española y extranjera), {anios[0]}-{anios[-1]}',
-            'Población residente en España a 1 de julio de cada año, todas las edades, por nacionalidad española o extranjera, de la Estadística Continua de '
-            'Población del INE (tabla 59585). Se usa como denominador de la tasa de afiliación de la descomposición «población × tasa».',
+            'Población residente en España a 1 de julio de cada año, por nacionalidad española o extranjera, de la Estadística Continua de '
+            'Población del INE (tabla 59585): todas las edades y de 15 a 64 años. La de 15 a 64 años es el denominador de la tasa de afiliación de la '
+            'descomposición «población × tasa».',
             series=series)
 
 

@@ -334,7 +334,7 @@ const SERIES: [string, string, string, number, string, string, number][] = [
 
 // [carpeta, fichero, elementos de «data», elementos numéricos, suma de los valores numéricos]
 const DATOS: [string, string, number, number, number][] = [
-  ['internacional', 'ocde-espana', 51, 51, 67322.8],
+  ['internacional', 'ocde-espana', 52, 51, 67322.8],
   ['internacional', 'contraste-espana', 4, 4, 1840.0],
   ['internacional', 'paises-sistemas', 36, 0, 0],
 ];

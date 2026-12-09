@@ -93,7 +93,7 @@ const HUECOS_DOCUMENTADOS: Record<string, string[]> = {
   'iprem-mensual.json': ['2019', '2020'],
   'pension-maxima.json': ['2011'],
   'pnc-complemento-alquiler.json': ['2024'],
-  'revalorizacion-general.json': ['2011', '2012'],
+  'revalorizacion-general.json': ['2012'],
   'pension-minima-jubilacion.json': ['2000', '2008'],
   'pension-minima-incapacidad.json': ['2000', '2008'],
   'pension-minima-viudedad.json': ['2000', '2008'],

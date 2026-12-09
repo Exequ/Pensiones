@@ -307,7 +307,10 @@ function recuentoAfirmaciones(e: EntradasMetodologia): {
     }
     const respuesta = texto(c['respuestaActuarial']);
     if (rev === 'revisada' && respuesta !== '') {
-      const m = /^(Tanda \d+, parte [A-Z]|Revisión del \d{2}-\d{2}-\d{4})/.exec(respuesta);
+      const m =
+        /^(Tanda \d+, parte [A-Z]|Revisión del \d{2}-\d{2}-\d{4}|Consulta del \d{1,2}-\d{2}-\d{4})/.exec(
+          respuesta,
+        );
       if (m !== null) referencias.push(m[1] ?? '');
     }
   }

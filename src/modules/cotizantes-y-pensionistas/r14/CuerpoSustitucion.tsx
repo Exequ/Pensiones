@@ -38,7 +38,12 @@ export default function CuerpoSustitucion() {
         decimales={2}
         decimalesEje={2}
         fuentes={fuentes}
-        nota={<p>Dato derivado: cociente de dos importes medios publicados.</p>}
+        nota={
+          <p>
+            Dato derivado: cociente de dos importes medios publicados, sin ajustar por la
+            revalorización de las pensiones.
+          </p>
+        }
         comoLeerlo={
           <>
             {primero && ultimo && altasUltimo !== undefined && bajasUltimo !== undefined ? (

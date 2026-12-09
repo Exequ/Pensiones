@@ -104,8 +104,8 @@ export default function Hucha() {
     desde === hasta ? `en ${desde}` : `entre ${desde} y ${hasta}`;
   const textoMutuas =
     dotacion.tramosSinMutuas.length === 0
-      ? 'las aportaciones de las mutuas se producen todos los años'
-      : `las aportaciones de las mutuas no se producen todos los años: no hay ninguna ${dotacion.tramosSinMutuas.map(tramoDeAnios).join(' ni ')}`;
+      ? 'las mutuas aportan al Fondo cuando hay excedente y han aportado todos los años'
+      : `las mutuas aportan al Fondo cuando hay excedente y en algunos años no hubo aportación: no hay ninguna ${dotacion.tramosSinMutuas.map(tramoDeAnios).join(' ni ')}`;
 
   const regla = (n: (typeof d.normas)[number]) => {
     const original = n.cambios.find((c) => c.parametro === 'fondo-reserva');

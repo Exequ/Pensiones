@@ -157,7 +157,7 @@
       "estado": "pendiente",
       "revisionActuarial": "pendiente",
       "preguntaActuarial": "La respuesta actuarial del 19-11-2026 (tanda B) afirma que el subsector S.1314 no incluye Clases Pasivas. Los metadatos ESMS de gov_10a_main descargados no enumeran las unidades del subsector en España. ¿Qué fuente oficial (IGAE, inventario de entes del sector público, notas metodológicas de las cuentas de las administraciones públicas) lo respalda, para poder mostrarlo en la definición?",
-      "notas": "Afirmación atribuida a la respuesta actuarial del 19-11-2026 (tanda B), recogida en el encargo de la fase R7; sin respaldo en las fuentes del repositorio (docs/DECISIONES_ACTUARIALES.md, «Fase R7»)."
+      "notas": "Afirmación atribuida a la respuesta actuarial del 19-11-2026 (tanda B), recogida en el encargo de la fase R7; sin respaldo en las fuentes del repositorio (docs/DECISIONES_ACTUARIALES.md, «Fase R7»). Consulta del 9-12-2026, B5: SIN FUENTE; no se muestra. La tabla de sectorización del Banco de España describe el S.1314 sin nombrar Clases Pasivas, pero no decirlo no es negarlo. La prueba con datos (gasto en vejez de la Administración Central frente al gasto de Clases Pasivas) no se puede hacer con los datos del repositorio, que no incluyen el gasto de Clases Pasivas (docs/PENDIENTE_DATOS.md)."
     },
     {
       "id": "web-def-derechos-reconocidos",
@@ -232,7 +232,7 @@
     },
     {
       "id": "web-def-mutuas-cada-anio",
-      "texto": "Las mutuas colaboradoras con la Seguridad Social aportan al Fondo de Reserva cada año.",
+      "texto": "Las mutuas colaboradoras con la Seguridad Social aportan al Fondo de Reserva cuando hay excedente, y en algunos años no hubo aportación (los datos no recogen dotación de las mutuas entre 2019 y 2022).",
       "ubicacion": "Página «La hucha» y módulo de definiciones (src/contenido/definiciones), definición «fondo-de-reserva» (Fase R8)",
       "datos": ["sistema/fondo-reserva-series.json#valor-fin-ano"],
       "fuentes": [
@@ -243,10 +243,10 @@
         }
       ],
       "fetchedAt": "2026-11-11",
-      "estado": "pendiente",
-      "revisionActuarial": "pendiente",
-      "preguntaActuarial": "La respuesta actuarial del 19-11-2026 (tanda B) afirma que las mutuas aportan al Fondo de Reserva cada año. Los informes a las Cortes Generales recogen dotaciones de las mutuas acumuladas sin variación en 2019, 2020, 2021 y 2022 (y de uno o dos millones de euros en 2017 y 2018). ¿Se refiere la afirmación a la obligación legal de ingresar el excedente cada año (que puede ser cero), o hay una dotación de esos años que los informes no recogen? Con la respuesta se podrá decir si la afirmación es compatible con los datos.",
-      "notas": "Afirmación atribuida a la respuesta actuarial del 19-11-2026 (tanda B), recogida en el encargo de la fase R8. No se muestra en la web porque los datos la contradicen: las dotaciones acumuladas de las mutuas (data/sistema/fondo-reserva-anual.csv) no varían entre 2018 y 2022 (variación anual cero en 2019, 2020, 2021 y 2022). La web dice que no se producen todos los años (docs/DECISIONES_ACTUARIALES.md, «Fase R8»)."
+      "estado": "verificada",
+      "revisionActuarial": "revisada",
+      "notas": "Consulta del 9-12-2026, B8: la respuesta rectifica la del 19-11-2026. La definición del Fondo y el texto de «La hucha» usan esta redacción, con el intervalo de años que se calcula a partir de los datos (data/sistema/fondo-reserva-anual.csv).",
+      "respuestaActuarial": "Consulta del 9-12-2026, n.º B8"
     },
     {
       "id": "web-def-fondo-limite-desembolso",
@@ -784,9 +784,9 @@
       ],
       "fetchedAt": "2026-11-30",
       "estado": "verificada",
-      "revisionActuarial": "pendiente",
-      "preguntaActuarial": "¿Se acepta la redacción en español de las definiciones de reparto, capitalización y cuentas nocionales, y que la de cuentas nocionales se apoye en un capítulo académico del Banco Mundial y en «Pensions at a Glance 2025» (confianza media) por no haber un glosario oficial que las defina?",
-      "notas": "Cierra el hueco de la Fase R10: ahora hay una fuente que define cada concepto, citada con página en «Fuentes». Queda a la consulta actuarial la redacción en español de las tres definiciones y que las cuentas nocionales se apoyen en fuentes de confianza media (no hay glosario oficial que las defina)."
+      "revisionActuarial": "revisada",
+      "notas": "Cierra el hueco de la Fase R10: ahora hay una fuente que define cada concepto, citada con página en «Fuentes». Queda a la consulta actuarial la redacción en español de las tres definiciones y que las cuentas nocionales se apoyen en fuentes de confianza media (no hay glosario oficial que las defina).",
+      "respuestaActuarial": "Consulta del 9-12-2026, n.º B12"
     },
     {
       "id": "web-def-diferencia-con-espana",
@@ -912,6 +912,82 @@
       "estado": "verificada",
       "revisionActuarial": "no-requiere",
       "notas": "Corrige «La OCDE publica la tasa bruta con el escenario alternativo solo para tres países»: la tabla del informe puede traer más países y el repositorio solo recoge tres; lo comprobado es lo que hay en los datos de la web."
+    },
+    {
+      "id": "web-def-sec-devengo",
+      "texto": "El SEC registra los flujos por devengo (cuando se genera el derecho o la obligación) y no por caja; eso distingue el saldo en contabilidad nacional del saldo de caja.",
+      "ubicacion": "Definición «capacidad-necesidad-financiacion-sec» (módulo de definiciones) y página «Mitos y realidades» (Fase RA2)",
+      "datos": ["sistema/deficit-definiciones.json#sec-registro-por-devengo"],
+      "fuentes": [
+        {
+          "title": "European system of accounts: ESA 2010 (Eurostat, edición de 2013)",
+          "publisher": "Eurostat (Comisión Europea)",
+          "url": "https://ec.europa.eu/eurostat/documents/3859598/5925693/KS-02-13-269-EN.PDF"
+        }
+      ],
+      "fetchedAt": "2026-12-09",
+      "estado": "verificada",
+      "revisionActuarial": "revisada",
+      "respuestaActuarial": "Consulta del 9-12-2026, n.º B7",
+      "notas": "Consulta del 9-12-2026, B7: el criterio de devengo no se quita de «Mitos» y se añade a la definición del módulo. La cita es el apartado 1.101 del SEC 2010, descargado el 9-12-2026."
+    },
+    {
+      "id": "web-def-fondo-disposiciones-dos-conceptos",
+      "texto": "El importe retirado del Fondo de Reserva cada año es un dato, y el límite máximo de desembolso anual que fijan la ley y la ley de presupuestos es una norma: son dos definiciones distintas con nombres distintos.",
+      "ubicacion": "Página «Mitos y realidades», tarjeta del Fondo de Reserva, y módulo de definiciones (Fase RA2)",
+      "datos": ["parametros/fondo-reserva-desembolso-maximo.json#2033"],
+      "fuentes": [
+        {
+          "title": "Fondo de Reserva de la Seguridad Social: informes anuales a las Cortes Generales",
+          "publisher": "Seguridad Social (Ministerio de Inclusión, Seguridad Social y Migraciones)",
+          "url": "https://www.seg-social.es/wps/portal/wss/internet/EstadisticasPresupuestosEstudios/FondoReserva/39728/1726/1727"
+        }
+      ],
+      "fetchedAt": "2026-12-09",
+      "estado": "verificada",
+      "revisionActuarial": "revisada",
+      "respuestaActuarial": "Consulta del 9-12-2026, n.º B28",
+      "notas": "Consulta del 9-12-2026, B28 (b): la definición «Importe retirado del Fondo cada año» y la del límite de desembolso (art. 121.2 del texto refundido) se mantienen con nombres distintos."
+    },
+    {
+      "id": "web-def-gasto-ocde-proyectado",
+      "texto": "La proyección del gasto público en pensiones de la OCDE tiene una definición propia, separada de la del Ageing Report.",
+      "ubicacion": "Página «Mitos y realidades» y módulo de definiciones (Fase RA2)",
+      "datos": ["internacional/ocde-espana.json#ppep-no-aplica-z-z-pt-b1gq"],
+      "fuentes": [
+        {
+          "title": "Pensions at a Glance: flujo SDMX DSD_PAG@DF_PAG (OECD.ELS.SPD), edición vigente",
+          "publisher": "OECD (Organización para la Cooperación y el Desarrollo Económicos)",
+          "url": "https://data-explorer.oecd.org/vis?df[ds]=dsDataExplorer&df[id]=DSD_PAG%40DF_PAG&df[ag]=OECD.ELS.SPD",
+          "docId": "OECD-DSD_PAG-DF_PAG"
+        }
+      ],
+      "fetchedAt": "2026-12-09",
+      "estado": "verificada",
+      "revisionActuarial": "revisada",
+      "respuestaActuarial": "Consulta del 9-12-2026, n.º B28",
+      "notas": "Consulta del 9-12-2026, B28 (c): definición separada de «gasto-pensiones-ageing-report»."
+    },
+    {
+      "id": "web-def-edad-jubilacion-ocde-literal",
+      "texto": "La definición de la edad de jubilación de la OCDE reproduce la redacción literal de «Pensions at a Glance».",
+      "ubicacion": "Módulo de definiciones, definición de la edad de jubilación de la OCDE (Fase RA2)",
+      "datos": [
+        "internacional/ocde-supuestos-reposicion.json#ocde-pag-2025-definicion-edad-normal-jubilacion"
+      ],
+      "fuentes": [
+        {
+          "title": "Pensions at a Glance 2025: OECD and G20 Indicators",
+          "publisher": "OECD (Organización para la Cooperación y el Desarrollo Económicos)",
+          "url": "https://doi.org/10.1787/e40274c1-en",
+          "docId": "OECD-PAG-2025"
+        }
+      ],
+      "fetchedAt": "2026-12-09",
+      "estado": "pendiente",
+      "revisionActuarial": "pendiente",
+      "preguntaActuarial": "B28 (d): la respuesta pide usar la redacción literal de «Pensions at a Glance», que está en el repositorio, y la deja sin fuente hasta comprobarla. ¿Puede confirmarse el texto literal con la página del informe que se cite?",
+      "notas": "Consulta del 9-12-2026, B28 (d): SIN FUENTE; no se cambia la definición vigente hasta comprobar la redacción (docs/PENDIENTE_DATOS.md)."
     }
   ]
 }

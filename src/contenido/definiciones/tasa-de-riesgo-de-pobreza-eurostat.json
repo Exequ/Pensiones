@@ -3,7 +3,7 @@
   "grupo": "comparacion-internacional",
   "termino": "Tasa de riesgo de pobreza (Eurostat)",
   "texto": [
-    "Porcentaje de las personas de una edad cuya renta disponible equivalente queda por debajo del umbral de riesgo de pobreza. El umbral es un porcentaje fijo de la mediana nacional de esa renta: es un umbral relativo, distinto en cada país, que sube o baja cuando cambia la renta mediana.",
+    "Porcentaje de las personas de una edad cuya renta disponible equivalente queda por debajo del umbral de riesgo de pobreza. El umbral es un porcentaje fijo de la mediana nacional de esa renta: es un umbral relativo, distinto en cada país, que sube o baja cuando cambia la renta mediana. La cifra de la Unión Europea no tiene un umbral único: es la media de las cifras nacionales ponderada por la población, cada una con el umbral de su país.",
     "La renta disponible equivalente es la renta total del hogar después de impuestos y otras deducciones, dividida entre el número de adultos equivalentes de la escala modificada de la OCDE y atribuida por igual a cada miembro del hogar. Los ingresos son los del año natural anterior al de la encuesta. Eurostat advierte de que el indicador no mide riqueza ni pobreza, sino renta baja en comparación con la de los demás residentes del país."
   ],
   "perimetro": {
@@ -18,6 +18,7 @@
     "internacional/eurostat-pobreza-edad.json#escala-equivalencia",
     "internacional/eurostat-pobreza-edad.json#periodo-referencia-ingresos-glosario",
     "internacional/eurostat-pobreza-edad.json#periodo-referencia-ingresos-eu-silc",
-    "internacional/eurostat-pobreza-edad.json#comparabilidad-en-el-tiempo"
+    "internacional/eurostat-pobreza-edad.json#comparabilidad-en-el-tiempo",
+    "internacional/eurostat-pobreza-edad.json#agregado-ue-media-ponderada-nacional"
   ]
 }

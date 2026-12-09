@@ -107,10 +107,7 @@
       "id": "web-r10b-ocde-pep-tabla-8-2",
       "texto": "La medida «Public expenditure on pensions» de la base de datos de la OCDE que usa la web coincide con la serie de la tabla 8.2 de «Pensions at a Glance 2025» (gasto público en prestaciones de vejez y supervivientes en efectivo).",
       "ubicacion": "Página «Otros sistemas», apartado «Qué incluye cada medida del gasto» (Fase R10b)",
-      "datos": [
-        "internacional/perimetro-gasto.json#perimetro-ocde-vejez-1",
-        "internacional/perimetro-gasto.json#perimetro-ocde-supervivencia-1"
-      ],
+      "datos": ["internacional/ocde-espana.json#pep-coincide-tabla-8-2"],
       "fuentes": [
         {
           "title": "Pensions at a Glance 2025: OECD and G20 Indicators",
@@ -119,10 +116,10 @@
         }
       ],
       "fetchedAt": "2026-11-12",
-      "estado": "pendiente",
-      "revisionActuarial": "pendiente",
-      "preguntaActuarial": "¿Puede darse por equivalente la medida «Public expenditure on pensions» de la base de datos de la OCDE y la serie de la tabla 8.2 del informe, o hay que verificarlo contra los metadatos de SOCX?",
-      "notas": "La web no lo afirma: los metadatos de la base no detallan la medida y el informe habla de «gasto en prestaciones en efectivo». El nombre del indicador coincide, pero la coincidencia de las series no está verificada."
+      "estado": "verificada",
+      "revisionActuarial": "revisada",
+      "notas": "Consulta del 9-12-2026, B13: contraste numérico de la medida de la base de datos con la tabla 8.2 en los años comunes (57 valores comunes de los países de la tabla y de la media de la OCDE, ninguna diferencia): scripts/etl/ocde_pep_tabla_8_2.py y docs/CONTRASTE_OCDE_PEP.md.",
+      "respuestaActuarial": "Consulta del 9-12-2026, n.º B13"
     },
     {
       "id": "web-r10b-tabla9-ageing-esp",
@@ -143,9 +140,9 @@
       ],
       "fetchedAt": "2026-11-11",
       "estado": "verificada",
-      "revisionActuarial": "pendiente",
-      "preguntaActuarial": "¿Es adecuado mostrar juntas, en una tabla, las series de Eurostat y del Grupo de Trabajo sobre Envejecimiento que publica la ficha de España, pese al criterio de no mezclar medidas de fuentes distintas?",
-      "notas": "Valores extraídos del PDF por el script ETL (ficha-espana-2024.pdf, tabla 9). La tabla compara dos definiciones publicadas por el mismo documento: no se mezclan series de fuentes distintas, pero queda a la consulta actuarial si es adecuado mostrarlas juntas."
+      "revisionActuarial": "revisada",
+      "notas": "Valores extraídos del PDF por el script ETL (ficha-espana-2024.pdf, tabla 9). La tabla compara dos definiciones publicadas por el mismo documento: no se mezclan series de fuentes distintas, pero queda a la consulta actuarial si es adecuado mostrarlas juntas.",
+      "respuestaActuarial": "Consulta del 9-12-2026, n.º B14"
     },
     {
       "id": "web-r10b-ficha-suecia",
@@ -268,12 +265,13 @@
     },
     {
       "id": "web-r10b-eeuu-fuente-primaria",
-      "texto": "Los datos de Estados Unidos (fichas, fondos fiduciarios, fecha de agotamiento y escenario) proceden de un resumen del CRS y no del Trustees Report de 2026 de la SSA.",
+      "texto": "Los datos de Estados Unidos (fichas, fondos fiduciarios, fecha de agotamiento y escenario) proceden del resumen del Servicio de Investigación del Congreso (CRS) de la fecha que consta en la web, basado en el informe de los administradores del programa de 2026, y no del propio informe; la fecha de agotamiento es una proyección de esos administradores.",
       "ubicacion": "Página «Otros sistemas», fichas y fondos de Estados Unidos (Fase R10b)",
       "datos": [
         "internacional/fondos-reserva.json#fondo-usa-agotamiento-oasdi",
         "internacional/fondos-reserva.json#fondo-usa-escenario",
-        "internacional/fondos-reserva.json#fondo-usa-cifra-reservas"
+        "internacional/fondos-reserva.json#fondo-usa-cifra-reservas",
+        "internacional/fondos-reserva.json#fondo-usa-fecha-resumen-crs"
       ],
       "fuentes": [
         {
@@ -284,9 +282,9 @@
       ],
       "fetchedAt": "2026-11-30",
       "estado": "pendiente",
-      "revisionActuarial": "pendiente",
-      "preguntaActuarial": "¿Es aceptable publicar, con confianza media, la fecha de agotamiento y las reservas de los fondos fiduciarios citando el resumen del CRS mientras no se pueda consultar el Trustees Report original?",
-      "notas": "Hasta poder consultar el Trustees Report en ssa.gov (acceso denegado desde el entorno), las cifras y la fecha se publican con confianza media citando el resumen del CRS."
+      "revisionActuarial": "revisada",
+      "notas": "Consulta del 9-12-2026, B15: se publica con confianza media y con la atribución «según el resumen del CRS de [fecha]». El informe original sigue pendiente (docs/PENDIENTE_DATOS.md).",
+      "respuestaActuarial": "Consulta del 9-12-2026, n.º B15"
     },
     {
       "id": "web-r10b-ficha-canada",
@@ -413,13 +411,13 @@
       ],
       "fetchedAt": "2026-11-30",
       "estado": "verificada",
-      "revisionActuarial": "pendiente",
-      "preguntaActuarial": "¿Se acepta la redacción descriptiva de cada celda de la tabla de las cinco preguntas, en particular la lectura de «revaloriza las bases con el rendimiento del sistema» (índice de ingresos, salarios o IPC según el país) y la de si el tipo de cotización especifica las contingencias?",
-      "notas": "Las respuestas de España se copian de data/parametros y data/normativa; las de Suecia y Estados Unidos citan Orange rapport 2025, la ficha de Suecia, «Pensions at a Glance 2025» y el resumen del CRS. Donde la fuente no responde (esperanza de vida en Estados Unidos), la tabla dice «no se indica»."
+      "revisionActuarial": "revisada",
+      "notas": "Consulta del 9-12-2026, B16: el rótulo de la fila de revalorización de las bases es «¿Con qué índice se revalorizan las bases de cotización?». La fila de contingencias se mantiene.",
+      "respuestaActuarial": "Consulta del 9-12-2026, n.º B16"
     },
     {
       "id": "web-r10b-principios-origen-marco",
-      "texto": "El marco de las cinco preguntas de la tabla procede de una publicación concreta de Vidal-Meliá y coautores.",
+      "texto": "Las cinco preguntas de la tabla son un criterio propio de esta web y no se atribuyen a ninguna publicación; la publicación localizada de Vidal-Meliá y coautores usa cuatro principios (equidad, transparencia, solvencia y comunicación).",
       "ubicacion": "Página «Otros sistemas», apartado «Cinco preguntas de diseño» (Fase R10b)",
       "datos": ["internacional/principios-diseno.json#principio-swe-q1-1"],
       "fuentes": [
@@ -431,9 +429,9 @@
       ],
       "fetchedAt": "2026-11-30",
       "estado": "pendiente",
-      "revisionActuarial": "pendiente",
-      "preguntaActuarial": "¿A qué publicación original debe atribuirse el marco de las cinco preguntas, o debe presentarse como criterio propio de la web?",
-      "notas": "No se atribuye: se localizó y leyó la versión de trabajo de Vidal-Meliá (Funcas, documento de trabajo 678/2012) de la evaluación de la reforma española de 2011 con Suecia como referencia (Journal of Pension Economics and Finance, 2014), que usa cuatro principios (equidad, transparencia, solvencia y comunicación), no las cinco preguntas. La tabla dice que el marco no se atribuye a ninguna publicación."
+      "revisionActuarial": "revisada",
+      "notas": "Consulta del 9-12-2026, B17: presentado como criterio propio, sin atribución. El pie de la tabla dice «Las cinco preguntas son un criterio propio de esta web.»",
+      "respuestaActuarial": "Consulta del 9-12-2026, n.º B17"
     },
     {
       "id": "web-r10b-principios-eeuu-vacios",
@@ -457,9 +455,9 @@
       ],
       "fetchedAt": "2026-11-30",
       "estado": "pendiente",
-      "revisionActuarial": "pendiente",
-      "preguntaActuarial": "¿Se acepta dejar «no se indica» en la columna de Estados Unidos hasta poder consultar la fuente de la SSA?",
-      "notas": "Habría que consultar el Trustees Report y la normativa de la SSA, no accesibles desde el entorno."
+      "revisionActuarial": "revisada",
+      "notas": "Habría que consultar el Trustees Report y la normativa de la SSA, no accesibles desde el entorno.",
+      "respuestaActuarial": "Consulta del 9-12-2026, n.º B18"
     },
     {
       "id": "web-r10b-mfa-suecia-alemania-finlandia",
@@ -654,9 +652,9 @@
       ],
       "fetchedAt": "2026-11-30",
       "estado": "pendiente",
-      "revisionActuarial": "pendiente",
-      "preguntaActuarial": "¿Hay otra fuente publicada del propio Vidal-Meliá y Domínguez-Fabián que defina las cuentas nocionales?",
-      "notas": "No se cita: el capítulo 23 del libro (España: cuestiones sobre la introducción de cuentas nocionales) se leyó y no define el concepto; la definición se toma del capítulo 2 de E. Palmer. El enunciado de la afirmación pendiente es el del encargo."
+      "revisionActuarial": "revisada",
+      "notas": "Consulta del 9-12-2026, B19: OK con el capítulo de Vidal-Meliá y Domínguez-Fabián (2006) de Holzmann y Palmer (eds.), con confianza media. La parte de Pensions at a Glance 2021 sigue sin fuente (web-r10b-mfa-paag-2021).",
+      "respuestaActuarial": "Consulta del 9-12-2026, n.º B19"
     }
   ]
 }

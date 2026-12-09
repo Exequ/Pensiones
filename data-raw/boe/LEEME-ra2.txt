@@ -1,0 +1,8 @@
+Ficheros añadidos en la fase RA2 (consulta actuarial del 9-12-2026). Solo se añaden ficheros nuevos; los existentes no se tocan.
+
+BOE-A-2013-2874.xml
+  Origen: Real Decreto-ley 5/2013, de 15 de marzo, de medidas para favorecer la continuidad de la vida laboral de los trabajadores de mayor edad y promover el envejecimiento activo (BOE núm. 65, 16-3-2013).
+  URL: https://www.boe.es/diario_boe/xml.php?id=BOE-A-2013-2874
+  Descargado el 2026-12-09.
+  Uso: comprobar B42 (fin de la suspensión de la jubilación anticipada y parcial del RDL 29/2012). Su disposición derogatoria única deroga «los apartados 1 y 2 de la disposición adicional primera» del Real Decreto-ley 29/2012, que suspendían durante tres meses la aplicación de los preceptos de la Ley 27/2011 sobre jubilación anticipada y parcial.
+  SHA-256: 739ca1e2b706f2744a114a7c03f0ebe01e8fa71043279f703e2fd1f0befbbdbb

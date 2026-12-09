@@ -28,8 +28,9 @@ export function NotasDeLectura() {
             contributivo de la Seguridad Social, con el criterio de la ejecución del presupuesto.
           </li>
           <li>
-            La división de protección social incluye las pensiones del denominador: su fila lleva
-            una nota de perímetro y no se oculta.
+            Las cinco clases de pensión del denominador corresponden a grupos de la división de
+            protección social (incapacidad, vejez y supervivientes); no consta que los perímetros
+            coincidan. La fila de esa división lleva una nota de perímetro y no se oculta.
           </li>
           <li>
             Solo se convierten flujos anuales entre sí y del mismo año. Los saldos, como la deuda o

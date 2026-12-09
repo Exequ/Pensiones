@@ -1,4 +1,6 @@
 import type { DatoRotulado } from '../../components/fuentes';
+import { datoAgeing } from './datos-mitos';
+import { ARCHIVO_AGEING } from './ids-datos';
 import {
   DEFINICIONES_R14,
   fuentesDefinicionR14,
@@ -19,6 +21,9 @@ export function fuentesDefinicionMitos(
   referencia: string,
   idDefinicion: string,
 ): DatoRotulado | readonly DatoRotulado[] | undefined {
+  if (referencia.startsWith(`${ARCHIVO_AGEING}#`)) {
+    return datoAgeing(referencia.split('#')[1] ?? '');
+  }
   if (DEFINICIONES_R14.includes(idDefinicion)) return fuentesDefinicionR14(referencia);
   if (DEFINICIONES_SISTEMAS.includes(idDefinicion))
     return fuentesDefinicionSistemas(referencia, idDefinicion);

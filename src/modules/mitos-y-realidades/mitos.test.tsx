@@ -205,7 +205,7 @@ describe('cálculos que muestra la página', () => {
     const t = container.querySelector('#pensiones-siempre-con-el-ipc');
     const r = datosMitos().ipc.regla2011;
     const tabla = [...(t?.querySelectorAll('table') ?? [])].find((x) =>
-      /sin porcentaje general/.test(x.querySelector('caption')?.textContent ?? ''),
+      /general nula y excepciones/.test(x.querySelector('caption')?.textContent ?? ''),
     );
     if (!tabla) throw new Error('Sin la tabla de la regla de 2011');
     const filas = [...tabla.querySelectorAll('tbody tr')].map((tr) =>
@@ -219,13 +219,14 @@ describe('cálculos que muestra la página', () => {
     // cita el artículo y la norma de cada fila
     expect(filas[0]?.[2]).toMatch(/Artículo 4\.Uno/);
     expect(filas[1]?.[2]).toMatch(/Exposición de motivos/);
-    // el año de la regla no es un hueco «sin norma» y sí lo sigue siendo el siguiente
+    // el año de la regla se registra como incremento nulo (consulta del 9-12-2026, B40) y solo el
+    // siguiente sigue siendo un hueco «sin norma»
     const texto = t?.textContent ?? '';
-    expect(texto).toMatch(/De \d{4} consta la norma/);
-    expect(texto).toMatch(/de\s+\d{4} no consta la norma/);
+    expect(texto).toMatch(/se registra como un incremento nulo/);
+    expect(texto).toMatch(/no consta la norma/);
     expect(texto).toMatch(/no muestra ningún acumulado/);
-    // el porcentaje de 2011 de la regla no entra en la serie general (la usa el motor)
-    expect(datosMitos().ipc.filas.find((f) => f.anio === r.anio)?.revalorizacion).toBeNull();
+    // la serie general registra el año de la regla como incremento nulo, con sus excepciones
+    expect(datosMitos().ipc.filas.find((f) => f.anio === r.anio)?.revalorizacion).toBe(0);
   });
 
   it('la tarjeta de «cobran más de lo cotizado» no contiene cifras de lo cotizado ni de lo cobrado', () => {

@@ -58,7 +58,7 @@ export default function CuerpoPobreza() {
           eurostat.mayoresUnion.dato,
           eurostat.totalUnion.dato,
         ]}
-        nota="Una sola fuente: Eurostat. El umbral es relativo y se fija con la mediana de cada país; la cifra de la Unión Europea es la que publica Eurostat para el conjunto. El gráfico siguiente es de otra fuente y no se une a este."
+        nota="Una sola fuente: Eurostat. El umbral es relativo y se fija con la mediana de cada país; la cifra de la Unión Europea es la media de las cifras nacionales ponderada por la población, sin un umbral único. El gráfico siguiente es de otra fuente y no se une a este."
         comoLeerlo={
           <>
             <p>

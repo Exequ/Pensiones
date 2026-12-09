@@ -173,7 +173,7 @@ export const SECCIONES = [
       'Las afirmaciones del catálogo, en su orden, cada una con qué se puede medir, sus datos con su fuente y un texto «Cómo leerlo» (disponible).',
       'Definiciones alternativas lado a lado y lo que los datos no permiten concluir (disponible).',
       'Enlaces a las páginas donde ya está cada dato: la hucha, la financiación, los cotizantes, otros sistemas y las proyecciones (disponible).',
-      'Revalorización frente al IPC año a año, con la regla del primer año sin porcentaje general que recogen los textos del BOE consultados y sin acumulado mientras la serie de revalorización tenga huecos (disponible); el acumulado queda pendiente de datos.',
+      'Revalorización frente al IPC año a año, con la regla del año de suspensión (incremento general nulo y excepciones) que recogen los textos del BOE consultados y sin acumulado mientras la serie de revalorización tenga huecos (disponible); el acumulado queda pendiente de datos.',
       'Lo cotizado frente a lo cobrado: solo el marco del cálculo, sin cifras, porque faltan los historiales de cotización (pendiente de datos).',
       'Umbrales de pobreza, perímetros del gasto de Eurostat y de la OCDE y comparación ajustada por estructura de edades: pendientes de datos.',
     ],

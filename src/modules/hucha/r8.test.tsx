@@ -356,7 +356,7 @@ describe('criterio 3: tres componentes de dotación', () => {
     expect(texto).toContain(
       `no hay ninguna entre ${String(Math.min(...huecos))} y ${String(Math.max(...huecos))}`,
     );
-    expect(texto).toContain('no se producen todos los años');
+    expect(texto).toContain('cuando hay excedente y en algunos años no hubo aportación');
   });
 
   it('la definición del Fondo declara los tres componentes y los rendimientos aparte, sin cifras', () => {

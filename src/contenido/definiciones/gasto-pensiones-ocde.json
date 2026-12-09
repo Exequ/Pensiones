@@ -3,7 +3,7 @@
   "grupo": "gasto-en-pensiones",
   "termino": "Gasto público en pensiones (OCDE)",
   "texto": [
-    "Gasto público en pensiones que publica la OCDE en su serie de indicadores de pensiones, en porcentaje del PIB. El nombre del indicador en la fuente está en «Fuentes»."
+    "Gasto público en pensiones que publica la OCDE en su serie de indicadores de pensiones, en porcentaje del PIB. El nombre del indicador en la fuente está en «Fuentes». En los años que tienen en común, sus valores coinciden con los de la tabla del informe sobre el gasto público en prestaciones en efectivo de vejez y de supervivientes."
   ],
   "perimetro": {
     "incluye": [],
@@ -11,5 +11,8 @@
     "sinDetalle": "Los metadatos de la base de datos no detallan qué prestaciones ni qué regímenes incluye la medida, por lo que no consta para la serie. Lo que dice el informe de la OCDE sobre su indicador de gasto está en el apartado sobre qué incluye cada medida de la página «Otros sistemas»."
   },
   "criterio": "Indicador publicado por la OCDE, en porcentaje del PIB.",
-  "datos": ["internacional/ocde-espana.json#pep-no-aplica-z-z-pt-b1gq"]
+  "datos": [
+    "internacional/ocde-espana.json#pep-no-aplica-z-z-pt-b1gq",
+    "internacional/ocde-espana.json#pep-coincide-tabla-8-2"
+  ]
 }

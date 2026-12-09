@@ -73,8 +73,12 @@ export default function CuerpoSolvencia() {
         unidadEje="Afiliados por pensión"
         decimales={2}
         decimalesEje={1}
-        fuentes={[ratio.afiliados.dato, ratio.pensiones.dato]}
-        nota="Una sola fuente: las Principales Series del Ministerio de Trabajo. No es la relación entre cotizantes y pensionistas de los autores: cuenta situaciones de alta y pensiones, no personas."
+        fuentes={[
+          ratio.afiliados.dato,
+          ratio.contrasteAfiliados.datoSeguridadSocial,
+          ratio.pensiones.dato,
+        ]}
+        nota="Principales Series del Ministerio de Trabajo, con el valor de la Seguridad Social de los afiliados de diciembre donde difiere. No es la relación entre cotizantes y pensionistas de los autores: cuenta situaciones de alta y pensiones, no personas."
         comoLeerlo={
           <p>
             El cociente pasa de {decimal2(primero.valor)} en {primero.anio} a{' '}

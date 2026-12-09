@@ -146,7 +146,8 @@ export default function CuerpoNacionalidad() {
           <p>
             Cada par de barras reparte la variación del total de afiliados medios de un año entre
             los dos grupos. Es un reparto por nacionalidad; otros cortes (edad, sexo o régimen)
-            reparten la misma variación de otra manera y no se suman con este.
+            reparten la misma variación de otra manera y no se suman con este. La adquisición de la
+            nacionalidad pasa afiliados de un grupo a otro sin que cambie el total.
           </p>
         }
       />
@@ -161,7 +162,9 @@ export default function CuerpoNacionalidad() {
       </p>
       <Collapsible titulo="Más detalle">
         <p>
-          La población es la del INE a uno de julio, de todas las edades. La tabla combina dos
+          La población es la del INE a uno de julio, en edad de trabajar: de los quince a los
+          sesenta y cuatro años, porque la tabla publica grupos quinquenales y no permite aislar
+          desde los dieciséis. Así el envejecimiento no entra en la tasa. La tabla combina dos
           fuentes con definiciones distintas; la definición recoge sus límites.
         </p>
       </Collapsible>

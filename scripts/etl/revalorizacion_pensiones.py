@@ -71,8 +71,13 @@ rev_datos = []
 bru = {}
 bru.update(brutos('revalorizacion-2000-2012.json', 'revalorizacion-general'))
 bru.update(brutos('revalorizacion-2013-2026.json', 'revalorizacion-general'))
+Q_2026 = 'se revalorizarán en 2026 con carácter general el 2,7 por ciento respecto del importe que tuvieran a 31 de diciembre de 2025'
 for y in range(2000, 2027):
-    if y in REV:
+    if y == 2026 and Q_2026 in re.sub(r'\s+', ' ', texto('BOE-A-2026-2548')):
+        # Consulta actuarial del 9-12-2026 (B41): el valor de 2026 lo fija con rango de ley el art. 2.1 del RDL 3/2026; el RD 241/2026 lo aplica.
+        rev_datos.append(dato(2026, 2.7, '%', fuente('BOE-A-2026-2548'), Q_2026, 'Artículo 2.1',
+                              'Incremento general de las pensiones contributivas del sistema de la Seguridad Social. El valor lo fija con rango de ley el art. 2.1 del Real Decreto-ley 3/2026; el Real Decreto 241/2026 (BOE-A-2026-6977, art. 3.1) lo aplica. Consulta actuarial del 9-12-2026 (B41).'))
+    elif y in REV:
         d, v, q, loc = REV[y]
         extra = ''
         if y == 2019:
@@ -80,10 +85,15 @@ for y in range(2000, 2027):
         rev_datos.append(dato(y, v, '%', fuente(d), q, loc, 'Incremento general de las pensiones contributivas del sistema de la Seguridad Social causadas antes del 1 de enero.'))
     elif y in bru:
         rev_datos.append(de_bruto(bru[y], '%'))
+    elif y == 2011:
+        # Consulta actuarial del 9-12-2026 (B40): la suspensión del RDL 8/2010 (art. 4.Uno) es un resultado legal, 0 %.
+        rev_datos.append(dato(2011, 0.0, '%', {'title': 'Real Decreto-ley 8/2010, de 20 de mayo, por el que se adoptan medidas extraordinarias para la reducción del déficit público.',
+                                               'publisher': 'Boletín Oficial del Estado (BOE)', 'url': 'https://www.boe.es/buscar/doc.php?id=BOE-A-2010-8228', 'docId': 'BOE-A-2010-8228'},
+                              'Se suspende para el ejercicio de 2011 la aplicación de lo previsto en el apartado 1.1 del artículo 48 de la ley General de la Seguridad Social, excepto para las pensiones mínimas del Sistema de la Seguridad Social, las pensiones del extinguido SOVI no concurrentes y las pensiones no contributivas.', 'Artículo 4.Uno, primer párrafo', 'Revalorización general de 2011: 0 %. Resultado legal de la suspensión del art. 48.1.1 de la Ley General de la Seguridad Social por el art. 4 del Real Decreto-ley 8/2010; el RD 1794/2010 lo recoge (el resto de pensiones mantienen la cuantía reconocida a 31 de diciembre de 2010, art. 2.3). Excepciones, que se revalorizan con otro porcentaje (data/normativa/revalorizacion-2011-regla.json): las pensiones mínimas del Sistema, las del extinguido SOVI no concurrentes y las no contributivas. Consulta actuarial del 9-12-2026 (B40).'))
     else:
         PEND.append(('Revalorización general %d' % y, 'BOE', 'No se localizó el porcentaje en las normas descargadas.'))
 fusionar('parametros', 'revalorizacion-general', rev_datos, 'Revalorización general anual de las pensiones contributivas',
-         'Porcentaje de incremento de las pensiones contributivas del sistema de la Seguridad Social fijado cada año. Años 2000-2004 y 2013 recogidos con cita literal verificada contra el documento.')
+         'Porcentaje de incremento de las pensiones contributivas del sistema de la Seguridad Social fijado cada año. Años 2000-2004 y 2013 recogidos con cita literal verificada contra el documento. El de 2011 es 0 % por la suspensión de la revalorización del Real Decreto-ley 8/2010, con sus excepciones. Sin dato de 2012.')
 
 # ---------------- pensión máxima ----------------
 PM = {}

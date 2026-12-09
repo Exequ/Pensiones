@@ -14,7 +14,9 @@
         }
       ],
       "fetchedAt": "2026-11-11",
-      "estado": "pendiente"
+      "estado": "pendiente",
+      "revisionActuarial": "revisada",
+      "respuestaActuarial": "Consulta del 9-12-2026, n.º B44"
     },
     {
       "id": "web-tu-pension-ipc-supuesto",

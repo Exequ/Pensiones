@@ -55,9 +55,9 @@
       ],
       "fetchedAt": "2026-12-02",
       "estado": "verificada",
-      "revisionActuarial": "pendiente",
-      "preguntaActuarial": "¿Es correcto presentar como lectura de la OCDE la cobertura de los pagos por pensiones con cotizaciones y las transferencias del Tesoro, sin contrastarla con las transferencias de la ejecución del presupuesto de la Seguridad Social que muestra la tarjeta (el documento no detalla qué transferencias cuenta ni si «EU 15.6 billion» es una errata por euros)?",
-      "notas": "Las cifras se leen en el PDF aportado a mano (página 50 del PDF) y no se concilian con las de la ejecución del presupuesto: la OCDE no detalla su base."
+      "revisionActuarial": "revisada",
+      "notas": "Consulta del 9-12-2026, B33: OK como lectura atribuida. La cifra «EU 15.6 billion» se reproduce como figura del documento, sin corregirla ni conciliarla con la ejecución.",
+      "respuestaActuarial": "Consulta del 9-12-2026, n.º B33"
     },
     {
       "id": "web-mitos-r11-ocde-brecha",
@@ -77,9 +77,9 @@
       ],
       "fetchedAt": "2026-12-02",
       "estado": "verificada",
-      "revisionActuarial": "pendiente",
-      "preguntaActuarial": "¿Encaja la lectura de la OCDE sobre la brecha entre gasto en pensiones y cotizaciones en la tarjeta del saldo del sistema, dado que la OCDE cita a la AIReF y que habla de gasto y cotizaciones, no de las tres medidas de saldo que muestra la tarjeta?",
-      "notas": "La figura 1.17, panel B, se cita sin reproducir sus valores."
+      "revisionActuarial": "revisada",
+      "notas": "La figura 1.17, panel B, se cita sin reproducir sus valores.",
+      "respuestaActuarial": "Consulta del 9-12-2026, n.º B33"
     },
     {
       "id": "web-mitos-r11-pobreza-eurostat",
@@ -104,8 +104,8 @@
       ],
       "fetchedAt": "2026-12-02",
       "estado": "verificada",
-      "revisionActuarial": "pendiente",
-      "preguntaActuarial": "¿Es adecuado presentar la tasa de riesgo de pobreza de Eurostat (umbral relativo a la mediana nacional) sin ajustar por la composición de los hogares de los mayores ni por el alquiler imputado, que los textos consultados de Eurostat no mencionan?"
+      "revisionActuarial": "revisada",
+      "respuestaActuarial": "Consulta del 9-12-2026, n.º B31"
     },
     {
       "id": "web-mitos-r11-pobreza-ine",
@@ -130,16 +130,17 @@
       ],
       "fetchedAt": "2026-12-02",
       "estado": "verificada",
-      "revisionActuarial": "pendiente",
-      "preguntaActuarial": "¿Es correcto comparar la serie de mayores con la de todas las edades sin alquiler imputado (mismo umbral) y presentar aparte, sin compararla, la de mayores con alquiler imputado, que el INE publica con su propio umbral y sin la serie de todas las edades en la tabla consultada?",
-      "notas": "La tabla 29281 se descargó el mismo día; el INE rotula el año como el de la entrevista y la renta como la del año anterior."
+      "revisionActuarial": "revisada",
+      "notas": "Consulta del 9-12-2026, B31: INE con y sin alquiler imputado, OK como está.",
+      "respuestaActuarial": "Consulta del 9-12-2026, n.º B31"
     },
     {
       "id": "web-mitos-r11-pobreza-misma-fuente",
-      "texto": "Cada gráfico de pobreza usa una sola fuente (Eurostat o INE) y las series de Eurostat y las del INE no están conciliadas; los dos primeros gráficos de cada fuente comparan mayores con todas las edades con el mismo umbral de esa fuente.",
+      "texto": "Cada gráfico de pobreza usa una sola fuente (Eurostat o INE) y las series de Eurostat y las del INE no están conciliadas; en cada fuente, los dos primeros gráficos comparan mayores con todas las edades con el mismo umbral nacional, y la cifra de la Unión Europea no tiene un umbral único: es la media de las cifras nacionales ponderada por la población.",
       "ubicacion": "Página «Mitos y realidades»: afirmación 8 (pobreza de los mayores)",
       "datos": [
         "internacional/eurostat-pobreza-edad.json#definicion-tasa-riesgo-pobreza",
+        "internacional/eurostat-pobreza-edad.json#agregado-ue-media-ponderada-nacional",
         "demografia/ine-ecv-pobreza-edad.json#definicion-tasa-riesgo-pobreza-ine"
       ],
       "fuentes": [
@@ -155,10 +156,10 @@
         }
       ],
       "fetchedAt": "2026-12-02",
-      "estado": "pendiente",
-      "revisionActuarial": "pendiente",
-      "preguntaActuarial": "¿Debe afirmarse que, para la UE-27, la cifra de Eurostat de los mayores y la de todas las edades usan «el mismo umbral»? Los textos descargados describen el umbral nacional, pero no detallan cómo se calcula el agregado de la Unión Europea.",
-      "notas": "Afirmación sin verificar: la fuente descargada no dice cómo se construye el umbral del agregado europeo."
+      "estado": "verificada",
+      "revisionActuarial": "revisada",
+      "notas": "Consulta del 9-12-2026, B31: el metadato ESMS ilc_sieusilc (apartado 18.5) de Eurostat establece que el agregado de la UE es la media de las cifras nacionales ponderada por la población. Los porcentajes del umbral (Eurostat y OCDE) con sus metadatos siguen pendientes (web-mitos-pobreza).",
+      "respuestaActuarial": "Consulta del 9-12-2026, n.º B31"
     },
     {
       "id": "web-mitos-r11-solvencia-contrasintuitivo",
@@ -179,9 +180,9 @@
       ],
       "fetchedAt": "2026-12-02",
       "estado": "pendiente",
-      "revisionActuarial": "pendiente",
-      "preguntaActuarial": "¿Puede atribuirse esta lectura a los autores con la versión de documento de trabajo (ICAE, 2021), dado que no se ha podido leer el artículo publicado en Public Money & Management (2023)? ¿Qué hipótesis de valoración (tipo de descuento, revalorización de las pensiones en curso) condicionan que el indicador empeore aunque suba la relación entre cotizantes y pensionistas?",
-      "notas": "Afirmación sin verificar en el artículo publicado: el editor devuelve 403. Se lee en el documento de trabajo de 2021 de los mismos autores (páginas 23 a 26 del PDF); confianza como máximo «media»."
+      "revisionActuarial": "revisada",
+      "notas": "Consulta del 9-12-2026, B32: OK atribuido al documento de trabajo n.º 2105 del ICAE (2021), con el año. Las hipótesis que lo condicionan quedan sin fuente hasta disponer del artículo publicado en 2023 (docs/PENDIENTE_DATOS.md).",
+      "respuestaActuarial": "Consulta del 9-12-2026, n.º B32"
     },
     {
       "id": "web-mitos-r11-solvencia-ratio-propia",

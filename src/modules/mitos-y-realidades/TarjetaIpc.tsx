@@ -6,7 +6,6 @@
 import type { Columna } from '../../components/DataTable';
 import { SourceLine } from '../../components/SourceLine';
 import { ComoLeerlo } from '../historico/ComoLeerlo';
-import { tramosDeAnios } from '../../engine/mitos';
 import { puntosAPorcentaje } from '../historico/formatos';
 import { GraficoSeries } from '../historico/GraficoSeries';
 import { Afirmacion, type Mito } from './Afirmacion';
@@ -33,12 +32,6 @@ export function TarjetaIpc({ mito, indice, total }: TarjetaProps) {
   /** «Real Decreto-ley 8/2010»: el rango y el número de la norma salen del título del dato. */
   const normaCorta = (c: { readonly dato: { readonly source: { readonly title: string } } }) =>
     c.dato.source.title.split(',')[0] ?? '';
-  const aniosSinNorma = tramosDeAnios(
-    huecos
-      .flatMap(([desde, hasta]) => Array.from({ length: hasta - desde + 1 }, (_, i) => desde + i))
-      .filter((a) => a !== r.anio),
-  );
-  const textoSinNorma = aniosSinNorma.map(textoTramo).join(' y ');
   const fraccion = (v: number | string) => (typeof v === 'number' ? v / 100 : null);
   const sitio = (c: { readonly ubicacion: string }) => c.ubicacion.split(';')[0] ?? '';
   const filasRegla: FilaTexto[] = [
@@ -115,13 +108,14 @@ export function TarjetaIpc({ mito, indice, total }: TarjetaProps) {
           <p>
             Esta tarjeta no muestra ningún acumulado de la revalorización frente al IPC: la serie de
             revalorización de los datos no tiene porcentaje general de{' '}
-            {textoHuecos === '' ? 'algunos años' : textoHuecos}. De {r.anio} consta la norma en las
-            fuentes consultadas y se resume más abajo, pero no fija un único porcentaje general; de{' '}
-            {textoSinNorma} no consta la norma. Además, en los primeros años de la serie solo figura
-            la revalorización inicial y no la paga por desviación del IPC; este último extremo no se
-            ha comprobado en las fuentes consultadas, salvo que el real decreto de {r.anio} recoge
-            un pago único ligado al ejercicio anterior, que la serie tampoco incluye. Un acumulado
-            calculado con esos huecos no sería comparable.
+            {textoHuecos === '' ? 'algunos años' : textoHuecos}: no consta la norma en las fuentes
+            consultadas. La de {r.anio} se registra como un incremento nulo, por la suspensión de la
+            revalorización de las normas de ese año, con las excepciones que se resumen más abajo.
+            Además, en los primeros años de la serie solo figura la revalorización inicial y no la
+            paga por desviación del IPC; este último extremo no se ha comprobado en las fuentes
+            consultadas, salvo que el real decreto de {r.anio} recoge un pago único ligado al
+            ejercicio anterior, que la serie tampoco incluye. Un acumulado calculado con esos huecos
+            no sería comparable.
           </p>
         </>
       }
@@ -143,7 +137,7 @@ export function TarjetaIpc({ mito, indice, total }: TarjetaProps) {
 
       <h3>{`La regla de ${String(r.anio)} según el texto de la norma`}</h3>
       <TablaConFuente
-        titulo={`Revalorización de las pensiones en ${String(r.anio)} según el texto de las normas, sin porcentaje general`}
+        titulo={`Revalorización de las pensiones en ${String(r.anio)} según el texto de las normas: general nula y excepciones`}
         columnas={[
           { clave: 'concepto', titulo: 'Concepto' },
           { clave: 'valor', titulo: 'Revalorización', tipo: 'porcentaje', decimales: 1 },
