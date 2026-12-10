@@ -69,6 +69,12 @@
       "dominios": ["etk.fi"]
     },
     {
+      "id": "fedea",
+      "nombre": "Fundación de Estudios de Economía Aplicada (Fedea)",
+      "editores": ["^Fedea"],
+      "dominios": ["fedea.net"]
+    },
+    {
       "id": "igae",
       "nombre": "Intervención General de la Administración del Estado (IGAE)",
       "editores": ["^Intervención General de la Administración del Estado", "\\bIGAE\\b"],

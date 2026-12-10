@@ -58,3 +58,22 @@ Si cambia el código de `modelos/`, hay que volver a ejecutar los modelos, actua
 - **Fondo de Reserva**: `dotacion_fondo` es una proporción constante del MEI; `disposicion_fondo` respeta el límite legal de `data/parametros/fondo-reserva-desembolso-maximo`; `financiacion_adicional` es lo que el Fondo no cubre. El valor de partida es el de precio de adquisición del último año observado y crece con una rentabilidad nominal constante (la descripción da su valor; la implícita que se obtiene de la salida es la misma todos los años); no es valor de mercado.
 - **Gasto**: la fórmula de la descripción (pensiones × pensión media × catorce pagas) no reproduce exactamente `gasto_pensiones`: el cociente es menor que uno y casi constante, porque la descripción incluye un factor de calibración (devengo) por clase, obtenido con el último año observado y constante. La descripción de M4 atribuye la diferencia a los complementos a mínimos, que el presupuesto contabiliza aparte; es una hipótesis de su autor, no verificada contra la metodología de la fuente (`docs/PENDIENTE_DATOS.md`, `docs/DISCREPANCIAS.md`). Lo verificado: el cociente existe y se reproduce con los datos, y los complementos son una partida aparte de la ejecución.
 - **2025 y escenarios**: `m4-financiero` empieza en 2026 y tiene un solo escenario; la fila observada de 2025 y las variantes de g e IPC están en `m4-escenarios`. El empalme con lo observado tiene un año de inicio de proyección (2026) y un último año observado (2025).
+
+## M7 «Cobrado frente a cotizado» (fase R13)
+
+Salidas del modelo M7 (`modelos/m7`, de solo lectura), copiadas a JSON por `scripts/etl/m7_salidas.py`
+(`python3 -I scripts/etl/m7_salidas.py`). Esquema propio (`ArchivoSalidaM7` en
+`src/engine/esquema-datos.ts`, elegido por `modelo.id = "m7"`): sin crecimiento ni IPC de escenario,
+con el commit de la ejecución, la ruta y el SHA-256 del CSV de origen, los tipos de descuento y los
+parámetros del LEEME (año de los euros, viudedad y su variante), cada uno con su literal.
+`confidence`: `baja` (contraste con el tema 9: 5 de 8 comparaciones dentro de la tolerancia;
+`docs/DECISIONES_ACTUARIALES.md`, A10). La prueba `scripts/proyecciones-m7.test.ts` comprueba la huella
+y cada celda frente al CSV.
+
+| id                   | CSV de origen                        | Contenido                                                                    |
+| -------------------- | ------------------------------------ | ---------------------------------------------------------------------------- |
+| `m7-resultados`      | `m7/m7_resultados.csv`               | Columnas que usa la página: TIR, cocientes con tres descuentos, pensión, e65 |
+| `m7-resumen`         | `m7/m7_resumen.csv`                  | Resumen de la medida principal (persona, sexo, tipo)                         |
+| `m7-variantes`       | `m7/m7_variantes.csv`                | Complemento a mínimos, viudedad del porcentaje alto, mortalidad, tipo tema 9 |
+| `m7-contraste-fdea`  | `m7/m7_contraste_fdea_publicado.csv` | Cocientes de M7 con los tipos de descuento de Devesa et al. (2025)           |
+| `m7-contraste-tema9` | `m7/m7_contraste_tema9_nominal.csv`  | TIR nominal publicada y de M7 con la misma configuración, con la tolerancia  |

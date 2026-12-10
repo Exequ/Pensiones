@@ -49,12 +49,16 @@ const EscalaDelGasto = lazy(() => import('./escala-del-gasto/Pagina'));
  */
 const Metodologia = lazy(() => import('./metodologia/Pagina'));
 
+/** «Cobrado frente a cotizado» (fase R13) se carga solo al visitarla: arrastra las salidas de M7. */
+const CobradoFrenteACotizado = lazy(() => import('./cobrado-frente-a-cotizado/Pagina'));
+
 /** Componente de página de cada sección, indexado por su ruta. */
 export const PAGINAS: Record<SlugSeccion, ComponentType> = {
   'tu-pension': TuPension,
   'tipos-de-pension': TiposDePension,
   'como-se-calcula': ComoSeCalcula,
   reformas: Reformas,
+  'cobrado-frente-a-cotizado': CobradoFrenteACotizado,
   'financiacion-y-deficit': FinanciacionYDeficit,
   hucha: Hucha,
   'cotizantes-y-pensionistas': CotizantesYPensionistas,

@@ -1017,6 +1017,101 @@ export const ArchivoProyeccion = z
   });
 
 // ---------------------------------------------------------------------------
+// Salidas de M7 «Cobrado frente a cotizado» (fase R13)
+// ---------------------------------------------------------------------------
+
+/**
+ * Legislación con la que se calcula M7: no hay escenario de crecimiento ni de IPC (la carrera es la
+ * histórica y las pensiones se mantienen constantes en euros de 2026), solo la legislación congelada.
+ */
+export const EscenarioSalidaM7 = z.strictObject({
+  legislacion: z.literal('congelada', { error: 'escenario.legislacion debe ser "congelada"' }),
+  /** Frase de la descripción del modelo que lo fija, tal cual. */
+  literal: textoObligatorio('escenario.literal'),
+  aplicacion: textoObligatorio('escenario.aplicacion'),
+});
+
+/**
+ * Salida del modelo M7 (cobrado frente a cotizado), una tabla por CSV de `modelos/m7/`. Mismo
+ * formato que `ArchivoProyeccion` (naturaleza, fuente, huellas, columnas y filas), con el escenario
+ * propio de M7, los tipos de descuento reales del LEEME y, en el contraste con el tema 9, la
+ * tolerancia fijada antes de calcular. `validate:data` lo exige a los ficheros de
+ * `data/proyecciones/` cuyo modelo es `m7`.
+ */
+export const ArchivoSalidaM7 = z
+  .strictObject({
+    tipo: z.literal('proyeccion'),
+    id: z.string().regex(PATRON_ID, { error: 'id con formato no válido' }),
+    title: textoObligatorio('title'),
+    description: textoObligatorio('description'),
+    naturaleza: z.literal('proyeccion-de-modelo', {
+      error: 'Toda salida de modelo debe llevar naturaleza: "proyeccion-de-modelo"',
+    }),
+    modelo: z.strictObject({
+      id: z.literal('m7'),
+      nombre: textoObligatorio('modelo.nombre'),
+      descripcion: textoObligatorio('modelo.descripcion'),
+    }),
+    escenario: EscenarioSalidaM7,
+    source: Fuente,
+    fetchedAt: FechaDescarga,
+    confidence: Confianza,
+    origen: OrigenProyeccion,
+    /** Commit que el LEEME declara para la ejecución (puede ser anterior a `origen.commitModelos`). */
+    commitEjecucion: z
+      .string()
+      .regex(/^[0-9a-f]{40}$/, { error: 'commitEjecucion debe ser el hash completo' }),
+    /** Tipos de descuento reales de las columnas `*_0`, `*_1`, `*_2`, como fracción, del LEEME. */
+    tiposDescuento: z.array(z.number().min(0)).min(1),
+    /** Parámetros de la ejecución que nombra la página, leídos del LEEME con su frase literal. */
+    parametros: z
+      .array(
+        z.strictObject({
+          id: z.string().regex(PATRON_ID, { error: 'id de parámetro con formato no válido' }),
+          valor: z.number(),
+          unidad: textoObligatorio('parametros.unidad'),
+          literal: textoObligatorio('parametros.literal'),
+        }),
+      )
+      .min(1),
+    /** Solo en el contraste con el tema 9: tolerancia fijada antes de calcular, en puntos porcentuales. */
+    contraste: z
+      .strictObject({
+        toleranciaPuntos: z.number().positive(),
+        literal: textoObligatorio('contraste.literal'),
+      })
+      .optional(),
+    columnas: z.array(ColumnaProyeccion).min(2),
+    filas: z.array(z.array(z.union([z.number(), z.string()]))).min(1),
+    notes: z.string().trim().min(1).optional(),
+  })
+  .superRefine((archivo, ctx) => {
+    archivo.filas.forEach((fila, i) => {
+      if (fila.length !== archivo.columnas.length) {
+        ctx.addIssue({
+          code: 'custom',
+          message: `La fila ${i} tiene ${fila.length} celdas y hay ${archivo.columnas.length} columnas`,
+          path: ['filas', i],
+        });
+        return;
+      }
+      archivo.columnas.forEach((columna, j) => {
+        const celda = fila[j];
+        const esperado = columna.tipo === 'numero' ? 'number' : 'string';
+        if (typeof celda !== esperado || (typeof celda === 'number' && !Number.isFinite(celda))) {
+          ctx.addIssue({
+            code: 'custom',
+            message: `La celda «${columna.id}» de la fila ${i} debe ser ${columna.tipo === 'numero' ? 'un número finito' : 'un texto'}`,
+            path: ['filas', i, j],
+          });
+        }
+      });
+    });
+  });
+
+export type ArchivoSalidaM7 = z.infer<typeof ArchivoSalidaM7>;
+
+// ---------------------------------------------------------------------------
 // Personas-ejemplo de «Tu pensión» (ilustrativas, elaboración propia)
 // ---------------------------------------------------------------------------
 

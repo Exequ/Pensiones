@@ -70,6 +70,11 @@ const IDS_ESTABLES = [
   'tiempo-equivalente-de-gasto-en-pensiones',
   'recaudacion-por-impuestos-sec',
   'saldo-sec-sobre-recaudacion',
+  // Fase R13 («Cobrado frente a cotizado»).
+  'rentabilidad-implicita-tir',
+  'cociente-cobrado-cotizado',
+  'cobrado-frente-a-cotizado',
+  'tipo-imputable-a-jubilacion',
 ] as const;
 
 /** Todos los textos visibles de una definición (término, párrafos, perímetro, criterio y fórmula). */
@@ -88,6 +93,8 @@ function textos(d: Definicion): string[] {
 function idsDe(json: unknown): { ids: Set<string>; tabla: boolean } {
   const tabla = ArchivoTabla.safeParse(json);
   if (tabla.success) return { ids: new Set(), tabla: true };
+  // Fase R13: una salida de modelo (`tipo: proyeccion`) es una tabla con fuente propia.
+  if ((json as { tipo?: string }).tipo === 'proyeccion') return { ids: new Set(), tabla: true };
   const a = ArchivoDatos.parse(json);
   return {
     ids: new Set([...(a.data ?? []).map((x) => x.id), ...(a.series ?? []).map((x) => x.id)]),
@@ -107,6 +114,7 @@ describe('módulo de definiciones', () => {
     const grupos = new Set(DEFINICIONES.map((d) => d.grupo));
     expect([...grupos].sort()).toEqual([
       'afiliacion-y-pensiones',
+      'cobrado-y-cotizado',
       'comparacion-internacional',
       'contabilidad',
       'deficit',

@@ -1,0 +1,163 @@
+{
+  "tipo": "proyeccion",
+  "id": "m7-contraste-fdea",
+  "title": "M7 · Contraste con el factor de equidad actuarial publicado (Devesa et al., 2025; IAE, 2025)",
+  "description": "Cociente cobrado/cotizado de M7 calculado con los tipos de descuento de Devesa et al. (2025) y del IAE (2025): uno para las cotizaciones y otro para las pensiones, y el de las cotizaciones en los dos lados. Contraste no bloqueante: las diferencias de método están en docs/DECISIONES_ACTUARIALES.md.",
+  "naturaleza": "proyeccion-de-modelo",
+  "modelo": {
+    "id": "m7",
+    "nombre": "M7 · Cobrado frente a cotizado",
+    "descripcion": "modelos/m7/M7_descripcion.md"
+  },
+  "escenario": {
+    "legislacion": "congelada",
+    "literal": "Supone que la ley no cambia y que las pensiones se revalorizan con el IPC.",
+    "aplicacion": "Las pensiones futuras se calculan con las reglas vigentes y se mantienen constantes en euros de 2026; la carrera de cotización es la histórica (bases y tipos de cada año desde el inicio de la carrera)."
+  },
+  "source": {
+    "title": "M7 · Cobrado frente a cotizado: código del modelo y salidas de su ejecución",
+    "publisher": "Elaboración propia: modelo M7",
+    "url": "https://github.com/Exequ/Pensiones/blob/b1b5cd5d07fc58e9a13226422c4cba8ec9b0cde7/modelos/m7/m7_cobrado_cotizado.py"
+  },
+  "fetchedAt": "2026-12-10",
+  "confidence": "baja",
+  "origen": {
+    "csv": "modelos/m7/m7_contraste_fdea_publicado.csv",
+    "sha256": "e995f05e2d2987d7d5afffd81c133597f0d93c62dd305ddf86e080e1fbfca85a",
+    "commitModelos": "b1b5cd5d07fc58e9a13226422c4cba8ec9b0cde7",
+    "leeme": "modelos/m7/LEEME_ejecucion.txt",
+    "leemeSha256": "29a2d63ab3e73cdb7606fa488ab36c100c8265750e8574af839d2aafd4f2e39b",
+    "ejecutadoEl": "2026-12-10"
+  },
+  "commitEjecucion": "11167a8f0c117bc23679623bf226a7a0a99689b5",
+  "tiposDescuento": [0, 0.01, 0.02],
+  "parametros": [
+    {
+      "id": "anio-euros",
+      "valor": 2026,
+      "unidad": "año",
+      "literal": "Euros constantes de 2026 con el IPC medio anual"
+    },
+    {
+      "id": "viudedad-porcentaje",
+      "valor": 0.52,
+      "unidad": "fracción de la base reguladora",
+      "literal": "Viudedad: 52% de la base reguladora de la jubilación"
+    },
+    {
+      "id": "viudedad-diferencia-edad",
+      "valor": 2,
+      "unidad": "años",
+      "literal": "cónyuge 2 años menor (persona hombre) o mayor (persona mujer"
+    },
+    {
+      "id": "viudedad-variante-porcentaje",
+      "valor": 0.6,
+      "unidad": "fracción de la base reguladora",
+      "literal": "Variante: 60% desde que el cónyuge cumple 65 años"
+    },
+    {
+      "id": "viudedad-variante-edad",
+      "valor": 65,
+      "unidad": "años",
+      "literal": "Variante: 60% desde que el cónyuge cumple 65 años"
+    }
+  ],
+  "columnas": [
+    {
+      "id": "persona",
+      "descripcion": "Persona tipo (A, B o C)",
+      "tipo": "texto",
+      "unidad": null
+    },
+    {
+      "id": "sexo",
+      "descripcion": "hombres, mujeres o media de hombres y mujeres (aproximación a la tabla unisex del IAE)",
+      "tipo": "texto",
+      "unidad": null
+    },
+    {
+      "id": "tipo_imputable_medio_m7",
+      "descripcion": "Tipo imputable medio de M7 ponderado por la base",
+      "tipo": "numero",
+      "unidad": "fracción (0,01 = 1 %)"
+    },
+    {
+      "id": "fdea_a_la_jubilacion_dos_tipos",
+      "descripcion": "Cociente de M7 a la jubilación con los dos tipos de Devesa et al. (2025): uno para las cotizaciones y otro para las pensiones",
+      "tipo": "numero",
+      "unidad": "cociente"
+    },
+    {
+      "id": "fdea_a_priori_dos_tipos",
+      "descripcion": "Cociente de M7 visto desde el inicio de la vida laboral con los dos tipos de Devesa et al. (2025)",
+      "tipo": "numero",
+      "unidad": "cociente"
+    },
+    {
+      "id": "fdea_a_la_jubilacion_2_24_en_ambos",
+      "descripcion": "Cociente de M7 a la jubilación con el tipo de las cotizaciones de Devesa et al. (2025) en los dos lados",
+      "tipo": "numero",
+      "unidad": "cociente"
+    },
+    {
+      "id": "fdea_a_priori_2_24_en_ambos",
+      "descripcion": "Cociente de M7 visto desde el inicio de la vida laboral con el tipo de las cotizaciones de Devesa et al. (2025) en los dos lados",
+      "tipo": "numero",
+      "unidad": "cociente"
+    },
+    {
+      "id": "tir_a_la_jubilacion",
+      "descripcion": "TIR real de M7 a la jubilación",
+      "tipo": "numero",
+      "unidad": "fracción (0,01 = 1 %)"
+    },
+    {
+      "id": "tir_a_priori",
+      "descripcion": "TIR real de M7 vista desde el inicio de la vida laboral",
+      "tipo": "numero",
+      "unidad": "fracción (0,01 = 1 %)"
+    }
+  ],
+  "filas": [
+    ["A", "hombres", 0.178775, 1.63263, 1.46535, 1.46112, 1.31142, 0.0341251, 0.0306907],
+    ["A", "mujeres", 0.178775, 1.8887, 1.79712, 1.66779, 1.58692, 0.0376424, 0.0360951],
+    ["B", "hombres", 0.178311, 1.6045, 1.43711, 1.43595, 1.28615, 0.0334953, 0.0300393],
+    ["B", "mujeres", 0.178311, 1.85616, 1.76428, 1.63905, 1.55792, 0.0370159, 0.0354563],
+    ["C", "hombres", 0.178406, 1.36697, 1.22203, 1.22337, 1.09366, 0.0284444, 0.0250567],
+    ["C", "mujeres", 0.178406, 1.58138, 1.50201, 1.39641, 1.32633, 0.0320522, 0.0305272],
+    [
+      "A",
+      "media de hombres y mujeres (aproximación a la tabla unisex del IAE)",
+      0.178775,
+      1.76066,
+      1.63124,
+      1.56446,
+      1.44917,
+      0.0358837,
+      0.0333929
+    ],
+    [
+      "B",
+      "media de hombres y mujeres (aproximación a la tabla unisex del IAE)",
+      0.178311,
+      1.73033,
+      1.6007,
+      1.5375,
+      1.42203,
+      0.0352556,
+      0.0327478
+    ],
+    [
+      "C",
+      "media de hombres y mujeres (aproximación a la tabla unisex del IAE)",
+      0.178406,
+      1.47417,
+      1.36202,
+      1.30989,
+      1.20999,
+      0.0302483,
+      0.0277919
+    ]
+  ]
+}

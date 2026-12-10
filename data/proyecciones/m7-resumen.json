@@ -1,0 +1,454 @@
+{
+  "tipo": "proyeccion",
+  "id": "m7-resumen",
+  "title": "M7 · Resumen: personas tipo de la cohorte de 1961 con mortalidad INE de la generación y sin complemento a mínimos",
+  "description": "Doce filas (persona, sexo y viudedad) con la medida principal de M7: mortalidad INE de la generación, sin complemento a mínimos, y el rango de tipo de cotización (imputable y total). Repite filas de m7-resultados en formato ancho.",
+  "naturaleza": "proyeccion-de-modelo",
+  "modelo": {
+    "id": "m7",
+    "nombre": "M7 · Cobrado frente a cotizado",
+    "descripcion": "modelos/m7/M7_descripcion.md"
+  },
+  "escenario": {
+    "legislacion": "congelada",
+    "literal": "Supone que la ley no cambia y que las pensiones se revalorizan con el IPC.",
+    "aplicacion": "Las pensiones futuras se calculan con las reglas vigentes y se mantienen constantes en euros de 2026; la carrera de cotización es la histórica (bases y tipos de cada año desde el inicio de la carrera)."
+  },
+  "source": {
+    "title": "M7 · Cobrado frente a cotizado: código del modelo y salidas de su ejecución",
+    "publisher": "Elaboración propia: modelo M7",
+    "url": "https://github.com/Exequ/Pensiones/blob/b1b5cd5d07fc58e9a13226422c4cba8ec9b0cde7/modelos/m7/m7_cobrado_cotizado.py"
+  },
+  "fetchedAt": "2026-12-10",
+  "confidence": "baja",
+  "origen": {
+    "csv": "modelos/m7/m7_resumen.csv",
+    "sha256": "4e1d1bbc38daa5dbdf2a621e91dfaed609476990a4b0b37891c8a9c60b49c32a",
+    "commitModelos": "b1b5cd5d07fc58e9a13226422c4cba8ec9b0cde7",
+    "leeme": "modelos/m7/LEEME_ejecucion.txt",
+    "leemeSha256": "29a2d63ab3e73cdb7606fa488ab36c100c8265750e8574af839d2aafd4f2e39b",
+    "ejecutadoEl": "2026-12-10"
+  },
+  "commitEjecucion": "11167a8f0c117bc23679623bf226a7a0a99689b5",
+  "tiposDescuento": [0, 0.01, 0.02],
+  "parametros": [
+    {
+      "id": "anio-euros",
+      "valor": 2026,
+      "unidad": "año",
+      "literal": "Euros constantes de 2026 con el IPC medio anual"
+    },
+    {
+      "id": "viudedad-porcentaje",
+      "valor": 0.52,
+      "unidad": "fracción de la base reguladora",
+      "literal": "Viudedad: 52% de la base reguladora de la jubilación"
+    },
+    {
+      "id": "viudedad-diferencia-edad",
+      "valor": 2,
+      "unidad": "años",
+      "literal": "cónyuge 2 años menor (persona hombre) o mayor (persona mujer"
+    },
+    {
+      "id": "viudedad-variante-porcentaje",
+      "valor": 0.6,
+      "unidad": "fracción de la base reguladora",
+      "literal": "Variante: 60% desde que el cónyuge cumple 65 años"
+    },
+    {
+      "id": "viudedad-variante-edad",
+      "valor": 65,
+      "unidad": "años",
+      "literal": "Variante: 60% desde que el cónyuge cumple 65 años"
+    }
+  ],
+  "columnas": [
+    {
+      "id": "cohorte",
+      "descripcion": "Año de nacimiento de la persona tipo",
+      "tipo": "numero",
+      "unidad": null
+    },
+    {
+      "id": "persona",
+      "descripcion": "Persona tipo (A, B o C)",
+      "tipo": "texto",
+      "unidad": null
+    },
+    {
+      "id": "sexo",
+      "descripcion": "hombres o mujeres",
+      "tipo": "texto",
+      "unidad": null
+    },
+    {
+      "id": "viudedad",
+      "descripcion": "si o no",
+      "tipo": "texto",
+      "unidad": null
+    },
+    {
+      "id": "mortalidad",
+      "descripcion": "ine_cohorte (INE, de la generación)",
+      "tipo": "texto",
+      "unidad": null
+    },
+    {
+      "id": "complemento_minimos",
+      "descripcion": "sin",
+      "tipo": "texto",
+      "unidad": null
+    },
+    {
+      "id": "pension_mensual",
+      "descripcion": "Pensión inicial de jubilación",
+      "tipo": "numero",
+      "unidad": "euros de 2026 al mes"
+    },
+    {
+      "id": "e_r",
+      "descripcion": "Esperanza de vida a la edad de jubilación (columna e_R del CSV)",
+      "tipo": "numero",
+      "unidad": "años"
+    },
+    {
+      "id": "mwr_jub_2_imputable",
+      "descripcion": "Cociente a la jubilación, descuento del 2 %, tipo imputable",
+      "tipo": "numero",
+      "unidad": "cociente"
+    },
+    {
+      "id": "mwr_jub_2_total",
+      "descripcion": "Cociente a la jubilación, descuento del 2 %, tipo total",
+      "tipo": "numero",
+      "unidad": "cociente"
+    },
+    {
+      "id": "mwr_apriori_2_imputable",
+      "descripcion": "Cociente visto desde el inicio de la vida laboral, descuento del 2 %, tipo imputable",
+      "tipo": "numero",
+      "unidad": "cociente"
+    },
+    {
+      "id": "mwr_apriori_2_total",
+      "descripcion": "Cociente visto desde el inicio de la vida laboral, descuento del 2 %, tipo total",
+      "tipo": "numero",
+      "unidad": "cociente"
+    },
+    {
+      "id": "tir_jub_imputable",
+      "descripcion": "TIR real a la jubilación, tipo imputable",
+      "tipo": "numero",
+      "unidad": "fracción (0,01 = 1 %)"
+    },
+    {
+      "id": "tir_jub_total",
+      "descripcion": "TIR real a la jubilación, tipo total",
+      "tipo": "numero",
+      "unidad": "fracción (0,01 = 1 %)"
+    },
+    {
+      "id": "tir_apriori_imputable",
+      "descripcion": "TIR real vista desde el inicio de la vida laboral, tipo imputable",
+      "tipo": "numero",
+      "unidad": "fracción (0,01 = 1 %)"
+    },
+    {
+      "id": "tir_apriori_total",
+      "descripcion": "TIR real vista desde el inicio de la vida laboral, tipo total",
+      "tipo": "numero",
+      "unidad": "fracción (0,01 = 1 %)"
+    },
+    {
+      "id": "mwr_jub_0_imputable",
+      "descripcion": "Cociente a la jubilación, sin descontar, tipo imputable",
+      "tipo": "numero",
+      "unidad": "cociente"
+    },
+    {
+      "id": "mwr_jub_0_total",
+      "descripcion": "Cociente a la jubilación, sin descontar, tipo total",
+      "tipo": "numero",
+      "unidad": "cociente"
+    },
+    {
+      "id": "mwr_apriori_0_imputable",
+      "descripcion": "Cociente visto desde el inicio de la vida laboral, sin descontar, tipo imputable",
+      "tipo": "numero",
+      "unidad": "cociente"
+    },
+    {
+      "id": "mwr_apriori_0_total",
+      "descripcion": "Cociente visto desde el inicio de la vida laboral, sin descontar, tipo total",
+      "tipo": "numero",
+      "unidad": "cociente"
+    }
+  ],
+  "filas": [
+    [
+      1961,
+      "A",
+      "hombres",
+      "no",
+      "ine_cohorte",
+      "sin",
+      863.9404249,
+      21.11444874,
+      1.577955654,
+      0.9817080269,
+      1.417789379,
+      0.8812436601,
+      0.03412507104,
+      0.01942771368,
+      0.0306907105,
+      0.01612633692,
+      2.968357698,
+      1.85723548,
+      2.691950464,
+      1.682531916
+    ],
+    [
+      1961,
+      "A",
+      "hombres",
+      "si",
+      "ine_cohorte",
+      "sin",
+      863.9404249,
+      21.11444874,
+      1.449664954,
+      1.145460597,
+      1.301503498,
+      1.028238398,
+      0.03095396264,
+      0.0240091442,
+      0.0276849068,
+      0.02081244927,
+      2.836748196,
+      2.243835123,
+      2.57025332,
+      2.0327655
+    ],
+    [
+      1961,
+      "A",
+      "mujeres",
+      "no",
+      "ine_cohorte",
+      "sin",
+      863.9404249,
+      24.95974403,
+      1.806601676,
+      1.123957675,
+      1.719805443,
+      1.069509879,
+      0.03764242166,
+      0.02347868985,
+      0.03609510393,
+      0.02199034782,
+      3.496440185,
+      2.187644963,
+      3.342106511,
+      2.09009065
+    ],
+    [
+      1961,
+      "A",
+      "mujeres",
+      "si",
+      "ine_cohorte",
+      "sin",
+      863.9404249,
+      24.95974403,
+      1.493651291,
+      1.180216639,
+      1.421383675,
+      1.123043495,
+      0.0318103751,
+      0.0248819032,
+      0.03029991963,
+      0.02340171024,
+      2.924530305,
+      2.313269759,
+      2.794275014,
+      2.210113422
+    ],
+    [
+      1961,
+      "B",
+      "hombres",
+      "no",
+      "ine_cohorte",
+      "sin",
+      2001.671009,
+      21.11444874,
+      1.552171486,
+      0.9641371764,
+      1.391545996,
+      0.8636496114,
+      0.03349532254,
+      0.0188805352,
+      0.03003931015,
+      0.01555410284,
+      2.951369609,
+      1.84276462,
+      2.667763869,
+      1.664107679
+    ],
+    [
+      1961,
+      "B",
+      "hombres",
+      "si",
+      "ine_cohorte",
+      "sin",
+      2001.671009,
+      21.11444874,
+      1.423482738,
+      1.124958863,
+      1.275317096,
+      1.007709596,
+      0.03032910283,
+      0.02344171903,
+      0.02703935506,
+      0.02022207746,
+      2.813995456,
+      2.226352028,
+      2.541554329,
+      2.010506098
+    ],
+    [
+      1961,
+      "B",
+      "mujeres",
+      "no",
+      "ine_cohorte",
+      "sin",
+      2001.671009,
+      24.95974403,
+      1.777081379,
+      1.103840805,
+      1.689804264,
+      1.049236147,
+      0.03701589324,
+      0.02291157967,
+      0.03545627175,
+      0.02140986186,
+      3.476429849,
+      2.17059968,
+      3.317646629,
+      2.070567205
+    ],
+    [
+      1961,
+      "B",
+      "mujeres",
+      "si",
+      "ine_cohorte",
+      "sin",
+      2001.671009,
+      24.95974403,
+      1.466674643,
+      1.159092833,
+      1.394213966,
+      1.101754974,
+      0.03118177975,
+      0.02430784774,
+      0.029658976,
+      0.0228144978,
+      2.90107349,
+      2.295245656,
+      2.767551932,
+      2.189468849
+    ],
+    [
+      1961,
+      "C",
+      "hombres",
+      "no",
+      "ine_cohorte",
+      "sin",
+      3359.6,
+      21.11444874,
+      1.32489142,
+      0.8225366922,
+      1.185572444,
+      0.7354229762,
+      0.02844444203,
+      0.01413892695,
+      0.02505666718,
+      0.01087948887,
+      2.554972227,
+      1.59476549,
+      2.30622936,
+      1.43809464
+    ],
+    [
+      1961,
+      "C",
+      "hombres",
+      "si",
+      "ine_cohorte",
+      "sin",
+      3359.6,
+      21.11444874,
+      1.231972461,
+      0.9733509574,
+      1.101670294,
+      0.8702647125,
+      0.0259439908,
+      0.0192306918,
+      0.02272942988,
+      0.01608543833,
+      2.47748083,
+      1.959664483,
+      2.234438229,
+      1.767145707
+    ],
+    [
+      1961,
+      "C",
+      "mujeres",
+      "no",
+      "ine_cohorte",
+      "sin",
+      3359.6,
+      24.95974403,
+      1.516868395,
+      0.9417223883,
+      1.441352797,
+      0.8945004263,
+      0.03205220096,
+      0.01826892785,
+      0.03052722297,
+      0.01680089831,
+      3.009511817,
+      1.878480531,
+      2.870572008,
+      1.790963277
+    ],
+    [
+      1961,
+      "C",
+      "mujeres",
+      "si",
+      "ine_cohorte",
+      "sin",
+      3359.6,
+      24.95974403,
+      1.257521041,
+      0.9935362584,
+      1.19454447,
+      0.9437161288,
+      0.02653500094,
+      0.01981507654,
+      0.02504671353,
+      0.01835573102,
+      2.524749726,
+      1.997053744,
+      2.407281929,
+      1.904012236
+    ]
+  ]
+}

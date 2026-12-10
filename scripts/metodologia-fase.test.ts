@@ -201,7 +201,7 @@ describe('recuentos recalculados de forma independiente', () => {
   });
 
   it('modelos: ficheros de proyecciones por prefijo, confianza y fecha del metadato', () => {
-    expect(r.modelos.map((m) => m.modelo)).toEqual(['M1', 'M2', 'M3', 'M4', 'M5', 'M6']);
+    expect(r.modelos.map((m) => m.modelo)).toEqual(['M1', 'M2', 'M3', 'M4', 'M5', 'M6', 'M7']);
     for (const m of r.modelos) {
       const ficheros = git('data/proyecciones').filter((f) =>
         f.startsWith(`data/proyecciones/${m.modelo.toLowerCase()}-`),
@@ -274,7 +274,7 @@ describe('respaldo de cada apartado', () => {
       expect(t?.fiabilidad.length ?? 0, m.modelo).toBeGreaterThan(40);
       expect(t?.limites.length ?? 0, m.modelo).toBeGreaterThanOrEqual(3);
       expect(t?.hipotesis.length ?? 0, m.modelo).toBeGreaterThanOrEqual(2);
-      const fichero = `docs/modelos/${m.modelo}_descripcion.md`;
+      const fichero = m.descripcion;
       expect(existsSync(path.join(RAIZ, fichero)), fichero).toBe(true);
       for (const f of t?.respaldo ?? [])
         expect(normaEspacios(leer(fichero)), `${fichero}: ${f}`).toContain(normaEspacios(f));

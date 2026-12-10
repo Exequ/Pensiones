@@ -1,0 +1,161 @@
+{
+  "tipo": "datos",
+  "id": "fdea-devesa-2025",
+  "title": "Factor de equidad actuarial y TIR de las altas de jubilación de 2023 (Devesa et al., 2025)",
+  "description": "Cifras publicadas por Devesa, Domínguez, Encinas y Meneu (2025) con las altas de jubilación de 2023 de la Muestra Continua de Vidas Laborales: factor de equidad actuarial (FdEA) con y sin complementos con dos hipótesis de tipo de interés real, TIR real con y sin complementos y los tipos de descuento que usan. Son resultados de los autores, no datos de la Seguridad Social.",
+  "data": [
+    {
+      "id": "fdea-altas-2023",
+      "value": 1.72,
+      "unit": "cociente",
+      "period": "2023",
+      "source": {
+        "title": "Una visión actuarial del sistema de pensiones de jubilación español (Estudios sobre la Economía Española 2025/20)",
+        "publisher": "Fedea (José Enrique Devesa Carpio, Inmaculada Domínguez Fabián, Borja Encinas Goenechea y Robert Meneu Gaya)",
+        "url": "https://documentos.fedea.net/pubs/eee/2025/eee2025-20.pdf",
+        "docId": "eee2025-20"
+      },
+      "fetchedAt": "2026-12-10",
+      "confidence": "alta",
+      "notes": "Calculado por los autores con las 10.498 altas de jubilación de 2023 de la Muestra Continua de Vidas Laborales (MCVL2023), agregando los flujos de cotizaciones y pensiones de todos los individuos. El FdEA es el cociente entre el valor actual actuarial de las pensiones (ponderadas por la supervivencia desde la jubilación) y el valor actual de las cotizaciones (sin ponderar): es una medida condicionada a llegar a la jubilación. Con los complementos a mínimos y de brecha de género. Cotizaciones descontadas al 2,24 % real y pensiones al 1,23 % real (tabla 4).",
+      "quote": "Como se puede observar en la tabla 4, el resultado obtenido es un FdEA de 1,72",
+      "location": "Apartado 3.3 y tabla 4 (p. 12-13 del documento; p. 13-14 del PDF)"
+    },
+    {
+      "id": "fdea-contributivo-altas-2023",
+      "value": 1.61,
+      "unit": "cociente",
+      "period": "2023",
+      "source": {
+        "title": "Una visión actuarial del sistema de pensiones de jubilación español (Estudios sobre la Economía Española 2025/20)",
+        "publisher": "Fedea (José Enrique Devesa Carpio, Inmaculada Domínguez Fabián, Borja Encinas Goenechea y Robert Meneu Gaya)",
+        "url": "https://documentos.fedea.net/pubs/eee/2025/eee2025-20.pdf",
+        "docId": "eee2025-20"
+      },
+      "fetchedAt": "2026-12-10",
+      "confidence": "alta",
+      "notes": "Calculado por los autores con las 10.498 altas de jubilación de 2023 de la Muestra Continua de Vidas Laborales (MCVL2023), agregando los flujos de cotizaciones y pensiones de todos los individuos. El FdEA es el cociente entre el valor actual actuarial de las pensiones (ponderadas por la supervivencia desde la jubilación) y el valor actual de las cotizaciones (sin ponderar): es una medida condicionada a llegar a la jubilación. FdEA contributivo: sin los complementos a mínimos y de brecha de género. Cotizaciones al 2,24 % y pensiones al 1,23 % (tabla 4).",
+      "quote": "los valores bajan a 1,61 con menor crecimiento económico futuro",
+      "location": "Apartado 3.3 y tabla 4 (p. 13 del documento; p. 14 del PDF)"
+    },
+    {
+      "id": "fdea-altas-2023-mismo-tipo",
+      "value": 1.54,
+      "unit": "cociente",
+      "period": "2023",
+      "source": {
+        "title": "Una visión actuarial del sistema de pensiones de jubilación español (Estudios sobre la Economía Española 2025/20)",
+        "publisher": "Fedea (José Enrique Devesa Carpio, Inmaculada Domínguez Fabián, Borja Encinas Goenechea y Robert Meneu Gaya)",
+        "url": "https://documentos.fedea.net/pubs/eee/2025/eee2025-20.pdf",
+        "docId": "eee2025-20"
+      },
+      "fetchedAt": "2026-12-10",
+      "confidence": "alta",
+      "notes": "Calculado por los autores con las 10.498 altas de jubilación de 2023 de la Muestra Continua de Vidas Laborales (MCVL2023), agregando los flujos de cotizaciones y pensiones de todos los individuos. El FdEA es el cociente entre el valor actual actuarial de las pensiones (ponderadas por la supervivencia desde la jubilación) y el valor actual de las cotizaciones (sin ponderar): es una medida condicionada a llegar a la jubilación. Con los complementos. Cotizaciones y pensiones descontadas al 2,24 % real.",
+      "quote": "el FdEA bajaría al 1,54",
+      "location": "Apartado 3.3 y tabla 4 (p. 13 del documento; p. 14 del PDF)"
+    },
+    {
+      "id": "fdea-contributivo-altas-2023-mismo-tipo",
+      "value": 1.44,
+      "unit": "cociente",
+      "period": "2023",
+      "source": {
+        "title": "Una visión actuarial del sistema de pensiones de jubilación español (Estudios sobre la Economía Española 2025/20)",
+        "publisher": "Fedea (José Enrique Devesa Carpio, Inmaculada Domínguez Fabián, Borja Encinas Goenechea y Robert Meneu Gaya)",
+        "url": "https://documentos.fedea.net/pubs/eee/2025/eee2025-20.pdf",
+        "docId": "eee2025-20"
+      },
+      "fetchedAt": "2026-12-10",
+      "confidence": "alta",
+      "notes": "Calculado por los autores con las 10.498 altas de jubilación de 2023 de la Muestra Continua de Vidas Laborales (MCVL2023), agregando los flujos de cotizaciones y pensiones de todos los individuos. El FdEA es el cociente entre el valor actual actuarial de las pensiones (ponderadas por la supervivencia desde la jubilación) y el valor actual de las cotizaciones (sin ponderar): es una medida condicionada a llegar a la jubilación. FdEA contributivo. Cotizaciones y pensiones descontadas al 2,24 % real.",
+      "quote": "y a 1,44 si se mantiene en el futuro el crecimiento económico de los últimos 40 años",
+      "location": "Apartado 3.3 y tabla 4 (p. 13 del documento; p. 14 del PDF)"
+    },
+    {
+      "id": "tir-real-altas-2023",
+      "value": 3.63,
+      "unit": "%",
+      "period": "2023",
+      "source": {
+        "title": "Una visión actuarial del sistema de pensiones de jubilación español (Estudios sobre la Economía Española 2025/20)",
+        "publisher": "Fedea (José Enrique Devesa Carpio, Inmaculada Domínguez Fabián, Borja Encinas Goenechea y Robert Meneu Gaya)",
+        "url": "https://documentos.fedea.net/pubs/eee/2025/eee2025-20.pdf",
+        "docId": "eee2025-20"
+      },
+      "fetchedAt": "2026-12-10",
+      "confidence": "alta",
+      "notes": "Calculado por los autores con las 10.498 altas de jubilación de 2023 de la Muestra Continua de Vidas Laborales (MCVL2023), agregando los flujos de cotizaciones y pensiones de todos los individuos. Con los complementos a mínimos y de brecha de género.",
+      "quote": "El TIR real del conjunto de individuos analizados es de 3,63%",
+      "location": "Apartado 3.1, tabla 2 (p. 8 del documento; p. 9 del PDF)"
+    },
+    {
+      "id": "tir-real-contributivo-altas-2023",
+      "value": 3.43,
+      "unit": "%",
+      "period": "2023",
+      "source": {
+        "title": "Una visión actuarial del sistema de pensiones de jubilación español (Estudios sobre la Economía Española 2025/20)",
+        "publisher": "Fedea (José Enrique Devesa Carpio, Inmaculada Domínguez Fabián, Borja Encinas Goenechea y Robert Meneu Gaya)",
+        "url": "https://documentos.fedea.net/pubs/eee/2025/eee2025-20.pdf",
+        "docId": "eee2025-20"
+      },
+      "fetchedAt": "2026-12-10",
+      "confidence": "alta",
+      "notes": "Calculado por los autores con las 10.498 altas de jubilación de 2023 de la Muestra Continua de Vidas Laborales (MCVL2023), agregando los flujos de cotizaciones y pensiones de todos los individuos. TIR contributivo: sin los complementos a mínimos y de brecha de género.",
+      "quote": "ya que el TIR contributivo se sitúa en un 3,43%",
+      "location": "Apartado 3.1 (p. 9 del documento; p. 10 del PDF) y tabla 2"
+    },
+    {
+      "id": "tipo-descuento-cotizaciones",
+      "value": 2.24,
+      "unit": "%",
+      "period": "2023",
+      "source": {
+        "title": "Una visión actuarial del sistema de pensiones de jubilación español (Estudios sobre la Economía Española 2025/20)",
+        "publisher": "Fedea (José Enrique Devesa Carpio, Inmaculada Domínguez Fabián, Borja Encinas Goenechea y Robert Meneu Gaya)",
+        "url": "https://documentos.fedea.net/pubs/eee/2025/eee2025-20.pdf",
+        "docId": "eee2025-20"
+      },
+      "fetchedAt": "2026-12-10",
+      "confidence": "alta",
+      "notes": "Tipo de interés real con el que los autores descuentan las cotizaciones: el crecimiento real medio del PIB de 1984-2024.",
+      "quote": "utilizando como tipo de interés real el mismo que en IAE (2025), 2,24% para las cotizaciones y 1,22% para las pensiones",
+      "location": "Apartado 3.3 (p. 12 del documento; p. 13 del PDF)"
+    },
+    {
+      "id": "tipo-descuento-pensiones",
+      "value": 1.22,
+      "unit": "%",
+      "period": "2023",
+      "source": {
+        "title": "Una visión actuarial del sistema de pensiones de jubilación español (Estudios sobre la Economía Española 2025/20)",
+        "publisher": "Fedea (José Enrique Devesa Carpio, Inmaculada Domínguez Fabián, Borja Encinas Goenechea y Robert Meneu Gaya)",
+        "url": "https://documentos.fedea.net/pubs/eee/2025/eee2025-20.pdf",
+        "docId": "eee2025-20"
+      },
+      "fetchedAt": "2026-12-10",
+      "confidence": "alta",
+      "notes": "Tipo de interés real con el que los autores descuentan las pensiones: el crecimiento real medio previsto en 2024-2070 en el Ageing Report de 2024. El texto dice 1,22 % y la tabla 4, 1,23 %.",
+      "quote": "utilizando como tipo de interés real el mismo que en IAE (2025), 2,24% para las cotizaciones y 1,22% para las pensiones",
+      "location": "Apartado 3.3 (p. 12 del documento; p. 13 del PDF)"
+    },
+    {
+      "id": "altas-jubilacion-2023-muestra",
+      "value": 10498,
+      "unit": "pensionistas",
+      "period": "2023",
+      "source": {
+        "title": "Una visión actuarial del sistema de pensiones de jubilación español (Estudios sobre la Economía Española 2025/20)",
+        "publisher": "Fedea (José Enrique Devesa Carpio, Inmaculada Domínguez Fabián, Borja Encinas Goenechea y Robert Meneu Gaya)",
+        "url": "https://documentos.fedea.net/pubs/eee/2025/eee2025-20.pdf",
+        "docId": "eee2025-20"
+      },
+      "fetchedAt": "2026-12-10",
+      "confidence": "alta",
+      "notes": "Altas de jubilación de 2023 de la Muestra Continua de Vidas Laborales que usan los autores, tras la depuración.",
+      "quote": "sobre la base de datos depurada de 10.498 pensionistas procedentes de la MCVL2023",
+      "location": "Apartado 3.1 (p. 8 del documento; p. 9 del PDF)"
+    }
+  ]
+}

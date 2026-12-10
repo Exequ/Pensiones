@@ -1,0 +1,11 @@
+{
+  "id": "tipo-imputable-a-jubilacion",
+  "grupo": "cobrado-y-cotizado",
+  "termino": "Tipo de cotización imputable a la jubilación (cálculo propio)",
+  "texto": [
+    "Parte del tipo de cotización por contingencias comunes, de empresa y trabajador, que se atribuye a la pensión de jubilación: el tipo de cada año multiplicado por el peso de las obligaciones de jubilación en las prestaciones contributivas del Sistema de ese año. Con viudedad, el peso suma las obligaciones de viudedad.",
+    "Ninguna norma fija ese reparto: las cotizaciones por contingencias comunes financian el conjunto de las prestaciones. Por eso el cálculo se muestra también con el tipo total de contingencias comunes."
+  ],
+  "criterio": "Antes del primer año con liquidación del presupuesto se usa el peso de ese primer año; el denominador incluye las prestaciones por contingencias profesionales, que la fuente no separa.",
+  "datos": ["sistema/presupuesto-ss-ejecucion.json", "proyecciones/m7-resultados.json"]
+}

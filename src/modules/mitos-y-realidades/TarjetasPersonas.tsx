@@ -193,11 +193,15 @@ export function TarjetaJubilados({ mito, indice, total }: TarjetaProps) {
       mito={mito}
       indice={indice}
       total={total}
-      enlaces={[{ slug: 'como-se-calcula' }, { slug: 'otros-sistemas' }]}
+      enlaces={[
+        { slug: 'como-se-calcula' },
+        { slug: 'otros-sistemas' },
+        { slug: 'cobrado-frente-a-cotizado' },
+      ]}
       resumen={
         <p>
-          Con los datos de la web no se puede comparar lo cotizado con lo cobrado, y la tarjeta no
-          contiene ninguna cifra de uno ni de otro.
+          Con los datos de la web no se puede comparar lo cotizado con lo cobrado del conjunto de
+          los jubilados, y la tarjeta no contiene ninguna cifra de uno ni de otro.
         </p>
       }
       medible={

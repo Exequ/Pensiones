@@ -1,0 +1,12 @@
+{
+  "id": "cociente-cobrado-cotizado",
+  "grupo": "cobrado-y-cotizado",
+  "termino": "Cociente entre lo cobrado y lo cotizado (MWR)",
+  "texto": [
+    "Valor actual de lo que se espera cobrar de pensión dividido entre el valor actual de lo cotizado, los dos con el mismo tipo de interés real (el tipo de descuento). En inglés, money's worth ratio. Un cociente igual a uno significa que, con ese descuento, se espera cobrar en valor actual lo mismo que se aportó.",
+    "Sin descontar, suma los euros constantes de cada año; con un descuento mayor, el cociente baja, porque un euro cotizado hace muchos años pesa más que uno cobrado en el futuro.",
+    "Calculado a la jubilación, con las pensiones ponderadas por la supervivencia desde ese día y las cotizaciones sin ponderar, es la medida que Devesa et al. llaman factor de equidad actuarial (FdEA). Visto desde el inicio de la vida laboral es otra medida y no lleva ese nombre."
+  ],
+  "criterio": "El resultado cambia mucho con el tipo de descuento: por eso se muestra con varios.",
+  "datos": ["sistema/fdea-devesa-2025.json#fdea-altas-2023", "proyecciones/m7-resultados.json"]
+}

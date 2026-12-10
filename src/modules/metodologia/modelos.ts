@@ -130,4 +130,26 @@ export const TEXTOS_MODELOS: Readonly<Record<string, TextoModelo>> = {
     ],
     respaldo: ['La mortalidad es provisional', 'límite superior'],
   },
+  M7: {
+    responde:
+      'Para tres personas tipo con la misma carrera completa (base mínima, media y máxima de cada año), como hombre y como mujer: cuánto se espera cobrar de pensión de jubilación, y de viudedad si deja cónyuge, en comparación con lo que se cotizó, como cociente y como rentabilidad implícita (TIR).',
+    hipotesis: [
+      'Carrera histórica: bases y tipos de cotización de cada año, en euros constantes con el IPC; la pensión inicial la calcula el motor de la web con las reglas vigentes.',
+      'La pensión se pondera por la probabilidad de estar vivo (mortalidad del INE de la generación, o una aproximación a la de los pensionistas) y se mantiene constante en términos reales.',
+      'Se cuenta la parte del tipo de contingencias comunes imputada a la jubilación, que es un reparto propio, o el tipo entero, y se descuenta con varios tipos de interés reales.',
+    ],
+    fiabilidad:
+      'Sus ficheros llevan confianza baja: el contraste con un cálculo publicado de la TIR de personas de base mínima y máxima no queda entero dentro de la tolerancia fijada antes de calcular, y la diferencia está documentada. Sus resultados se ven en la página «Cobrado frente a cotizado».',
+    limites: [
+      'Personas tipo con carreras completas y sin interrupciones: no hay historiales reales de cotización.',
+      'La parte del tipo de cotización que financia la jubilación no la publica la Seguridad Social: es un cálculo propio.',
+      'La mortalidad de los pensionistas es una aproximación provisional.',
+      'Solo cuenta la jubilación y la viudedad que deja un jubilado: no la viudedad por fallecimiento antes de jubilarse, la incapacidad ni la orfandad.',
+    ],
+    respaldo: [
+      'La parte del tipo de cotización que financia la jubilación no la publica la Seguridad Social',
+      'La mortalidad de los pensionistas es una aproximación provisional',
+      'Solo cuenta la jubilación y la viudedad que deja un jubilado',
+    ],
+  },
 };

@@ -1,0 +1,116 @@
+{
+  "claims": [
+    {
+      "id": "web-cobrado-ejemplos-base-media",
+      "texto": "Según el modelo M7, una persona nacida en 1961 que cotiza por la base media de su edad desde los 25 años y se jubila a los 65 con 40 años cotizados espera cobrar, sin descontar y en euros constantes de 2026, 2,95 euros por euro cotizado para la jubilación si es hombre (TIR real a la jubilación del 3,35 %) y 3,48 si es mujer (3,70 %), con lo cotizado igual y una esperanza de vida a los 65 años de 21,1 y 25,0 años.",
+      "ubicacion": "Página «Cobrado frente a cotizado»: «Dos ejemplos» (fase R13)",
+      "datos": ["proyecciones/m7-resultados.json#m7-resultados"],
+      "fuentes": [
+        {
+          "title": "M7 · Cobrado frente a cotizado: código del modelo y salidas de su ejecución",
+          "publisher": "Elaboración propia: modelo M7",
+          "url": "https://github.com/Exequ/Pensiones/blob/b1b5cd5d07fc58e9a13226422c4cba8ec9b0cde7/modelos/m7/m7_cobrado_cotizado.py"
+        }
+      ],
+      "fetchedAt": "2026-12-10",
+      "estado": "verificada",
+      "revisionActuarial": "pendiente",
+      "preguntaActuarial": "Confianza de M7 baja: el contraste con la TIR nominal del cálculo publicado del tema 9 deja 3 de 8 comparaciones fuera de ±0,05 puntos. ¿Se mantienen los ejemplos de la base media con esa confianza visible?",
+      "notas": "Cifras leídas de data/proyecciones/m7-resultados.json (tipo imputable, mortalidad INE de cohorte, sin viudedad ni complemento), que reproduce modelos/m7/m7_resultados.csv (prueba scripts/proyecciones-m7.test.ts)."
+    },
+    {
+      "id": "web-cobrado-complemento-estado",
+      "texto": "La medida principal de M7 se calcula sin el complemento a mínimos porque el complemento lo paga el Estado, no las cotizaciones; la persona de base mínima se muestra también con él.",
+      "ubicacion": "Página «Cobrado frente a cotizado»: «Elige la persona y las opciones del cálculo» (fase R13)",
+      "datos": [
+        "proyecciones/m7-resultados.json#m7-resultados",
+        "proyecciones/m7-variantes.json#m7-variantes"
+      ],
+      "fuentes": [
+        {
+          "title": "M7 · Cobrado frente a cotizado: código del modelo y salidas de su ejecución",
+          "publisher": "Elaboración propia: modelo M7",
+          "url": "https://github.com/Exequ/Pensiones/blob/b1b5cd5d07fc58e9a13226422c4cba8ec9b0cde7/modelos/m7/m7_cobrado_cotizado.py"
+        }
+      ],
+      "fetchedAt": "2026-12-10",
+      "estado": "pendiente",
+      "revisionActuarial": "revisada",
+      "respuestaActuarial": "Consulta del 9-12-2026, n.º A4",
+      "notas": "Criterio de la consulta actuarial A4 (docs/DECISIONES_ACTUARIALES.md) recogido en modelos/m7/LEEME_ejecucion.txt. Falta citar en /data la norma que asigna la financiación de los complementos a mínimos a las aportaciones del Estado (texto refundido de la Ley General de la Seguridad Social): pendiente de descarga."
+    },
+    {
+      "id": "web-cobrado-devesa-fdea",
+      "texto": "Según Devesa et al. (2025), con 10.498 altas de jubilación de 2023 de la Muestra Continua de Vidas Laborales, el factor de equidad actuarial es de 1,72 (1,61 sin complementos a mínimos ni de brecha de género) descontando las cotizaciones al 2,24 % y las pensiones al 1,22 %, y de 1,54 (1,44) con el 2,24 % en ambas; la TIR real del conjunto de altas es del 3,63 % (3,43 % la contributiva).",
+      "ubicacion": "Página «Cobrado frente a cotizado»: «Un cálculo publicado con las altas de jubilación» (fase R13)",
+      "datos": [
+        "sistema/fdea-devesa-2025.json#fdea-altas-2023",
+        "sistema/fdea-devesa-2025.json#fdea-contributivo-altas-2023",
+        "sistema/fdea-devesa-2025.json#fdea-altas-2023-mismo-tipo",
+        "sistema/fdea-devesa-2025.json#fdea-contributivo-altas-2023-mismo-tipo",
+        "sistema/fdea-devesa-2025.json#tir-real-altas-2023",
+        "sistema/fdea-devesa-2025.json#tir-real-contributivo-altas-2023",
+        "sistema/fdea-devesa-2025.json#tipo-descuento-cotizaciones",
+        "sistema/fdea-devesa-2025.json#tipo-descuento-pensiones",
+        "sistema/fdea-devesa-2025.json#altas-jubilacion-2023-muestra"
+      ],
+      "fuentes": [
+        {
+          "title": "Una visión actuarial del sistema de pensiones de jubilación español (Estudios sobre la Economía Española 2025/20)",
+          "publisher": "Fedea (José Enrique Devesa Carpio, Inmaculada Domínguez Fabián, Borja Encinas Goenechea y Robert Meneu Gaya)",
+          "url": "https://documentos.fedea.net/pubs/eee/2025/eee2025-20.pdf",
+          "docId": "eee2025-20"
+        }
+      ],
+      "fetchedAt": "2026-12-10",
+      "estado": "verificada",
+      "revisionActuarial": "no-requiere",
+      "notas": "Citas comprobadas en el PDF (data-raw/rd/fedea-eee2025-20-devesa-et-al.pdf) por scripts/etl/fdea_devesa_2025.py. El texto da 1,22 % para las pensiones y la tabla 4, 1,23 %: se usa el del texto."
+    },
+    {
+      "id": "web-cobrado-devesa-equivalencia",
+      "texto": "El cociente de M7 «a la jubilación» es el que corresponde al factor de equidad actuarial de Devesa et al. (2025); con sus tipos de descuento, M7 da 1,73 para la persona de base media (media de hombres y mujeres).",
+      "ubicacion": "Página «Cobrado frente a cotizado»: desplegable «Más detalle» del cálculo publicado (fase R13)",
+      "datos": [
+        "proyecciones/m7-contraste-fdea.json#m7-contraste-fdea",
+        "sistema/fdea-devesa-2025.json#fdea-altas-2023"
+      ],
+      "fuentes": [
+        {
+          "title": "M7 · Cobrado frente a cotizado: código del modelo y salidas de su ejecución",
+          "publisher": "Elaboración propia: modelo M7",
+          "url": "https://github.com/Exequ/Pensiones/blob/b1b5cd5d07fc58e9a13226422c4cba8ec9b0cde7/modelos/m7/m7_cobrado_cotizado.py"
+        },
+        {
+          "title": "Una visión actuarial del sistema de pensiones de jubilación español (Estudios sobre la Economía Española 2025/20)",
+          "publisher": "Fedea (José Enrique Devesa Carpio, Inmaculada Domínguez Fabián, Borja Encinas Goenechea y Robert Meneu Gaya)",
+          "url": "https://documentos.fedea.net/pubs/eee/2025/eee2025-20.pdf",
+          "docId": "eee2025-20"
+        }
+      ],
+      "fetchedAt": "2026-12-10",
+      "estado": "verificada",
+      "revisionActuarial": "revisada",
+      "respuestaActuarial": "Consulta del 9-12-2026, n.º A7",
+      "notas": "Equivalencia fijada en la consulta actuarial A7 de la fase RD (docs/DECISIONES_ACTUARIALES.md). La medida «vista desde el inicio de la vida laboral» no lleva el nombre FdEA."
+    },
+    {
+      "id": "web-cobrado-contraste-tema9",
+      "texto": "Con la configuración de un cálculo publicado por el autor del tema 9 de un máster de la Universidad de Valencia, M7 reproduce su TIR nominal dentro de ±0,05 puntos en 5 de 8 comparaciones; la mayor diferencia es de 0,060 puntos, y la confianza del modelo es baja.",
+      "ubicacion": "Página «Cobrado frente a cotizado»: «Contraste con un cálculo publicado» (fase R13)",
+      "datos": ["proyecciones/m7-contraste-tema9.json#m7-contraste-tema9"],
+      "fuentes": [
+        {
+          "title": "M7 · Cobrado frente a cotizado: código del modelo y salidas de su ejecución",
+          "publisher": "Elaboración propia: modelo M7",
+          "url": "https://github.com/Exequ/Pensiones/blob/b1b5cd5d07fc58e9a13226422c4cba8ec9b0cde7/modelos/m7/m7_cobrado_cotizado.py"
+        }
+      ],
+      "fetchedAt": "2026-12-10",
+      "estado": "pendiente",
+      "revisionActuarial": "pendiente",
+      "preguntaActuarial": "Las TIR del cálculo publicado (diapositivas 62-67 del tema 9, confirmadas por el autor el 10-dic-2026) no tienen una dirección pública descargable: ¿qué referencia de la publicación del autor debe citarse?",
+      "notas": "Resultado de modelos/m7/LEEME_ejecucion.txt y docs/DISCREPANCIAS.md; la tolerancia se fijó antes de calcular. Falta la URL de la publicación del autor (docs/PENDIENTE_DATOS.md)."
+    }
+  ]
+}
