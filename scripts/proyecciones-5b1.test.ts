@@ -57,7 +57,18 @@ describe('procedencia de data/proyecciones', () => {
       .map((f) => f.replace(/\.json$/, ''))
       .sort();
     expect(ficheros).toEqual(
-      [...ESPERADOS, 'm4-escenarios', 'm4-financiero', 'm4-sensibilidades'].sort(),
+      [
+        ...ESPERADOS,
+        'm4-escenarios',
+        'm4-financiero',
+        'm4-sensibilidades',
+        // Fase R13: salidas de M7 (su procedencia la comprueba scripts/proyecciones-m7.test.ts).
+        'm7-contraste-fdea',
+        'm7-contraste-tema9',
+        'm7-resultados',
+        'm7-resumen',
+        'm7-variantes',
+      ].sort(),
     );
   });
 

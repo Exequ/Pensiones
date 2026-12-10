@@ -42,8 +42,16 @@ export interface EntradasMetodologia {
   readonly ficherosTest: readonly string[];
   /** Rutas de los scripts de `scripts/etl/` (`*.py`). */
   readonly ficherosEtl: readonly string[];
-  /** Descripciones de `docs/modelos/`: nombre del fichero (`M1_descripcion.md`, …) y primera línea. */
-  readonly descripcionesModelos: readonly { readonly fichero: string; readonly titulo: string }[];
+  /**
+   * Descripciones de los modelos: nombre del fichero (`M1_descripcion.md`, …), ruta en el repositorio
+   * y primera línea. Están en `docs/modelos/` salvo las que viven junto a su modelo
+   * (`modelos/m7/M7_descripcion.md`, fase R13); si un modelo tiene las dos, cuenta la de `docs/modelos/`.
+   */
+  readonly descripcionesModelos: readonly {
+    readonly fichero: string;
+    readonly ruta: string;
+    readonly titulo: string;
+  }[];
   /** Rutas de los ficheros de pruebas que importan las listas de `scripts/lib/valoraciones.ts`. */
   readonly pruebasConListas: readonly string[];
   /** `package.json` interpretado. */
@@ -95,8 +103,10 @@ export interface RecuentoLecturasMotor {
 export interface RecuentoModelo {
   /** `M1` … `M6`. */
   readonly modelo: string;
-  /** Título de su descripción en `docs/modelos/`, sin la pregunta que sigue a los dos puntos. */
+  /** Título de su descripción, sin la pregunta que sigue a los dos puntos. */
   readonly titulo: string;
+  /** Ruta de su descripción en el repositorio (`docs/modelos/M1_descripcion.md`, …). */
+  readonly descripcion: string;
   /** Ficheros de `data/proyecciones/` de ese modelo. */
   readonly ficheros: number;
   /** Confianza de sus ficheros, o `null` si no tiene salidas en `/data`. */
@@ -399,11 +409,19 @@ function recuentoCasosOro(md: string): RecuentosMetodologia['casosOro'] {
 }
 
 function recuentoModelos(e: EntradasMetodologia): RecuentoModelo[] {
-  const documentados = e.descripcionesModelos
-    .map((d) => ({ modelo: /^(M\d+)_descripcion\.md$/.exec(d.fichero)?.[1], titulo: d.titulo }))
-    .filter((d): d is { modelo: string; titulo: string } => d.modelo !== undefined)
-    .sort((a, b) => Number(a.modelo.slice(1)) - Number(b.modelo.slice(1)));
-  return documentados.map(({ modelo, titulo }) => {
+  const porModelo = new Map<string, { modelo: string; titulo: string; ruta: string }>();
+  for (const d of e.descripcionesModelos) {
+    const modelo = /^(M\d+)_descripcion\.md$/.exec(d.fichero)?.[1];
+    if (modelo === undefined) continue;
+    const previa = porModelo.get(modelo);
+    if (previa === undefined || d.ruta.startsWith('docs/modelos/')) {
+      porModelo.set(modelo, { modelo, titulo: d.titulo, ruta: d.ruta });
+    }
+  }
+  const documentados = [...porModelo.values()].sort(
+    (a, b) => Number(a.modelo.slice(1)) - Number(b.modelo.slice(1)),
+  );
+  return documentados.map(({ modelo, titulo, ruta }) => {
     const suyos = e.datosJson
       .filter((f) => f.ruta.startsWith('proyecciones/') && esObjeto(f.json))
       .map((f) => f.json as Objeto)
@@ -414,6 +432,7 @@ function recuentoModelos(e: EntradasMetodologia): RecuentoModelo[] {
     return {
       modelo,
       titulo: titulo.replace(/^#\s*/, '').split(':')[0] ?? titulo,
+      descripcion: ruta,
       ficheros: suyos.length,
       confianza: nivel === 'alta' || nivel === 'media' || nivel === 'baja' ? nivel : null,
       ejecutadoEl: fechas[fechas.length - 1] ?? null,

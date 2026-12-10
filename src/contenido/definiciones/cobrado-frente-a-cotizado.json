@@ -1,0 +1,19 @@
+{
+  "id": "cobrado-frente-a-cotizado",
+  "grupo": "cobrado-y-cotizado",
+  "termino": "Cobrado frente a cotizado: a la jubilación y vista desde el inicio de la vida laboral",
+  "texto": [
+    "A la jubilación: para quien ya ha llegado a jubilarse, compara lo que cotizó con lo que espera cobrar desde ese día. Es la medida principal de esta página.",
+    "Vista desde el inicio de la vida laboral: cuando se empieza a cotizar no se sabe si se llegará a jubilarse. Cuenta que una parte de quienes cotizan fallece antes y no cobra pensión de jubilación, de modo que sale más baja que la medida a la jubilación.",
+    "La diferencia entre las dos se llama dividendo por supervivencia: lo que reciben quienes llegan a jubilarse gracias a las cotizaciones de quienes no llegan."
+  ],
+  "perimetro": {
+    "incluye": [
+      "La pensión de jubilación y, si se elige, la de viudedad que deja la persona jubilada."
+    ],
+    "noIncluye": [
+      "La viudedad causada antes de la jubilación, la incapacidad, la orfandad y el valor del seguro que da el sistema."
+    ]
+  },
+  "datos": ["proyecciones/m7-resultados.json"]
+}

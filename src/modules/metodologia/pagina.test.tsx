@@ -251,7 +251,7 @@ describe('los modelos de proyección', () => {
       expect(listas[1]?.querySelectorAll('li').length).toBe(texto?.limites.length);
       expect(listas[1]?.querySelectorAll('li').length).toBeGreaterThanOrEqual(3);
       expect(t.querySelector('a')?.getAttribute('href')).toBe(
-        `${REPOSITORIO}/blob/main/docs/modelos/${m?.modelo}_descripcion.md`,
+        `${REPOSITORIO}/blob/main/${m?.descripcion ?? ''}`,
       );
     }
   });

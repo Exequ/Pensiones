@@ -100,9 +100,21 @@ const entradas: EntradasMetodologia = {
   ficherosTest: ['src/a.test.ts', 'scripts/b.test.ts'],
   ficherosEtl: ['scripts/etl/a.py'],
   descripcionesModelos: [
-    { fichero: 'M2_descripcion.md', titulo: '# M2 · Dos: pregunta' },
-    { fichero: 'M1_descripcion.md', titulo: '# M1 · Uno: pregunta' },
-    { fichero: 'M1_v2_descripcion.md', titulo: '# otro' },
+    {
+      fichero: 'M2_descripcion.md',
+      ruta: 'docs/modelos/M2_descripcion.md',
+      titulo: '# M2 · Dos: pregunta',
+    },
+    {
+      fichero: 'M1_descripcion.md',
+      ruta: 'docs/modelos/M1_descripcion.md',
+      titulo: '# M1 · Uno: pregunta',
+    },
+    {
+      fichero: 'M1_v2_descripcion.md',
+      ruta: 'docs/modelos/M1_v2_descripcion.md',
+      titulo: '# otro',
+    },
   ],
   pruebasConListas: ['scripts/b.test.ts'],
   paquete: { engines: { node: '>=22.12.0' } },
@@ -197,6 +209,7 @@ describe('calcularRecuentos', () => {
     expect(r.modelos[0]).toEqual({
       modelo: 'M1',
       titulo: 'M1 · Uno',
+      descripcion: 'docs/modelos/M1_descripcion.md',
       ficheros: 2,
       confianza: 'media',
       ejecutadoEl: '2026-11-16',

@@ -553,6 +553,10 @@ export default function TuPension() {
               ))}
             </ul>
           </Collapsible>
+          <p className="texto-interfaz">
+            Cuánto se espera cobrar por lo cotizado, en tres personas tipo:{' '}
+            <a href="#/cobrado-frente-a-cotizado">Cobrado frente a cotizado</a>.
+          </p>
         </section>
       </div>
     </article>

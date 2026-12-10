@@ -80,6 +80,21 @@ export const SECCIONES = [
     ],
   },
   {
+    slug: 'cobrado-frente-a-cotizado',
+    titulo: 'Cobrado frente a cotizado',
+    tituloNav: 'Cobrado frente a cotizado',
+    resumen:
+      'Cuánto se espera cobrar de pensión por lo que se ha cotizado, en tres personas tipo calculadas con un modelo propio.',
+    previsto: [
+      'Dos ejemplos de lo cotizado para la jubilación frente a lo que se espera cobrar, sin descontar, con la rentabilidad implícita (disponible).',
+      'Selectores de persona tipo, sexo, viudedad, tipo de cotización, mortalidad y tipo de descuento, con el estado en la dirección de la página (disponible).',
+      'La rentabilidad implícita a la jubilación como cifra principal, la vista desde el inicio de la vida laboral y el cociente entre lo cobrado y lo cotizado, con un gráfico de las seis personas tipo (disponible).',
+      'El factor de equidad actuarial que publican Devesa et al. para las altas de jubilación, como referencia, con las diferencias de método (disponible).',
+      'El contraste del modelo con un cálculo publicado y sus limitaciones (disponible).',
+      'La generación que empieza a cotizar ahora, la mortalidad publicada de los pensionistas por nivel de pensión y los historiales reales de cotización: pendientes.',
+    ],
+  },
+  {
     slug: 'financiacion-y-deficit',
     titulo: 'Financiación y déficit',
     tituloNav: 'Financiación y déficit',

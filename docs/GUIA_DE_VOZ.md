@@ -64,7 +64,7 @@ describen qué hay dentro, sin cifras ni valoraciones:
 | Grupo                   | Contiene                                                                  |
 | ----------------------- | ------------------------------------------------------------------------- |
 | «Tu pensión»            | Enlace directo al simulador (sin desplegable)                             |
-| «Cómo funciona»         | Tipos de pensión, Cómo se calcula, Reformas                               |
+| «Cómo funciona»         | Tipos de pensión, Cómo se calcula, Reformas, Cobrado frente a cotizado    |
 | «El sistema por dentro» | Financiación y déficit, La «hucha», Cotizantes/pensionistas, Proyecciones |
 | «Comparar y contrastar» | Otros sistemas, Mitos y realidades                                        |
 | «Sobre la web»          | Metodología, Fuentes (el «Registro de cambios» no se enlaza, fase RT)     |

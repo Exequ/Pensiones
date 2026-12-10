@@ -1,0 +1,70 @@
+/* Página «Cobrado frente a cotizado» (fase R13): solo tokens de src/styles/tokens.css. */
+
+.cc-ejemplos {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--espacio-5);
+  margin-top: var(--espacio-4);
+}
+
+.cc-ejemplo-frase {
+  font-family: var(--fuente-lectura);
+}
+
+.cc-ejemplo-cambio,
+.cc-detalle,
+.cc-aviso {
+  font-family: var(--fuente-interfaz);
+  font-size: var(--texto-etiqueta);
+  line-height: var(--interlineado-etiqueta);
+  color: var(--color-tinta-2);
+}
+
+.cc-controles {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--espacio-4);
+  margin-top: var(--espacio-4);
+}
+
+.cc-resultado {
+  border-top: var(--grosor-filete) solid var(--color-tinta);
+  border-bottom: var(--grosor-filete) solid var(--color-tinta);
+  padding-block: var(--espacio-4);
+  margin-block: var(--espacio-5);
+}
+
+.cc-resultado > * + * {
+  margin-top: var(--espacio-3);
+}
+
+.cc-cifras {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--espacio-4);
+}
+
+@media (min-width: 600px) {
+  .cc-cifras {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.cc-cifra dt {
+  font-family: var(--fuente-interfaz);
+  font-size: var(--texto-etiqueta);
+  line-height: var(--interlineado-etiqueta);
+  color: var(--color-tinta-2);
+}
+
+.cc-cifra dd {
+  margin: 0;
+  font-family: var(--fuente-lectura);
+  font-size: var(--texto-h2);
+  font-weight: var(--peso-medio);
+  font-variant-numeric: tabular-nums;
+}
+
+.cc-cifra--principal dd {
+  color: var(--color-acento);
+}

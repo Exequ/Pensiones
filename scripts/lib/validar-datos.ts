@@ -14,6 +14,7 @@ import {
   ArchivoEjemplosCalculo,
   ArchivoPrestaciones,
   ArchivoProyeccion,
+  ArchivoSalidaM7,
   ArchivoTabla,
   RegistroAfirmaciones,
   type ArchivoExtraccionPdf as TipoExtraccionPdf,
@@ -87,6 +88,11 @@ export function buscarNumerosSinFuente(json: unknown): Ruta[] {
   return sinFuente;
 }
 
+/** Fase R13: las salidas de M7 llevan su propio esquema (`modelo.id` igual a «m7»). */
+function esSalidaM7(json: unknown): boolean {
+  return esObjeto(json) && esObjeto(json['modelo']) && json['modelo']['id'] === 'm7';
+}
+
 /** Valida el contenido (ya parseado) de un fichero de /data. */
 export function validarContenido(json: unknown, fichero: string): ErrorValidacion[] {
   const errores: ErrorValidacion[] = buscarNumerosSinFuente(json).map((ruta) => ({
@@ -111,7 +117,9 @@ export function validarContenido(json: unknown, fichero: string): ErrorValidacio
                 : tipo === 'ejemplos-calculo'
                   ? ArchivoEjemplosCalculo
                   : tipo === 'proyeccion'
-                    ? ArchivoProyeccion
+                    ? esSalidaM7(json)
+                      ? ArchivoSalidaM7
+                      : ArchivoProyeccion
                     : ArchivoDatos;
   const resultado = esquema.safeParse(json);
   if (!resultado.success) {

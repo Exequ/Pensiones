@@ -52,7 +52,7 @@ const DEFINICION: readonly DefinicionGrupo[] = [
   {
     id: 'como-funciona',
     titulo: 'Cómo funciona',
-    slugs: ['tipos-de-pension', 'como-se-calcula', 'reformas'],
+    slugs: ['tipos-de-pension', 'como-se-calcula', 'reformas', 'cobrado-frente-a-cotizado'],
   },
   {
     id: 'sistema-por-dentro',

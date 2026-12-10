@@ -130,6 +130,9 @@ describe('tabla de aplicación (docs/revision-actuarial/aplicacion-tanda3.json)'
       'web-def-sec-sin-clases-pasivas',
       'web-r10b-mfa-paag-2021',
       'mito-mas-cotizantes-sistema-mas-sano',
+      // Fase R13: ejemplos de M7 (confianza baja) y referencia del contraste con el tema 9.
+      'web-cobrado-contraste-tema9',
+      'web-cobrado-ejemplos-base-media',
     ];
     // Cuarta tanda: salen de la lista las que cerró (docs/revision-actuarial/aplicacion-tanda4.json).
     expect(pendientes.map((c) => c.id).sort()).toEqual(

@@ -83,9 +83,16 @@ export function leerEntradasMetodologia(raiz: string): EntradasMetodologia {
     ficherosEtl: ficherosDe(raiz, 'scripts/etl')
       .filter((f) => f.endsWith('.py') && !f.includes('/') && !f.startsWith('test_'))
       .map((f) => `scripts/etl/${f}`),
-    descripcionesModelos: ficherosDe(raiz, 'docs/modelos').map((fichero) => ({
-      fichero,
-      titulo: leerTexto(raiz, `docs/modelos/${fichero}`).split('\n')[0] ?? '',
+    descripcionesModelos: [
+      ...ficherosDe(raiz, 'docs/modelos').map((fichero) => `docs/modelos/${fichero}`),
+      // Fase R13: descripciones que viven junto a su modelo (`modelos/m7/M7_descripcion.md`).
+      ...ficherosDe(raiz, 'modelos')
+        .filter((f) => /^m\d+\/M\d+_descripcion\.md$/.test(f))
+        .map((f) => `modelos/${f}`),
+    ].map((ruta) => ({
+      fichero: path.basename(ruta),
+      ruta,
+      titulo: leerTexto(raiz, ruta).split('\n')[0] ?? '',
     })),
     pruebasConListas: ficherosTest.filter((f) => /lib\/valoraciones/.test(leerTexto(raiz, f))),
     paquete: leerJson(raiz, 'package.json'),

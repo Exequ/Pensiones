@@ -1,0 +1,12 @@
+{
+  "id": "rentabilidad-implicita-tir",
+  "grupo": "cobrado-y-cotizado",
+  "termino": "Rentabilidad implícita (TIR)",
+  "texto": [
+    "Tipo de interés real anual con el que el valor actual de lo cotizado y el valor actual de lo que se espera cobrar de pensión son iguales. Equivale al interés por encima de la inflación que tendría que dar una cuenta de ahorro para que, ingresando en ella las mismas cotizaciones, se pudiera pagar la misma pensión esperada.",
+    "No depende de ningún tipo de descuento elegido por quien calcula. Si la TIR es mayor que el tipo de descuento, el cociente entre lo cobrado y lo cotizado con ese descuento es mayor que uno.",
+    "Se calcula a la jubilación o vista desde el inicio de la vida laboral, con la misma distinción que el cociente."
+  ],
+  "criterio": "Depende de qué cotizaciones se cuenten (la parte imputada a la jubilación o el tipo entero), de la tabla de mortalidad y de si se cuenta la viudedad.",
+  "datos": ["sistema/fdea-devesa-2025.json#tir-real-altas-2023", "proyecciones/m7-resultados.json"]
+}

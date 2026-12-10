@@ -93,8 +93,7 @@ export function SeccionModelos() {
               </ul>
             </Collapsible>
             <p className="met-modelo-descripcion">
-              Descripción completa:{' '}
-              <EnlaceFichero fichero={`docs/modelos/${m.modelo}_descripcion.md`} />
+              Descripción completa: <EnlaceFichero fichero={m.descripcion} />
             </p>
           </article>
         );

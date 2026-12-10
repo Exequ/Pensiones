@@ -1,0 +1,134 @@
+{
+  "tipo": "proyeccion",
+  "id": "m7-contraste-tema9",
+  "title": "M7 · Prueba de la TIR nominal con la configuración del tema 9",
+  "description": "TIR nominal de M7 con la configuración del tema 9 (alta en 1986 a los 30 años, jubilación en 2023, tabla INE 2020 de periodo, cotizaciones nominales) frente a la TIR nominal del tema, con la tolerancia fijada antes de calcular. Decide la confianza de M7.",
+  "naturaleza": "proyeccion-de-modelo",
+  "modelo": {
+    "id": "m7",
+    "nombre": "M7 · Cobrado frente a cotizado",
+    "descripcion": "modelos/m7/M7_descripcion.md"
+  },
+  "escenario": {
+    "legislacion": "congelada",
+    "literal": "Supone que la ley no cambia y que las pensiones se revalorizan con el IPC.",
+    "aplicacion": "Las pensiones futuras se calculan con las reglas vigentes y se mantienen constantes en euros de 2026; la carrera de cotización es la histórica (bases y tipos de cada año desde el inicio de la carrera)."
+  },
+  "source": {
+    "title": "M7 · Cobrado frente a cotizado: código del modelo y salidas de su ejecución",
+    "publisher": "Elaboración propia: modelo M7",
+    "url": "https://github.com/Exequ/Pensiones/blob/b1b5cd5d07fc58e9a13226422c4cba8ec9b0cde7/modelos/m7/m7_cobrado_cotizado.py"
+  },
+  "fetchedAt": "2026-12-10",
+  "confidence": "baja",
+  "origen": {
+    "csv": "modelos/m7/m7_contraste_tema9_nominal.csv",
+    "sha256": "449114a26f8f272ba3180bf7d71e82ddf2cd75e81421ed8fd203a80540d142af",
+    "commitModelos": "b1b5cd5d07fc58e9a13226422c4cba8ec9b0cde7",
+    "leeme": "modelos/m7/LEEME_ejecucion.txt",
+    "leemeSha256": "29a2d63ab3e73cdb7606fa488ab36c100c8265750e8574af839d2aafd4f2e39b",
+    "ejecutadoEl": "2026-12-10"
+  },
+  "commitEjecucion": "11167a8f0c117bc23679623bf226a7a0a99689b5",
+  "tiposDescuento": [0, 0.01, 0.02],
+  "parametros": [
+    {
+      "id": "anio-euros",
+      "valor": 2026,
+      "unidad": "año",
+      "literal": "Euros constantes de 2026 con el IPC medio anual"
+    },
+    {
+      "id": "viudedad-porcentaje",
+      "valor": 0.52,
+      "unidad": "fracción de la base reguladora",
+      "literal": "Viudedad: 52% de la base reguladora de la jubilación"
+    },
+    {
+      "id": "viudedad-diferencia-edad",
+      "valor": 2,
+      "unidad": "años",
+      "literal": "cónyuge 2 años menor (persona hombre) o mayor (persona mujer"
+    },
+    {
+      "id": "viudedad-variante-porcentaje",
+      "valor": 0.6,
+      "unidad": "fracción de la base reguladora",
+      "literal": "Variante: 60% desde que el cónyuge cumple 65 años"
+    },
+    {
+      "id": "viudedad-variante-edad",
+      "valor": 65,
+      "unidad": "años",
+      "literal": "Variante: 60% desde que el cónyuge cumple 65 años"
+    }
+  ],
+  "contraste": {
+    "toleranciaPuntos": 0.05,
+    "literal": "Tolerancia fijada antes de calcular: ±0.05 puntos."
+  },
+  "columnas": [
+    {
+      "id": "caso",
+      "descripcion": "Caso del tema 9 (E-1 a E-6)",
+      "tipo": "texto",
+      "unidad": null
+    },
+    {
+      "id": "persona",
+      "descripcion": "Persona tipo de M7 equivalente (A, B o C)",
+      "tipo": "texto",
+      "unidad": null
+    },
+    {
+      "id": "sexo",
+      "descripcion": "hombres o mujeres",
+      "tipo": "texto",
+      "unidad": null
+    },
+    {
+      "id": "medida",
+      "descripcion": "a priori o a la jubilación",
+      "tipo": "texto",
+      "unidad": null
+    },
+    {
+      "id": "tir_nominal_tema",
+      "descripcion": "TIR nominal publicada en el tema 9",
+      "tipo": "numero",
+      "unidad": "fracción (0,01 = 1 %)"
+    },
+    {
+      "id": "tir_nominal_m7",
+      "descripcion": "TIR nominal de M7 con la configuración del tema 9",
+      "tipo": "numero",
+      "unidad": "fracción (0,01 = 1 %)"
+    },
+    {
+      "id": "dif_nominal_pp",
+      "descripcion": "Diferencia M7 − tema",
+      "tipo": "numero",
+      "unidad": "puntos porcentuales"
+    },
+    {
+      "id": "dentro_de_tolerancia",
+      "descripcion": "si, no o no aplica (la base intermedia del tema no se conoce)",
+      "tipo": "texto",
+      "unidad": null
+    }
+  ],
+  "filas": [
+    ["E-1", "C", "mujeres", "a priori", 0.0536, 0.05342700691, -0.01729930919, "si"],
+    ["E-1", "C", "mujeres", "a la jubilación", 0.0556, 0.05543803127, -0.01619687343, "si"],
+    ["E-2", "C", "hombres", "a priori", 0.0458, 0.04575948052, -0.004051948094, "si"],
+    ["E-2", "C", "hombres", "a la jubilación", 0.0503, 0.05017863085, -0.0121369147, "si"],
+    ["E-3", "A", "mujeres", "a priori", 0.0561, 0.05658988549, 0.04898854918, "si"],
+    ["E-3", "A", "mujeres", "a la jubilación", 0.0581, 0.05861775688, 0.05177568827, "no"],
+    ["E-4", "A", "hombres", "a priori", 0.0483, 0.04889798866, 0.05979886574, "no"],
+    ["E-4", "A", "hombres", "a la jubilación", 0.0528, 0.05335579358, 0.05557935802, "no"],
+    ["E-5", "B", "mujeres", "a priori", 0.0552, 0.0555644092, 0.03644091971, "no aplica"],
+    ["E-5", "B", "mujeres", "a la jubilación", 0.0573, 0.05760391871, 0.03039187124, "no aplica"],
+    ["E-6", "B", "hombres", "a priori", 0.0475, 0.04788918768, 0.03891876771, "no aplica"],
+    ["E-6", "B", "hombres", "a la jubilación", 0.052, 0.05237185897, 0.03718589736, "no aplica"]
+  ]
+}

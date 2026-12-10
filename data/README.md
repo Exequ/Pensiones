@@ -15,7 +15,7 @@ fecha de descarga (`fetchedAt`).
 | `internacional/` | Comparativa internacional (OCDE y Eurostat) y contraste de España.                                            |
 | `mitos/`         | Catálogo de afirmaciones circulantes, con datos y definiciones.                                               |
 | `ejemplos/`      | Personas-ejemplo del simulador y ejemplos de cálculo de «Cómo se calcula» (ilustrativos, elaboración propia). |
-| `proyecciones/`  | Salidas de los modelos propios M1, M2 y M3 (proyecciones de modelo).                                          |
+| `proyecciones/`  | Salidas de los modelos propios M1 a M4 y M7 (proyecciones de modelo).                                         |
 
 Los ejemplos de los tests están en `scripts/fixtures/` y **no** deben copiarse aquí.
 
