@@ -62,3 +62,9 @@ export const anios = (valor: number): string => formatearNumero(valor, { decimal
 
 /** Puntos porcentuales con tres decimales (diferencias del contraste). */
 export const puntos = (valor: number): string => formatearNumero(valor, { decimales: 3 });
+
+/** Rótulo de una opción del selector de descuento: el 0 % se rotula como lo que es. */
+export const etiquetaDescuento = (fraccion: number): string =>
+  fraccion === 0
+    ? `${pctDescuento(fraccion)} (sin descontar, solo actualizado con el IPC)`
+    : pctDescuento(fraccion);

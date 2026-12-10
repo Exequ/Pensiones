@@ -26,6 +26,7 @@ import {
   ETIQUETA_SEXO,
   ETIQUETA_TIPO,
   ETIQUETA_VIUDEDAD,
+  etiquetaDescuento,
   eurosMes,
   pct,
   pctDescuento,
@@ -177,7 +178,7 @@ export function Calculo({
           leyenda="Tipo de descuento real del cociente"
           opciones={INDICES_DESCUENTO.map((valor) => ({
             valor,
-            etiqueta: pctDescuento(d.tiposDescuento[valor] ?? 0),
+            etiqueta: etiquetaDescuento(d.tiposDescuento[valor] ?? 0),
           }))}
           valor={estado.descuento}
           onCambio={(descuento) => {

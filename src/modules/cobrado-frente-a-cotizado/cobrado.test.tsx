@@ -7,9 +7,17 @@ import { fireEvent, render, screen, within } from '@testing-library/react';
 import { MemoryRouter, useLocation } from 'react-router-dom';
 import { describe, expect, it } from 'vitest';
 import { definicionPorId } from '../../contenido/definiciones';
-import { buscarFila, ejemplo, resumenTema9 } from '../../engine/cobrado-cotizado';
+import resultadosJson from '../../../data/proyecciones/m7-resultados.json';
+import {
+  buscarFila,
+  DESCUENTO_POR_DEFECTO,
+  ejemplo,
+  INDICES_DESCUENTO,
+  resumenTema9,
+} from '../../engine/cobrado-cotizado';
 import { formatearNumero, formatearPorcentaje } from '../../engine/formato';
 import { datosCobrado, varianteViudedad } from './datos-cobrado';
+import { anios, etiquetaDescuento, euros } from './etiquetas';
 import { ESTADO_POR_DEFECTO, escribirEstado, leerEstado } from './estado-url';
 import { DEFINICIONES_COBRADO, fuentesDefinicionCobrado } from './fuentes-cobrado';
 import Pagina from './Pagina';
@@ -74,11 +82,40 @@ describe('datos', () => {
     }
   });
 
-  it('el ejemplo suma la jubilación y la viudedad y usa el cociente sin descontar', () => {
-    const f = buscarFila(d.filas, PRINCIPAL);
-    const e = ejemplo(f);
-    expect(e.cobrado).toBe(f.cobradoJubilacion0 + f.cobradoViudedad0);
-    expect(e.porEuro).toBeCloseTo(e.cobrado / e.cotizado, 6);
+  it('el ejemplo usa el valor actual al 2 % real: vc_jub_2, vp_jub_2 y mwr_jub_2 de los datos', () => {
+    expect(DESCUENTO_POR_DEFECTO).toBe(2);
+    expect(d.tiposDescuento[DESCUENTO_POR_DEFECTO]).toBe(0.02);
+    const ids = resultadosJson.columnas.map((c) => c.id);
+    const celda = (fila: readonly (string | number)[], id: string) => fila[ids.indexOf(id)];
+    for (const sexo of ['hombres', 'mujeres'] as const) {
+      const f = buscarFila(d.filas, { ...PRINCIPAL, sexo });
+      const crudo = resultadosJson.filas.find(
+        (r) =>
+          celda(r, 'persona') === 'B' &&
+          celda(r, 'sexo') === sexo &&
+          celda(r, 'viudedad') === 'no' &&
+          celda(r, 'tipo_cotizacion') === 'imputable' &&
+          celda(r, 'mortalidad') === 'ine_cohorte' &&
+          celda(r, 'complemento_minimos') === 'sin',
+      );
+      expect(crudo).toBeDefined();
+      const e = ejemplo(f);
+      expect(e.cotizado).toBe(celda(crudo ?? [], 'vc_jub_2'));
+      expect(e.cobrado).toBe(celda(crudo ?? [], 'vp_jub_2'));
+      expect(e.porEuro).toBe(celda(crudo ?? [], 'mwr_jub_2'));
+      // El cociente que se muestra es vp/vc (el de M7 lleva diez cifras significativas).
+      expect(e.porEuro).toBeCloseTo(e.cobrado / e.cotizado, 8);
+      // Con viudedad se suman las dos pensiones.
+      const v = buscarFila(d.filas, { ...PRINCIPAL, sexo, viudedad: 'si' });
+      expect(ejemplo(v).cobrado).toBe(v.cobradoJubilacion[2] + v.cobradoViudedad[2]);
+    }
+  });
+
+  it('el selector ofrece 2 %, 1 % y 0 % rotulado como sin descontar, en ese orden', () => {
+    expect([...INDICES_DESCUENTO]).toEqual([2, 1, 0]);
+    expect(etiquetaDescuento(0)).toBe(
+      `${formatearPorcentaje(0, { maxDecimales: 2 })} (sin descontar, solo actualizado con el IPC)`,
+    );
   });
 
   it('la confianza de M7 es baja y el contraste con el tema 9 la explica', () => {
@@ -117,6 +154,14 @@ describe('estado en la dirección', () => {
     expect(leerEstado(new URLSearchParams('persona=x&descuento=7'))).toEqual(ESTADO_POR_DEFECTO);
   });
 
+  it('los enlaces antiguos con descuento=0, 1 o 2 siguen funcionando', () => {
+    expect(leerEstado(new URLSearchParams('descuento=0')).descuento).toBe(0);
+    expect(leerEstado(new URLSearchParams('descuento=1')).descuento).toBe(1);
+    expect(leerEstado(new URLSearchParams('descuento=2')).descuento).toBe(2);
+    expect(leerEstado(new URLSearchParams('')).descuento).toBe(2);
+    expect(escribirEstado({ ...ESTADO_POR_DEFECTO, descuento: 2 }).has('descuento')).toBe(false);
+  });
+
   it('ida y vuelta', () => {
     const e = {
       persona: 'A',
@@ -146,6 +191,14 @@ describe('página', () => {
     expect(texto).toContain(`${formatearNumero(m.porEuro, { decimales: 2 })} euros`);
     expect(texto).toContain(pct(h.tir));
     expect(texto).toContain(pct(m.tir));
+    expect(texto).toContain(euros(h.cotizado));
+    expect(texto).toContain(euros(h.cobrado));
+    expect(texto).toContain(euros(m.cobrado));
+    expect(texto).toContain(`${anios(h.fila.esperanzaVida)} años`);
+    expect(texto).toContain(
+      `con un interés real del ${formatearPorcentaje(0.02, { maxDecimales: 2 })}`,
+    );
+    expect(texto).not.toContain('sin descontar');
     const calculo = screen.getByRole('region', { name: /Elige la persona/ });
     expect(
       seccion.compareDocumentPosition(calculo) & Node.DOCUMENT_POSITION_FOLLOWING,

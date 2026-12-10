@@ -5,7 +5,7 @@
  * abiertos) a 1360, 768, 390 y 360 px.
  */
 import AxeBuilder from '@axe-core/playwright';
-import { expect, test, type Page } from '@playwright/test';
+import { expect, test, type Locator, type Page } from '@playwright/test';
 import { abrirIndice, abrirPlegables, esperarPagina, url, vigilar } from './utilidades.ts';
 
 const RUTA = '/cobrado-frente-a-cotizado';
@@ -22,6 +22,37 @@ async function sinDesborde(page: Page): Promise<void> {
     () => document.documentElement.scrollWidth > document.documentElement.clientWidth,
   );
   expect(desborda, 'la página no desborda').toBe(false);
+}
+
+/** Cada texto del gráfico cabe en el lienzo y no toca ninguna barra. */
+async function comprobarEtiquetas(svgs: Locator): Promise<void> {
+  const n = await svgs.count();
+  expect(n).toBeGreaterThan(0);
+  for (let i = 0; i < n; i++) {
+    const problemas = await svgs.nth(i).evaluate((svg) => {
+      const lienzo = svg.getBoundingClientRect();
+      const barras = [...svg.querySelectorAll('rect')].map((r) => r.getBoundingClientRect());
+      const textos = [...svg.querySelectorAll('text')].filter((t) => t.textContent.trim() !== '');
+      const salida: string[] = [];
+      if (barras.length === 0 || textos.length === 0) salida.push('sin barras o sin etiquetas');
+      for (const t of textos) {
+        const c = t.getBoundingClientRect();
+        const nombre = t.textContent.slice(0, 30);
+        if (c.left < lienzo.left - 0.5 || c.right > lienzo.right + 0.5)
+          salida.push(`«${nombre}» sale del lienzo por los lados`);
+        if (c.top < lienzo.top - 0.5 || c.bottom > lienzo.bottom + 0.5)
+          salida.push(`«${nombre}» sale del lienzo por arriba o abajo`);
+        if (c.right > window.innerWidth + 0.5) salida.push(`«${nombre}» sale de la ventana`);
+        for (const b of barras) {
+          const cruza =
+            c.left < b.right && c.right > b.left && c.top < b.bottom && c.bottom > b.top;
+          if (cruza) salida.push(`«${nombre}» se cruza con una barra`);
+        }
+      }
+      return salida;
+    });
+    expect(problemas, `etiquetas del gráfico ${i}`).toEqual([]);
+  }
 }
 
 test.describe('«Cobrado frente a cotizado» (R13)', () => {
@@ -88,6 +119,26 @@ test.describe('«Cobrado frente a cotizado» (R13)', () => {
   });
 
   for (const ancho of [1360, 768, 390, 360]) {
+    test(`las etiquetas de las barras de los ejemplos no se cruzan con ellas ni se cortan a ${ancho} px`, async ({
+      page,
+    }) => {
+      await page.setViewportSize({ width: ancho, height: 900 });
+      await abrir(page);
+      const ejemplos = page.getByRole('region', { name: 'Dos ejemplos' });
+      await ejemplos.scrollIntoViewIfNeeded();
+      await comprobarEtiquetas(ejemplos.locator('svg[class^="plot-"]'));
+      // Vista ampliada del primer ejemplo.
+      await ejemplos
+        .getByRole('button', { name: /^Ampliar gráfico/ })
+        .first()
+        .click();
+      const dialogo = page.getByRole('dialog');
+      await expect(dialogo).toBeVisible();
+      await comprobarEtiquetas(dialogo.locator('svg[class^="plot-"]'));
+      await dialogo.getByRole('button', { name: 'Cerrar' }).click();
+      await expect(dialogo).toBeHidden();
+    });
+
     test(`axe sin violaciones y sin desborde a ${ancho} px`, async ({ page }) => {
       await page.setViewportSize({ width: ancho, height: 900 });
       await abrir(page, `${RUTA}?viudedad=si&persona=minima`);
