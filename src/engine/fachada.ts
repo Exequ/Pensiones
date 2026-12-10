@@ -19,7 +19,7 @@ import type {
   OrigenIncapacidad,
   ResultadoIncapacidad,
 } from './incapacidad/tipos.ts';
-import { calcularJubilacionConParametros } from './jubilacion/calculo.ts';
+import { calcularJubilacionConParametros, fechaEdadOrdinaria } from './jubilacion/calculo.ts';
 import { DatoNoDisponible, NoImplementada } from './jubilacion/errores.ts';
 import { construirParametros, type LeerDatos } from './jubilacion/parametros.ts';
 import type {
@@ -284,6 +284,14 @@ export interface Motor {
   /** Valor efectivo de cada lectura abierta (por defecto + configuración). */
   readonly lecturas: Readonly<Record<string, string>>;
   jubilacion(entrada: EntradaJubilacion): Resultado<'jubilacion'>;
+  /**
+   * Fecha más temprana (a partir de los 60 años y hasta los 75) en que la persona cumple la edad
+   * ordinaria de jubilación con la carrera dada (Fase RS: la usa la comparación de modalidades). No
+   * calcula ninguna pensión: llama a `fechaEdadOrdinaria` con las opciones y el escenario del motor.
+   */
+  fechaEdadOrdinaria(
+    entrada: Pick<EntradaJubilacion, 'carrera' | 'nacimiento' | 'opciones'>,
+  ): { readonly ok: true; readonly fecha: string | undefined } | ResultadoError;
   incapacidadPermanente(entrada: EntradaIncapacidad): Resultado<'incapacidad-permanente'>;
   viudedad(entrada: EntradaViudedad): Resultado<'viudedad'>;
   orfandad(entrada: EntradaOrfandad): Resultado<'orfandad'>;
@@ -425,6 +433,16 @@ export function crearMotor(leer: LeerDatos, configuracion: ConfiguracionMotor = 
     lecturas,
     jubilacion,
     incapacidadPermanente,
+    fechaEdadOrdinaria: (e) => {
+      try {
+        return {
+          ok: true,
+          fecha: fechaEdadOrdinaria(jub(), e.carrera, e.nacimiento, opcionesJubilacion(e.opciones)),
+        };
+      } catch (err) {
+        return { ok: false, error: errorDe(err) };
+      }
+    },
     viudedad: (e) =>
       ejecutar(
         () =>

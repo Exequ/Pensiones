@@ -23,8 +23,11 @@ import type {
   FormularioSupervivencia,
   FormularioViudo,
 } from './supervivencia-tipos';
-import { TEXTOS, type TextosPrestacion } from './textos';
+import { MESES, TEXTOS, type TextosPrestacion } from './textos';
 import { TEXTOS_INCAPACIDAD_PROPIOS } from './textos-incapacidad';
+import { AYUDA_MODALIDAD, TEXTOS_MODALIDAD } from './textos-modalidad';
+import type { ModalidadSimulada } from '../../engine/comparar-modalidad';
+import { fechaPorEdad, MODALIDADES, usaEdad } from './modalidad';
 import type { ErroresFormulario, FormularioTuPension, Sexo, TipoCarrera } from './tipos';
 import type { ErrorTramo, ResultadoTramos, TramoFormulario } from './tramos';
 
@@ -52,6 +55,8 @@ interface FormularioProps {
   onCambioSv: (cambios: Partial<FormularioSupervivencia>) => void;
   /** Viudedad y orfandad: se avisa de la frontera del artículo de parejas de hecho. */
   avisoParejaHijos: boolean;
+  /** Jubilación: cambia la modalidad (Fase RS). */
+  onCambioModalidad: (modalidad: ModalidadSimulada) => void;
 }
 
 const SI_NO = [
@@ -79,6 +84,7 @@ export function Formulario({
   textos,
   onCambioSv,
   avisoParejaHijos,
+  onCambioModalidad,
 }: FormularioProps) {
   const enviar = (e: SyntheticEvent) => {
     e.preventDefault();
@@ -92,6 +98,9 @@ export function Formulario({
   const sv = valores.supervivencia;
   const pensionista = supervivencia && sv.situacion === 'pensionista';
   const viudedad = valores.prestacion === 'viudedad';
+  const jubilacion = valores.prestacion === 'jubilacion';
+  const porEdad = usaEdad(valores);
+  const fechaPorEdadElegida = porEdad ? fechaPorEdad(valores) : undefined;
   const cambiarViudo = (c: Partial<FormularioViudo>) => {
     onCambioSv({ viudo: { ...sv.viudo, ...c } });
   };
@@ -179,26 +188,97 @@ export function Formulario({
               }}
             />
           ) : null}
-          <div className="tp-fila">
-            <SelectorMes
-              etiqueta={textos.etiquetaMes}
-              valor={valores.hechoCausanteMes}
-              error={errores.hechoCausanteMes}
-              onCambio={(v) => {
-                onCambio({ hechoCausanteMes: v });
-              }}
-            />
-            <CampoTexto
-              etiqueta={textos.etiquetaAnio}
-              valor={valores.hechoCausanteAnio}
-              error={errores.hechoCausanteAnio}
-              onCambio={(v) => {
-                onCambio({ hechoCausanteAnio: v });
-              }}
-            />
-          </div>
-          <p className="campo-ayuda">{textos.ayudaFecha}</p>
-          {incapacidad ? null : <p className="tp-proximamente">{TEXTOS.proximamente}</p>}
+          {jubilacion ? (
+            <div className="tp-bloque">
+              <SegmentedPills<ModalidadSimulada>
+                leyenda={TEXTOS_MODALIDAD.selectorLeyenda}
+                opciones={MODALIDADES.map((m) => ({ valor: m.valor, etiqueta: m.etiqueta }))}
+                valor={valores.modalidad}
+                onCambio={onCambioModalidad}
+              />
+              <p className="campo-ayuda">{AYUDA_MODALIDAD[valores.modalidad]}</p>
+            </div>
+          ) : null}
+          {porEdad ? (
+            <>
+              <div className="tp-fila">
+                <CampoTexto
+                  etiqueta={TEXTOS_MODALIDAD.edadAnios}
+                  valor={valores.edadAnios}
+                  error={errores.edadAnios}
+                  onCambio={(v) => {
+                    onCambio({ edadAnios: v });
+                  }}
+                />
+                <CampoTexto
+                  etiqueta={TEXTOS_MODALIDAD.edadMeses}
+                  valor={valores.edadMeses}
+                  error={errores.edadMeses}
+                  onCambio={(v) => {
+                    onCambio({ edadMeses: v });
+                  }}
+                />
+              </div>
+              <p className="campo-ayuda">{TEXTOS_MODALIDAD.edadAyuda}</p>
+              <p className="tp-fecha-resultante" aria-live="polite">
+                <strong>{TEXTOS_MODALIDAD.fechaResultante}:</strong>{' '}
+                {fechaPorEdadElegida
+                  ? `${MESES[fechaPorEdadElegida.mes - 1] ?? ''} de ${String(fechaPorEdadElegida.anio)}`
+                  : TEXTOS_MODALIDAD.fechaSinDatos}
+              </p>
+            </>
+          ) : (
+            <>
+              <div className="tp-fila">
+                <SelectorMes
+                  etiqueta={textos.etiquetaMes}
+                  valor={valores.hechoCausanteMes}
+                  error={errores.hechoCausanteMes}
+                  onCambio={(v) => {
+                    onCambio({ hechoCausanteMes: v });
+                  }}
+                />
+                <CampoTexto
+                  etiqueta={textos.etiquetaAnio}
+                  valor={valores.hechoCausanteAnio}
+                  error={errores.hechoCausanteAnio}
+                  onCambio={(v) => {
+                    onCambio({ hechoCausanteAnio: v });
+                  }}
+                />
+              </div>
+              <p className="campo-ayuda">{textos.ayudaFecha}</p>
+            </>
+          )}
+          {valores.modalidad === 'anticipada-involuntaria' && jubilacion ? (
+            <>
+              <CampoTexto
+                etiqueta={TEXTOS_MODALIDAD.demandanteEtiqueta}
+                ayuda={TEXTOS_MODALIDAD.demandanteAyuda}
+                valor={valores.mesesDemandante}
+                error={errores.mesesDemandante}
+                onCambio={(v) => {
+                  onCambio({ mesesDemandante: v });
+                }}
+              />
+              <div className="tp-bloque">
+                <SegmentedPills<'' | 'si' | 'no'>
+                  leyenda={TEXTOS_MODALIDAD.ceseLeyenda}
+                  opciones={[
+                    { valor: '', etiqueta: TEXTOS_MODALIDAD.ceseNoIndicado },
+                    { valor: 'si', etiqueta: 'Sí' },
+                    { valor: 'no', etiqueta: 'No' },
+                  ]}
+                  valor={valores.ceseCausaTasada}
+                  onCambio={(v) => {
+                    onCambio({ ceseCausaTasada: v });
+                  }}
+                />
+                <p className="campo-ayuda">{TEXTOS_MODALIDAD.ceseAyuda}</p>
+              </div>
+            </>
+          ) : null}
+          {jubilacion ? <p className="tp-proximamente">{TEXTOS.proximamente}</p> : null}
         </fieldset>
       )}
 

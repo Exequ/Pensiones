@@ -89,7 +89,8 @@ export function TablaEfectoMeses() {
         La tabla compara, mes a mes, una jubilación adelantada o retrasada con una jubilación a la
         edad ordinaria que tuviera la misma base reguladora y el mismo porcentaje por años
         cotizados. Es orientativa: no estima la pensión de ninguna persona. El simulador{' '}
-        <Link to="/tu-pension">«Tu pensión»</Link> calcula la jubilación ordinaria.
+        <Link to="/tu-pension">«Tu pensión»</Link> calcula la jubilación ordinaria, la anticipada y
+        la demorada.
       </p>
       <DataTable
         titulo={TITULO}

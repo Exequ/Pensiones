@@ -5,6 +5,11 @@ import type { FormularioTuPension } from './tipos.ts';
 /** Formulario válido: carrera completa de 40 años, base constante, jubilación en noviembre de 2026. */
 export const FORMULARIO_BASE: FormularioTuPension = {
   prestacion: 'jubilacion',
+  modalidad: 'ordinaria',
+  edadAnios: '',
+  edadMeses: '',
+  mesesDemandante: '',
+  ceseCausaTasada: '',
   nacimientoMes: '11',
   nacimientoAnio: '1961',
   sexo: 'hombre',

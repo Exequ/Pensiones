@@ -6263,6 +6263,80 @@
       "revisionActuarial": "pendiente",
       "preguntaActuarial": "Las TIR del cálculo publicado (diapositivas 62-67 del tema 9, confirmadas por el autor el 10-dic-2026) no tienen una dirección pública descargable: ¿qué referencia de la publicación del autor debe citarse?",
       "notas": "Resultado de modelos/m7/LEEME_ejecucion.txt y docs/DISCREPANCIAS.md; la tolerancia se fijó antes de calcular. Falta la URL de la publicación del autor (docs/PENDIENTE_DATOS.md)."
+    },
+    {
+      "id": "web-tu-pension-modalidad-coeficientes-anticipada",
+      "texto": "En la jubilación anticipada por causa no imputable a la persona trabajadora (art. 207.2 del texto refundido de la Ley General de la Seguridad Social) y en la voluntaria (art. 208.2), la pensión se reduce, por cada mes o fracción de mes que falte para la edad legal de jubilación, con un coeficiente que depende de los meses de anticipación y del periodo de cotización acreditado.",
+      "ubicacion": "Página «Tu pensión», jubilación anticipada y demorada (Fase RS)",
+      "datos": [
+        "parametros/jubilacion-coeficientes-involuntaria.json#t1-48",
+        "parametros/jubilacion-coeficientes-voluntaria.json#t1-24"
+      ],
+      "fuentes": [
+        {
+          "title": "Real Decreto Legislativo 8/2015, texto refundido de la Ley General de la Seguridad Social (texto consolidado con todas las versiones de cada precepto, última actualización publicada el 21/10/2026)",
+          "publisher": "Boletín Oficial del Estado (BOE)",
+          "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2015-11724"
+        }
+      ],
+      "fetchedAt": "2026-11-11",
+      "estado": "verificada"
+    },
+    {
+      "id": "web-tu-pension-modalidad-requisitos-anticipada",
+      "texto": "La jubilación anticipada por causa no imputable exige tener cumplida una edad inferior en cuatro años, como máximo, a la ordinaria, seis meses de inscripción como demandante de empleo y 33 años de cotización efectiva (art. 207.1 del texto refundido de la Ley General de la Seguridad Social); la voluntaria, dos años como máximo de adelanto y 35 años de cotización efectiva (art. 208.1).",
+      "ubicacion": "Página «Tu pensión», jubilación anticipada y demorada (Fase RS)",
+      "datos": [
+        "parametros/jubilacion-anticipada-reglas.json#involuntaria-anticipo-maximo-meses",
+        "parametros/jubilacion-anticipada-reglas.json#involuntaria-demandante-empleo-meses",
+        "parametros/jubilacion-anticipada-reglas.json#involuntaria-cotizacion-efectiva-meses",
+        "parametros/jubilacion-anticipada-reglas.json#voluntaria-anticipo-maximo-meses",
+        "parametros/jubilacion-anticipada-reglas.json#voluntaria-cotizacion-efectiva-meses"
+      ],
+      "fuentes": [
+        {
+          "title": "Real Decreto Legislativo 8/2015, texto refundido de la Ley General de la Seguridad Social (texto consolidado con todas las versiones de cada precepto, última actualización publicada el 21/10/2026)",
+          "publisher": "Boletín Oficial del Estado (BOE)",
+          "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2015-11724"
+        }
+      ],
+      "fetchedAt": "2026-11-11",
+      "estado": "verificada"
+    },
+    {
+      "id": "web-tu-pension-modalidad-tope-anticipada-involuntaria",
+      "texto": "En la jubilación anticipada por causa no imputable, una vez aplicados los coeficientes reductores, la pensión no puede superar el tope máximo reducido en un 0,50 % por cada trimestre o fracción de anticipación (art. 210.4 del texto refundido de la Ley General de la Seguridad Social).",
+      "ubicacion": "Página «Tu pensión», jubilación anticipada y demorada (Fase RS)",
+      "datos": [
+        "parametros/jubilacion-anticipada-reglas.json#involuntaria-tope-pension-pct-trimestre"
+      ],
+      "fuentes": [
+        {
+          "title": "Real Decreto Legislativo 8/2015, texto refundido de la Ley General de la Seguridad Social (texto consolidado con todas las versiones de cada precepto, última actualización publicada el 21/10/2026)",
+          "publisher": "Boletín Oficial del Estado (BOE)",
+          "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2015-11724"
+        }
+      ],
+      "fetchedAt": "2026-11-11",
+      "estado": "verificada"
+    },
+    {
+      "id": "web-tu-pension-modalidad-porcentaje-adicional-demora",
+      "texto": "Quien accede a la jubilación a una edad superior a la ordinaria, con el periodo mínimo de cotización reunido a esa edad, recibe un porcentaje adicional de un 4 % por cada año completo cotizado desde que cumplió la edad ordinaria, y un 2 % adicional por un periodo superior a seis meses e inferior a un año a partir del segundo año completo de demora (art. 210.2.a del texto refundido de la Ley General de la Seguridad Social).",
+      "ubicacion": "Página «Tu pensión», jubilación anticipada y demorada (Fase RS)",
+      "datos": [
+        "parametros/jubilacion-demora-reglas.json#porcentaje-adicional-anual",
+        "parametros/jubilacion-demora-reglas.json#porcentaje-adicional-semestre"
+      ],
+      "fuentes": [
+        {
+          "title": "Real Decreto Legislativo 8/2015, texto refundido de la Ley General de la Seguridad Social (texto consolidado con todas las versiones de cada precepto, última actualización publicada el 21/10/2026)",
+          "publisher": "Boletín Oficial del Estado (BOE)",
+          "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2015-11724"
+        }
+      ],
+      "fetchedAt": "2026-11-11",
+      "estado": "verificada"
     }
   ]
 }

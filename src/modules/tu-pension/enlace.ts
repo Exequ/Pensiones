@@ -27,6 +27,9 @@
  * | `or`      | Solo incapacidad: origen, `ec` (enfermedad común), `anl` (accidente no laboral), `at` (accidente de trabajo) o `ep` (enfermedad profesional). |
  * | `br`      | Solo incapacidad por `at` o `ep`: base reguladora mensual, tal como se escribió (`2500`, `2286,22`). |
  * | `alt`, `trb` | Solo incapacidad: en alta y trabaja tras el reconocimiento (`1` o `0`). |
+ * | `mod`     | Solo jubilación (Fase RS): modalidad, `ai` (anticipada por causa no imputable), `av` (anticipada voluntaria) o `dem` (demorada). Sin `mod`: ordinaria; el enlace de la ordinaria no cambia. |
+ * | `edad`    | Solo con `mod`: edad de jubilación, `años-meses` (`63-6`). Si el enlace trae `nac`, la fecha `jub` se obtiene de la edad. |
+ * | `dem`, `cese` | Solo con `mod=ai`: meses como demandante de empleo (entero) y cese por causa tasada (`1` o `0`). |
  *
  * Al leer un enlace todo se valida: lo que no es válido (fechas o números fuera de rango, lecturas o
  * valores que no están en el registro, ids desconocidos, tramos mal formados) se **ignora** y se
@@ -37,6 +40,7 @@
  * tres cifras): no se puede calcular y así el enlace propio nunca produce avisos.
  */
 import { lecturasOfrecidas, normalizarEleccion } from '../../engine/comparar-lecturas.ts';
+import type { ModalidadSimulada } from '../../engine/comparar-modalidad.ts';
 import type { GradoIncapacidad, OrigenIncapacidad } from '../../engine/incapacidad/tipos.ts';
 import {
   CLAVES_SUPERVIVENCIA,
@@ -44,6 +48,7 @@ import {
   leerSupervivencia,
 } from './enlace-supervivencia.ts';
 import { esOrigenDisponible, esOrigenProfesional } from './incapacidad-mapeador.ts';
+import { aplicarEdad, CODIGO_MODALIDAD, edadPorFecha, leerEdad, usaEdad } from './modalidad.ts';
 import {
   enteroValido,
   fechaATexto,
@@ -101,8 +106,21 @@ const PARAMETROS = [
   'alt',
   'trb',
   'br',
+  'mod',
+  'edad',
+  'dem',
+  'cese',
   ...CLAVES_SUPERVIVENCIA,
 ] as const;
+
+/** Parámetros que solo existen en el enlace de la jubilación (Fase RS). */
+const SOLO_JUBILACION = ['mod', 'edad', 'dem', 'cese'] as const;
+const MODALIDAD_DE_CODIGO = new Map<string, ModalidadSimulada>(
+  Object.entries(CODIGO_MODALIDAD).map(([modalidad, codigo]) => [
+    codigo,
+    modalidad as ModalidadSimulada,
+  ]),
+);
 
 /** Parámetros que solo existen en el enlace de la incapacidad permanente. */
 const SOLO_INCAPACIDAD = ['hc', 'gr', 'or', 'alt', 'trb', 'br'] as const;
@@ -176,7 +194,9 @@ const codificar = (texto: string): string =>
  * Parte de búsqueda del enlace (`?v=1&…`) para un formulario. Solo escribe lo válido; lo vacío se
  * omite salvo el IPC, donde «vacío» significa «sin escenario» y se escribe `ipc=`.
  */
-export function escribirEnlace(f: FormularioTuPension, personaId?: string): string {
+export function escribirEnlace(formulario: FormularioTuPension, personaId?: string): string {
+  // Con una modalidad que usa la edad, la fecha de jubilación es la que da la edad.
+  const f = aplicarEdad(formulario);
   const partes: [string, string][] = [['v', VERSION_ENLACE]];
   const poner = (clave: string, valor: string | undefined): void => {
     if (valor !== undefined) partes.push([clave, valor]);
@@ -191,6 +211,18 @@ export function escribirEnlace(f: FormularioTuPension, personaId?: string): stri
     incapacidad || supervivencia ? 'hc' : 'jub',
     fechaATexto(f.hechoCausanteMes, f.hechoCausanteAnio),
   );
+  if (usaEdad(formulario) && formulario.modalidad !== 'ordinaria') {
+    poner('mod', CODIGO_MODALIDAD[formulario.modalidad]);
+    const edad = leerEdad(formulario);
+    if (edad) poner('edad', `${String(edad.anios)}-${String(edad.meses)}`);
+    if (formulario.modalidad === 'anticipada-involuntaria') {
+      const dem = formulario.mesesDemandante.trim();
+      if (enteroValido(dem, LIMITES_ENLACE.mesesMaximo) !== undefined) poner('dem', dem);
+      if (formulario.ceseCausaTasada !== '') {
+        poner('cese', formulario.ceseCausaTasada === 'si' ? '1' : '0');
+      }
+    }
+  }
   if (supervivencia) {
     if (f.origen !== '') poner('or', CODIGO_ORIGEN[f.origen]);
     if (f.baseReguladora.trim() !== '' && importeValido(f.baseReguladora.trim()) !== undefined) {
@@ -334,6 +366,11 @@ export function leerEnlace(search: string, contexto: ContextoEnlace): ResultadoE
         'el parámetro «jub»',
         'en la incapacidad permanente la fecha es la del hecho causante («hc»)',
       );
+    } else if (
+      prestacion !== 'jubilacion' &&
+      (SOLO_JUBILACION as readonly string[]).includes(clave)
+    ) {
+      ignorar(`el parámetro «${clave}»`, 'solo existe en los enlaces de la jubilación');
     } else if (parametros.getAll(clave).length > 1 && !repetidos.has(clave)) {
       repetidos.add(clave);
       ignorar(`las repeticiones del parámetro «${clave}»`, 'solo se usa el primer valor');
@@ -424,6 +461,46 @@ export function leerEnlace(search: string, contexto: ContextoEnlace): ResultadoE
     cambios.inicioMes = f.mes;
     cambios.inicioAnio = f.anio;
   });
+  if (prestacion === 'jubilacion') {
+    const codigo = dato('mod');
+    if (codigo !== undefined) {
+      const m = MODALIDAD_DE_CODIGO.get(codigo);
+      if (m === undefined) ignorar('la modalidad de jubilación', 'el valor no es válido');
+      else cambios.modalidad = m;
+    }
+    const modalidad = cambios.modalidad ?? 'ordinaria';
+    const edad = dato('edad');
+    if (edad !== undefined) {
+      const e = /^(\d{1,2})-(\d{1,2})$/.exec(edad);
+      if (modalidad === 'ordinaria') {
+        ignorar('la edad de jubilación', 'solo se usa con una modalidad distinta de la ordinaria');
+      } else if (!e?.[1] || !e[2] || Number(e[2]) > 11) {
+        ignorar('la edad de jubilación', 'no es una edad válida (años y meses, como «63-6»)');
+      } else {
+        cambios.edadAnios = String(Number(e[1]));
+        cambios.edadMeses = String(Number(e[2]));
+      }
+    }
+    const demandante = dato('dem');
+    if (demandante !== undefined) {
+      if (modalidad !== 'anticipada-involuntaria') {
+        ignorar(
+          'los meses como demandante de empleo',
+          'solo se usan con la anticipada por causa no imputable',
+        );
+      } else if (enteroValido(demandante, LIMITES_ENLACE.mesesMaximo) === undefined) {
+        ignorar('los meses como demandante de empleo', 'no son un entero en el rango admitido');
+      } else cambios.mesesDemandante = demandante;
+    }
+    const cese = dato('cese');
+    if (cese !== undefined) {
+      if (modalidad !== 'anticipada-involuntaria') {
+        ignorar('la causa del cese', 'solo se usa con la anticipada por causa no imputable');
+      } else if (cese === '1') cambios.ceseCausaTasada = 'si';
+      else if (cese === '0') cambios.ceseCausaTasada = 'no';
+      else ignorar('la causa del cese', 'el valor no es válido');
+    }
+  }
 
   const sexo = supervivencia ? undefined : dato('sex');
   if (sexo !== undefined) {
@@ -528,12 +605,19 @@ export function leerEnlace(search: string, contexto: ContextoEnlace): ResultadoE
     cambios.lecturas = elegidas;
   }
 
-  return {
-    formulario: { ...defecto, ...cambios, tramos: cambios.tramos ?? [] },
-    personaId,
-    avisos,
-    aplicado: true,
-  };
+  let formulario: FormularioTuPension = { ...defecto, ...cambios, tramos: cambios.tramos ?? [] };
+  // Un enlace con modalidad y fecha pero sin edad: la edad sale de las dos fechas.
+  if (usaEdad(formulario) && formulario.edadAnios === '') {
+    const edad = edadPorFecha(formulario);
+    if (edad) {
+      formulario = {
+        ...formulario,
+        edadAnios: String(edad.anios),
+        edadMeses: String(edad.meses),
+      };
+    }
+  }
+  return { formulario, personaId, avisos, aplicado: true };
 }
 
 /** `desde:hasta:base` → tramo del formulario, o `undefined` si algo no es válido. */

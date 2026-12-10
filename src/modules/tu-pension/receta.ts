@@ -16,6 +16,7 @@ import {
   type ResultadoComparable,
 } from '../../engine/comparar-lecturas';
 import { traducirError, type MensajeError } from './errores';
+import type { ModeloModalidad } from './modalidad-presentador';
 import type { ResultadoMapeo } from './mapeador';
 import type { LeerReferencia, ModeloResultado } from './presentador';
 import { efectoPorLectura, filasDelPanel, type LecturaVista } from './supuestos';
@@ -43,6 +44,11 @@ export type RespuestaCalculo =
       /** Resumen y avisos de la carrera por tramos (`undefined` / vacío con la carrera simple). */
       readonly resumenTramos: ResumenCarrera | undefined;
       readonly avisosTramos: readonly AvisoTramo[];
+      /**
+       * Jubilación anticipada o demorada (Fase RS): comparación con la ordinaria, curva por edad,
+       * límite, salvaguarda de la DT 34.ª y requisitos que no se cumplen. Ausente en las demás.
+       */
+      readonly modalidad?: ModeloModalidad;
     }
   | {
       readonly tipo: 'errores-formulario';

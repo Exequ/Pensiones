@@ -1,0 +1,338 @@
+/**
+ * Presentador de las modalidades de jubilación distintas de la ordinaria (Fase RS): resultado y
+ * comparación del motor → modelo de vista con las cifras ya formateadas (es-ES).
+ *
+ * No calcula ninguna pensión ni ninguna diferencia: formatea lo que devuelven el motor y
+ * `compararModalidad` (`src/engine/comparar-modalidad.ts`). Los textos no llevan cifras: toda cifra
+ * que se ve sale del motor y de /data.
+ */
+import type {
+  ComparativaModalidad,
+  EfectoTope,
+  ModalidadSimulada,
+} from '../../engine/comparar-modalidad';
+import type { ResultadoComparativa } from '../../engine/comparar-modalidad';
+import type { ResultadoOk } from '../../engine/fachada';
+import {
+  formatearDuracion,
+  formatearEuros,
+  formatearNumero,
+  formatearPorcentaje,
+} from '../../engine/formato';
+import type { DosLecturasDT34 } from '../../engine/jubilacion/salvaguarda-dt34';
+import type { Paso, Requisito } from '../../engine/jubilacion/tipos';
+import { traducirError } from './errores';
+import { nombreModalidad } from './modalidad';
+import { FRASE_DT34 } from './presentador';
+import { MESES } from './textos';
+
+export type ModalidadConModelo = Exclude<ModalidadSimulada, 'ordinaria'>;
+
+const euros = (v: number): string => formatearEuros(v, { decimales: 2 });
+const eurosMes = (v: number): string => `${euros(v)} al mes`;
+const pct = (v: number): string => formatearPorcentaje(v / 100, { decimales: 2 });
+const dur = (meses: number): string => formatearDuracion(Math.max(0, Math.round(meses)));
+
+/** «marzo de 2028» a partir de `AAAA-MM-DD`. */
+export function mesYAnio(fecha: string): string {
+  const [anio = '', mes = ''] = fecha.split('-');
+  return `${MESES[Number(mes) - 1] ?? mes} de ${anio}`;
+}
+
+export interface CifraModalidad {
+  readonly etiqueta: string;
+  readonly valor: string;
+  readonly detalle?: string;
+}
+
+/** Fila de la tabla de efecto (una jubilación, con su cambio frente a la ordinaria). */
+export interface FilaEfecto {
+  readonly concepto: string;
+  readonly fecha: string;
+  readonly edad: string;
+  readonly pension: number;
+  /** Euros al mes frente a la ordinaria; `null` en la propia ordinaria. */
+  readonly cambioEuros: number | null;
+  /** Fracción frente a la ordinaria (0,05 = 5 %); `null` en la ordinaria. */
+  readonly cambioRelativo: number | null;
+}
+
+/** Fila de la tabla (y punto del gráfico) de la pensión según la edad de jubilación. */
+export interface FilaCurva {
+  readonly edad: string;
+  readonly fecha: string;
+  readonly modalidad: string;
+  readonly pension: number;
+  readonly cambioRelativo: number | null;
+}
+
+export interface PuntoGrafico {
+  /** Edad en años (con decimales). */
+  readonly anios: number;
+  readonly pension: number;
+  readonly elegido: boolean;
+  readonly ordinaria: boolean;
+}
+
+export interface ModeloModalidad {
+  readonly modalidad: ModalidadConModelo;
+  readonly titulo: string;
+  /** Una frase: qué muestra el bloque. */
+  readonly frase: string;
+  /** Requisitos que no se cumplen, cada uno con su porqué y su norma. */
+  readonly incumplidos: readonly string[];
+  /** Cuánto cambia la pensión y por qué: meses, coeficiente o porcentaje adicional y su base legal. */
+  readonly aplicado: readonly CifraModalidad[];
+  readonly efecto?: { readonly filas: readonly FilaEfecto[] };
+  readonly tope?: string;
+  readonly dt34?: {
+    readonly frase: string;
+    readonly filas: readonly { readonly lectura: string; readonly pension: string }[];
+  };
+  readonly curva?: {
+    readonly filas: readonly FilaCurva[];
+    readonly puntos: readonly PuntoGrafico[];
+  };
+  /** Por qué no hay comparación con la ordinaria (error del motor), si no la hay. */
+  readonly sinComparacion?: string;
+  /** Aviso corto de unidades: cada importe es de su año. */
+  readonly avisoEuros: string;
+}
+
+const TITULOS: Record<ModalidadConModelo, string> = {
+  'anticipada-involuntaria': 'Jubilación anticipada por causa no imputable',
+  'anticipada-voluntaria': 'Jubilación anticipada voluntaria',
+  demorada: 'Jubilación demorada',
+};
+
+const plural = (n: number, uno: string, varios: string): string =>
+  `${formatearNumero(n)} ${n === 1 ? uno : varios}`;
+
+function valorDe(requisitos: readonly Requisito[], id: string): Requisito | undefined {
+  return requisitos.find((q) => q.id === id);
+}
+
+/** Por qué no se cumple un requisito, con las cifras del motor (sin cifras escritas a mano). */
+export function porQueNoSeCumple(
+  q: Requisito,
+  requisitos: readonly Requisito[],
+  modalidad: ModalidadSimulada,
+): string {
+  switch (q.id) {
+    case 'anticipacion':
+      return 'la fecha elegida no es anterior a la edad ordinaria de jubilación';
+    case 'edad': {
+      if (q.unidad === 'meses de margen') {
+        const anticipo = valorDe(requisitos, 'anticipacion')?.valor ?? 0;
+        return `se anticipan ${dur(anticipo)} y el máximo de la modalidad es ${dur(anticipo + q.valor)}`;
+      }
+      if (modalidad === 'demorada') {
+        return `la edad es ${dur(q.valor)} y la edad ordinaria con esta carrera es ${dur(q.exigido - 1)}`;
+      }
+      return `la edad es ${dur(q.valor)} y se exigen ${dur(q.exigido)}`;
+    }
+    case 'carencia':
+    case 'carencia-a-la-edad-ordinaria':
+    case 'periodo-previo':
+    case 'cotizacion-efectiva':
+      return `se acreditan ${dur(q.valor)} y se exigen ${dur(q.exigido)}`;
+    case 'demandante-empleo':
+      return `se acreditan ${dur(q.valor)} de inscripción como demandante de empleo y se exigen ${dur(q.exigido)}`;
+    case 'causa-cese':
+      return 'el cese no es por una de las causas que enumera la norma';
+    case 'pension-superior-a-la-minima':
+      return `la pensión reducida, ${euros(q.valor)} al año, no supera la mínima que correspondería a la edad ordinaria, ${euros(q.exigido)} al año`;
+    case 'demora':
+      return `tras la edad ordinaria se acreditan ${plural(q.valor, 'año completo', 'años completos')} de cotización y se exige al menos ${plural(q.exigido, 'año completo', 'años completos')}`;
+    default:
+      return `se acredita ${formatearNumero(q.valor)} y se exige ${formatearNumero(q.exigido)}`;
+  }
+}
+
+function incumplidos(
+  requisitos: readonly Requisito[],
+  modalidad: ModalidadSimulada,
+): readonly string[] {
+  return requisitos
+    .filter((q) => !q.cumple)
+    .map((q) => `${q.descripcion}: ${porQueNoSeCumple(q, requisitos, modalidad)} (${q.articulo}).`);
+}
+
+const pasoDe = (pasos: readonly Paso[], id: string): Paso | undefined =>
+  pasos.find((p) => p.id === id);
+
+/** Qué cambia en la pensión por la modalidad, con su base legal (pasos del motor). */
+function aplicado(
+  modalidad: ModalidadConModelo,
+  r: ResultadoOk<'jubilacion'>,
+): readonly CifraModalidad[] {
+  const d = r.detalle;
+  const pasos = r.prestaciones[0]?.pasos ?? d.pasos;
+  const cifras: CifraModalidad[] = [];
+  if (modalidad === 'demorada') {
+    const tiempo = pasoDe(pasos, 'demora-tiempo');
+    const adicional = pasoDe(pasos, 'demora-porcentaje-adicional');
+    const anual = pasoDe(pasos, 'demora-cantidad-anual');
+    if (tiempo && typeof tiempo.valor === 'number') {
+      cifras.push({
+        etiqueta: 'Demora cotizada desde la edad ordinaria',
+        valor: dur(tiempo.valor),
+        ...(tiempo.detalle === undefined ? {} : { detalle: tiempo.detalle }),
+      });
+    }
+    if (adicional && typeof adicional.valor === 'number') {
+      cifras.push({
+        etiqueta: 'Porcentaje adicional sobre la base reguladora',
+        valor: pct(adicional.valor),
+        detalle: `Base legal: ${adicional.articulo}`,
+      });
+    }
+    if (anual && typeof anual.valor === 'number') {
+      cifras.push({
+        etiqueta: 'Cantidad anual por el porcentaje adicional que no cabe bajo el límite',
+        valor: euros(anual.valor),
+        detalle: `Base legal: ${anual.articulo}`,
+      });
+    }
+    return cifras;
+  }
+  const anticipo = valorDe(d.requisitos, 'anticipacion')?.valor;
+  if (anticipo !== undefined) {
+    cifras.push({ etiqueta: 'Adelanto respecto de la edad ordinaria', valor: dur(anticipo) });
+  }
+  const coef = pasoDe(pasos, 'coeficiente-reductor') ?? pasoDe(pasos, 'coeficiente-sobre-limite');
+  if (coef && typeof coef.valor === 'number') {
+    cifras.push({
+      etiqueta:
+        coef.id === 'coeficiente-sobre-limite'
+          ? 'Coeficiente reductor sobre el límite de la pensión'
+          : 'Coeficiente reductor',
+      valor: pct(coef.valor),
+      detalle: `Base legal: ${coef.articulo}`,
+    });
+  }
+  const salvaguarda = pasoDe(pasos, 'salvaguarda-dt34');
+  if (salvaguarda) {
+    cifras.push({
+      etiqueta: 'Salvaguarda de la disposición transitoria trigésima cuarta',
+      valor: 'Aplicada',
+      detalle: `Base legal: ${salvaguarda.articulo}`,
+    });
+  }
+  const tope = pasoDe(pasos, 'tope-trimestres');
+  if (tope && typeof tope.valor === 'number') {
+    cifras.push({
+      etiqueta: 'Tope de la pensión reducido por trimestre de adelanto',
+      valor: eurosMes(tope.valor),
+      detalle: `Base legal: ${tope.articulo}`,
+    });
+  }
+  return cifras;
+}
+
+function efectoDe(
+  modalidad: ModalidadConModelo,
+  c: ComparativaModalidad,
+  r: ResultadoOk<'jubilacion'>,
+): ModeloModalidad['efecto'] {
+  const elegida = c.puntos.find((p) => p.elegido && p.modalidad === modalidad);
+  const filas: FilaEfecto[] = [
+    {
+      concepto: 'Jubilación ordinaria a la edad ordinaria',
+      fecha: mesYAnio(c.fechaOrdinaria),
+      edad: dur(c.edadOrdinariaMeses),
+      pension: c.ordinaria.pensionMensual,
+      cambioEuros: null,
+      cambioRelativo: null,
+    },
+  ];
+  if (elegida && c.diferencia) {
+    filas.push({
+      concepto: TITULOS[modalidad],
+      fecha: mesYAnio(elegida.fechaJubilacion),
+      edad: dur(elegida.edadMeses),
+      pension: r.detalle.pensionMensual,
+      cambioEuros: c.diferencia.euros,
+      cambioRelativo: c.diferencia.porcentaje === undefined ? null : c.diferencia.porcentaje / 100,
+    });
+  }
+  return { filas };
+}
+
+function curvaDe(modalidad: ModalidadConModelo, c: ComparativaModalidad): ModeloModalidad['curva'] {
+  const base = c.ordinaria.pensionMensual;
+  const filas: FilaCurva[] = c.puntos.map((p) => ({
+    edad: dur(p.edadMeses),
+    fecha: mesYAnio(p.fechaJubilacion),
+    modalidad: p.modalidad === 'ordinaria' ? 'Ordinaria' : TITULOS[modalidad],
+    pension: p.pensionMensual,
+    cambioRelativo:
+      p.modalidad === 'ordinaria' || base === 0 ? null : (p.pensionMensual - base) / base,
+  }));
+  const puntos: PuntoGrafico[] = c.puntos.map((p) => ({
+    anios: p.edadMeses / 12,
+    pension: p.pensionMensual,
+    elegido: p.elegido && p.modalidad === modalidad,
+    ordinaria: p.modalidad === 'ordinaria',
+  }));
+  return { filas, puntos };
+}
+
+export interface ArgumentosModalidad {
+  readonly modalidad: ModalidadConModelo;
+  readonly resultado: ResultadoOk<'jubilacion'>;
+  /** `undefined` si no se pidió (la entrada no es válida). */
+  readonly comparativa: ResultadoComparativa | undefined;
+  readonly tope: EfectoTope | undefined;
+  /** Solo en la anticipada voluntaria por encima de la máxima. */
+  readonly dosLecturasDT34: DosLecturasDT34 | undefined;
+}
+
+/** Modelo de vista del bloque de la modalidad (anticipada o demora) junto al resultado. */
+export function presentarModalidad(a: ArgumentosModalidad): ModeloModalidad {
+  const { modalidad, resultado, comparativa, tope, dosLecturasDT34 } = a;
+  const d = resultado.detalle;
+  const sinDerecho = !d.cumpleRequisitos;
+  let efecto: ModeloModalidad['efecto'];
+  let curva: ModeloModalidad['curva'];
+  let sinComparacion: string | undefined;
+  if (comparativa?.ok === true) {
+    if (!sinDerecho) efecto = efectoDe(modalidad, comparativa.comparativa, resultado);
+    curva = curvaDe(modalidad, comparativa.comparativa);
+  } else if (comparativa?.ok === false) {
+    sinComparacion = comparativa.error
+      ? traducirError(comparativa.error, 'jubilacion').mensaje
+      : comparativa.mensaje;
+  }
+  const dt34 =
+    dosLecturasDT34 !== undefined &&
+    Math.abs(dosLecturasDT34.lecturaA - dosLecturasDT34.lecturaB) >= 0.005
+      ? {
+          frase: FRASE_DT34,
+          filas: [
+            {
+              lectura: 'Lectura A (por defecto, pendiente de revisión)',
+              pension: eurosMes(dosLecturasDT34.lecturaA),
+            },
+            { lectura: 'Lectura B', pension: eurosMes(dosLecturasDT34.lecturaB) },
+          ],
+        }
+      : undefined;
+  return {
+    modalidad,
+    titulo: TITULOS[modalidad],
+    frase: `Pensión inicial de ${nombreModalidad(modalidad)} a la edad elegida, frente a la jubilación ordinaria a la edad ordinaria.`,
+    incumplidos: incumplidos(d.requisitos, modalidad),
+    aplicado: sinDerecho ? [] : aplicado(modalidad, resultado),
+    ...(efecto === undefined ? {} : { efecto }),
+    ...(tope === undefined || tope.diferencia < 0.005
+      ? {}
+      : {
+          tope: `El límite de la pensión máxima reduce la pensión inicial en ${eurosMes(tope.diferencia)}: sin el límite sería ${eurosMes(tope.sinLimite)} y con él, ${eurosMes(tope.conLimite)}.`,
+        }),
+    ...(dt34 === undefined ? {} : { dt34 }),
+    ...(curva === undefined ? {} : { curva }),
+    ...(sinComparacion === undefined ? {} : { sinComparacion }),
+    avisoEuros: 'Cada importe está en euros del año de su jubilación.',
+  };
+}

@@ -270,9 +270,10 @@ describe('tabla del efecto de adelantar o retrasar la jubilación', () => {
     );
     expect(enlaces).toContain('/tu-pension');
     expect(enlaces).toContain(idLectura('jubilacion', ID_LECTURA_SALVAGUARDA));
-    // No dice que el simulador calcule la anticipada.
-    expect(bloque.textContent).toMatch(/calcula la jubilación ordinaria/);
-    expect(bloque.textContent).not.toMatch(/calcula la (jubilación )?anticipada/i);
+    // Desde la Fase RS el simulador calcula también la anticipada y la demorada.
+    expect(bloque.textContent).toMatch(
+      /calcula la jubilación ordinaria, la anticipada y la demorada/,
+    );
   });
 
   it('cada celda coincide con la función del motor sobre los mismos parámetros', () => {

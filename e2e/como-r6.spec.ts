@@ -106,7 +106,7 @@ test.describe('«Cómo se calcula»: citas, modalidades, fórmula y tabla del ef
       bloque.getByRole('button', { name: /^Fuentes?: Cambio de la pensión/ }),
     ).toBeVisible();
     await expect(bloque.locator('.como-leerlo')).toBeVisible();
-    // Enlace al simulador, que calcula la jubilación ordinaria.
+    // Enlace al simulador, que calcula la ordinaria, la anticipada y la demorada.
     await expect(bloque.getByRole('link', { name: /«Tu pensión»/ })).toBeVisible();
     await paginaSinDesborde(page);
   });

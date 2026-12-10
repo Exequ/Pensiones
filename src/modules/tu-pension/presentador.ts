@@ -13,7 +13,9 @@ import {
   formatearNumero,
   formatearPorcentaje,
 } from '../../engine/formato';
+import type { ModalidadSimulada } from '../../engine/comparar-modalidad';
 import type { Paso, Requisito } from '../../engine/jubilacion/tipos';
+import { nombreModalidad } from './modalidad';
 import type { Sexo } from './tipos';
 
 export type EstadoVista = 'contributiva' | 'minima' | 'maxima' | 'no-causa-derecho';
@@ -88,6 +90,8 @@ export interface ContextoPresentacion {
    * por encima de la máxima; `dosLecturasDT34` del motor). Si difieren, el resultado se da como rango.
    */
   readonly dosLecturasDT34?: DosLecturasDT34;
+  /** Modalidad de jubilación (Fase RS); sin ella, la ordinaria (el resultado no cambia). */
+  readonly modalidad?: ModalidadSimulada;
 }
 
 /** Frase que acompaña al rango de la DT 34.ª (Ajustes actuariales 4, punto 4). */
@@ -281,6 +285,84 @@ function pasoPorcentaje(pasos: readonly Paso[], mesesCotizados: number): PasoVis
   };
 }
 
+/** Pasos propios de la anticipada y de la demora (Fase RS), con las cifras del motor. */
+function pasosDeModalidad(pasos: readonly Paso[], modalidad: ModalidadSimulada): PasoVista[] {
+  if (modalidad === 'anticipada-involuntaria' || modalidad === 'anticipada-voluntaria') {
+    const coef = paso(pasos, 'coeficiente-reductor') ?? paso(pasos, 'coeficiente-sobre-limite');
+    const salvaguarda = paso(pasos, 'salvaguarda-dt34');
+    const tope = paso(pasos, 'tope-trimestres');
+    const vistas: PasoVista[] = [];
+    if (coef && typeof coef.valor === 'number') {
+      const sobreLimite = coef.id === 'coeficiente-sobre-limite';
+      vistas.push({
+        id: 'coeficiente',
+        titulo: 'Coeficiente reductor por anticipación',
+        parrafos: [
+          `${coef.detalle ?? ''} ${
+            sobreLimite
+              ? `Reducción sobre el límite de la pensión: ${formatearPorcentaje(coef.valor / 100, { decimales: 2 })}.`
+              : `Reducción de la pensión: ${formatearPorcentaje(coef.valor / 100, { decimales: 2 })}.`
+          }`.trim(),
+        ],
+        articulo: coef.articulo,
+      });
+    }
+    if (salvaguarda && typeof salvaguarda.valor === 'number') {
+      vistas.push({
+        id: 'salvaguarda',
+        titulo: 'Salvaguarda de la disposición transitoria trigésima cuarta',
+        parrafos: [
+          `La pensión no es inferior a la que correspondería con las normas de 2021: ${eurosMes(salvaguarda.valor)}. ${salvaguarda.detalle ?? ''}`.trim(),
+        ],
+        articulo: salvaguarda.articulo,
+      });
+    }
+    if (tope && typeof tope.valor === 'number') {
+      vistas.push({
+        id: 'tope-trimestres',
+        titulo: 'Tope de la pensión reducido por trimestre',
+        parrafos: [
+          `El límite de la pensión máxima se reduce por cada trimestre o fracción de adelanto: ${eurosMes(tope.valor)}. ${tope.detalle ?? ''}`.trim(),
+        ],
+        articulo: tope.articulo,
+      });
+    }
+    return vistas;
+  }
+  if (modalidad === 'demorada') {
+    const tiempo = paso(pasos, 'demora-tiempo');
+    const adicional = paso(pasos, 'demora-porcentaje-adicional');
+    const anual = paso(pasos, 'demora-cantidad-anual');
+    const parrafos: string[] = [];
+    if (tiempo && typeof tiempo.valor === 'number') {
+      parrafos.push(
+        `Desde la edad ordinaria se cuentan ${formatearDuracion(tiempo.valor)} de demora. ${tiempo.detalle ?? ''}`.trim(),
+      );
+    }
+    if (adicional && typeof adicional.valor === 'number') {
+      parrafos.push(
+        `Porcentaje adicional sobre la base reguladora: ${formatearPorcentaje(adicional.valor / 100, { decimales: 2 })}.`,
+      );
+    }
+    if (anual && typeof anual.valor === 'number') {
+      parrafos.push(
+        `La parte del porcentaje adicional que no cabe bajo el límite de la pensión máxima se abona como cantidad anual: ${euros(anual.valor)}. ${anual.detalle ?? ''}`.trim(),
+      );
+    }
+    return parrafos.length === 0
+      ? []
+      : [
+          {
+            id: 'demora',
+            titulo: 'Porcentaje adicional por demora',
+            parrafos,
+            articulo: adicional?.articulo ?? 'art. 210.2 TRLGSS',
+          },
+        ];
+  }
+  return [];
+}
+
 function pasoLimites(
   pasos: readonly Paso[],
   ctx: ContextoPresentacion,
@@ -290,7 +372,12 @@ function pasoLimites(
   const maximo = paso(pasos, 'limite-maximo');
   const minimos = paso(pasos, 'complemento-minimos');
   const brecha = paso(pasos, 'complemento-brecha');
-  if (maximo && typeof maximo.valor === 'number') {
+  const sobreLimite = paso(pasos, 'coeficiente-sobre-limite');
+  if (sobreLimite) {
+    parrafos.push(
+      'La pensión calculada supera el límite máximo: en la jubilación anticipada voluntaria el coeficiente reductor se aplica sobre ese límite.',
+    );
+  } else if (maximo && typeof maximo.valor === 'number') {
     parrafos.push(
       `La pensión calculada supera el límite máximo de ${eurosMes(maximo.valor)}: se aplica ese límite.`,
     );
@@ -329,6 +416,7 @@ export function presentarResultado(
   ctx: ContextoPresentacion,
 ): ModeloResultado {
   const d = r.detalle;
+  const mod = ctx.modalidad ?? 'ordinaria';
   const prestacion = r.prestaciones[0];
   const pasos = prestacion?.pasos ?? d.pasos;
   const estado = d.estado;
@@ -356,7 +444,10 @@ export function presentarResultado(
   cifras.push(
     { etiqueta: 'Base reguladora', valor: eurosMes(d.baseReguladora) },
     {
-      etiqueta: 'Porcentaje aplicable',
+      etiqueta:
+        mod === 'demorada'
+          ? 'Porcentaje aplicable (con el porcentaje adicional)'
+          : 'Porcentaje aplicable',
       valor: formatearPorcentaje(d.porcentaje / 100, { decimales: 2 }),
     },
     { etiqueta: 'Tiempo cotizado', valor: formatearDuracion(d.mesesCotizados) },
@@ -372,6 +463,7 @@ export function presentarResultado(
     pasoActualizacion(pasos, ctx),
     pasoLagunas(pasos, ctx),
     pasoPorcentaje(pasos, d.mesesCotizados),
+    ...pasosDeModalidad(pasos, mod),
   ];
   if (cumple) {
     pasosVista.push(pasoLimites(pasos, ctx, estado), {
@@ -388,7 +480,10 @@ export function presentarResultado(
   return {
     cumpleRequisitos: cumple,
     estado,
-    textoEstado: TEXTO_ESTADO[estado],
+    textoEstado:
+      mod !== 'ordinaria' && estado === 'no-causa-derecho'
+        ? `Con estos datos no se cumplen los requisitos de ${nombreModalidad(mod)}.`
+        : TEXTO_ESTADO[estado],
     cifras,
     requisitos: (prestacion?.requisitos ?? d.requisitos).map((q) => ({
       descripcion: q.descripcion,
@@ -401,6 +496,6 @@ export function presentarResultado(
     avisos: r.avisos,
     anioNormativa: String(r.anioNormativa),
     momentoNormativa: 'de la jubilación',
-    tituloRequisitos: 'Requisitos de la jubilación ordinaria',
+    tituloRequisitos: `Requisitos de ${nombreModalidad(mod)}`,
   };
 }

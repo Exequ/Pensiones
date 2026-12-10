@@ -14,7 +14,9 @@
 import type { ConfiguracionMotor, EntradaJubilacion } from '../../engine/fachada.ts';
 import { normalizarEleccion } from '../../engine/comparar-lecturas.ts';
 import type { Carrera, OpcionesJubilacion } from '../../engine/jubilacion/tipos.ts';
+import type { Modalidad } from '../../engine/jubilacion/tipos.ts';
 import { leerEntero, leerNumero, numeroATexto } from './lectura.ts';
+import { aplicarEdad, leerEdad, usaEdad } from './modalidad.ts';
 import type { CatalogoReferencias } from './referencias.ts';
 import type { ErroresFormulario, FormularioTuPension } from './tipos.ts';
 import {
@@ -103,10 +105,12 @@ export interface PartesValidadas {
 
 /** Valida el formulario. Un objeto vacío significa que se puede calcular. */
 export function validarFormulario(
-  f: FormularioTuPension,
+  formulario: FormularioTuPension,
   nombres: NombresFecha = NOMBRES_JUBILACION,
   { personales = true, carrera = true }: PartesValidadas = {},
 ): ErroresFormulario {
+  // Con las modalidades que usan la edad, la fecha de jubilación sale del nacimiento y la edad.
+  const f = aplicarEdad(formulario);
   const errores: ErroresFormulario = {};
   const nac = personales
     ? leerMesAnio(
@@ -170,6 +174,35 @@ export function validarFormulario(
   if (ini && nac && absoluto(ini.anio, ini.mes) <= absoluto(nac.anio, nac.mes)) {
     errores.inicioAnio = 'El inicio de la cotización debe ser posterior al nacimiento.';
   }
+  if (usaEdad(formulario)) {
+    // La fecha no se escribe: los errores son los de la edad y los del nacimiento.
+    delete errores.hechoCausanteMes;
+    delete errores.hechoCausanteAnio;
+    if (leerEdad(formulario) === undefined) {
+      const anios = leerEntero(formulario.edadAnios);
+      if (anios === undefined || anios < 0) {
+        errores.edadAnios =
+          'Escribe la edad de jubilación en años cumplidos, como un número entero.';
+      }
+      const meses = formulario.edadMeses.trim() === '' ? 0 : leerEntero(formulario.edadMeses);
+      if (meses === undefined || meses < 0 || meses > 11) {
+        errores.edadMeses = 'Escribe los meses cumplidos como un entero de cero a once.';
+      }
+    }
+  }
+  if (
+    formulario.prestacion === 'jubilacion' &&
+    formulario.modalidad === 'anticipada-involuntaria'
+  ) {
+    const demandante = formulario.mesesDemandante.trim();
+    if (demandante !== '') {
+      const n = leerEntero(demandante);
+      if (n === undefined || n < 0) {
+        errores.mesesDemandante =
+          'Escribe los meses como demandante de empleo como un entero (o déjalo vacío si no lo sabes).';
+      }
+    }
+  }
   if (
     ini &&
     jub &&
@@ -212,10 +245,11 @@ export function carreraSimple(
 }
 
 /** Mes de nacimiento y mes anterior a la jubilación (meses absolutos), si esos campos son válidos. */
-function fechasClave(f: FormularioTuPension): {
+function fechasClave(formulario: FormularioTuPension): {
   nacimiento: number | undefined;
   mesPrevio: number | undefined;
 } {
+  const f = aplicarEdad(formulario);
   const mes = (m: string, a: string): number | undefined => {
     const mm = leerEntero(m);
     const aa = leerEntero(a);
@@ -238,7 +272,11 @@ function fechasClave(f: FormularioTuPension): {
  * Tramos equivalentes a la carrera simple del formulario, para partir de ella al pasar a la carrera
  * por tramos. `undefined` si la carrera simple no está completa o es inválida.
  */
-export function tramosDeCarreraSimple(f: FormularioTuPension): TramoFormulario[] | undefined {
+export function tramosDeCarreraSimple(
+  formulario: FormularioTuPension,
+): TramoFormulario[] | undefined {
+  const f = aplicarEdad(formulario);
+  if (f.hechoCausanteAnio === '') return undefined;
   const errores = validarFormulario({ ...f, tipoCarrera: 'simple' });
   const campos = [
     'hechoCausanteMes',
@@ -275,10 +313,11 @@ export function tramosDeCarreraSimple(f: FormularioTuPension): TramoFormulario[]
 }
 
 /** Mes y año de nacimiento y de jubilación del formulario, si son válidos. */
-export function leerFechasFormulario(f: FormularioTuPension): {
+export function leerFechasFormulario(formulario: FormularioTuPension): {
   nacimiento: MesAnio | undefined;
   jubilacion: MesAnio | undefined;
 } {
+  const f = aplicarEdad(formulario);
   const leer = (m: string, a: string): MesAnio | undefined => {
     const mes = leerEntero(m);
     const anio = leerEntero(a);
@@ -305,12 +344,66 @@ export function analizarTramos(
   });
 }
 
+/**
+ * Opciones del motor propias de la modalidad (Fase RS): solo la anticipada por causa no imputable
+ * usa la inscripción como demandante de empleo y la causa del cese; lo no indicado no se envía y el
+ * motor lo supone cumplido y lo avisa. La demora usa la opción por defecto del motor (porcentaje).
+ */
+function opcionesDeModalidad(
+  f: FormularioTuPension,
+): Pick<OpcionesJubilacion, 'mesesDemandanteEmpleo' | 'ceseCausaTasada'> {
+  if (f.modalidad !== 'anticipada-involuntaria') return {};
+  const meses = f.mesesDemandante.trim() === '' ? undefined : leerEntero(f.mesesDemandante);
+  return {
+    ...(meses === undefined ? {} : { mesesDemandanteEmpleo: meses }),
+    ...(f.ceseCausaTasada === '' ? {} : { ceseCausaTasada: f.ceseCausaTasada === 'si' }),
+  };
+}
+
+/**
+ * Entrada del motor para otra fecha de jubilación y otra modalidad, con el resto del formulario igual
+ * (Fase RS: la comparación con la ordinaria y la curva por edad). Con la carrera simple, la carrera
+ * termina en la nueva fecha como en el formulario; con la carrera por tramos, los tramos son los
+ * mismos y el motor solo cuenta los meses anteriores a la fecha.
+ */
+export function entradaParaFecha(
+  formulario: FormularioTuPension,
+  catalogo?: CatalogoReferencias,
+): ((fechaJubilacion: string, modalidad: Modalidad) => EntradaJubilacion) | undefined {
+  const m = formularioAEntrada(formulario, catalogo);
+  if (!m.ok) return undefined;
+  const f = aplicarEdad(formulario);
+  const base = m.entrada;
+  if (f.tipoCarrera === 'tramos') {
+    return (fechaJubilacion, modalidad) => ({ ...base, fechaJubilacion, modalidad });
+  }
+  const inicio = { anio: Number(f.inicioAnio), mes: Number(f.inicioMes) };
+  const valor = leerNumero(f.baseMensual) ?? 0;
+  const lagunas = leerEntero(f.mesesSinCotizar) ?? 0;
+  return (fechaJubilacion, modalidad) => {
+    const [anio = '', mes = ''] = fechaJubilacion.split('-');
+    return {
+      ...base,
+      fechaJubilacion,
+      modalidad,
+      carrera: carreraSimple(
+        inicio,
+        { anio: Number(anio), mes: Number(mes) },
+        valor,
+        lagunas,
+        f.ubicacionLagunas,
+      ),
+    };
+  };
+}
+
 /** Entrada del motor y su configuración a partir del formulario, o los errores de validación. */
 export function formularioAEntrada(
-  f: FormularioTuPension,
+  formulario: FormularioTuPension,
   catalogo?: CatalogoReferencias,
 ): ResultadoMapeo {
-  const errores = validarFormulario(f);
+  const errores = validarFormulario(formulario);
+  const f = aplicarEdad(formulario);
   if (f.tipoCarrera === 'tramos' && catalogo === undefined) {
     throw new Error('La carrera por tramos necesita el catálogo de referencias de base.');
   }
@@ -327,6 +420,7 @@ export function formularioAEntrada(
     hijos: f.sexo === 'mujer' ? (leerEntero(f.hijos) ?? 0) : 0,
     aplicarMinimos: f.aplicarMinimos,
     aplicarPensionMaxima: f.aplicarPensionMaxima,
+    ...opcionesDeModalidad(f),
   };
   const ipc = leerNumero(f.ipcSupuesto);
   const lecturas = normalizarEleccion(f.lecturas);
@@ -345,7 +439,7 @@ export function formularioAEntrada(
       carrera,
       nacimiento: `${claveMes(nac.anio, nac.mes)}-01`,
       fechaJubilacion: `${claveMes(jub.anio, jub.mes)}-01`,
-      modalidad: 'ordinaria',
+      modalidad: f.modalidad,
       opciones,
     },
     // El IPC se escribe en % y el motor lo recibe como fracción. Las lecturas son las elegidas.
