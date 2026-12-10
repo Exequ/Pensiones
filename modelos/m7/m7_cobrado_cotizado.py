@@ -156,7 +156,7 @@ class DatosM7:
     ficheros: list[Path] = field(default_factory=list)
 
     @classmethod
-    def cargar(cls, con_1986_1999: bool = True) -> "DatosM7":
+    def cargar(cls, con_1986_1999: bool = True, con_ipc_1986_1991: bool = True) -> "DatosM7":
         """`con_1986_1999=False` reproduce los datos de M7 antes de la consulta del 9-dic-2026 (series desde 2000):
         solo para el contraste con el tema 9 (A10), que mide qué parte de la diferencia se debe a esos años."""
         ficheros = []
@@ -180,6 +180,9 @@ class DatosM7:
                   "opcion-25-anos-divisor", "actualizacion-bases"):
             reg(RAIZ / "parametros" / f"{n}.json")
         ipcm = {x["id"]: float(x["value"]) for x in _json("ipc-indice-mensual")["data"]}
+        if con_ipc_1986_1991:  # RD: IPC de 1986-1991 (INE, serie IPC2401 enlazada); antes, valor real plano de 1992
+            reg(RAIZ / "parametros" / "ipc-indice-mensual-1986-1991.json")
+            ipcm = {**{x["id"]: float(x["value"]) for x in _json("ipc-indice-mensual-1986-1991")["data"]}, **ipcm}
         ipca: dict[int, list[float]] = {}
         for k, v in ipcm.items():
             ipca.setdefault(int(k[:4]), []).append(v)
@@ -1201,16 +1204,16 @@ def escribir_leeme(ctx: Contexto, res: pd.DataFrame, t9: pd.DataFrame, var: pd.D
          "cotización del BOE (y, en 1986 y 1987, de los reales decretos 2475/1985 y 41/1987), en pesetas, convertidas con 166,386 pesetas por euro "
          "(data/parametros/*-1986-1999.json; descargas en data-raw/boe/LEEME-ra2.txt). El tipo de 1996 se arrastra del de 1995 porque la orden "
          "de 1996 prorroga la de 1995 (confianza media). La orden de 1990 fija las bases desde el 1 de febrero de 1990. "
-         f"IPC: no hay índice anterior a {min(d.ipc_anual)} en el repositorio, así que las bases de {min(d.base_min)}-{min(d.ipc_anual) - 1} "
-         f"se pasan a euros de 2026 con el deflactor de {min(d.ipc_anual)} (valor real plano; AVISO, subestima esos años); descarga pendiente "
-         "(docs/PENDIENTE_DATOS.md). La ventana de la base reguladora de 2026 empieza en 2001: la pensión no cambia.",
+         f"IPC [RD]: índice mensual de {min(d.ipc_anual)} a 1991 de la serie IPC2401 del INE (base 1992) enlazada con el mismo coeficiente que el tramo "
+         "de 1992-2000 (data/parametros/ipc-indice-mensual-1986-1991.json, confianza media); las bases de 1986-1991 se pasan a euros de 2026 con el IPC medio "
+         "de cada año (antes de la fase RD, con el deflactor plano de 1992). La ventana de la base reguladora de 2026 empieza en 2001: la pensión no cambia.",
          f"- Base media del RG: primer año completo {min(d.base_media_obs)}; {min(d.cn_rem)}-{min(d.base_media_obs) - 1} retropolada con la "
          f"remuneración por asalariado (puestos) de la Contabilidad Nacional del INE (data/macro/salario-medio-definiciones.json); "
          f"{PERSONA_1961.anio_alta}-{min(d.cn_rem) - 1}: valor real de {min(d.cn_rem)}. La retropolación usa la TASA acumulada de la "
          "remuneración por asalariado (nivel de 2018 × CN(año)/CN(2018)), no su nivel; escalar la serie de la CN no cambia la base "
          "media (prueba en test_m7.py). La base media retropolada entra en la ventana de la base reguladora de la persona B y mueve "
          "también su pensión.",
-         f"- IPC: índice mensual desde {min(d.ipc_anual)}; los años anteriores solo intervienen a través del valor real constante.",
+         f"- IPC: índice mensual desde {min(d.ipc_anual)} (1986-1991 enlazado, RD); los años anteriores solo intervienen a través del valor real constante.",
          f"- Tipos de cotización: años intermedios sin dato {d.anios_sin_tipo()}: el del año anterior (el anterior y el siguiente coinciden).",
          "- Mortalidad de 2025 con la tabla de 2024 y, después de 2075, la de 2075 (consulta A9: de acuerdo).",
          "- Pensión inicial: al motor se le pasan las bases nominales = base real / deflactor del año; en los años sin dato, el "
@@ -1240,6 +1243,133 @@ def escribir_leeme(ctx: Contexto, res: pd.DataFrame, t9: pd.DataFrame, var: pd.D
     (AQUI / "LEEME_ejecucion.txt").write_text("\n".join(L) + "\n", encoding="utf-8")
 
 
+# ----------------------------------------------------------------------------------------------
+# RD · contraste de la aproximación k·q con la esperanza de vida a 65 años publicada de los pensionistas
+# ----------------------------------------------------------------------------------------------
+# Pérez-Salamero González, Regúlez-Castillo, Vidal-Meliá y Ventura-Marco (2022), International Journal for Equity in Health 21:96,
+# tabla 6 (percentil 50 y límites del intervalo del 95 %), hombres pensionistas de jubilación del Régimen General que se jubilan a la
+# edad legal, periodo P3 = 2015-2018, por nivel de pensión inicial. NO son las tablas VVRP15-20 (el artículo no publica q por edad).
+LE65_PUBLICADA_P3 = {"bajo": (18.73, 19.23, 19.72), "medio-bajo": (19.97, 20.21, 20.46), "medio-alto": (20.71, 21.17, 21.63),
+                     "alto": (21.39, 21.80, 22.21)}
+
+
+def comparacion_le65_publicada(ctx: "Contexto") -> pd.DataFrame:
+    q_ine = tabla_media(ctx.mort, "hombres", ANIOS_K)
+    filas = [{"grupo": "INE, media de las tablas de periodo 2015-2019 (sin k)", "k": 1.0, "e65_m7": esperanza_vida(q_ine, 65),
+              "e65_publicada_p50": None, "e65_publicada_p2_5": None, "e65_publicada_p97_5": None, "dentro_del_intervalo_95": None}]
+    for g in ("bajo", "total", "alto"):
+        k = ctx.k[("hombres", g)]
+        e = esperanza_vida(con_pensionistas(q_ine, k, 65), 65)
+        pub = LE65_PUBLICADA_P3.get(g)
+        filas.append({"grupo": f"k·q, hombres, grupo {g}", "k": k, "e65_m7": e,
+                      "e65_publicada_p50": pub[1] if pub else None, "e65_publicada_p2_5": pub[0] if pub else None,
+                      "e65_publicada_p97_5": pub[2] if pub else None,
+                      "dentro_del_intervalo_95": ("si" if pub[0] <= e <= pub[2] else "no") if pub else None})
+    for g in ("medio-bajo", "medio-alto"):
+        pub = LE65_PUBLICADA_P3[g]
+        filas.append({"grupo": f"publicada, nivel {g} (sin grupo equivalente en M7)", "k": None, "e65_m7": None, "e65_publicada_p50": pub[1],
+                      "e65_publicada_p2_5": pub[0], "e65_publicada_p97_5": pub[2], "dentro_del_intervalo_95": None})
+    return pd.DataFrame(filas)
+
+
+# ----------------------------------------------------------------------------------------------
+# RD · contraste (no bloqueante) con el FdEA publicado (A7)
+# ----------------------------------------------------------------------------------------------
+# Devesa, Domínguez, Encinas y Meneu (2025), Fedea, Estudios sobre la Economía Española 2025/20, epígrafe 3.3 y tabla 4 (altas de
+# jubilación de 2023, MCVL2023): FdEA = VAAP / VAAC con 2,24 % real para valorar las cotizaciones (crecimiento real medio del PIB
+# 1984-2024) y 1,22-1,23 % para valorar las pensiones (crecimiento 2024-2070 del Ageing Report 2024): 1,72 (con complementos) y 1,61
+# (contributivo); con 2,24 % en las dos: 1,54 y 1,44. Instituto de Actuarios Españoles (2025), tablas 4 y 5: individuo tipo de 40 años
+# cotizados, jubilación a los 65 en 2025, bases medias, tipo de jubilación del 16,37-16,78 %, los mismos tipos de interés: 1,69.
+TIPO_COTIZACIONES_PUBLICADO = 0.0224
+TIPO_PENSIONES_PUBLICADO = 0.0122
+
+
+def contraste_fdea_publicado(ctx: "Contexto") -> pd.DataFrame:
+    """MWR a la jubilación y a priori con dos tipos (cotizaciones capitalizadas al 2,24 % hasta R y pensiones valoradas al 1,22 % en R)
+    y con el 2,24 % en los dos lados, para las personas de la cohorte de 1961 con la mortalidad INE de cohorte, tipo imputable
+    año a año y sin complemento a mínimos. Frente al 1,69 del IAE (2025) para 40 años y 65 años de bases medias. No ajusta M7."""
+    filas = []
+    for pid in PERSONAS:
+        for s in SEXOS:
+            f, _ = flujos_persona(ctx, PERSONA_1961, pid, s, "ine_cohorte", False, "imputable", False)
+            ic, ip = TIPO_COTIZACIONES_PUBLICADO, TIPO_PENSIONES_PUBLICADO
+            filas.append({"persona": pid, "sexo": s, "tipo_imputable_medio_m7": tipo_medio_ponderado(ctx.d, pid, PERSONA_1961),
+                          "fdea_a_la_jubilacion_dos_tipos": f.vp(ip) / f.vcj(ic), "fdea_a_priori_dos_tipos": f.vp(ip) / f.vca(ic),
+                          "fdea_a_la_jubilacion_2_24_en_ambos": f.vp(ic) / f.vcj(ic), "fdea_a_priori_2_24_en_ambos": f.vp(ic) / f.vca(ic),
+                          "tir_a_la_jubilacion": f.tir_j(), "tir_a_priori": f.tir_a()})
+    df = pd.DataFrame(filas)
+    medias = df.groupby("persona", as_index=False).mean(numeric_only=True)
+    medias["sexo"] = "media de hombres y mujeres (aproximación a la tabla unisex del IAE)"
+    return pd.concat([df, medias], ignore_index=True)
+
+
+# ----------------------------------------------------------------------------------------------
+# RD · diagnóstico del tipo imputable en el contraste nominal con el tema 9 (no es un ajuste)
+# ----------------------------------------------------------------------------------------------
+def _tir_nominal_con(ctx: Contexto, pid: str, sexo: str, cot, g: float | None = None, mult_pension: float = 1.0) -> tuple[float, float]:
+    """(TIR a priori, TIR a la jubilación) nominales de la configuración del tema 9 con las cotizaciones `cot` (dict edad -> importe)."""
+    f, _ = flujos_nominales_tema9(ctx, pid, sexo)
+    f.C = cot
+    f.P *= mult_pension
+    if g is not None:
+        f.g = g
+    return f.tir_a(), f.tir_j()
+
+
+def diagnostico_tipo_tema9(ctx: Contexto) -> pd.DataFrame:
+    """RD (paso 3): M7 usa un tipo imputable medio del 17,7-17,8 % (ponderado por la base) frente al 18,53 % (C) y 18,61 % (A) del
+    tema 9, y aun así la persona C cuadra. Se ejecuta la TIR nominal con (1) el tipo año a año de M7, (2) el tipo constante del tema,
+    (3) el tipo año a año escalado para que su media ponderada por la base sea la del tema; y, a partir de (2), la sensibilidad de la
+    TIR a otras diferencias posibles (momento de pago de las cotizaciones, base de un año antes o después, revalorización de la pensión
+    ±0,1 puntos, cotización solo de 25 años...) para ver cuál compensa la diferencia de tipo. No se modifica M7."""
+    d, per = ctx.d, PERSONA_TEMA9
+    filas = []
+    for pid in ("C", "A", "B"):
+        objetivo = TIPO_MEDIO_TEMA9[pid]
+        bases = {e: base_nominal_corriente(d, pid, per.nacimiento + e, e) for e in per.edades()}
+        medio = tipo_medio_ponderado(d, pid, per)
+        k = objetivo / medio
+        c_m7 = {e: 12 * bases[e] * d.tipo_imputable(per.nacimiento + e) for e in bases}
+        c_const = {e: 12 * bases[e] * objetivo for e in bases}
+        c_esc = {e: v * k for e, v in c_m7.items()}
+        # sensibilidades a otras diferencias, sobre el tipo constante del tema
+        c_fin = {e + 1: v for e, v in c_const.items()}  # pago a final de año (un año menos de capitalización)
+        c_base_antes = {e: 12 * (base_nominal_corriente(d, pid, per.nacimiento + e - 1, e - 1) if e > per.edad_alta else bases[e]) * objetivo for e in bases}
+        c_base_despues = {e: 12 * (base_nominal_corriente(d, pid, per.nacimiento + e + 1, e + 1) if e < per.edad_jub - 1 else bases[e]) * objetivo for e in bases}
+        escenarios = [
+            ("1 · tipo año a año de M7", c_m7, None),
+            ("2 · tipo constante del tema", c_const, None),
+            ("3 · tipo año a año escalado a la media del tema", c_esc, None),
+            ("S1 · sobre 2: cotizaciones pagadas a final de año", c_fin, None),
+            ("S2 · sobre 2: base de cada año sustituida por la del año anterior", c_base_antes, None),
+            ("S3 · sobre 2: base de cada año sustituida por la del año siguiente", c_base_despues, None),
+            ("S4 · sobre 2: pensión revalorizada 0,1 puntos más (1,64 %)", c_const, IPC_PREVISTO_TEMA9 + 0.001),
+            ("S5 · sobre 2: pensión revalorizada 0,1 puntos menos (1,44 %)", c_const, IPC_PREVISTO_TEMA9 - 0.001),
+            ("S6 · sobre 2: pensión inicial implícita en la Ts del tema", c_const, None, "ts"),
+            ("S7 · sobre 2: pensión de la Ts del tema y cotizaciones a final de año", c_fin, None, "ts"),
+        ]
+        for s in SEXOS:
+            tema = next(v for v in TEMA9.values() if v[0] == pid and v[1] == s)
+            ref = {"a priori": tema[2], "a la jubilación": tema[4]}  # TIR nominales del tema
+            base2 = _tir_nominal_con(ctx, pid, s, c_const)
+            f0, info0 = flujos_nominales_tema9(ctx, pid, s)
+            base_ult = base_nominal_corriente(d, pid, per.anio_jub - 1, per.edad_jub - 1)
+            mult_ts = tema[6] * 12 * base_ult / 14 / info0["pension_mensual"]  # pensión implícita en la Ts del tema / la de M7
+            for esc in escenarios:
+                nombre, cot, g = esc[:3]
+                if len(esc) > 3 and pid == "B":  # la Ts del tema no corresponde a la persona B de M7 (definición de la base intermedia desconocida)
+                    continue
+                ta, tj = _tir_nominal_con(ctx, pid, s, cot, g, mult_ts if len(esc) > 3 else 1.0)
+                for medida, t, b2 in (("a priori", ta, base2[0]), ("a la jubilación", tj, base2[1])):
+                    filas.append({
+                        "persona": pid, "sexo": s, "medida": medida, "escenario": nombre,
+                        "tipo_medio_ponderado": sum(cot[e] for e in cot) / (12 * sum(bases.values())),
+                        "tir_nominal_m7": t, "tir_nominal_tema": ref[medida], "dif_con_tema_pp": (t - ref[medida]) * 100,
+                        "dif_con_escenario_2_pp": (t - b2) * 100,
+                        "dif_con_m7_actual_pp": (t - (_tir_nominal_con(ctx, pid, s, c_m7)[0 if medida == "a priori" else 1])) * 100})
+    return pd.DataFrame(filas)
+
+
 def main(argv: list[str]) -> None:
     ctx = preparar(regenerar_motor="--sin-motor" not in argv)
     res = recorrer(ctx)
@@ -1255,6 +1385,9 @@ def main(argv: list[str]) -> None:
     nom = contraste_nominal_tema9(ctx)
     nom.to_csv(AQUI / "m7_contraste_tema9_nominal.csv", index=False, float_format="%.10g")
     diagnostico_pension_persona_a(ctx).to_csv(AQUI / "m7_diagnostico_persona_a.csv", index=False, float_format="%.10g")
+    comparacion_le65_publicada(ctx).to_csv(AQUI / "m7_comparacion_le65_pensionistas.csv", index=False, float_format="%.6g")
+    contraste_fdea_publicado(ctx).to_csv(AQUI / "m7_contraste_fdea_publicado.csv", index=False, float_format="%.6g")
+    diagnostico_tipo_tema9(ctx).to_csv(AQUI / "m7_diagnostico_tipo_tema9.csv", index=False, float_format="%.8g")
     var = variantes(ctx)
     var.to_csv(AQUI / "m7_variantes.csv", index=False, float_format="%.10g")
     escribir_leeme(ctx, res, t9, var, nom)

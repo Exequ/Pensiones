@@ -1,32 +1,32 @@
 variante,persona,sexo,viudedad,tipo_cotizacion,mortalidad,complemento_minimos,pension_mensual,complemento_mensual,tir_jub,tir_apriori,mwr_jub_2,mwr_apriori_2
-"tipo del tema 9 (18,5 % constante)",A,hombres,no,tema9,ine_cohorte,sin,863.9404249,0,0.0327247464,0.02930040601,1.510949855,1.356641409
-"pensionistas, k de la media INE 2015-2019 (principal)",A,hombres,no,imputable,pensionistas,sin,863.9404249,0,0.03460414807,0.03118287955,1.606894029,1.443800268
-"pensionistas, k de la tabla INE 2018",A,hombres,no,imputable,pensionistas,sin,863.9404249,0,0.03454873801,0.031125905,1.603484685,1.440736959
-"pensionistas, k de la tabla INE 2020 (calibración anterior)",A,hombres,no,imputable,pensionistas,sin,863.9404249,0,0.03536687318,0.03196758923,1.655210294,1.487212612
-"pensionistas, k de la media INE 2015-2019 (principal)",A,hombres,no,total,pensionistas,sin,863.9404249,0,0.01999119363,0.01670440235,0.9997141627,0.8974132216
-"pensionistas, k de la tabla INE 2018",A,hombres,no,total,pensionistas,sin,863.9404249,0,0.01992571001,0.01663717964,0.9975930711,0.8955091818
-"pensionistas, k de la tabla INE 2020 (calibración anterior)",A,hombres,no,total,pensionistas,sin,863.9404249,0,0.02089420819,0.01763192071,1.029773677,0.9243967404
-"tipo del tema 9 (18,5 % constante)",A,hombres,si,tema9,ine_cohorte,sin,863.9404249,0,0.03112756073,0.02785636007,1.45776081,1.308884389
-"pensionistas, k de la media INE 2015-2019 (principal)",A,hombres,si,imputable,pensionistas,sin,863.9404249,0,0.03193947277,0.0287155934,1.510505344,1.356134973
-"pensionistas, k de la tabla INE 2018",A,hombres,si,imputable,pensionistas,sin,863.9404249,0,0.03190007378,0.02867490864,1.508090897,1.353967278
-"pensionistas, k de la tabla INE 2020 (calibración anterior)",A,hombres,si,imputable,pensionistas,sin,863.9404249,0,0.03252900426,0.02932587951,1.54783041,1.389645499
-"pensionistas, k de la media INE 2015-2019 (principal)",A,hombres,si,total,pensionistas,sin,863.9404249,0,0.0251191067,0.02197159005,1.193534717,1.071400082
-"pensionistas, k de la tabla INE 2018",A,hombres,si,total,pensionistas,sin,863.9404249,0,0.02507591574,0.02192704298,1.191626928,1.069687517
-"pensionistas, k de la tabla INE 2020 (calibración anterior)",A,hombres,si,total,pensionistas,sin,863.9404249,0,0.0257686125,0.02264314137,1.223027339,1.097874718
-"tipo del tema 9 (18,5 % constante)",A,mujeres,no,tema9,ine_cohorte,sin,863.9404249,0,0.03627566883,0.03473270705,1.729886727,1.646244383
-"pensionistas, k de la media INE 2015-2019 (principal)",A,mujeres,no,imputable,pensionistas,sin,863.9404249,0,0.03842615909,0.03689143146,1.868509054,1.778743146
-"pensionistas, k de la tabla INE 2018",A,mujeres,no,imputable,pensionistas,sin,863.9404249,0,0.03839415152,0.03685888916,1.865886944,1.776247005
-"pensionistas, k de la tabla INE 2020 (calibración anterior)",A,mujeres,no,imputable,pensionistas,sin,863.9404249,0,0.03897494966,0.03744957817,1.914702807,1.822717683
-"pensionistas, k de la media INE 2015-2019 (principal)",A,mujeres,no,total,pensionistas,sin,863.9404249,0,0.02442300619,0.02294906165,1.162475516,1.106164654
-"pensionistas, k de la tabla INE 2018",A,mujeres,no,total,pensionistas,sin,863.9404249,0,0.02438422235,0.02290966549,1.160844194,1.104612355
-"pensionistas, k de la tabla INE 2020 (calibración anterior)",A,mujeres,no,total,pensionistas,sin,863.9404249,0,0.02508969528,0.02362649374,1.191214529,1.133511536
-"tipo del tema 9 (18,5 % constante)",A,mujeres,si,tema9,ine_cohorte,sin,863.9404249,0,0.03198430727,0.0304727216,1.501992795,1.429369429
-"pensionistas, k de la media INE 2015-2019 (principal)",A,mujeres,si,imputable,pensionistas,sin,863.9404249,0,0.03283111755,0.03133861231,1.557617685,1.482258985
-"pensionistas, k de la tabla INE 2018",A,mujeres,si,imputable,pensionistas,sin,863.9404249,0,0.03279776528,0.03130464884,1.555434259,1.480181194
-"pensionistas, k de la tabla INE 2020 (calibración anterior)",A,mujeres,si,imputable,pensionistas,sin,863.9404249,0,0.03338823377,0.03190612564,1.595058162,1.517888063
-"pensionistas, k de la media INE 2015-2019 (principal)",A,mujeres,si,total,pensionistas,sin,863.9404249,0,0.0260119732,0.02455089587,1.230760813,1.171142179
-"pensionistas, k de la tabla INE 2018",A,mujeres,si,total,pensionistas,sin,863.9404249,0,0.02597493055,0.02451319988,1.229035565,1.169500504
-"pensionistas, k de la tabla INE 2020 (calibración anterior)",A,mujeres,si,total,pensionistas,sin,863.9404249,0,0.02663149283,0.02518154415,1.260344626,1.199292939
+"tipo del tema 9 (18,5 % constante)",A,hombres,no,tema9,ine_cohorte,sin,863.9404249,0,0.03271957045,0.02929537807,1.510752262,1.356454827
+"pensionistas, k de la media INE 2015-2019 (principal)",A,hombres,no,imputable,pensionistas,sin,863.9404249,0,0.03459882092,0.03117770333,1.60668537,1.443602961
+"pensionistas, k de la tabla INE 2018",A,hombres,no,imputable,pensionistas,sin,863.9404249,0,0.03454341299,0.03112073094,1.603276469,1.440540071
+"pensionistas, k de la tabla INE 2020 (calibración anterior)",A,hombres,no,imputable,pensionistas,sin,863.9404249,0,0.03536151772,0.0319623842,1.654995361,1.487009372
+"pensionistas, k de la media INE 2015-2019 (principal)",A,hombres,no,total,pensionistas,sin,863.9404249,0,0.01998711925,0.0167004447,0.999581909,0.8972883952
+"pensionistas, k de la tabla INE 2018",A,hombres,no,total,pensionistas,sin,863.9404249,0,0.01992163808,0.01663322447,0.997461098,0.8953846202
+"pensionistas, k de la tabla INE 2020 (calibración anterior)",A,hombres,no,total,pensionistas,sin,863.9404249,0,0.02089010096,0.01762792977,1.029637447,0.9242681607
+"tipo del tema 9 (18,5 % constante)",A,hombres,si,tema9,ine_cohorte,sin,863.9404249,0,0.03112273582,0.02785166687,1.457570172,1.308704376
+"pensionistas, k de la media INE 2015-2019 (principal)",A,hombres,si,imputable,pensionistas,sin,863.9404249,0,0.03193462805,0.02871087973,1.510306476,1.355947218
+"pensionistas, k de la tabla INE 2018",A,hombres,si,imputable,pensionistas,sin,863.9404249,0,0.03189523012,0.02867019607,1.507892347,1.353779823
+"pensionistas, k de la tabla INE 2020 (calibración anterior)",A,hombres,si,imputable,pensionistas,sin,863.9404249,0,0.0325241459,0.0293211518,1.547626629,1.389453105
+"pensionistas, k de la media INE 2015-2019 (principal)",A,hombres,si,total,pensionistas,sin,863.9404249,0,0.02511485206,0.02196744957,1.193376823,1.071251055
+"pensionistas, k de la tabla INE 2018",A,hombres,si,total,pensionistas,sin,863.9404249,0,0.02507166231,0.02192290374,1.191469286,1.069538728
+"pensionistas, k de la tabla INE 2020 (calibración anterior)",A,hombres,si,total,pensionistas,sin,863.9404249,0,0.02576434198,0.02263898459,1.222865543,1.097722009
+"tipo del tema 9 (18,5 % constante)",A,mujeres,no,tema9,ine_cohorte,sin,863.9404249,0,0.03627033075,0.03472745472,1.729660503,1.646024883
+"pensionistas, k de la media INE 2015-2019 (principal)",A,mujeres,no,imputable,pensionistas,sin,863.9404249,0,0.03842066805,0.03688602759,1.868266424,1.778507575
+"pensionistas, k de la tabla INE 2018",A,mujeres,no,imputable,pensionistas,sin,863.9404249,0,0.03838866123,0.03685348605,1.865644654,1.776011765
+"pensionistas, k de la tabla INE 2020 (calibración anterior)",A,mujeres,no,imputable,pensionistas,sin,863.9404249,0,0.03896944657,0.03744416204,1.914454178,1.822476288
+"pensionistas, k de la media INE 2015-2019 (principal)",A,mujeres,no,total,pensionistas,sin,863.9404249,0,0.02441874937,0.02294487375,1.16232173,1.106015468
+"pensionistas, k de la tabla INE 2018",A,mujeres,no,total,pensionistas,sin,863.9404249,0,0.02437996654,0.02290547861,1.160690624,1.104463377
+"pensionistas, k de la tabla INE 2020 (calibración anterior)",A,mujeres,no,total,pensionistas,sin,863.9404249,0,0.02508542191,0.02362228908,1.191056941,1.133358661
+"tipo del tema 9 (18,5 % constante)",A,mujeres,si,tema9,ine_cohorte,sin,863.9404249,0,0.03197941501,0.03046790758,1.501796373,1.429178845
+"pensionistas, k de la media INE 2015-2019 (principal)",A,mujeres,si,imputable,pensionistas,sin,863.9404249,0,0.03282619339,0.03133376594,1.557412615,1.482060022
+"pensionistas, k de la tabla INE 2018",A,mujeres,si,imputable,pensionistas,sin,863.9404249,0,0.03279284169,0.03129980305,1.555229476,1.47998251
+"pensionistas, k de la tabla INE 2020 (calibración anterior)",A,mujeres,si,imputable,pensionistas,sin,863.9404249,0,0.03338330079,0.03190127019,1.594848162,1.517684318
+"pensionistas, k de la media INE 2015-2019 (principal)",A,mujeres,si,total,pensionistas,sin,863.9404249,0,0.02600764045,0.02454663189,1.230597993,1.170984229
+"pensionistas, k de la tabla INE 2018",A,mujeres,si,total,pensionistas,sin,863.9404249,0,0.02597059852,0.02450893665,1.228872974,1.169342775
+"pensionistas, k de la tabla INE 2020 (calibración anterior)",A,mujeres,si,total,pensionistas,sin,863.9404249,0,0.02662714865,0.02517726848,1.260177893,1.199131193
 "tipo del tema 9 (18,5 % constante)",B,hombres,no,tema9,ine_cohorte,sin,2001.671009,0,0.03205381999,0.02860844449,1.483411907,1.329073916
 "pensionistas, k de la media INE 2015-2019 (principal)",B,hombres,no,imputable,pensionistas,sin,2001.671009,0,0.03590709861,0.03252312652,1.706320332,1.529742845
 "pensionistas, k de la tabla INE 2018",B,hombres,no,imputable,pensionistas,sin,2001.671009,0,0.03586324829,0.03247788018,1.703264281,1.527003048
@@ -55,51 +55,51 @@ variante,persona,sexo,viudedad,tipo_cotizacion,mortalidad,complemento_minimos,pe
 "pensionistas, k de la media INE 2015-2019 (principal)",B,mujeres,si,total,pensionistas,sin,2001.671009,0,0.02649850083,0.02504430313,1.259318109,1.197022319
 "pensionistas, k de la tabla INE 2018",B,mujeres,si,total,pensionistas,sin,2001.671009,0,0.02646564884,0.02501082671,1.257689281,1.195474066
 "pensionistas, k de la tabla INE 2020 (calibración anterior)",B,mujeres,si,total,pensionistas,sin,2001.671009,0,0.02706791387,0.02562474238,1.288246764,1.224519935
-"tipo del tema 9 (18,5 % constante)",C,hombres,no,tema9,ine_cohorte,sin,3359.6,0,0.02739915695,0.02401489282,1.279422031,1.144638538
-"pensionistas, k de la media INE 2015-2019 (principal)",C,hombres,no,imputable,pensionistas,sin,3359.6,0,0.03242924711,0.02914508133,1.540433916,1.379016839
-"pensionistas, k de la tabla INE 2018",C,hombres,no,imputable,pensionistas,sin,3359.6,0,0.03239002847,0.02910455054,1.537958379,1.376800706
-"pensionistas, k de la tabla INE 2020 (calibración anterior)",C,hombres,no,imputable,pensionistas,sin,3359.6,0,0.03305497845,0.02979216114,1.580993213,1.41532606
-"pensionistas, k de la media INE 2015-2019 (principal)",C,hombres,no,total,pensionistas,sin,3359.6,0,0.01872775482,0.01558593389,0.9565145543,0.8555615424
-"pensionistas, k de la tabla INE 2018",C,hombres,no,total,pensionistas,sin,3359.6,0,0.01868090454,0.01553760181,0.9549773988,0.8541866223
-"pensionistas, k de la tabla INE 2020 (calibración anterior)",C,hombres,no,total,pensionistas,sin,3359.6,0,0.01947684369,0.01635917559,0.9816993794,0.8780882962
-"tipo del tema 9 (18,5 % constante)",C,hombres,si,tema9,ine_cohorte,sin,3359.6,0,0.02643359351,0.02321098254,1.251890696,1.120007551
-"pensionistas, k de la media INE 2015-2019 (principal)",C,hombres,si,imputable,pensionistas,sin,3359.6,0,0.02895683821,0.025831329,1.385433443,1.239407031
-"pensionistas, k de la tabla INE 2018",C,hombres,si,imputable,pensionistas,sin,3359.6,0,0.02892478181,0.02579799468,1.383569444,1.2377395
-"pensionistas, k de la tabla INE 2020 (calibración anterior)",C,hombres,si,imputable,pensionistas,sin,3359.6,0,0.02948882626,0.02638518218,1.417175226,1.26780319
-"pensionistas, k de la media INE 2015-2019 (principal)",C,hombres,si,total,pensionistas,sin,3359.6,0,0.02247847622,0.01942819296,1.094649878,0.9791177076
-"pensionistas, k de la tabla INE 2018",C,hombres,si,total,pensionistas,sin,3359.6,0,0.02244299829,0.01939135558,1.093177106,0.9778003765
-"pensionistas, k de la tabla INE 2020 (calibración anterior)",C,hombres,si,total,pensionistas,sin,3359.6,0,0.02306853861,0.02004155355,1.119729493,1.001550356
-"tipo del tema 9 (18,5 % constante)",C,mujeres,no,tema9,ine_cohorte,sin,3359.6,0,0.03104568017,0.0295213662,1.464810485,1.391706506
-"pensionistas, k de la media INE 2015-2019 (principal)",C,mujeres,no,imputable,pensionistas,sin,3359.6,0,0.0352406605,0.03376110687,1.731500032,1.645565284
-"pensionistas, k de la tabla INE 2018",C,mujeres,no,imputable,pensionistas,sin,3359.6,0,0.03521505282,0.03373501347,1.729466135,1.64363233
-"pensionistas, k de la tabla INE 2020 (calibración anterior)",C,mujeres,no,imputable,pensionistas,sin,3359.6,0,0.03571408204,0.03424364093,1.770018637,1.682172202
-"pensionistas, k de la media INE 2015-2019 (principal)",C,mujeres,no,total,pensionistas,sin,3359.6,0,0.02199524562,0.02058026474,1.075154841,1.021405852
-"pensionistas, k de la tabla INE 2018",C,mujeres,no,total,pensionistas,sin,3359.6,0,0.02196388572,0.02054834558,1.073891916,1.020206064
-"pensionistas, k de la tabla INE 2020 (calibración anterior)",C,mujeres,no,total,pensionistas,sin,3359.6,0,0.02257613972,0.02117165465,1.099072521,1.044127844
-"tipo del tema 9 (18,5 % constante)",C,mujeres,si,tema9,ine_cohorte,sin,3359.6,0,0.02702800772,0.02553515504,1.277852339,1.21407884
-"pensionistas, k de la media INE 2015-2019 (principal)",C,mujeres,si,imputable,pensionistas,sin,3359.6,0,0.02959400904,0.02815335256,1.420066935,1.349166423
-"pensionistas, k de la tabla INE 2018",C,mujeres,si,imputable,pensionistas,sin,3359.6,0,0.02956580257,0.02812458165,1.41834522,1.347530668
-"pensionistas, k de la tabla INE 2020 (calibración anterior)",C,mujeres,si,imputable,pensionistas,sin,3359.6,0,0.03009528969,0.02866486056,1.451423621,1.378957545
-"pensionistas, k de la media INE 2015-2019 (principal)",C,mujeres,si,total,pensionistas,sin,3359.6,0,0.02314133195,0.02173335737,1.122014272,1.065922694
-"pensionistas, k de la tabla INE 2018",C,mujeres,si,total,pensionistas,sin,3359.6,0,0.02310993312,0.02170135597,1.120653921,1.064630349
-"pensionistas, k de la tabla INE 2020 (calibración anterior)",C,mujeres,si,total,pensionistas,sin,3359.6,0,0.02370016791,0.02230312472,1.146789618,1.089459474
-complemento a mínimos (persona A),A,hombres,no,imputable,ine_cohorte,con,863.9404249,72.25957505,0.03659274949,0.03313740964,1.710157198,1.536582609
-complemento a mínimos (persona A),A,hombres,no,total,ine_cohorte,con,863.9404249,72.25957505,0.0219190666,0.01859370483,1.063958382,0.9550833178
-complemento a mínimos (persona A),A,hombres,si,imputable,ine_cohorte,con,863.9404249,24.75957505,0.0316840334,0.02840436553,1.48546702,1.333655512
-complemento a mínimos (persona A),A,hombres,si,total,ine_cohorte,con,863.9404249,24.75957505,0.02473374981,0.02152591787,1.173750538,1.053640421
-complemento a mínimos (persona A),A,mujeres,no,imputable,ine_cohorte,con,863.9404249,72.25957505,0.04002491332,0.03846829033,1.957959245,1.863896019
-complemento a mínimos (persona A),A,mujeres,no,total,ine_cohorte,con,863.9404249,72.25957505,0.02586891096,0.0243699846,1.218126119,1.159119516
-complemento a mínimos (persona A),A,mujeres,si,imputable,ine_cohorte,con,863.9404249,24.75957505,0.03260764768,0.03109345496,1.534619215,1.460373197
-complemento a mínimos (persona A),A,mujeres,si,total,ine_cohorte,con,863.9404249,24.75957505,0.02567947692,0.02419532749,1.212588435,1.15385008
-viudedad del 60 % desde que el cónyuge cumple 65 años,A,hombres,si,imputable,ine_cohorte,sin,863.9404249,0,0.03153219878,0.02827465903,1.481680365,1.330255844
-viudedad del 60 % desde que el cónyuge cumple 65 años,A,hombres,si,total,ine_cohorte,sin,863.9404249,0,0.0246265281,0.02144142222,1.17075849,1.05095455
-viudedad del 60 % desde que el cónyuge cumple 65 años,A,mujeres,si,imputable,ine_cohorte,sin,863.9404249,0,0.03201279839,0.03050347294,1.504803235,1.431999737
-viudedad del 60 % desde que el cónyuge cumple 65 años,A,mujeres,si,total,ine_cohorte,sin,863.9404249,0,0.02509389985,0.0236147844,1.189029163,1.13143203
+"tipo del tema 9 (18,5 % constante)",C,hombres,no,tema9,ine_cohorte,sin,3359.6,0,0.02706116216,0.02368355281,1.266472138,1.132591682
+"pensionistas, k de la media INE 2015-2019 (principal)",C,hombres,no,imputable,pensionistas,sin,3359.6,0,0.03208274095,0.02880524002,1.524927694,1.364573901
+"pensionistas, k de la tabla INE 2018",C,hombres,no,imputable,pensionistas,sin,3359.6,0,0.03204352799,0.02876471556,1.522477077,1.362380978
+"pensionistas, k de la tabla INE 2020 (calibración anterior)",C,hombres,no,imputable,pensionistas,sin,3359.6,0,0.03270843815,0.0294522768,1.565078717,1.400502842
+"pensionistas, k de la media INE 2015-2019 (principal)",C,hombres,no,total,pensionistas,sin,3359.6,0,0.01844029046,0.01530394365,0.9467258696,0.8464594508
+"pensionistas, k de la tabla INE 2018",C,hombres,no,total,pensionistas,sin,3359.6,0,0.01839346384,0.01525563627,0.9452044449,0.845099158
+"pensionistas, k de la tabla INE 2020 (calibración anterior)",C,hombres,no,total,pensionistas,sin,3359.6,0,0.01918905948,0.01607684985,0.9716529607,0.8687465483
+"tipo del tema 9 (18,5 % constante)",C,hombres,si,tema9,ine_cohorte,sin,3359.6,0,0.02611492632,0.02289832899,1.239219466,1.108219926
+"pensionistas, k de la media INE 2015-2019 (principal)",C,hombres,si,imputable,pensionistas,sin,3359.6,0,0.02863729356,0.02551773684,1.371321971,1.226281209
+"pensionistas, k de la tabla INE 2018",C,hombres,si,imputable,pensionistas,sin,3359.6,0,0.02860521829,0.02548438407,1.369476958,1.224631337
+"pensionistas, k de la tabla INE 2020 (calibración anterior)",C,hombres,si,imputable,pensionistas,sin,3359.6,0,0.02916967224,0.0260719752,1.402740445,1.254376641
+"pensionistas, k de la media INE 2015-2019 (principal)",C,hombres,si,total,pensionistas,sin,3359.6,0,0.02218704863,0.01914210101,1.083447557,0.9687011347
+"pensionistas, k de la tabla INE 2018",C,hombres,si,total,pensionistas,sin,3359.6,0,0.02215155965,0.01910525328,1.081989858,0.9673978184
+"pensionistas, k de la tabla INE 2020 (calibración anterior)",C,hombres,si,total,pensionistas,sin,3359.6,0,0.02277737268,0.01975571283,1.108270515,0.9908951281
+"tipo del tema 9 (18,5 % constante)",C,mujeres,no,tema9,ine_cohorte,sin,3359.6,0,0.0307026779,0.02918214179,1.44998415,1.377400273
+"pensionistas, k de la media INE 2015-2019 (principal)",C,mujeres,no,imputable,pensionistas,sin,3359.6,0,0.03489219698,0.03341644229,1.714070513,1.628737428
+"pensionistas, k de la tabla INE 2018",C,mujeres,no,imputable,pensionistas,sin,3359.6,0,0.0348665686,0.03339032836,1.712057089,1.62682424
+"pensionistas, k de la tabla INE 2020 (calibración anterior)",C,mujeres,no,imputable,pensionistas,sin,3359.6,0,0.03536604241,0.03389939769,1.752201384,1.664969997
+"pensionistas, k de la media INE 2015-2019 (principal)",C,mujeres,no,total,pensionistas,sin,3359.6,0,0.02170457868,0.02029278066,1.064152027,1.010790922
+"pensionistas, k de la tabla INE 2018",C,mujeres,no,total,pensionistas,sin,3359.6,0,0.02167321017,0.02026085326,1.062902026,1.009603602
+"pensionistas, k de la tabla INE 2020 (calibración anterior)",C,mujeres,no,total,pensionistas,sin,3359.6,0,0.0222856737,0.0208843647,1.087824941,1.033276776
+"tipo del tema 9 (18,5 % constante)",C,mujeres,si,tema9,ine_cohorte,sin,3359.6,0,0.02670643706,0.02521709649,1.264918334,1.201598555
+"pensionistas, k de la media INE 2015-2019 (principal)",C,mujeres,si,imputable,pensionistas,sin,3359.6,0,0.02927290373,0.02783572099,1.4056027,1.335210209
+"pensionistas, k de la tabla INE 2018",C,mujeres,si,imputable,pensionistas,sin,3359.6,0,0.02924467073,0.02780692393,1.403898521,1.333591375
+"pensionistas, k de la tabla INE 2020 (calibración anterior)",C,mujeres,si,imputable,pensionistas,sin,3359.6,0,0.02977471098,0.02834774982,1.43664,1.364693163
+"pensionistas, k de la media INE 2015-2019 (principal)",C,mujeres,si,total,pensionistas,sin,3359.6,0,0.02284827795,0.02144346348,1.110531913,1.054845124
+"pensionistas, k de la tabla INE 2018",C,mujeres,si,total,pensionistas,sin,3359.6,0,0.02281685997,0.02141144343,1.109185483,1.05356621
+"pensionistas, k de la tabla INE 2020 (calibración anterior)",C,mujeres,si,total,pensionistas,sin,3359.6,0,0.02340751103,0.02201361976,1.135053715,1.078137299
+complemento a mínimos (persona A),A,hombres,no,imputable,ine_cohorte,con,863.9404249,72.25957505,0.03658720482,0.03313202221,1.70993513,1.536372623
+complemento a mínimos (persona A),A,hombres,no,total,ine_cohorte,con,863.9404249,72.25957505,0.02191480752,0.01858956857,1.063817629,0.9549504697
+complemento a mínimos (persona A),A,hombres,si,imputable,ine_cohorte,con,863.9404249,24.75957505,0.03167912602,0.02839959211,1.485271449,1.333470869
+complemento a mínimos (persona A),A,hombres,si,total,ine_cohorte,con,863.9404249,24.75957505,0.02472944251,0.02152172766,1.173595261,1.053493864
+complemento a mínimos (persona A),A,mujeres,no,imputable,ine_cohorte,con,863.9404249,72.25957505,0.04001920954,0.03846267721,1.957704999,1.86364917
+complemento a mínimos (persona A),A,mujeres,no,total,ine_cohorte,con,863.9404249,72.25957505,0.02586447691,0.02436562288,1.217964971,1.158963188
+complemento a mínimos (persona A),A,mujeres,si,imputable,ine_cohorte,con,863.9404249,24.75957505,0.03260266996,0.03108855664,1.534417173,1.460177173
+complemento a mínimos (persona A),A,mujeres,si,total,ine_cohorte,con,863.9404249,24.75957505,0.02567510035,0.02419102129,1.21242802,1.153694463
+viudedad del 60 % desde que el cónyuge cumple 65 años,A,hombres,si,imputable,ine_cohorte,sin,863.9404249,0,0.03152733586,0.02826992767,1.481485292,1.330071673
+viudedad del 60 % desde que el cónyuge cumple 65 años,A,hombres,si,total,ine_cohorte,sin,863.9404249,0,0.02462225872,0.02143726766,1.170603609,1.050808367
+viudedad del 60 % desde que el cónyuge cumple 65 años,A,mujeres,si,imputable,ine_cohorte,sin,863.9404249,0,0.03200788292,0.03049863577,1.504605118,1.431807521
+viudedad del 60 % desde que el cónyuge cumple 65 años,A,mujeres,si,total,ine_cohorte,sin,863.9404249,0,0.02508958035,0.0236105342,1.188871864,1.131279436
 viudedad del 60 % desde que el cónyuge cumple 65 años,B,hombres,si,imputable,ine_cohorte,sin,2001.671009,0,0.03090236114,0.02762450001,1.454728372,1.303310476
 viudedad del 60 % desde que el cónyuge cumple 65 años,B,hombres,si,total,ine_cohorte,sin,2001.671009,0,0.02405264308,0.02084497555,1.149651859,1.029828955
 viudedad del 60 % desde que el cónyuge cumple 65 años,B,mujeres,si,imputable,ine_cohorte,sin,2001.671009,0,0.03137901135,0.02985744307,1.477430634,1.40443856
 viudedad del 60 % desde que el cónyuge cumple 65 años,B,mujeres,si,total,ine_cohorte,sin,2001.671009,0,0.02451455793,0.02302238685,1.167593145,1.109834794
-viudedad del 60 % desde que el cónyuge cumple 65 años,C,hombres,si,imputable,ine_cohorte,sin,3359.6,0,0.02689468249,0.02368639985,1.274260717,1.139952049
-viudedad del 60 % desde que el cónyuge cumple 65 años,C,hombres,si,total,ine_cohorte,sin,3359.6,0,0.02019296881,0.01705458467,1.006810788,0.9005493823
-viudedad del 60 % desde que el cónyuge cumple 65 años,C,mujeres,si,imputable,ine_cohorte,sin,3359.6,0,0.02707559931,0.02558507943,1.280654652,1.216714659
-viudedad del 60 % desde que el cónyuge cumple 65 años,C,mujeres,si,total,ine_cohorte,sin,3359.6,0,0.02033724942,0.01887590604,1.011862724,0.9612778264
+viudedad del 60 % desde que el cónyuge cumple 65 años,C,hombres,si,imputable,ine_cohorte,sin,3359.6,0,0.02657403411,0.02337174672,1.261281606,1.127879495
+viudedad del 60 % desde que el cónyuge cumple 65 años,C,hombres,si,total,ine_cohorte,sin,3359.6,0,0.01990096941,0.01676798072,0.996507387,0.890968677
+viudedad del 60 % desde que el cónyuge cumple 65 años,C,mujeres,si,imputable,ine_cohorte,sin,3359.6,0,0.02675252006,0.02526551149,1.267610415,1.204128569
+viudedad del 60 % desde que el cónyuge cumple 65 años,C,mujeres,si,total,ine_cohorte,sin,3359.6,0,0.02004289309,0.01858475721,1.001507623,0.9512877753
