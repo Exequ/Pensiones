@@ -1014,6 +1014,13 @@ def flujos_nominales_tema9(ctx: Contexto, pid: str, sexo: str) -> tuple[Flujos, 
     return f, info
 
 
+def confianza_m7(nom: pd.DataFrame) -> str:
+    """Regla de la respuesta del 10-dic-2026 (criterio de docs/DECISIONES.md): «media» si las ocho comparaciones de base mínima y máxima
+    de la TIR nominal quedan dentro de la tolerancia fijada; «baja» si alguna queda fuera."""
+    ext = nom[nom.persona.isin(["A", "C"])]
+    return "media" if len(ext) == 8 and (ext.dentro_de_tolerancia == "si").all() else "baja"
+
+
 def deflactor_implicito(nominal: float, real: float) -> float:
     return (1 + nominal) / (1 + real) - 1
 
@@ -1054,6 +1061,41 @@ def contraste_nominal_tema9(ctx: Contexto) -> pd.DataFrame:
     return pd.DataFrame(filas)
 
 
+def diagnostico_pension_persona_a(ctx: Contexto) -> pd.DataFrame:
+    """RA3 (A10, punto 4): la Ts del tema 9 (72,51 %) implica una pensión de base mínima de ~725,12 €/mes frente a la de M7. No ajusta
+    M7: recalcula la base reguladora de la persona A (jubilación en 2023, 25 años, divisor 350, 100 %) con otras lecturas de la
+    actualización de bases y con las causas que apuntaba la consulta (complemento a mínimos, base mínima de referencia, lagunas)."""
+    d, per = ctx.d, PERSONA_TEMA9
+    T = per.anio_jub
+    base_ult = d.base_min[T - 1]
+    objetivo = TEMA9["E-3"][6] * 12 * base_ult / 14
+    ventana, divisor = int(_valor_en(d.periodo, T)), _valor_en(d.divisor, T)
+    anios = range(T - ventana // 12, T)
+    ia = d.ipc_anual
+    filas = []
+
+    def anota(lectura: str, pension: float, nota: str = ""):
+        filas.append({"lectura": lectura, "pension_mensual": pension, "dif_con_m7_pct": (pension / pm7 - 1) * 100,
+                      "dif_con_tema_pct": (pension / objetivo - 1) * 100, "nota": nota})
+
+    def br_anual(y_ref: int, anios_nominales: int) -> float:
+        return sum(12 * d.base_min[y] * (1.0 if y > T - 1 - anios_nominales else ia[y_ref] / ia[y]) for y in anios) / divisor
+
+    pm7 = float(ctx.motor[f"{per.id}-A-hombre-sola"]["pension_mensual_sin_minimos"])
+    mot = ctx.motor[f"{per.id}-A-hombre-sola"]
+    filas.append({"lectura": "Ts del tema 9 (72,51 %) × 12 × base de 2022 / 14", "pension_mensual": objetivo,
+                  "dif_con_m7_pct": (objetivo / pm7 - 1) * 100, "dif_con_tema_pct": 0.0, "nota": "pensión que implica la Ts del tema"})
+    anota("M7: bases mensuales, art. 209.1 (24 últimos meses sin actualizar, resto hasta el mes 25 antes del previo)", pm7,
+          "el motor de la web con las reglas de 2023")
+    anota("complemento a mínimos (unipersonal)", float(mot["pension_mensual_con_minimos"]),
+          "no explica: el complemento sube la pensión un 10,9 % y no existe en la Ts de las demás personas")
+    for y_ref in (2020, 2021, 2022):
+        anota(f"bases anuales actualizadas con el IPC medio anual de {y_ref}, 2 últimos años sin actualizar",
+              br_anual(y_ref, 2), "lectura anual alternativa; no es la de M7" if y_ref != 2020 else "equivale a la de M7 con otra granularidad")
+    anota("bases sin actualizar", sum(12 * d.base_min[y] for y in anios) / divisor, "cota inferior")
+    return pd.DataFrame(filas)
+
+
 def variantes(ctx: Contexto) -> pd.DataFrame:
     """Variantes de la consulta del 9-dic-2026 sobre las 12 filas principales (mortalidad INE de cohorte, sin complemento):
     18,5 % del tema 9 (A1), complemento a mínimos de la persona A (A4), viudedad del 60 % desde que el cónyuge cumple 65
@@ -1091,7 +1133,11 @@ def variantes(ctx: Contexto) -> pd.DataFrame:
     return pd.DataFrame(filas)
 
 
-def escribir_leeme(ctx: Contexto, res: pd.DataFrame, t9: pd.DataFrame, var: pd.DataFrame) -> None:
+def ext_nom(nom: pd.DataFrame) -> pd.DataFrame:
+    return nom[nom.persona.isin(["A", "C"])]
+
+
+def escribir_leeme(ctx: Contexto, res: pd.DataFrame, t9: pd.DataFrame, var: pd.DataFrame, nom: pd.DataFrame) -> None:
     d, mort = ctx.d, ctx.mort
     commit = subprocess.run(["git", "rev-parse", "HEAD"], cwd=RAIZ_REPO, capture_output=True, text=True).stdout.strip()
     ficheros = d.ficheros + [AQUI / "lx_ine2020_hombres_excel_tema4.csv", AQUI / "m7_pension_inicial_motor.csv",
@@ -1174,8 +1220,20 @@ def escribir_leeme(ctx: Contexto, res: pd.DataFrame, t9: pd.DataFrame, var: pd.D
          "- Tablas de pensionistas VVRP15-20: no están en el repositorio (aproximación k·q).", "",
          "PENSIÓN INICIAL: motor de la web (scripts/m7-pension-inicial-motor.ts, salida m7_pension_inicial_motor.csv); "
          "M5 no admite bases nominales históricas (S13). Recalculada en Python en test_m7.py (9.4).", "",
+         "PRUEBA DE LA TIR NOMINAL CON EL TEMA 9 [RA3, consulta del 10-dic-2026]: cotizaciones nominales (base mensual × 12 × tipo imputable "
+         "del año, sin deflactar, anual prepagable desde 1986 a los 30 años), pensión nominal de 2023 del motor que crece al "
+         f"{IPC_PREVISTO_TEMA9 * 100:.2f} % anual y mortalidad INE 2020 de periodo. Tolerancia fijada antes de calcular: ±{TOLERANCIA_TIR_NOMINAL_PP} puntos. "
+         f"Ocho comparaciones de base mínima y máxima: {int((ext_nom(nom).dentro_de_tolerancia == 'si').sum())} dentro de la tolerancia; "
+         f"mayor diferencia {ext_nom(nom).dif_nominal_pp.abs().max():.3f} puntos. Confianza de M7: {confianza_m7(nom)}. "
+         "La base intermedia (E-5, E-6) es la persona B de M7 (base media × perfil por edad); la definición de la base intermedia del tema 9 no se conoce. "
+         f"Las cotizaciones anteriores a {min(ctx.d.ipc_anual)} de la persona B escalan la base de {min(ctx.d.ipc_anual)} con la evolución nominal de la base mínima (sin IPC). "
+         "Deflactor implícito = (1 + TIR nominal)/(1 + TIR real) − 1: ver m7_contraste_tema9_nominal.csv.",
+         "El contraste real con el tema 9 de la fase RA2 comparaba la pensión de 2023 (euros de 2023) con cotizaciones en euros de 2026: "
+         f"con la pensión en euros de 2026 (factor IPC 2026/IPC 2023 = {pension_a_euros_2026(ctx.d, PERSONA_TEMA9):.4f}) el deflactor implícito de M7 "
+         "pasa a coincidir con el del tema (columnas *_pension_2026 del CSV). Las personas de la cohorte de 1961 (jubilación en 2026) no se ven afectadas.", "",
          f"SALIDAS: m7_resultados.csv ({len(res)} filas), m7_resumen.csv (12 filas), m7_variantes.csv ({len(var)} filas), "
-         f"m7_contraste_tema9.csv ({len(t9)} filas: {len(VARIANTES_TEMA9)} variantes × 6), m7_contraste_tema9_factor.csv.", "",
+         f"m7_contraste_tema9.csv ({len(t9)} filas: {len(VARIANTES_TEMA9)} variantes × 6), m7_contraste_tema9_factor.csv, "
+         f"m7_contraste_tema9_nominal.csv ({len(nom)} filas: 6 casos × 2 medidas), m7_diagnostico_persona_a.csv.", "",
          "FICHEROS USADOS (SHA-256, 16 primeros caracteres)"]
     for p in ficheros:
         L.append(f"- {p.relative_to(RAIZ_REPO)}  {huella(p)}")
@@ -1194,9 +1252,12 @@ def main(argv: list[str]) -> None:
     t9.to_csv(AQUI / "m7_contraste_tema9.csv", index=False, float_format="%.10g")
     fe = factor_equivalente_tema9(ctx)
     fe.to_csv(AQUI / "m7_contraste_tema9_factor.csv", index=False, float_format="%.10g")
+    nom = contraste_nominal_tema9(ctx)
+    nom.to_csv(AQUI / "m7_contraste_tema9_nominal.csv", index=False, float_format="%.10g")
+    diagnostico_pension_persona_a(ctx).to_csv(AQUI / "m7_diagnostico_persona_a.csv", index=False, float_format="%.10g")
     var = variantes(ctx)
     var.to_csv(AQUI / "m7_variantes.csv", index=False, float_format="%.10g")
-    escribir_leeme(ctx, res, t9, var)
+    escribir_leeme(ctx, res, t9, var, nom)
     with pd.option_context("display.width", 220, "display.max_columns", 30):
         print(rs.round(4).to_string(index=False))
         print("\nContraste con el tema 9 (9.5 y A10)")

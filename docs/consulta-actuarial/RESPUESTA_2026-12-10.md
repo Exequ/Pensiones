@@ -8,14 +8,14 @@ resultados de M7 en `docs/DISCREPANCIAS.md`.
 
 Tabla del tema: TIR a priori nominal/real, TIR a la jubilación nominal/real y tasa de sustitución Ts.
 
-| Caso                    | A priori nominal / real | A la jubilación nominal / real | Ts      |
-| ----------------------- | ----------------------- | ------------------------------ | ------- |
-| E-1 máxima, mujer       | 5,36 / 3,10             | 5,56 / 3,29                    | 86,22 % |
-| E-2 máxima, hombre      | 4,58 / 2,34             | 5,03 / 2,76                    | 86,22 % |
-| E-3 mínima, mujer       | 5,61 / 3,34             | 5,81 / 3,53                    | 72,51 % |
-| E-4 mínima, hombre      | 4,83 / 2,58             | 5,28 / 3,01                    | 72,51 % |
-| E-5 intermedia, mujer   | 5,52 / 3,25             | 5,73 / 3,45                    | 84,80 % |
-| E-6 intermedia, hombre  | 4,75 / 2,50             | 5,20 / 2,93                    | 84,80 % |
+| Caso                   | A priori nominal / real | A la jubilación nominal / real | Ts      |
+| ---------------------- | ----------------------- | ------------------------------ | ------- |
+| E-1 máxima, mujer      | 5,36 / 3,10             | 5,56 / 3,29                    | 86,22 % |
+| E-2 máxima, hombre     | 4,58 / 2,34             | 5,03 / 2,76                    | 86,22 % |
+| E-3 mínima, mujer      | 5,61 / 3,34             | 5,81 / 3,53                    | 72,51 % |
+| E-4 mínima, hombre     | 4,83 / 2,58             | 5,28 / 3,01                    | 72,51 % |
+| E-5 intermedia, mujer  | 5,52 / 3,25             | 5,73 / 3,45                    | 84,80 % |
+| E-6 intermedia, hombre | 4,75 / 2,50             | 5,20 / 2,93                    | 84,80 % |
 
 Configuración del tema:
 

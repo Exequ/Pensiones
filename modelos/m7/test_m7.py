@@ -451,6 +451,8 @@ def test_salidas_escritas():
                                "viudedad del 60 % desde que el cónyuge cumple 65 años"}
     t9 = pd.read_csv(AQUI / "m7_contraste_tema9.csv")
     assert len(t9) == 6 * len(m.VARIANTES_TEMA9)
+    assert len(pd.read_csv(AQUI / "m7_contraste_tema9_nominal.csv")) == 12
+    assert len(pd.read_csv(AQUI / "m7_diagnostico_persona_a.csv")) == 7
 
 
 # ------------------------------------------------------------------------------------------------
@@ -579,11 +581,13 @@ def test_a10_contraste_con_variantes(ctx):
     # valores del contraste de M7 antes de la consulta (m7_contraste_tema9.csv de la versión 1)
     assert base.loc[("A", "hombres"), "tir_apriori"] == pytest.approx(0.02175408923, abs=1e-9)
     assert base.loc[("C", "mujeres"), "tir_jub"] == pytest.approx(0.02868328081, abs=1e-9)
-    # con A1 (tipo imputable menor que el 18,5 %) la TIR sube; los pagos mensuales y las cotizaciones reales de 1986-1999 la bajan
+    # con A1 (tipo imputable menor que el 18,5 %) la TIR sube; las cotizaciones reales de 1986-1999 la bajan (RA3: ya no hay
+    # variante de pagos mensuales en el contraste: el tema 9 usa pagos anuales)
+    assert not t9.variante.str.contains("mensual").any()
     v = {k: g.set_index(["persona", "sexo"]) for k, g in t9.groupby(t9.variante.str[0])}
     for clave in base.index:
         assert v["2"].loc[clave, "tir_apriori"] > base.loc[clave, "tir_apriori"]
-        assert v["3"].loc[clave, "tir_apriori"] < base.loc[clave, "tir_apriori"]
+        assert v["3"].loc[clave, "tir_apriori"] > v["1"].loc[clave, "tir_apriori"]  # A9 + A1 frente a solo A9
         # la persona B (base media, entre la mínima y la máxima) no cambia con las series de bases mínima y máxima de 1986-1999
         if clave[0] == "B":
             assert v["1"].loc[clave, "tir_apriori"] == pytest.approx(base.loc[clave, "tir_apriori"], abs=1e-12)
@@ -601,3 +605,105 @@ TOLERANCIA_TIR_NOMINAL_PP = 0.05
 def test_tolerancia_de_la_prueba_nominal_no_se_toca():
     assert TOLERANCIA_TIR_NOMINAL_PP == 0.05
     assert m.TOLERANCIA_TIR_NOMINAL_PP == TOLERANCIA_TIR_NOMINAL_PP
+
+
+@pytest.fixture(scope="module")
+def nominal(ctx):
+    return m.contraste_nominal_tema9(ctx)
+
+
+def test_nominal_tabla_del_tema_confirmada():
+    """Diapositivas 62-67 del tema 9 (respuesta del 10-dic-2026): nominal y real de las seis celdas y su deflactor (1 + nom)/(1 + real) − 1."""
+    assert len(m.TEMA9) == 6
+    for caso, (pid, s, na, ra, nj, rj, ts) in m.TEMA9.items():
+        for nom, real in ((na, ra), (nj, rj)):
+            assert 0.0219 - 1e-4 <= m.deflactor_implicito(nom, real) <= 0.0221 + 1e-4, caso  # tasa única de ~2,2 % (hipótesis del autor)
+    assert m.TEMA9["E-3"][2:] == (0.0561, 0.0334, 0.0581, 0.0353, 0.7251)
+    assert m.TEMA9["E-2"][2:] == (0.0458, 0.0234, 0.0503, 0.0276, 0.8622)
+    assert m.IPC_PREVISTO_TEMA9 == 0.0154
+
+
+def test_nominal_cotizaciones_nominales_son_las_reales_sin_deflactar(ctx):
+    """C nominal × IPC(2026)/IPC(año) = C real de M7 (con el mismo tipo) en los años con IPC; así la prueba nominal y la real usan los
+    mismos flujos y solo cambia la conversión."""
+    d, per = ctx.d, m.PERSONA_TEMA9
+    for pid in ("A", "B", "C"):
+        nom = m.cotizaciones_nominales(d, pid, per)
+        real = m.cotizaciones(d, pid, per, "imputable", False)
+        for e in per.edades():
+            anio = per.nacimiento + e
+            if anio >= min(d.ipc_anual):
+                assert nom[e] * d.deflactor(anio) == pytest.approx(real[e], rel=1e-12), (pid, anio)
+
+
+def test_nominal_pension_crece_al_ipc_previsto(ctx):
+    """Con g = 1,54 %, VP(i) = P · ä al tipo (1 + i)/(1 + g) − 1; con g = 0 no cambia nada; la TIR anula VP − VC."""
+    f, _ = m.flujos_nominales_tema9(ctx, "A", "hombres")
+    r = (1.03) / (1 + m.IPC_PREVISTO_TEMA9) - 1
+    assert f.vp(0.03) == pytest.approx(f.P * m.anualidad(f.q, f.R, r), rel=1e-12)
+    g0 = replace(f, g=0.0)
+    assert g0.vp(0.03) == pytest.approx(f.P * m.anualidad(f.q, f.R, 0.03), rel=1e-12)
+    assert f.vp(f.tir_j()) == pytest.approx(f.vcj(f.tir_j()), rel=1e-9)
+    assert f.vp(f.tir_a()) == pytest.approx(f.vca(f.tir_a()), rel=1e-9)
+    assert f.tir_a() < f.tir_j()
+
+
+def test_nominal_resultado_de_la_prueba(nominal):
+    """Resultado de la prueba con la tolerancia fijada antes de calcular (±0,05 puntos): 5 de las 8 comparaciones de base mínima y
+    máxima quedan dentro y 3 fuera (la mayor diferencia, 0,06 puntos, en la persona A). La regla de la respuesta del 10-dic-2026 deja
+    la confianza de M7 en «baja». Si cambian los datos y el resultado, hay que revisar docs/DISCREPANCIAS.md y este test."""
+    ext = nominal[nominal.persona.isin(["A", "C"])]
+    assert len(ext) == 8
+    assert (ext.dentro_de_tolerancia == "si").sum() == 5
+    assert set(ext[ext.dentro_de_tolerancia == "no"].persona) == {"A"}
+    assert ext.dif_nominal_pp.abs().max() < 0.07 and ext.dif_nominal_pp.abs().max() > m.TOLERANCIA_TIR_NOMINAL_PP
+    assert (ext[ext.persona == "C"].dif_nominal_pp.abs() < m.TOLERANCIA_TIR_NOMINAL_PP).all()
+    assert m.confianza_m7(nominal) == "baja"
+    assert (nominal[nominal.persona == "B"].dentro_de_tolerancia == "no aplica").all()
+    # la regla de decisión no depende del orden ni se ablanda: con una sola comparación fuera, «baja»
+    forzado = nominal.copy()
+    forzado["dentro_de_tolerancia"] = np.where(forzado.persona.isin(["A", "C"]), "si", forzado.dentro_de_tolerancia)
+    assert m.confianza_m7(forzado) == "media"
+    forzado.loc[forzado.index[0], "dentro_de_tolerancia"] = "no"
+    assert m.confianza_m7(forzado) == "baja"
+
+
+def test_nominal_deflactor_implicito(nominal):
+    """El deflactor implícito de M7 con la pensión en euros de 2023 (la comparación de la fase RA2: 2,47-2,55 %) baja al 2,20-2,25 % con la
+    pensión en euros de 2026 y coincide con el del tema (2,19-2,21 %): la diferencia de la TIR real era la conversión de unidades de la
+    pensión de 2023 en el contraste de M7, no una tasa del tema."""
+    assert nominal.deflactor_implicito_tema.between(0.0218, 0.0222).all()
+    assert nominal.deflactor_implicito_m7_pension_2023.between(0.0246, 0.0256).all()
+    assert nominal.deflactor_implicito_m7_pension_2026.between(0.0219, 0.0226).all()
+    assert (nominal.dif_real_pension_2026_pp.abs() < 0.03).all()
+    assert (nominal.dif_real_pension_2023_pp.abs() > 0.2).all()
+
+
+def test_nominal_pension_a_euros_2026(ctx):
+    assert m.pension_a_euros_2026(ctx.d, m.PERSONA_1961) == pytest.approx(1.0, abs=1e-12)
+    assert m.pension_a_euros_2026(ctx.d, m.PERSONA_TEMA9) == pytest.approx(ctx.d.ipc_anual[2026] / ctx.d.ipc_anual[2023], rel=1e-12)
+
+
+def test_nominal_ts_persona_c_cuadra_y_a_no(nominal):
+    """La Ts de la base máxima cuadra con la del tema (86,22 %); la de la mínima no: 70,64 % frente a 72,51 %."""
+    c = nominal[nominal.caso == "E-1"].iloc[0]
+    a = nominal[nominal.caso == "E-3"].iloc[0]
+    assert c.ts_m7 == pytest.approx(c.ts_tema, abs=1.5e-4)  # 86,21 % frente a 86,22 %: la Ts del tema viene a dos decimales
+    assert c.pension_mensual_m7 == pytest.approx(c.pension_mensual_implicita_tema, abs=0.5)
+    assert a.ts_tema - a.ts_m7 == pytest.approx(0.0187, abs=5e-4)
+    assert a.pension_mensual_implicita_tema == pytest.approx(725.12, abs=0.01)
+    assert a.pension_mensual_m7 == pytest.approx(706.43, abs=0.01)
+
+
+def test_diagnostico_persona_a(ctx):
+    """La causa de la diferencia de pensión de la persona A no es el complemento (+10,9 %) ni las lagunas (carrera continua); la lectura
+    anual de la actualización con el IPC medio de 2021 queda a 0,1 % del tema y la de 2020 reproduce M7 con otra granularidad."""
+    dg = m.diagnostico_pension_persona_a(ctx).set_index("lectura")
+    pm7 = float(ctx.motor["tema9-A-hombre-sola"]["pension_mensual_sin_minimos"])
+    assert dg.pension_mensual.iloc[0] == pytest.approx(725.12, abs=0.01)
+    assert dg[dg.index.str.startswith("M7:")].pension_mensual.iloc[0] == pytest.approx(pm7, abs=1e-9)
+    assert dg[dg.index.str.contains("medio anual de 2021")].dif_con_tema_pct.iloc[0] == pytest.approx(-0.084, abs=0.01)
+    assert abs(dg[dg.index.str.contains("medio anual de 2020")].dif_con_m7_pct.iloc[0]) < 0.25
+    assert dg[dg.index.str.startswith("complemento")].dif_con_m7_pct.iloc[0] > 10
+    # sin lagunas: 25 años completos de base mínima en la ventana
+    assert all(y in ctx.d.base_min for y in range(1998, 2023))
