@@ -1737,3 +1737,16 @@ Tabla de respuestas y qué se aplica en `docs/DECISIONES_ACTUARIALES.md`, secci�
 - **Viudedad (A5)**: el cónyuge tiene pensión propia (así no cumple los requisitos del 60 %) y la situación para los mínimos es «cónyuge no a cargo». La variante del 60 % supone cónyuge sin pensión propia desde los 65 años.
 - **Contraste con el tema 9 (A10)**: siete variantes una a una; la convención mensual reparte el año en doce pagos y interpola linealmente la supervivencia. El factor de cotizaciones equivalente se da como diagnóstico, no como ajuste.
 - **Prueba 9.4 con complemento**: `test_viudedad` iguala también la pensión de jubilación de las dos versiones, porque con complemento la situación «cónyuge no a cargo» tiene un mínimo menor que la unipersonal. No debilita la prueba: aísla el efecto de la viudedad.
+
+## Fase RA3 · segunda ronda de la consulta actuarial (10-dic-2026)
+
+Respuesta registrada en `docs/consulta-actuarial/RESPUESTA_2026-12-10.md` y decisiones actuariales en `docs/DECISIONES_ACTUARIALES.md` («Segunda ronda 10-dic-2026»). Dos PR: (1) M7 y (2) textos de la web. Rama del PR 1: `fase/ra3-segunda-ronda`.
+
+### PR 1 · M7 y A10
+
+- **Orden de trabajo de la prueba decisiva.** La tolerancia (±0,05 puntos) se escribió en `docs/DISCREPANCIAS.md` y en `modelos/m7/test_m7.py` y se confirmó en un commit antes de calcular la TIR nominal; la prueba se ejecutó una vez con esa tolerancia. Resultado 5 de 8 dentro y 3 fuera, luego M7 sigue en confianza «baja» (criterio de «Criterio de confianza en tres conceptos», punto iii: «media» exige contraste externo con tolerancia escrita y que se cumpla). No se ha modificado ni la tolerancia ni M7.
+- **Persona B (E-5, E-6).** Se usa la persona B de M7 (base media × perfil por edad) y no se incluye en la regla de decisión: la definición de la base intermedia del tema no se conoce. Antes de 1992 no hay IPC y su base nominal escala la de 1992 con la evolución nominal de la base mínima: la opción más sencilla que no inventa un IPC; afecta a E-5 y E-6, no a la regla.
+- **Error de unidades en el contraste real de RA2 (corregido en el contraste, no en M7).** La pensión del motor para la jubilación de 2023 estaba en euros de 2023 y las cotizaciones en euros de 2026. `m7_contraste_tema9.csv` ofrece ahora las dos columnas (`tir_*`, como en RA2, y `tir_*_coherente`, con la pensión en euros de 2026). La cohorte de 1961 (jubilación en 2026) y las salidas principales de M7 no cambian. El cambio no decide la confianza: ésta depende de la TIR nominal.
+- **Variante de pagos mensuales** quitada del contraste (el tema usa pagos anuales). Se conservan la función de la convención mensual y su prueba, que miden la convención y no se usan en el contraste.
+- **Ts del tema.** Resulta ser pensión × 14 / (12 × última base de cotización), con la base de 2022 de los grupos 4 a 7 (1.166,70 €) y la máxima (4.139,40 €); la Ts de la base máxima de M7, 86,21 %, es la del tema (86,22 %) redondeada de otra forma.
+- **Diagnóstico de la persona A** en `m7_diagnostico_persona_a.csv` (función `diagnostico_pension_persona_a`): no ajusta M7 y no confirma la causa; queda en `docs/PENDIENTE_DATOS.md`.

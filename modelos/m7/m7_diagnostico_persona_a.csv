@@ -1,0 +1,8 @@
+lectura,pension_mensual,dif_con_m7_pct,dif_con_tema_pct,nota
+"Ts del tema 9 (72,51 %) × 12 × base de 2022 / 14",725.1207171,2.645174695,0,pensión que implica la Ts del tema
+"M7: bases mensuales, art. 209.1 (24 últimos meses sin actualizar, resto hasta el mes 25 antes del previo)",706.4342959,0,-2.577008323,el motor de la web con las reglas de 2023
+complemento a mínimos (unipersonal),783.1,10.85248898,7.995811109,"no explica: el complemento sube la pensión un 10,9 % y no existe en la Ts de las demás personas"
+"bases anuales actualizadas con el IPC medio anual de 2020, 2 últimos años sin actualizar",705.1129773,-0.1870405539,-2.759228826,equivale a la de M7 con otra granularidad
+"bases anuales actualizadas con el IPC medio anual de 2021, 2 últimos años sin actualizar",724.5096825,2.558679084,-0.08426661136,lectura anual alternativa; no es la de M7
+"bases anuales actualizadas con el IPC medio anual de 2022, 2 últimos años sin actualizar",778.753981,10.23728399,7.39646001,lectura anual alternativa; no es la de M7
+bases sin actualizar,625.6344,-11.43770856,-13.71996618,cota inferior
