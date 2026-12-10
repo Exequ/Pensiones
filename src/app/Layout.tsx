@@ -6,7 +6,11 @@ import './Layout.css';
 
 /** Estructura común: enlace de salto, cabecera, contenido y pie. */
 export function Layout() {
-  const { pathname } = useLocation();
+  const { pathname, state } = useLocation() as {
+    pathname: string;
+    state: { ancla?: unknown } | null;
+  };
+  const ancla = typeof state?.ancla === 'string' ? state.ancla : undefined;
   const principal = useRef<HTMLElement>(null);
   const primeraCarga = useRef(true);
 
@@ -16,8 +20,13 @@ export function Layout() {
       primeraCarga.current = false;
       return;
     }
+    // Si la página de destino ya ha llevado el foco a su apartado (`useAnclaPendiente`, que corre
+    // antes que este efecto cuando la página no se carga en diferido), no se le quita ni se sube.
+    if (ancla !== undefined && document.activeElement?.id === ancla) return;
     window.scrollTo(0, 0);
     principal.current?.focus({ preventScroll: true });
+    // Solo al cambiar de página: el destino de la navegación no es una dependencia.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [pathname]);
 
   return (
