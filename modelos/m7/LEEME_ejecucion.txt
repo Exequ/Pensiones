@@ -1,6 +1,6 @@
 LEEME de la ejecución de M7 (2026-12-10)
 
-Commit del repositorio en la ejecución: d1750262afc7fb71bfbf3136138992bc7517c2c0 (más los cambios sin confirmar de la rama de M7).
+Commit del repositorio en la ejecución: 11167a8f0c117bc23679623bf226a7a0a99689b5 (más los cambios sin confirmar de la rama de M7).
 Versión de la especificación: M7_especificacion.md, versión 1 (9-dic-2026).
 
 PARÁMETROS (todos provisionales salvo indicación; sección 11 de la especificación)
@@ -26,17 +26,17 @@ MORTALIDAD
 - Pensionistas (aproximación provisional, k·q desde R) [CONSULTA 2.6, A6]: k calibrado con la MEDIA de las tablas INE de periodo 2015-2019 (media aritmética de las q por edad, con el cierre del Excel: lx × 0,4 desde 101): hombres alto: k = 0.618449; hombres bajo: k = 0.943085; hombres total: k = 0.727843; mujeres alto: k = 0.596776; mujeres bajo: k = 0.871167; mujeres total: k = 0.697873. Antes (tabla INE 2020, año de mortalidad anormalmente alta): hombres alto: k = 0.562623; hombres bajo: k = 0.854866; hombres total: k = 0.661018; mujeres alto: k = 0.541555; mujeres bajo: k = 0.786503; mujeres total: k = 0.631796. Con la tabla de 2018 sola: hombres alto: k = 0.622045; hombres bajo: k = 0.949658; hombres total: k = 0.732401; mujeres alto: k = 0.599855; mujeres bajo: k = 0.876262; mujeres total: k = 0.701688. Objetivo: ä65 = K65/P con la pensión del tema 4 y las tablas VVRP15-20 (no están en el repositorio). LIMITACIÓN: una sola ä65 fija un único punto de la tabla, no su forma por edades. Persona A: grupo bajo; B: total; C: alto. Cónyuge: k «total» de su sexo desde su edad al jubilarse la persona.
 
 DATOS QUE FALTAN Y TRATAMIENTO (docs/PENDIENTE_DATOS.md)
-- Bases mínima (grupos 4-7) y máxima (grupo 1) y tipos de contingencias comunes 1986-1999 [A9]: de las órdenes anuales de cotización del BOE (y, en 1986 y 1987, de los reales decretos 2475/1985 y 41/1987), en pesetas, convertidas con 166,386 pesetas por euro (data/parametros/*-1986-1999.json; descargas en data-raw/boe/LEEME-ra2.txt). El tipo de 1996 se arrastra del de 1995 porque la orden de 1996 prorroga la de 1995 (confianza media). La orden de 1990 fija las bases desde el 1 de febrero de 1990. IPC: no hay índice anterior a 1992 en el repositorio, así que las bases de 1986-1991 se pasan a euros de 2026 con el deflactor de 1992 (valor real plano; AVISO, subestima esos años); descarga pendiente (docs/PENDIENTE_DATOS.md). La ventana de la base reguladora de 2026 empieza en 2001: la pensión no cambia.
+- Bases mínima (grupos 4-7) y máxima (grupo 1) y tipos de contingencias comunes 1986-1999 [A9]: de las órdenes anuales de cotización del BOE (y, en 1986 y 1987, de los reales decretos 2475/1985 y 41/1987), en pesetas, convertidas con 166,386 pesetas por euro (data/parametros/*-1986-1999.json; descargas en data-raw/boe/LEEME-ra2.txt). El tipo de 1996 se arrastra del de 1995 porque la orden de 1996 prorroga la de 1995 (confianza media). La orden de 1990 fija las bases desde el 1 de febrero de 1990. IPC [RD]: índice mensual de 1986 a 1991 de la serie IPC2401 del INE (base 1992) enlazada con el mismo coeficiente que el tramo de 1992-2000 (data/parametros/ipc-indice-mensual-1986-1991.json, confianza media); las bases de 1986-1991 se pasan a euros de 2026 con el IPC medio de cada año (antes de la fase RD, con el deflactor plano de 1992). La ventana de la base reguladora de 2026 empieza en 2001: la pensión no cambia.
 - Base media del RG: primer año completo 2018; 1995-2017 retropolada con la remuneración por asalariado (puestos) de la Contabilidad Nacional del INE (data/macro/salario-medio-definiciones.json); 1986-1994: valor real de 1995. La retropolación usa la TASA acumulada de la remuneración por asalariado (nivel de 2018 × CN(año)/CN(2018)), no su nivel; escalar la serie de la CN no cambia la base media (prueba en test_m7.py). La base media retropolada entra en la ventana de la base reguladora de la persona B y mueve también su pensión.
-- IPC: índice mensual desde 1992; los años anteriores solo intervienen a través del valor real constante.
+- IPC: índice mensual desde 1986 (1986-1991 enlazado, RD); los años anteriores solo intervienen a través del valor real constante.
 - Tipos de cotización: años intermedios sin dato [2020]: el del año anterior (el anterior y el siguiente coinciden).
 - Mortalidad de 2025 con la tabla de 2024 y, después de 2075, la de 2075 (consulta A9: de acuerdo).
-- Pensión inicial: al motor se le pasan las bases nominales = base real / deflactor del año; en los años sin dato, el valor real del primer año disponible. Ventana de 2026 (cohorte de 1961): años con tratamiento en la ventana []; ventana de 2023 (configuración del tema 9): []. Antes de 1992 (sin IPC) se pasa la base de 1992, que solo cuenta como mes cotizado.
+- Pensión inicial: al motor se le pasan las bases nominales = base real / deflactor del año; en los años sin dato, el valor real del primer año disponible. Ventana de 2026 (cohorte de 1961): años con tratamiento en la ventana []; ventana de 2023 (configuración del tema 9): []. Antes de 1986 (sin IPC) se pasa la base de 1986, que solo cuenta como mes cotizado.
 - Tablas de pensionistas VVRP15-20: no están en el repositorio (aproximación k·q).
 
 PENSIÓN INICIAL: motor de la web (scripts/m7-pension-inicial-motor.ts, salida m7_pension_inicial_motor.csv); M5 no admite bases nominales históricas (S13). Recalculada en Python en test_m7.py (9.4).
 
-PRUEBA DE LA TIR NOMINAL CON EL TEMA 9 [RA3, consulta del 10-dic-2026]: cotizaciones nominales (base mensual × 12 × tipo imputable del año, sin deflactar, anual prepagable desde 1986 a los 30 años), pensión nominal de 2023 del motor que crece al 1.54 % anual y mortalidad INE 2020 de periodo. Tolerancia fijada antes de calcular: ±0.05 puntos. Ocho comparaciones de base mínima y máxima: 5 dentro de la tolerancia; mayor diferencia 0.060 puntos. Confianza de M7: baja. La base intermedia (E-5, E-6) es la persona B de M7 (base media × perfil por edad); la definición de la base intermedia del tema 9 no se conoce. Las cotizaciones anteriores a 1992 de la persona B escalan la base de 1992 con la evolución nominal de la base mínima (sin IPC). Deflactor implícito = (1 + TIR nominal)/(1 + TIR real) − 1: ver m7_contraste_tema9_nominal.csv.
+PRUEBA DE LA TIR NOMINAL CON EL TEMA 9 [RA3, consulta del 10-dic-2026]: cotizaciones nominales (base mensual × 12 × tipo imputable del año, sin deflactar, anual prepagable desde 1986 a los 30 años), pensión nominal de 2023 del motor que crece al 1.54 % anual y mortalidad INE 2020 de periodo. Tolerancia fijada antes de calcular: ±0.05 puntos. Ocho comparaciones de base mínima y máxima: 5 dentro de la tolerancia; mayor diferencia 0.060 puntos. Confianza de M7: baja. La base intermedia (E-5, E-6) es la persona B de M7 (base media × perfil por edad); la definición de la base intermedia del tema 9 no se conoce. Las cotizaciones anteriores a 1986 de la persona B escalan la base de 1986 con la evolución nominal de la base mínima (sin IPC). Deflactor implícito = (1 + TIR nominal)/(1 + TIR real) − 1: ver m7_contraste_tema9_nominal.csv.
 El contraste real con el tema 9 de la fase RA2 comparaba la pensión de 2023 (euros de 2023) con cotizaciones en euros de 2026: con la pensión en euros de 2026 (factor IPC 2026/IPC 2023 = 1.0902) el deflactor implícito de M7 pasa a coincidir con el del tema (columnas *_pension_2026 del CSV). Las personas de la cohorte de 1961 (jubilación en 2026) no se ven afectadas.
 
 SALIDAS: m7_resultados.csv (144 filas), m7_resumen.csv (12 filas), m7_variantes.csv (104 filas), m7_contraste_tema9.csv (24 filas: 4 variantes × 6), m7_contraste_tema9_factor.csv, m7_contraste_tema9_nominal.csv (12 filas: 6 casos × 2 medidas), m7_diagnostico_persona_a.csv.
@@ -58,9 +58,10 @@ FICHEROS USADOS (SHA-256, 16 primeros caracteres)
 - data/parametros/opcion-25-anos-ventana.json  dc036ed1062c1f8a
 - data/parametros/opcion-25-anos-divisor.json  fa0709cc3c939a48
 - data/parametros/actualizacion-bases.json  12603ab09fa3026f
+- data/parametros/ipc-indice-mensual-1986-1991.json  f94fc0699778f4a1
 - data/macro/base-media-cotizacion-rg-mensual.csv  be945e6b531c7658
 - data/macro/salario-medio-definiciones.json  ba47745b774223b8
-- src/engine/config/lecturas-por-defecto.json  49166a19510b76a2
+- src/engine/config/lecturas-por-defecto.json  5e5514b6b6ccc686
 - data/sistema/presupuesto-ss-ejecucion.csv  4be5c8e9adcf7d05
 - data/demografia/mortalidad-ine.csv  481738d26bab096f
 - data/demografia/proyecciones-mortalidad.csv  a60bf6d8debf0d28
@@ -72,4 +73,4 @@ FICHEROS USADOS (SHA-256, 16 primeros caracteres)
 - data/parametros/tipo-cc-trabajador-1986-1999.json  c5fc252c53de1aef
 - modelos/m7/lx_ine2020_hombres_excel_tema4.csv  9fd97d6e6454681f
 - modelos/m7/m7_pension_inicial_motor.csv  6d62df47fda65d47
-- modelos/m7/m7_motor_entrada.json  173339e3faac4837
+- modelos/m7/m7_motor_entrada.json  1a209e86f01af578

@@ -476,12 +476,19 @@ def test_a9_series_1986_1999_de_las_ordenes(ctx):
     assert all(d.base_min[y] == antes.base_min[y] and d.base_max[y] == antes.base_max[y] for y in antes.base_min)
 
 
-def test_a9_sin_ipc_anterior_a_1992_valor_real_plano(ctx):
-    """A9: sin IPC antes de 1992, la base real de 1986-1991 es la de 1992 (no falla ni inventa un deflactor)."""
+def test_rd_ipc_1986_1991_enlazado(ctx):
+    """RD: el IPC de 1986-1991 (INE, IPC2401 enlazado) sustituye al valor real plano de 1992: la base real de 1986 es la nominal
+    por IPC(2026)/IPC(1986) y la serie es continua con la de 1992 (la inflación de 1991 a 1992 es la del índice de base 1992)."""
     d = ctx.d
-    assert d.real_con_retro(d.base_min, 1986) == d.real_con_retro(d.base_min, 1992)
-    assert d.real_con_retro(d.base_max, 1990) == d.real_con_retro(d.base_max, 1992)
-    assert d.real_con_retro(d.base_min, 1993) != d.real_con_retro(d.base_min, 1992)
+    assert min(d.ipc_anual) == 1986
+    assert d.real_con_retro(d.base_min, 1986) == pytest.approx(d.base_min[1986] * d.ipc_anual[2026] / d.ipc_anual[1986], rel=1e-14)
+    assert d.real_con_retro(d.base_min, 1986) != d.real_con_retro(d.base_min, 1992)
+    # el índice anual de 1992 sobre el de 1991 es el de la serie de base 1992 de origen (enero-diciembre medios): 5,9 % aprox.
+    assert 1.05 < d.ipc_anual[1992] / d.ipc_anual[1991] < 1.07
+    sin = m.DatosM7.cargar(con_ipc_1986_1991=False)
+    assert min(sin.ipc_anual) == 1992  # el comportamiento anterior (valor real plano) sigue disponible
+    assert sin.real_con_retro(sin.base_min, 1986) == sin.real_con_retro(sin.base_min, 1992)
+    assert 1 < d.ipc_anual[1991] / d.ipc_anual[1986] < 1.5
 
 
 def test_a9_retropolacion_base_media_usa_tasas_no_niveles(ctx):
@@ -673,9 +680,9 @@ def test_nominal_deflactor_implicito(nominal):
     pensión en euros de 2026 y coincide con el del tema (2,19-2,21 %): la diferencia de la TIR real era la conversión de unidades de la
     pensión de 2023 en el contraste de M7, no una tasa del tema."""
     assert nominal.deflactor_implicito_tema.between(0.0218, 0.0222).all()
-    assert nominal.deflactor_implicito_m7_pension_2023.between(0.0246, 0.0256).all()
-    assert nominal.deflactor_implicito_m7_pension_2026.between(0.0219, 0.0226).all()
-    assert (nominal.dif_real_pension_2026_pp.abs() < 0.03).all()
+    assert nominal.deflactor_implicito_m7_pension_2023.between(0.0249, 0.0256).all()  # RD: con el IPC de 1986-1991
+    assert nominal.deflactor_implicito_m7_pension_2026.between(0.0221, 0.0226).all()  # RD: con el IPC de 1986-1991
+    assert (nominal.dif_real_pension_2026_pp.abs() < 0.07).all()  # RD: con el IPC de 1986-1991 (antes < 0,03)
     assert (nominal.dif_real_pension_2023_pp.abs() > 0.2).all()
 
 
@@ -707,3 +714,46 @@ def test_diagnostico_persona_a(ctx):
     assert dg[dg.index.str.startswith("complemento")].dif_con_m7_pct.iloc[0] > 10
     # sin lagunas: 25 años completos de base mínima en la ventana
     assert all(y in ctx.d.base_min for y in range(1998, 2023))
+
+
+# ------------------------------------------------------------------------------------------------
+# Fase RD: IPC 1986-1991, contraste con el FdEA publicado, diagnóstico del tipo imputable, LE65 publicada
+# ------------------------------------------------------------------------------------------------
+def test_rd_contraste_fdea_publicado(ctx):
+    """A7: con el 2,24 % en las cotizaciones y el 1,22 % en las pensiones, la persona B (40 años, 65 años, base media) queda en el
+    orden de magnitud del 1,69 del IAE (2025) y del 1,72 de Devesa et al. (2025); con el 2,24 % en los dos lados, el MWR baja."""
+    c = m.contraste_fdea_publicado(ctx)
+    assert len(c) == 9
+    b = c[(c.persona == "B") & c.sexo.str.startswith("media")].iloc[0]
+    assert 1.6 < b.fdea_a_la_jubilacion_dos_tipos < 1.85
+    assert (c.fdea_a_la_jubilacion_dos_tipos >= c.fdea_a_priori_dos_tipos).all()
+    assert (c.fdea_a_la_jubilacion_dos_tipos > c.fdea_a_la_jubilacion_2_24_en_ambos).all()
+    # identidad: con el mismo tipo en los dos lados, el cociente es el MWR de la TIR... y vale 1 en la TIR
+    f, _ = m.flujos_persona(ctx, m.PERSONA_1961, "B", "hombres", "ine_cohorte", False, "imputable", False)
+    assert f.vp(f.tir_j()) / f.vcj(f.tir_j()) == pytest.approx(1.0, abs=1e-9)
+
+
+def test_rd_diagnostico_tipo_tema9(ctx):
+    """Paso 3: el escenario 1 reproduce la TIR nominal de la prueba de RA3; con el tipo constante del tema la TIR baja
+    (más cotización) y con el tipo escalado a su media también; el tipo medio ponderado del escenario 3 es el del tema."""
+    dg = m.diagnostico_tipo_tema9(ctx)
+    nom = pd.read_csv(AQUI / "m7_contraste_tema9_nominal.csv")
+    for r in nom[nom.persona.isin(["A", "C"])].itertuples():
+        x = dg[(dg.persona == r.persona) & (dg.sexo == r.sexo) & (dg.medida == r.medida) & dg.escenario.str.startswith("1 ")].iloc[0]
+        assert x.tir_nominal_m7 == pytest.approx(r.tir_nominal_m7, abs=1e-9)
+    e1 = dg[dg.escenario.str.startswith("1 ")]
+    e2 = dg[dg.escenario.str.startswith("2 ")]
+    e3 = dg[dg.escenario.str.startswith("3 ")]
+    assert (e2.tir_nominal_m7.to_numpy() < e1.tir_nominal_m7.to_numpy()).all()
+    assert (e3.tir_nominal_m7.to_numpy() < e1.tir_nominal_m7.to_numpy()).all()
+    for pid, t in m.TIPO_MEDIO_TEMA9.items():
+        assert np.allclose(e3[e3.persona == pid].tipo_medio_ponderado, t, atol=1e-9)
+        assert np.allclose(e2[e2.persona == pid].tipo_medio_ponderado, t, atol=1e-9)
+
+
+def test_rd_comparacion_le65_publicada(ctx):
+    c = m.comparacion_le65_publicada(ctx)
+    ine = c.iloc[0].e65_m7
+    ks = c[c.k.notna() & (c.k < 1)]
+    assert (ks.e65_m7 > ine).all()  # k < 1 alarga la vida a partir de los 65 años
+    assert set(c.dentro_del_intervalo_95.dropna()) <= {"si", "no"}

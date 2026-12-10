@@ -1,9 +1,9 @@
 variante,persona,sexo,ipc_2023_entre_2026,factor_apriori,factor_jub
-A9 + A1 (tipo imputable año a año),C,mujeres,0.9172808975,0.9099253476,0.9106098611
-A9 + A1 (tipo imputable año a año),C,hombres,0.9172808975,0.9119573427,0.9126182119
-A9 + A1 (tipo imputable año a año),A,mujeres,0.9172808975,0.9194359432,0.920361112
-A9 + A1 (tipo imputable año a año),A,hombres,0.9172808975,0.9209561934,0.9194907666
-"solo A9 (18,5 % constante)",C,mujeres,0.9172808975,0.8661639442,0.8668489258
-"solo A9 (18,5 % constante)",C,hombres,0.9172808975,0.8685737827,0.869237723
-"solo A9 (18,5 % constante)",A,mujeres,0.9172808975,0.875572313,0.8764899894
-"solo A9 (18,5 % constante)",A,hombres,0.9172808975,0.8775180278,0.8761528584
+A9 + A1 (tipo imputable año a año),C,mujeres,0.9172808975,0.8985280482,0.8990672087
+A9 + A1 (tipo imputable año a año),C,hombres,0.9172808975,0.901487211,0.9018134804
+A9 + A1 (tipo imputable año a año),A,mujeres,0.9172808975,0.9192673749,0.9201890709
+A9 + A1 (tipo imputable año a año),A,hombres,0.9172808975,0.9208070678,0.91933427
+"solo A9 (18,5 % constante)",C,mujeres,0.9172808975,0.8553007482,0.8558463485
+"solo A9 (18,5 % constante)",C,hombres,0.9172808975,0.8585834175,0.8589272831
+"solo A9 (18,5 % constante)",A,mujeres,0.9172808975,0.8754115113,0.876325861
+"solo A9 (18,5 % constante)",A,hombres,0.9172808975,0.8773756113,0.8760033919

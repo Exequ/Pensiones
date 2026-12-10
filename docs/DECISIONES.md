@@ -1760,3 +1760,12 @@ Respuesta registrada en `docs/consulta-actuarial/RESPUESTA_2026-12-10.md` y deci
 - **B9.** Aviso corto siempre visible junto al gráfico; la definición se mantiene.
 - **B6, cita del art. 59 TRLGSS.** No se escribe en el texto de la definición (la prueba de definiciones prohíbe citas de artículos); la norma sigue en las fuentes del dato del complemento.
 - **B28 d.** Se usa el PDF aportado a mano, con el SHA-256 de `data-raw/oecd/origen.json`.
+
+## Fase RD (10-dic-2026): descargas automáticas para M7 y R13
+
+- **IPC de 1986-1991 como fichero aparte** (`data/parametros/ipc-indice-mensual-1986-1991.json`, `scripts/etl/ipc_1986_1991.py`), no ampliando `ipc-indice-mensual.json`: el motor de la web lee ese fichero y, con meses anteriores a 1992, cambiaría su tratamiento de las ventanas largas (hoy interpola con aviso). La serie de origen (IPC2401) ya estaba en `data-raw/ine/ipc-mensual/` desde el 13-11-2026 con datos desde 1954; la fila de pendientes decía lo contrario por no haberla mirado. M7 usa el nuevo fichero con `DatosM7.cargar(con_ipc_1986_1991=True)` (por defecto); con `False` se recupera el valor real plano de 1992.
+- **Tests de M7 que cambian por el IPC** (no por ajuste): `test_a9_sin_ipc_anterior_a_1992_valor_real_plano` se sustituye por `test_rd_ipc_1986_1991_enlazado`; en `test_nominal_deflactor_implicito` los intervalos del deflactor implícito con la pensión en euros de 2026 pasan de 0,0219-0,0226 a 0,0221-0,0226 y el de la diferencia real, de 0,03 a 0,07 puntos. La prueba de la TIR nominal (5 de 8 dentro) no cambia.
+- **Diferencia de edad de los cónyuges**: se calcula con las edades medias de cada sexo (la tabla del INE no cruza las edades de la pareja): la media de las diferencias es la diferencia de medias. M7 no cambia su valor de 2 años.
+- **Mortalidad de pensionistas**: sin VVRP15-20 no se añade la opción; se contrasta k·q con la esperanza de vida a 65 años publicada de los pensionistas (2015-2018).
+- **Cita de Devesa et al.**: la web no la contiene; no se toca. La publicación correcta consta en `docs/DECISIONES_ACTUARIALES.md`.
+- **B20**: ver `docs/PENDIENTE_DATOS.md` (estado de la descarga de la edad simple por nacionalidad).

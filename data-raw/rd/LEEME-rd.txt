@@ -1,0 +1,25 @@
+Descargas de la fase RD (10-dic-2026). Ficheros nuevos; no se modifica ningún fichero existente de data-raw/.
+Los SHA-256 son los de los ficheros guardados aquí. Los ficheros se leen con `python3 -I` (datos no confiables).
+
+FICHEROS GUARDADOS
+- fedea-eee2025-20-devesa-et-al.pdf  561b1379e4d05efbaceba54c65ceae74be63bc3b1722375f241197914ddfaf9f
+- iae-2025-actualizacion-fdea.pdf  311cf6e6e5f2486a46bc3306d2045063a3ef31d93b3765a005fb100dd7ccf439
+- ijeh-2022-perez-salamero-s12939-022-01697-2.pdf  64ed491808500fe119d11bd9bb74f068734ad134d7c169e970907d2e3a4de5bf
+- repec-ficha-eee2025-20.html  4caa6cdefc3e821b3deaa7dc29c9e6cd2e94d0d1e77b1e5d602d4047dfb5245d
+- ine-mnp-matrimonios-77158-edad-conyuges-2016-2025.json.gz  5c61a295a19257e31e092f8d63666ecc5c29ee716a5be2592a5508c035050506
+- ine-ecp-edad-simple-nacionalidad-16-64-series.json.gz  77157cc85d9a7676e576dd833eed96de42ece265e6fe4449c739bc56f6b87033
+
+ORIGEN
+- fedea-eee2025-20-devesa-et-al.pdf: https://documentos.fedea.net/pubs/eee/2025/eee2025-20.pdf (HTTP 200, 2026-12-10). Devesa, Domínguez, Encinas y Meneu (2025), «Una visión actuarial del sistema de pensiones de jubilación español», Fedea, Estudios sobre la Economía Española 2025/20. Ficha: https://ideas.repec.org/p/fda/fdaeee/eee2025-20.html (HTTP 200; repec-ficha-eee2025-20.html).
+- iae-2025-actualizacion-fdea.pdf: https://actuarios.org/wp-content/uploads/2025/03/InformeInstitutoActuariosPensionesFeb25.pdf (HTTP 200, 2026-12-10; URL tomada de la bibliografía de Devesa et al.). Instituto de Actuarios Españoles (2025), «Actualización del Factor de Equidad Actuarial del Sistema contributivo de pensiones de jubilación español 2025».
+- ijeh-2022-perez-salamero-s12939-022-01697-2.pdf: https://link.springer.com/content/pdf/10.1186/s12939-022-01697-2.pdf (HTTP 200; enlace de https://doi.org/10.1186/s12939-022-01697-2, HTTP 200, 2026-12-10). Pérez-Salamero González et al. (2022), International Journal for Equity in Health 21:96. Sin ficheros adicionales (la página no enlaza ninguno); las tablas 5 y 6 son imágenes (esperanza de vida a 65 y 75 años por nivel de pensión, 2005-2018), no hay q por edad.
+- ine-mnp-matrimonios-77158-edad-conyuges-2016-2025.json.gz: https://servicios.ine.es/wstempus/js/ES/DATOS_TABLA/77158?nult=10&tip=AM (HTTP 200, 2026-12-10), comprimido con gzip. Movimiento Natural de la Población, matrimonios por sexo y edad de los cónyuges.
+- ine-ecp-edad-simple-nacionalidad-16-64-series.json.gz: 147 series de https://servicios.ine.es/wstempus/js/ES/DATOS_SERIE/ECP<n>?nult=100 (HTTP 200, 2026-12-10; códigos en el propio fichero; los nombres se localizaron con https://servicios.ine.es/wstempus/js/ES/SERIES_OPERACION/450?page=N), edades 16 a 64 × total, española y extranjera. Compruebo que su suma de 20 a 64 años coincide con la de los grupos quinquenales de la tabla 59585.
+- IPC 1986-1991: no hay fichero nuevo. IPC2401.json de data-raw/ine/ipc-mensual/ (SHA-256 6eb20f735a08e8778d510efb3f88d8eff5b9cd146063814a83cad43769d908e9) ya contiene la serie desde 1954; la descarga de https://servicios.ine.es/wstempus/js/ES/DATOS_SERIE/IPC2401?nult=2000 del 2026-12-10 (HTTP 200) tiene el mismo SHA-256.
+
+INTENTOS FALLIDOS (2026-12-10)
+- https://www.ine.es/jaxiT3/Tabla.htm?t=1409, https://www.ine.es/jaxiT3/files/es/56938.px y los csv de jaxiT3: sin respuesta (código 000, el servidor www.ine.es no es accesible desde el entorno). Solo responde servicios.ine.es.
+- https://servicios.ine.es/wstempus/js/ES/DATOS_TABLA/56938 (con y sin filtros nult, tip, g y tv) y SERIES_TABLA/56938: HTTP 200 con «No puede mostrarse por restricciones de volumen», o HTTP 500 con filtros tv. Se resolvió por series (ver arriba).
+- https://servicios.ine.es/wstempus/js/ES/DATOS_TABLA/31998 (matrimonios por grupos de edad de los cónyuges): HTTP 200 con «No puede mostrarse por restricciones de volumen»; no se ha obtenido la edad cruzada de las parejas, solo la marginal por sexo (tabla 77158).
+- https://www.fundacionmapfre.org/publicaciones/documentos/actualizacion-del-factor-de-equidad-actuarial: HTTP 404 (se usó la URL de actuarios.org). https://www.actuarios.org/wp-content/uploads/2021/07/Informe-IAE-sobre-elFactor-de-Equidad-Actuarial-del-Sistema-Contributivo-de-Pensiones-deEspana_R092021.pdf (informe de 2020): HTTP 404.
+- Tablas VVRP15-20: no localizadas. El artículo de acceso abierto (https://doi.org/10.1186/s12939-022-01697-2) no las publica; una búsqueda web no devolvió ninguna fuente de las tablas.

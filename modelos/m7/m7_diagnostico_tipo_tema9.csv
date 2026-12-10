@@ -1,0 +1,113 @@
+persona,sexo,medida,escenario,tipo_medio_ponderado,tir_nominal_m7,tir_nominal_tema,dif_con_tema_pp,dif_con_escenario_2_pp,dif_con_m7_actual_pp
+C,hombres,a priori,1 · tipo año a año de M7,0.17745664,0.045759481,0.0458,-0.0040519481,0.17784171,0
+C,hombres,a la jubilación,1 · tipo año a año de M7,0.17745664,0.050178631,0.0503,-0.012136915,0.17876145,0
+C,hombres,a priori,2 · tipo constante del tema,0.1853,0.043981063,0.0458,-0.18189365,0,-0.17784171
+C,hombres,a la jubilación,2 · tipo constante del tema,0.1853,0.048391016,0.0503,-0.19089836,0,-0.17876145
+C,hombres,a priori,3 · tipo año a año escalado a la media del tema,0.1853,0.044230389,0.0458,-0.15696107,0.024932579,-0.15290913
+C,hombres,a la jubilación,3 · tipo año a año escalado a la media del tema,0.1853,0.048640664,0.0503,-0.16593363,0.02496473,-0.15379672
+C,hombres,a priori,S1 · sobre 2: cotizaciones pagadas a final de año,0.1853,0.045670208,0.0458,-0.012979207,0.16891445,-0.008927259
+C,hombres,a la jubilación,S1 · sobre 2: cotizaciones pagadas a final de año,0.1853,0.050123755,0.0503,-0.017624547,0.17327382,-0.0054876326
+C,hombres,a priori,S2 · sobre 2: base de cada año sustituida por la del año anterior,0.18053715,0.044994756,0.0458,-0.080524405,0.10136925,-0.076472456
+C,hombres,a la jubilación,S2 · sobre 2: base de cada año sustituida por la del año anterior,0.18053715,0.04941309,0.0503,-0.088690957,0.10220741,-0.076554043
+C,hombres,a priori,S3 · sobre 2: base de cada año sustituida por la del año siguiente,0.19006285,0.042954172,0.0458,-0.28458276,-0.1026891,-0.28053081
+C,hombres,a la jubilación,S3 · sobre 2: base de cada año sustituida por la del año siguiente,0.19006285,0.047353924,0.0503,-0.29460758,-0.10370922,-0.28247067
+C,hombres,a priori,"S4 · sobre 2: pensión revalorizada 0,1 puntos más (1,64 %)",0.1853,0.044279537,0.0458,-0.1520463,0.029847355,-0.14799435
+C,hombres,a la jubilación,"S4 · sobre 2: pensión revalorizada 0,1 puntos más (1,64 %)",0.1853,0.048684663,0.0503,-0.16153367,0.029364693,-0.14939676
+C,hombres,a priori,"S5 · sobre 2: pensión revalorizada 0,1 puntos menos (1,44 %)",0.1853,0.043682853,0.0458,-0.21171469,-0.029821035,-0.20766274
+C,hombres,a la jubilación,"S5 · sobre 2: pensión revalorizada 0,1 puntos menos (1,44 %)",0.1853,0.048097642,0.0503,-0.22023579,-0.029337425,-0.20809887
+C,hombres,a priori,S6 · sobre 2: pensión inicial implícita en la Ts del tema,0.1853,0.043984808,0.0458,-0.18151924,0.00037441223,-0.17746729
+C,hombres,a la jubilación,S6 · sobre 2: pensión inicial implícita en la Ts del tema,0.1853,0.048394783,0.0503,-0.19052175,0.0003766143,-0.17838483
+C,hombres,a priori,S7 · sobre 2: pensión de la Ts del tema y cotizaciones a final de año,0.1853,0.045674071,0.0458,-0.012592882,0.16930077,-0.0085409341
+C,hombres,a la jubilación,S7 · sobre 2: pensión de la Ts del tema y cotizaciones a final de año,0.1853,0.050127645,0.0503,-0.017235535,0.17366283,-0.00509862
+C,mujeres,a priori,1 · tipo año a año de M7,0.17745664,0.053427007,0.0536,-0.017299309,0.17266453,0
+C,mujeres,a la jubilación,1 · tipo año a año de M7,0.17745664,0.055438031,0.0556,-0.016196873,0.17314517,0
+C,mujeres,a priori,2 · tipo constante del tema,0.1853,0.051700362,0.0536,-0.18996384,0,-0.17266453
+C,mujeres,a la jubilación,2 · tipo constante del tema,0.1853,0.05370658,0.0556,-0.18934204,0,-0.17314517
+C,mujeres,a priori,3 · tipo año a año escalado a la media del tema,0.1853,0.051958983,0.0536,-0.16410166,0.025862176,-0.14680235
+C,mujeres,a la jubilación,3 · tipo año a año escalado a la media del tema,0.1853,0.053964909,0.0556,-0.16350913,0.025832913,-0.14731226
+C,mujeres,a priori,S1 · sobre 2: cotizaciones pagadas a final de año,0.1853,0.053515021,0.0536,-0.0084979066,0.18146593,0.0088014026
+C,mujeres,a la jubilación,S1 · sobre 2: cotizaciones pagadas a final de año,0.1853,0.055541509,0.0556,-0.0058491453,0.1834929,0.010347728
+C,mujeres,a priori,S2 · sobre 2: base de cada año sustituida por la del año anterior,0.18053715,0.052684796,0.0536,-0.091520375,0.098443461,-0.074221066
+C,mujeres,a la jubilación,S2 · sobre 2: base de cada año sustituida por la del año anterior,0.18053715,0.054695247,0.0556,-0.090475269,0.098866776,-0.074278395
+C,mujeres,a priori,S3 · sobre 2: base de cada año sustituida por la del año siguiente,0.19006285,0.050697614,0.0536,-0.29023864,-0.10027481,-0.27293933
+C,mujeres,a la jubilación,S3 · sobre 2: base de cada año sustituida por la del año siguiente,0.19006285,0.052698795,0.0556,-0.29012052,-0.10077847,-0.27392365
+C,mujeres,a priori,"S4 · sobre 2: pensión revalorizada 0,1 puntos más (1,64 %)",0.1853,0.052014482,0.0536,-0.15855182,0.031412014,-0.14125251
+C,mujeres,a la jubilación,"S4 · sobre 2: pensión revalorizada 0,1 puntos más (1,64 %)",0.1853,0.054018476,0.0556,-0.15815235,0.031189693,-0.14195548
+C,mujeres,a priori,"S5 · sobre 2: pensión revalorizada 0,1 puntos menos (1,44 %)",0.1853,0.051386542,0.0536,-0.22134578,-0.031381946,-0.20404647
+C,mujeres,a la jubilación,"S5 · sobre 2: pensión revalorizada 0,1 puntos menos (1,44 %)",0.1853,0.053394988,0.0556,-0.22050117,-0.031159126,-0.2043043
+C,mujeres,a priori,S6 · sobre 2: pensión inicial implícita en la Ts del tema,0.1853,0.051703957,0.0536,-0.18960434,0.00035949342,-0.17230503
+C,mujeres,a la jubilación,S6 · sobre 2: pensión inicial implícita en la Ts del tema,0.1853,0.053710187,0.0556,-0.18898129,0.00036075126,-0.17278442
+C,mujeres,a priori,S7 · sobre 2: pensión de la Ts del tema y cotizaciones a final de año,0.1853,0.053518729,0.0536,-0.0081271343,0.1818367,0.0091721749
+C,mujeres,a la jubilación,S7 · sobre 2: pensión de la Ts del tema y cotizaciones a final de año,0.1853,0.055545231,0.0556,-0.005476901,0.18386514,0.010719972
+A,hombres,a priori,1 · tipo año a año de M7,0.17763356,0.048897989,0.0483,0.059798866,0.19627211,0
+A,hombres,a la jubilación,1 · tipo año a año de M7,0.17763356,0.053355794,0.0528,0.055579358,0.19730958,0
+A,hombres,a priori,2 · tipo constante del tema,0.1861,0.046935268,0.0483,-0.13647324,0,-0.19627211
+A,hombres,a la jubilación,2 · tipo constante del tema,0.1861,0.051382698,0.0528,-0.14173023,0,-0.19730958
+A,hombres,a priori,3 · tipo año a año escalado a la media del tema,0.1861,0.047212257,0.0483,-0.10877435,0.027698894,-0.16857321
+A,hombres,a la jubilación,3 · tipo año a año escalado a la media del tema,0.1861,0.051660005,0.0528,-0.11399953,0.027730694,-0.16957889
+A,hombres,a priori,S1 · sobre 2: cotizaciones pagadas a final de año,0.1861,0.04877885,0.0483,0.047885027,0.18435827,-0.011913839
+A,hombres,a la jubilación,S1 · sobre 2: cotizaciones pagadas a final de año,0.1861,0.05326545,0.0528,0.046544976,0.1882752,-0.0090343817
+A,hombres,a priori,S2 · sobre 2: base de cada año sustituida por la del año anterior,0.17886696,0.048311811,0.0483,0.00118115,0.13765439,-0.058617716
+A,hombres,a la jubilación,S2 · sobre 2: base de cada año sustituida por la del año anterior,0.17886696,0.052771409,0.0528,-0.0028591088,0.13887112,-0.058438467
+A,hombres,a priori,S3 · sobre 2: base de cada año sustituida por la del año siguiente,0.19333304,0.045541951,0.0483,-0.27580488,-0.13933163,-0.33560374
+A,hombres,a la jubilación,S3 · sobre 2: base de cada año sustituida por la del año siguiente,0.19333304,0.049976227,0.0528,-0.28237735,-0.14064712,-0.33795671
+A,hombres,a priori,"S4 · sobre 2: pensión revalorizada 0,1 puntos más (1,64 %)",0.1861,0.047236414,0.0483,-0.10635861,0.030114634,-0.16615747
+A,hombres,a la jubilación,"S4 · sobre 2: pensión revalorizada 0,1 puntos más (1,64 %)",0.1861,0.051678988,0.0528,-0.11210122,0.029629001,-0.16768058
+A,hombres,a priori,"S5 · sobre 2: pensión revalorizada 0,1 puntos menos (1,44 %)",0.1861,0.046634365,0.0483,-0.16656354,-0.030090298,-0.22636241
+A,hombres,a la jubilación,"S5 · sobre 2: pensión revalorizada 0,1 puntos menos (1,44 %)",0.1861,0.051086661,0.0528,-0.17133394,-0.029603717,-0.2269133
+A,hombres,a priori,S6 · sobre 2: pensión inicial implícita en la Ts del tema,0.1861,0.047877358,0.0483,-0.042264195,0.094209048,-0.10206306
+A,hombres,a la jubilación,S6 · sobre 2: pensión inicial implícita en la Ts del tema,0.1861,0.052330455,0.0528,-0.046954541,0.094775685,-0.1025339
+A,hombres,a priori,S7 · sobre 2: pensión de la Ts del tema y cotizaciones a final de año,0.1861,0.049750999,0.0483,0.14509987,0.28157311,0.085301001
+A,hombres,a la jubilación,S7 · sobre 2: pensión de la Ts del tema y cotizaciones a final de año,0.1861,0.05424457,0.0528,0.14445701,0.28618724,0.088877653
+A,mujeres,a priori,1 · tipo año a año de M7,0.17763356,0.056589885,0.0561,0.048988549,0.19032374,0
+A,mujeres,a la jubilación,1 · tipo año a año de M7,0.17763356,0.058617757,0.0581,0.051775688,0.19087128,0
+A,mujeres,a priori,2 · tipo constante del tema,0.1861,0.054686648,0.0561,-0.1413352,0,-0.19032374
+A,mujeres,a la jubilación,2 · tipo constante del tema,0.1861,0.056709044,0.0581,-0.13909559,0,-0.19087128
+A,mujeres,a priori,3 · tipo año a año escalado a la media del tema,0.1861,0.054972745,0.0561,-0.11272547,0.028609724,-0.16171402
+A,mujeres,a la jubilación,3 · tipo año a año escalado a la media del tema,0.1861,0.056994857,0.0581,-0.11051435,0.02858124,-0.16229004
+A,mujeres,a priori,S1 · sobre 2: cotizaciones pagadas a final de año,0.1861,0.056648696,0.0561,0.054869599,0.19620479,0.0058810495
+A,mujeres,a la jubilación,S1 · sobre 2: cotizaciones pagadas a final de año,0.1861,0.058689868,0.0581,0.058986795,0.19808238,0.0072111071
+A,mujeres,a priori,S2 · sobre 2: base de cada año sustituida por la del año anterior,0.17886696,0.056008503,0.0561,-0.0091497267,0.13218547,-0.058138276
+A,mujeres,a la jubilación,S2 · sobre 2: base de cada año sustituida por la del año anterior,0.17886696,0.058037306,0.0581,-0.0062694032,0.13282618,-0.058045091
+A,mujeres,a priori,S3 · sobre 2: base de cada año sustituida por la del año siguiente,0.19333304,0.053342655,0.0561,-0.27573451,-0.13439931,-0.32472306
+A,mujeres,a la jubilación,S3 · sobre 2: base de cada año sustituida por la del año siguiente,0.19333304,0.055358122,0.0581,-0.27418777,-0.13509218,-0.32596346
+A,mujeres,a priori,"S4 · sobre 2: pensión revalorizada 0,1 puntos más (1,64 %)",0.1861,0.055003034,0.0561,-0.10969664,0.03163856,-0.15868518
+A,mujeres,a la jubilación,"S4 · sobre 2: pensión revalorizada 0,1 puntos más (1,64 %)",0.1861,0.057023199,0.0581,-0.10768009,0.031415493,-0.15945578
+A,mujeres,a priori,"S5 · sobre 2: pensión revalorizada 0,1 puntos menos (1,44 %)",0.1861,0.054370544,0.0561,-0.17294561,-0.031610419,-0.22193416
+A,mujeres,a la jubilación,"S5 · sobre 2: pensión revalorizada 0,1 puntos menos (1,44 %)",0.1861,0.056395176,0.0581,-0.17048245,-0.03138686,-0.22225814
+A,mujeres,a priori,S6 · sobre 2: pensión inicial implícita en la Ts del tema,0.1861,0.05559062,0.0561,-0.050937957,0.090397238,-0.099926507
+A,mujeres,a la jubilación,S6 · sobre 2: pensión inicial implícita en la Ts del tema,0.1861,0.057616248,0.0581,-0.048375215,0.090720374,-0.1001509
+A,mujeres,a priori,S7 · sobre 2: pensión de la Ts del tema y cotizaciones a final de año,0.1861,0.057581168,0.0561,0.14811682,0.28945201,0.099128269
+A,mujeres,a la jubilación,S7 · sobre 2: pensión de la Ts del tema y cotizaciones a final de año,0.1861,0.059626141,0.0581,0.15261411,0.2917097,0.10083842
+B,hombres,a priori,1 · tipo año a año de M7,0.17728062,0.047889188,0.0475,0.038918768,0.18664918,0
+B,hombres,a la jubilación,1 · tipo año a año de M7,0.17728062,0.052371859,0.052,0.037185897,0.18761043,0
+B,hombres,a priori,2 · tipo constante del tema,0.1855,0.046022696,0.0475,-0.14773041,0,-0.18664918
+B,hombres,a la jubilación,2 · tipo constante del tema,0.1855,0.050495755,0.052,-0.15042454,0,-0.18761043
+B,hombres,a priori,3 · tipo año a año escalado a la media del tema,0.1855,0.046271186,0.0475,-0.12288138,0.024849034,-0.16180014
+B,hombres,a la jubilación,3 · tipo año a año escalado a la media del tema,0.1855,0.050744441,0.052,-0.12555586,0.024868679,-0.16274176
+B,hombres,a priori,S1 · sobre 2: cotizaciones pagadas a final de año,0.1855,0.047799255,0.0475,0.029925469,0.17765588,-0.0089932986
+B,hombres,a la jubilación,S1 · sobre 2: cotizaciones pagadas a final de año,0.1855,0.052320679,0.052,0.032067943,0.18249248,-0.0051179548
+B,hombres,a priori,S2 · sobre 2: base de cada año sustituida por la del año anterior,0.18097029,0.047186403,0.0475,-0.031359651,0.11637076,-0.070278419
+B,hombres,a la jubilación,S2 · sobre 2: base de cada año sustituida por la del año anterior,0.18097029,0.051673389,0.052,-0.032661065,0.11776347,-0.069846962
+B,hombres,a priori,S3 · sobre 2: base de cada año sustituida por la del año siguiente,0.19002971,0.04485519,0.0475,-0.264481,-0.11675059,-0.30339977
+B,hombres,a la jubilación,S3 · sobre 2: base de cada año sustituida por la del año siguiente,0.19002971,0.049311373,0.052,-0.26886274,-0.11843821,-0.30604864
+B,hombres,a priori,"S4 · sobre 2: pensión revalorizada 0,1 puntos más (1,64 %)",0.1855,0.046321056,0.0475,-0.11789441,0.029835998,-0.15681318
+B,hombres,a la jubilación,"S4 · sobre 2: pensión revalorizada 0,1 puntos más (1,64 %)",0.1855,0.050789216,0.052,-0.12107842,0.02934612,-0.15826431
+B,hombres,a priori,"S5 · sobre 2: pensión revalorizada 0,1 puntos menos (1,44 %)",0.1855,0.045724616,0.0475,-0.17753844,-0.029808027,-0.21645721
+B,hombres,a la jubilación,"S5 · sobre 2: pensión revalorizada 0,1 puntos menos (1,44 %)",0.1855,0.050202582,0.052,-0.17974179,-0.029317254,-0.21692769
+B,mujeres,a priori,1 · tipo año a año de M7,0.17728062,0.055564409,0.0552,0.03644092,0.18117609,0
+B,mujeres,a la jubilación,1 · tipo año a año de M7,0.17728062,0.057603919,0.0573,0.030391871,0.18168265,0
+B,mujeres,a priori,2 · tipo constante del tema,0.1855,0.053752648,0.0552,-0.14473517,0,-0.18117609
+B,mujeres,a la jubilación,2 · tipo constante del tema,0.1855,0.055787092,0.0573,-0.15129077,0,-0.18168265
+B,mujeres,a priori,3 · tipo año a año escalado a la media del tema,0.1855,0.054009275,0.0552,-0.11907248,0.02566269,-0.1555134
+B,mujeres,a la jubilación,3 · tipo año a año escalado a la media del tema,0.1855,0.056043391,0.0573,-0.12566088,0.02562989,-0.15605276
+B,mujeres,a priori,S1 · sobre 2: cotizaciones pagadas a final de año,0.1855,0.055656575,0.0552,0.045657543,0.19039271,0.0092166236
+B,mujeres,a la jubilación,S1 · sobre 2: cotizaciones pagadas a final de año,0.1855,0.057713018,0.0573,0.041301808,0.19259258,0.010909936
+B,mujeres,a priori,S2 · sobre 2: base de cada año sustituida por la del año anterior,0.18097029,0.05490224,0.0552,-0.029775987,0.11495918,-0.066216907
+B,mujeres,a la jubilación,S2 · sobre 2: base de cada año sustituida por la del año anterior,0.18097029,0.056942973,0.0573,-0.035702675,0.1155881,-0.066094546
+B,mujeres,a priori,S3 · sobre 2: base de cada año sustituida por la del año siguiente,0.19002971,0.052592557,0.0552,-0.26074429,-0.11600912,-0.29718521
+B,mujeres,a la jubilación,S3 · sobre 2: base de cada año sustituida por la del año siguiente,0.19002971,0.054619415,0.0573,-0.26805852,-0.11676775,-0.29845039
+B,mujeres,a priori,"S4 · sobre 2: pensión revalorizada 0,1 puntos más (1,64 %)",0.1855,0.054066819,0.0552,-0.11331809,0.031417078,-0.14975901
+B,mujeres,a la jubilación,"S4 · sobre 2: pensión revalorizada 0,1 puntos más (1,64 %)",0.1855,0.056098997,0.0573,-0.12010034,0.031190433,-0.15049221
+B,mujeres,a priori,"S5 · sobre 2: pensión revalorizada 0,1 puntos menos (1,44 %)",0.1855,0.053438795,0.0552,-0.17612054,-0.031385372,-0.21256146
+B,mujeres,a la jubilación,"S5 · sobre 2: pensión revalorizada 0,1 puntos menos (1,44 %)",0.1855,0.05547551,0.0573,-0.18244902,-0.031158247,-0.21284089

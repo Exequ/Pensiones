@@ -2899,6 +2899,22 @@
       "estado": "verificada"
     },
     {
+      "id": "param-ipc-indice-mensual-1986-1991",
+      "texto": "IPC: índice general nacional mensual de 1986 a 1991 (base 2025): 41,424 (índice (base 2025)) en 1991.",
+      "ubicacion": "Datos de parámetros (módulo «Cómo se calcula» y «Metodología»)",
+      "datos": ["parametros/ipc-indice-mensual-1986-1991.json#1991-12"],
+      "fuentes": [
+        {
+          "title": "Índice de Precios de Consumo (IPC). Nacional, índice general, base 1992 (serie IPC2401)",
+          "publisher": "Instituto Nacional de Estadística (INE)",
+          "url": "https://servicios.ine.es/wstempus/js/ES/DATOS_SERIE/IPC2401?nult=2000",
+          "docId": "IPC2401"
+        }
+      ],
+      "fetchedAt": "2026-11-11",
+      "estado": "pendiente"
+    },
+    {
       "id": "param-ipc-indice-mensual",
       "texto": "IPC: índice general nacional mensual (base 2025): 105,651 (índice (base 2025)) en 2026.",
       "ubicacion": "Datos de parámetros (módulo «Cómo se calcula» y «Metodología»)",
@@ -9581,11 +9597,11 @@
     },
     {
       "id": "web-r14-poblacion-tasa",
-      "texto": "La variación anual de los afiliados de cada grupo se reparte en una parte por la población (variación de la población × tasa media) y otra por la tasa (variación de la tasa × población media), con la población del INE a 1 de julio en edad de trabajar (grupos quinquenales de 15 a 64 años).",
+      "texto": "La variación anual de los afiliados de cada grupo se reparte en una parte por la población (variación de la población × tasa media) y otra por la tasa (variación de la tasa × población media), con la población del INE a 1 de julio en edad de trabajar (edad simple, de 16 a 64 años).",
       "ubicacion": "Página «Cotizantes y pensionistas», apartado «Afiliados por nacionalidad» (Fase R14)",
       "datos": [
-        "demografia/poblacion-nacionalidad-ine.json#poblacion-1-julio-15-64-espanola",
-        "demografia/poblacion-nacionalidad-ine.json#poblacion-1-julio-15-64-extranjera"
+        "demografia/poblacion-nacionalidad-ine.json#poblacion-1-julio-16-64-espanola",
+        "demografia/poblacion-nacionalidad-ine.json#poblacion-1-julio-16-64-extranjera"
       ],
       "fuentes": [
         {
@@ -9594,16 +9610,16 @@
           "url": "https://w6.seg-social.es/PXWeb/pxweb/es/Afiliados%20en%20alta%20laboral/Afiliados%20en%20alta%20laboral__Afiliados%20Medios%20Extranjeros/2m.%20Afiliados%20Total%20Sistema%20por%20sexo,%20pais%20y%20regimen.px/"
         },
         {
-          "title": "Estadística Continua de Población: población residente por fecha, sexo, grupo de edad y nacionalidad (española/extranjera), tabla 59585",
+          "title": "Estadística Continua de Población: población residente por fecha, sexo, edad simple y nacionalidad (series de edad simple, Tempus3)",
           "publisher": "Instituto Nacional de Estadística (INE)",
-          "url": "https://www.ine.es/jaxiT3/Tabla.htm?t=59585"
+          "url": "https://servicios.ine.es/wstempus/js/ES/SERIES_OPERACION/450"
         }
       ],
-      "fetchedAt": "2026-12-02",
+      "fetchedAt": "2026-12-10",
       "estado": "verificada",
       "revisionActuarial": "revisada",
       "respuestaActuarial": "Consulta del 9-12-2026, n.º B20",
-      "notas": "Consulta del 9-12-2026, B20: el denominador pasa de todas las edades a la población en edad de trabajar. La respuesta pide de 16 a 64 años; la tabla 59585 del INE solo publica grupos quinquenales, de modo que el rango disponible más próximo es de 15 a 64 años (suma de los grupos de 15-19 a 60-64), calculado en scripts/etl/r14_cotizantes.py. La población de 16 a 64 años por nacionalidad queda en docs/PENDIENTE_DATOS.md."
+      "notas": "Consulta del 9-12-2026, B20: el denominador pasa de todas las edades a la población en edad de trabajar, de 16 a 64 años, sumada desde las series de edad simple del INE (scripts/etl/poblacion_16_64.py; fase RD). Llega hasta 2025: las series por edad simple no traen datos provisionales de 2026."
     },
     {
       "id": "web-r14-cortes-no-aditivos",

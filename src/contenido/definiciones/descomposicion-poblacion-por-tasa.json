@@ -4,7 +4,7 @@
   "termino": "Descomposición «población × tasa» de la afiliación (cálculo propio)",
   "texto": [
     "Los afiliados de un grupo son su población multiplicada por su tasa de afiliación, que es el cociente entre afiliados y población. La variación de un año a otro se reparte en dos partes que suman la variación exacta: la que corresponde al cambio de la población, valorada con la tasa media de los dos años, y la que corresponde al cambio de la tasa, valorada con la población media de los dos años.",
-    "La tasa combina dos fuentes con definiciones distintas: afiliados medios del año (situaciones de alta, con doble cómputo de quien tiene más de un empleo) y población residente a mitad de año en edad de trabajar (los grupos de edad de quince a sesenta y cuatro años del INE, que se publican por tramos de cinco años). No es una tasa de empleo ni de actividad. El grupo de afiliados que no tienen la nacionalidad española incluye apátridas y nacionalidad que no consta, que la población del INE no delimita igual. Las descomposiciones de cortes distintos no se suman entre sí."
+    "La tasa combina dos fuentes con definiciones distintas: afiliados medios del año (situaciones de alta, con doble cómputo de quien tiene más de un empleo) y población residente a mitad de año en edad de trabajar (de dieciséis a sesenta y cuatro años, por edad simple, según el INE). No es una tasa de empleo ni de actividad. El grupo de afiliados que no tienen la nacionalidad española incluye apátridas y nacionalidad que no consta, que la población del INE no delimita igual. Las descomposiciones de cortes distintos no se suman entre sí."
   ],
   "perimetro": {
     "incluye": [
@@ -12,15 +12,15 @@
       "Población residente en edad de trabajar a uno de julio por nacionalidad, del INE."
     ],
     "noIncluye": [
-      "Las personas de menos de quince años y de sesenta y cinco o más en el denominador. Dentro del tramo de edad de trabajar, la tasa recoge la estructura por edades de cada grupo."
+      "Las personas de menos de dieciséis años y de sesenta y cinco o más en el denominador. Dentro del tramo de edad de trabajar, la tasa recoge la estructura por edades de cada grupo."
     ],
     "sinDetalle": "Las fuentes consultadas no publican la población con la misma delimitación de nacionalidad que la afiliación."
   },
   "criterio": "Cálculo propio con datos de dos fuentes (Seguridad Social e INE), con la población en edad de trabajar a uno de julio.",
   "datos": [
     "sistema/afiliados-nacionalidad-pxweb.json#afiliados-medios-total",
-    "demografia/poblacion-nacionalidad-ine.json#poblacion-1-julio-15-64-espanola",
-    "demografia/poblacion-nacionalidad-ine.json#poblacion-1-julio-15-64-extranjera"
+    "demografia/poblacion-nacionalidad-ine.json#poblacion-1-julio-16-64-espanola",
+    "demografia/poblacion-nacionalidad-ine.json#poblacion-1-julio-16-64-extranjera"
   ],
   "formula": {
     "titulo": "Variación de los afiliados en dos partes",

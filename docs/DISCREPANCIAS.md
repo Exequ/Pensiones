@@ -476,3 +476,45 @@ Deflactor implícito = (1 + TIR nominal)/(1 + TIR real) − 1. En las doce celda
 - **Lo que más se acerca es la granularidad de la actualización.** M7 actualiza cada mes con el índice mensual hasta el mes 25 antes del previo, y deja los 24 últimos meses sin actualizar (art. 209.1). Una lectura anual (IPC medio anual) con la actualización hasta 2021 da 724,51 €, a −0,08 % de la pensión del tema; hasta 2020, que es la fecha de la actualización de M7, da 705,11 €. La diferencia entre las dos lecturas es el IPC de 2021 frente al de 2020 (+3,1 %). No se ha comprobado qué hace el tema ni se ha cambiado M7: la regla legal está en el motor de la web. Queda como causa probable, no confirmada: hace falta la hoja de cálculo del autor.
 
 **Cierre.** M7 mantiene la confianza «baja» (3 de 8 comparaciones fuera de la tolerancia fijada). Falta la hoja de cálculo del autor con los flujos año a año (`docs/PENDIENTE_DATOS.md`) para cerrar las tres diferencias de la persona A (pensión inicial y tipo imputable). El contraste real de la fase RA2 se sustituye por el de pensión en euros de 2026 (columnas `*_coherente` de `m7_contraste_tema9.csv`) y la variante de pagos mensuales sale del contraste (el tema usa pagos anuales).
+
+## Fase RD (10-dic-2026): IPC de 1986-1991, tipo imputable de las personas A y C, FdEA publicado
+
+### IPC de 1986-1991 en M7
+
+- **Dato**: serie IPC2401 del INE (índice general nacional, base 1992), ya descargada el 13-11-2026 y vuelta a descargar el 10-12-2026 (mismo SHA-256 `6eb20f73…908e9`: la serie llega a 1954). `scripts/etl/ipc_1986_1991.py` la enlaza con el mismo coeficiente que el tramo de 1992-2000 y escribe `data/parametros/ipc-indice-mensual-1986-1991.json` (72 meses, confianza media). El motor de la web no lo lee; lo lee M7.
+- **Efecto** (M7 antes y después, `m7_resumen.csv`): la pensión no cambia (la ventana de la base reguladora de 2026 empieza en 2001). La TIR de las doce filas principales cambia como mucho 0,035 puntos (persona C, de 2,88 % a 2,84 % a la jubilación con el tipo imputable) y menos de 0,001 puntos en A y B: las bases de 1986-1991 pesan poco en el valor actual de las cotizaciones. En la configuración del tema 9, la TIR real de M7 con la pensión en euros de 2026 pasa, en la persona C, de −0,02/−0,03 a −0,06/−0,07 puntos frente al tema (en A y B, sin cambio apreciable), y el deflactor implícito de 2,20-2,25 % a 2,22-2,26 %. La TIR nominal no cambia (no usa el IPC en A y C): **5 de 8 comparaciones dentro, M7 en confianza «baja»**.
+
+### Persona C y persona A: efecto del tipo imputable (paso 3; no es un ajuste)
+
+M7 usa un tipo imputable medio ponderado por la base del 17,7-17,8 % frente al 18,53 % (C) y 18,61 % (A) del tema. Se ejecuta la TIR nominal de la configuración del tema 9 con el tipo año a año de M7, con el tipo constante del tema y con el tipo año a año escalado para que su media ponderada por la base sea la del tema; después, a partir del tipo constante, se mide cuánto mueve la TIR cada otra diferencia posible (`m7_diagnostico_tipo_tema9.csv`, `diagnostico_tipo_tema9` en `m7_cobrado_cotizado.py`). Diferencias con la TIR nominal del tema, en puntos (hombres y mujeres, a priori y a la jubilación; tolerancia ±0,05):
+
+| Escenario                                                         | Persona C                                | Persona A       |
+| ----------------------------------------------------------------- | ---------------------------------------- | --------------- |
+| 1 · tipo año a año de M7 (la prueba de RA3)                       | −0,004 a −0,017                          | +0,049 a +0,060 |
+| 2 · tipo constante del tema (18,53 % / 18,61 %)                   | −0,182 a −0,191                          | −0,136 a −0,142 |
+| 3 · año a año escalado a la media del tema                        | −0,157 a −0,166                          | −0,109 a −0,114 |
+| S1 · sobre 2: cotizaciones pagadas a final de año                 | −0,006 a −0,018                          | +0,047 a +0,059 |
+| S2 · sobre 2: base de cada año sustituida por la del año anterior | −0,081 a −0,092                          | −0,009 a +0,001 |
+| S4 / S5 · sobre 2: pensión revalorizada ±0,1 puntos               | ±0,03                                    | ±0,03           |
+| S6 · sobre 2: pensión implícita en la Ts del tema                 | −0,182 a −0,191 (la pensión ya coincide) | −0,042 a −0,051 |
+
+- **Medida**: pasar del tipo de M7 al del tema baja la TIR 0,17-0,18 puntos en la persona C y 0,19-0,20 en la A. En ninguna de las dos el tipo constante o escalado cuadra solo (la diferencia con el tema pasa a −0,11/−0,19, fuera de la tolerancia): **que M7 cuadre con el tipo más bajo es una compensación, no un acierto del tipo**.
+- **Persona C**: la pensión de M7 ya coincide con la del tema (Ts 86,21 % frente a 86,22 %). Lo que compensa los 0,17-0,18 puntos de tipo es una diferencia de otra naturaleza en los flujos: la que más se parece en tamaño es el momento de pago de las cotizaciones (un año menos de capitalización, con el 18,53 % deja −0,006 a −0,018). Las otras diferencias medidas (base de un año antes: +0,10; revalorización ±0,1 puntos: ±0,03) no alcanzan.
+- **Persona A**: la compensación es la pensión inicial. M7 da 706,43 €/mes y la Ts del tema implica 725,12 (+2,6 %); con el tipo constante del tema y esa pensión, la diferencia es de −0,042 a −0,051 puntos (dentro salvo un caso, −0,051). El pago a final de año no sirve aquí (+0,14 con la pensión del tema): **la misma explicación de C no vale para A**, así que no hay una única diferencia que compense en las dos.
+- **Qué no se puede concluir**: no hay una explicación común. Quedan por cerrar el tipo año a año del tema, el momento de pago de las cotizaciones, las bases de 1986-1999 y la pensión de la persona A. Hace falta la hoja de cálculo del autor con los flujos año a año (`docs/PENDIENTE_DATOS.md`, A10). No se ajusta M7 ni la tolerancia.
+
+### FdEA publicado (A7): contraste no bloqueante
+
+Definición y resultados de Devesa et al. (2025) y del Instituto de Actuarios Españoles (2025) en `docs/DECISIONES_ACTUARIALES.md` (fase RD). M7 con los dos tipos de interés de los autores (2,24 % para las cotizaciones y 1,22 % para las pensiones; `m7_contraste_fdea_publicado.csv`):
+
+| Medida                                        | M7, persona B (media de hombre y mujer) | Publicado                                                                                               |
+| --------------------------------------------- | --------------------------------------- | ------------------------------------------------------------------------------------------------------- |
+| FdEA a la jubilación, 2,24 % / 1,22 %         | 1,73                                    | 1,69 (IAE 2025, 40 años y 65 años, bases medias); 1,72 (Devesa et al., altas de 2023, con complementos) |
+| FdEA a la jubilación, 2,24 % en los dos lados | 1,54                                    | 1,54 (Devesa et al., con complementos)                                                                  |
+| TIR a la jubilación, hombres / mujeres        | 3,35 % / 3,70 %                         | 3,22 % / 3,76 % (Devesa et al., contributivo); 3,30 % / 4,13 % (con complementos)                       |
+
+Las diferencias de método son las de la tabla de `docs/DECISIONES_ACTUARIALES.md`: individuos tipo frente a las 10.498 altas de la muestra, tablas de mortalidad, tipo de cotización de jubilación del 16,37 % frente al 17,8 % de M7 y revalorización de las pensiones con el IPC previsto. La coincidencia de cifras (1,73 y 1,54) es de orden de magnitud: no se usa para subir la confianza de M7 (regla de la respuesta del 10-dic-2026: la decisión depende de la TIR nominal con el tema 9).
+
+### Aproximación k·q frente a la esperanza de vida publicada de los pensionistas
+
+Las tablas VVRP15-20 no se han conseguido (`docs/PENDIENTE_DATOS.md`). El artículo de acceso abierto de Pérez-Salamero González et al. (2022) no las publica: da la esperanza de vida a 65 años de los hombres pensionistas de jubilación por nivel de pensión inicial para 2005-2010, 2011-2014 y 2015-2018 (tabla 6). Con la tabla INE media de 2015-2019 (19,09 años) y los k de M7 (`m7_comparacion_le65_pensionistas.csv`): grupo bajo, 19,54 años (publicado, nivel bajo, 2015-2018: 19,23 con intervalo del 95 % de 18,73 a 19,72; dentro); grupo alto, 22,88 años (publicado, nivel alto: 21,80, intervalo de 21,39 a 22,21; **fuera, 1,1 años por encima**); grupo total, 21,57 años, sin equivalente publicado (los niveles medio-bajo y medio-alto son 20,21 y 21,17). El k del grupo alto, calibrado con un solo punto (ä65 del tema 4), alarga la vida a partir de los 65 años más que la serie publicada: la aproximación k·q sobrestima la longevidad del grupo alto frente a esa fuente. No se cambia k (queda como variante de M7); la comparación no es con las tablas VVRP15-20 ni con el mismo periodo.

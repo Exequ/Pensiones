@@ -16,6 +16,10 @@ Fuente de verdad: `M7_especificacion.md` (versión 1). Texto para el lector: `M7
 | `m7_contraste_tema9_nominal.csv` | RA3: TIR nominal de M7 con la configuración del tema 9 frente a las doce celdas del tema (tolerancia ±0,05 puntos), TIR real, deflactor implícito y Ts |
 | `m7_diagnostico_persona_a.csv` | RA3: lecturas de la actualización de bases que explican (o no) la pensión de la persona A en el tema 9 |
 | `m7_variantes.csv` | Variantes de la consulta del 9-dic-2026: 18,5 % del tema 9, complemento a mínimos de la persona A, viudedad del 60 % desde que el cónyuge cumple 65 años y k de pensionistas calibrados con 2018 o con 2020 |
+| `m7_diagnostico_tipo_tema9.csv` | RD: TIR nominal de la configuración del tema 9 con el tipo imputable año a año de M7, el tipo constante del tema y el tipo escalado, y sensibilidad a otras diferencias (paso 3, personas C, A y B) |
+| `m7_contraste_fdea_publicado.csv` | RD (A7): MWR a la jubilación y a priori con los dos tipos de interés de Devesa et al. (2025) y del IAE (2025), por persona y sexo |
+| `m7_comparacion_le65_pensionistas.csv` | RD: esperanza de vida a 65 años de la aproximación k·q frente a la publicada por nivel de pensión (Pérez-Salamero González et al., 2022; no son las tablas VVRP15-20) |
+| `m7_diferencia_edad_conyuges.csv`, `m7_diferencia_edad_conyuges.py` | RD (A5): diferencia media de edad de los contrayentes de matrimonios de distinto sexo, INE, 2016-2025 |
 | `LEEME_ejecucion.txt` | Parámetros de la ejecución, tratamiento de los datos que faltan, versión y huellas de los ficheros |
 
 ## Ejecución
@@ -47,3 +51,7 @@ Cambios sobre la versión 1: bases mínima y máxima y tipos de 1986-1999 de las
 ### Segunda ronda del 10-dic-2026 (fase RA3)
 
 Prueba de la TIR nominal con la configuración del tema 9 (E-1 a E-4, tolerancia ±0,05 puntos fijada antes de calcular): 5 de las 8 comparaciones dentro y 3 fuera (persona A, hasta +0,060 puntos). **Confianza de M7: baja** (regla de la respuesta). Deflactor implícito: tema 2,19-2,21 %; M7 2,20-2,25 % con la pensión en euros de 2026 (2,48-2,54 % con la pensión en euros de 2023, como se comparaba en RA2). Causa de la diferencia de pensión de la persona A, no confirmada: actualización anual con el IPC de 2021 (`docs/DISCREPANCIAS.md`).
+
+### Fase RD (10-dic-2026)
+
+IPC de 1986-1991 del INE (`data/parametros/ipc-indice-mensual-1986-1991.json`) en lugar del valor real plano de 1992: la pensión no cambia y la TIR cambia como mucho 0,035 puntos (persona C). Contraste no bloqueante con el FdEA publicado (Devesa et al., 2025; IAE, 2025), diagnóstico del tipo imputable de las personas C y A frente al tema 9 y comparación de k·q con la esperanza de vida publicada de los pensionistas (`docs/DISCREPANCIAS.md`, `docs/DECISIONES_ACTUARIALES.md`). **Confianza: baja** (5 de 8 comparaciones nominales dentro; sin cambio). Las tablas VVRP15-20 no se han conseguido: sigue la aproximación k·q.

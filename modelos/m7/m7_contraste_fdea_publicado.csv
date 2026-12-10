@@ -1,0 +1,10 @@
+persona,sexo,tipo_imputable_medio_m7,fdea_a_la_jubilacion_dos_tipos,fdea_a_priori_dos_tipos,fdea_a_la_jubilacion_2_24_en_ambos,fdea_a_priori_2_24_en_ambos,tir_a_la_jubilacion,tir_a_priori
+A,hombres,0.178775,1.63263,1.46535,1.46112,1.31142,0.0341251,0.0306907
+A,mujeres,0.178775,1.8887,1.79712,1.66779,1.58692,0.0376424,0.0360951
+B,hombres,0.178311,1.6045,1.43711,1.43595,1.28615,0.0334953,0.0300393
+B,mujeres,0.178311,1.85616,1.76428,1.63905,1.55792,0.0370159,0.0354563
+C,hombres,0.178406,1.36697,1.22203,1.22337,1.09366,0.0284444,0.0250567
+C,mujeres,0.178406,1.58138,1.50201,1.39641,1.32633,0.0320522,0.0305272
+A,media de hombres y mujeres (aproximación a la tabla unisex del IAE),0.178775,1.76066,1.63124,1.56446,1.44917,0.0358837,0.0333929
+B,media de hombres y mujeres (aproximación a la tabla unisex del IAE),0.178311,1.73033,1.6007,1.5375,1.42203,0.0352556,0.0327478
+C,media de hombres y mujeres (aproximación a la tabla unisex del IAE),0.178406,1.47417,1.36202,1.30989,1.20999,0.0302483,0.0277919

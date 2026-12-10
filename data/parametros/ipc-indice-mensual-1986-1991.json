@@ -1,0 +1,1232 @@
+{
+  "tipo": "datos",
+  "id": "ipc-indice-mensual-1986-1991",
+  "title": "IPC: índice general nacional mensual de 1986 a 1991 (base 2025)",
+  "description": "Continuación hacia atrás de ipc-indice-mensual (que empieza en 1992-01): mismo coeficiente de enlace de la base 1992 a la base 2025 (confianza media). Lo usa M7 para pasar a euros de 2026 las bases de cotización de 1986-1991. Generado por scripts/etl/ipc_1986_1991.py; datos de partida en data-raw/ine/ipc-mensual/IPC2401.json.",
+  "data": [
+    {
+      "id": "1986-01",
+      "value": 29.586,
+      "unit": "índice (base 2025)",
+      "period": "1986",
+      "source": {
+        "title": "Índice de Precios de Consumo (IPC). Nacional, índice general, base 1992 (serie IPC2401)",
+        "publisher": "Instituto Nacional de Estadística (INE)",
+        "url": "https://servicios.ine.es/wstempus/js/ES/DATOS_SERIE/IPC2401?nult=2000",
+        "docId": "IPC2401"
+      },
+      "fetchedAt": "2026-12-10",
+      "confidence": "media",
+      "notes": "Enlazado, como el tramo C de ipc-indice-mensual: índice base 1992 por el coeficiente 0.42688121, redondeado a 3 decimales.",
+      "quote": "Base 1992, 1986M01: 69,308",
+      "location": "serie IPC2401 (Tempus3)"
+    },
+    {
+      "id": "1986-02",
+      "value": 29.718,
+      "unit": "índice (base 2025)",
+      "period": "1986",
+      "source": {
+        "title": "Índice de Precios de Consumo (IPC). Nacional, índice general, base 1992 (serie IPC2401)",
+        "publisher": "Instituto Nacional de Estadística (INE)",
+        "url": "https://servicios.ine.es/wstempus/js/ES/DATOS_SERIE/IPC2401?nult=2000",
+        "docId": "IPC2401"
+      },
+      "fetchedAt": "2026-12-10",
+      "confidence": "media",
+      "notes": "Enlazado, como el tramo C de ipc-indice-mensual: índice base 1992 por el coeficiente 0.42688121, redondeado a 3 decimales.",
+      "quote": "Base 1992, 1986M02: 69,617",
+      "location": "serie IPC2401 (Tempus3)"
+    },
+    {
+      "id": "1986-03",
+      "value": 29.819,
+      "unit": "índice (base 2025)",
+      "period": "1986",
+      "source": {
+        "title": "Índice de Precios de Consumo (IPC). Nacional, índice general, base 1992 (serie IPC2401)",
+        "publisher": "Instituto Nacional de Estadística (INE)",
+        "url": "https://servicios.ine.es/wstempus/js/ES/DATOS_SERIE/IPC2401?nult=2000",
+        "docId": "IPC2401"
+      },
+      "fetchedAt": "2026-12-10",
+      "confidence": "media",
+      "notes": "Enlazado, como el tramo C de ipc-indice-mensual: índice base 1992 por el coeficiente 0.42688121, redondeado a 3 decimales.",
+      "quote": "Base 1992, 1986M03: 69,852",
+      "location": "serie IPC2401 (Tempus3)"
+    },
+    {
+      "id": "1986-04",
+      "value": 29.891,
+      "unit": "índice (base 2025)",
+      "period": "1986",
+      "source": {
+        "title": "Índice de Precios de Consumo (IPC). Nacional, índice general, base 1992 (serie IPC2401)",
+        "publisher": "Instituto Nacional de Estadística (INE)",
+        "url": "https://servicios.ine.es/wstempus/js/ES/DATOS_SERIE/IPC2401?nult=2000",
+        "docId": "IPC2401"
+      },
+      "fetchedAt": "2026-12-10",
+      "confidence": "media",
+      "notes": "Enlazado, como el tramo C de ipc-indice-mensual: índice base 1992 por el coeficiente 0.42688121, redondeado a 3 decimales.",
+      "quote": "Base 1992, 1986M04: 70,022",
+      "location": "serie IPC2401 (Tempus3)"
+    },
+    {
+      "id": "1986-05",
+      "value": 29.974,
+      "unit": "índice (base 2025)",
+      "period": "1986",
+      "source": {
+        "title": "Índice de Precios de Consumo (IPC). Nacional, índice general, base 1992 (serie IPC2401)",
+        "publisher": "Instituto Nacional de Estadística (INE)",
+        "url": "https://servicios.ine.es/wstempus/js/ES/DATOS_SERIE/IPC2401?nult=2000",
+        "docId": "IPC2401"
+      },
+      "fetchedAt": "2026-12-10",
+      "confidence": "media",
+      "notes": "Enlazado, como el tramo C de ipc-indice-mensual: índice base 1992 por el coeficiente 0.42688121, redondeado a 3 decimales.",
+      "quote": "Base 1992, 1986M05: 70,217",
+      "location": "serie IPC2401 (Tempus3)"
+    },
+    {
+      "id": "1986-06",
+      "value": 30.25,
+      "unit": "índice (base 2025)",
+      "period": "1986",
+      "source": {
+        "title": "Índice de Precios de Consumo (IPC). Nacional, índice general, base 1992 (serie IPC2401)",
+        "publisher": "Instituto Nacional de Estadística (INE)",
+        "url": "https://servicios.ine.es/wstempus/js/ES/DATOS_SERIE/IPC2401?nult=2000",
+        "docId": "IPC2401"
+      },
+      "fetchedAt": "2026-12-10",
+      "confidence": "media",
+      "notes": "Enlazado, como el tramo C de ipc-indice-mensual: índice base 1992 por el coeficiente 0.42688121, redondeado a 3 decimales.",
+      "quote": "Base 1992, 1986M06: 70,862",
+      "location": "serie IPC2401 (Tempus3)"
+    },
+    {
+      "id": "1986-07",
+      "value": 30.552,
+      "unit": "índice (base 2025)",
+      "period": "1986",
+      "source": {
+        "title": "Índice de Precios de Consumo (IPC). Nacional, índice general, base 1992 (serie IPC2401)",
+        "publisher": "Instituto Nacional de Estadística (INE)",
+        "url": "https://servicios.ine.es/wstempus/js/ES/DATOS_SERIE/IPC2401?nult=2000",
+        "docId": "IPC2401"
+      },
+      "fetchedAt": "2026-12-10",
+      "confidence": "media",
+      "notes": "Enlazado, como el tramo C de ipc-indice-mensual: índice base 1992 por el coeficiente 0.42688121, redondeado a 3 decimales.",
+      "quote": "Base 1992, 1986M07: 71,57",
+      "location": "serie IPC2401 (Tempus3)"
+    },
+    {
+      "id": "1986-08",
+      "value": 30.639,
+      "unit": "índice (base 2025)",
+      "period": "1986",
+      "source": {
+        "title": "Índice de Precios de Consumo (IPC). Nacional, índice general, base 1992 (serie IPC2401)",
+        "publisher": "Instituto Nacional de Estadística (INE)",
+        "url": "https://servicios.ine.es/wstempus/js/ES/DATOS_SERIE/IPC2401?nult=2000",
+        "docId": "IPC2401"
+      },
+      "fetchedAt": "2026-12-10",
+      "confidence": "media",
+      "notes": "Enlazado, como el tramo C de ipc-indice-mensual: índice base 1992 por el coeficiente 0.42688121, redondeado a 3 decimales.",
+      "quote": "Base 1992, 1986M08: 71,773",
+      "location": "serie IPC2401 (Tempus3)"
+    },
+    {
+      "id": "1986-09",
+      "value": 30.956,
+      "unit": "índice (base 2025)",
+      "period": "1986",
+      "source": {
+        "title": "Índice de Precios de Consumo (IPC). Nacional, índice general, base 1992 (serie IPC2401)",
+        "publisher": "Instituto Nacional de Estadística (INE)",
+        "url": "https://servicios.ine.es/wstempus/js/ES/DATOS_SERIE/IPC2401?nult=2000",
+        "docId": "IPC2401"
+      },
+      "fetchedAt": "2026-12-10",
+      "confidence": "media",
+      "notes": "Enlazado, como el tramo C de ipc-indice-mensual: índice base 1992 por el coeficiente 0.42688121, redondeado a 3 decimales.",
+      "quote": "Base 1992, 1986M09: 72,516",
+      "location": "serie IPC2401 (Tempus3)"
+    },
+    {
+      "id": "1986-10",
+      "value": 31.071,
+      "unit": "índice (base 2025)",
+      "period": "1986",
+      "source": {
+        "title": "Índice de Precios de Consumo (IPC). Nacional, índice general, base 1992 (serie IPC2401)",
+        "publisher": "Instituto Nacional de Estadística (INE)",
+        "url": "https://servicios.ine.es/wstempus/js/ES/DATOS_SERIE/IPC2401?nult=2000",
+        "docId": "IPC2401"
+      },
+      "fetchedAt": "2026-12-10",
+      "confidence": "media",
+      "notes": "Enlazado, como el tramo C de ipc-indice-mensual: índice base 1992 por el coeficiente 0.42688121, redondeado a 3 decimales.",
+      "quote": "Base 1992, 1986M10: 72,787",
+      "location": "serie IPC2401 (Tempus3)"
+    },
+    {
+      "id": "1986-11",
+      "value": 31.0,
+      "unit": "índice (base 2025)",
+      "period": "1986",
+      "source": {
+        "title": "Índice de Precios de Consumo (IPC). Nacional, índice general, base 1992 (serie IPC2401)",
+        "publisher": "Instituto Nacional de Estadística (INE)",
+        "url": "https://servicios.ine.es/wstempus/js/ES/DATOS_SERIE/IPC2401?nult=2000",
+        "docId": "IPC2401"
+      },
+      "fetchedAt": "2026-12-10",
+      "confidence": "media",
+      "notes": "Enlazado, como el tramo C de ipc-indice-mensual: índice base 1992 por el coeficiente 0.42688121, redondeado a 3 decimales.",
+      "quote": "Base 1992, 1986M11: 72,62",
+      "location": "serie IPC2401 (Tempus3)"
+    },
+    {
+      "id": "1986-12",
+      "value": 31.132,
+      "unit": "índice (base 2025)",
+      "period": "1986",
+      "source": {
+        "title": "Índice de Precios de Consumo (IPC). Nacional, índice general, base 1992 (serie IPC2401)",
+        "publisher": "Instituto Nacional de Estadística (INE)",
+        "url": "https://servicios.ine.es/wstempus/js/ES/DATOS_SERIE/IPC2401?nult=2000",
+        "docId": "IPC2401"
+      },
+      "fetchedAt": "2026-12-10",
+      "confidence": "media",
+      "notes": "Enlazado, como el tramo C de ipc-indice-mensual: índice base 1992 por el coeficiente 0.42688121, redondeado a 3 decimales.",
+      "quote": "Base 1992, 1986M12: 72,93",
+      "location": "serie IPC2401 (Tempus3)"
+    },
+    {
+      "id": "1987-01",
+      "value": 31.371,
+      "unit": "índice (base 2025)",
+      "period": "1987",
+      "source": {
+        "title": "Índice de Precios de Consumo (IPC). Nacional, índice general, base 1992 (serie IPC2401)",
+        "publisher": "Instituto Nacional de Estadística (INE)",
+        "url": "https://servicios.ine.es/wstempus/js/ES/DATOS_SERIE/IPC2401?nult=2000",
+        "docId": "IPC2401"
+      },
+      "fetchedAt": "2026-12-10",
+      "confidence": "media",
+      "notes": "Enlazado, como el tramo C de ipc-indice-mensual: índice base 1992 por el coeficiente 0.42688121, redondeado a 3 decimales.",
+      "quote": "Base 1992, 1987M01: 73,489",
+      "location": "serie IPC2401 (Tempus3)"
+    },
+    {
+      "id": "1987-02",
+      "value": 31.505,
+      "unit": "índice (base 2025)",
+      "period": "1987",
+      "source": {
+        "title": "Índice de Precios de Consumo (IPC). Nacional, índice general, base 1992 (serie IPC2401)",
+        "publisher": "Instituto Nacional de Estadística (INE)",
+        "url": "https://servicios.ine.es/wstempus/js/ES/DATOS_SERIE/IPC2401?nult=2000",
+        "docId": "IPC2401"
+      },
+      "fetchedAt": "2026-12-10",
+      "confidence": "media",
+      "notes": "Enlazado, como el tramo C de ipc-indice-mensual: índice base 1992 por el coeficiente 0.42688121, redondeado a 3 decimales.",
+      "quote": "Base 1992, 1987M02: 73,802",
+      "location": "serie IPC2401 (Tempus3)"
+    },
+    {
+      "id": "1987-03",
+      "value": 31.688,
+      "unit": "índice (base 2025)",
+      "period": "1987",
+      "source": {
+        "title": "Índice de Precios de Consumo (IPC). Nacional, índice general, base 1992 (serie IPC2401)",
+        "publisher": "Instituto Nacional de Estadística (INE)",
+        "url": "https://servicios.ine.es/wstempus/js/ES/DATOS_SERIE/IPC2401?nult=2000",
+        "docId": "IPC2401"
+      },
+      "fetchedAt": "2026-12-10",
+      "confidence": "media",
+      "notes": "Enlazado, como el tramo C de ipc-indice-mensual: índice base 1992 por el coeficiente 0.42688121, redondeado a 3 decimales.",
+      "quote": "Base 1992, 1987M03: 74,231",
+      "location": "serie IPC2401 (Tempus3)"
+    },
+    {
+      "id": "1987-04",
+      "value": 31.76,
+      "unit": "índice (base 2025)",
+      "period": "1987",
+      "source": {
+        "title": "Índice de Precios de Consumo (IPC). Nacional, índice general, base 1992 (serie IPC2401)",
+        "publisher": "Instituto Nacional de Estadística (INE)",
+        "url": "https://servicios.ine.es/wstempus/js/ES/DATOS_SERIE/IPC2401?nult=2000",
+        "docId": "IPC2401"
+      },
+      "fetchedAt": "2026-12-10",
+      "confidence": "media",
+      "notes": "Enlazado, como el tramo C de ipc-indice-mensual: índice base 1992 por el coeficiente 0.42688121, redondeado a 3 decimales.",
+      "quote": "Base 1992, 1987M04: 74,399",
+      "location": "serie IPC2401 (Tempus3)"
+    },
+    {
+      "id": "1987-05",
+      "value": 31.72,
+      "unit": "índice (base 2025)",
+      "period": "1987",
+      "source": {
+        "title": "Índice de Precios de Consumo (IPC). Nacional, índice general, base 1992 (serie IPC2401)",
+        "publisher": "Instituto Nacional de Estadística (INE)",
+        "url": "https://servicios.ine.es/wstempus/js/ES/DATOS_SERIE/IPC2401?nult=2000",
+        "docId": "IPC2401"
+      },
+      "fetchedAt": "2026-12-10",
+      "confidence": "media",
+      "notes": "Enlazado, como el tramo C de ipc-indice-mensual: índice base 1992 por el coeficiente 0.42688121, redondeado a 3 decimales.",
+      "quote": "Base 1992, 1987M05: 74,307",
+      "location": "serie IPC2401 (Tempus3)"
+    },
+    {
+      "id": "1987-06",
+      "value": 31.728,
+      "unit": "índice (base 2025)",
+      "period": "1987",
+      "source": {
+        "title": "Índice de Precios de Consumo (IPC). Nacional, índice general, base 1992 (serie IPC2401)",
+        "publisher": "Instituto Nacional de Estadística (INE)",
+        "url": "https://servicios.ine.es/wstempus/js/ES/DATOS_SERIE/IPC2401?nult=2000",
+        "docId": "IPC2401"
+      },
+      "fetchedAt": "2026-12-10",
+      "confidence": "media",
+      "notes": "Enlazado, como el tramo C de ipc-indice-mensual: índice base 1992 por el coeficiente 0.42688121, redondeado a 3 decimales.",
+      "quote": "Base 1992, 1987M06: 74,325",
+      "location": "serie IPC2401 (Tempus3)"
+    },
+    {
+      "id": "1987-07",
+      "value": 32.049,
+      "unit": "índice (base 2025)",
+      "period": "1987",
+      "source": {
+        "title": "Índice de Precios de Consumo (IPC). Nacional, índice general, base 1992 (serie IPC2401)",
+        "publisher": "Instituto Nacional de Estadística (INE)",
+        "url": "https://servicios.ine.es/wstempus/js/ES/DATOS_SERIE/IPC2401?nult=2000",
+        "docId": "IPC2401"
+      },
+      "fetchedAt": "2026-12-10",
+      "confidence": "media",
+      "notes": "Enlazado, como el tramo C de ipc-indice-mensual: índice base 1992 por el coeficiente 0.42688121, redondeado a 3 decimales.",
+      "quote": "Base 1992, 1987M07: 75,078",
+      "location": "serie IPC2401 (Tempus3)"
+    },
+    {
+      "id": "1987-08",
+      "value": 32.035,
+      "unit": "índice (base 2025)",
+      "period": "1987",
+      "source": {
+        "title": "Índice de Precios de Consumo (IPC). Nacional, índice general, base 1992 (serie IPC2401)",
+        "publisher": "Instituto Nacional de Estadística (INE)",
+        "url": "https://servicios.ine.es/wstempus/js/ES/DATOS_SERIE/IPC2401?nult=2000",
+        "docId": "IPC2401"
+      },
+      "fetchedAt": "2026-12-10",
+      "confidence": "media",
+      "notes": "Enlazado, como el tramo C de ipc-indice-mensual: índice base 1992 por el coeficiente 0.42688121, redondeado a 3 decimales.",
+      "quote": "Base 1992, 1987M08: 75,045",
+      "location": "serie IPC2401 (Tempus3)"
+    },
+    {
+      "id": "1987-09",
+      "value": 32.331,
+      "unit": "índice (base 2025)",
+      "period": "1987",
+      "source": {
+        "title": "Índice de Precios de Consumo (IPC). Nacional, índice general, base 1992 (serie IPC2401)",
+        "publisher": "Instituto Nacional de Estadística (INE)",
+        "url": "https://servicios.ine.es/wstempus/js/ES/DATOS_SERIE/IPC2401?nult=2000",
+        "docId": "IPC2401"
+      },
+      "fetchedAt": "2026-12-10",
+      "confidence": "media",
+      "notes": "Enlazado, como el tramo C de ipc-indice-mensual: índice base 1992 por el coeficiente 0.42688121, redondeado a 3 decimales.",
+      "quote": "Base 1992, 1987M09: 75,737",
+      "location": "serie IPC2401 (Tempus3)"
+    },
+    {
+      "id": "1987-10",
+      "value": 32.523,
+      "unit": "índice (base 2025)",
+      "period": "1987",
+      "source": {
+        "title": "Índice de Precios de Consumo (IPC). Nacional, índice general, base 1992 (serie IPC2401)",
+        "publisher": "Instituto Nacional de Estadística (INE)",
+        "url": "https://servicios.ine.es/wstempus/js/ES/DATOS_SERIE/IPC2401?nult=2000",
+        "docId": "IPC2401"
+      },
+      "fetchedAt": "2026-12-10",
+      "confidence": "media",
+      "notes": "Enlazado, como el tramo C de ipc-indice-mensual: índice base 1992 por el coeficiente 0.42688121, redondeado a 3 decimales.",
+      "quote": "Base 1992, 1987M10: 76,187",
+      "location": "serie IPC2401 (Tempus3)"
+    },
+    {
+      "id": "1987-11",
+      "value": 32.448,
+      "unit": "índice (base 2025)",
+      "period": "1987",
+      "source": {
+        "title": "Índice de Precios de Consumo (IPC). Nacional, índice general, base 1992 (serie IPC2401)",
+        "publisher": "Instituto Nacional de Estadística (INE)",
+        "url": "https://servicios.ine.es/wstempus/js/ES/DATOS_SERIE/IPC2401?nult=2000",
+        "docId": "IPC2401"
+      },
+      "fetchedAt": "2026-12-10",
+      "confidence": "media",
+      "notes": "Enlazado, como el tramo C de ipc-indice-mensual: índice base 1992 por el coeficiente 0.42688121, redondeado a 3 decimales.",
+      "quote": "Base 1992, 1987M11: 76,012",
+      "location": "serie IPC2401 (Tempus3)"
+    },
+    {
+      "id": "1987-12",
+      "value": 32.564,
+      "unit": "índice (base 2025)",
+      "period": "1987",
+      "source": {
+        "title": "Índice de Precios de Consumo (IPC). Nacional, índice general, base 1992 (serie IPC2401)",
+        "publisher": "Instituto Nacional de Estadística (INE)",
+        "url": "https://servicios.ine.es/wstempus/js/ES/DATOS_SERIE/IPC2401?nult=2000",
+        "docId": "IPC2401"
+      },
+      "fetchedAt": "2026-12-10",
+      "confidence": "media",
+      "notes": "Enlazado, como el tramo C de ipc-indice-mensual: índice base 1992 por el coeficiente 0.42688121, redondeado a 3 decimales.",
+      "quote": "Base 1992, 1987M12: 76,284",
+      "location": "serie IPC2401 (Tempus3)"
+    },
+    {
+      "id": "1988-01",
+      "value": 32.771,
+      "unit": "índice (base 2025)",
+      "period": "1988",
+      "source": {
+        "title": "Índice de Precios de Consumo (IPC). Nacional, índice general, base 1992 (serie IPC2401)",
+        "publisher": "Instituto Nacional de Estadística (INE)",
+        "url": "https://servicios.ine.es/wstempus/js/ES/DATOS_SERIE/IPC2401?nult=2000",
+        "docId": "IPC2401"
+      },
+      "fetchedAt": "2026-12-10",
+      "confidence": "media",
+      "notes": "Enlazado, como el tramo C de ipc-indice-mensual: índice base 1992 por el coeficiente 0.42688121, redondeado a 3 decimales.",
+      "quote": "Base 1992, 1988M01: 76,768",
+      "location": "serie IPC2401 (Tempus3)"
+    },
+    {
+      "id": "1988-02",
+      "value": 32.86,
+      "unit": "índice (base 2025)",
+      "period": "1988",
+      "source": {
+        "title": "Índice de Precios de Consumo (IPC). Nacional, índice general, base 1992 (serie IPC2401)",
+        "publisher": "Instituto Nacional de Estadística (INE)",
+        "url": "https://servicios.ine.es/wstempus/js/ES/DATOS_SERIE/IPC2401?nult=2000",
+        "docId": "IPC2401"
+      },
+      "fetchedAt": "2026-12-10",
+      "confidence": "media",
+      "notes": "Enlazado, como el tramo C de ipc-indice-mensual: índice base 1992 por el coeficiente 0.42688121, redondeado a 3 decimales.",
+      "quote": "Base 1992, 1988M02: 76,978",
+      "location": "serie IPC2401 (Tempus3)"
+    },
+    {
+      "id": "1988-03",
+      "value": 33.099,
+      "unit": "índice (base 2025)",
+      "period": "1988",
+      "source": {
+        "title": "Índice de Precios de Consumo (IPC). Nacional, índice general, base 1992 (serie IPC2401)",
+        "publisher": "Instituto Nacional de Estadística (INE)",
+        "url": "https://servicios.ine.es/wstempus/js/ES/DATOS_SERIE/IPC2401?nult=2000",
+        "docId": "IPC2401"
+      },
+      "fetchedAt": "2026-12-10",
+      "confidence": "media",
+      "notes": "Enlazado, como el tramo C de ipc-indice-mensual: índice base 1992 por el coeficiente 0.42688121, redondeado a 3 decimales.",
+      "quote": "Base 1992, 1988M03: 77,536",
+      "location": "serie IPC2401 (Tempus3)"
+    },
+    {
+      "id": "1988-04",
+      "value": 32.983,
+      "unit": "índice (base 2025)",
+      "period": "1988",
+      "source": {
+        "title": "Índice de Precios de Consumo (IPC). Nacional, índice general, base 1992 (serie IPC2401)",
+        "publisher": "Instituto Nacional de Estadística (INE)",
+        "url": "https://servicios.ine.es/wstempus/js/ES/DATOS_SERIE/IPC2401?nult=2000",
+        "docId": "IPC2401"
+      },
+      "fetchedAt": "2026-12-10",
+      "confidence": "media",
+      "notes": "Enlazado, como el tramo C de ipc-indice-mensual: índice base 1992 por el coeficiente 0.42688121, redondeado a 3 decimales.",
+      "quote": "Base 1992, 1988M04: 77,266",
+      "location": "serie IPC2401 (Tempus3)"
+    },
+    {
+      "id": "1988-05",
+      "value": 32.982,
+      "unit": "índice (base 2025)",
+      "period": "1988",
+      "source": {
+        "title": "Índice de Precios de Consumo (IPC). Nacional, índice general, base 1992 (serie IPC2401)",
+        "publisher": "Instituto Nacional de Estadística (INE)",
+        "url": "https://servicios.ine.es/wstempus/js/ES/DATOS_SERIE/IPC2401?nult=2000",
+        "docId": "IPC2401"
+      },
+      "fetchedAt": "2026-12-10",
+      "confidence": "media",
+      "notes": "Enlazado, como el tramo C de ipc-indice-mensual: índice base 1992 por el coeficiente 0.42688121, redondeado a 3 decimales.",
+      "quote": "Base 1992, 1988M05: 77,262",
+      "location": "serie IPC2401 (Tempus3)"
+    },
+    {
+      "id": "1988-06",
+      "value": 33.11,
+      "unit": "índice (base 2025)",
+      "period": "1988",
+      "source": {
+        "title": "Índice de Precios de Consumo (IPC). Nacional, índice general, base 1992 (serie IPC2401)",
+        "publisher": "Instituto Nacional de Estadística (INE)",
+        "url": "https://servicios.ine.es/wstempus/js/ES/DATOS_SERIE/IPC2401?nult=2000",
+        "docId": "IPC2401"
+      },
+      "fetchedAt": "2026-12-10",
+      "confidence": "media",
+      "notes": "Enlazado, como el tramo C de ipc-indice-mensual: índice base 1992 por el coeficiente 0.42688121, redondeado a 3 decimales.",
+      "quote": "Base 1992, 1988M06: 77,562",
+      "location": "serie IPC2401 (Tempus3)"
+    },
+    {
+      "id": "1988-07",
+      "value": 33.547,
+      "unit": "índice (base 2025)",
+      "period": "1988",
+      "source": {
+        "title": "Índice de Precios de Consumo (IPC). Nacional, índice general, base 1992 (serie IPC2401)",
+        "publisher": "Instituto Nacional de Estadística (INE)",
+        "url": "https://servicios.ine.es/wstempus/js/ES/DATOS_SERIE/IPC2401?nult=2000",
+        "docId": "IPC2401"
+      },
+      "fetchedAt": "2026-12-10",
+      "confidence": "media",
+      "notes": "Enlazado, como el tramo C de ipc-indice-mensual: índice base 1992 por el coeficiente 0.42688121, redondeado a 3 decimales.",
+      "quote": "Base 1992, 1988M07: 78,586",
+      "location": "serie IPC2401 (Tempus3)"
+    },
+    {
+      "id": "1988-08",
+      "value": 33.879,
+      "unit": "índice (base 2025)",
+      "period": "1988",
+      "source": {
+        "title": "Índice de Precios de Consumo (IPC). Nacional, índice general, base 1992 (serie IPC2401)",
+        "publisher": "Instituto Nacional de Estadística (INE)",
+        "url": "https://servicios.ine.es/wstempus/js/ES/DATOS_SERIE/IPC2401?nult=2000",
+        "docId": "IPC2401"
+      },
+      "fetchedAt": "2026-12-10",
+      "confidence": "media",
+      "notes": "Enlazado, como el tramo C de ipc-indice-mensual: índice base 1992 por el coeficiente 0.42688121, redondeado a 3 decimales.",
+      "quote": "Base 1992, 1988M08: 79,363",
+      "location": "serie IPC2401 (Tempus3)"
+    },
+    {
+      "id": "1988-09",
+      "value": 34.176,
+      "unit": "índice (base 2025)",
+      "period": "1988",
+      "source": {
+        "title": "Índice de Precios de Consumo (IPC). Nacional, índice general, base 1992 (serie IPC2401)",
+        "publisher": "Instituto Nacional de Estadística (INE)",
+        "url": "https://servicios.ine.es/wstempus/js/ES/DATOS_SERIE/IPC2401?nult=2000",
+        "docId": "IPC2401"
+      },
+      "fetchedAt": "2026-12-10",
+      "confidence": "media",
+      "notes": "Enlazado, como el tramo C de ipc-indice-mensual: índice base 1992 por el coeficiente 0.42688121, redondeado a 3 decimales.",
+      "quote": "Base 1992, 1988M09: 80,06",
+      "location": "serie IPC2401 (Tempus3)"
+    },
+    {
+      "id": "1988-10",
+      "value": 34.215,
+      "unit": "índice (base 2025)",
+      "period": "1988",
+      "source": {
+        "title": "Índice de Precios de Consumo (IPC). Nacional, índice general, base 1992 (serie IPC2401)",
+        "publisher": "Instituto Nacional de Estadística (INE)",
+        "url": "https://servicios.ine.es/wstempus/js/ES/DATOS_SERIE/IPC2401?nult=2000",
+        "docId": "IPC2401"
+      },
+      "fetchedAt": "2026-12-10",
+      "confidence": "media",
+      "notes": "Enlazado, como el tramo C de ipc-indice-mensual: índice base 1992 por el coeficiente 0.42688121, redondeado a 3 decimales.",
+      "quote": "Base 1992, 1988M10: 80,15",
+      "location": "serie IPC2401 (Tempus3)"
+    },
+    {
+      "id": "1988-11",
+      "value": 34.195,
+      "unit": "índice (base 2025)",
+      "period": "1988",
+      "source": {
+        "title": "Índice de Precios de Consumo (IPC). Nacional, índice general, base 1992 (serie IPC2401)",
+        "publisher": "Instituto Nacional de Estadística (INE)",
+        "url": "https://servicios.ine.es/wstempus/js/ES/DATOS_SERIE/IPC2401?nult=2000",
+        "docId": "IPC2401"
+      },
+      "fetchedAt": "2026-12-10",
+      "confidence": "media",
+      "notes": "Enlazado, como el tramo C de ipc-indice-mensual: índice base 1992 por el coeficiente 0.42688121, redondeado a 3 decimales.",
+      "quote": "Base 1992, 1988M11: 80,105",
+      "location": "serie IPC2401 (Tempus3)"
+    },
+    {
+      "id": "1988-12",
+      "value": 34.467,
+      "unit": "índice (base 2025)",
+      "period": "1988",
+      "source": {
+        "title": "Índice de Precios de Consumo (IPC). Nacional, índice general, base 1992 (serie IPC2401)",
+        "publisher": "Instituto Nacional de Estadística (INE)",
+        "url": "https://servicios.ine.es/wstempus/js/ES/DATOS_SERIE/IPC2401?nult=2000",
+        "docId": "IPC2401"
+      },
+      "fetchedAt": "2026-12-10",
+      "confidence": "media",
+      "notes": "Enlazado, como el tramo C de ipc-indice-mensual: índice base 1992 por el coeficiente 0.42688121, redondeado a 3 decimales.",
+      "quote": "Base 1992, 1988M12: 80,742",
+      "location": "serie IPC2401 (Tempus3)"
+    },
+    {
+      "id": "1989-01",
+      "value": 34.868,
+      "unit": "índice (base 2025)",
+      "period": "1989",
+      "source": {
+        "title": "Índice de Precios de Consumo (IPC). Nacional, índice general, base 1992 (serie IPC2401)",
+        "publisher": "Instituto Nacional de Estadística (INE)",
+        "url": "https://servicios.ine.es/wstempus/js/ES/DATOS_SERIE/IPC2401?nult=2000",
+        "docId": "IPC2401"
+      },
+      "fetchedAt": "2026-12-10",
+      "confidence": "media",
+      "notes": "Enlazado, como el tramo C de ipc-indice-mensual: índice base 1992 por el coeficiente 0.42688121, redondeado a 3 decimales.",
+      "quote": "Base 1992, 1989M01: 81,68",
+      "location": "serie IPC2401 (Tempus3)"
+    },
+    {
+      "id": "1989-02",
+      "value": 34.892,
+      "unit": "índice (base 2025)",
+      "period": "1989",
+      "source": {
+        "title": "Índice de Precios de Consumo (IPC). Nacional, índice general, base 1992 (serie IPC2401)",
+        "publisher": "Instituto Nacional de Estadística (INE)",
+        "url": "https://servicios.ine.es/wstempus/js/ES/DATOS_SERIE/IPC2401?nult=2000",
+        "docId": "IPC2401"
+      },
+      "fetchedAt": "2026-12-10",
+      "confidence": "media",
+      "notes": "Enlazado, como el tramo C de ipc-indice-mensual: índice base 1992 por el coeficiente 0.42688121, redondeado a 3 decimales.",
+      "quote": "Base 1992, 1989M02: 81,738",
+      "location": "serie IPC2401 (Tempus3)"
+    },
+    {
+      "id": "1989-03",
+      "value": 35.115,
+      "unit": "índice (base 2025)",
+      "period": "1989",
+      "source": {
+        "title": "Índice de Precios de Consumo (IPC). Nacional, índice general, base 1992 (serie IPC2401)",
+        "publisher": "Instituto Nacional de Estadística (INE)",
+        "url": "https://servicios.ine.es/wstempus/js/ES/DATOS_SERIE/IPC2401?nult=2000",
+        "docId": "IPC2401"
+      },
+      "fetchedAt": "2026-12-10",
+      "confidence": "media",
+      "notes": "Enlazado, como el tramo C de ipc-indice-mensual: índice base 1992 por el coeficiente 0.42688121, redondeado a 3 decimales.",
+      "quote": "Base 1992, 1989M03: 82,26",
+      "location": "serie IPC2401 (Tempus3)"
+    },
+    {
+      "id": "1989-04",
+      "value": 35.21,
+      "unit": "índice (base 2025)",
+      "period": "1989",
+      "source": {
+        "title": "Índice de Precios de Consumo (IPC). Nacional, índice general, base 1992 (serie IPC2401)",
+        "publisher": "Instituto Nacional de Estadística (INE)",
+        "url": "https://servicios.ine.es/wstempus/js/ES/DATOS_SERIE/IPC2401?nult=2000",
+        "docId": "IPC2401"
+      },
+      "fetchedAt": "2026-12-10",
+      "confidence": "media",
+      "notes": "Enlazado, como el tramo C de ipc-indice-mensual: índice base 1992 por el coeficiente 0.42688121, redondeado a 3 decimales.",
+      "quote": "Base 1992, 1989M04: 82,481",
+      "location": "serie IPC2401 (Tempus3)"
+    },
+    {
+      "id": "1989-05",
+      "value": 35.26,
+      "unit": "índice (base 2025)",
+      "period": "1989",
+      "source": {
+        "title": "Índice de Precios de Consumo (IPC). Nacional, índice general, base 1992 (serie IPC2401)",
+        "publisher": "Instituto Nacional de Estadística (INE)",
+        "url": "https://servicios.ine.es/wstempus/js/ES/DATOS_SERIE/IPC2401?nult=2000",
+        "docId": "IPC2401"
+      },
+      "fetchedAt": "2026-12-10",
+      "confidence": "media",
+      "notes": "Enlazado, como el tramo C de ipc-indice-mensual: índice base 1992 por el coeficiente 0.42688121, redondeado a 3 decimales.",
+      "quote": "Base 1992, 1989M05: 82,598",
+      "location": "serie IPC2401 (Tempus3)"
+    },
+    {
+      "id": "1989-06",
+      "value": 35.452,
+      "unit": "índice (base 2025)",
+      "period": "1989",
+      "source": {
+        "title": "Índice de Precios de Consumo (IPC). Nacional, índice general, base 1992 (serie IPC2401)",
+        "publisher": "Instituto Nacional de Estadística (INE)",
+        "url": "https://servicios.ine.es/wstempus/js/ES/DATOS_SERIE/IPC2401?nult=2000",
+        "docId": "IPC2401"
+      },
+      "fetchedAt": "2026-12-10",
+      "confidence": "media",
+      "notes": "Enlazado, como el tramo C de ipc-indice-mensual: índice base 1992 por el coeficiente 0.42688121, redondeado a 3 decimales.",
+      "quote": "Base 1992, 1989M06: 83,048",
+      "location": "serie IPC2401 (Tempus3)"
+    },
+    {
+      "id": "1989-07",
+      "value": 36.027,
+      "unit": "índice (base 2025)",
+      "period": "1989",
+      "source": {
+        "title": "Índice de Precios de Consumo (IPC). Nacional, índice general, base 1992 (serie IPC2401)",
+        "publisher": "Instituto Nacional de Estadística (INE)",
+        "url": "https://servicios.ine.es/wstempus/js/ES/DATOS_SERIE/IPC2401?nult=2000",
+        "docId": "IPC2401"
+      },
+      "fetchedAt": "2026-12-10",
+      "confidence": "media",
+      "notes": "Enlazado, como el tramo C de ipc-indice-mensual: índice base 1992 por el coeficiente 0.42688121, redondeado a 3 decimales.",
+      "quote": "Base 1992, 1989M07: 84,396",
+      "location": "serie IPC2401 (Tempus3)"
+    },
+    {
+      "id": "1989-08",
+      "value": 36.11,
+      "unit": "índice (base 2025)",
+      "period": "1989",
+      "source": {
+        "title": "Índice de Precios de Consumo (IPC). Nacional, índice general, base 1992 (serie IPC2401)",
+        "publisher": "Instituto Nacional de Estadística (INE)",
+        "url": "https://servicios.ine.es/wstempus/js/ES/DATOS_SERIE/IPC2401?nult=2000",
+        "docId": "IPC2401"
+      },
+      "fetchedAt": "2026-12-10",
+      "confidence": "media",
+      "notes": "Enlazado, como el tramo C de ipc-indice-mensual: índice base 1992 por el coeficiente 0.42688121, redondeado a 3 decimales.",
+      "quote": "Base 1992, 1989M08: 84,59",
+      "location": "serie IPC2401 (Tempus3)"
+    },
+    {
+      "id": "1989-09",
+      "value": 36.492,
+      "unit": "índice (base 2025)",
+      "period": "1989",
+      "source": {
+        "title": "Índice de Precios de Consumo (IPC). Nacional, índice general, base 1992 (serie IPC2401)",
+        "publisher": "Instituto Nacional de Estadística (INE)",
+        "url": "https://servicios.ine.es/wstempus/js/ES/DATOS_SERIE/IPC2401?nult=2000",
+        "docId": "IPC2401"
+      },
+      "fetchedAt": "2026-12-10",
+      "confidence": "media",
+      "notes": "Enlazado, como el tramo C de ipc-indice-mensual: índice base 1992 por el coeficiente 0.42688121, redondeado a 3 decimales.",
+      "quote": "Base 1992, 1989M09: 85,485",
+      "location": "serie IPC2401 (Tempus3)"
+    },
+    {
+      "id": "1989-10",
+      "value": 36.639,
+      "unit": "índice (base 2025)",
+      "period": "1989",
+      "source": {
+        "title": "Índice de Precios de Consumo (IPC). Nacional, índice general, base 1992 (serie IPC2401)",
+        "publisher": "Instituto Nacional de Estadística (INE)",
+        "url": "https://servicios.ine.es/wstempus/js/ES/DATOS_SERIE/IPC2401?nult=2000",
+        "docId": "IPC2401"
+      },
+      "fetchedAt": "2026-12-10",
+      "confidence": "media",
+      "notes": "Enlazado, como el tramo C de ipc-indice-mensual: índice base 1992 por el coeficiente 0.42688121, redondeado a 3 decimales.",
+      "quote": "Base 1992, 1989M10: 85,83",
+      "location": "serie IPC2401 (Tempus3)"
+    },
+    {
+      "id": "1989-11",
+      "value": 36.699,
+      "unit": "índice (base 2025)",
+      "period": "1989",
+      "source": {
+        "title": "Índice de Precios de Consumo (IPC). Nacional, índice general, base 1992 (serie IPC2401)",
+        "publisher": "Instituto Nacional de Estadística (INE)",
+        "url": "https://servicios.ine.es/wstempus/js/ES/DATOS_SERIE/IPC2401?nult=2000",
+        "docId": "IPC2401"
+      },
+      "fetchedAt": "2026-12-10",
+      "confidence": "media",
+      "notes": "Enlazado, como el tramo C de ipc-indice-mensual: índice base 1992 por el coeficiente 0.42688121, redondeado a 3 decimales.",
+      "quote": "Base 1992, 1989M11: 85,969",
+      "location": "serie IPC2401 (Tempus3)"
+    },
+    {
+      "id": "1989-12",
+      "value": 36.842,
+      "unit": "índice (base 2025)",
+      "period": "1989",
+      "source": {
+        "title": "Índice de Precios de Consumo (IPC). Nacional, índice general, base 1992 (serie IPC2401)",
+        "publisher": "Instituto Nacional de Estadística (INE)",
+        "url": "https://servicios.ine.es/wstempus/js/ES/DATOS_SERIE/IPC2401?nult=2000",
+        "docId": "IPC2401"
+      },
+      "fetchedAt": "2026-12-10",
+      "confidence": "media",
+      "notes": "Enlazado, como el tramo C de ipc-indice-mensual: índice base 1992 por el coeficiente 0.42688121, redondeado a 3 decimales.",
+      "quote": "Base 1992, 1989M12: 86,304",
+      "location": "serie IPC2401 (Tempus3)"
+    },
+    {
+      "id": "1990-01",
+      "value": 37.2,
+      "unit": "índice (base 2025)",
+      "period": "1990",
+      "source": {
+        "title": "Índice de Precios de Consumo (IPC). Nacional, índice general, base 1992 (serie IPC2401)",
+        "publisher": "Instituto Nacional de Estadística (INE)",
+        "url": "https://servicios.ine.es/wstempus/js/ES/DATOS_SERIE/IPC2401?nult=2000",
+        "docId": "IPC2401"
+      },
+      "fetchedAt": "2026-12-10",
+      "confidence": "media",
+      "notes": "Enlazado, como el tramo C de ipc-indice-mensual: índice base 1992 por el coeficiente 0.42688121, redondeado a 3 decimales.",
+      "quote": "Base 1992, 1990M01: 87,144",
+      "location": "serie IPC2401 (Tempus3)"
+    },
+    {
+      "id": "1990-02",
+      "value": 37.436,
+      "unit": "índice (base 2025)",
+      "period": "1990",
+      "source": {
+        "title": "Índice de Precios de Consumo (IPC). Nacional, índice general, base 1992 (serie IPC2401)",
+        "publisher": "Instituto Nacional de Estadística (INE)",
+        "url": "https://servicios.ine.es/wstempus/js/ES/DATOS_SERIE/IPC2401?nult=2000",
+        "docId": "IPC2401"
+      },
+      "fetchedAt": "2026-12-10",
+      "confidence": "media",
+      "notes": "Enlazado, como el tramo C de ipc-indice-mensual: índice base 1992 por el coeficiente 0.42688121, redondeado a 3 decimales.",
+      "quote": "Base 1992, 1990M02: 87,697",
+      "location": "serie IPC2401 (Tempus3)"
+    },
+    {
+      "id": "1990-03",
+      "value": 37.573,
+      "unit": "índice (base 2025)",
+      "period": "1990",
+      "source": {
+        "title": "Índice de Precios de Consumo (IPC). Nacional, índice general, base 1992 (serie IPC2401)",
+        "publisher": "Instituto Nacional de Estadística (INE)",
+        "url": "https://servicios.ine.es/wstempus/js/ES/DATOS_SERIE/IPC2401?nult=2000",
+        "docId": "IPC2401"
+      },
+      "fetchedAt": "2026-12-10",
+      "confidence": "media",
+      "notes": "Enlazado, como el tramo C de ipc-indice-mensual: índice base 1992 por el coeficiente 0.42688121, redondeado a 3 decimales.",
+      "quote": "Base 1992, 1990M03: 88,018",
+      "location": "serie IPC2401 (Tempus3)"
+    },
+    {
+      "id": "1990-04",
+      "value": 37.659,
+      "unit": "índice (base 2025)",
+      "period": "1990",
+      "source": {
+        "title": "Índice de Precios de Consumo (IPC). Nacional, índice general, base 1992 (serie IPC2401)",
+        "publisher": "Instituto Nacional de Estadística (INE)",
+        "url": "https://servicios.ine.es/wstempus/js/ES/DATOS_SERIE/IPC2401?nult=2000",
+        "docId": "IPC2401"
+      },
+      "fetchedAt": "2026-12-10",
+      "confidence": "media",
+      "notes": "Enlazado, como el tramo C de ipc-indice-mensual: índice base 1992 por el coeficiente 0.42688121, redondeado a 3 decimales.",
+      "quote": "Base 1992, 1990M04: 88,218",
+      "location": "serie IPC2401 (Tempus3)"
+    },
+    {
+      "id": "1990-05",
+      "value": 37.656,
+      "unit": "índice (base 2025)",
+      "period": "1990",
+      "source": {
+        "title": "Índice de Precios de Consumo (IPC). Nacional, índice general, base 1992 (serie IPC2401)",
+        "publisher": "Instituto Nacional de Estadística (INE)",
+        "url": "https://servicios.ine.es/wstempus/js/ES/DATOS_SERIE/IPC2401?nult=2000",
+        "docId": "IPC2401"
+      },
+      "fetchedAt": "2026-12-10",
+      "confidence": "media",
+      "notes": "Enlazado, como el tramo C de ipc-indice-mensual: índice base 1992 por el coeficiente 0.42688121, redondeado a 3 decimales.",
+      "quote": "Base 1992, 1990M05: 88,211",
+      "location": "serie IPC2401 (Tempus3)"
+    },
+    {
+      "id": "1990-06",
+      "value": 37.772,
+      "unit": "índice (base 2025)",
+      "period": "1990",
+      "source": {
+        "title": "Índice de Precios de Consumo (IPC). Nacional, índice general, base 1992 (serie IPC2401)",
+        "publisher": "Instituto Nacional de Estadística (INE)",
+        "url": "https://servicios.ine.es/wstempus/js/ES/DATOS_SERIE/IPC2401?nult=2000",
+        "docId": "IPC2401"
+      },
+      "fetchedAt": "2026-12-10",
+      "confidence": "media",
+      "notes": "Enlazado, como el tramo C de ipc-indice-mensual: índice base 1992 por el coeficiente 0.42688121, redondeado a 3 decimales.",
+      "quote": "Base 1992, 1990M06: 88,483",
+      "location": "serie IPC2401 (Tempus3)"
+    },
+    {
+      "id": "1990-07",
+      "value": 38.279,
+      "unit": "índice (base 2025)",
+      "period": "1990",
+      "source": {
+        "title": "Índice de Precios de Consumo (IPC). Nacional, índice general, base 1992 (serie IPC2401)",
+        "publisher": "Instituto Nacional de Estadística (INE)",
+        "url": "https://servicios.ine.es/wstempus/js/ES/DATOS_SERIE/IPC2401?nult=2000",
+        "docId": "IPC2401"
+      },
+      "fetchedAt": "2026-12-10",
+      "confidence": "media",
+      "notes": "Enlazado, como el tramo C de ipc-indice-mensual: índice base 1992 por el coeficiente 0.42688121, redondeado a 3 decimales.",
+      "quote": "Base 1992, 1990M07: 89,672",
+      "location": "serie IPC2401 (Tempus3)"
+    },
+    {
+      "id": "1990-08",
+      "value": 38.447,
+      "unit": "índice (base 2025)",
+      "period": "1990",
+      "source": {
+        "title": "Índice de Precios de Consumo (IPC). Nacional, índice general, base 1992 (serie IPC2401)",
+        "publisher": "Instituto Nacional de Estadística (INE)",
+        "url": "https://servicios.ine.es/wstempus/js/ES/DATOS_SERIE/IPC2401?nult=2000",
+        "docId": "IPC2401"
+      },
+      "fetchedAt": "2026-12-10",
+      "confidence": "media",
+      "notes": "Enlazado, como el tramo C de ipc-indice-mensual: índice base 1992 por el coeficiente 0.42688121, redondeado a 3 decimales.",
+      "quote": "Base 1992, 1990M08: 90,065",
+      "location": "serie IPC2401 (Tempus3)"
+    },
+    {
+      "id": "1990-09",
+      "value": 38.852,
+      "unit": "índice (base 2025)",
+      "period": "1990",
+      "source": {
+        "title": "Índice de Precios de Consumo (IPC). Nacional, índice general, base 1992 (serie IPC2401)",
+        "publisher": "Instituto Nacional de Estadística (INE)",
+        "url": "https://servicios.ine.es/wstempus/js/ES/DATOS_SERIE/IPC2401?nult=2000",
+        "docId": "IPC2401"
+      },
+      "fetchedAt": "2026-12-10",
+      "confidence": "media",
+      "notes": "Enlazado, como el tramo C de ipc-indice-mensual: índice base 1992 por el coeficiente 0.42688121, redondeado a 3 decimales.",
+      "quote": "Base 1992, 1990M09: 91,013",
+      "location": "serie IPC2401 (Tempus3)"
+    },
+    {
+      "id": "1990-10",
+      "value": 39.197,
+      "unit": "índice (base 2025)",
+      "period": "1990",
+      "source": {
+        "title": "Índice de Precios de Consumo (IPC). Nacional, índice general, base 1992 (serie IPC2401)",
+        "publisher": "Instituto Nacional de Estadística (INE)",
+        "url": "https://servicios.ine.es/wstempus/js/ES/DATOS_SERIE/IPC2401?nult=2000",
+        "docId": "IPC2401"
+      },
+      "fetchedAt": "2026-12-10",
+      "confidence": "media",
+      "notes": "Enlazado, como el tramo C de ipc-indice-mensual: índice base 1992 por el coeficiente 0.42688121, redondeado a 3 decimales.",
+      "quote": "Base 1992, 1990M10: 91,821",
+      "location": "serie IPC2401 (Tempus3)"
+    },
+    {
+      "id": "1990-11",
+      "value": 39.157,
+      "unit": "índice (base 2025)",
+      "period": "1990",
+      "source": {
+        "title": "Índice de Precios de Consumo (IPC). Nacional, índice general, base 1992 (serie IPC2401)",
+        "publisher": "Instituto Nacional de Estadística (INE)",
+        "url": "https://servicios.ine.es/wstempus/js/ES/DATOS_SERIE/IPC2401?nult=2000",
+        "docId": "IPC2401"
+      },
+      "fetchedAt": "2026-12-10",
+      "confidence": "media",
+      "notes": "Enlazado, como el tramo C de ipc-indice-mensual: índice base 1992 por el coeficiente 0.42688121, redondeado a 3 decimales.",
+      "quote": "Base 1992, 1990M11: 91,729",
+      "location": "serie IPC2401 (Tempus3)"
+    },
+    {
+      "id": "1990-12",
+      "value": 39.254,
+      "unit": "índice (base 2025)",
+      "period": "1990",
+      "source": {
+        "title": "Índice de Precios de Consumo (IPC). Nacional, índice general, base 1992 (serie IPC2401)",
+        "publisher": "Instituto Nacional de Estadística (INE)",
+        "url": "https://servicios.ine.es/wstempus/js/ES/DATOS_SERIE/IPC2401?nult=2000",
+        "docId": "IPC2401"
+      },
+      "fetchedAt": "2026-12-10",
+      "confidence": "media",
+      "notes": "Enlazado, como el tramo C de ipc-indice-mensual: índice base 1992 por el coeficiente 0.42688121, redondeado a 3 decimales.",
+      "quote": "Base 1992, 1990M12: 91,955",
+      "location": "serie IPC2401 (Tempus3)"
+    },
+    {
+      "id": "1991-01",
+      "value": 39.711,
+      "unit": "índice (base 2025)",
+      "period": "1991",
+      "source": {
+        "title": "Índice de Precios de Consumo (IPC). Nacional, índice general, base 1992 (serie IPC2401)",
+        "publisher": "Instituto Nacional de Estadística (INE)",
+        "url": "https://servicios.ine.es/wstempus/js/ES/DATOS_SERIE/IPC2401?nult=2000",
+        "docId": "IPC2401"
+      },
+      "fetchedAt": "2026-12-10",
+      "confidence": "media",
+      "notes": "Enlazado, como el tramo C de ipc-indice-mensual: índice base 1992 por el coeficiente 0.42688121, redondeado a 3 decimales.",
+      "quote": "Base 1992, 1991M01: 93,025",
+      "location": "serie IPC2401 (Tempus3)"
+    },
+    {
+      "id": "1991-02",
+      "value": 39.655,
+      "unit": "índice (base 2025)",
+      "period": "1991",
+      "source": {
+        "title": "Índice de Precios de Consumo (IPC). Nacional, índice general, base 1992 (serie IPC2401)",
+        "publisher": "Instituto Nacional de Estadística (INE)",
+        "url": "https://servicios.ine.es/wstempus/js/ES/DATOS_SERIE/IPC2401?nult=2000",
+        "docId": "IPC2401"
+      },
+      "fetchedAt": "2026-12-10",
+      "confidence": "media",
+      "notes": "Enlazado, como el tramo C de ipc-indice-mensual: índice base 1992 por el coeficiente 0.42688121, redondeado a 3 decimales.",
+      "quote": "Base 1992, 1991M02: 92,895",
+      "location": "serie IPC2401 (Tempus3)"
+    },
+    {
+      "id": "1991-03",
+      "value": 39.784,
+      "unit": "índice (base 2025)",
+      "period": "1991",
+      "source": {
+        "title": "Índice de Precios de Consumo (IPC). Nacional, índice general, base 1992 (serie IPC2401)",
+        "publisher": "Instituto Nacional de Estadística (INE)",
+        "url": "https://servicios.ine.es/wstempus/js/ES/DATOS_SERIE/IPC2401?nult=2000",
+        "docId": "IPC2401"
+      },
+      "fetchedAt": "2026-12-10",
+      "confidence": "media",
+      "notes": "Enlazado, como el tramo C de ipc-indice-mensual: índice base 1992 por el coeficiente 0.42688121, redondeado a 3 decimales.",
+      "quote": "Base 1992, 1991M03: 93,197",
+      "location": "serie IPC2401 (Tempus3)"
+    },
+    {
+      "id": "1991-04",
+      "value": 39.87,
+      "unit": "índice (base 2025)",
+      "period": "1991",
+      "source": {
+        "title": "Índice de Precios de Consumo (IPC). Nacional, índice general, base 1992 (serie IPC2401)",
+        "publisher": "Instituto Nacional de Estadística (INE)",
+        "url": "https://servicios.ine.es/wstempus/js/ES/DATOS_SERIE/IPC2401?nult=2000",
+        "docId": "IPC2401"
+      },
+      "fetchedAt": "2026-12-10",
+      "confidence": "media",
+      "notes": "Enlazado, como el tramo C de ipc-indice-mensual: índice base 1992 por el coeficiente 0.42688121, redondeado a 3 decimales.",
+      "quote": "Base 1992, 1991M04: 93,399",
+      "location": "serie IPC2401 (Tempus3)"
+    },
+    {
+      "id": "1991-05",
+      "value": 39.983,
+      "unit": "índice (base 2025)",
+      "period": "1991",
+      "source": {
+        "title": "Índice de Precios de Consumo (IPC). Nacional, índice general, base 1992 (serie IPC2401)",
+        "publisher": "Instituto Nacional de Estadística (INE)",
+        "url": "https://servicios.ine.es/wstempus/js/ES/DATOS_SERIE/IPC2401?nult=2000",
+        "docId": "IPC2401"
+      },
+      "fetchedAt": "2026-12-10",
+      "confidence": "media",
+      "notes": "Enlazado, como el tramo C de ipc-indice-mensual: índice base 1992 por el coeficiente 0.42688121, redondeado a 3 decimales.",
+      "quote": "Base 1992, 1991M05: 93,664",
+      "location": "serie IPC2401 (Tempus3)"
+    },
+    {
+      "id": "1991-06",
+      "value": 40.099,
+      "unit": "índice (base 2025)",
+      "period": "1991",
+      "source": {
+        "title": "Índice de Precios de Consumo (IPC). Nacional, índice general, base 1992 (serie IPC2401)",
+        "publisher": "Instituto Nacional de Estadística (INE)",
+        "url": "https://servicios.ine.es/wstempus/js/ES/DATOS_SERIE/IPC2401?nult=2000",
+        "docId": "IPC2401"
+      },
+      "fetchedAt": "2026-12-10",
+      "confidence": "media",
+      "notes": "Enlazado, como el tramo C de ipc-indice-mensual: índice base 1992 por el coeficiente 0.42688121, redondeado a 3 decimales.",
+      "quote": "Base 1992, 1991M06: 93,934",
+      "location": "serie IPC2401 (Tempus3)"
+    },
+    {
+      "id": "1991-07",
+      "value": 40.596,
+      "unit": "índice (base 2025)",
+      "period": "1991",
+      "source": {
+        "title": "Índice de Precios de Consumo (IPC). Nacional, índice general, base 1992 (serie IPC2401)",
+        "publisher": "Instituto Nacional de Estadística (INE)",
+        "url": "https://servicios.ine.es/wstempus/js/ES/DATOS_SERIE/IPC2401?nult=2000",
+        "docId": "IPC2401"
+      },
+      "fetchedAt": "2026-12-10",
+      "confidence": "media",
+      "notes": "Enlazado, como el tramo C de ipc-indice-mensual: índice base 1992 por el coeficiente 0.42688121, redondeado a 3 decimales.",
+      "quote": "Base 1992, 1991M07: 95,1",
+      "location": "serie IPC2401 (Tempus3)"
+    },
+    {
+      "id": "1991-08",
+      "value": 40.747,
+      "unit": "índice (base 2025)",
+      "period": "1991",
+      "source": {
+        "title": "Índice de Precios de Consumo (IPC). Nacional, índice general, base 1992 (serie IPC2401)",
+        "publisher": "Instituto Nacional de Estadística (INE)",
+        "url": "https://servicios.ine.es/wstempus/js/ES/DATOS_SERIE/IPC2401?nult=2000",
+        "docId": "IPC2401"
+      },
+      "fetchedAt": "2026-12-10",
+      "confidence": "media",
+      "notes": "Enlazado, como el tramo C de ipc-indice-mensual: índice base 1992 por el coeficiente 0.42688121, redondeado a 3 decimales.",
+      "quote": "Base 1992, 1991M08: 95,453",
+      "location": "serie IPC2401 (Tempus3)"
+    },
+    {
+      "id": "1991-09",
+      "value": 41.08,
+      "unit": "índice (base 2025)",
+      "period": "1991",
+      "source": {
+        "title": "Índice de Precios de Consumo (IPC). Nacional, índice general, base 1992 (serie IPC2401)",
+        "publisher": "Instituto Nacional de Estadística (INE)",
+        "url": "https://servicios.ine.es/wstempus/js/ES/DATOS_SERIE/IPC2401?nult=2000",
+        "docId": "IPC2401"
+      },
+      "fetchedAt": "2026-12-10",
+      "confidence": "media",
+      "notes": "Enlazado, como el tramo C de ipc-indice-mensual: índice base 1992 por el coeficiente 0.42688121, redondeado a 3 decimales.",
+      "quote": "Base 1992, 1991M09: 96,233",
+      "location": "serie IPC2401 (Tempus3)"
+    },
+    {
+      "id": "1991-10",
+      "value": 41.338,
+      "unit": "índice (base 2025)",
+      "period": "1991",
+      "source": {
+        "title": "Índice de Precios de Consumo (IPC). Nacional, índice general, base 1992 (serie IPC2401)",
+        "publisher": "Instituto Nacional de Estadística (INE)",
+        "url": "https://servicios.ine.es/wstempus/js/ES/DATOS_SERIE/IPC2401?nult=2000",
+        "docId": "IPC2401"
+      },
+      "fetchedAt": "2026-12-10",
+      "confidence": "media",
+      "notes": "Enlazado, como el tramo C de ipc-indice-mensual: índice base 1992 por el coeficiente 0.42688121, redondeado a 3 decimales.",
+      "quote": "Base 1992, 1991M10: 96,838",
+      "location": "serie IPC2401 (Tempus3)"
+    },
+    {
+      "id": "1991-11",
+      "value": 41.401,
+      "unit": "índice (base 2025)",
+      "period": "1991",
+      "source": {
+        "title": "Índice de Precios de Consumo (IPC). Nacional, índice general, base 1992 (serie IPC2401)",
+        "publisher": "Instituto Nacional de Estadística (INE)",
+        "url": "https://servicios.ine.es/wstempus/js/ES/DATOS_SERIE/IPC2401?nult=2000",
+        "docId": "IPC2401"
+      },
+      "fetchedAt": "2026-12-10",
+      "confidence": "media",
+      "notes": "Enlazado, como el tramo C de ipc-indice-mensual: índice base 1992 por el coeficiente 0.42688121, redondeado a 3 decimales.",
+      "quote": "Base 1992, 1991M11: 96,985",
+      "location": "serie IPC2401 (Tempus3)"
+    },
+    {
+      "id": "1991-12",
+      "value": 41.424,
+      "unit": "índice (base 2025)",
+      "period": "1991",
+      "source": {
+        "title": "Índice de Precios de Consumo (IPC). Nacional, índice general, base 1992 (serie IPC2401)",
+        "publisher": "Instituto Nacional de Estadística (INE)",
+        "url": "https://servicios.ine.es/wstempus/js/ES/DATOS_SERIE/IPC2401?nult=2000",
+        "docId": "IPC2401"
+      },
+      "fetchedAt": "2026-12-10",
+      "confidence": "media",
+      "notes": "Enlazado, como el tramo C de ipc-indice-mensual: índice base 1992 por el coeficiente 0.42688121, redondeado a 3 decimales.",
+      "quote": "Base 1992, 1991M12: 97,038",
+      "location": "serie IPC2401 (Tempus3)"
+    }
+  ]
+}
