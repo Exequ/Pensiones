@@ -13,10 +13,38 @@ import { ZONA_PERMITIDA, familiasExentasEn, vozEn } from '../../scripts/lib/voz.
 import { App } from '../App';
 import { esperarDiferidos } from '../test/diferidos';
 import { SECCIONES } from '../modules/secciones';
+import { escribirEnlace } from '../modules/tu-pension/enlace';
+import { FORMULARIO_BASE } from '../modules/tu-pension/pruebas';
 
 afterEach(() => {
   cleanup();
 });
+
+/**
+ * Jubilación anticipada y demorada de «Tu pensión» (Fase RS): enlaces que calculan el resultado, con
+ * su bloque de modalidad, el gráfico por edad y los desplegables.
+ */
+const ENLACES_MODALIDAD: readonly string[] = (
+  [
+    ['anticipada-voluntaria', '64', '0'],
+    ['anticipada-involuntaria', '63', '0'],
+    ['demorada', '67', '0'],
+  ] as const
+).map(
+  ([modalidad, edadAnios, edadMeses]) =>
+    `/tu-pension${escribirEnlace({
+      ...FORMULARIO_BASE,
+      nacimientoMes: '6',
+      nacimientoAnio: '1964',
+      inicioMes: '1',
+      inicioAnio: '1986',
+      modalidad,
+      edadAnios,
+      edadMeses,
+      mesesDemandante: modalidad === 'anticipada-involuntaria' ? '6' : '',
+      ceseCausaTasada: modalidad === 'anticipada-involuntaria' ? 'si' : '',
+    })}`,
+);
 
 /** Rutas de la web, con las tres variantes de «Tu pensión» (p=inc, p=viu, p=orf). */
 const RUTAS: readonly string[] = [
@@ -25,6 +53,7 @@ const RUTAS: readonly string[] = [
   '/tu-pension?v=1&p=inc',
   '/tu-pension?v=1&p=viu&hc=2026-03',
   '/tu-pension?v=1&p=orf&hc=2026-03',
+  ...ENLACES_MODALIDAD,
   '/fuentes',
   '/cambios',
   '/diseno',

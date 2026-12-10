@@ -1,4 +1,5 @@
 import { forwardRef, type ReactNode } from 'react';
+import { Collapsible } from '../../components/Collapsible';
 import { DataTable } from '../../components/DataTable';
 import type { BasesPeriodoCalculo } from '../../engine/jubilacion/tipos';
 import { GraficoBases } from './GraficoBases';
@@ -32,13 +33,53 @@ interface ResultadoProps {
   aviso?: ReactNode;
   /** Nota que explica por qué no hay gráfico de bases (cuando el motor no las expone). */
   notaSinBases?: string | undefined;
+  /**
+   * Bloque de la modalidad de jubilación (Fase RS), justo después de las cifras. Con él, los
+   * requisitos y los pasos del cálculo van en desplegables cerrados (criterio de texto mínimo).
+   */
+  modalidad?: ReactNode;
 }
 
 /** Cifras principales, requisitos y explicación paso a paso. */
 export const Resultado = forwardRef<HTMLHeadingElement, ResultadoProps>(function Resultado(
-  { modelo, ipcUsado, bases, comparacion, aviso, notaSinBases },
+  { modelo, ipcUsado, bases, comparacion, aviso, notaSinBases, modalidad },
   ref,
 ) {
+  const plegar = modalidad !== undefined;
+  const requisitos = (
+    <DataTable
+      titulo="Requisitos: lo acreditado frente a lo exigido"
+      ocultarTitulo
+      columnas={[
+        { clave: 'requisito', titulo: 'Requisito' },
+        { clave: 'acreditado', titulo: 'Acreditado', tipo: 'texto' },
+        { clave: 'exigido', titulo: 'Exigido', tipo: 'texto' },
+        { clave: 'cumple', titulo: '¿Se cumple?' },
+      ]}
+      filas={modelo.requisitos.map((q) => ({
+        requisito: q.descripcion,
+        acreditado: q.acreditado,
+        exigido: q.exigido,
+        cumple: q.cumple ? 'Sí' : 'No',
+      }))}
+    />
+  );
+  const pasos = (
+    <>
+      {bases === undefined && notaSinBases ? <p className="campo-ayuda">{notaSinBases}</p> : null}
+      <ol className="tp-pasos">
+        {modelo.pasos.map((p) => (
+          <li key={p.id} className="tp-paso">
+            <h4>{p.titulo}</h4>
+            {p.parrafos.map((texto) => (
+              <p key={texto}>{texto}</p>
+            ))}
+            <p className="tp-articulo">{p.articulo}</p>
+          </li>
+        ))}
+      </ol>
+    </>
+  );
   return (
     <div className="tp-resultado">
       <h2 tabIndex={-1} ref={ref}>
@@ -61,6 +102,7 @@ export const Resultado = forwardRef<HTMLHeadingElement, ResultadoProps>(function
           </div>
         ))}
       </dl>
+      {modalidad}
       {comparacion}
       {aviso}
       <p className="tp-normativa">
@@ -88,23 +130,19 @@ export const Resultado = forwardRef<HTMLHeadingElement, ResultadoProps>(function
       ) : null}
 
       <section className="tp-subseccion" aria-labelledby="tp-requisitos">
-        <h3 id="tp-requisitos">{modelo.tituloRequisitos}</h3>
-        <DataTable
-          titulo="Requisitos: lo acreditado frente a lo exigido"
-          ocultarTitulo
-          columnas={[
-            { clave: 'requisito', titulo: 'Requisito' },
-            { clave: 'acreditado', titulo: 'Acreditado', tipo: 'texto' },
-            { clave: 'exigido', titulo: 'Exigido', tipo: 'texto' },
-            { clave: 'cumple', titulo: '¿Se cumple?' },
-          ]}
-          filas={modelo.requisitos.map((q) => ({
-            requisito: q.descripcion,
-            acreditado: q.acreditado,
-            exigido: q.exigido,
-            cumple: q.cumple ? 'Sí' : 'No',
-          }))}
-        />
+        {plegar ? (
+          <>
+            <h3 id="tp-requisitos" className="visualmente-oculto">
+              {modelo.tituloRequisitos}
+            </h3>
+            <Collapsible titulo={modelo.tituloRequisitos}>{requisitos}</Collapsible>
+          </>
+        ) : (
+          <>
+            <h3 id="tp-requisitos">{modelo.tituloRequisitos}</h3>
+            {requisitos}
+          </>
+        )}
       </section>
 
       {bases ? (
@@ -115,19 +153,19 @@ export const Resultado = forwardRef<HTMLHeadingElement, ResultadoProps>(function
       ) : null}
 
       <section className="tp-subseccion" aria-labelledby="tp-como">
-        <h3 id="tp-como">{TEXTOS.comoTitulo}</h3>
-        {bases === undefined && notaSinBases ? <p className="campo-ayuda">{notaSinBases}</p> : null}
-        <ol className="tp-pasos">
-          {modelo.pasos.map((p) => (
-            <li key={p.id} className="tp-paso">
-              <h4>{p.titulo}</h4>
-              {p.parrafos.map((texto) => (
-                <p key={texto}>{texto}</p>
-              ))}
-              <p className="tp-articulo">{p.articulo}</p>
-            </li>
-          ))}
-        </ol>
+        {plegar ? (
+          <>
+            <h3 id="tp-como" className="visualmente-oculto">
+              {TEXTOS.comoTitulo}
+            </h3>
+            <Collapsible titulo={TEXTOS.comoTitulo}>{pasos}</Collapsible>
+          </>
+        ) : (
+          <>
+            <h3 id="tp-como">{TEXTOS.comoTitulo}</h3>
+            {pasos}
+          </>
+        )}
       </section>
 
       {modelo.avisos.length > 0 ? (

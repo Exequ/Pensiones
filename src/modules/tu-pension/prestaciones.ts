@@ -10,6 +10,7 @@
  * formulario, bloques junto al resultado) están en `Pagina.tsx` y `FormularioIncapacidad.tsx`.
  */
 import { ejecutarJubilacion } from '../../engine/comparar-lecturas';
+import { compararModalidad, efectoTope } from '../../engine/comparar-modalidad';
 import type {
   EntradaIncapacidad,
   EntradaJubilacion,
@@ -26,7 +27,9 @@ import { calcularConReceta, type Dependencias, type Receta, type RespuestaCalcul
 import { ETIQUETAS_JUBILACION, type EtiquetasComparacion } from './comparacion-texto';
 import { formularioAEntradaIncapacidad } from './incapacidad-mapeador';
 import { presentarIncapacidad } from './incapacidad-presentador';
-import { formularioAEntrada } from './mapeador';
+import { entradaParaFecha, formularioAEntrada } from './mapeador';
+import { nombreModalidad } from './modalidad';
+import { presentarModalidad, type ModalidadConModelo } from './modalidad-presentador';
 import { presentarResultado } from './presentador';
 import { ejecutarSupervivencia, type ResultadoTuSupervivencia } from './supervivencia-ejecutor';
 import {
@@ -58,19 +61,49 @@ const recetaJubilacion: Receta<EntradaJubilacion, ResultadoOk<'jubilacion'>> = {
   importeEfecto: () => 'la pensión mensual',
   mapear: (f, catalogo) => formularioAEntrada(f, catalogo),
   ejecutar: ejecutarJubilacion,
-  presentar: (r, f, deps) => {
-    const dosLecturas = afectaSalvaguardaDT34(r.detalle.pasos) ? lecturasDT34(f, deps) : undefined;
-    return presentarResultado(r, {
+  // La salvaguarda de la DT 34.ª se muestra aparte (`modeloModalidad`): la cifra principal es la de la
+  // lectura por defecto y la otra lectura va en su propio bloque.
+  presentar: (r, f, deps) =>
+    presentarResultado(r, {
       sexo: f.sexo === 'mujer' ? 'mujer' : 'hombre',
       aplicarMinimos: f.aplicarMinimos,
       aplicarPensionMaxima: f.aplicarPensionMaxima,
       leerReferencia: deps.leerReferencia,
       factorMinimo: lecturaPorDefecto('jubilacion.actualizacionFactorMinimo'),
-      ...(dosLecturas === undefined ? {} : { dosLecturasDT34: dosLecturas }),
-    });
-  },
+      modalidad: f.modalidad,
+    }),
   bases: (r) => r.detalle.basesPeriodo,
 };
+
+/**
+ * Bloque de la jubilación anticipada o demorada (Fase RS): vuelve a llamar al motor con la misma
+ * entrada para el límite de la pensión máxima, la salvaguarda de la DT 34.ª con sus dos lecturas y la
+ * comparación con la ordinaria a la edad ordinaria (fecha, pensión y curva por edad).
+ */
+function modeloModalidad(
+  f: FormularioTuPension,
+  deps: Dependencias,
+): ReturnType<typeof presentarModalidad> | undefined {
+  if (f.modalidad === 'ordinaria') return undefined;
+  const modalidad: ModalidadConModelo = f.modalidad;
+  const m = formularioAEntrada(f, deps.catalogo);
+  if (!m.ok) return undefined;
+  const motor = deps.fabricaMotor(m.configuracion);
+  const resultado = motor.jubilacion(m.entrada);
+  if (!resultado.ok) return undefined;
+  const entradaPara = entradaParaFecha(f, deps.catalogo);
+  return presentarModalidad({
+    modalidad,
+    resultado,
+    comparativa: entradaPara
+      ? compararModalidad({ motor, entradaPara }, modalidad, m.entrada.fechaJubilacion)
+      : undefined,
+    tope: efectoTope(motor, m.entrada, resultado.detalle),
+    dosLecturasDT34: afectaSalvaguardaDT34(resultado.detalle.pasos)
+      ? lecturasDT34(f, deps)
+      : undefined,
+  });
+}
 
 /**
  * Pensión con las dos lecturas de la salvaguarda de la DT 34.ª, con el resto de la configuración del
@@ -139,10 +172,18 @@ function ejecutarIncapacidad(motor: Motor, e: EntradaIncapacidad) {
 
 export const JUBILACION: Prestacion = {
   id: 'jubilacion',
-  etiqueta: 'Jubilación ordinaria',
+  etiqueta: 'Jubilación',
   motorLimitaciones: 'jubilacion',
-  etiquetasComparacion: () => ETIQUETAS_JUBILACION,
-  calcular: (f, deps) => calcularConReceta(recetaJubilacion, f, deps),
+  etiquetasComparacion: (f) =>
+    f.modalidad === 'ordinaria'
+      ? ETIQUETAS_JUBILACION
+      : { ...ETIQUETAS_JUBILACION, requisitos: `de ${nombreModalidad(f.modalidad)}` },
+  calcular: (f, deps) => {
+    const r = calcularConReceta(recetaJubilacion, f, deps);
+    if (r.tipo !== 'resultado' || f.modalidad === 'ordinaria') return r;
+    const modalidad = modeloModalidad(f, deps);
+    return modalidad === undefined ? r : { ...r, modalidad };
+  },
 };
 
 export const INCAPACIDAD: Prestacion = {

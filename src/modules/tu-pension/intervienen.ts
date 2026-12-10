@@ -37,3 +37,16 @@ export function lecturasQueIntervienenSupervivencia(
     .filter((l) => l.afectaAlResultado)
     .toSorted((a, b) => ORDEN_ESTADO[a.estado] - ORDEN_ESTADO[b.estado]);
 }
+
+/**
+ * Lecturas que se muestran junto al resultado de la jubilación anticipada o demorada (Fase RS): las
+ * que siguen sin decidir con firmeza (pendientes o provisionales) y las que cambian este resultado con
+ * su alternativa, con las pendientes primero. Los valores por defecto no cambian.
+ */
+export function lecturasQueIntervienenModalidad(
+  lecturas: readonly LecturaVista[],
+): readonly LecturaVista[] {
+  return lecturas
+    .filter((l) => l.estado !== 'decidida' || l.afectaAlResultado)
+    .toSorted((a, b) => ORDEN_ESTADO[a.estado] - ORDEN_ESTADO[b.estado]);
+}

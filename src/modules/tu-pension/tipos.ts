@@ -1,4 +1,5 @@
 /** Tipos de la capa de entrada y presentación del simulador «Tu pensión» (Fases 3-A a 3-C1). */
+import type { ModalidadSimulada } from '../../engine/comparar-modalidad.ts';
 import type { GradoIncapacidad, OrigenIncapacidad } from '../../engine/incapacidad/tipos.ts';
 import type { FormularioSupervivencia } from './supervivencia-tipos.ts';
 import type { TramoFormulario } from './tramos.ts';
@@ -20,6 +21,22 @@ export type TipoCarrera = 'simple' | 'tramos';
 export interface FormularioTuPension {
   /** Prestación elegida (Fase 3-C1). Un formulario sin prestación es de jubilación. */
   readonly prestacion: IdPrestacion;
+  /**
+   * Jubilación (Fase RS): modalidad. `ordinaria` es el valor por defecto y no se escribe en el enlace;
+   * en las demás, la fecha de jubilación (`hechoCausante*`) se obtiene del nacimiento y de la edad
+   * (`edadAnios`, `edadMeses`). Con otra prestación se ignora.
+   */
+  readonly modalidad: ModalidadSimulada;
+  /** Edad de jubilación en las modalidades que no son la ordinaria: años y meses cumplidos (texto). */
+  readonly edadAnios: string;
+  readonly edadMeses: string;
+  /**
+   * Anticipada por causa no imputable (art. 207.1.b y d): meses inscrito como demandante de empleo
+   * (texto; vacío: no indicado, el motor lo supone cumplido y lo avisa) y si el cese es por una de las
+   * causas tasadas (`''`: no indicado).
+   */
+  readonly mesesDemandante: string;
+  readonly ceseCausaTasada: '' | 'si' | 'no';
   readonly nacimientoMes: string;
   readonly nacimientoAnio: string;
   readonly sexo: Sexo | '';

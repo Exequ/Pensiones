@@ -1,0 +1,103 @@
+import * as Plot from '@observablehq/plot';
+import { useMemo } from 'react';
+import { Chart } from '../../components/Chart';
+import { token } from '../../components/estiloGrafico';
+import type { FilaCurva, PuntoGrafico } from './modalidad-presentador';
+import { TEXTOS_MODALIDAD } from './textos-modalidad';
+
+interface GraficoEdadProps {
+  puntos: readonly PuntoGrafico[];
+  filas: readonly FilaCurva[];
+}
+
+/**
+ * Gráfico «pensión según la edad de jubilación»: un punto por cada jubilación que calcula el motor
+ * (la ordinaria a su edad y las de la modalidad elegida), unidos por una línea. El punto elegido va en
+ * el color de resalte, con etiqueta directa; la ordinaria, con la suya. Tabla equivalente en `Chart`.
+ */
+export function GraficoEdad({ puntos, filas }: GraficoEdadProps) {
+  const opciones = useMemo(() => {
+    const minimo = Math.min(...puntos.map((p) => p.pension));
+    const maximo = Math.max(...puntos.map((p) => p.pension));
+    const holgura = Math.max((maximo - minimo) * 0.25, maximo * 0.02);
+    const dominio: [number, number] = [Math.max(0, minimo - holgura), maximo + holgura];
+    const elegido = puntos.filter((p) => p.elegido);
+    const ordinaria = puntos.filter((p) => p.ordinaria && !p.elegido);
+    return ({ ancho }: { ancho: number }): Plot.PlotOptions => ({
+      marginLeft: ancho < 480 ? 56 : 68,
+      marginRight: 24,
+      x: {
+        label: TEXTOS_MODALIDAD.graficoEjeX,
+        tickFormat: (d: number) => String(Math.round(d)),
+        ticks: ancho < 520 ? 5 : 8,
+        line: true,
+      },
+      y: { label: TEXTOS_MODALIDAD.graficoEjeY, domain: dominio, grid: true, ticks: 5, nice: true },
+      marks: [
+        Plot.line(puntos, { x: 'anios', y: 'pension', stroke: token('resto'), strokeWidth: 1.5 }),
+        Plot.dot(puntos, {
+          x: 'anios',
+          y: 'pension',
+          stroke: token('tinta'),
+          fill: token('papel'),
+          strokeWidth: 1.5,
+          r: ancho < 480 ? 3 : 3.5,
+        }),
+        Plot.dot(elegido, {
+          x: 'anios',
+          y: 'pension',
+          stroke: token('resaltado'),
+          fill: token('resaltado'),
+          r: ancho < 480 ? 5 : 6,
+        }),
+        Plot.text(elegido, {
+          x: 'anios',
+          y: 'pension',
+          text: () => TEXTOS_MODALIDAD.graficoEtiquetaElegida,
+          dy: -14,
+          fill: token('resaltado'),
+          fontWeight: 600,
+          textAnchor: 'middle',
+        }),
+        Plot.text(ordinaria, {
+          x: 'anios',
+          y: 'pension',
+          text: () => TEXTOS_MODALIDAD.graficoEtiquetaOrdinaria,
+          dy: -14,
+          fill: token('tinta-2'),
+          fontWeight: 600,
+          textAnchor: 'middle',
+        }),
+      ],
+    });
+  }, [puntos]);
+
+  const elegida = filas.findIndex((_, i) => puntos[i]?.elegido === true);
+  return (
+    <Chart
+      titulo={TEXTOS_MODALIDAD.graficoTitulo}
+      descripcion={TEXTOS_MODALIDAD.graficoDescripcion}
+      alto={320}
+      opciones={opciones}
+      tabla={{
+        titulo: TEXTOS_MODALIDAD.graficoTitulo,
+        columnas: [
+          { clave: 'edad', titulo: 'Edad de jubilación' },
+          { clave: 'fecha', titulo: 'Fecha de jubilación' },
+          { clave: 'modalidad', titulo: 'Modalidad' },
+          { clave: 'pension', titulo: 'Pensión mensual (por paga)', tipo: 'euros', decimales: 2 },
+          {
+            clave: 'cambioRelativo',
+            titulo: 'Cambio frente a la ordinaria',
+            tipo: 'porcentaje',
+            decimales: 2,
+            conSigno: true,
+          },
+        ],
+        filas: filas.map((f) => ({ ...f })),
+        ...(elegida < 0 ? {} : { filaDestacada: elegida }),
+      }}
+      nota={TEXTOS_MODALIDAD.graficoNota}
+    />
+  );
+}

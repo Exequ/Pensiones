@@ -62,12 +62,12 @@ test.describe('Tu pensión: incapacidad permanente', () => {
     await page.goto(url('/tu-pension'));
     await esperarPagina(page);
     const g = page.getByRole('group', { name: 'Prestación' });
-    await expect(g.getByRole('radio', { name: 'Jubilación ordinaria' })).toBeChecked();
+    await expect(g.getByRole('radio', { name: 'Jubilación', exact: true })).toBeChecked();
     await expect(g.getByRole('radio', { name: 'Viudedad' })).toBeEnabled();
     await expect(
       g.getByRole('radio', { name: 'Prestación en favor de familiares (próximamente)' }),
     ).toBeDisabled();
-    await g.getByRole('radio', { name: 'Jubilación ordinaria' }).focus();
+    await g.getByRole('radio', { name: 'Jubilación', exact: true }).focus();
     await page.keyboard.press('ArrowRight');
     await expect(g.getByRole('radio', { name: 'Incapacidad permanente' })).toBeChecked();
     await expect(page.getByLabel('Mes del hecho causante')).toBeVisible();
@@ -158,7 +158,7 @@ test.describe('Tu pensión: incapacidad permanente', () => {
       ),
     );
     await esperarPagina(page);
-    await expect(page.getByRole('radio', { name: 'Jubilación ordinaria' })).toBeChecked();
+    await expect(page.getByRole('radio', { name: 'Jubilación', exact: true })).toBeChecked();
     await expect(page.getByRole('heading', { name: 'Tu pensión estimada' })).toBeVisible();
     await expect(pensionPrincipal(page)).toHaveText('2.721,39 €');
     await expect(page.locator('.tp-paso')).toHaveCount(7);
@@ -394,7 +394,7 @@ test.describe('Tu pensión: incapacidad permanente', () => {
     const axe = await new AxeBuilder({ page }).withTags(configuracion).analyze();
     expect(axe.violations.map((v) => `${v.id}: ${v.help}`)).toEqual([]);
     await nota.getByRole('button', { name: 'Ir a la pantalla de jubilación' }).click();
-    await expect(page.getByRole('radio', { name: 'Jubilación ordinaria' })).toBeChecked();
+    await expect(page.getByRole('radio', { name: 'Jubilación', exact: true })).toBeChecked();
     await expect(page.getByText('Qué lecturas de jubilación se aplican aquí')).toHaveCount(0);
   });
 

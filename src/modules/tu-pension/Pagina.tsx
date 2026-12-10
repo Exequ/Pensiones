@@ -8,6 +8,11 @@ import { LIMITACIONES_MOTOR } from '../../engine/limitaciones';
 import { antetituloSeccion, buscarSeccion } from '../secciones';
 import { calcularTuPension, type RespuestaCalculo } from './calcular';
 import { ComparacionLecturas } from './ComparacionLecturas';
+import { LecturasModalidad } from './LecturasModalidad';
+import { ResultadoModalidad } from './ResultadoModalidad';
+import { conModalidad } from './modalidad';
+import { TEXTOS_MODALIDAD } from './textos-modalidad';
+import type { ModalidadSimulada } from '../../engine/comparar-modalidad';
 import { LecturasJubilacionEnIncapacidad } from './LecturasJubilacionEnIncapacidad';
 import { LecturasQueIntervienen } from './LecturasQueIntervienen';
 import { LecturasQueIntervienenSupervivencia } from './LecturasQueIntervienenSupervivencia';
@@ -172,6 +177,11 @@ export default function TuPension() {
   const defecto = useMemo<FormularioTuPension>(
     () => ({
       prestacion: 'jubilacion',
+      modalidad: 'ordinaria',
+      edadAnios: '',
+      edadMeses: '',
+      mesesDemandante: '',
+      ceseCausaTasada: '',
       grado: '',
       origen: '',
       enAlta: true,
@@ -329,6 +339,16 @@ export default function TuPension() {
     ultimoCalculado.current = undefined;
   };
 
+  /** Cambia la modalidad de jubilación: se conservan la carrera y los datos; el resultado, no. */
+  const cambiarModalidad = (modalidad: ModalidadSimulada) => {
+    if (modalidad === valores.modalidad) return;
+    setValores((v) => conModalidad(v, modalidad));
+    setRespuesta(undefined);
+    setErroresVista({});
+    setMensajePersona(undefined);
+    ultimoCalculado.current = undefined;
+  };
+
   /** Cambia datos de la parte de supervivencia y retira los errores de ese grupo. */
   const cambiarSupervivencia = (cambios: Partial<FormularioSupervivencia>) => {
     setValores((v) => ({ ...v, supervivencia: { ...v.supervivencia, ...cambios } }));
@@ -472,6 +492,7 @@ export default function TuPension() {
             textos={textos}
             onCambioSv={cambiarSupervivencia}
             avisoParejaHijos={avisoParejaHijos}
+            onCambioModalidad={cambiarModalidad}
           />
         </section>
 
@@ -502,8 +523,15 @@ export default function TuPension() {
                   etiquetas={prestacion.etiquetasComparacion(calculado)}
                 />
               }
+              modalidad={
+                respuesta.modalidad ? (
+                  <ResultadoModalidad modelo={respuesta.modalidad} />
+                ) : undefined
+              }
               aviso={
-                incapacidad ? (
+                respuesta.modalidad ? (
+                  <LecturasModalidad lecturas={respuesta.lecturas} />
+                ) : incapacidad ? (
                   <LecturasQueIntervienen lecturas={respuesta.lecturas} origen={calculado.origen} />
                 ) : supervivencia ? (
                   <LecturasQueIntervienenSupervivencia lecturas={respuesta.lecturas} />
@@ -551,6 +579,9 @@ export default function TuPension() {
                   <strong>{l.regla}.</strong> {l.motivo}
                 </li>
               ))}
+              {prestacion.id === 'jubilacion'
+                ? TEXTOS_MODALIDAD.limitacionesModalidades.map((t) => <li key={t}>{t}</li>)
+                : null}
             </ul>
           </Collapsible>
           <p className="texto-interfaz">

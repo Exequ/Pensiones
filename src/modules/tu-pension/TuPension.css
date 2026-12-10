@@ -753,3 +753,54 @@
 .tp-huerfano-otro > button {
   justify-self: start;
 }
+
+/* Jubilación anticipada y demorada (Fase RS). */
+.tp-modalidad {
+  display: grid;
+  gap: var(--espacio-4);
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.tp-modalidad > h3,
+.tp-modalidad > p {
+  margin: 0;
+}
+
+.tp-incumplidos {
+  border-top: var(--grosor-filete-cabecera) solid var(--color-acento);
+  border-bottom: var(--grosor-filete) solid var(--color-tinta);
+  color: var(--color-tinta);
+}
+
+.tp-incumplidos p,
+.tp-incumplidos ul {
+  margin: 0;
+}
+
+.tp-incumplidos ul {
+  padding-left: 1.25em;
+}
+
+.tp-cifras-modalidad .tp-cifra dd {
+  font-size: var(--texto-cuerpo);
+}
+
+.tp-tope,
+.tp-sin-comparacion,
+.tp-aviso-euros {
+  font-family: var(--fuente-interfaz);
+  font-size: var(--texto-etiqueta);
+  line-height: var(--interlineado-etiqueta);
+  color: var(--color-tinta-2);
+}
+
+.tp-fecha-resultante {
+  margin: 0;
+  font-family: var(--fuente-interfaz);
+  font-size: var(--texto-etiqueta);
+  color: var(--color-tinta);
+}
+
+.tp-dt34 > p {
+  margin: 0;
+}

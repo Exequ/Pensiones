@@ -27,8 +27,7 @@ export const TEXTOS = {
   tituloCarrera: 'Tu carrera de cotización',
   tituloOpciones: 'Opciones del cálculo',
   tituloEscenario: 'Escenario económico',
-  proximamente:
-    'Próximamente: jubilación anticipada, demorada y parcial. Este simulador calcula solo la jubilación ordinaria.',
+  proximamente: 'Próximamente: jubilación parcial.',
   ayudaFechaJubilacion:
     'Se usa el primer día del mes. Si cumples la edad ordinaria ese mismo mes, cumples el requisito de edad.',
   ayudaHijos: 'El cálculo lo usa solo para el complemento por hijos, que se aplica a las mujeres.',

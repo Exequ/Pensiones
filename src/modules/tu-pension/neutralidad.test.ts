@@ -9,12 +9,14 @@ import { NoImplementada } from '../../engine/jubilacion/errores';
 import { calcularTuPension, type Dependencias } from './calcular';
 import { traducirError } from './errores';
 import { crearMotorDelRepositorio, leerReferenciaDeRepositorio } from './motor';
-import { FORMULARIO_ORFANDAD, FORMULARIO_VIUDEDAD } from './pruebas';
+import { FORMULARIO_BASE, FORMULARIO_ORFANDAD, FORMULARIO_VIUDEDAD } from './pruebas';
+import { AYUDA_MODALIDAD, TEXTOS_MODALIDAD } from './textos-modalidad';
 import { catalogoPorDefecto } from './referencias-datos';
 import { TEXTOS_ORFANDAD, TEXTOS_SUPERVIVENCIA, TEXTOS_VIUDEDAD } from './textos-supervivencia';
 import { TEXTOS_LECTURAS } from './textos-lecturas';
 import type { FormularioTuPension } from './tipos';
 import { valoracionesEn } from '../../../scripts/lib/valoraciones.ts';
+import { frasesMetaEn } from '../../../scripts/lib/frases-meta.ts';
 
 const deps: Dependencias = {
   fabricaMotor: crearMotorDelRepositorio,
@@ -136,6 +138,62 @@ describe('textos de la viudedad y la orfandad', () => {
       if (r.tipo !== 'resultado') continue;
       for (const t of textos([r.modelo, r.lecturas.map((l) => [l.titulo, l.efecto ?? ''])])) {
         expect(valoracionesEn(t), t).toEqual([]);
+      }
+    }
+  });
+});
+
+describe('textos de la jubilación anticipada y demorada (Fase RS)', () => {
+  const base: FormularioTuPension = {
+    ...FORMULARIO_BASE,
+    nacimientoMes: '6',
+    nacimientoAnio: '1964',
+    inicioMes: '1',
+    inicioAnio: '1986',
+  };
+  const casos: FormularioTuPension[] = [
+    { ...base, modalidad: 'anticipada-voluntaria', edadAnios: '64', edadMeses: '0' },
+    { ...base, modalidad: 'anticipada-voluntaria', edadAnios: '60', edadMeses: '0' },
+    {
+      ...base,
+      modalidad: 'anticipada-voluntaria',
+      edadAnios: '64',
+      edadMeses: '0',
+      baseMensual: '20000',
+      aplicarMinimos: false,
+    },
+    {
+      ...base,
+      modalidad: 'anticipada-involuntaria',
+      edadAnios: '63',
+      edadMeses: '0',
+      mesesDemandante: '2',
+      ceseCausaTasada: 'no',
+    },
+    { ...base, modalidad: 'demorada', edadAnios: '67', edadMeses: '0' },
+    { ...base, modalidad: 'demorada', edadAnios: '65', edadMeses: '0' },
+  ];
+
+  it('los textos fijos no contienen valoraciones', () => {
+    const todo = textos(TEXTOS_MODALIDAD).concat(textos(AYUDA_MODALIDAD));
+    expect(todo.length).toBeGreaterThan(20);
+    for (const t of todo) expect(valoracionesEn(t), t).toEqual([]);
+  });
+
+  it('los textos que genera el presentador, incluidos los de los desplegables, no tienen valoraciones ni frases sobre la postura de la web', () => {
+    for (const f of casos) {
+      const r = calcularTuPension(f, deps);
+      expect(r.tipo).toBe('resultado');
+      if (r.tipo !== 'resultado') continue;
+      const todo = textos([
+        r.modelo,
+        r.modalidad,
+        r.lecturas.map((l) => [l.titulo, l.efecto ?? '']),
+      ]);
+      expect(todo.length).toBeGreaterThan(10);
+      for (const t of todo) {
+        expect(valoracionesEn(t), t).toEqual([]);
+        expect(frasesMetaEn(t), t).toEqual([]);
       }
     }
   });

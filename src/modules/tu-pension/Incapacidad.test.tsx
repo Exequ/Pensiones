@@ -92,7 +92,7 @@ describe('selector de prestación', () => {
   it('abre en jubilación ordinaria, con incapacidad, viudedad y orfandad disponibles y las demás como «próximamente»', () => {
     render(<TuPension />);
     const grupo = screen.getByRole('group', { name: 'Prestación' });
-    expect(within(grupo).getByRole('radio', { name: 'Jubilación ordinaria' })).toBeChecked();
+    expect(within(grupo).getByRole('radio', { name: 'Jubilación' })).toBeChecked();
     expect(within(grupo).getByRole('radio', { name: 'Incapacidad permanente' })).not.toBeChecked();
     for (const p of ['Viudedad', 'Orfandad']) {
       const r = within(grupo).getByRole('radio', { name: p });
@@ -111,7 +111,7 @@ describe('selector de prestación', () => {
   it('se maneja con el teclado: flechas dentro del grupo', async () => {
     const usuario = userEvent.setup();
     render(<TuPension />);
-    const jub = screen.getByRole('radio', { name: 'Jubilación ordinaria' });
+    const jub = screen.getByRole('radio', { name: 'Jubilación' });
     jub.focus();
     await usuario.keyboard('{ArrowRight}');
     expect(screen.getByRole('radio', { name: 'Incapacidad permanente' })).toBeChecked();
@@ -163,7 +163,7 @@ describe('selector de prestación', () => {
     await usuario.type(screen.getByLabelText('Año de nacimiento'), '1961');
     await elegirIncapacidad(usuario);
     expect(screen.getByLabelText('Año de nacimiento')).toHaveValue('1961');
-    await usuario.click(screen.getByRole('radio', { name: 'Jubilación ordinaria' }));
+    await usuario.click(screen.getByRole('radio', { name: 'Jubilación' }));
     expect(screen.getByLabelText('Mes de jubilación')).toBeInTheDocument();
     expect(screen.getByLabelText('Año de nacimiento')).toHaveValue('1961');
   });
@@ -328,7 +328,7 @@ describe('nota «Qué lecturas de jubilación se aplican aquí»', () => {
     await usuario.click(
       screen.getByRole('button', { name: TEXTOS_INCAPACIDAD_PROPIOS.jubilacionAplicadaEnlace }),
     );
-    expect(screen.getByRole('radio', { name: 'Jubilación ordinaria' })).toBeChecked();
+    expect(screen.getByRole('radio', { name: 'Jubilación' })).toBeChecked();
     expect(screen.getByLabelText('Año de nacimiento')).toHaveValue('1981');
     expect(screen.queryByText(TEXTOS_INCAPACIDAD_PROPIOS.jubilacionAplicadaTitulo)).toBeNull();
   });
@@ -427,7 +427,7 @@ describe('enlaces', () => {
   it('un enlace antiguo de jubilación (sin p=) sigue siendo una jubilación', async () => {
     window.location.hash = `#/tu-pension${escribirEnlace({ ...FORMULARIO_BASE, lecturas: {} })}`;
     render(<TuPension />);
-    expect(screen.getByRole('radio', { name: 'Jubilación ordinaria' })).toBeChecked();
+    expect(screen.getByRole('radio', { name: 'Jubilación' })).toBeChecked();
     expect(screen.getByLabelText('Mes de jubilación')).toBeInTheDocument();
     expect(
       await screen.findByRole('heading', { name: TEXTOS.resultadoTitulo }),
