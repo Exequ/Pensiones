@@ -160,12 +160,15 @@ export default function CuerpoNacionalidad() {
         La variación de los afiliados de cada grupo se reparte entre el cambio de su población
         residente y el cambio de su tasa de afiliación (afiliados entre población).
       </p>
+      <p>
+        Población de quince a sesenta y cuatro años: la tabla del INE por nacionalidad solo da
+        grupos de cinco años.
+      </p>
       <Collapsible titulo="Más detalle">
         <p>
-          La población es la del INE a uno de julio, en edad de trabajar: de los quince a los
-          sesenta y cuatro años, porque la tabla publica grupos quinquenales y no permite aislar
-          desde los dieciséis. Así el envejecimiento no entra en la tasa. La tabla combina dos
-          fuentes con definiciones distintas; la definición recoge sus límites.
+          La población es la del INE a uno de julio, en edad de trabajar, de modo que el
+          envejecimiento no entra en la tasa. La tabla combina dos fuentes con definiciones
+          distintas; la definición recoge sus límites.
         </p>
       </Collapsible>
       <div className="hist-selector">

@@ -35,6 +35,10 @@ function dato(fichero: string, id: string): ValorReferencia | undefined {
     ? { valor: d.value, unidad: d.unit, periodo: d.period }
     : undefined;
 }
+function elementos(fichero: string) {
+  dato(fichero, '');
+  return cache.get(fichero)?.data ?? [];
+}
 const resolver = (ref: { fichero: string; id: string }) => dato(ref.fichero, ref.id);
 const sinEspaciosDuros = (t: string) => t.replaceAll(String.fromCharCode(160), ' ');
 
@@ -169,6 +173,77 @@ describe('fórmulas estructuradas de las prestaciones', () => {
       expect(c.transitorio?.texto).toBe(formatearNumero(t?.valor ?? Number.NaN));
       expect(c.transitorio?.periodo).toBe('2026');
     }
+  });
+});
+
+describe('leyenda de las cifras del mismo año (RA3, B1)', () => {
+  const jub = conFormula.find((p) => p.id === 'jubilacion-ordinaria')?.calculo.formulaEstructurada;
+  const valor = (fichero: string, id: string): number => {
+    const d = dato(fichero, id);
+    if (!d) throw new Error(`Sin dato ${fichero}#${id}`);
+    return d.valor;
+  };
+  const resolverJub = (anio: number) => {
+    if (!jub) throw new Error('sin fórmula');
+    return resolverFormula(jub, resolver, {
+      anioVigente: anio,
+      resolverSerie: (fichero, id) => dato(fichero, id),
+    });
+  };
+
+  it('todas las cifras salen del mismo año: periodo, bases que cuentan y divisor, y los de la plena aplicación', () => {
+    const l = resolverJub(2026).leyendaDelAnio;
+    if (!l) throw new Error('sin leyenda del año');
+    const pagas = valor('complemento-brecha-genero-reglas', 'pagas-anuales');
+    const bases = (d: number) => formatearNumero(Math.round((d * 12) / pagas));
+    const n = (f: string, id: string) => formatearNumero(valor(f, id));
+    expect(l.valores).toBe(
+      `Valores de 2026: periodo de ${n('periodo-calculo-base-reguladora', '2026')} meses, de los que cuentan las ` +
+        `${bases(valor('divisor-base-reguladora', '2026'))} bases de mayor importe, y divisor ${n('divisor-base-reguladora', '2026')}; ` +
+        `desde 2037, ${n('periodo-calculo-base-reguladora', '2037')}, ${bases(valor('divisor-base-reguladora', '2037'))} y ` +
+        `${n('divisor-base-reguladora', '2037')}.`,
+    );
+    // las cifras de la plena aplicación son las del texto de la norma: 348 meses, 324 bases y divisor 378
+    expect(l.valores.endsWith('desde 2037, 348, 324 y 378.')).toBe(true);
+  });
+
+  it('la opción de la disposición transitoria sale de las series de la opción y llega al último año disponible', () => {
+    const l = resolverJub(2026).leyendaDelAnio;
+    const ultimo = Math.max(
+      ...elementos('opcion-25-anos-aplicable')
+        .filter((d) => d.value === 1)
+        .map((d) => Number(d.id)),
+    );
+    expect(l?.opcion).toBe(
+      `Hasta ${ultimo}, si resulta más favorable, se aplica además el cálculo anterior (DT 4.ª.7): ` +
+        `los últimos ${formatearDuracion(valor('opcion-25-anos-ventana', '2026'))} con divisor ${formatearNumero(valor('opcion-25-anos-divisor', '2026'))} en 2026, y ` +
+        `${formatearDuracion(valor('opcion-25-anos-ventana', String(ultimo)))} con divisor ${formatearNumero(valor('opcion-25-anos-divisor', String(ultimo)))} en ${ultimo}.`,
+    );
+    expect(ultimo).toBe(2043);
+  });
+
+  it('sin año de los datos o sin la serie no hay leyenda: no se inventa ninguna cifra', () => {
+    if (!jub) throw new Error('sin fórmula');
+    expect(resolverFormula(jub, resolver).leyendaDelAnio).toBeUndefined();
+  });
+
+  it('la fórmula del complemento de la gran incapacidad muestra el mínimo del 45 % de la pensión sin el complemento', () => {
+    const g = conFormula.find((p) => p.id === 'incapacidad-permanente')?.calculo
+      .formulaEstructurada;
+    if (!g) throw new Error('sin fórmula');
+    const r = resolverFormula(g, resolver, { anioVigente: 2026 });
+    const minimo = r.cifras.find(
+      (c) => c.referencia.id === 'gran-incapacidad-complemento-minimo-pct',
+    );
+    expect(minimo?.texto).toBe(
+      formatearPorcentaje(
+        valor('incapacidad-permanente-reglas', 'gran-incapacidad-complemento-minimo-pct') / 100,
+        { maxDecimales: 2 },
+      ),
+    );
+    expect(r.simbolos.find((s) => s.id === 'ultima-base')?.significado).toContain(
+      'correspondiente a la contingencia de la que derive la situación de incapacidad permanente',
+    );
   });
 });
 

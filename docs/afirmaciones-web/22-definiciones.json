@@ -983,11 +983,11 @@
           "docId": "OECD-PAG-2025"
         }
       ],
-      "fetchedAt": "2026-12-09",
-      "estado": "pendiente",
-      "revisionActuarial": "pendiente",
-      "preguntaActuarial": "B28 (d): la respuesta pide usar la redacción literal de «Pensions at a Glance», que está en el repositorio, y la deja sin fuente hasta comprobarla. ¿Puede confirmarse el texto literal con la página del informe que se cite?",
-      "notas": "Consulta del 9-12-2026, B28 (d): SIN FUENTE; no se cambia la definición vigente hasta comprobar la redacción (docs/PENDIENTE_DATOS.md)."
+      "fetchedAt": "2026-12-10",
+      "estado": "verificada",
+      "revisionActuarial": "revisada",
+      "notas": "Fase RA3: la redacción «The normal retirement age is defined as the age of eligibility to all mandatory components of the pension system in 2024, assuming labour market entry at age 22 and an uninterrupted career» se comprobó en el PDF de data-raw/oecd (SHA-256 d58e7f09…04b9e1, aportado a mano; página 204 del PDF, 202 del informe). La descarga directa desde el entorno sigue dando 403.",
+      "respuestaActuarial": "Consulta del 9-12-2026, n.º B28"
     }
   ]
 }

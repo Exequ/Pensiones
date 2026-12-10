@@ -173,7 +173,7 @@
               "id": "base-cotizacion",
               "notacion": "B",
               "nombre": "Base de cotización",
-              "significado": "Base de cotización de cada mes del periodo de cálculo, contado hacia atrás desde el mes previo al del hecho causante. Las bases descartadas, las de menor importe, valen cero.",
+              "significado": "Base de cotización de cada mes del periodo de cálculo, contado hacia atrás desde el mes previo al del hecho causante. Las bases descartadas, las de menor importe, valen cero. Los meses sin obligación de cotizar se integran con la base mínima de cotización del mes y, pasado el límite que fija la norma, con una parte de ella.",
               "unidad": "euros al mes"
             },
             {
@@ -187,7 +187,7 @@
               "id": "indice-mes",
               "notacion": "i",
               "nombre": "Índice del mes",
-              "significado": "Número de orden de cada mes del periodo, contado hacia atrás desde el mes previo al del hecho causante.",
+              "significado": "Número de orden de cada mes del periodo: el mes anterior al mes previo al del hecho causante es el primero (i igual a uno) y se cuenta hacia atrás.",
               "unidad": "mes"
             },
             {
@@ -207,8 +207,23 @@
           ],
           "notas": [
             "La cuantía está sujeta al límite máximo y, si procede, al complemento a mínimos.",
-            "El divisor y el número de meses del periodo de cálculo siguen un calendario transitorio hasta la plena aplicación del texto de la norma; la leyenda de cifras indica el valor de cada uno en el año de los datos."
-          ]
+            "El periodo de cálculo, el divisor y las bases que cuentan siguen un calendario transitorio hasta la plena aplicación del texto de la norma; la leyenda de cifras da los valores del año de los datos y los de la plena aplicación, y la opción del cálculo anterior."
+          ],
+          "leyendaDelAnio": {
+            "periodo": "periodo-calculo-base-reguladora",
+            "divisor": "divisor-base-reguladora",
+            "pagas": {
+              "fichero": "complemento-brecha-genero-reglas",
+              "id": "pagas-anuales"
+            },
+            "anioPleno": "2037",
+            "opcion": {
+              "disponible": "opcion-25-anos-aplicable",
+              "ventana": "opcion-25-anos-ventana",
+              "divisor": "opcion-25-anos-divisor",
+              "articulo": "DT 4.ª.7"
+            }
+          }
         }
       },
       "limites": "Importe inicial limitado a la cuantía íntegra mensual máxima que fije cada año la Ley de Presupuestos Generales del Estado (art. 57); entre 2025 y 2050 esa cuantía máxima se incrementa cada año en la revalorización del art. 58.2 más 0,115 puntos porcentuales acumulativos (DT 39.ª). La BR no puede rebasar el tope máximo de la base de cotización (art. 161.2). Complemento a mínimos si procede (art. 59). Las cuantías anuales concretas se fijan en la LPGE/normas de revalorización (no recogidas en este bloque).",
@@ -928,7 +943,7 @@
           ],
           "notas": [
             "El porcentaje adicional y el pago único son dos formas de abonar el complemento; la norma admite también combinarlas.",
-            "Con el porcentaje adicional, la pensión no puede superar la pensión máxima."
+            "La pensión con el porcentaje adicional no puede superar la pensión máxima; si la alcanza sin aplicar todo el porcentaje, se cobra además cada año el porcentaje no utilizado sobre la pensión máxima, en catorce pagas, sin que el total supere la base máxima de cotización anual."
           ]
         },
         "articulos": "art. 210.2 TRLGSS; arts. 2, 3 y 5 RD 371/2023"
@@ -1355,12 +1370,23 @@
               "id": "ultima-base",
               "notacion": "B_últ",
               "nombre": "Última base de cotización",
-              "significado": "Última base de cotización de la persona trabajadora por contingencias comunes.",
+              "significado": "Última base de cotización de la persona trabajadora correspondiente a la contingencia de la que derive la situación de incapacidad permanente.",
               "unidad": "euros al mes"
             }
           ],
           "notas": [
+            "El complemento no puede ser inferior al porcentaje de la pensión sin el complemento que indica la leyenda de cifras.",
             "Los porcentajes del grado y el baremo de las demás situaciones se fijan por desarrollo reglamentario, y la norma no da para ellas una fórmula de cuantía."
+          ],
+          "cifrasAuxiliares": [
+            {
+              "ref": {
+                "fichero": "incapacidad-permanente-reglas",
+                "id": "gran-incapacidad-complemento-minimo-pct"
+              },
+              "etiqueta": "Mínimo del complemento, en porcentaje de la pensión que se percibe sin el complemento",
+              "como": "porcentaje"
+            }
           ]
         }
       },

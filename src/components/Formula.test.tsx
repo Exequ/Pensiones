@@ -91,6 +91,24 @@ describe('Formula', () => {
     expect(container.textContent).toMatch(/en 2001 el valor transitorio es 9/);
   });
 
+  it('con leyenda del año, muestra una sola frase con las cifras del mismo año y no repite el valor transitorio de cada cifra', () => {
+    const base = formulaFicticia();
+    const [primera, ...resto] = base.cifras;
+    if (!primera) throw new Error('la muestra no tiene cifras');
+    const formula = {
+      ...base,
+      cifras: [
+        { ...primera, transitorio: { texto: '9', periodo: '2001', descripcion: 'x' } },
+        ...resto,
+      ],
+      leyendaDelAnio: { valores: 'Valores de 2001: frase de prueba.', opcion: 'Opción de prueba.' },
+    };
+    const { container } = render(<Formula formula={formula} />);
+    expect(container.textContent).toContain('Valores de 2001: frase de prueba.');
+    expect(container.textContent).toContain('Opción de prueba.');
+    expect(container.textContent).not.toMatch(/el valor transitorio es/);
+  });
+
   it('muestra las notas y no pinta la leyenda de cifras si no hay cifras', () => {
     const { container } = render(<Formula formula={{ ...formula, cifras: [] }} />);
     expect(container.querySelectorAll('dl.formula-leyenda')).toHaveLength(1);
