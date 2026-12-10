@@ -3,13 +3,14 @@
  * `HashRouter`: los parámetros van tras la ruta, dentro del «#»). Lógica pura: lee y escribe
  * `URLSearchParams` y descarta lo que no sea un valor admitido, que vuelve al valor por defecto.
  */
-import type {
-  IndiceDescuento,
-  Mortalidad,
-  Persona,
-  Sexo,
-  TipoCotizacion,
-  Viudedad,
+import {
+  DESCUENTO_POR_DEFECTO,
+  type IndiceDescuento,
+  type Mortalidad,
+  type Persona,
+  type Sexo,
+  type TipoCotizacion,
+  type Viudedad,
 } from '../../engine/cobrado-cotizado';
 
 export interface EstadoCobrado {
@@ -29,7 +30,7 @@ export const ESTADO_POR_DEFECTO: EstadoCobrado = {
   viudedad: 'no',
   tipo: 'imputable',
   mortalidad: 'ine_cohorte',
-  descuento: 2,
+  descuento: DESCUENTO_POR_DEFECTO,
 };
 
 /** Valor de cada opción en la dirección (legible y estable). */

@@ -2,7 +2,7 @@
   "claims": [
     {
       "id": "web-cobrado-ejemplos-base-media",
-      "texto": "Según el modelo M7, una persona nacida en 1961 que cotiza por la base media de su edad desde los 25 años y se jubila a los 65 con 40 años cotizados espera cobrar, sin descontar y en euros constantes de 2026, 2,95 euros por euro cotizado para la jubilación si es hombre (TIR real a la jubilación del 3,35 %) y 3,48 si es mujer (3,70 %), con lo cotizado igual y una esperanza de vida a los 65 años de 21,1 y 25,0 años.",
+      "texto": "Según el modelo M7, una persona nacida en 1961 que cotiza por la base media de su edad desde los 25 años y se jubila a los 65 con 40 años cotizados tiene, en euros constantes de 2026 llevados a la fecha de jubilación con un interés real del 2 %, un valor actual de lo cotizado de 310.268 euros; el valor actual de las pensiones esperadas es de 481.589 euros si es hombre (1,55 euros por euro cotizado y TIR real a la jubilación del 3,35 %) y de 551.371 euros si es mujer (1,78 euros y 3,70 %), con una esperanza de vida a los 65 años de 21,1 y 25,0 años.",
       "ubicacion": "Página «Cobrado frente a cotizado»: «Dos ejemplos» (fase R13)",
       "datos": ["proyecciones/m7-resultados.json#m7-resultados"],
       "fuentes": [
@@ -16,7 +16,7 @@
       "estado": "verificada",
       "revisionActuarial": "pendiente",
       "preguntaActuarial": "Confianza de M7 baja: el contraste con la TIR nominal del cálculo publicado del tema 9 deja 3 de 8 comparaciones fuera de ±0,05 puntos. ¿Se mantienen los ejemplos de la base media con esa confianza visible?",
-      "notas": "Cifras leídas de data/proyecciones/m7-resultados.json (tipo imputable, mortalidad INE de cohorte, sin viudedad ni complemento), que reproduce modelos/m7/m7_resultados.csv (prueba scripts/proyecciones-m7.test.ts)."
+      "notas": "Cifras leídas de las columnas vc_jub_2, vp_jub_2, mwr_jub_2, tir_jub y e_R de data/proyecciones/m7-resultados.json (tipo imputable, mortalidad INE de cohorte, sin viudedad ni complemento; cada cotización capitalizada al 2 % real hasta los 65 años y cada pensión descontada al 2 % real y ponderada por la supervivencia), que reproduce modelos/m7/m7_resultados.csv (prueba scripts/proyecciones-m7.test.ts)."
     },
     {
       "id": "web-cobrado-complemento-estado",

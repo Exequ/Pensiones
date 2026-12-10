@@ -3,13 +3,13 @@ import { DataTable, type Columna } from '../../components/DataTable';
 import { DefinitionById } from '../../components/DefinitionById';
 import { HowToRead } from '../../components/HowToRead';
 import { SourceLine } from '../../components/SourceLine';
-import { buscarFila } from '../../engine/cobrado-cotizado';
+import { buscarFila, DESCUENTO_POR_DEFECTO } from '../../engine/cobrado-cotizado';
 import { formatearNumero } from '../../engine/formato';
 import { BloqueDefiniciones } from '../historico/BloqueDefiniciones';
 import { APARTADOS } from './apartados';
 import { DEFINICIONES_COBRADO, fuentesDefinicionCobrado } from './fuentes-cobrado';
 import type { DatosCobrado } from './datos-cobrado';
-import { ETIQUETA_PERSONA, eurosMes, pctDescuento, puntos } from './etiquetas';
+import { anios, ETIQUETA_PERSONA, eurosMes, pctDescuento, puntos } from './etiquetas';
 
 type FilaContraste = Record<string, string | number | null> & {
   caso: string;
@@ -70,6 +70,7 @@ export function Lectura({ d }: { readonly d: DatosCobrado }) {
     dentro: DENTRO[f.dentro],
   }));
   const descuentos = d.tiposDescuento.map(pctDescuento).join(', ');
+  const tipoEjemplo = pctDescuento(d.tiposDescuento[DESCUENTO_POR_DEFECTO] ?? 0);
 
   return (
     <section className="seccion prosa" aria-labelledby={APARTADOS.lectura.destino}>
@@ -78,6 +79,26 @@ export function Lectura({ d }: { readonly d: DatosCobrado }) {
       </h2>
       <HowToRead>
         <ul>
+          <li>
+            Los dos importes de los ejemplos son valores actuales en la fecha de jubilación, con un
+            interés real de {tipoEjemplo}. Cada cotización de los años anteriores se capitaliza con
+            ese interés hasta los {base.edadJubilacion} años; cada pensión se descuenta con ese
+            interés desde los {base.edadJubilacion} años hasta el año en que se cobra. El 0 % deja
+            los euros de {d.parametro('anio-euros')} sin capitalizar ni descontar: un euro cotizado
+            hace décadas pesa lo mismo que uno cobrado dentro de décadas.
+          </li>
+          <li>
+            Lo cotizado no se pondera por la probabilidad de seguir con vida: la persona ya ha
+            llegado a jubilarse, y sus cotizaciones pasadas son un hecho.
+          </li>
+          <li>
+            Cada año de pensión se cuenta según la probabilidad de seguir con vida ese año (una
+            renta vitalicia), con la mortalidad de la generación de la persona. La esperanza de vida
+            a los {base.edadJubilacion} años ({anios(base.esperanzaVida)} años para el hombre del
+            ejemplo) se muestra como referencia: contar la pensión durante exactamente esos años
+            daría un valor mayor que la renta vitalicia cuando el interés es positivo, porque ignora
+            que unas personas viven mucho menos y otras mucho más.
+          </li>
           <li>
             La TIR es el interés real anual que tendría que dar una cuenta de ahorro para que,
             ingresando en ella las mismas cotizaciones, se pudiera pagar la misma pensión. No

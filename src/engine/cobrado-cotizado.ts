@@ -23,7 +23,7 @@ export const MORTALIDADES = ['ine_cohorte', 'pensionistas'] as const;
 export type Mortalidad = (typeof MORTALIDADES)[number];
 
 /** Índice del tipo de descuento real en `tiposDescuento` (columnas `*_0`, `*_1`, `*_2`). */
-export const INDICES_DESCUENTO = [0, 1, 2] as const;
+export const INDICES_DESCUENTO = [2, 1, 0] as const;
 export type IndiceDescuento = (typeof INDICES_DESCUENTO)[number];
 
 export type Celda = string | number;
@@ -45,9 +45,12 @@ export interface FilaM7 {
   readonly estadoMotor: string;
   readonly cotizadoTotal: number;
   readonly esperanzaVida: number;
-  readonly cobradoJubilacion0: number;
-  readonly cobradoViudedad0: number;
-  readonly cotizadoJubilacion0: number;
+  /** Valor actual de la pensión de jubilación a la edad de jubilación, por índice de descuento. */
+  readonly cobradoJubilacion: readonly [number, number, number];
+  /** Valor actual de la pensión de viudedad que deja la persona jubilada, por índice de descuento. */
+  readonly cobradoViudedad: readonly [number, number, number];
+  /** Cotizaciones llevadas a la edad de jubilación, por índice de descuento. */
+  readonly cotizadoJubilacion: readonly [number, number, number];
   /** Cociente a la jubilación por índice de descuento. */
   readonly mwrJub: readonly [number, number, number];
   /** Cociente visto desde el inicio de la vida laboral por índice de descuento. */
@@ -104,9 +107,9 @@ export function leerFilasM7(
       estadoMotor: String(c('estado_motor')),
       cotizadoTotal: n('cotizado_total'),
       esperanzaVida: n('e_r'),
-      cobradoJubilacion0: n('vp_jub_0'),
-      cobradoViudedad0: n('vp_viu_0'),
-      cotizadoJubilacion0: n('vc_jub_0'),
+      cobradoJubilacion: [n('vp_jub_0'), n('vp_jub_1'), n('vp_jub_2')],
+      cobradoViudedad: [n('vp_viu_0'), n('vp_viu_1'), n('vp_viu_2')],
+      cotizadoJubilacion: [n('vc_jub_0'), n('vc_jub_1'), n('vc_jub_2')],
       mwrJub: [n('mwr_jub_0'), n('mwr_jub_1'), n('mwr_jub_2')],
       mwrApriori: [n('mwr_apriori_0'), n('mwr_apriori_1'), n('mwr_apriori_2')],
       tirJub: n('tir_jub'),
@@ -145,25 +148,30 @@ export function buscarFila(filas: readonly FilaM7[], criterio: Criterio): FilaM7
   return fila;
 }
 
+/** Índice del tipo de descuento de los ejemplos y valor por defecto de la página (2 % real). */
+export const DESCUENTO_POR_DEFECTO: IndiceDescuento = 2;
+
 /**
- * Lo cotizado y lo que se espera cobrar a la jubilación, sin descontar (euros de 2026): las dos
- * barras de los ejemplos. «Cobrado» suma la jubilación y, si la fila la cuenta, la viudedad.
+ * Lo cotizado y lo que se espera cobrar, como valores actuales en la fecha de jubilación (euros de
+ * 2026) a un tipo real. «Cobrado» suma la jubilación y, si la fila la cuenta, la viudedad; cada
+ * pensión va descontada y ponderada por la probabilidad de seguir con vida ese año. «Cotizado» va
+ * capitalizado hasta la jubilación y no se pondera, porque la persona ya ha llegado a jubilarse.
  */
 export interface Ejemplo {
   readonly fila: FilaM7;
   readonly cotizado: number;
   readonly cobrado: number;
-  /** Euros que se esperan cobrar por cada euro cotizado, sin descontar (cociente a la jubilación al 0 %). */
+  /** Cociente a la jubilación con ese tipo (el de M7, sin recalcular). */
   readonly porEuro: number;
   readonly tir: number;
 }
 
-export function ejemplo(fila: FilaM7): Ejemplo {
+export function ejemplo(fila: FilaM7, i: IndiceDescuento = DESCUENTO_POR_DEFECTO): Ejemplo {
   return {
     fila,
-    cotizado: fila.cotizadoJubilacion0,
-    cobrado: fila.cobradoJubilacion0 + fila.cobradoViudedad0,
-    porEuro: fila.mwrJub[0],
+    cotizado: fila.cotizadoJubilacion[i],
+    cobrado: fila.cobradoJubilacion[i] + fila.cobradoViudedad[i],
+    porEuro: fila.mwrJub[i],
     tir: fila.tirJub,
   };
 }

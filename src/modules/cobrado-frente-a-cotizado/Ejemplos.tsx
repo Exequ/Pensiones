@@ -3,26 +3,27 @@ import { useMemo } from 'react';
 import { Chart } from '../../components/Chart';
 import type { Columna } from '../../components/DataTable';
 import { token } from '../../components/estiloGrafico';
-import { buscarFila, ejemplo, type Ejemplo } from '../../engine/cobrado-cotizado';
+import {
+  buscarFila,
+  DESCUENTO_POR_DEFECTO,
+  ejemplo,
+  type Ejemplo,
+} from '../../engine/cobrado-cotizado';
 import { formatearNumero } from '../../engine/formato';
 import { APARTADOS } from './apartados';
 import type { DatosCobrado } from './datos-cobrado';
-import { anios, DESCRIPCION_PERSONA, euros, pct } from './etiquetas';
+import { anios, DESCRIPCION_PERSONA, euros, pct, pctDescuento } from './etiquetas';
 
 type Fila = Record<string, string | number | null> & { concepto: string; importe: number };
 
-const COLUMNAS: readonly Columna<Fila>[] = [
-  { clave: 'concepto', titulo: 'Concepto' },
-  { clave: 'importe', titulo: 'Euros constantes, sin descontar', tipo: 'euros', decimales: 0 },
-];
-
-const COTIZADO = 'Cotizado para la jubilación';
-const COBRADO = 'Pensión que se espera cobrar';
+/** Ancho del gráfico por debajo del cual las etiquetas de las barras van abreviadas. */
+const ANCHO_ETIQUETA_LARGA = 520;
 
 /**
  * Los dos ejemplos del principio: persona de base media, hombre y mujer, con la medida principal
- * (tipo imputable, mortalidad INE de su generación, sin viudedad ni complemento). Las dos barras de
- * cada uno comparten escala, para que se vea qué cambia de uno a otro.
+ * (tipo imputable, mortalidad INE de su generación, sin viudedad ni complemento). Los dos importes
+ * son valores actuales en la fecha de jubilación al tipo real por defecto; las dos barras de cada
+ * ejemplo comparten escala con las del otro.
  */
 export function Ejemplos({ d }: { readonly d: DatosCobrado }) {
   const base = {
@@ -36,6 +37,7 @@ export function Ejemplos({ d }: { readonly d: DatosCobrado }) {
   const mujer = ejemplo(buscarFila(d.filas, { ...base, sexo: 'mujeres' }));
   const maximo = Math.max(hombre.cobrado, mujer.cobrado, hombre.cotizado, mujer.cotizado);
   const anioEuros = d.parametro('anio-euros');
+  const tipo = pctDescuento(d.tiposDescuento[DESCUENTO_POR_DEFECTO] ?? 0);
   const f = hombre.fila;
   return (
     <section className="seccion prosa" aria-labelledby={APARTADOS.ejemplos.destino}>
@@ -45,13 +47,14 @@ export function Ejemplos({ d }: { readonly d: DatosCobrado }) {
       <p>
         Una persona nacida en {f.cohorte} que {DESCRIPCION_PERSONA.B}, empieza a cotizar a los{' '}
         {f.edadAlta} años y se jubila a los {f.edadJubilacion}, tras {f.aniosCotizados} años
-        cotizados. Euros constantes de {anioEuros}.
+        cotizados.
       </p>
       <div className="cc-ejemplos">
         <TarjetaEjemplo
           d={d}
           e={hombre}
           maximo={maximo}
+          tipo={tipo}
           titulo={`Hombre, base media, nacido en ${f.cohorte}`}
           cambio={null}
         />
@@ -59,10 +62,15 @@ export function Ejemplos({ d }: { readonly d: DatosCobrado }) {
           d={d}
           e={mujer}
           maximo={maximo}
+          tipo={tipo}
           titulo="Mujer, misma carrera"
-          cambio={`Lo que cambia es la esperanza de vida al jubilarse: ${anios(mujer.fila.esperanzaVida)} años, frente a ${anios(hombre.fila.esperanzaVida)} del hombre. Lo cotizado es el mismo.`}
+          cambio="Lo cotizado es lo mismo; cambia la esperanza de vida y, con ella, el valor actual de las pensiones."
         />
       </div>
+      <p className="cc-detalle" data-testid="cc-ejemplos-nota">
+        Importes en euros de {anioEuros} llevados a la fecha de jubilación con un interés real del{' '}
+        {tipo}.
+      </p>
     </section>
   );
 }
@@ -71,68 +79,95 @@ function TarjetaEjemplo({
   d,
   e,
   maximo,
+  tipo,
   titulo,
   cambio,
 }: {
   readonly d: DatosCobrado;
   readonly e: Ejemplo;
   readonly maximo: number;
+  readonly tipo: string;
   readonly titulo: string;
   readonly cambio: string | null;
 }) {
+  const cotizadoLargo = `Valor actual de lo cotizado, a la jubilación (${tipo} real)`;
+  const cobradoLargo = `Valor actual de las pensiones esperadas (${tipo} real)`;
   const filas: Fila[] = [
-    { concepto: COTIZADO, importe: e.cotizado },
-    { concepto: COBRADO, importe: e.cobrado },
+    { concepto: cotizadoLargo, importe: e.cotizado },
+    { concepto: cobradoLargo, importe: e.cobrado },
+  ];
+  const columnas: readonly Columna<Fila>[] = [
+    { clave: 'concepto', titulo: 'Concepto' },
+    {
+      clave: 'importe',
+      titulo: `Euros de la fecha de jubilación, ${tipo} real`,
+      tipo: 'euros',
+      decimales: 0,
+    },
   ];
   const opciones = useMemo(() => {
-    const datos = [
-      { concepto: COTIZADO, valor: e.cotizado, relleno: token('cat-2') },
-      { concepto: COBRADO, valor: e.cobrado, relleno: token('cat-1') },
-    ].map((x) => ({ ...x, texto: euros(x.valor) }));
-    return (): Plot.PlotOptions => ({
-      marginLeft: 8,
-      marginRight: 8,
-      marginTop: 8,
-      marginBottom: 8,
-      x: {
-        label: null,
-        domain: [0, maximo * 1.02],
-        axis: null,
+    // Cada barra tiene encima su propia banda para la etiqueta: el texto no puede tocar la barra
+    // ni salirse del lienzo, sea cual sea el alto del gráfico.
+    const bandas = ['etiqueta-cotizado', 'barra-cotizado', 'etiqueta-cobrado', 'barra-cobrado'];
+    const barras = [
+      { banda: 'barra-cotizado', valor: e.cotizado, relleno: token('cat-2') },
+      { banda: 'barra-cobrado', valor: e.cobrado, relleno: token('cat-1') },
+    ];
+    const etiquetas = [
+      { banda: 'etiqueta-cotizado', corta: 'Cotizado', larga: cotizadoLargo, valor: e.cotizado },
+      {
+        banda: 'etiqueta-cobrado',
+        corta: 'Pensiones esperadas',
+        larga: cobradoLargo,
+        valor: e.cobrado,
       },
-      y: { label: null, domain: datos.map((x) => x.concepto), axis: null, padding: 0.45 },
-      color: { type: 'identity' },
-      marks: [
-        Plot.ruleX([0], { stroke: token('tinta') }),
-        Plot.barX(datos, { y: 'concepto', x: 'valor', fill: 'relleno' }),
-        Plot.text(datos, {
-          y: 'concepto',
-          x: 0,
-          dy: -22,
-          lineAnchor: 'bottom',
-          text: (x: { concepto: string; texto: string }) => `${x.concepto}: ${x.texto}`,
-          textAnchor: 'start',
-          fill: token('tinta'),
-        }),
-      ],
-    });
-  }, [e.cotizado, e.cobrado, maximo]);
+    ];
+    return ({ ancho }: { ancho: number }): Plot.PlotOptions => {
+      const larga = ancho >= ANCHO_ETIQUETA_LARGA;
+      return {
+        marginLeft: 2,
+        marginRight: 2,
+        marginTop: 4,
+        marginBottom: 4,
+        x: { label: null, domain: [0, maximo * 1.02], axis: null },
+        y: { label: null, domain: bandas, axis: null, padding: 0.12 },
+        color: { type: 'identity' },
+        marks: [
+          Plot.barX(barras, { y: 'banda', x: 'valor', fill: 'relleno' }),
+          Plot.ruleX([0], { stroke: token('tinta') }),
+          Plot.text(etiquetas, {
+            y: 'banda',
+            x: 0,
+            text: (x: { corta: string; larga: string; valor: number }) =>
+              `${larga ? x.larga : x.corta}: ${euros(x.valor)}`,
+            textAnchor: 'start',
+            lineAnchor: 'middle',
+            fill: token('tinta'),
+          }),
+        ],
+      };
+    };
+  }, [e.cotizado, e.cobrado, maximo, cotizadoLargo, cobradoLargo]);
 
   return (
     <div className="cc-ejemplo">
       <Chart
         titulo={titulo}
-        descripcion="Euros constantes, sin descontar; lo cobrado, ponderado por la probabilidad de seguir con vida cada año"
-        alto={170}
+        descripcion={`Valores actuales en la fecha de jubilación con un interés real del ${tipo}; las pensiones, ponderadas por la probabilidad de seguir con vida cada año`}
+        alto={210}
         opciones={opciones}
-        tabla={{ titulo, columnas: COLUMNAS, filas }}
+        tabla={{ titulo, columnas, filas }}
         fuentes={d.datoM7}
       />
       <p className="cc-ejemplo-frase">
         Por cada euro cotizado para la jubilación se esperan cobrar{' '}
-        <strong>{formatearNumero(e.porEuro, { decimales: 2 })} euros</strong>, sin descontar.
+        <strong>{formatearNumero(e.porEuro, { decimales: 2 })} euros</strong> en valor actual.
         Rentabilidad implícita real: <strong>{pct(e.tir)}</strong> al año.
       </p>
-      {cambio === null ? null : <p className="cc-ejemplo-cambio">{cambio}</p>}
+      <p className="cc-ejemplo-cambio">
+        Esperanza de vida a los {e.fila.edadJubilacion}: {anios(e.fila.esperanzaVida)} años.
+        {cambio === null ? null : ` ${cambio}`}
+      </p>
     </div>
   );
 }
