@@ -485,10 +485,13 @@ class Flujos:
     y: int | None = None
     V65: float = 0.0  # pensión de viudedad desde que el cónyuge cumple 65 años (variante del 60 %); 0 = sin cambio
     mensual: bool = False  # convención de pagos mensuales (solo A10)
+    g: float = 0.0  # crecimiento anual de la pensión (RA3: IPC previsto del tema 9 en la TIR nominal); 0 = constante
 
     def vp(self, i: float) -> float:
         if self.mensual:
             return self.P * anualidad_mensual(self.q, self.R, i)
+        if self.g:
+            return vp_jub(self.P, self.q, self.R, (1 + i) / (1 + self.g) - 1)
         return vp_jub(self.P, self.q, self.R, i)
 
     def vpv(self, i: float) -> float:
@@ -798,7 +801,7 @@ def mortalidad_de(ctx: Contexto, opcion: str, sexo: str, nacimiento: int, R: int
 
 def flujos_persona(ctx: Contexto, per: Persona, pid: str, sexo: str, mort: str, viudedad: bool, tipo: str,
                    complemento: bool, pct_viudedad: float = PCT_VIUDEDAD, mult: float = 1.0,
-                   viudedad_65: bool = False, mensual: bool = False) -> tuple[Flujos, dict]:
+                   viudedad_65: bool = False, mensual: bool = False, mult_pension: float = 1.0) -> tuple[Flujos, dict]:
     d = ctx.d
     m = ctx.motor[f"{per.id}-{pid}-{'hombre' if sexo == 'hombres' else 'mujer'}-{'viu' if viudedad else 'sola'}"]
     br = float(m["base_reguladora_mensual"])
@@ -816,7 +819,7 @@ def flujos_persona(ctx: Contexto, per: Persona, pid: str, sexo: str, mort: str, 
         if viudedad_65:
             V65 = pagas * min(PCT_VIUDEDAD_65 * br, d.pension_max[per.anio_jub])
     C = cotizaciones(d, pid, per, tipo, viudedad, mult)
-    f = Flujos(C=C, P=pagas * pension_mensual, V=V, q=q, q_ine=q_ine, x=per.edad_alta, R=R, q_cony=q_c, y=y, V65=V65,
+    f = Flujos(C=C, P=pagas * pension_mensual * mult_pension, V=V, q=q, q_ine=q_ine, x=per.edad_alta, R=R, q_cony=q_c, y=y, V65=V65,
                mensual=mensual)
     info = {"base_reguladora_mensual": br, "pension_mensual_sin_tope": sin_tope, "pension_mensual": sin_min,
             "complemento_mensual": con_min - sin_min if complemento else 0.0, "pension_anual": f.P,
@@ -887,50 +890,76 @@ def resumen(res: pd.DataFrame) -> pd.DataFrame:
     return pd.DataFrame(filas)
 
 
-# TIR real del tema 9 según el resumen del temario (M7_especificacion.md, 9.5; SIN verificar en la diapositiva):
-# (a priori, a la jubilación) de la persona de base mínima (A) y máxima (C). No hay cifra publicada para la intermedia.
-REF_TEMA9 = {("A", "hombres"): (0.0258, 0.0301), ("C", "hombres"): (0.0234, 0.0276),
-             ("A", "mujeres"): (0.0334, 0.0353), ("C", "mujeres"): (0.0310, 0.0329)}
-# (nombre, datos, tipo de cotización, pagos mensuales). Datos «antes»: series desde 2000, como M7 antes de la consulta.
+# Tema 9, diapositivas 62-67 (TIR confirmadas por el autor en la consulta del 10-dic-2026, RA3; docs/consulta-actuarial/
+# RESPUESTA_2026-12-10.md): caso → (persona de M7, sexo, a priori nominal, a priori real, jubilación nominal,
+# jubilación real, tasa de sustitución Ts). Todo en tanto por uno.
+TEMA9 = {
+    "E-1": ("C", "mujeres", 0.0536, 0.0310, 0.0556, 0.0329, 0.8622),
+    "E-2": ("C", "hombres", 0.0458, 0.0234, 0.0503, 0.0276, 0.8622),
+    "E-3": ("A", "mujeres", 0.0561, 0.0334, 0.0581, 0.0353, 0.7251),
+    "E-4": ("A", "hombres", 0.0483, 0.0258, 0.0528, 0.0301, 0.7251),
+    "E-5": ("B", "mujeres", 0.0552, 0.0325, 0.0573, 0.0345, 0.8480),
+    "E-6": ("B", "hombres", 0.0475, 0.0250, 0.0520, 0.0293, 0.8480),
+}
+# TIR real del tema 9 (a priori, a la jubilación) por persona de M7 y sexo; la persona B es la «intermedia» del tema, cuya
+# definición no se conoce (la de M7 es la base media × perfil por edad).
+REF_TEMA9 = {(v[0], v[1]): (v[3], v[5]) for v in TEMA9.values()}
+IPC_PREVISTO_TEMA9 = 0.0154  # crecimiento anual de la pensión en el tema 9 (media 2013-2022)
+TOLERANCIA_TIR_NOMINAL_PP = 0.05  # RA3: fijada antes de calcular (docs/DISCREPANCIAS.md); no se modifica
+TIPO_MEDIO_TEMA9 = {"C": 0.1853, "A": 0.1861, "B": 0.1855}  # medias ponderadas 1986-2022 del tema (A10)
+# (nombre, datos, tipo de cotización). Datos «antes»: series desde 2000, como M7 antes de la consulta. RA3: sin la
+# variante de pagos mensuales (el tema 9 usa pagos anuales, respuesta del 10-dic-2026).
 VARIANTES_TEMA9 = (
-    ("0 · M7 antes de la consulta (datos desde 2000, 18,5 %, pagos anuales)", "antes", "tema9", False),
-    ("1 · solo cotizaciones 1986-1999 de las órdenes del BOE (A9)", "ahora", "tema9", False),
-    ("2 · solo tipo imputable año a año (A1)", "antes", "imputable", False),
-    ("3 · solo pagos mensuales", "antes", "tema9", True),
-    ("4 · A9 + A1", "ahora", "imputable", False),
-    ("5 · A9 + A1 + pagos mensuales", "ahora", "imputable", True),
-    ("6 · A9 + 18,5 % + pagos mensuales", "ahora", "tema9", True),
+    ("0 · M7 antes de la consulta (datos desde 2000, 18,5 %)", "antes", "tema9"),
+    ("1 · solo cotizaciones 1986-1999 de las órdenes del BOE (A9)", "ahora", "tema9"),
+    ("2 · solo tipo imputable año a año (A1)", "antes", "imputable"),
+    ("3 · A9 + A1 (configuración actual de M7)", "ahora", "imputable"),
 )
+
+
+def pension_a_euros_2026(d: DatosM7, per: Persona) -> float:
+    """Factor IPC(2026)/IPC(año de la jubilación): pasa la pensión inicial del motor (euros corrientes del año de la jubilación)
+    a los euros de 2026 de las cotizaciones reales. Para la cohorte de 1961 (jubilación en 2026) vale 1."""
+    return d.deflactor(per.anio_jub)
 
 
 def contraste_tema9(ctx: Contexto, ctx_antes: Contexto) -> pd.DataFrame:
     """9.5 y A10: configuración del tema 9 (alta a los 30 en 1986, jubilación a los 67 en 2023, INE 2020 de periodo,
-    pensión constante real) con cada variante, una a una, para descomponer la diferencia con el tema."""
+    pensión constante real) con cada variante, una a una. Dos columnas de TIR: `tir_*` con la pensión del motor tal cual
+    (euros de 2023, con las cotizaciones en euros de 2026: lo que hacía la fase RA2) y `tir_*_coherente` con la pensión
+    pasada a euros de 2026 (RA3: ver docs/DISCREPANCIAS.md)."""
     filas = []
     q2020 = {s: ctx.mort.de_periodo(s, 2020) for s in SEXOS}
-    for nombre, datos, tipo, mensual in VARIANTES_TEMA9:
+    for nombre, datos, tipo in VARIANTES_TEMA9:
         c = ctx if datos == "ahora" else ctx_antes
+        mult = pension_a_euros_2026(c.d, PERSONA_TEMA9)
         for pid in PERSONAS:
             for s in SEXOS:
-                f, info = flujos_persona(c, PERSONA_TEMA9, pid, s, "ine_cohorte", False, tipo, False, mensual=mensual)
+                f, info = flujos_persona(c, PERSONA_TEMA9, pid, s, "ine_cohorte", False, tipo, False)
                 f.q = f.q_ine = q2020[s]
-                ra, rj = REF_TEMA9.get((pid, s), (math.nan, math.nan))
-                ta, tj = f.tir_a(), f.tir_j()
+                fc, _ = flujos_persona(c, PERSONA_TEMA9, pid, s, "ine_cohorte", False, tipo, False, mult_pension=mult)
+                fc.q = fc.q_ine = q2020[s]
+                ra, rj = REF_TEMA9[(pid, s)]
+                ta, tj, tac, tjc = f.tir_a(), f.tir_j(), fc.tir_a(), fc.tir_j()
                 filas.append({"variante": nombre, "persona": pid, "sexo": s, "pension_mensual": info["pension_mensual"],
                               "tir_apriori": ta, "tir_jub": tj, "ref_tema9_apriori": ra, "ref_tema9_jub": rj,
-                              "dif_apriori_pp": (ta - ra) * 100, "dif_jub_pp": (tj - rj) * 100})
+                              "dif_apriori_pp": (ta - ra) * 100, "dif_jub_pp": (tj - rj) * 100,
+                              "tir_apriori_coherente": tac, "tir_jub_coherente": tjc,
+                              "dif_apriori_coherente_pp": (tac - ra) * 100, "dif_jub_coherente_pp": (tjc - rj) * 100})
     return pd.DataFrame(filas)
 
 
 def factor_equivalente_tema9(ctx: Contexto) -> pd.DataFrame:
-    """A10: factor por el que habría que multiplicar las cotizaciones de M7 (datos de ahora) para que su TIR coincida con la
-    del tema 9 en las ocho comparaciones. Es un diagnóstico de la diferencia que queda, no un ajuste de M7: si fuera
-    uniforme, apuntaría a una causa sistemática en el flujo de cotizaciones (o en la cifra de referencia)."""
+    """A10 (RA2): factor por el que habría que multiplicar las cotizaciones de M7 (datos de ahora, pensión del motor tal
+    cual) para que su TIR real coincida con la del tema 9 en las ocho comparaciones de los extremos. Diagnóstico, no un
+    ajuste de M7. RA3: el factor se parece a IPC(2023)/IPC(2026) porque la pensión de 2023 se comparaba con cotizaciones en
+    euros de 2026; la columna `ipc_2023_entre_2026` lo permite comprobar."""
     q2020 = {s: ctx.mort.de_periodo(s, 2020) for s in SEXOS}
     filas = []
+    ref_ext = {k: v for k, v in REF_TEMA9.items() if k[0] in ("A", "C")}
     for nombre, tipo in (("A9 + A1 (tipo imputable año a año)", "imputable"), ("solo A9 (18,5 % constante)", "tema9")):
-        for (pid, s), refs in REF_TEMA9.items():
-            r = {"variante": nombre, "persona": pid, "sexo": s}
+        for (pid, s), refs in ref_ext.items():
+            r = {"variante": nombre, "persona": pid, "sexo": s, "ipc_2023_entre_2026": 1 / pension_a_euros_2026(ctx.d, PERSONA_TEMA9)}
             for k, (etq, ref) in enumerate((("apriori", refs[0]), ("jub", refs[1]))):
                 def dif(mult):
                     f, _ = flujos_persona(ctx, PERSONA_TEMA9, pid, s, "ine_cohorte", False, tipo, False, mult=mult)
@@ -942,6 +971,86 @@ def factor_equivalente_tema9(ctx: Contexto) -> pd.DataFrame:
                     a, b = (m, b) if dif(m) > 0 else (a, m)
                 r[f"factor_{etq}"] = (a + b) / 2
             filas.append(r)
+    return pd.DataFrame(filas)
+
+
+# ----------------------------------------------------------------------------------------------
+# RA3 · prueba de la TIR nominal con la configuración del tema 9
+# ----------------------------------------------------------------------------------------------
+def base_nominal_corriente(d: DatosM7, pid: str, anio: int, edad: int) -> float:
+    """Base mensual nominal del año (euros corrientes, sin pasar por el IPC de 2026). A y C: las series de bases mínima y máxima
+    (órdenes del BOE desde 1986). B: base media × perfil acotada, pasada a euros corrientes con el IPC; antes de 1992 no hay IPC
+    y se escala la base de 1992 con la evolución nominal de la base mínima (AVISO: es un supuesto de M7, la definición de la base
+    intermedia del tema no se conoce)."""
+    if pid == "A":
+        return d.base_min[anio]
+    if pid == "C":
+        return d.base_max[anio]
+    if anio >= min(d.ipc_anual):
+        return base_nominal(d, "B", anio, edad)
+    y0 = min(d.ipc_anual)
+    return base_nominal(d, "B", y0, edad) * d.base_min[anio] / d.base_min[y0]
+
+
+def cotizaciones_nominales(d: DatosM7, pid: str, per: Persona, tipo: str = "imputable") -> dict[int, float]:
+    """C_t nominal por edad: 12 × base mensual nominal × tipo del año (sin deflactar), como el tema 9."""
+    return {e: 12 * base_nominal_corriente(d, pid, per.nacimiento + e, e) * (d.tipo_imputable(per.nacimiento + e) if tipo == "imputable"
+            else d.tipo_total(per.nacimiento + e)) for e in per.edades()}
+
+
+def tipo_medio_ponderado(d: DatosM7, pid: str, per: Persona) -> float:
+    """Tipo imputable medio de la carrera ponderado por la base nominal de cada año (cifra comparable con las medias del tema)."""
+    w = {e: base_nominal_corriente(d, pid, per.nacimiento + e, e) for e in per.edades()}
+    return sum(w[e] * d.tipo_imputable(per.nacimiento + e) for e in w) / sum(w.values())
+
+
+def flujos_nominales_tema9(ctx: Contexto, pid: str, sexo: str) -> tuple[Flujos, dict]:
+    """Flujos nominales de la configuración del tema 9: cotizaciones nominales prepagables desde 1986 a los 30 años, pensión nominal
+    de 2023 (motor) que crece al 1,54 % anual y mortalidad INE 2020 de periodo."""
+    f, info = flujos_persona(ctx, PERSONA_TEMA9, pid, sexo, "ine_cohorte", False, "imputable", False)
+    f.C = cotizaciones_nominales(ctx.d, pid, PERSONA_TEMA9)
+    f.g = IPC_PREVISTO_TEMA9
+    f.q = f.q_ine = ctx.mort.de_periodo(sexo, 2020)
+    return f, info
+
+
+def deflactor_implicito(nominal: float, real: float) -> float:
+    return (1 + nominal) / (1 + real) - 1
+
+
+def contraste_nominal_tema9(ctx: Contexto) -> pd.DataFrame:
+    """RA3: TIR nominal de M7 con la configuración del tema 9 frente a la columna nominal del tema (E-1 a E-6), con la TIR real de M7
+    (con la pensión tal cual, como en RA2, y con la pensión en euros de 2026) y el deflactor implícito (1 + nominal)/(1 + real) − 1 de
+    cada celda del tema y de M7. La tolerancia de la prueba (±0,05 puntos) solo se aplica a las personas de base mínima y máxima."""
+    d = ctx.d
+    mult = pension_a_euros_2026(d, PERSONA_TEMA9)
+    q2020 = {s: ctx.mort.de_periodo(s, 2020) for s in SEXOS}
+    filas = []
+    for caso, (pid, s, na, ra, nj, rj, ts) in TEMA9.items():
+        f, info = flujos_nominales_tema9(ctx, pid, s)
+        r_mix, _ = flujos_persona(ctx, PERSONA_TEMA9, pid, s, "ine_cohorte", False, "imputable", False)
+        r_coh, _ = flujos_persona(ctx, PERSONA_TEMA9, pid, s, "ine_cohorte", False, "imputable", False, mult_pension=mult)
+        for g in (r_mix, r_coh):
+            g.q = g.q_ine = q2020[s]
+        anio_ult = PERSONA_TEMA9.anio_jub - 1
+        base_ult = base_nominal_corriente(d, pid, anio_ult, PERSONA_TEMA9.edad_jub - 1)
+        ts_m7 = info["pension_mensual"] * 14 / (12 * base_ult)
+        for medida, nom_t, real_t, tn, tm, tc in (
+                ("a priori", na, ra, f.tir_a(), r_mix.tir_a(), r_coh.tir_a()),
+                ("a la jubilación", nj, rj, f.tir_j(), r_mix.tir_j(), r_coh.tir_j())):
+            dif = (tn - nom_t) * 100
+            filas.append({
+                "caso": caso, "persona": pid, "sexo": s, "medida": medida,
+                "tir_nominal_tema": nom_t, "tir_nominal_m7": tn, "dif_nominal_pp": dif,
+                "dentro_de_tolerancia": ("si" if abs(dif) <= TOLERANCIA_TIR_NOMINAL_PP else "no") if pid in ("A", "C") else "no aplica",
+                "tir_real_tema": real_t, "tir_real_m7_pension_2023": tm, "tir_real_m7_pension_2026": tc,
+                "dif_real_pension_2023_pp": (tm - real_t) * 100, "dif_real_pension_2026_pp": (tc - real_t) * 100,
+                "deflactor_implicito_tema": deflactor_implicito(nom_t, real_t),
+                "deflactor_implicito_m7_pension_2023": deflactor_implicito(tn, tm),
+                "deflactor_implicito_m7_pension_2026": deflactor_implicito(tn, tc),
+                "ts_tema": ts, "ts_m7": ts_m7, "pension_mensual_m7": info["pension_mensual"],
+                "pension_mensual_implicita_tema": ts * 12 * base_ult / 14 if pid in ("A", "C") else math.nan,
+                "tipo_imputable_medio_tema": TIPO_MEDIO_TEMA9[pid], "tipo_imputable_medio_m7": tipo_medio_ponderado(d, pid, PERSONA_TEMA9)})
     return pd.DataFrame(filas)
 
 

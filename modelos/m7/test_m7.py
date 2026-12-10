@@ -589,3 +589,15 @@ def test_a10_contraste_con_variantes(ctx):
             assert v["1"].loc[clave, "tir_apriori"] == pytest.approx(base.loc[clave, "tir_apriori"], abs=1e-12)
         else:
             assert v["1"].loc[clave, "tir_apriori"] < base.loc[clave, "tir_apriori"]
+
+
+# ------------------------------------------------------------------------------------------------
+# RA3 · prueba de la TIR nominal con la configuración del tema 9 (consulta del 10-dic-2026)
+# ------------------------------------------------------------------------------------------------
+# Tolerancia fijada ANTES de calcular y escrita también en docs/DISCREPANCIAS.md; no se modifica para cuadrar.
+TOLERANCIA_TIR_NOMINAL_PP = 0.05
+
+
+def test_tolerancia_de_la_prueba_nominal_no_se_toca():
+    assert TOLERANCIA_TIR_NOMINAL_PP == 0.05
+    assert m.TOLERANCIA_TIR_NOMINAL_PP == TOLERANCIA_TIR_NOMINAL_PP
