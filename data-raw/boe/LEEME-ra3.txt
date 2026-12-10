@@ -1,0 +1,9 @@
+Ficheros añadidos en la fase RA3 (segunda ronda de la consulta actuarial, 10-12-2026). Solo se añaden ficheros nuevos; los existentes no se tocan.
+
+LPGE-2023-art12.txt
+  Origen: artículo 12, «De la Seguridad Social», de la Ley 31/2022, de 23 de diciembre, de Presupuestos Generales del Estado para el año 2023 (BOE núm. 308, 24-12-2022), extraído del XML consolidado.
+  URL: https://www.boe.es/diario_boe/xml.php?id=BOE-A-2022-22128
+  Descargado el 2026-12-10 (XML completo de 3.105.821 bytes, SHA-256 7c72240c30876e4feb08affd6cf2319d8bae322dfe254b07b9f5ff7f21758b61; el texto completo de la ley ya está en BOE-A-2022-22128.txt).
+  SHA-256 de este extracto: 3f98afde10db76d7e05633a8825902b66dcf6a4dacdba1dc98552cff465b829b
+  Uso: comprobar si el artículo asigna aportaciones del Estado a fines concretos (B6, definición «gasto-frente-a-financiacion»). Lo hace: el apartado Uno habla de «aportaciones finalistas del Estado» y otros apartados destinan transferencias a prestaciones concretas.
+  Búsqueda de leyes posteriores: el listado de legislación de la API de datos abiertos del BOE (consultado el 2026-12-10) no recoge una Ley de Presupuestos Generales del Estado posterior a la Ley 31/2022.

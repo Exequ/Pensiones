@@ -29,9 +29,9 @@
         }
       ],
       "fetchedAt": "2026-11-16",
-      "estado": "pendiente",
+      "estado": "verificada",
       "revisionActuarial": "revisada",
-      "notas": "Separada de web-sis-comparabilidad en los Ajustes actuariales 3. Cerrada en la cuarta tanda como «verificada sin perímetro»: el texto no afirma qué incluye cada medida; la descarga de los metadatos sigue anotada en docs/DESCARGAS_MANUALES.md.",
+      "notas": "Separada de web-sis-comparabilidad en los Ajustes actuariales 3. Cerrada en la cuarta tanda como «verificada sin perímetro»: el texto no afirma qué incluye cada medida; la descarga de los metadatos sigue anotada en docs/DESCARGAS_MANUALES.md. Fase RA3: cerrada, con fuente descargada y respuesta actuarial «OK».",
       "respuestaActuarial": "Tanda 4, parte A, n.º 8. Verificada sin perímetro"
     }
   ]

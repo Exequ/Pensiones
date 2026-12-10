@@ -173,13 +173,21 @@ export function Formula({ formula }: FormulaProps) {
         {formula.cifras.length > 0 ? (
           <>
             <p className="formula-leyenda-titulo">Qué significa cada cifra</p>
+            {formula.leyendaDelAnio === undefined ? null : (
+              <>
+                <p>{formula.leyendaDelAnio.valores}</p>
+                {formula.leyendaDelAnio.opcion === undefined ? null : (
+                  <p>{formula.leyendaDelAnio.opcion}</p>
+                )}
+              </>
+            )}
             <dl className="formula-leyenda">
               {formula.cifras.map((c) => (
                 <div key={`${c.referencia.fichero}#${c.referencia.id}`}>
                   <dt>{c.texto}</dt>
                   <dd>
                     {c.descripcion}.
-                    {c.transitorio === undefined ? null : (
+                    {c.transitorio === undefined || formula.leyendaDelAnio !== undefined ? null : (
                       <>
                         {' '}
                         Es el valor del texto de la norma cuando se aplica por completo (desde{' '}

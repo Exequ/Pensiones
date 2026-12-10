@@ -153,9 +153,9 @@
         }
       ],
       "fetchedAt": "2026-12-02",
-      "estado": "pendiente",
+      "estado": "verificada",
       "revisionActuarial": "revisada",
-      "notas": "Consulta del 9-12-2026, B35: redacción reformulada según la respuesta.",
+      "notas": "Consulta del 9-12-2026, B35: redacción reformulada según la respuesta. Fase RA3: cerrada, con fuente descargada y respuesta actuarial «OK».",
       "respuestaActuarial": "Consulta del 9-12-2026, n.º B35"
     },
     {
@@ -179,9 +179,9 @@
         }
       ],
       "fetchedAt": "2026-12-02",
-      "estado": "pendiente",
+      "estado": "verificada",
       "revisionActuarial": "revisada",
-      "notas": "Consulta del 9-12-2026, B35: OK remitir a las definiciones.",
+      "notas": "Consulta del 9-12-2026, B35: OK remitir a las definiciones. Fase RA3: cerrada, con fuente descargada y respuesta actuarial «OK».",
       "respuestaActuarial": "Consulta del 9-12-2026, n.º B35"
     },
     {
@@ -220,9 +220,9 @@
         }
       ],
       "fetchedAt": "2026-12-02",
-      "estado": "pendiente",
+      "estado": "verificada",
       "revisionActuarial": "revisada",
-      "notas": "Consulta del 9-12-2026, B37: la web no usa el nombre «déficit contributivo», que no tiene definición oficial; si se usara, sería un cálculo propio («cotizaciones sociales menos gasto en pensiones contributivas sin mínimos»).",
+      "notas": "Consulta del 9-12-2026, B37: la web no usa el nombre «déficit contributivo», que no tiene definición oficial; si se usara, sería un cálculo propio («cotizaciones sociales menos gasto en pensiones contributivas sin mínimos»). Fase RA3: cerrada, con fuente descargada y respuesta actuarial «OK».",
       "respuestaActuarial": "Consulta del 9-12-2026, n.º B37"
     }
   ]

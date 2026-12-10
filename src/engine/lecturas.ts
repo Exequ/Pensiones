@@ -19,6 +19,7 @@
  * Las descripciones no llevan cifras (lo comprueba un test), para poder mostrarse en la interfaz.
  */
 import { entradaDeLectura, ESTADOS_LECTURA } from './config/lecturas-por-defecto.ts';
+import { confianzaEnPalabras } from './confianza-palabras.ts';
 
 export type EstadoLectura = (typeof ESTADOS_LECTURA)[number];
 
@@ -84,7 +85,7 @@ function lectura(
     descripcion,
     porDefecto: config.valor,
     estado: config.estado,
-    motivo: config.motivo ?? null,
+    motivo: config.motivo === undefined ? null : confianzaEnPalabras(config.motivo),
     fechaEstado: config.fecha,
     alternativas,
     efecto: { informe: INFORME, seccion, fila },

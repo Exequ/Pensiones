@@ -63,6 +63,14 @@ export interface CifraFormula {
   };
 }
 
+/** Leyenda de las cifras de un calendario transitorio en el mismo año (RA3, B1): frases ya compuestas con los datos. */
+export interface LeyendaDelAnio {
+  /** «Valores de [año]: periodo de N meses, de los que cuentan las M bases de mayor importe, y divisor D; desde [año], …». */
+  readonly valores: string;
+  /** Opción de la disposición transitoria que aplica el cálculo anterior, si la fórmula la tiene. */
+  readonly opcion?: string;
+}
+
 export interface FormulaResuelta {
   readonly titulo: string;
   readonly alcance: 'completa' | 'parcial';
@@ -74,6 +82,7 @@ export interface FormulaResuelta {
   }[];
   readonly simbolos: readonly SimboloFormula[];
   readonly cifras: readonly CifraFormula[];
+  readonly leyendaDelAnio?: LeyendaDelAnio;
   readonly notas: readonly string[];
 }
 
@@ -321,6 +330,7 @@ export function resolverFormula(
     }
     return base;
   });
+  const leyendaDelAnio = componerLeyendaDelAnio(f, resolver, opciones);
   return {
     titulo: f.titulo,
     alcance: f.alcance,
@@ -331,6 +341,61 @@ export function resolverFormula(
     })),
     simbolos: f.simbolos,
     cifras,
+    ...(leyendaDelAnio === undefined ? {} : { leyendaDelAnio }),
     notas: f.notas ?? [],
   };
+}
+
+/**
+ * Leyenda de las cifras de un calendario transitorio en un mismo año (RA3, B1): periodo, bases que cuentan y divisor
+ * del año de los datos, junto a los de la plena aplicación del texto de la norma, y la opción de la disposición
+ * transitoria que aplica el cálculo anterior. Todas las cifras salen de las series anuales de `data/parametros`; si
+ * falta algún dato, no hay leyenda (la prueba de datos lo detecta).
+ */
+function componerLeyendaDelAnio(
+  f: FormulaEstructurada,
+  resolver: ResolverReferencia,
+  opciones: {
+    readonly anioVigente?: number;
+    readonly resolverSerie?: (fichero: string, id: string) => ValorReferencia | undefined;
+  },
+): LeyendaDelAnio | undefined {
+  const l = f.leyendaDelAnio;
+  const serie = opciones.resolverSerie;
+  if (l === undefined || serie === undefined || opciones.anioVigente === undefined)
+    return undefined;
+  const anio = String(opciones.anioVigente);
+  const pagas = resolver(l.pagas)?.valor;
+  const meses = serie(l.periodo, anio);
+  const divisor = serie(l.divisor, anio);
+  const mesesPleno = serie(l.periodo, l.anioPleno);
+  const divisorPleno = serie(l.divisor, l.anioPleno);
+  if (!pagas || !meses || !divisor || !mesesPleno || !divisorPleno) return undefined;
+  const bases = (d: number): string => formatearNumero(Math.round((d * 12) / pagas));
+  const valores =
+    `Valores de ${anio}: periodo de ${formatearNumero(meses.valor)} meses, de los que cuentan las ` +
+    `${bases(divisor.valor)} bases de mayor importe, y divisor ${formatearNumero(divisor.valor)}; ` +
+    `desde ${l.anioPleno}, ${formatearNumero(mesesPleno.valor)}, ${bases(divisorPleno.valor)} y ` +
+    `${formatearNumero(divisorPleno.valor)}.`;
+  if (l.opcion === undefined) return { valores };
+  // Último año en que la opción está disponible: se recorre la serie desde el año de los datos.
+  let ultimo = opciones.anioVigente;
+  while (serie(l.opcion.disponible, String(ultimo + 1))?.valor === 1) ultimo += 1;
+  const ventana = serie(l.opcion.ventana, anio);
+  const divisorOpcion = serie(l.opcion.divisor, anio);
+  const ventanaFin = serie(l.opcion.ventana, String(ultimo));
+  const divisorFin = serie(l.opcion.divisor, String(ultimo));
+  if (
+    !ventana ||
+    !divisorOpcion ||
+    !ventanaFin ||
+    !divisorFin ||
+    serie(l.opcion.disponible, anio)?.valor !== 1
+  )
+    return { valores };
+  const opcion =
+    `Hasta ${ultimo}, si resulta más favorable, se aplica además el cálculo anterior (${l.opcion.articulo}): ` +
+    `los últimos ${formatearDuracion(ventana.valor)} con divisor ${formatearNumero(divisorOpcion.valor)} en ${anio}, y ` +
+    `${formatearDuracion(ventanaFin.valor)} con divisor ${formatearNumero(divisorFin.valor)} en ${ultimo}.`;
+  return { valores, opcion };
 }

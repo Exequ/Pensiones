@@ -121,13 +121,13 @@ describe('tabla de aplicación (docs/revision-actuarial/aplicacion-tanda3.json)'
     expect(pendientes.length).toBeLessThanOrEqual(70);
     // Las pendientes son las de la tabla de la tanda 3 más las afirmaciones web que siguen sin respuesta
     // tras la consulta consolidada del 9-12-2026 (Fase RA2): pobreza (umbrales y metadatos), subsector
-    // de los fondos de la Seguridad Social sin Clases Pasivas (B5), redacción literal de la edad de
-    // jubilación de la OCDE (B28 d) y mecanismos de ajuste automático de Pensions at a Glance 2021
-    // (B19), más la afirmación del catálogo sobre más cotizantes y sistema más sano.
+    // de los fondos de la Seguridad Social sin Clases Pasivas (B5) y mecanismos de ajuste automático
+    // de Pensions at a Glance 2021 (B19), más la afirmación del catálogo sobre más cotizantes y sistema
+    // más sano. La redacción literal de la edad de jubilación de la OCDE (B28 d) salió de la lista en
+    // la fase RA3, al comprobarla en el PDF de data-raw/oecd.
     const web = [
       'web-mitos-pobreza',
       'web-def-sec-sin-clases-pasivas',
-      'web-def-edad-jubilacion-ocde-literal',
       'web-r10b-mfa-paag-2021',
       'mito-mas-cotizantes-sistema-mas-sano',
     ];

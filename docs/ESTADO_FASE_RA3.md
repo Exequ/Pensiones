@@ -13,3 +13,19 @@ Hecho:
 - Variante de pagos mensuales fuera del contraste; LEEME y README de M7 actualizados.
 
 Pendiente: la hoja de cálculo del autor con los flujos año a año (`docs/PENDIENTE_DATOS.md`, A10).
+
+## PR 2 · Textos de la web
+
+Hecho (cada artículo se comprobó en `data-raw/boe/trlgss-2015-consolidado.txt` antes de redactar):
+
+- **B1**: leyenda de la fórmula de la jubilación con las cifras de un mismo año (periodo, bases que cuentan y divisor; los de 2037; la opción de la DT 4.ª.7 hasta 2043), todo desde `data/`; índice «el primero se cuenta hacia atrás» (art. 209.1); integración de lagunas (art. 209.1.b) en la nota.
+- **B3**: demora con el texto del art. 210.2.a; gran incapacidad con la base «correspondiente a la contingencia de la que derive…» y el mínimo del 45 % (art. 196.4), dato `gran-incapacidad-complemento-minimo-pct`.
+- **B6**: motivo nuevo del complemento a mínimos; en `gasto-frente-a-financiacion`, «salvo las aportaciones que la ley de presupuestos asigna a un fin concreto» (art. 12 de la Ley 31/2022, la última de Presupuestos publicada; `data-raw/boe/LPGE-2023-art12.txt`).
+- **B9**: `deuda-mas-transferencias-acumuladas` se mantiene, con el aviso visible junto al gráfico.
+- **B43**: motivo de `jubilacion.maximaDesde2051` reformulado.
+- **Confianza en palabras**: `src/engine/confianza-palabras.ts` (alta ≥ 85 %, media ≥ 65 %, baja por debajo, por el límite inferior del porcentaje); los datos de origen no cambian.
+- **B20**: línea visible «Población de quince a sesenta y cuatro años…». El INE no respondió (503), así que no se ha podido buscar la edad simple por nacionalidad (`docs/PENDIENTE_DATOS.md`).
+- **B28 d**: la cita se comprueba en el PDF de `data-raw/oecd` (página 204 del PDF); la afirmación `web-def-edad-jubilacion-ocde-literal` pasa a verificada. La descarga directa sigue dando 403.
+- **Cierres de afirmaciones** con fuente y respuesta «OK»: `web-tu-pension-base-sugerida`, `web-sis-perimetro-gasto`, `web-rc-gf10-incluye-pensiones-denominador`, `web-rc-numerador-denominador-perimetros`, `web-rc-deficit-contributivo-definicion`.
+
+No aplicado: la cita «art. 59 TRLGSS» dentro del texto de la definición del complemento (la prueba de definiciones prohíbe citas de artículos en ellas); B11 (las doce definiciones siguen sin texto aportado); `web-fin-complementos-hipotesis` (depende de B45).

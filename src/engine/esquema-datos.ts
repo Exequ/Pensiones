@@ -704,6 +704,32 @@ export const FormulaEstructurada = z.strictObject({
       }),
     )
     .optional(),
+  /**
+   * Leyenda de las cifras de un calendario transitorio en el mismo año (RA3, B1): el periodo de cálculo, el divisor
+   * y el número de bases que cuentan del año de los datos, junto a los de la plena aplicación, y la opción de la
+   * disposición transitoria que aplica el cálculo anterior. Todas las cifras salen de las series anuales indicadas.
+   */
+  leyendaDelAnio: z
+    .strictObject({
+      /** Serie anual (fichero de `data/parametros`, id = año) con los meses del periodo de cálculo. */
+      periodo: z.string().regex(PATRON_ID),
+      /** Serie anual con el divisor. */
+      divisor: z.string().regex(PATRON_ID),
+      /** Pagas por año, para pasar del divisor al número de bases que cuentan (divisor × 12 / pagas). */
+      pagas: RefParametro,
+      /** Año (id de la serie) desde el que se aplica el texto de la norma por completo. */
+      anioPleno: z.string().regex(PATRON_ID),
+      /** Opción de la disposición transitoria que aplica el cálculo anterior mientras sea más favorable. */
+      opcion: z
+        .strictObject({
+          disponible: z.string().regex(PATRON_ID),
+          ventana: z.string().regex(PATRON_ID),
+          divisor: z.string().regex(PATRON_ID),
+          articulo: textoObligatorio('leyendaDelAnio.opcion.articulo'),
+        })
+        .optional(),
+    })
+    .optional(),
   /** Aclaraciones en texto, sin cifras (las cifras salen de las referencias). */
   notas: z.array(z.string().trim().min(1)).optional(),
 });

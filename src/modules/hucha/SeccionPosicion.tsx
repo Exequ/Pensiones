@@ -308,6 +308,10 @@ export function SeccionPosicion() {
         valor={anioInicio}
         onCambio={setAnioInicio}
       />
+      <p>
+        Suma un saldo de deuda y un flujo acumulado de transferencias, que no son magnitudes
+        aditivas.
+      </p>
       <div className="bloque-grafico">
         <GraficoPosicion
           titulo={`Apoyo financiero del Estado: deuda más transferencias acumuladas desde ${anioInicio}`}
@@ -322,9 +326,9 @@ export function SeccionPosicion() {
           columnaOrigen={columnaOrigen}
           nota={
             <>
-              Construcción propia, sin equivalente oficial. Suma un saldo (deuda PDE de la Seguridad
-              Social, que incluye préstamos anteriores al año de inicio) y un flujo acumulado
-              (transferencias corrientes del Estado y organismos autónomos desde {anioInicio}). La
+              Construcción propia, sin equivalente oficial. El saldo es la deuda PDE de la Seguridad
+              Social, que incluye préstamos anteriores al año de inicio, y el flujo acumulado, las
+              transferencias corrientes del Estado y organismos autónomos desde {anioInicio}. La
               tabla recoge las dos partidas y su suma. Ruptura de serie: las transferencias de los
               años anteriores a {anioRuptura} proceden de las liquidaciones del presupuesto y las de{' '}
               {anioRuptura} en adelante, de la ejecución; la suma acumulada que cruza esa ruptura

@@ -1750,3 +1750,13 @@ Respuesta registrada en `docs/consulta-actuarial/RESPUESTA_2026-12-10.md` y deci
 - **Variante de pagos mensuales** quitada del contraste (el tema usa pagos anuales). Se conservan la función de la convención mensual y su prueba, que miden la convención y no se usan en el contraste.
 - **Ts del tema.** Resulta ser pensión × 14 / (12 × última base de cotización), con la base de 2022 de los grupos 4 a 7 (1.166,70 €) y la máxima (4.139,40 €); la Ts de la base máxima de M7, 86,21 %, es la del tema (86,22 %) redondeada de otra forma.
 - **Diagnóstico de la persona A** en `m7_diagnostico_persona_a.csv` (función `diagnostico_pension_persona_a`): no ajusta M7 y no confirma la causa; queda en `docs/PENDIENTE_DATOS.md`.
+
+### PR 2 · textos de la web
+
+- **Confianza en palabras.** Corte por el límite inferior del porcentaje (o del intervalo): alta ≥ 85 %, media ≥ 65 %, baja por debajo (`src/engine/confianza-palabras.ts`). Se aplica al mostrar el motivo de una lectura; `lecturas-por-defecto.json` conserva los porcentajes. Se escribe «; confianza alta» porque la regla de voz prohíbe «con confianza alta» en texto visible.
+- **Índice del periodo de cálculo.** La leyenda dice «el primero (i igual a uno)» en letras porque las leyendas de fórmulas no llevan dígitos (`scripts/formulas-datos.test.ts`).
+- **Opción de la DT 4.ª.7.** Se muestra como ventana creciente hasta 2043 con los datos `opcion-25-anos-*` (2041: 306/357, 2042: 312/364, 2043: 318/371), no como «25 años hasta 2043» literal, porque el texto de la disposición fija esos periodos por año.
+- **B6.** El art. 12 de la Ley 31/2022 asigna aportaciones finalistas del Estado; por eso se añade la salvedad. No se afirma que esa ley esté prorrogada: no hay fuente descargada que lo diga.
+- **B9.** Aviso corto siempre visible junto al gráfico; la definición se mantiene.
+- **B6, cita del art. 59 TRLGSS.** No se escribe en el texto de la definición (la prueba de definiciones prohíbe citas de artículos); la norma sigue en las fuentes del dato del complemento.
+- **B28 d.** Se usa el PDF aportado a mano, con el SHA-256 de `data-raw/oecd/origen.json`.

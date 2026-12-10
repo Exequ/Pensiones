@@ -14,9 +14,10 @@
         }
       ],
       "fetchedAt": "2026-11-11",
-      "estado": "pendiente",
+      "estado": "verificada",
       "revisionActuarial": "revisada",
-      "respuestaActuarial": "Consulta del 9-12-2026, n.º B44"
+      "respuestaActuarial": "Consulta del 9-12-2026, n.º B44",
+      "notas": "Fase RA3: cerrada, con fuente descargada y respuesta actuarial «OK»."
     },
     {
       "id": "web-tu-pension-ipc-supuesto",
