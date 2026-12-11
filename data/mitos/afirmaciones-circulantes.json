@@ -2,7 +2,7 @@
   "tipo": "mitos",
   "id": "afirmaciones-circulantes",
   "title": "Catálogo de afirmaciones frecuentes sobre las pensiones en España: datos y definiciones",
-  "description": "Trece afirmaciones que circulan sobre las pensiones. Para cada una: los datos de /data que permiten contrastarla, las definiciones alternativas que condicionan el resultado y lo que NO se puede concluir con los datos disponibles. Cada afirmación indica si su revisión actuarial está pendiente (con una pregunta concreta) o revisada (con la referencia a la respuesta).",
+  "description": "Trece afirmaciones que circulan sobre las pensiones. Para cada una: los datos de /data que permiten contrastarla, las definiciones alternativas que condicionan el resultado y los límites de los datos. Cada afirmación indica si su revisión actuarial está pendiente (con una pregunta concreta) o revisada (con la referencia a la respuesta).",
   "mitos": [
     {
       "id": "hucha-vaciada",
@@ -30,13 +30,13 @@
         },
         {
           "nombre": "Reservas de la Seguridad Social en sentido amplio",
-          "literal": "La afirmación puede referirse al Fondo de Reserva o a otros activos de la Seguridad Social; en los datos de la web solo está el Fondo de Reserva."
+          "literal": "La afirmación puede referirse al Fondo de Reserva o a otros activos de la Seguridad Social; la tarjeta mide el Fondo de Reserva."
         }
       ],
       "noSePuedeConcluir": [
-        "Si el nivel actual del Fondo es o no suficiente: no hay en los datos de la web un criterio de suficiencia ni los pagos futuros previstos.",
-        "El valor a precio de mercado, que puede diferir del valor de adquisición.",
-        "Qué parte de la evolución se debe a disposiciones y cuál a otros motivos más allá de las series publicadas."
+        "El Fondo se compara con su máximo y con el gasto mensual en pensiones, no con los pagos futuros previstos.",
+        "El valor es a precio de adquisición; a precio de mercado puede ser distinto.",
+        "Las series publicadas dan las disposiciones de cada año, no un desglose completo de los demás movimientos (dotaciones y rendimientos)."
       ],
       "revisionActuarial": "revisada",
       "preguntaActuarial": "Comprobar el criterio de valoración (precio de adquisición) y la secuencia dotaciones, rendimientos y disposiciones del Fondo de Reserva; decidir con qué referencia (valor máximo, saldo actual, años de gasto cubiertos) se formula «vaciado» y calcular los meses de gasto en pensiones que cubre el valor de cada año.",
@@ -73,8 +73,7 @@
         }
       ],
       "noSePuedeConcluir": [
-        "Qué parte exacta de las pensiones contributivas se paga con impuestos: la ejecución no desglosa las transferencias por finalidad (pendiente).",
-        "Si las transferencias financian pensiones contributivas o prestaciones de otro tipo."
+        "La ejecución del presupuesto clasifica las transferencias del Estado por origen, no por finalidad: no separa la parte que paga pensiones contributivas de la que paga otras prestaciones."
       ],
       "faltan": ["Desglose de las transferencias del Estado por finalidad."],
       "revisionActuarial": "revisada",
@@ -127,8 +126,8 @@
         }
       ],
       "noSePuedeConcluir": [
-        "El signo de la tendencia depende de la definición y del periodo elegido: las cinco medidas no están definidas igual.",
-        "Las definiciones sin doble cómputo (ocupados más desempleados con prestación, convenios especiales, pensionistas sin doble cómputo) no están en los datos de la web."
+        "El signo de la tendencia observada cambia con el periodo elegido, y las cinco medidas no están definidas igual.",
+        "Las tres series observadas cuentan afiliados y pensiones, con doble cómputo (pluriempleo, varias pensiones por persona)."
       ],
       "faltan": ["Relación cotizantes/pensionistas sin doble cómputo."],
       "revisionActuarial": "revisada",
@@ -140,6 +139,9 @@
       "id": "jubilados-cobran-mas-de-lo-cotizado",
       "enunciado": "«Los jubilados de ahora cobran más de lo que cotizaron.»",
       "datos": [
+        "proyecciones/m7-resumen.json",
+        "sistema/fdea-devesa-2025.json#fdea-contributivo-altas-2023",
+        "sistema/fdea-devesa-2025.json#fdea-altas-2023",
         "sistema/pensiones-vigor-pension-media.json#jubilacion-ambos",
         "demografia/esperanza-vida-anual.json#esperanza-vida-65-hombres",
         "demografia/esperanza-vida-anual.json#esperanza-vida-65-mujeres",
@@ -164,8 +166,8 @@
         }
       ],
       "noSePuedeConcluir": [
-        "No hay datos de historiales de cotización individuales ni de valor actual de las cotizaciones por cohorte, por lo que no se puede comparar lo cotizado con lo cobrado.",
-        "La respuesta depende del descuento, de la inclusión de la cotización de la empresa y de qué prestaciones se cuentan (viudedad, mínimos)."
+        "El cociente de la web es el de personas tipo con carrera completa y regular (base mínima, media o máxima de cada año); el de los jubilados reales, con carreras más cortas o irregulares, es el que calculan Devesa et al. (2025) con las altas de 2023.",
+        "La cifra cambia con el tipo de descuento, con la parte del tipo de cotización que se impute a la jubilación y con las prestaciones que se cuenten (viudedad, complemento a mínimos)."
       ],
       "faltan": ["Historiales de cotización por cohorte (Muestra Continua de Vidas Laborales)."],
       "revisionActuarial": "revisada",
@@ -200,12 +202,11 @@
         },
         {
           "nombre": "Saldo del sistema contributivo sin transferencias",
-          "literal": "Cotizaciones menos prestaciones contributivas sin transferencias del Estado (definición que usan algunos informes; no está en los datos de la web)."
+          "literal": "Cotizaciones menos prestaciones contributivas sin transferencias del Estado (definición que usan algunos informes)."
         }
       ],
       "noSePuedeConcluir": [
-        "Que haya o no déficit: el signo y la cuantía cambian con la definición y con el año.",
-        "El saldo sin transferencias del Estado y el «saldo contributivo ajustado» no se pueden calcular con los datos consultados."
+        "La cuantía cambia con la definición: el saldo total suma las operaciones financieras, como los préstamos del Estado."
       ],
       "faltan": ["Saldo contributivo ajustado (AIReF) y capacidad de financiación según la IGAE."],
       "revisionActuarial": "revisada",
@@ -251,8 +252,8 @@
         }
       ],
       "noSePuedeConcluir": [
-        "No hay una única edad «real»: las cinco medidas responden a preguntas distintas y dan cifras distintas.",
-        "No hay en los datos de la web la distribución de edades de alta ni el peso de las distintas modalidades de jubilación."
+        "Cada medida responde a una pregunta distinta: la edad legal es una norma; la de las altas, el promedio de quienes se jubilan; la de la OCDE, una estimación de la salida del mercado laboral.",
+        "La edad media de las altas es un promedio: no separa las jubilaciones anticipadas, ordinarias y demoradas."
       ],
       "revisionActuarial": "revisada",
       "preguntaActuarial": "Comprobar qué mide cada edad (legal, de alta, efectiva de salida del mercado laboral, de la OCDE para carrera completa), con la dependencia de la carrera cotizada y las modalidades anticipadas, y decidir cuál debe alimentar la edad de jubilación del modelo.",
@@ -302,7 +303,7 @@
         }
       ],
       "noSePuedeConcluir": [
-        "Que el sistema sea o no sostenible: depende de la definición, de las hipótesis demográficas y económicas y de las reformas futuras.",
+        "«Sostenible» no tiene una definición única: la tarjeta da el gasto proyectado sobre el PIB, el balance proyectado y el criterio legal que activa el aumento del Mecanismo de Equidad Intergeneracional.",
         "Las proyecciones no son predicciones: son escenarios con hipótesis explícitas."
       ],
       "revisionActuarial": "revisada",
@@ -337,8 +338,8 @@
         }
       ],
       "noSePuedeConcluir": [
-        "Que la población pensionista sea pobre o no: el resultado depende del indicador (renta relativa o AROPE), del umbral, de la edad (65 o 66) y de lo que se compute como renta.",
-        "La distribución de las pensiones por cuantía no está en los datos de la web."
+        "Las tasas cambian con el indicador (renta relativa o AROPE), el umbral, la edad de referencia (65 o 66) y lo que se compute como renta.",
+        "Los indicadores miden a las personas mayores, cobren o no una pensión, no solo a los pensionistas."
       ],
       "revisionActuarial": "pendiente",
       "preguntaActuarial": "Comprobar la sensibilidad de las tasas de pobreza al umbral y a la escala de equivalencia, el tratamiento de la vivienda en propiedad y otro patrimonio, y la comparabilidad del indicador AROPE de Eurostat con el OAIP de la OCDE.",
@@ -370,8 +371,8 @@
         }
       ],
       "noSePuedeConcluir": [
-        "Que los pensionistas reales perciban esa proporción: la tasa de la OCDE es teórica, para una carrera completa y un nivel de renta dado.",
-        "Las diferencias entre la tasa teórica y el cociente empírico no se pueden descomponer con los datos: las carreras reales son más cortas, hay mínimos y topes y la media de salarios no es la renta de quien se jubila."
+        "La tasa de la OCDE es teórica: una carrera completa, un nivel de salario dado y los parámetros de un año.",
+        "El cociente empírico compara medias de colectivos: las carreras reales son más cortas, hay mínimos y topes, y el salario medio no es el de quien se jubila."
       ],
       "revisionActuarial": "revisada",
       "preguntaActuarial": "Comprobar la comparabilidad de la tasa de reposición teórica de la OCDE (carrera completa desde los 22, indexación de ingresos y supuestos de crecimiento) con una tasa calculada a partir de las reglas propias (escala de porcentajes, base reguladora, actualización de bases) y con los cocientes empíricos; reproducir el 100 % del salario medio con la fórmula vigente.",
@@ -403,7 +404,7 @@
         }
       ],
       "noSePuedeConcluir": [
-        "Que el gasto sea alto o bajo «para España»: depende de la definición, del PIB y de la estructura de edades; los datos no ajustan por envejecimiento ni por tasa de reposición.",
+        "Las cifras son gasto sobre el PIB, sin ajustar por la estructura de edades ni por la tasa de reposición.",
         "La media europea depende de qué países entran (UE-27, OCDE, los once de la muestra)."
       ],
       "revisionActuarial": "revisada",
@@ -443,15 +444,15 @@
         }
       ],
       "noSePuedeConcluir": [
-        "Si la revalorización igualó al IPC en cada año: depende de qué IPC y de qué periodo se compare y de las reglas de cada año (en algunos años la revalorización publicada es distinta de las variaciones del IPC).",
+        "La comparación cambia con la medida del IPC (media anual o diciembre) y con las reglas de cada año (en algunos años la revalorización publicada es distinta de las variaciones del IPC).",
         "El poder adquisitivo de una persona concreta depende de su cesta de consumo y de los complementos que perciba.",
-        "El acumulado de la revalorización frente al IPC: no se calcula ni se muestra porque la serie de revalorización no tiene porcentaje general de 2012 (no consta la norma en las fuentes consultadas); el de 2011 es 0 % por la suspensión del Real Decreto-ley 8/2010, con excepciones."
+        "La tarjeta da la diferencia año a año, no el acumulado: falta el porcentaje general de revalorización de 2012 (la norma no consta en las fuentes consultadas); el de 2011 es 0 % por la suspensión del Real Decreto-ley 8/2010, con excepciones."
       ],
       "revisionActuarial": "revisada",
       "preguntaActuarial": "Comprobar año a año la diferencia entre el porcentaje de revalorización de data/parametros/revalorizacion-general y las distintas medidas de IPC (media anual, diciembre, media de 12 meses hasta noviembre), identificar los años con regla distinta y calcular el efecto acumulado sobre el poder adquisitivo con cada medida.",
       "respuestaActuarial": "Tanda 3, parte B, n.º 28",
       "faltan": [
-        "La norma que fija la revalorización de 2012 y la regulación de la paga por desviación de 2001 a 2010, no comprobada en las fuentes consultadas (el real decreto de 2011 recoge un pago único ligado a 2010, sin llamarlo paga por desviación), sin las cuales no se puede publicar un acumulado frente al IPC."
+        "La norma que fija la revalorización de 2012 y la regulación de la paga por desviación de 2001 a 2010, no comprobada en las fuentes consultadas (el real decreto de 2011 recoge un pago único ligado a 2010, sin llamarlo paga por desviación); con ellas se podría dar el acumulado frente al IPC."
       ],
       "afirmacionesPorRevisar": []
     },
@@ -489,8 +490,8 @@
         }
       ],
       "noSePuedeConcluir": [
-        "Que los nacimientos determinen por sí solos la sostenibilidad: el gasto depende también de la mortalidad, la migración, el empleo, la productividad y las reglas de cálculo.",
-        "El efecto de una variación de la fecundidad en el PIB no se puede estimar con los datos de la web sin un modelo."
+        "El gasto en pensiones depende también de la mortalidad, la migración, el empleo, la productividad y las reglas de cálculo, no solo de los nacimientos.",
+        "Medir el efecto de una variación de la fecundidad en el PIB exige un modelo con hipótesis de empleo y productividad."
       ],
       "revisionActuarial": "revisada",
       "preguntaActuarial": "Comprobar la contribución relativa de fecundidad, mortalidad, migración y empleo a la tasa de dependencia y al gasto en pensiones (análisis de sensibilidad del Ageing Report y variantes de EUROPOP2025) y qué hipótesis de empleo y productividad hacen falta para pasar de la dependencia demográfica a la económica.",
@@ -522,9 +523,9 @@
         }
       ],
       "noSePuedeConcluir": [
-        "Si el sistema es más o menos sano: depende del indicador que se use.",
-        "Que el resultado de los autores valga para otros años o para otras hipótesis: se refiere al periodo de su tabla y a sus hipótesis de valoración, y su documento muestra que el indicador cambia con ellas.",
-        "Qué relación hay entre el cociente de afiliados por pensión de esta web y la relación entre cotizantes y pensionistas de los autores: las dos cuentan cosas distintas."
+        "«Sano» depende del indicador: el cociente de afiliados por pensión y el indicador de solvencia de los autores pueden moverse en sentidos opuestos.",
+        "El resultado de los autores se refiere al periodo de su tabla y a sus hipótesis de valoración; su documento muestra que el indicador cambia con ellas.",
+        "El cociente de afiliados por pensión y la relación entre cotizantes y pensionistas de los autores cuentan cosas distintas."
       ],
       "faltan": [
         "El artículo publicado de los mismos autores, que no se ha podido leer: la tarjeta se apoya en su documento de trabajo."

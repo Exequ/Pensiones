@@ -43,14 +43,16 @@ export function TarjetaPobreza({ mito, indice, total }: TarjetaProps) {
       enlaces={[{ slug: 'tipos-de-pension' }, { slug: 'otros-sistemas' }]}
       resumen={
         <p>
-          Los datos permiten ver dos indicadores de riesgo de pobreza de las personas mayores (el de
-          pobreza o exclusión social de Eurostat y la pobreza de renta de la OCDE) y las cuantías de
-          la pensión mínima de jubilación y de la pensión no contributiva.
+          Una parte, no la mayoría. Según Eurostat, el {puntosAPorcentaje(arope.ultimo.valor)} de
+          las personas mayores estaba en riesgo de pobreza o exclusión social en {arope.ultimo.anio}
+          ; según la OCDE, el {puntosAPorcentaje(oaip.ultimo.valor)} tenía en {oaip.ultimo.anio} una
+          renta por debajo de su umbral de pobreza. Las dos cifras son de personas mayores, cobren o
+          no una pensión.
         </p>
       }
       medible={
         <p>
-          El resultado depende del indicador, del umbral, de la edad que se considere y de lo que se
+          Las tasas cambian con el indicador, el umbral, la edad que se considere y lo que se
           compute como renta. Umbral, contenido exacto del indicador y tratamiento del alquiler de
           la vivienda en propiedad: perímetro no verificado en las fuentes consultadas.
         </p>
@@ -83,12 +85,10 @@ export function TarjetaPobreza({ mito, indice, total }: TarjetaProps) {
               {puntosAPorcentaje(oaip.ultimo.valor)} en {oaip.ultimo.anio}.
             </p>
             <p>
-              El primero es un indicador de «pobreza o exclusión social» cuyo contenido exacto no se
-              ha verificado en las fuentes consultadas; el segundo mide la renta por debajo de un
-              umbral relativo a la mediana y, por ser relativo, cambia cuando cambia la renta
-              mediana, no solo la de los pensionistas. No hay en los datos la distribución de las
-              pensiones por cuantía, y ninguna de las dos mide la situación de «los pensionistas»
-              como grupo, sino la de las personas mayores.
+              El primero es un indicador de «pobreza o exclusión social»; el segundo mide la renta
+              por debajo de un umbral relativo a la mediana y, por ser relativo, cambia cuando
+              cambia la renta mediana, no solo la de los pensionistas. Ninguno de los dos mide la
+              situación de «los pensionistas» como grupo, sino la de las personas mayores.
             </p>
           </>
         }
@@ -112,7 +112,7 @@ export function TarjetaPobreza({ mito, indice, total }: TarjetaProps) {
         fuentes={[d.minimaJubilacion.datos[0], d.pnc.datos[0]].flatMap((x) =>
           x === undefined ? [] : [x],
         )}
-        nota="Los datos no incluyen un umbral de pobreza en euros: las cuantías no se comparan con ninguno."
+        nota="Importes en euros corrientes, sin comparar con un umbral de pobreza."
         comoLeerlo={
           <>
             <p>
@@ -121,9 +121,9 @@ export function TarjetaPobreza({ mito, indice, total }: TarjetaProps) {
               {entero(pnc.valorDesde)} a {entero(pnc.valorHasta)} euros en los mismos años.
             </p>
             <p>
-              Son importes de referencia de las prestaciones, en euros corrientes. No dicen si
-              alcanzan o no un umbral: la regla de las pensiones mínimas usa el umbral de pobreza de
-              un hogar de dos adultos, que no está en los datos.
+              Son importes de referencia de las prestaciones, en euros corrientes. La regla de las
+              pensiones mínimas toma como referencia el umbral de pobreza de un hogar de dos
+              adultos.
             </p>
           </>
         }
@@ -176,6 +176,16 @@ export function TarjetaReposicion({ mito, indice, total }: TarjetaProps) {
   const bruta100 = d.bruta.find((b) => b.nivel === NIVEL_SALARIO_MEDIO);
   const neta100 = d.neta.find((b) => b.nivel === NIVEL_SALARIO_MEDIO);
   const ultimoVigor = d.enVigor[0] === undefined ? undefined : extremos(d.enVigor[0].puntos).ultimo;
+  // Último año común a los cuatro cocientes en vigor, para el rango del resumen.
+  const anioVigor = Math.min(...d.enVigor.map((s) => extremos(s.puntos).ultimo.anio));
+  const valoresVigor = d.enVigor.flatMap((s) => s.puntos.filter((p) => p.anio === anioVigor));
+  const ordenados = [...valoresVigor].sort((a, b) => a.valor - b.valor);
+  const minimoVigor = ordenados[0];
+  const maximoVigor = ordenados.at(-1);
+  const rangoVigor =
+    minimoVigor === undefined || maximoVigor === undefined
+      ? undefined
+      : { anio: anioVigor, minimo: minimoVigor, maximo: maximoVigor };
 
   return (
     <Afirmacion
@@ -185,16 +195,19 @@ export function TarjetaReposicion({ mito, indice, total }: TarjetaProps) {
       enlaces={[{ slug: 'otros-sistemas' }, { slug: 'como-se-calcula' }, { slug: 'tu-pension' }]}
       resumen={
         <p>
-          Los datos permiten ver dos tipos de medida: la tasa de reposición teórica de la OCDE
-          (pensión de una persona con carrera completa desde su entrada en el mercado laboral,
-          frente a sus ingresos previos, con parámetros de un año) y cocientes empíricos entre la
-          pensión media y varios salarios medios, que comparan colectivos y no una carrera.
+          {bruta100 === undefined || neta100 === undefined
+            ? ''
+            : `Con una carrera completa y el salario medio, la pensión bruta equivale al ${puntosAPorcentaje(Number(bruta100.valor))} del salario según la OCDE (${puntosAPorcentaje(Number(neta100.valor))} en neto). `}
+          {rangoVigor === undefined
+            ? ''
+            : `La pensión media de jubilación en vigor equivale a entre el ${puntosAPorcentaje(rangoVigor.minimo.valor)} y el ${puntosAPorcentaje(rangoVigor.maximo.valor)} del salario medio, según qué salario se tome (${rangoVigor.anio}).`}
         </p>
       }
       medible={
         <p>
-          Dan cifras distintas porque responden a preguntas distintas, y el cociente empírico cambia
-          con el salario que se tome como denominador.
+          La tasa de la OCDE es la de una carrera completa; el cociente empírico compara la pensión
+          media de todos los jubilados con el salario medio y cambia con el salario que se tome como
+          denominador.
         </p>
       }
     >
@@ -246,8 +259,7 @@ export function TarjetaReposicion({ mito, indice, total }: TarjetaProps) {
             </p>
             <p>
               Compara la pensión media de todos los jubilados con el salario medio de todos los
-              asalariados, no la pensión de una persona con su último salario. Las diferencias con
-              la tasa teórica no se pueden descomponer con los datos.
+              asalariados, no la pensión de una persona con su último salario.
             </p>
           </>
         }
@@ -270,6 +282,19 @@ export function TarjetaGasto({ mito, indice, total }: TarjetaProps) {
   const union = extremos(d.union.puntos).ultimo;
   const ocde = extremos(d.ocde.puntos).ultimo;
   const propio = extremos(d.contributivas.puntos).ultimo;
+  // Último año con dato de España y de la Unión Europea en Eurostat.
+  const anioGasto = Math.min(espana.anio, union.anio);
+  const gastoEspana = d.espana.puntos.find((p) => p.anio === anioGasto)?.valor;
+  const gastoUnion = d.union.puntos.find((p) => p.anio === anioGasto)?.valor;
+  const diferenciaGasto =
+    gastoEspana === undefined || gastoUnion === undefined ? 0 : gastoEspana - gastoUnion;
+  const puntosDiferencia = formatearNumero(Math.abs(diferenciaGasto), { decimales: 2 });
+  const respuestaGasto =
+    diferenciaGasto > 0
+      ? `Sí, por ${puntosDiferencia} puntos del PIB.`
+      : diferenciaGasto < 0
+        ? `No: gasta ${puntosDiferencia} puntos del PIB menos.`
+        : 'Gasta lo mismo.';
 
   return (
     <Afirmacion
@@ -279,16 +304,16 @@ export function TarjetaGasto({ mito, indice, total }: TarjetaProps) {
       enlaces={[{ slug: 'otros-sistemas' }, { slug: 'financiacion-y-deficit' }]}
       resumen={
         <p>
-          Los datos permiten ver cuatro medidas de gasto sobre el PIB con perímetros distintos: las
-          prestaciones de vejez y supervivencia de Eurostat (para España y para la Unión Europea),
-          el gasto público en pensiones de la OCDE y las pensiones contributivas del Sistema de la
-          Seguridad Social.
+          {respuestaGasto} En {anioGasto}, según Eurostat, España gastó en prestaciones de vejez y
+          supervivencia el {puntosAPorcentaje(gastoEspana ?? 0, 2)} del PIB y la Unión Europea, el{' '}
+          {puntosAPorcentaje(gastoUnion ?? 0, 2)}. Es gasto sobre el PIB, sin ajustar por la
+          estructura de edades.
         </p>
       }
       medible={
         <p>
           «Más que la media europea» depende de la medida, del año y de qué países entran en la
-          media. Los datos no ajustan por la estructura de edades de la población.
+          media.
         </p>
       }
     >
@@ -327,8 +352,8 @@ export function TarjetaGasto({ mito, indice, total }: TarjetaProps) {
             <p>
               Las series no cubren los mismos años ni la misma población de prestaciones, así que no
               deben leerse como una sola medida con cuatro valores. Que un gasto sea alto o bajo
-              «para España» depende del PIB y de la estructura de edades; los datos no hacen ese
-              ajuste (haría falta, por ejemplo, el gasto por persona mayor).
+              «para España» depende del PIB y de la estructura de edades (por ejemplo, el gasto por
+              persona mayor).
             </p>
           </>
         }

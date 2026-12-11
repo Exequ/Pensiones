@@ -1,6 +1,6 @@
 /**
- * Cuerpo diferido de la tarjeta «más cotizantes, sistema más sano» (fase R11): lo que dicen unos
- * autores sobre un indicador de solvencia, atribuido y sin veredicto propio, y la serie de afiliados
+ * Cuerpo diferido de la tarjeta «más cotizantes, sistema más sano» (fase R11): los valores de unos
+ * autores sobre un indicador de solvencia (la conclusión, atribuida, está en la tarjeta) y la serie de afiliados
  * por pensión de la página «Cotizantes y pensionistas» (se reutilizan sus datos).
  */
 import type { Columna } from '../../components/DataTable';
@@ -36,19 +36,12 @@ export default function CuerpoSolvencia() {
 
   return (
     <>
-      <p>
-        Un grupo de autores académicos (Garvey, Pérez-Salamero González, Ventura-Marco y
-        Vidal-Meliá) calcula para el sistema español un indicador de solvencia a partir de un
-        balance actuarial. Según su documento de trabajo, bajo sus hipótesis de mejor estimación, en
-        los años que muestra la tabla el indicador baja aunque sube la relación entre cotizantes y
-        pensionistas.
-      </p>
       <TablaConFuente
         titulo="Relación entre cotizantes y pensionistas e indicador de solvencia, según los autores citados"
         columnas={columnas}
         filas={filas}
         fuentes={[...g.ratio.map((r) => r.dato), ...g.solvencia.map((s) => s.dato), ...g.citas]}
-        pie="Valores de la tabla de indicadores del documento de los autores, con sus hipótesis. No son datos oficiales del sistema ni cálculos de esta web."
+        pie="Valores de la tabla de indicadores del documento de trabajo de los autores, con sus hipótesis."
       />
       <ComoLeerlo>
         <p>
@@ -82,8 +75,8 @@ export default function CuerpoSolvencia() {
         comoLeerlo={
           <p>
             El cociente pasa de {decimal2(primero.valor)} en {primero.anio} a{' '}
-            {decimal2(ultimo.valor)} en {ultimo.anio}. La serie no incluye ningún indicador de
-            solvencia: por sí sola no dice si el sistema es más o menos sano.
+            {decimal2(ultimo.valor)} en {ultimo.anio}. Cuenta afiliados y pensiones; no es un
+            indicador de solvencia.
           </p>
         }
       />

@@ -9,6 +9,7 @@ import { cleanup, fireEvent, render } from '@testing-library/react';
 import { createElement } from 'react';
 import { afterEach, describe, expect, it } from 'vitest';
 import { frasesMetaEn } from '../../scripts/lib/frases-meta.ts';
+import { relativizacionEn } from '../../scripts/lib/relativizacion.ts';
 import { ZONA_PERMITIDA, familiasExentasEn, vozEn } from '../../scripts/lib/voz.ts';
 import { App } from '../App';
 import { esperarDiferidos } from '../test/diferidos';
@@ -75,6 +76,45 @@ function textosVisibles(raiz: HTMLElement): string {
   return partes.join('\n');
 }
 
+/** ¿Está el nodo dentro de un desplegable (`<details>`), fuera de su `<summary>`? */
+function plegado(nodo: Node): boolean {
+  for (let el = nodo.parentElement; el; el = el.parentElement) {
+    if (el.tagName !== 'DETAILS') continue;
+    const resumen = [...el.children].find((h) => h.tagName === 'SUMMARY');
+    if (!resumen?.contains(nodo)) return true;
+  }
+  return false;
+}
+
+/**
+ * Texto visible sin abrir nada (fase RV): los nodos de texto fuera de los desplegables y los
+ * atributos que leen los lectores de pantalla de los elementos no plegados.
+ */
+function textoFueraDeDesplegables(raiz: HTMLElement): string {
+  const partes: string[] = [];
+  const caminante = document.createTreeWalker(raiz, NodeFilter.SHOW_TEXT);
+  for (let n = caminante.nextNode(); n; n = caminante.nextNode()) {
+    if (!plegado(n)) partes.push(n.textContent ?? '');
+  }
+  for (const el of raiz.querySelectorAll('[aria-label],[title],[alt]')) {
+    if (plegado(el)) continue;
+    for (const a of ['aria-label', 'title', 'alt']) {
+      const v = el.getAttribute(a);
+      if (v) partes.push(v);
+    }
+  }
+  return partes.join('\n');
+}
+
+/**
+ * Relativización vacía (fase RV, `scripts/lib/relativizacion.ts`): prohibida en el texto visible de
+ * todas las páginas y en todo «Mitos y realidades» (plegado incluido); permitida en «Metodología» y
+ * en los desplegables de las demás páginas.
+ */
+const RUTAS_SIN_RELATIVIZACION_EN_PLEGADO = new Set(['/mitos-y-realidades']);
+const RUTAS_CON_LIMITACIONES = new Set(['/metodologia']);
+const TEXTO_SIN_PLEGAR = new Map<string, string>();
+
 /** Enlaces al «Registro de cambios» de cada ruta (fase RT: ninguna página lo enlaza). */
 const ENLACES_A_CAMBIOS = new Map<string, string[]>();
 
@@ -84,6 +124,7 @@ async function textoDeRuta(ruta: string): Promise<string> {
   // Fase RT: espera también a los apartados diferidos de cada página («Cargando el apartado…»,
   // «Cargando los gráficos…»…). El contenido plegado (`<details>`) está en el DOM y se recorre.
   await esperarDiferidos(container);
+  TEXTO_SIN_PLEGAR.set(ruta, textoFueraDeDesplegables(container));
   ENLACES_A_CAMBIOS.set(
     ruta,
     [...container.querySelectorAll('a[href]')]
@@ -132,6 +173,17 @@ describe('voz de la web en todas las rutas', () => {
         frasesMetaEn(texto).map((h) => `${h.nombre}: …${h.contexto}…`),
         ruta,
       ).toEqual([]);
+      // Fase RV: sin relativización vacía en el texto visible (en «Mitos», en ningún texto).
+      if (!RUTAS_CON_LIMITACIONES.has(rutaSola)) {
+        const revisado = RUTAS_SIN_RELATIVIZACION_EN_PLEGADO.has(rutaSola)
+          ? texto
+          : (TEXTO_SIN_PLEGAR.get(ruta) ?? '');
+        expect(revisado.length).toBeGreaterThan(300);
+        expect(
+          relativizacionEn(revisado).map((h) => `${h.nombre}: …${h.contexto}…`),
+          `${ruta} (relativización vacía)`,
+        ).toEqual([]);
+      }
     }, 60000);
   }
 

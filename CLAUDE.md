@@ -32,6 +32,19 @@ o documenta la decisión en `docs/DECISIONES.md`.
 - Mostrar las definiciones alternativas con sus datos cuando el resultado depende de cómo se
   mida (p. ej., distintas definiciones de déficit o de la ratio cotizantes/pensionistas).
 - Sin adjetivos valorativos ni tono panfletario. Explicar, no persuadir.
+- **Voz directa** (fase RV, `docs/GUIA_DE_VOZ.md`): la web afirma lo que sus datos y sus cálculos
+  muestran, en promedio y con la legislación vigente, con frases directas («En promedio, sí»). Los
+  cálculos propios (modelos M1 a M7, motor) son base válida para concluir: se citan como cálculo de
+  la web y se enlaza la sección. Las limitaciones se explican **una vez**, en «Metodología» y en los
+  desplegables de cada sección; en el texto visible solo aparecen si cambian la conclusión, en una
+  línea. Neutralidad política: no se opina sobre qué reforma hacer ni se valora a partidos; afirmar
+  hechos y resultados de cálculo no es opinar. Las opiniones de terceros, con «Según X…».
+- Prohibida la **relativización vacía** («no se puede concluir…», «con los datos de la web no se
+  puede…», «no hay cifras oficiales…», «esta web no ha…», «no contiene ninguna cifra…») en el texto
+  visible de todas las páginas y en todo «Mitos y realidades», plegado incluido; solo se admite en
+  «Metodología» y en los desplegables de límites. La confianza de un dato o modelo no va en avisos ni
+  cabeceras: se dice en palabras junto al contraste o la fuente, o en el desplegable. Patrones en
+  `scripts/lib/relativizacion.ts`.
 - No usar símbolos institucionales (escudos, colores oficiales): no es una web del Gobierno.
 - **Neutral por el contenido, no declarándolo.** Prohibido escribir frases sobre la propia postura
   de la web («esta web no adopta ni discute», «no se elige ninguno como el correcto», «sin
@@ -120,8 +133,8 @@ un gráfico concreto lo exige, y siempre dentro de `Chart`.
 - Desplegables: `Collapsible` (un `<details>` nativo, cerrado por defecto, con el aspecto del botón
   «Fuentes»; el contenido sigue en el DOM y `irAEncabezado` abre el desplegable que contiene el
   destino de un enlace). Títulos fijos: «Cómo leerlo» (lo pinta `HowToRead`, y por tanto `Chart`),
-  «Definiciones y límites» (uno por tarjeta de «Mitos y realidades»: qué se puede medir,
-  definiciones, qué no se puede concluir, qué falta), «Definiciones» (`BloqueDefiniciones`),
+  «Definiciones y límites» (uno por tarjeta de «Mitos y realidades»: qué se mide,
+  definiciones, límites de los datos, qué falta), «Definiciones» (`BloqueDefiniciones`),
   «Definición: término» (toda `Definition` o `DefinitionById` suelta se pliega sola; dentro de un
   desplegable no abre otro), «Notas sobre los datos» (resto de una nota o un pie largos) y «Más
   detalle» (notas metodológicas, contexto, listas largas y el cierre «Qué cubre esta página»).

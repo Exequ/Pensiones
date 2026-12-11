@@ -39,7 +39,7 @@ const DENTRO: Readonly<Record<'si' | 'no' | 'no aplica', string>> = {
   'no aplica': 'No decide',
 };
 
-/** Apoyo plegado: cómo leer, qué no se puede concluir, límites, supuestos, contraste y definiciones. */
+/** Apoyo plegado: cómo leer, qué miden las cifras, límites, supuestos, contraste (con la confianza) y definiciones. */
 export function Lectura({ d }: { readonly d: DatosCobrado }) {
   const base = buscarFila(d.filas, {
     persona: 'B',
@@ -115,19 +115,22 @@ export function Lectura({ d }: { readonly d: DatosCobrado }) {
             sale más baja.
           </li>
           <li>
-            No hay una única cifra: el resultado depende de qué parte de la cotización se cuenta, de
-            la tabla de mortalidad y del tipo de descuento. Por eso se muestran como opciones.
+            El resultado cambia con la parte de la cotización que se cuenta, con la tabla de
+            mortalidad y con el tipo de descuento: por eso se muestran como opciones.
           </li>
         </ul>
       </HowToRead>
 
-      <h3>Qué no se puede concluir</h3>
-      <p>Las cifras describen a tres personas tipo, no al conjunto de pensionistas.</p>
+      <h3>Qué miden las cifras</h3>
+      <p>
+        Las cifras son de tres personas tipo; la del conjunto de las altas de jubilación es la del
+        cálculo publicado del apartado anterior.
+      </p>
       <Collapsible titulo="Más detalle">
         <ul>
           <li>
-            No dicen si el sistema es sostenible: miden lo que espera recibir una persona, no las
-            cuentas del conjunto.
+            Miden lo que espera recibir una persona, no las cuentas del conjunto del sistema: su
+            sostenibilidad está en «Proyecciones».
           </li>
           <li>
             Un cociente mayor que uno no indica quién paga la diferencia ni en qué proporción
@@ -192,17 +195,17 @@ export function Lectura({ d }: { readonly d: DatosCobrado }) {
       <h3 id={APARTADOS.contraste.destino} tabIndex={-1}>
         {APARTADOS.contraste.titulo}
       </h3>
-      <p>
+      <p data-testid="cc-confianza">
         Con la configuración de un cálculo publicado por el autor del tema 9 de un máster de la
         Universidad de Valencia, M7 reproduce su TIR nominal dentro de ±
         {formatearNumero(d.toleranciaTema9, { maxDecimales: 3 })} puntos en {r.dentro} de{' '}
         {r.comparaciones} comparaciones; la mayor diferencia es de {puntos(r.mayorDiferencia)}{' '}
-        puntos.
+        puntos. Por eso las salidas del modelo tienen confianza {d.confianza}.
       </p>
       <Collapsible titulo="Más detalle">
         <p>
           Deciden las bases mínima y máxima; la base media del cálculo publicado no se conoce y sus
-          filas no cuentan. Con este resultado, la confianza del modelo es {d.confianza}.
+          filas no cuentan.
         </p>
         <DataTable
           titulo="TIR nominal publicada y de M7 con la misma configuración"

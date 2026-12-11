@@ -169,8 +169,7 @@ export function SeccionGasto({ seleccion }: { readonly seleccion: ReadonlySet<st
               </p>
               <p>
                 No es lo mismo que el gasto en pensiones de la OCDE: cada fuente delimita lo que
-                mide y los datos consultados no permiten reconciliarlas. Un país sin dato en un año
-                aparece en la tabla con «—».
+                mide de forma distinta. Un país sin dato en un año aparece en la tabla con «—».
               </p>
             </>
           }
@@ -198,7 +197,7 @@ export function SeccionGasto({ seleccion }: { readonly seleccion: ReadonlySet<st
               valor: espanaPropio,
             },
           ]}
-          pie="Los datos consultados no permiten reconciliar las tres cifras partida a partida; cada delimitación se define arriba y debajo."
+          pie="Cada fuente delimita el gasto de forma distinta; cada delimitación se define arriba y debajo."
         />
         <SourceLine
           datos={[datoOcde, datoEurostat, propio.dato]}

@@ -117,3 +117,8 @@ export function formatearDuracion(meses: number): string {
   if (anios === 0) return textoMeses;
   return resto === 0 ? textoAnios : `${textoAnios} y ${textoMeses}`;
 }
+
+/** Enumeración en español: «a», «a y b», «a, b y c» (fase RV, conclusiones de «Mitos»). */
+export function unirConY(elementos: readonly string[]): string {
+  return new Intl.ListFormat(LOCALE, { style: 'long', type: 'conjunction' }).format(elementos);
+}

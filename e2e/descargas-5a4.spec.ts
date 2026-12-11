@@ -144,7 +144,7 @@ test.describe('«Mitos y realidades»: la regla de 2011 en la tarjeta del IPC', 
     await expect(tabla).toHaveCount(1);
     await expect(tabla.locator('tbody tr')).toHaveCount(3);
     await expect(tabla.locator('tbody tr').first()).toContainText('Suspendida');
-    await expect(t).toContainText(/no muestra ningún acumulado/);
+    await expect(t).toContainText(/no el acumulado/);
     await expect(t).not.toContainText(/acumulado de \d+/);
     expect(registro.errores, 'errores de consola').toEqual([]);
     expect(registro.externas, 'peticiones a dominios externos').toEqual([]);

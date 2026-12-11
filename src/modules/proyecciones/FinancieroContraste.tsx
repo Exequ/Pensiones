@@ -134,10 +134,9 @@ export function FinancieroContraste({ d }: { d: DatosFinanciero }) {
         La descripción de {MODELO.m4} menciona dos candidatos para explicar la diferencia con el
         Ageing Report: el supuesto del Ageing Report sobre la tasa de reposición (el modelo de
         referencia para las altas, {MODELO.m5}, no reproduce su evolución) y el crecimiento del PIB.
-        Son <strong>candidatos no verificados</strong>: no se ha comprobado con los datos
-        disponibles que expliquen la diferencia, y que las series relacionadas difieran no demuestra
-        que sean su causa. La tabla recoge, año a año, las magnitudes de los datos que se relacionan
-        con cada candidato.
+        Son <strong>candidatos no verificados</strong>: que las series relacionadas difieran no
+        demuestra que sean su causa. La tabla recoge, año a año, las magnitudes de los datos que se
+        relacionan con cada candidato.
       </p>
       <details className="grafico-datos">
         <summary>Ver las magnitudes relacionadas con los candidatos (no verificados)</summary>

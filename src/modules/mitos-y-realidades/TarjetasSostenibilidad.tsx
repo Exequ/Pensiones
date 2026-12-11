@@ -4,7 +4,9 @@
  */
 import type { Columna } from '../../components/DataTable';
 import { formatearNumero } from '../../engine/formato';
-import { extremos, variacion } from '../../engine/series-historicas';
+import { extremos, maximo, variacion } from '../../engine/series-historicas';
+import { minimoPorValor } from '../../engine/mitos';
+import { InternalLink } from '../../components/InternalLink';
 import { ComoLeerlo } from '../historico/ComoLeerlo';
 import { GraficoSeries } from '../historico/GraficoSeries';
 import { decimal1, decimal2, entero, puntosAPorcentaje } from '../historico/formatos';
@@ -26,6 +28,8 @@ export function TarjetaSostenibilidad({ mito, indice, total }: TarjetaProps) {
   const balance = d.balanceAgeing;
   const variacionGasto = variacion(gasto.puntos);
   const { ultimo: ultimoBalance } = extremos(balance.puntos);
+  const maximoGasto = maximo(gasto.puntos);
+  const minimoBalance = minimoPorValor(balance.puntos);
   const { periodoCriterio } = d;
 
   const filasCriterio: FilaTexto[] = [
@@ -66,9 +70,13 @@ export function TarjetaSostenibilidad({ mito, indice, total }: TarjetaProps) {
       enlaces={[{ slug: 'proyecciones' }, { slug: 'financiacion-y-deficit' }, { slug: 'reformas' }]}
       resumen={
         <p>
-          Los datos permiten ver el gasto proyectado sobre el PIB en dos fuentes, el balance del
-          sistema en una y el criterio que fija la ley para activar un aumento automático de la
-          cotización del Mecanismo de Equidad Intergeneracional.
+          En su escenario de referencia, la Comisión Europea proyecta que el gasto en pensiones pase
+          del {puntosAPorcentaje(variacionGasto.valorDesde)} del PIB en {variacionGasto.desde} a un
+          máximo del {puntosAPorcentaje(maximoGasto.valor)} en {maximoGasto.anio}, y que las
+          cotizaciones cubran cada vez menos: el balance llega al{' '}
+          {puntosAPorcentaje(minimoBalance.valor, 2)} del PIB en {minimoBalance.anio}. La ley fija
+          además un límite de gasto medio que, si se supera, sube la cotización del Mecanismo de
+          Equidad Intergeneracional.
         </p>
       }
       medible={
@@ -102,8 +110,7 @@ export function TarjetaSostenibilidad({ mito, indice, total }: TarjetaProps) {
             </p>
             <p>
               Mide cuánto gastaría el sistema en relación con el PIB bajo las hipótesis de cada
-              fuente. No dice si ese gasto es o no asumible: eso depende de cómo se financie, de las
-              hipótesis demográficas y económicas y de las reformas futuras.
+              fuente.
             </p>
           </>
         }
@@ -139,15 +146,15 @@ export function TarjetaSostenibilidad({ mito, indice, total }: TarjetaProps) {
         columnas={columnas}
         filas={filasCriterio}
         fuentes={[d.tope.dato, d.impacto.dato, d.fraccion.dato, gasto.dato]}
-        pie="La comprobación la hace la AIReF cada tres años con el último Informe de Envejecimiento. La media de la última fila es una lectura propia de «gasto medio» (media aritmética de los valores anuales) sin el ajuste por el impacto de las medidas de ingresos, que no está en los datos: no es la comprobación de la AIReF."
+        pie="La comprobación la hace la AIReF cada tres años con el último Informe de Envejecimiento. La media de la última fila es una lectura propia de «gasto medio» (media aritmética de los valores anuales) sin el ajuste por el impacto de las medidas de ingresos: no es la comprobación de la AIReF."
       />
       <ComoLeerlo>
         <p>
           La ley no emplea ese término: fija un criterio concreto con consecuencias concretas (el
           aumento de la cotización del Mecanismo de Equidad Intergeneracional). La tabla muestra los
           elementos del criterio tal como figuran en la norma y, aparte, la media propia del gasto
-          proyectado del periodo que indica la norma. Con estos datos no se puede decir si el
-          criterio se activa: falta el informe de la AIReF y el impacto de las medidas de ingresos.
+          proyectado del periodo que indica la norma. Si el criterio se activa lo decide la AIReF,
+          con el impacto de las medidas de ingresos, que la media propia no incluye.
         </p>
       </ComoLeerlo>
     </Afirmacion>
@@ -159,6 +166,7 @@ export function TarjetaNatalidad({ mito, indice, total }: TarjetaProps) {
   const icf = variacion(d.icfObservado.puntos);
   const proyectado = variacion(d.icfProyectado.puntos);
   const dependenciaEconomica = variacion(d.dependenciaEconomicaAgeing.puntos);
+  const dependenciaIne = variacion(d.dependenciaIne.puntos);
 
   const filasMigracion: FilaTexto[] = d.saldoMigratorio.puntos.map((p) => ({
     anio: String(p.anio),
@@ -182,9 +190,16 @@ export function TarjetaNatalidad({ mito, indice, total }: TarjetaProps) {
       enlaces={[{ slug: 'proyecciones' }, { slug: 'cotizantes-y-pensionistas' }]}
       resumen={
         <p>
-          Los datos permiten ver cómo ha evolucionado el número medio de hijos por mujer, cómo lo
-          proyectan el INE y la Comisión Europea y cómo evolucionan, en esas mismas proyecciones,
-          las tasas de dependencia.
+          Los nacimientos influyen, pero no deciden solos. La fecundidad ha bajado de{' '}
+          {decimal2(icf.valorDesde)} hijos por mujer en {icf.desde} a {decimal2(icf.valorHasta)} en{' '}
+          {icf.hasta}, y el INE proyecta que la tasa de dependencia pase de{' '}
+          {decimal1(dependenciaIne.valorDesde)} a {decimal1(dependenciaIne.valorHasta)} personas por
+          cada cien entre {dependenciaIne.desde} y {dependenciaIne.hasta}. El gasto que eso supone
+          depende también del empleo, la migración y las reglas de cálculo: está en la{' '}
+          <InternalLink destino="pensiones-publicas-insostenibles-titulo">
+            afirmación sobre la sostenibilidad
+          </InternalLink>
+          .
         </p>
       }
       medible={
@@ -224,8 +239,7 @@ export function TarjetaNatalidad({ mito, indice, total }: TarjetaProps) {
             </p>
             <p>
               Mide la fecundidad de cada año, no cuántas personas llegarán a la edad de trabajar ni
-              cuándo. No dice qué efecto tendría una variación de la fecundidad en el gasto o en el
-              PIB: eso exige un modelo.
+              cuándo.
             </p>
           </>
         }
@@ -270,9 +284,8 @@ export function TarjetaNatalidad({ mito, indice, total }: TarjetaProps) {
               si el denominador es la población o el empleo.
             </p>
             <p>
-              La dependencia económica incorpora hipótesis de empleo; la demográfica, no. Los datos
-              no permiten separar cuánto de cada tasa se debe a la fecundidad, cuánto a la
-              mortalidad y cuánto a la migración.
+              La dependencia económica incorpora hipótesis de empleo; la demográfica, no. Cada tasa
+              recoge a la vez la fecundidad, la mortalidad y la migración.
             </p>
           </>
         }
@@ -283,7 +296,7 @@ export function TarjetaNatalidad({ mito, indice, total }: TarjetaProps) {
         columnas={columnasMigracion}
         filas={filasMigracion}
         fuentes={d.saldoMigratorio.dato}
-        pie="Es una serie corta y observada: sirve para ver que la población también cambia por migración, no para estimar su efecto sobre las pensiones."
+        pie="Serie corta y observada: muestra que la población también cambia por migración."
       />
       <ComoLeerlo>
         <p>
@@ -292,8 +305,7 @@ export function TarjetaNatalidad({ mito, indice, total }: TarjetaProps) {
           {entero(extremos(d.saldoMigratorio.puntos).primero.valor)} personas en{' '}
           {extremos(d.saldoMigratorio.puntos).primero.anio} a{' '}
           {entero(extremos(d.saldoMigratorio.puntos).ultimo.valor)} en{' '}
-          {extremos(d.saldoMigratorio.puntos).ultimo.anio}. No hay en los datos una descomposición
-          de la contribución relativa de la fecundidad, la mortalidad, la migración y el empleo.
+          {extremos(d.saldoMigratorio.puntos).ultimo.anio}.
         </p>
       </ComoLeerlo>
     </Afirmacion>

@@ -11,8 +11,9 @@ interface TarjetaProps {
 }
 
 /**
- * «Más cotizantes, sistema más sano» (fase R11): la lectura de unos autores sobre un indicador de
- * solvencia, atribuida y sin veredicto, junto a la serie de afiliados por pensión ya publicada.
+ * «Más cotizantes, sistema más sano» (fase R11; conclusión directa en la fase RV): el resultado de unos
+ * autores sobre un indicador de solvencia, atribuido con «Según…», junto a la serie de afiliados por
+ * pensión ya publicada.
  */
 export function TarjetaSolvencia({ mito, indice, total }: TarjetaProps) {
   return (
@@ -23,9 +24,10 @@ export function TarjetaSolvencia({ mito, indice, total }: TarjetaProps) {
       enlaces={[{ slug: 'cotizantes-y-pensionistas' }, { slug: 'metodologia' }]}
       resumen={
         <p>
-          Los datos permiten ver cómo ha evolucionado el cociente de afiliados por pensión y qué
-          dice un estudio académico sobre la relación entre las personas cotizantes y las
-          pensionistas y un indicador de solvencia del sistema.
+          No necesariamente. Según el balance actuarial de un grupo de autores académicos (Garvey,
+          Pérez-Salamero González, Ventura-Marco y Vidal-Meliá), bajo sus hipótesis de mejor
+          estimación, el indicador de solvencia del sistema baja en los años de su tabla aunque sube
+          la relación entre cotizantes y pensionistas.
         </p>
       }
       medible={

@@ -5,6 +5,7 @@
  */
 import type { Columna } from '../../components/DataTable';
 import { SourceLine } from '../../components/SourceLine';
+import { unirConY } from '../../engine/formato';
 import { ComoLeerlo } from '../historico/ComoLeerlo';
 import { puntosAPorcentaje } from '../historico/formatos';
 import { GraficoSeries } from '../historico/GraficoSeries';
@@ -29,6 +30,10 @@ export function TarjetaIpc({ mito, indice, total }: TarjetaProps) {
   const huecos = d.aniosSinRevalorizacion;
   const textoHuecos = huecos.map(textoTramo).join(' y ');
   const r = d.regla2011;
+  // Años con las dos cifras desde la regla de 2011 (antes regía la paga por desviación).
+  const comparables = d.filas.filter((f) => f.anio >= r.anio && f.diferenciaMedia !== null);
+  const debajo = comparables.filter((f) => (f.diferenciaMedia ?? 0) < 0);
+  const encima = comparables.filter((f) => (f.diferenciaMedia ?? 0) > 0);
   /** «Real Decreto-ley 8/2010»: el rango y el número de la norma salen del título del dato. */
   const normaCorta = (c: { readonly dato: { readonly source: { readonly title: string } } }) =>
     c.dato.source.title.split(',')[0] ?? '';
@@ -92,9 +97,11 @@ export function TarjetaIpc({ mito, indice, total }: TarjetaProps) {
       enlaces={[{ slug: 'como-se-calcula' }, { slug: 'reformas' }]}
       resumen={
         <p>
-          Los datos permiten comparar, año a año, el porcentaje con el que se revalorizaron las
-          pensiones con dos medidas del IPC (la variación de la media anual y la variación de
-          diciembre).
+          No siempre. Desde {r.anio}, el porcentaje general de revalorización quedó por debajo de la
+          variación media anual del IPC en {debajo.length} de los {comparables.length} años con las
+          dos cifras ({unirConY(debajo.map((f) => String(f.anio)))}) y por encima en {encima.length}
+          . Antes de {r.anio}, la comparación no recoge la paga por desviación del IPC, que no
+          consta en las fuentes consultadas.
         </p>
       }
       medible={
@@ -106,16 +113,15 @@ export function TarjetaIpc({ mito, indice, total }: TarjetaProps) {
             cronología de reformas está en la página «Reformas».
           </p>
           <p>
-            Esta tarjeta no muestra ningún acumulado de la revalorización frente al IPC: la serie de
-            revalorización de los datos no tiene porcentaje general de{' '}
-            {textoHuecos === '' ? 'algunos años' : textoHuecos}: no consta la norma en las fuentes
-            consultadas. La de {r.anio} se registra como un incremento nulo, por la suspensión de la
-            revalorización de las normas de ese año, con las excepciones que se resumen más abajo.
-            Además, en los primeros años de la serie solo figura la revalorización inicial y no la
-            paga por desviación del IPC; este último extremo no se ha comprobado en las fuentes
-            consultadas, salvo que el real decreto de {r.anio} recoge un pago único ligado al
-            ejercicio anterior, que la serie tampoco incluye. Un acumulado calculado con esos huecos
-            no sería comparable.
+            La tarjeta da la diferencia año a año, no el acumulado de la revalorización frente al
+            IPC: la serie de revalorización no tiene porcentaje general de{' '}
+            {textoHuecos === '' ? 'algunos años' : textoHuecos} (no consta la norma en las fuentes
+            consultadas). La de {r.anio} se registra como un incremento nulo, por la suspensión de
+            la revalorización de las normas de ese año, con las excepciones que se resumen más
+            abajo. En los primeros años de la serie solo figura la revalorización inicial: la paga
+            por desviación del IPC no consta en las fuentes consultadas, salvo el pago único ligado
+            al ejercicio anterior que recoge el real decreto de {r.anio}, que la serie tampoco
+            incluye.
           </p>
         </>
       }
@@ -172,7 +178,6 @@ export function TarjetaIpc({ mito, indice, total }: TarjetaProps) {
               otra el signo puede ser distinto en el mismo año.
             </p>
             <p>
-              La gráfica no suma los años ni calcula el efecto acumulado sobre el poder adquisitivo.
               Las reglas de revalorización han cambiado a lo largo del periodo, de modo que los años
               no son comparables entre sí sin tener en cuenta qué regla regía en cada uno. El poder
               adquisitivo de una persona concreta depende además de su cesta de consumo y de los

@@ -418,7 +418,7 @@ export const LIMITES: readonly Limite[] = [
   },
   {
     texto:
-      'No compara lo cotizado con lo cobrado: faltan los historiales de cotización, y la página solo muestra el marco del cálculo.',
+      'Compara lo cotizado con lo cobrado para personas tipo, con un modelo propio, y cita un cálculo publicado sobre las altas de jubilación; el del conjunto de los jubilados de una generación exige los historiales de cotización, que faltan.',
     fichero: 'src/modules/secciones.ts',
     contiene: 'faltan los historiales de cotización',
   },

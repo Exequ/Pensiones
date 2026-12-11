@@ -1,7 +1,6 @@
 import { useCallback, useMemo } from 'react';
 import { useSearchParams } from 'react-router-dom';
 import { useTituloPagina } from '../../app/useTituloPagina';
-import { InternalLink } from '../../components/InternalLink';
 import { Kicker } from '../../components/Kicker';
 import { Lead } from '../../components/Lead';
 import { OnThisPage } from '../../components/OnThisPage';
@@ -9,7 +8,7 @@ import { useAnclaPendiente } from '../../components/useAnclaPendiente';
 import { ContenidoPagina } from '../historico/ContenidoPagina';
 import '../historico/Historico.css';
 import { antetituloSeccion, buscarSeccion } from '../secciones';
-import { APARTADOS, INDICE } from './apartados';
+import { INDICE } from './apartados';
 import { Calculo } from './Calculo';
 import './CobradoCotizado.css';
 import { datosCobrado } from './datos-cobrado';
@@ -47,10 +46,6 @@ export default function CobradoFrenteACotizado() {
           <h1>{seccion.titulo}</h1>
           <Lead>{seccion.resumen}</Lead>
         </header>
-        <p className="hist-aviso" data-testid="cc-confianza">
-          Confianza {d.confianza}: el contraste del modelo con un cálculo publicado no cuadra del
-          todo. <InternalLink destino={APARTADOS.contraste.destino}>Ver el contraste</InternalLink>.
-        </p>
         <OnThisPage entradas={INDICE} />
         <Ejemplos d={d} />
         <Calculo d={d} estado={estado} cambiar={cambiar} />

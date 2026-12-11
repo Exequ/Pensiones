@@ -14,7 +14,50 @@ Fase R1. Define cómo se escribe todo texto visible de la web. La protegen `src/
    trabajo está solo en la página «Metodología».
 4. **No se añaden afirmaciones al reescribir.** Quitar una expresión no puede perder un hecho: el
    hecho sigue con su fuente oficial. Si un texto solo describía trabajo interno, se quita.
-5. **Neutralidad** (regla c de `CLAUDE.md`): sin valoraciones ni veredictos.
+5. **Neutralidad** (regla c de `CLAUDE.md`): sin opiniones sobre qué reforma hacer ni valoraciones
+   de partidos. Afirmar un hecho o el resultado de un cálculo no es opinar.
+6. **Voz directa** (fase RV, apartado siguiente): la web afirma lo que muestran sus datos y sus
+   cálculos.
+
+## Voz directa (fase RV)
+
+Sustituye al criterio anterior, que pedía mostrar en el texto visible lo que no se puede concluir y
+los avisos de confianza.
+
+- **Se afirma lo que muestran los datos y los cálculos**, en promedio y con la legislación vigente,
+  con frases directas. La conclusión responde a la pregunta del lector («En promedio, sí», «No
+  siempre», «En parte») y la sostiene con las cifras.
+- **Los cálculos propios son base para concluir.** Los modelos M1 a M7 y el motor del simulador se
+  citan como cálculo de la web («Según el cálculo de la web (modelo M7), …») y se enlaza la sección
+  que lo desarrolla.
+- **Las limitaciones se explican una vez**: en «Metodología» y en los desplegables de cada sección
+  («Definiciones y límites», «Cómo leerlo», «Más detalle»). En el texto visible solo aparecen si
+  cambian la conclusión, en una línea y con lo que sí se sabe («Si se cuenta todo el tipo de
+  contingencias comunes, el cociente queda entre … y …»).
+- **La confianza de un dato o de un modelo** no es un aviso ni una cabecera: se dice en palabras
+  junto al contraste o a la fuente, o en el desplegable de la sección («Por eso las salidas del
+  modelo tienen confianza baja»). El dato `confidence` no cambia.
+- **Opiniones de terceros**, con «Según X, …». Los hechos y los resultados de cálculo no llevan
+  atribución de cautela.
+
+| Antes                                                                                                                                                              | Ahora                                                                                                                                                                                               |
+| ------------------------------------------------------------------------------------------------------------------------------------------------------------------ | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| «Con los datos de la web no se puede comparar lo cotizado con lo cobrado del conjunto de los jubilados, y la tarjeta no contiene ninguna cifra de uno ni de otro.» | «En promedio, sí. Según el cálculo de la web (modelo M7), quien se jubila hoy con carrera completa cobrará entre … y … euros por cada euro que cotizó para la jubilación.» y el enlace a la sección |
+| «Confianza baja: el contraste del modelo con un cálculo publicado no cuadra del todo.» (aviso en la cabecera)                                                      | En el apartado del contraste: «… M7 reproduce su TIR nominal en … de … comparaciones. Por eso las salidas del modelo tienen confianza baja.»                                                        |
+| «Qué no se puede concluir: las cifras describen a tres personas tipo, no al conjunto de pensionistas.» (visible)                                                   | «Qué miden las cifras: son de tres personas tipo; la del conjunto de las altas es la del cálculo publicado.»                                                                                        |
+| «Los datos permiten comparar, año a año, el porcentaje con el que se revalorizaron las pensiones con dos medidas del IPC.»                                         | «No siempre. Desde …, el porcentaje de revalorización quedó por debajo del IPC medio en … de los … años y por encima en ….»                                                                         |
+| «Los datos consultados no permiten reconciliar las tres cifras partida a partida.»                                                                                 | «Cada fuente delimita el gasto de forma distinta; cada delimitación se define arriba y debajo.»                                                                                                     |
+| «Los datos permiten ver cuánto vale el Fondo de Reserva … No dice si ese nivel es o no suficiente: no hay en los datos un criterio de suficiencia.»                | «No está vacío. A fin de …, el Fondo de Reserva vale … millones de euros, el … % de su máximo.»                                                                                                     |
+
+**Prueba automática.** `scripts/lib/relativizacion.ts` (`PATRONES_RELATIVIZACION`) marca la
+relativización vacía: «no se puede concluir / comparar / calcular…», «qué no se puede…», «los datos no
+permiten…», «con los datos de la web / consultados / disponibles» en una negación, «no hay cifras
+oficiales», «no es una fuente oficial», «esta web / la página / la tarjeta no ha / no tiene / no
+contiene…», «no contiene ninguna cifra», «no está en los datos» y el aviso «Confianza baja: …». Está
+prohibida en el texto visible de todas las páginas (`src/app/voz-rutas.test.tsx`) y en todo «Mitos y
+realidades», plegado incluido (también los literales del módulo y el catálogo de afirmaciones, en
+`scripts/frases-meta.test.ts`). Se permite en «Metodología» y en el contenido plegado de las demás
+páginas.
 
 ## Expresiones prohibidas fuera de la zona permitida
 
@@ -45,16 +88,16 @@ reproducirlo», el repositorio, las rutas y los comandos. Ninguna otra.
 
 ## Expresiones estándar
 
-| En lugar de…                                     | Escribir…                                                                        |
-| ------------------------------------------------ | -------------------------------------------------------------------------------- |
-| «no consta en los textos / ficheros descargados» | «no consta en las fuentes consultadas»                                           |
-| «con los datos descargados no se puede…»         | «con los datos consultados no se puede…»                                         |
-| «no está en /data», «no estructurado en /data»   | «no consta en los datos de la web», «no se ha incorporado a los datos de la web» |
-| «el literal de la fuente es…»                    | la explicación con fuente; la cita del dato queda en el desplegable de fuentes   |
-| «según el revisor…» (opinión sin comprobar)      | el hecho comprobado, o «no comprobado en las fuentes consultadas»                |
-| «la revisión actuarial ha cerrado la lectura»    | «la duda de interpretación está cerrada»                                         |
-| «el dato no está descargado»                     | «la fuente no precisa…», «no hay dato publicado para…»                           |
-| nombre de un fichero del proyecto                | «según [organismo], …»                                                           |
+| En lugar de…                                     | Escribir…                                                                      |
+| ------------------------------------------------ | ------------------------------------------------------------------------------ |
+| «no consta en los textos / ficheros descargados» | «no consta en las fuentes consultadas»                                         |
+| «con los datos descargados no se puede…»         | lo que sí muestran los datos (fase RV); el límite, en el desplegable           |
+| «no está en /data», «no estructurado en /data»   | lo que sí muestran los datos (fase RV); el hueco, en `PENDIENTE_DATOS.md`      |
+| «el literal de la fuente es…»                    | la explicación con fuente; la cita del dato queda en el desplegable de fuentes |
+| «según el revisor…» (opinión sin comprobar)      | el hecho comprobado, o «no comprobado en las fuentes consultadas»              |
+| «la revisión actuarial ha cerrado la lectura»    | «la duda de interpretación está cerrada»                                       |
+| «el dato no está descargado»                     | «la fuente no precisa…», «no hay dato publicado para…»                         |
+| nombre de un fichero del proyecto                | «según [organismo], …»                                                         |
 
 ## Nombres de la navegación (fase R3)
 

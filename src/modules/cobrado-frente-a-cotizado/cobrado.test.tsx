@@ -3,7 +3,7 @@
  * desde los datos, selectores con estado en la dirección, confianza visible, variantes (complemento a
  * mínimos y viudedad del porcentaje alto).
  */
-import { fireEvent, render, screen, within } from '@testing-library/react';
+import { fireEvent, render, screen } from '@testing-library/react';
 import { MemoryRouter, useLocation } from 'react-router-dom';
 import { describe, expect, it } from 'vitest';
 import { definicionPorId } from '../../contenido/definiciones';
@@ -21,6 +21,7 @@ import { anios, etiquetaDescuento, euros } from './etiquetas';
 import { ESTADO_POR_DEFECTO, escribirEstado, leerEstado } from './estado-url';
 import { DEFINICIONES_COBRADO, fuentesDefinicionCobrado } from './fuentes-cobrado';
 import Pagina from './Pagina';
+import { APARTADOS } from './apartados';
 
 function Ubicacion() {
   const { search } = useLocation();
@@ -205,11 +206,16 @@ describe('página', () => {
     ).toBeTruthy();
   });
 
-  it('la confianza baja se ve sin abrir nada y enlaza con el contraste', () => {
-    pintar();
-    const aviso = screen.getByTestId('cc-confianza');
-    expect(aviso.textContent).toMatch(/^Confianza baja:/);
-    expect(within(aviso).getByRole('link').getAttribute('data-destino')).toBe('cc-contraste');
+  it('la confianza no es un aviso de cabecera: se dice en palabras junto al contraste (fase RV)', () => {
+    const { container } = pintar();
+    expect(container.querySelector('.pagina-cabecera + .hist-aviso')).toBeNull();
+    expect(container.querySelector('.hist-aviso')?.textContent ?? '').not.toMatch(/confianza/i);
+    const confianza = screen.getByTestId('cc-confianza');
+    expect(confianza.textContent).toMatch(/tienen confianza baja\.$/);
+    expect(confianza.closest('section')?.getAttribute('aria-labelledby')).toBe(
+      APARTADOS.lectura.destino,
+    );
+    expect(confianza.closest('details')).toBeNull();
   });
 
   it('los selectores cambian la cifra y la dirección', () => {

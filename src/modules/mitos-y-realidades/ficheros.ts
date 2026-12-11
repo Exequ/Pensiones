@@ -37,3 +37,12 @@ export const FICHEROS_POBREZA = [
 
 /** Fichero de /data de la tarjeta «más cotizantes, sistema más sano» (`datos-garvey.ts`, carga diferida; fase R11). */
 export const FICHEROS_GARVEY = ['data/sistema/garvey-balance-actuarial.json'] as const;
+
+/**
+ * Ficheros de /data de la tarjeta «Los jubilados de ahora cobran más de lo que cotizaron»
+ * (`datos-jubilados.ts`; fase RV): el resumen de M7 y el cálculo publicado de Devesa et al. (2025).
+ */
+export const FICHEROS_JUBILADOS = [
+  'data/proyecciones/m7-resumen.json',
+  'data/sistema/fdea-devesa-2025.json',
+] as const;

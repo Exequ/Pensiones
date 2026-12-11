@@ -71,6 +71,14 @@
   font-size: var(--texto-etiqueta);
 }
 
+.mito-enlace-destacado {
+  margin-top: var(--espacio-3);
+  font-family: var(--fuente-interfaz);
+  font-size: var(--texto-etiqueta);
+  font-weight: var(--peso-semi);
+}
+
+.mito-enlace-destacado a,
 .mito-enlaces a {
   display: inline-flex;
   align-items: center;
@@ -121,4 +129,9 @@
 
 .mito-ocde {
   margin-top: var(--espacio-5);
+}
+
+/* Fase RV: la conclusión puede tener una segunda frase en su propio párrafo. */
+.mito-resumen p + p {
+  margin-top: var(--espacio-2);
 }
