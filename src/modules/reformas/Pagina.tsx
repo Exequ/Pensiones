@@ -48,9 +48,8 @@ export default function Reformas() {
           </h2>
           <p>
             La cronología reúne las normas de las que hay texto o cita literal en las fuentes
-            consultadas: {formatearNumero(fichas.length)} normas. No es un listado exhaustivo: puede
-            haber otras normas que modificaran estos parámetros y que no figuran porque su texto no
-            consta en las fuentes consultadas.
+            consultadas: {formatearNumero(fichas.length)} normas. Otras normas que cambiaran estos
+            parámetros y cuyo texto no consta en esas fuentes no tienen ficha.
           </p>
           <p className="ref-aviso">
             El cambio de un parámetro no equivale a un efecto sobre la pensión de una persona: el

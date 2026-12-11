@@ -75,8 +75,7 @@ export function Relacion() {
         <p>
           La marca «{MARCA_MISMA_FECHA}» describe las parejas cuyo numerador y denominador se miden
           en fechas contiguas (el último día de diciembre y el primer día de enero siguiente), sin
-          desfase de meses. Es una descripción de las fechas, no una indicación de que esa
-          definición sea más adecuada que las demás.
+          desfase de meses.
         </p>
         <Collapsible titulo="Más detalle">
           <p>
@@ -114,7 +113,7 @@ export function Relacion() {
         />
       </div>
 
-      <h3 id="relacion-perimetro">Perímetro y definiciones que no se muestran</h3>
+      <h3 id="relacion-perimetro">Perímetro</h3>
       <p>
         Los afiliados son los de los regímenes de la Seguridad Social y las pensiones son las
         contributivas del Sistema de la Seguridad Social, que gestionan el Instituto Nacional de la
@@ -126,12 +125,12 @@ export function Relacion() {
           pensiones no figuran en estas series: la razón no recoge a ese colectivo ni en el
           numerador ni en el denominador.
         </p>
+        <p>
+          Los afiliados incluyen las situaciones de suspensión, los convenios especiales y los
+          sistemas especiales: los datos de afiliación no los separan. La definición con cotizantes
+          efectivos (sin suspendidos ni convenio especial) queda como dato pendiente.
+        </p>
       </Collapsible>
-      <p>
-        No se muestra la definición con cotizantes efectivos (sin suspendidos ni convenio especial):
-        los datos de afiliación consultados no separan esas situaciones, por lo que queda como dato
-        pendiente. Tampoco se muestra ninguna definición que excluya sistemas especiales.
-      </p>
 
       <GraficoSeries
         titulo="Afiliados por cada pensión contributiva"

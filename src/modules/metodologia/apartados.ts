@@ -46,8 +46,8 @@ export const APARTADOS_INDICE: readonly ApartadoMetodologia[] = [
   },
   {
     id: 'met-limites',
-    titulo: 'Qué no hace esta web',
-    resumen: 'Límites que constan en el repositorio.',
+    titulo: 'Límites de la web',
+    resumen: 'Los límites generales de los datos y los cálculos, en un solo sitio.',
   },
   {
     id: 'met-reproducir',

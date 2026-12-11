@@ -78,7 +78,7 @@ export function SeccionPrestacion({ esquema }: { readonly esquema: Esquema }) {
       <h3 id={`${id}-lecturas`}>Lecturas que influyen</h3>
       <LecturasQueInfluyen motor={MOTOR[esquema.id]} ejemplos={ejemplos} />
 
-      <h3 id={`${id}-no-calcula`}>Qué no calcula esta web</h3>
+      <h3 id={`${id}-no-calcula`}>Qué queda fuera del cálculo</h3>
       <QueNoCalcula esquema={esquema} />
 
       <p className="como-enlace-simulador">

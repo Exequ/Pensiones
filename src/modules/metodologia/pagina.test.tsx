@@ -79,7 +79,7 @@ describe('estructura de la página', () => {
     }
   });
 
-  it('«Qué no hace esta web» lista todos los límites con su fichero', () => {
+  it('«Límites de la web» lista todos los límites con su fichero', () => {
     const { container } = pintar();
     const items = [...container.querySelectorAll('#met-limites li')];
     expect(items.length).toBe(LIMITES.length);
@@ -316,7 +316,7 @@ describe('neutralidad y texto', () => {
     const limites = within(
       container.querySelector<HTMLElement>('#met-limites') ?? container.ownerDocument.body,
     );
-    expect(limites.getByRole('heading', { level: 2 }).textContent).toBe('Qué no hace esta web');
+    expect(limites.getByRole('heading', { level: 2 }).textContent).toBe('Límites de la web');
     expect(container.textContent).not.toMatch(/No defiende/);
   });
 });

@@ -389,7 +389,7 @@ export const RESPALDO: Readonly<Record<IdApartado, readonly Respaldo[]>> = {
   ],
 };
 
-/** Qué no hace la web, con el fichero donde consta cada límite. */
+/** Límites generales de la web (fase RV), con el fichero donde consta cada uno. */
 export interface Limite {
   readonly texto: string;
   readonly fichero: string;
@@ -397,6 +397,30 @@ export interface Limite {
 }
 
 export const LIMITES: readonly Limite[] = [
+  {
+    texto:
+      'Las conclusiones de cada sección son promedios, con la legislación vigente. Los cálculos de personas tipo describen carreras completas y regulares, no a una persona concreta.',
+    fichero: 'CLAUDE.md',
+    contiene: 'en promedio y con la legislación vigente',
+  },
+  {
+    texto:
+      'Los modelos propios tienen confianza media o baja, según cómo cuadra su contraste con una fuente externa. La de cada modelo se dice junto a su contraste y en el apartado de los modelos.',
+    fichero: 'docs/GUIA_DE_VOZ.md',
+    contiene: 'La confianza de un dato o de un modelo',
+  },
+  {
+    texto:
+      'Cuando dos fuentes miden lo mismo con perímetros distintos, se muestran las dos con su definición, sin sumarlas ni conciliarlas.',
+    fichero: 'CLAUDE.md',
+    contiene: 'Mostrar las definiciones alternativas con sus datos',
+  },
+  {
+    texto:
+      'Los datos que faltan se anotan con la dirección exacta de la fuente, la fecha del intento y el motivo; no se rellenan con estimaciones.',
+    fichero: 'docs/PENDIENTE_DATOS.md',
+    contiene: 'Cada entrada debe incluir la URL',
+  },
   {
     texto:
       'No predice. Las proyecciones fijan la legislación vigente y unos supuestos explícitos: dicen qué resultaría si nada cambiara, no qué va a ocurrir.',
