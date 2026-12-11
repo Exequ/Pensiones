@@ -141,3 +141,57 @@
   font-weight: var(--peso-semi);
   color: var(--color-tinta);
 }
+
+/* Fase RM2b: palabra que abre un recuadro de texto (`PalabraConNota`). La palabra va en negrita y
+   subrayada; el recuadro se sitúa bajo el párrafo que la contiene, con el ancho de la columna, filete
+   de 1 px en tinta y fondo de papel (sin sombras, radios ni transiciones). */
+.mito-parrafo-con-nota {
+  position: relative;
+}
+
+.palabra-nota-boton {
+  display: inline;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: var(--radio);
+  background: transparent;
+  color: var(--color-tinta);
+  font: inherit;
+  font-weight: var(--peso-semi);
+  text-decoration: underline;
+  text-decoration-thickness: var(--grosor-filete);
+  text-underline-offset: 0.18em;
+  cursor: pointer;
+}
+
+.palabra-nota-boton:hover {
+  color: var(--color-acento);
+}
+
+.palabra-nota-caja {
+  position: absolute;
+  top: 100%;
+  right: 0;
+  left: 0;
+  z-index: 2;
+  display: block;
+  margin-top: var(--espacio-2);
+  padding: var(--espacio-3) var(--espacio-4);
+  border: var(--grosor-filete) solid var(--color-tinta);
+  background: var(--color-papel);
+  color: var(--color-tinta);
+  font-family: var(--fuente-lectura);
+  font-size: var(--texto-cuerpo);
+  line-height: var(--interlineado-cuerpo);
+}
+
+.palabra-nota-caja[hidden] {
+  display: none;
+}
+
+@media (hover: hover) {
+  .palabra-nota:hover > .palabra-nota-caja[hidden] {
+    display: block;
+  }
+}

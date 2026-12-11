@@ -57,6 +57,12 @@
       "remision": "metodologia"
     },
     {
+      "id": "esadeecpol",
+      "nombre": "EsadeEcPol (Esade Center for Economic Policy)",
+      "editores": ["^EsadeEcPol"],
+      "dominios": ["esade.edu"]
+    },
+    {
       "id": "eurostat",
       "nombre": "Eurostat",
       "editores": ["^Eurostat"],

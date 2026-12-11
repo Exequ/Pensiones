@@ -58,7 +58,9 @@ export function TarjetaCotizantes({ mito, indice, total }: TarjetaProps) {
   };
   const dependencia = variacion(d.dependenciaAgeing.puntos);
   const nec = d.necesaria;
-  const sinOtras = d.necesariaSinOtras;
+  const todas = d.necesariaTodas;
+  const regimenes = d.necesariaRegimenes;
+  const exc = d.cotizacionesExcluidas;
 
   return (
     <Afirmacion
@@ -79,34 +81,47 @@ export function TarjetaCotizantes({ mito, indice, total }: TarjetaProps) {
             {apoyo.hasta}.
           </p>
           <p>
-            Para que las cotizaciones pagaran todo el gasto en pensiones contributivas, en{' '}
-            {nec.anio} harían falta {decimal2(nec.necesaria)} afiliados por pensionista, frente a
-            los {decimal2(d.actual)} que hay (cálculo de la web).
+            Para que las cotizaciones que dan derecho a pensión pagaran todo el gasto en pensiones
+            contributivas, en {nec.anio} harían falta {decimal2(nec.necesaria)} afiliados por
+            pensionista, frente a los {decimal2(d.actual)} que hay (cálculo de la web).
           </p>
           <Collapsible titulo="Cómo se calcula">
             <p>
               Afiliados necesarios = gasto anual en pensiones contributivas ÷ cotización anual media
-              por afiliado. La cotización media es la de {nec.anio}: las cotizaciones sociales del
-              presupuesto de la Seguridad Social (derechos reconocidos) entre la media anual de
-              afiliados, {euros(nec.cotizacionPorAfiliado)} por afiliado al año. El gasto es el de
-              las pensiones contributivas con el complemento a mínimos (obligaciones reconocidas).
-              Con ese gasto harían falta {entero(nec.afiliadosNecesarios)} afiliados; divididos
-              entre los {entero(nec.afiliadosNecesarios / nec.necesaria)} pensionistas de diciembre,
-              salen {decimal2(nec.necesaria)} por pensionista. La ratio actual de la tarjeta usa los
-              afiliados de diciembre y los mismos pensionistas.
+              por afiliado. El gasto es el de las pensiones contributivas de la Seguridad Social sin
+              el complemento a mínimos, que se financia con aportaciones del Estado:{' '}
+              {millonesEuros(nec.afiliadosNecesarios * nec.cotizacionPorAfiliado * 1e-6)} en{' '}
+              {nec.anio} (obligaciones reconocidas). La cotización media sale de las cotizaciones
+              sociales del presupuesto de la Seguridad Social (derechos reconocidos) sin las que no
+              dan derecho a pensión: las del MEI, que van al Fondo de Reserva (
+              {millonesEuros(exc.mei)}), y las de cese de actividad de los autónomos, que financian
+              esa prestación ({millonesEuros(exc.ceseActividad)}). Quedan{' '}
+              {millonesEuros(d.cotizacionesConDerecho)}; entre la media anual de afiliados, son{' '}
+              {euros(nec.cotizacionPorAfiliado)} por afiliado al año. Las de formación profesional,
+              desempleo y FOGASA no entran en el presupuesto de la Seguridad Social.
             </p>
-            {sinOtras === null ? null : (
-              <p>
-                Variante: si solo cuentan las cotizaciones de los regímenes, sin las de accidentes
-                de trabajo y enfermedades profesionales (
-                {millonesEuros(d.cotizacionesExcluidas.accidentes)}
-                ), las de cese de actividad de los autónomos (
-                {millonesEuros(d.cotizacionesExcluidas.ceseActividad)}) ni las del MEI, que van al
-                Fondo de Reserva ({millonesEuros(d.cotizacionesExcluidas.mei)}), la cotización media
-                baja a {euros(sinOtras.cotizacionPorAfiliado)} y harían falta{' '}
-                {decimal2(sinOtras.necesaria)} afiliados por pensionista.
-              </p>
-            )}
+            <p>
+              Las de accidentes de trabajo y enfermedades profesionales (
+              {millonesEuros(exc.accidentes)}) se cuentan: el gasto incluye las pensiones de
+              incapacidad, viudedad y orfandad derivadas de esas contingencias. Con ese gasto harían
+              falta {entero(nec.afiliadosNecesarios)} afiliados; divididos entre los{' '}
+              {entero(nec.afiliadosNecesarios / nec.necesaria)} pensionistas de diciembre, salen{' '}
+              {decimal2(nec.necesaria)} por pensionista. La ratio actual usa los afiliados de
+              diciembre y los mismos pensionistas.
+            </p>
+            <p>Con otras delimitaciones de las cotizaciones y del gasto:</p>
+            <ul>
+              <li>
+                Todas las cotizaciones sociales ({millonesEuros(d.cotizacionesTotales)}, MEI y cese
+                de actividad incluidos) frente al gasto con el complemento a mínimos:{' '}
+                {decimal2(todas.necesaria)} afiliados por pensionista.
+              </li>
+              <li>
+                Solo las cotizaciones de los regímenes, sin accidentes de trabajo, cese de actividad
+                ni MEI, frente al gasto con el complemento a mínimos:{' '}
+                {decimal2(regimenes.necesaria)}.
+              </li>
+            </ul>
             <SourceLine datos={d.datosNecesaria} titulo="Afiliados necesarios por pensionista" />
           </Collapsible>
         </>

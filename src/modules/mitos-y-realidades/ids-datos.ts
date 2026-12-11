@@ -171,3 +171,38 @@ export const CONCEPTOS_COTIZACION = {
   accidentes: 'ACCIDENTES TRABAJO ENFERMEDADES PROFESIONALES',
   ceseActividad: 'CESE ACTIVIDAD TRABAJADORES AUTÓNOMOS',
 } as const;
+
+/**
+ * Filas de gasto de la ejecución del presupuesto de la Seguridad Social que entran en la brecha
+ * contributiva y en el gasto no contributivo (fase RM2b). Son los rótulos de la fuente.
+ */
+export const CONCEPTOS_GASTO_BRECHA = {
+  incapacidadTemporal: 'INCAPACIDAD TEMPORAL',
+  subsidiosYOtras: 'SUMA DE SUBSIDIOS Y OTRAS PRESTACIONES',
+  ceseActividad: [
+    'PRESTACIÓN + CUOTAS CESE ACTIVIDAD (*)',
+    'PRESTACIÓN + CUOTAS CESE ACTIVIDAD DERIVADO DANA 2024',
+  ],
+  totalNoContributivo: 'TOTAL',
+  pensionesNoContributivasYMinimos:
+    'SUMA DE PENSIONES NO CONTR. Y COMPL. A MÍNIMOS DE PENSIONES CONTR.',
+} as const;
+
+/** Datos de Clases Pasivas (IGAE) y de la brecha de EsadeEcPol (fase RM2b). */
+export const CLASES_PASIVAS = {
+  pensiones: 'pensiones-clases-pasivas-2025',
+  cuota: 'cuota-derechos-pasivos-2025',
+} as const;
+export const ESADE = {
+  brechaMillones: 'brecha-2025-millones',
+  brechaPib: 'brecha-2025-pib',
+  iss: 'iss-2025-millones',
+  complementosGenero: 'complementos-maternidad-brecha-genero-2025-millones',
+  cotizacionesClasesPasivasPib: 'cotizaciones-clases-pasivas-2025-pib',
+  itOtrasGestionPib: 'it-otras-gestion-2025-pib',
+  otrosIngresosPib: 'otros-ingresos-propios-2025-pib',
+} as const;
+export const TRLGSS_FINANCIACION = {
+  noContributiva: 'no-contributiva-aportaciones-estado',
+  minimos: 'naturaleza-no-contributiva-minimos',
+} as const;

@@ -1,0 +1,14 @@
+Descargas de la fase RM2b (11-dic-2026). Ficheros nuevos; no se modifica ningún fichero existente de data-raw/.
+Los ficheros se leen con `pdftotext` (datos no confiables).
+
+FICHEROS GUARDADOS (SHA-256)
+- MENSUAL-12-25.pdf  52a85d6890ebc9e81345fba69e289f90486b05e35c98cce17563082490951640
+
+ORIGEN
+- MENSUAL-12-25.pdf: https://www.igae.pap.hacienda.gob.es/sitios/igae/es-ES/Contabilidad/ContabilidadPublica/CPE/EjecucionPresupuestaria/Documents/MENSUAL%2012-25.pdf (HTTP 200, 2026-12-11). IGAE, «Estadísticas de ejecución del presupuesto», diciembre de 2025, provisional (art. 135 LGP), publicado el 6 de abril de 2026, NIPO 225-24-006-7.
+  - Página 289: sección 07 Clases Pasivas, programa 211B «Pensiones de Clases Pasivas», obligaciones reconocidas netas 23.383.808.803,71 euros.
+  - Página 43: presupuesto de ingresos, «Cuota de derechos pasivos», derechos reconocidos netos 708.572 miles de euros.
+- También se descargó «BOE 12-25.pdf» (operaciones de ejecución del presupuesto, art. 136 LGP, sha256 9770a49a0b3aca18095acbcef26490c381309e723140ca65fe7e7e4218d8eada) para contrastar el total de la sección 07 (23.508.589 miles de euros); no se versiona.
+
+USO
+- data/sistema/clases-pasivas-estado.json (componentes de Clases Pasivas de la brecha contributiva de «Mitos y realidades»).

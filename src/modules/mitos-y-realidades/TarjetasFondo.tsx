@@ -28,6 +28,8 @@ import { Afirmacion, type Mito } from './Afirmacion';
 import { FuentesDesplegables, TablaConFuente } from './bloques';
 import { DefinicionMitos } from './DefinicionMitos';
 import { LineaOcde } from './LineaOcde';
+import { PalabraConNota } from './PalabraConNota';
+import { PREGUNTA_DEL_USUARIO_MEI } from './textos-usuario';
 import { datosMitos } from './datos-mitos';
 
 interface TarjetaProps {
@@ -115,19 +117,17 @@ export function TarjetaHucha({ mito, indice, total }: TarjetaProps) {
             {formatearPorcentaje(ultimo.valor / d.maximo.valor, { decimales: 0 })} de su máximo (
             {millonesEuros(d.maximo.valor)} en {d.maximo.anio}).
           </p>
-          <p>
+          <p className="mito-parrafo-con-nota">
             Desde {mei.desde} se ha vuelto a llenar sobre todo con el Mecanismo de Equidad
-            Intergeneracional (MEI): una cotización adicional en la nómina que, por ley, no genera
-            derecho a prestaciones y se destina al Fondo de Reserva. Entre {mei.desde} y {mei.hasta}
-            , el MEI aportó {millonesEuros(mei.mei)} de los {millonesEuros(mei.dotaciones)} de
-            dotaciones al Fondo, el {formatearPorcentaje(mei.peso, { decimales: 1 })}
+            Intergeneracional (MEI): una{' '}
+            <PalabraConNota palabra="cotización">{PREGUNTA_DEL_USUARIO_MEI}</PalabraConNota>{' '}
+            adicional en la nómina que, por ley, no genera derecho a prestaciones y se destina al
+            Fondo de Reserva. Entre {mei.desde} y {mei.hasta}, el MEI aportó{' '}
+            {millonesEuros(mei.mei)} de los {millonesEuros(mei.dotaciones)} de dotaciones al Fondo,
+            el {formatearPorcentaje(mei.peso, { decimales: 1 })}
             {meiUltimo === undefined
               ? '.'
               : ` (el ${formatearPorcentaje(meiUltimo.peso, { decimales: 1 })} en ${String(meiUltimo.anio)}).`}
-          </p>
-          <p>
-            ¿Una cotización adicional que no genera derecho a prestaciones, es realmente una
-            cotización, o un impuesto?
           </p>
           <p>
             El desfase entre cotizaciones y pensiones no lo cubre el Fondo, sino el Estado: en{' '}
@@ -529,7 +529,15 @@ export function TarjetaSaldo({ mito, indice, total }: TarjetaProps) {
   const negativos = saldos.filter((v) => v < 0).length;
   const todasNegativas = saldos.length > 0 && negativos === saldos.length;
   const cg = d.cotGasto;
-  const faltan = cg.diferencia < 0;
+  const br = d.brecha;
+  const rep = d.reparto;
+  const nc = d.noContributivo;
+  const es = d.esade;
+  const faltan = br.brecha > 0;
+  const pibAnio = br.brecha / br.brechaPib;
+  const sobrePib = (v: number) => formatearPorcentaje(v / pibAnio, { decimales: 2 });
+  const numeroEsade = (c: { readonly valor: number | string }) =>
+    typeof c.valor === 'number' ? c.valor : Number.NaN;
   const filasCotGasto: FilaTexto[] = d.cotGastoSerie.map((x) => ({
     anio: String(x.anio),
     cotizaciones: x.cotizaciones,
@@ -548,13 +556,13 @@ export function TarjetaSaldo({ mito, indice, total }: TarjetaProps) {
     },
     {
       clave: 'gasto',
-      titulo: 'Gasto en pensiones contributivas (millones de euros al año)',
+      titulo: 'Pensiones contributivas con el complemento a mínimos (millones de euros al año)',
       tipo: 'numero',
       decimales: 0,
     },
     {
       clave: 'diferencia',
-      titulo: 'Cotizaciones menos gasto (millones de euros al año)',
+      titulo: 'Cotizaciones menos pensiones (millones de euros al año)',
       tipo: 'numero',
       decimales: 0,
     },
@@ -566,7 +574,76 @@ export function TarjetaSaldo({ mito, indice, total }: TarjetaProps) {
       decimales: 0,
     },
   ];
-  const trUltimo = valorEn(d.transferencias.puntos, cg.anio);
+  const filasBrecha: FilaTexto[] = [
+    {
+      partida: 'Pensiones contributivas de la Seguridad Social, sin el complemento a mínimos',
+      importe: br.pensionesSeguridadSocial,
+      pib: br.pensionesSeguridadSocial / pibAnio,
+    },
+    {
+      partida: 'Pensiones de Clases Pasivas',
+      importe: br.pensionesClasesPasivas,
+      pib: br.pensionesClasesPasivas / pibAnio,
+    },
+    {
+      partida: 'Incapacidad temporal',
+      importe: br.incapacidadTemporal,
+      pib: br.incapacidadTemporal / pibAnio,
+    },
+    {
+      partida: 'Resto de prestaciones contributivas, sin cese de actividad',
+      importe: br.restoPrestaciones,
+      pib: br.restoPrestaciones / pibAnio,
+    },
+    { partida: 'Gasto contributivo', importe: br.gasto, pib: br.gasto / pibAnio },
+    {
+      partida: 'Cotizaciones de la Seguridad Social, sin MEI ni cese de actividad',
+      importe: br.cotizacionesConDerecho,
+      pib: br.cotizacionesConDerecho / pibAnio,
+    },
+    {
+      partida: 'Cuota de derechos pasivos (Clases Pasivas)',
+      importe: br.cuotaDerechosPasivos,
+      pib: br.cuotaDerechosPasivos / pibAnio,
+    },
+    { partida: 'Ingresos contributivos', importe: br.ingresos, pib: br.ingresos / pibAnio },
+    {
+      partida: 'Brecha contributiva (gasto menos ingresos)',
+      importe: br.brecha,
+      pib: br.brechaPib,
+    },
+  ];
+  const columnasBrecha: Columna<FilaTexto>[] = [
+    { clave: 'partida', titulo: 'Partida' },
+    { clave: 'importe', titulo: 'Millones de euros al año', tipo: 'numero', decimales: 0 },
+    { clave: 'pib', titulo: 'Sobre el PIB', tipo: 'porcentaje', decimales: 2 },
+  ];
+  const filasReparto: FilaTexto[] = [
+    {
+      partida: 'Transferencias corrientes del Estado a la Seguridad Social',
+      importe: rep.transferencias,
+    },
+    { partida: 'Gasto no contributivo de la Seguridad Social', importe: rep.gastoNoContributivo },
+    {
+      partida: '— de él, complemento a mínimos de las pensiones contributivas',
+      importe: nc.complementoMinimos,
+    },
+    { partida: '— de él, pensiones no contributivas', importe: nc.pensionesNoContributivas },
+    {
+      partida: '— de él, ingreso mínimo vital, prestaciones familiares y otros',
+      importe: nc.resto,
+    },
+    { partida: 'Transferencias que quedan tras el gasto no contributivo', importe: rep.restantes },
+    { partida: 'Brecha de la Seguridad Social', importe: br.brechaSeguridadSocial },
+    {
+      partida: 'Brecha de Clases Pasivas (presupuesto del Estado)',
+      importe: br.brechaClasesPasivas,
+    },
+  ];
+  const columnasReparto: Columna<FilaTexto>[] = [
+    { clave: 'partida', titulo: 'Partida' },
+    { clave: 'importe', titulo: 'Millones de euros al año', tipo: 'numero', decimales: 0 },
+  ];
 
   return (
     <Afirmacion
@@ -582,6 +659,27 @@ export function TarjetaSaldo({ mito, indice, total }: TarjetaProps) {
       detalle={
         <>
           <p>
+            Variante de perímetro estrecho: las cotizaciones sociales de la Seguridad Social (
+            {millonesEuros(cg.cotizaciones)} en {cg.anio}, MEI y cese de actividad incluidos) menos
+            las pensiones contributivas con el complemento a mínimos ({millonesEuros(cg.gasto)}) dan{' '}
+            {millonesEuros(cg.diferencia)} al año
+            {cg.diferenciaPib === null
+              ? ''
+              : `, el ${formatearPorcentaje(cg.diferenciaPib, { decimales: 1 })} del PIB`}
+            {d.meiUltimo.anio === cg.anio
+              ? `; sin el MEI, ${millonesEuros(cg.diferencia - d.meiUltimo.valor)}.`
+              : '.'}{' '}
+            Deja fuera Clases Pasivas, la incapacidad temporal y el resto de prestaciones
+            contributivas, y cuenta el MEI, que va al Fondo de Reserva y no paga pensiones.
+          </p>
+          <TablaConFuente
+            titulo="Variante de perímetro estrecho: cotizaciones frente a pensiones contributivas, por año"
+            columnas={columnasCotGasto}
+            filas={filasCotGasto}
+            fuentes={d.datosCotGasto}
+            pie="Cálculo de la web: cotizaciones sociales (derechos reconocidos) menos pensiones contributivas con el complemento a mínimos (obligaciones reconocidas), de la ejecución del presupuesto de la Seguridad Social; la diferencia sobre el PIB usa el PIB del INE."
+          />
+          <p>
             Los datos recogen también una previsión de una fuente institucional que estimaba para{' '}
             {d.deficitEstimado2023.periodo} un déficit de{' '}
             {millonesEuros(d.deficitEstimado2023.valor)}. {d.deficitEstimado2023.notas}
@@ -592,18 +690,24 @@ export function TarjetaSaldo({ mito, indice, total }: TarjetaProps) {
         <>
           <p>
             {faltan
-              ? 'Sí: las cotizaciones no alcanzan para pagar las pensiones contributivas.'
-              : 'No: las cotizaciones alcanzan para pagar las pensiones contributivas.'}{' '}
-            En {cg.anio}, las cotizaciones sociales suman {millonesEuros(cg.cotizaciones)} y el
-            gasto en pensiones contributivas, {millonesEuros(cg.gasto)}:{' '}
-            {faltan ? 'faltan' : 'sobran'} {millonesEuros(Math.abs(cg.diferencia))} al año, el{' '}
-            {cg.diferenciaPib === null
-              ? '—'
-              : formatearPorcentaje(Math.abs(cg.diferenciaPib), { decimales: 1 })}{' '}
-            del PIB (cálculo de la web: cotizaciones menos gasto en pensiones contributivas).
-            {trUltimo === undefined
-              ? ''
-              : ` Ese año, las transferencias corrientes del Estado a la Seguridad Social suman ${millonesEuros(trUltimo)} al año.`}
+              ? 'Sí: las cotizaciones no alcanzan para pagar las prestaciones contributivas.'
+              : 'No: las cotizaciones alcanzan para pagar las prestaciones contributivas.'}{' '}
+            En {br.anio}, la brecha contributiva, el gasto en prestaciones contributivas menos las
+            cotizaciones que dan derecho a ellas, es de {millonesEuros(Math.abs(br.brecha))} al año,
+            el {formatearPorcentaje(Math.abs(br.brechaPib), { decimales: 2 })} del PIB (cálculo de
+            la web, con las pensiones de Clases Pasivas). Según EsadeEcPol, que la delimita de forma
+            parecida, es de {millonesEuros(numeroEsade(es.brechaMillones))}, el{' '}
+            {puntosAPorcentaje(numeroEsade(es.brechaPib), 2)} del PIB.
+          </p>
+          <p>
+            Las transferencias corrientes del Estado a la Seguridad Social (
+            {millonesEuros(rep.transferencias)} en {br.anio}) pagan además el gasto no contributivo,
+            que la ley financia con aportaciones del Estado (
+            {millonesEuros(rep.gastoNoContributivo)}: complementos a mínimos, pensiones no
+            contributivas y otras prestaciones); quedan {millonesEuros(rep.restantes)} frente a la
+            parte de la brecha de la Seguridad Social, {millonesEuros(br.brechaSeguridadSocial)}. La
+            de Clases Pasivas ({millonesEuros(br.brechaClasesPasivas)}) la paga el Estado en su
+            propio presupuesto.
           </p>
           {saldos.length === 3 ? (
             <p>
@@ -619,14 +723,41 @@ export function TarjetaSaldo({ mito, indice, total }: TarjetaProps) {
       medible={
         <>
           <p>
-            Cotizaciones menos gasto en pensiones contributivas compara solo esas dos partidas, en
-            millones de euros al año: deja fuera las transferencias del Estado, los demás ingresos y
-            los demás gastos de la Seguridad Social. El gasto incluye el complemento a mínimos. Las
-            cotizaciones incluyen las del MEI ({millonesEuros(d.meiUltimo.valor)} en{' '}
-            {d.meiUltimo.anio}), que van al Fondo de Reserva
-            {d.meiUltimo.anio === cg.anio
-              ? `; sin ellas, la diferencia es de ${millonesEuros(cg.diferencia - d.meiUltimo.valor)} al año.`
-              : '.'}
+            La brecha contributiva compara el gasto en prestaciones contributivas con las
+            cotizaciones que dan derecho a ellas, en millones de euros al año. Entra en el gasto:
+            las pensiones contributivas de la Seguridad Social sin el complemento a mínimos, las
+            pensiones de Clases Pasivas (programa de pensiones del presupuesto del Estado), la
+            incapacidad temporal y el resto de prestaciones contributivas de la Seguridad Social
+            (nacimiento y cuidado de menor, riesgo durante el embarazo y la lactancia, recargos,
+            entregas únicas y otras). Entra en los ingresos: las cotizaciones sociales de la
+            Seguridad Social, incluidas las de accidentes de trabajo y las de los desempleados y
+            beneficiarios de prestaciones, y la cuota de derechos pasivos de los funcionarios.
+          </p>
+          <p>
+            No entran: el complemento a mínimos ({millonesEuros(nc.complementoMinimos)}), que la ley
+            clasifica como no contributivo; el MEI ({millonesEuros(d.meiUltimo.valor)}), que va al
+            Fondo de Reserva y no genera derecho a prestaciones; el cese de actividad de los
+            autónomos, de los dos lados (cotización de {millonesEuros(d.ceseCotizaciones)} y
+            prestación de {millonesEuros(d.ceseGasto)}), porque su cotización solo financia esa
+            prestación; los gastos de gestión, los demás ingresos de la Seguridad Social, las
+            transferencias del Estado y los préstamos.
+          </p>
+          <p>
+            Las dos cifras casi coinciden por diferencias que se compensan. EsadeEcPol quita además
+            de los ingresos las cotizaciones sobre la parte del salario que supera la base que da la
+            pensión máxima (unos {millonesEuros(numeroEsade(es.iss))}, según De la Fuente) y del
+            gasto los complementos por maternidad y por brecha de género (unos{' '}
+            {millonesEuros(numeroEsade(es.complementosGenero))}, estimación del autor, que la
+            ejecución del presupuesto no separa). En cambio, suma los gastos de gestión (incapacidad
+            temporal, otras prestaciones y gestión: el{' '}
+            {puntosAPorcentaje(numeroEsade(es.itOtrasGestionPib), 2)} del PIB, frente al{' '}
+            {sobrePib(br.incapacidadTemporal + br.restoPrestaciones)} de la web sin gestión) y otros
+            ingresos propios ({puntosAPorcentaje(numeroEsade(es.otrosIngresosPib), 2)} del PIB), y
+            cuenta como cotizaciones de Clases Pasivas el{' '}
+            {puntosAPorcentaje(numeroEsade(es.cotizacionesClasesPasivasPib), 2)} del PIB, según la
+            AIReF, frente al {sobrePib(br.cuotaDerechosPasivos)} de la cuota de derechos pasivos que
+            ingresa el Estado. Su cifra parte del avance de De la Fuente; la de la web, de la
+            ejecución del presupuesto a diciembre.
           </p>
           <p>Las tres medidas oficiales del saldo, en {ultimoAnio}:</p>
           <ul>
@@ -652,11 +783,19 @@ export function TarjetaSaldo({ mito, indice, total }: TarjetaProps) {
       }
     >
       <TablaConFuente
-        titulo="Cotizaciones sociales frente al gasto en pensiones contributivas, por año"
-        columnas={columnasCotGasto}
-        filas={filasCotGasto}
-        fuentes={d.datosCotGasto}
-        pie="Cálculo de la web: cotizaciones sociales (derechos reconocidos) menos pensiones contributivas con el complemento a mínimos (obligaciones reconocidas), de la ejecución del presupuesto de la Seguridad Social; la diferencia sobre el PIB usa el PIB del INE."
+        titulo={`Brecha contributiva de ${String(br.anio)}: gasto e ingresos contributivos`}
+        columnas={columnasBrecha}
+        filas={filasBrecha}
+        fuentes={[...d.datosBrecha, ...es.fuentes]}
+        pie="Cálculo de la web con la delimitación de EsadeEcPol: sin el complemento a mínimos, el MEI ni el cese de actividad. Seguridad Social: ejecución del presupuesto a diciembre; Clases Pasivas: ejecución del presupuesto del Estado (IGAE, provisional)."
+      />
+
+      <TablaConFuente
+        titulo={`Transferencias del Estado, gasto no contributivo y brecha, ${String(br.anio)}`}
+        columnas={columnasReparto}
+        filas={filasReparto}
+        fuentes={d.datosReparto}
+        pie="Cálculo de la web. Las transferencias son las corrientes; los préstamos del Estado no se suman: son pasivos que se devuelven."
       />
 
       <GraficoSeries

@@ -24,7 +24,10 @@ import pncJson from '../../../data/parametros/pnc-importe-anual.json';
 import revalorizacionJson from '../../../data/parametros/revalorizacion-general.json';
 import regla2011Json from '../../../data/normativa/revalorizacion-2011-regla.json';
 import reglaJson from '../../../data/parametros/revalorizacion-regla.json';
-import { ArchivoMitos, type ArchivoDatos, type Dato } from '../../engine/esquema-datos';
+import clasesPasivasJson from '../../../data/sistema/clases-pasivas-estado.json';
+import esadeJson from '../../../data/sistema/esadeecpol-brecha-contributiva.json';
+import trlgssFinanciacionJson from '../../../data/normativa/trlgss-financiacion.json';
+import { ArchivoMitos, Dato, type ArchivoDatos } from '../../engine/esquema-datos';
 import {
   aniosSinDato,
   diferenciasEntreMedidas,
@@ -49,17 +52,15 @@ import {
 } from '../../engine/series-historicas';
 import {
   aniosSinDisposiciones,
+  brechaContributiva,
   cotizacionesFrenteAGasto,
   pesoMeiEnDotaciones,
   ratioNecesaria,
+  transferenciasFrenteABrecha,
   ultimoAnioComun,
   ultimoAnioConDisposicion,
 } from '../../engine/financiacion-calculos';
-import {
-  gastoAproximadoPensiones,
-  mesesDeGasto,
-  serieEjecucion,
-} from '../../engine/sistema-historico';
+import { gastoAproximadoPensiones, mesesDeGasto } from '../../engine/sistema-historico';
 import { partirPorTramos } from '../../engine/series-empalme';
 import { mesesDeFlujo } from '../../engine/transferencias';
 import { datosFilasHucha } from '../hucha/fuentes-hucha';
@@ -68,6 +69,7 @@ import { etiquetaTramo } from '../hucha/tramos';
 import { cargarSerie, cargarSerieConCita, memorizar, validarArchivo } from '../historico/cargar';
 import { datosCotizantes } from '../historico/datos-cotizantes';
 import {
+  CONCEPTO,
   datosFinanciacion,
   ejecucionDelPresupuesto,
   ULTIMO_EJERCICIO,
@@ -78,7 +80,11 @@ import { cifraSuelta, datosSistemas } from '../otros-sistemas/datos-sistemas';
 import { FICHEROS_MITOS } from './ficheros';
 import {
   AGEING,
+  CLASES_PASIVAS,
   CONCEPTOS_COTIZACION,
+  CONCEPTOS_GASTO_BRECHA,
+  ESADE,
+  TRLGSS_FINANCIACION,
   CONTRASTE_MITOS,
   COCIENTES_ALTAS,
   COCIENTES_EN_VIGOR,
@@ -229,23 +235,114 @@ export const datosMitos = memorizar(() => {
   );
   const cotGasto = cotGastoSerie.at(-1);
   if (cotGasto === undefined) throw new Error('Faltan cotizaciones o gasto en pensiones');
-  const { filas: filasEjecucion } = ejecucionDelPresupuesto();
-  const conceptoUltimo = (concepto: string): number => {
-    const v = serieEjecucion(filasEjecucion, {
-      tabla: 'ingresos-cap1-cap4',
-      concepto,
-      desde: ULTIMO_EJERCICIO,
-      hasta: ULTIMO_EJERCICIO,
-    })[0]?.valor;
-    if (v === undefined) throw new Error(`Falta «${concepto}» en la ejecución`);
-    return v;
+  const { filas: filasEjecucion, dato: datoEjecucion } = ejecucionDelPresupuesto();
+  /** Importe a fin de año de una fila (o la suma de varias) de la ejecución del último ejercicio. */
+  const importe = (tabla: string, concepto: string | readonly string[]): number => {
+    const rotulos = typeof concepto === 'string' ? [concepto] : concepto;
+    const filas = filasEjecucion.filter(
+      (f) =>
+        f.periodo === `${String(ULTIMO_EJERCICIO)}-T4` &&
+        f.tabla === tabla &&
+        f.columna === 'principal' &&
+        rotulos.includes(f.concepto),
+    );
+    if (filas.length === 0) throw new Error(`Falta «${rotulos.join('», «')}» en la ejecución`);
+    return filas.reduce((a, f) => a + (f.reconocido ?? 0), 0);
   };
+  /** `Dato` de una fila de la ejecución: la fuente de la tabla con el rótulo como cita. */
+  const datoFila = (concepto: string, location: string): Dato =>
+    Dato.parse({ ...datoEjecucion, quote: concepto, location });
+  const conceptoUltimo = (concepto: string): number => importe('ingresos-cap1-cap4', concepto);
   const meiUltimo = conceptoUltimo(CONCEPTOS_COTIZACION.mei);
   const atepUltimo = conceptoUltimo(CONCEPTOS_COTIZACION.accidentes);
   const ceseUltimo = conceptoUltimo(CONCEPTOS_COTIZACION.ceseActividad);
 
-  // 3 (bis). Fase RM2: afiliados por pensionista necesarios para que las cotizaciones cubran el
-  // gasto en pensiones contributivas.
+  // 5 (ter). Fase RM2b: brecha contributiva con el perímetro de EsadeEcPol (cálculo de la web).
+  const clasesPasivas = validarArchivo(clasesPasivasJson);
+  const esade = validarArchivo(esadeJson);
+  const trlgssFinanciacion = validarArchivo(trlgssFinanciacionJson);
+  const cpPensiones = cifra(clasesPasivas, CLASES_PASIVAS.pensiones);
+  const cpCuota = cifra(clasesPasivas, CLASES_PASIVAS.cuota);
+  if (
+    Number(cpPensiones.periodo) !== ULTIMO_EJERCICIO ||
+    Number(cpCuota.periodo) !== ULTIMO_EJERCICIO
+  ) {
+    throw new Error('Los datos de Clases Pasivas no son del último ejercicio de la ejecución');
+  }
+  const numero = (c: CifraSuelta): number => {
+    if (typeof c.valor !== 'number') throw new Error(`«${c.id}» no es numérico`);
+    return c.valor;
+  };
+  const pibBrecha = valorEn(pib, ULTIMO_EJERCICIO);
+  if (pibBrecha === undefined) throw new Error('Falta el PIB del último ejercicio');
+  const ceseGasto = importe('gastos-cap4', CONCEPTOS_GASTO_BRECHA.ceseActividad);
+  const brecha = brechaContributiva({
+    anio: ULTIMO_EJERCICIO,
+    cotizacionesSeguridadSocial: importe('ingresos', CONCEPTO.cotizaciones),
+    mei: meiUltimo,
+    ceseActividadCotizaciones: ceseUltimo,
+    cuotaDerechosPasivos: numero(cpCuota),
+    pensionesSeguridadSocial: importe('gastos-cap4', CONCEPTO.sumaPensiones),
+    pensionesClasesPasivas: numero(cpPensiones),
+    incapacidadTemporal: importe('gastos-cap4', CONCEPTOS_GASTO_BRECHA.incapacidadTemporal),
+    subsidiosYOtras: importe('gastos-cap4', CONCEPTOS_GASTO_BRECHA.subsidiosYOtras),
+    ceseActividadGasto: ceseGasto,
+    pib: pibBrecha,
+  });
+  const complementoUltimo = importe('gastos-cap4-no-contributivas', CONCEPTO.complementoMinimos);
+  const noContributivo = importe(
+    'gastos-cap4-no-contributivas',
+    CONCEPTOS_GASTO_BRECHA.totalNoContributivo,
+  );
+  const pensionesNoContributivas =
+    importe(
+      'gastos-cap4-no-contributivas',
+      CONCEPTOS_GASTO_BRECHA.pensionesNoContributivasYMinimos,
+    ) - complementoUltimo;
+  const transferenciasBrecha = valorEn(transferenciasAnuales.puntos, ULTIMO_EJERCICIO);
+  if (transferenciasBrecha === undefined) throw new Error('Faltan las transferencias del Estado');
+  const reparto = transferenciasFrenteABrecha(
+    transferenciasBrecha,
+    noContributivo,
+    brecha.brechaSeguridadSocial,
+  );
+  const LUGAR_GASTOS = 'Ejecución de gastos, detalle del capítulo de transferencias corrientes';
+  const LUGAR_NO_CONTRIBUTIVO = `${LUGAR_GASTOS}, bloque de prestaciones no contributivas`;
+  const LUGAR_COTIZACIONES = 'Ejecución de ingresos, detalle de las cotizaciones sociales';
+  const datosBrecha: readonly Dato[] = [
+    datoFila(CONCEPTO.cotizaciones, 'Ejecución de ingresos, capítulo 1'),
+    datoFila(CONCEPTOS_COTIZACION.mei, LUGAR_COTIZACIONES),
+    datoFila(CONCEPTOS_COTIZACION.ceseActividad, LUGAR_COTIZACIONES),
+    cpCuota.dato,
+    datoFila(CONCEPTO.sumaPensiones, LUGAR_GASTOS),
+    cpPensiones.dato,
+    datoFila(CONCEPTOS_GASTO_BRECHA.incapacidadTemporal, LUGAR_GASTOS),
+    datoFila(CONCEPTOS_GASTO_BRECHA.subsidiosYOtras, LUGAR_GASTOS),
+    ...CONCEPTOS_GASTO_BRECHA.ceseActividad.map((c) => datoFila(c, LUGAR_GASTOS)),
+    hucha.pib.dato,
+  ];
+  const datosReparto: readonly Dato[] = [
+    transferenciasAnuales.dato,
+    datoFila(CONCEPTOS_GASTO_BRECHA.totalNoContributivo, LUGAR_NO_CONTRIBUTIVO),
+    datoFila(CONCEPTOS_GASTO_BRECHA.pensionesNoContributivasYMinimos, LUGAR_NO_CONTRIBUTIVO),
+    datoFila(CONCEPTO.complementoMinimos, LUGAR_NO_CONTRIBUTIVO),
+    cifra(trlgssFinanciacion, TRLGSS_FINANCIACION.noContributiva).dato,
+    cifra(trlgssFinanciacion, TRLGSS_FINANCIACION.minimos).dato,
+  ];
+  const esadeCifras = {
+    brechaMillones: cifra(esade, ESADE.brechaMillones),
+    brechaPib: cifra(esade, ESADE.brechaPib),
+    iss: cifra(esade, ESADE.iss),
+    complementosGenero: cifra(esade, ESADE.complementosGenero),
+    cotizacionesClasesPasivasPib: cifra(esade, ESADE.cotizacionesClasesPasivasPib),
+    itOtrasGestionPib: cifra(esade, ESADE.itOtrasGestionPib),
+    otrosIngresosPib: cifra(esade, ESADE.otrosIngresosPib),
+  };
+  const datosEsade: readonly Dato[] = Object.values(esadeCifras).map((c) => c.dato);
+
+  // 3 (bis). Fase RM2 y RM2b: afiliados por pensionista necesarios para que las cotizaciones cubran
+  // el gasto en pensiones contributivas. Principal (RM2b): cotizaciones que dan derecho a prestaciones
+  // (sin MEI ni cese de actividad) frente a las pensiones contributivas sin complemento a mínimos.
   const afiliadosMedios = cotizantes.afiliados.mediaAnualTotal.puntos;
   const pensionistas = cotizantes.pensionistas.puntos;
   const anioRatio = ultimoAnioComun(
@@ -255,21 +352,24 @@ export const datosMitos = memorizar(() => {
     pensionistas,
     cotizantes.relacion.porPensionistaDiciembre.puntos,
   );
-  if (anioRatio === null) throw new Error('No hay un año común para la ratio necesaria');
-  const entradaRatio = (cotizacionesAnio: number) =>
+  if (anioRatio !== ULTIMO_EJERCICIO) {
+    throw new Error('La ratio necesaria exige los datos del último ejercicio de la ejecución');
+  }
+  const entradaRatio = (cotizacionesAnio: number, gastoAnio: readonly PuntoAnual[]) =>
     ratioNecesaria({
       anio: anioRatio,
       cotizaciones: cotizacionesAnio,
-      gasto: valorEn(gastoConComplemento, anioRatio) ?? Number.NaN,
+      gasto: valorEn(gastoAnio, anioRatio) ?? Number.NaN,
       afiliadosMedios: valorEn(afiliadosMedios, anioRatio) ?? Number.NaN,
       pensionistas: valorEn(pensionistas, anioRatio) ?? Number.NaN,
     });
   const cotizacionesRatio = valorEn(cotizacionesSociales, anioRatio) ?? Number.NaN;
-  const necesaria = entradaRatio(cotizacionesRatio);
-  const necesariaSinOtras =
-    anioRatio === ULTIMO_EJERCICIO
-      ? entradaRatio(cotizacionesRatio - atepUltimo - ceseUltimo - meiUltimo)
-      : null;
+  const necesaria = entradaRatio(brecha.cotizacionesConDerecho, hucha.gastoEjecucion.puntos);
+  const necesariaTodas = entradaRatio(cotizacionesRatio, gastoConComplemento);
+  const necesariaRegimenes = entradaRatio(
+    cotizacionesRatio - atepUltimo - ceseUltimo - meiUltimo,
+    gastoConComplemento,
+  );
 
   // 2. Financiación: cotizaciones y transferencias sobre los ingresos no financieros.
   const derechos = financiacion.presupuesto.derechosNoFinancieros.puntos;
@@ -427,13 +527,20 @@ export const datosMitos = memorizar(() => {
       afiliadosMediaAnual: cotizantes.afiliados.mediaAnualTotal,
       apoyoAgeing: cargarSerie(ageing, AGEING.apoyo),
       necesaria,
-      necesariaSinOtras,
+      necesariaTodas,
+      necesariaRegimenes,
       actual: valorEn(cotizantes.relacion.porPensionistaDiciembre.puntos, anioRatio) ?? Number.NaN,
+      cotizacionesTotales: cotizacionesRatio,
+      cotizacionesConDerecho: brecha.cotizacionesConDerecho,
       cotizacionesExcluidas: { accidentes: atepUltimo, ceseActividad: ceseUltimo, mei: meiUltimo },
       datosNecesaria: [
         financiacion.ejecucion.cotizaciones.dato,
+        datoFila(CONCEPTOS_COTIZACION.mei, LUGAR_COTIZACIONES),
+        datoFila(CONCEPTOS_COTIZACION.ceseActividad, LUGAR_COTIZACIONES),
+        datoFila(CONCEPTOS_COTIZACION.accidentes, LUGAR_COTIZACIONES),
         hucha.gastoEjecucion.dato,
         hucha.complementoMinimos.dato,
+        cifra(trlgssFinanciacion, TRLGSS_FINANCIACION.minimos).dato,
         cotizantes.afiliados.mediaAnualTotal.dato,
         cotizantes.pensionistas.dato,
         cotizantes.relacion.porPensionistaDiciembre.dato,
@@ -453,6 +560,19 @@ export const datosMitos = memorizar(() => {
       cotGastoSerie,
       meiUltimo: { anio: ULTIMO_EJERCICIO, valor: meiUltimo },
       transferencias: transferenciasAnuales,
+      brecha,
+      datosBrecha,
+      ceseGasto,
+      ceseCotizaciones: ceseUltimo,
+      reparto,
+      noContributivo: {
+        total: noContributivo,
+        complementoMinimos: complementoUltimo,
+        pensionesNoContributivas,
+        resto: noContributivo - complementoUltimo - pensionesNoContributivas,
+      },
+      datosReparto,
+      esade: { ...esadeCifras, fuentes: datosEsade },
       datosCotGasto: [
         financiacion.ejecucion.cotizaciones.dato,
         hucha.gastoEjecucion.dato,

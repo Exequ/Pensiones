@@ -1,0 +1,44 @@
+{
+  "tipo": "datos",
+  "id": "clases-pasivas-estado",
+  "title": "Clases Pasivas del Estado: pensiones pagadas y cuota de derechos pasivos, 2025",
+  "description": "Obligaciones reconocidas netas del programa de pensiones de Clases Pasivas (sección 07 del presupuesto del Estado) y derechos reconocidos netos de la cuota de derechos pasivos, ejecución del presupuesto del Estado a 31 de diciembre de 2025 (IGAE, provisional). Fase RM2b: componentes de la brecha contributiva de «Mitos y realidades».",
+  "data": [
+    {
+      "id": "pensiones-clases-pasivas-2025",
+      "value": 23383.81,
+      "unit": "millones de euros al año (obligaciones reconocidas netas)",
+      "period": "2025",
+      "source": {
+        "title": "Estadísticas de ejecución del presupuesto del Estado y de sus organismos, diciembre de 2025 (provisional)",
+        "publisher": "Intervención General de la Administración del Estado (IGAE), Ministerio de Hacienda",
+        "url": "https://www.igae.pap.hacienda.gob.es/sitios/igae/es-ES/Contabilidad/ContabilidadPublica/CPE/EjecucionPresupuestaria/Documents/MENSUAL%2012-25.pdf",
+        "docId": "NIPO 225-24-006-7"
+      },
+      "fetchedAt": "2026-12-11",
+      "confidence": "alta",
+      "naturaleza": "observado",
+      "quote": "211B-Pensiones de Clases Pasivas ... 23.383.808.803,71",
+      "location": "Estado de ejecución del presupuesto de gasto por aplicación PGE, sección 07 Clases Pasivas, servicio 0701, programa 211B (página 289 del PDF), columna «Obligaciones reconocidas netas», en euros",
+      "notes": "Pensiones a funcionarios y a familias, de carácter civil y militar, y a camineros. No incluye el programa 211C («Otras pensiones y prestaciones de Clases Pasivas»: ex ministros, terrorismo, VIH y otras), de 60,97 millones, que no son pensiones contributivas de los funcionarios. PDF descargado en la sesión de la fase RM2b (data-raw/igae/MENSUAL-12-25.pdf, sha256 52a85d6890ebc9e81345fba69e289f90486b05e35c98cce17563082490951640). Datos provisionales a 31 de diciembre de 2025, publicados el 6 de abril de 2026."
+    },
+    {
+      "id": "cuota-derechos-pasivos-2025",
+      "value": 708.572,
+      "unit": "millones de euros al año (derechos reconocidos netos)",
+      "period": "2025",
+      "source": {
+        "title": "Estadísticas de ejecución del presupuesto del Estado y de sus organismos, diciembre de 2025 (provisional)",
+        "publisher": "Intervención General de la Administración del Estado (IGAE), Ministerio de Hacienda",
+        "url": "https://www.igae.pap.hacienda.gob.es/sitios/igae/es-ES/Contabilidad/ContabilidadPublica/CPE/EjecucionPresupuestaria/Documents/MENSUAL%2012-25.pdf",
+        "docId": "NIPO 225-24-006-7"
+      },
+      "fetchedAt": "2026-12-11",
+      "confidence": "alta",
+      "naturaleza": "observado",
+      "quote": "Cuota de derechos pasivos 771.614 708.572 708.572",
+      "location": "Presupuesto de ingresos, estado de ejecución, capítulo 1 «Impuestos directos y cotizaciones sociales» (página 43 del PDF), columnas «Previsiones presupuestarias», «Derechos reconocidos netos» y «Recaudación neta» de 2025, en miles de euros",
+      "notes": "Cotización de los funcionarios del régimen de Clases Pasivas que ingresa el Estado. PDF descargado en la sesión de la fase RM2b (data-raw/igae/MENSUAL-12-25.pdf, sha256 52a85d6890ebc9e81345fba69e289f90486b05e35c98cce17563082490951640). Datos provisionales a 31 de diciembre de 2025, publicados el 6 de abril de 2026."
+    }
+  ]
+}

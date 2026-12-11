@@ -205,3 +205,119 @@ export function saldoSinTransferencias(
     return t === undefined ? [] : [{ anio: p.anio, valor: p.valor - t }];
   });
 }
+
+/** Componentes de la brecha contributiva de un año (fase RM2b), en millones de euros. */
+export interface EntradaBrecha {
+  readonly anio: number;
+  /** Cotizaciones sociales del presupuesto de la Seguridad Social (capítulo 1 de ingresos). */
+  readonly cotizacionesSeguridadSocial: number;
+  /** Cotización del Mecanismo de Equidad Intergeneracional (va al Fondo de Reserva). */
+  readonly mei: number;
+  /** Cotización por cese de actividad de los autónomos (financia esa prestación). */
+  readonly ceseActividadCotizaciones: number;
+  /** Cuota de derechos pasivos de los funcionarios de Clases Pasivas. */
+  readonly cuotaDerechosPasivos: number;
+  /** Pensiones contributivas de la Seguridad Social sin el complemento a mínimos. */
+  readonly pensionesSeguridadSocial: number;
+  /** Pensiones de Clases Pasivas. */
+  readonly pensionesClasesPasivas: number;
+  /** Incapacidad temporal. */
+  readonly incapacidadTemporal: number;
+  /** Subsidios y otras prestaciones contributivas, incapacidad temporal incluida. */
+  readonly subsidiosYOtras: number;
+  /** Gasto en la prestación por cese de actividad (incluido en `subsidiosYOtras`). */
+  readonly ceseActividadGasto: number;
+  /** PIB del año a precios corrientes. */
+  readonly pib: number;
+}
+
+export interface BrechaContributiva {
+  readonly anio: number;
+  /** Cotizaciones de la Seguridad Social que dan derecho a prestaciones (sin MEI ni cese). */
+  readonly cotizacionesConDerecho: number;
+  readonly cuotaDerechosPasivos: number;
+  /** Ingresos contributivos: cotizaciones con derecho más la cuota de derechos pasivos. */
+  readonly ingresos: number;
+  readonly pensionesSeguridadSocial: number;
+  readonly pensionesClasesPasivas: number;
+  readonly incapacidadTemporal: number;
+  /** Resto de prestaciones contributivas: subsidios y otras sin incapacidad temporal ni cese. */
+  readonly restoPrestaciones: number;
+  /** Gasto contributivo: las cuatro partidas anteriores. */
+  readonly gasto: number;
+  /** Gasto menos ingresos (positivo: los ingresos contributivos no alcanzan). */
+  readonly brecha: number;
+  /** Brecha sobre el PIB (fracción). */
+  readonly brechaPib: number;
+  /** Ingresos sobre gasto (fracción). */
+  readonly cobertura: number;
+  /** Parte de la brecha de la Seguridad Social (sin Clases Pasivas). */
+  readonly brechaSeguridadSocial: number;
+  /** Parte de la brecha de Clases Pasivas: pensiones menos cuota de derechos pasivos. */
+  readonly brechaClasesPasivas: number;
+}
+
+/**
+ * Brecha contributiva (cálculo de la web, perímetro de EsadeEcPol): gasto contributivo (pensiones
+ * contributivas de la Seguridad Social sin el complemento a mínimos, pensiones de Clases Pasivas,
+ * incapacidad temporal y resto de prestaciones contributivas) menos las cotizaciones que dan derecho
+ * a prestaciones (las de la Seguridad Social sin MEI ni cese de actividad, más la cuota de derechos
+ * pasivos). El cese de actividad sale de los dos lados: su cotización financia su prestación.
+ */
+export function brechaContributiva(e: EntradaBrecha): BrechaContributiva {
+  if (e.pib <= 0) throw new Error('El PIB debe ser positivo');
+  const cotizacionesConDerecho =
+    e.cotizacionesSeguridadSocial - e.mei - e.ceseActividadCotizaciones;
+  const ingresos = cotizacionesConDerecho + e.cuotaDerechosPasivos;
+  const restoPrestaciones = e.subsidiosYOtras - e.incapacidadTemporal - e.ceseActividadGasto;
+  const gastoSeguridadSocial =
+    e.pensionesSeguridadSocial + e.incapacidadTemporal + restoPrestaciones;
+  const gasto = gastoSeguridadSocial + e.pensionesClasesPasivas;
+  const brecha = gasto - ingresos;
+  return {
+    anio: e.anio,
+    cotizacionesConDerecho,
+    cuotaDerechosPasivos: e.cuotaDerechosPasivos,
+    ingresos,
+    pensionesSeguridadSocial: e.pensionesSeguridadSocial,
+    pensionesClasesPasivas: e.pensionesClasesPasivas,
+    incapacidadTemporal: e.incapacidadTemporal,
+    restoPrestaciones,
+    gasto,
+    brecha,
+    brechaPib: brecha / e.pib,
+    cobertura: ingresos / gasto,
+    brechaSeguridadSocial: gastoSeguridadSocial - cotizacionesConDerecho,
+    brechaClasesPasivas: e.pensionesClasesPasivas - e.cuotaDerechosPasivos,
+  };
+}
+
+export interface TransferenciasFrenteABrecha {
+  readonly transferencias: number;
+  readonly gastoNoContributivo: number;
+  /** Transferencias menos gasto no contributivo de la Seguridad Social. */
+  readonly restantes: number;
+  /** Brecha de la Seguridad Social (sin Clases Pasivas). */
+  readonly brechaSeguridadSocial: number;
+  /** Brecha de la Seguridad Social menos las transferencias restantes. */
+  readonly brechaTrasTransferencias: number;
+}
+
+/**
+ * Qué queda de las transferencias corrientes del Estado tras el gasto no contributivo de la Seguridad
+ * Social, frente a la parte de la brecha de la Seguridad Social. No suma préstamos: son pasivos.
+ */
+export function transferenciasFrenteABrecha(
+  transferencias: number,
+  gastoNoContributivo: number,
+  brechaSeguridadSocial: number,
+): TransferenciasFrenteABrecha {
+  const restantes = transferencias - gastoNoContributivo;
+  return {
+    transferencias,
+    gastoNoContributivo,
+    restantes,
+    brechaSeguridadSocial,
+    brechaTrasTransferencias: brechaSeguridadSocial - restantes,
+  };
+}

@@ -1,0 +1,144 @@
+{
+  "tipo": "datos",
+  "id": "esadeecpol-brecha-contributiva",
+  "title": "Brecha contributiva de 2025 según EsadeEcPol (García-Guzmán, 2026)",
+  "description": "Cifra de la brecha contributiva de 2025 y de las partidas que la delimitan, según la nota metodológica de EsadeEcPol. Se citan como cálculo de terceros en la tarjeta del déficit de «Mitos y realidades» (fase RM2b).",
+  "data": [
+    {
+      "id": "brecha-2025-millones",
+      "value": 57500,
+      "unit": "millones de euros al año",
+      "period": "2025",
+      "source": {
+        "title": "¿Quién paga la factura de las pensiones? Nota metodológica (Pablo García-Guzmán, octubre de 2026)",
+        "publisher": "EsadeEcPol (Esade Center for Economic Policy)",
+        "url": "https://www.esade.edu/ecpol/wp-content/uploads/2026/10/nota-metodologica-quien-paga-la-factura-de-las-pensiones.pdf"
+      },
+      "fetchedAt": "2026-12-11",
+      "confidence": "alta",
+      "naturaleza": "derivado",
+      "quote": "Brecha contributiva 3,41 57.500",
+      "location": "Sección 2, «La brecha contributiva: definición y cifras de 2025», tabla 2 (página 5 del PDF)",
+      "notes": "Gasto contributivo menos ingresos contributivos. Nota metodológica del blog «¿Cómo podemos repartir la factura de las pensiones entre generaciones?» (EsadeEcPol, 21-10-2026), descargada en la sesión de la fase RM2b (data-raw/esadeecpol/, sha256 en su LEEME). Estimación del autor sobre el avance de De la Fuente (2026)."
+    },
+    {
+      "id": "brecha-2025-pib",
+      "value": 3.41,
+      "unit": "% del PIB",
+      "period": "2025",
+      "source": {
+        "title": "¿Quién paga la factura de las pensiones? Nota metodológica (Pablo García-Guzmán, octubre de 2026)",
+        "publisher": "EsadeEcPol (Esade Center for Economic Policy)",
+        "url": "https://www.esade.edu/ecpol/wp-content/uploads/2026/10/nota-metodologica-quien-paga-la-factura-de-las-pensiones.pdf"
+      },
+      "fetchedAt": "2026-12-11",
+      "confidence": "alta",
+      "naturaleza": "derivado",
+      "quote": "Brecha contributiva 3,41 57.500",
+      "location": "Sección 2, «La brecha contributiva: definición y cifras de 2025», tabla 2 (página 5 del PDF)",
+      "notes": "Nota metodológica del blog «¿Cómo podemos repartir la factura de las pensiones entre generaciones?» (EsadeEcPol, 21-10-2026), descargada en la sesión de la fase RM2b (data-raw/esadeecpol/, sha256 en su LEEME). Estimación del autor sobre el avance de De la Fuente (2026)."
+    },
+    {
+      "id": "iss-2025-millones",
+      "value": 8700,
+      "unit": "millones de euros al año",
+      "period": "2025",
+      "source": {
+        "title": "¿Quién paga la factura de las pensiones? Nota metodológica (Pablo García-Guzmán, octubre de 2026)",
+        "publisher": "EsadeEcPol (Esade Center for Economic Policy)",
+        "url": "https://www.esade.edu/ecpol/wp-content/uploads/2026/10/nota-metodologica-quien-paga-la-factura-de-las-pensiones.pdf"
+      },
+      "fetchedAt": "2026-12-11",
+      "confidence": "alta",
+      "naturaleza": "derivado",
+      "quote": "excluyen de los ingresos contributivos el impuesto de Seguridad Social (ISS), es decir, las cotizaciones sobre la parte del salario que supera la base que da derecho a la pensión máxima (unos 8.700 millones, el 0,5 % del PIB)",
+      "location": "Sección 2, primer párrafo (página 4 del PDF)",
+      "notes": "Cifra que toma de De la Fuente (2026). Nota metodológica del blog «¿Cómo podemos repartir la factura de las pensiones entre generaciones?» (EsadeEcPol, 21-10-2026), descargada en la sesión de la fase RM2b (data-raw/esadeecpol/, sha256 en su LEEME). Estimación del autor sobre el avance de De la Fuente (2026)."
+    },
+    {
+      "id": "complementos-maternidad-brecha-genero-2025-millones",
+      "value": 2000,
+      "unit": "millones de euros al año",
+      "period": "2025",
+      "source": {
+        "title": "¿Quién paga la factura de las pensiones? Nota metodológica (Pablo García-Guzmán, octubre de 2026)",
+        "publisher": "EsadeEcPol (Esade Center for Economic Policy)",
+        "url": "https://www.esade.edu/ecpol/wp-content/uploads/2026/10/nota-metodologica-quien-paga-la-factura-de-las-pensiones.pdf"
+      },
+      "fetchedAt": "2026-12-11",
+      "confidence": "alta",
+      "naturaleza": "derivado",
+      "quote": "los complementos por maternidad y por brecha de género, estimados en unos 2.000 millones (el 0,1 %)",
+      "location": "Sección 2, segundo párrafo (página 5 del PDF)",
+      "notes": "Estimación propia del autor: la Seguridad Social no publica ese gasto por separado. Nota metodológica del blog «¿Cómo podemos repartir la factura de las pensiones entre generaciones?» (EsadeEcPol, 21-10-2026), descargada en la sesión de la fase RM2b (data-raw/esadeecpol/, sha256 en su LEEME). Estimación del autor sobre el avance de De la Fuente (2026)."
+    },
+    {
+      "id": "cotizaciones-clases-pasivas-2025-pib",
+      "value": 0.39,
+      "unit": "% del PIB",
+      "period": "2025",
+      "source": {
+        "title": "¿Quién paga la factura de las pensiones? Nota metodológica (Pablo García-Guzmán, octubre de 2026)",
+        "publisher": "EsadeEcPol (Esade Center for Economic Policy)",
+        "url": "https://www.esade.edu/ecpol/wp-content/uploads/2026/10/nota-metodologica-quien-paga-la-factura-de-las-pensiones.pdf"
+      },
+      "fetchedAt": "2026-12-11",
+      "confidence": "alta",
+      "naturaleza": "derivado",
+      "quote": "Cotizaciones de clases pasivas 0,39",
+      "location": "Sección 3, tabla 3 «De la brecha contributiva de 2025 a la de 2050», columna 2025 (página 6 del PDF)",
+      "notes": "Senda de la AIReF (2025a). Nota metodológica del blog «¿Cómo podemos repartir la factura de las pensiones entre generaciones?» (EsadeEcPol, 21-10-2026), descargada en la sesión de la fase RM2b (data-raw/esadeecpol/, sha256 en su LEEME). Estimación del autor sobre el avance de De la Fuente (2026)."
+    },
+    {
+      "id": "it-otras-gestion-2025-pib",
+      "value": 1.68,
+      "unit": "% del PIB",
+      "period": "2025",
+      "source": {
+        "title": "¿Quién paga la factura de las pensiones? Nota metodológica (Pablo García-Guzmán, octubre de 2026)",
+        "publisher": "EsadeEcPol (Esade Center for Economic Policy)",
+        "url": "https://www.esade.edu/ecpol/wp-content/uploads/2026/10/nota-metodologica-quien-paga-la-factura-de-las-pensiones.pdf"
+      },
+      "fetchedAt": "2026-12-11",
+      "confidence": "alta",
+      "naturaleza": "derivado",
+      "quote": "Incapacidad temporal, otras prestaciones y gestión 1,68",
+      "location": "Sección 3, tabla 3 «De la brecha contributiva de 2025 a la de 2050», columna 2025 (página 6 del PDF)",
+      "notes": "Nota metodológica del blog «¿Cómo podemos repartir la factura de las pensiones entre generaciones?» (EsadeEcPol, 21-10-2026), descargada en la sesión de la fase RM2b (data-raw/esadeecpol/, sha256 en su LEEME). Estimación del autor sobre el avance de De la Fuente (2026)."
+    },
+    {
+      "id": "otros-ingresos-propios-2025-pib",
+      "value": 0.17,
+      "unit": "% del PIB",
+      "period": "2025",
+      "source": {
+        "title": "¿Quién paga la factura de las pensiones? Nota metodológica (Pablo García-Guzmán, octubre de 2026)",
+        "publisher": "EsadeEcPol (Esade Center for Economic Policy)",
+        "url": "https://www.esade.edu/ecpol/wp-content/uploads/2026/10/nota-metodologica-quien-paga-la-factura-de-las-pensiones.pdf"
+      },
+      "fetchedAt": "2026-12-11",
+      "confidence": "alta",
+      "naturaleza": "derivado",
+      "quote": "Otros ingresos propios 0,17",
+      "location": "Sección 3, tabla 3 «De la brecha contributiva de 2025 a la de 2050», columna 2025 (página 6 del PDF)",
+      "notes": "Nota metodológica del blog «¿Cómo podemos repartir la factura de las pensiones entre generaciones?» (EsadeEcPol, 21-10-2026), descargada en la sesión de la fase RM2b (data-raw/esadeecpol/, sha256 en su LEEME). Estimación del autor sobre el avance de De la Fuente (2026)."
+    },
+    {
+      "id": "clases-pasivas-2025-pib",
+      "value": 1.4,
+      "unit": "% del PIB",
+      "period": "2025",
+      "source": {
+        "title": "¿Quién paga la factura de las pensiones? Nota metodológica (Pablo García-Guzmán, octubre de 2026)",
+        "publisher": "EsadeEcPol (Esade Center for Economic Policy)",
+        "url": "https://www.esade.edu/ecpol/wp-content/uploads/2026/10/nota-metodologica-quien-paga-la-factura-de-las-pensiones.pdf"
+      },
+      "fetchedAt": "2026-12-11",
+      "confidence": "alta",
+      "naturaleza": "derivado",
+      "quote": "Pensiones de clases pasivas 1,40",
+      "location": "Sección 3, tabla 3 «De la brecha contributiva de 2025 a la de 2050», columna 2025 (página 6 del PDF)",
+      "notes": "Escenario central de la AIReF. Nota metodológica del blog «¿Cómo podemos repartir la factura de las pensiones entre generaciones?» (EsadeEcPol, 21-10-2026), descargada en la sesión de la fase RM2b (data-raw/esadeecpol/, sha256 en su LEEME). Estimación del autor sobre el avance de De la Fuente (2026)."
+    }
+  ]
+}
