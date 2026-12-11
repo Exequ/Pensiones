@@ -110,6 +110,63 @@ test.describe('página «Mitos y realidades»', () => {
     await expect(tarjeta.locator('.linea-fuente').first()).toBeVisible();
   });
 
+  test('la hucha destaca su frase en negrita, visible y accesible', async ({ page }) => {
+    await abrirPagina(page);
+    const fuerte = page.locator('#hucha-vaciada .mito-resumen strong');
+    await expect(fuerte).toHaveCount(1);
+    await expect(fuerte).toBeVisible();
+    await expect(fuerte).toContainText('meses de gasto en pensiones contributivas');
+    // El énfasis se ve: peso mayor que el del resto del párrafo y color de tinta.
+    const pesos = await fuerte.evaluate((e) => ({
+      fuerte: Number(getComputedStyle(e).fontWeight),
+      parrafo: Number(getComputedStyle(e.parentElement ?? e).fontWeight),
+    }));
+    expect(pesos.fuerte).toBeGreaterThan(pesos.parrafo);
+    expect(await axe(page, '#hucha-vaciada .mito-resumen')).toEqual([]);
+  });
+
+  test('el enlace a los préstamos lleva al apartado de «La hucha» y le da el foco', async ({
+    page,
+  }) => {
+    await abrirPagina(page);
+    const enlace = page.locator('#hucha-vaciada .mito-resumen a').filter({ hasText: 'La hucha' });
+    await expect(enlace).toHaveCount(1);
+    await enlace.click();
+    await expect(page).toHaveURL(/#\/hucha$/);
+    const destino = page.locator('#prestamos-en-la-practica');
+    await expect(destino).toBeVisible();
+    await expect(destino).toBeFocused();
+    expect(await axe(page, '#prestamos-en-la-practica')).toEqual([]);
+  });
+
+  test('cotizantes: el desplegable «Cómo se calcula» está cerrado y se abre con el teclado', async ({
+    page,
+  }) => {
+    await abrirPagina(page);
+    const plegable = page.locator('#menos-cotizantes-por-pensionista .mito-resumen details');
+    await expect(plegable).toHaveCount(1);
+    await expect(plegable).not.toHaveAttribute('open', '');
+    const resumen = plegable.locator('summary');
+    await expect(resumen).toHaveText('Cómo se calcula');
+    await resumen.focus();
+    await page.keyboard.press('Enter');
+    await expect(plegable).toHaveAttribute('open', '');
+    await expect(plegable.locator('p').first()).toBeVisible();
+  });
+
+  test('déficit: la respuesta da millones de euros al año y el PIB, y enlaza «Escala del gasto»', async ({
+    page,
+  }) => {
+    await abrirPagina(page);
+    const tarjeta = page.locator('#sistema-en-deficit');
+    await expect(tarjeta.locator('.mito-resumen')).toContainText('millones de euros al año');
+    await expect(tarjeta.locator('.mito-resumen')).toContainText('del PIB');
+    const enlace = tarjeta.locator('.mito-enlaces a[href="#/escala-del-gasto"]');
+    await expect(enlace).toHaveCount(1);
+    await enlace.click();
+    await expect(page).toHaveURL(/#\/escala-del-gasto$/);
+  });
+
   test('axe de la página completa, sin infracciones de WCAG AA', async ({ page }) => {
     await abrirPagina(page);
     expect(await axe(page)).toEqual([]);

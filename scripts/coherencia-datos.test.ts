@@ -74,6 +74,8 @@ const MULTIPLES_POR_ANIO = [
 /** Ficheros por versión de una regla (el periodo es el año desde el que rige): sin exigir años seguidos. */
 const POR_VERSION = [
   'ipc-indice-mensual',
+  // Condiciones por norma (2019 se rige por la Ley 6/2018 prorrogada; véase el fichero).
+  'prestamos-estado-seguridad-social-2017-2020',
   'actualizacion-bases',
   'lagunas-integracion',
   'revalorizacion-regla',

@@ -1,6 +1,7 @@
 import { useTituloPagina } from '../../app/useTituloPagina';
 import { DataTable } from '../../components/DataTable';
 import { Kicker } from '../../components/Kicker';
+import { useAnclaPendiente } from '../../components/useAnclaPendiente';
 import { Lead } from '../../components/Lead';
 import { SourceLine } from '../../components/SourceLine';
 import { Dato } from '../../engine/esquema-datos';
@@ -43,6 +44,7 @@ const seccion = buscarSeccion('hucha');
 /** Módulo «hucha»: evolución del Fondo de Reserva, relación con el gasto y reglas de disposición. */
 export default function Hucha() {
   useTituloPagina(seccion.titulo);
+  useAnclaPendiente();
   const d = datosHucha();
 
   const valor = d.valor.puntos;

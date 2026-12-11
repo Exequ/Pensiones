@@ -17,12 +17,15 @@ import { GraficoSeries } from '../historico/GraficoSeries';
 import {
   decimal1,
   decimal2,
+  entero,
   millonesEuros,
   puntosAPorcentaje,
   variacionRelativa,
 } from '../historico/formatos';
+import { InternalLink } from '../../components/InternalLink';
+import { ANCLA_PRESTAMOS_PRACTICA } from '../hucha/apartados';
 import { Afirmacion, type Mito } from './Afirmacion';
-import { TablaConFuente } from './bloques';
+import { FuentesDesplegables, TablaConFuente } from './bloques';
 import { DefinicionMitos } from './DefinicionMitos';
 import { LineaOcde } from './LineaOcde';
 import { datosMitos } from './datos-mitos';
@@ -39,12 +42,38 @@ export function TarjetaHucha({ mito, indice, total }: TarjetaProps) {
   const d = datosMitos().hucha;
   const valor = d.valor.puntos;
   const { primero, ultimo } = extremos(valor);
-  const minimo = minimoPorValor(valor);
   const mayorRetirada = minimoPorValor(d.disposiciones.puntos);
   const retiradas = escalar(d.disposiciones.puntos, -1);
   const ultimoMesesEjecucion = d.mesesEjecucion.at(-1);
   const ultimoMesesCatorce = d.mesesCatorcePagas.at(-1);
   const primerAnioLiquidacion = d.mesesLiquidacion[0]?.anio;
+  const mei = d.pesoMei;
+  const meiUltimo = mei.anios.at(-1);
+  const tr = d.transferencias;
+  const p = d.prestamos;
+  const primerSinRetirada = d.aniosSinDisposiciones[0];
+  const filasMei: FilaTexto[] = mei.anios.map((a) => ({
+    anio: String(a.anio),
+    dotaciones: a.dotaciones,
+    mei: a.mei,
+    peso: a.peso,
+  }));
+  const columnasMei: Columna<FilaTexto>[] = [
+    { clave: 'anio', titulo: 'Año' },
+    {
+      clave: 'dotaciones',
+      titulo: 'Dotaciones al Fondo (millones de euros al año)',
+      tipo: 'numero',
+      decimales: 0,
+    },
+    {
+      clave: 'mei',
+      titulo: 'Con cargo al MEI (millones de euros al año)',
+      tipo: 'numero',
+      decimales: 0,
+    },
+    { clave: 'peso', titulo: 'Parte del MEI', tipo: 'porcentaje', decimales: 1 },
+  ];
 
   const filasReferencias: FilaTexto[] = [
     { referencia: 'Valor máximo de la serie', anio: String(d.maximo.anio), valor: d.maximo.valor },
@@ -73,16 +102,67 @@ export function TarjetaHucha({ mito, indice, total }: TarjetaProps) {
         </>
       }
       resumen={
-        <p>
-          No está vacío. A fin de {ultimo.anio}, el Fondo de Reserva vale{' '}
-          {millonesEuros(ultimo.valor)}, el{' '}
-          {formatearPorcentaje(ultimo.valor / d.maximo.valor, { decimales: 0 })} de su máximo (
-          {millonesEuros(d.maximo.valor)} en {d.maximo.anio}); su mínimo fue de{' '}
-          {millonesEuros(minimo.valor)} en {minimo.anio}
-          {ultimoMesesEjecucion === undefined
-            ? '.'
-            : `. En ${String(ultimoMesesEjecucion.anio)} equivale a ${decimal1(ultimoMesesEjecucion.valor)} meses de gasto en pensiones contributivas.`}
-        </p>
+        <>
+          <p>
+            No está vacía, pero cubre muy poco.{' '}
+            {ultimoMesesEjecucion === undefined ? null : (
+              <strong className="mito-enfasis">
+                En {ultimoMesesEjecucion.anio} equivale a únicamente{' '}
+                {decimal1(ultimoMesesEjecucion.valor)} meses de gasto en pensiones contributivas.
+              </strong>
+            )}{' '}
+            A fin de {ultimo.anio}, el Fondo de Reserva vale {millonesEuros(ultimo.valor)}, el{' '}
+            {formatearPorcentaje(ultimo.valor / d.maximo.valor, { decimales: 0 })} de su máximo (
+            {millonesEuros(d.maximo.valor)} en {d.maximo.anio}).
+          </p>
+          <p>
+            Desde {mei.desde} se ha vuelto a llenar sobre todo con el Mecanismo de Equidad
+            Intergeneracional (MEI): una cotización adicional en la nómina que, por ley, no genera
+            derecho a prestaciones y se destina al Fondo de Reserva. Entre {mei.desde} y {mei.hasta}
+            , el MEI aportó {millonesEuros(mei.mei)} de los {millonesEuros(mei.dotaciones)} de
+            dotaciones al Fondo, el {formatearPorcentaje(mei.peso, { decimales: 1 })}
+            {meiUltimo === undefined
+              ? '.'
+              : ` (el ${formatearPorcentaje(meiUltimo.peso, { decimales: 1 })} en ${String(meiUltimo.anio)}).`}
+          </p>
+          <p>
+            ¿Una cotización adicional que no genera derecho a prestaciones, es realmente una
+            cotización, o un impuesto?
+          </p>
+          <p>
+            El desfase entre cotizaciones y pensiones no lo cubre el Fondo, sino el Estado: en{' '}
+            {tr.ultimo.anio}, las transferencias corrientes del Estado a la Seguridad Social suman{' '}
+            {millonesEuros(tr.ultimo.valor)} en el año
+            {tr.trimestres.length === 4
+              ? ` (${tr.trimestres
+                  .map((t) => entero(t.valor))
+                  .join(', ')
+                  .replace(
+                    /, ([^,]*)$/,
+                    ' y $1',
+                  )} millones de euros del primer al cuarto trimestre)`
+              : ''}
+            {primerSinRetirada === undefined
+              ? '.'
+              : `, y desde ${String(primerSinRetirada)} no se ha retirado nada del Fondo.`}
+          </p>
+          <p>
+            El Estado también presta dinero a la Seguridad Social:{' '}
+            {millonesEuros(p.anexoRecientes.importe)} entre {p.anexoRecientes.desde} y{' '}
+            {p.anexoRecientes.hasta}
+            {p.sinIntereses ? ', sin intereses' : ''}
+            {p.plazoAnios === null
+              ? ''
+              : ` y a devolver en un plazo máximo de ${String(p.plazoAnios)} años cada préstamo`}
+            .{' '}
+            {p.devuelto === 0
+              ? `A fin de ${String(p.anioDeclaracion)} no se había devuelto nada.`
+              : `A fin de ${String(p.anioDeclaracion)} se habían devuelto ${millonesEuros(p.devuelto)}.`}{' '}
+            <InternalLink pagina="/hucha" destino={ANCLA_PRESTAMOS_PRACTICA}>
+              Qué significan en la práctica, en «La hucha»
+            </InternalLink>
+          </p>
+        </>
       }
       medible={
         <p>
@@ -128,6 +208,19 @@ export function TarjetaHucha({ mito, indice, total }: TarjetaProps) {
             {mayorRetirada.anio}.
           </p>
         }
+      />
+
+      <TablaConFuente
+        titulo="Dotaciones al Fondo de Reserva y parte que procede del MEI, por año"
+        columnas={columnasMei}
+        filas={filasMei}
+        fuentes={[d.datoDotaciones, d.destinoMei.dato]}
+        pie="Las dotaciones del año son la diferencia entre dos años de las dotaciones acumuladas que publican los informes a las Cortes; la parte del MEI es un cálculo de la web."
+      />
+      <FuentesDesplegables
+        datos={[...tr.datos, ...p.datos.devuelto, ...p.datos.condiciones]}
+        resumen="Fuentes de las transferencias y de los préstamos"
+        titulo="Transferencias del Estado y préstamos del Estado a la Seguridad Social"
       />
 
       <GraficoSeries
@@ -294,7 +387,11 @@ export function TarjetaImpuestos({ mito, indice, total }: TarjetaProps) {
             financieros de la Seguridad Social y las transferencias corrientes del Estado, que se
             pagan con los ingresos generales del Estado, el{' '}
             {formatearPorcentaje(ultimoPeso.transferencias, { decimales: 0 })}. Además, el Estado
-            presta dinero a la Seguridad Social, que lo debe devolver.
+            presta dinero a la Seguridad Social, que lo debe devolver:{' '}
+            <InternalLink pagina="/hucha" destino={ANCLA_PRESTAMOS_PRACTICA}>
+              los préstamos del Estado, en «La hucha»
+            </InternalLink>
+            .
           </p>
         )
       }
@@ -430,19 +527,58 @@ export function TarjetaSaldo({ mito, indice, total }: TarjetaProps) {
   const sec = enUltimo(d.sec.puntos);
   const saldos = [noFin, total_, sec].filter((v): v is number => v !== undefined);
   const negativos = saldos.filter((v) => v < 0).length;
-  const respuestaSaldo =
-    negativos === saldos.length
-      ? 'Sí, con las tres medidas del saldo.'
-      : negativos === 0
-        ? 'No, con ninguna de las tres medidas del saldo.'
-        : 'Depende de la medida del saldo.';
+  const todasNegativas = saldos.length > 0 && negativos === saldos.length;
+  const cg = d.cotGasto;
+  const faltan = cg.diferencia < 0;
+  const filasCotGasto: FilaTexto[] = d.cotGastoSerie.map((x) => ({
+    anio: String(x.anio),
+    cotizaciones: x.cotizaciones,
+    gasto: x.gasto,
+    diferencia: x.diferencia,
+    pib: x.diferenciaPib,
+    transferencias: valorEn(d.transferencias.puntos, x.anio) ?? null,
+  }));
+  const columnasCotGasto: Columna<FilaTexto>[] = [
+    { clave: 'anio', titulo: 'Año' },
+    {
+      clave: 'cotizaciones',
+      titulo: 'Cotizaciones sociales (millones de euros al año)',
+      tipo: 'numero',
+      decimales: 0,
+    },
+    {
+      clave: 'gasto',
+      titulo: 'Gasto en pensiones contributivas (millones de euros al año)',
+      tipo: 'numero',
+      decimales: 0,
+    },
+    {
+      clave: 'diferencia',
+      titulo: 'Cotizaciones menos gasto (millones de euros al año)',
+      tipo: 'numero',
+      decimales: 0,
+    },
+    { clave: 'pib', titulo: 'Diferencia sobre el PIB', tipo: 'porcentaje', decimales: 1 },
+    {
+      clave: 'transferencias',
+      titulo: 'Transferencias corrientes del Estado (millones de euros al año)',
+      tipo: 'numero',
+      decimales: 0,
+    },
+  ];
+  const trUltimo = valorEn(d.transferencias.puntos, cg.anio);
 
   return (
     <Afirmacion
       mito={mito}
       indice={indice}
       total={total}
-      enlaces={[{ slug: 'financiacion-y-deficit' }, { slug: 'hucha' }, { slug: 'proyecciones' }]}
+      enlaces={[
+        { slug: 'financiacion-y-deficit' },
+        { slug: 'escala-del-gasto' },
+        { slug: 'hucha' },
+        { slug: 'proyecciones' },
+      ]}
       detalle={
         <>
           <p>
@@ -453,21 +589,76 @@ export function TarjetaSaldo({ mito, indice, total }: TarjetaProps) {
         </>
       }
       resumen={
-        <p>
-          {respuestaSaldo} En {ultimoAnio}, el saldo presupuestario no financiero es de{' '}
-          {noFin === undefined ? '—' : millonesEuros(noFin)}; el total, que suma los préstamos del
-          Estado como ingreso, de {total_ === undefined ? '—' : millonesEuros(total_)}; y el de
-          contabilidad nacional, de {sec === undefined ? '—' : millonesEuros(sec)} (
-          {puntosAPorcentaje(valorEn(d.secPib.puntos, ultimoAnio) ?? 0, 1)} del PIB).
-        </p>
+        <>
+          <p>
+            {faltan
+              ? 'Sí: las cotizaciones no alcanzan para pagar las pensiones contributivas.'
+              : 'No: las cotizaciones alcanzan para pagar las pensiones contributivas.'}{' '}
+            En {cg.anio}, las cotizaciones sociales suman {millonesEuros(cg.cotizaciones)} y el
+            gasto en pensiones contributivas, {millonesEuros(cg.gasto)}:{' '}
+            {faltan ? 'faltan' : 'sobran'} {millonesEuros(Math.abs(cg.diferencia))} al año, el{' '}
+            {cg.diferenciaPib === null
+              ? '—'
+              : formatearPorcentaje(Math.abs(cg.diferenciaPib), { decimales: 1 })}{' '}
+            del PIB (cálculo de la web: cotizaciones menos gasto en pensiones contributivas).
+            {trUltimo === undefined
+              ? ''
+              : ` Ese año, las transferencias corrientes del Estado a la Seguridad Social suman ${millonesEuros(trUltimo)} al año.`}
+          </p>
+          {saldos.length === 3 ? (
+            <p>
+              {todasNegativas
+                ? `Las tres medidas oficiales del saldo de la Seguridad Social también son negativas en ${String(ultimoAnio)}.`
+                : negativos === 0
+                  ? `Las tres medidas oficiales del saldo de la Seguridad Social son positivas en ${String(ultimoAnio)}.`
+                  : `De las tres medidas oficiales del saldo de la Seguridad Social, ${String(negativos)} son negativas en ${String(ultimoAnio)}.`}
+            </p>
+          ) : null}
+        </>
       }
       medible={
-        <p>
-          La cuantía cambia con la definición y con el año. Aquí se muestran las tres medidas lado a
-          lado, con su definición.
-        </p>
+        <>
+          <p>
+            Cotizaciones menos gasto en pensiones contributivas compara solo esas dos partidas, en
+            millones de euros al año: deja fuera las transferencias del Estado, los demás ingresos y
+            los demás gastos de la Seguridad Social. El gasto incluye el complemento a mínimos. Las
+            cotizaciones incluyen las del MEI ({millonesEuros(d.meiUltimo.valor)} en{' '}
+            {d.meiUltimo.anio}), que van al Fondo de Reserva
+            {d.meiUltimo.anio === cg.anio
+              ? `; sin ellas, la diferencia es de ${millonesEuros(cg.diferencia - d.meiUltimo.valor)} al año.`
+              : '.'}
+          </p>
+          <p>Las tres medidas oficiales del saldo, en {ultimoAnio}:</p>
+          <ul>
+            <li>
+              Saldo presupuestario no financiero: {noFin === undefined ? '—' : millonesEuros(noFin)}{' '}
+              al año. Ingresos menos gastos no financieros del presupuesto de la Seguridad Social;
+              cuenta como ingreso las transferencias del Estado y no los préstamos.
+            </li>
+            <li>
+              Saldo presupuestario total: {total_ === undefined ? '—' : millonesEuros(total_)} al
+              año. Añade las operaciones financieras: los préstamos del Estado cuentan como ingreso,
+              por eso sale más alto que el no financiero.
+            </li>
+            <li>
+              Capacidad o necesidad de financiación en contabilidad nacional (SEC):{' '}
+              {sec === undefined ? '—' : millonesEuros(sec)} al año (
+              {puntosAPorcentaje(valorEn(d.secPib.puntos, ultimoAnio) ?? 0, 1)} del PIB). Mide todo
+              el subsector de fondos de la Seguridad Social con criterio de devengo, no el
+              presupuesto, y no cuenta los préstamos como ingreso.
+            </li>
+          </ul>
+        </>
       }
     >
+      <TablaConFuente
+        titulo="Cotizaciones sociales frente al gasto en pensiones contributivas, por año"
+        columnas={columnasCotGasto}
+        filas={filasCotGasto}
+        fuentes={d.datosCotGasto}
+        pie="Cálculo de la web: cotizaciones sociales (derechos reconocidos) menos pensiones contributivas con el complemento a mínimos (obligaciones reconocidas), de la ejecución del presupuesto de la Seguridad Social; la diferencia sobre el PIB usa el PIB del INE."
+      />
+
       <GraficoSeries
         titulo="Tres medidas del saldo del sistema de la Seguridad Social"
         descripcion="Saldo anual por definición. Unidad: millones de euros."

@@ -1,0 +1,121 @@
+import { describe, expect, it } from 'vitest';
+import {
+  aniosSinDisposiciones,
+  cotizacionesFrenteAGasto,
+  pesoMeiEnDotaciones,
+  prestamosDevueltos,
+  ratioNecesaria,
+  saldoSinTransferencias,
+  ultimoAnioComun,
+  ultimoAnioConDisposicion,
+} from './financiacion-calculos';
+
+describe('pesoMeiEnDotaciones', () => {
+  const filas = [
+    { anio: 2021, dotaciones: 0, dotacionesMei: 0 },
+    { anio: 2022, dotaciones: 0, dotacionesMei: 0 },
+    { anio: 2023, dotaciones: 200, dotacionesMei: 100 },
+    { anio: 2024, dotaciones: 300, dotacionesMei: 300 },
+    { anio: 2025, dotaciones: null, dotacionesMei: null },
+  ];
+  it('empieza en el primer año con dotación del MEI y suma el periodo', () => {
+    const r = pesoMeiEnDotaciones(filas);
+    expect(r.desde).toBe(2023);
+    expect(r.hasta).toBe(2024);
+    expect(r.anios.map((a) => a.peso)).toEqual([0.5, 1]);
+    expect(r.mei).toBe(400);
+    expect(r.dotaciones).toBe(500);
+    expect(r.peso).toBeCloseTo(0.8, 12);
+  });
+  it('falla si no hay MEI', () => {
+    expect(() => pesoMeiEnDotaciones([{ anio: 2020, dotaciones: 1, dotacionesMei: 0 }])).toThrow();
+  });
+});
+
+describe('disposiciones del Fondo', () => {
+  const filas = [
+    { anio: 2018, disposiciones: -3 },
+    { anio: 2019, disposiciones: -2 },
+    { anio: 2020, disposiciones: 0 },
+    { anio: 2021, disposiciones: 0 },
+    { anio: 2022, disposiciones: null },
+  ];
+  it('lista los años sin disposición y no cuenta los años sin dato', () => {
+    expect(aniosSinDisposiciones(filas, 2018, 2022)).toEqual([2020, 2021]);
+    expect(ultimoAnioConDisposicion(filas)).toBe(2019);
+    expect(ultimoAnioConDisposicion([{ anio: 2020, disposiciones: 0 }])).toBeNull();
+  });
+});
+
+describe('cotizacionesFrenteAGasto', () => {
+  it('resta el gasto de las cotizaciones y divide por el PIB del año', () => {
+    const r = cotizacionesFrenteAGasto(
+      [{ anio: 2025, valor: 90 }],
+      [{ anio: 2025, valor: 100 }],
+      [{ anio: 2025, valor: 1000 }],
+      2025,
+    );
+    expect(r.diferencia).toBe(-10);
+    expect(r.diferenciaPib).toBeCloseTo(-0.01, 12);
+    expect(r.cobertura).toBeCloseTo(0.9, 12);
+  });
+  it('sin PIB del año, la proporción es nula; sin gasto, falla', () => {
+    expect(
+      cotizacionesFrenteAGasto([{ anio: 1, valor: 1 }], [{ anio: 1, valor: 1 }], [], 1)
+        .diferenciaPib,
+    ).toBeNull();
+    expect(() => cotizacionesFrenteAGasto([{ anio: 1, valor: 1 }], [], [], 1)).toThrow();
+  });
+  it('último año común a varias series', () => {
+    expect(
+      ultimoAnioComun(
+        [
+          { anio: 1, valor: 0 },
+          { anio: 2, valor: 0 },
+        ],
+        [{ anio: 1, valor: 0 }],
+      ),
+    ).toBe(1);
+    expect(ultimoAnioComun([{ anio: 1, valor: 0 }], [{ anio: 2, valor: 0 }])).toBeNull();
+  });
+});
+
+describe('ratioNecesaria', () => {
+  it('afiliados necesarios = gasto / cotización media; ratio = necesarios / pensionistas', () => {
+    // 20 millones de afiliados cotizan 160.000 M€ (8.000 € cada uno); el gasto es 200.000 M€:
+    // hacen falta 25 millones de afiliados, 2,5 por cada uno de los 10 millones de pensionistas.
+    const r = ratioNecesaria({
+      anio: 2025,
+      cotizaciones: 160_000,
+      gasto: 200_000,
+      afiliadosMedios: 20_000_000,
+      pensionistas: 10_000_000,
+    });
+    expect(r.cotizacionPorAfiliado).toBeCloseTo(8000, 9);
+    expect(r.afiliadosNecesarios).toBeCloseTo(25_000_000, 3);
+    expect(r.necesaria).toBeCloseTo(2.5, 12);
+  });
+  it('rechaza denominadores nulos', () => {
+    expect(() =>
+      ratioNecesaria({ anio: 1, cotizaciones: 0, gasto: 1, afiliadosMedios: 1, pensionistas: 1 }),
+    ).toThrow();
+  });
+});
+
+describe('préstamos y saldo', () => {
+  it('lo devuelto es lo concedido menos el saldo', () => {
+    expect(prestamosDevueltos([10.1, 20.2], 30.3)).toBe(0);
+    expect(prestamosDevueltos([10, 20], 25)).toBe(5);
+  });
+  it('el saldo sin transferencias resta las transferencias de cada año', () => {
+    expect(
+      saldoSinTransferencias(
+        [
+          { anio: 1, valor: -5 },
+          { anio: 2, valor: 1 },
+        ],
+        [{ anio: 1, valor: 10 }],
+      ),
+    ).toEqual([{ anio: 1, valor: -15 }]);
+  });
+});

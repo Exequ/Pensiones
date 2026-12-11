@@ -13,6 +13,7 @@ import { ID, ID23 } from './ids-datos';
 import { anioDeId, periodoDeId } from './rango';
 import { etiquetaTramo } from './tramos';
 import { APARTADOS } from './apartados';
+import { PrestamosEnLaPractica } from './PrestamosEnLaPractica';
 import { Collapsible } from '../../components/Collapsible';
 
 /**
@@ -144,6 +145,7 @@ export function SeccionPrestamos() {
       <h2 id={APARTADOS.prestamos.destino} tabIndex={-1}>
         {APARTADOS.prestamos.titulo}
       </h2>
+      <PrestamosEnLaPractica />
       <Collapsible titulo="Más detalle">
         <p>
           La declaración del Tribunal de Cuentas sobre la Cuenta General del Estado de{' '}

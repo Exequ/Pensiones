@@ -31,7 +31,7 @@
       "estado": "verificada",
       "revisionActuarial": "revisada",
       "respuestaActuarial": "Tanda 3, parte B, n.º 18",
-      "notas": "Las cifras del revisor (0,93 meses, 0,88 con mínimos) no se copian: los meses de gasto se recalculan en la página con las referencias de «La hucha»."
+      "notas": "Las cifras del revisor (0,93 meses, 0,88 con mínimos) no se copian: los meses de gasto se recalculan en la página con las referencias de «La hucha». Desde la fase RM2 la conclusión de la tarjeta está en web-mitos-rm2-hucha-meses, -mei, -transferencias y -prestamos."
     },
     {
       "id": "web-mitos-impuestos",
@@ -170,7 +170,7 @@
     },
     {
       "id": "web-mitos-saldo",
-      "texto": "Se muestran tres medidas del saldo del sistema (presupuestario no financiero, presupuestario total y capacidad o necesidad de financiación SEC) en millones de euros, sus diferencias año a año (cálculo propio, sin conciliar) y una previsión institucional de déficit de gastos impropios; no se calcula el saldo contributivo ajustado.",
+      "texto": "Se muestran tres medidas del saldo del sistema (presupuestario no financiero, presupuestario total y capacidad o necesidad de financiación SEC) en millones de euros, sus diferencias año a año (cálculo propio, sin conciliar) y una previsión institucional de déficit de gastos impropios; desde la fase RM2 las tres medidas están en el desplegable y la conclusión da cotizaciones menos gasto en pensiones contributivas (web-mitos-rm2-deficit-cotizaciones-gasto).",
       "ubicacion": "Página «Mitos y realidades»: afirmación 5 (déficit)",
       "datos": [
         "sistema/deficit-presupuestario-seguridad-social.json#saldo-presupuestario-no-financiero",

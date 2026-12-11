@@ -44,22 +44,41 @@ import {
   maximo,
   puntosDeDatos,
   suma,
+  valorEn,
   type PuntoAnual,
 } from '../../engine/series-historicas';
-import { gastoAproximadoPensiones, mesesDeGasto } from '../../engine/sistema-historico';
+import {
+  aniosSinDisposiciones,
+  cotizacionesFrenteAGasto,
+  pesoMeiEnDotaciones,
+  ratioNecesaria,
+  ultimoAnioComun,
+  ultimoAnioConDisposicion,
+} from '../../engine/financiacion-calculos';
+import {
+  gastoAproximadoPensiones,
+  mesesDeGasto,
+  serieEjecucion,
+} from '../../engine/sistema-historico';
 import { partirPorTramos } from '../../engine/series-empalme';
 import { mesesDeFlujo } from '../../engine/transferencias';
 import { datosFilasHucha } from '../hucha/fuentes-hucha';
+import { hechosPrestamos } from '../hucha/hechos-prestamos';
 import { etiquetaTramo } from '../hucha/tramos';
 import { cargarSerie, cargarSerieConCita, memorizar, validarArchivo } from '../historico/cargar';
 import { datosCotizantes } from '../historico/datos-cotizantes';
-import { datosFinanciacion } from '../historico/datos-financiacion';
+import {
+  datosFinanciacion,
+  ejecucionDelPresupuesto,
+  ULTIMO_EJERCICIO,
+} from '../historico/datos-financiacion';
 import { datosHucha } from '../historico/datos-hucha';
 import { serieEurostat } from '../otros-sistemas/consultas';
 import { cifraSuelta, datosSistemas } from '../otros-sistemas/datos-sistemas';
 import { FICHEROS_MITOS } from './ficheros';
 import {
   AGEING,
+  CONCEPTOS_COTIZACION,
   CONTRASTE_MITOS,
   COCIENTES_ALTAS,
   COCIENTES_EN_VIGOR,
@@ -186,6 +205,72 @@ export const datosMitos = memorizar(() => {
   const tramoEjecucion = tramosMeses.get('ejecucion') ?? [];
   const filasFuenteHucha = datosFilasHucha();
 
+  // 1 (ter). Fase RM2: peso del MEI en las dotaciones, años sin disposiciones del Fondo y
+  // transferencias del Estado del último año (anuales y por trimestre).
+  const filasFondo = hucha.flujos.filas;
+  const pesoMei = pesoMeiEnDotaciones(filasFondo);
+  const ultimaDisposicion = ultimoAnioConDisposicion(filasFondo);
+  const ultimoAnioFondo = Math.max(...filasFondo.map((f) => f.anio));
+  const transferenciasAnuales = financiacion.presupuesto.transferenciasEstado;
+  const ultimaTransferencia = extremos(transferenciasAnuales.puntos).ultimo;
+  const trimestresUltimo = hucha.transferencias.flujosTrimestrales.filter(
+    (p) => p.anio === ultimaTransferencia.anio,
+  );
+
+  // 5 (bis). Fase RM2: cotizaciones sociales frente al gasto en pensiones contributivas (con el
+  // complemento a mínimos), año a año, y su diferencia sobre el PIB.
+  const cotizacionesSociales = financiacion.ejecucion.cotizaciones.puntos;
+  const pib = hucha.pib.puntos;
+  const aniosCotGasto = cotizacionesSociales
+    .map((p) => p.anio)
+    .filter((a) => valorEn(gastoConComplemento, a) !== undefined);
+  const cotGastoSerie = aniosCotGasto.map((a) =>
+    cotizacionesFrenteAGasto(cotizacionesSociales, gastoConComplemento, pib, a),
+  );
+  const cotGasto = cotGastoSerie.at(-1);
+  if (cotGasto === undefined) throw new Error('Faltan cotizaciones o gasto en pensiones');
+  const { filas: filasEjecucion } = ejecucionDelPresupuesto();
+  const conceptoUltimo = (concepto: string): number => {
+    const v = serieEjecucion(filasEjecucion, {
+      tabla: 'ingresos-cap1-cap4',
+      concepto,
+      desde: ULTIMO_EJERCICIO,
+      hasta: ULTIMO_EJERCICIO,
+    })[0]?.valor;
+    if (v === undefined) throw new Error(`Falta «${concepto}» en la ejecución`);
+    return v;
+  };
+  const meiUltimo = conceptoUltimo(CONCEPTOS_COTIZACION.mei);
+  const atepUltimo = conceptoUltimo(CONCEPTOS_COTIZACION.accidentes);
+  const ceseUltimo = conceptoUltimo(CONCEPTOS_COTIZACION.ceseActividad);
+
+  // 3 (bis). Fase RM2: afiliados por pensionista necesarios para que las cotizaciones cubran el
+  // gasto en pensiones contributivas.
+  const afiliadosMedios = cotizantes.afiliados.mediaAnualTotal.puntos;
+  const pensionistas = cotizantes.pensionistas.puntos;
+  const anioRatio = ultimoAnioComun(
+    cotizacionesSociales,
+    gastoConComplemento,
+    afiliadosMedios,
+    pensionistas,
+    cotizantes.relacion.porPensionistaDiciembre.puntos,
+  );
+  if (anioRatio === null) throw new Error('No hay un año común para la ratio necesaria');
+  const entradaRatio = (cotizacionesAnio: number) =>
+    ratioNecesaria({
+      anio: anioRatio,
+      cotizaciones: cotizacionesAnio,
+      gasto: valorEn(gastoConComplemento, anioRatio) ?? Number.NaN,
+      afiliadosMedios: valorEn(afiliadosMedios, anioRatio) ?? Number.NaN,
+      pensionistas: valorEn(pensionistas, anioRatio) ?? Number.NaN,
+    });
+  const cotizacionesRatio = valorEn(cotizacionesSociales, anioRatio) ?? Number.NaN;
+  const necesaria = entradaRatio(cotizacionesRatio);
+  const necesariaSinOtras =
+    anioRatio === ULTIMO_EJERCICIO
+      ? entradaRatio(cotizacionesRatio - atepUltimo - ceseUltimo - meiUltimo)
+      : null;
+
   // 2. Financiación: cotizaciones y transferencias sobre los ingresos no financieros.
   const derechos = financiacion.presupuesto.derechosNoFinancieros.puntos;
   const cotizaciones = financiacion.ejecucion.cotizaciones.puntos;
@@ -294,6 +379,20 @@ export const datosMitos = memorizar(() => {
           filasFuenteHucha.transferenciasEjecucion,
         ] as readonly Dato[],
       },
+      pesoMei,
+      datoDotaciones: hucha.flujos.dato,
+      destinoMei: hucha.destinoMei,
+      ultimaDisposicion,
+      aniosSinDisposiciones:
+        ultimaDisposicion === null
+          ? []
+          : aniosSinDisposiciones(filasFondo, ultimaDisposicion + 1, ultimoAnioFondo),
+      transferencias: {
+        ultimo: ultimaTransferencia,
+        trimestres: trimestresUltimo,
+        datos: [transferenciasAnuales.dato, hucha.transferencias.datoTrimestral] as readonly Dato[],
+      },
+      prestamos: hechosPrestamos(),
       datosMeses: [
         valorFondo.dato,
         hucha.liquidacion.gastoPensiones.dato,
@@ -327,6 +426,18 @@ export const datosMitos = memorizar(() => {
       porPensionUltimoDia: cotizantes.relacion.porPensionUltimoDia,
       afiliadosMediaAnual: cotizantes.afiliados.mediaAnualTotal,
       apoyoAgeing: cargarSerie(ageing, AGEING.apoyo),
+      necesaria,
+      necesariaSinOtras,
+      actual: valorEn(cotizantes.relacion.porPensionistaDiciembre.puntos, anioRatio) ?? Number.NaN,
+      cotizacionesExcluidas: { accidentes: atepUltimo, ceseActividad: ceseUltimo, mei: meiUltimo },
+      datosNecesaria: [
+        financiacion.ejecucion.cotizaciones.dato,
+        hucha.gastoEjecucion.dato,
+        hucha.complementoMinimos.dato,
+        cotizantes.afiliados.mediaAnualTotal.dato,
+        cotizantes.pensionistas.dato,
+        cotizantes.relacion.porPensionistaDiciembre.dato,
+      ] as readonly Dato[],
       dependenciaAgeing: cargarSerie(ageing, AGEING.dependenciaMayores),
     },
     saldo: {
@@ -338,6 +449,17 @@ export const datosMitos = memorizar(() => {
       diferencias: diferenciasSaldo,
       definiciones: financiacion.definiciones,
       deficitEstimado2023: prevision(IMPROPIOS.deficitEstimado),
+      cotGasto,
+      cotGastoSerie,
+      meiUltimo: { anio: ULTIMO_EJERCICIO, valor: meiUltimo },
+      transferencias: transferenciasAnuales,
+      datosCotGasto: [
+        financiacion.ejecucion.cotizaciones.dato,
+        hucha.gastoEjecucion.dato,
+        hucha.complementoMinimos.dato,
+        hucha.pib.dato,
+        transferenciasAnuales.dato,
+      ] as readonly Dato[],
     },
     edad: {
       legal: {

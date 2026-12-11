@@ -133,7 +133,7 @@
       "revisionActuarial": "revisada",
       "preguntaActuarial": "Comprobar qué es un «cotizante» frente a un afiliado (pluriempleo, regímenes especiales, situaciones sin cotización) y un «pensionista» frente a una pensión; elegir la definición coherente con el uso en el modelo y valorar el efecto del doble cómputo sobre el nivel y la tendencia.",
       "respuestaActuarial": "Tanda 3, parte B, n.º 20",
-      "afirmacionesPorRevisar": []
+      "afirmacionesPorRevisar": ["web-mitos-rm2-cotizantes-necesaria"]
     },
     {
       "id": "jubilados-cobran-mas-de-lo-cotizado",
