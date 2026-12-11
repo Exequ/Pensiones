@@ -133,6 +133,8 @@ describe('tabla de aplicación (docs/revision-actuarial/aplicacion-tanda3.json)'
       // Fase R13: ejemplos de M7 (confianza baja) y referencia del contraste con el tema 9.
       'web-cobrado-contraste-tema9',
       'web-cobrado-ejemplos-base-media',
+      // Fase RM2: afiliados por pensionista necesarios para que las cotizaciones paguen el gasto.
+      'web-mitos-rm2-cotizantes-necesaria',
     ];
     // Cuarta tanda: salen de la lista las que cerró (docs/revision-actuarial/aplicacion-tanda4.json).
     expect(pendientes.map((c) => c.id).sort()).toEqual(

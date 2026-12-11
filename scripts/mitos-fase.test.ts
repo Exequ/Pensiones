@@ -296,8 +296,10 @@ describe('claims de la página en docs/claims-web.json', () => {
         }
         // Las nuevas de la fase R11 que reutilizan datos de otras páginas no requieren revisión propia.
         // Igual las de la fase RV que repiten salidas de un modelo cuya cuestión actuarial está agrupada
-        // en otra afirmación pendiente (la de M7, en «Cobrado frente a cotizado»).
-        if (/^web-mitos-(r11|rv)-/.test(c.id) && c.revisionActuarial === 'no-requiere') continue;
+        // en otra afirmación pendiente (la de M7, en «Cobrado frente a cotizado»), y las de la fase RM2
+        // que son cálculos directos sobre datos ya revisados.
+        if (/^web-mitos-(r11|rv|rm2)-/.test(c.id) && c.revisionActuarial === 'no-requiere')
+          continue;
         expect(c.revisionActuarial, c.id).toBe(m.revisionActuarial);
         if (m.revisionActuarial === 'revisada') {
           expect(c.respuestaActuarial, c.id).toBe(m.respuestaActuarial);

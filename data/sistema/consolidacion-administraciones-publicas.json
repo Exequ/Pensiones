@@ -1,0 +1,39 @@
+{
+  "tipo": "datos",
+  "id": "consolidacion-administraciones-publicas",
+  "title": "Sector Administraciones Públicas (S.13) y consolidación de la deuda entre sus subsectores (Eurostat)",
+  "description": "Reglas de contabilidad nacional que sitúan al Estado y a la Seguridad Social en el mismo sector y que consolidan la deuda pública entre subsectores. Fase RM2.",
+  "data": [
+    {
+      "id": "deuda-consolidada-entre-subsectores",
+      "value": "La deuda de las Administraciones Públicas se consolida entre los subsectores de las Administraciones Públicas y dentro de cada uno",
+      "unit": "regla (paráfrasis de la cita)",
+      "period": "2026",
+      "source": {
+        "title": "Glossary: Government debt",
+        "publisher": "Eurostat (Statistics Explained)",
+        "url": "https://ec.europa.eu/eurostat/statistics-explained/index.php?title=Glossary:Government_debt"
+      },
+      "fetchedAt": "2026-12-11",
+      "confidence": "alta",
+      "quote": "General government gross debt, also known as Maastricht debt or public debt, is the nominal (face) value of total gross debt outstanding at the end of the year or quarter and consolidated between and within the government subsectors.",
+      "notes": "Definición de la deuda pública (deuda de Maastricht o deuda PDE) de Eurostat. Al consolidar, un préstamo del Estado (administración central) a la Seguridad Social (fondos de la Seguridad Social) es un pasivo de un subsector y un activo de otro dentro del mismo sector, y no figura en la deuda del conjunto de las Administraciones Públicas. Página descargada en la sesión de la fase RM2 (sha256 2755a33acf506b93dc241fcc771679c1d92cc14756eb5c0fa1c85a12230f0212)."
+    },
+    {
+      "id": "sector-s13-subsectores",
+      "value": "El sector Administraciones Públicas (S.13) tiene cuatro subsectores: administración central, comunidades autónomas, corporaciones locales y fondos de la Seguridad Social",
+      "unit": "regla (paráfrasis de la cita)",
+      "period": "2026",
+      "source": {
+        "title": "Glossary: General government sector",
+        "publisher": "Eurostat (Statistics Explained)",
+        "url": "https://ec.europa.eu/eurostat/statistics-explained/index.php?title=Glossary:General_government"
+      },
+      "fetchedAt": "2026-12-11",
+      "confidence": "alta",
+      "quote": "In the European system of accounts (ESA2010), paragraph 2.111 the general government sector (S.13) is defined as consisting \"of institutional units which are non-market producers [...]\" The general government sector has four subsectors: central government state government [...] local government social security funds",
+      "location": "SEC 2010, apartado 2.111, citado en el glosario",
+      "notes": "El Estado forma parte del subsector administración central y la Seguridad Social, del subsector fondos de la Seguridad Social: los dos están en el sector Administraciones Públicas (S.13). Página descargada en la sesión de la fase RM2 (sha256 7fb97aaa67fb417fc945276c64ae6b4bbb2bb5f70515806f6290090d0f470187)."
+    }
+  ]
+}

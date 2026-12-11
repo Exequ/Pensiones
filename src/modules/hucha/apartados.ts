@@ -39,3 +39,6 @@ export const INDICE: readonly EntradaIndice[] = [
   ...Object.values(APARTADOS),
   apartadoEnlaceFinanciero('hucha'),
 ];
+
+/** Ancla del bloque «Qué significan en la práctica» de los préstamos (fase RM2): la enlaza «Mitos». */
+export const ANCLA_PRESTAMOS_PRACTICA = 'prestamos-en-la-practica';

@@ -9,7 +9,16 @@ import { extremos, valorEn, variacion } from '../../engine/series-historicas';
 import { minimoPorValor } from '../../engine/mitos';
 import { ComoLeerlo } from '../historico/ComoLeerlo';
 import { GraficoSeries } from '../historico/GraficoSeries';
-import { decimal1, decimal2, variacionRelativa } from '../historico/formatos';
+import { Collapsible } from '../../components/Collapsible';
+import { SourceLine } from '../../components/SourceLine';
+import {
+  decimal1,
+  decimal2,
+  entero,
+  euros,
+  millonesEuros,
+  variacionRelativa,
+} from '../historico/formatos';
 import { Afirmacion, type Mito } from './Afirmacion';
 import { TablaConFuente } from './bloques';
 import { datosMitos } from './datos-mitos';
@@ -48,6 +57,8 @@ export function TarjetaCotizantes({ mito, indice, total }: TarjetaProps) {
     minimo: minimoPorValor(d.porPensionistaDiciembre.puntos),
   };
   const dependencia = variacion(d.dependenciaAgeing.puntos);
+  const nec = d.necesaria;
+  const sinOtras = d.necesariaSinOtras;
 
   return (
     <Afirmacion
@@ -56,15 +67,49 @@ export function TarjetaCotizantes({ mito, indice, total }: TarjetaProps) {
       total={total}
       enlaces={[{ slug: 'cotizantes-y-pensionistas' }, { slug: 'proyecciones' }]}
       resumen={
-        <p>
-          {serieDic.ultimo.valor > serieDic.minimo.valor &&
-          serieDic.ultimo.anio > serieDic.minimo.anio
-            ? `En los últimos años, no; en las proyecciones, sí. Desde ${String(serieDic.minimo.anio)}, los afiliados por pensionista han pasado de ${decimal2(serieDic.minimo.valor)} a ${decimal2(serieDic.ultimo.valor)} en ${String(serieDic.ultimo.anio)}, aunque siguen por debajo de los ${decimal2(serieDic.primero.valor)} de ${String(serieDic.primero.anio)}. `
-            : `Sí. Los afiliados por pensionista han pasado de ${decimal2(serieDic.primero.valor)} en ${String(serieDic.primero.anio)} a ${decimal2(serieDic.ultimo.valor)} en ${String(serieDic.ultimo.anio)}. `}
-          La Comisión Europea proyecta que los cotizantes por cada cien pensionistas{' '}
-          {apoyo.valorHasta < apoyo.valorDesde ? 'bajen' : 'suban'} de {decimal1(apoyo.valorDesde)}{' '}
-          en {apoyo.desde} a {decimal1(apoyo.valorHasta)} en {apoyo.hasta}.
-        </p>
+        <>
+          <p>
+            {serieDic.ultimo.valor > serieDic.minimo.valor &&
+            serieDic.ultimo.anio > serieDic.minimo.anio
+              ? `En los últimos años, no; en las proyecciones, sí. Desde ${String(serieDic.minimo.anio)}, los afiliados por pensionista han pasado de ${decimal2(serieDic.minimo.valor)} a ${decimal2(serieDic.ultimo.valor)} en ${String(serieDic.ultimo.anio)}, aunque siguen por debajo de los ${decimal2(serieDic.primero.valor)} de ${String(serieDic.primero.anio)}. `
+              : `Sí. Los afiliados por pensionista han pasado de ${decimal2(serieDic.primero.valor)} en ${String(serieDic.primero.anio)} a ${decimal2(serieDic.ultimo.valor)} en ${String(serieDic.ultimo.anio)}. `}
+            La Comisión Europea proyecta que los cotizantes por cada cien pensionistas{' '}
+            {apoyo.valorHasta < apoyo.valorDesde ? 'bajen' : 'suban'} de{' '}
+            {decimal1(apoyo.valorDesde)} en {apoyo.desde} a {decimal1(apoyo.valorHasta)} en{' '}
+            {apoyo.hasta}.
+          </p>
+          <p>
+            Para que las cotizaciones pagaran todo el gasto en pensiones contributivas, en{' '}
+            {nec.anio} harían falta {decimal2(nec.necesaria)} afiliados por pensionista, frente a
+            los {decimal2(d.actual)} que hay (cálculo de la web).
+          </p>
+          <Collapsible titulo="Cómo se calcula">
+            <p>
+              Afiliados necesarios = gasto anual en pensiones contributivas ÷ cotización anual media
+              por afiliado. La cotización media es la de {nec.anio}: las cotizaciones sociales del
+              presupuesto de la Seguridad Social (derechos reconocidos) entre la media anual de
+              afiliados, {euros(nec.cotizacionPorAfiliado)} por afiliado al año. El gasto es el de
+              las pensiones contributivas con el complemento a mínimos (obligaciones reconocidas).
+              Con ese gasto harían falta {entero(nec.afiliadosNecesarios)} afiliados; divididos
+              entre los {entero(nec.afiliadosNecesarios / nec.necesaria)} pensionistas de diciembre,
+              salen {decimal2(nec.necesaria)} por pensionista. La ratio actual de la tarjeta usa los
+              afiliados de diciembre y los mismos pensionistas.
+            </p>
+            {sinOtras === null ? null : (
+              <p>
+                Variante: si solo cuentan las cotizaciones de los regímenes, sin las de accidentes
+                de trabajo y enfermedades profesionales (
+                {millonesEuros(d.cotizacionesExcluidas.accidentes)}
+                ), las de cese de actividad de los autónomos (
+                {millonesEuros(d.cotizacionesExcluidas.ceseActividad)}) ni las del MEI, que van al
+                Fondo de Reserva ({millonesEuros(d.cotizacionesExcluidas.mei)}), la cotización media
+                baja a {euros(sinOtras.cotizacionPorAfiliado)} y harían falta{' '}
+                {decimal2(sinOtras.necesaria)} afiliados por pensionista.
+              </p>
+            )}
+            <SourceLine datos={d.datosNecesaria} titulo="Afiliados necesarios por pensionista" />
+          </Collapsible>
+        </>
       }
       medible={
         <p>

@@ -161,3 +161,13 @@ export const OCDE_ESTUDIO = {
   figura: 'figura-financiacion-pensiones',
   advertencia: 'advertencia-prioridades',
 } as const;
+
+/**
+ * Conceptos de cotización de la ejecución del presupuesto (rótulos de la fuente) que la variante de la
+ * ratio necesaria resta de las cotizaciones sociales (fase RM2).
+ */
+export const CONCEPTOS_COTIZACION = {
+  mei: 'MECANISMO DE EQUIDAD INTERGENERACIONAL',
+  accidentes: 'ACCIDENTES TRABAJO ENFERMEDADES PROFESIONALES',
+  ceseActividad: 'CESE ACTIVIDAD TRABAJADORES AUTÓNOMOS',
+} as const;

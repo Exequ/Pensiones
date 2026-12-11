@@ -1,0 +1,152 @@
+{
+  "tipo": "datos",
+  "id": "prestamos-estado-seguridad-social-2017-2020",
+  "title": "Préstamos del Estado a la Tesorería General de la Seguridad Social: normas de 2017, 2018 y 2020 (importe, plazo e intereses)",
+  "description": "Importe, plazo máximo de cancelación y tipo de interés de los préstamos del Estado a la TGSS en la Ley de PGE para 2017, la Ley de PGE para 2018 (prorrogada en 2019 y 2020) y el Real Decreto-ley 19/2020. Completa `prestamos-estado-seguridad-social` (leyes de 2021 a 2023). Fase RM2.",
+  "data": [
+    {
+      "id": "2017-importe-maximo",
+      "value": 10192.0,
+      "unit": "millones de euros (importe máximo anual autorizable)",
+      "period": "2017",
+      "source": {
+        "title": "Ley 3/2017, de 27 de junio, de Presupuestos Generales del Estado para el año 2017",
+        "publisher": "Boletín Oficial del Estado (BOE)",
+        "url": "https://www.boe.es/buscar/doc.php?id=BOE-A-2017-7387"
+      },
+      "fetchedAt": "2026-12-11",
+      "confidence": "alta",
+      "quote": "podrá autorizar la concesión de préstamos a la Tesorería General de la Seguridad Social hasta un importe máximo anual de 10.192.000 miles de euros",
+      "location": "Disposición adicional novena. Préstamos del Estado a la Tesorería General de la Seguridad Social",
+      "notes": "Autorización a favor del Gobierno; el importe concedido consta en el anexo de préstamos del Tribunal de Cuentas. Texto comprobado en el XML del BOE descargado en la sesión de la fase RM2 (sha256 9876ee3319021f4a5e60cb629f8a3fc55656a9eb8e11880c76eaca300b27be90); no se versiona."
+    },
+    {
+      "id": "2017-plazo-maximo-anios",
+      "value": 10,
+      "unit": "años a partir de 2018",
+      "period": "2017",
+      "source": {
+        "title": "Ley 3/2017, de 27 de junio, de Presupuestos Generales del Estado para el año 2017",
+        "publisher": "Boletín Oficial del Estado (BOE)",
+        "url": "https://www.boe.es/buscar/doc.php?id=BOE-A-2017-7387"
+      },
+      "fetchedAt": "2026-12-11",
+      "confidence": "alta",
+      "quote": "Estos préstamos no devengarán intereses y su cancelación se producirá en un plazo máximo de diez años a partir de 2018",
+      "location": "Disposición adicional novena. Préstamos del Estado a la Tesorería General de la Seguridad Social",
+      "notes": "Texto comprobado en el XML del BOE descargado en la sesión de la fase RM2 (sha256 9876ee3319021f4a5e60cb629f8a3fc55656a9eb8e11880c76eaca300b27be90); no se versiona."
+    },
+    {
+      "id": "2017-tipo-interes",
+      "value": 0,
+      "unit": "% (no devengan intereses)",
+      "period": "2017",
+      "source": {
+        "title": "Ley 3/2017, de 27 de junio, de Presupuestos Generales del Estado para el año 2017",
+        "publisher": "Boletín Oficial del Estado (BOE)",
+        "url": "https://www.boe.es/buscar/doc.php?id=BOE-A-2017-7387"
+      },
+      "fetchedAt": "2026-12-11",
+      "confidence": "alta",
+      "quote": "Estos préstamos no devengarán intereses y su cancelación se producirá en un plazo máximo de diez años a partir de 2018",
+      "location": "Disposición adicional novena. Préstamos del Estado a la Tesorería General de la Seguridad Social",
+      "notes": "Texto comprobado en el XML del BOE descargado en la sesión de la fase RM2 (sha256 9876ee3319021f4a5e60cb629f8a3fc55656a9eb8e11880c76eaca300b27be90); no se versiona."
+    },
+    {
+      "id": "2018-importe-maximo",
+      "value": 13830.09,
+      "unit": "millones de euros (importe máximo autorizable)",
+      "period": "2018",
+      "source": {
+        "title": "Ley 6/2018, de 3 de julio, de Presupuestos Generales del Estado para el año 2018",
+        "publisher": "Boletín Oficial del Estado (BOE)",
+        "url": "https://www.boe.es/buscar/doc.php?id=BOE-A-2018-9268"
+      },
+      "fetchedAt": "2026-12-11",
+      "confidence": "alta",
+      "quote": "podrá autorizar la concesión por parte del Estado de préstamos a la Tesorería General de la Seguridad Social por un importe de 13.830.090 miles de euros",
+      "location": "Disposición adicional cuarta. Préstamos del Estado a la Tesorería General de la Seguridad Social",
+      "notes": "La misma disposición ampara, por la prórroga de los presupuestos, los préstamos de 2019 y 2020 del mismo importe (anexo de préstamos del Tribunal de Cuentas). Texto comprobado en el XML del BOE descargado en la sesión de la fase RM2 (sha256 a08ff9c652ad0b1a95e407f2b03b5dc49a953170432ab1df6c8aaf3b982239e3); no se versiona."
+    },
+    {
+      "id": "2018-plazo-maximo-anios",
+      "value": 10,
+      "unit": "años a partir de 2019",
+      "period": "2018",
+      "source": {
+        "title": "Ley 6/2018, de 3 de julio, de Presupuestos Generales del Estado para el año 2018",
+        "publisher": "Boletín Oficial del Estado (BOE)",
+        "url": "https://www.boe.es/buscar/doc.php?id=BOE-A-2018-9268"
+      },
+      "fetchedAt": "2026-12-11",
+      "confidence": "alta",
+      "quote": "Estos préstamos no devengarán intereses y su cancelación se producirá en un plazo máximo de diez años a partir de 2019",
+      "location": "Disposición adicional cuarta. Préstamos del Estado a la Tesorería General de la Seguridad Social",
+      "notes": "Texto comprobado en el XML del BOE descargado en la sesión de la fase RM2 (sha256 a08ff9c652ad0b1a95e407f2b03b5dc49a953170432ab1df6c8aaf3b982239e3); no se versiona."
+    },
+    {
+      "id": "2018-tipo-interes",
+      "value": 0,
+      "unit": "% (no devengan intereses)",
+      "period": "2018",
+      "source": {
+        "title": "Ley 6/2018, de 3 de julio, de Presupuestos Generales del Estado para el año 2018",
+        "publisher": "Boletín Oficial del Estado (BOE)",
+        "url": "https://www.boe.es/buscar/doc.php?id=BOE-A-2018-9268"
+      },
+      "fetchedAt": "2026-12-11",
+      "confidence": "alta",
+      "quote": "Estos préstamos no devengarán intereses y su cancelación se producirá en un plazo máximo de diez años a partir de 2019",
+      "location": "Disposición adicional cuarta. Préstamos del Estado a la Tesorería General de la Seguridad Social",
+      "notes": "Texto comprobado en el XML del BOE descargado en la sesión de la fase RM2 (sha256 a08ff9c652ad0b1a95e407f2b03b5dc49a953170432ab1df6c8aaf3b982239e3); no se versiona."
+    },
+    {
+      "id": "2020-rdl-importe",
+      "value": 16500.0,
+      "unit": "millones de euros (préstamo concedido)",
+      "period": "2020",
+      "source": {
+        "title": "Real Decreto-ley 19/2020, de 26 de mayo, por el que se adoptan medidas complementarias en materia agraria, científica, económica, de empleo y Seguridad Social y tributarias para paliar los efectos del COVID-19",
+        "publisher": "Boletín Oficial del Estado (BOE)",
+        "url": "https://www.boe.es/buscar/doc.php?id=BOE-A-2020-5315"
+      },
+      "fetchedAt": "2026-12-11",
+      "confidence": "alta",
+      "quote": "se concede un préstamo a la Tesorería General de la Seguridad Social por importe de 16.500.000.000 de euros",
+      "location": "Artículo 11. Préstamo a la Tesorería General de la Seguridad Social, apartado 1",
+      "notes": "A diferencia de las leyes de presupuestos, el real decreto-ley concede el préstamo directamente, no autoriza al Gobierno a concederlo. Texto comprobado en el XML del BOE descargado en la sesión de la fase RM2 (sha256 5075e59e2f007e121819d684f44326fa6bb93b29ddc4650790359575452c4535); no se versiona."
+    },
+    {
+      "id": "2020-rdl-plazo-maximo-anios",
+      "value": 10,
+      "unit": "años a partir del 1 de enero de 2021",
+      "period": "2020",
+      "source": {
+        "title": "Real Decreto-ley 19/2020, de 26 de mayo, por el que se adoptan medidas complementarias en materia agraria, científica, económica, de empleo y Seguridad Social y tributarias para paliar los efectos del COVID-19",
+        "publisher": "Boletín Oficial del Estado (BOE)",
+        "url": "https://www.boe.es/buscar/doc.php?id=BOE-A-2020-5315"
+      },
+      "fetchedAt": "2026-12-11",
+      "confidence": "alta",
+      "quote": "El citado préstamo no devengará intereses, y su cancelación se producirá en un plazo máximo de diez años a partir del 1 de enero de 2021",
+      "location": "Artículo 11. Préstamo a la Tesorería General de la Seguridad Social, apartado 1",
+      "notes": "Texto comprobado en el XML del BOE descargado en la sesión de la fase RM2 (sha256 5075e59e2f007e121819d684f44326fa6bb93b29ddc4650790359575452c4535); no se versiona."
+    },
+    {
+      "id": "2020-rdl-tipo-interes",
+      "value": 0,
+      "unit": "% (no devenga intereses)",
+      "period": "2020",
+      "source": {
+        "title": "Real Decreto-ley 19/2020, de 26 de mayo, por el que se adoptan medidas complementarias en materia agraria, científica, económica, de empleo y Seguridad Social y tributarias para paliar los efectos del COVID-19",
+        "publisher": "Boletín Oficial del Estado (BOE)",
+        "url": "https://www.boe.es/buscar/doc.php?id=BOE-A-2020-5315"
+      },
+      "fetchedAt": "2026-12-11",
+      "confidence": "alta",
+      "quote": "El citado préstamo no devengará intereses, y su cancelación se producirá en un plazo máximo de diez años a partir del 1 de enero de 2021",
+      "location": "Artículo 11. Préstamo a la Tesorería General de la Seguridad Social, apartado 1",
+      "notes": "Texto comprobado en el XML del BOE descargado en la sesión de la fase RM2 (sha256 5075e59e2f007e121819d684f44326fa6bb93b29ddc4650790359575452c4535); no se versiona."
+    }
+  ]
+}

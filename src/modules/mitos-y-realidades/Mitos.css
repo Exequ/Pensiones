@@ -135,3 +135,9 @@
 .mito-resumen p + p {
   margin-top: var(--espacio-2);
 }
+
+/* Fase RM2: la frase destacada de una conclusión (<strong>), en tinta y con peso semi. */
+.mito-enfasis {
+  font-weight: var(--peso-semi);
+  color: var(--color-tinta);
+}

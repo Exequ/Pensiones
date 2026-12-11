@@ -9,6 +9,8 @@ import pibJson from '../../../data/macro/pib-ine.json';
 import desembolsoJson from '../../../data/parametros/fondo-reserva-desembolso-maximo.json';
 import meiDestinoJson from '../../../data/parametros/mei-destino.json';
 import prestamosLeyesJson from '../../../data/parametros/prestamos-estado-seguridad-social.json';
+import prestamosLeyes2017Json from '../../../data/parametros/prestamos-estado-seguridad-social-2017-2020.json';
+import consolidacionJson from '../../../data/sistema/consolidacion-administraciones-publicas.json';
 import prestamosPlazoJson from '../../../data/parametros/prestamos-plazo-ampliado-2026.json';
 import deudaJson from '../../../data/sistema/deuda-pde-seguridad-social.json';
 import contraste2025Csv from '../../../data/sistema/liquidacion-ss-2025-contraste.csv?raw';
@@ -221,6 +223,10 @@ export interface DatosHucha {
   readonly prestamosLeyes: Readonly<Record<string, DatoCargado>>;
   /** Nuevo plazo de cancelación de préstamos antiguos (RDL 3/2026). */
   readonly prestamosPlazo: Readonly<Record<string, DatoCargado>>;
+  /** Importe, plazo e intereses de los préstamos de las normas de 2017, 2018 y 2020 (fase RM2). */
+  readonly prestamosLeyes2017: Readonly<Record<string, DatoCargado>>;
+  /** Sector S.13 y consolidación de la deuda entre subsectores, según Eurostat (fase RM2). */
+  readonly consolidacion: Readonly<Record<string, DatoCargado>>;
 }
 
 /** Indexa los datos sueltos de un fichero por `id`. */
@@ -433,6 +439,8 @@ export const datosHucha = memorizar((): DatosHucha => {
     trlgss: datosPorId(validarArchivo(trlgssJson)),
     prestamosLeyes: datosPorId(validarArchivo(prestamosLeyesJson)),
     prestamosPlazo: datosPorId(validarArchivo(prestamosPlazoJson)),
+    prestamosLeyes2017: datosPorId(validarArchivo(prestamosLeyes2017Json)),
+    consolidacion: datosPorId(validarArchivo(consolidacionJson)),
   };
 });
 

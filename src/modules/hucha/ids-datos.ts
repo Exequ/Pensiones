@@ -34,6 +34,7 @@ export const ID = {
   plazoApartado1: 'apartado-1-importe',
   plazoApartado2: 'apartado-2-importe',
   plazoApartado3: 'apartado-3-importe',
+  plazoApartado1Anios: 'apartado-1-plazo-anios',
 } as const;
 
 /** Identificadores de la Declaración del Tribunal de Cuentas sobre la CGE de 2023 (Fase 5-A3). */
@@ -79,3 +80,15 @@ export const ROTULO_FUENTE = {
 
 /** Ficheros de /data que citan las definiciones y llevan un año en el nombre. */
 export const FICHERO_PLAZO_AMPLIADO = 'parametros/prestamos-plazo-ampliado-2026.json';
+
+/** Sufijos de los datos de condiciones de cada norma de préstamos (fase RM2). */
+export const ID_CONDICIONES = {
+  interes: '-tipo-interes',
+  plazo: '-plazo-maximo-anios',
+} as const;
+
+/** Datos de la regla de consolidación de las Administraciones Públicas (Eurostat, fase RM2). */
+export const ID_CONSOLIDACION = {
+  sector: 'sector-s13-subsectores',
+  deuda: 'deuda-consolidada-entre-subsectores',
+} as const;

@@ -1,0 +1,207 @@
+/**
+ * Cálculos de la fase RM2 para las tarjetas de «Mitos y realidades» sobre la hucha, los cotizantes y
+ * el déficit: peso del MEI en las dotaciones al Fondo de Reserva, cotizaciones frente al gasto en
+ * pensiones contributivas, afiliados necesarios por pensionista y préstamos devueltos.
+ *
+ * Lógica pura, sin React ni DOM. Cada función recibe series ya cargadas de /data y devuelve
+ * magnitudes; la interfaz solo las formatea.
+ */
+import { valorEn, type PuntoAnual } from './series-historicas.ts';
+
+/** Fila anual del Fondo de Reserva con las dotaciones del año (totales y con cargo al MEI). */
+export interface FilaDotacion {
+  readonly anio: number;
+  readonly dotaciones: number | null;
+  readonly dotacionesMei: number | null;
+}
+
+export interface PesoMeiAnio {
+  readonly anio: number;
+  readonly dotaciones: number;
+  readonly mei: number;
+  /** Parte de las dotaciones del año que procede del MEI (fracción, de 0 a 1). */
+  readonly peso: number;
+}
+
+export interface PesoMei {
+  readonly anios: readonly PesoMeiAnio[];
+  readonly desde: number;
+  readonly hasta: number;
+  readonly dotaciones: number;
+  readonly mei: number;
+  /** Parte de las dotaciones acumuladas del periodo que procede del MEI (fracción). */
+  readonly peso: number;
+}
+
+/**
+ * Peso del MEI en las dotaciones al Fondo de Reserva desde el primer año con dotación del MEI
+ * (o desde `desde`, si se indica). Solo cuenta años con las dos cifras y dotación positiva.
+ */
+export function pesoMeiEnDotaciones(filas: readonly FilaDotacion[], desde?: number): PesoMei {
+  const inicio =
+    desde ??
+    Math.min(
+      ...filas.filter((f) => (f.dotacionesMei ?? 0) > 0).map((f) => f.anio),
+      Number.POSITIVE_INFINITY,
+    );
+  if (!Number.isFinite(inicio)) throw new Error('No hay dotaciones del MEI en la serie');
+  const anios: PesoMeiAnio[] = filas
+    .filter(
+      (f): f is FilaDotacion & { dotaciones: number; dotacionesMei: number } =>
+        f.anio >= inicio && f.dotaciones !== null && f.dotacionesMei !== null && f.dotaciones > 0,
+    )
+    .map((f) => ({
+      anio: f.anio,
+      dotaciones: f.dotaciones,
+      mei: f.dotacionesMei,
+      peso: f.dotacionesMei / f.dotaciones,
+    }))
+    .sort((a, b) => a.anio - b.anio);
+  const primero = anios[0];
+  const ultimo = anios.at(-1);
+  if (primero === undefined || ultimo === undefined) {
+    throw new Error('No hay años con dotaciones desde el primer año del MEI');
+  }
+  const dotaciones = anios.reduce((a, f) => a + f.dotaciones, 0);
+  const mei = anios.reduce((a, f) => a + f.mei, 0);
+  return {
+    anios,
+    desde: primero.anio,
+    hasta: ultimo.anio,
+    dotaciones,
+    mei,
+    peso: mei / dotaciones,
+  };
+}
+
+/**
+ * Años del intervalo [desde, hasta] sin disposiciones del Fondo (disposición del año nula). Un año sin
+ * dato no cuenta como año sin disposiciones.
+ */
+export function aniosSinDisposiciones(
+  filas: readonly { readonly anio: number; readonly disposiciones: number | null }[],
+  desde: number,
+  hasta: number,
+): number[] {
+  return filas
+    .filter((f) => f.anio >= desde && f.anio <= hasta && f.disposiciones === 0)
+    .map((f) => f.anio)
+    .sort((a, b) => a - b);
+}
+
+/** Último año, desde el principio de la serie, con una disposición distinta de cero, o `null`. */
+export function ultimoAnioConDisposicion(
+  filas: readonly { readonly anio: number; readonly disposiciones: number | null }[],
+): number | null {
+  const conDisposicion = filas.filter((f) => f.disposiciones !== null && f.disposiciones !== 0);
+  return conDisposicion.length === 0 ? null : Math.max(...conDisposicion.map((f) => f.anio));
+}
+
+export interface CotizacionesFrenteAGasto {
+  readonly anio: number;
+  /** Cotizaciones sociales del año, millones de euros. */
+  readonly cotizaciones: number;
+  /** Gasto en pensiones contributivas del año (con el complemento a mínimos), millones de euros. */
+  readonly gasto: number;
+  /** Cotizaciones menos gasto, millones de euros al año (negativo: las cotizaciones no alcanzan). */
+  readonly diferencia: number;
+  /** Diferencia sobre el PIB del año (fracción), o `null` si no hay PIB de ese año. */
+  readonly diferenciaPib: number | null;
+  /** Cotizaciones sobre el gasto (fracción). */
+  readonly cobertura: number;
+}
+
+/** Cotizaciones menos gasto en pensiones contributivas de un año, y su peso sobre el PIB. */
+export function cotizacionesFrenteAGasto(
+  cotizaciones: readonly PuntoAnual[],
+  gasto: readonly PuntoAnual[],
+  pib: readonly PuntoAnual[],
+  anio: number,
+): CotizacionesFrenteAGasto {
+  const c = valorEn(cotizaciones, anio);
+  const g = valorEn(gasto, anio);
+  if (c === undefined || g === undefined) {
+    throw new Error(`Faltan cotizaciones o gasto de ${String(anio)}`);
+  }
+  const p = valorEn(pib, anio);
+  const diferencia = c - g;
+  return {
+    anio,
+    cotizaciones: c,
+    gasto: g,
+    diferencia,
+    diferenciaPib: p === undefined ? null : diferencia / p,
+    cobertura: c / g,
+  };
+}
+
+/** Último año en que están todas las series (o `null`). */
+export function ultimoAnioComun(...series: readonly (readonly PuntoAnual[])[]): number | null {
+  const conjuntos = series.map((s) => new Set(s.map((p) => p.anio)));
+  const candidatos = (series[0] ?? [])
+    .map((p) => p.anio)
+    .filter((a) => conjuntos.every((c) => c.has(a)));
+  return candidatos.length === 0 ? null : Math.max(...candidatos);
+}
+
+export interface RatioNecesaria {
+  readonly anio: number;
+  /** Cotización anual media por afiliado: cotizaciones entre afiliados medios del año (euros). */
+  readonly cotizacionPorAfiliado: number;
+  /** Afiliados necesarios para que las cotizaciones igualen el gasto: gasto entre cotización media. */
+  readonly afiliadosNecesarios: number;
+  /** Afiliados necesarios por pensionista. */
+  readonly necesaria: number;
+}
+
+/**
+ * Afiliados por pensionista que harían falta para que las cotizaciones cubrieran el gasto en
+ * pensiones contributivas, con la cotización anual media por afiliado del año:
+ * afiliados necesarios = gasto / (cotizaciones / afiliados medios); ratio = afiliados necesarios /
+ * pensionistas. Las cotizaciones y el gasto, en millones de euros; afiliados y pensionistas, en
+ * personas (o altas).
+ */
+export function ratioNecesaria(entrada: {
+  readonly anio: number;
+  readonly cotizaciones: number;
+  readonly gasto: number;
+  readonly afiliadosMedios: number;
+  readonly pensionistas: number;
+}): RatioNecesaria {
+  const { anio, cotizaciones, gasto, afiliadosMedios, pensionistas } = entrada;
+  if (cotizaciones <= 0 || afiliadosMedios <= 0 || pensionistas <= 0) {
+    throw new Error('Cotizaciones, afiliados y pensionistas deben ser positivos');
+  }
+  const cotizacionPorAfiliado = (cotizaciones * 1e6) / afiliadosMedios;
+  const afiliadosNecesarios = (gasto * 1e6) / cotizacionPorAfiliado;
+  return {
+    anio,
+    cotizacionPorAfiliado,
+    afiliadosNecesarios,
+    necesaria: afiliadosNecesarios / pensionistas,
+  };
+}
+
+/**
+ * Importe devuelto de unos préstamos a una fecha: suma de lo concedido menos el saldo pendiente
+ * (millones de euros). Cero significa que el saldo es igual a todo lo concedido.
+ */
+export function prestamosDevueltos(concedidos: readonly number[], saldo: number): number {
+  const total = concedidos.reduce((a, v) => a + v, 0);
+  const devuelto = Math.round((total - saldo) * 10) / 10;
+  return devuelto === 0 ? 0 : devuelto;
+}
+
+/**
+ * Saldo no financiero sin las transferencias del Estado: saldo menos transferencias, año a año (las
+ * transferencias son un ingreso no financiero del saldo).
+ */
+export function saldoSinTransferencias(
+  saldo: readonly PuntoAnual[],
+  transferencias: readonly PuntoAnual[],
+): PuntoAnual[] {
+  return saldo.flatMap((p) => {
+    const t = valorEn(transferencias, p.anio);
+    return t === undefined ? [] : [{ anio: p.anio, valor: p.valor - t }];
+  });
+}
