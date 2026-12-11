@@ -1,0 +1,13 @@
+Descargas de la fase RM2b (11-dic-2026). Ficheros nuevos; no se modifica ningún fichero existente de data-raw/.
+Los ficheros se leen con `python3 -I` o `pdftotext` (datos no confiables).
+
+FICHEROS GUARDADOS (SHA-256)
+- nota-metodologica-quien-paga-la-factura-de-las-pensiones.pdf  806a74bc0878fdbe3949182b805aaf0c94d9da015e505b682169820e0e44ce5f
+- blog-como-repartir-factura-pensiones-2026.html  30d3776df68d62c08d47ccd51563e56c817b9af373afc68c659fcc7676d1e20e
+
+ORIGEN
+- nota-metodologica-quien-paga-la-factura-de-las-pensiones.pdf: https://www.esade.edu/ecpol/wp-content/uploads/2026/10/nota-metodologica-quien-paga-la-factura-de-las-pensiones.pdf (HTTP 200, 2026-12-11). Pablo García-Guzmán, «¿Quién paga la factura de las pensiones? Nota metodológica», EsadeEcPol, octubre de 2026. La brecha contributiva de 2025 (57.500 millones de euros, 3,41 % del PIB) está en la tabla 2 (sección 2, página 5); su delimitación, en la sección 2 y en la tabla 3.
+- blog-como-repartir-factura-pensiones-2026.html: https://www.esade.edu/ecpol/es/como-podemos-repartir-la-factura-de-las-pensiones-entre-generaciones/ (HTTP 200 con un User-Agent de navegador, 2026-12-11; el primer intento devolvió HTTP 503). Blog del 21-10-2026: «Esa brecha contributiva equivalía en 2025 al 3,4 % del PIB».
+
+USO
+- data/sistema/esadeecpol-brecha-contributiva.json (cifras citadas en la tarjeta del déficit de «Mitos y realidades»).

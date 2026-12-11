@@ -125,6 +125,49 @@ test.describe('página «Mitos y realidades»', () => {
     expect(await axe(page, '#hucha-vaciada .mito-resumen')).toEqual([]);
   });
 
+  test('hucha: «cotización» va en negrita y subrayada y abre el recuadro con la pregunta del usuario', async ({
+    page,
+  }) => {
+    await abrirPagina(page);
+    const boton = page.locator('#hucha-vaciada .mito-resumen button.palabra-nota-boton');
+    await expect(boton).toHaveCount(1);
+    await expect(boton).toHaveText('cotización');
+    const estilo = await boton.evaluate((e) => ({
+      peso: Number(getComputedStyle(e).fontWeight),
+      pesoParrafo: Number(getComputedStyle(e.closest('p') ?? e).fontWeight),
+      subrayado: getComputedStyle(e).textDecorationLine,
+    }));
+    expect(estilo.peso).toBeGreaterThan(estilo.pesoParrafo);
+    expect(estilo.subrayado).toContain('underline');
+    const idCaja = (await boton.getAttribute('aria-controls')) ?? '';
+    const caja = page.locator(`[id="${idCaja}"]`);
+    await expect(caja).toBeHidden();
+    // Pasar el ratón (en escritorio) o pulsar (en móvil) abre el recuadro.
+    if ((page.viewportSize()?.width ?? 0) > 960) {
+      await boton.hover();
+      await expect(caja).toBeVisible();
+      await page.mouse.move(0, 0);
+      await expect(caja).toBeHidden();
+    }
+    await boton.click();
+    await expect(boton).toHaveAttribute('aria-expanded', 'true');
+    await expect(caja).toBeVisible();
+    await expect(caja).toHaveText(
+      '¿Una cotización adicional que no genera derecho a prestaciones, se puede considerar realmente una cotización, o se parece más a un impuesto?',
+    );
+    // El recuadro cabe en la ventana.
+    const caja_ = await caja.boundingBox();
+    expect(caja_?.x ?? -1).toBeGreaterThanOrEqual(0);
+    expect((caja_?.x ?? 0) + (caja_?.width ?? 0)).toBeLessThanOrEqual(
+      page.viewportSize()?.width ?? 0,
+    );
+    expect(await axe(page, '#hucha-vaciada .mito-resumen')).toEqual([]);
+    await boton.focus();
+    await page.keyboard.press('Escape');
+    await page.mouse.move(0, 0);
+    await expect(caja).toBeHidden();
+  });
+
   test('el enlace a los préstamos lleva al apartado de «La hucha» y le da el foco', async ({
     page,
   }) => {
@@ -152,15 +195,36 @@ test.describe('página «Mitos y realidades»', () => {
     await page.keyboard.press('Enter');
     await expect(plegable).toHaveAttribute('open', '');
     await expect(plegable.locator('p').first()).toBeVisible();
+    // Fase RM2b: las dos delimitaciones anteriores, como variantes.
+    await expect(plegable.locator('li')).toHaveCount(2);
+    await expect(
+      page.locator('#menos-cotizantes-por-pensionista .mito-resumen > p').nth(1),
+    ).toContainText('cotizaciones que dan derecho a pensión');
+    expect(await axe(page, '#menos-cotizantes-por-pensionista .mito-resumen')).toEqual([]);
   });
 
-  test('déficit: la respuesta da millones de euros al año y el PIB, y enlaza «Escala del gasto»', async ({
+  test('déficit: la respuesta da la brecha contributiva, EsadeEcPol y las transferencias, y enlaza «Escala del gasto»', async ({
     page,
   }) => {
     await abrirPagina(page);
     const tarjeta = page.locator('#sistema-en-deficit');
-    await expect(tarjeta.locator('.mito-resumen')).toContainText('millones de euros al año');
-    await expect(tarjeta.locator('.mito-resumen')).toContainText('del PIB');
+    const resumen = tarjeta.locator('.mito-resumen');
+    await expect(resumen).toContainText('brecha contributiva');
+    await expect(resumen).toContainText('millones de euros al año');
+    await expect(resumen).toContainText('del PIB');
+    await expect(resumen).toContainText('cálculo de la web');
+    await expect(resumen).toContainText('Según EsadeEcPol');
+    await expect(resumen).toContainText('gasto no contributivo');
+    await expect(resumen).toContainText('Clases Pasivas');
+    await expect(resumen).not.toContainText('presupuestario no financiero');
+    // Los saldos oficiales y la variante de perímetro estrecho están plegados.
+    const detalle = tarjeta.locator('details.mito-detalle');
+    await expect(detalle).not.toHaveAttribute('open', '');
+    await expect(detalle.getByText('Variante de perímetro estrecho').first()).toBeHidden();
+    await detalle.locator('summary').first().click();
+    await expect(detalle.getByText('Variante de perímetro estrecho').first()).toBeVisible();
+    await expect(detalle).toContainText('Saldo presupuestario no financiero');
+    expect(await axe(page, '#sistema-en-deficit')).toEqual([]);
     const enlace = tarjeta.locator('.mito-enlaces a[href="#/escala-del-gasto"]');
     await expect(enlace).toHaveCount(1);
     await enlace.click();

@@ -1,12 +1,14 @@
 import { describe, expect, it } from 'vitest';
 import {
   aniosSinDisposiciones,
+  brechaContributiva,
   cotizacionesFrenteAGasto,
   pesoMeiEnDotaciones,
   prestamosDevueltos,
   ratioNecesaria,
   saldoSinTransferencias,
   ultimoAnioComun,
+  transferenciasFrenteABrecha,
   ultimoAnioConDisposicion,
 } from './financiacion-calculos';
 
@@ -117,5 +119,48 @@ describe('préstamos y saldo', () => {
         [{ anio: 1, valor: 10 }],
       ),
     ).toEqual([{ anio: 1, valor: -15 }]);
+  });
+});
+
+describe('brechaContributiva', () => {
+  const entrada = {
+    anio: 2025,
+    cotizacionesSeguridadSocial: 1000,
+    mei: 30,
+    ceseActividadCotizaciones: 5,
+    cuotaDerechosPasivos: 10,
+    pensionesSeguridadSocial: 900,
+    pensionesClasesPasivas: 150,
+    incapacidadTemporal: 100,
+    subsidiosYOtras: 140,
+    ceseActividadGasto: 2,
+    pib: 10000,
+  };
+  it('resta MEI y cese de las cotizaciones y cese e incapacidad temporal del resto', () => {
+    const r = brechaContributiva(entrada);
+    expect(r.cotizacionesConDerecho).toBe(965);
+    expect(r.ingresos).toBe(975);
+    expect(r.restoPrestaciones).toBe(38);
+    expect(r.gasto).toBe(900 + 150 + 100 + 38);
+    expect(r.brecha).toBe(1188 - 975);
+    expect(r.brechaPib).toBeCloseTo(213 / 10000, 12);
+    expect(r.cobertura).toBeCloseTo(975 / 1188, 12);
+  });
+  it('la brecha es la suma de la parte de la Seguridad Social y la de Clases Pasivas', () => {
+    const r = brechaContributiva(entrada);
+    expect(r.brechaClasesPasivas).toBe(140);
+    expect(r.brechaSeguridadSocial).toBe(1038 - 965);
+    expect(r.brechaSeguridadSocial + r.brechaClasesPasivas).toBeCloseTo(r.brecha, 12);
+  });
+  it('falla sin PIB', () => {
+    expect(() => brechaContributiva({ ...entrada, pib: 0 })).toThrow();
+  });
+});
+
+describe('transferenciasFrenteABrecha', () => {
+  it('resta el gasto no contributivo de las transferencias y compara con la brecha', () => {
+    const r = transferenciasFrenteABrecha(100, 40, 75);
+    expect(r.restantes).toBe(60);
+    expect(r.brechaTrasTransferencias).toBe(15);
   });
 });

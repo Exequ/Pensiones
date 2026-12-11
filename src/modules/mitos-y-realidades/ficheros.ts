@@ -24,6 +24,9 @@ export const FICHEROS_MITOS = [
   'data/normativa/revalorizacion-2011-regla.json',
   'data/parametros/revalorizacion-general.json',
   'data/parametros/revalorizacion-regla.json',
+  'data/sistema/clases-pasivas-estado.json',
+  'data/sistema/esadeecpol-brecha-contributiva.json',
+  'data/normativa/trlgss-financiacion.json',
 ] as const;
 
 /**

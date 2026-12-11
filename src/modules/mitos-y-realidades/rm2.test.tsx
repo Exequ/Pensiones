@@ -2,9 +2,11 @@
  * Fase RM2: revisión de las tarjetas de la hucha, de los cotizantes y del déficit. Los cálculos nuevos
  * se comprueban contra los ficheros de /data leídos aquí por separado, no contra el propio módulo.
  */
-import { render } from '@testing-library/react';
+import { fireEvent, render } from '@testing-library/react';
 import pibJson from '../../../data/macro/pib-ine.json';
 import afiliacionJson from '../../../data/sistema/afiliacion-anual.json';
+import clasesPasivasJson from '../../../data/sistema/clases-pasivas-estado.json';
+import esadeJson from '../../../data/sistema/esadeecpol-brecha-contributiva.json';
 import deficitJson from '../../../data/sistema/deficit-presupuestario-seguridad-social.json';
 import ejecucionCsv from '../../../data/sistema/presupuesto-ss-ejecucion.csv?raw';
 import fondoCsv from '../../../data/sistema/fondo-reserva-anual.csv?raw';
@@ -16,6 +18,7 @@ import { formatearNumero } from '../../engine/formato';
 import { ANCLA_PRESTAMOS_PRACTICA } from '../hucha/apartados';
 import { datosMitos } from './datos-mitos';
 import MitosYRealidades from './Pagina';
+import { PREGUNTA_DEL_USUARIO_MEI } from './textos-usuario';
 
 interface Serie {
   readonly id: string;
@@ -107,8 +110,16 @@ describe('fase RM2: cálculos contra los datos', () => {
     const c = datosMitos().cotizantes;
     const anio = c.necesaria.anio;
     const cot = ejecucion(anio, 'ingresos', '1. COTIZACIONES SOCIALES');
-    const gasto =
-      ejecucion(anio, 'gastos-cap4', 'SUMA DE PENSIONES') +
+    const mei = ejecucion(anio, 'ingresos-cap1-cap4', 'MECANISMO DE EQUIDAD INTERGENERACIONAL');
+    const cese = ejecucion(anio, 'ingresos-cap1-cap4', 'CESE ACTIVIDAD TRABAJADORES AUTÓNOMOS');
+    const atep = ejecucion(
+      anio,
+      'ingresos-cap1-cap4',
+      'ACCIDENTES TRABAJO ENFERMEDADES PROFESIONALES',
+    );
+    const pensiones = ejecucion(anio, 'gastos-cap4', 'SUMA DE PENSIONES');
+    const conMinimos =
+      pensiones +
       ejecucion(anio, 'gastos-cap4-no-contributivas', 'COMPL. A MÍNIMOS PENSIONES CONTRIBUTIVAS');
     const afiliados =
       serie('data/sistema/afiliacion-anual.json', 'media-anual-total-sistema').get(anio) ??
@@ -116,8 +127,17 @@ describe('fase RM2: cálculos contra los datos', () => {
     const pensionistas =
       serie('data/sistema/pensionistas-pensiones-historico.json', 'pensionistas').get(anio) ??
       Number.NaN;
-    const necesaria = gasto / (cot / afiliados) / pensionistas;
-    expect(c.necesaria.necesaria).toBeCloseTo(necesaria, 10);
+    const ratio = (cotizaciones: number, gasto: number) =>
+      gasto / (cotizaciones / afiliados) / pensionistas;
+    // Principal (RM2b): cotizaciones sin MEI ni cese frente a las pensiones sin complemento a mínimos.
+    expect(c.necesaria.necesaria).toBeCloseTo(ratio(cot - mei - cese, pensiones), 10);
+    expect(c.cotizacionesConDerecho).toBeCloseTo(cot - mei - cese, 6);
+    // Variantes del desplegable (las de la fase RM2).
+    expect(c.necesariaTodas.necesaria).toBeCloseTo(ratio(cot, conMinimos), 10);
+    expect(c.necesariaRegimenes.necesaria).toBeCloseTo(
+      ratio(cot - atep - cese - mei, conMinimos),
+      10,
+    );
     expect(c.actual).toBeCloseTo(
       serie(
         'data/sistema/relacion-afiliados-pensiones.json',
@@ -125,8 +145,68 @@ describe('fase RM2: cálculos contra los datos', () => {
       ).get(anio) ?? Number.NaN,
       10,
     );
-    // La variante sin accidentes de trabajo, cese de actividad ni MEI necesita más afiliados.
-    expect(c.necesariaSinOtras?.necesaria ?? 0).toBeGreaterThan(c.necesaria.necesaria);
+    // Variante «regímenes»: sin accidentes de trabajo, cese de actividad ni MEI, más afiliados.
+    expect(c.necesariaRegimenes.necesaria).toBeGreaterThan(c.necesariaTodas.necesaria);
+  });
+
+  it('brecha contributiva: Seguridad Social (ejecución) y Clases Pasivas (IGAE), contra los datos', () => {
+    const b = datosMitos().saldo.brecha;
+    const a = b.anio;
+    const cot = ejecucion(a, 'ingresos', '1. COTIZACIONES SOCIALES');
+    const mei = ejecucion(a, 'ingresos-cap1-cap4', 'MECANISMO DE EQUIDAD INTERGENERACIONAL');
+    const ceseCot = ejecucion(a, 'ingresos-cap1-cap4', 'CESE ACTIVIDAD TRABAJADORES AUTÓNOMOS');
+    const pensiones = ejecucion(a, 'gastos-cap4', 'SUMA DE PENSIONES');
+    const it_ = ejecucion(a, 'gastos-cap4', 'INCAPACIDAD TEMPORAL');
+    const subsidios = ejecucion(a, 'gastos-cap4', 'SUMA DE SUBSIDIOS Y OTRAS PRESTACIONES');
+    const ceseGasto =
+      ejecucion(a, 'gastos-cap4', 'PRESTACIÓN + CUOTAS CESE ACTIVIDAD (*)') +
+      ejecucion(a, 'gastos-cap4', 'PRESTACIÓN + CUOTAS CESE ACTIVIDAD DERIVADO DANA 2024');
+    const cp = (id: string) => {
+      const x = clasesPasivasJson.data.find((y) => y.id === id);
+      if (!x || x.period !== String(a)) throw new Error(`Falta ${id}`);
+      return x.value;
+    };
+    const pensionesCp = cp('pensiones-clases-pasivas-2025');
+    const cuota = cp('cuota-derechos-pasivos-2025');
+    const gasto = pensiones + pensionesCp + it_ + (subsidios - it_ - ceseGasto);
+    const ingresos = cot - mei - ceseCot + cuota;
+    const pib = serie('data/macro/pib-ine.json', 'pib-corriente').get(a) ?? Number.NaN;
+    expect(b.gasto).toBeCloseTo(gasto, 6);
+    expect(b.ingresos).toBeCloseTo(ingresos, 6);
+    expect(b.brecha).toBeCloseTo(gasto - ingresos, 6);
+    expect(b.brechaPib).toBeCloseTo((gasto - ingresos) / pib, 12);
+    expect(b.brechaSeguridadSocial + b.brechaClasesPasivas).toBeCloseTo(b.brecha, 6);
+    expect(b.brechaClasesPasivas).toBeCloseTo(pensionesCp - cuota, 6);
+    // La cifra de EsadeEcPol es la del dato, no la de la web.
+    const esade = datosMitos().saldo.esade.brechaMillones.valor;
+    expect(esade).toBe(
+      esadeJson.data.find((x) => x.id === 'brecha-2025-millones')?.value ?? Number.NaN,
+    );
+  });
+
+  it('transferencias del Estado: gasto no contributivo, resto y brecha de la Seguridad Social', () => {
+    const s = datosMitos().saldo;
+    const a = s.brecha.anio;
+    const total = ejecucion(a, 'gastos-cap4-no-contributivas', 'TOTAL');
+    const minimos = ejecucion(
+      a,
+      'gastos-cap4-no-contributivas',
+      'COMPL. A MÍNIMOS PENSIONES CONTRIBUTIVAS',
+    );
+    const tr =
+      serie(
+        'data/sistema/deficit-presupuestario-seguridad-social.json',
+        'transferencias-estado-corrientes',
+      ).get(a) ?? Number.NaN;
+    expect(s.reparto.transferencias).toBeCloseTo(tr, 6);
+    expect(s.reparto.gastoNoContributivo).toBeCloseTo(total, 6);
+    expect(s.reparto.restantes).toBeCloseTo(tr - total, 6);
+    expect(s.noContributivo.complementoMinimos).toBeCloseTo(minimos, 6);
+    expect(
+      s.noContributivo.complementoMinimos +
+        s.noContributivo.pensionesNoContributivas +
+        s.noContributivo.resto,
+    ).toBeCloseTo(total, 6);
   });
 
   it('a fin del año de la declaración, la deuda con el Estado es todo lo prestado: no se ha devuelto nada', () => {
@@ -152,7 +232,21 @@ describe('fase RM2: texto visible de las tarjetas', () => {
     const texto = resumen?.textContent ?? '';
     expect(texto).toMatch(/^No está vacía, pero cubre muy poco\./);
     expect(texto).toContain('no genera derecho a prestaciones');
-    expect(texto).toContain('¿Una cotización adicional que no genera derecho a prestaciones, es');
+    // Fase RM2b: la pregunta del usuario, literal, en el recuadro de la palabra «cotización».
+    const boton = resumen?.querySelector('button.palabra-nota-boton');
+    expect(boton?.textContent).toBe('cotización');
+    expect(boton?.getAttribute('aria-expanded')).toBe('false');
+    const caja = resumen?.querySelector(
+      `#${CSS.escape(boton?.getAttribute('aria-controls') ?? '')}`,
+    );
+    expect(caja?.textContent).toBe(PREGUNTA_DEL_USUARIO_MEI);
+    expect(caja?.hasAttribute('hidden')).toBe(true);
+    expect(PREGUNTA_DEL_USUARIO_MEI).toBe(
+      '¿Una cotización adicional que no genera derecho a prestaciones, se puede considerar realmente una cotización, o se parece más a un impuesto?',
+    );
+    // Ya no es un párrafo propio.
+    const parrafos = [...(resumen?.querySelectorAll(':scope > p') ?? [])];
+    expect(parrafos.some((p) => p.textContent.startsWith('¿'))).toBe(false);
     expect(texto).toMatch(/no lo cubre el Fondo, sino el Estado/);
     const enlace = [...(resumen?.querySelectorAll('a') ?? [])].find((a) =>
       /La hucha/.test(a.textContent),
@@ -177,16 +271,33 @@ describe('fase RM2: texto visible de las tarjetas', () => {
     expect(plegable?.hasAttribute('open')).toBe(false);
   });
 
-  it('el déficit responde en millones de euros al año y en % del PIB; los tres saldos van plegados', () => {
+  it('el déficit responde con la brecha contributiva, EsadeEcPol y las transferencias; los tres saldos van plegados', () => {
     const t = pintar().container.querySelector('#sistema-en-deficit');
-    const resumen = t?.querySelector('.mito-resumen')?.textContent ?? '';
-    expect(resumen).toMatch(/^Sí: las cotizaciones no alcanzan/);
-    expect(resumen).toContain('millones de euros al año');
-    expect(resumen).toContain('del PIB');
-    expect(resumen).toContain('cotizaciones menos gasto en pensiones contributivas');
-    expect(resumen).not.toMatch(/presupuestario no financiero|déficit contributivo/);
+    const parrafos = [...(t?.querySelectorAll('.mito-resumen > p') ?? [])].map(
+      (p) => p.textContent,
+    );
+    const resumen = parrafos.join(' ');
+    const b = datosMitos().saldo.brecha;
+    expect(parrafos[0]).toMatch(/^Sí: las cotizaciones no alcanzan/);
+    expect(parrafos[0]).toContain('brecha contributiva');
+    expect(parrafos[0]?.replace(/\s/g, ' ')).toContain(
+      `${formatearNumero(b.brecha, { decimales: 0 })} millones de euros al año`,
+    );
+    expect(parrafos[0]).toContain('del PIB');
+    expect(parrafos[0]).toContain('cálculo de la web');
+    expect(parrafos[0]).toContain('Según EsadeEcPol');
+    expect(parrafos[1]).toContain('transferencias corrientes del Estado');
+    expect(parrafos[1]).toContain('gasto no contributivo');
+    expect(parrafos[1]).toContain('Clases Pasivas');
+    expect(resumen).not.toMatch(/presupuestario no financiero|déficit contributivo|préstamo/);
     const detalle = t?.querySelector('.mito-detalle')?.textContent ?? '';
-    for (const m of ['Saldo presupuestario no financiero', 'Saldo presupuestario total', 'SEC'])
+    for (const m of [
+      'Saldo presupuestario no financiero',
+      'Saldo presupuestario total',
+      'SEC',
+      'Variante de perímetro estrecho',
+      'No entran',
+    ])
       expect(detalle).toContain(m);
     const destinos = [...(t?.querySelectorAll('.mito-enlaces a') ?? [])].map((a) =>
       a.getAttribute('href'),
@@ -194,5 +305,23 @@ describe('fase RM2: texto visible de las tarjetas', () => {
     expect(destinos).toEqual(
       expect.arrayContaining(['/financiacion-y-deficit', '/escala-del-gasto']),
     );
+  });
+});
+
+describe('fase RM2b: recuadro de la palabra «cotización»', () => {
+  it('se abre y se cierra al pulsar y se cierra con Escape (el paso del ratón lo resuelve el CSS)', () => {
+    const t = pintar().container.querySelector('#hucha-vaciada');
+    const boton = t?.querySelector<HTMLButtonElement>('button.palabra-nota-boton');
+    const caja = t?.querySelector(`#${CSS.escape(boton?.getAttribute('aria-controls') ?? '')}`);
+    if (!boton || !caja) throw new Error('Falta el recuadro');
+    expect(boton.parentElement?.classList.contains('palabra-nota')).toBe(true);
+    fireEvent.click(boton);
+    expect(boton.getAttribute('aria-expanded')).toBe('true');
+    expect(caja.hasAttribute('hidden')).toBe(false);
+    fireEvent.keyDown(boton, { key: 'Escape' });
+    expect(caja.hasAttribute('hidden')).toBe(true);
+    fireEvent.click(boton);
+    fireEvent.click(boton);
+    expect(caja.hasAttribute('hidden')).toBe(true);
   });
 });

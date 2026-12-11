@@ -10700,13 +10700,14 @@
     },
     {
       "id": "web-mitos-rm2-cotizantes-necesaria",
-      "texto": "Para que las cotizaciones pagaran todo el gasto en pensiones contributivas, en 2025 harían falta 2,48 afiliados por pensionista, frente a los 2,31 que hay (cálculo de la web: gasto en pensiones contributivas con el complemento a mínimos, 191.221 millones de euros, entre la cotización anual media por afiliado, 8.172 euros, y entre los 9.438.579 pensionistas de diciembre). Con solo las cotizaciones de los regímenes, sin accidentes de trabajo y enfermedades profesionales, cese de actividad ni MEI, harían falta 2,76.",
-      "ubicacion": "Página «Mitos y realidades»: afirmación 3 (cotizantes por pensionista), conclusión y desplegable «Cómo se calcula» (fase RM2)",
+      "texto": "Para que las cotizaciones que dan derecho a pensión pagaran todo el gasto en pensiones contributivas, en 2025 harían falta 2,44 afiliados por pensionista, frente a los 2,31 que hay (cálculo de la web: pensiones contributivas de la Seguridad Social sin el complemento a mínimos, 182.514 millones de euros, entre la cotización anual media por afiliado sin MEI ni cese de actividad, 7.926 euros, y entre los 9.438.579 pensionistas de diciembre; las cotizaciones de accidentes de trabajo se cuentan porque el gasto incluye las pensiones derivadas de esas contingencias). Con todas las cotizaciones sociales y el gasto con el complemento a mínimos harían falta 2,48; con solo las cotizaciones de los regímenes (sin accidentes de trabajo, cese de actividad ni MEI) y el mismo gasto, 2,76.",
+      "ubicacion": "Página «Mitos y realidades»: afirmación 3 (cotizantes por pensionista), conclusión y desplegable «Cómo se calcula» (fases RM2 y RM2b)",
       "datos": [
         "sistema/deficit-presupuestario-seguridad-social.json#obligaciones-no-financieras",
         "sistema/afiliacion-anual.json#media-anual-total-sistema",
         "sistema/pensionistas-pensiones-historico.json#pensionistas",
-        "sistema/relacion-afiliados-pensiones.json#afiliados-diciembre-por-pensionista"
+        "sistema/relacion-afiliados-pensiones.json#afiliados-diciembre-por-pensionista",
+        "normativa/trlgss-financiacion.json#naturaleza-no-contributiva-minimos"
       ],
       "fuentes": [
         {
@@ -10728,18 +10729,23 @@
           "title": "Pensionistas: serie histórica de pensionistas y pensiones (hoja «Pnes y ptas»)",
           "publisher": "Seguridad Social (Ministerio de Inclusión, Seguridad Social y Migraciones)",
           "url": "https://www.seg-social.es/wps/portal/wss/internet/EstadisticasPresupuestosEstudios/Estadisticas/EST23/26bce586-014b-4c4e-9484-009cee21e271"
+        },
+        {
+          "title": "Real Decreto Legislativo 8/2015, de 30 de octubre, por el que se aprueba el texto refundido de la Ley General de la Seguridad Social (texto consolidado)",
+          "publisher": "Boletín Oficial del Estado (BOE)",
+          "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2015-11724"
         }
       ],
       "fetchedAt": "2026-12-11",
       "estado": "verificada",
       "revisionActuarial": "pendiente",
-      "preguntaActuarial": "La ratio necesaria usa la cotización media de todos los afiliados (cotizaciones sociales del presupuesto, que incluyen accidentes de trabajo, cese de actividad y MEI) y el gasto en pensiones contributivas con el complemento a mínimos; la variante quita esas tres cotizaciones. ¿Es la referencia adecuada, o habría que usar solo la parte del tipo de contingencias comunes imputable a la jubilación y la incapacidad?",
-      "notas": "Cálculo de la web (src/engine/financiacion-calculos.ts, ratioNecesaria). La variante con la parte imputable a la jubilación de M7 no se usa: M7 da esa parte para personas tipo, no para el conjunto de los afiliados (docs/DECISIONES.md, fase RM2). Cotizaciones y gasto: filas de data/sistema/presupuesto-ss-ejecucion.csv (tabla sin identificadores de elemento); se referencia la serie de obligaciones no financieras de la misma fuente."
+      "preguntaActuarial": "La ratio necesaria principal usa las cotizaciones sociales del presupuesto sin MEI ni cese de actividad (con accidentes de trabajo) y el gasto en pensiones contributivas sin el complemento a mínimos; esas cotizaciones financian también la incapacidad temporal y otras prestaciones contributivas. ¿Es la referencia adecuada, o habría que usar solo la parte del tipo de contingencias comunes imputable a la jubilación y la incapacidad?",
+      "notas": "Cálculo de la web (src/engine/financiacion-calculos.ts, ratioNecesaria). Fase RM2b: la cifra principal pasa de 2,48 (todas las cotizaciones y gasto con complemento a mínimos) a 2,44; 2,48 y 2,76 quedan como variantes en el desplegable. La variante con la parte imputable a la jubilación de M7 no se usa: M7 da esa parte para personas tipo, no para el conjunto de los afiliados (docs/DECISIONES.md, fase RM2). Cotizaciones y gasto: filas de data/sistema/presupuesto-ss-ejecucion.csv (tabla sin identificadores de elemento); se referencia la serie de obligaciones no financieras de la misma fuente."
     },
     {
       "id": "web-mitos-rm2-deficit-cotizaciones-gasto",
-      "texto": "Sí: las cotizaciones no alcanzan para pagar las pensiones contributivas. En 2025, las cotizaciones sociales suman 176.794 millones de euros y el gasto en pensiones contributivas (con el complemento a mínimos), 191.221 millones de euros: faltan 14.427 millones de euros al año, el 0,9 % del PIB (cálculo de la web: cotizaciones menos gasto en pensiones contributivas). Ese año, las transferencias corrientes del Estado a la Seguridad Social suman 47.816 millones de euros al año. Las tres medidas oficiales del saldo (presupuestario no financiero, presupuestario total y SEC) son negativas en 2025.",
-      "ubicacion": "Página «Mitos y realidades»: afirmación 5 (déficit), conclusión y tabla de cotizaciones frente a gasto (fase RM2)",
+      "texto": "Variante de perímetro estrecho (desplegable de la tarjeta del déficit): en 2025, las cotizaciones sociales de la Seguridad Social (176.794 millones de euros, MEI y cese de actividad incluidos) menos las pensiones contributivas con el complemento a mínimos (191.221 millones de euros) dan -14.427 millones de euros al año, el -0,9 % del PIB; sin el MEI, -19.362 millones de euros. Deja fuera Clases Pasivas, la incapacidad temporal y el resto de prestaciones contributivas. Las tres medidas oficiales del saldo (presupuestario no financiero, presupuestario total y SEC) son negativas en 2025.",
+      "ubicacion": "Página «Mitos y realidades»: afirmación 5 (déficit), desplegable «Definiciones y límites», «Más detalle», y tabla por año (fase RM2; pasa al desplegable en la fase RM2b)",
       "datos": [
         "sistema/deficit-presupuestario-seguridad-social.json#obligaciones-no-financieras",
         "macro/pib-ine.json#pib-corriente",
@@ -10768,7 +10774,142 @@
       "fetchedAt": "2026-12-11",
       "estado": "verificada",
       "revisionActuarial": "no-requiere",
-      "notas": "Las cotizaciones incluyen las del MEI (4.935 millones de euros en 2025), que van al Fondo de Reserva; sin ellas faltan 19.362 millones de euros. La expresión «cotizaciones menos gasto en pensiones contributivas» describe el cálculo; no es un saldo oficial. Cotizaciones (capítulo 1 de ingresos) y gasto: filas de data/sistema/presupuesto-ss-ejecucion.csv (tabla sin identificadores de elemento); se referencia la serie de obligaciones no financieras de la misma fuente."
+      "notas": "Fase RM2b: deja de ser la cifra principal de la tarjeta (ahora, la brecha contributiva, web-mitos-rm2b-brecha-contributiva). La expresión «cotizaciones menos pensiones contributivas» describe el cálculo; no es un saldo oficial. Cotizaciones (capítulo 1 de ingresos) y gasto: filas de data/sistema/presupuesto-ss-ejecucion.csv (tabla sin identificadores de elemento); se referencia la serie de obligaciones no financieras de la misma fuente."
+    },
+    {
+      "id": "web-mitos-rm2b-brecha-contributiva",
+      "texto": "Sí: las cotizaciones no alcanzan para pagar las prestaciones contributivas. En 2025, la brecha contributiva, el gasto en prestaciones contributivas menos las cotizaciones que dan derecho a ellas, es de 57.506 millones de euros al año, el 3,40 % del PIB (cálculo de la web, con las pensiones de Clases Pasivas). Gasto contributivo: 229.694 millones de euros (pensiones contributivas de la Seguridad Social sin el complemento a mínimos, 182.514; pensiones de Clases Pasivas, 23.384; incapacidad temporal, 18.385; resto de prestaciones contributivas sin cese de actividad, 5.411). Ingresos contributivos: 172.188 millones de euros (cotizaciones de la Seguridad Social sin MEI ni cese de actividad, 171.480; cuota de derechos pasivos, 709).",
+      "ubicacion": "Página «Mitos y realidades»: afirmación 5 (déficit), conclusión y tabla «Brecha contributiva de 2025» (fase RM2b)",
+      "datos": [
+        "sistema/deficit-presupuestario-seguridad-social.json#obligaciones-no-financieras",
+        "sistema/clases-pasivas-estado.json#pensiones-clases-pasivas-2025",
+        "sistema/clases-pasivas-estado.json#cuota-derechos-pasivos-2025",
+        "macro/pib-ine.json#pib-corriente"
+      ],
+      "fuentes": [
+        {
+          "title": "Resumen Ejecución del Presupuesto de la Seguridad Social (Sistema de la Seguridad Social), a diciembre",
+          "publisher": "Seguridad Social (Ministerio de Inclusión, Seguridad Social y Migraciones)",
+          "url": "https://www.seg-social.es/wps/portal/wss/internet/InformacionEconomicoFinanciera/393/394"
+        },
+        {
+          "title": "Estadísticas de ejecución del presupuesto del Estado y de sus organismos, diciembre de 2025 (provisional)",
+          "publisher": "Intervención General de la Administración del Estado (IGAE), Ministerio de Hacienda",
+          "url": "https://www.igae.pap.hacienda.gob.es/sitios/igae/es-ES/Contabilidad/ContabilidadPublica/CPE/EjecucionPresupuestaria/Documents/MENSUAL%2012-25.pdf"
+        },
+        {
+          "title": "Estadísticas de ejecución del presupuesto del Estado y de sus organismos, diciembre de 2025 (provisional)",
+          "publisher": "Intervención General de la Administración del Estado (IGAE), Ministerio de Hacienda",
+          "url": "https://www.igae.pap.hacienda.gob.es/sitios/igae/es-ES/Contabilidad/ContabilidadPublica/CPE/EjecucionPresupuestaria/Documents/MENSUAL%2012-25.pdf"
+        },
+        {
+          "title": "Contabilidad Nacional Anual de España, Revisión Estadística 2024: PIB a precios de mercado y sus componentes",
+          "publisher": "Instituto Nacional de Estadística (INE)",
+          "url": "https://www.ine.es/dyngs/INEbase/operacion.htm?c=Estadistica_C&cid=1254736177057&menu=resultados&idp=1254735576581"
+        }
+      ],
+      "fetchedAt": "2026-12-11",
+      "estado": "verificada",
+      "revisionActuarial": "no-requiere",
+      "notas": "Cálculo de la web (src/engine/financiacion-calculos.ts, brechaContributiva) con el perímetro de EsadeEcPol. Filas de la ejecución de la Seguridad Social: «1. COTIZACIONES SOCIALES», «MECANISMO DE EQUIDAD INTERGENERACIONAL», «CESE ACTIVIDAD TRABAJADORES AUTÓNOMOS», «SUMA DE PENSIONES», «INCAPACIDAD TEMPORAL», «SUMA DE SUBSIDIOS Y OTRAS PRESTACIONES» y las dos de «PRESTACIÓN + CUOTAS CESE ACTIVIDAD» de data/sistema/presupuesto-ss-ejecucion.csv (tabla sin identificadores de elemento); se referencia la serie de obligaciones no financieras de la misma fuente. Clases Pasivas: IGAE, provisional a diciembre de 2025 (programa 211B y cuota de derechos pasivos). El cese de actividad sale de los dos lados (cotización de 379 y prestación de 2 millones de euros)."
+    },
+    {
+      "id": "web-mitos-rm2b-brecha-esadeecpol",
+      "texto": "Según EsadeEcPol, que la delimita de forma parecida, la brecha contributiva de 2025 es de 57.500 millones de euros, el 3,41 % del PIB. Las dos cifras casi coinciden por diferencias que se compensan: EsadeEcPol quita además de los ingresos las cotizaciones sobre la parte del salario que supera la base que da la pensión máxima (unos 8.700 millones de euros, según De la Fuente) y del gasto los complementos por maternidad y por brecha de género (unos 2.000 millones de euros, estimación del autor); suma los gastos de gestión (incapacidad temporal, otras prestaciones y gestión: 1,68 % del PIB, frente al 1,41 % de la web sin gestión) y otros ingresos propios (0,17 % del PIB), y cuenta como cotizaciones de Clases Pasivas el 0,39 % del PIB, según la AIReF, frente al 0,04 % de la cuota de derechos pasivos.",
+      "ubicacion": "Página «Mitos y realidades»: afirmación 5 (déficit), conclusión y desplegable «Definiciones y límites» (fase RM2b)",
+      "datos": [
+        "sistema/esadeecpol-brecha-contributiva.json#brecha-2025-millones",
+        "sistema/esadeecpol-brecha-contributiva.json#brecha-2025-pib",
+        "sistema/esadeecpol-brecha-contributiva.json#iss-2025-millones",
+        "sistema/esadeecpol-brecha-contributiva.json#complementos-maternidad-brecha-genero-2025-millones",
+        "sistema/esadeecpol-brecha-contributiva.json#it-otras-gestion-2025-pib",
+        "sistema/esadeecpol-brecha-contributiva.json#otros-ingresos-propios-2025-pib",
+        "sistema/esadeecpol-brecha-contributiva.json#cotizaciones-clases-pasivas-2025-pib"
+      ],
+      "fuentes": [
+        {
+          "title": "¿Quién paga la factura de las pensiones? Nota metodológica (Pablo García-Guzmán, octubre de 2026)",
+          "publisher": "EsadeEcPol (Esade Center for Economic Policy)",
+          "url": "https://www.esade.edu/ecpol/wp-content/uploads/2026/10/nota-metodologica-quien-paga-la-factura-de-las-pensiones.pdf"
+        },
+        {
+          "title": "¿Quién paga la factura de las pensiones? Nota metodológica (Pablo García-Guzmán, octubre de 2026)",
+          "publisher": "EsadeEcPol (Esade Center for Economic Policy)",
+          "url": "https://www.esade.edu/ecpol/wp-content/uploads/2026/10/nota-metodologica-quien-paga-la-factura-de-las-pensiones.pdf"
+        },
+        {
+          "title": "¿Quién paga la factura de las pensiones? Nota metodológica (Pablo García-Guzmán, octubre de 2026)",
+          "publisher": "EsadeEcPol (Esade Center for Economic Policy)",
+          "url": "https://www.esade.edu/ecpol/wp-content/uploads/2026/10/nota-metodologica-quien-paga-la-factura-de-las-pensiones.pdf"
+        },
+        {
+          "title": "¿Quién paga la factura de las pensiones? Nota metodológica (Pablo García-Guzmán, octubre de 2026)",
+          "publisher": "EsadeEcPol (Esade Center for Economic Policy)",
+          "url": "https://www.esade.edu/ecpol/wp-content/uploads/2026/10/nota-metodologica-quien-paga-la-factura-de-las-pensiones.pdf"
+        },
+        {
+          "title": "¿Quién paga la factura de las pensiones? Nota metodológica (Pablo García-Guzmán, octubre de 2026)",
+          "publisher": "EsadeEcPol (Esade Center for Economic Policy)",
+          "url": "https://www.esade.edu/ecpol/wp-content/uploads/2026/10/nota-metodologica-quien-paga-la-factura-de-las-pensiones.pdf"
+        },
+        {
+          "title": "¿Quién paga la factura de las pensiones? Nota metodológica (Pablo García-Guzmán, octubre de 2026)",
+          "publisher": "EsadeEcPol (Esade Center for Economic Policy)",
+          "url": "https://www.esade.edu/ecpol/wp-content/uploads/2026/10/nota-metodologica-quien-paga-la-factura-de-las-pensiones.pdf"
+        },
+        {
+          "title": "¿Quién paga la factura de las pensiones? Nota metodológica (Pablo García-Guzmán, octubre de 2026)",
+          "publisher": "EsadeEcPol (Esade Center for Economic Policy)",
+          "url": "https://www.esade.edu/ecpol/wp-content/uploads/2026/10/nota-metodologica-quien-paga-la-factura-de-las-pensiones.pdf"
+        }
+      ],
+      "fetchedAt": "2026-12-11",
+      "estado": "verificada",
+      "revisionActuarial": "no-requiere",
+      "notas": "Cifras de la nota metodológica (tablas 2 y 3 y sección 2), atribuidas a EsadeEcPol. El blog («¿Cómo podemos repartir la factura de las pensiones entre generaciones?», 21-10-2026) redondea al 3,4 % del PIB. Los porcentajes de la web (1,41 % y 0,04 %) son cálculo de la web sobre el PIB del INE de 2025."
+    },
+    {
+      "id": "web-mitos-rm2b-transferencias-brecha",
+      "texto": "Las transferencias corrientes del Estado a la Seguridad Social (47.816 millones de euros en 2025) pagan además el gasto no contributivo, que la ley financia con aportaciones del Estado (23.148 millones de euros: complementos a mínimos, 8.707; pensiones no contributivas, 3.553; ingreso mínimo vital, prestaciones familiares y otros, 10.888); quedan 24.668 millones de euros frente a la parte de la brecha de la Seguridad Social, 34.831 millones de euros. La de Clases Pasivas (22.675 millones de euros) la paga el Estado en su propio presupuesto. Los préstamos del Estado no se suman a las transferencias.",
+      "ubicacion": "Página «Mitos y realidades»: afirmación 5 (déficit), conclusión y tabla «Transferencias del Estado, gasto no contributivo y brecha» (fase RM2b)",
+      "datos": [
+        "sistema/deficit-presupuestario-seguridad-social.json#transferencias-estado-corrientes",
+        "sistema/deficit-presupuestario-seguridad-social.json#obligaciones-no-financieras",
+        "normativa/trlgss-financiacion.json#no-contributiva-aportaciones-estado",
+        "normativa/trlgss-financiacion.json#naturaleza-no-contributiva-minimos",
+        "sistema/clases-pasivas-estado.json#pensiones-clases-pasivas-2025"
+      ],
+      "fuentes": [
+        {
+          "title": "Resumen Ejecución del Presupuesto de la Seguridad Social (Sistema de la Seguridad Social), a diciembre",
+          "publisher": "Seguridad Social (Ministerio de Inclusión, Seguridad Social y Migraciones)",
+          "url": "https://www.seg-social.es/wps/portal/wss/internet/InformacionEconomicoFinanciera/393/394"
+        },
+        {
+          "title": "Resumen Ejecución del Presupuesto de la Seguridad Social (Sistema de la Seguridad Social), a diciembre",
+          "publisher": "Seguridad Social (Ministerio de Inclusión, Seguridad Social y Migraciones)",
+          "url": "https://www.seg-social.es/wps/portal/wss/internet/InformacionEconomicoFinanciera/393/394"
+        },
+        {
+          "title": "Real Decreto Legislativo 8/2015, de 30 de octubre, por el que se aprueba el texto refundido de la Ley General de la Seguridad Social (texto consolidado)",
+          "publisher": "Boletín Oficial del Estado (BOE)",
+          "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2015-11724"
+        },
+        {
+          "title": "Real Decreto Legislativo 8/2015, de 30 de octubre, por el que se aprueba el texto refundido de la Ley General de la Seguridad Social (texto consolidado)",
+          "publisher": "Boletín Oficial del Estado (BOE)",
+          "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2015-11724"
+        },
+        {
+          "title": "Estadísticas de ejecución del presupuesto del Estado y de sus organismos, diciembre de 2025 (provisional)",
+          "publisher": "Intervención General de la Administración del Estado (IGAE), Ministerio de Hacienda",
+          "url": "https://www.igae.pap.hacienda.gob.es/sitios/igae/es-ES/Contabilidad/ContabilidadPublica/CPE/EjecucionPresupuestaria/Documents/MENSUAL%2012-25.pdf"
+        }
+      ],
+      "fetchedAt": "2026-12-11",
+      "estado": "verificada",
+      "revisionActuarial": "no-requiere",
+      "notas": "Cálculo de la web (transferenciasFrenteABrecha). Gasto no contributivo: fila «TOTAL» del bloque de prestaciones no contributivas del capítulo 4 de gastos; pensiones no contributivas = «SUMA DE PENSIONES NO CONTR. Y COMPL. A MÍNIMOS DE PENSIONES CONTR.» menos el complemento a mínimos (data/sistema/presupuesto-ss-ejecucion.csv, sin identificadores de elemento). La ejecución clasifica las transferencias por origen; la atribución al gasto no contributivo es la del art. 109.2 TRLGSS."
     }
   ]
 }
