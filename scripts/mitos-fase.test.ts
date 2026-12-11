@@ -14,9 +14,10 @@
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import path from 'node:path';
 import { describe, expect, it } from 'vitest';
-import { ArchivoDatos, ArchivoMitos } from '../src/engine/esquema-datos.ts';
+import { ArchivoDatos, ArchivoMitos, ArchivoSalidaM7 } from '../src/engine/esquema-datos.ts';
 import {
   FICHEROS_GARVEY,
+  FICHEROS_JUBILADOS,
   FICHEROS_MITOS,
   FICHEROS_POBREZA,
 } from '../src/modules/mitos-y-realidades/ficheros.ts';
@@ -58,7 +59,9 @@ describe('procedencia de los ficheros que usa la página', () => {
   it('ningún componente de la página importa /data directamente', () => {
     for (const ruta of fuentesDe) {
       if (
-        ['/datos-mitos.ts', '/datos-pobreza.ts', '/datos-garvey.ts'].some((f) => ruta.endsWith(f))
+        ['/datos-mitos.ts', '/datos-pobreza.ts', '/datos-garvey.ts', '/datos-jubilados.ts'].some(
+          (f) => ruta.endsWith(f),
+        )
       )
         continue;
       expect(importesDeData(ruta), ruta).toEqual([]);
@@ -86,6 +89,21 @@ describe('procedencia de los ficheros que usa la página', () => {
     },
   );
 
+  it('datos-jubilados.ts importa exactamente los ficheros que declara, con fuente, fecha y confianza', () => {
+    const importados = importesDeData(`${DIR}/datos-jubilados.ts`)
+      .map((r) => r.replace(/^(\.\.\/)+/, ''))
+      .sort();
+    expect(importados).toEqual([...FICHEROS_JUBILADOS].sort());
+    const m7 = ArchivoSalidaM7.parse(JSON.parse(leer('data/proyecciones/m7-resumen.json')));
+    expect(m7.source.url).toMatch(/^https:\/\//);
+    expect(confianzas).toContain(m7.confidence);
+    const devesa = ArchivoDatos.parse(JSON.parse(leer('data/sistema/fdea-devesa-2025.json')));
+    for (const e of devesa.data ?? []) {
+      expect(e.source.url, e.id).toMatch(/^https:\/\//);
+      expect(confianzas, e.id).toContain(e.confidence);
+    }
+  });
+
   it('datos-mitos.ts importa exactamente los ficheros que declara', () => {
     const importados = importesDeData(`${DIR}/datos-mitos.ts`)
       .map((r) => r.replace(/^(\.\.\/)+/, '').replace(/\?raw$/, ''))
@@ -102,6 +120,7 @@ describe('sin cifras escritas a mano en los textos de la página', () => {
       !r.endsWith('/datos-mitos.ts') &&
       !r.endsWith('/datos-pobreza.ts') &&
       !r.endsWith('/datos-garvey.ts') &&
+      !r.endsWith('/datos-jubilados.ts') &&
       !r.endsWith('/ficheros.ts') &&
       !r.endsWith('/ids-datos.ts'),
   );
@@ -276,7 +295,9 @@ describe('claims de la página en docs/claims-web.json', () => {
           continue;
         }
         // Las nuevas de la fase R11 que reutilizan datos de otras páginas no requieren revisión propia.
-        if (c.id.startsWith('web-mitos-r11-') && c.revisionActuarial === 'no-requiere') continue;
+        // Igual las de la fase RV que repiten salidas de un modelo cuya cuestión actuarial está agrupada
+        // en otra afirmación pendiente (la de M7, en «Cobrado frente a cotizado»).
+        if (/^web-mitos-(r11|rv)-/.test(c.id) && c.revisionActuarial === 'no-requiere') continue;
         expect(c.revisionActuarial, c.id).toBe(m.revisionActuarial);
         if (m.revisionActuarial === 'revisada') {
           expect(c.respuestaActuarial, c.id).toBe(m.respuestaActuarial);
@@ -305,10 +326,14 @@ describe('claims de la página en docs/claims-web.json', () => {
       for (const ref of c.datos) {
         const [fichero, id] = ref.split('#') as [string, string];
         const json = JSON.parse(leer(`data/${fichero}`)) as {
+          id?: string;
+          tipo?: string;
           series?: { id: string }[];
           data?: { id: string }[];
         };
         const ids = [...(json.series ?? []), ...(json.data ?? [])].map((e) => e.id);
+        // Las salidas de un modelo (M7) son un único bloque: se citan por el id del fichero.
+        if (json.tipo === 'proyeccion' && json.id !== undefined) ids.push(json.id);
         expect(ids, `${c.id}: ${ref}`).toContain(id);
       }
     }

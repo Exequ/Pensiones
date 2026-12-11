@@ -3,14 +3,18 @@
  * de /data a través de `datos-mitos.ts`; los textos no llevan dígitos.
  */
 import type { Columna } from '../../components/DataTable';
-import { formatearDuracion } from '../../engine/formato';
-import { extremos, variacion } from '../../engine/series-historicas';
+import { Link } from 'react-router-dom';
+import { formatearDuracion, formatearPorcentaje } from '../../engine/formato';
+import { extremos, valorEn, variacion } from '../../engine/series-historicas';
+import { minimoPorValor } from '../../engine/mitos';
 import { ComoLeerlo } from '../historico/ComoLeerlo';
 import { GraficoSeries } from '../historico/GraficoSeries';
 import { decimal1, decimal2, variacionRelativa } from '../historico/formatos';
 import { Afirmacion, type Mito } from './Afirmacion';
 import { TablaConFuente } from './bloques';
 import { datosMitos } from './datos-mitos';
+import { datosJubilados } from './datos-jubilados';
+import { ETIQUETA_PERSONA, ETIQUETA_SEXO } from '../cobrado-frente-a-cotizado/etiquetas';
 
 interface TarjetaProps {
   readonly mito: Mito;
@@ -19,6 +23,8 @@ interface TarjetaProps {
 }
 
 type FilaTexto = Record<string, string | number | null>;
+
+const MESES_POR_ANIO = 12;
 
 export function TarjetaCotizantes({ mito, indice, total }: TarjetaProps) {
   const d = datosMitos().cotizantes;
@@ -37,6 +43,10 @@ export function TarjetaCotizantes({ mito, indice, total }: TarjetaProps) {
   ] as const;
   const variaciones = medidas.map((m) => ({ ...m, v: variacion(m.serie.puntos) }));
   const apoyo = variacion(d.apoyoAgeing.puntos);
+  const serieDic = {
+    ...extremos(d.porPensionistaDiciembre.puntos),
+    minimo: minimoPorValor(d.porPensionistaDiciembre.puntos),
+  };
   const dependencia = variacion(d.dependenciaAgeing.puntos);
 
   return (
@@ -47,17 +57,20 @@ export function TarjetaCotizantes({ mito, indice, total }: TarjetaProps) {
       enlaces={[{ slug: 'cotizantes-y-pensionistas' }, { slug: 'proyecciones' }]}
       resumen={
         <p>
-          Los datos permiten calcular cuántos afiliados hay por cada pensionista o por cada pensión
-          con tres definiciones distintas, y ver dos proyecciones publicadas por la Comisión
-          Europea: el ratio de apoyo y la dependencia de los mayores.
+          {serieDic.ultimo.valor > serieDic.minimo.valor &&
+          serieDic.ultimo.anio > serieDic.minimo.anio
+            ? `En los últimos años, no; en las proyecciones, sí. Desde ${String(serieDic.minimo.anio)}, los afiliados por pensionista han pasado de ${decimal2(serieDic.minimo.valor)} a ${decimal2(serieDic.ultimo.valor)} en ${String(serieDic.ultimo.anio)}, aunque siguen por debajo de los ${decimal2(serieDic.primero.valor)} de ${String(serieDic.primero.anio)}. `
+            : `Sí. Los afiliados por pensionista han pasado de ${decimal2(serieDic.primero.valor)} en ${String(serieDic.primero.anio)} a ${decimal2(serieDic.ultimo.valor)} en ${String(serieDic.ultimo.anio)}. `}
+          La Comisión Europea proyecta que los cotizantes por cada cien pensionistas{' '}
+          {apoyo.valorHasta < apoyo.valorDesde ? 'bajen' : 'suban'} de {decimal1(apoyo.valorDesde)}{' '}
+          en {apoyo.desde} a {decimal1(apoyo.valorHasta)} en {apoyo.hasta}.
         </p>
       }
       medible={
         <p>
           «Afiliado» es una situación de alta en la Seguridad Social, no una persona: quien tiene
-          más de un alta cuenta más de una vez. Tampoco es lo mismo que «cotizante»: las medidas que
-          añaden a los desempleados con prestación y los convenios especiales, o que evitan el doble
-          cómputo, no están en los datos.
+          más de un alta cuenta más de una vez. Tampoco es lo mismo que «cotizante», que incluye
+          también a los desempleados con prestación y los convenios especiales.
         </p>
       }
     >
@@ -92,7 +105,6 @@ export function TarjetaCotizantes({ mito, indice, total }: TarjetaProps) {
               pensionistas. El nivel y el signo de la tendencia dependen de la definición y del
               periodo elegido. El doble cómputo (pluriempleo, regímenes especiales, personas que
               cobran más de una pensión) afecta al nivel y solo a la tendencia si cambia su peso.
-              Las definiciones sin doble cómputo no están en los datos.
             </p>
           </>
         }
@@ -140,53 +152,31 @@ export function TarjetaCotizantes({ mito, indice, total }: TarjetaProps) {
 }
 
 export function TarjetaJubilados({ mito, indice, total }: TarjetaProps) {
-  const d = datosMitos().jubilados;
-
-  const piezas: FilaTexto[] = [
-    {
-      pieza: 'Cotizaciones pagadas',
-      decision:
-        'Qué se cuenta: solo la parte del trabajador, o también la de la empresa; y, dentro del tipo de contingencias comunes, solo la parte que financia la jubilación o el tipo entero (que también cubre otras prestaciones).',
-      datos:
-        'Los tipos de cotización están en los datos. Las bases cotizadas por persona a lo largo de la carrera no.',
-    },
-    {
-      pieza: 'Prestaciones esperadas',
-      decision:
-        'Qué prestaciones entran (jubilación, viudedad derivada, complementos a mínimos) y durante cuánto tiempo.',
-      datos:
-        'Las reglas de cálculo de la pensión están en los datos. La distribución de pensiones por persona no.',
-    },
-    {
-      pieza: 'Mortalidad',
-      decision: 'Qué tabla de mortalidad, por sexo y por cohorte de nacimiento.',
-      datos: 'Hay tablas de mortalidad y esperanza de vida del INE en los datos.',
-    },
-    {
-      pieza: 'Tipo de descuento',
-      decision:
-        'Con qué tipo se actualizan los flujos (por ejemplo, el crecimiento de la masa salarial o el rendimiento de la deuda pública a largo plazo): es un supuesto, no un dato observado.',
-      datos: 'No es un dato: es una decisión de quien calcula.',
-    },
-    {
-      pieza: 'Cohorte',
-      decision:
-        'Cómo se agrupan las personas (año de nacimiento o de jubilación) y a qué fecha se calcula.',
-      datos: 'No hay historiales de cotización individuales, que son la base para formar cohortes.',
-    },
-    {
-      pieza: 'Riqueza de pensiones de la OCDE',
-      decision:
-        'Mide el valor actual de las prestaciones esperadas en múltiplos del salario anual para una carrera completa teórica; no es un cociente entre prestaciones y cotizaciones.',
-      datos:
-        'Está en los datos para una carrera teórica; no es comparable directamente con lo cotizado.',
-    },
-  ];
+  const d = datosJubilados();
+  const filas: FilaTexto[] = d.filas.map((f) => ({
+    persona: ETIQUETA_PERSONA[f.persona],
+    sexo: ETIQUETA_SEXO[f.sexo],
+    imputable: f.imputable,
+    total: f.total,
+  }));
   const columnas: Columna<FilaTexto>[] = [
-    { clave: 'pieza', titulo: 'Pieza del cálculo' },
-    { clave: 'decision', titulo: 'Qué hay que decidir' },
-    { clave: 'datos', titulo: 'Qué hay en los datos' },
+    { clave: 'persona', titulo: 'Persona tipo' },
+    { clave: 'sexo', titulo: 'Sexo' },
+    {
+      clave: 'imputable',
+      titulo: 'Cotizado para la jubilación',
+      tipo: 'numero',
+      decimales: 2,
+    },
+    {
+      clave: 'total',
+      titulo: 'Todo el tipo de contingencias comunes',
+      tipo: 'numero',
+      decimales: 2,
+    },
   ];
+  const descuento = formatearPorcentaje(d.descuento, { maxDecimales: 2 });
+  const edad = d.anio - d.cohorte;
 
   return (
     <Afirmacion
@@ -194,39 +184,64 @@ export function TarjetaJubilados({ mito, indice, total }: TarjetaProps) {
       indice={indice}
       total={total}
       enlaces={[
+        { slug: 'cobrado-frente-a-cotizado' },
         { slug: 'como-se-calcula' },
         { slug: 'otros-sistemas' },
-        { slug: 'cobrado-frente-a-cotizado' },
       ]}
       resumen={
-        <p>
-          Con los datos de la web no se puede comparar lo cotizado con lo cobrado del conjunto de
-          los jubilados, y la tarjeta no contiene ninguna cifra de uno ni de otro.
-        </p>
+        <>
+          <p>
+            En promedio, sí. Según el cálculo de la web (modelo {d.modelo}), quien nació en{' '}
+            {d.cohorte} y se jubila en {d.anio} a los {edad} años con carrera completa cobrará, en
+            valor actual al {descuento} real, entre {decimal2(d.imputable.minimo)} y{' '}
+            {decimal2(d.imputable.maximo)} euros por cada euro que cotizó para la jubilación, según
+            su base y su sexo. Con las altas de jubilación de {d.devesa.anio}, {d.devesa.cita}{' '}
+            obtienen {decimal2(d.devesa.fdeaContributivo)} sin complementos a mínimos.
+          </p>
+          <p>
+            Si se cuenta todo el tipo de contingencias comunes, y no solo la parte que paga la
+            jubilación, el cociente queda entre {decimal2(d.total.minimo)} y{' '}
+            {decimal2(d.total.maximo)}.
+          </p>
+          <p className="mito-enlace-destacado">
+            <Link to="/cobrado-frente-a-cotizado">
+              Ver el cálculo completo en «Cobrado frente a cotizado»
+            </Link>
+          </p>
+        </>
       }
       medible={
         <p>
-          Para hacerlo sería necesario calcular, por cohorte, el cociente entre el valor actual de
-          las prestaciones esperadas y el valor actual de las cotizaciones, y eso exige historiales
-          de cotización individuales que no constan en las fuentes consultadas. Se describe el
-          cálculo, las decisiones que contiene y qué piezas hay y cuáles faltan.
+          El cociente de la web es el de personas tipo (base mínima, media y máxima de cada año, con
+          la misma carrera), no el de cada jubilado; el del conjunto de las altas es el de{' '}
+          {d.devesa.cita}, con la Muestra Continua de Vidas Laborales ({decimal2(d.devesa.fdea)} con
+          complementos a mínimos). La cifra cambia con el tipo de descuento, con la parte del tipo
+          de cotización que se impute a la jubilación y con las prestaciones que se cuenten
+          (viudedad, complemento a mínimos); «Cobrado frente a cotizado» muestra cada variante.
+        </p>
+      }
+      detalle={
+        <p>
+          Las salidas de {d.modelo} tienen confianza {d.datoM7.confidence}, porque su contraste con
+          un cálculo publicado no cuadra del todo. El contraste está en «Cobrado frente a cotizado».
         </p>
       }
     >
       <TablaConFuente
-        titulo="Piezas de un cálculo de lo cotizado frente a lo cobrado"
+        titulo={`Euros cobrados por cada euro cotizado: personas nacidas en ${String(d.cohorte)}`}
         columnas={columnas}
-        filas={piezas}
-        fuentes={d.fuentes}
-        pie="La fuente que se cita es la de la medida de riqueza de pensiones de la OCDE, la única de las piezas que figura en los datos con una definición propia."
+        filas={filas}
+        fuentes={[d.datoM7, ...d.devesa.datos]}
+        pie={`Valor actual en la fecha de jubilación, al ${descuento} real; sin viudedad ni complemento a mínimos.`}
       />
       <ComoLeerlo>
         <p>
-          La tabla es un marco, no un resultado. El cociente entre prestaciones y cotizaciones
-          cambia con cada decisión de la columna central: con qué cotizaciones se cuente, con qué
-          descuento y con qué mortalidad. Por eso un mismo grupo de jubilados puede quedar por
-          encima o por debajo de uno según el método, y los datos de este proyecto no permiten decir
-          cuál de los dos casos se da.
+          Cada cifra divide el valor actual de las pensiones de jubilación que se esperan cobrar
+          (ponderadas por la probabilidad de seguir con vida, con la mortalidad del INE de su
+          generación) entre lo cotizado, capitalizado al mismo tipo. Por encima de uno, se espera
+          cobrar más de lo que se cotizó. La primera columna cuenta solo la parte del tipo de
+          contingencias comunes que corresponde al gasto en jubilación; la segunda, el tipo entero,
+          que financia también otras prestaciones.
         </p>
       </ComoLeerlo>
     </Afirmacion>
@@ -242,6 +257,8 @@ export function TarjetaEdad({ mito, indice, total }: TarjetaProps) {
   const salidaH = d.salidaHombres.puntos.filter((p) => p.anio >= desde);
   const salidaM = d.salidaMujeres.puntos.filter((p) => p.anio >= desde);
   const salidaUltimo = extremos(salidaH).ultimo;
+  const salidaMUltimo = extremos(salidaM).ultimo;
+  const legalAnioAltas = valorEn(d.legal.puntos, ultimaAlta.anio);
 
   const referencias: FilaTexto[] = [
     {
@@ -277,16 +294,21 @@ export function TarjetaEdad({ mito, indice, total }: TarjetaProps) {
       ]}
       resumen={
         <p>
-          Los datos permiten comparar cuatro edades que responden a preguntas distintas: la edad
-          ordinaria legal de jubilación de cada año, la edad media de las altas de jubilación, la
-          edad efectiva de salida del mercado laboral que estima la OCDE y la edad de jubilación
-          actual de la OCDE para una carrera completa.
+          En promedio, sí: la edad media de las altas de jubilación es de{' '}
+          {decimal1(ultimaAlta.valor)} años en {ultimaAlta.anio}
+          {legalAnioAltas === undefined
+            ? ''
+            : `, por debajo de la edad ordinaria legal de ese año (${formatearDuracion(Math.round(legalAnioAltas * MESES_POR_ANIO))})`}
+          . La salida del mercado laboral es antes: la OCDE la estima en{' '}
+          {decimal1(salidaUltimo.valor)} años en los hombres y {decimal1(salidaMUltimo.valor)} en
+          las mujeres ({salidaUltimo.anio}).
         </p>
       }
       medible={
         <p>
-          No hay una única edad «real»: cada medida tiene su definición y su población de
-          referencia.
+          Cada medida tiene su definición y su población de referencia: la edad legal es una norma;
+          la de las altas, el promedio de quienes se jubilan; la de la OCDE, una estimación de la
+          salida del mercado laboral.
         </p>
       }
     >
@@ -323,8 +345,8 @@ export function TarjetaEdad({ mito, indice, total }: TarjetaProps) {
             <p>
               Las cuatro líneas no son intercambiables: una es una norma, otra el promedio de
               quienes se jubilan en un año, y las otras dos una estimación de salida del mercado
-              laboral. En los datos no está la distribución de edades de alta ni el peso de cada
-              modalidad de jubilación (anticipada, demorada, ordinaria).
+              laboral. La edad media de las altas mezcla las jubilaciones anticipadas, ordinarias y
+              demoradas.
             </p>
           </>
         }

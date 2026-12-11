@@ -277,7 +277,7 @@
       "punto": 8,
       "estado": "revisada",
       "respuestaActuarial": "Tanda 4, parte A, n.º 8. Texto sin cifras correcto",
-      "comprobado": "La tarjeta (TarjetasPersonas.tsx) no contiene ninguna cifra de lo cotizado ni de lo cobrado y describe solo el marco del cálculo."
+      "comprobado": "La tarjeta (TarjetasPersonas.tsx) no contiene ninguna cifra de lo cotizado ni de lo cobrado y describe solo el marco del cálculo. Fase RV: la conclusión da ya las cifras de M7 (afirmación web-mitos-rv-jubilados-conclusion) y esta afirmación conserva solo el marco."
     },
     {
       "id": "mito-espana-gasta-mas-que-europa",

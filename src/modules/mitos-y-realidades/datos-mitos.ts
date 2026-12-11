@@ -339,14 +339,6 @@ export const datosMitos = memorizar(() => {
       definiciones: financiacion.definiciones,
       deficitEstimado2023: prevision(IMPROPIOS.deficitEstimado),
     },
-    jubilados: {
-      // Solo se citan las fuentes de las piezas que figuran en los datos con definición propia: la
-      // medida de riqueza de pensiones de la OCDE y su supuesto de carrera completa.
-      fuentes: [
-        cifra(ocde, OCDE.riquezaPensiones).dato,
-        sistemas.supuesto(SUPUESTOS_REPOSICION[0]).dato,
-      ] as readonly Dato[],
-    },
     edad: {
       legal: {
         puntos: mesesAAnios(edadLegalMeses.puntos),

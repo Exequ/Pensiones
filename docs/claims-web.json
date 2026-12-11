@@ -2388,8 +2388,8 @@
     },
     {
       "id": "web-mitos-jubilados-marco",
-      "texto": "La página no contiene ninguna cifra de lo cotizado frente a lo cobrado. Describe el cálculo que habría que hacer (valor actual de las prestaciones entre valor actual de las cotizaciones, por cohorte) y qué piezas hay en los datos (tipos de cotización, reglas de cálculo de la pensión, esperanza de vida del INE, medida de riqueza de pensiones de la OCDE para una carrera teórica) y cuáles faltan (historiales de cotización individuales).",
-      "ubicacion": "Página «Mitos y realidades»: afirmación 4 (lo cotizado frente a lo cobrado)",
+      "texto": "El cociente entre lo cobrado y lo cotizado divide el valor actual de las pensiones esperadas entre el valor actual de las cotizaciones, con un tipo de descuento y una tabla de mortalidad; calcularlo para el conjunto de los jubilados de una cohorte exige historiales de cotización individuales (Muestra Continua de Vidas Laborales), que faltan en los datos.",
+      "ubicacion": "Página «Mitos y realidades»: afirmación 4 (lo cotizado frente a lo cobrado), desplegable «Definiciones y límites»",
       "datos": [
         "internacional/ocde-espana.json#gpw100-hombres-z-z-fctr-wg-sal-g-i-inc-2024",
         "parametros/tipo-cc-empresa.json#2025",
@@ -2425,8 +2425,34 @@
       "fetchedAt": "2026-11-11",
       "estado": "verificada",
       "revisionActuarial": "revisada",
-      "notas": "Solo el marco, sin cifras: faltan los historiales de cotización (Muestra Continua de Vidas Laborales). Revisión del revisor: confirma el marco, método sin datos, confianza baja.",
+      "notas": "Marco del cálculo revisado en la tanda 4. Desde la fase RV la conclusión de la tarjeta da las cifras de M7 y de Devesa et al. (2025): afirmación web-mitos-rv-jubilados-conclusion.",
       "respuestaActuarial": "Tanda 4, parte A, n.º 8. Texto sin cifras correcto"
+    },
+    {
+      "id": "web-mitos-rv-jubilados-conclusion",
+      "texto": "En promedio, sí. Según el cálculo de la web (modelo M7), quien nació en 1961 y se jubila en 2026 a los 65 años con carrera completa cobrará, en valor actual al 2 % real, entre 1,32 y 1,81 euros por cada euro que cotizó para la jubilación (tipo imputable), según su base y su sexo, y entre 0,82 y 1,12 si se cuenta todo el tipo de contingencias comunes. Con las altas de jubilación de 2023, Devesa et al. (2025) obtienen 1,61 sin complementos a mínimos.",
+      "ubicacion": "Página «Mitos y realidades»: afirmación 4 (lo cotizado frente a lo cobrado), conclusión de la tarjeta (fase RV)",
+      "datos": [
+        "proyecciones/m7-resumen.json#m7-resumen",
+        "sistema/fdea-devesa-2025.json#fdea-contributivo-altas-2023"
+      ],
+      "fuentes": [
+        {
+          "title": "M7 · Cobrado frente a cotizado: código del modelo y salidas de su ejecución",
+          "publisher": "Elaboración propia: modelo M7",
+          "url": "https://github.com/Exequ/Pensiones/blob/b1b5cd5d07fc58e9a13226422c4cba8ec9b0cde7/modelos/m7/m7_cobrado_cotizado.py"
+        },
+        {
+          "title": "Una visión actuarial del sistema de pensiones de jubilación español (Estudios sobre la Economía Española 2025/20)",
+          "publisher": "Fedea (José Enrique Devesa Carpio, Inmaculada Domínguez Fabián, Borja Encinas Goenechea y Robert Meneu Gaya)",
+          "url": "https://documentos.fedea.net/pubs/eee/2025/eee2025-20.pdf",
+          "docId": "eee2025-20"
+        }
+      ],
+      "fetchedAt": "2026-12-10",
+      "estado": "verificada",
+      "revisionActuarial": "no-requiere",
+      "notas": "Cifras de data/proyecciones/m7-resumen.json (columnas mwr_jub_2_imputable y mwr_jub_2_total, sin viudedad, mortalidad INE de la generación, sin complemento a mínimos; mínimo y máximo de las seis filas) y de data/sistema/fdea-devesa-2025.json (fdea-contributivo-altas-2023). Sustituye al marco sin cifras de la fase R11. La cuestión actuarial de las cifras de M7 (confianza baja) está agrupada en la pregunta pendiente de web-cobrado-ejemplos-base-media, para no abrir otra sobre el mismo modelo."
     },
     {
       "id": "web-mitos-saldo",
@@ -6167,7 +6193,7 @@
       "fetchedAt": "2026-12-10",
       "estado": "verificada",
       "revisionActuarial": "pendiente",
-      "preguntaActuarial": "Confianza de M7 baja: el contraste con la TIR nominal del cálculo publicado del tema 9 deja 3 de 8 comparaciones fuera de ±0,05 puntos. ¿Se mantienen los ejemplos de la base media con esa confianza visible?",
+      "preguntaActuarial": "Confianza de M7 baja: el contraste con la TIR nominal del cálculo publicado del tema 9 deja 3 de 8 comparaciones fuera de ±0,05 puntos. ¿Se mantienen, con esa confianza dicha junto al contraste, los ejemplos de la base media y la conclusión «En promedio, sí» de la tarjeta de «Mitos» (web-mitos-rv-jubilados-conclusion)?",
       "notas": "Cifras leídas de las columnas vc_jub_2, vp_jub_2, mwr_jub_2, tir_jub y e_R de data/proyecciones/m7-resultados.json (tipo imputable, mortalidad INE de cohorte, sin viudedad ni complemento; cada cotización capitalizada al 2 % real hasta los 65 años y cada pensión descontada al 2 % real y ponderada por la supervivencia), que reproduce modelos/m7/m7_resultados.csv (prueba scripts/proyecciones-m7.test.ts)."
     },
     {

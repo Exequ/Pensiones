@@ -10,6 +10,8 @@ import { describe, expect, it } from 'vitest';
 import { buscarSeccion } from '../secciones';
 import { definicionPorId } from '../../contenido/definiciones';
 import { catalogo, datosMitos } from './datos-mitos';
+import { datosJubilados } from './datos-jubilados';
+import { formatearNumero } from '../../engine/formato';
 import CuerpoPobreza from './CuerpoPobreza';
 import CuerpoSolvencia from './CuerpoSolvencia';
 import MitosYRealidades from './Pagina';
@@ -68,7 +70,7 @@ describe('página «Mitos y realidades»', () => {
       }
       expect(t.textContent).toContain('Qué se puede medir');
       expect(t.textContent).toContain('Definiciones alternativas');
-      expect(t.textContent).toContain('Qué no se puede concluir con los datos');
+      expect(t.textContent).toContain('Límites de los datos');
       for (const texto of mito.noSePuedeConcluir) expect(t.textContent).toContain(texto);
       for (const texto of mito.faltan ?? []) expect(t.textContent).toContain(texto);
     });
@@ -172,9 +174,13 @@ describe('cuerpos diferidos (fase R11)', () => {
       </MemoryRouter>,
     );
     const texto = container.textContent;
-    expect(texto).toContain('Garvey');
-    expect(texto).toMatch(/Según su documento de trabajo/);
-    expect(texto).not.toMatch(/esta web no la adopta/);
+    expect(texto).toMatch(/documento de trabajo de los autores/);
+    expect(texto).not.toMatch(/esta web no la adopta|no son datos oficiales/);
+    // La conclusión, atribuida una vez con «Según…», está en la tarjeta (fase RV).
+    const tarjeta = pintar().container.querySelector('#mas-cotizantes-sistema-mas-sano');
+    expect(tarjeta?.querySelector('.mito-resumen')?.textContent).toMatch(
+      /^No necesariamente\. Según el balance actuarial de un grupo de autores académicos \(Garvey/,
+    );
     expect(container.querySelectorAll('table').length).toBeGreaterThan(0);
     expect(container.querySelector('.linea-fuente')).not.toBeNull();
   });
@@ -196,7 +202,7 @@ describe('cálculos que muestra la página', () => {
   it('la tarjeta del IPC no publica ningún acumulado', () => {
     const { container } = pintar();
     const t = container.querySelector('#pensiones-siempre-con-el-ipc');
-    expect(t?.textContent).toMatch(/no muestra ningún acumulado/);
+    expect(t?.textContent).toMatch(/no el acumulado/);
     expect(t?.textContent).not.toMatch(/acumulado de \w+ por ciento/);
   });
 
@@ -224,20 +230,28 @@ describe('cálculos que muestra la página', () => {
     const texto = t?.textContent ?? '';
     expect(texto).toMatch(/se registra como un incremento nulo/);
     expect(texto).toMatch(/no consta la norma/);
-    expect(texto).toMatch(/no muestra ningún acumulado/);
+    expect(texto).toMatch(/no el acumulado/);
     // la serie general registra el año de la regla como incremento nulo, con sus excepciones
     expect(datosMitos().ipc.filas.find((f) => f.anio === r.anio)?.revalorizacion).toBe(0);
   });
 
-  it('la tarjeta de «cobran más de lo cotizado» no contiene cifras de lo cotizado ni de lo cobrado', () => {
+  it('la tarjeta de «cobran más de lo cotizado» concluye con las cifras de M7 y de Devesa et al. y enlaza la página del cálculo', () => {
     const { container } = pintar();
     const t = container.querySelector('#jubilados-cobran-mas-de-lo-cotizado');
-    expect(t?.querySelector('figure')).toBeNull();
-    const cuerpo = [...(t?.querySelectorAll('.mito-tabla, .como-leerlo, p') ?? [])]
-      .map((n) => n.textContent)
-      .join(' ');
-    // Sin importes en euros ni porcentajes en la parte descriptiva del marco.
-    expect(cuerpo).not.toMatch(/\d[\d.,]*\s?(€|%|euros)/);
+    const resumen = t?.querySelector('.mito-resumen')?.textContent ?? '';
+    const d = datosJubilados();
+    const dos = (v: number) => formatearNumero(v, { decimales: 2 });
+    expect(resumen).toMatch(/^En promedio, sí\./);
+    for (const v of [d.imputable.minimo, d.imputable.maximo, d.total.minimo, d.total.maximo])
+      expect(resumen).toContain(dos(v));
+    expect(resumen).toContain(dos(d.devesa.fdeaContributivo));
+    expect(resumen).not.toMatch(/del conjunto de los jubilados|no se puede comparar/);
+    // Todas las personas tipo cobran más de lo que cotizaron para la jubilación.
+    expect(d.imputable.minimo).toBeGreaterThan(1);
+    // La persona tipo se jubila en el año de los euros de M7 a los 65 años.
+    expect(d.anio - d.cohorte).toBe(65);
+    const enlace = t?.querySelector('.mito-resumen a');
+    expect(enlace?.getAttribute('href')).toBe('/cobrado-frente-a-cotizado');
   });
 
   it('el saldo se presenta con sus tres medidas', () => {

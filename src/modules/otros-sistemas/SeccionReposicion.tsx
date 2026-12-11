@@ -394,7 +394,7 @@ export function SeccionReposicion({ seleccion }: { readonly seleccion: ReadonlyS
             { clave: 'valor', titulo: '%', tipo: 'numero', decimales: 1 },
           ]}
           filas={filasEspana}
-          pie="Los valores de la OCDE son los del sexo, el nivel de salario y los planes elegidos arriba; los cocientes propios son de ambos sexos. Los datos consultados no permiten descomponer la diferencia entre ellos."
+          pie="Los valores de la OCDE son los del sexo, el nivel de salario y los planes elegidos arriba; los cocientes propios son de ambos sexos."
         />
         <SourceLine
           datos={[datoBruta, datoNeta, ...cocientes.map((c) => c.dato)]}

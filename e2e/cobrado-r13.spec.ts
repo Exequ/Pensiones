@@ -56,13 +56,13 @@ async function comprobarEtiquetas(svgs: Locator): Promise<void> {
 }
 
 test.describe('«Cobrado frente a cotizado» (R13)', () => {
-  test('los ejemplos y la confianza se ven primero, sin errores ni peticiones externas', async ({
+  test('los ejemplos se ven primero y la confianza va junto al contraste, sin errores ni peticiones externas', async ({
     page,
   }) => {
     const registro = vigilar(page);
     await abrir(page);
-    await expect(page.getByTestId('cc-confianza')).toBeVisible();
-    await expect(page.getByTestId('cc-confianza')).toContainText(/^Confianza baja:/);
+    await expect(page.getByTestId('cc-confianza')).toContainText(/tienen confianza baja\.$/);
+    await expect(page.locator('.pagina-cabecera')).not.toContainText(/onfianza/);
     const ejemplos = page.getByRole('region', { name: 'Dos ejemplos' });
     await expect(ejemplos.getByRole('figure')).toHaveCount(2);
     await expect(ejemplos.getByText(/Por cada euro cotizado para la jubilación/)).toHaveCount(2);
@@ -94,7 +94,7 @@ test.describe('«Cobrado frente a cotizado» (R13)', () => {
     await expect(page.getByRole('radio', { name: '0 %' })).toBeChecked();
   });
 
-  test('el índice y el enlace de la confianza llevan a su apartado', async ({ page }) => {
+  test('el índice lleva a cada apartado', async ({ page }) => {
     await abrir(page);
     const indice = await abrirIndice(page);
     await indice
@@ -102,15 +102,19 @@ test.describe('«Cobrado frente a cotizado» (R13)', () => {
       .click();
     await expect(page.locator('#cc-devesa')).toBeFocused();
     await expect(page).toHaveURL(/#\/cobrado-frente-a-cotizado$/);
-    await page.getByTestId('cc-confianza').getByRole('link').click();
-    await expect(page.locator('#cc-contraste')).toBeFocused();
+    await (
+      await abrirIndice(page)
+    )
+      .getByRole('link', { name: 'Cómo leer estas cifras y sus límites' })
+      .click();
+    await expect(page.locator('#cc-lectura')).toBeFocused();
   });
 
   test('se llega desde la tarjeta de «Mitos» y desde «Tu pensión»', async ({ page }) => {
     await page.goto(url('/mitos-y-realidades'));
     await esperarPagina(page);
     const tarjeta = page.locator('#jubilados-cobran-mas-de-lo-cotizado');
-    await tarjeta.getByRole('link', { name: 'Cobrado frente a cotizado' }).click();
+    await tarjeta.getByRole('link', { name: /Ver el cálculo completo/ }).click();
     await expect(page).toHaveURL(/#\/cobrado-frente-a-cotizado/);
     await page.goto(url('/tu-pension'));
     await esperarPagina(page);

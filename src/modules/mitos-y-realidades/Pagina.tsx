@@ -24,9 +24,10 @@ const INDICE_AFIRMACIONES: readonly EntradaIndice[] = catalogo().mitos.map((m) =
 }));
 
 /**
- * Módulo «mitos-y-realidades»: para cada afirmación que circula sobre las pensiones, los datos y las
- * definiciones que permiten contrastarla. No emite veredictos: no dice si una afirmación es cierta
- * ni quién tiene razón; muestra qué dicen los datos, con qué definición y qué cambia según ella.
+ * Módulo «mitos-y-realidades»: para cada afirmación que circula sobre las pensiones, la conclusión que
+ * dan los datos y los cálculos de la web (fase RV, voz directa), con sus cifras, y las definiciones
+ * que la condicionan. No valora a partidos ni propone reformas; las lecturas de terceros, con
+ * «Según X…».
  */
 export default function MitosYRealidades() {
   useTituloPagina(seccion.titulo);

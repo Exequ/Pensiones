@@ -7,6 +7,7 @@ import {
   formatearPeriodo,
   formatearPorcentaje,
   formatearPuntosPorcentuales,
+  unirConY,
 } from './formato';
 
 const NBSP = ' ';
@@ -106,5 +107,14 @@ describe('formatearDuracion', () => {
     expect(() => formatearDuracion(-1)).toThrow(RangeError);
     expect(() => formatearDuracion(1.5)).toThrow(RangeError);
     expect(() => formatearDuracion(Number.NaN)).toThrow(RangeError);
+  });
+});
+
+describe('unirConY', () => {
+  it('enumera con comas y «y» antes del último', () => {
+    expect(unirConY([])).toBe('');
+    expect(unirConY(['2011'])).toBe('2011');
+    expect(unirConY(['2011', '2013'])).toBe('2011 y 2013');
+    expect(unirConY(['2011', '2013', '2017'])).toBe('2011, 2013 y 2017');
   });
 });

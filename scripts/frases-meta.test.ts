@@ -5,12 +5,16 @@
  * Las rutas renderizadas se recorren en `src/app/voz-rutas.test.tsx`; aquí, el detector con sus
  * muestras (las frases que se quitaron y las que se conservan) y los literales de texto del código y
  * de los contenidos que alimentan las páginas.
+ *
+ * Relativización vacía (fase RV, `scripts/lib/relativizacion.ts`): el detector con sus muestras y los
+ * literales de «Mitos y realidades» (código del módulo y catálogo de afirmaciones), plegado incluido.
  */
 import { readFileSync, readdirSync, statSync } from 'node:fs';
 import path from 'node:path';
 import ts from 'typescript';
 import { describe, expect, it } from 'vitest';
 import { EXCEPCIONES_FRASES_META, PATRONES_FRASES_META, frasesMetaEn } from './lib/frases-meta.ts';
+import { PATRONES_RELATIVIZACION, relativizacionEn } from './lib/relativizacion.ts';
 
 const RAIZ = path.resolve(import.meta.dirname, '..');
 
@@ -195,6 +199,84 @@ describe('textos del código y de los contenidos', () => {
           hallazgos.push(`${path.relative(RAIZ, f)} ${h.nombre}: …${h.contexto}…`);
       }
     }
+    expect(hallazgos).toEqual([]);
+  });
+});
+
+/** Frases de relativización vacía que se quitaron en la fase RV (y variantes): deben seguir marcándose. */
+const FRASES_RELATIVIZACION: readonly string[] = [
+  'Con los datos de la web no se puede comparar lo cotizado con lo cobrado del conjunto de los jubilados.',
+  'Qué no se puede concluir con los datos',
+  'No se puede concluir que el sistema sea sostenible.',
+  'Los datos consultados no permiten reconciliar las tres cifras partida a partida.',
+  'Los datos consultados no permiten descomponer la diferencia entre ellos.',
+  'No se ha comprobado; con los datos disponibles, no se sabe qué parte corresponde a cada causa.',
+  'No hay cifras oficiales de lo que cobra cada jubilado frente a lo que cotizó.',
+  'La OCDE no es una fuente oficial del Sistema.',
+  'Esta web no ha calculado ese cociente para el conjunto de los jubilados.',
+  'La tarjeta no contiene ninguna cifra sobre ese punto.',
+  'La edad de salida del mercado laboral por sexo no está en los datos de la web.',
+  'Una descomposición por causas no hay en los datos.',
+  'Confianza baja: el contraste del modelo con un cálculo publicado no cuadra del todo.',
+];
+
+/** Frases que se conservan: hechos, límites con contenido, atribución y avisos de una lectura concreta. */
+const FRASES_DIRECTAS: readonly string[] = [
+  'En promedio, sí. Según el cálculo de la web (modelo M7), quien se jubila hoy cobrará más de lo que cotizó.',
+  'Según Devesa et al. (2025), el cociente del conjunto de las altas es de 1,61.',
+  'Cada fuente delimita el gasto de forma distinta; cada delimitación se define arriba y debajo.',
+  'No hay serie comparable antes de 2002: ruptura de serie.',
+  'Por eso las salidas del modelo tienen confianza baja.',
+  'Lectura de la norma: confianza media.',
+  'Los datos son de personas mayores, cobren o no una pensión.',
+  'Antes de 2011, la comparación no recoge la paga por desviación del IPC, que no consta en las fuentes consultadas.',
+  'Son candidatos no verificados: que las series relacionadas difieran no demuestra que sean su causa.',
+];
+
+describe('detector de relativización vacía (fase RV)', () => {
+  it('marca cada frase que se quitó, también en mayúsculas', () => {
+    for (const frase of FRASES_RELATIVIZACION) {
+      expect(relativizacionEn(frase).length, frase).toBeGreaterThan(0);
+      expect(relativizacionEn(frase.toUpperCase()).length, frase.toUpperCase()).toBeGreaterThan(0);
+    }
+  });
+
+  it('cada patrón tiene al menos una frase de muestra que marca', () => {
+    for (const { nombre } of PATRONES_RELATIVIZACION) {
+      const marcadas = FRASES_RELATIVIZACION.filter((f) =>
+        relativizacionEn(f).some((h) => h.nombre === nombre),
+      );
+      expect(marcadas.length, `el patrón «${nombre}» no tiene ninguna muestra`).toBeGreaterThan(0);
+    }
+  });
+
+  it('no marca las conclusiones directas, la atribución ni los avisos de una lectura concreta', () => {
+    for (const frase of FRASES_DIRECTAS) {
+      expect(
+        relativizacionEn(frase).map((h) => h.contexto),
+        frase,
+      ).toEqual([]);
+    }
+  });
+});
+
+describe('«Mitos y realidades» sin relativización vacía, plegado incluido (fase RV)', () => {
+  it('ningún literal de texto del módulo', () => {
+    const hallazgos: string[] = [];
+    for (const f of ficherosDeCodigo(path.join(RAIZ, 'src/modules/mitos-y-realidades'))) {
+      for (const { linea, texto } of literalesDe(f)) {
+        for (const h of relativizacionEn(texto, 25))
+          hallazgos.push(`${path.relative(RAIZ, f)}:${String(linea)} ${h.nombre}: …${h.contexto}…`);
+      }
+    }
+    expect(hallazgos).toEqual([]);
+  });
+
+  it('ninguna cadena del catálogo de afirmaciones', () => {
+    const ruta = path.join(RAIZ, 'data/mitos/afirmaciones-circulantes.json');
+    const hallazgos = cadenasDeJson(ruta).flatMap((texto) =>
+      relativizacionEn(texto, 25).map((h) => `${h.nombre}: …${h.contexto}…`),
+    );
     expect(hallazgos).toEqual([]);
   });
 });

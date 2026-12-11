@@ -28,7 +28,10 @@ interface AfirmacionProps {
   /** Posición en el catálogo (desde cero) y número de afirmaciones del catálogo. */
   readonly indice: number;
   readonly total: number;
-  /** Una frase visible bajo el título: qué muestran los datos de la tarjeta. */
+  /**
+   * Conclusión visible bajo el título (fase RV): responde a la afirmación con lo que muestran los datos
+   * y los cálculos de la web, con sus cifras, y enlaza la página que la calcula si la hay.
+   */
   readonly resumen: ReactNode;
   /** «Qué se puede medir» (plegado): el detalle de qué datos hay y con qué definición. */
   readonly medible?: ReactNode;
@@ -45,10 +48,11 @@ interface AfirmacionProps {
 
 /**
  * Tarjeta de una afirmación circulante. La estructura es la misma para todas, en el orden del
- * catálogo (fase RT): la afirmación tal como circula, una frase con lo que muestran los datos, los
- * gráficos y las tablas con su fuente (y su «Cómo leerlo» plegado), y un único desplegable
- * «Definiciones y límites» con lo que se puede medir, las definiciones alternativas lado a lado, lo
- * que los datos no permiten concluir y lo que falta. Después, los enlaces a otras páginas.
+ * catálogo (fase RT): la afirmación tal como circula, la conclusión con lo que muestran los datos y
+ * los cálculos de la web (fase RV), los gráficos y las tablas con su fuente (y su «Cómo leerlo»
+ * plegado), y un único desplegable «Definiciones y límites» con lo que se puede medir, las
+ * definiciones alternativas lado a lado, los límites de los datos y lo que falta. Después, los
+ * enlaces a otras páginas.
  */
 export function Afirmacion({
   mito,
@@ -101,7 +105,7 @@ export function Afirmacion({
             ),
           )}
         </div>
-        <h3 className="plegable-subtitulo">Qué no se puede concluir con los datos</h3>
+        <h3 className="plegable-subtitulo">Límites de los datos</h3>
         <ul>
           {mito.noSePuedeConcluir.map((t) => (
             <li key={t}>{t}</li>

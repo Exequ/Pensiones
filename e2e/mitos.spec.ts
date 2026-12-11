@@ -92,15 +92,15 @@ test.describe('página «Mitos y realidades»', () => {
     await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
   });
 
-  test('la tarjeta del IPC declara los huecos y no muestra ningún acumulado', async ({ page }) => {
+  test('la tarjeta del IPC da la diferencia año a año, sin acumulado', async ({ page }) => {
     await abrirPagina(page);
     const tarjeta = page.locator('#pensiones-siempre-con-el-ipc');
-    await expect(tarjeta).toContainText('no muestra ningún acumulado');
+    await expect(tarjeta).toContainText('no el acumulado');
     await expect(tarjeta.locator('figure.grafico')).toHaveCount(1);
     await expect(tarjeta.locator('table').first()).toBeVisible();
   });
 
-  test('la tarjeta de «cobran más de lo cotizado» solo tiene el marco: sin gráficos', async ({
+  test('la tarjeta de «cobran más de lo cotizado» da la tabla de M7, sin gráficos', async ({
     page,
   }) => {
     await abrirPagina(page);
