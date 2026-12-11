@@ -66,7 +66,7 @@ describe('estructura de la página', () => {
       'Parámetros vigentes',
       'Ejemplos calculados con el motor',
       'Lecturas que influyen',
-      'Qué no calcula esta web',
+      'Qué queda fuera del cálculo',
     ])
       expect(titulos, `${id}: ${t}`).toContain(t);
     // Fuente de los parámetros, ejemplos con tabla de pasos, lecturas con estado y límites.

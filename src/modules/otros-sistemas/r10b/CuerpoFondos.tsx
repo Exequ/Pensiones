@@ -103,8 +103,7 @@ export default function CuerpoFondos() {
           <p>
             Es una proyección de los administradores del programa (informe de 2026), según el
             resumen del Servicio de Investigación del Congreso (CRS) del{' '}
-            {formatearFechaIso(String(cifra('fondo-usa-fecha-resumen-crs').valor))}; no es una
-            estimación de esta web.
+            {formatearFechaIso(String(cifra('fondo-usa-fecha-resumen-crs').valor))}.
           </p>
         }
       />

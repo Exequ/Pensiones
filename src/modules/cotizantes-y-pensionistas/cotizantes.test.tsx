@@ -80,7 +80,8 @@ describe('«Cotizantes y pensionistas»: definiciones de la relación', () => {
     expect(otras).toHaveLength(4);
     expect(MARCA_MISMA_FECHA.toLowerCase()).toContain('misma fecha de referencia');
     const texto = document.body.textContent;
-    expect(texto).toMatch(/no una indicación de que esa\s+definición sea más adecuada/);
+    // Fase RV: la marca describe las fechas sin una frase sobre la postura de la web.
+    expect(texto).not.toMatch(/no una indicación de que esa\s+definición sea más adecuada/);
     expect(texto).not.toMatch(/la buena|la mejor|más correcta/i);
   });
 
@@ -90,7 +91,7 @@ describe('«Cotizantes y pensionistas»: definiciones de la relación', () => {
     expect(texto).toMatch(/Régimen de Clases Pasivas del Estado\s+es otro régimen/);
     expect(texto).toMatch(/cotizantes efectivos \(sin suspendidos ni convenio especial\)/);
     expect(texto).toMatch(/dato pendiente/);
-    expect(texto).not.toMatch(/sistemas especiales\)? (que|como definición)/);
+    expect(texto).toMatch(/Los afiliados incluyen las situaciones de suspensión/);
   });
 });
 

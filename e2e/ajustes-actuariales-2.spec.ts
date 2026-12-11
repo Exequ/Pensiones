@@ -67,9 +67,10 @@ test.describe('Ajustes actuariales 2: las tres páginas', () => {
     await expect(tabla.getByRole('columnheader', { name: 'El denominador cuenta' })).toBeVisible();
     await expect(tabla.getByText(/Misma fecha de referencia/)).toHaveCount(2);
     await expect(tabla.getByText('Fechas distintas')).toHaveCount(4);
+    // Fase RV: el hueco de los cotizantes efectivos está en «Más detalle» del perímetro.
     await expect(
       page.getByText(/cotizantes efectivos \(sin suspendidos ni convenio especial\)/),
-    ).toBeVisible();
+    ).toBeAttached();
   });
 
   test('cotizantes: el selector de deflactor aparece en euros constantes, arranca en el IPC de diciembre y cambia las cifras', async ({

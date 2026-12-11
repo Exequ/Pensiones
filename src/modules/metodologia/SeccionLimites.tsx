@@ -2,7 +2,7 @@ import { EnlaceFichero } from './Respaldo';
 import { LIMITES } from './respaldo';
 import { tituloApartado } from './apartados';
 
-/** Apartado «Qué no hace esta web». */
+/** Apartado «Límites de la web» (fase RV: los límites generales se explican aquí una vez). */
 export function SeccionLimites() {
   return (
     <section
@@ -14,8 +14,8 @@ export function SeccionLimites() {
         {tituloApartado('met-limites')}
       </h2>
       <p>
-        Estos son los límites de la web que constan en el repositorio, con el fichero donde se
-        recoge cada uno:
+        Los límites generales de los datos y los cálculos se explican aquí una vez; los de cada
+        cifra están en los desplegables de su sección. Junto a cada uno, el fichero donde consta:
       </p>
       <ul className="met-limites">
         {LIMITES.map((l) => (
