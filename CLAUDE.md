@@ -182,6 +182,16 @@ Playwright (colores calculados, sombras, radios, foco, 44 px, axe).
   todos sus fragmentos (fase R17a, `docs/RENDIMIENTO_R17a.md`). El peso de cada ruta se mide con
   `npx tsx scripts/medir-peso.ts salida.json` (tras `npm run build`) y la composición de los
   fragmentos de `dist/`, con `npx tsx scripts/analizar-chunks.ts salida.json`.
+- **Pruebas en local (fase RP)**: antes de un PR, `npm run comprobar:pr` (lint, `tsc -b --force`,
+  `test:cambiados`, build y `test:e2e:cambiados`, parando en el primer fallo). Elige las pruebas por los
+  ficheros cambiados respecto a `origin/main`; la tabla de correspondencias (rutas, carpetas de datos,
+  motor, componentes) está en `scripts/lib/correspondencias-pruebas.ts` y se mantiene ahí. Un cambio
+  compartido (Layout, estilos, componentes, `playwright.config.ts`, motor) o desconocido pasa a un conjunto
+  de humo (una prueba por ruta, solo escritorio) y lo dice; un cambio en el motor o en `/data` ejecuta
+  Vitest completo. **La suite completa de Vitest y de Playwright solo se ejecuta en el CI**, que decide el
+  merge (no se quita ninguna prueba del CI). No lances `npm run test:e2e` completo en local salvo para
+  medir una línea base (`docs/ESTADO_FASE_RP.md`). Si añades un código nuevo que ninguna regla reconoce,
+  añade la regla.
 - Con el CI en verde y todos los criterios de aceptación cumplidos: merge (squash) a `main` y
   borrado de la rama. El push a `main` despliega en GitHub Pages; hay que comprobar que el
   despliegue termina y que la URL responde.
@@ -210,5 +220,8 @@ npm run typecheck      # tsc -b
 npm test               # Vitest
 npm run validate:data  # valida /data y docs/claims.json
 npm run build          # compilación de producción en dist/
-npm run test:e2e       # Playwright (compila y sirve dist/ en :4173)
+npm run test:e2e       # Playwright, suite completa (compila y sirve dist/ en :4173): la usa el CI
+npm run comprobar:pr   # comprobación local antes de un PR (solo lo afectado; ver g)
+npm run test:cambiados # Vitest solo sobre lo afectado (vitest related)
+npm run test:e2e:cambiados # Playwright solo sobre las especificaciones afectadas (o humo)
 ```
