@@ -33,6 +33,11 @@
   margin: 0;
   opacity: 0;
   cursor: pointer;
+  /* El radio nativo (invisible: la píldora la pinta .pildora-texto) devuelve `border-radius: 50 %` con
+     `appearance: auto` en Chromium 157; sin apariencia nativa vale el radio de los tokens en todas las
+     versiones del navegador (fase RP). */
+  appearance: none;
+  border-radius: var(--radio);
 }
 
 .pildora-texto {

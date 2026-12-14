@@ -27,7 +27,9 @@ export default defineConfig({
   ],
   webServer: {
     // Se sirve la compilación de producción con la misma ruta base que GitHub Pages.
-    command: `npm run build && npx vite preview --port ${PUERTO} --strictPort`,
+    // `E2E_SIN_COMPILAR=1` (lo pone `npm run comprobar:pr`, que acaba de compilar) evita recompilar; el CI
+    // y `npm run test:e2e` compilan siempre.
+    command: `${process.env.E2E_SIN_COMPILAR ? '' : 'npm run build && '}npx vite preview --port ${PUERTO} --strictPort`,
     url: `http://localhost:${PUERTO}/Pensiones/`,
     reuseExistingServer: !process.env.CI,
     timeout: 120_000,
