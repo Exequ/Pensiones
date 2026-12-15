@@ -68,6 +68,9 @@ describe('procedencia de data/proyecciones', () => {
         'm7-resultados',
         'm7-resumen',
         'm7-variantes',
+        // Fase M7b: cohorte de 2001 (misma comprobación de procedencia).
+        'm7b-resumen',
+        'm7b-sensibilidad-g',
       ].sort(),
     );
   });

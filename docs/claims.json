@@ -10912,6 +10912,43 @@
       "notas": "Cálculo de la web (transferenciasFrenteABrecha). Gasto no contributivo: fila «TOTAL» del bloque de prestaciones no contributivas del capítulo 4 de gastos; pensiones no contributivas = «SUMA DE PENSIONES NO CONTR. Y COMPL. A MÍNIMOS DE PENSIONES CONTR.» menos el complemento a mínimos (data/sistema/presupuesto-ss-ejecucion.csv, sin identificadores de elemento). La ejecución clasifica las transferencias por origen; la atribución al gasto no contributivo es la del art. 109.2 TRLGSS."
     },
     {
+      "id": "web-cobrado-joven-comparacion",
+      "texto": "Según el cálculo de la web (modelo M7), con la ley de hoy congelada, quien empieza a cotizar en 2026 a los 25 años y se jubila a los 65 en 2066 cobraría, en valor actual al 2 % real, entre 1,27 y 1,97 euros por cada euro cotizado para la jubilación (tipo imputable), según su base y su sexo; quien nació en 1961 y se jubila en 2026, entre 1,32 y 1,81. Con todo el tipo de contingencias comunes, entre 0,83 y 1,28 la cohorte de 2001 y entre 0,82 y 1,12 la de 1961.",
+      "ubicacion": "Página «Cobrado frente a cotizado»: «Quien empieza a cotizar hoy», frase de apertura (fase M7b)",
+      "datos": ["proyecciones/m7b-resumen.json#m7b-resumen"],
+      "fuentes": [
+        {
+          "title": "M7b · Cobrado frente a cotizado, cohorte de 2001: código del modelo y salidas de su ejecución",
+          "publisher": "Elaboración propia: modelo M7",
+          "url": "https://github.com/Exequ/Pensiones/blob/ac14f26c23cb9bc61ab46324d20336d68b975c98/modelos/m7/m7b_cohorte2001.py"
+        }
+      ],
+      "fetchedAt": "2026-12-15",
+      "estado": "verificada",
+      "notas": "Cifras de data/proyecciones/m7b-resumen.json (columnas mwr_jub_2_imputable y mwr_jub_2_total, mínimo y máximo de las seis filas por cohorte), que reproduce modelos/m7/m7b_resumen.csv (prueba scripts/proyecciones-m7.test.ts). La cohorte de 1961 coincide con m7-resumen.json. La cuestión actuarial de las cifras de M7 (confianza baja) está agrupada en la pregunta pendiente de web-cobrado-ejemplos-base-media, para no abrir otra sobre el mismo modelo; las hipótesis de M7b (tipo imputable constante, base mínima con el mismo crecimiento real) constan en docs/DECISIONES.md (fase M7b).",
+      "revisionActuarial": "no-requiere"
+    },
+    {
+      "id": "web-cobrado-joven-supuestos",
+      "texto": "La cohorte de 2001 se calcula con una carrera sin lagunas de 40 años desde los 25, jubilación a los 65 (edad ordinaria con 40 años cotizados), bases mínima y media con un crecimiento real del 1 % anual y un IPC del 2 % (escenario base de las proyecciones de la web, mantenido más allá de 2050), base máxima y pensión máxima de la ley vigente según la DT 38.ª y la DT 39.ª tal como las lee el motor de la web, tipo imputable a la jubilación del último año con dato constante y mortalidad de la generación del INE.",
+      "ubicacion": "Página «Cobrado frente a cotizado»: «Quien empieza a cotizar hoy», desplegable «Más detalle» (fase M7b)",
+      "datos": [
+        "proyecciones/m7b-resumen.json#m7b-resumen",
+        "proyecciones/m7b-sensibilidad-g.json#m7b-sensibilidad-g"
+      ],
+      "fuentes": [
+        {
+          "title": "M7b · Cobrado frente a cotizado, cohorte de 2001: código del modelo y salidas de su ejecución",
+          "publisher": "Elaboración propia: modelo M7",
+          "url": "https://github.com/Exequ/Pensiones/blob/ac14f26c23cb9bc61ab46324d20336d68b975c98/modelos/m7/m7b_cohorte2001.py"
+        }
+      ],
+      "fetchedAt": "2026-12-15",
+      "estado": "verificada",
+      "notas": "Parámetros del encabezado de data/proyecciones/m7b-resumen.json (parametros) y modelos/m7/LEEME_m7b.txt; sensibilidad al crecimiento real en m7b-sensibilidad-g.json. Decisiones en docs/DECISIONES.md (fase M7b). La cuestión actuarial de las cifras de M7 (confianza baja) está agrupada en la pregunta pendiente de web-cobrado-ejemplos-base-media, para no abrir otra sobre el mismo modelo; las hipótesis de M7b (tipo imputable constante, base mínima con el mismo crecimiento real) constan en docs/DECISIONES.md (fase M7b).",
+      "revisionActuarial": "no-requiere"
+    },
+    {
       "id": "web-portada-rm-garantias",
       "texto": "Ninguna norma garantiza que tu pensión guarde una relación determinada con lo que cotizaste: la Constitución encarga pensiones suficientes y actualizadas, y la fórmula la fija la ley, que ha cambiado varias veces. La Constitución encarga un régimen público de Seguridad Social con prestaciones suficientes ante situaciones de necesidad (art. 41) y pensiones adecuadas y periódicamente actualizadas (art. 50); los dos son principios rectores, que solo pueden alegarse ante los tribunales según las leyes que los desarrollen (art. 53.3). Según el Tribunal Constitucional (STC 134/1987, FJ 4), los afiliados no tienen un derecho subjetivo a una cuantía determinada de las pensiones futuras, y la cotización no asegura automáticamente una pensión determinada (FJ 6).",
       "ubicacion": "Portada: bloque «Lo esencial» (fase RM): entrada visible y desplegable «Por qué lo decimos»",

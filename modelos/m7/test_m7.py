@@ -21,6 +21,7 @@ import pandas as pd
 import pytest
 
 import m7_cobrado_cotizado as m
+import m7b_cohorte2001 as b
 
 AQUI = m.AQUI
 
@@ -405,9 +406,13 @@ def test_esperanza_vida_periodo_ine(ctx, s):
     assert m.esperanza_vida(q, 65) == pytest.approx(ctx.mort.ex_ine[(ctx.anio_periodo, s, 65)], abs=0.05)
 
 
-@pytest.mark.skip(reason="Cohorte prospectiva de 2001 (prioridad 2) no implementada en v1: docs/ESTADO_FASE_M7.md")
 def test_cohorte_prospectiva_igual_a_m5():
-    pass
+    """9.4 (cohorte prospectiva de 2001, implementada en M7b): pensión inicial y tasa de reposición del motor = M5 v2 para la
+    misma carrera, con tolerancia relativa 1e-9 mientras no actúa ningún tope. Ver las pruebas «m7b_concordancia_m5_*»."""
+    conc = pd.read_csv(AQUI / "m7b_concordancia_m5.csv")
+    sin_tope = conc[conc.estado_m5 == "contributiva"]
+    assert set(sin_tope.rel) == {0.5, 1.0}
+    assert (sin_tope.diferencia_relativa.abs() <= 1e-9).all()
 
 
 def test_m6_nocional_condicion():
@@ -757,3 +762,276 @@ def test_rd_comparacion_le65_publicada(ctx):
     ks = c[c.k.notna() & (c.k < 1)]
     assert (ks.e65_m7 > ine).all()  # k < 1 alarga la vida a partir de los 65 años
     assert set(c.dentro_del_intervalo_95.dropna()) <= {"si", "no"}
+
+
+# ================================================================================================
+# M7b · Cohorte prospectiva de 2001 («prioridad 2» de la especificación, sección 4)
+# ================================================================================================
+@pytest.fixture(scope="module")
+def ctx_b():
+    return b.preparar_m7b(regenerar_motor=False)[0]
+
+
+@pytest.fixture(scope="module")
+def res_b(ctx_b):
+    return b.recorrer_m7b(ctx_b)
+
+
+def test_m7b_la_cohorte_de_1961_no_cambia(res_b):
+    """Las salidas de M7 v1 (cohorte de 1961) se reproducen con el código de M7b: mismas filas que m7_resultados.csv."""
+    v1 = pd.read_csv(AQUI / "m7_resultados.csv")
+    nuevo = res_b[(res_b.cohorte == 1961) & (res_b.mei == "no")].reset_index(drop=True)
+    assert len(nuevo) == len(v1) == 144
+    claves = ["persona", "sexo", "mortalidad", "viudedad", "tipo_cotizacion", "complemento_minimos"]
+    unido = v1.merge(nuevo, on=claves, suffixes=("_v1", "_b"), validate="one_to_one")
+    assert len(unido) == 144
+    for col in [c for c in v1.columns if c not in claves and v1[c].dtype.kind == "f"]:
+        assert np.allclose(unido[f"{col}_v1"], unido[f"{col}_b"], rtol=1e-8, atol=1e-8), col
+
+
+def test_m7b_recorrido_completo(res_b):
+    assert len(res_b) == 2 * 3 * 2 * 3 * 2 * 2 * 2 * 2
+    assert set(res_b.cohorte) == {1961, 2001} and set(res_b.mei) == {"no", "si"}
+    assert not res_b[[c for c in res_b.columns if c.startswith(("mwr", "tir", "vc", "vp", "pension_equiv"))]].isna().any().any()
+    r = res_b[res_b.cohorte == 2001]
+    assert set(r.edad_alta) == {25} and set(r.edad_jubilacion) == {65} and set(r.anios_cotizados) == {40}
+
+
+def test_m7b_persona_y_edad_ordinaria():
+    """Nacido el 1-1-2001, alta el 1-1-2026 a los 25, jubilación el 1-1-2066 a los 65; con 40 años cotizados (480 meses) cumple la
+    carrera de la DT 7.ª (el último valor de data/parametros) y 65 años es su edad ordinaria."""
+    p = b.PERSONA_2001
+    assert (p.nacimiento, p.anio_alta, p.anio_jub, p.anios) == (2001, 2026, 2066, 40)
+    d = m.DatosM7.cargar()
+    assert 12 * p.anios >= m._valor_en(d.carrera65, p.anio_jub)
+    assert 12 * p.anios == 480
+
+
+def test_m7b_motor_dice_jubilacion_ordinaria_a_los_65(ctx_b):
+    for pid in m.PERSONAS:
+        for sexo in ("hombre", "mujer"):
+            mo = ctx_b.motor[f"c2001-{pid}-{sexo}-sola"]
+            assert mo["cumple_requisitos"] == "true" and mo["estado"] in ("contributiva", "maxima")
+            assert int(mo["meses_cotizados"]) == 480 and float(mo["porcentaje"]) == 100.0
+
+
+def test_m7b_entrada_del_motor_y_parametros_al_dia(ctx_b):
+    guardada = json.loads((AQUI / "m7b_motor_entrada.json").read_text(encoding="utf-8"))
+    nueva = m.casos_motor(ctx_b.d, [b.PERSONA_2001])
+    assert guardada == json.loads(json.dumps(nueva))
+    assert all(c["escenarioIpc"] == b.IPC_BASE for c in nueva)
+    # las carreras de 1961 no llevan escenario: el motor las calcula como siempre
+    assert all("escenarioIpc" not in c for c in m.casos_motor(ctx_b.d, [m.PERSONA_1961]))
+
+
+@pytest.mark.skipif(shutil.which("npx") is None, reason="sin Node: no se puede ejecutar el motor")
+def test_m7b_motor_y_parametros_reproducibles(ctx_b, tmp_path):
+    b.ejecutar_parametros_futuros(b.IPC_BASE, b.ANIO_FIN_PARAMETROS, tmp_path / "p.json")
+    assert (tmp_path / "p.json").read_text() == b.FICHERO_PARAMETROS.read_text()
+    m.ejecutar_motor(m.casos_motor(ctx_b.d, [b.PERSONA_2001]), tmp_path / "e.json", tmp_path / "s.csv")
+    assert (tmp_path / "s.csv").read_text() == b.FICHERO_MOTOR_SALIDA.read_text()
+    # el motor sin escenario sigue dando las pensiones de 1961 de siempre
+    m.ejecutar_motor(m.casos_motor(ctx_b.d, [m.PERSONA_1961]), tmp_path / "e1.json", tmp_path / "s1.csv")
+    guardado = (AQUI / "m7_pension_inicial_motor.csv").read_text().splitlines()
+    nuevo = (tmp_path / "s1.csv").read_text().splitlines()
+    assert [f for f in guardado if f.startswith("c1961")] == [f for f in nuevo if f.startswith("c1961")]
+
+
+def test_m7b_proyeccion_de_las_bases(ctx_b):
+    d, f = ctx_b.d, ctx_b.d.futuro
+    assert (f.g, f.ipc) == (0.01, 0.02)  # escenario base de M2 a M4 (m4-escenarios.json)
+    # mínima y media crecen con g en términos reales; la máxima, según el motor (DT 38.ª)
+    for pid in "AB":
+        a, z = m.base_real(d, pid, 2026, 25), m.base_real(d, pid, 2036, 35)
+        if pid == "A":
+            assert z / a == pytest.approx(1.01 ** 10, rel=1e-12)
+    assert m.base_real(d, "A", 2026, 25) == pytest.approx(d.base_min[2026], rel=1e-12)
+    assert m.base_real(d, "C", 2026, 25) == pytest.approx(d.base_max[2026], rel=1e-12)
+    # DT 38.ª: +1,2 puntos sobre el IPC hasta 2050 y después solo el IPC: real constante desde 2050
+    assert m.base_real(d, "C", 2050, 49) > m.base_real(d, "C", 2030, 29)
+    assert m.base_real(d, "C", 2065, 64) == pytest.approx(m.base_real(d, "C", 2050, 49), rel=1e-12)
+    # la base de B nunca sale del intervalo [mínima, máxima]
+    for y in range(2026, 2066):
+        e = y - 2001
+        assert m.base_real(d, "A", y, e) <= m.base_real(d, "B", y, e) <= m.base_real(d, "C", y, e)
+    # euros de 2026: IPC del escenario
+    assert d.deflactor(2066) == pytest.approx(1.02 ** -40, rel=1e-14)
+    assert m.base_nominal(d, "A", 2066 - 1, 64) == pytest.approx(m.base_real(d, "A", 2065, 64) * 1.02 ** 39, rel=1e-12)
+    # sin dato de 2026 en adelante no se inventa nada: los años observados no cambian
+    assert m.base_real(d, "B", 2025, 64) == m.base_real(m.DatosM7.cargar(), "B", 2025, 64)
+
+
+def test_m7b_tipos_constantes_y_mei(ctx_b):
+    d = ctx_b.d
+    assert d.tipo_total(2060) == d.tipo_total(2026)  # tipo total del último año con dato, constante
+    assert d.tipo_imputable(2060) == pytest.approx(d.tipo_total(2026) * d.ratio_jub[2025], rel=1e-15)
+    assert d.tipo_imputable(2025) == pytest.approx(d.tipo_total(2025) * d.ratio_jub[2025], rel=1e-15)
+    # MEI de la DT 43.ª: 0,6 % en 2023, escala hasta 1,2 % en 2029, 1,2 % hasta 2050, después cero
+    assert [d.tipo_mei(y) for y in (2022, 2023, 2026, 2029, 2030, 2050, 2051)] == pytest.approx(
+        [0.0, 0.006, 0.009, 0.012, 0.012, 0.012, 0.0])
+    # el MEI suma a las cotizaciones; en «imputable», solo la parte de jubilación
+    per = b.PERSONA_2001
+    sin = m.cotizaciones(d, "B", per, "total", False)
+    con = m.cotizaciones(d, "B", per, "total", False, mei=True)
+    assert con[30] / sin[30] == pytest.approx((d.tipo_total(2031) + 0.012) / d.tipo_total(2031), rel=1e-12)
+    assert con[60] == sin[60]  # 2061: sin MEI
+    imp = m.cotizaciones(d, "B", per, "imputable", False)
+    impm = m.cotizaciones(d, "B", per, "imputable", False, mei=True)
+    assert impm[30] / imp[30] == pytest.approx(1 + 0.012 / d.tipo_total(2031), rel=1e-12)  # (t·r + mei·r) / (t·r)
+
+
+def _combinaciones_b():
+    return [(p, s, mo, v, t, c, mei) for p in m.PERSONAS for s in m.SEXOS for mo in m.MORTALIDADES
+            for v in (False, True) for t in m.TIPOS_COTIZACION for c in (False, True) for mei in (False, True)]
+
+
+@pytest.mark.parametrize("comb", _combinaciones_b())
+def test_m7b_propiedades(ctx_b, comb):
+    """9.3 sobre la cohorte de 2001: MWR(TIR) = 1, a priori ≤ a la jubilación, MWR decrece con i, cotizaciones × 2 → MWR / 2."""
+    p, s, mo, v, t, c, mei = comb
+    f, _ = m.flujos_persona(ctx_b, b.PERSONA_2001, p, s, mo, v, t, c, mei=mei)
+    tj, ta = f.tir_j(), f.tir_a()
+    assert f.mwr_j(tj) == pytest.approx(1, abs=1e-9) and f.mwr_a(ta) == pytest.approx(1, abs=1e-9)
+    assert ta <= tj
+    for i in m.TIPOS_DESCUENTO:
+        assert f.mwr_a(i) <= f.mwr_j(i)
+    for g in (f.mwr_j, f.mwr_a):
+        vals = [g(i) for i in (-0.02, 0.0, 0.01, 0.02, 0.03, 0.05)]
+        assert all(x > y for x, y in zip(vals, vals[1:]))
+    f2, _ = m.flujos_persona(ctx_b, b.PERSONA_2001, p, s, mo, v, t, c, mult=2.0, mei=mei)
+    assert f2.mwr_j(0.02) == pytest.approx(f.mwr_j(0.02) / 2, rel=1e-14)
+    assert f.P > 0 and all(x > 0 for x in f.C.values())
+
+
+@pytest.mark.parametrize("s", m.SEXOS)
+def test_m7b_persona_c_pension_maxima_de_2066(ctx_b, s):
+    """6. Persona C: pensión inicial = pensión máxima de 2066 del motor (DT 39.ª) en euros de 2026, al céntimo."""
+    d = ctx_b.d
+    f, info = m.flujos_persona(ctx_b, b.PERSONA_2001, "C", s, "ine_cohorte", False, "total", False)
+    esperado = d.futuro.pension_maxima_nominal[2066] * d.deflactor(2066)
+    assert info["pension_mensual"] == pytest.approx(esperado, abs=0.005)
+    assert info["pension_mensual_sin_tope"] > esperado
+    assert ctx_b.motor["c2001-C-" + ("hombre" if s == "hombres" else "mujer") + "-sola"]["estado"] == "maxima"
+
+
+def test_m7b_pension_maxima_de_2066_es_la_dt39(ctx_b):
+    """La pensión máxima de 2066 sale de la lectura por defecto del motor: 2026 con +IPC +0,115 puntos hasta 2050, la tabla de la
+    DT 39.ª.4 hasta 2065 y el IPC en 2066 (se comprueba el último paso y el crecimiento de 2050 a 2065)."""
+    pm = ctx_b.d.futuro.pension_maxima_nominal
+    assert pm[2066] == pytest.approx(pm[2065] * 1.02, rel=1e-12)
+    assert pm[2065] / pm[2050] > 1.02 ** 15  # la tabla de la DT 39.ª.4 suma incrementos por encima del IPC
+    pf = json.loads(b.FICHERO_PARAMETROS.read_text(encoding="utf-8"))
+    assert pf["lecturas"] == {"baseMaxima": "compuesto", "pensionMaxima": "compuesto", "maximaDesde2051": "incremento-acumulado"}
+
+
+@pytest.mark.parametrize("pid", m.PERSONAS)
+def test_m7b_mujer_mayor_que_hombre_y_viudedad(ctx_b, pid):
+    for t in m.TIPOS_COTIZACION:
+        fh, _ = m.flujos_persona(ctx_b, b.PERSONA_2001, pid, "hombres", "ine_cohorte", False, t, False)
+        fm, _ = m.flujos_persona(ctx_b, b.PERSONA_2001, pid, "mujeres", "ine_cohorte", False, t, False)
+        assert fh.C == fm.C and fm.mwr_j(0.02) > fh.mwr_j(0.02) and fm.mwr_a(0.02) > fh.mwr_a(0.02)
+        f1, _ = m.flujos_persona(ctx_b, b.PERSONA_2001, pid, "hombres", "ine_cohorte", True, t, False)
+        assert f1.vpv(0.02) > 0 and f1.V <= 14 * ctx_b.d.pension_maxima_real(2066) + 1e-9
+
+
+def test_m7b_mei_baja_las_medidas(res_b):
+    """La variante con MEI cuesta más: baja MWR y TIR, mucho más en 2001 (25 años de MEI) que en 1961 (3 años)."""
+    base = res_b[(res_b.mortalidad == "ine_cohorte") & (res_b.viudedad == "no") & (res_b.complemento_minimos == "sin")]
+    for (c, pid, s, t), g in base.groupby(["cohorte", "persona", "sexo", "tipo_cotizacion"]):
+        sin, con = g[g.mei == "no"].iloc[0], g[g.mei == "si"].iloc[0]
+        assert con.cotizado_total > sin.cotizado_total
+        assert con.mwr_jub_2 < sin.mwr_jub_2 and con.tir_jub < sin.tir_jub and con.tir_apriori < sin.tir_apriori
+        assert con.pension_mensual == sin.pension_mensual  # el MEI no entra en la pensión (art. 127 bis)
+    dif = {c: (g[g.mei == "no"].tir_jub.to_numpy() - g[g.mei == "si"].tir_jub.to_numpy()).max()
+           for c, g in base[base.tipo_cotizacion == "total"].groupby("cohorte")}
+    assert dif[1961] < 0.0002 and dif[2001] > 4 * dif[1961]
+
+
+def test_m7b_coherencia_con_la_cohorte_de_1961(res_b):
+    """El cociente de la cohorte de 2001 no es un artefacto de la unidad: pensión y cotizaciones están en euros de 2026."""
+    r = principal_b(res_b)
+    p61 = r[(r.cohorte == 1961) & (r.persona == "C")].pension_mensual.iloc[0]
+    p01 = r[(r.cohorte == 2001) & (r.persona == "C")].pension_mensual.iloc[0]
+    assert 1.1 < p01 / p61 < 1.3  # la pensión máxima real crece (DT 39.ª) entre 2026 y 2066
+    assert (r[r.cohorte == 2001].e_R.to_numpy() > r[r.cohorte == 1961].e_R.to_numpy()).all()  # más esperanza de vida a los 65
+
+
+def principal_b(res):
+    return b.principal(res)
+
+
+def test_m7b_sensibilidad_a_g():
+    s = pd.read_csv(AQUI / "m7b_sensibilidad_g.csv")
+    assert set(s.g) == {0.0, 0.01, 0.02} and len(s) == 3 * 3 * 2 * 2
+    for (pid, sexo, t), grp in s.groupby(["persona", "sexo", "tipo_cotizacion"]):
+        grp = grp.sort_values("g")
+        if pid == "C":  # el tope manda: la pensión máxima no depende de g
+            assert grp.pension_mensual.nunique() == 1
+        else:
+            assert grp.pension_mensual.is_monotonic_increasing and grp.pension_mensual.nunique() == 3
+    # g = 1 % es el escenario base y coincide con la medida principal
+    res = pd.read_csv(AQUI / "m7b_resultados.csv")
+    base = b.principal(res)
+    base = base[base.cohorte == 2001]
+    for _, r in s[s.g == 0.01].iterrows():
+        x = base[(base.persona == r.persona) & (base.sexo == r.sexo) & (base.tipo_cotizacion == r.tipo_cotizacion)].iloc[0]
+        assert x.tir_jub == pytest.approx(r.tir_jub, abs=1e-9) and x.mwr_jub_2 == pytest.approx(r.mwr_jub_2, abs=1e-9)
+
+
+# ------------------------------------------------------------------------------------------------
+# Concordancia con M5 v2 (9.4: la que quedó omitida en la fase M7)
+# ------------------------------------------------------------------------------------------------
+@pytest.fixture(scope="module")
+def conc():
+    return pd.read_csv(AQUI / "m7b_concordancia_m5.csv")
+
+
+@pytest.mark.skipif(shutil.which("npx") is None, reason="sin Node: no se puede ejecutar el motor")
+def test_m7b_concordancia_m5_reproducible(conc, tmp_path):
+    nueva = b.concordancia_m5(carpeta=tmp_path)
+    pd.testing.assert_frame_equal(nueva, conc, check_exact=False, rtol=1e-9)
+
+
+@pytest.mark.parametrize("rel", [0.5, 1.0])
+def test_m7b_concordancia_m5_sin_topes(conc, rel):
+    """Misma carrera, mismas reglas: la pensión inicial y las dos tasas de reposición coinciden con M5 v2 a 1e-9 (relativa)."""
+    r = conc[conc.rel == rel].iloc[0]
+    assert r.estado_m5 == r.estado_motor == "contributiva"
+    assert r.pension_anual_motor == pytest.approx(r.pension_anual_m5, rel=1e-9)
+    assert r.base_reguladora_motor == pytest.approx(r.base_reguladora_m5, rel=1e-9)
+    assert r.rr_ultimo_salario_motor == pytest.approx(r.rr_ultimo_salario_m5, rel=1e-9)
+    assert r.rr_salario_medio_motor == pytest.approx(r.rr_salario_medio_m5, rel=1e-9)
+
+
+@pytest.mark.parametrize("rel", [1.5, 3.0])
+def test_m7b_concordancia_m5_con_pension_maxima_la_diferencia_es_la_dt39(conc, ctx_b, rel):
+    """Con la pensión máxima activa, M5 v2 y el motor difieren, y solo por la DT 39.ª tras 2050: M5 v2 sigue sumando 0,115 puntos
+    al IPC y el motor aplica la tabla de la DT 39.ª.4 (2051-2065) y después el IPC. Se comprueba que el motor da exactamente su pensión
+    máxima de 2066 y M5 v2 la que sale de repetir los incrementos de 2026-2050 (misma regla de M5 sobre la serie de /data)."""
+    r = conc[conc.rel == rel].iloc[0]
+    assert r.estado_m5 == r.estado_motor == "maxima"
+    assert r.pension_anual_motor == pytest.approx(14 * ctx_b.d.futuro.pension_maxima_nominal[2066], rel=1e-9)
+    p5 = b.ParamsV2.desde_repo(m.RAIZ / "parametros")
+    from m5_v1 import _proyecta
+    assert r.pension_anual_m5 == pytest.approx(14 * _proyecta(p5.pension_max, p5.inc_pension_max, 0.02, 2066), rel=1e-9)
+    assert r.diferencia_relativa > 0.1  # el motor, con la tabla de la DT 39.ª.4, da una pensión máxima mayor que M5 v2
+
+
+def test_m7b_pension_de_m7b_equivale_a_la_de_m5_en_la_regla():
+    """Misma regla, no solo el mismo número: las bases de B de M7b, pasadas a salario relativo, dan el mismo porcentaje y la
+    misma edad que M5 v2 para la misma carrera (480 meses, 100 %, 65 años)."""
+    p5 = b.ParamsV2.desde_repo(m.RAIZ / "parametros")
+    r5 = b.simular_m5(1.0, 0.01, 25, 2066, p5, ipc=0.02, minima=False)
+    assert (r5["meses_cotizados"], r5["porcentaje"], r5["edad_jubilacion"]) == (480, 100.0, 65.0)
+    mo = m.leer_motor(b.FICHERO_MOTOR_SALIDA)["c2001-B-hombre-sola"]
+    assert (int(mo["meses_cotizados"]), float(mo["porcentaje"])) == (480, 100.0)
+
+
+def test_m7b_salidas_escritas():
+    assert len(pd.read_csv(AQUI / "m7b_resultados.csv")) == 576
+    assert len(pd.read_csv(AQUI / "m7b_resumen.csv")) == 12
+    assert len(pd.read_csv(AQUI / "m7b_carrera_2001.csv")) == 3 * 40
+    leeme = (AQUI / "LEEME_m7b.txt").read_text(encoding="utf-8")
+    for texto in ("CONFIANZA: baja", "(g): 1 %", "IPC del escenario: 2 %", "Tipo imputable a jubilación", "MEI (variante",
+                  "Edad de jubilación: 65 años", "Commit del repositorio en la ejecución: "):
+        assert texto in leeme, texto

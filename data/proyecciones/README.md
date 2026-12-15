@@ -77,3 +77,5 @@ y cada celda frente al CSV.
 | `m7-variantes`       | `m7/m7_variantes.csv`                | Complemento a mínimos, viudedad del porcentaje alto, mortalidad, tipo tema 9 |
 | `m7-contraste-fdea`  | `m7/m7_contraste_fdea_publicado.csv` | Cocientes de M7 con los tipos de descuento de Devesa et al. (2025)           |
 | `m7-contraste-tema9` | `m7/m7_contraste_tema9_nominal.csv`  | TIR nominal publicada y de M7 con la misma configuración, con la tolerancia  |
+| `m7b-resumen`        | `m7/m7b_resumen.csv`                 | Cohorte de 2001 (alta en 2026) frente a 1961: 12 filas, con y sin MEI        |
+| `m7b-sensibilidad-g` | `m7/m7b_sensibilidad_g.csv`          | Cohorte de 2001 con crecimiento real del 0, 1 y 2 %                          |

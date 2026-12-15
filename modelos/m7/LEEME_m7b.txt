@@ -1,0 +1,67 @@
+LEEME de la ejecución de M7b (2026-12-15)
+
+Commit del repositorio en la ejecución: abb9df423499ded8a0df71a4ad74ba156e2f81a6 (más los cambios sin confirmar de la rama de M7b).
+Versión: M7b, aplicación de M7 (m7_cobrado_cotizado.py, sin cambios en sus resultados de 1961) a la cohorte de 2001; «prioridad 2» de M7_especificacion.md, sección 4.
+
+PARÁMETROS (todos provisionales; los de M7 v1 siguen como en LEEME_ejecucion.txt)
+- Año de nacimiento: 2001 (1 de enero).
+- Edad de alta: 25 años (alta el 1-1-2026).
+- Edad de jubilación: 65 años (jubilación el 1-1-2066).
+- Años cotizados: 40, sin lagunas. Con 480 meses cotizados cumple la carrera de la DT 7.ª para jubilarse a los 65 (462 meses, último valor de data/parametros): 65 años es su edad ordinaria.
+- Crecimiento real de la base media y de la base mínima (g): 1 % (escenario base de M2 a M4, data/proyecciones/m4-escenarios.json). Más allá de 2050, último año de M2 y M4, se mantiene el mismo g: extrapolación de M7b.
+- IPC del escenario: 2 % (el mismo escenario base).
+- Euros constantes de 2026 con el IPC medio anual; IPC(año) = IPC(2026) · (1 + ipc)^(año − 2026) para los años sin dato (S1). La pensión de enero de 2066 que da el motor (euros corrientes) se deflacta con el IPC de 2066, el mismo tratamiento que la pensión de enero de 2026 de la cohorte de 1961.
+- Tipos de descuento reales: 0%, 1%, 2% [CONSULTA S8].
+
+PROYECCIÓN DE LA CARRERA
+- Base mínima (persona A): la de 2026 del BOE (1424.40 €/mes) × (1 + g)^(año − 2026), en euros de 2026.
+- Base media (persona B): la del Régimen General de 2025 (2361.97 €/mes en euros de 2026) × (1 + g)^(año − 2025), por el perfil por edad de 2025 y entre la base mínima y la máxima del año.
+- Base máxima (persona C; DT 38.ª y art. 19.3 TRLGSS): la del motor de la web con el IPC del escenario (scripts/m7b-parametros-futuros.ts, m7b_parametros_futuros.json): la revalorización más 1,2 puntos hasta 2050 y después solo la revalorización (lectura por defecto «compuesto»; el motor avisa de que la DT 38.ª no fija más incrementos).
+- Pensión máxima (DT 39.ª): la del motor con sus lecturas por defecto: 0,115 puntos sobre el IPC hasta 2050, la tabla de la DT 39.ª.4 de 2051 a 2065 (lectura «incremento-acumulado») y después el IPC; en 2066, 8880.26 €/mes corrientes.
+- Pensión inicial: el motor de la web (scripts/m7-pension-inicial-motor.ts, con la opción escenarioIpc, que no cambia las carreras de 1961) con las bases nominales proyectadas; bases por año como en 1961. Pensiones mínimas y complemento a mínimos del motor con el IPC del escenario (se revalorizan solo con el IPC; el motor no aplica la reducción de la brecha con el umbral de pobreza de la DA 53.ª). Medida principal SIN complemento (A4). Revalorización con el IPC: pensión constante en euros de 2026.
+- Tipo imputable a jubilación: el cociente jubilación / prestaciones contributivas del último año con dato (0.6521, el de 2025) constante, por el tipo total de contingencias comunes de 2026 (empresa + trabajador, 0.2830), también constante: la legislación vigente no fija otro. Tipo total: el de contingencias comunes sin cambio.
+- MEI (variante, S7): tipo total de la DT 43.ª del TRLGSS (data/parametros/mei-tipo-total.json y mei-reglas.json): 0.006 en 2023 hasta 0.012 en 2029 y 0.012 hasta 2050; después, cero. En el tipo imputable, solo la parte de jubilación (el mismo cociente). No se aplica el aumento que prevé la DA 2.ª del RDL 2/2023 tras el informe de la AIReF (legislación congelada). La medida principal es sin MEI; las variantes con MEI están en las columnas *_mei del resumen y en la columna mei de m7b_resultados.csv.
+- Mortalidad: la de cohorte de M1 (tablas proyectadas del INE 2026-2076) desde los 25 años; los años sin tabla posteriores a 2075 usan la de 2075 (años usados: 2076-2122).
+- Viudedad, mortalidad de pensionistas, tipos de descuento, TIR y demás medidas: las de M7 v1 sin cambios (LEEME_ejecucion.txt).
+
+CONFIANZA: baja. Proyección de modelo a 40 años con salarios, IPC y legislación congelados; hereda la confianza baja de M7 (5 de 8 comparaciones nominales con el tema 9 dentro de la tolerancia).
+
+CONCORDANCIA CON M5 v2 (misma carrera, jubilación en 2066; m7b_concordancia_m5.csv): sin topes (salario relativo 0.5, 1), diferencia relativa máxima de la pensión 6.0e-15 y de la tasa de reposición 6.0e-15. Con la pensión máxima (salario relativo 1.5, 3) el motor da 14.4% más que M5 v2: M5 v2 sigue sumando 0,115 puntos al IPC tras 2050 y no aplica la tabla de la DT 39.ª.4; el motor sí (y, en la base máxima, deja de sumar 1,2 puntos tras 2050, como la DT 38.ª). M7b usa la lectura del motor.
+
+SALIDAS: m7b_resultados.csv (576 filas: cohorte × persona × sexo × mortalidad × viudedad × tipo × complemento × MEI), m7b_resumen.csv (12 filas), m7b_sensibilidad_g.csv, m7b_concordancia_m5.csv, m7b_carrera_2001.csv, m7b_parametros_futuros.json, m7b_motor_entrada.json y m7b_pension_inicial_motor.csv (euros corrientes de 2066), más las del motor de la sensibilidad a g.
+
+FICHEROS USADOS EN M7b (SHA-256, 16 primeros caracteres)
+- data/demografia/mortalidad-ine.csv  481738d26bab096f
+- data/demografia/proyecciones-mortalidad.csv  a60bf6d8debf0d28
+- data/macro/base-media-cotizacion-rg-mensual.csv  be945e6b531c7658
+- data/macro/salario-medio-definiciones.json  ba47745b774223b8
+- data/parametros/actualizacion-bases.json  12603ab09fa3026f
+- data/parametros/base-maxima-rg-1986-1999.json  035a397bfe98db73
+- data/parametros/base-maxima-rg.json  ff7490a8d7e09ba8
+- data/parametros/base-minima-rg-1986-1999.json  8901fef6c8f6c51d
+- data/parametros/base-minima-rg.json  eacc3e957bebabf7
+- data/parametros/carrera-jubilacion-65.json  852553a4b6fcf6c4
+- data/parametros/divisor-base-reguladora.json  86a78f6c93cb9948
+- data/parametros/edad-ordinaria-jubilacion.json  e9cde78a6b394c89
+- data/parametros/escala-porcentajes-jubilacion.json  e7930e70f3a5c6e8
+- data/parametros/ipc-indice-mensual-1986-1991.json  f94fc0699778f4a1
+- data/parametros/ipc-indice-mensual.json  d2b026d79ad03ab9
+- data/parametros/mei-reglas.json  caa80d2bee2ee06a
+- data/parametros/mei-tipo-total.json  7d3b667761ffcd26
+- data/parametros/opcion-25-anos-aplicable.json  e935d5dae39577ad
+- data/parametros/opcion-25-anos-divisor.json  fa0709cc3c939a48
+- data/parametros/opcion-25-anos-ventana.json  dc036ed1062c1f8a
+- data/parametros/pension-maxima.json  36b02d777abf52cd
+- data/parametros/pension-minima-jubilacion.json  aff625238a3c8508
+- data/parametros/periodo-calculo-base-reguladora.json  39ccd6d661759ceb
+- data/parametros/tipo-cc-empresa-1986-1999.json  39fbf49b90b99aaa
+- data/parametros/tipo-cc-empresa.json  16cf60c4db773f3d
+- data/parametros/tipo-cc-trabajador-1986-1999.json  c5fc252c53de1aef
+- data/parametros/tipo-cc-trabajador.json  a523a16f72d6a3fb
+- data/sistema/liquidacion-ss-extraccion.csv  d93e3f6d623e22e9
+- data/sistema/presupuesto-ss-ejecucion.csv  4be5c8e9adcf7d05
+- modelos/m7/m7b_motor_entrada.json  4eea9fffb1063ed0
+- modelos/m7/m7b_parametros_futuros.json  714a28d1b497ba90
+- modelos/m7/m7b_pension_inicial_motor.csv  d0ea9f286360612a
+- scripts/m7b-parametros-futuros.ts  de41c4513723ecc1
+- src/engine/config/lecturas-por-defecto.json  5e5514b6b6ccc686

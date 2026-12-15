@@ -8,6 +8,10 @@
  * situacionFamiliar, sexo }; las bases son mensuales y nominales (una por año). Se usan las lecturas
  * por defecto del motor, sin hijos (S12) y sin rentas. Cada caso se calcula sin y con complemento a
  * mínimos. La salida tiene una fila por caso.
+ *
+ * Fase M7b (cohorte de 2001, jubilación en 2066): el caso puede llevar `escenarioIpc` (fracción anual del
+ * IPC de los años sin dato: 0,02 = 2 %) y, en lugar de `basesPorAnio`, `basesPorMes` (clave «AAAA-MM»). Sin
+ * `escenarioIpc` el cálculo es el de siempre (las carreras de la cohorte de 1961 y del tema 9 no cambian).
  */
 import { readFileSync, writeFileSync } from 'node:fs';
 import { calcularJubilacionConParametros } from '../src/engine/jubilacion/index.ts';
@@ -19,7 +23,9 @@ interface CasoM7 {
   readonly fechaJubilacion: string;
   readonly desde: string;
   readonly hasta: string;
-  readonly basesPorAnio: Readonly<Record<string, number>>;
+  readonly basesPorAnio?: Readonly<Record<string, number>>;
+  readonly basesPorMes?: Readonly<Record<string, number>>;
+  readonly escenarioIpc?: number;
   readonly situacionFamiliar: 'unipersonal' | 'conyuge-a-cargo' | 'conyuge-no-a-cargo';
   readonly sexo: 'hombre' | 'mujer';
 }
@@ -45,12 +51,16 @@ const columnas = [
 ];
 const filas = [columnas.join(',')];
 for (const c of casos) {
-  const carrera = [{ desde: c.desde, hasta: c.hasta, basesPorAnio: c.basesPorAnio }];
+  const carrera =
+    c.basesPorMes !== undefined
+      ? [{ desde: c.desde, hasta: c.hasta, basesPorMes: c.basesPorMes }]
+      : [{ desde: c.desde, hasta: c.hasta, basesPorAnio: c.basesPorAnio ?? {} }];
   const comun = {
     sexo: c.sexo,
     hijos: 0,
     rentasAnuales: 0,
     situacionFamiliar: c.situacionFamiliar,
+    ...(c.escenarioIpc === undefined ? {} : { escenario: { ipc: c.escenarioIpc } }),
   } as const;
   const sin = calcularJubilacionConParametros(
     params,

@@ -127,6 +127,30 @@ def ratios_jubilacion(reg) -> tuple[dict[int, float], dict[int, float], dict[int
 
 
 @dataclass
+class Futuro:
+    """M7b (cohorte de 2001): proyección de las bases y del IPC para los años posteriores a los datos observados, con el
+    escenario base de M2 a M4 (g = 1 % de crecimiento real de la base media y de la base mínima; IPC = 2 %).
+    La base máxima (DT 38.ª) y la pensión máxima (DT 39.ª) son las del motor de la web con ese IPC
+    (scripts/m7b-parametros-futuros.ts), nominales."""
+    g: float
+    ipc: float
+    base_minima_2026: float  # base mínima mensual de 2026 (BOE), euros de 2026
+    base_media_ref: float  # base media del RG del último año completo, euros de 2026
+    anio_media_ref: int
+    base_maxima_nominal: dict[int, float]
+    pension_maxima_nominal: dict[int, float]
+
+    def base_minima_real(self, anio: int) -> float:
+        return self.base_minima_2026 * (1 + self.g) ** (anio - ANIO_REF)
+
+    def base_media_real(self, anio: int) -> float:
+        return self.base_media_ref * (1 + self.g) ** (anio - self.anio_media_ref)
+
+    def base_maxima_real(self, anio: int) -> float:
+        return self.base_maxima_nominal[anio] * (1 + self.ipc) ** -(anio - ANIO_REF)
+
+
+@dataclass
 class DatosM7:
     base_min: dict[int, float]
     base_max: dict[int, float]
@@ -154,6 +178,8 @@ class DatosM7:
     origen_ratio: dict[int, str]
     m1: DatosM1
     ficheros: list[Path] = field(default_factory=list)
+    futuro: "Futuro | None" = None  # M7b: proyección de bases e IPC de los años sin dato (cohorte de 2001); None = v1
+    mei: dict[int, float] = field(default_factory=dict)  # M7b: tipo total del MEI por año (fracción); vacío = sin cargar
 
     @classmethod
     def cargar(cls, con_1986_1999: bool = True, con_ipc_1986_1991: bool = True) -> "DatosM7":
@@ -224,8 +250,28 @@ class DatosM7:
 
     # ---------------- series con tratamiento de los años sin dato ----------------
     def deflactor(self, anio: int) -> float:
-        """IPC(2026) / IPC(año): pasa euros corrientes del año a euros de 2026."""
+        """IPC(2026) / IPC(año): pasa euros corrientes del año a euros de 2026. Años sin IPC publicado posteriores a 2026
+        (M7b): el IPC del escenario, IPC(año) = IPC(2026) · (1 + ipc)^(año − 2026)."""
+        if anio > ANIO_REF and anio not in self.ipc_anual and self.futuro is not None:
+            return (1 + self.futuro.ipc) ** -(anio - ANIO_REF)
         return self.ipc_anual[ANIO_REF] / self.ipc_anual[anio]
+
+    def pension_maxima_real(self, anio: int) -> float:
+        """Pensión máxima mensual que limita la viudedad. Años con dato: la del año tal cual (v1: para 2026, euros de 2026; para
+        2023, la del tema 9, sin cambios). Años posteriores (M7b): la del motor con el escenario, en euros de 2026."""
+        if anio in self.pension_max:
+            return self.pension_max[anio]
+        assert self.futuro is not None, f"pensión máxima de {anio}: sin dato y sin proyección"
+        return self.futuro.pension_maxima_nominal[anio] * self.deflactor(anio)
+
+    def ratio_jubilacion(self, anio: int, viudedad: bool = False) -> float:
+        """A1: cociente jubilación [más viudedad] / prestaciones contributivas del último año con dato si el año no tiene."""
+        y = min(max(anio, min(self.ratio_jub)), max(self.ratio_jub))
+        return (self.ratio_jub_viu if viudedad else self.ratio_jub)[y]
+
+    def tipo_mei(self, anio: int) -> float:
+        """M7b: tipo total del MEI del año (empresa + trabajador; DT 43.ª: 2023-2050). Fuera de 2023-2050, cero."""
+        return self.mei.get(anio, 0.0)
 
     def primer_anio(self, serie: dict[int, float]) -> int:
         return min(serie)
@@ -260,8 +306,7 @@ class DatosM7:
         """A1: tipo de contingencias comunes total del año × (obligaciones de jubilación [más viudedad] / obligaciones de
         las prestaciones contributivas). Años sin dato (antes de 2010): el primer año disponible, con aviso en el LEEME;
         después del último (2025): el último."""
-        y = min(max(anio, min(self.ratio_jub)), max(self.ratio_jub))
-        return self.tipo_total(anio) * (self.ratio_jub_viu if viudedad else self.ratio_jub)[y]
+        return self.tipo_total(anio) * self.ratio_jubilacion(anio, viudedad)
 
     def anios_sin_tipo(self) -> list[int]:
         return [y for y in range(min(self.tipo_emp), max(self.tipo_emp)) if y not in self.tipo_emp or y not in self.tipo_trab]
@@ -628,7 +673,16 @@ class Persona:
 
 
 def base_real(d: DatosM7, persona: str, anio: int, edad: int) -> float:
-    """Base mensual del año en euros de 2026 (la mínima y la máxima, con su tratamiento de años sin dato)."""
+    """Base mensual del año en euros de 2026 (la mínima y la máxima, con su tratamiento de años sin dato). M7b: desde 2026
+    (primer año posterior a los datos observados de la base media), las de `Futuro`."""
+    if d.futuro is not None and anio >= ANIO_REF:
+        f = d.futuro
+        bmin, bmax = f.base_minima_real(anio), f.base_maxima_real(anio)
+        if persona == "A":
+            return bmin
+        if persona == "C":
+            return bmax
+        return min(max(f.base_media_real(anio) * d.perfil[tramo_edad(edad)], bmin), bmax)
     bmin, bmax = d.real_con_retro(d.base_min, anio), d.real_con_retro(d.base_max, anio)
     if persona == "A":
         return bmin
@@ -659,10 +713,12 @@ def anios_retro_en_ventana(d: DatosM7, per: "Persona") -> list[int]:
     return [y for y in range(primero, T) if y < max(min(d.base_min), min(d.base_max))]
 
 
-def cotizaciones(d: DatosM7, persona: str, per: Persona, tipo: str, viudedad: bool, mult: float = 1.0) -> dict[int, float]:
+def cotizaciones(d: DatosM7, persona: str, per: Persona, tipo: str, viudedad: bool, mult: float = 1.0,
+                 mei: bool = False) -> dict[int, float]:
     """C_t real por edad (paso 4): 12 × base × tipo. «imputable»: tipo imputable año a año (A1; con viudedad, el de
     jubilación más viudedad); «total»: tipo de contingencias comunes (empresa + trabajador; sin MEI, S7);
-    «tema9»: 18,5 % constante × factor S6 con viudedad (variante y contraste con el tema 9)."""
+    «tema9»: 18,5 % constante × factor S6 con viudedad (variante y contraste con el tema 9). `mei` (M7b, variante de S7):
+    suma el tipo total del MEI del año (DT 43.ª, 2023-2050); en «imputable», la parte de jubilación (el mismo cociente)."""
     out = {}
     for edad in per.edades():
         anio = per.nacimiento + edad
@@ -672,6 +728,8 @@ def cotizaciones(d: DatosM7, persona: str, per: Persona, tipo: str, viudedad: bo
             c = TIPO_IMPUTABLE_JUBILACION * (d.factor_viudedad_s6() if viudedad else 1.0)
         else:
             c = d.tipo_total(anio)
+        if mei and tipo in ("imputable", "total"):
+            c += d.tipo_mei(anio) * (d.ratio_jubilacion(anio, viudedad) if tipo == "imputable" else 1.0)
         out[edad] = 12 * base_real(d, persona, anio, edad) * c * mult
     return out
 
@@ -693,7 +751,8 @@ def casos_motor(d: DatosM7, personas: list[Persona]) -> list[dict]:
                         "id": f"{per.id}-{pid}-{sexo}-{'viu' if viu else 'sola'}",
                         "nacimiento": f"{per.nacimiento}-01-01", "fechaJubilacion": f"{per.anio_jub}-01-01",
                         "desde": f"{per.anio_alta}-01", "hasta": f"{per.anio_alta + per.anios - 1}-12",
-                        "basesPorAnio": bases, "situacionFamiliar": situacion_familiar(viu), "sexo": sexo})
+                        "basesPorAnio": bases, "situacionFamiliar": situacion_familiar(viu), "sexo": sexo,
+                        **({"escenarioIpc": d.futuro.ipc} if d.futuro is not None and per.anio_jub > ANIO_REF else {})})
     return casos
 
 
@@ -804,7 +863,8 @@ def mortalidad_de(ctx: Contexto, opcion: str, sexo: str, nacimiento: int, R: int
 
 def flujos_persona(ctx: Contexto, per: Persona, pid: str, sexo: str, mort: str, viudedad: bool, tipo: str,
                    complemento: bool, pct_viudedad: float = PCT_VIUDEDAD, mult: float = 1.0,
-                   viudedad_65: bool = False, mensual: bool = False, mult_pension: float = 1.0) -> tuple[Flujos, dict]:
+                   viudedad_65: bool = False, mensual: bool = False, mult_pension: float = 1.0,
+                   mei: bool = False) -> tuple[Flujos, dict]:
     d = ctx.d
     m = ctx.motor[f"{per.id}-{pid}-{'hombre' if sexo == 'hombres' else 'mujer'}-{'viu' if viudedad else 'sola'}"]
     br = float(m["base_reguladora_mensual"])
@@ -818,10 +878,10 @@ def flujos_persona(ctx: Contexto, per: Persona, pid: str, sexo: str, mort: str, 
     if viudedad:
         s_c, nac_c, y = conyuge(sexo, per)
         q_c, _ = mortalidad_de(ctx, mort, s_c, nac_c, y, "total", y)
-        V = pagas * min(pct_viudedad * br, d.pension_max[per.anio_jub])
+        V = pagas * min(pct_viudedad * br, d.pension_maxima_real(per.anio_jub))
         if viudedad_65:
-            V65 = pagas * min(PCT_VIUDEDAD_65 * br, d.pension_max[per.anio_jub])
-    C = cotizaciones(d, pid, per, tipo, viudedad, mult)
+            V65 = pagas * min(PCT_VIUDEDAD_65 * br, d.pension_maxima_real(per.anio_jub))
+    C = cotizaciones(d, pid, per, tipo, viudedad, mult, mei)
     f = Flujos(C=C, P=pagas * pension_mensual * mult_pension, V=V, q=q, q_ine=q_ine, x=per.edad_alta, R=R, q_cony=q_c, y=y, V65=V65,
                mensual=mensual)
     info = {"base_reguladora_mensual": br, "pension_mensual_sin_tope": sin_tope, "pension_mensual": sin_min,

@@ -227,3 +227,156 @@ export function resumenTema9(filas: readonly FilaTema9[]): ResumenTema9 {
     mayorDiferencia: Math.max(...deciden.map((f) => Math.abs(f.diferenciaPuntos))),
   };
 }
+
+// ---------------------------------------------------------------------------------------------
+// M7b: la cohorte de 2001 frente a la de 1961 (`m7b-resumen` y `m7b-sensibilidad-g`)
+// ---------------------------------------------------------------------------------------------
+
+/** Medidas de una persona de `m7b-resumen` para un tipo de cotización. */
+export interface MedidasM7b {
+  readonly cotizadoTotal: number;
+  /** Cociente a la jubilación por índice de descuento (0 %, 1 % y 2 %). */
+  readonly mwrJub: readonly [number, number, number];
+  /** Cociente visto desde el inicio de la vida laboral por índice de descuento. */
+  readonly mwrApriori: readonly [number, number, number];
+  readonly tirJub: number;
+  readonly tirApriori: number;
+  readonly edadRecuperacion: number;
+}
+
+/** Variante con el MEI como cotización: solo las medidas que da M7b. */
+export interface MedidasM7bMei {
+  readonly cotizadoTotal: number;
+  readonly mwrJub2: number;
+  readonly mwrApriori2: number;
+  readonly tirJub: number;
+  readonly tirApriori: number;
+}
+
+/** Una fila de `m7b-resumen`: persona, sexo y cohorte, con la medida principal (sin MEI) y su variante con MEI. */
+export interface FilaM7b {
+  readonly cohorte: number;
+  readonly persona: Persona;
+  readonly sexo: Sexo;
+  readonly edadAlta: number;
+  readonly edadJubilacion: number;
+  readonly aniosCotizados: number;
+  readonly baseReguladora: number;
+  readonly pensionMensual: number;
+  readonly estadoMotor: string;
+  readonly esperanzaVida: number;
+  readonly sinMei: Readonly<Record<TipoCotizacion, MedidasM7b>>;
+  readonly conMei: Readonly<Record<TipoCotizacion, MedidasM7bMei>>;
+}
+
+/** Convierte las filas de `m7b-resumen` en `FilaM7b`. */
+export function leerFilasM7b(
+  columnas: readonly { readonly id: string }[],
+  filas: readonly (readonly Celda[])[],
+): FilaM7b[] {
+  return filas.map((celdas) => {
+    const c = deTabla(columnas, celdas);
+    const n = (id: string) => num(c(id), id);
+    const medidas = (t: TipoCotizacion): MedidasM7b => ({
+      cotizadoTotal: n(`cotizado_total_${t}`),
+      mwrJub: [n(`mwr_jub_0_${t}`), n(`mwr_jub_1_${t}`), n(`mwr_jub_2_${t}`)],
+      mwrApriori: [n(`mwr_apriori_0_${t}`), n(`mwr_apriori_1_${t}`), n(`mwr_apriori_2_${t}`)],
+      tirJub: n(`tir_jub_${t}`),
+      tirApriori: n(`tir_apriori_${t}`),
+      edadRecuperacion: n(`edad_recuperacion_${t}`),
+    });
+    const conMei = (t: TipoCotizacion): MedidasM7bMei => ({
+      cotizadoTotal: n(`cotizado_total_${t}_mei`),
+      mwrJub2: n(`mwr_jub_2_${t}_mei`),
+      mwrApriori2: n(`mwr_apriori_2_${t}_mei`),
+      tirJub: n(`tir_jub_${t}_mei`),
+      tirApriori: n(`tir_apriori_${t}_mei`),
+    });
+    return {
+      cohorte: n('cohorte'),
+      persona: uno(PERSONAS, c('persona'), 'persona'),
+      sexo: uno(SEXOS, c('sexo'), 'sexo'),
+      edadAlta: n('edad_alta'),
+      edadJubilacion: n('edad_jubilacion'),
+      aniosCotizados: n('anios_cotizados'),
+      baseReguladora: n('base_reguladora_mensual'),
+      pensionMensual: n('pension_mensual'),
+      estadoMotor: String(c('estado_motor')),
+      esperanzaVida: n('e_r'),
+      sinMei: { imputable: medidas('imputable'), total: medidas('total') },
+      conMei: { imputable: conMei('imputable'), total: conMei('total') },
+    };
+  });
+}
+
+/** La única fila de `m7b-resumen` de una cohorte, persona y sexo; falla si no hay exactamente una. */
+export function buscarFilaM7b(
+  filas: readonly FilaM7b[],
+  cohorte: number,
+  persona: Persona,
+  sexo: Sexo,
+): FilaM7b {
+  const halladas = filas.filter(
+    (f) => f.cohorte === cohorte && f.persona === persona && f.sexo === sexo,
+  );
+  const [fila] = halladas;
+  if (fila === undefined || halladas.length !== 1) {
+    throw new Error(
+      `M7b debe tener una fila para ${String(cohorte)}, ${persona}, ${sexo} y tiene ${String(halladas.length)}`,
+    );
+  }
+  return fila;
+}
+
+/** Una fila de `m7b-sensibilidad-g`: la cohorte de 2001 con un crecimiento real de los salarios. */
+export interface FilaSensibilidadG {
+  readonly g: number;
+  readonly persona: Persona;
+  readonly sexo: Sexo;
+  readonly tipoCotizacion: TipoCotizacion;
+  readonly pensionMensual: number;
+  readonly mwrJub: readonly [number, number, number];
+  readonly tirJub: number;
+}
+
+export function leerFilasSensibilidadG(
+  columnas: readonly { readonly id: string }[],
+  filas: readonly (readonly Celda[])[],
+): FilaSensibilidadG[] {
+  return filas.map((celdas) => {
+    const c = deTabla(columnas, celdas);
+    const n = (id: string) => num(c(id), id);
+    return {
+      g: n('g'),
+      persona: uno(PERSONAS, c('persona'), 'persona'),
+      sexo: uno(SEXOS, c('sexo'), 'sexo'),
+      tipoCotizacion: uno(TIPOS_COTIZACION, c('tipo_cotizacion'), 'tipo_cotizacion'),
+      pensionMensual: n('pension_mensual'),
+      mwrJub: [n('mwr_jub_0'), n('mwr_jub_1'), n('mwr_jub_2')],
+      tirJub: n('tir_jub'),
+    };
+  });
+}
+
+/**
+ * Comparación de una persona entre las dos cohortes: `mayor` si el cociente a la jubilación (al tipo de
+ * descuento indicado y con el tipo de cotización indicado) de 2001 supera al de 1961 en los dos sexos,
+ * `menor` si queda por debajo en los dos y `mixto` si no es el mismo sentido.
+ */
+export function sentidoCambio(
+  filas: readonly FilaM7b[],
+  persona: Persona,
+  tipo: TipoCotizacion,
+  i: IndiceDescuento,
+  anterior: number,
+  posterior: number,
+): 'mayor' | 'menor' | 'mixto' {
+  const signos = SEXOS.map((sexo) => {
+    const a = buscarFilaM7b(filas, anterior, persona, sexo).sinMei[tipo].mwrJub[i];
+    const b = buscarFilaM7b(filas, posterior, persona, sexo).sinMei[tipo].mwrJub[i];
+    return Math.sign(b - a);
+  });
+  if (signos.every((s) => s > 0)) return 'mayor';
+  if (signos.every((s) => s < 0)) return 'menor';
+  return 'mixto';
+}
