@@ -7,6 +7,10 @@ import resultadosJson from '../../../data/proyecciones/m7-resultados.json';
 import variantesJson from '../../../data/proyecciones/m7-variantes.json';
 import contrasteFdeaJson from '../../../data/proyecciones/m7-contraste-fdea.json';
 import tema9Json from '../../../data/proyecciones/m7-contraste-tema9.json';
+import m7bResumenJson from '../../../data/proyecciones/m7b-resumen.json';
+import m7bSensibilidadJson from '../../../data/proyecciones/m7b-sensibilidad-g.json';
+import baseMaximaJson from '../../../data/parametros/base-maxima-incremento-futuro.json';
+import pensionMaximaJson from '../../../data/parametros/pension-maxima-incremento-futuro.json';
 import devesaJson from '../../../data/sistema/fdea-devesa-2025.json';
 import ejecucionJson from '../../../data/sistema/presupuesto-ss-ejecucion.json';
 import {
@@ -18,9 +22,13 @@ import {
 } from '../../engine/esquema-datos';
 import {
   leerFilasM7,
+  leerFilasM7b,
+  leerFilasSensibilidadG,
   leerFilasTema9,
   resumenTema9,
   type FilaM7,
+  type FilaM7b,
+  type FilaSensibilidadG,
   type FilaTema9,
   type Persona,
   type ResumenTema9,
@@ -60,7 +68,29 @@ export interface Devesa {
   readonly datos: readonly DatoTipo[];
 }
 
+/** La cohorte de 2001 frente a la de 1961 (M7b: `m7b-resumen` y `m7b-sensibilidad-g`). */
+export interface DatosJoven {
+  readonly filas: readonly FilaM7b[];
+  readonly sensibilidad: readonly FilaSensibilidadG[];
+  /** Cohorte de M7 (la que se jubila en 2026) y cohorte de M7b (la que empieza a cotizar en 2026). */
+  readonly cohorteAnterior: number;
+  readonly cohorteNueva: number;
+  readonly anioAlta: number;
+  readonly anioJubilacion: number;
+  /** Crecimiento real de los salarios y IPC del escenario (fracciones) y último año de M2 y M4. */
+  readonly g: number;
+  readonly ipc: number;
+  readonly anioUltimoM2M4: number;
+  readonly datoResumen: DatoTipo;
+  readonly datoSensibilidad: DatoTipo;
+  /** Datos de la ley (base máxima y pensión máxima futuras) con su localización normativa. */
+  readonly datosNormas: readonly DatoTipo[];
+  readonly localizacionBaseMaxima: string;
+  readonly localizacionPensionMaxima: string;
+}
+
 export interface DatosCobrado {
+  readonly joven: DatosJoven;
   readonly filas: readonly FilaM7[];
   readonly tiposDescuento: readonly number[];
   readonly confianza: DatoTipo['confidence'];
@@ -134,6 +164,10 @@ export function datosCobrado(): DatosCobrado {
   const fdea = ArchivoSalidaM7.parse(contrasteFdeaJson);
   const tema9 = ArchivoSalidaM7.parse(tema9Json);
   const devesa = ArchivoDatos.parse(devesaJson);
+  const resumenM7b = ArchivoSalidaM7.parse(m7bResumenJson);
+  const sensibilidadM7b = ArchivoSalidaM7.parse(m7bSensibilidadJson);
+  const baseMaxima = ArchivoDatos.parse(baseMaximaJson);
+  const pensionMaxima = ArchivoDatos.parse(pensionMaximaJson);
 
   const filas = leerFilasM7(resultados.columnas, resultados.filas);
   const parametros = new Map(resultados.parametros.map((p) => [p.id, p.valor]));
@@ -191,7 +225,47 @@ export function datosCobrado(): DatosCobrado {
   ];
   const PORCIENTO = 100;
 
+  const parametroM7b = (id: string): number => {
+    const v = resumenM7b.parametros.find((p) => p.id === id)?.valor;
+    if (v === undefined) throw new Error(`M7b no tiene el parámetro «${id}»`);
+    return v;
+  };
+  const primeraNorma = (a: ArchivoDatos): { dato: DatoTipo; localizacion: string } => {
+    const primero = a.data?.[0];
+    if (primero === undefined) throw new Error(`${a.id}: sin datos`);
+    const { id: _id, ...resto } = primero;
+    return { dato: resto, localizacion: resto.location ?? '' };
+  };
+  const normaBase = primeraNorma(baseMaxima);
+  const normaPension = primeraNorma(pensionMaxima);
+  const cohortesM7b = [
+    ...new Set(leerFilasM7b(resumenM7b.columnas, resumenM7b.filas).map((f) => f.cohorte)),
+  ].sort();
+  const [cohorteAnterior, cohorteNueva] = cohortesM7b;
+  if (cohorteAnterior === undefined || cohorteNueva === undefined || cohortesM7b.length !== 2)
+    throw new Error('m7b-resumen debe tener dos cohortes');
+  const nacimientoM7b = parametroM7b('anio-nacimiento');
+  if (nacimientoM7b !== cohorteNueva)
+    throw new Error('m7b-resumen: la cohorte nueva no es la del LEEME');
+  const joven: DatosJoven = {
+    filas: leerFilasM7b(resumenM7b.columnas, resumenM7b.filas),
+    sensibilidad: leerFilasSensibilidadG(sensibilidadM7b.columnas, sensibilidadM7b.filas),
+    cohorteAnterior,
+    cohorteNueva,
+    anioAlta: nacimientoM7b + parametroM7b('edad-alta'),
+    anioJubilacion: nacimientoM7b + parametroM7b('edad-jubilacion'),
+    g: parametroM7b('crecimiento-real-g'),
+    ipc: parametroM7b('ipc-escenario'),
+    anioUltimoM2M4: parametroM7b('anio-ultimo-m2-m4'),
+    datoResumen: datoDeSalida(resumenM7b, String(parametroM7b('anio-euros'))),
+    datoSensibilidad: datoDeSalida(sensibilidadM7b, String(parametroM7b('anio-euros'))),
+    datosNormas: [normaBase.dato, normaPension.dato],
+    localizacionBaseMaxima: normaBase.localizacion,
+    localizacionPensionMaxima: normaPension.localizacion,
+  };
+
   cache = {
+    joven,
     filas,
     tiposDescuento: resultados.tiposDescuento,
     confianza: resultados.confidence,

@@ -16,6 +16,7 @@ import {
   resumenTema9,
 } from '../../engine/cobrado-cotizado';
 import { formatearNumero, formatearPorcentaje } from '../../engine/formato';
+import { buscarFilaM7b } from '../../engine/cobrado-cotizado';
 import { datosCobrado, varianteViudedad } from './datos-cobrado';
 import { anios, etiquetaDescuento, euros } from './etiquetas';
 import { ESTADO_POR_DEFECTO, escribirEstado, leerEstado } from './estado-url';
@@ -262,5 +263,41 @@ describe('página', () => {
     expect(seccion.textContent).toContain(formatearNumero(d.devesa.fdea, { decimales: 2 }));
     const resultado = screen.getByTestId('cc-resultado').textContent;
     expect(resultado).not.toMatch(/FdEA/);
+  });
+});
+
+describe('quien empieza a cotizar hoy (fase M7b)', () => {
+  const d = datosCobrado();
+  const j = d.joven;
+
+  it('hay seis filas (tres personas, dos sexos) por cohorte y la nueva es posterior', () => {
+    expect(j.filas.filter((f) => f.cohorte === j.cohorteNueva)).toHaveLength(6);
+    expect(j.cohorteAnterior).toBeLessThan(j.cohorteNueva);
+    expect(j.anioJubilacion).toBeGreaterThan(j.anioAlta);
+  });
+
+  it('la frase de apertura y el cociente salen de los datos', () => {
+    pintar();
+    const frase = screen.getByTestId('cc-joven-frase').textContent;
+    const f = buscarFilaM7b(j.filas, j.cohorteNueva, 'B', 'hombres');
+    expect(frase).toContain(String(j.anioAlta));
+    expect(frase).toContain(String(f.edadJubilacion));
+    const valores = j.filas
+      .filter((x) => x.cohorte === j.cohorteNueva)
+      .map((x) => x.sinMei.imputable.mwrJub[DESCUENTO_POR_DEFECTO]);
+    expect(frase).toContain(formatearNumero(Math.min(...valores), { decimales: 2 }));
+    expect(frase).toContain(formatearNumero(Math.max(...valores), { decimales: 2 }));
+  });
+
+  it('la sección va después del cálculo, con su gráfico y su tabla alternativa', () => {
+    pintar();
+    const seccion = screen.getByRole('region', { name: 'Quien empieza a cotizar hoy' });
+    expect(seccion.querySelector('figure')).not.toBeNull();
+    expect(seccion.querySelectorAll('table').length).toBeGreaterThan(0);
+    const calculo = screen.getByRole('region', { name: /Elige la persona/ });
+    expect(
+      calculo.compareDocumentPosition(seccion) & Node.DOCUMENT_POSITION_FOLLOWING,
+    ).toBeTruthy();
+    expect(screen.getByTestId('cc-joven-cambio').textContent).toMatch(/cohorte de 2001/);
   });
 });

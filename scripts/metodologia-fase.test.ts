@@ -203,9 +203,9 @@ describe('recuentos recalculados de forma independiente', () => {
   it('modelos: ficheros de proyecciones por prefijo, confianza y fecha del metadato', () => {
     expect(r.modelos.map((m) => m.modelo)).toEqual(['M1', 'M2', 'M3', 'M4', 'M5', 'M6', 'M7']);
     for (const m of r.modelos) {
-      const ficheros = git('data/proyecciones').filter((f) =>
-        f.startsWith(`data/proyecciones/${m.modelo.toLowerCase()}-`),
-      );
+      // Las salidas de M7b (cohorte de 2001) llevan el prefijo «m7b-» y el modelo «m7».
+      const prefijo = new RegExp(`^data/proyecciones/${m.modelo.toLowerCase()}b?-`);
+      const ficheros = git('data/proyecciones').filter((f) => prefijo.test(f));
       expect(m.ficheros, m.modelo).toBe(ficheros.length);
       if (ficheros.length === 0) {
         expect(m.confianza).toBeNull();

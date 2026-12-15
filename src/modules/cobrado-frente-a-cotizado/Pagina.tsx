@@ -15,6 +15,7 @@ import { datosCobrado } from './datos-cobrado';
 import { Devesa } from './Devesa';
 import { Ejemplos } from './Ejemplos';
 import { escribirEstado, leerEstado, type EstadoCobrado } from './estado-url';
+import { Joven } from './Joven';
 import { Lectura } from './Lectura';
 
 const SLUG = 'cobrado-frente-a-cotizado';
@@ -23,7 +24,8 @@ const seccion = buscarSeccion(SLUG);
 /**
  * Módulo «cobrado-frente-a-cotizado» (fase R13): lo cotizado y la pensión que se espera cobrar de
  * tres personas tipo, con las salidas del modelo M7. Primero dos ejemplos; después, los selectores
- * (estado en la dirección) y el cálculo publicado de Devesa et al. (2025).
+ * (estado en la dirección), la generación que empieza a cotizar hoy (fase M7b) y el cálculo publicado de
+ * Devesa et al. (2025).
  */
 export default function CobradoFrenteACotizado() {
   useTituloPagina(seccion.titulo);
@@ -49,6 +51,7 @@ export default function CobradoFrenteACotizado() {
         <OnThisPage entradas={INDICE} />
         <Ejemplos d={d} />
         <Calculo d={d} estado={estado} cambiar={cambiar} />
+        <Joven d={d} />
         <Devesa d={d} />
         <Lectura d={d} />
         <ContenidoPagina contenidos={seccion.previsto} />

@@ -9,7 +9,7 @@ Código de los modelos M1 a M7 de la web de pensiones. Lo ejecuta Sergio en loca
 | `m3/` | Pensiones en vigor |
 | `m4/` | Modelo financiero (gasto, ingresos, saldo, Fondo de Reserva) |
 | `m5/` | Tasa de reposición individual (M5) y cuentas nocionales (M6: `m6_nocional.py`) |
-| `m7/` | Cobrado frente a cotizado: MWR (FdEA) y TIR de las personas tipo (M7) |
+| `m7/` | Cobrado frente a cotizado: MWR (FdEA) y TIR de las personas tipo (M7) y de la cohorte de 2001 (M7b) |
 
 Los textos de descripción de cada modelo están en `docs/modelos/` (el de M7, en `m7/M7_descripcion.md`, con su especificación).
 

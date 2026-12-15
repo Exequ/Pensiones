@@ -17,7 +17,7 @@
   con la brecha de «Mitos y realidades», que cada cifra está en su cita y la aritmética de las partidas.
 - **Playwright**: `e2e/otros-sistemas-rbc.spec.ts` (contenido, «Fuentes» con la cita, axe) a 1360 y 390 px.
   Capturas revisadas a 1360 y 390 px.
-- **Afirmaciones**: `docs/afirmaciones-web/33-otros-sistemas-rbc.json` (cuatro). Organismos nuevos en la
+- **Afirmaciones**: `docs/afirmaciones-web/34-otros-sistemas-rbc.json` (cuatro). Organismos nuevos en la
   página «Fuentes».
 
 ## Pendiente

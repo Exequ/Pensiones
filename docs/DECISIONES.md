@@ -1858,6 +1858,22 @@ Criterio de la fase (sustituye al anterior): la web afirma lo que muestran sus d
 - **`E2E_SIN_COMPILAR=1`**: `playwright.config.ts` no recompila si la variable está puesta (solo la pone `comprobar:pr`, que acaba de compilar). Sin ella, y en el CI, el comportamiento es el de siempre. `PR_BASE` cambia la rama base de comparación (por defecto `origin/main`), útil para medir.
 - **El CI no cambia**: sigue ejecutando la suite completa de Vitest (3 fragmentos) y de Playwright (6 fragmentos) en todos los PR.
 
+## Fase M7b (15-dic-2026): el cotizante joven (cohorte de 2001)
+
+- **Rama**: `fase/m7b-cotizante-joven` (la de la tarea; la instrucción del entorno de desarrollar en otra rama no se aplica, pues la tarea fija la suya). No se borra ninguna rama.
+- **Persona**: nacida el 1-1-2001, alta el 1-1-2026 a los 25 años, 40 años cotizados sin lagunas, jubilación el 1-1-2066 a los 65. Con 480 meses cotizados cumple los 462 de la DT 7.ª (último valor de `data/parametros`): 65 años es su edad ordinaria, y no hay que buscar otra.
+- **Escenario**: el base de M2 a M4 (crecimiento real de la base media del 1 %, IPC del 2 %), mantenido más allá de 2050, último año de esas proyecciones (extrapolación de M7b, dicha en el desplegable). **La base mínima crece con el mismo supuesto de salarios** que la media (el BOE solo fija la de 2026). Sensibilidad al crecimiento real del 0 y del 2 % en `m7b_sensibilidad_g.csv`.
+- **Base máxima y pensión máxima**: se toman del motor de la web con sus lecturas por defecto (compuesto, compuesto, incremento acumulado), generadas con `scripts/m7b-parametros-futuros.ts` y guardadas en `modelos/m7/m7b_parametros_futuros.json`. No se reimplementan en Python.
+- **Motor**: `scripts/m7-pension-inicial-motor.ts` admite, de forma opcional, `basesPorMes` y `escenarioIpc` (IPC para los años sin dato); sin ellos el comportamiento es el de antes y los resultados de 1961 no cambian (prueba en `test_m7.py`).
+- **Tipo imputable a jubilación**: el cociente de 2025 (jubilación sobre prestaciones contributivas) constante, por el tipo total de contingencias comunes de 2026 (empresa más trabajador) constante. La ley vigente no fija otro.
+- **MEI**: como variante (columnas `*_mei`), no en la medida principal (consulta S7). Tipo de la DT 43.ª: 0,6 % en 2023 hasta 1,2 % en 2029–2050 y cero después; en el tipo imputable solo la parte de jubilación. No se aplica el aumento de la DA 2.ª del RDL 2/2023 (legislación congelada).
+- **Deflactación**: la pensión del motor (euros corrientes de 2066) se pasa a euros de 2026 con el IPC del escenario, igual que la de 1961.
+- **Concordancia con M5 v2**: sin topes coincide a 6·10⁻¹⁵; con la pensión máxima el motor da un 14,4 % más porque M5 v2 sigue sumando 0,115 puntos al IPC tras 2050 y no aplica la tabla de la DT 39.ª.4 (y, en la base máxima, deja de sumar 1,2 puntos tras 2050 en el motor). M7b sigue al motor, que es lo que muestra la web; M5 no se modifica.
+- **Ficheros de datos**: dos nuevos en `data/proyecciones/` (`m7b-resumen.json`, `m7b-sensibilidad-g.json`, confianza baja). El script `m7_salidas.py` reescribe también los cinco `m7-*.json` de la v1 (solo cambian el commit y la URL); no se confirman esos cambios para que los datos de 1961 conserven su procedencia.
+- **Sección web**: «Quien empieza a cotizar hoy» en «Cobrado frente a cotizado», tras el cálculo: una frase, el gráfico de doce barras (1961 frente a 2001) y dos líneas; los supuestos, las tablas, la variante con MEI y la sensibilidad, en «Más detalle». Voz directa («Según el cálculo de la web (modelo M7)…»); sin cifras en el código, todo desde los datos.
+- **Texto para la descripción**: `docs/propuestas/M7_descripcion_cohorte2001.md`. `M7_descripcion.md` y `M7_especificacion.md` no se tocan.
+- **Pruebas**: `test_m7.py` sustituye la prueba omitida de la concordancia con M5 por una real. Los tres fallos que ya tenía (`EX-PM70S`, `EX-PM70D` y `test_a65_implicitos_mujeres…[alto-20.7315]`) no se han tocado y siguen igual.
+
 ## Fase RBC (15-dic-2026): brecha contributiva comparada con otros países
 
 - **Apartado nuevo en «Otros sistemas»** («¿Cuánto del gasto en pensiones contributivas pagan las cotizaciones en otros países?»), tras «Qué incluye cada medida del gasto». Medida principal: parte del gasto contributivo que cubren las cotizaciones del mismo año (cálculo de la web, `src/engine/brecha-comparada.ts`); la brecha en % del PIB va en la tabla. Se elige el porcentaje cubierto porque no depende de la moneda (Suecia, en coronas).
