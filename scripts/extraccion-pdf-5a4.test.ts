@@ -523,11 +523,15 @@ describe('revalorización de 2011 (RDL 8/2010 y RD 1794/2010)', () => {
     expect(archivo.data?.some((d) => /2012/.test(d.period))).toBe(false);
   });
 
-  it('la serie general de revalorización registra 2011 como 0 % (suspensión del RDL 8/2010, consulta actuarial del 9-12-2026, B40) y sigue sin 2012', () => {
+  it('la serie general de revalorización registra 2011 como 0 % (suspensión del RDL 8/2010, consulta actuarial del 9-12-2026, B40) y 2012 es el 1 % del RDL 20/2011, art. 5.1 (fase RC3)', () => {
     const s = ArchivoDatos.parse(json('data/parametros/revalorizacion-general.json'));
     const anios = s.data?.map((d) => d.period) ?? [];
     expect(anios).toContain('2011');
-    expect(anios).not.toContain('2012');
+    expect(anios).toContain('2012');
+    const d2012 = s.data?.find((d) => d.period === '2012');
+    expect(d2012?.value).toBe(1);
+    expect(d2012?.location).toBe('Artículo 5.1');
+    expect(d2012?.quote).toMatch(/experimentarán en 2012 un incremento del 1 por ciento/);
     const d2011 = s.data?.find((d) => d.period === '2011');
     expect(d2011?.value).toBe(0);
     expect(d2011?.quote).toMatch(/Se suspende para el ejercicio de 2011/);

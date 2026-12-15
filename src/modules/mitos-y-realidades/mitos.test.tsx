@@ -187,9 +187,10 @@ describe('cuerpos diferidos (fase R11)', () => {
 });
 
 describe('cálculos que muestra la página', () => {
-  it('las filas de revalorización coinciden con /data y declaran los huecos', () => {
+  it('las filas de revalorización coinciden con /data y declaran los huecos que haya (ninguno desde la fase RC3)', () => {
     const d = datosMitos().ipc;
-    expect(d.aniosSinRevalorizacion.length).toBeGreaterThan(0);
+    expect(d.aniosSinRevalorizacion).toEqual([]);
+    expect(d.filas.find((f) => f.anio === 2012)?.revalorizacion).toBe(1);
     for (const [desde, hasta] of d.aniosSinRevalorizacion) {
       for (let a = desde; a <= hasta; a++) {
         const fila = d.filas.find((f) => f.anio === a);
@@ -225,11 +226,11 @@ describe('cálculos que muestra la página', () => {
     // cita el artículo y la norma de cada fila
     expect(filas[0]?.[2]).toMatch(/Artículo 4\.Uno/);
     expect(filas[1]?.[2]).toMatch(/Exposición de motivos/);
-    // el año de la regla se registra como incremento nulo (consulta del 9-12-2026, B40) y solo el
-    // siguiente sigue siendo un hueco «sin norma»
+    // el año de la regla se registra como incremento nulo (consulta del 9-12-2026, B40) y el
+    // siguiente es el 1 % del RDL 20/2011 (fase RC3): la serie ya no tiene años sin norma
     const texto = t?.textContent ?? '';
     expect(texto).toMatch(/se registra como un incremento nulo/);
-    expect(texto).toMatch(/no consta la norma/);
+    expect(texto).not.toMatch(/no tiene porcentaje general/);
     expect(texto).toMatch(/no el acumulado/);
     // la serie general registra el año de la regla como incremento nulo, con sus excepciones
     expect(datosMitos().ipc.filas.find((f) => f.anio === r.anio)?.revalorizacion).toBe(0);
