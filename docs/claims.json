@@ -10910,6 +10910,45 @@
       "estado": "verificada",
       "revisionActuarial": "no-requiere",
       "notas": "Cálculo de la web (transferenciasFrenteABrecha). Gasto no contributivo: fila «TOTAL» del bloque de prestaciones no contributivas del capítulo 4 de gastos; pensiones no contributivas = «SUMA DE PENSIONES NO CONTR. Y COMPL. A MÍNIMOS DE PENSIONES CONTR.» menos el complemento a mínimos (data/sistema/presupuesto-ss-ejecucion.csv, sin identificadores de elemento). La ejecución clasifica las transferencias por origen; la atribución al gasto no contributivo es la del art. 109.2 TRLGSS."
+    },
+    {
+      "id": "web-cobrado-joven-comparacion",
+      "texto": "Según el cálculo de la web (modelo M7), con la ley de hoy congelada, quien empieza a cotizar en 2026 a los 25 años y se jubila a los 65 en 2066 cobraría, en valor actual al 2 % real, entre 1,27 y 1,97 euros por cada euro cotizado para la jubilación (tipo imputable), según su base y su sexo; quien nació en 1961 y se jubila en 2026, entre 1,32 y 1,81. Con todo el tipo de contingencias comunes, entre 0,83 y 1,28 la cohorte de 2001 y entre 0,82 y 1,12 la de 1961.",
+      "ubicacion": "Página «Cobrado frente a cotizado»: «Quien empieza a cotizar hoy», frase de apertura (fase M7b)",
+      "datos": ["proyecciones/m7b-resumen.json#m7b-resumen"],
+      "fuentes": [
+        {
+          "title": "M7b · Cobrado frente a cotizado, cohorte de 2001: código del modelo y salidas de su ejecución",
+          "publisher": "Elaboración propia: modelo M7",
+          "url": "https://github.com/Exequ/Pensiones/blob/ac14f26c23cb9bc61ab46324d20336d68b975c98/modelos/m7/m7b_cohorte2001.py"
+        }
+      ],
+      "fetchedAt": "2026-12-15",
+      "estado": "verificada",
+      "revisionActuarial": "pendiente",
+      "preguntaActuarial": "Confianza de M7b baja: la cohorte de 2001 depende de un escenario de salarios y precios (crecimiento real del 1 % y IPC del 2 %, mantenidos tras 2050) y de la lectura del motor de las DT 38.ª y 39.ª. ¿Se mantiene la comparación con 1961 en la voz directa, con esa confianza dicha en el desplegable?",
+      "notas": "Cifras de data/proyecciones/m7b-resumen.json (columnas mwr_jub_2_imputable y mwr_jub_2_total, mínimo y máximo de las seis filas por cohorte), que reproduce modelos/m7/m7b_resumen.csv (prueba scripts/proyecciones-m7.test.ts). La cohorte de 1961 coincide con m7-resumen.json."
+    },
+    {
+      "id": "web-cobrado-joven-supuestos",
+      "texto": "La cohorte de 2001 se calcula con una carrera sin lagunas de 40 años desde los 25, jubilación a los 65 (edad ordinaria con 40 años cotizados), bases mínima y media con un crecimiento real del 1 % anual y un IPC del 2 % (escenario base de las proyecciones de la web, mantenido más allá de 2050), base máxima y pensión máxima de la ley vigente según la DT 38.ª y la DT 39.ª tal como las lee el motor de la web, tipo imputable a la jubilación del último año con dato constante y mortalidad de la generación del INE.",
+      "ubicacion": "Página «Cobrado frente a cotizado»: «Quien empieza a cotizar hoy», desplegable «Más detalle» (fase M7b)",
+      "datos": [
+        "proyecciones/m7b-resumen.json#m7b-resumen",
+        "proyecciones/m7b-sensibilidad-g.json#m7b-sensibilidad-g"
+      ],
+      "fuentes": [
+        {
+          "title": "M7b · Cobrado frente a cotizado, cohorte de 2001: código del modelo y salidas de su ejecución",
+          "publisher": "Elaboración propia: modelo M7",
+          "url": "https://github.com/Exequ/Pensiones/blob/ac14f26c23cb9bc61ab46324d20336d68b975c98/modelos/m7/m7b_cohorte2001.py"
+        }
+      ],
+      "fetchedAt": "2026-12-15",
+      "estado": "verificada",
+      "revisionActuarial": "pendiente",
+      "preguntaActuarial": "El tipo imputable a la jubilación se mantiene constante en el valor del último año disponible (la cohorte de 2001 cotiza hasta 2065) y la base mínima crece con el mismo supuesto de salarios que la base media. ¿Es esa la hipótesis que se quiere por defecto?",
+      "notas": "Parámetros del encabezado de data/proyecciones/m7b-resumen.json (parametros) y modelos/m7/LEEME_m7b.txt; sensibilidad al crecimiento real en m7b-sensibilidad-g.json. Decisiones en docs/DECISIONES.md (fase M7b)."
     }
   ]
 }

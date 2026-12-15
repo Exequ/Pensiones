@@ -117,9 +117,9 @@ describe('M7b: cohorte de 2001 en /data', () => {
   });
 
   it('el escenario de M7b es el base de m4-escenarios', () => {
-    const m4 = JSON.parse(
-      readFileSync(path.join(CARPETA, 'm4-escenarios.json'), 'utf8'),
-    ) as { escenarios: { id: string; g: number; ipc: number }[] };
+    const m4 = JSON.parse(readFileSync(path.join(CARPETA, 'm4-escenarios.json'), 'utf8')) as {
+      escenarios: { id: string; g: number; ipc: number }[];
+    };
     const base = m4.escenarios.find((e) => e.id === 'base');
     const p = (id: string) => resumen.parametros.find((x) => x.id === id)?.valor;
     expect(base).toBeDefined();
