@@ -1,0 +1,1786 @@
+{
+  "tipo": "datos",
+  "id": "eurostat-cofog-grupos-espana",
+  "title": "Gasto de las Administraciones Públicas por grupos de la COFOG (deuda, transporte e I+D), España, 1995-2024",
+  "description": "Grupos (segundo nivel) de la clasificación funcional COFOG del gasto del sector Administraciones Públicas (S13), en millones de euros corrientes: operaciones de deuda pública (01.7), transporte (04.5) y las diez subfunciones de I+D, con los rótulos de Eurostat; más las definiciones de la propia fuente de las partidas del contador de gasto público y la cifra de defensa de la OTAN.",
+  "data": [
+    {
+      "id": "contenido-sanidad-cofog",
+      "value": "La división de sanidad reúne productos, aparatos y equipos médicos, servicios ambulatorios, servicios hospitalarios, servicios de salud pública, I+D en salud y otros gastos de sanidad.",
+      "unit": "texto",
+      "period": "1999",
+      "source": {
+        "title": "Statistics Explained, glosario: Classification of the functions of government (COFOG)",
+        "publisher": "Eurostat",
+        "url": "https://ec.europa.eu/eurostat/statistics-explained/index.php?title=Glossary:Classification_of_the_functions_of_government_(COFOG)"
+      },
+      "fetchedAt": "2026-12-15",
+      "confidence": "alta",
+      "quote": "Health Medical products, appliances and equipment; outpatient services; hospital services; public health services; R&D related to health; health n.e.c.",
+      "location": "Glosario de Statistics Explained, «COFOG», tabla «Overview of divisions and groups», fila «Health»",
+      "notes": "Texto de la fuente en inglés. Descargado en la sesión el 2026-12-15 de https://ec.europa.eu/eurostat/statistics-explained/index.php?title=Glossary:Classification_of_the_functions_of_government_(COFOG) (SHA-256 del fichero leído: 58aeed24440924e59525f7893fd8c15aedb8b713004f77c6d398818a26b80538)."
+    },
+    {
+      "id": "contenido-educacion-cofog",
+      "value": "La división de educación reúne la educación infantil y primaria, la secundaria, la postsecundaria no terciaria, la terciaria, la que no se define por nivel, los servicios auxiliares, la I+D en educación y otros gastos.",
+      "unit": "texto",
+      "period": "1999",
+      "source": {
+        "title": "Statistics Explained, glosario: Classification of the functions of government (COFOG)",
+        "publisher": "Eurostat",
+        "url": "https://ec.europa.eu/eurostat/statistics-explained/index.php?title=Glossary:Classification_of_the_functions_of_government_(COFOG)"
+      },
+      "fetchedAt": "2026-12-15",
+      "confidence": "alta",
+      "quote": "Education Pre-primary and primary education; secondary education; post-secondary non-tertiary education; tertiary education; education not definable by level; subsidiary services to education; R&D Education; education n.e.c.",
+      "location": "Glosario de Statistics Explained, «COFOG», tabla «Overview of divisions and groups», fila «Education»",
+      "notes": "Texto de la fuente en inglés. Descargado en la sesión el 2026-12-15 de https://ec.europa.eu/eurostat/statistics-explained/index.php?title=Glossary:Classification_of_the_functions_of_government_(COFOG) (SHA-256 del fichero leído: 58aeed24440924e59525f7893fd8c15aedb8b713004f77c6d398818a26b80538)."
+    },
+    {
+      "id": "contenido-defensa-cofog",
+      "value": "La división de defensa reúne la defensa militar, la defensa civil, la ayuda militar al exterior, la I+D en defensa y otros gastos de defensa.",
+      "unit": "texto",
+      "period": "1999",
+      "source": {
+        "title": "Statistics Explained, glosario: Classification of the functions of government (COFOG)",
+        "publisher": "Eurostat",
+        "url": "https://ec.europa.eu/eurostat/statistics-explained/index.php?title=Glossary:Classification_of_the_functions_of_government_(COFOG)"
+      },
+      "fetchedAt": "2026-12-15",
+      "confidence": "alta",
+      "quote": "Defence Military defence; civil defence; foreign military aid, R&D related to defence; defence n.e.c.",
+      "location": "Glosario de Statistics Explained, «COFOG», tabla «Overview of divisions and groups», fila «Defence»",
+      "notes": "Texto de la fuente en inglés. Descargado en la sesión el 2026-12-15 de https://ec.europa.eu/eurostat/statistics-explained/index.php?title=Glossary:Classification_of_the_functions_of_government_(COFOG) (SHA-256 del fichero leído: 58aeed24440924e59525f7893fd8c15aedb8b713004f77c6d398818a26b80538)."
+    },
+    {
+      "id": "contenido-asuntos-economicos-cofog",
+      "value": "La división de asuntos económicos incluye el transporte (grupo 04.5) junto a la energía, la agricultura, la industria, las comunicaciones y la I+D en asuntos económicos.",
+      "unit": "texto",
+      "period": "1999",
+      "source": {
+        "title": "Statistics Explained, glosario: Classification of the functions of government (COFOG)",
+        "publisher": "Eurostat",
+        "url": "https://ec.europa.eu/eurostat/statistics-explained/index.php?title=Glossary:Classification_of_the_functions_of_government_(COFOG)"
+      },
+      "fetchedAt": "2026-12-15",
+      "confidence": "alta",
+      "quote": "Economic affairs General economic, commercial and labour affairs; agriculture, forestry; fishing and hunting; fuel and energy; mining, manufacturing and construction; transport; communication; other industries, R&D related to economic affairs; economic affairs n.e.c.",
+      "location": "Glosario de Statistics Explained, «COFOG», tabla «Overview of divisions and groups», fila «Economic affairs»",
+      "notes": "Texto de la fuente en inglés. Descargado en la sesión el 2026-12-15 de https://ec.europa.eu/eurostat/statistics-explained/index.php?title=Glossary:Classification_of_the_functions_of_government_(COFOG) (SHA-256 del fichero leído: 58aeed24440924e59525f7893fd8c15aedb8b713004f77c6d398818a26b80538)."
+    },
+    {
+      "id": "contenido-deuda-publica-cofog",
+      "value": "El grupo de operaciones de deuda pública (01.7) contiene casi exclusivamente los intereses de la deuda bruta de las administraciones y los servicios de intermediación financiera medidos indirectamente (SIFMI).",
+      "unit": "texto",
+      "period": "2024",
+      "source": {
+        "title": "Statistics Explained: Government expenditure on general public services",
+        "publisher": "Eurostat",
+        "url": "https://ec.europa.eu/eurostat/statistics-explained/index.php/Government_expenditure_on_general_public_services"
+      },
+      "fetchedAt": "2026-12-15",
+      "confidence": "alta",
+      "quote": "This COFOG group contains almost exclusively interest payments to service government gross debt as well as indirectly measured financial intermediation service charges (FISIM).",
+      "location": "Statistics Explained, «Government expenditure on general public services», apartado sobre el gasto del grupo «public debt transactions»",
+      "notes": "Texto de la fuente en inglés. Descargado en la sesión el 2026-12-15 de https://ec.europa.eu/eurostat/statistics-explained/index.php/Government_expenditure_on_general_public_services (SHA-256 del fichero leído: 6f4381cc857ab061338e3339681e1b7de7d1f7f8e86a12a94474a103670ca4f1)."
+    },
+    {
+      "id": "subsectores-administraciones-publicas",
+      "value": "El sector de las Administraciones Públicas tiene cuatro subsectores: administración central, administración regional (aplicable en España, entre otros países), corporaciones locales y fondos de la Seguridad Social.",
+      "unit": "texto",
+      "period": "2010",
+      "source": {
+        "title": "Statistics Explained, glosario: General government sector",
+        "publisher": "Eurostat",
+        "url": "https://ec.europa.eu/eurostat/statistics-explained/index.php?title=Glossary:General_government_sector"
+      },
+      "fetchedAt": "2026-12-15",
+      "confidence": "alta",
+      "quote": "The general government sector has four subsectors: central government state government , among the reporting EU Member States and EFTA countries , this is only applicable in Belgium, Germany, Spain, Austria and Switzerland local government social security funds",
+      "location": "Glosario de Statistics Explained, «General government sector», primer párrafo",
+      "notes": "Texto de la fuente en inglés. Descargado en la sesión el 2026-12-15 de https://ec.europa.eu/eurostat/statistics-explained/index.php?title=Glossary:General_government_sector (SHA-256 del fichero leído: 5422c429d5ddfb29054e1c112bd73bd4df66a9e85d7698796f5cd28bc35598cc)."
+    },
+    {
+      "id": "otan-defensa-espana-2024",
+      "value": 22693.0,
+      "unit": "millones de euros",
+      "period": "2024",
+      "source": {
+        "title": "Defence Expenditure of NATO Countries (2014-2025)",
+        "publisher": "Organización del Tratado del Atlántico Norte (OTAN)",
+        "url": "https://www.nato.int/content/dam/nato/webready/documents/finance/def-exp-2025-en.pdf"
+      },
+      "fetchedAt": "2026-12-15",
+      "confidence": "alta",
+      "quote": "Spain (Euros) 9,508 10,000 9,014 10,528 11,172 11,281 11,240 12,546 15,610 17,451 22,693 33,123",
+      "location": "Tabla 1 («Defence expenditure», millones de unidades monetarias nacionales, precios corrientes), fila de España, columna 2024e",
+      "notes": "Texto de la fuente en inglés. La OTAN rotula 2024 como estimación («2024e»). Descargado en la sesión el 2026-12-15 de https://www.nato.int/content/dam/nato/webready/documents/finance/def-exp-2025-en.pdf (SHA-256 del fichero leído: 701525731cae28cccc329e18116382d592feb4aa40a1264978f526d1fe0afede)."
+    },
+    {
+      "id": "otan-defensa-incluye-pensiones",
+      "value": "La definición de gasto en defensa de la OTAN incluye las pensiones pagadas a los retirados en el gasto de personal.",
+      "unit": "texto",
+      "period": "2025",
+      "source": {
+        "title": "Defence Expenditure of NATO Countries (2014-2025)",
+        "publisher": "Organización del Tratado del Atlántico Norte (OTAN)",
+        "url": "https://www.nato.int/content/dam/nato/webready/documents/finance/def-exp-2025-en.pdf"
+      },
+      "fetchedAt": "2026-12-15",
+      "confidence": "alta",
+      "quote": "Personnel expenditure includes pensions paid to retirees.",
+      "location": "Tabla de notas del informe, primera página",
+      "notes": "Texto de la fuente en inglés. Descargado en la sesión el 2026-12-15 de https://www.nato.int/content/dam/nato/webready/documents/finance/def-exp-2025-en.pdf (SHA-256 del fichero leído: 701525731cae28cccc329e18116382d592feb4aa40a1264978f526d1fe0afede)."
+    },
+    {
+      "id": "otan-defensa-estimaciones",
+      "value": "Las cifras de 2024 y 2025 del informe de la OTAN son estimaciones.",
+      "unit": "texto",
+      "period": "2025",
+      "source": {
+        "title": "Defence Expenditure of NATO Countries (2014-2025)",
+        "publisher": "Organización del Tratado del Atlántico Norte (OTAN)",
+        "url": "https://www.nato.int/content/dam/nato/webready/documents/finance/def-exp-2025-en.pdf"
+      },
+      "fetchedAt": "2026-12-15",
+      "confidence": "alta",
+      "quote": "Figures for 2024 and 2025 are estimates.",
+      "location": "Primera página del informe",
+      "notes": "Texto de la fuente en inglés. Descargado en la sesión el 2026-12-15 de https://www.nato.int/content/dam/nato/webready/documents/finance/def-exp-2025-en.pdf (SHA-256 del fichero leído: 701525731cae28cccc329e18116382d592feb4aa40a1264978f526d1fe0afede)."
+    }
+  ],
+  "series": [
+    {
+      "id": "gasto-gf0107-es",
+      "title": "Public debt transactions (GF0107), gasto de las Administraciones Públicas, España",
+      "unit": "millones de euros corrientes",
+      "source": {
+        "title": "General government expenditure by function (COFOG) (gov_10a_exp)",
+        "publisher": "Eurostat",
+        "url": "https://ec.europa.eu/eurostat/databrowser/view/gov_10a_exp/default/table?lang=en"
+      },
+      "fetchedAt": "2026-12-15",
+      "confidence": "alta",
+      "naturaleza": "observado",
+      "notes": "Dataset gov_10a_exp de Eurostat, filtro: periodicidad anual (A), sector S13 (General government), indicador TE (Total general government expenditure), unidad MIO_EUR (Million euro), cofog99 GF0107 («Public debt transactions»), geo ES. El rótulo es el de la fuente, en inglés. Grupo (segundo nivel) de la COFOG. Años con la marca «p» (provisional) de la fuente: 2024. Descargado en la sesión el 2026-12-15 de https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/gov_10a_exp?geo=ES&sector=S13&unit=MIO_EUR&na_item=TE&cofog99=GF0107&cofog99=GF0405&cofog99=GF0104&cofog99=GF0204&cofog99=GF0305&cofog99=GF0408&cofog99=GF0505&cofog99=GF0605&cofog99=GF0705&cofog99=GF0805&cofog99=GF0907&cofog99=GF1008&format=JSON&lang=EN (SHA-256 del fichero leído: 0e58253356d8229489f588639ff997fa4fa234b167159d80519642a8f7a131fa).",
+      "points": [
+        {
+          "period": "1995",
+          "value": 23978.0
+        },
+        {
+          "period": "1996",
+          "value": 26279.6
+        },
+        {
+          "period": "1997",
+          "value": 24186.6
+        },
+        {
+          "period": "1998",
+          "value": 22944.9
+        },
+        {
+          "period": "1999",
+          "value": 20724.0
+        },
+        {
+          "period": "2000",
+          "value": 20843.0
+        },
+        {
+          "period": "2001",
+          "value": 21506.0
+        },
+        {
+          "period": "2002",
+          "value": 20532.0
+        },
+        {
+          "period": "2003",
+          "value": 19252.0
+        },
+        {
+          "period": "2004",
+          "value": 17852.0
+        },
+        {
+          "period": "2005",
+          "value": 16946.0
+        },
+        {
+          "period": "2006",
+          "value": 16974.0
+        },
+        {
+          "period": "2007",
+          "value": 18219.0
+        },
+        {
+          "period": "2008",
+          "value": 18894.0
+        },
+        {
+          "period": "2009",
+          "value": 19913.0
+        },
+        {
+          "period": "2010",
+          "value": 21622.0
+        },
+        {
+          "period": "2011",
+          "value": 28145.0
+        },
+        {
+          "period": "2012",
+          "value": 34156.0
+        },
+        {
+          "period": "2013",
+          "value": 39253.0
+        },
+        {
+          "period": "2014",
+          "value": 39199.0
+        },
+        {
+          "period": "2015",
+          "value": 35660.0
+        },
+        {
+          "period": "2016",
+          "value": 32926.0
+        },
+        {
+          "period": "2017",
+          "value": 31053.0
+        },
+        {
+          "period": "2018",
+          "value": 30924.0
+        },
+        {
+          "period": "2019",
+          "value": 29300.0
+        },
+        {
+          "period": "2020",
+          "value": 26092.0
+        },
+        {
+          "period": "2021",
+          "value": 26976.0
+        },
+        {
+          "period": "2022",
+          "value": 32610.0
+        },
+        {
+          "period": "2023",
+          "value": 36726.0
+        },
+        {
+          "period": "2024",
+          "value": 39644.0
+        }
+      ]
+    },
+    {
+      "id": "gasto-gf0405-es",
+      "title": "Transport (GF0405), gasto de las Administraciones Públicas, España",
+      "unit": "millones de euros corrientes",
+      "source": {
+        "title": "General government expenditure by function (COFOG) (gov_10a_exp)",
+        "publisher": "Eurostat",
+        "url": "https://ec.europa.eu/eurostat/databrowser/view/gov_10a_exp/default/table?lang=en"
+      },
+      "fetchedAt": "2026-12-15",
+      "confidence": "alta",
+      "naturaleza": "observado",
+      "notes": "Dataset gov_10a_exp de Eurostat, filtro: periodicidad anual (A), sector S13 (General government), indicador TE (Total general government expenditure), unidad MIO_EUR (Million euro), cofog99 GF0405 («Transport»), geo ES. El rótulo es el de la fuente, en inglés. Grupo (segundo nivel) de la COFOG. Años con la marca «p» (provisional) de la fuente: 2024. Descargado en la sesión el 2026-12-15 de https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/gov_10a_exp?geo=ES&sector=S13&unit=MIO_EUR&na_item=TE&cofog99=GF0107&cofog99=GF0405&cofog99=GF0104&cofog99=GF0204&cofog99=GF0305&cofog99=GF0408&cofog99=GF0505&cofog99=GF0605&cofog99=GF0705&cofog99=GF0805&cofog99=GF0907&cofog99=GF1008&format=JSON&lang=EN (SHA-256 del fichero leído: 0e58253356d8229489f588639ff997fa4fa234b167159d80519642a8f7a131fa).",
+      "points": [
+        {
+          "period": "1995",
+          "value": 15623.9
+        },
+        {
+          "period": "1996",
+          "value": 13061.6
+        },
+        {
+          "period": "1997",
+          "value": 12209.6
+        },
+        {
+          "period": "1998",
+          "value": 13602.7
+        },
+        {
+          "period": "1999",
+          "value": 11737.0
+        },
+        {
+          "period": "2000",
+          "value": 13223.0
+        },
+        {
+          "period": "2001",
+          "value": 13545.0
+        },
+        {
+          "period": "2002",
+          "value": 15682.0
+        },
+        {
+          "period": "2003",
+          "value": 15804.0
+        },
+        {
+          "period": "2004",
+          "value": 22569.0
+        },
+        {
+          "period": "2005",
+          "value": 20633.0
+        },
+        {
+          "period": "2006",
+          "value": 22098.0
+        },
+        {
+          "period": "2007",
+          "value": 25147.0
+        },
+        {
+          "period": "2008",
+          "value": 26581.0
+        },
+        {
+          "period": "2009",
+          "value": 27285.0
+        },
+        {
+          "period": "2010",
+          "value": 28620.0
+        },
+        {
+          "period": "2011",
+          "value": 25114.0
+        },
+        {
+          "period": "2012",
+          "value": 17773.0
+        },
+        {
+          "period": "2013",
+          "value": 16596.0
+        },
+        {
+          "period": "2014",
+          "value": 16809.0
+        },
+        {
+          "period": "2015",
+          "value": 18592.0
+        },
+        {
+          "period": "2016",
+          "value": 15961.0
+        },
+        {
+          "period": "2017",
+          "value": 16491.0
+        },
+        {
+          "period": "2018",
+          "value": 19607.0
+        },
+        {
+          "period": "2019",
+          "value": 18493.0
+        },
+        {
+          "period": "2020",
+          "value": 21069.0
+        },
+        {
+          "period": "2021",
+          "value": 24785.0
+        },
+        {
+          "period": "2022",
+          "value": 25167.0
+        },
+        {
+          "period": "2023",
+          "value": 28897.0
+        },
+        {
+          "period": "2024",
+          "value": 28634.0
+        }
+      ]
+    },
+    {
+      "id": "gasto-gf0104-es",
+      "title": "Basic research (GF0104), gasto de las Administraciones Públicas, España",
+      "unit": "millones de euros corrientes",
+      "source": {
+        "title": "General government expenditure by function (COFOG) (gov_10a_exp)",
+        "publisher": "Eurostat",
+        "url": "https://ec.europa.eu/eurostat/databrowser/view/gov_10a_exp/default/table?lang=en"
+      },
+      "fetchedAt": "2026-12-15",
+      "confidence": "alta",
+      "naturaleza": "observado",
+      "notes": "Dataset gov_10a_exp de Eurostat, filtro: periodicidad anual (A), sector S13 (General government), indicador TE (Total general government expenditure), unidad MIO_EUR (Million euro), cofog99 GF0104 («Basic research»), geo ES. El rótulo es el de la fuente, en inglés. Grupo (segundo nivel) de la COFOG. Años con la marca «p» (provisional) de la fuente: 2024. Descargado en la sesión el 2026-12-15 de https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/gov_10a_exp?geo=ES&sector=S13&unit=MIO_EUR&na_item=TE&cofog99=GF0107&cofog99=GF0405&cofog99=GF0104&cofog99=GF0204&cofog99=GF0305&cofog99=GF0408&cofog99=GF0505&cofog99=GF0605&cofog99=GF0705&cofog99=GF0805&cofog99=GF0907&cofog99=GF1008&format=JSON&lang=EN (SHA-256 del fichero leído: 0e58253356d8229489f588639ff997fa4fa234b167159d80519642a8f7a131fa).",
+      "points": [
+        {
+          "period": "1995",
+          "value": 2182.4
+        },
+        {
+          "period": "1996",
+          "value": 2267.9
+        },
+        {
+          "period": "1997",
+          "value": 2236.7
+        },
+        {
+          "period": "1998",
+          "value": 2439.3
+        },
+        {
+          "period": "1999",
+          "value": 2506.0
+        },
+        {
+          "period": "2000",
+          "value": 2564.0
+        },
+        {
+          "period": "2001",
+          "value": 2795.0
+        },
+        {
+          "period": "2002",
+          "value": 3015.0
+        },
+        {
+          "period": "2003",
+          "value": 3496.0
+        },
+        {
+          "period": "2004",
+          "value": 3700.0
+        },
+        {
+          "period": "2005",
+          "value": 4090.0
+        },
+        {
+          "period": "2006",
+          "value": 4441.0
+        },
+        {
+          "period": "2007",
+          "value": 5015.0
+        },
+        {
+          "period": "2008",
+          "value": 5720.0
+        },
+        {
+          "period": "2009",
+          "value": 6154.0
+        },
+        {
+          "period": "2010",
+          "value": 6060.0
+        },
+        {
+          "period": "2011",
+          "value": 6063.0
+        },
+        {
+          "period": "2012",
+          "value": 5654.0
+        },
+        {
+          "period": "2013",
+          "value": 5160.0
+        },
+        {
+          "period": "2014",
+          "value": 5078.0
+        },
+        {
+          "period": "2015",
+          "value": 5032.0
+        },
+        {
+          "period": "2016",
+          "value": 4934.0
+        },
+        {
+          "period": "2017",
+          "value": 5236.0
+        },
+        {
+          "period": "2018",
+          "value": 5307.0
+        },
+        {
+          "period": "2019",
+          "value": 5584.0
+        },
+        {
+          "period": "2020",
+          "value": 5721.0
+        },
+        {
+          "period": "2021",
+          "value": 6261.0
+        },
+        {
+          "period": "2022",
+          "value": 7130.0
+        },
+        {
+          "period": "2023",
+          "value": 8133.0
+        },
+        {
+          "period": "2024",
+          "value": 8513.0
+        }
+      ]
+    },
+    {
+      "id": "gasto-gf0204-es",
+      "title": "R&D Defence (GF0204), gasto de las Administraciones Públicas, España",
+      "unit": "millones de euros corrientes",
+      "source": {
+        "title": "General government expenditure by function (COFOG) (gov_10a_exp)",
+        "publisher": "Eurostat",
+        "url": "https://ec.europa.eu/eurostat/databrowser/view/gov_10a_exp/default/table?lang=en"
+      },
+      "fetchedAt": "2026-12-15",
+      "confidence": "alta",
+      "naturaleza": "observado",
+      "notes": "Dataset gov_10a_exp de Eurostat, filtro: periodicidad anual (A), sector S13 (General government), indicador TE (Total general government expenditure), unidad MIO_EUR (Million euro), cofog99 GF0204 («R&D Defence»), geo ES. El rótulo es el de la fuente, en inglés. Grupo (segundo nivel) de la COFOG. Años con la marca «p» (provisional) de la fuente: 2024. Descargado en la sesión el 2026-12-15 de https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/gov_10a_exp?geo=ES&sector=S13&unit=MIO_EUR&na_item=TE&cofog99=GF0107&cofog99=GF0405&cofog99=GF0104&cofog99=GF0204&cofog99=GF0305&cofog99=GF0408&cofog99=GF0505&cofog99=GF0605&cofog99=GF0705&cofog99=GF0805&cofog99=GF0907&cofog99=GF1008&format=JSON&lang=EN (SHA-256 del fichero leído: 0e58253356d8229489f588639ff997fa4fa234b167159d80519642a8f7a131fa).",
+      "points": [
+        {
+          "period": "1995",
+          "value": 611.4
+        },
+        {
+          "period": "1996",
+          "value": 377.8
+        },
+        {
+          "period": "1997",
+          "value": 402.2
+        },
+        {
+          "period": "1998",
+          "value": 398.1
+        },
+        {
+          "period": "1999",
+          "value": 399.0
+        },
+        {
+          "period": "2000",
+          "value": 339.0
+        },
+        {
+          "period": "2001",
+          "value": 342.0
+        },
+        {
+          "period": "2002",
+          "value": 354.0
+        },
+        {
+          "period": "2003",
+          "value": 396.0
+        },
+        {
+          "period": "2004",
+          "value": 393.0
+        },
+        {
+          "period": "2005",
+          "value": 396.0
+        },
+        {
+          "period": "2006",
+          "value": 399.0
+        },
+        {
+          "period": "2007",
+          "value": 440.0
+        },
+        {
+          "period": "2008",
+          "value": 475.0
+        },
+        {
+          "period": "2009",
+          "value": 426.0
+        },
+        {
+          "period": "2010",
+          "value": 330.0
+        },
+        {
+          "period": "2011",
+          "value": 307.0
+        },
+        {
+          "period": "2012",
+          "value": 273.0
+        },
+        {
+          "period": "2013",
+          "value": 253.0
+        },
+        {
+          "period": "2014",
+          "value": 234.0
+        },
+        {
+          "period": "2015",
+          "value": 350.0
+        },
+        {
+          "period": "2016",
+          "value": 338.0
+        },
+        {
+          "period": "2017",
+          "value": 232.0
+        },
+        {
+          "period": "2018",
+          "value": 272.0
+        },
+        {
+          "period": "2019",
+          "value": 238.0
+        },
+        {
+          "period": "2020",
+          "value": 257.0
+        },
+        {
+          "period": "2021",
+          "value": 240.0
+        },
+        {
+          "period": "2022",
+          "value": 431.0
+        },
+        {
+          "period": "2023",
+          "value": 608.0
+        },
+        {
+          "period": "2024",
+          "value": 712.0
+        }
+      ]
+    },
+    {
+      "id": "gasto-gf0305-es",
+      "title": "R&D Public order and safety (GF0305), gasto de las Administraciones Públicas, España",
+      "unit": "millones de euros corrientes",
+      "source": {
+        "title": "General government expenditure by function (COFOG) (gov_10a_exp)",
+        "publisher": "Eurostat",
+        "url": "https://ec.europa.eu/eurostat/databrowser/view/gov_10a_exp/default/table?lang=en"
+      },
+      "fetchedAt": "2026-12-15",
+      "confidence": "alta",
+      "naturaleza": "observado",
+      "notes": "Dataset gov_10a_exp de Eurostat, filtro: periodicidad anual (A), sector S13 (General government), indicador TE (Total general government expenditure), unidad MIO_EUR (Million euro), cofog99 GF0305 («R&D Public order and safety»), geo ES. El rótulo es el de la fuente, en inglés. Grupo (segundo nivel) de la COFOG. Años con la marca «p» (provisional) de la fuente: 2024. Descargado en la sesión el 2026-12-15 de https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/gov_10a_exp?geo=ES&sector=S13&unit=MIO_EUR&na_item=TE&cofog99=GF0107&cofog99=GF0405&cofog99=GF0104&cofog99=GF0204&cofog99=GF0305&cofog99=GF0408&cofog99=GF0505&cofog99=GF0605&cofog99=GF0705&cofog99=GF0805&cofog99=GF0907&cofog99=GF1008&format=JSON&lang=EN (SHA-256 del fichero leído: 0e58253356d8229489f588639ff997fa4fa234b167159d80519642a8f7a131fa).",
+      "points": [
+        {
+          "period": "1995",
+          "value": 2.0
+        },
+        {
+          "period": "1996",
+          "value": 2.1
+        },
+        {
+          "period": "1997",
+          "value": 2.0
+        },
+        {
+          "period": "1998",
+          "value": 2.0
+        },
+        {
+          "period": "1999",
+          "value": 0.0
+        },
+        {
+          "period": "2000",
+          "value": 4.0
+        },
+        {
+          "period": "2001",
+          "value": 2.0
+        },
+        {
+          "period": "2002",
+          "value": 2.0
+        },
+        {
+          "period": "2003",
+          "value": 0.0
+        },
+        {
+          "period": "2004",
+          "value": 0.0
+        },
+        {
+          "period": "2005",
+          "value": 0.0
+        },
+        {
+          "period": "2006",
+          "value": 0.0
+        },
+        {
+          "period": "2007",
+          "value": 0.0
+        },
+        {
+          "period": "2008",
+          "value": 0.0
+        },
+        {
+          "period": "2009",
+          "value": 0.0
+        },
+        {
+          "period": "2010",
+          "value": 0.0
+        },
+        {
+          "period": "2011",
+          "value": 1.0
+        },
+        {
+          "period": "2012",
+          "value": 1.0
+        },
+        {
+          "period": "2013",
+          "value": 0.0
+        },
+        {
+          "period": "2014",
+          "value": 0.0
+        },
+        {
+          "period": "2015",
+          "value": 0.0
+        },
+        {
+          "period": "2016",
+          "value": 0.0
+        },
+        {
+          "period": "2017",
+          "value": 0.0
+        },
+        {
+          "period": "2018",
+          "value": 1.0
+        },
+        {
+          "period": "2019",
+          "value": 1.0
+        },
+        {
+          "period": "2020",
+          "value": 2.0
+        },
+        {
+          "period": "2021",
+          "value": 2.0
+        },
+        {
+          "period": "2022",
+          "value": 3.0
+        },
+        {
+          "period": "2023",
+          "value": 2.0
+        },
+        {
+          "period": "2024",
+          "value": 2.0
+        }
+      ]
+    },
+    {
+      "id": "gasto-gf0408-es",
+      "title": "R&D Economic affairs (GF0408), gasto de las Administraciones Públicas, España",
+      "unit": "millones de euros corrientes",
+      "source": {
+        "title": "General government expenditure by function (COFOG) (gov_10a_exp)",
+        "publisher": "Eurostat",
+        "url": "https://ec.europa.eu/eurostat/databrowser/view/gov_10a_exp/default/table?lang=en"
+      },
+      "fetchedAt": "2026-12-15",
+      "confidence": "alta",
+      "naturaleza": "observado",
+      "notes": "Dataset gov_10a_exp de Eurostat, filtro: periodicidad anual (A), sector S13 (General government), indicador TE (Total general government expenditure), unidad MIO_EUR (Million euro), cofog99 GF0408 («R&D Economic affairs»), geo ES. El rótulo es el de la fuente, en inglés. Grupo (segundo nivel) de la COFOG. Años con la marca «p» (provisional) de la fuente: 2024. Descargado en la sesión el 2026-12-15 de https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/gov_10a_exp?geo=ES&sector=S13&unit=MIO_EUR&na_item=TE&cofog99=GF0107&cofog99=GF0405&cofog99=GF0104&cofog99=GF0204&cofog99=GF0305&cofog99=GF0408&cofog99=GF0505&cofog99=GF0605&cofog99=GF0705&cofog99=GF0805&cofog99=GF0907&cofog99=GF1008&format=JSON&lang=EN (SHA-256 del fichero leído: 0e58253356d8229489f588639ff997fa4fa234b167159d80519642a8f7a131fa).",
+      "points": [
+        {
+          "period": "1995",
+          "value": 1354.6
+        },
+        {
+          "period": "1996",
+          "value": 1406.7
+        },
+        {
+          "period": "1997",
+          "value": 1452.4
+        },
+        {
+          "period": "1998",
+          "value": 1527.7
+        },
+        {
+          "period": "1999",
+          "value": 1736.0
+        },
+        {
+          "period": "2000",
+          "value": 1837.0
+        },
+        {
+          "period": "2001",
+          "value": 2152.0
+        },
+        {
+          "period": "2002",
+          "value": 2509.0
+        },
+        {
+          "period": "2003",
+          "value": 2752.0
+        },
+        {
+          "period": "2004",
+          "value": 2884.0
+        },
+        {
+          "period": "2005",
+          "value": 3108.0
+        },
+        {
+          "period": "2006",
+          "value": 3730.0
+        },
+        {
+          "period": "2007",
+          "value": 4136.0
+        },
+        {
+          "period": "2008",
+          "value": 4719.0
+        },
+        {
+          "period": "2009",
+          "value": 4780.0
+        },
+        {
+          "period": "2010",
+          "value": 4597.0
+        },
+        {
+          "period": "2011",
+          "value": 4308.0
+        },
+        {
+          "period": "2012",
+          "value": 3995.0
+        },
+        {
+          "period": "2013",
+          "value": 3821.0
+        },
+        {
+          "period": "2014",
+          "value": 3747.0
+        },
+        {
+          "period": "2015",
+          "value": 4014.0
+        },
+        {
+          "period": "2016",
+          "value": 3847.0
+        },
+        {
+          "period": "2017",
+          "value": 3912.0
+        },
+        {
+          "period": "2018",
+          "value": 4196.0
+        },
+        {
+          "period": "2019",
+          "value": 4166.0
+        },
+        {
+          "period": "2020",
+          "value": 4229.0
+        },
+        {
+          "period": "2021",
+          "value": 4593.0
+        },
+        {
+          "period": "2022",
+          "value": 4664.0
+        },
+        {
+          "period": "2023",
+          "value": 5269.0
+        },
+        {
+          "period": "2024",
+          "value": 5485.0
+        }
+      ]
+    },
+    {
+      "id": "gasto-gf0505-es",
+      "title": "R&D Environmental protection (GF0505), gasto de las Administraciones Públicas, España",
+      "unit": "millones de euros corrientes",
+      "source": {
+        "title": "General government expenditure by function (COFOG) (gov_10a_exp)",
+        "publisher": "Eurostat",
+        "url": "https://ec.europa.eu/eurostat/databrowser/view/gov_10a_exp/default/table?lang=en"
+      },
+      "fetchedAt": "2026-12-15",
+      "confidence": "alta",
+      "naturaleza": "observado",
+      "notes": "Dataset gov_10a_exp de Eurostat, filtro: periodicidad anual (A), sector S13 (General government), indicador TE (Total general government expenditure), unidad MIO_EUR (Million euro), cofog99 GF0505 («R&D Environmental protection»), geo ES. El rótulo es el de la fuente, en inglés. Grupo (segundo nivel) de la COFOG. Años con la marca «p» (provisional) de la fuente: 2024. Descargado en la sesión el 2026-12-15 de https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/gov_10a_exp?geo=ES&sector=S13&unit=MIO_EUR&na_item=TE&cofog99=GF0107&cofog99=GF0405&cofog99=GF0104&cofog99=GF0204&cofog99=GF0305&cofog99=GF0408&cofog99=GF0505&cofog99=GF0605&cofog99=GF0705&cofog99=GF0805&cofog99=GF0907&cofog99=GF1008&format=JSON&lang=EN (SHA-256 del fichero leído: 0e58253356d8229489f588639ff997fa4fa234b167159d80519642a8f7a131fa).",
+      "points": [
+        {
+          "period": "1995",
+          "value": 131.7
+        },
+        {
+          "period": "1996",
+          "value": 139.7
+        },
+        {
+          "period": "1997",
+          "value": 153.5
+        },
+        {
+          "period": "1998",
+          "value": 153.3
+        },
+        {
+          "period": "1999",
+          "value": 161.0
+        },
+        {
+          "period": "2000",
+          "value": 191.0
+        },
+        {
+          "period": "2001",
+          "value": 222.0
+        },
+        {
+          "period": "2002",
+          "value": 249.0
+        },
+        {
+          "period": "2003",
+          "value": 325.0
+        },
+        {
+          "period": "2004",
+          "value": 344.0
+        },
+        {
+          "period": "2005",
+          "value": 405.0
+        },
+        {
+          "period": "2006",
+          "value": 443.0
+        },
+        {
+          "period": "2007",
+          "value": 483.0
+        },
+        {
+          "period": "2008",
+          "value": 534.0
+        },
+        {
+          "period": "2009",
+          "value": 559.0
+        },
+        {
+          "period": "2010",
+          "value": 570.0
+        },
+        {
+          "period": "2011",
+          "value": 529.0
+        },
+        {
+          "period": "2012",
+          "value": 426.0
+        },
+        {
+          "period": "2013",
+          "value": 433.0
+        },
+        {
+          "period": "2014",
+          "value": 401.0
+        },
+        {
+          "period": "2015",
+          "value": 420.0
+        },
+        {
+          "period": "2016",
+          "value": 395.0
+        },
+        {
+          "period": "2017",
+          "value": 395.0
+        },
+        {
+          "period": "2018",
+          "value": 392.0
+        },
+        {
+          "period": "2019",
+          "value": 425.0
+        },
+        {
+          "period": "2020",
+          "value": 430.0
+        },
+        {
+          "period": "2021",
+          "value": 476.0
+        },
+        {
+          "period": "2022",
+          "value": 524.0
+        },
+        {
+          "period": "2023",
+          "value": 574.0
+        },
+        {
+          "period": "2024",
+          "value": 597.0
+        }
+      ]
+    },
+    {
+      "id": "gasto-gf0605-es",
+      "title": "R&D Housing and community amenities (GF0605), gasto de las Administraciones Públicas, España",
+      "unit": "millones de euros corrientes",
+      "source": {
+        "title": "General government expenditure by function (COFOG) (gov_10a_exp)",
+        "publisher": "Eurostat",
+        "url": "https://ec.europa.eu/eurostat/databrowser/view/gov_10a_exp/default/table?lang=en"
+      },
+      "fetchedAt": "2026-12-15",
+      "confidence": "alta",
+      "naturaleza": "observado",
+      "notes": "Dataset gov_10a_exp de Eurostat, filtro: periodicidad anual (A), sector S13 (General government), indicador TE (Total general government expenditure), unidad MIO_EUR (Million euro), cofog99 GF0605 («R&D Housing and community amenities»), geo ES. El rótulo es el de la fuente, en inglés. Grupo (segundo nivel) de la COFOG. Años con la marca «p» (provisional) de la fuente: 2024. Descargado en la sesión el 2026-12-15 de https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/gov_10a_exp?geo=ES&sector=S13&unit=MIO_EUR&na_item=TE&cofog99=GF0107&cofog99=GF0405&cofog99=GF0104&cofog99=GF0204&cofog99=GF0305&cofog99=GF0408&cofog99=GF0505&cofog99=GF0605&cofog99=GF0705&cofog99=GF0805&cofog99=GF0907&cofog99=GF1008&format=JSON&lang=EN (SHA-256 del fichero leído: 0e58253356d8229489f588639ff997fa4fa234b167159d80519642a8f7a131fa).",
+      "points": [
+        {
+          "period": "1995",
+          "value": 38.8
+        },
+        {
+          "period": "1996",
+          "value": 45.5
+        },
+        {
+          "period": "1997",
+          "value": 53.2
+        },
+        {
+          "period": "1998",
+          "value": 49.8
+        },
+        {
+          "period": "1999",
+          "value": 49.0
+        },
+        {
+          "period": "2000",
+          "value": 55.0
+        },
+        {
+          "period": "2001",
+          "value": 65.0
+        },
+        {
+          "period": "2002",
+          "value": 77.0
+        },
+        {
+          "period": "2003",
+          "value": 64.0
+        },
+        {
+          "period": "2004",
+          "value": 60.0
+        },
+        {
+          "period": "2005",
+          "value": 84.0
+        },
+        {
+          "period": "2006",
+          "value": 89.0
+        },
+        {
+          "period": "2007",
+          "value": 151.0
+        },
+        {
+          "period": "2008",
+          "value": 180.0
+        },
+        {
+          "period": "2009",
+          "value": 153.0
+        },
+        {
+          "period": "2010",
+          "value": 159.0
+        },
+        {
+          "period": "2011",
+          "value": 130.0
+        },
+        {
+          "period": "2012",
+          "value": 140.0
+        },
+        {
+          "period": "2013",
+          "value": 128.0
+        },
+        {
+          "period": "2014",
+          "value": 123.0
+        },
+        {
+          "period": "2015",
+          "value": 129.0
+        },
+        {
+          "period": "2016",
+          "value": 150.0
+        },
+        {
+          "period": "2017",
+          "value": 169.0
+        },
+        {
+          "period": "2018",
+          "value": 154.0
+        },
+        {
+          "period": "2019",
+          "value": 154.0
+        },
+        {
+          "period": "2020",
+          "value": 170.0
+        },
+        {
+          "period": "2021",
+          "value": 147.0
+        },
+        {
+          "period": "2022",
+          "value": 168.0
+        },
+        {
+          "period": "2023",
+          "value": 179.0
+        },
+        {
+          "period": "2024",
+          "value": 185.0
+        }
+      ]
+    },
+    {
+      "id": "gasto-gf0705-es",
+      "title": "R&D Health (GF0705), gasto de las Administraciones Públicas, España",
+      "unit": "millones de euros corrientes",
+      "source": {
+        "title": "General government expenditure by function (COFOG) (gov_10a_exp)",
+        "publisher": "Eurostat",
+        "url": "https://ec.europa.eu/eurostat/databrowser/view/gov_10a_exp/default/table?lang=en"
+      },
+      "fetchedAt": "2026-12-15",
+      "confidence": "alta",
+      "naturaleza": "observado",
+      "notes": "Dataset gov_10a_exp de Eurostat, filtro: periodicidad anual (A), sector S13 (General government), indicador TE (Total general government expenditure), unidad MIO_EUR (Million euro), cofog99 GF0705 («R&D Health»), geo ES. El rótulo es el de la fuente, en inglés. Grupo (segundo nivel) de la COFOG. Años con la marca «p» (provisional) de la fuente: 2024. Descargado en la sesión el 2026-12-15 de https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/gov_10a_exp?geo=ES&sector=S13&unit=MIO_EUR&na_item=TE&cofog99=GF0107&cofog99=GF0405&cofog99=GF0104&cofog99=GF0204&cofog99=GF0305&cofog99=GF0408&cofog99=GF0505&cofog99=GF0605&cofog99=GF0705&cofog99=GF0805&cofog99=GF0907&cofog99=GF1008&format=JSON&lang=EN (SHA-256 del fichero leído: 0e58253356d8229489f588639ff997fa4fa234b167159d80519642a8f7a131fa).",
+      "points": [
+        {
+          "period": "1995",
+          "value": 440.0
+        },
+        {
+          "period": "1996",
+          "value": 434.7
+        },
+        {
+          "period": "1997",
+          "value": 444.3
+        },
+        {
+          "period": "1998",
+          "value": 468.8
+        },
+        {
+          "period": "1999",
+          "value": 505.0
+        },
+        {
+          "period": "2000",
+          "value": 570.0
+        },
+        {
+          "period": "2001",
+          "value": 657.0
+        },
+        {
+          "period": "2002",
+          "value": 809.0
+        },
+        {
+          "period": "2003",
+          "value": 1031.0
+        },
+        {
+          "period": "2004",
+          "value": 1249.0
+        },
+        {
+          "period": "2005",
+          "value": 1445.0
+        },
+        {
+          "period": "2006",
+          "value": 1741.0
+        },
+        {
+          "period": "2007",
+          "value": 2059.0
+        },
+        {
+          "period": "2008",
+          "value": 2407.0
+        },
+        {
+          "period": "2009",
+          "value": 2803.0
+        },
+        {
+          "period": "2010",
+          "value": 3010.0
+        },
+        {
+          "period": "2011",
+          "value": 2925.0
+        },
+        {
+          "period": "2012",
+          "value": 2887.0
+        },
+        {
+          "period": "2013",
+          "value": 2889.0
+        },
+        {
+          "period": "2014",
+          "value": 2868.0
+        },
+        {
+          "period": "2015",
+          "value": 2707.0
+        },
+        {
+          "period": "2016",
+          "value": 2835.0
+        },
+        {
+          "period": "2017",
+          "value": 2920.0
+        },
+        {
+          "period": "2018",
+          "value": 3004.0
+        },
+        {
+          "period": "2019",
+          "value": 3239.0
+        },
+        {
+          "period": "2020",
+          "value": 3299.0
+        },
+        {
+          "period": "2021",
+          "value": 3495.0
+        },
+        {
+          "period": "2022",
+          "value": 3804.0
+        },
+        {
+          "period": "2023",
+          "value": 4400.0
+        },
+        {
+          "period": "2024",
+          "value": 4713.0
+        }
+      ]
+    },
+    {
+      "id": "gasto-gf0805-es",
+      "title": "R&D Recreation, culture and religion (GF0805), gasto de las Administraciones Públicas, España",
+      "unit": "millones de euros corrientes",
+      "source": {
+        "title": "General government expenditure by function (COFOG) (gov_10a_exp)",
+        "publisher": "Eurostat",
+        "url": "https://ec.europa.eu/eurostat/databrowser/view/gov_10a_exp/default/table?lang=en"
+      },
+      "fetchedAt": "2026-12-15",
+      "confidence": "alta",
+      "naturaleza": "observado",
+      "notes": "Dataset gov_10a_exp de Eurostat, filtro: periodicidad anual (A), sector S13 (General government), indicador TE (Total general government expenditure), unidad MIO_EUR (Million euro), cofog99 GF0805 («R&D Recreation, culture and religion»), geo ES. El rótulo es el de la fuente, en inglés. Grupo (segundo nivel) de la COFOG. Años con la marca «p» (provisional) de la fuente: 2024. Descargado en la sesión el 2026-12-15 de https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/gov_10a_exp?geo=ES&sector=S13&unit=MIO_EUR&na_item=TE&cofog99=GF0107&cofog99=GF0405&cofog99=GF0104&cofog99=GF0204&cofog99=GF0305&cofog99=GF0408&cofog99=GF0505&cofog99=GF0605&cofog99=GF0705&cofog99=GF0805&cofog99=GF0907&cofog99=GF1008&format=JSON&lang=EN (SHA-256 del fichero leído: 0e58253356d8229489f588639ff997fa4fa234b167159d80519642a8f7a131fa).",
+      "points": [
+        {
+          "period": "1995",
+          "value": 21.4
+        },
+        {
+          "period": "1996",
+          "value": 21.7
+        },
+        {
+          "period": "1997",
+          "value": 25.1
+        },
+        {
+          "period": "1998",
+          "value": 22.9
+        },
+        {
+          "period": "1999",
+          "value": 39.0
+        },
+        {
+          "period": "2000",
+          "value": 34.0
+        },
+        {
+          "period": "2001",
+          "value": 38.0
+        },
+        {
+          "period": "2002",
+          "value": 42.0
+        },
+        {
+          "period": "2003",
+          "value": 57.0
+        },
+        {
+          "period": "2004",
+          "value": 66.0
+        },
+        {
+          "period": "2005",
+          "value": 73.0
+        },
+        {
+          "period": "2006",
+          "value": 75.0
+        },
+        {
+          "period": "2007",
+          "value": 71.0
+        },
+        {
+          "period": "2008",
+          "value": 71.0
+        },
+        {
+          "period": "2009",
+          "value": 104.0
+        },
+        {
+          "period": "2010",
+          "value": 109.0
+        },
+        {
+          "period": "2011",
+          "value": 105.0
+        },
+        {
+          "period": "2012",
+          "value": 103.0
+        },
+        {
+          "period": "2013",
+          "value": 95.0
+        },
+        {
+          "period": "2014",
+          "value": 141.0
+        },
+        {
+          "period": "2015",
+          "value": 124.0
+        },
+        {
+          "period": "2016",
+          "value": 119.0
+        },
+        {
+          "period": "2017",
+          "value": 129.0
+        },
+        {
+          "period": "2018",
+          "value": 127.0
+        },
+        {
+          "period": "2019",
+          "value": 126.0
+        },
+        {
+          "period": "2020",
+          "value": 145.0
+        },
+        {
+          "period": "2021",
+          "value": 147.0
+        },
+        {
+          "period": "2022",
+          "value": 164.0
+        },
+        {
+          "period": "2023",
+          "value": 178.0
+        },
+        {
+          "period": "2024",
+          "value": 175.0
+        }
+      ]
+    },
+    {
+      "id": "gasto-gf0907-es",
+      "title": "R&D Education (GF0907), gasto de las Administraciones Públicas, España",
+      "unit": "millones de euros corrientes",
+      "source": {
+        "title": "General government expenditure by function (COFOG) (gov_10a_exp)",
+        "publisher": "Eurostat",
+        "url": "https://ec.europa.eu/eurostat/databrowser/view/gov_10a_exp/default/table?lang=en"
+      },
+      "fetchedAt": "2026-12-15",
+      "confidence": "alta",
+      "naturaleza": "observado",
+      "notes": "Dataset gov_10a_exp de Eurostat, filtro: periodicidad anual (A), sector S13 (General government), indicador TE (Total general government expenditure), unidad MIO_EUR (Million euro), cofog99 GF0907 («R&D Education»), geo ES. El rótulo es el de la fuente, en inglés. Grupo (segundo nivel) de la COFOG. Años con la marca «p» (provisional) de la fuente: 2024. Descargado en la sesión el 2026-12-15 de https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/gov_10a_exp?geo=ES&sector=S13&unit=MIO_EUR&na_item=TE&cofog99=GF0107&cofog99=GF0405&cofog99=GF0104&cofog99=GF0204&cofog99=GF0305&cofog99=GF0408&cofog99=GF0505&cofog99=GF0605&cofog99=GF0705&cofog99=GF0805&cofog99=GF0907&cofog99=GF1008&format=JSON&lang=EN (SHA-256 del fichero leído: 0e58253356d8229489f588639ff997fa4fa234b167159d80519642a8f7a131fa).",
+      "points": [
+        {
+          "period": "1995",
+          "value": 62.3
+        },
+        {
+          "period": "1996",
+          "value": 71.4
+        },
+        {
+          "period": "1997",
+          "value": 70.2
+        },
+        {
+          "period": "1998",
+          "value": 75.6
+        },
+        {
+          "period": "1999",
+          "value": 129.0
+        },
+        {
+          "period": "2000",
+          "value": 113.0
+        },
+        {
+          "period": "2001",
+          "value": 119.0
+        },
+        {
+          "period": "2002",
+          "value": 137.0
+        },
+        {
+          "period": "2003",
+          "value": 242.0
+        },
+        {
+          "period": "2004",
+          "value": 234.0
+        },
+        {
+          "period": "2005",
+          "value": 285.0
+        },
+        {
+          "period": "2006",
+          "value": 385.0
+        },
+        {
+          "period": "2007",
+          "value": 370.0
+        },
+        {
+          "period": "2008",
+          "value": 441.0
+        },
+        {
+          "period": "2009",
+          "value": 549.0
+        },
+        {
+          "period": "2010",
+          "value": 578.0
+        },
+        {
+          "period": "2011",
+          "value": 503.0
+        },
+        {
+          "period": "2012",
+          "value": 571.0
+        },
+        {
+          "period": "2013",
+          "value": 571.0
+        },
+        {
+          "period": "2014",
+          "value": 541.0
+        },
+        {
+          "period": "2015",
+          "value": 787.0
+        },
+        {
+          "period": "2016",
+          "value": 611.0
+        },
+        {
+          "period": "2017",
+          "value": 635.0
+        },
+        {
+          "period": "2018",
+          "value": 650.0
+        },
+        {
+          "period": "2019",
+          "value": 781.0
+        },
+        {
+          "period": "2020",
+          "value": 695.0
+        },
+        {
+          "period": "2021",
+          "value": 902.0
+        },
+        {
+          "period": "2022",
+          "value": 1067.0
+        },
+        {
+          "period": "2023",
+          "value": 1323.0
+        },
+        {
+          "period": "2024",
+          "value": 1397.0
+        }
+      ]
+    },
+    {
+      "id": "gasto-gf1008-es",
+      "title": "R&D Social protection (GF1008), gasto de las Administraciones Públicas, España",
+      "unit": "millones de euros corrientes",
+      "source": {
+        "title": "General government expenditure by function (COFOG) (gov_10a_exp)",
+        "publisher": "Eurostat",
+        "url": "https://ec.europa.eu/eurostat/databrowser/view/gov_10a_exp/default/table?lang=en"
+      },
+      "fetchedAt": "2026-12-15",
+      "confidence": "alta",
+      "naturaleza": "observado",
+      "notes": "Dataset gov_10a_exp de Eurostat, filtro: periodicidad anual (A), sector S13 (General government), indicador TE (Total general government expenditure), unidad MIO_EUR (Million euro), cofog99 GF1008 («R&D Social protection»), geo ES. El rótulo es el de la fuente, en inglés. Grupo (segundo nivel) de la COFOG. Años con la marca «p» (provisional) de la fuente: 2024. Descargado en la sesión el 2026-12-15 de https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/gov_10a_exp?geo=ES&sector=S13&unit=MIO_EUR&na_item=TE&cofog99=GF0107&cofog99=GF0405&cofog99=GF0104&cofog99=GF0204&cofog99=GF0305&cofog99=GF0408&cofog99=GF0505&cofog99=GF0605&cofog99=GF0705&cofog99=GF0805&cofog99=GF0907&cofog99=GF1008&format=JSON&lang=EN (SHA-256 del fichero leído: 0e58253356d8229489f588639ff997fa4fa234b167159d80519642a8f7a131fa).",
+      "points": [
+        {
+          "period": "1995",
+          "value": 0.0
+        },
+        {
+          "period": "1996",
+          "value": 0.0
+        },
+        {
+          "period": "1997",
+          "value": 0.0
+        },
+        {
+          "period": "1998",
+          "value": 0.0
+        },
+        {
+          "period": "1999",
+          "value": 0.0
+        },
+        {
+          "period": "2000",
+          "value": 0.0
+        },
+        {
+          "period": "2001",
+          "value": 0.0
+        },
+        {
+          "period": "2002",
+          "value": 0.0
+        },
+        {
+          "period": "2003",
+          "value": 0.0
+        },
+        {
+          "period": "2004",
+          "value": 0.0
+        },
+        {
+          "period": "2005",
+          "value": 0.0
+        },
+        {
+          "period": "2006",
+          "value": 0.0
+        },
+        {
+          "period": "2007",
+          "value": 0.0
+        },
+        {
+          "period": "2008",
+          "value": 0.0
+        },
+        {
+          "period": "2009",
+          "value": 0.0
+        },
+        {
+          "period": "2010",
+          "value": 0.0
+        },
+        {
+          "period": "2011",
+          "value": 0.0
+        },
+        {
+          "period": "2012",
+          "value": 0.0
+        },
+        {
+          "period": "2013",
+          "value": 0.0
+        },
+        {
+          "period": "2014",
+          "value": 0.0
+        },
+        {
+          "period": "2015",
+          "value": 0.0
+        },
+        {
+          "period": "2016",
+          "value": 0.0
+        },
+        {
+          "period": "2017",
+          "value": 0.0
+        },
+        {
+          "period": "2018",
+          "value": 0.0
+        },
+        {
+          "period": "2019",
+          "value": 1.0
+        },
+        {
+          "period": "2020",
+          "value": 3.0
+        },
+        {
+          "period": "2021",
+          "value": 54.0
+        },
+        {
+          "period": "2022",
+          "value": 111.0
+        },
+        {
+          "period": "2023",
+          "value": 2.0
+        },
+        {
+          "period": "2024",
+          "value": 5.0
+        }
+      ]
+    }
+  ]
+}
