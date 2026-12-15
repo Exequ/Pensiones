@@ -9,6 +9,8 @@ export const FICHEROS_COBRADO_COTIZADO = [
   'data/proyecciones/m7-contraste-tema9.json',
   'data/proyecciones/m7b-resumen.json',
   'data/proyecciones/m7b-sensibilidad-g.json',
+  'data/proyecciones/m7-no-cotizado.json',
+  'data/parametros/pnc-importe-anual.json',
   'data/parametros/base-maxima-incremento-futuro.json',
   'data/parametros/pension-maxima-incremento-futuro.json',
   'data/sistema/fdea-devesa-2025.json',

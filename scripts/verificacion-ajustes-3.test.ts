@@ -139,6 +139,8 @@ describe('tabla de aplicación (docs/revision-actuarial/aplicacion-tanda3.json)'
       'param-jubilacion-anticipada-reglas',
       // Fase RS3: lectura de la base de la jubilación activa.
       'param-jubilacion-compatibilidad-reglas',
+      // Fase RN: tarjeta de Mitos sobre las pensiones y los más necesitados (confianza de M7 baja).
+      'mito-pensiones-ayudan-a-los-mas-necesitados',
     ];
     // Cuarta tanda: salen de la lista las que cerró (docs/revision-actuarial/aplicacion-tanda4.json).
     expect(pendientes.map((c) => c.id).sort()).toEqual(

@@ -42,10 +42,11 @@ function leerCsv(texto: string): { cabecera: string[]; filas: string[][] } {
 const ficheros = readdirSync(CARPETA).filter((f) => /^m7b?-.*\.json$/.test(f));
 
 describe('salidas de M7 en /data', () => {
-  it('están los siete ficheros', () => {
+  it('están los ocho ficheros', () => {
     expect(ficheros.sort()).toEqual([
       'm7-contraste-fdea.json',
       'm7-contraste-tema9.json',
+      'm7-no-cotizado.json',
       'm7-resultados.json',
       'm7-resumen.json',
       'm7-variantes.json',
@@ -172,6 +173,71 @@ describe('M7b: cohorte de 2001 en /data', () => {
       const tipo = String(f[i('tipo_cotizacion')]);
       expect(celda(r, `tir_jub_${tipo}`)).toBeCloseTo(Number(f[i('tir_jub')]), 9);
       expect(celda(r, `mwr_jub_2_${tipo}`)).toBeCloseTo(Number(f[i('mwr_jub_2')]), 9);
+    }
+  });
+});
+
+describe('M7 · dinero no cotizado (fase RN) en /data', () => {
+  const nc = ArchivoSalidaM7.parse(
+    JSON.parse(readFileSync(path.join(CARPETA, 'm7-no-cotizado.json'), 'utf8')),
+  );
+  const resultados = ArchivoSalidaM7.parse(
+    JSON.parse(readFileSync(path.join(CARPETA, 'm7-resultados.json'), 'utf8')),
+  );
+  const col = (a: ArchivoSalidaM7, id: string): number => a.columnas.findIndex((c) => c.id === id);
+  const valor = (a: ArchivoSalidaM7, fila: readonly (string | number)[], id: string) => {
+    const v = fila[col(a, id)];
+    if (v === undefined) throw new Error(`Falta la columna ${id}`);
+    return v;
+  };
+
+  it('usa el LEEME propio y el importe de la pensión no contributiva del año de los euros', () => {
+    expect(nc.origen.leeme).toBe('modelos/m7/LEEME_m7_no_cotizado.txt');
+    const p = (id: string) => nc.parametros.find((x) => x.id === id)?.valor;
+    expect(p('anio-nacimiento')).toBe(1961);
+    expect(p('pnc-anio')).toBe(p('anio-euros'));
+    const pnc = JSON.parse(
+      readFileSync(path.join(RAIZ, 'data/parametros/pnc-importe-anual.json'), 'utf8'),
+    ) as { data: { id: string; value: number }[] };
+    expect(p('pnc-importe-anual')).toBe(
+      pnc.data.find((d) => d.id === String(p('pnc-anio')))?.value,
+    );
+  });
+
+  it('tiene treinta y seis filas y cada una repite lo cobrado y lo cotizado de m7-resultados', () => {
+    expect(nc.filas).toHaveLength(36);
+    for (const fila of nc.filas) {
+      const tipo = valor(nc, fila, 'tipo_cotizacion');
+      const n = valor(nc, fila, 'descuento');
+      const v1 = resultados.filas.find(
+        (r) =>
+          r[col(resultados, 'persona')] === valor(nc, fila, 'persona') &&
+          r[col(resultados, 'sexo')] === valor(nc, fila, 'sexo') &&
+          r[col(resultados, 'viudedad')] === 'no' &&
+          r[col(resultados, 'mortalidad')] === 'ine_cohorte' &&
+          r[col(resultados, 'complemento_minimos')] === 'sin' &&
+          r[col(resultados, 'tipo_cotizacion')] === tipo,
+      );
+      expect(v1).toBeDefined();
+      if (v1 === undefined) continue;
+      const cobrado = Number(valor(resultados, v1, `vp_jub_${String(n)}`));
+      const cotizado = Number(valor(resultados, v1, `vc_jub_${String(n)}`));
+      expect(Number(valor(nc, fila, 'cobrado'))).toBeCloseTo(cobrado, 6);
+      expect(Number(valor(nc, fila, 'cotizado'))).toBeCloseTo(cotizado, 6);
+      expect(Number(valor(nc, fila, 'no_cotizado'))).toBeCloseTo(cobrado - cotizado, 3);
+      expect(Number(valor(nc, fila, 'pnc_valor_actual'))).toBeCloseTo(
+        Number(valor(nc, fila, 'pnc_importe_anual')) * Number(valor(nc, fila, 'factor_renta')),
+        3,
+      );
+    }
+  });
+
+  it('la pensión máxima recibe más no cotizado que la PNC con el tipo imputable y la base mínima, menos', () => {
+    for (const fila of nc.filas) {
+      if (valor(nc, fila, 'tipo_cotizacion') !== 'imputable') continue;
+      const sobre = Number(valor(nc, fila, 'no_cotizado_sobre_pnc'));
+      if (valor(nc, fila, 'persona') === 'C') expect(sobre).toBeGreaterThan(1);
+      if (valor(nc, fila, 'persona') === 'A') expect(sobre).toBeLessThan(1);
     }
   });
 });

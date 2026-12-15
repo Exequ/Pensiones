@@ -1893,6 +1893,28 @@
       "preguntaActuarial": "Comprobar en el artículo publicado de Garvey, Pérez-Salamero González, Ventura-Marco y Vidal-Meliá (Public Money & Management, 2023) que dice lo mismo que su documento de trabajo, la definición de la relación entre cotizantes y pensionistas de su tabla 7 y las hipótesis de valoración (tipo de descuento y revalorización de las pensiones en curso); decidir si la atribución es adecuada."
     },
     {
+      "id": "mito-pensiones-ayudan-a-los-mas-necesitados",
+      "texto": "Afirmación circulante: «Las pensiones sirven para ayudar a los más necesitados.» El catálogo muestra los datos y las definiciones que la condicionan; no emite veredicto.",
+      "ubicacion": "Catálogo de afirmaciones circulantes (Fase 1C)",
+      "datos": [
+        "sistema/clases-pasivas-estado.json#pensiones-clases-pasivas-2025",
+        "parametros/pnc-importe-anual.json#2026",
+        "parametros/pnc-reglas.json#reduccion-por-limite-acumulacion"
+      ],
+      "fuentes": [
+        {
+          "title": "Estadísticas de ejecución del presupuesto del Estado y de sus organismos, diciembre de 2025 (provisional)",
+          "publisher": "Intervención General de la Administración del Estado (IGAE), Ministerio de Hacienda",
+          "url": "https://www.igae.pap.hacienda.gob.es/sitios/igae/es-ES/Contabilidad/ContabilidadPublica/CPE/EjecucionPresupuestaria/Documents/MENSUAL%2012-25.pdf",
+          "docId": "NIPO 225-24-006-7"
+        }
+      ],
+      "fetchedAt": "2026-11-11",
+      "estado": "pendiente",
+      "revisionActuarial": "pendiente",
+      "preguntaActuarial": "Comprobar que repartir el gasto en pensiones entre las clases que exigen rentas bajas (pensión no contributiva y complemento a mínimos) y las que dependen de lo cotizado responde a la afirmación, y si las pensiones mínimas y el tope de la pensión máxima deben contarse como piezas redistributivas del dinero no cotizado de M7."
+    },
+    {
       "id": "norma-ley-26-1985",
       "texto": "Eleva la carencia de jubilación a quince años, amplía el periodo de cálculo de la base reguladora a los últimos ocho años (96 meses entre 112) y establece la revalorización anual según el IPC previsto.",
       "ubicacion": "Módulo «Reformas» (cronología)",
@@ -12082,6 +12104,164 @@
       ],
       "fetchedAt": "2026-12-15",
       "estado": "verificada",
+      "revisionActuarial": "no-requiere"
+    },
+    {
+      "id": "web-cobrado-nocotizado-comparacion",
+      "texto": "Según el cálculo de la web (modelo M7), con la parte de la cotización imputable a la jubilación, quien cobra la pensión máxima tras una carrera completa recibe a lo largo de su vida 198.212 € si es hombre y 315.334 € si es mujer de dinero no cotizado (lo que cobra por encima de lo cotizado), en valor actual al 2 % real: más que los 151.285 € y 173.206 € de una pensión no contributiva, que no exige haber cotizado.",
+      "ubicacion": "Página «Cobrado frente a cotizado»: «¿Quién recibe más dinero no cotizado?», frase de apertura (fase RN)",
+      "datos": [
+        "proyecciones/m7-no-cotizado.json#m7-no-cotizado",
+        "parametros/pnc-importe-anual.json#2026"
+      ],
+      "fuentes": [
+        {
+          "title": "M7 · Dinero no cotizado frente a una pensión no contributiva: código del modelo y salidas de su ejecución",
+          "publisher": "Elaboración propia: modelo M7",
+          "url": "https://github.com/Exequ/Pensiones/blob/0d5023a6df6a5e1d04ac0641bbb1efb355c96d9d/modelos/m7/m7_no_cotizado.py"
+        },
+        {
+          "title": "Real Decreto 241/2026, de 25 de marzo, sobre limitación de la cuantía inicial de las pensiones públicas y revalorización de las pensiones del sistema de la Seguridad Social, de las pensiones de Clases Pasivas del Estado y de otras prestaciones sociales públicas para el ejercicio 2026.",
+          "publisher": "Boletín Oficial del Estado (BOE)",
+          "url": "https://www.boe.es/buscar/doc.php?id=BOE-A-2026-6977"
+        }
+      ],
+      "fetchedAt": "2026-12-15",
+      "estado": "verificada",
+      "notas": "Cifras de data/proyecciones/m7-no-cotizado.json (filas de la persona C, tipo imputable, descuento del 2 %: columnas no_cotizado y pnc_valor_actual), que reproduce modelos/m7/m7_no_cotizado.csv (pruebas scripts/proyecciones-m7.test.ts y modelos/m7/test_m7_no_cotizado.py). Importe no cotizado = valor actual de las pensiones menos valor actual de lo cotizado a la jubilación (vp_jub − vc_jub de m7_resultados.csv). La pensión no contributiva es el importe íntegro de 2026 (8.803,20 euros al año) por el mismo factor de renta vitalicia y la misma mortalidad de la generación; la comprobación previa del encargo daba 151.282 y 173.204 euros (diferencia menor de 5 euros por el redondeo del factor de renta). La persona C cobra la pensión máxima (estado_motor = maxima). La cuestión actuarial de las cifras de M7 (confianza baja) está agrupada en la pregunta pendiente de web-cobrado-ejemplos-base-media, para no abrir otra sobre el mismo modelo.",
+      "revisionActuarial": "no-requiere"
+    },
+    {
+      "id": "web-cobrado-nocotizado-por-euro",
+      "texto": "Por cada euro cotizado, en cambio, la persona de pensión máxima recibe 1,32 euros si es hombre y 1,52 si es mujer, menos que la de base mínima (1,58 y 1,81).",
+      "ubicacion": "Página «Cobrado frente a cotizado»: «¿Quién recibe más dinero no cotizado?», segundo párrafo (fase RN)",
+      "datos": ["proyecciones/m7-no-cotizado.json#m7-no-cotizado"],
+      "fuentes": [
+        {
+          "title": "M7 · Dinero no cotizado frente a una pensión no contributiva: código del modelo y salidas de su ejecución",
+          "publisher": "Elaboración propia: modelo M7",
+          "url": "https://github.com/Exequ/Pensiones/blob/0d5023a6df6a5e1d04ac0641bbb1efb355c96d9d/modelos/m7/m7_no_cotizado.py"
+        }
+      ],
+      "fetchedAt": "2026-12-15",
+      "estado": "verificada",
+      "notas": "Columna cobrado_por_euro_cotizado de data/proyecciones/m7-no-cotizado.json (tipo imputable, descuento del 2 %), igual que mwr_jub_2_imputable de m7-resumen.json. En los tres tipos de descuento y los dos sexos la persona de base máxima recibe menos por euro cotizado que la de base mínima (prueba de modelos/m7/test_m7_no_cotizado.py). La cuestión actuarial de las cifras de M7 (confianza baja) está agrupada en la pregunta pendiente de web-cobrado-ejemplos-base-media, para no abrir otra sobre el mismo modelo.",
+      "revisionActuarial": "no-requiere"
+    },
+    {
+      "id": "web-cobrado-nocotizado-total",
+      "texto": "Si se cuenta todo el tipo de contingencias comunes, la persona de pensión máxima no recibe dinero no cotizado: al 2 % real cotiza 174.391 € (hombre) y 57.269 € (mujer) más de lo que cobra. Con un descuento del 1 % o del 0 % sí lo recibe, entre 115.819 € y 560.009 €.",
+      "ubicacion": "Página «Cobrado frente a cotizado»: «¿Quién recibe más dinero no cotizado?», tercer párrafo (fase RN)",
+      "datos": ["proyecciones/m7-no-cotizado.json#m7-no-cotizado"],
+      "fuentes": [
+        {
+          "title": "M7 · Dinero no cotizado frente a una pensión no contributiva: código del modelo y salidas de su ejecución",
+          "publisher": "Elaboración propia: modelo M7",
+          "url": "https://github.com/Exequ/Pensiones/blob/0d5023a6df6a5e1d04ac0641bbb1efb355c96d9d/modelos/m7/m7_no_cotizado.py"
+        }
+      ],
+      "fetchedAt": "2026-12-15",
+      "estado": "verificada",
+      "notas": "Filas de la persona C, tipo total, de data/proyecciones/m7-no-cotizado.json: al 2 % el importe no cotizado es negativo en los dos sexos; al 1 % y al 0 % es positivo (mínimo y máximo de esas cuatro filas). Con el tipo total de contingencias comunes de empresa y trabajador, que financia también otras prestaciones. La cuestión actuarial de las cifras de M7 (confianza baja) está agrupada en la pregunta pendiente de web-cobrado-ejemplos-base-media, para no abrir otra sobre el mismo modelo.",
+      "revisionActuarial": "no-requiere"
+    },
+    {
+      "id": "web-cobrado-nocotizado-supuestos",
+      "texto": "El dinero no cotizado se calcula para personas tipo con carrera completa y regular nacidas en 1961, no para la población de pensionistas, con la mortalidad del INE de la generación, sin viudedad ni complemento a mínimos. La pensión no contributiva se toma por su importe íntegro, sin los requisitos de rentas, residencia ni discapacidad. Con el tipo imputable, lo cotizado es la parte del tipo de contingencias comunes imputada a la jubilación, un reparto propio del modelo.",
+      "ubicacion": "Página «Cobrado frente a cotizado»: «¿Quién recibe más dinero no cotizado?», desplegable «Más detalle» (fase RN)",
+      "datos": [
+        "proyecciones/m7-no-cotizado.json#m7-no-cotizado",
+        "parametros/pnc-importe-anual.json#2026",
+        "parametros/pnc-reglas.json#reduccion-por-limite-acumulacion"
+      ],
+      "fuentes": [
+        {
+          "title": "M7 · Dinero no cotizado frente a una pensión no contributiva: código del modelo y salidas de su ejecución",
+          "publisher": "Elaboración propia: modelo M7",
+          "url": "https://github.com/Exequ/Pensiones/blob/0d5023a6df6a5e1d04ac0641bbb1efb355c96d9d/modelos/m7/m7_no_cotizado.py"
+        },
+        {
+          "title": "Real Decreto 241/2026, de 25 de marzo, sobre limitación de la cuantía inicial de las pensiones públicas y revalorización de las pensiones del sistema de la Seguridad Social, de las pensiones de Clases Pasivas del Estado y de otras prestaciones sociales públicas para el ejercicio 2026.",
+          "publisher": "Boletín Oficial del Estado (BOE)",
+          "url": "https://www.boe.es/buscar/doc.php?id=BOE-A-2026-6977"
+        }
+      ],
+      "fetchedAt": "2026-12-15",
+      "estado": "verificada",
+      "notas": "Parámetros y definiciones en modelos/m7/LEEME_m7_no_cotizado.txt y docs/DECISIONES.md (fase RN). El reparto del tipo imputable es el de M7 (consulta A1, LEEME_ejecucion.txt). La cuestión actuarial de las cifras de M7 (confianza baja) está agrupada en la pregunta pendiente de web-cobrado-ejemplos-base-media, para no abrir otra sobre el mismo modelo.",
+      "revisionActuarial": "no-requiere"
+    },
+    {
+      "id": "web-mitos-rn-reparto-gasto-pensiones",
+      "texto": "En su mayor parte, no. En 2025, el 5,6 % del gasto en pensiones (12.260 millones de euros) va a las pensiones no contributivas y a los complementos a mínimos, las dos partidas que exigen que las rentas de quien las cobra no superen un límite. El 94,4 % restante son pensiones contributivas: las de la Seguridad Social (83,7 %), que se calculan con lo cotizado, y las de Clases Pasivas (10,7 %).",
+      "ubicacion": "Página «Mitos y realidades»: afirmación 14 (necesitados), conclusión y tabla «Gasto en pensiones por clase, 2025» (fase RN)",
+      "datos": [
+        "sistema/clases-pasivas-estado.json#pensiones-clases-pasivas-2025",
+        "normativa/trlgss-financiacion.json#naturaleza-no-contributiva-minimos",
+        "parametros/pnc-reglas.json#reduccion-por-limite-acumulacion",
+        "parametros/limite-ingresos-complementos-minimos.json#2026"
+      ],
+      "fuentes": [
+        {
+          "title": "Resumen Ejecución del Presupuesto de la Seguridad Social (Sistema de la Seguridad Social), a diciembre",
+          "publisher": "Seguridad Social (Ministerio de Inclusión, Seguridad Social y Migraciones)",
+          "url": "https://www.seg-social.es/wps/portal/wss/internet/InformacionEconomicoFinanciera/393/394"
+        },
+        {
+          "title": "Estadísticas de ejecución del presupuesto del Estado y de sus organismos, diciembre de 2025 (provisional)",
+          "publisher": "Intervención General de la Administración del Estado (IGAE), Ministerio de Hacienda",
+          "url": "https://www.igae.pap.hacienda.gob.es/sitios/igae/es-ES/Contabilidad/ContabilidadPublica/CPE/EjecucionPresupuestaria/Documents/MENSUAL%2012-25.pdf"
+        }
+      ],
+      "fetchedAt": "2026-12-15",
+      "estado": "verificada",
+      "notas": "Cálculo de la web (src/engine/financiacion-calculos.ts, repartoGastoPensiones) con las filas de la ejecución de la Seguridad Social a diciembre de 2025: «SUMA DE PENSIONES» (182.514 millones, sin el complemento a mínimos), «COMPL. A MÍNIMOS PENSIONES CONTRIBUTIVAS» (8.707) y «PENSIONES NO CONTRIBUTIVAS» (3.553: la fila «SUMA DE PENSIONES NO CONTR. Y COMPL. A MÍNIMOS DE PENSIONES CONTR.» menos el complemento), y la ejecución del Estado para Clases Pasivas (23.384). Total 218.157 millones; no se suman transferencias del Estado (son financiación) ni incapacidad temporal ni otras prestaciones. Exigen rentas por debajo de un límite la pensión no contributiva (pnc-reglas) y el complemento a mínimos (límite de ingresos).",
+      "revisionActuarial": "no-requiere"
+    },
+    {
+      "id": "web-mitos-rn-ejemplo-no-cotizado",
+      "texto": "Un ejemplo con el cálculo de la web (modelo M7), con la parte de la cotización imputable a la jubilación: quien cobra la pensión máxima tras una carrera completa recibe a lo largo de su vida 198.212 € (hombre) o 315.334 € (mujer) de dinero no cotizado, en valor actual al 2 % real. Una pensión no contributiva vale 151.285 € y 173.206 €.",
+      "ubicacion": "Página «Mitos y realidades»: afirmación 14 (necesitados), conclusión (fase RN)",
+      "datos": [
+        "proyecciones/m7-no-cotizado.json#m7-no-cotizado",
+        "parametros/pnc-importe-anual.json#2026"
+      ],
+      "fuentes": [
+        {
+          "title": "M7 · Dinero no cotizado frente a una pensión no contributiva: código del modelo y salidas de su ejecución",
+          "publisher": "Elaboración propia: modelo M7",
+          "url": "https://github.com/Exequ/Pensiones/blob/0d5023a6df6a5e1d04ac0641bbb1efb355c96d9d/modelos/m7/m7_no_cotizado.py"
+        },
+        {
+          "title": "Real Decreto 241/2026, de 25 de marzo, sobre limitación de la cuantía inicial de las pensiones públicas y revalorización de las pensiones del sistema de la Seguridad Social, de las pensiones de Clases Pasivas del Estado y de otras prestaciones sociales públicas para el ejercicio 2026.",
+          "publisher": "Boletín Oficial del Estado (BOE)",
+          "url": "https://www.boe.es/buscar/doc.php?id=BOE-A-2026-6977"
+        }
+      ],
+      "fetchedAt": "2026-12-15",
+      "estado": "verificada",
+      "notas": "Las mismas cifras que web-cobrado-nocotizado-comparacion (data/proyecciones/m7-no-cotizado.json); la tarjeta enlaza la sección de «Cobrado frente a cotizado». La cuestión actuarial de las cifras de M7 (confianza baja) está agrupada en la pregunta pendiente de web-cobrado-ejemplos-base-media, para no abrir otra sobre el mismo modelo.",
+      "revisionActuarial": "no-requiere"
+    },
+    {
+      "id": "web-mitos-rn-piezas-redistributivas",
+      "texto": "Tres piezas redistribuyen: las pensiones mínimas, que suben con un complemento las pensiones bajas; las pensiones no contributivas, que no exigen haber cotizado; y el tope de la pensión máxima, que limita la pensión de quien más cotiza.",
+      "ubicacion": "Página «Mitos y realidades»: afirmación 14 (necesitados), conclusión (fase RN)",
+      "datos": [
+        "parametros/pension-minima-jubilacion.json#2026-jub65-unipersonal",
+        "parametros/pension-maxima.json#2026",
+        "parametros/pnc-importe-anual.json#2026"
+      ],
+      "fuentes": [
+        {
+          "title": "Real Decreto 241/2026, de 25 de marzo, sobre limitación de la cuantía inicial de las pensiones públicas y revalorización de las pensiones del sistema de la Seguridad Social, de las pensiones de Clases Pasivas del Estado y de otras prestaciones sociales públicas para el ejercicio 2026.",
+          "publisher": "Boletín Oficial del Estado (BOE)",
+          "url": "https://www.boe.es/buscar/doc.php?id=BOE-A-2026-6977"
+        }
+      ],
+      "fetchedAt": "2026-12-15",
+      "estado": "verificada",
+      "notas": "Reglas vigentes: el complemento a mínimos eleva las pensiones contributivas hasta la cuantía mínima (data/parametros/pension-minima-jubilacion.json), la pensión no contributiva no exige haber cotizado (data/parametros/pnc-reglas.json) y la pensión máxima limita la pensión inicial (data/parametros/pension-maxima.json).",
       "revisionActuarial": "no-requiere"
     }
   ]

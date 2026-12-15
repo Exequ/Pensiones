@@ -65,6 +65,7 @@ describe('procedencia de data/proyecciones', () => {
         // Fase R13: salidas de M7 (su procedencia la comprueba scripts/proyecciones-m7.test.ts).
         'm7-contraste-fdea',
         'm7-contraste-tema9',
+        'm7-no-cotizado',
         'm7-resultados',
         'm7-resumen',
         'm7-variantes',
