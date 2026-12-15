@@ -6,7 +6,7 @@ Cierre de la Fase 2 (Fases 2-A, 2-B-1, 2-B-2 y 2-B-3). El motor es una librería
 
 | Motor | Carpeta | Documento | Qué calcula |
 | -- | -- | -- | -- | -- |
-| Jubilación | `src/engine/jubilacion/` | `docs/MOTOR_JUBILACION.md` | Ordinaria, anticipadas, demorada y parcial; mínimos, máxima, brecha y revalorización |
+| Jubilación | `src/engine/jubilacion/` | `docs/MOTOR_JUBILACION.md` | Ordinaria, anticipadas, demorada, parcial, activa y flexible; mínimos, máxima, brecha y revalorización |
 | Incapacidad permanente | `src/engine/incapacidad/` | `docs/MOTOR_INCAPACIDAD.md` | Parcial, total, absoluta y gran incapacidad por contingencias comunes (profesionales con base calculada fuera) |
 | Muerte y supervivencia | `src/engine/supervivencia/` | `docs/MOTOR_SUPERVIVENCIA.md` | Viudedad (con prestación temporal), orfandad y favor de familiares, con el límite conjunto |
 | Pensiones no contributivas | `src/engine/no-contributivas/` | `docs/MOTOR_NO_CONTRIBUTIVAS_MEI.md` | Jubilación e incapacidad no contributivas, con unidad económica y complementos |
@@ -70,6 +70,7 @@ Una lectura abierta es una duda de interpretación que el motor no decide: es un
 | `jubilacion.salvaguardaDT34`                         | `A`                        | `B`                            | pendiente   | `param-jubilacion-coeficientes-voluntaria-limite` |
 | `jubilacion.maximaEnParcial`                         | `antes-de-reducir`         | `despues-de-reducir`           | pendiente   | `param-jubilacion-anticipada-reglas`              |
 | `jubilacion.minimaParcial`                           | `segun-edad`               | `siempre-mayores-de-65`        | pendiente   | `param-jubilacion-anticipada-reglas`              |
+| `jubilacion.baseActiva`                              | `con-complemento-demora`   | `sin-complemento-demora`       | pendiente   | `param-jubilacion-compatibilidad-reglas`          |
 | `incapacidad.edadFiccion`                            | `carrera-proyectada`       | `edad-general`                 | decidida    | `param-incapacidad-permanente-reglas`             |
 | `incapacidad.computoFiccion`                         | `meses`                    | `anios-completos`              | provisional | `param-incapacidad-permanente-reglas`             |
 | `incapacidad.divisorPeriodoCorto`                    | `coeficiente-rd-1799-1985` | `catorce-doceavos`             | decidida    | `param-incapacidad-permanente-reglas`             |

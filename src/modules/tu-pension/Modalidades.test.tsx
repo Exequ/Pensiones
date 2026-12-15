@@ -48,7 +48,7 @@ describe('selector de modalidad', () => {
     render(<TuPension />);
     const g = screen.getByRole('group', { name: 'Modalidad' });
     expect(within(g).getByRole('radio', { name: 'Ordinaria' })).toBeChecked();
-    expect(within(g).getAllByRole('radio').length).toBe(5);
+    expect(within(g).getAllByRole('radio').length).toBe(7);
     expect(screen.getByLabelText('Mes de jubilación')).toBeInTheDocument();
     expect(screen.queryByLabelText(/años cumplidos/)).toBeNull();
   });

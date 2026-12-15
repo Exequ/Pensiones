@@ -21,6 +21,7 @@ export const FICHEROS_COMO_SE_CALCULA = [
   'data/parametros/jubilacion-anticipada-reglas.json',
   'data/parametros/jubilacion-coeficientes-involuntaria.json',
   'data/parametros/jubilacion-coeficientes-voluntaria.json',
+  'data/parametros/jubilacion-compatibilidad-reglas.json',
   'data/parametros/jubilacion-demora-reglas.json',
   'data/parametros/jubilacion-edad-65.json',
   'data/parametros/jubilacion-periodo-previo.json',

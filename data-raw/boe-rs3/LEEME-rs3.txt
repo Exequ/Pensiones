@@ -1,0 +1,26 @@
+Descargas de la fase RS3 (15-dic-2026): jubilación activa y jubilación flexible. Ficheros nuevos; no se modifica ningún fichero existente de data-raw/.
+Los SHA-256 son los de los ficheros guardados aquí. Los ficheros se leen con `python3 -I` (datos no confiables).
+
+FICHEROS DESCARGADOS (originales del BOE)
+- BOE-A-2026-11474.xml  695a4b0ec6968e03f85ed8522b4efc34851f116f2219554a965bc2a8949564fd
+  Real Decreto 416/2026, de 27 de mayo, por el que se regula el régimen jurídico de la jubilación flexible y otros aspectos comunes a las modalidades de compatibilidad de la pensión contributiva de jubilación con el trabajo, y se modifica el régimen de la jubilación demorada (BOE núm. 130, 28-05-2026).
+  URL: https://www.boe.es/diario_boe/xml.php?id=BOE-A-2026-11474 (HTTP 200, 2026-12-15; fecha_actualizacion 20260604142601 en el propio fichero).
+  Se usan los arts. 3 a 7 (jubilación flexible), la disposición transitoria única, la derogatoria única y la disposición final 4.ª (entrada en vigor a los tres meses de la publicación: 28-08-2026).
+- BOE-A-2002-23038.xml  c0d6325feb0b8ebae09c5b5140429eb425b58067a57007954d1cc10a2b77082d
+  Real Decreto 1132/2002, de 31 de octubre, de desarrollo de determinados preceptos de la Ley 35/2002 (jubilación gradual y flexible).
+  URL: https://www.boe.es/diario_boe/xml.php?id=BOE-A-2002-23038 (HTTP 200, 2026-12-15; fecha_actualizacion 20260828001004).
+  Se guarda para dejar constancia de que está derogado: el bloque «posteriores» del propio XML indica «SE DEROGA, con efectos desde el 28 de agosto de 2026, por Real Decreto 416/2026» (BOE-A-2026-11474). Su sección 3.ª (arts. 4 a 9, jubilación flexible) ya no rige para las pensiones de jubilación flexible iniciadas desde esa fecha; no se usa para ningún dato.
+- BOE-A-2015-11724-bloque-a213.xml  d3a33dc05c179982948aadfe5c19fa4d9e5a79a37e9fac8c0b4f532b725df687
+- BOE-A-2015-11724-bloque-a214.xml  197e0f72fe3003977a9288bf3a955486b4ddac38d61bea29cedb1f6fd3abc2e5
+  Artículos 213 y 214 del texto refundido de la Ley General de la Seguridad Social (RDL 8/2015), bloques a213 y a214 con todas sus versiones.
+  URL: https://www.boe.es/datosabiertos/api/legislacion-consolidada/id/BOE-A-2015-11724/texto/bloque/a213 y .../a214 (HTTP 200, 2026-12-15, cabecera Accept: application/xml).
+  Última versión del art. 213: publicada el 24-12-2024, en vigor desde el 01-04-2025 (RDL 11/2024, art. 1.2). Última del art. 214: publicada el 24-12-2024, en vigor desde el 01-04-2025 (RDL 11/2024, art. 1.3). Ninguna posterior a 2024 a fecha de la descarga (el XML índice del texto refundido indica fecha_actualizacion 20261201092602).
+  El texto es idéntico al de data-raw/boe/trlgss-2015-consolidado.txt (comparado a mano, apartado por apartado, el 2026-12-15).
+
+FICHEROS DERIVADOS (texto plano de los anteriores, para que los scripts comprueben las citas literales)
+- rd-416-2026.txt  cf0fa2ef880941972838aef1cd2dc7c44c05d3744fb565b35215acbc42999228  (texto del BOE-A-2026-11474.xml, un párrafo por línea y espacios unificados)
+- trlgss-2015-a213-vigente.txt  956e4522cb7415c19f88c2d80474e829545ed1016e3a7339ab874541f024435d  (última versión del art. 213, con la «Redacción anterior» que el BOE anota detrás)
+- trlgss-2015-a214-vigente.txt  80f80c08b5129257f6f1461b3abcdf99cbc6f4fe0e26bfea3c7acfb9bb34742d  (última versión del art. 214, con la «Redacción anterior» que el BOE anota detrás del texto vigente)
+
+INTENTOS FALLIDOS
+- Ninguno.

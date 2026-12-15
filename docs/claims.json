@@ -3082,6 +3082,23 @@
       "respuestaActuarial": "Tanda 3, parte A, n.º 42"
     },
     {
+      "id": "param-jubilacion-compatibilidad-reglas",
+      "texto": "Compatibilidad de la pensión de jubilación con el trabajo: jubilación activa (art. 214 TRLGSS) y jubilación flexible (RD 416/2026): 20260828 (fecha AAAAMMDD desde la que rige el RD 416/2026 (a los tres meses de su publicación en el BOE del 28-05-2026)) en 2026.",
+      "ubicacion": "Datos de parámetros (módulo «Cómo se calcula» y «Metodología»)",
+      "datos": ["parametros/jubilacion-compatibilidad-reglas.json#flexible-vigencia-desde"],
+      "fuentes": [
+        {
+          "title": "Real Decreto 416/2026, de 27 de mayo, por el que se regula el régimen jurídico de la jubilación flexible y otros aspectos comunes a las modalidades de compatibilidad de la pensión contributiva de jubilación con el trabajo, y se modifica el régimen de la jubilación demorada (BOE núm. 130, 28-05-2026)",
+          "publisher": "Boletín Oficial del Estado (BOE)",
+          "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2026-11474"
+        }
+      ],
+      "fetchedAt": "2026-11-11",
+      "estado": "verificada",
+      "revisionActuarial": "pendiente",
+      "preguntaActuarial": "Jubilación activa (art. 214 TRLGSS) y flexible (RD 416/2026; el RD 1132/2002 está derogado desde el 28-8-2026). Una lectura del art. 214.2: la escala por años de demora (45 a 100 %) se aplica al «importe resultante en el reconocimiento inicial en los términos establecidos en el artículo 210» (lectura baseActiva = con-complemento-demora, por defecto: incluye el porcentaje adicional del complemento por demora) o a la pensión sin ese complemento. La norma no lo precisa. La jubilación flexible no abre lecturas: la reducción en proporción inversa a la jornada y los incrementos del 25 % y del 15 % son texto literal. Confirmar o decidir la lectura."
+    },
+    {
       "id": "param-jubilacion-demora-reglas",
       "texto": "Complemento por jubilación demorada: porcentaje adicional, pago único y opción mixta (art. 210.2 TRLGSS, Ley 21/2021 y RD 371/2023): 20260828 (fecha AAAAMMDD desde la que rige la redacción del art. 3 del RD 371/2023 que se transcribe) en 2026.",
       "ubicacion": "Datos de parámetros (módulo «Cómo se calcula» y «Metodología»)",
@@ -11632,6 +11649,150 @@
       "estado": "verificada",
       "revisionActuarial": "no-requiere",
       "notas": "Texto oficial en data-raw/boe/BOE-A-2013-13617.xml."
+    },
+    {
+      "id": "web-tu-pension-activa-requisito",
+      "texto": "La jubilación activa exige haber demorado al menos un año el acceso a la pensión de jubilación desde la edad ordinaria; si el periodo mínimo de cotización se reúne después de esa edad, el año se cuenta desde ese momento (art. 214.1 del texto refundido de la Ley General de la Seguridad Social).",
+      "ubicacion": "Página «Tu pensión», jubilación activa y flexible (Fase RS3)",
+      "datos": ["parametros/jubilacion-compatibilidad-reglas.json#activa-demora-minima-meses"],
+      "fuentes": [
+        {
+          "title": "Real Decreto Legislativo 8/2015, texto refundido de la Ley General de la Seguridad Social (texto consolidado con todas las versiones de cada precepto, última actualización publicada el 21/10/2026)",
+          "publisher": "Boletín Oficial del Estado (BOE)",
+          "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2015-11724"
+        }
+      ],
+      "fetchedAt": "2026-12-15",
+      "estado": "verificada"
+    },
+    {
+      "id": "web-tu-pension-activa-escala",
+      "texto": "Con la jubilación activa se cobra un porcentaje de la pensión que depende de los años completos de demora: el 45 % con un año, el 55 % con dos, el 65 % con tres, el 80 % con cuatro y el 100 % con cinco o más (art. 214.2 del texto refundido de la Ley General de la Seguridad Social).",
+      "ubicacion": "Página «Tu pensión», jubilación activa y flexible (Fase RS3)",
+      "datos": [
+        "parametros/jubilacion-compatibilidad-reglas.json#activa-pct-demora-1-anio",
+        "parametros/jubilacion-compatibilidad-reglas.json#activa-pct-demora-2-anios",
+        "parametros/jubilacion-compatibilidad-reglas.json#activa-pct-demora-3-anios",
+        "parametros/jubilacion-compatibilidad-reglas.json#activa-pct-demora-4-anios",
+        "parametros/jubilacion-compatibilidad-reglas.json#activa-pct-demora-5-anios-o-mas"
+      ],
+      "fuentes": [
+        {
+          "title": "Real Decreto Legislativo 8/2015, texto refundido de la Ley General de la Seguridad Social (texto consolidado con todas las versiones de cada precepto, última actualización publicada el 21/10/2026)",
+          "publisher": "Boletín Oficial del Estado (BOE)",
+          "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2015-11724"
+        }
+      ],
+      "fetchedAt": "2026-12-15",
+      "estado": "verificada"
+    },
+    {
+      "id": "web-tu-pension-activa-incremento",
+      "texto": "El porcentaje de la jubilación activa se incrementa 5 puntos por cada 12 meses ininterrumpidos en esa situación, con el máximo del 100 % de la pensión (art. 214.2 del texto refundido de la Ley General de la Seguridad Social).",
+      "ubicacion": "Página «Tu pensión», jubilación activa y flexible (Fase RS3)",
+      "datos": [
+        "parametros/jubilacion-compatibilidad-reglas.json#activa-incremento-puntos",
+        "parametros/jubilacion-compatibilidad-reglas.json#activa-incremento-periodo-meses",
+        "parametros/jubilacion-compatibilidad-reglas.json#activa-maximo-pct"
+      ],
+      "fuentes": [
+        {
+          "title": "Real Decreto Legislativo 8/2015, texto refundido de la Ley General de la Seguridad Social (texto consolidado con todas las versiones de cada precepto, última actualización publicada el 21/10/2026)",
+          "publisher": "Boletín Oficial del Estado (BOE)",
+          "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2015-11724"
+        }
+      ],
+      "fetchedAt": "2026-12-15",
+      "estado": "verificada"
+    },
+    {
+      "id": "web-tu-pension-activa-cuenta-propia",
+      "texto": "En el trabajo por cuenta propia con al menos una persona trabajadora por cuenta ajena contratada con carácter indefinido, la pensión compatible con el trabajo alcanza el 75 % cuando la demora ha sido de entre uno y tres años (art. 214.3 del texto refundido de la Ley General de la Seguridad Social).",
+      "ubicacion": "Página «Tu pensión», jubilación activa y flexible (Fase RS3)",
+      "datos": [
+        "parametros/jubilacion-compatibilidad-reglas.json#activa-autonomo-pct",
+        "parametros/jubilacion-compatibilidad-reglas.json#activa-autonomo-demora-minima-anios",
+        "parametros/jubilacion-compatibilidad-reglas.json#activa-autonomo-demora-maxima-anios",
+        "parametros/jubilacion-compatibilidad-reglas.json#activa-autonomo-antiguedad-trabajador-meses"
+      ],
+      "fuentes": [
+        {
+          "title": "Real Decreto Legislativo 8/2015, texto refundido de la Ley General de la Seguridad Social (texto consolidado con todas las versiones de cada precepto, última actualización publicada el 21/10/2026)",
+          "publisher": "Boletín Oficial del Estado (BOE)",
+          "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2015-11724"
+        }
+      ],
+      "fetchedAt": "2026-12-15",
+      "estado": "verificada"
+    },
+    {
+      "id": "web-tu-pension-flexible-requisitos",
+      "texto": "La jubilación flexible por cuenta ajena exige una jornada de entre el 33 % y el 80 % de la de una persona trabajadora a tiempo completo comparable; por cuenta propia, no haber estado de alta como persona trabajadora por cuenta propia en los tres años anteriores al hecho causante (art. 3 del Real Decreto 416/2026).",
+      "ubicacion": "Página «Tu pensión», jubilación activa y flexible (Fase RS3)",
+      "datos": [
+        "parametros/jubilacion-compatibilidad-reglas.json#flexible-jornada-minima-pct",
+        "parametros/jubilacion-compatibilidad-reglas.json#flexible-jornada-maxima-pct",
+        "parametros/jubilacion-compatibilidad-reglas.json#flexible-autonomo-sin-alta-meses"
+      ],
+      "fuentes": [
+        {
+          "title": "Real Decreto 416/2026, de 27 de mayo, por el que se regula el régimen jurídico de la jubilación flexible y otros aspectos comunes a las modalidades de compatibilidad de la pensión contributiva de jubilación con el trabajo, y se modifica el régimen de la jubilación demorada (BOE núm. 130, 28-05-2026)",
+          "publisher": "Boletín Oficial del Estado (BOE)",
+          "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2026-11474"
+        }
+      ],
+      "fetchedAt": "2026-12-15",
+      "estado": "verificada"
+    },
+    {
+      "id": "web-tu-pension-flexible-cuantia",
+      "texto": "En la jubilación flexible por cuenta ajena la pensión se reduce en proporción inversa a la reducción de jornada; si la actividad empieza por primera vez al menos seis meses después del hecho causante, se añade el 25 % de la pensión previa con jornada del 55 % al 80 %, o el 15 % con jornada del 33 % a menos del 55 % (art. 4 del Real Decreto 416/2026).",
+      "ubicacion": "Página «Tu pensión», jubilación activa y flexible (Fase RS3)",
+      "datos": [
+        "parametros/jubilacion-compatibilidad-reglas.json#flexible-incremento-desde-meses",
+        "parametros/jubilacion-compatibilidad-reglas.json#flexible-incremento-alto-pct",
+        "parametros/jubilacion-compatibilidad-reglas.json#flexible-incremento-alto-jornada-minima-pct",
+        "parametros/jubilacion-compatibilidad-reglas.json#flexible-incremento-bajo-pct"
+      ],
+      "fuentes": [
+        {
+          "title": "Real Decreto 416/2026, de 27 de mayo, por el que se regula el régimen jurídico de la jubilación flexible y otros aspectos comunes a las modalidades de compatibilidad de la pensión contributiva de jubilación con el trabajo, y se modifica el régimen de la jubilación demorada (BOE núm. 130, 28-05-2026)",
+          "publisher": "Boletín Oficial del Estado (BOE)",
+          "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2026-11474"
+        }
+      ],
+      "fetchedAt": "2026-12-15",
+      "estado": "verificada"
+    },
+    {
+      "id": "web-tu-pension-flexible-cuenta-propia",
+      "texto": "En la jubilación flexible por cuenta propia la pensión que se percibe es el 25 % (art. 4.3 del Real Decreto 416/2026).",
+      "ubicacion": "Página «Tu pensión», jubilación activa y flexible (Fase RS3)",
+      "datos": ["parametros/jubilacion-compatibilidad-reglas.json#flexible-autonomo-pct"],
+      "fuentes": [
+        {
+          "title": "Real Decreto 416/2026, de 27 de mayo, por el que se regula el régimen jurídico de la jubilación flexible y otros aspectos comunes a las modalidades de compatibilidad de la pensión contributiva de jubilación con el trabajo, y se modifica el régimen de la jubilación demorada (BOE núm. 130, 28-05-2026)",
+          "publisher": "Boletín Oficial del Estado (BOE)",
+          "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2026-11474"
+        }
+      ],
+      "fetchedAt": "2026-12-15",
+      "estado": "verificada"
+    },
+    {
+      "id": "web-tu-pension-flexible-vigencia",
+      "texto": "El Real Decreto 416/2026 regula la jubilación flexible desde el 28 de agosto de 2026, tres meses después de su publicación, y deroga el Real Decreto 1132/2002; las pensiones de jubilación flexible iniciadas antes se rigen por la normativa anterior (disposiciones transitoria y derogatoria únicas y disposición final cuarta del Real Decreto 416/2026).",
+      "ubicacion": "Página «Tu pensión», jubilación activa y flexible (Fase RS3)",
+      "datos": ["parametros/jubilacion-compatibilidad-reglas.json#flexible-vigencia-desde"],
+      "fuentes": [
+        {
+          "title": "Real Decreto 416/2026, de 27 de mayo, por el que se regula el régimen jurídico de la jubilación flexible y otros aspectos comunes a las modalidades de compatibilidad de la pensión contributiva de jubilación con el trabajo, y se modifica el régimen de la jubilación demorada (BOE núm. 130, 28-05-2026)",
+          "publisher": "Boletín Oficial del Estado (BOE)",
+          "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2026-11474"
+        }
+      ],
+      "fetchedAt": "2026-12-15",
+      "estado": "verificada"
     }
   ]
 }

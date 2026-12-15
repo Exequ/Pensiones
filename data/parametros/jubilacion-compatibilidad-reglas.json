@@ -1,0 +1,365 @@
+{
+  "tipo": "datos",
+  "id": "jubilacion-compatibilidad-reglas",
+  "title": "Compatibilidad de la pensión de jubilación con el trabajo: jubilación activa (art. 214 TRLGSS) y jubilación flexible (RD 416/2026)",
+  "description": "Escala de la jubilación activa por años de demora, incremento por permanencia, tramo del trabajo por cuenta propia con trabajador contratado; márgenes de jornada, incrementos y porcentaje de la jubilación flexible; fechas desde las que rigen ambas redacciones. Periodo = año desde el que rige cada regla.",
+  "data": [
+    {
+      "id": "activa-demora-minima-meses",
+      "value": 12,
+      "unit": "meses desde la edad ordinaria hasta el hecho causante para acceder a la jubilación activa",
+      "period": "2025",
+      "source": {
+        "title": "Real Decreto Legislativo 8/2015, de 30 de octubre, texto refundido de la Ley General de la Seguridad Social, art. 214 (texto consolidado; última versión publicada el 24/12/2024, en vigor desde el 01/04/2025)",
+        "publisher": "Boletín Oficial del Estado (BOE)",
+        "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2015-11724"
+      },
+      "fetchedAt": "2026-12-15",
+      "confidence": "alta",
+      "notes": "Conversión: un año = 12 meses. Si el periodo mínimo de cotización se reúne después de la edad ordinaria, el año se cuenta desde esa fecha (art. 214.1, párrafo 2.º).",
+      "quote": "haya transcurrido al menos un año, la percepción de la pensión de jubilación, en su modalidad contributiva, será compatible",
+      "location": "art. 214 TRLGSS.1"
+    },
+    {
+      "id": "activa-pct-demora-1-anio",
+      "value": 45,
+      "unit": "% de la pensión compatible con el trabajo con un año de demora",
+      "period": "2025",
+      "source": {
+        "title": "Real Decreto Legislativo 8/2015, de 30 de octubre, texto refundido de la Ley General de la Seguridad Social, art. 214 (texto consolidado; última versión publicada el 24/12/2024, en vigor desde el 01/04/2025)",
+        "publisher": "Boletín Oficial del Estado (BOE)",
+        "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2015-11724"
+      },
+      "fetchedAt": "2026-12-15",
+      "confidence": "alta",
+      "notes": "Años completos, sin que se equiparen a ellos las fracciones (art. 214.2, último párrafo).",
+      "quote": "Si se demora un año el acceso a la pensión de jubilación de acuerdo con lo establecido en el apartado 1.a), el porcentaje será del 45 por ciento de la pensión.",
+      "location": "art. 214 TRLGSS.2.a)"
+    },
+    {
+      "id": "activa-pct-demora-2-anios",
+      "value": 55,
+      "unit": "% de la pensión compatible con el trabajo con dos años de demora",
+      "period": "2025",
+      "source": {
+        "title": "Real Decreto Legislativo 8/2015, de 30 de octubre, texto refundido de la Ley General de la Seguridad Social, art. 214 (texto consolidado; última versión publicada el 24/12/2024, en vigor desde el 01/04/2025)",
+        "publisher": "Boletín Oficial del Estado (BOE)",
+        "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2015-11724"
+      },
+      "fetchedAt": "2026-12-15",
+      "confidence": "alta",
+      "quote": "Si se demora dos años el acceso a la pensión de jubilación, el porcentaje a percibir será del 55 por ciento de la pensión.",
+      "location": "art. 214 TRLGSS.2.b)"
+    },
+    {
+      "id": "activa-pct-demora-3-anios",
+      "value": 65,
+      "unit": "% de la pensión compatible con el trabajo con tres años de demora",
+      "period": "2025",
+      "source": {
+        "title": "Real Decreto Legislativo 8/2015, de 30 de octubre, texto refundido de la Ley General de la Seguridad Social, art. 214 (texto consolidado; última versión publicada el 24/12/2024, en vigor desde el 01/04/2025)",
+        "publisher": "Boletín Oficial del Estado (BOE)",
+        "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2015-11724"
+      },
+      "fetchedAt": "2026-12-15",
+      "confidence": "alta",
+      "quote": "Si se demora tres años el acceso a la pensión de jubilación, el porcentaje será del 65 por ciento de la pensión.",
+      "location": "art. 214 TRLGSS.2.c)"
+    },
+    {
+      "id": "activa-pct-demora-4-anios",
+      "value": 80,
+      "unit": "% de la pensión compatible con el trabajo con cuatro años de demora",
+      "period": "2025",
+      "source": {
+        "title": "Real Decreto Legislativo 8/2015, de 30 de octubre, texto refundido de la Ley General de la Seguridad Social, art. 214 (texto consolidado; última versión publicada el 24/12/2024, en vigor desde el 01/04/2025)",
+        "publisher": "Boletín Oficial del Estado (BOE)",
+        "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2015-11724"
+      },
+      "fetchedAt": "2026-12-15",
+      "confidence": "alta",
+      "quote": "Si se demora cuatro años el acceso a la pensión de jubilación, el porcentaje será del 80 por ciento de la pensión.",
+      "location": "art. 214 TRLGSS.2.d)"
+    },
+    {
+      "id": "activa-pct-demora-5-anios-o-mas",
+      "value": 100,
+      "unit": "% de la pensión compatible con el trabajo con cinco o más años de demora",
+      "period": "2025",
+      "source": {
+        "title": "Real Decreto Legislativo 8/2015, de 30 de octubre, texto refundido de la Ley General de la Seguridad Social, art. 214 (texto consolidado; última versión publicada el 24/12/2024, en vigor desde el 01/04/2025)",
+        "publisher": "Boletín Oficial del Estado (BOE)",
+        "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2015-11724"
+      },
+      "fetchedAt": "2026-12-15",
+      "confidence": "alta",
+      "quote": "Si se demora cinco años o más el acceso a la pensión de jubilación, el porcentaje será del 100 por ciento de la pensión.",
+      "location": "art. 214 TRLGSS.2.e)"
+    },
+    {
+      "id": "activa-incremento-puntos",
+      "value": 5,
+      "unit": "puntos porcentuales de incremento por cada periodo ininterrumpido en jubilación activa",
+      "period": "2025",
+      "source": {
+        "title": "Real Decreto Legislativo 8/2015, de 30 de octubre, texto refundido de la Ley General de la Seguridad Social, art. 214 (texto consolidado; última versión publicada el 24/12/2024, en vigor desde el 01/04/2025)",
+        "publisher": "Boletín Oficial del Estado (BOE)",
+        "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2015-11724"
+      },
+      "fetchedAt": "2026-12-15",
+      "confidence": "alta",
+      "notes": "El incremento comienza a percibirse el día primero del mes siguiente a aquel en que se haya cumplido el periodo.",
+      "quote": "se incrementará 5 puntos porcentuales por cada 12 meses ininterrumpidos que permanezca en la situación de jubilación activa, con el máximo del 100 por ciento de la pensión",
+      "location": "art. 214 TRLGSS.2"
+    },
+    {
+      "id": "activa-incremento-periodo-meses",
+      "value": 12,
+      "unit": "meses ininterrumpidos en jubilación activa que dan cada incremento",
+      "period": "2025",
+      "source": {
+        "title": "Real Decreto Legislativo 8/2015, de 30 de octubre, texto refundido de la Ley General de la Seguridad Social, art. 214 (texto consolidado; última versión publicada el 24/12/2024, en vigor desde el 01/04/2025)",
+        "publisher": "Boletín Oficial del Estado (BOE)",
+        "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2015-11724"
+      },
+      "fetchedAt": "2026-12-15",
+      "confidence": "alta",
+      "quote": "por cada 12 meses ininterrumpidos que permanezca en la situación de jubilación activa",
+      "location": "art. 214 TRLGSS.2"
+    },
+    {
+      "id": "activa-maximo-pct",
+      "value": 100,
+      "unit": "% máximo de la pensión compatible con el trabajo",
+      "period": "2025",
+      "source": {
+        "title": "Real Decreto Legislativo 8/2015, de 30 de octubre, texto refundido de la Ley General de la Seguridad Social, art. 214 (texto consolidado; última versión publicada el 24/12/2024, en vigor desde el 01/04/2025)",
+        "publisher": "Boletín Oficial del Estado (BOE)",
+        "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2015-11724"
+      },
+      "fetchedAt": "2026-12-15",
+      "confidence": "alta",
+      "quote": "con el máximo del 100 por ciento de la pensión",
+      "location": "art. 214 TRLGSS.2"
+    },
+    {
+      "id": "activa-autonomo-pct",
+      "value": 75,
+      "unit": "% de la pensión compatible con el trabajo por cuenta propia con un trabajador por cuenta ajena indefinido",
+      "period": "2025",
+      "source": {
+        "title": "Real Decreto Legislativo 8/2015, de 30 de octubre, texto refundido de la Ley General de la Seguridad Social, art. 214 (texto consolidado; última versión publicada el 24/12/2024, en vigor desde el 01/04/2025)",
+        "publisher": "Boletín Oficial del Estado (BOE)",
+        "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2015-11724"
+      },
+      "fetchedAt": "2026-12-15",
+      "confidence": "alta",
+      "notes": "Desde el cuarto año se aplica la escala del apartado 2. En ambos casos rige el incremento de 5 puntos por cada 12 meses.",
+      "quote": "la cuantía de la pensión compatible con el trabajo alcanzará el 75 por ciento, cuando la demora en el acceso a la pensión de jubilación haya sido entre uno y tres años",
+      "location": "art. 214 TRLGSS.3"
+    },
+    {
+      "id": "activa-autonomo-demora-minima-anios",
+      "value": 1,
+      "unit": "años de demora mínimos del tramo del 75 % (cuenta propia con trabajador contratado)",
+      "period": "2025",
+      "source": {
+        "title": "Real Decreto Legislativo 8/2015, de 30 de octubre, texto refundido de la Ley General de la Seguridad Social, art. 214 (texto consolidado; última versión publicada el 24/12/2024, en vigor desde el 01/04/2025)",
+        "publisher": "Boletín Oficial del Estado (BOE)",
+        "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2015-11724"
+      },
+      "fetchedAt": "2026-12-15",
+      "confidence": "alta",
+      "quote": "cuando la demora en el acceso a la pensión de jubilación haya sido entre uno y tres años",
+      "location": "art. 214 TRLGSS.3"
+    },
+    {
+      "id": "activa-autonomo-demora-maxima-anios",
+      "value": 3,
+      "unit": "años de demora máximos del tramo del 75 % (cuenta propia con trabajador contratado)",
+      "period": "2025",
+      "source": {
+        "title": "Real Decreto Legislativo 8/2015, de 30 de octubre, texto refundido de la Ley General de la Seguridad Social, art. 214 (texto consolidado; última versión publicada el 24/12/2024, en vigor desde el 01/04/2025)",
+        "publisher": "Boletín Oficial del Estado (BOE)",
+        "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2015-11724"
+      },
+      "fetchedAt": "2026-12-15",
+      "confidence": "alta",
+      "notes": "Años completos: con cuatro o más años de demora rige la escala general.",
+      "quote": "cuando la demora en el acceso a la pensión de jubilación haya sido entre uno y tres años",
+      "location": "art. 214 TRLGSS.3"
+    },
+    {
+      "id": "activa-autonomo-antiguedad-trabajador-meses",
+      "value": 18,
+      "unit": "meses de antigüedad mínima del trabajador por cuenta ajena indefinido contratado por el autónomo",
+      "period": "2025",
+      "source": {
+        "title": "Real Decreto Legislativo 8/2015, de 30 de octubre, texto refundido de la Ley General de la Seguridad Social, art. 214 (texto consolidado; última versión publicada el 24/12/2024, en vigor desde el 01/04/2025)",
+        "publisher": "Boletín Oficial del Estado (BOE)",
+        "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2015-11724"
+      },
+      "fetchedAt": "2026-12-15",
+      "confidence": "alta",
+      "notes": "Alternativa de la norma: contratar con carácter indefinido a un nuevo trabajador que no haya tenido vínculo laboral con el autónomo en los dos años anteriores al inicio de la jubilación activa.",
+      "quote": "al menos, a un trabajador por cuenta ajena con carácter indefinido con una antigüedad mínima de 18 meses",
+      "location": "art. 214 TRLGSS.3"
+    },
+    {
+      "id": "activa-vigencia-desde",
+      "value": 20250401,
+      "unit": "fecha AAAAMMDD desde la que rige la redacción del art. 214 TRLGSS que se transcribe",
+      "period": "2025",
+      "source": {
+        "title": "Real Decreto Legislativo 8/2015, de 30 de octubre, texto refundido de la Ley General de la Seguridad Social, art. 214 (texto consolidado; última versión publicada el 24/12/2024, en vigor desde el 01/04/2025)",
+        "publisher": "Boletín Oficial del Estado (BOE)",
+        "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2015-11724"
+      },
+      "fetchedAt": "2026-12-15",
+      "confidence": "alta",
+      "notes": "Antes de esa fecha regía otra redacción (pensión compatible del 50 % del importe, con límite máximo), que no se ha transcrito.",
+      "quote": "entra en vigor el 1 de abril de 2025, según determina su disposición final 3.",
+      "location": "art. 214 TRLGSS (redacción del art. 1.3 del RDL 11/2024)"
+    },
+    {
+      "id": "flexible-jornada-minima-pct",
+      "value": 33,
+      "unit": "% mínimo de la jornada de la persona pensionista respecto de la de una persona trabajadora a tiempo completo comparable",
+      "period": "2026",
+      "source": {
+        "title": "Real Decreto 416/2026, de 27 de mayo, por el que se regula el régimen jurídico de la jubilación flexible y otros aspectos comunes a las modalidades de compatibilidad de la pensión contributiva de jubilación con el trabajo, y se modifica el régimen de la jubilación demorada (BOE núm. 130, 28-05-2026)",
+        "publisher": "Boletín Oficial del Estado (BOE)",
+        "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2026-11474"
+      },
+      "fetchedAt": "2026-12-15",
+      "confidence": "alta",
+      "notes": "Con la jornada fuera de ese margen no hay jubilación flexible por cuenta ajena.",
+      "quote": "La jornada de trabajo realizada por la persona pensionista deberá estar comprendida entre un 33 y un 80 por ciento, en relación con la de una persona trabajadora a tiempo completo comparable",
+      "location": "art. 3 del RD 416/2026.1"
+    },
+    {
+      "id": "flexible-jornada-maxima-pct",
+      "value": 80,
+      "unit": "% máximo de la jornada de la persona pensionista respecto de la de una persona trabajadora a tiempo completo comparable",
+      "period": "2026",
+      "source": {
+        "title": "Real Decreto 416/2026, de 27 de mayo, por el que se regula el régimen jurídico de la jubilación flexible y otros aspectos comunes a las modalidades de compatibilidad de la pensión contributiva de jubilación con el trabajo, y se modifica el régimen de la jubilación demorada (BOE núm. 130, 28-05-2026)",
+        "publisher": "Boletín Oficial del Estado (BOE)",
+        "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2026-11474"
+      },
+      "fetchedAt": "2026-12-15",
+      "confidence": "alta",
+      "quote": "La jornada de trabajo realizada por la persona pensionista deberá estar comprendida entre un 33 y un 80 por ciento, en relación con la de una persona trabajadora a tiempo completo comparable",
+      "location": "art. 3 del RD 416/2026.1"
+    },
+    {
+      "id": "flexible-autonomo-sin-alta-meses",
+      "value": 36,
+      "unit": "meses inmediatamente anteriores al hecho causante sin alta como persona trabajadora por cuenta propia (actividad por cuenta propia)",
+      "period": "2026",
+      "source": {
+        "title": "Real Decreto 416/2026, de 27 de mayo, por el que se regula el régimen jurídico de la jubilación flexible y otros aspectos comunes a las modalidades de compatibilidad de la pensión contributiva de jubilación con el trabajo, y se modifica el régimen de la jubilación demorada (BOE núm. 130, 28-05-2026)",
+        "publisher": "Boletín Oficial del Estado (BOE)",
+        "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2026-11474"
+      },
+      "fetchedAt": "2026-12-15",
+      "confidence": "alta",
+      "notes": "Conversión: tres años = 36 meses.",
+      "quote": "en los tres años inmediatamente anteriores a la fecha del hecho causante de la pensión de jubilación, la persona pensionista no hubiera estado en alta en un régimen de la Seguridad Social como persona trabajadora por cuenta propia",
+      "location": "art. 3 del RD 416/2026.2"
+    },
+    {
+      "id": "flexible-incremento-desde-meses",
+      "value": 6,
+      "unit": "meses desde el hecho causante a partir de los cuales el inicio de la actividad por cuenta ajena da derecho al incremento de la pensión",
+      "period": "2026",
+      "source": {
+        "title": "Real Decreto 416/2026, de 27 de mayo, por el que se regula el régimen jurídico de la jubilación flexible y otros aspectos comunes a las modalidades de compatibilidad de la pensión contributiva de jubilación con el trabajo, y se modifica el régimen de la jubilación demorada (BOE núm. 130, 28-05-2026)",
+        "publisher": "Boletín Oficial del Estado (BOE)",
+        "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2026-11474"
+      },
+      "fetchedAt": "2026-12-15",
+      "confidence": "alta",
+      "notes": "Conversión: seis meses = 6. Rige para la actividad por cuenta ajena a tiempo parcial.",
+      "quote": "se inicie, por primera vez, transcurridos al menos seis meses desde la fecha en que se hubiera causado la pensión de jubilación",
+      "location": "art. 4 del RD 416/2026.2"
+    },
+    {
+      "id": "flexible-incremento-alto-pct",
+      "value": 25,
+      "unit": "% adicional sobre la pensión que se percibía antes de la jubilación flexible (jornada del 55 al 80 %)",
+      "period": "2026",
+      "source": {
+        "title": "Real Decreto 416/2026, de 27 de mayo, por el que se regula el régimen jurídico de la jubilación flexible y otros aspectos comunes a las modalidades de compatibilidad de la pensión contributiva de jubilación con el trabajo, y se modifica el régimen de la jubilación demorada (BOE núm. 130, 28-05-2026)",
+        "publisher": "Boletín Oficial del Estado (BOE)",
+        "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2026-11474"
+      },
+      "fetchedAt": "2026-12-15",
+      "confidence": "alta",
+      "quote": "el importe de la pensión compatible con el trabajo se incrementará en un 25 por ciento adicional, calculado sobre el importe de la pensión que se viniera percibiendo antes de acceder a la jubilación flexible",
+      "location": "art. 4 del RD 416/2026.2.a)"
+    },
+    {
+      "id": "flexible-incremento-alto-jornada-minima-pct",
+      "value": 55,
+      "unit": "% de jornada a partir del cual (incluido) el incremento es el alto",
+      "period": "2026",
+      "source": {
+        "title": "Real Decreto 416/2026, de 27 de mayo, por el que se regula el régimen jurídico de la jubilación flexible y otros aspectos comunes a las modalidades de compatibilidad de la pensión contributiva de jubilación con el trabajo, y se modifica el régimen de la jubilación demorada (BOE núm. 130, 28-05-2026)",
+        "publisher": "Boletín Oficial del Estado (BOE)",
+        "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2026-11474"
+      },
+      "fetchedAt": "2026-12-15",
+      "confidence": "alta",
+      "quote": "Cuando la jornada de trabajo a tiempo parcial sea igual o superior al 55 por ciento e igual o inferior al 80 por ciento",
+      "location": "art. 4 del RD 416/2026.2.a)"
+    },
+    {
+      "id": "flexible-incremento-bajo-pct",
+      "value": 15,
+      "unit": "% adicional sobre la pensión que se percibía antes de la jubilación flexible (jornada del 33 % al 55 %, sin incluir este)",
+      "period": "2026",
+      "source": {
+        "title": "Real Decreto 416/2026, de 27 de mayo, por el que se regula el régimen jurídico de la jubilación flexible y otros aspectos comunes a las modalidades de compatibilidad de la pensión contributiva de jubilación con el trabajo, y se modifica el régimen de la jubilación demorada (BOE núm. 130, 28-05-2026)",
+        "publisher": "Boletín Oficial del Estado (BOE)",
+        "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2026-11474"
+      },
+      "fetchedAt": "2026-12-15",
+      "confidence": "alta",
+      "notes": "Jornada igual o superior al 33 % e inferior al 55 %.",
+      "quote": "el importe de la pensión compatible con el trabajo se incrementará en un 15 por ciento adicional, calculado sobre el importe de la pensión que se viniera percibiendo antes de acceder a la jubilación flexible",
+      "location": "art. 4 del RD 416/2026.2.b)"
+    },
+    {
+      "id": "flexible-autonomo-pct",
+      "value": 25,
+      "unit": "% de la pensión que se percibe al compatibilizarla con una actividad por cuenta propia",
+      "period": "2026",
+      "source": {
+        "title": "Real Decreto 416/2026, de 27 de mayo, por el que se regula el régimen jurídico de la jubilación flexible y otros aspectos comunes a las modalidades de compatibilidad de la pensión contributiva de jubilación con el trabajo, y se modifica el régimen de la jubilación demorada (BOE núm. 130, 28-05-2026)",
+        "publisher": "Boletín Oficial del Estado (BOE)",
+        "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2026-11474"
+      },
+      "fetchedAt": "2026-12-15",
+      "confidence": "alta",
+      "quote": "el importe de la pensión a percibir se corresponderá con un porcentaje del 25 por ciento",
+      "location": "art. 4 del RD 416/2026.3"
+    },
+    {
+      "id": "flexible-vigencia-desde",
+      "value": 20260828,
+      "unit": "fecha AAAAMMDD desde la que rige el RD 416/2026 (a los tres meses de su publicación en el BOE del 28-05-2026)",
+      "period": "2026",
+      "source": {
+        "title": "Real Decreto 416/2026, de 27 de mayo, por el que se regula el régimen jurídico de la jubilación flexible y otros aspectos comunes a las modalidades de compatibilidad de la pensión contributiva de jubilación con el trabajo, y se modifica el régimen de la jubilación demorada (BOE núm. 130, 28-05-2026)",
+        "publisher": "Boletín Oficial del Estado (BOE)",
+        "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2026-11474"
+      },
+      "fetchedAt": "2026-12-15",
+      "confidence": "alta",
+      "notes": "Publicado en el BOE núm. 130 de 28-05-2026; tres meses después, el 28-08-2026 (coincide con la fecha de derogación del RD 1132/2002 que anota el BOE). La disposición transitoria única mantiene la normativa anterior para las pensiones de jubilación flexible iniciadas antes: «Las pensiones de jubilación flexible iniciadas con anterioridad a la entrada en vigor de este real decreto se seguirán rigiendo por la normativa que les fuera aplicable antes de dicha entrada en vigor.»",
+      "quote": "El presente real decreto entrará en vigor a los tres meses de su publicación en el «Boletín Oficial del Estado».",
+      "location": "disposición final 4.ª del RD 416/2026"
+    }
+  ]
+}

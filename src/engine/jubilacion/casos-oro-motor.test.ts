@@ -7,6 +7,7 @@
  * salvo que se diga lo contrario.
  */
 import { describe, expect, it } from 'vitest';
+import { NoImplementada } from './errores.ts';
 import { PARAMS, calc, contexto, continua, paso, requisito } from './pruebas.ts';
 
 const BASE = { escenario: { ipc: 0.02 }, actualizarBases: false, usarOpcion25Anos: false } as const;
@@ -356,5 +357,180 @@ describe('caso de oro 13 · demora con la opción mixta, nueve o más años (art
     const unico = PAGO_UNICO(BR_2030 * 0.9108 * 14, 800);
     expect(r.pagoUnicoDemora).toBeCloseTo(5 * unico, 6);
     expect(r.pagoUnicoDemora).toBeCloseTo(45199.42, 2);
+  });
+});
+
+describe('caso de oro 14 · jubilación activa con dos años de demora (art. 214.2)', () => {
+  // La carrera del caso 4: nacida el 1-1-1964, cumple 65 años el 1-1-2029 con 516 meses cotizados y se jubila el
+  // 1-1-2031 tras cotizar dos años más (540 meses, 2.500 €/mes). La pensión demorada es 2.142,86 × 1,08 = 2.314,29 €.
+  const carrera = [continua('1986-01', '2030-12', 2500)];
+  const con = (extra: object = {}, lecturas: object = {}) =>
+    calc(carrera, '1964-01-01', '2031-01-01', 'activa', { ...BASE, ...extra, lecturas });
+  it('cumple: dos años completos entre la edad ordinaria y el hecho causante', () => {
+    const r = con();
+    expect(r.cumpleRequisitos).toBe(true);
+    expect(requisito(r, 'demora-jubilacion-activa').valor).toBe(24);
+    expect(paso(r, 'activa-demora-anios').valor).toBe(2);
+  });
+  it('dos años de demora: el 55 % de 2.314,29 = 1.272,86 € por paga y 17.820,00 € al año', () => {
+    const r = con();
+    expect(paso(r, 'activa-pension-base').valor).toBeCloseTo(BR_2031 * 1.08, 6);
+    expect(paso(r, 'activa-porcentaje').valor).toBe(55);
+    expect(r.pensionMensual).toBeCloseTo(BR_2031 * 1.08 * 0.55, 6);
+    expect(r.pensionMensual).toBeCloseTo(1272.86, 2);
+    expect(r.pensionAnual).toBeCloseTo(17820.0, 2);
+    expect(r.estado).toBe('contributiva');
+  });
+  it('lectura alternativa (sin el complemento por demora): el 55 % de 2.142,86 = 1.178,57 €', () => {
+    const r = con({}, { baseActiva: 'sin-complemento-demora' });
+    expect(r.pensionMensual).toBeCloseTo(BR_2031 * 0.55, 6);
+    expect(r.pensionMensual).toBeCloseTo(1178.57, 2);
+  });
+  it('con 24 meses ininterrumpidos en jubilación activa, 55 + 2 × 5 = 65 %: 1.504,29 €', () => {
+    const r = con({ activa: { mesesEnActiva: 24 } });
+    expect(paso(r, 'activa-porcentaje').valor).toBe(65);
+    expect(r.pensionMensual).toBeCloseTo(BR_2031 * 1.08 * 0.65, 6);
+    expect(r.pensionMensual).toBeCloseTo(1504.29, 2);
+    // 23 meses no completan el segundo periodo de 12 meses
+    expect(paso(con({ activa: { mesesEnActiva: 23 } }), 'activa-porcentaje').valor).toBe(60);
+  });
+  it('por cuenta propia con un trabajador contratado, de uno a tres años de demora: el 75 % = 1.735,71 €', () => {
+    const r = con({ activa: { autonomoConTrabajador: true } });
+    expect(paso(r, 'activa-porcentaje').valor).toBe(75);
+    expect(r.pensionMensual).toBeCloseTo(BR_2031 * 1.08 * 0.75, 6);
+    expect(r.pensionMensual).toBeCloseTo(1735.71, 2);
+  });
+  it('no se aplica el complemento a mínimos (art. 214.6)', () => {
+    const baja = calc(
+      [continua('1986-01', '2030-12', 600)],
+      '1964-01-01',
+      '2031-01-01',
+      'activa',
+      BASE,
+    );
+    expect(baja.cumpleRequisitos).toBe(true);
+    expect(baja.estado).toBe('contributiva');
+    expect(baja.pasos.some((p) => p.id === 'complemento-minimos')).toBe(false);
+  });
+});
+
+describe('caso de oro 15 · jubilación activa: el año de demora (art. 214.1)', () => {
+  // Nacida el 1-1-1964: cumple 65 años el 1-1-2029 con 516 meses cotizados (1-1986 a 12-2028).
+  const carrera = (hasta: string) => [continua('1986-01', hasta, 2500)];
+  it('con seis meses de demora no se cumple el requisito del año', () => {
+    const r = calc(carrera('2029-06'), '1964-01-01', '2029-07-01', 'activa', BASE);
+    expect(requisito(r, 'demora-jubilacion-activa').valor).toBe(6);
+    expect(requisito(r, 'demora-jubilacion-activa').cumple).toBe(false);
+    expect(r.estado).toBe('no-causa-derecho');
+  });
+  it('con un año justo cumple y la escala da el 45 %: 2.142,84 × 1,04 × 0,45 = 1.002,85 €', () => {
+    const r = calc(carrera('2029-12'), '1964-01-01', '2030-01-01', 'activa', BASE);
+    expect(requisito(r, 'demora-jubilacion-activa').valor).toBe(12);
+    expect(r.cumpleRequisitos).toBe(true);
+    expect(paso(r, 'activa-porcentaje').valor).toBe(45);
+    expect(r.pensionMensual).toBeCloseTo(BR_2030 * 1.04 * 0.45, 6);
+  });
+  it('una jubilación a los 65 años, antes de cumplir el año de demora, no es activa', () => {
+    const r = calc(carrera('2028-12'), '1964-01-01', '2029-01-01', 'activa', BASE);
+    expect(r.cumpleRequisitos).toBe(false);
+    expect(requisito(r, 'demora-jubilacion-activa').valor).toBe(0);
+  });
+  it('si el periodo mínimo se reúne después de la edad ordinaria, el año se cuenta desde ese momento', () => {
+    // Nacida el 1-1-1960: la edad ordinaria de 2026 es 66 años y 8 meses (1-9-2026), con 170 meses cotizados (2012-07 a
+    // 2026-08), menos de los 180 del periodo mínimo, que se reúnen el 1-7-2027.
+    const con = (hasta: string, hecho: string) =>
+      calc([continua('2012-07', hasta, 2500)], '1960-01-01', hecho, 'activa', BASE);
+    // El 1-6-2028 han pasado 11 meses desde el 1-7-2027 (y 21 desde la edad ordinaria): no cumple.
+    expect(requisito(con('2028-05', '2028-06-01'), 'demora-jubilacion-activa').valor).toBe(11);
+    expect(con('2028-05', '2028-06-01').cumpleRequisitos).toBe(false);
+    // El 1-7-2028 se cumple el año.
+    const r = con('2028-06', '2028-07-01');
+    expect(requisito(r, 'demora-jubilacion-activa').valor).toBe(12);
+    expect(r.cumpleRequisitos).toBe(true);
+    expect(paso(r, 'activa-porcentaje').valor).toBe(45);
+  });
+});
+
+describe('caso de oro 16 · jubilación flexible por cuenta ajena (arts. 3 y 4 del RD 416/2026)', () => {
+  // La carrera del caso 1: nacida el 1-1-1965, 65 años y 516 meses cotizados a 1-1-2030; pensión 2.142,84 €.
+  const carrera = [continua('1987-01', '2029-12', 2500)];
+  const con = (jornadaPct: number, mesesHastaInicio = 0) =>
+    calc(carrera, '1965-01-01', '2030-01-01', 'flexible', {
+      ...BASE,
+      flexible: { cuentaPropia: false, jornadaPct, mesesHastaInicio },
+    });
+  it('con una jornada del 50 % la pensión se reduce en proporción inversa: 2.142,84 × 0,50 = 1.071,42 €', () => {
+    const r = con(50);
+    expect(r.cumpleRequisitos).toBe(true);
+    expect(paso(r, 'flexible-pension-base').valor).toBeCloseTo(BR_2030, 6);
+    expect(paso(r, 'flexible-reduccion').valor).toBe(50);
+    expect(r.pensionMensual).toBeCloseTo(BR_2030 * 0.5, 6);
+    expect(r.pensionMensual).toBeCloseTo(1071.42, 2);
+    expect(r.pensionAnual).toBeCloseTo(14999.86, 2);
+  });
+  it('si la actividad empieza a los seis meses, con jornada del 33 al 55 % se suma el 15 %: 65 % = 1.392,84 €', () => {
+    const r = con(50, 6);
+    expect(paso(r, 'flexible-incremento').valor).toBe(15);
+    expect(r.pensionMensual).toBeCloseTo(BR_2030 * 0.65, 6);
+    expect(r.pensionMensual).toBeCloseTo(1392.84, 2);
+    // a los cinco meses no hay incremento
+    expect(con(50, 5).pensionMensual).toBeCloseTo(BR_2030 * 0.5, 6);
+  });
+  it('con jornada del 55 al 80 % se suma el 25 %: con el 80 % queda 20 % + 25 % = 45 % = 964,28 €', () => {
+    const r = con(80, 6);
+    expect(paso(r, 'flexible-incremento').valor).toBe(25);
+    expect(r.pensionMensual).toBeCloseTo(BR_2030 * 0.45, 6);
+    expect(r.pensionMensual).toBeCloseTo(964.28, 2);
+    // el 55 % ya entra en el escalón del 25 %: 45 % + 25 % = 70 % = 1.499,99 €
+    expect(con(55, 6).pensionMensual).toBeCloseTo(BR_2030 * 0.7, 6);
+    expect(con(54, 6).pensionMensual).toBeCloseTo(BR_2030 * (0.46 + 0.15), 6);
+  });
+  it('fuera del margen del 33 al 80 % no hay jubilación flexible por cuenta ajena', () => {
+    for (const j of [32, 81]) {
+      const r = con(j);
+      expect(requisito(r, 'jornada-flexible').cumple).toBe(false);
+      expect(r.estado).toBe('no-causa-derecho');
+    }
+    expect(con(33).cumpleRequisitos).toBe(true);
+    expect(con(80).cumpleRequisitos).toBe(true);
+  });
+});
+
+describe('caso de oro 17 · jubilación flexible por cuenta propia y vigencia del RD 416/2026', () => {
+  const carrera = [continua('1987-01', '2029-12', 2500)];
+  const propia = (extra: object = {}) =>
+    calc(carrera, '1965-01-01', '2030-01-01', 'flexible', {
+      ...BASE,
+      flexible: { cuentaPropia: true, ...extra },
+    });
+  it('por cuenta propia la pensión es el 25 %: 2.142,84 × 0,25 = 535,71 €', () => {
+    const r = propia();
+    expect(r.cumpleRequisitos).toBe(true);
+    expect(r.pensionMensual).toBeCloseTo(BR_2030 * 0.25, 6);
+    expect(r.pensionMensual).toBeCloseTo(535.71, 2);
+  });
+  it('no cumple si estuvo de alta como persona trabajadora por cuenta propia en los tres años anteriores', () => {
+    const r = propia({ altaCuentaPropiaTresAnios: true });
+    expect(requisito(r, 'sin-alta-cuenta-propia').cumple).toBe(false);
+    expect(r.estado).toBe('no-causa-derecho');
+  });
+  it('si la actividad empieza antes de la entrada en vigor del RD 416/2026, el motor no la calcula', () => {
+    expect(() =>
+      calc(carrera, '1965-01-01', '2026-08-01', 'flexible', {
+        ...BASE,
+        flexible: { cuentaPropia: false, jornadaPct: 50 },
+      }),
+    ).toThrow(NoImplementada);
+    // el mismo hecho causante con inicio de la actividad desde septiembre de 2026 sí se calcula
+    const ok = calc(carrera, '1965-01-01', '2026-08-01', 'flexible', {
+      ...BASE,
+      flexible: { cuentaPropia: false, jornadaPct: 50, mesesHastaInicio: 1 },
+    });
+    expect(ok.modalidad).toBe('flexible');
+  });
+  it('la jubilación activa con hecho causante anterior al 1-4-2025 no se calcula', () => {
+    expect(() =>
+      calc([continua('1980-01', '2024-12', 2500)], '1957-01-01', '2025-01-01', 'activa', BASE),
+    ).toThrow(NoImplementada);
   });
 });

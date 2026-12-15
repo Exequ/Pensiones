@@ -203,6 +203,15 @@ export const LECTURAS_ABIERTAS: readonly LecturaAbierta[] = [
     '(e) jubilación parcial, pensión mínima',
     'param-jubilacion-anticipada-reglas',
   ),
+  lectura(
+    'jubilacion',
+    'baseActiva',
+    'En la jubilación activa, si el porcentaje de la escala se aplica a la pensión reconocida con el complemento por demora (porcentaje adicional) o a la pensión sin ese complemento.',
+    ['con-complemento-demora', 'sin-complemento-demora'],
+    S_2A,
+    '(f) jubilación activa, base con el complemento por demora',
+    'param-jubilacion-compatibilidad-reglas',
+  ),
   // Incapacidad permanente (Fase 2-B-1)
   lectura(
     'incapacidad',

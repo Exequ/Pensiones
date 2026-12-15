@@ -106,6 +106,8 @@ export interface ParametrosJubilacion {
   readonly coeficientesVoluntariaLimite: ReadonlyMap<string, number>;
   readonly reglasAnticipada: ReadonlyMap<string, number>;
   readonly reglasDemora: ReadonlyMap<string, number>;
+  /** Jubilación activa y flexible (data/parametros/jubilacion-compatibilidad-reglas). */
+  readonly reglasCompatibilidad: ReadonlyMap<string, number>;
 }
 
 /** Referencia a un dato de /data. */
@@ -316,6 +318,7 @@ export function construirParametros(leer: LeerDatos): ParametrosJubilacion {
     coeficientesVoluntariaLimite: mapaPorId(leer, 'jubilacion-coeficientes-voluntaria-limite'),
     reglasAnticipada: mapaPorId(leer, 'jubilacion-anticipada-reglas'),
     reglasDemora: mapaPorId(leer, 'jubilacion-demora-reglas'),
+    reglasCompatibilidad: mapaPorId(leer, 'jubilacion-compatibilidad-reglas'),
   };
 }
 

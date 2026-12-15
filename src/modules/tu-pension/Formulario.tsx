@@ -337,7 +337,70 @@ export function Formulario({
               ) : null}
             </>
           ) : null}
-          {jubilacion ? <p className="tp-proximamente">{TEXTOS.proximamente}</p> : null}
+          {valores.modalidad === 'activa' && jubilacion ? (
+            <>
+              <CampoTexto
+                etiqueta={TEXTOS_MODALIDAD.activaMesesEtiqueta}
+                ayuda={TEXTOS_MODALIDAD.activaMesesAyuda}
+                valor={valores.activaMeses}
+                error={errores.activaMeses}
+                onCambio={(v) => {
+                  onCambio({ activaMeses: v });
+                }}
+              />
+              <PreguntaSiNo
+                leyenda={TEXTOS_MODALIDAD.activaAutonomoLeyenda}
+                ayuda={TEXTOS_MODALIDAD.activaAutonomoAyuda}
+                valor={valores.activaAutonomo}
+                onCambio={(v) => {
+                  onCambio({ activaAutonomo: v });
+                }}
+              />
+            </>
+          ) : null}
+          {valores.modalidad === 'flexible' && jubilacion ? (
+            <>
+              <PreguntaSiNo
+                leyenda={TEXTOS_MODALIDAD.flexibleCuentaPropiaLeyenda}
+                ayuda={TEXTOS_MODALIDAD.flexibleCuentaPropiaAyuda}
+                valor={valores.flexibleCuentaPropia}
+                onCambio={(v) => {
+                  onCambio({ flexibleCuentaPropia: v });
+                }}
+              />
+              {valores.flexibleCuentaPropia ? (
+                <PreguntaSiNo
+                  leyenda={TEXTOS_MODALIDAD.flexibleAltaLeyenda}
+                  ayuda={TEXTOS_MODALIDAD.flexibleAltaAyuda}
+                  valor={valores.flexibleAltaAutonomo}
+                  onCambio={(v) => {
+                    onCambio({ flexibleAltaAutonomo: v });
+                  }}
+                />
+              ) : (
+                <>
+                  <CampoTexto
+                    etiqueta={TEXTOS_MODALIDAD.flexibleJornadaEtiqueta}
+                    ayuda={TEXTOS_MODALIDAD.flexibleJornadaAyuda}
+                    valor={valores.flexibleJornada}
+                    error={errores.flexibleJornada}
+                    onCambio={(v) => {
+                      onCambio({ flexibleJornada: v });
+                    }}
+                  />
+                  <CampoTexto
+                    etiqueta={TEXTOS_MODALIDAD.flexibleInicioEtiqueta}
+                    ayuda={TEXTOS_MODALIDAD.flexibleInicioAyuda}
+                    valor={valores.flexibleMesesInicio}
+                    error={errores.flexibleMesesInicio}
+                    onCambio={(v) => {
+                      onCambio({ flexibleMesesInicio: v });
+                    }}
+                  />
+                </>
+              )}
+            </>
+          ) : null}
         </fieldset>
       )}
 

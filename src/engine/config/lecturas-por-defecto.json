@@ -97,6 +97,14 @@
       "pregunta": "param-jubilacion-anticipada-reglas"
     },
     {
+      "id": "jubilacion.baseActiva",
+      "valor": "con-complemento-demora",
+      "estado": "pendiente",
+      "fecha": "2026-12-15",
+      "motivo": "Fase RS3. El art. 214.2 aplica el porcentaje de la escala al «importe resultante en el reconocimiento inicial en los términos establecidos en el artículo 210», incluido el complemento de la brecha de género y excluido el de mínimos. Como la jubilación activa exige al menos un año de demora, ese importe suele incluir el porcentaje adicional del complemento por demora (art. 210.2): por defecto se incluye. La norma no dice expresamente si el porcentaje adicional forma parte de ese importe. Alternativa visible: aplicar la escala a la pensión sin el complemento por demora. Solo cambia el resultado si hay demora cotizada tras la edad ordinaria.",
+      "pregunta": "param-jubilacion-compatibilidad-reglas"
+    },
+    {
       "id": "incapacidad.edadFiccion",
       "valor": "carrera-proyectada",
       "estado": "decidida",

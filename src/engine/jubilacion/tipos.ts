@@ -6,7 +6,13 @@ import { porDefectoDelMotor } from '../config/lecturas-por-defecto.ts';
  */
 
 export type Modalidad =
-  'ordinaria' | 'anticipada-voluntaria' | 'anticipada-involuntaria' | 'demorada' | 'parcial';
+  | 'ordinaria'
+  | 'anticipada-voluntaria'
+  | 'anticipada-involuntaria'
+  | 'demorada'
+  | 'parcial'
+  | 'activa'
+  | 'flexible';
 
 export type Sexo = 'mujer' | 'hombre';
 
@@ -109,6 +115,13 @@ export interface LecturasAbiertas {
    * `siempre-mayores-de-65`, la de los mayores de 65 años en todos los casos.
    */
   readonly minimaParcial: 'segun-edad' | 'siempre-mayores-de-65';
+  /**
+   * Jubilación activa (art. 214.2 TRLGSS): el porcentaje de la escala se aplica al importe de la pensión
+   * reconocida, que incluye el complemento por demora del art. 210.2 con el porcentaje adicional
+   * (`con-complemento-demora`), o a la pensión sin ese complemento (`sin-complemento-demora`). La norma habla
+   * del importe «resultante en el reconocimiento inicial en los términos establecidos en el artículo 210».
+   */
+  readonly baseActiva: 'con-complemento-demora' | 'sin-complemento-demora';
 }
 
 export const LECTURAS_POR_DEFECTO: LecturasAbiertas =
@@ -169,6 +182,27 @@ export interface OpcionesJubilacion {
      * 215.2.c, párrafo 2.º). Sin este indicador se exige el margen general (25 a 75 %).
      */
     readonly tramoPrimerAnio?: boolean;
+  };
+  /** Jubilación activa (art. 214 TRLGSS; Fase RS3). */
+  readonly activa?: {
+    /** Meses ininterrumpidos que lleva en jubilación activa (cada 12 suman cinco puntos al porcentaje). */
+    readonly mesesEnActiva?: number;
+    /**
+     * Trabajo por cuenta propia con un trabajador por cuenta ajena indefinido (art. 214.3): el porcentaje
+     * es el 75 % si la demora es de uno a tres años.
+     */
+    readonly autonomoConTrabajador?: boolean;
+  };
+  /** Jubilación flexible (RD 416/2026, arts. 3 y 4; Fase RS3). */
+  readonly flexible?: {
+    /** Trabajo por cuenta propia (si no, por cuenta ajena a tiempo parcial). */
+    readonly cuentaPropia: boolean;
+    /** Jornada de la persona pensionista en % de la de una persona a tiempo completo comparable (cuenta ajena). */
+    readonly jornadaPct?: number;
+    /** Meses desde el hecho causante hasta el inicio de la actividad compatible (cero: el mismo mes). */
+    readonly mesesHastaInicio?: number;
+    /** En cuenta propia: estuvo de alta como trabajador por cuenta propia en los tres años anteriores al hecho causante. */
+    readonly altaCuentaPropiaTresAnios?: boolean;
   };
   /** Meses de demanda de empleo inmediatamente anteriores a la solicitud (involuntaria). */
   readonly mesesDemandanteEmpleo?: number;

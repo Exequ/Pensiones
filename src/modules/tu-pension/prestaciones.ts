@@ -13,7 +13,7 @@ import { ejecutarJubilacion } from '../../engine/comparar-lecturas';
 import {
   compararModalidad,
   compararOpcionesDemora,
-  compararParcial,
+  compararSinCurva,
   efectoTope,
 } from '../../engine/comparar-modalidad';
 import type {
@@ -102,8 +102,8 @@ function modeloModalidad(
     modalidad,
     resultado,
     comparativa: entradaPara
-      ? modalidad === 'parcial'
-        ? compararParcial({ motor, entradaPara }, m.entrada.fechaJubilacion)
+      ? modalidad === 'parcial' || modalidad === 'activa' || modalidad === 'flexible'
+        ? compararSinCurva({ motor, entradaPara }, modalidad, m.entrada.fechaJubilacion)
         : compararModalidad({ motor, entradaPara }, modalidad, m.entrada.fechaJubilacion)
       : undefined,
     ...(modalidad === 'demorada'

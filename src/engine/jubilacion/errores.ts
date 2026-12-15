@@ -36,8 +36,16 @@ export const LIMITACIONES: readonly { readonly regla: string; readonly motivo: s
       'Coeficientes reductores de la edad por actividad: no recogidos en los datos de la web.',
   },
   {
-    regla: 'Jubilación flexible y jubilación activa (art. 213.1, art. 214)',
-    motivo: 'Compatibilidad con el trabajo: fuera del alcance del cálculo de la pensión inicial.',
+    regla:
+      'Jubilación activa con pensión causada antes de la entrada en vigor de su redacción vigente y jubilación flexible con inicio de la actividad antes de la entrada en vigor del reglamento vigente',
+    motivo:
+      'Rigen redacciones anteriores (en la activa, otra cuantía de la pensión compatible; en la flexible, un reglamento hoy derogado) que no se han incorporado a los datos de la web: el motor lo avisa y no calcula.',
+  },
+  {
+    regla:
+      'Jubilación activa y flexible: evolución de la compatibilidad después del primer cálculo (revalorización, cambios de jornada, cese y recálculo de la base reguladora de la anticipada)',
+    motivo:
+      'El motor calcula la pensión compatible al inicio de la situación; no simula los años siguientes ni la jubilación flexible tras una anticipada, ni verifica el contrato del trabajador por cuenta ajena del autónomo ni la exclusión del sector público.',
   },
   {
     regla: 'Pensiones concurrentes, totalización internacional y prorrata temporis',

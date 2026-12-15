@@ -45,6 +45,9 @@ const LECTURAS_SOLO_PARCIAL: readonly string[] = [
   'jubilacion.minimaParcial',
 ];
 
+/** Lecturas que solo se aplican a la jubilación activa (Fase RS3): no se muestran en las demás. */
+const LECTURAS_SOLO_ACTIVA: readonly string[] = ['jubilacion.baseActiva'];
+
 /**
  * Lecturas que se muestran junto al resultado de la jubilación anticipada o demorada (Fase RS): las
  * que siguen sin decidir con firmeza (pendientes o provisionales) y las que cambian este resultado con
@@ -56,6 +59,7 @@ export function lecturasQueIntervienenModalidad(
 ): readonly LecturaVista[] {
   return lecturas
     .filter((l) => modalidad === 'parcial' || !LECTURAS_SOLO_PARCIAL.includes(l.id))
+    .filter((l) => modalidad === 'activa' || !LECTURAS_SOLO_ACTIVA.includes(l.id))
     .filter((l) => l.estado !== 'decidida' || l.afectaAlResultado)
     .toSorted((a, b) => ORDEN_ESTADO[a.estado] - ORDEN_ESTADO[b.estado]);
 }

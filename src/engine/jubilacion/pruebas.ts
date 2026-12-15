@@ -3,6 +3,7 @@
  * repositorio, carreras sintéticas y atajos de cálculo.
  */
 import { calcularJubilacionConParametros } from './calculo.ts';
+import { calcularJubilacionCompatible } from './compatibilidad.ts';
 import { crearContexto } from './contexto.ts';
 import { parametrosDelRepositorio } from './parametros-datos.ts';
 import type {
@@ -30,7 +31,9 @@ export function calc(
   modalidad: Modalidad = 'ordinaria',
   opciones: OpcionesJubilacion = {},
 ): ResultadoJubilacion {
-  return calcularJubilacionConParametros(PARAMS, carrera, nacimiento, fecha, modalidad, opciones);
+  return modalidad === 'activa' || modalidad === 'flexible'
+    ? calcularJubilacionCompatible(PARAMS, carrera, nacimiento, fecha, modalidad, opciones)
+    : calcularJubilacionConParametros(PARAMS, carrera, nacimiento, fecha, modalidad, opciones);
 }
 
 export function contexto(opciones: OpcionesJubilacion = {}) {

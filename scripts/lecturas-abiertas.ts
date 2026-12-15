@@ -3,6 +3,7 @@
  * Uso: npx tsx scripts/lecturas-abiertas.ts   (la salida se copia a docs/INFORME_VERIFICACION.md)
  */
 import { calcularJubilacionConParametros } from '../src/engine/jubilacion/calculo.ts';
+import { calcularJubilacionCompatible } from '../src/engine/jubilacion/compatibilidad.ts';
 import type {
   LecturasAbiertas,
   OpcionesJubilacion,
@@ -20,17 +21,20 @@ function por(
   carrera: PeriodoCarrera[],
   nacimiento: string,
   fecha: string,
-  modalidad: 'ordinaria' | 'demorada' | 'anticipada-voluntaria' | 'parcial',
+  modalidad: 'ordinaria' | 'demorada' | 'anticipada-voluntaria' | 'parcial' | 'activa',
   lecturas: Partial<LecturasAbiertas>,
   extra: OpcionesJubilacion = {},
 ): ResultadoJubilacion {
-  return calcularJubilacionConParametros(params, carrera, nacimiento, fecha, modalidad, {
+  const opciones: OpcionesJubilacion = {
     escenario: ESC,
     usarOpcion25Anos: false,
     calcularAunqueNoCumpla: true,
     lecturas,
     ...extra,
-  });
+  };
+  return modalidad === 'activa'
+    ? calcularJubilacionCompatible(params, carrera, nacimiento, fecha, modalidad, opciones)
+    : calcularJubilacionConParametros(params, carrera, nacimiento, fecha, modalidad, opciones);
 }
 
 const filas: string[] = [];
@@ -202,6 +206,19 @@ fila(
   'mínima de los mayores de 65 años',
   parcialRelevo({}),
   parcialRelevo({ minimaParcial: 'siempre-mayores-de-65' }),
+  'pensionMensual',
+);
+
+// (f) jubilación activa, 2031, con dos años de demora: la pensión de la que se parte
+const demora2031 = [{ desde: '1986-01', hasta: '2030-12', baseMensual: 2500 }];
+const activa2031 = (l: Partial<LecturasAbiertas>) =>
+  por(demora2031, '1964-01-01', '2031-01-01', 'activa', l);
+fila(
+  '(f) jubilación activa, base con el complemento por demora',
+  'dos años de demora, 2031',
+  'sin el complemento por demora',
+  activa2031({}),
+  activa2031({ baseActiva: 'sin-complemento-demora' }),
   'pensionMensual',
 );
 
