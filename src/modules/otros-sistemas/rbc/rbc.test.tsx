@@ -121,7 +121,7 @@ describe('brecha contributiva comparada (fase RBC)', () => {
     expect(lista?.querySelectorAll(':scope > li')).toHaveLength(5);
     // Las frases atribuidas y los perímetros están dentro del desplegable «Más detalle».
     const detalles = [...container.querySelectorAll('details')].find((x) =>
-      x.querySelector('summary')?.textContent?.includes('Más detalle'),
+      x.querySelector('summary')?.textContent.includes('Más detalle'),
     );
     expect(detalles?.textContent).toContain('Según Itinerari Previdenziali');
     expect(detalles?.textContent).toContain('Según los Servicios Científicos del Bundestag');
