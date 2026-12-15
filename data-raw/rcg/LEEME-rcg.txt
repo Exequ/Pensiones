@@ -1,0 +1,44 @@
+Ficheros añadidos en la fase RCG (contador de gasto público en la portada, 2026-12-15). Solo se añaden ficheros nuevos; los existentes no se tocan.
+Todos se descargaron el 2026-12-15 con curl. Los lee scripts/etl/rc_cofog.py (modo «grupos»), que escribe data/internacional/eurostat-cofog-grupos-espana.json y comprueba cada cita literal en el texto.
+
+eurostat-gov_10a_exp-es-grupos.json
+  Título: General government expenditure by function (COFOG) (gov_10a_exp), grupos 01.7, 04.5 y las diez subfunciones de I+D, España, sector S13, millones de euros (Eurostat).
+  URL: https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/gov_10a_exp?geo=ES&sector=S13&unit=MIO_EUR&na_item=TE&cofog99=GF0107&cofog99=GF0405&cofog99=GF0104&cofog99=GF0204&cofog99=GF0305&cofog99=GF0408&cofog99=GF0505&cofog99=GF0605&cofog99=GF0705&cofog99=GF0805&cofog99=GF0907&cofog99=GF1008&format=JSON&lang=EN
+  Descargado el 2026-12-15 (conjunto actualizado por Eurostat el 2026-10-21; el último año con dato es 2024, provisional).
+  SHA-256: 0e58253356d8229489f588639ff997fa4fa234b167159d80519642a8f7a131fa
+
+eurostat-glosario-cofog.html
+  Título: Statistics Explained, glosario: Classification of the functions of government (COFOG).
+  URL: https://ec.europa.eu/eurostat/statistics-explained/index.php?title=Glossary:Classification_of_the_functions_of_government_(COFOG)
+  Uso: contenido de las divisiones de sanidad, educación, defensa y asuntos económicos (tabla «Overview of divisions and groups»).
+  SHA-256: 58aeed24440924e59525f7893fd8c15aedb8b713004f77c6d398818a26b80538
+
+eurostat-glosario-general-government.html
+  Título: Statistics Explained, glosario: General government sector.
+  URL: https://ec.europa.eu/eurostat/statistics-explained/index.php?title=Glossary:General_government_sector
+  Uso: los cuatro subsectores de las Administraciones Públicas.
+  SHA-256: 5422c429d5ddfb29054e1c112bd73bd4df66a9e85d7698796f5cd28bc35598cc
+
+eurostat-gasto-servicios-generales.html
+  Título: Statistics Explained: Government expenditure on general public services.
+  URL: https://ec.europa.eu/eurostat/statistics-explained/index.php/Government_expenditure_on_general_public_services
+  Uso: el grupo 01.7 («public debt transactions») contiene casi exclusivamente intereses de la deuda.
+  SHA-256: 6f4381cc857ab061338e3339681e1b7de7d1f7f8e86a12a94474a103670ca4f1
+
+nato-def-exp-2025-en.pdf
+  Título: Defence Expenditure of NATO Countries (2014-2025) (OTAN).
+  URL: https://www.nato.int/content/dam/nato/webready/documents/finance/def-exp-2025-en.pdf
+  Uso: gasto en defensa de España con la definición de la OTAN (tabla 1, estimación de 2024) y su nota de que el gasto de personal incluye las pensiones de los retirados.
+  SHA-256: 701525731cae28cccc329e18116382d592feb4aa40a1264978f526d1fe0afede
+nato-def-exp-2025-en.txt
+  Derivado del PDF anterior: pdftotext -layout nato-def-exp-2025-en.pdf nato-def-exp-2025-en.txt
+  SHA-256: 4ab08f1ce4069f73f94e1143cd4b4905c0fa317114a0da276a60019c60bd9d27
+
+Defensa (IGAE): la página de la IGAE de la clasificación funcional lista el fichero «Funcional 2020-2024» como el más reciente; no se pudo abrir desde el entorno (respuesta vacía del servidor, 2026-12-15). Ver docs/PENDIENTE_DATOS.md.
+
+un-cofog-estructura.txt
+  Título: Clasificación de las funciones del gobierno (COFOG), estructura en inglés (División de Estadística de las Naciones Unidas).
+  URL: https://unstats.un.org/unsd/classifications/Econ/Download/In%20Text/COFOG_English_structure.txt
+  Descargado el 2026-12-15.
+  Uso: comprobar que la COFOG no tiene una categoría «infraestructuras» (ninguna división ni grupo lleva ese rótulo) y los códigos de los grupos del contador (01.7, 04.5 y las subfunciones de I+D).
+  SHA-256: 5368887bb253a1819bfefc6a9eedc74cb76f50c6a7c35133d2420b1d4a3b39b5

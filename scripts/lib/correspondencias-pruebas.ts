@@ -65,6 +65,7 @@ export const REGLAS: readonly Regla[] = [
   // --- Páginas propias.
   { patron: 'src/app/Inicio', efecto: rutas('/') },
   { patron: 'src/app/mensaje-central/', efecto: rutas('/', '/mitos-y-realidades') },
+  { patron: 'src/app/contador-gasto/', efecto: rutas('/') },
   { patron: 'src/app/fuentes/', efecto: rutas('/fuentes') },
   { patron: 'src/app/cambios/', efecto: rutas('/cambios') },
   { patron: 'src/design-lab/', efecto: rutas('/diseno') },
@@ -80,6 +81,7 @@ export const REGLAS: readonly Regla[] = [
   { patron: 'src/engine/escala-gasto', efecto: rutas('/escala-del-gasto') },
   { patron: 'src/engine/mitos', efecto: rutas('/mitos-y-realidades') },
   { patron: 'src/engine/mensaje-central', efecto: rutas('/') },
+  { patron: 'src/engine/contador-gasto', efecto: rutas('/') },
   {
     patron: 'src/engine/cobrado-cotizado',
     efecto: rutas('/cobrado-frente-a-cotizado', '/mitos-y-realidades'),
@@ -97,6 +99,8 @@ export const REGLAS: readonly Regla[] = [
   // --- Datos: carpetas que solo alimentan algunas páginas. El resto de /data es compartido.
   { patron: 'data/mitos/', efecto: rutas('/mitos-y-realidades') },
   { patron: 'data/proyecciones/', efecto: rutas(...PROYECCIONES_Y_FINANCIERAS) },
+  // Grupos de la COFOG y definiciones del contador de gasto de la portada (fase RCG).
+  { patron: 'data/internacional/eurostat-cofog-grupos-espana', efecto: rutas('/') },
   { patron: 'data/internacional/', efecto: rutas('/otros-sistemas') },
   {
     patron: 'data/parametros/',
