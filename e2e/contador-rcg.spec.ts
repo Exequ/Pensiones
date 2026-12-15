@@ -41,7 +41,7 @@ async function axe(page: Page, incluir: string): Promise<string[]> {
 
 /** Euros que enseña la cifra de una partida, como número. */
 async function cifra(page: Page, id: string): Promise<number> {
-  const texto = await page.locator(`[data-contador="${id}"]`).evaluate((e) => e.textContent ?? '');
+  const texto = await page.locator(`[data-contador="${id}"]`).evaluate((e) => e.textContent);
   return Number(texto.replace(/[^\d]/g, ''));
 }
 
@@ -49,7 +49,7 @@ async function cifra(page: Page, id: string): Promise<number> {
 async function ritmo(page: Page, id: string): Promise<number> {
   const texto = await page
     .locator(`li[data-partida="${id}"] .contador-ritmo`)
-    .evaluate((e) => e.textContent ?? '');
+    .evaluate((e) => e.textContent);
   return Number(/^([\d.]+) euros por segundo/.exec(texto)?.[1]?.replace(/\./g, ''));
 }
 
@@ -70,7 +70,8 @@ test.describe('portada: contador de gasto público (fase RCG)', () => {
       const esencial = document.querySelector('section.esencial');
       const indice = document.querySelector('#titulo-indice');
       const antes = (otro: Element | null): boolean =>
-        otro !== null && Boolean(e.compareDocumentPosition(otro) & Node.DOCUMENT_POSITION_FOLLOWING);
+        otro !== null &&
+        Boolean(e.compareDocumentPosition(otro) & Node.DOCUMENT_POSITION_FOLLOWING);
       return { esencial: antes(esencial), indice: antes(indice) };
     });
     expect(orden).toEqual({ esencial: true, indice: true });

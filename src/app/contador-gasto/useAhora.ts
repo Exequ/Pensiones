@@ -25,9 +25,13 @@ export function useAhora(): number {
   useEffect(() => {
     if (typeof window.matchMedia !== 'function') return undefined;
     const consulta = window.matchMedia(CONSULTA_MOVIMIENTO_REDUCIDO);
-    const alCambiar = (): void => setReducido(consulta.matches);
+    const alCambiar = (): void => {
+      setReducido(consulta.matches);
+    };
     consulta.addEventListener('change', alCambiar);
-    return () => consulta.removeEventListener('change', alCambiar);
+    return () => {
+      consulta.removeEventListener('change', alCambiar);
+    };
   }, []);
 
   useEffect(() => {
@@ -40,7 +44,9 @@ export function useAhora(): number {
     const arrancar = (): void => {
       parar();
       setAhora(Date.now());
-      temporizador = window.setInterval(() => setAhora(Date.now()), intervalo);
+      temporizador = window.setInterval(() => {
+        setAhora(Date.now());
+      }, intervalo);
     };
     const alCambiarVisibilidad = (): void => {
       if (document.visibilityState === 'visible') arrancar();

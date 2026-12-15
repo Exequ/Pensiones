@@ -64,15 +64,19 @@ describe('datos del contador (fase RCG)', () => {
 
   it('el contador no se publica si falta Pensiones, Sanidad o Educación', () => {
     const { partidas } = datosContador();
-    expect(() => comprobarObligatorias(partidas)).not.toThrow();
+    expect(() => {
+      comprobarObligatorias(partidas);
+    }).not.toThrow();
     for (const id of PARTIDAS_OBLIGATORIAS) {
-      expect(() => comprobarObligatorias(partidas.filter((p) => p.id !== id)), id).toThrow();
+      expect(() => {
+        comprobarObligatorias(partidas.filter((p) => p.id !== id));
+      }, id).toThrow();
     }
-    expect(() =>
+    expect(() => {
       comprobarObligatorias(
         partidas.map((p) => (p.id === 'sanidad' ? { ...p, gastoAnualMillones: 0 } : p)),
-      ),
-    ).toThrow();
+      );
+    }).toThrow();
   });
 
   it('Pensiones suma las pensiones contributivas con mínimos, Clases Pasivas y no contributivas (sin transferencias)', () => {
@@ -127,7 +131,9 @@ describe('contador de gasto de la portada (fase RCG)', () => {
     const seccion = await bloque();
     const esencial = seccion.ownerDocument.querySelector('section.esencial');
     expect(esencial).not.toBeNull();
-    expect(seccion.compareDocumentPosition(esencial!) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+    expect(
+      seccion.compareDocumentPosition(esencial!) & Node.DOCUMENT_POSITION_FOLLOWING,
+    ).toBeTruthy();
     expect(seccion.closest('details')).toBeNull();
     const filas = [...seccion.querySelectorAll<HTMLElement>('li.contador-partida')];
     expect(filas.map((f) => f.querySelector('h3')?.textContent)).toEqual([

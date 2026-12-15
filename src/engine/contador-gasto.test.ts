@@ -127,7 +127,8 @@ describe('ritmo y gasto acumulado', () => {
   it('un mes de 31 días lleva al final la fracción 31/365 del gasto anual cuando el año del dato es normal', () => {
     const gasto = 218_157.37;
     const fin = inicioDelMesSiguiente(t('2026-12-15T12:00:00Z'));
-    const total = gastoDesdeInicioDeMes(gasto, 2026, fin - 1) + eurosPorSegundo(gasto, 2026) * 0.001;
+    const total =
+      gastoDesdeInicioDeMes(gasto, 2026, fin - 1) + eurosPorSegundo(gasto, 2026) * 0.001;
     expect(total / (gasto * 1_000_000)).toBeCloseTo(31 / 365, 9);
   });
 });

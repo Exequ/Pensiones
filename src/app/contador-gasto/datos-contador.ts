@@ -35,13 +35,7 @@ import {
 } from './ids';
 
 export type IdPartida =
-  | 'pensiones'
-  | 'sanidad'
-  | 'educacion'
-  | 'defensa'
-  | 'transporte'
-  | 'idi'
-  | 'deuda';
+  'pensiones' | 'sanidad' | 'educacion' | 'defensa' | 'transporte' | 'idi' | 'deuda';
 
 /** Partidas que tienen que verse siempre, en este orden, al principio. */
 export const PARTIDAS_OBLIGATORIAS: readonly IdPartida[] = ['pensiones', 'sanidad', 'educacion'];
@@ -106,7 +100,9 @@ export function comprobarObligatorias(partidas: readonly Partida[]): void {
 /** «GF0405» → «04.5»; «GF07» → «07». */
 export function codigoLegible(codigo: string): string {
   const digitos = codigo.replace(/^GF/, '');
-  return digitos.length > 2 ? `${digitos.slice(0, 2)}.${String(Number(digitos.slice(2)))}` : digitos;
+  return digitos.length > 2
+    ? `${digitos.slice(0, 2)}.${String(Number(digitos.slice(2)))}`
+    : digitos;
 }
 
 function ultimoPunto(puntos: readonly PuntoAnual[], etiqueta: string): PuntoAnual {
@@ -139,7 +135,8 @@ export const datosContador = memorizar((): DatosContador => {
       rotulo: `Rótulo del código ${codigo}`,
     };
     // Años con la marca «p» de la fuente, tal como los anota el ETL en las notas de la serie.
-    const marcados = /provisional\) de la fuente: ([^.]*)\./.exec(cargada.serie.notes ?? '')?.[1] ?? '';
+    const marcados =
+      /provisional\) de la fuente: ([^.]*)\./.exec(cargada.serie.notes ?? '')?.[1] ?? '';
     const provisionales = marcados.split(',').map((a) => Number(a.trim()));
     return { codigo, rotulo, puntos: cargada.puntos, dato, provisionales };
   };
@@ -205,7 +202,8 @@ export const datosContador = memorizar((): DatosContador => {
     .map((s) => s.puntos.map((p) => p.anio))
     .reduce((a, anios) => a.filter((x) => anios.includes(x)));
   const anioIdi = Math.max(...aniosComunes);
-  if (!Number.isFinite(anioIdi)) throw new Error('Las subfunciones de I+D no coinciden en ningún año');
+  if (!Number.isFinite(anioIdi))
+    throw new Error('Las subfunciones de I+D no coinciden en ningún año');
   const gastoIdi = idi.reduce((suma, s) => {
     const p = s.puntos.find((x) => x.anio === anioIdi);
     if (p === undefined) throw new Error(`Falta ${s.codigo} en ${anioIdi}`);

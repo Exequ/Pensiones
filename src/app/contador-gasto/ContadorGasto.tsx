@@ -89,7 +89,12 @@ export default function ContadorGasto() {
           columnas={[
             { clave: 'partida', titulo: 'Partida' },
             { clave: 'anio', titulo: 'Año del dato' },
-            { clave: 'gasto', titulo: 'Gasto anual (millones de euros)', tipo: 'numero', decimales: 0 },
+            {
+              clave: 'gasto',
+              titulo: 'Gasto anual (millones de euros)',
+              tipo: 'numero',
+              decimales: 0,
+            },
             { clave: 'ritmo', titulo: 'Euros por segundo', tipo: 'numero', decimales: 0 },
           ]}
           filas={filas}
@@ -114,7 +119,10 @@ export default function ContadorGasto() {
             { clave: 'componente', titulo: 'Componente' },
             { clave: 'millones', titulo: 'Millones de euros', tipo: 'numero', decimales: 0 },
           ]}
-          filas={d.componentesPensiones.map((c) => ({ componente: c.nombre, millones: c.millones }))}
+          filas={d.componentesPensiones.map((c) => ({
+            componente: c.nombre,
+            millones: c.millones,
+          }))}
         />
         <p>
           No se suman las transferencias del Estado a la Seguridad Social: financian este gasto y no
@@ -145,10 +153,10 @@ export default function ContadorGasto() {
           <p>
             Con la definición de la OTAN el gasto es{' '}
             {d.otan.millones > defensa.gastoAnualMillones ? 'más alto' : 'distinto'}: en{' '}
-            {d.otan.anio} fue de{' '}
-            {formatearNumero(d.otan.millones, { decimales: 0 })} millones de euros (estimación de la
-            OTAN), frente a {formatearNumero(defensa.gastoAnualMillones, { decimales: 0 })} millones
-            con la de la COFOG. {d.definiciones.otanPensiones.texto}
+            {d.otan.anio} fue de {formatearNumero(d.otan.millones, { decimales: 0 })} millones de
+            euros (estimación de la OTAN), frente a{' '}
+            {formatearNumero(defensa.gastoAnualMillones, { decimales: 0 })} millones con la de la
+            COFOG. {d.definiciones.otanPensiones.texto}
           </p>
         ) : null}
         <SourceLine
