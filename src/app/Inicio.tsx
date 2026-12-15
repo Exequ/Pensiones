@@ -15,6 +15,12 @@ import './Inicio.css';
 const MensajeCentral = lazy(() => import('./mensaje-central/MensajeCentral'));
 
 /**
+ * Contador de gasto público (fase RCG): va antes de «Lo esencial». Reúne los datos de la brecha
+ * contributiva y de la COFOG, así que se descarga aparte de la portada.
+ */
+const ContadorGasto = lazy(() => import('./contador-gasto/ContadorGasto'));
+
+/**
  * Secciones de cada grupo del menú, en su orden (los grupos salen de `GRUPOS_NAVEGACION`). Las
  * páginas generales («Fuentes») no tienen resumen y van en el pie.
  */
@@ -48,6 +54,16 @@ export function Inicio() {
           </p>
         </MarginNote>
       </div>
+
+      <Suspense
+        fallback={
+          <p className="contador-cargando texto-interfaz" role="status">
+            Cargando el contador de gasto…
+          </p>
+        }
+      >
+        <ContadorGasto />
+      </Suspense>
 
       <Suspense
         fallback={

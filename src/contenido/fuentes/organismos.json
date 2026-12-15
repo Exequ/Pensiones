@@ -129,6 +129,12 @@
       "dominios": ["oecd.org"]
     },
     {
+      "id": "otan",
+      "nombre": "Organización del Tratado del Atlántico Norte (OTAN)",
+      "editores": ["^Organización del Tratado del Atlántico Norte", "^OTAN", "^NATO"],
+      "dominios": ["nato.int"]
+    },
+    {
       "id": "pensionsmyndigheten",
       "nombre": "Pensionsmyndigheten (Agencia sueca de pensiones)",
       "editores": ["^Pensionsmyndigheten"],
