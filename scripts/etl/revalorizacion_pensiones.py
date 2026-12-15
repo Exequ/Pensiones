@@ -55,7 +55,7 @@ for y, docs in minimas.NORMAS.items():
             break
 ALT = {  # año: (doc, patrón con un grupo numérico, localización)
     2018: ('BOE-A-2017-15854', r'experimentarán en 2018 un incremento del ([\d,]+) por ciento', 'Artículo de revalorización'),
-    2019: ('BOE-A-2018-17992', r'experimentarán en 2019 un incremento del ([\d,]+) por ciento', 'Artículo de revalorización'),
+    2019: ('BOE-A-2018-17992', r'experimentarán en 2019 un incremento del ([\d,]+) por ciento', 'Artículo 1.1'),
     2020: ('BOE-A-2020-501', r'estableciendo con carácter general un incremento del ([\d,]+) por ciento', 'Exposición de motivos (artículo primero)'),
     2022: ('BOE-A-2022-1189', r'actualización general de las pensiones[^.]{0,160}?del ([\d,]+) por 100', 'Exposición de motivos'),
     2024: ('BOE-A-2023-26452', r'porcentaje general de revalorización del ([\d,]+) por ciento', 'Exposición de motivos'),
@@ -111,11 +111,16 @@ for y, docs in minimas.NORMAS.items():
 pmb = {}
 pmb.update(brutos('revalorizacion-2000-2012.json', 'pension-maxima'))
 pmb.update(brutos('revalorizacion-2013-2026.json', 'pension-maxima'))
+# Fase RC2: ubicación exacta (comprobada en el texto oficial del BOE el 2026-12-15) de la norma que fija el límite;
+# las demás conservan la ubicación genérica.
+UBICACION_PM = {'BOE-A-2011-20638': 'Anexo I', 'BOE-A-2018-17992': 'Artículo 1.1', 'BOE-A-2021-1135': 'Artículo 3.2',
+                'BOE-A-2026-2548': 'Artículo 1'}
 pm_datos = []
 for y in range(2000, 2027):
     if y in PM:
         d, v, q = PM[y]
-        pm_datos.append(dato(y, v, 'euros/mes', fuente(d), q, 'Artículo sobre el importe de la revalorización (límite máximo de percepción)',
+        pm_datos.append(dato(y, v, 'euros/mes', fuente(d), q,
+                             UBICACION_PM.get(d, 'Artículo sobre el importe de la revalorización (límite máximo de percepción)'),
                              'Importe de una mensualidad ordinaria (14 pagas anuales).'))
     elif y in pmb:
         pm_datos.append(de_bruto(pmb[y], 'euros/mes'))

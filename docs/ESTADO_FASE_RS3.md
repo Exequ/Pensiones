@@ -43,7 +43,7 @@ La tarea cita el RD 1132/2002 para la jubilación flexible. Ese real decreto **e
 
 ## Afirmaciones
 
-`docs/afirmaciones-web/37-tu-pension-rs3.json`: ocho afirmaciones verificadas contra el texto descargado (art. 214.1, 214.2 y 214.3 TRLGSS; arts. 3 y 4, disposiciones transitoria, derogatoria y final cuarta del RD 416/2026). `docs/claims-web.json` regenerado.
+`docs/afirmaciones-web/38-tu-pension-rs3.json`: ocho afirmaciones verificadas contra el texto descargado (art. 214.1, 214.2 y 214.3 TRLGSS; arts. 3 y 4, disposiciones transitoria, derogatoria y final cuarta del RD 416/2026). `docs/claims-web.json` regenerado.
 
 ## Fuera de la fase
 

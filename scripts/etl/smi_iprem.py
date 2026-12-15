@@ -42,6 +42,10 @@ fusionar('parametros', 'smi-mensual', M, 'Salario mínimo interprofesional mensu
 
 RX = re.compile(r'a\) [Ee][Ll] IPREM diario[,:]? (?:será de )?' + N +
                 r' euros[;.]? b\) [Ee]l IPREM mensual[,:]? (?:será de )?' + N + r' euros[;.]? c\) [Ee]l IPREM anual[,:]? (?:será de )?' + N + ' euros')
+# Fase RC2: el IPREM de estos años lo fija una disposición adicional de la ley de presupuestos, no un artículo
+# (comprobado en el texto oficial del BOE el 2026-12-15).
+UBICACION_IPREM = {'BOE-A-2012-15651': 'Disposición adicional octogésima segunda',
+                   'BOE-A-2017-7387': 'Disposición adicional centésima séptima'}
 S1, S2, S3 = [], [], []
 for y, d in IPREM.items():
     t = texto(d)
@@ -55,7 +59,7 @@ for y, d in IPREM.items():
     nota = {2008: 'El RDL 1/2008 sustituye al importe de la Ley 51/2007 de PGE 2008 (509,40 euros/mes).',
             2017: 'La Ley 3/2017 lo fija «durante la vigencia de esta ley».'}.get(y)
     for lista, g, unidad in ((S1, 1, 'euros/día'), (S2, 2, 'euros/mes'), (S3, 3, 'euros/año')):
-        lista.append(dato(y, num(m.group(g)), unidad, fuente(d), q, 'Artículo sobre el IPREM', nota))
+        lista.append(dato(y, num(m.group(g)), unidad, fuente(d), q, UBICACION_IPREM.get(d, 'Artículo sobre el IPREM'), nota))
 fusionar('parametros', 'iprem-diario', S1, 'IPREM diario', 'Indicador público de renta de efectos múltiples, importe diario.')
 fusionar('parametros', 'iprem-mensual', S2, 'IPREM mensual', 'Indicador público de renta de efectos múltiples, importe mensual (12 pagas).')
 fusionar('parametros', 'iprem-anual', S3, 'IPREM anual', 'Indicador público de renta de efectos múltiples, importe anual.')

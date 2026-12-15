@@ -205,3 +205,7 @@ Ficheros aportados a mano e incorporados en el PR de datos (Exequ/Pensiones#60, 
 | `modelos/m7/Tema 4 Equivalencia de formulas y dividendo por supervivencia INE2020H_23-07-23.xlsx` | Excel del tema 4 aportado por el autor                                                | `21b9c7476fecdef9d4954c4e84613822b6970077f19d64e704a35700fc557814` | Modelo M7 (no usado en R10b)                |
 
 Documentos descargados en la sesión de la fase R10b que **no** están en `data-raw/` (esa carpeta no se modifica en la fase): se leen de la carpeta que indique `R10B_CACHE` y cada dato lleva su URL, la fecha de descarga y la huella del fichero (`source.url`, `fetchedAt` y `notes`). La lista de URL está en `scripts/etl/r10b_comun.py` (`DOCUMENTOS`). Si se quiere versionarlos, habría que copiarlos a `data-raw/` en una fase que lo permita.
+
+## Fase RC2 (2026-12-15)
+
+Descargadas en la fase `docs/ESTADO_FASE_RC2.md` (con URL, fecha y SHA-256 en `data-raw/boe/LEEME-rc2.txt`): el RDL 28/2012 (fila 1 de «Fase “Reformas”» y fila 2 de «Fase 5-A4»), el RDL 20/2011 (fila 3 de «Fase 5-A4») y la Ley 2/2012 (fila 1 de «Fase 5-A4»), junto con las Leyes 26/1985, 24/1997 y 23/2013 y los RDL 28/2018 y 3/2021 de «Fase “Reformas”» (en XML, no en texto plano; de la norma que entra en la ficha, el RDL 28/2012, hay además texto plano). Falta completar con ellos las entradas en vigor de esas fichas (`docs/PENDIENTE_DATOS.md`, «Fase RC2»).
