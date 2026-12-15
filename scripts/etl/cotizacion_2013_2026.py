@@ -15,7 +15,7 @@ import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
-from comun import busca, cruce, dato, fuente, fusionar, num, texto, url_boe
+from comun import busca, cruce, dato, fuente, fusionar, num, texto, ubicacion, url_boe
 
 ORDEN = {
     2013: 'BOE-A-2013-835', 2014: 'BOE-A-2014-1051', 2015: 'BOE-A-2015-847',
@@ -138,7 +138,7 @@ for y, oid in sorted(ORDEN.items()):
         if tl:
             cr = cruce(LEY[y], tl[:3] == tp[:3], 'artículo de tipos de cotización')
     ft = fuente(fuente_tipo)
-    loc_t = 'Artículo 4.a) (tipos de cotización)' if y != 2021 else 'Artículo de la Ley 11/2020 sobre tipos de cotización del Régimen General'
+    loc_t = ubicacion(fuente_tipo, 'tipo-cc-empresa', 'Artículo 4.a) (tipos de cotización)') if y != 2021 else 'Artículo de la Ley 11/2020 sobre tipos de cotización del Régimen General'
     nt = f'Tipo total por contingencias comunes: {str(total).replace(".", ",")} %.'
     EMP.append(dato(y, emp, '%', ft, ev, loc_t, nt, cross=cr))
     TRA.append(dato(y, tra, '%', ft, ev, loc_t, nt, cross=cr))

@@ -597,7 +597,7 @@
       "confidence": "alta",
       "notes": "Cuantía mínima anual (con cónyuge a cargo).",
       "quote": "Titular con sesenta y cinco años. … 10.152,80, 8.229,20, 7.805,00",
-      "location": "Anexo I (cuadro de cuantías mínimas de las pensiones contributivas)"
+      "location": "Anexo (cuadro de cuantías mínimas de las pensiones contributivas)"
     },
     {
       "id": "2010-jub65-unipersonal",
@@ -614,7 +614,7 @@
       "confidence": "alta",
       "notes": "Cuantía mínima anual (sin cónyuge (unidad económica unipersonal)).",
       "quote": "Titular con sesenta y cinco años. … 10.152,80, 8.229,20, 7.805,00",
-      "location": "Anexo I (cuadro de cuantías mínimas de las pensiones contributivas)"
+      "location": "Anexo (cuadro de cuantías mínimas de las pensiones contributivas)"
     },
     {
       "id": "2010-jub65-conyuge-no-cargo",
@@ -631,7 +631,7 @@
       "confidence": "alta",
       "notes": "Cuantía mínima anual (con cónyuge no a cargo).",
       "quote": "Titular con sesenta y cinco años. … 10.152,80, 8.229,20, 7.805,00",
-      "location": "Anexo I (cuadro de cuantías mínimas de las pensiones contributivas)"
+      "location": "Anexo (cuadro de cuantías mínimas de las pensiones contributivas)"
     },
     {
       "id": "2010-jub-menor65-conyuge-cargo",
@@ -648,7 +648,7 @@
       "confidence": "alta",
       "notes": "Cuantía mínima anual (con cónyuge a cargo).",
       "quote": "Titular menor de sesenta y cinco años. … 9.515,80, 7.697,20, 7.273,00",
-      "location": "Anexo I (cuadro de cuantías mínimas de las pensiones contributivas)"
+      "location": "Anexo (cuadro de cuantías mínimas de las pensiones contributivas)"
     },
     {
       "id": "2010-jub-menor65-unipersonal",
@@ -665,7 +665,7 @@
       "confidence": "alta",
       "notes": "Cuantía mínima anual (sin cónyuge (unidad económica unipersonal)).",
       "quote": "Titular menor de sesenta y cinco años. … 9.515,80, 7.697,20, 7.273,00",
-      "location": "Anexo I (cuadro de cuantías mínimas de las pensiones contributivas)"
+      "location": "Anexo (cuadro de cuantías mínimas de las pensiones contributivas)"
     },
     {
       "id": "2010-jub-menor65-conyuge-no-cargo",
@@ -682,7 +682,7 @@
       "confidence": "alta",
       "notes": "Cuantía mínima anual (con cónyuge no a cargo).",
       "quote": "Titular menor de sesenta y cinco años. … 9.515,80, 7.697,20, 7.273,00",
-      "location": "Anexo I (cuadro de cuantías mínimas de las pensiones contributivas)"
+      "location": "Anexo (cuadro de cuantías mínimas de las pensiones contributivas)"
     },
     {
       "id": "2011-jub65-conyuge-cargo",
@@ -1107,7 +1107,7 @@
       "confidence": "alta",
       "notes": "Cuantía mínima anual (con cónyuge a cargo).",
       "quote": "Titular con sesenta y cinco años … 10.932,60, 8.860,60, 8.404,20",
-      "location": "Anexo I (cuadro de cuantías mínimas de las pensiones contributivas)"
+      "location": "Anexo (cuadro de cuantías mínimas de las pensiones contributivas)"
     },
     {
       "id": "2014-jub65-unipersonal",
@@ -1124,7 +1124,7 @@
       "confidence": "alta",
       "notes": "Cuantía mínima anual (sin cónyuge (unidad económica unipersonal)).",
       "quote": "Titular con sesenta y cinco años … 10.932,60, 8.860,60, 8.404,20",
-      "location": "Anexo I (cuadro de cuantías mínimas de las pensiones contributivas)"
+      "location": "Anexo (cuadro de cuantías mínimas de las pensiones contributivas)"
     },
     {
       "id": "2014-jub65-conyuge-no-cargo",
@@ -1141,7 +1141,7 @@
       "confidence": "alta",
       "notes": "Cuantía mínima anual (con cónyuge no a cargo).",
       "quote": "Titular con sesenta y cinco años … 10.932,60, 8.860,60, 8.404,20",
-      "location": "Anexo I (cuadro de cuantías mínimas de las pensiones contributivas)"
+      "location": "Anexo (cuadro de cuantías mínimas de las pensiones contributivas)"
     },
     {
       "id": "2014-jub-menor65-conyuge-cargo",
@@ -1158,7 +1158,7 @@
       "confidence": "alta",
       "notes": "Cuantía mínima anual (con cónyuge a cargo).",
       "quote": "Titular menor de sesenta y cinco años … 10.246,60, 8.288,00, 7.831,60",
-      "location": "Anexo I (cuadro de cuantías mínimas de las pensiones contributivas)"
+      "location": "Anexo (cuadro de cuantías mínimas de las pensiones contributivas)"
     },
     {
       "id": "2014-jub-menor65-unipersonal",
@@ -1175,7 +1175,7 @@
       "confidence": "alta",
       "notes": "Cuantía mínima anual (sin cónyuge (unidad económica unipersonal)).",
       "quote": "Titular menor de sesenta y cinco años … 10.246,60, 8.288,00, 7.831,60",
-      "location": "Anexo I (cuadro de cuantías mínimas de las pensiones contributivas)"
+      "location": "Anexo (cuadro de cuantías mínimas de las pensiones contributivas)"
     },
     {
       "id": "2014-jub-menor65-conyuge-no-cargo",
@@ -1192,7 +1192,7 @@
       "confidence": "alta",
       "notes": "Cuantía mínima anual (con cónyuge no a cargo).",
       "quote": "Titular menor de sesenta y cinco años … 10.246,60, 8.288,00, 7.831,60",
-      "location": "Anexo I (cuadro de cuantías mínimas de las pensiones contributivas)"
+      "location": "Anexo (cuadro de cuantías mínimas de las pensiones contributivas)"
     },
     {
       "id": "2014-jub65-gran-invalidez-conyuge-cargo",
@@ -1209,7 +1209,7 @@
       "confidence": "alta",
       "notes": "Cuantía mínima anual (con cónyuge a cargo).",
       "quote": "Titular con 65 años procedente de gran invalidez … 16.399,60, 13.291,60, 12.607,00",
-      "location": "Anexo I (cuadro de cuantías mínimas de las pensiones contributivas)"
+      "location": "Anexo (cuadro de cuantías mínimas de las pensiones contributivas)"
     },
     {
       "id": "2014-jub65-gran-invalidez-unipersonal",
@@ -1226,7 +1226,7 @@
       "confidence": "alta",
       "notes": "Cuantía mínima anual (sin cónyuge (unidad económica unipersonal)).",
       "quote": "Titular con 65 años procedente de gran invalidez … 16.399,60, 13.291,60, 12.607,00",
-      "location": "Anexo I (cuadro de cuantías mínimas de las pensiones contributivas)"
+      "location": "Anexo (cuadro de cuantías mínimas de las pensiones contributivas)"
     },
     {
       "id": "2014-jub65-gran-invalidez-conyuge-no-cargo",
@@ -1243,7 +1243,7 @@
       "confidence": "alta",
       "notes": "Cuantía mínima anual (con cónyuge no a cargo).",
       "quote": "Titular con 65 años procedente de gran invalidez … 16.399,60, 13.291,60, 12.607,00",
-      "location": "Anexo I (cuadro de cuantías mínimas de las pensiones contributivas)"
+      "location": "Anexo (cuadro de cuantías mínimas de las pensiones contributivas)"
     },
     {
       "id": "2015-jub65-conyuge-cargo",
@@ -1260,7 +1260,7 @@
       "confidence": "alta",
       "notes": "Cuantía mínima anual (con cónyuge a cargo).",
       "quote": "Titular con sesenta y cinco años … 10.960,60, 8.883,00, 8.426,60",
-      "location": "Anexo I (cuadro de cuantías mínimas de las pensiones contributivas)"
+      "location": "Anexo (cuadro de cuantías mínimas de las pensiones contributivas)"
     },
     {
       "id": "2015-jub65-unipersonal",
@@ -1277,7 +1277,7 @@
       "confidence": "alta",
       "notes": "Cuantía mínima anual (sin cónyuge (unidad económica unipersonal)).",
       "quote": "Titular con sesenta y cinco años … 10.960,60, 8.883,00, 8.426,60",
-      "location": "Anexo I (cuadro de cuantías mínimas de las pensiones contributivas)"
+      "location": "Anexo (cuadro de cuantías mínimas de las pensiones contributivas)"
     },
     {
       "id": "2015-jub65-conyuge-no-cargo",
@@ -1294,7 +1294,7 @@
       "confidence": "alta",
       "notes": "Cuantía mínima anual (con cónyuge no a cargo).",
       "quote": "Titular con sesenta y cinco años … 10.960,60, 8.883,00, 8.426,60",
-      "location": "Anexo I (cuadro de cuantías mínimas de las pensiones contributivas)"
+      "location": "Anexo (cuadro de cuantías mínimas de las pensiones contributivas)"
     },
     {
       "id": "2015-jub-menor65-conyuge-cargo",
@@ -1311,7 +1311,7 @@
       "confidence": "alta",
       "notes": "Cuantía mínima anual (con cónyuge a cargo).",
       "quote": "Titular menor de sesenta y cinco años … 10.273,20, 8.309,00, 7.851,20",
-      "location": "Anexo I (cuadro de cuantías mínimas de las pensiones contributivas)"
+      "location": "Anexo (cuadro de cuantías mínimas de las pensiones contributivas)"
     },
     {
       "id": "2015-jub-menor65-unipersonal",
@@ -1328,7 +1328,7 @@
       "confidence": "alta",
       "notes": "Cuantía mínima anual (sin cónyuge (unidad económica unipersonal)).",
       "quote": "Titular menor de sesenta y cinco años … 10.273,20, 8.309,00, 7.851,20",
-      "location": "Anexo I (cuadro de cuantías mínimas de las pensiones contributivas)"
+      "location": "Anexo (cuadro de cuantías mínimas de las pensiones contributivas)"
     },
     {
       "id": "2015-jub-menor65-conyuge-no-cargo",
@@ -1345,7 +1345,7 @@
       "confidence": "alta",
       "notes": "Cuantía mínima anual (con cónyuge no a cargo).",
       "quote": "Titular menor de sesenta y cinco años … 10.273,20, 8.309,00, 7.851,20",
-      "location": "Anexo I (cuadro de cuantías mínimas de las pensiones contributivas)"
+      "location": "Anexo (cuadro de cuantías mínimas de las pensiones contributivas)"
     },
     {
       "id": "2015-jub65-gran-invalidez-conyuge-cargo",
@@ -1362,7 +1362,7 @@
       "confidence": "alta",
       "notes": "Cuantía mínima anual (con cónyuge a cargo).",
       "quote": "Titular con 65 años procedente de gran invalidez … 16.441,60, 13.325,20, 12.640,60",
-      "location": "Anexo I (cuadro de cuantías mínimas de las pensiones contributivas)"
+      "location": "Anexo (cuadro de cuantías mínimas de las pensiones contributivas)"
     },
     {
       "id": "2015-jub65-gran-invalidez-unipersonal",
@@ -1379,7 +1379,7 @@
       "confidence": "alta",
       "notes": "Cuantía mínima anual (sin cónyuge (unidad económica unipersonal)).",
       "quote": "Titular con 65 años procedente de gran invalidez … 16.441,60, 13.325,20, 12.640,60",
-      "location": "Anexo I (cuadro de cuantías mínimas de las pensiones contributivas)"
+      "location": "Anexo (cuadro de cuantías mínimas de las pensiones contributivas)"
     },
     {
       "id": "2015-jub65-gran-invalidez-conyuge-no-cargo",
@@ -1396,7 +1396,7 @@
       "confidence": "alta",
       "notes": "Cuantía mínima anual (con cónyuge no a cargo).",
       "quote": "Titular con 65 años procedente de gran invalidez … 16.441,60, 13.325,20, 12.640,60",
-      "location": "Anexo I (cuadro de cuantías mínimas de las pensiones contributivas)"
+      "location": "Anexo (cuadro de cuantías mínimas de las pensiones contributivas)"
     },
     {
       "id": "2016-jub65-conyuge-cargo",
@@ -1413,7 +1413,7 @@
       "confidence": "alta",
       "notes": "Cuantía mínima anual (con cónyuge a cargo).",
       "quote": "Titular con sesenta y cinco años … 10.988,60, 8.905,40, 8.449,00",
-      "location": "Anexo I (cuadro de cuantías mínimas de las pensiones contributivas)"
+      "location": "Anexo (cuadro de cuantías mínimas de las pensiones contributivas)"
     },
     {
       "id": "2016-jub65-unipersonal",
@@ -1430,7 +1430,7 @@
       "confidence": "alta",
       "notes": "Cuantía mínima anual (sin cónyuge (unidad económica unipersonal)).",
       "quote": "Titular con sesenta y cinco años … 10.988,60, 8.905,40, 8.449,00",
-      "location": "Anexo I (cuadro de cuantías mínimas de las pensiones contributivas)"
+      "location": "Anexo (cuadro de cuantías mínimas de las pensiones contributivas)"
     },
     {
       "id": "2016-jub65-conyuge-no-cargo",
@@ -1447,7 +1447,7 @@
       "confidence": "alta",
       "notes": "Cuantía mínima anual (con cónyuge no a cargo).",
       "quote": "Titular con sesenta y cinco años … 10.988,60, 8.905,40, 8.449,00",
-      "location": "Anexo I (cuadro de cuantías mínimas de las pensiones contributivas)"
+      "location": "Anexo (cuadro de cuantías mínimas de las pensiones contributivas)"
     },
     {
       "id": "2016-jub-menor65-conyuge-cargo",
@@ -1464,7 +1464,7 @@
       "confidence": "alta",
       "notes": "Cuantía mínima anual (con cónyuge a cargo).",
       "quote": "Titular menor de sesenta y cinco años … 10.299,80, 8.330,00, 7.872,20",
-      "location": "Anexo I (cuadro de cuantías mínimas de las pensiones contributivas)"
+      "location": "Anexo (cuadro de cuantías mínimas de las pensiones contributivas)"
     },
     {
       "id": "2016-jub-menor65-unipersonal",
@@ -1481,7 +1481,7 @@
       "confidence": "alta",
       "notes": "Cuantía mínima anual (sin cónyuge (unidad económica unipersonal)).",
       "quote": "Titular menor de sesenta y cinco años … 10.299,80, 8.330,00, 7.872,20",
-      "location": "Anexo I (cuadro de cuantías mínimas de las pensiones contributivas)"
+      "location": "Anexo (cuadro de cuantías mínimas de las pensiones contributivas)"
     },
     {
       "id": "2016-jub-menor65-conyuge-no-cargo",
@@ -1498,7 +1498,7 @@
       "confidence": "alta",
       "notes": "Cuantía mínima anual (con cónyuge no a cargo).",
       "quote": "Titular menor de sesenta y cinco años … 10.299,80, 8.330,00, 7.872,20",
-      "location": "Anexo I (cuadro de cuantías mínimas de las pensiones contributivas)"
+      "location": "Anexo (cuadro de cuantías mínimas de las pensiones contributivas)"
     },
     {
       "id": "2016-jub65-gran-invalidez-conyuge-cargo",
@@ -1515,7 +1515,7 @@
       "confidence": "alta",
       "notes": "Cuantía mínima anual (con cónyuge a cargo).",
       "quote": "Titular con sesenta y cinco años procedente de gran invalidez … 16.483,60, 13.358,80, 12.674,20",
-      "location": "Anexo I (cuadro de cuantías mínimas de las pensiones contributivas)"
+      "location": "Anexo (cuadro de cuantías mínimas de las pensiones contributivas)"
     },
     {
       "id": "2016-jub65-gran-invalidez-unipersonal",
@@ -1532,7 +1532,7 @@
       "confidence": "alta",
       "notes": "Cuantía mínima anual (sin cónyuge (unidad económica unipersonal)).",
       "quote": "Titular con sesenta y cinco años procedente de gran invalidez … 16.483,60, 13.358,80, 12.674,20",
-      "location": "Anexo I (cuadro de cuantías mínimas de las pensiones contributivas)"
+      "location": "Anexo (cuadro de cuantías mínimas de las pensiones contributivas)"
     },
     {
       "id": "2016-jub65-gran-invalidez-conyuge-no-cargo",
@@ -1549,7 +1549,7 @@
       "confidence": "alta",
       "notes": "Cuantía mínima anual (con cónyuge no a cargo).",
       "quote": "Titular con sesenta y cinco años procedente de gran invalidez … 16.483,60, 13.358,80, 12.674,20",
-      "location": "Anexo I (cuadro de cuantías mínimas de las pensiones contributivas)"
+      "location": "Anexo (cuadro de cuantías mínimas de las pensiones contributivas)"
     },
     {
       "id": "2017-jub65-conyuge-cargo",
@@ -2025,7 +2025,7 @@
       "confidence": "alta",
       "notes": "Cuantía mínima anual (con cónyuge a cargo).",
       "quote": "Titular con sesenta y cinco años. … 11.807,60, 9.569,00, 9.081,80",
-      "location": "Anexo I (cuadro de cuantías mínimas de las pensiones contributivas)"
+      "location": "Anexo (cuadro de cuantías mínimas de las pensiones contributivas)"
     },
     {
       "id": "2020-jub65-unipersonal",
@@ -2042,7 +2042,7 @@
       "confidence": "alta",
       "notes": "Cuantía mínima anual (sin cónyuge (unidad económica unipersonal)).",
       "quote": "Titular con sesenta y cinco años. … 11.807,60, 9.569,00, 9.081,80",
-      "location": "Anexo I (cuadro de cuantías mínimas de las pensiones contributivas)"
+      "location": "Anexo (cuadro de cuantías mínimas de las pensiones contributivas)"
     },
     {
       "id": "2020-jub65-conyuge-no-cargo",
@@ -2059,7 +2059,7 @@
       "confidence": "alta",
       "notes": "Cuantía mínima anual (con cónyuge no a cargo).",
       "quote": "Titular con sesenta y cinco años. … 11.807,60, 9.569,00, 9.081,80",
-      "location": "Anexo I (cuadro de cuantías mínimas de las pensiones contributivas)"
+      "location": "Anexo (cuadro de cuantías mínimas de las pensiones contributivas)"
     },
     {
       "id": "2020-jub-menor65-conyuge-cargo",
@@ -2076,7 +2076,7 @@
       "confidence": "alta",
       "notes": "Cuantía mínima anual (con cónyuge a cargo).",
       "quote": "Titular menor de sesenta y cinco años. … 11.069,80, 8.953,00, 8.461,60",
-      "location": "Anexo I (cuadro de cuantías mínimas de las pensiones contributivas)"
+      "location": "Anexo (cuadro de cuantías mínimas de las pensiones contributivas)"
     },
     {
       "id": "2020-jub-menor65-unipersonal",
@@ -2093,7 +2093,7 @@
       "confidence": "alta",
       "notes": "Cuantía mínima anual (sin cónyuge (unidad económica unipersonal)).",
       "quote": "Titular menor de sesenta y cinco años. … 11.069,80, 8.953,00, 8.461,60",
-      "location": "Anexo I (cuadro de cuantías mínimas de las pensiones contributivas)"
+      "location": "Anexo (cuadro de cuantías mínimas de las pensiones contributivas)"
     },
     {
       "id": "2020-jub-menor65-conyuge-no-cargo",
@@ -2110,7 +2110,7 @@
       "confidence": "alta",
       "notes": "Cuantía mínima anual (con cónyuge no a cargo).",
       "quote": "Titular menor de sesenta y cinco años. … 11.069,80, 8.953,00, 8.461,60",
-      "location": "Anexo I (cuadro de cuantías mínimas de las pensiones contributivas)"
+      "location": "Anexo (cuadro de cuantías mínimas de las pensiones contributivas)"
     },
     {
       "id": "2020-jub65-gran-invalidez-conyuge-cargo",
@@ -2127,7 +2127,7 @@
       "confidence": "alta",
       "notes": "Cuantía mínima anual (con cónyuge a cargo).",
       "quote": "Titular con sesenta y cinco años procedente de gran invalidez. … 17.711,40, 14.354,20, 13.623,40",
-      "location": "Anexo I (cuadro de cuantías mínimas de las pensiones contributivas)"
+      "location": "Anexo (cuadro de cuantías mínimas de las pensiones contributivas)"
     },
     {
       "id": "2020-jub65-gran-invalidez-unipersonal",
@@ -2144,7 +2144,7 @@
       "confidence": "alta",
       "notes": "Cuantía mínima anual (sin cónyuge (unidad económica unipersonal)).",
       "quote": "Titular con sesenta y cinco años procedente de gran invalidez. … 17.711,40, 14.354,20, 13.623,40",
-      "location": "Anexo I (cuadro de cuantías mínimas de las pensiones contributivas)"
+      "location": "Anexo (cuadro de cuantías mínimas de las pensiones contributivas)"
     },
     {
       "id": "2020-jub65-gran-invalidez-conyuge-no-cargo",
@@ -2161,7 +2161,7 @@
       "confidence": "alta",
       "notes": "Cuantía mínima anual (con cónyuge no a cargo).",
       "quote": "Titular con sesenta y cinco años procedente de gran invalidez. … 17.711,40, 14.354,20, 13.623,40",
-      "location": "Anexo I (cuadro de cuantías mínimas de las pensiones contributivas)"
+      "location": "Anexo (cuadro de cuantías mínimas de las pensiones contributivas)"
     },
     {
       "id": "2021-jub65-conyuge-cargo",

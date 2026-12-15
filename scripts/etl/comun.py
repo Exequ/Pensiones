@@ -39,6 +39,26 @@ def titulo(doc_id):
     return re.sub(r'\s+', ' ', m.group(1)).strip()
 
 
+_UBICACIONES_RC4 = None
+_UBICACIONES_RC4_NOTAS = None
+
+
+def ubicacion(doc_id, fichero, defecto):
+    """Fase RC4: ubicación exacta de la cita (`entradas/ubicaciones_rc4.json`) o, si la norma no consta, la `defecto`."""
+    global _UBICACIONES_RC4, _UBICACIONES_RC4_NOTAS
+    if _UBICACIONES_RC4 is None:
+        with open(os.path.join(os.path.dirname(__file__), 'entradas', 'ubicaciones_rc4.json'), encoding='utf-8') as f:
+            j = json.load(f)
+        _UBICACIONES_RC4, _UBICACIONES_RC4_NOTAS = j['ubicaciones'], j.get('notas', {})
+    return _UBICACIONES_RC4.get(doc_id, {}).get(fichero, defecto)
+
+
+def nota_rc4(fichero, id_, defecto=None):
+    """Fase RC4: nota de vigencia de `entradas/ubicaciones_rc4.json` (sección «notas») o `defecto`."""
+    ubicacion('', '', None)  # carga el fichero
+    return (_UBICACIONES_RC4_NOTAS or {}).get(fichero, {}).get(id_, defecto)
+
+
 def url_boe(doc_id):
     return f'https://www.boe.es/buscar/doc.php?id={doc_id}'
 
