@@ -71,12 +71,24 @@ rev_datos = []
 bru = {}
 bru.update(brutos('revalorizacion-2000-2012.json', 'revalorizacion-general'))
 bru.update(brutos('revalorizacion-2013-2026.json', 'revalorizacion-general'))
+Q_2012 = ('Las pensiones abonadas por el sistema de la Seguridad Social, en su modalidad contributiva, así como de Clases Pasivas del Estado, '
+          'experimentarán en 2012 un incremento del 1 por ciento')
+NOTA_2012 = ('Incremento general de las pensiones contributivas del sistema de la Seguridad Social en 2012: 1 %. Lo fija el art. 5.1 del Real Decreto-ley 20/2011, '
+             'que prorroga la Ley 39/2010 de PGE hasta la aprobación de los presupuestos de 2012 y exceptúa del incremento (art. 5.4.a) las pensiones que superan el límite '
+             'de percepción del anexo I; la Ley 2/2012 de PGE para 2012 (art. 42.Uno) mantiene el 1 % «establecido en el artículo 5» del Real Decreto-ley. '
+             'El Real Decreto-ley 28/2012 (art. 2.Uno) dejó sin efecto para 2012 la actualización de las pensiones prevista en el apartado 1.2 del art. 48 de la Ley General de la Seguridad Social. '
+             'Comprobado en el texto oficial el 2026-12-15 (fase RC3).')
 Q_2026 = 'se revalorizarán en 2026 con carácter general el 2,7 por ciento respecto del importe que tuvieran a 31 de diciembre de 2025'
 for y in range(2000, 2027):
     if y == 2026 and Q_2026 in re.sub(r'\s+', ' ', texto('BOE-A-2026-2548')):
         # Consulta actuarial del 9-12-2026 (B41): el valor de 2026 lo fija con rango de ley el art. 2.1 del RDL 3/2026; el RD 241/2026 lo aplica.
         rev_datos.append(dato(2026, 2.7, '%', fuente('BOE-A-2026-2548'), Q_2026, 'Artículo 2.1',
                               'Incremento general de las pensiones contributivas del sistema de la Seguridad Social. El valor lo fija con rango de ley el art. 2.1 del Real Decreto-ley 3/2026; el Real Decreto 241/2026 (BOE-A-2026-6977, art. 3.1) lo aplica. Consulta actuarial del 9-12-2026 (B41).'))
+    elif y == 2012 and Q_2012 in texto('BOE-A-2011-20638'):
+        # Fase RC3: el texto del RDL 20/2011 (descargado en la fase RC2, data-raw/boe/LEEME-rc2.txt) enuncia el 1 % de 2012.
+        d2012 = dato(2012, 1, '%', fuente('BOE-A-2011-20638'), Q_2012, 'Artículo 5.1', NOTA_2012)
+        d2012['fetchedAt'] = '2026-12-15'
+        rev_datos.append(d2012)
     elif y in REV:
         d, v, q, loc = REV[y]
         extra = ''
@@ -93,7 +105,7 @@ for y in range(2000, 2027):
     else:
         PEND.append(('Revalorización general %d' % y, 'BOE', 'No se localizó el porcentaje en las normas descargadas.'))
 fusionar('parametros', 'revalorizacion-general', rev_datos, 'Revalorización general anual de las pensiones contributivas',
-         'Porcentaje de incremento de las pensiones contributivas del sistema de la Seguridad Social fijado cada año. Años 2000-2004 y 2013 recogidos con cita literal verificada contra el documento. El de 2011 es 0 % por la suspensión de la revalorización del Real Decreto-ley 8/2010, con sus excepciones. Sin dato de 2012.')
+         'Porcentaje de incremento de las pensiones contributivas del sistema de la Seguridad Social fijado cada año. Años 2000-2004 y 2013 recogidos con cita literal verificada contra el documento. El de 2011 es 0 % por la suspensión de la revalorización del Real Decreto-ley 8/2010, con sus excepciones. El de 2012 es el 1 % del artículo 5.1 del Real Decreto-ley 20/2011.')
 
 # ---------------- pensión máxima ----------------
 PM = {}

@@ -317,12 +317,13 @@ describe('recálculo desde /data de las cifras de la parte A (parámetros)', () 
     }
   });
 
-  it('n.º 28: la serie de revalorización general no tiene 2012 (2011 se registra como 0 % desde la consulta del 9-12-2026)', () => {
+  it('n.º 28: la serie de revalorización general está completa de 2000 a 2026 (2011 es 0 % desde la consulta del 9-12-2026; 2012, 1 % del RDL 20/2011, art. 5.1, desde la fase RC3)', () => {
     const rev = parametro('revalorizacion-general');
     const faltan = Array.from({ length: 27 }, (_, i) => 2000 + i).filter(
       (a) => !rev.has(String(a)),
     );
-    expect(faltan).toEqual([2012]);
+    expect(faltan).toEqual([]);
+    expect(v(rev, '2012')).toBe(1);
   });
 });
 
