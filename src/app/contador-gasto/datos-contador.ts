@@ -83,6 +83,17 @@ export interface DatosContador {
   readonly otan: { readonly anio: number; readonly millones: number; readonly dato: Dato };
   /** Subfunciones de I+D con su rótulo de la fuente (para la definición de la partida). */
   readonly subfuncionesIdi: readonly { readonly codigo: string; readonly rotulo: string }[];
+  /**
+   * Importes de I+D (millones de euros, año de la partida I+D) que están también dentro de otras
+   * partidas (sanidad, educación, defensa) y el de la investigación básica, que solo cuenta en I+D.
+   */
+  readonly idiEnOtrasPartidas: {
+    readonly anio: number;
+    readonly sanidad: number;
+    readonly educacion: number;
+    readonly defensa: number;
+    readonly basica: number;
+  };
 }
 
 /**
@@ -210,6 +221,13 @@ export const datosContador = memorizar((): DatosContador => {
     return suma + p.valor;
   }, 0);
 
+  const importeIdi = (codigo: string): number => {
+    const sub = idi.find((x) => x.codigo === codigo);
+    const punto = sub?.puntos.find((x) => x.anio === anioIdi);
+    if (punto === undefined) throw new Error(`Falta ${codigo} en ${anioIdi}`);
+    return punto.valor;
+  };
+
   const partidas: readonly Partida[] = [
     pensiones,
     cofogPartida(
@@ -288,6 +306,13 @@ export const datosContador = memorizar((): DatosContador => {
       otanPensiones: texto(grupos, DEFINICIONES.otanPensiones),
     },
     otan: { anio: Number(otanCifra.period), millones: otanCifra.value, dato: otanDato },
+    idiEnOtrasPartidas: {
+      anio: anioIdi,
+      sanidad: importeIdi('GF0705'),
+      educacion: importeIdi('GF0907'),
+      defensa: importeIdi('GF0204'),
+      basica: importeIdi('GF0104'),
+    },
     subfuncionesIdi: idi.map((s) => ({ codigo: codigoLegible(s.codigo), rotulo: s.rotulo })),
   };
 });

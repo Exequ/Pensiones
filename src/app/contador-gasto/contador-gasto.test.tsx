@@ -16,6 +16,7 @@ import { App } from '../../App';
 import { eurosPorSegundo, gastoDesdeInicioDeMes } from '../../engine/contador-gasto';
 import { formatearEuros, formatearNumero } from '../../engine/formato';
 import { esperarDiferidos } from '../../test/diferidos';
+import { INTERVALO_NORMAL_MS, INTERVALO_REDUCIDO_MS, intervaloActualizacion } from './useAhora';
 import {
   comprobarObligatorias,
   datosContador,
@@ -156,7 +157,7 @@ describe('contador de gasto de la portada (fase RCG)', () => {
       const fila = seccion.querySelector<HTMLElement>(`li[data-partida="${p.id}"]`)!;
       const cifra = fila.querySelector<HTMLElement>('.contador-cifra')!;
       expect(cifra.getAttribute('aria-hidden')).toBe('true');
-      expect(cifra.textContent).toBe(
+      expect(cifra.getAttribute('data-valor')).toBe(
         formatearEuros(Math.floor(gastoDesdeInicioDeMes(p.gastoAnualMillones, p.anio, AHORA))),
       );
       expect(fila.querySelector('.contador-ritmo')?.textContent).toBe(
@@ -204,5 +205,34 @@ describe('contador de gasto de la portada (fase RCG)', () => {
     expect(veredictosEn(texto)).toEqual([]);
     expect(relativizacionEn(texto).map((h) => h.contexto)).toEqual([]);
     expect(frasesMetaEn(texto).map((h) => h.contexto)).toEqual([]);
+  }, 60000);
+});
+
+describe('ritmo de actualización y animación (fase RCG2)', () => {
+  it('se actualiza cada cinco segundos y cada diez con movimiento reducido', () => {
+    expect(INTERVALO_NORMAL_MS).toBe(5000);
+    expect(INTERVALO_REDUCIDO_MS).toBe(10_000);
+    expect(intervaloActualizacion(false)).toBe(INTERVALO_NORMAL_MS);
+    expect(intervaloActualizacion(true)).toBe(INTERVALO_REDUCIDO_MS);
+  });
+
+  it('cada cifra son dígitos en tiras 0-9 con separadores fijos, sin animación al pintar', async () => {
+    const seccion = await bloque();
+    const cifra = seccion.querySelector<HTMLElement>('[data-contador="pensiones"]')!;
+    const texto = cifra.getAttribute('data-valor')!;
+    expect(cifra.querySelectorAll('.rodillo-ventana')).toHaveLength(
+      texto.replace(/\D/g, '').length,
+    );
+    expect(cifra.querySelector('.rodillo-fijo')?.textContent).toBe('.');
+    expect(typeof cifra.getAnimations === 'function' ? cifra.getAnimations() : []).toHaveLength(0);
+  }, 60000);
+
+  it('el desplegable explica que I+D se solapa con otras partidas, con sus importes', async () => {
+    const seccion = await bloque();
+    const { idiEnOtrasPartidas: s } = datosContador();
+    const texto = seccion.textContent;
+    expect(texto).toContain('Las filas se solapan y no se suman');
+    expect(texto).toContain(formatearNumero(s.sanidad, { decimales: 0 }));
+    expect(texto).toContain(formatearNumero(s.defensa, { decimales: 0 }));
   }, 60000);
 });

@@ -41,7 +41,9 @@ async function axe(page: Page, incluir: string): Promise<string[]> {
 
 /** Euros que enseña la cifra de una partida, como número. */
 async function cifra(page: Page, id: string): Promise<number> {
-  const texto = await page.locator(`[data-contador="${id}"]`).evaluate((e) => e.textContent);
+  const texto = await page
+    .locator(`[data-contador="${id}"]`)
+    .evaluate((e) => e.getAttribute('data-valor') ?? '');
   return Number(texto.replace(/[^\d]/g, ''));
 }
 
@@ -79,7 +81,7 @@ test.describe('portada: contador de gasto público (fase RCG)', () => {
     await expect(filas).toHaveCount(7);
     for (let i = 0; i < 7; i++) {
       const fila = filas.nth(i);
-      await expect(fila.locator('.contador-cifra')).toHaveText(/^[\d.]+\s€$/);
+      await expect(fila.locator('.contador-cifra')).toHaveAttribute('data-valor', /^[\d.]+\s€$/);
       await expect(fila.locator('.contador-cifra')).toHaveAttribute('aria-hidden', 'true');
       await expect(fila.locator('.contador-ritmo')).toHaveText(
         /^[\d.]+ euros por segundo, al ritmo de \d{4}$/,
@@ -108,17 +110,52 @@ test.describe('portada: contador de gasto público (fase RCG)', () => {
     await expect(bloque.locator('details')).not.toHaveAttribute('open', '');
   });
 
-  test('la cifra crece cada segundo al ritmo que dice el texto', async ({ page }) => {
+  test('la cifra crece cada cinco segundos al ritmo que dice el texto', async ({ page }) => {
     await abrirPortada(page);
     for (const id of IDS) {
       const antes = await cifra(page, id);
       const r = await ritmo(page, id);
-      await page.clock.runFor(3000);
+      await page.clock.runFor(5000);
       const despues = await cifra(page, id);
-      // Tres segundos al ritmo mostrado; el ritmo del texto va redondeado a euros y la cifra al euro.
-      expect(despues - antes, id).toBeGreaterThanOrEqual(3 * r - 3 * 0.5 - 1);
-      expect(despues - antes, id).toBeLessThanOrEqual(3 * r + 3 * 0.5 + 1);
+      // Cinco segundos al ritmo mostrado; el ritmo del texto va redondeado a euros y la cifra al euro.
+      expect(despues - antes, id).toBeGreaterThanOrEqual(5 * r - 5 * 0.5 - 1);
+      expect(despues - antes, id).toBeLessThanOrEqual(5 * r + 5 * 0.5 + 1);
     }
+  });
+
+  test('tras avanzar cinco segundos cambia el valor y no antes', async ({ page }) => {
+    await abrirPortada(page);
+    const antes = await cifra(page, 'pensiones');
+    await page.clock.runFor(4000);
+    expect(await cifra(page, 'pensiones')).toBe(antes);
+    await page.clock.runFor(1000);
+    expect(await cifra(page, 'pensiones')).toBeGreaterThan(antes);
+  });
+
+  test('con movimiento normal los dígitos que cambian ruedan; con movimiento reducido no hay animaciones', async ({
+    page,
+  }) => {
+    await abrirPortada(page);
+    await page.clock.runFor(5000);
+    const animaciones = await page.evaluate(
+      () =>
+        document.querySelector('section.contador')?.getAnimations({ subtree: true }).length ?? 0,
+    );
+    expect(animaciones).toBeGreaterThan(0);
+    await page.emulateMedia({ reducedMotion: 'reduce' });
+    await page.reload();
+    await esperarPagina(page);
+    await page.clock.runFor(30_000);
+    const reducido = await page.evaluate(() => document.getAnimations().length);
+    expect(reducido).toBe(0);
+    const transiciones = await page.evaluate(() =>
+      [...document.querySelectorAll('section.contador *')].some((e) =>
+        getComputedStyle(e)
+          .transitionDuration.split(',')
+          .some((d) => parseFloat(d) > 0),
+      ),
+    );
+    expect(transiciones).toBe(false);
   });
 
   test('se detiene con la pestaña oculta y recupera el valor del reloj al volver', async ({
@@ -141,6 +178,8 @@ test.describe('portada: contador de gasto público (fase RCG)', () => {
     await page.clock.runFor(5000);
     expect(await cifra(page, 'pensiones')).toBe(a);
     await ocultar(true);
+    // Al volver salta al valor actual sin animar el recorrido.
+    expect(await page.evaluate(() => document.getAnimations().length)).toBe(0);
     const b = await cifra(page, 'pensiones');
     expect(b - a).toBeGreaterThanOrEqual(5 * (await ritmo(page, 'pensiones')) - 10);
   });
@@ -201,6 +240,7 @@ test.describe('portada: contador de gasto público (fase RCG)', () => {
     }
     await expect(plegable).toContainText('lo contaría dos veces');
     await expect(plegable).toContainText('OTAN');
+    await expect(plegable).toContainText('Las filas se solapan y no se suman');
   });
 
   for (const ancho of [1360, 768, 390, 360]) {
