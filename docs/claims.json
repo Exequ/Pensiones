@@ -11247,8 +11247,8 @@
     },
     {
       "id": "web-portada-rm-proyeccion",
-      "texto": "0,34 % y 5,53 % del PIB: lo que faltaría para pagar las pensiones de la Seguridad Social solo con cotizaciones en 2025 y en 2050, según la proyección de la web con la ley actual (modelo M4). Perímetro más estrecho que el de la primera cifra: sin Clases Pasivas ni bajas y con el MEI en las cotizaciones; en 2050, sobre el PIB aproximado del modelo. Escenario base: salarios reales que crecen un 1 % al año y precios un 2 %.",
-      "ubicacion": "Portada: bloque «Lo esencial» (fase RM): cuarta cifra, conclusión y desplegable «Por qué lo decimos»",
+      "texto": "5,20 puntos del PIB más en 2050 que en 2025: lo que la proyección de la web, con la ley actual, añade a la diferencia entre cotizaciones y pensiones de la Seguridad Social (cálculo de la web, modelo M4). Se muestra el aumento y no el nivel de cada año porque el perímetro de M4 no es el de la primera cifra: M4 compara las cotizaciones sociales totales de la Seguridad Social, con el MEI, con el gasto en pensiones de la Seguridad Social, sin Clases Pasivas, y en 2050 divide por el PIB aproximado del modelo. Escenario base: salarios reales que crecen un 1 % al año y precios un 2 %.",
+      "ubicacion": "Portada: bloque «Lo esencial» (fases RM y RM3): cuarta cifra y desplegable «Por qué lo decimos» (Hipótesis de la proyección)",
       "datos": ["proyecciones/m4-escenarios.json#m4-escenarios"],
       "fuentes": [
         {
@@ -11260,11 +11260,11 @@
       "fetchedAt": "2026-12-15",
       "estado": "verificada",
       "revisionActuarial": "no-requiere",
-      "notas": "Columna saldo_cot_pens_pct_pib de m4-escenarios: fila observada de 2025 (−0,338 % del PIB del INE) y escenario base en 2050 (−5,534 % del PIB aproximado de M4). Es la medida «cotizaciones menos pensiones» de «Proyecciones»."
+      "notas": "Fase RM3: aumento = (−saldo_cot_pens_pct_pib de 2050 del escenario base de m4-escenarios) − (−saldo_cot_pens_pct_pib de la fila observada de 2025) = 5,534 − 0,338 = 5,196 puntos del PIB, redondeado a 5,20; se calcula en src/engine/mensaje-central.ts (aumentoDeLaDiferencia). El bloque ya no muestra el nivel de 2025 ni el de 2050: el de 2025 (0,34 % del PIB) es un cálculo de M4 con cotizaciones sociales totales frente a gasto en pensiones, y no es comparable con la brecha contributiva de la primera cifra (3,40 % del PIB). Perímetro de M4 comprobado en modelos/m4/m4_financiero.py (DatosM4: «1. COTIZACIONES SOCIALES» y «SUMA DE PENSIONES» de la ejecución del presupuesto de la Seguridad Social); consulta abierta al chat de modelos en docs/PENDIENTE_DATOS.md."
     },
     {
       "id": "web-portada-rm-conclusion",
-      "texto": "Conclusión de la web: con la ley actual, el sistema no se paga con sus cotizaciones: en 2025 cubren el 75,0 % del gasto contributivo. Según la proyección de la web, la diferencia entre cotizaciones y pensiones de la Seguridad Social crece del 0,34 % del PIB en 2025 al 5,53 % en 2050. Cubrirla exige más cotizaciones u otros ingresos, menos gasto en prestaciones o más dinero del Estado. Criterio: el sistema se paga con sus cotizaciones si las que dan derecho a prestaciones alcanzan para el gasto en prestaciones contributivas del mismo año.",
+      "texto": "Conclusión de la web: con la ley actual, el sistema no se paga con sus cotizaciones: en 2025 cubren el 75,0 % del gasto contributivo. Según la proyección de la web, la diferencia entre cotizaciones y pensiones de la Seguridad Social aumenta 5,20 puntos del PIB hasta 2050. Cubrirla exige más cotizaciones u otros ingresos, menos gasto en prestaciones o más dinero del Estado. Criterio: el sistema se paga con sus cotizaciones si las que dan derecho a prestaciones alcanzan para el gasto en prestaciones contributivas del mismo año.",
       "ubicacion": "Portada: bloque «Lo esencial» (fase RM): conclusión",
       "datos": [
         "sistema/clases-pasivas-estado.json#pensiones-clases-pasivas-2025",
@@ -11291,7 +11291,7 @@
       "fetchedAt": "2026-12-15",
       "estado": "verificada",
       "revisionActuarial": "no-requiere",
-      "notas": "Conclusión propia del bloque, con su criterio escrito al lado (decisión del usuario del 14-12-2026). La última frase es aritmética: con gasto mayor que cotizaciones, la diferencia solo se cierra con más ingresos, menos gasto o aportaciones del Estado; no propone ninguna medida concreta."
+      "notas": "Conclusión propia del bloque, con su criterio escrito al lado (decisión del usuario del 14-12-2026). La última frase es aritmética: con gasto mayor que cotizaciones, la diferencia solo se cierra con más ingresos, menos gasto o aportaciones del Estado; no propone ninguna medida concreta. Fase RM3: la segunda frase de la proyección da solo el aumento (5,20 puntos del PIB hasta 2050), como la cuarta cifra, para no mezclar el perímetro de M4 con el de la brecha contributiva."
     },
     {
       "id": "web-mitos-rm-resto-brecha",

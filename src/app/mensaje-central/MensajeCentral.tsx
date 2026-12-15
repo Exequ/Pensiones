@@ -56,9 +56,8 @@ export default function MensajeCentral() {
   const { brecha: br, reformas: rf, cobrado: cc, proyeccion: pr, citas } = d;
   const pct2 = (v: number) => formatearPorcentaje(v, { decimales: 2 });
   const faltan = br.importe > 0;
-  const deficitObservado = -pr.saldoObservado;
-  const deficitFinal = -pr.saldoFinal;
-  const crece = deficitFinal > deficitObservado;
+  const crece = pr.aumento > 0;
+  const aumento = decimal2(Math.abs(pr.aumento));
   const descuento = formatearPorcentaje(cc.descuento, { maxDecimales: 2 });
 
   return (
@@ -123,17 +122,12 @@ export default function MensajeCentral() {
         </li>
 
         <li className="esencial-cifra">
-          <p className="esencial-numero">
-            {pct2(deficitObservado)} y {pct2(deficitFinal)}
-          </p>
+          <p className="esencial-numero">{aumento}</p>
           <p className="esencial-texto">
-            del PIB: lo que faltaría para pagar las pensiones de la Seguridad Social solo con
-            cotizaciones en {pr.anioObservado} y en {pr.anioFinal}, según la proyección de la web
-            con la ley actual (modelo {pr.modelo}).
-          </p>
-          <p className="esencial-aviso">
-            Perímetro más estrecho que el de la primera cifra: sin Clases Pasivas ni bajas y con el
-            MEI en las cotizaciones; en {pr.anioFinal}, sobre el PIB aproximado del modelo.
+            puntos del PIB {crece ? 'más' : 'menos'} en {pr.anioFinal} que en {pr.anioObservado}: lo
+            que la proyección de la web, con la ley actual, {crece ? 'añade a' : 'quita de'} la
+            diferencia entre cotizaciones y pensiones de la Seguridad Social (cálculo de la web,
+            modelo {pr.modelo}).
           </p>
           <p className="esencial-enlace">
             <Link to="/proyecciones">La proyección, en «Proyecciones»</Link>
@@ -148,9 +142,7 @@ export default function MensajeCentral() {
           {faltan
             ? `con la ley actual, el sistema no se paga con sus cotizaciones: en ${String(br.anio)} cubren el ${formatearPorcentaje(br.cobertura, { decimales: 1 })} del gasto contributivo.`
             : `en ${String(br.anio)}, las cotizaciones cubren el gasto contributivo.`}{' '}
-          {crece
-            ? `Según la proyección de la web, la diferencia entre cotizaciones y pensiones de la Seguridad Social crece del ${pct2(deficitObservado)} del PIB en ${String(pr.anioObservado)} al ${pct2(deficitFinal)} en ${String(pr.anioFinal)}.`
-            : `Según la proyección de la web, la diferencia entre cotizaciones y pensiones de la Seguridad Social pasa del ${pct2(deficitObservado)} del PIB en ${String(pr.anioObservado)} al ${pct2(deficitFinal)} en ${String(pr.anioFinal)}.`}{' '}
+          {`Según la proyección de la web, la diferencia entre cotizaciones y pensiones de la Seguridad Social ${crece ? 'aumenta' : 'disminuye'} ${aumento} puntos del PIB hasta ${String(pr.anioFinal)}.`}{' '}
           Cubrirla exige más cotizaciones u otros ingresos, menos gasto en prestaciones o más dinero
           del Estado.
         </p>
@@ -197,6 +189,16 @@ export default function MensajeCentral() {
           Modelo {pr.modelo} de la web, escenario base: ley actual congelada, salarios reales que
           crecen un {formatearPorcentaje(pr.g, { maxDecimales: 2 })} al año y precios un{' '}
           {formatearPorcentaje(pr.ipc, { maxDecimales: 2 })}; es una proyección, no una previsión.
+        </p>
+        <p>
+          Se muestra el aumento de la diferencia y no su nivel en cada año porque el perímetro de{' '}
+          {pr.modelo} no es el de la primera cifra. {pr.modelo} compara las cotizaciones sociales
+          totales de la Seguridad Social, con el MEI, con el gasto en pensiones de la Seguridad
+          Social, sin Clases Pasivas; la primera cifra compara las cotizaciones que dan derecho a
+          prestaciones, sin el MEI, con el gasto en pensiones y en otras prestaciones contributivas,
+          con Clases Pasivas. Además, en {pr.anioFinal} {pr.modelo} divide por el PIB aproximado del
+          modelo, no por el del INE. Por eso el bloque muestra lo que la proyección añade a la
+          diferencia de {pr.anioObservado} y no los niveles.
         </p>
         <SourceLine
           datos={[

@@ -59,3 +59,18 @@ export function reformasDesde(normas: readonly Norma[], idInicio: string): Recue
     .sort((a, b) => a.fecha.localeCompare(b.fecha));
   return { desde: Number(inicio.fecha.slice(0, 4)), normas: elegidas };
 }
+
+/**
+ * Aumento de la diferencia entre cotizaciones y pensiones de la Seguridad Social entre dos años de la
+ * salida de M4 (fase RM3), en puntos del PIB. Los saldos son «cotizaciones menos pensiones» en fracción
+ * del PIB (negativo si las pensiones superan a las cotizaciones); la diferencia es el saldo cambiado de
+ * signo. Positivo si la diferencia crece entre el año observado y el último año de la proyección. Se
+ * muestra el aumento y no el nivel de cada año porque el perímetro de M4 no es el de la brecha
+ * contributiva y el PIB del último año es el aproximado del modelo.
+ */
+export function aumentoDeLaDiferencia(saldoObservado: number, saldoFinal: number): number {
+  if (!Number.isFinite(saldoObservado) || !Number.isFinite(saldoFinal)) {
+    throw new Error('Los saldos de M4 no son numéricos');
+  }
+  return (saldoObservado - saldoFinal) * 100;
+}

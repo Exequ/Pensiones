@@ -2,7 +2,7 @@
  * Datos del bloque «Lo esencial» de la portada (fase RM). Reutiliza los cálculos de otras páginas para
  * que cada cifra sea la misma que allí: la brecha contributiva de la tarjeta del déficit de «Mitos y
  * realidades» (fase RM2b), el cociente cobrado/cotizado de M7 de la tarjeta de los jubilados, la
- * cronología de «Reformas» y la salida de M4 en el escenario base de «Proyecciones». Solo lee, valida
+ * cronología de «Reformas» y el aumento de la salida de M4 en el escenario base de «Proyecciones». Solo lee, valida
  * y elige; los recuentos están en `src/engine/mensaje-central.ts`. Se carga con el bloque, de forma
  * diferida, para no engordar la carga inicial de la portada.
  */
@@ -16,7 +16,7 @@ import {
   Dato,
   type Dato as DatoTipo,
 } from '../../engine/esquema-datos';
-import { reformasDesde } from '../../engine/mensaje-central';
+import { aumentoDeLaDiferencia, reformasDesde } from '../../engine/mensaje-central';
 import { memorizar } from '../../modules/historico/cargar';
 import { datosJubilados, type Rango } from '../../modules/mitos-y-realidades/datos-jubilados';
 import { datosBrecha } from '../../modules/mitos-y-realidades/datos-brecha';
@@ -65,6 +65,11 @@ export interface DatosMensajeCentral {
     /** Último año de la proyección y su saldo (fracción del PIB aproximado del modelo). */
     readonly anioFinal: number;
     readonly saldoFinal: number;
+    /**
+     * Aumento de la diferencia entre cotizaciones y pensiones entre el año observado y el último de la
+     * proyección, en puntos del PIB (fase RM3). Es la única cifra de M4 que se ve en el bloque.
+     */
+    readonly aumento: number;
     /** Crecimiento real de los salarios y de los precios del escenario base (fracciones). */
     readonly g: number;
     readonly ipc: number;
@@ -175,6 +180,7 @@ export const datosMensajeCentral = memorizar((): DatosMensajeCentral => {
       saldoObservado: saldoObservado / 100,
       anioFinal: Number(ultima[iAnio]),
       saldoFinal: Number(ultima[iSaldo]) / 100,
+      aumento: aumentoDeLaDiferencia(saldoObservado / 100, Number(ultima[iSaldo]) / 100),
       g: base.g,
       ipc: base.ipc,
       datos: [datoM4],

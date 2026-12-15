@@ -15,9 +15,12 @@ import { relativizacionEn } from '../../../scripts/lib/relativizacion.ts';
 import { valoracionesEn, veredictosEn } from '../../../scripts/lib/valoraciones.ts';
 import { App } from '../../App';
 import { ArchivoDatos, ArchivoProyeccion } from '../../engine/esquema-datos';
+import { formatearPorcentaje } from '../../engine/formato';
 import { datosJubilados } from '../../modules/mitos-y-realidades/datos-jubilados';
 import { datosMitos } from '../../modules/mitos-y-realidades/datos-mitos';
 import { esperarDiferidos } from '../../test/diferidos';
+import { aumentoDeLaDiferencia } from '../../engine/mensaje-central';
+import { decimal2 } from '../../modules/historico/formatos';
 import { datosMensajeCentral } from './datos-mensaje-central';
 
 afterEach(() => {
@@ -72,6 +75,40 @@ describe('bloque «Lo esencial» de la portada (fase RM)', () => {
     expect(texto).not.toMatch(/\bGobierno\b/);
   }, 60000);
 
+  it('la cuarta cifra y la conclusión muestran solo el aumento de la diferencia (fase RM3)', async () => {
+    const seccion = await bloque();
+    const { proyeccion: pr } = datosMensajeCentral();
+    const x = decimal2(pr.aumento);
+    const cuarta = seccion.querySelectorAll('.esencial-cifra')[3];
+    expect(cuarta?.querySelector('.esencial-numero')?.textContent).toBe(x);
+    expect(cuarta?.querySelector('.esencial-texto')?.textContent).toMatch(
+      new RegExp(
+        `^puntos del PIB más en ${String(pr.anioFinal)} que en ${String(pr.anioObservado)}: lo que la proyección de la web, con la ley actual, añade a la diferencia entre cotizaciones y pensiones de la Seguridad Social`,
+      ),
+    );
+    expect(seccion.querySelector('.esencial-conclusion')?.textContent).toContain(
+      `Según la proyección de la web, la diferencia entre cotizaciones y pensiones de la Seguridad Social aumenta ${x} puntos del PIB hasta ${String(pr.anioFinal)}.`,
+    );
+    // El nivel de M4 de ninguno de los dos años aparece fuera del desplegable.
+    const visible = [
+      ...seccion.querySelectorAll('.esencial-cifras, .esencial-conclusion, .esencial-entrada'),
+    ]
+      .map((e) => e.textContent)
+      .join(' ');
+    expect(visible).not.toContain(formatearPorcentaje(-pr.saldoObservado, { decimales: 2 }));
+    expect(visible).not.toContain(formatearPorcentaje(-pr.saldoFinal, { decimales: 2 }));
+    expect(seccion.querySelector('.esencial-aviso')).toBeNull();
+  }, 60000);
+
+  it('el aviso de perímetro está en «Hipótesis de la proyección», dentro del desplegable (fase RM3)', async () => {
+    const seccion = await bloque();
+    const texto = seccion.querySelector('details')?.textContent ?? '';
+    const hipotesis = texto.slice(texto.indexOf('Hipótesis de la proyección'));
+    expect(hipotesis).toContain('Se muestra el aumento de la diferencia y no su nivel');
+    expect(hipotesis).toContain('Clases Pasivas');
+    expect(hipotesis).toContain('PIB aproximado');
+  }, 60000);
+
   it('las cifras son las de las páginas de las que salen', () => {
     const d = datosMensajeCentral();
     const br = datosMitos().saldo.brecha;
@@ -98,5 +135,14 @@ describe('bloque «Lo esencial» de la portada (fase RM)', () => {
     // Con la ley actual, las cotizaciones no alcanzan y la diferencia crece en la proyección.
     expect(d.brecha.cobertura).toBeLessThan(1);
     expect(-d.proyeccion.saldoFinal).toBeGreaterThan(-d.proyeccion.saldoObservado);
+    // El aumento es la diferencia entre los dos saldos de la salida de M4, en puntos del PIB.
+    expect(d.proyeccion.aumento).toBeCloseTo(
+      -Number(ultima?.[cols.indexOf('saldo_cot_pens_pct_pib')]) -
+        -(m4.filaObservada?.valores['saldo_cot_pens_pct_pib'] ?? Number.NaN),
+      9,
+    );
+    expect(d.proyeccion.aumento).toBe(
+      aumentoDeLaDiferencia(d.proyeccion.saldoObservado, d.proyeccion.saldoFinal),
+    );
   });
 });
