@@ -1,7 +1,11 @@
 import { describe, expect, it } from 'vitest';
 import cronologiaJson from '../../data/normativa/cronologia.json';
 import { ArchivoCronologia } from './esquema-datos';
-import { cambiaFormulaORevalorizacion, reformasDesde } from './mensaje-central';
+import {
+  aumentoDeLaDiferencia,
+  cambiaFormulaORevalorizacion,
+  reformasDesde,
+} from './mensaje-central';
 
 const cronologia = ArchivoCronologia.parse(cronologiaJson);
 const norma = (id: string) => {
@@ -46,5 +50,21 @@ describe('recuento de reformas de la fórmula o de la revalorización (fase RM)'
   it('falla si la norma de inicio no existe o no cuenta', () => {
     expect(() => reformasDesde(cronologia.normas, 'no-existe')).toThrow();
     expect(() => reformasDesde(cronologia.normas, 'rd-316-2025')).toThrow();
+  });
+});
+
+describe('aumento de la diferencia entre cotizaciones y pensiones (fase RM3)', () => {
+  it('es el saldo cambiado de signo, en puntos del PIB', () => {
+    // Saldo de −0,5 % del PIB que pasa a −3 %: la diferencia crece 2,5 puntos.
+    expect(aumentoDeLaDiferencia(-0.005, -0.03)).toBeCloseTo(2.5, 12);
+  });
+
+  it('es negativo si la diferencia se reduce y cero si no cambia', () => {
+    expect(aumentoDeLaDiferencia(-0.03, -0.005)).toBeCloseTo(-2.5, 12);
+    expect(aumentoDeLaDiferencia(-0.01, -0.01)).toBe(0);
+  });
+
+  it('rechaza saldos que no son números', () => {
+    expect(() => aumentoDeLaDiferencia(Number.NaN, -0.01)).toThrow();
   });
 });

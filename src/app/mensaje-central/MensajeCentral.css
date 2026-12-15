@@ -58,7 +58,6 @@
   line-height: var(--interlineado-cuerpo);
 }
 
-.esencial-aviso,
 .esencial-criterio {
   font-family: var(--fuente-interfaz);
   font-size: var(--texto-etiqueta);

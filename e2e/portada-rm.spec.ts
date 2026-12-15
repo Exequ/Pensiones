@@ -65,8 +65,15 @@ test.describe('portada: bloque «Lo esencial» (fase RM)', () => {
       await expect(cifra.locator('.esencial-enlace a')).toHaveAttribute('href', /^#\/[a-z-]+/);
       await expect(cifra.locator('.linea-fuente')).toHaveCount(1);
     }
+    // Fase RM3: la cuarta cifra da solo el aumento de la diferencia, sin el nivel de ningún año.
+    await expect(cifras.nth(3).locator('.esencial-numero')).toHaveText(/^\d+,\d{2}$/);
+    await expect(cifras.nth(3).locator('.esencial-texto')).toContainText(/^puntos del PIB más en/);
+    await expect(bloque.locator('.esencial-aviso')).toHaveCount(0);
     await expect(bloque.locator('.esencial-conclusion')).toBeVisible();
     await expect(bloque.locator('.esencial-conclusion')).toContainText('Conclusión de la web');
+    await expect(bloque.locator('.esencial-conclusion')).toContainText(
+      /la diferencia entre cotizaciones y pensiones de la Seguridad Social aumenta \d+,\d{2} puntos del PIB hasta \d{4}/,
+    );
     await comprobarFuente(cifras.first());
     expect(registro.errores, 'errores de consola').toEqual([]);
     expect(registro.externas, 'peticiones a dominios externos').toEqual([]);
