@@ -152,6 +152,12 @@
       "dominios": ["tcu.es"]
     },
     {
+      "id": "tribunal-constitucional",
+      "nombre": "Tribunal Constitucional",
+      "editores": ["^Tribunal Constitucional"],
+      "dominios": ["tribunalconstitucional.es"]
+    },
+    {
       "id": "ucm",
       "nombre": "Universidad Complutense de Madrid (Instituto Complutense de Análisis Económico)",
       "editores": ["Universidad Complutense de Madrid"],

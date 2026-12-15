@@ -321,3 +321,68 @@ export function transferenciasFrenteABrecha(
     brechaTrasTransferencias: brechaSeguridadSocial - restantes,
   };
 }
+
+/** Partidas de la ejecución del presupuesto de la Seguridad Social del año (millones de euros). */
+export interface EntradaRestoBrecha {
+  /** Brecha de la Seguridad Social menos las transferencias que quedan tras el gasto no contributivo. */
+  readonly restoSinCubrir: number;
+  /** Pasivos financieros (ingresos): el préstamo del Estado del año. */
+  readonly pasivosFinancieros: number;
+  /** Tasas y otros ingresos, ingresos patrimoniales, operaciones de capital y activos financieros (ingresos). */
+  readonly otrosIngresosPropios: number;
+  /** Transferencias corrientes recibidas que no son del Estado (entre entidades del sistema y otras). */
+  readonly otrasTransferenciasRecibidas: number;
+  /** Otras transferencias corrientes pagadas del bloque contributivo (entre entidades del sistema y otras). */
+  readonly otrasTransferenciasPagadas: number;
+  readonly mei: number;
+  /** Activos financieros (gastos): dotación al Fondo de Reserva y otras inversiones financieras. */
+  readonly activosFinancierosGasto: number;
+  readonly ceseActividadCotizaciones: number;
+  readonly ceseActividadGasto: number;
+  /** Gastos de personal, bienes y servicios, financieros y operaciones de capital. */
+  readonly gastosGestion: number;
+  /** Total de ingresos menos total de gastos (derechos y obligaciones reconocidos). */
+  readonly saldoTotal: number;
+}
+
+export interface CoberturaRestoBrecha {
+  readonly restoSinCubrir: number;
+  readonly prestamoEstado: number;
+  /**
+   * Resto de ingresos, neto: otros ingresos propios, transferencias recibidas que no son del Estado
+   * menos las pagadas, MEI menos activos financieros y cese de actividad (cotización menos prestación).
+   */
+  readonly otrosIngresosNetos: number;
+  readonly gastosGestion: number;
+  /** Lo que el año gasta de más sobre lo que reconoce como ingreso (el saldo total con signo cambiado). */
+  readonly deficitTotal: number;
+  /** Diferencia entre las partidas y el resto sin cubrir: cero si la cuenta cuadra. */
+  readonly descuadre: number;
+}
+
+/**
+ * Fase RM: cómo se cubre, en la ejecución del presupuesto, la parte de la brecha de la Seguridad
+ * Social que no cubren las transferencias del Estado tras el gasto no contributivo. Es una identidad
+ * contable: préstamo del Estado + resto de ingresos netos + déficit total − gastos de gestión = resto
+ * sin cubrir. Las partidas son fungibles: la cuenta dice qué cierra el hueco, no qué paga cada euro.
+ */
+export function coberturaRestoBrecha(e: EntradaRestoBrecha): CoberturaRestoBrecha {
+  const otrosIngresosNetos =
+    e.otrosIngresosPropios +
+    e.otrasTransferenciasRecibidas -
+    e.otrasTransferenciasPagadas +
+    e.mei -
+    e.activosFinancierosGasto +
+    e.ceseActividadCotizaciones -
+    e.ceseActividadGasto;
+  const deficitTotal = -e.saldoTotal;
+  const cubierto = e.pasivosFinancieros + otrosIngresosNetos + deficitTotal - e.gastosGestion;
+  return {
+    restoSinCubrir: e.restoSinCubrir,
+    prestamoEstado: e.pasivosFinancieros,
+    otrosIngresosNetos,
+    gastosGestion: e.gastosGestion,
+    deficitTotal,
+    descuadre: cubierto - e.restoSinCubrir,
+  };
+}

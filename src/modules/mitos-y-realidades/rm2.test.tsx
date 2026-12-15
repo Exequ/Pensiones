@@ -209,6 +209,33 @@ describe('fase RM2: cálculos contra los datos', () => {
     ).toBeCloseTo(total, 6);
   });
 
+  it('fase RM: el resto de la brecha que no cubren las transferencias cuadra con la ejecución', () => {
+    const s = datosMitos().saldo;
+    const a = s.brecha.anio;
+    const e = (tabla: string, concepto: string) => ejecucion(a, tabla, concepto);
+    const r = s.restoBrecha;
+    expect(r.restoSinCubrir).toBeCloseTo(s.brecha.brechaSeguridadSocial - s.reparto.restantes, 6);
+    expect(r.prestamoEstado).toBeCloseTo(e('ingresos', '9. PASIVOS FINANCIEROS'), 6);
+    const gestion =
+      e('gastos', '1. GASTOS DE PERSONAL') +
+      e('gastos', '2. GASTOS CORRIENTES BIENES Y SERVICIOS') +
+      e('gastos', '3. GASTOS FINANCIEROS') +
+      e('gastos', 'SUMA DE OPERACIONES DE CAPITAL');
+    expect(r.gastosGestion).toBeCloseTo(gestion, 6);
+    expect(r.deficitTotal).toBeCloseTo(
+      e('gastos', 'TOTAL GASTOS') - e('ingresos', 'TOTAL INGRESOS'),
+      6,
+    );
+    // Identidad contable: las partidas suman el resto sin cubrir.
+    expect(Math.abs(r.descuadre)).toBeLessThan(1e-6);
+    expect(r.prestamoEstado + r.otrosIngresosNetos + r.deficitTotal - r.gastosGestion).toBeCloseTo(
+      r.restoSinCubrir,
+      6,
+    );
+    // Ese año el Fondo de Reserva no tuvo disposiciones.
+    expect(s.disposicionFondoUltimo).toEqual({ anio: a, valor: 0 });
+  });
+
   it('a fin del año de la declaración, la deuda con el Estado es todo lo prestado: no se ha devuelto nada', () => {
     const p = datosMitos().hucha.prestamos;
     expect(p.devuelto).toBe(0);
@@ -289,7 +316,20 @@ describe('fase RM2: texto visible de las tarjetas', () => {
     expect(parrafos[1]).toContain('transferencias corrientes del Estado');
     expect(parrafos[1]).toContain('gasto no contributivo');
     expect(parrafos[1]).toContain('Clases Pasivas');
-    expect(resumen).not.toMatch(/presupuestario no financiero|déficit contributivo|préstamo/);
+    expect(resumen).not.toMatch(/presupuestario no financiero|déficit contributivo/);
+    // Fase RM: el préstamo del Estado solo aparece en la línea de cómo se cubre el resto de la brecha,
+    // y no se suma a las transferencias.
+    expect(`${parrafos[0] ?? ''} ${parrafos[1] ?? ''}`).not.toMatch(/préstamo/);
+    const rb = datosMitos().saldo.restoBrecha;
+    expect(parrafos[2]?.replace(/\s/g, ' ')).toContain(
+      `Los ${formatearNumero(rb.restoSinCubrir, { decimales: 0 })} millones de euros restantes`,
+    );
+    expect(parrafos[2]?.replace(/\s/g, ' ')).toContain(
+      `préstamo del Estado del año (${formatearNumero(rb.prestamoEstado, { decimales: 0 })} millones de euros)`,
+    );
+    expect(parrafos[2]).toContain('tesorería');
+    expect(parrafos[2]).toContain('gastos de gestión');
+    expect(parrafos[2]).toContain('Fondo de Reserva no aportó nada');
     const detalle = t?.querySelector('.mito-detalle')?.textContent ?? '';
     for (const m of [
       'Saldo presupuestario no financiero',

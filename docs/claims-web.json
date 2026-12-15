@@ -6978,6 +6978,249 @@
       "estado": "verificada"
     },
     {
+      "id": "web-portada-rm-garantias",
+      "texto": "Ninguna norma garantiza que tu pensión guarde una relación determinada con lo que cotizaste: la Constitución encarga pensiones suficientes y actualizadas, y la fórmula la fija la ley, que ha cambiado varias veces. La Constitución encarga un régimen público de Seguridad Social con prestaciones suficientes ante situaciones de necesidad (art. 41) y pensiones adecuadas y periódicamente actualizadas (art. 50); los dos son principios rectores, que solo pueden alegarse ante los tribunales según las leyes que los desarrollen (art. 53.3). Según el Tribunal Constitucional (STC 134/1987, FJ 4), los afiliados no tienen un derecho subjetivo a una cuantía determinada de las pensiones futuras, y la cotización no asegura automáticamente una pensión determinada (FJ 6).",
+      "ubicacion": "Portada: bloque «Lo esencial» (fase RM): entrada visible y desplegable «Por qué lo decimos»",
+      "datos": [
+        "normativa/constitucion-pensiones.json#ce-41",
+        "normativa/constitucion-pensiones.json#ce-50",
+        "normativa/constitucion-pensiones.json#ce-capitulo-tercero",
+        "normativa/constitucion-pensiones.json#ce-53-3",
+        "normativa/constitucion-pensiones.json#stc-134-1987-cuantia",
+        "normativa/constitucion-pensiones.json#stc-134-1987-cotizacion"
+      ],
+      "fuentes": [
+        {
+          "title": "Constitución Española (texto consolidado)",
+          "publisher": "Boletín Oficial del Estado (BOE)",
+          "url": "https://www.boe.es/buscar/act.php?id=BOE-A-1978-31229"
+        },
+        {
+          "title": "Constitución Española (texto consolidado)",
+          "publisher": "Boletín Oficial del Estado (BOE)",
+          "url": "https://www.boe.es/buscar/act.php?id=BOE-A-1978-31229"
+        },
+        {
+          "title": "Constitución Española (texto consolidado)",
+          "publisher": "Boletín Oficial del Estado (BOE)",
+          "url": "https://www.boe.es/buscar/act.php?id=BOE-A-1978-31229"
+        },
+        {
+          "title": "Constitución Española (texto consolidado)",
+          "publisher": "Boletín Oficial del Estado (BOE)",
+          "url": "https://www.boe.es/buscar/act.php?id=BOE-A-1978-31229"
+        },
+        {
+          "title": "Sentencia 134/1987, de 21 de julio, del Pleno del Tribunal Constitucional",
+          "publisher": "Tribunal Constitucional",
+          "url": "https://hj.tribunalconstitucional.es/es/Resolucion/Show/866"
+        },
+        {
+          "title": "Sentencia 134/1987, de 21 de julio, del Pleno del Tribunal Constitucional",
+          "publisher": "Tribunal Constitucional",
+          "url": "https://hj.tribunalconstitucional.es/es/Resolucion/Show/866"
+        }
+      ],
+      "fetchedAt": "2026-12-15",
+      "estado": "verificada",
+      "revisionActuarial": "no-requiere",
+      "notas": "Citas comprobadas en el texto consolidado del BOE (data-raw/rm/) y en la sentencia leída entera (data-raw/tc/, con contraste en el BOE de 11-08-1987). Redacción de la consulta actuarial de 2026-12-09 (A14): «relación determinada con lo cotizado», no «nada garantiza una pensión»."
+    },
+    {
+      "id": "web-portada-rm-cobertura",
+      "texto": "75,0 % del gasto en prestaciones contributivas de 2025 lo pagan las cotizaciones. Faltan 57.506 millones de euros, el 3,40 % del PIB.",
+      "ubicacion": "Portada: bloque «Lo esencial» (fase RM): primera cifra",
+      "datos": [
+        "sistema/deficit-presupuestario-seguridad-social.json#obligaciones-no-financieras",
+        "sistema/clases-pasivas-estado.json#pensiones-clases-pasivas-2025",
+        "sistema/clases-pasivas-estado.json#cuota-derechos-pasivos-2025",
+        "macro/pib-ine.json#pib-corriente"
+      ],
+      "fuentes": [
+        {
+          "title": "Resumen Ejecución del Presupuesto de la Seguridad Social (Sistema de la Seguridad Social), a diciembre",
+          "publisher": "Seguridad Social (Ministerio de Inclusión, Seguridad Social y Migraciones)",
+          "url": "https://www.seg-social.es/wps/portal/wss/internet/InformacionEconomicoFinanciera/393/394"
+        },
+        {
+          "title": "Estadísticas de ejecución del presupuesto del Estado y de sus organismos, diciembre de 2025 (provisional)",
+          "publisher": "Intervención General de la Administración del Estado (IGAE), Ministerio de Hacienda",
+          "url": "https://www.igae.pap.hacienda.gob.es/sitios/igae/es-ES/Contabilidad/ContabilidadPublica/CPE/EjecucionPresupuestaria/Documents/MENSUAL%2012-25.pdf"
+        },
+        {
+          "title": "Estadísticas de ejecución del presupuesto del Estado y de sus organismos, diciembre de 2025 (provisional)",
+          "publisher": "Intervención General de la Administración del Estado (IGAE), Ministerio de Hacienda",
+          "url": "https://www.igae.pap.hacienda.gob.es/sitios/igae/es-ES/Contabilidad/ContabilidadPublica/CPE/EjecucionPresupuestaria/Documents/MENSUAL%2012-25.pdf"
+        },
+        {
+          "title": "Contabilidad Nacional Anual de España, Revisión Estadística 2024: PIB a precios de mercado y sus componentes",
+          "publisher": "Instituto Nacional de Estadística (INE)",
+          "url": "https://www.ine.es/dyngs/INEbase/operacion.htm?c=Estadistica_C&cid=1254736177057&menu=resultados&idp=1254735576581"
+        }
+      ],
+      "fetchedAt": "2026-12-15",
+      "estado": "verificada",
+      "revisionActuarial": "no-requiere",
+      "notas": "Es la brecha contributiva de la tarjeta del déficit de «Mitos y realidades» (web-mitos-rm2b-brecha-contributiva): ingresos contributivos (172.188) entre gasto contributivo (229.694) = 0,7496; brecha = 57.506 millones de euros. Mismo cálculo (src/modules/mitos-y-realidades/datos-brecha.ts); la prueba src/app/mensaje-central/mensaje-central.test.tsx exige que coincidan."
+    },
+    {
+      "id": "web-portada-rm-reformas",
+      "texto": "7 leyes y decretos-leyes han cambiado desde 2011 la fórmula de la pensión de jubilación o la revalorización de las pensiones: Ley 27/2011, Reales Decretos-leyes 28/2012 y 29/2012, Ley 23/2013, Real Decreto-ley 28/2018, Ley 21/2021 y Real Decreto-ley 2/2023.",
+      "ubicacion": "Portada: bloque «Lo esencial» (fase RM): segunda cifra y desplegable «Por qué lo decimos»",
+      "datos": [
+        "normativa/cronologia.json#ley-27-2011",
+        "normativa/cronologia.json#rdl-28-2012",
+        "normativa/cronologia.json#rdl-29-2012",
+        "normativa/cronologia.json#ley-23-2013",
+        "normativa/cronologia.json#rdl-28-2018",
+        "normativa/cronologia.json#ley-21-2021",
+        "normativa/cronologia.json#rdl-2-2023"
+      ],
+      "fuentes": [
+        {
+          "title": "Ley 27/2011, de 1 de agosto, sobre actualización, adecuación y modernización del sistema de Seguridad Social.",
+          "publisher": "Boletín Oficial del Estado (BOE)",
+          "url": "https://www.boe.es/buscar/doc.php?id=BOE-A-2011-13242"
+        },
+        {
+          "title": "Real Decreto-ley 28/2012, de 30 de noviembre, de medidas de consolidación y garantía del sistema de la Seguridad Social.",
+          "publisher": "Boletín Oficial del Estado (BOE)",
+          "url": "https://www.boe.es/buscar/doc.php?id=BOE-A-2012-14695"
+        },
+        {
+          "title": "Real Decreto-ley 29/2012, de 28 de diciembre, de mejora de gestión y protección social en el Sistema Especial para Empleados de Hogar y otras medidas de carácter económico y social.",
+          "publisher": "Boletín Oficial del Estado (BOE)",
+          "url": "https://www.boe.es/buscar/doc.php?id=BOE-A-2012-15764"
+        },
+        {
+          "title": "Ley 23/2013, de 23 de diciembre, reguladora del Factor de Sostenibilidad y del Índice de Revalorización del Sistema de Pensiones de la Seguridad Social.",
+          "publisher": "Boletín Oficial del Estado (BOE)",
+          "url": "https://www.boe.es/buscar/doc.php?id=BOE-A-2013-13617"
+        },
+        {
+          "title": "Real Decreto-ley 28/2018, de 28 de diciembre, para la revalorización de las pensiones públicas y otras medidas urgentes en materia social, laboral y de empleo.",
+          "publisher": "Boletín Oficial del Estado (BOE)",
+          "url": "https://www.boe.es/buscar/doc.php?id=BOE-A-2018-17992"
+        },
+        {
+          "title": "Ley 21/2021, de 28 de diciembre, de garantía del poder adquisitivo de las pensiones y de otras medidas de refuerzo de la sostenibilidad financiera y social del sistema público de pensiones.",
+          "publisher": "Boletín Oficial del Estado (BOE)",
+          "url": "https://www.boe.es/buscar/doc.php?id=BOE-A-2021-21652"
+        },
+        {
+          "title": "Real Decreto-ley 2/2023, de 16 de marzo, de medidas urgentes para la ampliación de derechos de los pensionistas, la reducción de la brecha de género y el establecimiento de un nuevo marco de sostenibilidad del sistema público de pensiones.",
+          "publisher": "Boletín Oficial del Estado (BOE)",
+          "url": "https://www.boe.es/buscar/doc.php?id=BOE-A-2023-6967"
+        }
+      ],
+      "fetchedAt": "2026-12-15",
+      "estado": "verificada",
+      "revisionActuarial": "no-requiere",
+      "notas": "Criterio (src/engine/mensaje-central.ts): normas de la cronología con rango de ley (Ley o Real Decreto-ley), desde la Ley 27/2011 incluida, con algún cambio del periodo de cálculo de la base reguladora, de la escala de porcentajes, del factor de sostenibilidad o de la revalorización. No cuentan los reales decretos (aplican un porcentaje que fija otra norma) ni el Real Decreto-ley 3/2026, cuya revalorización aplica la regla del art. 58 TRLGSS («conforme a lo previsto en los artículos 58 y 27», art. 2.1; marca aplicaReglaVigente, comprobada por scripts/etl/cronologia_r15.py)."
+    },
+    {
+      "id": "web-portada-rm-cobrado",
+      "texto": "1,32 a 1,81 euros cobrará por cada euro cotizado para la jubilación quien se jubila en 2026 con carrera completa, según su base y su sexo (cálculo de la web, modelo M7, valor actual al 2 % real). La diferencia la pagan las cotizaciones y las aportaciones del Estado de cada año.",
+      "ubicacion": "Portada: bloque «Lo esencial» (fase RM): tercera cifra",
+      "datos": ["proyecciones/m7-resumen.json#m7-resumen"],
+      "fuentes": [
+        {
+          "title": "M7 · Cobrado frente a cotizado: código del modelo y salidas de su ejecución",
+          "publisher": "Elaboración propia: modelo M7",
+          "url": "https://github.com/Exequ/Pensiones/blob/b1b5cd5d07fc58e9a13226422c4cba8ec9b0cde7/modelos/m7/m7_cobrado_cotizado.py"
+        }
+      ],
+      "fetchedAt": "2026-12-15",
+      "estado": "verificada",
+      "revisionActuarial": "no-requiere",
+      "notas": "Mismo rango que la tarjeta de los jubilados de «Mitos y realidades» (web-mitos-rv-jubilados-conclusion): columna mwr_jub_2_imputable de m7-resumen, sin viudedad, mortalidad INE de la generación, sin complemento a mínimos, cohorte de 1961; mínimo 1,325 (persona C, hombre) y máximo 1,807 (persona A, mujer), con dos decimales. La confianza baja de M7 se explica en «Cobrado frente a cotizado»."
+    },
+    {
+      "id": "web-portada-rm-proyeccion",
+      "texto": "0,34 % y 5,53 % del PIB: lo que faltaría para pagar las pensiones de la Seguridad Social solo con cotizaciones en 2025 y en 2050, según la proyección de la web con la ley actual (modelo M4). Perímetro más estrecho que el de la primera cifra: sin Clases Pasivas ni bajas y con el MEI en las cotizaciones; en 2050, sobre el PIB aproximado del modelo. Escenario base: salarios reales que crecen un 1 % al año y precios un 2 %.",
+      "ubicacion": "Portada: bloque «Lo esencial» (fase RM): cuarta cifra, conclusión y desplegable «Por qué lo decimos»",
+      "datos": ["proyecciones/m4-escenarios.json#m4-escenarios"],
+      "fuentes": [
+        {
+          "title": "M4 · Modelo financiero del sistema (v1): código del modelo y salidas de su ejecución",
+          "publisher": "Elaboración propia: modelo de proyección",
+          "url": "https://github.com/Exequ/Pensiones/blob/b0b7c31d8443bceb34ff5e4761f0697df8c19de2/modelos/m4/m4_escenarios.py"
+        }
+      ],
+      "fetchedAt": "2026-12-15",
+      "estado": "verificada",
+      "revisionActuarial": "no-requiere",
+      "notas": "Columna saldo_cot_pens_pct_pib de m4-escenarios: fila observada de 2025 (−0,338 % del PIB del INE) y escenario base en 2050 (−5,534 % del PIB aproximado de M4). Es la medida «cotizaciones menos pensiones» de «Proyecciones»."
+    },
+    {
+      "id": "web-portada-rm-conclusion",
+      "texto": "Conclusión de la web: con la ley actual, el sistema no se paga con sus cotizaciones: en 2025 cubren el 75,0 % del gasto contributivo. Según la proyección de la web, la diferencia entre cotizaciones y pensiones de la Seguridad Social crece del 0,34 % del PIB en 2025 al 5,53 % en 2050. Cubrirla exige más cotizaciones u otros ingresos, menos gasto en prestaciones o más dinero del Estado. Criterio: el sistema se paga con sus cotizaciones si las que dan derecho a prestaciones alcanzan para el gasto en prestaciones contributivas del mismo año.",
+      "ubicacion": "Portada: bloque «Lo esencial» (fase RM): conclusión",
+      "datos": [
+        "sistema/clases-pasivas-estado.json#pensiones-clases-pasivas-2025",
+        "macro/pib-ine.json#pib-corriente",
+        "proyecciones/m4-escenarios.json#m4-escenarios"
+      ],
+      "fuentes": [
+        {
+          "title": "Estadísticas de ejecución del presupuesto del Estado y de sus organismos, diciembre de 2025 (provisional)",
+          "publisher": "Intervención General de la Administración del Estado (IGAE), Ministerio de Hacienda",
+          "url": "https://www.igae.pap.hacienda.gob.es/sitios/igae/es-ES/Contabilidad/ContabilidadPublica/CPE/EjecucionPresupuestaria/Documents/MENSUAL%2012-25.pdf"
+        },
+        {
+          "title": "Contabilidad Nacional Anual de España, Revisión Estadística 2024: PIB a precios de mercado y sus componentes",
+          "publisher": "Instituto Nacional de Estadística (INE)",
+          "url": "https://www.ine.es/dyngs/INEbase/operacion.htm?c=Estadistica_C&cid=1254736177057&menu=resultados&idp=1254735576581"
+        },
+        {
+          "title": "M4 · Modelo financiero del sistema (v1): código del modelo y salidas de su ejecución",
+          "publisher": "Elaboración propia: modelo de proyección",
+          "url": "https://github.com/Exequ/Pensiones/blob/b0b7c31d8443bceb34ff5e4761f0697df8c19de2/modelos/m4/m4_escenarios.py"
+        }
+      ],
+      "fetchedAt": "2026-12-15",
+      "estado": "verificada",
+      "revisionActuarial": "no-requiere",
+      "notas": "Conclusión propia del bloque, con su criterio escrito al lado (decisión del usuario del 14-12-2026). La última frase es aritmética: con gasto mayor que cotizaciones, la diferencia solo se cierra con más ingresos, menos gasto o aportaciones del Estado; no propone ninguna medida concreta."
+    },
+    {
+      "id": "web-mitos-rm-resto-brecha",
+      "texto": "Los 10.163 millones de euros restantes los cierran el préstamo del Estado del año (10.004 millones de euros) y el resto de ingresos de la Seguridad Social, neto (3.463 millones de euros), más un saldo presupuestario total negativo de 1.798 millones de euros, que se cubre con tesorería; con ellos se pagan también los gastos de gestión (5.102 millones de euros). El Fondo de Reserva no aportó nada en 2025: recibe el MEI.",
+      "ubicacion": "Página «Mitos y realidades»: afirmación 5 (déficit), línea visible y tabla «Cómo se cubre la brecha de la Seguridad Social que no cubren las transferencias» (fase RM)",
+      "datos": [
+        "sistema/deficit-presupuestario-seguridad-social.json#pasivos-financieros",
+        "sistema/deficit-presupuestario-seguridad-social.json#saldo-presupuestario-total",
+        "sistema/deficit-presupuestario-seguridad-social.json#transferencias-estado-corrientes",
+        "sistema/fondo-reserva-series.json#disposiciones-anuales"
+      ],
+      "fuentes": [
+        {
+          "title": "Resumen Ejecución del Presupuesto de la Seguridad Social (Sistema de la Seguridad Social), a diciembre",
+          "publisher": "Seguridad Social (Ministerio de Inclusión, Seguridad Social y Migraciones)",
+          "url": "https://www.seg-social.es/wps/portal/wss/internet/InformacionEconomicoFinanciera/393/394"
+        },
+        {
+          "title": "Resumen Ejecución del Presupuesto de la Seguridad Social (Sistema de la Seguridad Social), a diciembre",
+          "publisher": "Seguridad Social (Ministerio de Inclusión, Seguridad Social y Migraciones)",
+          "url": "https://www.seg-social.es/wps/portal/wss/internet/InformacionEconomicoFinanciera/393/394"
+        },
+        {
+          "title": "Resumen Ejecución del Presupuesto de la Seguridad Social (Sistema de la Seguridad Social), a diciembre",
+          "publisher": "Seguridad Social (Ministerio de Inclusión, Seguridad Social y Migraciones)",
+          "url": "https://www.seg-social.es/wps/portal/wss/internet/InformacionEconomicoFinanciera/393/394"
+        },
+        {
+          "title": "Fondo de Reserva de la Seguridad Social: informes anuales a las Cortes Generales (tabla «Reserve Fund general performance» y «FRSS performance»)",
+          "publisher": "Seguridad Social (Ministerio de Inclusión, Seguridad Social y Migraciones)",
+          "url": "https://www.seg-social.es/wps/portal/wss/internet/EstadisticasPresupuestosEstudios/FondoReserva/39728/1726/1727"
+        }
+      ],
+      "fetchedAt": "2026-12-15",
+      "estado": "verificada",
+      "revisionActuarial": "no-requiere",
+      "notas": "Identidad contable de la ejecución de 2025 (src/engine/financiacion-calculos.ts, coberturaRestoBrecha): brecha de la Seguridad Social (34.831) menos transferencias tras el gasto no contributivo (24.668) = 10.163 = pasivos financieros (10.004) + resto de ingresos neto (tasas 2.536, patrimoniales 431, capital 348, activos financieros 133, transferencias que no son del Estado 4.958 menos las pagadas 5.508, MEI 4.935 menos activos financieros de gasto 4.747, cese de actividad 379 − 2: 3.463) + déficit total (gastos 244.817 − ingresos 243.019 = 1.798) − gastos de gestión (personal 2.798, bienes y servicios 1.741, financieros 3, capital 561: 5.102). Disposición del Fondo de 2025: cero (fondo-reserva-anual). El remanente de tesorería que cubre el déficit total no está en los ficheros (docs/PENDIENTE_DATOS.md)."
+    },
+    {
       "id": "web-otros-sistemas-rbc-cobertura",
       "texto": "En España, las cotizaciones pagan el 75,0 % del gasto contributivo, la parte más baja de los países comparados (cálculo de la web, con el perímetro de la brecha contributiva de «Mitos y realidades» o el más parecido en cada país). España (2025): cotizaciones 172.188 y gasto contributivo 229.694 millones de euros, cubierto 75,0 %, diferencia 3,40 % del PIB; Italia (2024): cotizaciones 260.590 y gasto contributivo 277.126 millones de euros, cubierto 94,0 %, diferencia 0,75 % del PIB; Portugal (2025): cotizaciones 34.569 y gasto contributivo 36.584 millones de euros, cubierto 94,5 %, diferencia 0,65 % del PIB; Alemania (2025): cotizaciones 321.552 y gasto contributivo 420.851 millones de euros, cubierto 76,4 %, diferencia 2,19 % del PIB; Suecia (2025): cotizaciones 366.783 y gasto contributivo 383.837 millones de coronas, cubierto 95,6 %, diferencia 0,26 % del PIB.",
       "ubicacion": "Página «Otros sistemas»: apartado «¿Cuánto del gasto en pensiones contributivas pagan las cotizaciones en otros países?», conclusión, gráfico y tabla «Cotizaciones, gasto contributivo y diferencia por país» (fase RBC)",

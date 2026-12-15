@@ -18,6 +18,8 @@ ORIGEN = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'cronologia_r1
 DESTINO = os.path.join(REPO, 'data', 'normativa', 'cronologia.json')
 FECHA_CONSULTA = '2026-12-02'
 BOE = 'Boletín Oficial del Estado (BOE)'
+# Remisión a la regla general de revalorización (art. 58 TRLGSS) que exige `aplicaReglaVigente`.
+REMISION_REGLA = 'conforme a lo previsto en los artículos 58 y 27'
 
 
 def norm(s):
@@ -45,6 +47,9 @@ def prepara(n, fallos):
     for c in n['cambios']:
         if norm(c['evidencia']) not in doc:
             fallos.append((n['id'], c['parametro']))
+        # Fase RM: una revalorización que «aplica la regla vigente» debe decirlo en el texto de la norma.
+        if c.get('aplicaReglaVigente') and norm(REMISION_REGLA) not in doc:
+            fallos.append((n['id'], 'aplica la regla vigente'))
     cita = n['entradaEnVigor']['cita']
     if n['entradaEnVigor']['base'] == 'disposicion-final' and norm(cita) not in doc:
         fallos.append((n['id'], 'entrada en vigor'))
