@@ -1,0 +1,5 @@
+id,estado,cumple_requisitos,meses_cotizados,porcentaje,regla_base_reguladora,base_reguladora_mensual,pension_mensual_sin_minimos,pension_mensual_con_minimos,pagas
+m5-rel0.5,contributiva,true,480,100,general,3093.964145242156,3093.964145242156,3093.964145242156,14
+m5-rel1.0,contributiva,true,480,100,general,6187.928290484312,6187.928290484312,6187.928290484312,14
+m5-rel1.5,maxima,true,480,100,general,9281.892435726466,8880.256475803217,8880.256475803217,14
+m5-rel3.0,maxima,true,480,100,general,11818.713040985273,8880.256475803217,8880.256475803217,14

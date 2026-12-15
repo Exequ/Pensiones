@@ -39,16 +39,18 @@ function leerCsv(texto: string): { cabecera: string[]; filas: string[][] } {
   return { cabecera: partir(primera ?? ''), filas: resto.map(partir) };
 }
 
-const ficheros = readdirSync(CARPETA).filter((f) => /^m7-.*\.json$/.test(f));
+const ficheros = readdirSync(CARPETA).filter((f) => /^m7b?-.*\.json$/.test(f));
 
 describe('salidas de M7 en /data', () => {
-  it('están los cinco ficheros', () => {
+  it('están los siete ficheros', () => {
     expect(ficheros.sort()).toEqual([
       'm7-contraste-fdea.json',
       'm7-contraste-tema9.json',
       'm7-resultados.json',
       'm7-resumen.json',
       'm7-variantes.json',
+      'm7b-resumen.json',
+      'm7b-sensibilidad-g.json',
     ]);
   });
 
@@ -84,4 +86,92 @@ describe('salidas de M7 en /data', () => {
       });
     });
   }
+});
+
+describe('M7b: cohorte de 2001 en /data', () => {
+  const resumen = ArchivoSalidaM7.parse(
+    JSON.parse(readFileSync(path.join(CARPETA, 'm7b-resumen.json'), 'utf8')),
+  );
+  const columna = (id: string): number => resumen.columnas.findIndex((c) => c.id === id);
+  const celda = (fila: readonly (string | number)[], id: string): string | number => {
+    const v = fila[columna(id)];
+    if (v === undefined) throw new Error(`Falta la columna ${id}`);
+    return v;
+  };
+
+  it('usa el LEEME de M7b y el escenario base de M2 a M4', () => {
+    expect(resumen.origen.leeme).toBe('modelos/m7/LEEME_m7b.txt');
+    const parametro = (id: string): number => {
+      const p = resumen.parametros.find((x) => x.id === id);
+      if (p === undefined) throw new Error(`Falta el parámetro ${id}`);
+      return p.valor;
+    };
+    expect([
+      parametro('anio-nacimiento'),
+      parametro('edad-alta'),
+      parametro('edad-jubilacion'),
+      parametro('anios-cotizados'),
+      parametro('crecimiento-real-g'),
+      parametro('ipc-escenario'),
+    ]).toEqual([2001, 25, 65, 40, 0.01, 0.02]);
+  });
+
+  it('el escenario de M7b es el base de m4-escenarios', () => {
+    const m4 = JSON.parse(readFileSync(path.join(CARPETA, 'm4-escenarios.json'), 'utf8')) as {
+      escenarios: { id: string; g: number; ipc: number }[];
+    };
+    const base = m4.escenarios.find((e) => e.id === 'base');
+    const p = (id: string) => resumen.parametros.find((x) => x.id === id)?.valor;
+    expect(base).toBeDefined();
+    expect([p('crecimiento-real-g'), p('ipc-escenario')]).toEqual([base?.g, base?.ipc]);
+  });
+
+  it('tiene las doce filas, 1961 y 2001, y la de 1961 repite m7-resultados', () => {
+    expect(resumen.filas).toHaveLength(12);
+    const resultados = ArchivoSalidaM7.parse(
+      JSON.parse(readFileSync(path.join(CARPETA, 'm7-resultados.json'), 'utf8')),
+    );
+    const idx = (id: string) => resultados.columnas.findIndex((c) => c.id === id);
+    for (const fila of resumen.filas) {
+      const cohorte = celda(fila, 'cohorte');
+      expect([1961, 2001]).toContain(cohorte);
+      if (cohorte !== 1961) continue;
+      for (const tipo of ['imputable', 'total']) {
+        const v1 = resultados.filas.find(
+          (r) =>
+            r[idx('persona')] === celda(fila, 'persona') &&
+            r[idx('sexo')] === celda(fila, 'sexo') &&
+            r[idx('viudedad')] === 'no' &&
+            r[idx('mortalidad')] === 'ine_cohorte' &&
+            r[idx('complemento_minimos')] === 'sin' &&
+            r[idx('tipo_cotizacion')] === tipo,
+        );
+        expect(v1).toBeDefined();
+        for (const medida of ['mwr_jub_2', 'mwr_apriori_2', 'tir_jub', 'tir_apriori']) {
+          expect(celda(fila, `${medida}_${tipo}`)).toBeCloseTo(Number(v1?.[idx(medida)]), 8);
+        }
+      }
+    }
+  });
+
+  it('la sensibilidad a g tiene g = 1 % igual a la medida principal de la cohorte de 2001', () => {
+    const sens = ArchivoSalidaM7.parse(
+      JSON.parse(readFileSync(path.join(CARPETA, 'm7b-sensibilidad-g.json'), 'utf8')),
+    );
+    const i = (id: string) => sens.columnas.findIndex((c) => c.id === id);
+    expect(sens.filas).toHaveLength(36);
+    for (const f of sens.filas.filter((x) => x[i('g')] === 0.01)) {
+      const r = resumen.filas.find(
+        (x) =>
+          celda(x, 'cohorte') === 2001 &&
+          celda(x, 'persona') === f[i('persona')] &&
+          celda(x, 'sexo') === f[i('sexo')],
+      );
+      expect(r).toBeDefined();
+      if (r === undefined) continue;
+      const tipo = String(f[i('tipo_cotizacion')]);
+      expect(celda(r, `tir_jub_${tipo}`)).toBeCloseTo(Number(f[i('tir_jub')]), 9);
+      expect(celda(r, `mwr_jub_2_${tipo}`)).toBeCloseTo(Number(f[i('mwr_jub_2')]), 9);
+    }
+  });
 });

@@ -91,7 +91,8 @@ export const SECCIONES = [
       'La rentabilidad implícita a la jubilación como cifra principal, la vista desde el inicio de la vida laboral y el cociente entre lo cobrado y lo cotizado, con un gráfico de las seis personas tipo (disponible).',
       'El factor de equidad actuarial que publican Devesa et al. para las altas de jubilación, como referencia, con las diferencias de método (disponible).',
       'El contraste del modelo con un cálculo publicado y sus limitaciones (disponible).',
-      'La generación que empieza a cotizar ahora, la mortalidad publicada de los pensionistas por nivel de pensión y los historiales reales de cotización: pendientes.',
+      'La comparación de la generación que empieza a cotizar ahora con la que se jubila hoy, con la legislación vigente congelada (disponible).',
+      'La mortalidad publicada de los pensionistas por nivel de pensión y los historiales reales de cotización: pendientes.',
     ],
   },
   {
