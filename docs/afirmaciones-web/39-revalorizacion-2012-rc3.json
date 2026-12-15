@@ -1,0 +1,37 @@
+{
+  "claims": [
+    {
+      "id": "web-revalorizacion-2012-rc3",
+      "texto": "Las pensiones contributivas de la Seguridad Social y de Clases Pasivas se incrementaron un uno por ciento en 2012 (Real Decreto-ley 20/2011, artículo 5.1), porcentaje que la Ley 2/2012 de Presupuestos Generales del Estado mantiene (artículo 42.Uno); el artículo 5.4.a) exceptúa del incremento las pensiones cuyo importe, sumado al de otras pensiones públicas, supera el límite de percepción del anexo I. El Real Decreto-ley 28/2012 (artículo segundo, apartado Uno) deja sin efecto para 2012 la actualización de las pensiones del apartado 1.2 del artículo 48 del texto refundido de la LGSS de 1994.",
+      "ubicacion": "Tabla y gráfico de la afirmación 11 de «Mitos y realidades» (revalorización e IPC) y fuentes de la serie de revalorización (fase RC3)",
+      "datos": [
+        "parametros/revalorizacion-general.json#2012",
+        "parametros/revalorizacion-general.json#2013"
+      ],
+      "fuentes": [
+        {
+          "title": "Real Decreto-ley 20/2011, de 30 de diciembre, de medidas urgentes en materia presupuestaria, tributaria y financiera para la corrección del déficit público.",
+          "publisher": "Boletín Oficial del Estado (BOE)",
+          "url": "https://www.boe.es/buscar/doc.php?id=BOE-A-2011-20638",
+          "docId": "BOE-A-2011-20638"
+        },
+        {
+          "title": "Ley 2/2012, de 29 de junio, de Presupuestos Generales del Estado para el año 2012.",
+          "publisher": "Boletín Oficial del Estado (BOE)",
+          "url": "https://www.boe.es/buscar/doc.php?id=BOE-A-2012-8745",
+          "docId": "BOE-A-2012-8745"
+        },
+        {
+          "title": "Real Decreto-ley 28/2012, de 30 de noviembre, de medidas de consolidación y garantía del sistema de la Seguridad Social.",
+          "publisher": "Boletín Oficial del Estado (BOE)",
+          "url": "https://www.boe.es/buscar/doc.php?id=BOE-A-2012-14695",
+          "docId": "BOE-A-2012-14695"
+        }
+      ],
+      "fetchedAt": "2026-12-15",
+      "estado": "verificada",
+      "revisionActuarial": "no-requiere",
+      "notas": "Textos oficiales en data-raw/boe/BOE-A-2011-20638.xml, BOE-A-2012-8745.xml y BOE-A-2012-14695.xml (SHA-256 en data-raw/boe/LEEME-rc2.txt). Resuelve la fila «Revalorización general de 2012» de docs/PENDIENTE_DATOS.md. Fase RC3."
+    }
+  ]
+}
