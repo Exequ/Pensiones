@@ -386,3 +386,69 @@ export function coberturaRestoBrecha(e: EntradaRestoBrecha): CoberturaRestoBrech
     descuadre: cubierto - e.restoSinCubrir,
   };
 }
+
+/** Pensiones pagadas en un año por clase, en millones de euros (fase RN). */
+export interface EntradaRepartoGastoPensiones {
+  readonly anio: number;
+  /** Pensiones contributivas de la Seguridad Social sin el complemento a mínimos. */
+  readonly pensionesSeguridadSocial: number;
+  /** Complemento a mínimos de las pensiones contributivas. */
+  readonly complementoMinimos: number;
+  /** Pensiones de Clases Pasivas. */
+  readonly pensionesClasesPasivas: number;
+  /** Pensiones no contributivas de jubilación e invalidez. */
+  readonly pensionesNoContributivas: number;
+}
+
+export type PartidaGastoPensiones =
+  'contributivas' | 'complemento-minimos' | 'clases-pasivas' | 'no-contributivas';
+
+export interface RepartoGastoPensiones {
+  readonly anio: number;
+  readonly total: number;
+  readonly partidas: readonly {
+    readonly id: PartidaGastoPensiones;
+    readonly importe: number;
+    /** Fracción del gasto total en pensiones. */
+    readonly fraccion: number;
+  }[];
+  /** Pensiones no contributivas y complemento a mínimos: las que exigen rentas por debajo de un límite. */
+  readonly sujetasARentas: {
+    readonly importe: number;
+    readonly fraccion: number;
+    /** `true` si son más de la mitad del gasto en pensiones. */
+    readonly esMayoria: boolean;
+  };
+  /** Resto: pensiones cuya cuantía depende de la carrera y el salario previos. */
+  readonly restoDelGasto: { readonly importe: number; readonly fraccion: number };
+}
+
+/**
+ * Reparto del gasto en pensiones (fase RN, cálculo de la web): las cuatro clases de pensión que paga el
+ * sistema, sin transferencias del Estado (que son financiación, no gasto) ni incapacidad temporal ni otras
+ * prestaciones que no son pensiones. Separa lo que exige rentas bajas (pensiones no contributivas y complemento
+ * a mínimos) del resto.
+ */
+export function repartoGastoPensiones(e: EntradaRepartoGastoPensiones): RepartoGastoPensiones {
+  const partidas = [
+    { id: 'contributivas', importe: e.pensionesSeguridadSocial },
+    { id: 'complemento-minimos', importe: e.complementoMinimos },
+    { id: 'clases-pasivas', importe: e.pensionesClasesPasivas },
+    { id: 'no-contributivas', importe: e.pensionesNoContributivas },
+  ] as const;
+  if (partidas.some((p) => p.importe < 0)) throw new Error('Los importes no pueden ser negativos');
+  const total = partidas.reduce((a, p) => a + p.importe, 0);
+  if (total <= 0) throw new Error('El gasto total en pensiones debe ser positivo');
+  const sujetas = e.complementoMinimos + e.pensionesNoContributivas;
+  return {
+    anio: e.anio,
+    total,
+    partidas: partidas.map((p) => ({ ...p, fraccion: p.importe / total })),
+    sujetasARentas: {
+      importe: sujetas,
+      fraccion: sujetas / total,
+      esMayoria: sujetas > total - sujetas,
+    },
+    restoDelGasto: { importe: total - sujetas, fraccion: (total - sujetas) / total },
+  };
+}

@@ -203,6 +203,32 @@ C_SENSIBILIDAD_M7B = [
     ('tir_apriori', 'numero', 'TIR real vista desde el inicio de la vida laboral', FRAC),
 ]
 
+LEEME_NC = 'LEEME_m7_no_cotizado.txt'
+SCRIPT_NC = 'modelos/m7/m7_no_cotizado.py'
+APLICACION_NC = (
+    'Las pensiones se calculan con las reglas vigentes y se mantienen constantes en euros de 2026; la pensión no contributiva es la del '
+    'importe íntegro de 2026, también constante, con el mismo factor de renta vitalicia y la misma mortalidad que la persona tipo.'
+)
+
+C_NO_COTIZADO = [
+    ('cohorte', 'numero', 'Año de nacimiento de la persona tipo', None),
+    ('persona', 'texto', 'Persona tipo: A (base mínima de cada año), B (base media) o C (base máxima)', None),
+    ('sexo', 'texto', 'hombres o mujeres (misma carrera; cambia la mortalidad)', None),
+    ('tipo_cotizacion', 'texto', 'Cotización que se cuenta: imputable (parte del tipo de contingencias comunes imputada a la jubilación) o total (todo el tipo de contingencias comunes, de empresa y trabajador)', None),
+    ('descuento', 'numero', 'Tipo de descuento real, en porcentaje (0, 1 o 2)', 'por ciento'),
+    ('pension_mensual', 'numero', 'Pensión inicial de jubilación, sin el complemento a mínimos (motor de la web)', EUR26_MES),
+    ('estado_motor', 'texto', 'Tramo de la pensión inicial: minima (por debajo de la mínima), contributiva o maxima (topada en la pensión máxima)', None),
+    ('factor_renta', 'numero', 'Valor actual a la jubilación de un euro al año, pagado por adelantado mientras se siga con vida, con la mortalidad de la generación y el descuento de la fila', 'años'),
+    ('cobrado', 'numero', 'Valor actual de las pensiones de jubilación a la edad de jubilación', EUR26),
+    ('cotizado', 'numero', 'Valor de las cotizaciones llevado a la edad de jubilación con el interés real de la fila', EUR26),
+    ('no_cotizado', 'numero', 'Importe no cotizado: valor actual de las pensiones menos valor de lo cotizado, a la edad de jubilación (negativo si se ha cotizado más de lo que se cobra)', EUR26),
+    ('cobrado_por_euro_cotizado', 'numero', 'Cociente cobrado/cotizado a la jubilación', COC),
+    ('pnc_importe_anual', 'numero', 'Importe anual íntegro de la pensión no contributiva de 2026 (14 pagas)', 'euros al año'),
+    ('pnc_valor_actual', 'numero', 'Valor actual a la edad de jubilación de una pensión no contributiva de ese importe, con el mismo factor de renta y la misma mortalidad', EUR26),
+    ('no_cotizado_menos_pnc', 'numero', 'Importe no cotizado menos el valor actual de la pensión no contributiva', EUR26),
+    ('no_cotizado_sobre_pnc', 'numero', 'Importe no cotizado dividido entre el valor actual de la pensión no contributiva', COC),
+]
+
 FICHEROS = [
     {
         'csv': 'm7_resultados.csv', 'id': 'm7-resultados', 'columnas': C_RESULTADOS, 'subconjunto': True,
@@ -273,6 +299,23 @@ FICHEROS = [
         ),
     },
     {
+        'csv': 'm7_no_cotizado.csv', 'id': 'm7-no-cotizado', 'columnas': C_NO_COTIZADO, 'nocot': True,
+        'title': 'M7 · Dinero no cotizado de las personas tipo de la cohorte de 1961 frente a una pensión no contributiva',
+        'description': (
+            'Para las tres personas tipo nacidas en 1961 (base mínima, media y máxima de cada año), como hombre y como mujer, con la parte '
+            'de la cotización imputable a la jubilación y con todo el tipo de contingencias comunes y con tres tipos de descuento reales: el '
+            'importe no cotizado (valor actual de las pensiones de jubilación menos valor actual de lo cotizado, a la jubilación) y, para '
+            'compararlo, el valor actual a la misma edad de una pensión no contributiva del importe íntegro de 2026, con el mismo factor de '
+            'renta vitalicia y la misma mortalidad. Cálculo de modelo con la legislación actual congelada, no un dato observado.'
+        ),
+        'notes': (
+            'Importes en euros constantes de 2026. Persona tipo con carrera completa y regular, no la población de pensionistas. Mortalidad INE de '
+            'la generación, sin viudedad ni complemento a mínimos. El reparto del tipo de cotización entre contingencias es un cálculo propio de '
+            'M7: ninguna norma lo fija. La pensión no contributiva se toma por su importe íntegro, sin requisitos de rentas ni de residencia. '
+            'Confianza baja: hereda la de M7.'
+        ),
+    },
+    {
         'csv': 'm7b_sensibilidad_g.csv', 'id': 'm7b-sensibilidad-g', 'columnas': C_SENSIBILIDAD_M7B, 'm7b': True,
         'title': 'M7b · Sensibilidad de la cohorte de 2001 al crecimiento real de los salarios (0 %, 1 % y 2 %)',
         'description': (
@@ -294,17 +337,18 @@ def git(*args):
 
 def leer_leeme(nombre='LEEME_ejecucion.txt'):
     m7b = nombre == LEEME_M7B
+    nc = nombre == LEEME_NC
     texto = open(f'{M7}/{nombre}', encoding='utf-8').read()
-    fecha = re.search(r'^LEEME de la ejecución de M7b? \((\d{4}-\d{2}-\d{2})\)', texto, re.M)
+    fecha = re.search(r'^LEEME de la ejecución de M7(?:b| · no cotizado)? \((\d{4}-\d{2}-\d{2})\)', texto, re.M)
     commit = re.search(r'Commit del repositorio en la ejecución: ([0-9a-f]{40})', texto)
     descuento = re.search(r'^- Tipos de descuento reales: ([\d%, ]+?) \[', texto, re.M)
     tolerancia = re.search(r'Tolerancia fijada antes de calcular: ±([\d.]+) puntos\.', texto)
-    if not (fecha and commit and descuento and (tolerancia or m7b)):
+    if not (fecha and commit and descuento and (tolerancia or m7b or nc)):
         sys.exit(f'El LEEME {nombre} no tiene el formato esperado (fecha, commit, descuentos y tolerancia)')
     tipos = [round(float(x.strip().rstrip('%')) / 100, 10) for x in descuento.group(1).split(',')]
     tipos = [int(t) if t == int(t) else t for t in tipos]
     return {
-        'parametros': parametros_leeme(texto, PARAMETROS_M7B if m7b else PARAMETROS),
+        'parametros': parametros_leeme(texto, PARAMETROS_M7B if m7b else PARAMETROS_NC if nc else PARAMETROS),
         'fecha': fecha.group(1),
         'commitEjecucion': commit.group(1),
         'tiposDescuento': tipos,
@@ -333,6 +377,15 @@ PARAMETROS_M7B = [
     ('crecimiento-real-g', r'\(g\): ([\d.]+) %', 100, 'fracción anual'),
     ('ipc-escenario', r'IPC del escenario: ([\d.]+) %', 100, 'fracción anual'),
     ('anio-ultimo-m2-m4', r'Más allá de (\d{4}), último año de M2 y M4', 1, 'año'),
+]
+
+
+# Parámetros del LEEME_m7_no_cotizado.txt que nombra la página.
+PARAMETROS_NC = [
+    ('anio-euros', r'constante en euros de (\d{4})', 1, 'año'),
+    ('anio-nacimiento', r'Generación de (\d{4})', 1, 'año'),
+    ('pnc-anio', r'importe anual íntegro de (\d{4}) \(', 1, 'año'),
+    ('pnc-importe-anual', r'\(([\d.]+) euros al año, 14 pagas', 1, 'euros al año'),
 ]
 
 
@@ -413,6 +466,7 @@ def comprueba_resumen(resultados, resumen):
 def main():
     leeme_v1 = leer_leeme()
     leeme_b = leer_leeme(LEEME_M7B)
+    leeme_nc = leer_leeme(LEEME_NC)
     commit = git('log', '-1', '--format=%H', '--', 'modelos/m7')
     if not re.fullmatch(r'[0-9a-f]{40}', commit):
         sys.exit('No se encuentra en git el último commit que modifica modelos/m7/')
@@ -425,14 +479,20 @@ def main():
         ),
     }
     escenario_b = {**escenario, 'aplicacion': APLICACION_M7B}
+    escenario_nc = {**escenario, 'aplicacion': APLICACION_NC}
+    # `--solo id [id…]`: escribe solo esos ficheros (para añadir una salida sin reescribir las demás).
+    solo = sys.argv[sys.argv.index('--solo') + 1:] if '--solo' in sys.argv else None
     escritos = []
     leidas = {}
     for f in FICHEROS:
         b = f.get('m7b', False)
-        leeme, nombre_leeme = (leeme_b, LEEME_M7B) if b else (leeme_v1, 'LEEME_ejecucion.txt')
+        nc = f.get('nocot', False)
+        leeme, nombre_leeme = (leeme_b, LEEME_M7B) if b else (leeme_nc, LEEME_NC) if nc else (leeme_v1, 'LEEME_ejecucion.txt')
         ruta = f'{M7}/{f["csv"]}'
         filas = lee_csv(ruta, f['columnas'], f.get('subconjunto', False))
         leidas[f['id']] = filas
+        if solo is not None and f['id'] not in solo:
+            continue
         obj = {
             'tipo': 'proyeccion',
             'id': f['id'],
@@ -440,11 +500,11 @@ def main():
             'description': f['description'],
             'naturaleza': 'proyeccion-de-modelo',
             'modelo': {'id': 'm7', 'nombre': NOMBRE, 'descripcion': DESCRIPCION},
-            'escenario': escenario_b if b else escenario,
+            'escenario': escenario_b if b else escenario_nc if nc else escenario,
             'source': {
                 'title': f'{NOMBRE}: código del modelo y salidas de su ejecución',
                 'publisher': PUBLICADOR,
-                'url': f'{URL_REPO}/{commit}/{SCRIPT_M7B if b else SCRIPT}',
+                'url': f'{URL_REPO}/{commit}/{SCRIPT_M7B if b else SCRIPT_NC if nc else SCRIPT}',
             },
             'fetchedAt': leeme['fecha'],
             'confidence': CONFIANZA,

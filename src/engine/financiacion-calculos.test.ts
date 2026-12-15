@@ -9,6 +9,7 @@ import {
   saldoSinTransferencias,
   ultimoAnioComun,
   coberturaRestoBrecha,
+  repartoGastoPensiones,
   transferenciasFrenteABrecha,
   ultimoAnioConDisposicion,
 } from './financiacion-calculos';
@@ -189,5 +190,50 @@ describe('coberturaRestoBrecha (fase RM)', () => {
   it('un descuadre distinto de cero delata una partida que falta', () => {
     const r = coberturaRestoBrecha({ ...base, restoSinCubrir: 90 });
     expect(r.descuadre).toBe(10);
+  });
+});
+
+describe('repartoGastoPensiones (fase RN)', () => {
+  const base = {
+    anio: 2030,
+    pensionesSeguridadSocial: 700,
+    complementoMinimos: 40,
+    pensionesClasesPasivas: 200,
+    pensionesNoContributivas: 60,
+  };
+  it('suma las cuatro clases y reparte el gasto en fracciones que suman uno', () => {
+    const r = repartoGastoPensiones(base);
+    expect(r.total).toBe(1000);
+    expect(r.partidas.map((p) => p.id)).toEqual([
+      'contributivas',
+      'complemento-minimos',
+      'clases-pasivas',
+      'no-contributivas',
+    ]);
+    expect(r.partidas.reduce((a, p) => a + p.fraccion, 0)).toBeCloseTo(1, 12);
+    expect(r.partidas[0]?.fraccion).toBeCloseTo(0.7, 12);
+  });
+  it('lo sujeto a rentas es el complemento a mínimos más las pensiones no contributivas', () => {
+    const r = repartoGastoPensiones(base);
+    expect(r.sujetasARentas.importe).toBe(100);
+    expect(r.sujetasARentas.fraccion).toBeCloseTo(0.1, 12);
+    expect(r.restoDelGasto.importe).toBe(900);
+    expect(r.sujetasARentas.fraccion + r.restoDelGasto.fraccion).toBeCloseTo(1, 12);
+    expect(r.sujetasARentas.esMayoria).toBe(false);
+    expect(
+      repartoGastoPensiones({ ...base, pensionesNoContributivas: 900 }).sujetasARentas.esMayoria,
+    ).toBe(true);
+  });
+  it('rechaza importes negativos o un gasto nulo', () => {
+    expect(() => repartoGastoPensiones({ ...base, complementoMinimos: -1 })).toThrow();
+    expect(() =>
+      repartoGastoPensiones({
+        anio: 2030,
+        pensionesSeguridadSocial: 0,
+        complementoMinimos: 0,
+        pensionesClasesPasivas: 0,
+        pensionesNoContributivas: 0,
+      }),
+    ).toThrow();
   });
 });

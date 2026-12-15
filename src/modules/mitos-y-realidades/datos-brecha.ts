@@ -189,7 +189,18 @@ export const datosBrecha = memorizar(() => {
     cifra(trlgssFinanciacion, TRLGSS_FINANCIACION.noContributiva).dato,
     cifra(trlgssFinanciacion, TRLGSS_FINANCIACION.minimos).dato,
   ];
+  /** `Dato` de cada clase de pensión que paga el sistema (reparto del gasto en pensiones, fase RN). */
+  const datosPensiones = {
+    seguridadSocial: datoFila(CONCEPTO.sumaPensiones, LUGAR_GASTOS),
+    complementoMinimos: datoFila(CONCEPTO.complementoMinimos, LUGAR_NO_CONTRIBUTIVO),
+    noContributivasYMinimos: datoFila(
+      CONCEPTOS_GASTO_BRECHA.pensionesNoContributivasYMinimos,
+      LUGAR_NO_CONTRIBUTIVO,
+    ),
+    clasesPasivas: cpPensiones.dato,
+  };
   return {
+    datosPensiones,
     meiUltimo,
     atepUltimo,
     ceseUltimo,

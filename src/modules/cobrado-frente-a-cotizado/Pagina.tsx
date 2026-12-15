@@ -17,6 +17,7 @@ import { Ejemplos } from './Ejemplos';
 import { escribirEstado, leerEstado, type EstadoCobrado } from './estado-url';
 import { Joven } from './Joven';
 import { Lectura } from './Lectura';
+import { NoCotizado } from './NoCotizado';
 
 const SLUG = 'cobrado-frente-a-cotizado';
 const seccion = buscarSeccion(SLUG);
@@ -24,7 +25,7 @@ const seccion = buscarSeccion(SLUG);
 /**
  * Módulo «cobrado-frente-a-cotizado» (fase R13): lo cotizado y la pensión que se espera cobrar de
  * tres personas tipo, con las salidas del modelo M7. Primero dos ejemplos; después, los selectores
- * (estado en la dirección), la generación que empieza a cotizar hoy (fase M7b) y el cálculo publicado de
+ * (estado en la dirección), el dinero no cotizado frente a la pensión no contributiva (fase RN), la generación que empieza a cotizar hoy (fase M7b) y el cálculo publicado de
  * Devesa et al. (2025).
  */
 export default function CobradoFrenteACotizado() {
@@ -51,6 +52,7 @@ export default function CobradoFrenteACotizado() {
         <OnThisPage entradas={INDICE} />
         <Ejemplos d={d} />
         <Calculo d={d} estado={estado} cambiar={cambiar} />
+        <NoCotizado d={d} />
         <Joven d={d} />
         <Devesa d={d} />
         <Lectura d={d} />

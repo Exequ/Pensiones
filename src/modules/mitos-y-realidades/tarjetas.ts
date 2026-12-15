@@ -1,6 +1,7 @@
 import type { ComponentType } from 'react';
 import type { Mito } from './Afirmacion';
 import { TarjetaIpc } from './TarjetaIpc';
+import { TarjetaNecesitados } from './TarjetaNecesitados';
 import { TarjetaGasto, TarjetaPobreza, TarjetaReposicion } from './TarjetasComparacion';
 import { TarjetaHucha, TarjetaImpuestos, TarjetaSaldo } from './TarjetasFondo';
 import { TarjetaCotizantes, TarjetaEdad, TarjetaJubilados } from './TarjetasPersonas';
@@ -28,4 +29,5 @@ export const TARJETAS: Readonly<Record<string, ComponentType<PropsTarjeta>>> = {
   'pensiones-siempre-con-el-ipc': TarjetaIpc,
   'sin-nacimientos-no-hay-pensiones': TarjetaNatalidad,
   'mas-cotizantes-sistema-mas-sano': TarjetaSolvencia,
+  'pensiones-ayudan-a-los-mas-necesitados': TarjetaNecesitados,
 };

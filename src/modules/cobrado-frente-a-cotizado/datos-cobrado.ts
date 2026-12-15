@@ -7,6 +7,8 @@ import resultadosJson from '../../../data/proyecciones/m7-resultados.json';
 import variantesJson from '../../../data/proyecciones/m7-variantes.json';
 import contrasteFdeaJson from '../../../data/proyecciones/m7-contraste-fdea.json';
 import tema9Json from '../../../data/proyecciones/m7-contraste-tema9.json';
+import noCotizadoJson from '../../../data/proyecciones/m7-no-cotizado.json';
+import pncJson from '../../../data/parametros/pnc-importe-anual.json';
 import m7bResumenJson from '../../../data/proyecciones/m7b-resumen.json';
 import m7bSensibilidadJson from '../../../data/proyecciones/m7b-sensibilidad-g.json';
 import baseMaximaJson from '../../../data/parametros/base-maxima-incremento-futuro.json';
@@ -20,6 +22,7 @@ import {
   Dato,
   type Dato as DatoTipo,
 } from '../../engine/esquema-datos';
+import { leerFilasNoCotizado, type FilaNoCotizado } from '../../engine/no-cotizado';
 import {
   leerFilasM7,
   leerFilasM7b,
@@ -89,8 +92,23 @@ export interface DatosJoven {
   readonly localizacionPensionMaxima: string;
 }
 
+/** El dinero no cotizado de la cohorte de 1961 frente a la pensión no contributiva (fase RN: `m7-no-cotizado`). */
+export interface DatosNoCotizado {
+  readonly filas: readonly FilaNoCotizado[];
+  readonly cohorte: number;
+  /** Año del importe de la pensión no contributiva (el de los euros constantes de M7). */
+  readonly anioPnc: number;
+  readonly pncImporteAnual: number;
+  /** Tipos de descuento reales del modelo, como fracciones. */
+  readonly tiposDescuento: readonly number[];
+  readonly dato: DatoTipo;
+  /** `Dato` del importe de la pensión no contributiva en la norma de revalorización. */
+  readonly datoPnc: DatoTipo;
+}
+
 export interface DatosCobrado {
   readonly joven: DatosJoven;
+  readonly noCotizado: DatosNoCotizado;
   readonly filas: readonly FilaM7[];
   readonly tiposDescuento: readonly number[];
   readonly confianza: DatoTipo['confidence'];
@@ -152,6 +170,43 @@ function datoDeEjecucion(): DatoTipo {
     fetchedAt: tabla.fetchedAt,
     confidence: tabla.confidence,
   });
+}
+
+/** `Dato` del importe íntegro de la pensión no contributiva del año indicado. */
+function datoPnc(anio: number): DatoTipo {
+  const archivo = ArchivoDatos.parse(pncJson);
+  const dato = archivo.data?.find((d) => d.id === String(anio));
+  if (dato === undefined) throw new Error(`Falta el importe de la PNC de ${String(anio)}`);
+  const { id: _id, ...resto } = dato;
+  return resto;
+}
+
+function datosNoCotizado(): DatosNoCotizado {
+  const archivo = ArchivoSalidaM7.parse(noCotizadoJson);
+  const filas = leerFilasNoCotizado(archivo.columnas, archivo.filas);
+  const parametro = (id: string): number => {
+    const v = archivo.parametros.find((p) => p.id === id)?.valor;
+    if (v === undefined) throw new Error(`m7-no-cotizado no tiene el parámetro «${id}»`);
+    return v;
+  };
+  const cohortes = new Set(filas.map((f) => f.cohorte));
+  const [cohorte] = [...cohortes];
+  if (cohortes.size !== 1 || cohorte === undefined)
+    throw new Error('m7-no-cotizado debe tener una sola cohorte');
+  const anioPnc = parametro('pnc-anio');
+  const pncImporteAnual = parametro('pnc-importe-anual');
+  const dato = datoPnc(anioPnc);
+  if (dato.value !== pncImporteAnual)
+    throw new Error('El importe de la PNC de la salida de M7 no coincide con el de los datos');
+  return {
+    filas,
+    cohorte,
+    anioPnc,
+    pncImporteAnual,
+    tiposDescuento: archivo.tiposDescuento,
+    dato: datoDeSalida(archivo, String(parametro('anio-euros'))),
+    datoPnc: dato,
+  };
 }
 
 let cache: DatosCobrado | undefined;
@@ -266,6 +321,7 @@ export function datosCobrado(): DatosCobrado {
 
   cache = {
     joven,
+    noCotizado: datosNoCotizado(),
     filas,
     tiposDescuento: resultados.tiposDescuento,
     confianza: resultados.confidence,

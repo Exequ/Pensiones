@@ -131,6 +131,18 @@ MITOS = [
        'El cociente de afiliados por pensión y la relación entre cotizantes y pensionistas de los autores cuentan cosas distintas.'],
       'Comprobar en el artículo publicado de Garvey, Pérez-Salamero González, Ventura-Marco y Vidal-Meliá (Public Money & Management, 2023) que dice lo mismo que su documento de trabajo, la definición de la relación entre cotizantes y pensionistas de su tabla 7 y las hipótesis de valoración (tipo de descuento y revalorización de las pensiones en curso); decidir si la atribución es adecuada.',
       ['El artículo publicado de los mismos autores, que no se ha podido leer: la tarjeta se apoya en su documento de trabajo.']),
+    M('pensiones-ayudan-a-los-mas-necesitados', '«Las pensiones sirven para ayudar a los más necesitados.»',
+      ['sistema/presupuesto-ss-ejecucion.json', 'sistema/clases-pasivas-estado.json#pensiones-clases-pasivas-2025', 'parametros/pnc-importe-anual.json#2026', 'parametros/pnc-reglas.json#reduccion-por-limite-acumulacion', 'parametros/limite-ingresos-complementos-minimos.json', 'parametros/pension-minima-jubilacion.json', 'parametros/pension-maxima.json', 'proyecciones/m7-no-cotizado.json'],
+      [('Gasto en pensiones', 'Lo que se paga en un año en pensiones: las contributivas de la Seguridad Social (sin el complemento a mínimos), el complemento a mínimos, las de Clases Pasivas y las no contributivas. No cuenta las transferencias del Estado, que son financiación, ni la incapacidad temporal ni otras prestaciones que no son pensiones.', ['sistema/clases-pasivas-estado.json#pensiones-clases-pasivas-2025']),
+       ('Pensión no contributiva', 'Pensión de jubilación o invalidez que no exige haber cotizado y exige que las rentas de quien la solicita no alcancen la cuantía de la pensión, con la unidad económica de convivencia.', ['parametros/pnc-reglas.json#reduccion-por-limite-acumulacion']),
+       ('Complemento a mínimos', 'Importe que se suma a una pensión contributiva inferior a la mínima mientras las rentas de quien la cobra no superen un límite.', ['parametros/limite-ingresos-complementos-minimos.json']),
+       ('Más necesitados', 'Personas con rentas bajas, medidas con el criterio de la norma: rentas por debajo del límite de la pensión no contributiva o del complemento a mínimos.', None),
+       ('Dinero no cotizado', 'Valor actual de las pensiones que se esperan cobrar menos el valor actual de lo cotizado, a la edad de jubilación, para una persona tipo de M7.', ['proyecciones/m7-no-cotizado.json'])],
+      ['El gasto se reparte por clase de pensión, no por renta de quien la cobra: parte de las pensiones contributivas la reciben personas con rentas bajas y la ejecución del presupuesto no separa cuánta.',
+       'Las pensiones de Clases Pasivas se cuentan enteras, sin separar los complementos por mínimos que puedan incluir.',
+       'El dinero no cotizado de las personas tipo de M7 cambia con el reparto del tipo de cotización entre contingencias y con el tipo de descuento: con todo el tipo de contingencias comunes, la persona de pensión máxima no lo recibe al descuento real de la página.'],
+      'Comprobar que repartir el gasto en pensiones entre las clases que exigen rentas bajas (pensión no contributiva y complemento a mínimos) y las que dependen de lo cotizado responde a la afirmación, y si las pensiones mínimas y el tope de la pensión máxima deben contarse como piezas redistributivas del dinero no cotizado de M7.',
+      ['Reparto del gasto en pensiones contributivas por nivel de renta del hogar de quien las cobra.']),
 ]
 
 

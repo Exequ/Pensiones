@@ -17,6 +17,7 @@ import {
 } from '../../engine/cobrado-cotizado';
 import { formatearNumero, formatearPorcentaje } from '../../engine/formato';
 import { buscarFilaM7b } from '../../engine/cobrado-cotizado';
+import { buscarFilaNoCotizado } from '../../engine/no-cotizado';
 import { datosCobrado, varianteViudedad } from './datos-cobrado';
 import { anios, etiquetaDescuento, euros } from './etiquetas';
 import { ESTADO_POR_DEFECTO, escribirEstado, leerEstado } from './estado-url';
@@ -299,5 +300,86 @@ describe('quien empieza a cotizar hoy (fase M7b)', () => {
       calculo.compareDocumentPosition(seccion) & Node.DOCUMENT_POSITION_FOLLOWING,
     ).toBeTruthy();
     expect(screen.getByTestId('cc-joven-cambio').textContent).toMatch(/cohorte de 2001/);
+  });
+});
+
+describe('quién recibe más dinero no cotizado (fase RN)', () => {
+  const d = datosCobrado();
+  const n = d.noCotizado;
+  const fila = (
+    persona: 'A' | 'B' | 'C',
+    sexo: 'hombres' | 'mujeres',
+    tipo: 'imputable' | 'total',
+    descuento = 0.02,
+  ) => buscarFilaNoCotizado(n.filas, { persona, sexo, tipoCotizacion: tipo, descuento });
+
+  it('hay treinta y seis filas de una sola cohorte, la de M7, y el importe de la PNC es el de los datos', () => {
+    expect(n.filas).toHaveLength(36);
+    expect(n.cohorte).toBe(d.joven.cohorteAnterior);
+    expect(n.pncImporteAnual).toBe(n.datoPnc.value);
+    expect(n.tiposDescuento).toEqual(d.tiposDescuento);
+  });
+
+  it('la persona de base máxima es la que cobra la pensión máxima', () => {
+    expect(fila('C', 'hombres', 'imputable').estadoMotor).toBe('maxima');
+    expect(fila('C', 'mujeres', 'imputable').estadoMotor).toBe('maxima');
+  });
+
+  it('con el tipo imputable la pensión máxima recibe más no cotizado que la PNC y la base mínima, menos', () => {
+    for (const s of ['hombres', 'mujeres'] as const) {
+      for (const x of n.tiposDescuento) {
+        expect(fila('C', s, 'imputable', x).noCotizado).toBeGreaterThan(
+          fila('C', s, 'imputable', x).pncValorActual,
+        );
+        expect(fila('A', s, 'imputable', x).noCotizado).toBeLessThan(
+          fila('A', s, 'imputable', x).pncValorActual,
+        );
+        expect(fila('C', s, 'imputable', x).cobradoPorEuroCotizado).toBeLessThan(
+          fila('A', s, 'imputable', x).cobradoPorEuroCotizado,
+        );
+      }
+    }
+  });
+
+  it('al descuento de la página, con todo el tipo de contingencias comunes, la pensión máxima no recibe no cotizado', () => {
+    for (const s of ['hombres', 'mujeres'] as const) {
+      const f = fila('C', s, 'total');
+      expect(f.noCotizado).toBeLessThan(0);
+      expect(f.cobradoPorEuroCotizado).toBeLessThan(1);
+    }
+  });
+
+  it('la frase de apertura, los cocientes y la línea del tipo total salen de los datos', () => {
+    pintar();
+    const euros0 = (v: number) => formatearNumero(v, { decimales: 0 });
+    const frase = screen.getByTestId('cc-nc-frase').textContent;
+    expect(frase).toContain(euros0(fila('C', 'hombres', 'imputable').noCotizado));
+    expect(frase).toContain(euros0(fila('C', 'mujeres', 'imputable').noCotizado));
+    expect(frase).toContain(euros0(fila('C', 'hombres', 'imputable').pncValorActual));
+    expect(frase).toContain(euros0(fila('C', 'mujeres', 'imputable').pncValorActual));
+    expect(frase).not.toMatch(/en promedio/i);
+    const porEuro = screen.getByTestId('cc-nc-por-euro').textContent;
+    expect(porEuro).toContain(
+      formatearNumero(fila('C', 'hombres', 'imputable').cobradoPorEuroCotizado, { decimales: 2 }),
+    );
+    expect(porEuro).toContain(
+      formatearNumero(fila('A', 'mujeres', 'imputable').cobradoPorEuroCotizado, { decimales: 2 }),
+    );
+    const total = screen.getByTestId('cc-nc-total').textContent;
+    expect(total).toContain('no recibe dinero no cotizado');
+    expect(total).toContain(euros0(-fila('C', 'hombres', 'total').noCotizado));
+  });
+
+  it('la sección va entre el cálculo y la cohorte nueva, con gráfico y tabla alternativa', () => {
+    pintar();
+    const seccion = screen.getByRole('region', { name: APARTADOS.noCotizado.titulo });
+    expect(seccion.querySelector('figure')).not.toBeNull();
+    expect(seccion.querySelectorAll('table').length).toBeGreaterThan(0);
+    const antes = screen.getByRole('region', { name: /Elige la persona/ });
+    const despues = screen.getByRole('region', { name: APARTADOS.joven.titulo });
+    expect(antes.compareDocumentPosition(seccion) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+    expect(
+      seccion.compareDocumentPosition(despues) & Node.DOCUMENT_POSITION_FOLLOWING,
+    ).toBeTruthy();
   });
 });
