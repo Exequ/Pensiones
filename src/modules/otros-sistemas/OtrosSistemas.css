@@ -224,3 +224,18 @@
 .sistemas-ficha-pais .tabla-datos td {
   min-width: 0;
 }
+
+/* Fase RBC: tablas de cifras de la brecha comparada, sin el ancho mínimo de las tablas de texto. */
+.sistemas-brecha > .tabla-datos,
+.sistemas-brecha > .linea-fuente {
+  max-width: none;
+}
+
+.sistemas-brecha .tabla-datos th,
+.sistemas-brecha .tabla-datos td {
+  min-width: 0;
+}
+
+.sistemas-brecha > h3 {
+  margin-top: var(--espacio-6);
+}

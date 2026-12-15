@@ -162,6 +162,30 @@
       "nombre": "Universidad Complutense de Madrid (Instituto Complutense de Análisis Económico)",
       "editores": ["Universidad Complutense de Madrid"],
       "dominios": ["ucm.es"]
+    },
+    {
+      "id": "bundestag",
+      "nombre": "Wissenschaftliche Dienste des Deutschen Bundestages (Alemania)",
+      "editores": ["^Wissenschaftliche Dienste des Deutschen Bundestages"],
+      "dominios": ["bundestag.de"]
+    },
+    {
+      "id": "cfp",
+      "nombre": "Conselho das Finanças Públicas (Portugal)",
+      "editores": ["^Conselho das Finanças Públicas"],
+      "dominios": ["cfp.pt"]
+    },
+    {
+      "id": "drv",
+      "nombre": "Deutsche Rentenversicherung Bund (Alemania)",
+      "editores": ["^Deutsche Rentenversicherung"],
+      "dominios": ["deutsche-rentenversicherung.de"]
+    },
+    {
+      "id": "itinerari-previdenziali",
+      "nombre": "Centro Studi e Ricerche Itinerari Previdenziali (Italia)",
+      "editores": ["^Centro Studi e Ricerche Itinerari Previdenziali", "Itinerari Previdenziali"],
+      "dominios": ["itinerariprevidenziali.it"]
     }
   ]
 }

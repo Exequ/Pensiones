@@ -37,6 +37,13 @@ test.describe('página «Otros sistemas»', () => {
         timeout: TIEMPO,
       });
     }
+    // Fase RBC: un apartado de carga diferida trae un gráfico. Se cargan todos antes de recorrer los
+    // gráficos, para que la lista no cambie mientras se abren sus fuentes.
+    for (const d of await page.locator('.sistemas-diferida').all()) {
+      await d.scrollIntoViewIfNeeded();
+      await expect(d.locator(':scope > *').first()).toBeAttached({ timeout: TIEMPO });
+    }
+    await expect(page.locator('.sistemas-cargando')).toHaveCount(0, { timeout: TIEMPO });
     expect(await page.locator('figure.grafico').count()).toBeGreaterThanOrEqual(7);
     expect(await page.locator('figure.grafico svg[role="img"]').count()).toBe(
       await page.locator('figure.grafico').count(),

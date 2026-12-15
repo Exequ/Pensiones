@@ -11,6 +11,10 @@ export const APARTADOS = {
   },
   gasto: { destino: 'gasto', titulo: 'Gasto en pensiones sobre el PIB según cada fuente' },
   perimetro: { destino: 'perimetro', titulo: 'Qué incluye cada medida del gasto' },
+  brecha: {
+    destino: 'cotizaciones-y-gasto',
+    titulo: '¿Cuánto del gasto en pensiones contributivas pagan las cotizaciones en otros países?',
+  },
   edad: { destino: 'edad', titulo: 'Edad de jubilación' },
   reposicion: { destino: 'reposicion', titulo: 'Tasa de reposición teórica' },
   estructura: { destino: 'estructura', titulo: 'Cómo se organizan los sistemas' },

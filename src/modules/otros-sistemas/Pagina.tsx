@@ -23,6 +23,7 @@ import {
 } from './r10b/Secciones';
 import { APARTADOS, INDICE } from './apartados';
 import { OnThisPage } from '../../components/OnThisPage';
+import { SeccionBrecha } from './rbc/SeccionBrecha';
 
 const seccion = buscarSeccion('otros-sistemas');
 
@@ -83,6 +84,7 @@ export default function OtrosSistemas() {
 
         <SeccionGasto seleccion={seleccion} />
         <SeccionPerimetro />
+        <SeccionBrecha />
         <SeccionEdad seleccion={seleccion} />
         <SeccionReposicion seleccion={seleccion} />
         <SeccionEstructura seleccion={seleccion} />
