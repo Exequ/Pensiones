@@ -1,6 +1,6 @@
 LEEME de la ejecución de M7b (2026-12-15)
 
-Commit del repositorio en la ejecución: 391fb40e32dd1af952a9bc2bcc63b5de66138b81 (más los cambios sin confirmar de la rama de M7b).
+Commit del repositorio en la ejecución: abb9df423499ded8a0df71a4ad74ba156e2f81a6 (más los cambios sin confirmar de la rama de M7b).
 Versión: M7b, aplicación de M7 (m7_cobrado_cotizado.py, sin cambios en sus resultados de 1961) a la cohorte de 2001; «prioridad 2» de M7_especificacion.md, sección 4.
 
 PARÁMETROS (todos provisionales; los de M7 v1 siguen como en LEEME_ejecucion.txt)

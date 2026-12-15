@@ -180,7 +180,7 @@ def resumen_m7b(res: pd.DataFrame) -> pd.DataFrame:
         r = {"cohorte": c, "persona": pid, "sexo": s, "mortalidad": "ine_cohorte", "viudedad": "no",
              "complemento_minimos": "sin", "edad_alta": imp.edad_alta, "edad_jubilacion": imp.edad_jubilacion,
              "anios_cotizados": imp.anios_cotizados, "base_reguladora_mensual": imp.base_reguladora_mensual,
-             "pension_mensual": imp.pension_mensual, "e_R": imp.e_R}
+             "pension_mensual": imp.pension_mensual, "estado_motor": imp.estado_motor, "e_R": imp.e_R}
         for col in ("cotizado_total", "mwr_jub_0", "mwr_jub_1", "mwr_jub_2", "mwr_apriori_0", "mwr_apriori_1",
                     "mwr_apriori_2", "tir_jub", "tir_apriori", "edad_recuperacion"):
             r[f"{col}_imputable"], r[f"{col}_total"] = imp[col], tot[col]
