@@ -1,0 +1,12 @@
+Descargas de la fase RM (mensaje central de la portada, 15-dic-2026). Ficheros nuevos; no se modifica ningún fichero existente de data-raw/.
+Los ficheros se leen con `python3 -I` (datos no confiables).
+
+FICHEROS GUARDADOS (SHA-256)
+- constitucion-BOE-A-1978-31229.html  7409086b09b592334bbee1fc78d3de4cf1e19a957d484b481fe757e822b63ba1
+
+ORIGEN
+- constitucion-BOE-A-1978-31229.html: https://www.boe.es/buscar/act.php?id=BOE-A-1978-31229 (HTTP 200, 294.958 bytes, 2026-12-15). Constitución Española, texto consolidado del BOE.
+  Comprobado en el texto: art. 41 («régimen público de Seguridad Social para todos los ciudadanos, que garantice la asistencia y prestaciones sociales suficientes ante situaciones de necesidad»), art. 50 («mediante pensiones adecuadas y periódicamente actualizadas, la suficiencia económica a los ciudadanos durante la tercera edad»), ambos en el capítulo tercero del título I («De los principios rectores de la política social y económica»), y art. 53.3 («Sólo podrán ser alegados ante la Jurisdicción ordinaria de acuerdo con lo que dispongan las leyes que los desarrollen»).
+
+USO
+- data/normativa/constitucion-pensiones.json (desplegable «Por qué lo decimos» del bloque de la portada).

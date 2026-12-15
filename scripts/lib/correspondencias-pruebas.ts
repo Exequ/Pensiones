@@ -64,6 +64,7 @@ export const REGLAS: readonly Regla[] = [
 
   // --- Páginas propias.
   { patron: 'src/app/Inicio', efecto: rutas('/') },
+  { patron: 'src/app/mensaje-central/', efecto: rutas('/', '/mitos-y-realidades') },
   { patron: 'src/app/fuentes/', efecto: rutas('/fuentes') },
   { patron: 'src/app/cambios/', efecto: rutas('/cambios') },
   { patron: 'src/design-lab/', efecto: rutas('/diseno') },
@@ -78,6 +79,7 @@ export const REGLAS: readonly Regla[] = [
   { patron: 'src/engine/no-contributivas/', efecto: rutas('/tu-pension', '/tipos-de-pension') },
   { patron: 'src/engine/escala-gasto', efecto: rutas('/escala-del-gasto') },
   { patron: 'src/engine/mitos', efecto: rutas('/mitos-y-realidades') },
+  { patron: 'src/engine/mensaje-central', efecto: rutas('/') },
   {
     patron: 'src/engine/cobrado-cotizado',
     efecto: rutas('/cobrado-frente-a-cotizado', '/mitos-y-realidades'),

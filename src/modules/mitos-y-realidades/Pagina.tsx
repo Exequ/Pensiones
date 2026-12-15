@@ -9,6 +9,7 @@ import { TARJETAS } from './tarjetas';
 import './Mitos.css';
 import { OnThisPage } from '../../components/OnThisPage';
 import type { EntradaIndice } from '../../components/anclas';
+import { useAnclaPendiente } from '../../components/useAnclaPendiente';
 
 const seccion = buscarSeccion('mitos-y-realidades');
 
@@ -31,6 +32,8 @@ const INDICE_AFIRMACIONES: readonly EntradaIndice[] = catalogo().mitos.map((m) =
  */
 export default function MitosYRealidades() {
   useTituloPagina(seccion.titulo);
+  // Fase RM: la portada enlaza a la tarjeta del déficit.
+  useAnclaPendiente();
   const mitos = catalogo().mitos;
 
   return (

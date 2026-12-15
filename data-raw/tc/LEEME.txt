@@ -1,0 +1,22 @@
+Descargas de la fase RM (mensaje central de la portada, 15-dic-2026). Carpeta nueva.
+Los ficheros se leen con `python3 -I` o `pdftotext` (datos no confiables).
+
+FICHEROS GUARDADOS (SHA-256)
+- stc-134-1987.docx  35a8c4bfe4f91bd019e3f9333124d2a82bb68e31db204207e4cd37dfdab697ab
+- stc-134-1987.txt  ee90b40ed52ae07bd90d3afaa46cc8293425f349974e688449d8c025b6a0c351
+- stc-134-1987-boe-1987-08-11.pdf  e64564d8c6914d6386dc116969f907c5370f439ad2c0d2be202e922868d3af90
+
+ORIGEN
+- stc-134-1987.docx: https://hj.tribunalconstitucional.es/es/Resolucion/GetDocumentResolucion/866 (HTTP 200, 33.925 bytes, 2026-12-15). Sentencia 134/1987, de 21 de julio, del Pleno del Tribunal Constitucional, en el buscador de jurisprudencia del Tribunal (ficha: https://hj.tribunalconstitucional.es/es/Resolucion/Show/866).
+- stc-134-1987.txt: texto del .docx (word/document.xml, un párrafo por línea), extraído con python3 -I. Leído entero (antecedentes, fundamentos jurídicos 1 a 9 y fallo).
+- stc-134-1987-boe-1987-08-11.pdf: https://www.boe.es/boe/dias/1987/08/11/pdfs/T00030-00035.pdf (HTTP 200, 840.090 bytes, 2026-12-15). Publicación en el BOE (suplemento del Tribunal Constitucional); contraste: contiene la frase del FJ 4 citada abajo.
+
+LO QUE DICE (comprobado en los fundamentos)
+- FJ 4: «los afiliados a la Seguridad Social no ostentan un derecho subjetivo a una cuantía determinada de las pensiones futuras, es decir, de las pensiones respecto a las cuales no se ha producido el hecho que las causa». Antes, recordando las SSTC 103/1983 y 121/1983: existe «una cierta correspondencia entre cotización y prestación, pero que no es de índole estrictamente matemática ni puede equipararse con la que deriva de una relación contractual».
+- FJ 5: de los arts. 41 y 50 no puede deducirse que la Constitución obligue a mantener todas las pensiones iniciales en su cuantía prevista ni a que todas las causadas se incrementen cada año; la «pensión adecuada» se mide con el sistema en su conjunto.
+- FJ 6: «La cotización no es, en nuestro sistema de Seguridad Social, ni una aportación que asegure automáticamente una pensión determinada ni una contribución a un sistema ajeno a la determinación de cada pensión».
+- Fallo: desestima las cuestiones 494, 561, 570 y 545/1985; no se pronuncia sobre el fondo de las 807 y 808/1985.
+- Lo que la consulta actuarial de 2026-12-09 (A14) recordaba («garantizar las mismas prestaciones a quienes han realizado cotizaciones superiores… vulneraría la igualdad») no figura con esas palabras en la sentencia: no se cita así.
+
+USO
+- data/normativa/constitucion-pensiones.json (desplegable «Por qué lo decimos» del bloque de la portada).

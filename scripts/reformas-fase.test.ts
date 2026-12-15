@@ -78,15 +78,18 @@ describe('cronología: esquema, procedencia y mismos campos en todas las normas'
       for (const k of claves) expect([...obligatorios, 'notas', 'textoDescargado'], k).toContain(k);
       const vigor = n['entradaEnVigor'] as Record<string, unknown>;
       expect(Object.keys(vigor).sort()).toEqual(['base', 'cita', 'fecha', 'ubicacion']);
-      for (const c of n['cambios'] as Record<string, unknown>[])
-        expect(Object.keys(c).sort()).toEqual([
-          'antes',
-          'articulos',
-          'despues',
-          'evidencia',
-          'parametro',
-          'transicion',
-        ]);
+      for (const c of n['cambios'] as Record<string, unknown>[]) {
+        // Fase RM: `aplicaReglaVigente` es opcional y solo en cambios de revalorización.
+        expect(
+          Object.keys(c)
+            .filter((k) => k !== 'aplicaReglaVigente')
+            .sort(),
+        ).toEqual(['antes', 'articulos', 'despues', 'evidencia', 'parametro', 'transicion']);
+        if ('aplicaReglaVigente' in c) {
+          expect(c['parametro'], String(n['id'])).toBe('revalorizacion');
+          expect(c['aplicaReglaVigente'], String(n['id'])).toBe(true);
+        }
+      }
     }
     expect(crudo.normas.length).toBeGreaterThan(10);
   });
