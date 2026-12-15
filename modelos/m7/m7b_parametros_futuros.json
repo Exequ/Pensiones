@@ -1,0 +1,231 @@
+{
+ "ipc": 0.02,
+ "ultimoAnioConDato": {
+  "baseMaxima": 2026,
+  "pensionMaxima": 2026,
+  "revalorizacion": 2026
+ },
+ "lecturas": {
+  "baseMaxima": "compuesto",
+  "pensionMaxima": "compuesto",
+  "maximaDesde2051": "incremento-acumulado"
+ },
+ "avisos": [
+  "Base máxima posterior a 2050: solo la revalorización (la DT 38.ª no fija más incrementos).",
+  "Pensión máxima de 2051 a 2065: tabla de la DT 39.ª.4 (lectura abierta, véase LecturasAbiertas.maximaDesde2051).",
+  "Pensión máxima posterior a 2065: solo la revalorización (la DT 39.ª.4 no fija más incrementos).",
+  "Revalorización posterior a 2026: IPC del escenario (art. 58.2, suelo del 0 %)."
+ ],
+ "anios": {
+  "2025": {
+   "baseMaximaMensual": 4909.5,
+   "pensionMaximaMensual": 3267.6,
+   "revalorizacionPct": 2.8
+  },
+  "2026": {
+   "baseMaximaMensual": 5101.2,
+   "pensionMaximaMensual": 3359.6,
+   "revalorizacionPct": 2.7
+  },
+  "2027": {
+   "baseMaximaMensual": 5264.4384,
+   "pensionMaximaMensual": 3430.6555399999997,
+   "revalorizacionPct": 2
+  },
+  "2028": {
+   "baseMaximaMensual": 5432.900428800001,
+   "pensionMaximaMensual": 3503.213904671,
+   "revalorizacionPct": 2
+  },
+  "2029": {
+   "baseMaximaMensual": 5606.7532425216,
+   "pensionMaximaMensual": 3577.3068787547913,
+   "revalorizacionPct": 2
+  },
+  "2030": {
+   "baseMaximaMensual": 5786.169346282291,
+   "pensionMaximaMensual": 3652.9669192404554,
+   "revalorizacionPct": 2
+  },
+  "2031": {
+   "baseMaximaMensual": 5971.326765363325,
+   "pensionMaximaMensual": 3730.227169582391,
+   "revalorizacionPct": 2
+  },
+  "2032": {
+   "baseMaximaMensual": 6162.409221854951,
+   "pensionMaximaMensual": 3809.1214742190587,
+   "revalorizacionPct": 2
+  },
+  "2033": {
+   "baseMaximaMensual": 6359.6063169543095,
+   "pensionMaximaMensual": 3889.6843933987916,
+   "revalorizacionPct": 2
+  },
+  "2034": {
+   "baseMaximaMensual": 6563.1137190968475,
+   "pensionMaximaMensual": 3971.951218319176,
+   "revalorizacionPct": 2
+  },
+  "2035": {
+   "baseMaximaMensual": 6773.133358107947,
+   "pensionMaximaMensual": 4055.9579865866267,
+   "revalorizacionPct": 2
+  },
+  "2036": {
+   "baseMaximaMensual": 6989.873625567401,
+   "pensionMaximaMensual": 4141.741498002933,
+   "revalorizacionPct": 2
+  },
+  "2037": {
+   "baseMaximaMensual": 7213.549581585558,
+   "pensionMaximaMensual": 4229.339330685695,
+   "revalorizacionPct": 2
+  },
+  "2038": {
+   "baseMaximaMensual": 7444.3831681962965,
+   "pensionMaximaMensual": 4318.789857529698,
+   "revalorizacionPct": 2
+  },
+  "2039": {
+   "baseMaximaMensual": 7682.6034295785785,
+   "pensionMaximaMensual": 4410.13226301645,
+   "revalorizacionPct": 2
+  },
+  "2040": {
+   "baseMaximaMensual": 7928.446739325093,
+   "pensionMaximaMensual": 4503.406560379249,
+   "revalorizacionPct": 2
+  },
+  "2041": {
+   "baseMaximaMensual": 8182.1570349834965,
+   "pensionMaximaMensual": 4598.65360913127,
+   "revalorizacionPct": 2
+  },
+  "2042": {
+   "baseMaximaMensual": 8443.986060102969,
+   "pensionMaximaMensual": 4695.915132964396,
+   "revalorizacionPct": 2
+  },
+  "2043": {
+   "baseMaximaMensual": 8714.193614026264,
+   "pensionMaximaMensual": 4795.2337380265935,
+   "revalorizacionPct": 2
+  },
+  "2044": {
+   "baseMaximaMensual": 8993.047809675105,
+   "pensionMaximaMensual": 4896.652931585856,
+   "revalorizacionPct": 2
+  },
+  "2045": {
+   "baseMaximaMensual": 9280.825339584708,
+   "pensionMaximaMensual": 5000.217141088897,
+   "revalorizacionPct": 2
+  },
+  "2046": {
+   "baseMaximaMensual": 9577.81175045142,
+   "pensionMaximaMensual": 5105.971733622927,
+   "revalorizacionPct": 2
+  },
+  "2047": {
+   "baseMaximaMensual": 9884.301726465865,
+   "pensionMaximaMensual": 5213.963035789052,
+   "revalorizacionPct": 2
+  },
+  "2048": {
+   "baseMaximaMensual": 10200.599381712773,
+   "pensionMaximaMensual": 5324.23835399599,
+   "revalorizacionPct": 2
+  },
+  "2049": {
+   "baseMaximaMensual": 10527.018561927582,
+   "pensionMaximaMensual": 5436.8459951830055,
+   "revalorizacionPct": 2
+  },
+  "2050": {
+   "baseMaximaMensual": 10863.883155909265,
+   "pensionMaximaMensual": 5551.835287981126,
+   "revalorizacionPct": 2
+  },
+  "2051": {
+   "baseMaximaMensual": 11081.160819027451,
+   "pensionMaximaMensual": 5674.4187761340445,
+   "revalorizacionPct": 2
+  },
+  "2052": {
+   "baseMaximaMensual": 11302.784035408,
+   "pensionMaximaMensual": 5810.340900306558,
+   "revalorizacionPct": 2
+  },
+  "2053": {
+   "baseMaximaMensual": 11528.83971611616,
+   "pensionMaximaMensual": 5955.150747841225,
+   "revalorizacionPct": 2
+  },
+  "2054": {
+   "baseMaximaMensual": 11759.416510438483,
+   "pensionMaximaMensual": 6115.0988889648,
+   "revalorizacionPct": 2
+  },
+  "2055": {
+   "baseMaximaMensual": 11994.604840647253,
+   "pensionMaximaMensual": 6279.062895434181,
+   "revalorizacionPct": 2
+  },
+  "2056": {
+   "baseMaximaMensual": 12234.496937460199,
+   "pensionMaximaMensual": 6459.280928110719,
+   "revalorizacionPct": 2
+  },
+  "2057": {
+   "baseMaximaMensual": 12479.186876209404,
+   "pensionMaximaMensual": 6650.3882247431675,
+   "revalorizacionPct": 2
+  },
+  "2058": {
+   "baseMaximaMensual": 12728.770613733592,
+   "pensionMaximaMensual": 6852.872112032833,
+   "revalorizacionPct": 2
+  },
+  "2059": {
+   "baseMaximaMensual": 12983.346026008263,
+   "pensionMaximaMensual": 7073.679862297043,
+   "revalorizacionPct": 2
+  },
+  "2060": {
+   "baseMaximaMensual": 13243.012946528428,
+   "pensionMaximaMensual": 7307.149951741164,
+   "revalorizacionPct": 2
+  },
+  "2061": {
+   "baseMaximaMensual": 13507.873205458996,
+   "pensionMaximaMensual": 7553.831974392568,
+   "revalorizacionPct": 2
+  },
+  "2062": {
+   "baseMaximaMensual": 13778.030669568176,
+   "pensionMaximaMensual": 7814.295071575261,
+   "revalorizacionPct": 2
+  },
+  "2063": {
+   "baseMaximaMensual": 14053.59128295954,
+   "pensionMaximaMensual": 8096.1019332115975,
+   "revalorizacionPct": 2
+  },
+  "2064": {
+   "baseMaximaMensual": 14334.663108618732,
+   "pensionMaximaMensual": 8393.168205696364,
+   "revalorizacionPct": 2
+  },
+  "2065": {
+   "baseMaximaMensual": 14621.356370791107,
+   "pensionMaximaMensual": 8706.133799807076,
+   "revalorizacionPct": 2
+  },
+  "2066": {
+   "baseMaximaMensual": 14913.783498206929,
+   "pensionMaximaMensual": 8880.256475803217,
+   "revalorizacionPct": 2
+  }
+ }
+}

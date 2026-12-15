@@ -21,6 +21,11 @@ Fuente de verdad: `M7_especificacion.md` (versión 1). Texto para el lector: `M7
 | `m7_comparacion_le65_pensionistas.csv` | RD: esperanza de vida a 65 años de la aproximación k·q frente a la publicada por nivel de pensión (Pérez-Salamero González et al., 2022; no son las tablas VVRP15-20) |
 | `m7_diferencia_edad_conyuges.csv`, `m7_diferencia_edad_conyuges.py` | RD (A5): diferencia media de edad de los contrayentes de matrimonios de distinto sexo, INE, 2016-2025 |
 | `LEEME_ejecucion.txt` | Parámetros de la ejecución, tratamiento de los datos que faltan, versión y huellas de los ficheros |
+| `m7b_cohorte2001.py` | M7b: la cohorte de 2001 (empieza a cotizar en 2026 a los 25 años, se jubila en 2066 a los 65) con la legislación congelada: proyección de la carrera, pensión del motor con el IPC del escenario, medidas con y sin MEI, sensibilidad a g y concordancia con M5 v2 |
+| `m7b_resultados.csv`, `m7b_resumen.csv` | M7b: 576 filas (cohorte de 1961 y de 2001 × persona × sexo × mortalidad × viudedad × tipo × complemento × MEI) y las 12 filas principales (1961 frente a 2001) |
+| `m7b_sensibilidad_g.csv`, `m7b_carrera_2001.csv`, `m7b_concordancia_m5.csv` | M7b: la cohorte de 2001 con g = 0, 1 y 2 %; la carrera proyectada (base por año, tipos); la misma carrera con M5 v2 y con el motor (pensión y tasas de reposición) |
+| `m7b_parametros_futuros.json`, `m7b_motor_entrada.json`, `m7b_pension_inicial_motor.csv`, `m7b_g0_*`, `m7b_g2_*`, `m7b_m5_*` | M7b: base máxima y pensión máxima de 2025 a 2066 según el motor (`scripts/m7b-parametros-futuros.ts`) y entradas y salidas del motor (pensiones en euros corrientes del año de jubilación) |
+| `LEEME_m7b.txt` | M7b: parámetros de la ejecución, tratamiento de lo que falta, concordancia con M5 y huellas de los ficheros |
 
 ## Ejecución
 
@@ -31,6 +36,8 @@ python -m pip install pandas numpy pytest openpyxl
 python m7_cobrado_cotizado.py              # ejecuta el motor y escribe las salidas y el LEEME
 python m7_cobrado_cotizado.py --sin-motor  # reutiliza m7_pension_inicial_motor.csv
 python -m pytest -q test_m7.py
+python m7b_cohorte2001.py                  # M7b: regenera los parámetros y las pensiones del motor y las salidas m7b_*
+python m7b_cohorte2001.py --sin-motor      # M7b con los ficheros del motor guardados
 python m7_ref_excel.py                     # comprobación del Excel (script de referencia)
 ```
 
@@ -42,7 +49,7 @@ python m7_ref_excel.py                     # comprobación del Excel (script de 
 
 ## Estado
 
-Versión 1, provisional: todos los puntos [CONSULTA] llevan el valor por defecto de la especificación (`docs/DECISIONES_ACTUARIALES.md`, «M7 (consulta)»). La cohorte prospectiva de 2001 (prioridad 2) no está implementada. Detalle en `docs/ESTADO_FASE_M7.md`.
+Versión 1, provisional: todos los puntos [CONSULTA] llevan el valor por defecto de la especificación (`docs/DECISIONES_ACTUARIALES.md`, «M7 (consulta)»). La cohorte prospectiva de 2001 (prioridad 2) está en M7b (más abajo). Detalle en `docs/ESTADO_FASE_M7.md` y `docs/ESTADO_FASE_M7b.md`.
 
 ### Consulta actuarial del 9-dic-2026 (fase RA2)
 
@@ -55,3 +62,7 @@ Prueba de la TIR nominal con la configuración del tema 9 (E-1 a E-4, tolerancia
 ### Fase RD (10-dic-2026)
 
 IPC de 1986-1991 del INE (`data/parametros/ipc-indice-mensual-1986-1991.json`) en lugar del valor real plano de 1992: la pensión no cambia y la TIR cambia como mucho 0,035 puntos (persona C). Contraste no bloqueante con el FdEA publicado (Devesa et al., 2025; IAE, 2025), diagnóstico del tipo imputable de las personas C y A frente al tema 9 y comparación de k·q con la esperanza de vida publicada de los pensionistas (`docs/DISCREPANCIAS.md`, `docs/DECISIONES_ACTUARIALES.md`). **Confianza: baja** (5 de 8 comparaciones nominales dentro; sin cambio). Las tablas VVRP15-20 no se han conseguido: sigue la aproximación k·q.
+
+### Fase M7b (15-dic-2026): la cohorte de 2001
+
+`m7b_cohorte2001.py` aplica M7 a quien nace el 1-1-2001, empieza a cotizar el 1-1-2026 a los 25 años y se jubila el 1-1-2066 a los 65 (40 años cotizados: la edad ordinaria que le corresponde), con la legislación vigente congelada. Responde: con las reglas de hoy, ¿cuánto recibiría por cada euro cotizado? Las bases mínima y media crecen con el escenario base de M2 a M4 (g = 1 % real, IPC = 2 %), la base máxima y la pensión máxima según la DT 38.ª y la DT 39.ª tal como las lee el motor (`scripts/m7b-parametros-futuros.ts`), el tipo imputable es el del último año con dato (constante), el MEI es una variante (DT 43.ª) y la mortalidad es la de cohorte de M1. Para ello `m7_cobrado_cotizado.py` gana `Futuro` (proyección de bases e IPC), el MEI y el parámetro `mei`, sin cambiar ningún resultado de la cohorte de 1961 (las pruebas `test_m7b_la_cohorte_de_1961_no_cambia` y `test_motor_reproducible` lo comprueban). La concordancia con M5 v2 (pensión inicial y tasas de reposición de la misma carrera) es de 1e-14 sin topes; con la pensión máxima activa, M5 v2 y el motor difieren por la DT 39.ª tras 2050 (`LEEME_m7b.txt`). **Confianza baja**, como M7.

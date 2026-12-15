@@ -35,7 +35,7 @@ Rama `fase/rs2-parcial-demora` (desde `main` en `391fb40`). Decisiones en `docs/
 
 ## Afirmaciones
 
-`docs/afirmaciones-web/33-tu-pension-rs2.json`: siete afirmaciones verificadas contra el texto descargado (art. 215.1, 215.2 y su primer año, art. 12.1 del RD 1131/2002, tanto alzado, combinada y elección única del art. 210.2). `docs/claims-web.json` regenerado.
+`docs/afirmaciones-web/34-tu-pension-rs2.json`: siete afirmaciones verificadas contra el texto descargado (art. 215.1, 215.2 y su primer año, art. 12.1 del RD 1131/2002, tanto alzado, combinada y elección única del art. 210.2). `docs/claims-web.json` regenerado.
 
 ## Fuera de la fase
 

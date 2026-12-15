@@ -13,6 +13,8 @@ Qué hace
     guardan las columnas de la TIR nominal, que deciden la confianza).
   - Comprueba que m7_resumen.csv coincide con las filas correspondientes de m7_resultados.csv.
   - No modifica los CSV ni ejecuta el modelo (modelos/ es de solo lectura).
+  - Fase M7b (cohorte de 2001): m7b_resumen.csv y m7b_sensibilidad_g.csv, con el LEEME_m7b.txt como
+    LEEME de su ejecución (mismo esquema; modelo `m7`).
 
 Ejecutar desde la raíz del repositorio con `python3 -I scripts/etl/m7_salidas.py`. Después se formatea
 con Prettier (el propio script lo intenta) y se comprueba con `npm run validate:data` y
@@ -142,6 +144,65 @@ C_TEMA9 = [
     ('dentro_de_tolerancia', 'texto', 'si, no o no aplica (la base intermedia del tema no se conoce)', None),
 ]
 
+LEEME_M7B = 'LEEME_m7b.txt'
+SCRIPT_M7B = 'modelos/m7/m7b_cohorte2001.py'
+APLICACION_M7B = (
+    'La cohorte de 2001 (alta el 1-1-2026 a los 25 años, jubilación el 1-1-2066 a los 65) se proyecta con las reglas vigentes '
+    'congeladas: bases mínima y media con el crecimiento real de salarios y el IPC del escenario base de M2 a M4, base máxima y pensión '
+    'máxima según la DT 38.ª y la DT 39.ª tal como las lee el motor, y pensión constante en euros de 2026.'
+)
+
+_MEDIDAS_M7B = [
+    ('cotizado_total', 'Suma de las cotizaciones de la carrera, sin descontar', EUR26),
+    ('mwr_jub_0', 'Cociente cobrado/cotizado a la jubilación, descuento real del 0 %', COC),
+    ('mwr_jub_1', 'Cociente cobrado/cotizado a la jubilación, descuento real del 1 %', COC),
+    ('mwr_jub_2', 'Cociente cobrado/cotizado a la jubilación, descuento real del 2 %', COC),
+    ('mwr_apriori_0', 'Cociente cobrado/cotizado visto desde el inicio de la vida laboral, descuento real del 0 %', COC),
+    ('mwr_apriori_1', 'Cociente cobrado/cotizado visto desde el inicio de la vida laboral, descuento real del 1 %', COC),
+    ('mwr_apriori_2', 'Cociente cobrado/cotizado visto desde el inicio de la vida laboral, descuento real del 2 %', COC),
+    ('tir_jub', 'Rentabilidad implícita real (TIR) a la jubilación', FRAC),
+    ('tir_apriori', 'Rentabilidad implícita real (TIR) vista desde el inicio de la vida laboral', FRAC),
+    ('edad_recuperacion', 'Edad a la que la suma de las pensiones cobradas, sin descontar ni ponderar por la mortalidad, supera lo cotizado', ANIOS),
+]
+_CON_MEI = ('cotizado_total', 'mwr_jub_2', 'mwr_apriori_2', 'tir_jub', 'tir_apriori')
+
+C_RESUMEN_M7B = [
+    ('cohorte', 'numero', 'Año de nacimiento de la persona tipo (1961: cohorte de M7; 2001: quien empieza a cotizar en 2026)', None),
+    ('persona', 'texto', 'Persona tipo: A (base mínima), B (base media según la edad) o C (base máxima)', None),
+    ('sexo', 'texto', 'hombres o mujeres (misma carrera; cambia la mortalidad)', None),
+    ('mortalidad', 'texto', 'ine_cohorte (INE, de la generación)', None),
+    ('viudedad', 'texto', 'no (solo la jubilación)', None),
+    ('complemento_minimos', 'texto', 'sin', None),
+    ('edad_alta', 'numero', 'Edad de inicio de la carrera de cotización', ANIOS),
+    ('edad_jubilacion', 'numero', 'Edad de jubilación', ANIOS),
+    ('anios_cotizados', 'numero', 'Años cotizados', ANIOS),
+    ('base_reguladora_mensual', 'numero', 'Base reguladora mensual (motor de la web)', EUR26_MES),
+    ('pension_mensual', 'numero', 'Pensión inicial de jubilación, sin el complemento a mínimos (motor de la web)', EUR26_MES),
+    ('estado_motor', 'texto', 'Tramo de la pensión inicial: minima (por debajo de la mínima), contributiva o maxima (topada en la pensión máxima)', None),
+    ('e_r', 'numero', 'Esperanza de vida a la edad de jubilación con la mortalidad de la generación (columna e_R del CSV)', ANIOS),
+] + [
+    (f'{c}_{t}', 'numero', f'{d}; tipo {"imputable a la jubilación" if t == "imputable" else "total de contingencias comunes"}', u)
+    for c, d, u in _MEDIDAS_M7B for t in ('imputable', 'total')
+] + [
+    (f'{c}_{t}_mei', 'numero', f'{d}; tipo {"imputable a la jubilación" if t == "imputable" else "total de contingencias comunes"}, con el MEI como cotización', u)
+    for c, d, u in _MEDIDAS_M7B if c in _CON_MEI for t in ('imputable', 'total')
+]
+
+C_SENSIBILIDAD_M7B = [
+    ('g', 'numero', 'Crecimiento real anual de la base media y de la base mínima en la proyección', FRAC),
+    ('persona', 'texto', 'Persona tipo (A, B o C)', None),
+    ('sexo', 'texto', 'hombres o mujeres', None),
+    ('tipo_cotizacion', 'texto', 'imputable o total', None),
+    ('pension_mensual', 'numero', 'Pensión inicial de jubilación, sin el complemento a mínimos', EUR26_MES),
+    ('cotizado_total', 'numero', 'Suma de las cotizaciones de la carrera, sin descontar', EUR26),
+    ('mwr_jub_0', 'numero', 'Cociente a la jubilación, descuento real del 0 %', COC),
+    ('mwr_jub_1', 'numero', 'Cociente a la jubilación, descuento real del 1 %', COC),
+    ('mwr_jub_2', 'numero', 'Cociente a la jubilación, descuento real del 2 %', COC),
+    ('mwr_apriori_2', 'numero', 'Cociente visto desde el inicio de la vida laboral, descuento real del 2 %', COC),
+    ('tir_jub', 'numero', 'TIR real a la jubilación', FRAC),
+    ('tir_apriori', 'numero', 'TIR real vista desde el inicio de la vida laboral', FRAC),
+]
+
 FICHEROS = [
     {
         'csv': 'm7_resultados.csv', 'id': 'm7-resultados', 'columnas': C_RESULTADOS, 'subconjunto': True,
@@ -195,6 +256,31 @@ FICHEROS = [
             'cotizaciones nominales) frente a la TIR nominal del tema, con la tolerancia fijada antes de calcular. Decide la confianza de M7.'
         ),
     },
+    {
+        'csv': 'm7b_resumen.csv', 'id': 'm7b-resumen', 'columnas': C_RESUMEN_M7B, 'm7b': True,
+        'title': 'M7b · Quien empieza a cotizar hoy (nacido en 2001) frente a la cohorte de 1961: personas tipo con mortalidad INE de la generación',
+        'description': (
+            'Doce filas (persona, sexo y cohorte): para las tres personas tipo nacidas en 1961 (jubilación en 2026) y en 2001 (alta en 2026 '
+            'a los 25 años, jubilación en 2066 a los 65), pensión inicial, lo cotizado, el cociente cobrado/cotizado con tres tipos de descuento '
+            'reales y la rentabilidad implícita (TIR), a la jubilación y vistos desde el inicio de la vida laboral, con el rango de tipo de '
+            'cotización y, como variante, con el MEI. Cálculo de modelo con la legislación actual congelada y un escenario de salarios y precios, '
+            'no un dato observado.'
+        ),
+        'notes': (
+            'Importes en euros constantes de 2026. La cohorte de 2001 usa el escenario base de M2 a M4 (crecimiento real de la base media y de '
+            'la base mínima y IPC constantes, mantenidos más allá de 2050), la base máxima y la pensión máxima de la DT 38.ª y la DT 39.ª tal como '
+            'las lee el motor de la web, y el tipo imputable del último año con dato constante. Sin complemento a mínimos ni viudedad. Confianza baja.'
+        ),
+    },
+    {
+        'csv': 'm7b_sensibilidad_g.csv', 'id': 'm7b-sensibilidad-g', 'columnas': C_SENSIBILIDAD_M7B, 'm7b': True,
+        'title': 'M7b · Sensibilidad de la cohorte de 2001 al crecimiento real de los salarios (0 %, 1 % y 2 %)',
+        'description': (
+            'Medida principal de M7b (mortalidad INE de la generación, sin viudedad ni complemento a mínimos, sin MEI) para las tres personas '
+            'tipo nacidas en 2001, con el crecimiento real de la base media y de la base mínima de los tres escenarios de M4. Cada fila tiene '
+            'su propia carrera y su propia pensión inicial del motor.'
+        ),
+    },
 ]
 
 
@@ -206,23 +292,24 @@ def git(*args):
     return subprocess.run(['git', '-C', REPO, *args], capture_output=True, text=True, check=True).stdout.strip()
 
 
-def leer_leeme():
-    texto = open(f'{M7}/LEEME_ejecucion.txt', encoding='utf-8').read()
-    fecha = re.search(r'^LEEME de la ejecución de M7 \((\d{4}-\d{2}-\d{2})\)', texto, re.M)
+def leer_leeme(nombre='LEEME_ejecucion.txt'):
+    m7b = nombre == LEEME_M7B
+    texto = open(f'{M7}/{nombre}', encoding='utf-8').read()
+    fecha = re.search(r'^LEEME de la ejecución de M7b? \((\d{4}-\d{2}-\d{2})\)', texto, re.M)
     commit = re.search(r'Commit del repositorio en la ejecución: ([0-9a-f]{40})', texto)
     descuento = re.search(r'^- Tipos de descuento reales: ([\d%, ]+?) \[', texto, re.M)
     tolerancia = re.search(r'Tolerancia fijada antes de calcular: ±([\d.]+) puntos\.', texto)
-    if not (fecha and commit and descuento and tolerancia):
-        sys.exit('El LEEME de M7 no tiene el formato esperado (fecha, commit, descuentos y tolerancia)')
+    if not (fecha and commit and descuento and (tolerancia or m7b)):
+        sys.exit(f'El LEEME {nombre} no tiene el formato esperado (fecha, commit, descuentos y tolerancia)')
     tipos = [round(float(x.strip().rstrip('%')) / 100, 10) for x in descuento.group(1).split(',')]
     tipos = [int(t) if t == int(t) else t for t in tipos]
     return {
-        'parametros': parametros_leeme(texto),
+        'parametros': parametros_leeme(texto, PARAMETROS_M7B if m7b else PARAMETROS),
         'fecha': fecha.group(1),
         'commitEjecucion': commit.group(1),
         'tiposDescuento': tipos,
-        'tolerancia': float(tolerancia.group(1)),
-        'literalTolerancia': tolerancia.group(0),
+        'tolerancia': None if tolerancia is None else float(tolerancia.group(1)),
+        'literalTolerancia': None if tolerancia is None else tolerancia.group(0),
     }
 
 
@@ -236,13 +323,26 @@ PARAMETROS = [
 ]
 
 
-def parametros_leeme(texto):
+# Parámetros del LEEME_m7b.txt que nombra la página (la cohorte de 2001 y su escenario).
+PARAMETROS_M7B = [
+    ('anio-euros', r'Euros constantes de (\d{4}) con el IPC medio anual', 1, 'año'),
+    ('anio-nacimiento', r'Año de nacimiento: (\d{4})', 1, 'año'),
+    ('edad-alta', r'Edad de alta: (\d+) años', 1, 'años'),
+    ('edad-jubilacion', r'Edad de jubilación: (\d+) años', 1, 'años'),
+    ('anios-cotizados', r'Años cotizados: (\d+),', 1, 'años'),
+    ('crecimiento-real-g', r'\(g\): ([\d.]+) %', 100, 'fracción anual'),
+    ('ipc-escenario', r'IPC del escenario: ([\d.]+) %', 100, 'fracción anual'),
+    ('anio-ultimo-m2-m4', r'Más allá de (\d{4}), último año de M2 y M4', 1, 'año'),
+]
+
+
+def parametros_leeme(texto, lista=None):
     salida = []
-    for ident, patron, divisor, unidad in PARAMETROS:
+    for ident, patron, divisor, unidad in (PARAMETROS if lista is None else lista):
         m = re.search(patron, texto)
         if not m:
             sys.exit(f'El LEEME de M7 no recoge el parámetro {ident}')
-        valor = int(m.group(1))
+        valor = float(m.group(1)) if '.' in m.group(1) else int(m.group(1))
         salida.append({
             'id': ident,
             'valor': valor if divisor == 1 else round(valor / divisor, 10),
@@ -311,7 +411,8 @@ def comprueba_resumen(resultados, resumen):
 
 
 def main():
-    leeme = leer_leeme()
+    leeme_v1 = leer_leeme()
+    leeme_b = leer_leeme(LEEME_M7B)
     commit = git('log', '-1', '--format=%H', '--', 'modelos/m7')
     if not re.fullmatch(r'[0-9a-f]{40}', commit):
         sys.exit('No se encuentra en git el último commit que modifica modelos/m7/')
@@ -323,9 +424,12 @@ def main():
             'cotización es la histórica (bases y tipos de cada año desde el inicio de la carrera).'
         ),
     }
+    escenario_b = {**escenario, 'aplicacion': APLICACION_M7B}
     escritos = []
     leidas = {}
     for f in FICHEROS:
+        b = f.get('m7b', False)
+        leeme, nombre_leeme = (leeme_b, LEEME_M7B) if b else (leeme_v1, 'LEEME_ejecucion.txt')
         ruta = f'{M7}/{f["csv"]}'
         filas = lee_csv(ruta, f['columnas'], f.get('subconjunto', False))
         leidas[f['id']] = filas
@@ -336,11 +440,11 @@ def main():
             'description': f['description'],
             'naturaleza': 'proyeccion-de-modelo',
             'modelo': {'id': 'm7', 'nombre': NOMBRE, 'descripcion': DESCRIPCION},
-            'escenario': escenario,
+            'escenario': escenario_b if b else escenario,
             'source': {
                 'title': f'{NOMBRE}: código del modelo y salidas de su ejecución',
                 'publisher': PUBLICADOR,
-                'url': f'{URL_REPO}/{commit}/{SCRIPT}',
+                'url': f'{URL_REPO}/{commit}/{SCRIPT_M7B if b else SCRIPT}',
             },
             'fetchedAt': leeme['fecha'],
             'confidence': CONFIANZA,
@@ -348,8 +452,8 @@ def main():
                 'csv': f'modelos/m7/{f["csv"]}',
                 'sha256': sha(ruta),
                 'commitModelos': commit,
-                'leeme': 'modelos/m7/LEEME_ejecucion.txt',
-                'leemeSha256': sha(f'{M7}/LEEME_ejecucion.txt'),
+                'leeme': f'modelos/m7/{nombre_leeme}',
+                'leemeSha256': sha(f'{M7}/{nombre_leeme}'),
                 'ejecutadoEl': leeme['fecha'],
             },
             'commitEjecucion': leeme['commitEjecucion'],

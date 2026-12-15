@@ -4,6 +4,7 @@ import type { EntradaIndice } from '../../components/anclas';
 export const APARTADOS = {
   ejemplos: { destino: 'cc-ejemplos', titulo: 'Dos ejemplos' },
   calculo: { destino: 'cc-calculo', titulo: 'Elige la persona y las opciones del cálculo' },
+  joven: { destino: 'cc-joven', titulo: 'Quien empieza a cotizar hoy' },
   devesa: { destino: 'cc-devesa', titulo: 'Un cálculo publicado con las altas de jubilación' },
   lectura: { destino: 'cc-lectura', titulo: 'Cómo leer estas cifras y sus límites' },
   contraste: { destino: 'cc-contraste', titulo: 'Contraste con un cálculo publicado' },
@@ -12,6 +13,7 @@ export const APARTADOS = {
 export const INDICE: readonly EntradaIndice[] = [
   APARTADOS.ejemplos,
   APARTADOS.calculo,
+  APARTADOS.joven,
   APARTADOS.devesa,
   APARTADOS.lectura,
 ];
