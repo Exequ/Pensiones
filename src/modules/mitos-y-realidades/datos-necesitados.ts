@@ -73,7 +73,7 @@ export const datosNecesitados = memorizar(() => {
       naturaleza: m7.naturaleza,
       notes: `Salida del modelo M7, ejecutada el ${m7.origen.ejecutadoEl}; ${m7.escenario.literal}`,
     }),
-    datoPnc: datoPnc as DatoTipo,
+    datoPnc: datoPnc,
     confianzaM7: m7.confidence,
   };
 });
