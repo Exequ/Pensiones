@@ -143,12 +143,13 @@ export const TEXTOS_MODELOS: Readonly<Record<string, TextoModelo>> = {
     limites: [
       'Personas tipo con carreras completas y sin interrupciones: no hay historiales reales de cotización.',
       'La parte del tipo de cotización que financia la jubilación no la publica la Seguridad Social: es un cálculo propio.',
-      'La mortalidad de los pensionistas es una aproximación provisional.',
+      'La mortalidad de los pensionistas es una aproximación: la del INE multiplicada por un factor calibrado, hasta tener las tablas de pensionistas publicadas.',
       'Solo cuenta la jubilación y la viudedad que deja un jubilado: no la viudedad por fallecimiento antes de jubilarse, la incapacidad ni la orfandad.',
     ],
     respaldo: [
       'La parte del tipo de cotización que financia la jubilación no la publica la Seguridad Social',
-      'La mortalidad de los pensionistas es una aproximación provisional',
+      'La mortalidad de los pensionistas es una aproximación',
+      'hasta tener las tablas de pensionistas publicadas',
       'Solo cuenta la jubilación y la viudedad que deja un jubilado',
     ],
   },
