@@ -432,11 +432,12 @@
     },
     {
       "id": "web-mitos-ipc-sin-acumulado",
-      "texto": "La página no muestra ningún acumulado de la revalorización frente al IPC porque la serie de revalorización de los datos no tiene porcentaje general de 2012 (no hay norma descargada); la de 2011 es nula (suspensión del Real Decreto-ley 8/2010, con las excepciones de las pensiones mínimas, las del SOVI no concurrentes y las no contributivas) y, según la revisión actuarial, en los primeros años de la serie solo recoge la revalorización inicial, sin la paga por desviación; este último extremo no se ha comprobado en las fuentes descargadas, salvo un pago único ligado a 2010 en el real decreto de 2011.",
+      "texto": "La página no muestra ningún acumulado de la revalorización frente al IPC porque, según la revisión actuarial, en los primeros años de la serie solo se recoge la revalorización inicial, sin la paga por desviación; la de 2011 es nula (suspensión del Real Decreto-ley 8/2010, con las excepciones de las pensiones mínimas, las del SOVI no concurrentes y las no contributivas) y la de 2012 es del 1 % (Real Decreto-ley 20/2011, artículo 5.1); este último extremo no se ha comprobado en las fuentes descargadas, salvo un pago único ligado a 2010 en el real decreto de 2011.",
       "ubicacion": "Página «Mitos y realidades»: afirmación 11 (revalorización e IPC)",
       "datos": [
         "parametros/revalorizacion-general.json#2010",
         "parametros/revalorizacion-general.json#2011",
+        "parametros/revalorizacion-general.json#2012",
         "parametros/revalorizacion-general.json#2013",
         "normativa/revalorizacion-2011-regla.json#pago-unico-referencia-2010"
       ],
@@ -446,6 +447,12 @@
           "publisher": "Boletín Oficial del Estado (BOE)",
           "url": "https://www.boe.es/buscar/doc.php?id=BOE-A-2009-21052",
           "docId": "BOE-A-2009-21052"
+        },
+        {
+          "title": "Real Decreto-ley 20/2011, de 30 de diciembre, de medidas urgentes en materia presupuestaria, tributaria y financiera para la corrección del déficit público.",
+          "publisher": "Boletín Oficial del Estado (BOE)",
+          "url": "https://www.boe.es/buscar/doc.php?id=BOE-A-2011-20638",
+          "docId": "BOE-A-2011-20638"
         },
         {
           "title": "Real Decreto-ley 29/2012, de 28 de diciembre, de mejora de gestión y protección social en el Sistema Especial para Empleados de Hogar y otras medidas de carácter económico y social.",
@@ -460,11 +467,11 @@
           "docId": "BOE-A-2010-20149"
         }
       ],
-      "fetchedAt": "2026-11-11",
+      "fetchedAt": "2026-12-15",
       "estado": "verificada",
       "revisionActuarial": "revisada",
       "respuestaActuarial": "Consulta del 9-12-2026, n.º B40",
-      "notas": "Consulta del 9-12-2026, B40: 2011 se registra como 0 % de revalorización general, con las excepciones anotadas en el dato. Solo falta 2012. Huecos anotados en docs/PENDIENTE_DATOS.md y docs/DESCARGAS_MANUALES.md."
+      "notas": "Consulta del 9-12-2026, B40: 2011 se registra como 0 % de revalorización general, con las excepciones anotadas en el dato. Fase RC3: 2012 se registra como 1 % (Real Decreto-ley 20/2011, art. 5.1), de modo que la serie queda completa de 2000 a 2026; falta la paga por desviación de 2001 a 2010 (docs/PENDIENTE_DATOS.md)."
     },
     {
       "id": "web-mitos-natalidad",

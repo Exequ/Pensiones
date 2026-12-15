@@ -1,6 +1,7 @@
 /**
  * Tarjeta de la afirmación sobre la revalorización y el IPC. No muestra ningún acumulado: la serie
- * de revalorización de /data tiene huecos, que la página calcula y declara. Toda cifra sale de /data
+ * de revalorización de /data no incluye la paga por desviación de 2001 a 2010 y, si tuviera años sin
+ * norma, la página los calcula y los declara. Toda cifra sale de /data
  * a través de `datos-mitos.ts`; los textos no llevan dígitos.
  */
 import type { Columna } from '../../components/DataTable';
@@ -114,14 +115,15 @@ export function TarjetaIpc({ mito, indice, total }: TarjetaProps) {
           </p>
           <p>
             La tarjeta da la diferencia año a año, no el acumulado de la revalorización frente al
-            IPC: la serie de revalorización no tiene porcentaje general de{' '}
-            {textoHuecos === '' ? 'algunos años' : textoHuecos} (no consta la norma en las fuentes
-            consultadas). La de {r.anio} se registra como un incremento nulo, por la suspensión de
-            la revalorización de las normas de ese año, con las excepciones que se resumen más
-            abajo. En los primeros años de la serie solo figura la revalorización inicial: la paga
-            por desviación del IPC no consta en las fuentes consultadas, salvo el pago único ligado
-            al ejercicio anterior que recoge el real decreto de {r.anio}, que la serie tampoco
-            incluye.
+            IPC.{' '}
+            {textoHuecos === ''
+              ? ''
+              : `La serie no tiene porcentaje general de ${textoHuecos} (no consta la norma en las fuentes consultadas). `}
+            La de {r.anio} se registra como un incremento nulo, por la suspensión de la
+            revalorización de las normas de ese año, con las excepciones que se resumen más abajo.
+            En los primeros años de la serie solo figura la revalorización inicial: la paga por
+            desviación del IPC no consta en las fuentes consultadas, salvo el pago único ligado al
+            ejercicio anterior que recoge el real decreto de {r.anio}, que la serie tampoco incluye.
           </p>
         </>
       }

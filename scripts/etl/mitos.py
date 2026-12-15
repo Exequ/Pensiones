@@ -169,9 +169,9 @@ def aplica_revision():
                   'parametros/mei-reglas.json#da2-rdl-2023-aumento-mei-decimas-del-exceso']})
     # n.º 28: el acumulado no se publica mientras la serie tenga huecos
     por['pensiones-siempre-con-el-ipc']['noSePuedeConcluir'].append(
-        'La tarjeta da la diferencia año a año, no el acumulado: falta el porcentaje general de revalorización de 2012 (la norma no consta en las fuentes consultadas); el de 2011 es 0 % por la suspensión del Real Decreto-ley 8/2010, con excepciones.')
+        'La tarjeta da la diferencia año a año, no el acumulado: la serie no recoge la paga por desviación del IPC de 2001 a 2010, de modo que un acumulado frente al IPC sería incompleto. La revalorización de 2011 es 0 % por la suspensión del Real Decreto-ley 8/2010, con excepciones, y la de 2012 es el 1 % del Real Decreto-ley 20/2011.')
     por['pensiones-siempre-con-el-ipc']['faltan'] = por['pensiones-siempre-con-el-ipc'].get('faltan', []) + [
-        'La norma que fija la revalorización de 2012 y la regulación de la paga por desviación de 2001 a 2010, no comprobada en las fuentes consultadas (el real decreto de 2011 recoge un pago único ligado a 2010, sin llamarlo paga por desviación); con ellas se podría dar el acumulado frente al IPC.']
+        'La regulación de la paga por desviación de 2001 a 2010, no comprobada en las fuentes consultadas (el real decreto de 2011 recoge un pago único ligado a 2010, sin llamarlo paga por desviación); con ella se podría dar el acumulado frente al IPC.']
 
 
 # Definiciones del catálogo que se sustituyen por las del módulo src/contenido/definiciones (fase R11):
