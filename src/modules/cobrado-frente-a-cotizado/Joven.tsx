@@ -96,46 +96,59 @@ export function Joven({ d }: { readonly d: DatosCobrado }) {
 
   const filasTabla = (c: number): FilaM7b[] =>
     PERSONAS.flatMap((p) => SEXOS.map((s) => buscarFilaM7b(j.filas, c, p, s)));
-  const nombreCaso = (f: FilaM7b, larga: boolean): string =>
-    `${ETIQUETA_PERSONA[f.persona]}, ${minusculas(ETIQUETA_SEXO[f.sexo])}${larga ? ', ' : ' '}${f.cohorte}`;
-  const barras: Barra[] = PERSONAS.flatMap((p) =>
-    SEXOS.flatMap((s) =>
-      [antes, ahora].map((c) => {
-        const f = buscarFilaM7b(j.filas, c, p, s);
-        return {
-          caso: nombreCaso(f, true),
-          valor: f.sinMei.imputable.mwrJub[I],
-          relleno: c === ahora ? token('cat-1') : token('cat-2'),
-        };
-      }),
-    ),
-  );
+  /** Nombre de la barra: completo en pantallas anchas y sin la palabra «Base» en las estrechas. */
+  const nombreCaso = (f: FilaM7b, larga: boolean): string => {
+    const persona = larga
+      ? ETIQUETA_PERSONA[f.persona]
+      : ETIQUETA_PERSONA[f.persona].replace(/^Base (.)/, (_m, c: string) => c.toUpperCase());
+    const sexo = minusculas(ETIQUETA_SEXO[f.sexo]);
+    return larga ? `${persona}, ${sexo}, ${f.cohorte}` : `${persona}, ${sexo} ${f.cohorte}`;
+  };
+  const barrasDe = (larga: boolean): Barra[] =>
+    PERSONAS.flatMap((p) =>
+      SEXOS.flatMap((s) =>
+        [antes, ahora].map((c) => {
+          const f = buscarFilaM7b(j.filas, c, p, s);
+          return {
+            caso: nombreCaso(f, larga),
+            valor: f.sinMei.imputable.mwrJub[I],
+            relleno: c === ahora ? token('cat-1') : token('cat-2'),
+          };
+        }),
+      ),
+    );
   const opciones = useMemo(
     () =>
-      ({ ancho }: { ancho: number }): Plot.PlotOptions => ({
-        marginLeft: ancho >= ANCHO_ETIQUETA_LARGA ? 220 : 170,
-        marginRight: 44,
-        x: {
-          label: `Euros en valor actual por euro cotizado, al ${tipo} real`,
-          domain: [0, Math.max(...barras.map((b) => b.valor)) * 1.1],
-          ticks: ancho < 480 ? 3 : 5,
-        },
-        y: { label: null, domain: barras.map((b) => b.caso), padding: 0.25 },
-        color: { type: 'identity' },
-        marks: [
-          Plot.barX(barras, { y: 'caso', x: 'valor', fill: 'relleno' }),
-          Plot.ruleX([0], { stroke: token('tinta') }),
-          Plot.text(barras, {
-            y: 'caso',
-            x: 'valor',
-            text: (b: Barra) => cociente(b.valor),
-            dx: 6,
-            textAnchor: 'start',
-            fill: token('tinta'),
-          }),
-        ],
-      }),
-    // `barras` se deriva de los datos, que no cambian: bastan las claves de las que depende.
+      ({ ancho }: { ancho: number }): Plot.PlotOptions => {
+        const larga = ancho >= ANCHO_ETIQUETA_LARGA;
+        const barras = barrasDe(larga);
+        return {
+          marginLeft: larga ? 220 : 158,
+          marginRight: 44,
+          x: {
+            label: larga
+              ? `Euros en valor actual por euro cotizado, al ${tipo} real`
+              : `Euros por euro cotizado, al ${tipo} real`,
+            domain: [0, Math.max(...barras.map((b) => b.valor)) * 1.1],
+            ticks: ancho < 480 ? 3 : 5,
+          },
+          y: { label: null, domain: barras.map((b) => b.caso), padding: 0.25 },
+          color: { type: 'identity' },
+          marks: [
+            Plot.barX(barras, { y: 'caso', x: 'valor', fill: 'relleno' }),
+            Plot.ruleX([0], { stroke: token('tinta') }),
+            Plot.text(barras, {
+              y: 'caso',
+              x: 'valor',
+              text: (b: Barra) => cociente(b.valor),
+              dx: 6,
+              textAnchor: 'start',
+              fill: token('tinta'),
+            }),
+          ],
+        };
+      },
+    // Los datos no cambian durante la vida del componente: bastan las claves de las que dependen.
     // eslint-disable-next-line react-hooks/exhaustive-deps
     [tipo, j.filas],
   );
