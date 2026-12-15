@@ -1,0 +1,37 @@
+Descargas de la fase RBC (15-dic-2026): brecha contributiva comparada con Italia, Portugal, Alemania y Suecia.
+Ficheros nuevos; no se modifica ningún fichero existente de data-raw/.
+Los ficheros se leen con `python3 -I` y `pdftotext` (datos no confiables). Script: scripts/etl/rbc_brecha_comparada.py,
+que comprueba el SHA-256 de cada fichero antes de leerlo y busca cada cita literal en el texto de su página.
+
+FICHEROS GUARDADOS (SHA-256)
+- XIII-Rapporto-Il-Bilancio-del-Sistema-Previdenziale.pdf  b9fa0fe1e238a3e239e2fbc7fe0b476a77b4c1d447d9c5fcdcb1b573d31e4c34  (NO versionado: 16 MB; está en .gitignore y el script lo vuelve a descargar si falta)
+- cfp-rel-04-2026.pdf  4e01bf243ad45cb509f7fe83b3c6eb4748d2f15ceaa6da2a73e72cd9e7801da5
+- WD-6-0012-0003-26_keine_leistung_rv.pdf  fe7bc59c5710dee9b41fc00e8570d9f14fa04b6c4a51af86bee74a1ecd5c03fc
+- rv-in-zeitreihen-2026.pdf  35c68f6dac4c454ea84b88253a04c28b353cccbe0679b517405aa5472578c783
+- orange-rapport-2025.pdf  16d0a832594e6dcd8ca4ff35cf8ce4301658bb3c083878fb4b9f2f4db902c106
+- eurostat/nama_10_gdp_IT_B1GQ_CP_MNAC.json  2708b02fea5898e09f3c0d9501ed868ce891f436d8df0cd0fbc67c2eac3d3062
+- eurostat/nama_10_gdp_PT_B1GQ_CP_MNAC.json  2c4103e4e749ecae21aea9367fa13cf56a5e8c6a6fc80533bd92a6f7f7828881
+- eurostat/nama_10_gdp_DE_B1GQ_CP_MNAC.json  0e0e90e2c9e080e2c36c2c1366e6bfa616a70ea03c8e9a89b7867291befdb54d
+- eurostat/nama_10_gdp_SE_B1GQ_CP_MNAC.json  6e6ed60dc0759f67011353732f6831ae8479fd31b297b3d0d7252498b3db7ba4
+
+ORIGEN (todas descargadas el 2026-12-15)
+- XIII-Rapporto-Il-Bilancio-del-Sistema-Previdenziale.pdf: https://itinerariprevidenziali.it/wp-content/uploads/2026/01/XIII-Rapporto-Il-Bilancio-del-Sistema-Previdenziale.pdf.
+  El primer intento devolvió «Connection reset by peer»; la descarga se hizo con la misma ruta en https://www.itinerariprevidenziali.it/ (HTTP 200).
+  Centro Studi e Ricerche Itinerari Previdenziali, «Il Bilancio del Sistema Previdenziale italiano. XIII Rapporto», datos de 2024.
+- cfp-rel-04-2026.pdf: https://cfp.pt/uploads/publicacoes_ficheiros/cfp-rel-04-2026.pdf (HTTP 200).
+  Conselho das Finanças Públicas, «Evolução Orçamental da Segurança Social e da CGA em 2025», informe 4/2026.
+- WD-6-0012-0003-26_keine_leistung_rv.pdf: https://bundestag.de/resource/blob/1201998/WD-6-0012-0003-26_keine_leistung_rv.pdf (HTTP 200).
+  Wissenschaftliche Dienste des Deutschen Bundestages, WD 6 - 3000 - 0003/26, prestaciones sin cotización del seguro de pensiones.
+  No trae las cotizaciones y su tabla de subvenciones federales es una imagen; por eso se descargó la fuente que cita en sus notas:
+- rv-in-zeitreihen-2026.pdf: https://www.deutsche-rentenversicherung.de/SharedDocs/Downloads/DE/Statistiken-und-Berichte/statistikpublikationen/rv_in_zeitreihen.pdf?__blob=publicationFile&v=10 (HTTP 200).
+  Deutsche Rentenversicherung Bund, «Rentenversicherung in Zeitreihen 2026»: ingresos y gastos del seguro general de pensiones de 2025.
+- orange-rapport-2025.pdf: https://pensionsmyndigheten.se/statistik/publikationer/orange-rapport-2025/orange-rapport-2025.pdf (HTTP 200).
+  Pensionsmyndigheten, «Orange rapport 2025», cuentas de la pensión por ingresos de 2025. Mismo SHA-256 que el citado en
+  data/internacional/ajuste-automatico.json, que no tenía copia en data-raw/.
+- eurostat/*.json: API de Eurostat, PIB a precios corrientes en moneda nacional (nama_10_gdp, B1GQ, CP_MNAC), desde 2020:
+  https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/nama_10_gdp?format=JSON&lang=EN&geo=XX&na_item=B1GQ&unit=CP_MNAC&sinceTimePeriod=2020
+  con XX = IT, PT, DE y SE (actualización de la tabla: 2026-12-09).
+
+USO
+- data/internacional/brecha-contributiva-paises.json (apartado «¿Cuánto del gasto en pensiones contributivas pagan las cotizaciones
+  en otros países?» de «Otros sistemas»). El Ageing Report 2024 se lee de data-raw/ce-ageing/ (ya versionado).

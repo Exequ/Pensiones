@@ -1,0 +1,1313 @@
+{
+  "tipo": "datos",
+  "id": "brecha-contributiva-paises",
+  "title": "Cotizaciones frente al gasto contributivo en España, Italia, Portugal, Alemania y Suecia (fase RBC)",
+  "description": "Cotizaciones y gasto en prestaciones contributivas del último año publicado de cada país, con las partidas que delimitan el perímetro, el PIB de Eurostat, las cifras publicadas por cada fuente, el gasto en pensiones de 2022 y 2050 del Ageing Report 2024 y el mecanismo de ajuste de cada sistema. Script: scripts/etl/rbc_brecha_comparada.py.",
+  "data": [
+    {
+      "id": "es-cotizaciones-2025",
+      "value": 172188.292,
+      "unit": "millones de euros",
+      "period": "2025",
+      "source": {
+        "title": "Resumen Ejecución del Presupuesto de la Seguridad Social (Sistema de la Seguridad Social)",
+        "publisher": "Seguridad Social (Ministerio de Inclusión, Seguridad Social y Migraciones)",
+        "url": "https://www.seg-social.es/wps/portal/wss/internet/InformacionEconomicoFinanciera/393/394"
+      },
+      "fetchedAt": "2026-11-11",
+      "confidence": "alta",
+      "naturaleza": "derivado",
+      "notes": "Cálculo de la web con el perímetro de la tarjeta del déficit de «Mitos y realidades» (fase RM2b): cotizaciones sociales de la Seguridad Social (ejecución del presupuesto, cierre de 2025) sin el Mecanismo de Equidad Intergeneracional ni la cotización por cese de actividad, más la cuota de derechos pasivos de Clases Pasivas (IGAE, diciembre de 2025, provisional). Ficheros: data/sistema/presupuesto-ss-ejecucion.csv y data/sistema/clases-pasivas-estado.json."
+    },
+    {
+      "id": "es-gasto-2025",
+      "value": 229694.04,
+      "unit": "millones de euros",
+      "period": "2025",
+      "source": {
+        "title": "Resumen Ejecución del Presupuesto de la Seguridad Social (Sistema de la Seguridad Social)",
+        "publisher": "Seguridad Social (Ministerio de Inclusión, Seguridad Social y Migraciones)",
+        "url": "https://www.seg-social.es/wps/portal/wss/internet/InformacionEconomicoFinanciera/393/394"
+      },
+      "fetchedAt": "2026-11-11",
+      "confidence": "alta",
+      "naturaleza": "derivado",
+      "notes": "Cálculo de la web con el perímetro de la tarjeta del déficit de «Mitos y realidades» (fase RM2b): pensiones contributivas de la Seguridad Social sin el complemento a mínimos, incapacidad temporal y resto de subsidios y otras prestaciones contributivas sin el cese de actividad (ejecución del presupuesto, cierre de 2025), más las pensiones de Clases Pasivas (programa 211B; IGAE, diciembre de 2025, provisional). Ficheros: data/sistema/presupuesto-ss-ejecucion.csv y data/sistema/clases-pasivas-estado.json."
+    },
+    {
+      "id": "es-pib-2025",
+      "value": 1690012,
+      "unit": "millones de euros",
+      "period": "2025",
+      "source": {
+        "title": "Contabilidad Nacional Anual de España, Revisión Estadística 2024: PIB a precios de mercado y sus componentes",
+        "publisher": "Instituto Nacional de Estadística (INE)",
+        "url": "https://www.ine.es/dyngs/INEbase/operacion.htm?c=Estadistica_C&cid=1254736177057&menu=resultados&idp=1254735576581",
+        "docId": "INE-CNA-pib95_25"
+      },
+      "fetchedAt": "2026-11-11",
+      "confidence": "alta",
+      "naturaleza": "observado",
+      "notes": "PIB a precios de mercado, precios corrientes; estimación avance del INE. Es el PIB que usa la tarjeta del déficit de «Mitos y realidades». Fichero: data/macro/pib-ine.json."
+    },
+    {
+      "id": "it-cotizaciones-2024",
+      "value": 260590,
+      "unit": "millones de euros",
+      "period": "2024",
+      "source": {
+        "title": "Il Bilancio del Sistema Previdenziale italiano. XIII Rapporto: andamenti finanziari e demografici delle pensioni e dell’assistenza per l’anno 2024",
+        "publisher": "Centro Studi e Ricerche Itinerari Previdenziali",
+        "url": "https://itinerariprevidenziali.it/wp-content/uploads/2026/01/XIII-Rapporto-Il-Bilancio-del-Sistema-Previdenziale.pdf",
+        "docId": "itinerari-xiii-rapporto"
+      },
+      "fetchedAt": "2026-12-15",
+      "confidence": "alta",
+      "naturaleza": "observado",
+      "quote": "Totale entrate contributive (1) 199.842 204.750 209.399 195.400 208.264 224.943 236.686 260.590 269.000 276.000",
+      "location": "Tabla 6.2, «Gli indicatori principali del sistema previdenziale», columna 2024 (página 139 del PDF)",
+      "notes": "Entradas por cotizaciones de todas las gestiones del sistema obligatorio (INPS y cajas de profesionales), sin el contributo aggiuntivo de 10.800 millones a cargo del Estado como empleador de los funcionarios (nota a la tabla 1.a). Fichero: XIII-Rapporto-Il-Bilancio-del-Sistema-Previdenziale.pdf; SHA-256: b9fa0fe1e238a3e239e2fbc7fe0b476a77b4c1d447d9c5fcdcb1b573d31e4c34."
+    },
+    {
+      "id": "it-gasto-publicado-2024",
+      "value": 286139,
+      "unit": "millones de euros",
+      "period": "2024",
+      "source": {
+        "title": "Il Bilancio del Sistema Previdenziale italiano. XIII Rapporto: andamenti finanziari e demografici delle pensioni e dell’assistenza per l’anno 2024",
+        "publisher": "Centro Studi e Ricerche Itinerari Previdenziali",
+        "url": "https://itinerariprevidenziali.it/wp-content/uploads/2026/01/XIII-Rapporto-Il-Bilancio-del-Sistema-Previdenziale.pdf",
+        "docId": "itinerari-xiii-rapporto"
+      },
+      "fetchedAt": "2026-12-15",
+      "confidence": "alta",
+      "naturaleza": "observado",
+      "quote": "Costo totale delle prestazioni 220.842 225.599 230.255 234.736 238.271 247.588 267.404 286.139 292.000 298.000",
+      "location": "Tabla 6.2, «Gli indicatori principali del sistema previdenziale», columna 2024 (página 139 del PDF)",
+      "notes": "Gasto en pensiones de todas las gestiones previdenziales sin la parte asistencial (GIAS), con la metodología del NUVASP. Incluye las integraciones al mínimo, las maggiorazioni sociali y la GIAS de los empleados públicos. Fichero: XIII-Rapporto-Il-Bilancio-del-Sistema-Previdenziale.pdf; SHA-256: b9fa0fe1e238a3e239e2fbc7fe0b476a77b4c1d447d9c5fcdcb1b573d31e4c34."
+    },
+    {
+      "id": "it-saldo-publicado-2024",
+      "value": -25549,
+      "unit": "millones de euros",
+      "period": "2024",
+      "source": {
+        "title": "Il Bilancio del Sistema Previdenziale italiano. XIII Rapporto: andamenti finanziari e demografici delle pensioni e dell’assistenza per l’anno 2024",
+        "publisher": "Centro Studi e Ricerche Itinerari Previdenziali",
+        "url": "https://itinerariprevidenziali.it/wp-content/uploads/2026/01/XIII-Rapporto-Il-Bilancio-del-Sistema-Previdenziale.pdf",
+        "docId": "itinerari-xiii-rapporto"
+      },
+      "fetchedAt": "2026-12-15",
+      "confidence": "alta",
+      "naturaleza": "observado",
+      "quote": "i saldi tra contributi e prestazioni al netto della quota GIAS hanno presentano nel 2024 un risultato negativo di 25.549 milioni",
+      "location": "Capítulo 1, apartado 1.1 (página 16 del PDF)",
+      "notes": "Saldo publicado: cotizaciones menos gasto en pensiones sin GIAS. Fichero: XIII-Rapporto-Il-Bilancio-del-Sistema-Previdenziale.pdf; SHA-256: b9fa0fe1e238a3e239e2fbc7fe0b476a77b4c1d447d9c5fcdcb1b573d31e4c34."
+    },
+    {
+      "id": "it-integraciones-minimo-2024",
+      "value": 5938,
+      "unit": "millones de euros",
+      "period": "2024",
+      "source": {
+        "title": "Il Bilancio del Sistema Previdenziale italiano. XIII Rapporto: andamenti finanziari e demografici delle pensioni e dell’assistenza per l’anno 2024",
+        "publisher": "Centro Studi e Ricerche Itinerari Previdenziali",
+        "url": "https://itinerariprevidenziali.it/wp-content/uploads/2026/01/XIII-Rapporto-Il-Bilancio-del-Sistema-Previdenziale.pdf",
+        "docId": "itinerari-xiii-rapporto"
+      },
+      "fetchedAt": "2026-12-15",
+      "confidence": "alta",
+      "naturaleza": "observado",
+      "quote": "sono comprese le integrazioni al minimo (5,938 miliardi)",
+      "location": "Capítulo 6, «Il bilancio della protezione sociale e delle pensioni nel 2024» (página 144 del PDF)",
+      "notes": "Integrazioni al minimo del sector privado: suplemento hasta la pensión mínima según los ingresos, como el complemento a mínimos español. Fichero: XIII-Rapporto-Il-Bilancio-del-Sistema-Previdenziale.pdf; SHA-256: b9fa0fe1e238a3e239e2fbc7fe0b476a77b4c1d447d9c5fcdcb1b573d31e4c34."
+    },
+    {
+      "id": "it-maggiorazioni-2024",
+      "value": 3075,
+      "unit": "millones de euros",
+      "period": "2024",
+      "source": {
+        "title": "Il Bilancio del Sistema Previdenziale italiano. XIII Rapporto: andamenti finanziari e demografici delle pensioni e dell’assistenza per l’anno 2024",
+        "publisher": "Centro Studi e Ricerche Itinerari Previdenziali",
+        "url": "https://itinerariprevidenziali.it/wp-content/uploads/2026/01/XIII-Rapporto-Il-Bilancio-del-Sistema-Previdenziale.pdf",
+        "docId": "itinerari-xiii-rapporto"
+      },
+      "fetchedAt": "2026-12-15",
+      "confidence": "alta",
+      "naturaleza": "observado",
+      "quote": "le maggiorazioni sociali su alcune prestazioni concesse negli ultimi anni dai vari Governi (3,075 miliardi)",
+      "location": "Capítulo 6, «Il bilancio della protezione sociale e delle pensioni nel 2024» (página 137 del PDF)",
+      "notes": "Incrementos sociales según los ingresos sobre algunas pensiones. La nota de la tabla 6.3 da 3,074 miles de millones; se usa la cifra del texto. Fichero: XIII-Rapporto-Il-Bilancio-del-Sistema-Previdenziale.pdf; SHA-256: b9fa0fe1e238a3e239e2fbc7fe0b476a77b4c1d447d9c5fcdcb1b573d31e4c34."
+    },
+    {
+      "id": "it-gias-funcionarios-2024",
+      "value": 19200,
+      "unit": "millones de euros",
+      "period": "2024",
+      "source": {
+        "title": "Il Bilancio del Sistema Previdenziale italiano. XIII Rapporto: andamenti finanziari e demografici delle pensioni e dell’assistenza per l’anno 2024",
+        "publisher": "Centro Studi e Ricerche Itinerari Previdenziali",
+        "url": "https://itinerariprevidenziali.it/wp-content/uploads/2026/01/XIII-Rapporto-Il-Bilancio-del-Sistema-Previdenziale.pdf",
+        "docId": "itinerari-xiii-rapporto"
+      },
+      "fetchedAt": "2026-12-15",
+      "confidence": "alta",
+      "naturaleza": "observado",
+      "quote": "e la GIAS dei dipendenti pubblici (19,2 miliardi)",
+      "location": "Capítulo 6, «Il bilancio della protezione sociale e delle pensioni nel 2024» (página 144 del PDF)",
+      "notes": "Aportación de la GIAS a las gestiones de los empleados públicos: el informe la clasifica como asistencial, pero financia pensiones de funcionarios. Fichero: XIII-Rapporto-Il-Bilancio-del-Sistema-Previdenziale.pdf; SHA-256: b9fa0fe1e238a3e239e2fbc7fe0b476a77b4c1d447d9c5fcdcb1b573d31e4c34."
+    },
+    {
+      "id": "it-contributo-stato-2024",
+      "value": 10800,
+      "unit": "millones de euros",
+      "period": "2024",
+      "source": {
+        "title": "Il Bilancio del Sistema Previdenziale italiano. XIII Rapporto: andamenti finanziari e demografici delle pensioni e dell’assistenza per l’anno 2024",
+        "publisher": "Centro Studi e Ricerche Itinerari Previdenziali",
+        "url": "https://itinerariprevidenziali.it/wp-content/uploads/2026/01/XIII-Rapporto-Il-Bilancio-del-Sistema-Previdenziale.pdf",
+        "docId": "itinerari-xiii-rapporto"
+      },
+      "fetchedAt": "2026-12-15",
+      "confidence": "alta",
+      "naturaleza": "observado",
+      "quote": "Nelle entrate contributive non è ricompreso il contributo aggiuntivo di 10,8 miliardi di euro a carico dello Stato",
+      "location": "Capítulo 6, «Il bilancio della protezione sociale e delle pensioni nel 2024» (página 143 del PDF)",
+      "notes": "Aportación del Estado como empleador a la caja de pensiones de los funcionarios del Estado (CTPS); no se cuenta como cotización. Fichero: XIII-Rapporto-Il-Bilancio-del-Sistema-Previdenziale.pdf; SHA-256: b9fa0fe1e238a3e239e2fbc7fe0b476a77b4c1d447d9c5fcdcb1b573d31e4c34."
+    },
+    {
+      "id": "it-pib-2024",
+      "value": 2210594.7,
+      "unit": "millones de euros",
+      "period": "2024",
+      "source": {
+        "title": "Gross domestic product (GDP) and main components (nama_10_gdp), B1GQ, precios corrientes, moneda nacional",
+        "publisher": "Eurostat",
+        "url": "https://ec.europa.eu/eurostat/databrowser/view/nama_10_gdp/default/table?lang=en",
+        "docId": "eurostat-nama_10_gdp"
+      },
+      "fetchedAt": "2026-12-15",
+      "confidence": "alta",
+      "naturaleza": "observado",
+      "quote": "geo=IT, na_item=B1GQ, unit=CP_MNAC, time=2024",
+      "location": "API de difusión de Eurostat, conjunto nama_10_gdp (actualizado el 2026-12-09)",
+      "notes": "PIB a precios corrientes en moneda nacional. Fichero: nama_10_gdp_IT_B1GQ_CP_MNAC.json; SHA-256: 2708b02fea5898e09f3c0d9501ed868ce891f436d8df0cd0fbc67c2eac3d3062."
+    },
+    {
+      "id": "pt-ss-cotizaciones-2025",
+      "value": 30152,
+      "unit": "millones de euros",
+      "period": "2025",
+      "source": {
+        "title": "Evolução Orçamental da Segurança Social e da CGA em 2025 (Relatório n.º 04/2026)",
+        "publisher": "Conselho das Finanças Públicas (Portugal)",
+        "url": "https://cfp.pt/uploads/publicacoes_ficheiros/cfp-rel-04-2026.pdf",
+        "docId": "cfp-rel-04-2026"
+      },
+      "fetchedAt": "2026-12-15",
+      "confidence": "alta",
+      "naturaleza": "observado",
+      "quote": "Contribuições e quotizações 27 688 29 461 6,4 30 152 8,9 102,3",
+      "location": "Cuadro 2, «Execução orçamental da Segurança Social por Sistema», Sistema Previdencial, columna CSS/25 (M€) (página 25 del PDF)",
+      "notes": "Cotizaciones del sistema previsional (contributivo) de la Seguridad Social. Financian pensiones, desempleo, enfermedad, parentalidad y una transferencia para empleo y formación profesional. Fichero: cfp-rel-04-2026.pdf; SHA-256: 4e01bf243ad45cb509f7fe83b3c6eb4748d2f15ceaa6da2a73e72cd9e7801da5."
+    },
+    {
+      "id": "pt-cga-cotizaciones-2025",
+      "value": 4417,
+      "unit": "millones de euros",
+      "period": "2025",
+      "source": {
+        "title": "Evolução Orçamental da Segurança Social e da CGA em 2025 (Relatório n.º 04/2026)",
+        "publisher": "Conselho das Finanças Públicas (Portugal)",
+        "url": "https://cfp.pt/uploads/publicacoes_ficheiros/cfp-rel-04-2026.pdf",
+        "docId": "cfp-rel-04-2026"
+      },
+      "fetchedAt": "2026-12-15",
+      "confidence": "alta",
+      "naturaleza": "observado",
+      "quote": "Quotas e Contribuições 4 269 4 221 4 417 196 148 3,5 1,2 - 1,1",
+      "location": "Cuadro 3, «Execução orçamental da Caixa Geral de Aposentações», columna 2025 Execução (M€) (página 30 del PDF)",
+      "notes": "Cuotas de los funcionarios suscriptores y contribuciones de sus entidades empleadoras públicas a la Caixa Geral de Aposentações (régimen cerrado a nuevas altas desde 2006). Fichero: cfp-rel-04-2026.pdf; SHA-256: 4e01bf243ad45cb509f7fe83b3c6eb4748d2f15ceaa6da2a73e72cd9e7801da5."
+    },
+    {
+      "id": "pt-ss-pensiones-contributivas-2025",
+      "value": 20122,
+      "unit": "millones de euros",
+      "period": "2025",
+      "source": {
+        "title": "Evolução Orçamental da Segurança Social e da CGA em 2025 (Relatório n.º 04/2026)",
+        "publisher": "Conselho das Finanças Públicas (Portugal)",
+        "url": "https://cfp.pt/uploads/publicacoes_ficheiros/cfp-rel-04-2026.pdf",
+        "docId": "cfp-rel-04-2026"
+      },
+      "fetchedAt": "2026-12-15",
+      "confidence": "alta",
+      "naturaleza": "observado",
+      "quote": "Previdencial 11 437 11 836 12 256 12 925 13 773 14 410 14 929 15 539 16 897 18 916 20 122",
+      "location": "Cuadro 4, «Evolução da despesa pública total com pensões (M€)», columna 2025 (página 38 del PDF)",
+      "notes": "Pensiones del sistema previsional de la Seguridad Social (vejez, invalidez y supervivencia, con la parte de actualización extraordinaria). Sin las pensiones unificadas que se transfieren a la CGA. Fichero: cfp-rel-04-2026.pdf; SHA-256: 4e01bf243ad45cb509f7fe83b3c6eb4748d2f15ceaa6da2a73e72cd9e7801da5."
+    },
+    {
+      "id": "pt-cga-pensiones-contributivas-2025",
+      "value": 12085,
+      "unit": "millones de euros",
+      "period": "2025",
+      "source": {
+        "title": "Evolução Orçamental da Segurança Social e da CGA em 2025 (Relatório n.º 04/2026)",
+        "publisher": "Conselho das Finanças Públicas (Portugal)",
+        "url": "https://cfp.pt/uploads/publicacoes_ficheiros/cfp-rel-04-2026.pdf",
+        "docId": "cfp-rel-04-2026"
+      },
+      "fetchedAt": "2026-12-15",
+      "confidence": "alta",
+      "naturaleza": "observado",
+      "quote": "Contributivo 9 253 9 247 9 260 9 384 9 354 9 572 9 645 9 802 10 557 11 525 12 085",
+      "location": "Cuadro 4, «Evolução da despesa pública total com pensões (M€)», columna 2025 (página 38 del PDF)",
+      "notes": "Pensiones y otros abonos del régimen contributivo de la CGA. Sin las pensiones unificadas que se transfieren a la Seguridad Social. Fichero: cfp-rel-04-2026.pdf; SHA-256: 4e01bf243ad45cb509f7fe83b3c6eb4748d2f15ceaa6da2a73e72cd9e7801da5."
+    },
+    {
+      "id": "pt-desempleo-2025",
+      "value": 1355,
+      "unit": "millones de euros",
+      "period": "2025",
+      "source": {
+        "title": "Evolução Orçamental da Segurança Social e da CGA em 2025 (Relatório n.º 04/2026)",
+        "publisher": "Conselho das Finanças Públicas (Portugal)",
+        "url": "https://cfp.pt/uploads/publicacoes_ficheiros/cfp-rel-04-2026.pdf",
+        "docId": "cfp-rel-04-2026"
+      },
+      "fetchedAt": "2026-12-15",
+      "confidence": "alta",
+      "naturaleza": "observado",
+      "quote": "Subsídio de desemprego 1 236 1 229 - 0,5 1 355 9,7 110,3",
+      "location": "Cuadro 2, «Execução orçamental da Segurança Social por Sistema», Sistema Previdencial, columna CSS/25 (M€) (página 25 del PDF)",
+      "notes": "Subsidio de desempleo contributivo. Fichero: cfp-rel-04-2026.pdf; SHA-256: 4e01bf243ad45cb509f7fe83b3c6eb4748d2f15ceaa6da2a73e72cd9e7801da5."
+    },
+    {
+      "id": "pt-enfermedad-2025",
+      "value": 1001,
+      "unit": "millones de euros",
+      "period": "2025",
+      "source": {
+        "title": "Evolução Orçamental da Segurança Social e da CGA em 2025 (Relatório n.º 04/2026)",
+        "publisher": "Conselho das Finanças Públicas (Portugal)",
+        "url": "https://cfp.pt/uploads/publicacoes_ficheiros/cfp-rel-04-2026.pdf",
+        "docId": "cfp-rel-04-2026"
+      },
+      "fetchedAt": "2026-12-15",
+      "confidence": "alta",
+      "naturaleza": "observado",
+      "quote": "Subsídio por doença 920 986 7,2 1 001 8,8 101,5",
+      "location": "Cuadro 2, «Execução orçamental da Segurança Social por Sistema», Sistema Previdencial, columna CSS/25 (M€) (página 25 del PDF)",
+      "notes": "Subsidio por enfermedad (equivale a la incapacidad temporal española). Fichero: cfp-rel-04-2026.pdf; SHA-256: 4e01bf243ad45cb509f7fe83b3c6eb4748d2f15ceaa6da2a73e72cd9e7801da5."
+    },
+    {
+      "id": "pt-parentalidad-2025",
+      "value": 990,
+      "unit": "millones de euros",
+      "period": "2025",
+      "source": {
+        "title": "Evolução Orçamental da Segurança Social e da CGA em 2025 (Relatório n.º 04/2026)",
+        "publisher": "Conselho das Finanças Públicas (Portugal)",
+        "url": "https://cfp.pt/uploads/publicacoes_ficheiros/cfp-rel-04-2026.pdf",
+        "docId": "cfp-rel-04-2026"
+      },
+      "fetchedAt": "2026-12-15",
+      "confidence": "alta",
+      "naturaleza": "observado",
+      "quote": "Subsídio de parental idade 871 936 7,4 990 13,7 105,8",
+      "location": "Cuadro 2, «Execução orçamental da Segurança Social por Sistema», Sistema Previdencial, columna CSS/25 (M€) (página 25 del PDF)",
+      "notes": "Subsidio de parentalidad. Fichero: cfp-rel-04-2026.pdf; SHA-256: 4e01bf243ad45cb509f7fe83b3c6eb4748d2f15ceaa6da2a73e72cd9e7801da5."
+    },
+    {
+      "id": "pt-formacion-2025",
+      "value": 1031,
+      "unit": "millones de euros",
+      "period": "2025",
+      "source": {
+        "title": "Evolução Orçamental da Segurança Social e da CGA em 2025 (Relatório n.º 04/2026)",
+        "publisher": "Conselho das Finanças Públicas (Portugal)",
+        "url": "https://cfp.pt/uploads/publicacoes_ficheiros/cfp-rel-04-2026.pdf",
+        "docId": "cfp-rel-04-2026"
+      },
+      "fetchedAt": "2026-12-15",
+      "confidence": "alta",
+      "naturaleza": "observado",
+      "quote": "T ransf.ª p/ emprego, higiene e form. profissional 950 1 075 13,2 1 031 8,6 95,9",
+      "location": "Cuadro 2, «Execução orçamental da Segurança Social por Sistema», Sistema Previdencial, columna CSS/25 (M€) (página 25 del PDF)",
+      "notes": "Transferencia del sistema previsional para empleo, higiene y formación profesional: la financia la cotización única, que incluye esa parte. Fichero: cfp-rel-04-2026.pdf; SHA-256: 4e01bf243ad45cb509f7fe83b3c6eb4748d2f15ceaa6da2a73e72cd9e7801da5."
+    },
+    {
+      "id": "pt-saldo-previsional-publicado-2025",
+      "value": 6712,
+      "unit": "millones de euros",
+      "period": "2025",
+      "source": {
+        "title": "Evolução Orçamental da Segurança Social e da CGA em 2025 (Relatório n.º 04/2026)",
+        "publisher": "Conselho das Finanças Públicas (Portugal)",
+        "url": "https://cfp.pt/uploads/publicacoes_ficheiros/cfp-rel-04-2026.pdf",
+        "docId": "cfp-rel-04-2026"
+      },
+      "fetchedAt": "2026-12-15",
+      "confidence": "alta",
+      "naturaleza": "observado",
+      "quote": "registou um excedente de 6712 M€",
+      "location": "Apartado 1.4, «Execução por sistema e subsistema» (página 4 del PDF)",
+      "notes": "Saldo publicado del sistema previsional (reparto y capitalización), sin fondos europeos: incluye rendimientos, transferencias del Estado y otros ingresos, y todo el gasto del sistema. Fichero: cfp-rel-04-2026.pdf; SHA-256: 4e01bf243ad45cb509f7fe83b3c6eb4748d2f15ceaa6da2a73e72cd9e7801da5."
+    },
+    {
+      "id": "pt-cga-aportacion-estado-2025",
+      "value": 6962,
+      "unit": "millones de euros",
+      "period": "2025",
+      "source": {
+        "title": "Evolução Orçamental da Segurança Social e da CGA em 2025 (Relatório n.º 04/2026)",
+        "publisher": "Conselho das Finanças Públicas (Portugal)",
+        "url": "https://cfp.pt/uploads/publicacoes_ficheiros/cfp-rel-04-2026.pdf",
+        "docId": "cfp-rel-04-2026"
+      },
+      "fetchedAt": "2026-12-15",
+      "confidence": "alta",
+      "naturaleza": "observado",
+      "quote": "Comparticipação do OE 6 541 6 962 6 962 0 421 6,4 3,5 6,4",
+      "location": "Cuadro 3, «Execução orçamental da Caixa Geral de Aposentações», columna 2025 Execução (M€) (página 30 del PDF)",
+      "notes": "Aportación del presupuesto del Estado para el equilibrio financiero de la CGA. Fichero: cfp-rel-04-2026.pdf; SHA-256: 4e01bf243ad45cb509f7fe83b3c6eb4748d2f15ceaa6da2a73e72cd9e7801da5."
+    },
+    {
+      "id": "pt-pib-2025",
+      "value": 308538.2,
+      "unit": "millones de euros",
+      "period": "2025",
+      "source": {
+        "title": "Gross domestic product (GDP) and main components (nama_10_gdp), B1GQ, precios corrientes, moneda nacional",
+        "publisher": "Eurostat",
+        "url": "https://ec.europa.eu/eurostat/databrowser/view/nama_10_gdp/default/table?lang=en",
+        "docId": "eurostat-nama_10_gdp"
+      },
+      "fetchedAt": "2026-12-15",
+      "confidence": "alta",
+      "naturaleza": "observado",
+      "quote": "geo=PT, na_item=B1GQ, unit=CP_MNAC, time=2025",
+      "location": "API de difusión de Eurostat, conjunto nama_10_gdp (actualizado el 2026-12-09)",
+      "notes": "PIB a precios corrientes en moneda nacional. Dato provisional según Eurostat. Fichero: nama_10_gdp_PT_B1GQ_CP_MNAC.json; SHA-256: 2c4103e4e749ecae21aea9367fa13cf56a5e8c6a6fc80533bd92a6f7f7828881."
+    },
+    {
+      "id": "de-cotizaciones-2025",
+      "value": 321552,
+      "unit": "millones de euros",
+      "period": "2025",
+      "source": {
+        "title": "Rentenversicherung in Zeitreihen 2026 (capítulo 10, «Finanzdaten»)",
+        "publisher": "Deutsche Rentenversicherung Bund",
+        "url": "https://www.deutsche-rentenversicherung.de/SharedDocs/Downloads/DE/Statistiken-und-Berichte/statistikpublikationen/rv_in_zeitreihen.pdf?__blob=publicationFile&v=10",
+        "docId": "drv-rv-in-zeitreihen-2026"
+      },
+      "fetchedAt": "2026-12-15",
+      "confidence": "alta",
+      "naturaleza": "observado",
+      "quote": "2025 422.588 321.552 65.737 32.104 1.511 1.381 303 - 3.910",
+      "location": "Tabla «Einnahmen RV», bloque «Insgesamt», fila 2025 (página 240 del PDF)",
+      "notes": "Cotizaciones del seguro público de pensiones (general y de la minería): de trabajadores y empleadores, de otras instituciones y del Estado federal por los periodos de crianza de hijos. Fichero: rv-in-zeitreihen-2026.pdf; SHA-256: 35c68f6dac4c454ea84b88253a04c28b353cccbe0679b517405aa5472578c783."
+    },
+    {
+      "id": "de-subvencion-federal-2025",
+      "value": 65737,
+      "unit": "millones de euros",
+      "period": "2025",
+      "source": {
+        "title": "Rentenversicherung in Zeitreihen 2026 (capítulo 10, «Finanzdaten»)",
+        "publisher": "Deutsche Rentenversicherung Bund",
+        "url": "https://www.deutsche-rentenversicherung.de/SharedDocs/Downloads/DE/Statistiken-und-Berichte/statistikpublikationen/rv_in_zeitreihen.pdf?__blob=publicationFile&v=10",
+        "docId": "drv-rv-in-zeitreihen-2026"
+      },
+      "fetchedAt": "2026-12-15",
+      "confidence": "alta",
+      "naturaleza": "observado",
+      "quote": "2025 422.588 321.552 65.737 32.104 1.511 1.381 303 - 3.910",
+      "location": "Tabla «Einnahmen RV», bloque «Insgesamt», fila 2025 (página 240 del PDF)",
+      "notes": "Subvención federal general y a la minería (Bundeszuschuss). Fichero: rv-in-zeitreihen-2026.pdf; SHA-256: 35c68f6dac4c454ea84b88253a04c28b353cccbe0679b517405aa5472578c783."
+    },
+    {
+      "id": "de-subvencion-federal-adicional-2025",
+      "value": 32104,
+      "unit": "millones de euros",
+      "period": "2025",
+      "source": {
+        "title": "Rentenversicherung in Zeitreihen 2026 (capítulo 10, «Finanzdaten»)",
+        "publisher": "Deutsche Rentenversicherung Bund",
+        "url": "https://www.deutsche-rentenversicherung.de/SharedDocs/Downloads/DE/Statistiken-und-Berichte/statistikpublikationen/rv_in_zeitreihen.pdf?__blob=publicationFile&v=10",
+        "docId": "drv-rv-in-zeitreihen-2026"
+      },
+      "fetchedAt": "2026-12-15",
+      "confidence": "alta",
+      "naturaleza": "observado",
+      "quote": "2025 422.588 321.552 65.737 32.104 1.511 1.381 303 - 3.910",
+      "location": "Tabla «Einnahmen RV», bloque «Insgesamt», fila 2025 (página 240 del PDF)",
+      "notes": "Subvenciones federales adicionales. Fichero: rv-in-zeitreihen-2026.pdf; SHA-256: 35c68f6dac4c454ea84b88253a04c28b353cccbe0679b517405aa5472578c783."
+    },
+    {
+      "id": "de-gasto-total-2025",
+      "value": 426498,
+      "unit": "millones de euros",
+      "period": "2025",
+      "source": {
+        "title": "Rentenversicherung in Zeitreihen 2026 (capítulo 10, «Finanzdaten»)",
+        "publisher": "Deutsche Rentenversicherung Bund",
+        "url": "https://www.deutsche-rentenversicherung.de/SharedDocs/Downloads/DE/Statistiken-und-Berichte/statistikpublikationen/rv_in_zeitreihen.pdf?__blob=publicationFile&v=10",
+        "docId": "drv-rv-in-zeitreihen-2026"
+      },
+      "fetchedAt": "2026-12-15",
+      "confidence": "alta",
+      "naturaleza": "observado",
+      "quote": "2025 426.498 379.437 8.665 3 97 5.647 32.203 x 447 - 3.910",
+      "location": "Tabla «Ausgaben RV», bloque «Insgesamt», fila 2025 (página 241 del PDF)",
+      "notes": "Gasto total del seguro público de pensiones. Fichero: rv-in-zeitreihen-2026.pdf; SHA-256: 35c68f6dac4c454ea84b88253a04c28b353cccbe0679b517405aa5472578c783."
+    },
+    {
+      "id": "de-gasto-pensiones-2025",
+      "value": 379437,
+      "unit": "millones de euros",
+      "period": "2025",
+      "source": {
+        "title": "Rentenversicherung in Zeitreihen 2026 (capítulo 10, «Finanzdaten»)",
+        "publisher": "Deutsche Rentenversicherung Bund",
+        "url": "https://www.deutsche-rentenversicherung.de/SharedDocs/Downloads/DE/Statistiken-und-Berichte/statistikpublikationen/rv_in_zeitreihen.pdf?__blob=publicationFile&v=10",
+        "docId": "drv-rv-in-zeitreihen-2026"
+      },
+      "fetchedAt": "2026-12-15",
+      "confidence": "alta",
+      "naturaleza": "observado",
+      "quote": "2025 426.498 379.437 8.665 3 97 5.647 32.203 x 447 - 3.910",
+      "location": "Tabla «Ausgaben RV», bloque «Insgesamt», fila 2025 (página 241 del PDF)",
+      "notes": "Gasto en pensiones (Rentenausgaben). Fichero: rv-in-zeitreihen-2026.pdf; SHA-256: 35c68f6dac4c454ea84b88253a04c28b353cccbe0679b517405aa5472578c783."
+    },
+    {
+      "id": "de-gasto-administracion-2025",
+      "value": 5647,
+      "unit": "millones de euros",
+      "period": "2025",
+      "source": {
+        "title": "Rentenversicherung in Zeitreihen 2026 (capítulo 10, «Finanzdaten»)",
+        "publisher": "Deutsche Rentenversicherung Bund",
+        "url": "https://www.deutsche-rentenversicherung.de/SharedDocs/Downloads/DE/Statistiken-und-Berichte/statistikpublikationen/rv_in_zeitreihen.pdf?__blob=publicationFile&v=10",
+        "docId": "drv-rv-in-zeitreihen-2026"
+      },
+      "fetchedAt": "2026-12-15",
+      "confidence": "alta",
+      "naturaleza": "observado",
+      "quote": "2025 426.498 379.437 8.665 3 97 5.647 32.203 x 447 - 3.910",
+      "location": "Tabla «Ausgaben RV», bloque «Insgesamt», fila 2025 (página 241 del PDF)",
+      "notes": "Gastos de administración y de procedimiento: se quitan del gasto, como en el perímetro español. Fichero: rv-in-zeitreihen-2026.pdf; SHA-256: 35c68f6dac4c454ea84b88253a04c28b353cccbe0679b517405aa5472578c783."
+    },
+    {
+      "id": "de-gasto-sanidad-pensionistas-2025",
+      "value": 32203,
+      "unit": "millones de euros",
+      "period": "2025",
+      "source": {
+        "title": "Rentenversicherung in Zeitreihen 2026 (capítulo 10, «Finanzdaten»)",
+        "publisher": "Deutsche Rentenversicherung Bund",
+        "url": "https://www.deutsche-rentenversicherung.de/SharedDocs/Downloads/DE/Statistiken-und-Berichte/statistikpublikationen/rv_in_zeitreihen.pdf?__blob=publicationFile&v=10",
+        "docId": "drv-rv-in-zeitreihen-2026"
+      },
+      "fetchedAt": "2026-12-15",
+      "confidence": "alta",
+      "naturaleza": "observado",
+      "quote": "2025 426.498 379.437 8.665 3 97 5.647 32.203 x 447 - 3.910",
+      "location": "Tabla «Ausgaben RV», bloque «Insgesamt», fila 2025 (página 241 del PDF)",
+      "notes": "Parte de las cotizaciones de seguro de enfermedad y de dependencia de los pensionistas que paga el seguro de pensiones (KVdR, con PVdR). Fichero: rv-in-zeitreihen-2026.pdf; SHA-256: 35c68f6dac4c454ea84b88253a04c28b353cccbe0679b517405aa5472578c783."
+    },
+    {
+      "id": "de-cotizacion-federal-crianza-2025",
+      "value": 19200,
+      "unit": "millones de euros",
+      "period": "2025",
+      "source": {
+        "title": "Rentenversicherung in Zeitreihen 2026 (capítulo 10, «Finanzdaten»)",
+        "publisher": "Deutsche Rentenversicherung Bund",
+        "url": "https://www.deutsche-rentenversicherung.de/SharedDocs/Downloads/DE/Statistiken-und-Berichte/statistikpublikationen/rv_in_zeitreihen.pdf?__blob=publicationFile&v=10",
+        "docId": "drv-rv-in-zeitreihen-2026"
+      },
+      "fetchedAt": "2026-12-15",
+      "confidence": "alta",
+      "naturaleza": "observado",
+      "quote": "2025 93.177 61.073 15.718 16.386 19.200 x 6.121 94 4.664 123.256",
+      "location": "Tabla «Ausgewählte Bundesmittel an die gesetzliche Rentenversicherung», fila 2025 (página 245 del PDF)",
+      "notes": "Cotizaciones que paga el Estado federal por los periodos de crianza de hijos: están dentro de las cotizaciones. Fichero: rv-in-zeitreihen-2026.pdf; SHA-256: 35c68f6dac4c454ea84b88253a04c28b353cccbe0679b517405aa5472578c783."
+    },
+    {
+      "id": "de-wd-subvenciones-2025",
+      "value": 93177,
+      "unit": "millones de euros",
+      "period": "2025",
+      "source": {
+        "title": "Nicht beitragsgedeckte Leistungen in der gesetzlichen Rentenversicherung (WD 6-30000-0012-0003/26)",
+        "publisher": "Wissenschaftliche Dienste des Deutschen Bundestages",
+        "url": "https://bundestag.de/resource/blob/1201998/WD-6-0012-0003-26_keine_leistung_rv.pdf",
+        "docId": "WD-6-30000-0012-0003/26"
+      },
+      "fetchedAt": "2026-12-15",
+      "confidence": "alta",
+      "naturaleza": "observado",
+      "quote": "2025 363.303 21,0 % 76.293 38,2 % 138.782 93.177 16.884 -45.605",
+      "location": "Apartado 4.3, tabla 1 («Abschätzung der NBL für die Jahre 2024 und 2025»), fila 2025 (página 24 del PDF)",
+      "notes": "Subvenciones federales al seguro general de pensiones según el informe (con datos de la DRV). Fichero: WD-6-0012-0003-26_keine_leistung_rv.pdf; SHA-256: fe7bc59c5710dee9b41fc00e8570d9f14fa04b6c4a51af86bee74a1ecd5c03fc."
+    },
+    {
+      "id": "de-wd-nbl-estricta-2025",
+      "value": 76293,
+      "unit": "millones de euros",
+      "period": "2025",
+      "source": {
+        "title": "Nicht beitragsgedeckte Leistungen in der gesetzlichen Rentenversicherung (WD 6-30000-0012-0003/26)",
+        "publisher": "Wissenschaftliche Dienste des Deutschen Bundestages",
+        "url": "https://bundestag.de/resource/blob/1201998/WD-6-0012-0003-26_keine_leistung_rv.pdf",
+        "docId": "WD-6-30000-0012-0003/26"
+      },
+      "fetchedAt": "2026-12-15",
+      "confidence": "alta",
+      "naturaleza": "derivado",
+      "quote": "2025 363.303 21,0 % 76.293 38,2 % 138.782 93.177 16.884 -45.605",
+      "location": "Apartado 4.3, tabla 1 («Abschätzung der NBL für die Jahre 2024 und 2025»), fila 2025 (página 24 del PDF)",
+      "notes": "Prestaciones sin cotización detrás, delimitación estricta: estimación del informe que aplica a 2025 la proporción de 2023 de la DRV sobre el gasto en pensiones. Fichero: WD-6-0012-0003-26_keine_leistung_rv.pdf; SHA-256: fe7bc59c5710dee9b41fc00e8570d9f14fa04b6c4a51af86bee74a1ecd5c03fc."
+    },
+    {
+      "id": "de-wd-nbl-amplia-2025",
+      "value": 138782,
+      "unit": "millones de euros",
+      "period": "2025",
+      "source": {
+        "title": "Nicht beitragsgedeckte Leistungen in der gesetzlichen Rentenversicherung (WD 6-30000-0012-0003/26)",
+        "publisher": "Wissenschaftliche Dienste des Deutschen Bundestages",
+        "url": "https://bundestag.de/resource/blob/1201998/WD-6-0012-0003-26_keine_leistung_rv.pdf",
+        "docId": "WD-6-30000-0012-0003/26"
+      },
+      "fetchedAt": "2026-12-15",
+      "confidence": "alta",
+      "naturaleza": "derivado",
+      "quote": "2025 363.303 21,0 % 76.293 38,2 % 138.782 93.177 16.884 -45.605",
+      "location": "Apartado 4.3, tabla 1 («Abschätzung der NBL für die Jahre 2024 und 2025»), fila 2025 (página 24 del PDF)",
+      "notes": "Prestaciones sin cotización detrás, delimitación amplia: misma estimación con la proporción amplia de 2023. Fichero: WD-6-0012-0003-26_keine_leistung_rv.pdf; SHA-256: fe7bc59c5710dee9b41fc00e8570d9f14fa04b6c4a51af86bee74a1ecd5c03fc."
+    },
+    {
+      "id": "de-pib-2025",
+      "value": 4529710.0,
+      "unit": "millones de euros",
+      "period": "2025",
+      "source": {
+        "title": "Gross domestic product (GDP) and main components (nama_10_gdp), B1GQ, precios corrientes, moneda nacional",
+        "publisher": "Eurostat",
+        "url": "https://ec.europa.eu/eurostat/databrowser/view/nama_10_gdp/default/table?lang=en",
+        "docId": "eurostat-nama_10_gdp"
+      },
+      "fetchedAt": "2026-12-15",
+      "confidence": "alta",
+      "naturaleza": "observado",
+      "quote": "geo=DE, na_item=B1GQ, unit=CP_MNAC, time=2025",
+      "location": "API de difusión de Eurostat, conjunto nama_10_gdp (actualizado el 2026-12-09)",
+      "notes": "PIB a precios corrientes en moneda nacional. Dato provisional según Eurostat. Fichero: nama_10_gdp_DE_B1GQ_CP_MNAC.json; SHA-256: 0e0e90e2c9e080e2c36c2c1366e6bfa616a70ea03c8e9a89b7867291befdb54d."
+    },
+    {
+      "id": "se-cotizaciones-2025",
+      "value": 366783,
+      "unit": "millones de coronas suecas",
+      "period": "2025",
+      "source": {
+        "title": "Orange rapport 2025 (informe anual del sistema de pensiones sueco)",
+        "publisher": "Pensionsmyndigheten (Agencia sueca de pensiones)",
+        "url": "https://pensionsmyndigheten.se/statistik/publikationer/orange-rapport-2025/orange-rapport-2025.pdf",
+        "docId": "orange25"
+      },
+      "fetchedAt": "2026-12-15",
+      "confidence": "alta",
+      "naturaleza": "observado",
+      "quote": "Pensionsavgifter 1 356 736 366 783 10 047",
+      "location": "Tabla 2.1, «Resultaträkning» de la pensión por ingresos (inkomstpension), columna 2025 (página 8 del PDF)",
+      "notes": "Cotizaciones que van a la pensión por ingresos (cuentas nocionales, reparto): de empleadores, de autónomos, la cotización general de los trabajadores y las que paga el Estado por prestaciones y periodos sin salario. No incluye la pensión de prima (capitalización). Fichero: orange-rapport-2025.pdf; SHA-256: 16d0a832594e6dcd8ca4ff35cf8ce4301658bb3c083878fb4b9f2f4db902c106."
+    },
+    {
+      "id": "se-gasto-2025",
+      "value": 383837,
+      "unit": "millones de coronas suecas",
+      "period": "2025",
+      "source": {
+        "title": "Orange rapport 2025 (informe anual del sistema de pensiones sueco)",
+        "publisher": "Pensionsmyndigheten (Agencia sueca de pensiones)",
+        "url": "https://pensionsmyndigheten.se/statistik/publikationer/orange-rapport-2025/orange-rapport-2025.pdf",
+        "docId": "orange25"
+      },
+      "fetchedAt": "2026-12-15",
+      "confidence": "alta",
+      "naturaleza": "observado",
+      "quote": "Summa Pensionsutbetalningar 363 691 383 837",
+      "location": "Nota 2, tabla 6.3 («Pensionsutbetalningar»), columna 2025 (página 38 del PDF)",
+      "notes": "Pagos de pensión por ingresos y de la pensión complementaria antigua (tilläggspension). Sin gastos de administración ni la pensión de garantía. Fichero: orange-rapport-2025.pdf; SHA-256: 16d0a832594e6dcd8ca4ff35cf8ce4301658bb3c083878fb4b9f2f4db902c106."
+    },
+    {
+      "id": "se-cotizacion-estatal-2025",
+      "value": 26688,
+      "unit": "millones de coronas suecas",
+      "period": "2025",
+      "source": {
+        "title": "Orange rapport 2025 (informe anual del sistema de pensiones sueco)",
+        "publisher": "Pensionsmyndigheten (Agencia sueca de pensiones)",
+        "url": "https://pensionsmyndigheten.se/statistik/publikationer/orange-rapport-2025/orange-rapport-2025.pdf",
+        "docId": "orange25"
+      },
+      "fetchedAt": "2026-12-15",
+      "confidence": "alta",
+      "naturaleza": "observado",
+      "quote": "Statlig ålderspensionsavgift 26 688 4 273 0 30 960 31 397",
+      "location": "Nota 1, tabla 6.1 («Pensionsavgifter fördelat efter avgiftsslag»), columna «Inkomstpension» (página 35 del PDF)",
+      "notes": "Cotizaciones que paga el Estado desde su presupuesto por prestaciones (enfermedad, desempleo, parentalidad…) y por años de crianza, estudios y servicio militar. Fichero: orange-rapport-2025.pdf; SHA-256: 16d0a832594e6dcd8ca4ff35cf8ce4301658bb3c083878fb4b9f2f4db902c106."
+    },
+    {
+      "id": "se-cotizacion-general-compensada",
+      "value": "La cotización general de los trabajadores se compensa con una deducción en el impuesto: en la práctica la financia el Estado.",
+      "unit": "texto",
+      "period": "2025",
+      "source": {
+        "title": "Orange rapport 2025 (informe anual del sistema de pensiones sueco)",
+        "publisher": "Pensionsmyndigheten (Agencia sueca de pensiones)",
+        "url": "https://pensionsmyndigheten.se/statistik/publikationer/orange-rapport-2025/orange-rapport-2025.pdf",
+        "docId": "orange25"
+      },
+      "fetchedAt": "2026-12-15",
+      "confidence": "alta",
+      "naturaleza": "observado",
+      "quote": "I samband med taxeringen görs ett avdrag på skatten som motsvarar den allmänna pensionsavgiften. Det innebär i praktiken att staten finansierar avgiften.",
+      "location": "Nota 1, comentario a la tabla 6.2 A (página 36 del PDF)",
+      "notes": "Texto de la Agencia sueca de pensiones. Fichero: orange-rapport-2025.pdf; SHA-256: 16d0a832594e6dcd8ca4ff35cf8ce4301658bb3c083878fb4b9f2f4db902c106."
+    },
+    {
+      "id": "se-fondos-ap",
+      "value": "Los excedentes y déficits entre cotizaciones y pagos los absorben los fondos de reserva AP del propio sistema.",
+      "unit": "texto",
+      "period": "2025",
+      "source": {
+        "title": "Orange rapport 2025 (informe anual del sistema de pensiones sueco)",
+        "publisher": "Pensionsmyndigheten (Agencia sueca de pensiones)",
+        "url": "https://pensionsmyndigheten.se/statistik/publikationer/orange-rapport-2025/orange-rapport-2025.pdf",
+        "docId": "orange25"
+      },
+      "fetchedAt": "2026-12-15",
+      "confidence": "alta",
+      "naturaleza": "observado",
+      "quote": "De över- eller underskott som uppstår när pensionsavgifterna är större eller mindre än pensionsutbetalningarna hanteras av Första–Fjärde samt Sjätte AP-fonderna, som tillsammans utgör systemets buffertfond.",
+      "location": "Capítulo 1, «Inkomstpension» (página 4 del PDF)",
+      "notes": "Texto de la Agencia sueca de pensiones. Fichero: orange-rapport-2025.pdf; SHA-256: 16d0a832594e6dcd8ca4ff35cf8ce4301658bb3c083878fb4b9f2f4db902c106."
+    },
+    {
+      "id": "se-garantia-fuera",
+      "value": "La pensión de garantía y el suplemento de la pensión por ingresos se pagan con el presupuesto del Estado y no están en estas cuentas.",
+      "unit": "texto",
+      "period": "2025",
+      "source": {
+        "title": "Orange rapport 2025 (informe anual del sistema de pensiones sueco)",
+        "publisher": "Pensionsmyndigheten (Agencia sueca de pensiones)",
+        "url": "https://pensionsmyndigheten.se/statistik/publikationer/orange-rapport-2025/orange-rapport-2025.pdf",
+        "docId": "orange25"
+      },
+      "fetchedAt": "2026-12-15",
+      "confidence": "alta",
+      "naturaleza": "observado",
+      "quote": "Garantipensionen och inkomstpensionstillägget, som är en del av den allmänna pensionen, är inte inkomstgrundad utan belastar statens budget.",
+      "location": "Capítulo 1, nota 1 (página 18 del PDF)",
+      "notes": "Texto de la Agencia sueca de pensiones. Fichero: orange-rapport-2025.pdf; SHA-256: 16d0a832594e6dcd8ca4ff35cf8ce4301658bb3c083878fb4b9f2f4db902c106."
+    },
+    {
+      "id": "se-pib-2025",
+      "value": 6650753.0,
+      "unit": "millones de coronas suecas",
+      "period": "2025",
+      "source": {
+        "title": "Gross domestic product (GDP) and main components (nama_10_gdp), B1GQ, precios corrientes, moneda nacional",
+        "publisher": "Eurostat",
+        "url": "https://ec.europa.eu/eurostat/databrowser/view/nama_10_gdp/default/table?lang=en",
+        "docId": "eurostat-nama_10_gdp"
+      },
+      "fetchedAt": "2026-12-15",
+      "confidence": "alta",
+      "naturaleza": "observado",
+      "quote": "geo=SE, na_item=B1GQ, unit=CP_MNAC, time=2025",
+      "location": "API de difusión de Eurostat, conjunto nama_10_gdp (actualizado el 2026-12-09)",
+      "notes": "PIB a precios corrientes en moneda nacional. Fichero: nama_10_gdp_SE_B1GQ_CP_MNAC.json; SHA-256: 6e6ed60dc0759f67011353732f6831ae8479fd31b297b3d0d7252498b3db7ba4."
+    },
+    {
+      "id": "ar-gasto-es-2022",
+      "value": 13.1,
+      "unit": "% del PIB",
+      "period": "2022",
+      "source": {
+        "title": "2024 Ageing Report. Economic and budgetary projections for the EU Member States (2022-2070), Institutional Paper 279",
+        "publisher": "Comisión Europea (DG ECFIN) y Comité de Política Económica",
+        "url": "https://economy-finance.ec.europa.eu/publications/2024-ageing-report-economic-and-budgetary-projections-eu-member-states-2022-2070_en",
+        "docId": "ip279"
+      },
+      "fetchedAt": "2026-11-11",
+      "confidence": "alta",
+      "naturaleza": "observado",
+      "quote": "Public pensions, gross 3.6 13.1 14.3 16.2 17.3",
+      "location": "Parte III, anexo estadístico, tabla de Spain, «Pension expenditure projections», escenario base (página 281 del PDF)",
+      "notes": "Gasto público bruto en pensiones (todas las prestaciones del sistema público, contributivas y no contributivas). 2050: proyección con la legislación de 2023. Fichero: Ageing-Report-2024-IP279-volumen-2.pdf; SHA-256: 952ee30dededf74d3c260c9442202515542ca24b4f4e7f17ff549585af97f930."
+    },
+    {
+      "id": "ar-gasto-es-2050",
+      "value": 17.3,
+      "unit": "% del PIB",
+      "period": "2050",
+      "source": {
+        "title": "2024 Ageing Report. Economic and budgetary projections for the EU Member States (2022-2070), Institutional Paper 279",
+        "publisher": "Comisión Europea (DG ECFIN) y Comité de Política Económica",
+        "url": "https://economy-finance.ec.europa.eu/publications/2024-ageing-report-economic-and-budgetary-projections-eu-member-states-2022-2070_en",
+        "docId": "ip279"
+      },
+      "fetchedAt": "2026-11-11",
+      "confidence": "alta",
+      "naturaleza": "proyeccion-publicada",
+      "quote": "Public pensions, gross 3.6 13.1 14.3 16.2 17.3",
+      "location": "Parte III, anexo estadístico, tabla de Spain, «Pension expenditure projections», escenario base (página 281 del PDF)",
+      "notes": "Gasto público bruto en pensiones (todas las prestaciones del sistema público, contributivas y no contributivas). 2050: proyección con la legislación de 2023. Fichero: Ageing-Report-2024-IP279-volumen-2.pdf; SHA-256: 952ee30dededf74d3c260c9442202515542ca24b4f4e7f17ff549585af97f930."
+    },
+    {
+      "id": "ar-saldo-es-2022",
+      "value": -0.2,
+      "unit": "% del PIB",
+      "period": "2022",
+      "source": {
+        "title": "2024 Ageing Report. Economic and budgetary projections for the EU Member States (2022-2070), Institutional Paper 279",
+        "publisher": "Comisión Europea (DG ECFIN) y Comité de Política Económica",
+        "url": "https://economy-finance.ec.europa.eu/publications/2024-ageing-report-economic-and-budgetary-projections-eu-member-states-2022-2070_en",
+        "docId": "ip279"
+      },
+      "fetchedAt": "2026-11-11",
+      "confidence": "alta",
+      "naturaleza": "observado",
+      "quote": "Balance of the pension system (contributions - gross expenditure) -2.6 -0.2 -0.5 -1.9 -2.7",
+      "location": "Parte III, anexo estadístico, tabla de Spain, «Pension expenditure projections», escenario base (página 281 del PDF)",
+      "notes": "Saldo del sistema: cotizaciones menos gasto bruto en pensiones; las cotizaciones son las que declara cada país, con las aportaciones del Estado que la ley asigna al sistema. Fichero: Ageing-Report-2024-IP279-volumen-2.pdf; SHA-256: 952ee30dededf74d3c260c9442202515542ca24b4f4e7f17ff549585af97f930."
+    },
+    {
+      "id": "ar-saldo-es-2050",
+      "value": -2.7,
+      "unit": "% del PIB",
+      "period": "2050",
+      "source": {
+        "title": "2024 Ageing Report. Economic and budgetary projections for the EU Member States (2022-2070), Institutional Paper 279",
+        "publisher": "Comisión Europea (DG ECFIN) y Comité de Política Económica",
+        "url": "https://economy-finance.ec.europa.eu/publications/2024-ageing-report-economic-and-budgetary-projections-eu-member-states-2022-2070_en",
+        "docId": "ip279"
+      },
+      "fetchedAt": "2026-11-11",
+      "confidence": "alta",
+      "naturaleza": "proyeccion-publicada",
+      "quote": "Balance of the pension system (contributions - gross expenditure) -2.6 -0.2 -0.5 -1.9 -2.7",
+      "location": "Parte III, anexo estadístico, tabla de Spain, «Pension expenditure projections», escenario base (página 281 del PDF)",
+      "notes": "Saldo del sistema: cotizaciones menos gasto bruto en pensiones; las cotizaciones son las que declara cada país, con las aportaciones del Estado que la ley asigna al sistema. Fichero: Ageing-Report-2024-IP279-volumen-2.pdf; SHA-256: 952ee30dededf74d3c260c9442202515542ca24b4f4e7f17ff549585af97f930."
+    },
+    {
+      "id": "ar-gasto-it-2022",
+      "value": 15.6,
+      "unit": "% del PIB",
+      "period": "2022",
+      "source": {
+        "title": "2024 Ageing Report. Economic and budgetary projections for the EU Member States (2022-2070), Institutional Paper 279",
+        "publisher": "Comisión Europea (DG ECFIN) y Comité de Política Económica",
+        "url": "https://economy-finance.ec.europa.eu/publications/2024-ageing-report-economic-and-budgetary-projections-eu-member-states-2022-2070_en",
+        "docId": "ip279"
+      },
+      "fetchedAt": "2026-11-11",
+      "confidence": "alta",
+      "naturaleza": "observado",
+      "quote": "Public pensions, gross -1.9 15.6 16.6 17.1 15.5",
+      "location": "Parte III, anexo estadístico, tabla de Italy, «Pension expenditure projections», escenario base (página 290 del PDF)",
+      "notes": "Gasto público bruto en pensiones (todas las prestaciones del sistema público, contributivas y no contributivas). 2050: proyección con la legislación de 2023. Fichero: Ageing-Report-2024-IP279-volumen-2.pdf; SHA-256: 952ee30dededf74d3c260c9442202515542ca24b4f4e7f17ff549585af97f930."
+    },
+    {
+      "id": "ar-gasto-it-2050",
+      "value": 15.5,
+      "unit": "% del PIB",
+      "period": "2050",
+      "source": {
+        "title": "2024 Ageing Report. Economic and budgetary projections for the EU Member States (2022-2070), Institutional Paper 279",
+        "publisher": "Comisión Europea (DG ECFIN) y Comité de Política Económica",
+        "url": "https://economy-finance.ec.europa.eu/publications/2024-ageing-report-economic-and-budgetary-projections-eu-member-states-2022-2070_en",
+        "docId": "ip279"
+      },
+      "fetchedAt": "2026-11-11",
+      "confidence": "alta",
+      "naturaleza": "proyeccion-publicada",
+      "quote": "Public pensions, gross -1.9 15.6 16.6 17.1 15.5",
+      "location": "Parte III, anexo estadístico, tabla de Italy, «Pension expenditure projections», escenario base (página 290 del PDF)",
+      "notes": "Gasto público bruto en pensiones (todas las prestaciones del sistema público, contributivas y no contributivas). 2050: proyección con la legislación de 2023. Fichero: Ageing-Report-2024-IP279-volumen-2.pdf; SHA-256: 952ee30dededf74d3c260c9442202515542ca24b4f4e7f17ff549585af97f930."
+    },
+    {
+      "id": "ar-saldo-it-2022",
+      "value": -4.7,
+      "unit": "% del PIB",
+      "period": "2022",
+      "source": {
+        "title": "2024 Ageing Report. Economic and budgetary projections for the EU Member States (2022-2070), Institutional Paper 279",
+        "publisher": "Comisión Europea (DG ECFIN) y Comité de Política Económica",
+        "url": "https://economy-finance.ec.europa.eu/publications/2024-ageing-report-economic-and-budgetary-projections-eu-member-states-2022-2070_en",
+        "docId": "ip279"
+      },
+      "fetchedAt": "2026-11-11",
+      "confidence": "alta",
+      "naturaleza": "observado",
+      "quote": "Balance of the pension system (contributions - gross expenditure) 2.3 -4.7 -5.5 -5.8 -4.2",
+      "location": "Parte III, anexo estadístico, tabla de Italy, «Pension expenditure projections», escenario base (página 290 del PDF)",
+      "notes": "Saldo del sistema: cotizaciones menos gasto bruto en pensiones; las cotizaciones son las que declara cada país, con las aportaciones del Estado que la ley asigna al sistema. Fichero: Ageing-Report-2024-IP279-volumen-2.pdf; SHA-256: 952ee30dededf74d3c260c9442202515542ca24b4f4e7f17ff549585af97f930."
+    },
+    {
+      "id": "ar-saldo-it-2050",
+      "value": -4.2,
+      "unit": "% del PIB",
+      "period": "2050",
+      "source": {
+        "title": "2024 Ageing Report. Economic and budgetary projections for the EU Member States (2022-2070), Institutional Paper 279",
+        "publisher": "Comisión Europea (DG ECFIN) y Comité de Política Económica",
+        "url": "https://economy-finance.ec.europa.eu/publications/2024-ageing-report-economic-and-budgetary-projections-eu-member-states-2022-2070_en",
+        "docId": "ip279"
+      },
+      "fetchedAt": "2026-11-11",
+      "confidence": "alta",
+      "naturaleza": "proyeccion-publicada",
+      "quote": "Balance of the pension system (contributions - gross expenditure) 2.3 -4.7 -5.5 -5.8 -4.2",
+      "location": "Parte III, anexo estadístico, tabla de Italy, «Pension expenditure projections», escenario base (página 290 del PDF)",
+      "notes": "Saldo del sistema: cotizaciones menos gasto bruto en pensiones; las cotizaciones son las que declara cada país, con las aportaciones del Estado que la ley asigna al sistema. Fichero: Ageing-Report-2024-IP279-volumen-2.pdf; SHA-256: 952ee30dededf74d3c260c9442202515542ca24b4f4e7f17ff549585af97f930."
+    },
+    {
+      "id": "ar-gasto-pt-2022",
+      "value": 12.2,
+      "unit": "% del PIB",
+      "period": "2022",
+      "source": {
+        "title": "2024 Ageing Report. Economic and budgetary projections for the EU Member States (2022-2070), Institutional Paper 279",
+        "publisher": "Comisión Europea (DG ECFIN) y Comité de Política Económica",
+        "url": "https://economy-finance.ec.europa.eu/publications/2024-ageing-report-economic-and-budgetary-projections-eu-member-states-2022-2070_en",
+        "docId": "ip279"
+      },
+      "fetchedAt": "2026-11-11",
+      "confidence": "alta",
+      "naturaleza": "observado",
+      "quote": "Public pensions, gross -1.8 12.2 13.5 14.7 14.6",
+      "location": "Parte III, anexo estadístico, tabla de Portugal, «Pension expenditure projections», escenario base (página 320 del PDF)",
+      "notes": "Gasto público bruto en pensiones (todas las prestaciones del sistema público, contributivas y no contributivas). 2050: proyección con la legislación de 2023. Fichero: Ageing-Report-2024-IP279-volumen-2.pdf; SHA-256: 952ee30dededf74d3c260c9442202515542ca24b4f4e7f17ff549585af97f930."
+    },
+    {
+      "id": "ar-gasto-pt-2050",
+      "value": 14.6,
+      "unit": "% del PIB",
+      "period": "2050",
+      "source": {
+        "title": "2024 Ageing Report. Economic and budgetary projections for the EU Member States (2022-2070), Institutional Paper 279",
+        "publisher": "Comisión Europea (DG ECFIN) y Comité de Política Económica",
+        "url": "https://economy-finance.ec.europa.eu/publications/2024-ageing-report-economic-and-budgetary-projections-eu-member-states-2022-2070_en",
+        "docId": "ip279"
+      },
+      "fetchedAt": "2026-11-11",
+      "confidence": "alta",
+      "naturaleza": "proyeccion-publicada",
+      "quote": "Public pensions, gross -1.8 12.2 13.5 14.7 14.6",
+      "location": "Parte III, anexo estadístico, tabla de Portugal, «Pension expenditure projections», escenario base (página 320 del PDF)",
+      "notes": "Gasto público bruto en pensiones (todas las prestaciones del sistema público, contributivas y no contributivas). 2050: proyección con la legislación de 2023. Fichero: Ageing-Report-2024-IP279-volumen-2.pdf; SHA-256: 952ee30dededf74d3c260c9442202515542ca24b4f4e7f17ff549585af97f930."
+    },
+    {
+      "id": "ar-saldo-pt-2022",
+      "value": 1.9,
+      "unit": "% del PIB",
+      "period": "2022",
+      "source": {
+        "title": "2024 Ageing Report. Economic and budgetary projections for the EU Member States (2022-2070), Institutional Paper 279",
+        "publisher": "Comisión Europea (DG ECFIN) y Comité de Política Económica",
+        "url": "https://economy-finance.ec.europa.eu/publications/2024-ageing-report-economic-and-budgetary-projections-eu-member-states-2022-2070_en",
+        "docId": "ip279"
+      },
+      "fetchedAt": "2026-11-11",
+      "confidence": "alta",
+      "naturaleza": "observado",
+      "quote": "Balance of the pension system (contributions - gross expenditure) -2.0 1.9 0.5 -0.5 -0.4",
+      "location": "Parte III, anexo estadístico, tabla de Portugal, «Pension expenditure projections», escenario base (página 320 del PDF)",
+      "notes": "Saldo del sistema: cotizaciones menos gasto bruto en pensiones; las cotizaciones son las que declara cada país, con las aportaciones del Estado que la ley asigna al sistema. Fichero: Ageing-Report-2024-IP279-volumen-2.pdf; SHA-256: 952ee30dededf74d3c260c9442202515542ca24b4f4e7f17ff549585af97f930."
+    },
+    {
+      "id": "ar-saldo-pt-2050",
+      "value": -0.4,
+      "unit": "% del PIB",
+      "period": "2050",
+      "source": {
+        "title": "2024 Ageing Report. Economic and budgetary projections for the EU Member States (2022-2070), Institutional Paper 279",
+        "publisher": "Comisión Europea (DG ECFIN) y Comité de Política Económica",
+        "url": "https://economy-finance.ec.europa.eu/publications/2024-ageing-report-economic-and-budgetary-projections-eu-member-states-2022-2070_en",
+        "docId": "ip279"
+      },
+      "fetchedAt": "2026-11-11",
+      "confidence": "alta",
+      "naturaleza": "proyeccion-publicada",
+      "quote": "Balance of the pension system (contributions - gross expenditure) -2.0 1.9 0.5 -0.5 -0.4",
+      "location": "Parte III, anexo estadístico, tabla de Portugal, «Pension expenditure projections», escenario base (página 320 del PDF)",
+      "notes": "Saldo del sistema: cotizaciones menos gasto bruto en pensiones; las cotizaciones son las que declara cada país, con las aportaciones del Estado que la ley asigna al sistema. Fichero: Ageing-Report-2024-IP279-volumen-2.pdf; SHA-256: 952ee30dededf74d3c260c9442202515542ca24b4f4e7f17ff549585af97f930."
+    },
+    {
+      "id": "ar-gasto-de-2022",
+      "value": 10.2,
+      "unit": "% del PIB",
+      "period": "2022",
+      "source": {
+        "title": "2024 Ageing Report. Economic and budgetary projections for the EU Member States (2022-2070), Institutional Paper 279",
+        "publisher": "Comisión Europea (DG ECFIN) y Comité de Política Económica",
+        "url": "https://economy-finance.ec.europa.eu/publications/2024-ageing-report-economic-and-budgetary-projections-eu-member-states-2022-2070_en",
+        "docId": "ip279"
+      },
+      "fetchedAt": "2026-11-11",
+      "confidence": "alta",
+      "naturaleza": "observado",
+      "quote": "Public pensions, gross 1.2 10.2 10.8 11.1 11.0",
+      "location": "Parte III, anexo estadístico, tabla de Germany, «Pension expenditure projections», escenario base (página 269 del PDF)",
+      "notes": "Gasto público bruto en pensiones (todas las prestaciones del sistema público, contributivas y no contributivas). 2050: proyección con la legislación de 2023. Fichero: Ageing-Report-2024-IP279-volumen-2.pdf; SHA-256: 952ee30dededf74d3c260c9442202515542ca24b4f4e7f17ff549585af97f930."
+    },
+    {
+      "id": "ar-gasto-de-2050",
+      "value": 11.0,
+      "unit": "% del PIB",
+      "period": "2050",
+      "source": {
+        "title": "2024 Ageing Report. Economic and budgetary projections for the EU Member States (2022-2070), Institutional Paper 279",
+        "publisher": "Comisión Europea (DG ECFIN) y Comité de Política Económica",
+        "url": "https://economy-finance.ec.europa.eu/publications/2024-ageing-report-economic-and-budgetary-projections-eu-member-states-2022-2070_en",
+        "docId": "ip279"
+      },
+      "fetchedAt": "2026-11-11",
+      "confidence": "alta",
+      "naturaleza": "proyeccion-publicada",
+      "quote": "Public pensions, gross 1.2 10.2 10.8 11.1 11.0",
+      "location": "Parte III, anexo estadístico, tabla de Germany, «Pension expenditure projections», escenario base (página 269 del PDF)",
+      "notes": "Gasto público bruto en pensiones (todas las prestaciones del sistema público, contributivas y no contributivas). 2050: proyección con la legislación de 2023. Fichero: Ageing-Report-2024-IP279-volumen-2.pdf; SHA-256: 952ee30dededf74d3c260c9442202515542ca24b4f4e7f17ff549585af97f930."
+    },
+    {
+      "id": "ar-saldo-de-2022",
+      "value": -0.3,
+      "unit": "% del PIB",
+      "period": "2022",
+      "source": {
+        "title": "2024 Ageing Report. Economic and budgetary projections for the EU Member States (2022-2070), Institutional Paper 279",
+        "publisher": "Comisión Europea (DG ECFIN) y Comité de Política Económica",
+        "url": "https://economy-finance.ec.europa.eu/publications/2024-ageing-report-economic-and-budgetary-projections-eu-member-states-2022-2070_en",
+        "docId": "ip279"
+      },
+      "fetchedAt": "2026-11-11",
+      "confidence": "alta",
+      "naturaleza": "observado",
+      "quote": "Balance of the pension system (contributions - gross expenditure) -0.3 -0.3 -0.5 -0.5 -0.5",
+      "location": "Parte III, anexo estadístico, tabla de Germany, «Pension expenditure projections», escenario base (página 269 del PDF)",
+      "notes": "Saldo del sistema: cotizaciones menos gasto bruto en pensiones; las cotizaciones son las que declara cada país, con las aportaciones del Estado que la ley asigna al sistema. Fichero: Ageing-Report-2024-IP279-volumen-2.pdf; SHA-256: 952ee30dededf74d3c260c9442202515542ca24b4f4e7f17ff549585af97f930."
+    },
+    {
+      "id": "ar-saldo-de-2050",
+      "value": -0.5,
+      "unit": "% del PIB",
+      "period": "2050",
+      "source": {
+        "title": "2024 Ageing Report. Economic and budgetary projections for the EU Member States (2022-2070), Institutional Paper 279",
+        "publisher": "Comisión Europea (DG ECFIN) y Comité de Política Económica",
+        "url": "https://economy-finance.ec.europa.eu/publications/2024-ageing-report-economic-and-budgetary-projections-eu-member-states-2022-2070_en",
+        "docId": "ip279"
+      },
+      "fetchedAt": "2026-11-11",
+      "confidence": "alta",
+      "naturaleza": "proyeccion-publicada",
+      "quote": "Balance of the pension system (contributions - gross expenditure) -0.3 -0.3 -0.5 -0.5 -0.5",
+      "location": "Parte III, anexo estadístico, tabla de Germany, «Pension expenditure projections», escenario base (página 269 del PDF)",
+      "notes": "Saldo del sistema: cotizaciones menos gasto bruto en pensiones; las cotizaciones son las que declara cada país, con las aportaciones del Estado que la ley asigna al sistema. Fichero: Ageing-Report-2024-IP279-volumen-2.pdf; SHA-256: 952ee30dededf74d3c260c9442202515542ca24b4f4e7f17ff549585af97f930."
+    },
+    {
+      "id": "ar-gasto-se-2022",
+      "value": 7.4,
+      "unit": "% del PIB",
+      "period": "2022",
+      "source": {
+        "title": "2024 Ageing Report. Economic and budgetary projections for the EU Member States (2022-2070), Institutional Paper 279",
+        "publisher": "Comisión Europea (DG ECFIN) y Comité de Política Económica",
+        "url": "https://economy-finance.ec.europa.eu/publications/2024-ageing-report-economic-and-budgetary-projections-eu-member-states-2022-2070_en",
+        "docId": "ip279"
+      },
+      "fetchedAt": "2026-11-11",
+      "confidence": "alta",
+      "naturaleza": "observado",
+      "quote": "Public pensions, gross -0.2 7.4 7.6 7.2 7.0",
+      "location": "Parte III, anexo estadístico, tabla de Sweden, «Pension expenditure projections», escenario base (página 335 del PDF)",
+      "notes": "Gasto público bruto en pensiones (todas las prestaciones del sistema público, contributivas y no contributivas). 2050: proyección con la legislación de 2023. Fichero: Ageing-Report-2024-IP279-volumen-2.pdf; SHA-256: 952ee30dededf74d3c260c9442202515542ca24b4f4e7f17ff549585af97f930."
+    },
+    {
+      "id": "ar-gasto-se-2050",
+      "value": 7.0,
+      "unit": "% del PIB",
+      "period": "2050",
+      "source": {
+        "title": "2024 Ageing Report. Economic and budgetary projections for the EU Member States (2022-2070), Institutional Paper 279",
+        "publisher": "Comisión Europea (DG ECFIN) y Comité de Política Económica",
+        "url": "https://economy-finance.ec.europa.eu/publications/2024-ageing-report-economic-and-budgetary-projections-eu-member-states-2022-2070_en",
+        "docId": "ip279"
+      },
+      "fetchedAt": "2026-11-11",
+      "confidence": "alta",
+      "naturaleza": "proyeccion-publicada",
+      "quote": "Public pensions, gross -0.2 7.4 7.6 7.2 7.0",
+      "location": "Parte III, anexo estadístico, tabla de Sweden, «Pension expenditure projections», escenario base (página 335 del PDF)",
+      "notes": "Gasto público bruto en pensiones (todas las prestaciones del sistema público, contributivas y no contributivas). 2050: proyección con la legislación de 2023. Fichero: Ageing-Report-2024-IP279-volumen-2.pdf; SHA-256: 952ee30dededf74d3c260c9442202515542ca24b4f4e7f17ff549585af97f930."
+    },
+    {
+      "id": "ar-saldo-se-2022",
+      "value": -0.7,
+      "unit": "% del PIB",
+      "period": "2022",
+      "source": {
+        "title": "2024 Ageing Report. Economic and budgetary projections for the EU Member States (2022-2070), Institutional Paper 279",
+        "publisher": "Comisión Europea (DG ECFIN) y Comité de Política Económica",
+        "url": "https://economy-finance.ec.europa.eu/publications/2024-ageing-report-economic-and-budgetary-projections-eu-member-states-2022-2070_en",
+        "docId": "ip279"
+      },
+      "fetchedAt": "2026-11-11",
+      "confidence": "alta",
+      "naturaleza": "observado",
+      "quote": "Balance of the pension system (contributions - gross expenditure) 1.7 -0.7 0.1 0.7 1.0",
+      "location": "Parte III, anexo estadístico, tabla de Sweden, «Pension expenditure projections», escenario base (página 335 del PDF)",
+      "notes": "Saldo del sistema: cotizaciones menos gasto bruto en pensiones; las cotizaciones son las que declara cada país, con las aportaciones del Estado que la ley asigna al sistema. Fichero: Ageing-Report-2024-IP279-volumen-2.pdf; SHA-256: 952ee30dededf74d3c260c9442202515542ca24b4f4e7f17ff549585af97f930."
+    },
+    {
+      "id": "ar-saldo-se-2050",
+      "value": 1.0,
+      "unit": "% del PIB",
+      "period": "2050",
+      "source": {
+        "title": "2024 Ageing Report. Economic and budgetary projections for the EU Member States (2022-2070), Institutional Paper 279",
+        "publisher": "Comisión Europea (DG ECFIN) y Comité de Política Económica",
+        "url": "https://economy-finance.ec.europa.eu/publications/2024-ageing-report-economic-and-budgetary-projections-eu-member-states-2022-2070_en",
+        "docId": "ip279"
+      },
+      "fetchedAt": "2026-11-11",
+      "confidence": "alta",
+      "naturaleza": "proyeccion-publicada",
+      "quote": "Balance of the pension system (contributions - gross expenditure) 1.7 -0.7 0.1 0.7 1.0",
+      "location": "Parte III, anexo estadístico, tabla de Sweden, «Pension expenditure projections», escenario base (página 335 del PDF)",
+      "notes": "Saldo del sistema: cotizaciones menos gasto bruto en pensiones; las cotizaciones son las que declara cada país, con las aportaciones del Estado que la ley asigna al sistema. Fichero: Ageing-Report-2024-IP279-volumen-2.pdf; SHA-256: 952ee30dededf74d3c260c9442202515542ca24b4f4e7f17ff549585af97f930."
+    },
+    {
+      "id": "ar-es-aportacion-estado-2022",
+      "value": 1.8,
+      "unit": "% del PIB",
+      "period": "2022",
+      "source": {
+        "title": "2024 Ageing Report. Country fiche: Spain",
+        "publisher": "Comisión Europea (DG ECFIN) y Comité de Política Económica",
+        "url": "https://economy-finance.ec.europa.eu/document/download/392994f2-c025-4066-bea8-f65cf4bcd411_en?filename=2024-ageing-report-country-fiche-Spain.pdf",
+        "docId": "ar2024-ficha-espana"
+      },
+      "fetchedAt": "2026-11-11",
+      "confidence": "alta",
+      "naturaleza": "observado",
+      "quote": "State contribution* 1.8 2.0 1.9 1.7 1.3 1.0 -0.8",
+      "location": "Tabla 19, «Revenue from contributions and number of contributors in the public scheme», columna 2022 (página 35 del PDF)",
+      "notes": "Aportación del Estado que el Ageing Report cuenta como ingreso del sistema público español; incluye las transferencias para financiar Clases Pasivas. Fichero: ficha-espana-2024.pdf; SHA-256: 073dca6b182b575cb78abe236e77db5014e78319cd0a0563e7ddaa161a307e3d."
+    },
+    {
+      "id": "mec-es-tipo",
+      "value": "Prestación definida, con las pensiones revalorizadas cada año según el IPC.",
+      "unit": "texto",
+      "period": "2024",
+      "source": {
+        "title": "2024 Ageing Report. Country fiche: Spain",
+        "publisher": "Comisión Europea (DG ECFIN) y Comité de Política Económica",
+        "url": "https://economy-finance.ec.europa.eu/document/download/392994f2-c025-4066-bea8-f65cf4bcd411_en?filename=2024-ageing-report-country-fiche-Spain.pdf",
+        "docId": "ar2024-ficha-espana"
+      },
+      "fetchedAt": "2026-11-11",
+      "confidence": "alta",
+      "naturaleza": "observado",
+      "quote": "Specifically, pension benefits are annually revalued according to the average growth rate of the Consumer Price Index in the twelve months before December of the previous year.",
+      "location": "Apartado 1.1.4, «Indexation rules» (página 12 del PDF)",
+      "notes": "La tabla I.1.1 del Ageing Report 2024 clasifica a España como prestación definida («ES DB»). Fichero: ficha-espana-2024.pdf; SHA-256: 073dca6b182b575cb78abe236e77db5014e78319cd0a0563e7ddaa161a307e3d."
+    },
+    {
+      "id": "mec-es-clausula",
+      "value": "Si el gasto medio en pensiones previsto por la Comisión Europea hasta 2050 supera el límite legal y no entra en vigor una ley que lo corrija, sube la cotización del MEI.",
+      "unit": "texto",
+      "period": "2025",
+      "source": {
+        "title": "Real Decreto-ley 2/2023, de 16 de marzo, de medidas urgentes para la ampliación de derechos de los pensionistas, la reducción de la brecha de género y el establecimiento de un nuevo marco de sostenibilidad del sistema público de pensiones",
+        "publisher": "Boletín Oficial del Estado (BOE)",
+        "url": "https://www.boe.es/buscar/doc.php?id=BOE-A-2023-6967"
+      },
+      "fetchedAt": "2026-11-11",
+      "confidence": "alta",
+      "naturaleza": "observado",
+      "quote": "la cotización del Mecanismo de Equidad Intergeneracional aumentará para compensar dos décimas partes del exceso estimado por la AIReF a partir del 1 de enero del año siguiente a la publicación del Informe de la AIReF y otras dos décimas partes en cada uno de los años siguientes hasta que se adopten nuevas medidas del mismo impacto o el exceso de gasto neto sea corregido",
+      "location": "DA 2.ª RDL 2/2023, apartado 3",
+      "notes": "Misma cita que el dato «da2-rdl-2023-aumento-mei-decimas-del-exceso» de data/parametros/mei-reglas.json (apartado 3); el límite del gasto medio de 2022 a 2050 es el del apartado 1 (dato «da2-rdl-2023-tope-gasto-pct-pib»). Comprobado en el texto del BOE (data-raw/boe/rdl-2-2023.txt). La comprueba la AIReF cada tres años y no ajusta las pensiones."
+    },
+    {
+      "id": "mec-it-tipo",
+      "value": "Cuentas nocionales: la pensión depende de lo cotizado y de la esperanza de vida al jubilarse.",
+      "unit": "texto",
+      "period": "2024",
+      "source": {
+        "title": "2024 Ageing Report. Economic and budgetary projections for the EU Member States (2022-2070), Institutional Paper 279",
+        "publisher": "Comisión Europea (DG ECFIN) y Comité de Política Económica",
+        "url": "https://economy-finance.ec.europa.eu/publications/2024-ageing-report-economic-and-budgetary-projections-eu-member-states-2022-2070_en",
+        "docId": "ip279"
+      },
+      "fetchedAt": "2026-11-11",
+      "confidence": "alta",
+      "naturaleza": "observado",
+      "quote": "IT NDC FI DB",
+      "location": "Capítulo I.1, tabla I.1.1, «Main type of public pension scheme» (página 28 del PDF)",
+      "notes": "NDC: cuentas nocionales («notional defined contribution»); en ellas la pensión se liga a la esperanza de vida mediante el factor de conversión (nota 5 de la tabla I.1.2). Fichero: Ageing-Report-2024-IP279-volumen-2.pdf; SHA-256: 952ee30dededf74d3c260c9442202515542ca24b4f4e7f17ff549585af97f930."
+    },
+    {
+      "id": "mec-it-edad",
+      "value": "La edad de jubilación se liga a la esperanza de vida.",
+      "unit": "texto",
+      "period": "2024",
+      "source": {
+        "title": "Il Bilancio del Sistema Previdenziale italiano. XIII Rapporto: andamenti finanziari e demografici delle pensioni e dell’assistenza per l’anno 2024",
+        "publisher": "Centro Studi e Ricerche Itinerari Previdenziali",
+        "url": "https://itinerariprevidenziali.it/wp-content/uploads/2026/01/XIII-Rapporto-Il-Bilancio-del-Sistema-Previdenziale.pdf",
+        "docId": "itinerari-xiii-rapporto"
+      },
+      "fetchedAt": "2026-12-15",
+      "confidence": "alta",
+      "naturaleza": "observado",
+      "quote": "la Legge n.122/2010, con l’aggancio dell’età di pensione agli aumenti delle aspettative di vita",
+      "location": "Capítulo 1, nota 13 (página 19 del PDF)",
+      "notes": "La tabla I.1.2 del Ageing Report 2024 marca también a Italia con la edad ligada a la esperanza de vida. Fichero: XIII-Rapporto-Il-Bilancio-del-Sistema-Previdenziale.pdf; SHA-256: b9fa0fe1e238a3e239e2fbc7fe0b476a77b4c1d447d9c5fcdcb1b573d31e4c34."
+    },
+    {
+      "id": "mec-pt-revalorizacion",
+      "value": "Prestación definida con revalorización según los precios sin vivienda y el crecimiento real del PIB, por tramos de pensión.",
+      "unit": "texto",
+      "period": "2025",
+      "source": {
+        "title": "Evolução Orçamental da Segurança Social e da CGA em 2025 (Relatório n.º 04/2026)",
+        "publisher": "Conselho das Finanças Públicas (Portugal)",
+        "url": "https://cfp.pt/uploads/publicacoes_ficheiros/cfp-rel-04-2026.pdf",
+        "docId": "cfp-rel-04-2026"
+      },
+      "fetchedAt": "2026-12-15",
+      "confidence": "alta",
+      "naturaleza": "observado",
+      "quote": "a regra de atualização automática das pensões é efetuada com base no IPC sem habitação e no crescimento real do PIB, diferenciada por três escalões indexados ao IAS",
+      "location": "Capítulo 3, «Evolução da despesa total com pensões entre 2015 e 2025» (página 39 del PDF)",
+      "notes": "El mismo párrafo dice que entre 2008 y 2025 la fórmula solo se aplicó en diez de diecisiete años. Fichero: cfp-rel-04-2026.pdf; SHA-256: 4e01bf243ad45cb509f7fe83b3c6eb4748d2f15ceaa6da2a73e72cd9e7801da5."
+    },
+    {
+      "id": "mec-pt-factor",
+      "value": "Factor de sostenibilidad: la pensión inicial depende de la esperanza de vida.",
+      "unit": "texto",
+      "period": "2024",
+      "source": {
+        "title": "2024 Ageing Report. Economic and budgetary projections for the EU Member States (2022-2070), Institutional Paper 279",
+        "publisher": "Comisión Europea (DG ECFIN) y Comité de Política Económica",
+        "url": "https://economy-finance.ec.europa.eu/publications/2024-ageing-report-economic-and-budgetary-projections-eu-member-states-2022-2070_en",
+        "docId": "ip279"
+      },
+      "fetchedAt": "2026-11-11",
+      "confidence": "alta",
+      "naturaleza": "observado",
+      "quote": "found in eight countries (FR, FI, IT, LV, PL, PT, SE and NO) is a sustainability factor, which determines the initial pension benefit in function of life expectancy",
+      "location": "Capítulo I.1, texto y tabla I.1.2, «Automatic adjustment mechanisms» (página 32 del PDF)",
+      "notes": "Texto de la Comisión Europea. Fichero: Ageing-Report-2024-IP279-volumen-2.pdf; SHA-256: 952ee30dededf74d3c260c9442202515542ca24b4f4e7f17ff549585af97f930."
+    },
+    {
+      "id": "mec-pt-edad",
+      "value": "La edad legal se liga a dos tercios del aumento de la esperanza de vida.",
+      "unit": "texto",
+      "period": "2024",
+      "source": {
+        "title": "2024 Ageing Report. Economic and budgetary projections for the EU Member States (2022-2070), Institutional Paper 279",
+        "publisher": "Comisión Europea (DG ECFIN) y Comité de Política Económica",
+        "url": "https://economy-finance.ec.europa.eu/publications/2024-ageing-report-economic-and-budgetary-projections-eu-member-states-2022-2070_en",
+        "docId": "ip279"
+      },
+      "fetchedAt": "2026-11-11",
+      "confidence": "alta",
+      "naturaleza": "observado",
+      "quote": "linked to two thirds of the increase in life expectancy",
+      "location": "Capítulo I.1, texto y tabla I.1.2, «Automatic adjustment mechanisms» (página 32 del PDF)",
+      "notes": "Nota 4 de la tabla I.1.2, que se aplica a Portugal, Países Bajos y Suecia. Fichero: Ageing-Report-2024-IP279-volumen-2.pdf; SHA-256: 952ee30dededf74d3c260c9442202515542ca24b4f4e7f17ff549585af97f930."
+    },
+    {
+      "id": "mec-de-equilibrio",
+      "value": "Mecanismo automático de equilibrio: la revalorización se frena si el sistema entra en déficit.",
+      "unit": "texto",
+      "period": "2024",
+      "source": {
+        "title": "2024 Ageing Report. Economic and budgetary projections for the EU Member States (2022-2070), Institutional Paper 279",
+        "publisher": "Comisión Europea (DG ECFIN) y Comité de Política Económica",
+        "url": "https://economy-finance.ec.europa.eu/publications/2024-ageing-report-economic-and-budgetary-projections-eu-member-states-2022-2070_en",
+        "docId": "ip279"
+      },
+      "fetchedAt": "2026-11-11",
+      "confidence": "alta",
+      "naturaleza": "observado",
+      "quote": "four countries (DE, LT, LU and SE) have automatic balancing mechanisms, which would reduce pension indexation if the pension system were to incur a deficit",
+      "location": "Capítulo I.1, texto y tabla I.1.2, «Automatic adjustment mechanisms» (página 32 del PDF)",
+      "notes": "La tabla I.1.1 clasifica a Alemania como sistema de puntos («DE PS»). Fichero: Ageing-Report-2024-IP279-volumen-2.pdf; SHA-256: 952ee30dededf74d3c260c9442202515542ca24b4f4e7f17ff549585af97f930."
+    },
+    {
+      "id": "mec-de-tipo",
+      "value": "El tipo de cotización se ajusta para que la reserva de sostenibilidad quede entre un mínimo y un máximo del gasto mensual.",
+      "unit": "texto",
+      "period": "2024",
+      "source": {
+        "title": "2024 Ageing Report. Economic and budgetary projections for the EU Member States (2022-2070), Institutional Paper 279",
+        "publisher": "Comisión Europea (DG ECFIN) y Comité de Política Económica",
+        "url": "https://economy-finance.ec.europa.eu/publications/2024-ageing-report-economic-and-budgetary-projections-eu-member-states-2022-2070_en",
+        "docId": "ip279"
+      },
+      "fetchedAt": "2026-11-11",
+      "confidence": "alta",
+      "naturaleza": "observado",
+      "quote": "In Germany, the contribution rate is adjusted to ensure that the ‘sustainability fund’ holds an amount between 20% and 150% of the monthly pension expenditure.",
+      "location": "Capítulo I.1, comentario a la tabla I.1.9 (página 45 del PDF)",
+      "notes": "Texto de la Comisión Europea. Fichero: Ageing-Report-2024-IP279-volumen-2.pdf; SHA-256: 952ee30dededf74d3c260c9442202515542ca24b4f4e7f17ff549585af97f930."
+    },
+    {
+      "id": "mec-se-equilibrio",
+      "value": "Cuentas nocionales con freno automático: si los activos del sistema no cubren su deuda por pensiones, pensiones y saldos se revalorizan menos.",
+      "unit": "texto",
+      "period": "2025",
+      "source": {
+        "title": "Orange rapport 2025 (informe anual del sistema de pensiones sueco)",
+        "publisher": "Pensionsmyndigheten (Agencia sueca de pensiones)",
+        "url": "https://pensionsmyndigheten.se/statistik/publikationer/orange-rapport-2025/orange-rapport-2025.pdf",
+        "docId": "orange25"
+      },
+      "fetchedAt": "2026-12-15",
+      "confidence": "alta",
+      "naturaleza": "observado",
+      "quote": "ett regelverk som minskar systemets pensionsåtaganden träder in när skulderna överstiger tillgångarna, det vill säga när systemet har ett underskott",
+      "location": "Capítulo 1, «Pensionssystemets finansiella ställning» (página 4 del PDF)",
+      "notes": "Texto de la Agencia sueca de pensiones. Fichero: orange-rapport-2025.pdf; SHA-256: 16d0a832594e6dcd8ca4ff35cf8ce4301658bb3c083878fb4b9f2f4db902c106."
+    },
+    {
+      "id": "mec-se-edad",
+      "value": "La edad legal se liga a dos tercios del aumento de la esperanza de vida.",
+      "unit": "texto",
+      "period": "2024",
+      "source": {
+        "title": "2024 Ageing Report. Economic and budgetary projections for the EU Member States (2022-2070), Institutional Paper 279",
+        "publisher": "Comisión Europea (DG ECFIN) y Comité de Política Económica",
+        "url": "https://economy-finance.ec.europa.eu/publications/2024-ageing-report-economic-and-budgetary-projections-eu-member-states-2022-2070_en",
+        "docId": "ip279"
+      },
+      "fetchedAt": "2026-11-11",
+      "confidence": "alta",
+      "naturaleza": "observado",
+      "quote": "linked to two thirds of the increase in life expectancy",
+      "location": "Capítulo I.1, texto y tabla I.1.2, «Automatic adjustment mechanisms» (página 32 del PDF)",
+      "notes": "Nota 4 de la tabla I.1.2, que se aplica a Suecia. Fichero: Ageing-Report-2024-IP279-volumen-2.pdf; SHA-256: 952ee30dededf74d3c260c9442202515542ca24b4f4e7f17ff549585af97f930."
+    }
+  ]
+}

@@ -1,0 +1,210 @@
+{
+  "claims": [
+    {
+      "id": "web-otros-sistemas-rbc-cobertura",
+      "texto": "En España, las cotizaciones pagan el 75,0 % del gasto contributivo, la parte más baja de los países comparados (cálculo de la web, con el perímetro de la brecha contributiva de «Mitos y realidades» o el más parecido en cada país). España (2025): cotizaciones 172.188 y gasto contributivo 229.694 millones de euros, cubierto 75,0 %, diferencia 3,40 % del PIB; Italia (2024): cotizaciones 260.590 y gasto contributivo 277.126 millones de euros, cubierto 94,0 %, diferencia 0,75 % del PIB; Portugal (2025): cotizaciones 34.569 y gasto contributivo 36.584 millones de euros, cubierto 94,5 %, diferencia 0,65 % del PIB; Alemania (2025): cotizaciones 321.552 y gasto contributivo 420.851 millones de euros, cubierto 76,4 %, diferencia 2,19 % del PIB; Suecia (2025): cotizaciones 366.783 y gasto contributivo 383.837 millones de coronas, cubierto 95,6 %, diferencia 0,26 % del PIB.",
+      "ubicacion": "Página «Otros sistemas»: apartado «¿Cuánto del gasto en pensiones contributivas pagan las cotizaciones en otros países?», conclusión, gráfico y tabla «Cotizaciones, gasto contributivo y diferencia por país» (fase RBC)",
+      "datos": [
+        "internacional/brecha-contributiva-paises.json#es-cotizaciones-2025",
+        "internacional/brecha-contributiva-paises.json#es-gasto-2025",
+        "internacional/brecha-contributiva-paises.json#es-pib-2025",
+        "internacional/brecha-contributiva-paises.json#it-cotizaciones-2024",
+        "internacional/brecha-contributiva-paises.json#it-gasto-publicado-2024",
+        "internacional/brecha-contributiva-paises.json#it-integraciones-minimo-2024",
+        "internacional/brecha-contributiva-paises.json#it-maggiorazioni-2024",
+        "internacional/brecha-contributiva-paises.json#it-pib-2024",
+        "internacional/brecha-contributiva-paises.json#pt-ss-cotizaciones-2025",
+        "internacional/brecha-contributiva-paises.json#pt-cga-cotizaciones-2025",
+        "internacional/brecha-contributiva-paises.json#pt-ss-pensiones-contributivas-2025",
+        "internacional/brecha-contributiva-paises.json#pt-cga-pensiones-contributivas-2025",
+        "internacional/brecha-contributiva-paises.json#pt-desempleo-2025",
+        "internacional/brecha-contributiva-paises.json#pt-enfermedad-2025",
+        "internacional/brecha-contributiva-paises.json#pt-parentalidad-2025",
+        "internacional/brecha-contributiva-paises.json#pt-formacion-2025",
+        "internacional/brecha-contributiva-paises.json#pt-pib-2025",
+        "internacional/brecha-contributiva-paises.json#de-cotizaciones-2025",
+        "internacional/brecha-contributiva-paises.json#de-gasto-total-2025",
+        "internacional/brecha-contributiva-paises.json#de-gasto-administracion-2025",
+        "internacional/brecha-contributiva-paises.json#de-pib-2025",
+        "internacional/brecha-contributiva-paises.json#se-cotizaciones-2025",
+        "internacional/brecha-contributiva-paises.json#se-gasto-2025",
+        "internacional/brecha-contributiva-paises.json#se-pib-2025"
+      ],
+      "fuentes": [
+        {
+          "title": "Resumen Ejecución del Presupuesto de la Seguridad Social (Sistema de la Seguridad Social)",
+          "publisher": "Seguridad Social (Ministerio de Inclusión, Seguridad Social y Migraciones)",
+          "url": "https://www.seg-social.es/wps/portal/wss/internet/InformacionEconomicoFinanciera/393/394"
+        },
+        {
+          "title": "Contabilidad Nacional Anual de España, Revisión Estadística 2024: PIB a precios de mercado y sus componentes",
+          "publisher": "Instituto Nacional de Estadística (INE)",
+          "url": "https://www.ine.es/dyngs/INEbase/operacion.htm?c=Estadistica_C&cid=1254736177057&menu=resultados&idp=1254735576581"
+        },
+        {
+          "title": "Il Bilancio del Sistema Previdenziale italiano. XIII Rapporto: andamenti finanziari e demografici delle pensioni e dell’assistenza per l’anno 2024",
+          "publisher": "Centro Studi e Ricerche Itinerari Previdenziali",
+          "url": "https://itinerariprevidenziali.it/wp-content/uploads/2026/01/XIII-Rapporto-Il-Bilancio-del-Sistema-Previdenziale.pdf"
+        },
+        {
+          "title": "Gross domestic product (GDP) and main components (nama_10_gdp), B1GQ, precios corrientes, moneda nacional",
+          "publisher": "Eurostat",
+          "url": "https://ec.europa.eu/eurostat/databrowser/view/nama_10_gdp/default/table?lang=en"
+        },
+        {
+          "title": "Evolução Orçamental da Segurança Social e da CGA em 2025 (Relatório n.º 04/2026)",
+          "publisher": "Conselho das Finanças Públicas (Portugal)",
+          "url": "https://cfp.pt/uploads/publicacoes_ficheiros/cfp-rel-04-2026.pdf"
+        },
+        {
+          "title": "Rentenversicherung in Zeitreihen 2026 (capítulo 10, «Finanzdaten»)",
+          "publisher": "Deutsche Rentenversicherung Bund",
+          "url": "https://www.deutsche-rentenversicherung.de/SharedDocs/Downloads/DE/Statistiken-und-Berichte/statistikpublikationen/rv_in_zeitreihen.pdf?__blob=publicationFile&v=10"
+        },
+        {
+          "title": "Orange rapport 2025 (informe anual del sistema de pensiones sueco)",
+          "publisher": "Pensionsmyndigheten (Agencia sueca de pensiones)",
+          "url": "https://pensionsmyndigheten.se/statistik/publikationer/orange-rapport-2025/orange-rapport-2025.pdf"
+        }
+      ],
+      "fetchedAt": "2026-12-15",
+      "estado": "verificada",
+      "revisionActuarial": "no-requiere",
+      "notas": "Cálculo de la web (src/engine/brecha-comparada.ts) con las partidas de src/modules/otros-sistemas/rbc/ids.ts. Italia: gasto en pensiones de Itinerari Previdenziali sin integraciones al mínimo ni maggiorazioni sociali (año 2024, el último publicado). Portugal: Seguridad Social (pensiones contributivas, desempleo, enfermedad, parentalidad y transferencia a formación profesional, que financia la misma tasa social única) y Caixa Geral de Aposentações (pensiones y cotizaciones). Alemania: gasto total del seguro general de pensiones sin administración, con la sanidad de los pensionistas; las cotizaciones incluyen las del Estado federal por crianza de hijos. Suecia: pensión por ingresos (cuentas nocionales), sin la pensión de capitalización ni la de garantía. PIB de Eurostat (nama_10_gdp) para los cuatro países y del INE para España. España coincide con la brecha de «Mitos y realidades»."
+    },
+    {
+      "id": "web-otros-sistemas-rbc-publicado",
+      "texto": "Según Itinerari Previdenziali, en Italia las cotizaciones quedaron 25.549 millones de euros por debajo del gasto en pensiones en 2024; su gasto incluye las integraciones al mínimo (5.938 millones), las maggiorazioni sociali (3.075) y la aportación de la GIAS a las pensiones de los funcionarios (19.200); sus cotizaciones no cuentan la aportación del Estado como empleador (10.800). Según el Conselho das Finanças Públicas, el sistema contributivo portugués tuvo en 2025 un superávit de 6.712 millones de euros y la Caixa Geral de Aposentações recibió 6.962 millones del Estado. Según los Servicios Científicos del Bundestag, las subvenciones federales fueron de 93.177 millones de euros en 2025, entre las prestaciones sin cotización en la delimitación estricta (76.293) y en la amplia (138.782); las cotizaciones alemanas incluyen 19.200 millones por crianza de hijos. Según la Agencia sueca de pensiones, la cotización general se compensa en el impuesto y la diferencia la cubren los fondos de reserva; las cotizaciones suecas incluyen 26.688 millones de coronas del Estado.",
+      "ubicacion": "Página «Otros sistemas»: apartado de la brecha contributiva comparada, desplegable «Más detalle», «Lo que publica cada fuente» (fase RBC)",
+      "datos": [
+        "internacional/brecha-contributiva-paises.json#it-saldo-publicado-2024",
+        "internacional/brecha-contributiva-paises.json#it-integraciones-minimo-2024",
+        "internacional/brecha-contributiva-paises.json#it-maggiorazioni-2024",
+        "internacional/brecha-contributiva-paises.json#it-gias-funcionarios-2024",
+        "internacional/brecha-contributiva-paises.json#it-contributo-stato-2024",
+        "internacional/brecha-contributiva-paises.json#pt-saldo-previsional-publicado-2025",
+        "internacional/brecha-contributiva-paises.json#pt-cga-aportacion-estado-2025",
+        "internacional/brecha-contributiva-paises.json#de-wd-subvenciones-2025",
+        "internacional/brecha-contributiva-paises.json#de-wd-nbl-estricta-2025",
+        "internacional/brecha-contributiva-paises.json#de-wd-nbl-amplia-2025",
+        "internacional/brecha-contributiva-paises.json#de-cotizacion-federal-crianza-2025",
+        "internacional/brecha-contributiva-paises.json#se-cotizacion-estatal-2025",
+        "internacional/brecha-contributiva-paises.json#se-cotizacion-general-compensada",
+        "internacional/brecha-contributiva-paises.json#se-fondos-ap"
+      ],
+      "fuentes": [
+        {
+          "title": "Il Bilancio del Sistema Previdenziale italiano. XIII Rapporto: andamenti finanziari e demografici delle pensioni e dell’assistenza per l’anno 2024",
+          "publisher": "Centro Studi e Ricerche Itinerari Previdenziali",
+          "url": "https://itinerariprevidenziali.it/wp-content/uploads/2026/01/XIII-Rapporto-Il-Bilancio-del-Sistema-Previdenziale.pdf"
+        },
+        {
+          "title": "Evolução Orçamental da Segurança Social e da CGA em 2025 (Relatório n.º 04/2026)",
+          "publisher": "Conselho das Finanças Públicas (Portugal)",
+          "url": "https://cfp.pt/uploads/publicacoes_ficheiros/cfp-rel-04-2026.pdf"
+        },
+        {
+          "title": "Nicht beitragsgedeckte Leistungen in der gesetzlichen Rentenversicherung (WD 6-30000-0012-0003/26)",
+          "publisher": "Wissenschaftliche Dienste des Deutschen Bundestages",
+          "url": "https://bundestag.de/resource/blob/1201998/WD-6-0012-0003-26_keine_leistung_rv.pdf"
+        },
+        {
+          "title": "Rentenversicherung in Zeitreihen 2026 (capítulo 10, «Finanzdaten»)",
+          "publisher": "Deutsche Rentenversicherung Bund",
+          "url": "https://www.deutsche-rentenversicherung.de/SharedDocs/Downloads/DE/Statistiken-und-Berichte/statistikpublikationen/rv_in_zeitreihen.pdf?__blob=publicationFile&v=10"
+        },
+        {
+          "title": "Orange rapport 2025 (informe anual del sistema de pensiones sueco)",
+          "publisher": "Pensionsmyndigheten (Agencia sueca de pensiones)",
+          "url": "https://pensionsmyndigheten.se/statistik/publikationer/orange-rapport-2025/orange-rapport-2025.pdf"
+        }
+      ],
+      "fetchedAt": "2026-12-15",
+      "estado": "verificada",
+      "revisionActuarial": "no-requiere",
+      "notas": "Cifras citadas literalmente en el campo quote de cada dato, con su página del PDF y el SHA-256 del fichero descargado."
+    },
+    {
+      "id": "web-otros-sistemas-rbc-ageing",
+      "texto": "Según la Comisión Europea (Ageing Report 2024), con la legislación de su informe el gasto público en pensiones pasa, en % del PIB, de 2022 a 2050: España, del 13,1 % al 17,3 %; Italia, del 15,6 % al 15,5 %; Portugal, del 12,2 % al 14,6 %; Alemania, del 10,2 % al 11,0 %; Suecia, del 7,4 % al 7,0 %. España tiene el mayor aumento de los países comparados.",
+      "ubicacion": "Página «Otros sistemas»: apartado de la brecha contributiva comparada, tabla del gasto en pensiones de 2022 y 2050 (fase RBC)",
+      "datos": [
+        "internacional/brecha-contributiva-paises.json#ar-gasto-es-2022",
+        "internacional/brecha-contributiva-paises.json#ar-gasto-es-2050",
+        "internacional/brecha-contributiva-paises.json#ar-gasto-it-2022",
+        "internacional/brecha-contributiva-paises.json#ar-gasto-it-2050",
+        "internacional/brecha-contributiva-paises.json#ar-gasto-pt-2022",
+        "internacional/brecha-contributiva-paises.json#ar-gasto-pt-2050",
+        "internacional/brecha-contributiva-paises.json#ar-gasto-de-2022",
+        "internacional/brecha-contributiva-paises.json#ar-gasto-de-2050",
+        "internacional/brecha-contributiva-paises.json#ar-gasto-se-2022",
+        "internacional/brecha-contributiva-paises.json#ar-gasto-se-2050"
+      ],
+      "fuentes": [
+        {
+          "title": "2024 Ageing Report. Economic and budgetary projections for the EU Member States (2022-2070), Institutional Paper 279",
+          "publisher": "Comisión Europea (DG ECFIN) y Comité de Política Económica",
+          "url": "https://economy-finance.ec.europa.eu/publications/2024-ageing-report-economic-and-budgetary-projections-eu-member-states-2022-2070_en"
+        }
+      ],
+      "fetchedAt": "2026-12-15",
+      "estado": "verificada",
+      "revisionActuarial": "no-requiere",
+      "notas": "Anexo de países del Ageing Report 2024, fila «Public pensions, gross». El saldo del sistema de la misma fuente va en el desplegable «Más detalle»."
+    },
+    {
+      "id": "web-otros-sistemas-rbc-mecanismos",
+      "texto": "Cómo se ajusta cada sistema: Prestación definida, con las pensiones revalorizadas cada año según el IPC. Si el gasto medio en pensiones previsto por la Comisión Europea hasta 2050 supera el límite legal y no entra en vigor una ley que lo corrija, sube la cotización del MEI. Cuentas nocionales: la pensión depende de lo cotizado y de la esperanza de vida al jubilarse. La edad de jubilación se liga a la esperanza de vida. Prestación definida con revalorización según los precios sin vivienda y el crecimiento real del PIB, por tramos de pensión. Factor de sostenibilidad: la pensión inicial depende de la esperanza de vida. La edad legal se liga a dos tercios del aumento de la esperanza de vida. Mecanismo automático de equilibrio: la revalorización se frena si el sistema entra en déficit. El tipo de cotización se ajusta para que la reserva de sostenibilidad quede entre un mínimo y un máximo del gasto mensual. Cuentas nocionales con freno automático: si los activos del sistema no cubren su deuda por pensiones, pensiones y saldos se revalorizan menos. La edad legal se liga a dos tercios del aumento de la esperanza de vida.",
+      "ubicacion": "Página «Otros sistemas»: apartado de la brecha contributiva comparada, lista «Cómo se ajusta cada sistema» (fase RBC)",
+      "datos": [
+        "internacional/brecha-contributiva-paises.json#mec-es-tipo",
+        "internacional/brecha-contributiva-paises.json#mec-es-clausula",
+        "internacional/brecha-contributiva-paises.json#mec-it-tipo",
+        "internacional/brecha-contributiva-paises.json#mec-it-edad",
+        "internacional/brecha-contributiva-paises.json#mec-pt-revalorizacion",
+        "internacional/brecha-contributiva-paises.json#mec-pt-factor",
+        "internacional/brecha-contributiva-paises.json#mec-pt-edad",
+        "internacional/brecha-contributiva-paises.json#mec-de-equilibrio",
+        "internacional/brecha-contributiva-paises.json#mec-de-tipo",
+        "internacional/brecha-contributiva-paises.json#mec-se-equilibrio",
+        "internacional/brecha-contributiva-paises.json#mec-se-edad"
+      ],
+      "fuentes": [
+        {
+          "title": "2024 Ageing Report. Country fiche: Spain",
+          "publisher": "Comisión Europea (DG ECFIN) y Comité de Política Económica",
+          "url": "https://economy-finance.ec.europa.eu/document/download/392994f2-c025-4066-bea8-f65cf4bcd411_en?filename=2024-ageing-report-country-fiche-Spain.pdf"
+        },
+        {
+          "title": "Real Decreto-ley 2/2023, de 16 de marzo, de medidas urgentes para la ampliación de derechos de los pensionistas, la reducción de la brecha de género y el establecimiento de un nuevo marco de sostenibilidad del sistema público de pensiones",
+          "publisher": "Boletín Oficial del Estado (BOE)",
+          "url": "https://www.boe.es/buscar/doc.php?id=BOE-A-2023-6967"
+        },
+        {
+          "title": "2024 Ageing Report. Economic and budgetary projections for the EU Member States (2022-2070), Institutional Paper 279",
+          "publisher": "Comisión Europea (DG ECFIN) y Comité de Política Económica",
+          "url": "https://economy-finance.ec.europa.eu/publications/2024-ageing-report-economic-and-budgetary-projections-eu-member-states-2022-2070_en"
+        },
+        {
+          "title": "Il Bilancio del Sistema Previdenziale italiano. XIII Rapporto: andamenti finanziari e demografici delle pensioni e dell’assistenza per l’anno 2024",
+          "publisher": "Centro Studi e Ricerche Itinerari Previdenziali",
+          "url": "https://itinerariprevidenziali.it/wp-content/uploads/2026/01/XIII-Rapporto-Il-Bilancio-del-Sistema-Previdenziale.pdf"
+        },
+        {
+          "title": "Evolução Orçamental da Segurança Social e da CGA em 2025 (Relatório n.º 04/2026)",
+          "publisher": "Conselho das Finanças Públicas (Portugal)",
+          "url": "https://cfp.pt/uploads/publicacoes_ficheiros/cfp-rel-04-2026.pdf"
+        },
+        {
+          "title": "Orange rapport 2025 (informe anual del sistema de pensiones sueco)",
+          "publisher": "Pensionsmyndigheten (Agencia sueca de pensiones)",
+          "url": "https://pensionsmyndigheten.se/statistik/publikationer/orange-rapport-2025/orange-rapport-2025.pdf"
+        }
+      ],
+      "fetchedAt": "2026-12-15",
+      "estado": "verificada",
+      "revisionActuarial": "no-requiere",
+      "notas": "Una línea por país, con el texto de la fuente (cita literal en el campo quote de cada dato)."
+    }
+  ]
+}
