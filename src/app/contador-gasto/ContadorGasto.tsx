@@ -170,17 +170,20 @@ export default function ContadorGasto() {
           económicos, en lugar de «infraestructuras», que la COFOG no tiene como categoría.{' '}
           {d.definiciones.transporte.texto}
         </p>
-        <SourceLine datos={transporte.datos} titulo="Transporte" />
+        <SourceLine datos={transporte.datos} titulo="Definición de Transporte" />
 
         <h3>I+D</h3>
         <p>
           {`Suma de las subfunciones de I+D de la COFOG (${d.subfuncionesIdi.map((s) => s.codigo).join(', ')}), del año ${String(idi.anio)}.`}
         </p>
-        <SourceLine datos={idi.datos} titulo="I+D" />
+        <SourceLine datos={idi.datos} titulo="Definición de I+D" />
 
         <h3>Intereses de la deuda</h3>
         <p>{d.definiciones.deuda.texto}</p>
-        <SourceLine datos={d.definiciones.deuda.dato} titulo="Intereses de la deuda" />
+        <SourceLine
+          datos={d.definiciones.deuda.dato}
+          titulo="Definición de Intereses de la deuda"
+        />
       </Collapsible>
     </section>
   );
