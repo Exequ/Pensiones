@@ -217,6 +217,33 @@ export function validarFormulario(
       }
     }
   }
+  if (formulario.prestacion === 'jubilacion' && formulario.modalidad === 'activa') {
+    const meses = formulario.activaMeses.trim();
+    if (meses !== '') {
+      const n = leerEntero(meses);
+      if (n === undefined || n < 0) {
+        errores.activaMeses =
+          'Escribe los meses en jubilación activa como un entero (o déjalo vacío si empiezas ahora).';
+      }
+    }
+  }
+  if (formulario.prestacion === 'jubilacion' && formulario.modalidad === 'flexible') {
+    if (!formulario.flexibleCuentaPropia) {
+      const jornada = leerNumero(formulario.flexibleJornada);
+      if (jornada === undefined || jornada <= 0 || jornada > 100) {
+        errores.flexibleJornada =
+          'Escribe la jornada de trabajo como un porcentaje mayor que cero y no superior a cien (por ejemplo, 50).';
+      }
+      const inicio = formulario.flexibleMesesInicio.trim();
+      if (inicio !== '') {
+        const n = leerEntero(inicio);
+        if (n === undefined || n < 0) {
+          errores.flexibleMesesInicio =
+            'Escribe los meses hasta el inicio de la actividad como un entero (o déjalo vacío si empieza el mismo mes).';
+        }
+      }
+    }
+  }
   if (
     ini &&
     jub &&
@@ -366,7 +393,10 @@ export function analizarTramos(
  */
 function opcionesDeModalidad(
   f: FormularioTuPension,
-): Pick<OpcionesJubilacion, 'mesesDemandanteEmpleo' | 'ceseCausaTasada' | 'demora' | 'parcial'> {
+): Pick<
+  OpcionesJubilacion,
+  'mesesDemandanteEmpleo' | 'ceseCausaTasada' | 'demora' | 'parcial' | 'activa' | 'flexible'
+> {
   if (f.modalidad === 'demorada') return { demora: { opcion: f.demoraOpcion } };
   if (f.modalidad === 'parcial') {
     const reduccion = leerNumero(f.reduccionJornada) ?? 0;
@@ -381,6 +411,25 @@ function opcionesDeModalidad(
             tramoPrimerAnio: true,
           }
         : { reduccionJornadaPct: reduccion, conRelevo: false },
+    };
+  }
+  if (f.modalidad === 'activa') {
+    return {
+      activa: {
+        mesesEnActiva: leerEntero(f.activaMeses) ?? 0,
+        autonomoConTrabajador: f.activaAutonomo,
+      },
+    };
+  }
+  if (f.modalidad === 'flexible') {
+    return {
+      flexible: f.flexibleCuentaPropia
+        ? { cuentaPropia: true, altaCuentaPropiaTresAnios: f.flexibleAltaAutonomo }
+        : {
+            cuentaPropia: false,
+            jornadaPct: leerNumero(f.flexibleJornada) ?? 0,
+            mesesHastaInicio: leerEntero(f.flexibleMesesInicio) ?? 0,
+          },
     };
   }
   if (f.modalidad !== 'anticipada-involuntaria') return {};

@@ -208,6 +208,21 @@ export const TEXTOS_LECTURAS: Readonly<Record<string, TextoLectura>> = {
       },
     },
   },
+  'jubilacion.baseActiva': {
+    titulo: 'Pensión de la que se parte en la jubilación activa',
+    valores: {
+      'con-complemento-demora': {
+        etiqueta: 'Con el complemento por demora',
+        queCambia:
+          'El porcentaje de la jubilación activa se aplica sobre la pensión reconocida, que incluye el porcentaje adicional por los años de demora desde la edad ordinaria.',
+      },
+      'sin-complemento-demora': {
+        etiqueta: 'Sin el complemento por demora',
+        queCambia:
+          'El porcentaje de la jubilación activa se aplica sobre la pensión de jubilación ordinaria, sin el porcentaje adicional por los años de demora. Solo cambia el resultado si hay al menos un año completo de demora.',
+      },
+    },
+  },
   // --- Incapacidad permanente (Fase 3-C1) ---
   'incapacidad.edadFiccion': {
     titulo: 'Edad ordinaria con la que se añaden los años que faltan hasta la jubilación',
