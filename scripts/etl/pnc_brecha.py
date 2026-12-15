@@ -21,6 +21,8 @@ for y, docs in minimas.NORMAS.items():
                 break
         if y in PNC:
             break
+# Fase RC2: ubicación exacta (anexo I), comprobada en el texto oficial del BOE el 2026-12-15.
+UBICACION_PNC = {'BOE-A-2011-20638': 'Anexo I', 'BOE-A-2018-17992': 'Anexo I'}
 b = brutos('revalorizacion-2000-2012.json', 'pnc-importe-anual')
 out = []
 for y in range(2000, 2027):
@@ -29,7 +31,7 @@ for y in range(2000, 2027):
         nota = 'Importe anual íntegro de la pensión de jubilación e invalidez en su modalidad no contributiva (14 pagas).'
         if y == 2012:
             nota += ' La norma recoge también 4.957,40 euros/año, que corresponde a 2011 una vez aplicada la compensación por desviación del IPC.'
-        out.append(dato(y, v, 'euros/año', fuente(d), q, 'Artículo o anexo sobre la pensión no contributiva', nota))
+        out.append(dato(y, v, 'euros/año', fuente(d), q, UBICACION_PNC.get(d, 'Artículo o anexo sobre la pensión no contributiva'), nota))
     elif y in b and b[y]['value'] < 12000:
         out.append(de_bruto(b[y], 'euros/año'))
 fusionar('parametros', 'pnc-importe-anual', out, 'Pensión no contributiva: importe anual',

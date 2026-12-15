@@ -217,7 +217,7 @@
       },
       "fetchedAt": "2026-11-11",
       "confidence": "alta",
-      "notes": "Incremento general del 1 %. Las pensiones de hasta 1.000 euros/mes (14.000 euros/año) se incrementan un 2 %, y las comprendidas entre 1.000,01 y 1.009,90 euros/mes suben lo necesario para alcanzar 1.020,00 euros/mes (art. 5.1, párrafos 2.º y 3.º). El RDL 28/2012 (art. segundo / disp.) suspendió la revalorización del art. 48 LGSS para 2013 y dejó sin efecto la actualización por desviación del IPC de 2012. El RDL 29/2012 cita la ley de PGE como «Ley 27/2012, de 27 de diciembre», cuando su número oficial es Ley 17/2012 (errata del texto).",
+      "notes": "Incremento general del 1 %. Las pensiones de hasta 1.000 euros/mes (14.000 euros/año) se incrementan un 2 %, y las comprendidas entre 1.000,01 y 1.009,90 euros/mes suben lo necesario para alcanzar 1.020,00 euros/mes (art. 5.1, párrafos 2.º y 3.º). El RDL 28/2012 dejó sin efecto para 2012 la actualización del art. 48.1.2 LGSS (art. 2.Uno), suspendió para 2013 la revalorización del art. 48.1.1 LGSS (art. 2.Dos) y fijó ya el 1 % general y el 2 % hasta 1.000 euros mensuales (disp. adic. 2.ª); la Ley 17/2012 de PGE para 2013 recoge el 1 % en sus arts. 39 y 43.Uno (comprobado en el texto oficial el 2026-12-15, fase RC2). El RDL 29/2012 cita la ley de PGE como «Ley 27/2012, de 27 de diciembre», cuando su número oficial es Ley 17/2012 (errata del texto).",
       "quote": "las pensiones abonadas por el sistema de la Seguridad Social, así como por el sistema de Clases Pasivas del Estado, se incrementarán en el año 2013 un uno por ciento, tomando como referencia la cuantía legalmente establecida a 31 de diciembre de 2012.",
       "location": "Artículo 5.1"
     },
@@ -321,7 +321,7 @@
       "confidence": "alta",
       "notes": "Incremento general de las pensiones contributivas del sistema de la Seguridad Social causadas antes del 1 de enero.",
       "quote": "experimentarán en 2019 un incremento del 1,6 por ciento",
-      "location": "Artículo de revalorización"
+      "location": "Artículo 1.1"
     },
     {
       "id": "2020",

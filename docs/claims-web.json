@@ -3445,7 +3445,7 @@
       "fetchedAt": "2026-11-17",
       "estado": "verificada",
       "revisionActuarial": "revisada",
-      "notas": "Consulta del 9-12-2026, B41: el valor de 2026 cita el RDL 3/2026 (art. 2.1), que lo fija con rango de ley; el RD 241/2026 lo aplica. B39 (2013): sin decidir, falta leer el RDL 28/2012 y la Ley de Presupuestos para 2013 (docs/PENDIENTE_DATOS.md).",
+      "notas": "Consulta del 9-12-2026, B41: el valor de 2026 cita el RDL 3/2026 (art. 2.1), que lo fija con rango de ley; el RD 241/2026 lo aplica. B39 (2013), resuelto en la fase RC2 con el texto oficial: el uno por ciento consta en el RDL 28/2012 (disposición adicional segunda), en la Ley 17/2012 (artículos 39 y 43.Uno) y en el RDL 29/2012 (artículo 5.1, que remite a las dos anteriores); el dato sigue citando el RDL 29/2012, que además recoge los tramos de 1.000,01 a 1.009,90 euros mensuales (docs/DECISIONES.md).",
       "respuestaActuarial": "Consulta del 9-12-2026, n.º B41"
     },
     {
@@ -7425,6 +7425,103 @@
       "estado": "verificada",
       "revisionActuarial": "no-requiere",
       "notas": "Una línea por país, con el texto de la fuente (cita literal en el campo quote de cada dato)."
+    },
+    {
+      "id": "web-reformas-rdl-28-2012",
+      "texto": "El Real Decreto-ley 28/2012, de 30 de noviembre, entra en vigor el día de su publicación en el BOE, el 1 de diciembre de 2012 (disposición final tercera); su artículo segundo deja sin efecto para 2012 la actualización de las pensiones del apartado 1.2 del artículo 48 del texto refundido de la LGSS de 1994 (apartado Uno) y suspende para 2013 la aplicación de su apartado 1.1 (apartado Dos); y su disposición adicional segunda fija para 2013 un incremento del uno por ciento de las pensiones de la Seguridad Social y de Clases Pasivas, y del dos por ciento para las que no superan 1.000 euros mensuales o 14.000 euros anuales.",
+      "ubicacion": "Página «Reformas»: ficha del RDL 28/2012 (fase RC2)",
+      "datos": [
+        "normativa/cronologia.json#rdl-28-2012",
+        "parametros/revalorizacion-general.json#2013"
+      ],
+      "fuentes": [
+        {
+          "title": "Real Decreto-ley 28/2012, de 30 de noviembre, de medidas de consolidación y garantía del sistema de la Seguridad Social.",
+          "publisher": "Boletín Oficial del Estado (BOE)",
+          "url": "https://www.boe.es/buscar/doc.php?id=BOE-A-2012-14695",
+          "docId": "BOE-A-2012-14695"
+        }
+      ],
+      "fetchedAt": "2026-12-15",
+      "estado": "verificada",
+      "revisionActuarial": "no-requiere",
+      "notas": "Texto oficial en data-raw/boe/BOE-A-2012-14695.xml (SHA-256 en data-raw/boe/LEEME-rc2.txt) y su texto plano BOE-A-2012-14695.txt. Resuelve la fila «Fecha de entrada en vigor de la Real Decreto-ley 28/2012» de docs/PENDIENTE_DATOS.md. Fase RC2."
+    },
+    {
+      "id": "web-reformas-ley-17-2012-2013",
+      "texto": "La Ley 17/2012, de Presupuestos Generales del Estado para 2013, recoge el incremento del uno por ciento de las pensiones contributivas en 2013 (artículos 39 y 43.Uno), limita el señalamiento inicial de las pensiones públicas a 2.548,12 euros mensuales (artículo 42.Uno) y fija el IPREM de 2013 en su disposición adicional octogésima segunda. El Real Decreto-ley 29/2012 (artículo 5.1) cita esa ley con el número 27/2012, que es una errata: su número oficial es el 17/2012.",
+      "ubicacion": "Notas de los datos de revalorización, pensión máxima e IPREM de 2013 (fase RC2)",
+      "datos": [
+        "parametros/revalorizacion-general.json#2013",
+        "parametros/pension-maxima.json#2013",
+        "parametros/iprem-mensual.json#2013"
+      ],
+      "fuentes": [
+        {
+          "title": "Ley 17/2012, de 27 de diciembre, de Presupuestos Generales del Estado para el año 2013.",
+          "publisher": "Boletín Oficial del Estado (BOE)",
+          "url": "https://www.boe.es/buscar/doc.php?id=BOE-A-2012-15651",
+          "docId": "BOE-A-2012-15651"
+        }
+      ],
+      "fetchedAt": "2026-12-15",
+      "estado": "verificada",
+      "revisionActuarial": "no-requiere",
+      "notas": "Texto oficial en data-raw/boe/BOE-A-2012-15651.xml. B39 de la consulta actuarial del 9-12-2026: el uno por ciento de 2013 consta en el RDL 28/2012 (disposición adicional segunda), en la Ley 17/2012 (artículos 39 y 43.Uno) y en el RDL 29/2012 (artículo 5.1, que remite a las dos anteriores). El dato de /data sigue citando el RDL 29/2012, que recoge además los tramos de 1.000,01 a 1.009,90 euros mensuales."
+    },
+    {
+      "id": "web-reformas-ley-3-2017-iprem",
+      "texto": "La Ley 3/2017, de Presupuestos Generales del Estado para 2017, fija el IPREM en su disposición adicional centésima séptima.",
+      "ubicacion": "Fuente del dato del IPREM de 2017 (fase RC2)",
+      "datos": ["parametros/iprem-mensual.json#2017"],
+      "fuentes": [
+        {
+          "title": "Ley 3/2017, de 27 de junio, de Presupuestos Generales del Estado para el año 2017.",
+          "publisher": "Boletín Oficial del Estado (BOE)",
+          "url": "https://www.boe.es/buscar/doc.php?id=BOE-A-2017-7387",
+          "docId": "BOE-A-2017-7387"
+        }
+      ],
+      "fetchedAt": "2026-12-15",
+      "estado": "verificada",
+      "revisionActuarial": "no-requiere",
+      "notas": "Texto oficial en data-raw/boe/BOE-A-2017-7387.xml. El dato citaba un «Artículo sobre el IPREM»; la ley lo fija en una disposición adicional."
+    },
+    {
+      "id": "web-reformas-rdl-3-2021-articulos",
+      "texto": "El Real Decreto-ley 3/2021 da nueva redacción al artículo 60 del texto refundido de la LGSS en su artículo 1 y a la disposición adicional decimoctava del texto refundido de la Ley de Clases Pasivas del Estado en su artículo 2, y sustituye así el complemento de maternidad por aportación demográfica por el complemento para la reducción de la brecha de género.",
+      "ubicacion": "Página «Reformas»: ficha del RDL 3/2021 (fase RC2)",
+      "datos": ["normativa/cronologia.json#rdl-3-2021"],
+      "fuentes": [
+        {
+          "title": "Real Decreto-ley 3/2021, de 2 de febrero, por el que se adoptan medidas para la reducción de la brecha de género y otras materias en los ámbitos de la Seguridad Social y económico.",
+          "publisher": "Boletín Oficial del Estado (BOE)",
+          "url": "https://www.boe.es/buscar/doc.php?id=BOE-A-2021-1529",
+          "docId": "BOE-A-2021-1529"
+        }
+      ],
+      "fetchedAt": "2026-12-15",
+      "estado": "verificada",
+      "revisionActuarial": "no-requiere",
+      "notas": "Texto oficial en data-raw/boe/BOE-A-2021-1529.xml. La ficha citaba la disposición adicional decimoctava como del TRLGSS; es del texto refundido de la Ley de Clases Pasivas, y la del TRLGSS es el artículo 60."
+    },
+    {
+      "id": "web-reformas-ley-23-2013-factor",
+      "texto": "La disposición final quinta, apartado 2, de la Ley 23/2013 aplica el factor de sostenibilidad a las pensiones de jubilación del sistema de la Seguridad Social que se causen a partir del 1 de enero de 2019; su fórmula y su revisión quinquenal están en los artículos 4 y 5, y su artículo 6 lo hace compatible con el complemento por mínimos.",
+      "ubicacion": "Página «Reformas»: ficha de la Ley 23/2013 (fase RC2)",
+      "datos": ["normativa/cronologia.json#ley-23-2013"],
+      "fuentes": [
+        {
+          "title": "Ley 23/2013, de 23 de diciembre, reguladora del Factor de Sostenibilidad y del Índice de Revalorización del Sistema de Pensiones de la Seguridad Social.",
+          "publisher": "Boletín Oficial del Estado (BOE)",
+          "url": "https://www.boe.es/buscar/doc.php?id=BOE-A-2013-13617",
+          "docId": "BOE-A-2013-13617"
+        }
+      ],
+      "fetchedAt": "2026-12-15",
+      "estado": "verificada",
+      "revisionActuarial": "no-requiere",
+      "notas": "Texto oficial en data-raw/boe/BOE-A-2013-13617.xml."
     }
   ]
 }
