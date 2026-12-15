@@ -37,15 +37,15 @@ export const LIMITACIONES: readonly { readonly regla: string; readonly motivo: s
   },
   {
     regla:
-      'Jubilación activa con pensión causada antes de la entrada en vigor de la redacción vigente del art. 214 TRLGSS y jubilación flexible con inicio de la actividad antes de la entrada en vigor del RD 416/2026 (régimen del RD 1132/2002)',
+      'Jubilación activa con pensión causada antes de la entrada en vigor de su redacción vigente y jubilación flexible con inicio de la actividad antes de la entrada en vigor del reglamento vigente',
     motivo:
-      'Rigen redacciones anteriores (en la activa, otra cuantía de la pensión compatible; en la flexible, el RD 1132/2002, hoy derogado) que no se han incorporado a los datos de la web: el motor lo avisa y no calcula.',
+      'Rigen redacciones anteriores (en la activa, otra cuantía de la pensión compatible; en la flexible, un reglamento hoy derogado) que no se han incorporado a los datos de la web: el motor lo avisa y no calcula.',
   },
   {
     regla:
-      'Jubilación activa y flexible: evolución de la compatibilidad después del primer cálculo (revalorización, cambios de jornada, cese y recálculo de la base reguladora de la anticipada, art. 7.4 RD 416/2026)',
+      'Jubilación activa y flexible: evolución de la compatibilidad después del primer cálculo (revalorización, cambios de jornada, cese y recálculo de la base reguladora de la anticipada)',
     motivo:
-      'El motor calcula la pensión compatible al inicio de la situación; no simula los años siguientes ni la jubilación flexible tras una anticipada, ni verifica el contrato del trabajador por cuenta ajena del autónomo (art. 214.3) ni la exclusión del sector público (art. 214.9).',
+      'El motor calcula la pensión compatible al inicio de la situación; no simula los años siguientes ni la jubilación flexible tras una anticipada, ni verifica el contrato del trabajador por cuenta ajena del autónomo ni la exclusión del sector público.',
   },
   {
     regla: 'Pensiones concurrentes, totalización internacional y prorrata temporis',

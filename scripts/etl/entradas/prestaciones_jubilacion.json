@@ -313,7 +313,7 @@
       "calculo": {
         "baseReguladora": "No se recalcula: se parte del importe de la pensión reconocida (art. 210) o la que se esté percibiendo, incluido el complemento de maternidad o de brecha de género y excluido el complemento a mínimos.",
         "porcentaje": "Según años de demora: 1 año, 45 %; 2 años, 55 %; 3 años, 65 %; 4 años, 80 %; 5 o más años, 100 %. Se incrementa 5 puntos por cada 12 meses ininterrumpidos en jubilación activa, con máximo del 100 %. Por cuenta propia con al menos un trabajador indefinido con antigüedad mínima de 18 meses (o contratación indefinida de un nuevo trabajador sin vínculo en los 2 años anteriores): 75 % con demora de 1 a 3 años; desde el 4.º año, la escala general; también con incremento de 5 puntos por cada 12 meses.",
-        "formula": "Pensión compatible = (pensión inicial o actual + revalorizaciones acumuladas, sin mínimos) × porcentaje de la escala (+5 p.p. por cada 12 meses ininterrumpidos, máx. 100 %). Años completos, sin fracciones.",
+        "formula": "Pensión compatible = (pensión inicial o actual + revalorizaciones acumuladas, sin mínimos) × porcentaje, con porcentaje = porcentaje de la escala + 5 puntos por cada periodo de 12 meses ininterrumpidos en jubilación activa, con máximo del 100 %. Escala: con 1 año de demora, 45 %; 2 años, 55 %; 3 años, 65 %; 4 años, 80 %; 5 o más años, 100 %. Por cuenta propia con trabajador contratado y demora de 1 a 3 años, 75 %. Años completos, sin fracciones, y demora mínima de 1 año.",
         "articulos": "art. 214.2, 214.3 y 214.5 TRLGSS"
       },
       "limites": "Sin complemento a mínimos mientras se compatibiliza (art. 214.6). La cotización durante la jubilación activa no aumenta el porcentaje aplicable a la BR ni el complemento por demora (art. 214.4).",
@@ -380,7 +380,7 @@
       "calculo": {
         "baseReguladora": "No se recalcula durante la compatibilidad (salvo regla del art. 7.4 RD 416/2026 al cesar, para jubilados anticipados involuntarios).",
         "porcentaje": "Por cuenta ajena: la pensión se reduce en proporción inversa a la reducción de jornada. Si la actividad por cuenta ajena se inicia por primera vez transcurridos al menos 6 meses desde el hecho causante: incremento adicional del 25 % (jornada ≥55 % y ≤80 %) o del 15 % (jornada ≥33 % y <55 %), calculado sobre la pensión que se percibía antes. Por cuenta propia: la pensión a percibir es el 25 %.",
-        "formula": "Por cuenta ajena: Pensión flexible = Pensión × (1 − % de jornada realizada) [+ 25 % o 15 % de la pensión previa si el trabajo se inicia tras ≥6 meses de jubilación, según jornada]. Por cuenta propia: Pensión × 25 %. El complemento de maternidad o brecha de género se reduce/aumenta en la misma proporción; se excluye el complemento a mínimos.",
+        "formula": "Por cuenta ajena, con jornada de 33 % a 80 %: Pensión flexible = Pensión × (1 − jornada realizada) [+ 25 % de la pensión previa con jornada de 55 % o más, o 15 % con jornada menor, si el trabajo se inicia 6 meses o más después del hecho causante]. Por cuenta propia, sin alta como autónomo en los 3 años anteriores: Pensión × 25 %. El complemento de maternidad o brecha de género se reduce/aumenta en la misma proporción; se excluye el complemento a mínimos.",
         "articulos": "art. 4 RD 416/2026"
       },
       "limites": "Sin complemento a mínimos durante la compatibilidad (art. 6.4 RD 416/2026). Las cotizaciones durante la jubilación flexible no mejoran la pensión ni el complemento por demora (art. 7.2).",

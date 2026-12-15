@@ -97,7 +97,7 @@ export const TEXTOS_MODALIDAD = {
   limitacionesModalidades: [
     'Jubilación parcial: no se verifican las condiciones del contrato de relevo ni se recalcula la pensión cuando cambia la reducción de jornada; el régimen transitorio de la industria manufacturera (disposición transitoria cuarta, apartado sexto) no se aplica.',
     'Anticipada voluntaria con el coeficiente de la involuntaria por haber cobrado el subsidio por desempleo: el simulador no pide los meses de subsidio.',
-    'Jubilación activa: se calcula con la redacción vigente desde abril de 2025 del artículo de la Ley General de la Seguridad Social que la regula; no se verifican el contrato de la persona trabajadora contratada ni los supuestos de actividad en el sector público.',
+    'Jubilación activa: se calcula con la redacción vigente del artículo de la Ley General de la Seguridad Social que la regula; no se verifican el contrato de la persona trabajadora contratada ni los supuestos de actividad en el sector público.',
     'Jubilación flexible: se calcula con el reglamento vigente, que sustituyó al anterior de la jubilación flexible; no se calcula si la actividad empieza antes de su entrada en vigor ni la jubilación flexible tras una anticipada.',
   ],
 } as const;

@@ -214,12 +214,12 @@ export const TEXTOS_LECTURAS: Readonly<Record<string, TextoLectura>> = {
       'con-complemento-demora': {
         etiqueta: 'Con el complemento por demora',
         queCambia:
-          'El porcentaje de la jubilación activa se aplica sobre la pensión reconocida, que incluye el porcentaje adicional por los años de demora desde la edad ordinaria.',
+          'El porcentaje de la jubilación activa se aplica sobre la pensión reconocida, que incluye el porcentaje adicional por los años de demora.',
       },
       'sin-complemento-demora': {
         etiqueta: 'Sin el complemento por demora',
         queCambia:
-          'El porcentaje de la jubilación activa se aplica sobre la pensión de jubilación ordinaria, sin el porcentaje adicional por los años de demora. Solo cambia el resultado si hay al menos un año completo de demora.',
+          'El porcentaje de la jubilación activa se aplica sobre la pensión de jubilación sin el porcentaje adicional por los años de demora. Solo cambia el resultado si hay al menos un año completo de demora.',
       },
     },
   },

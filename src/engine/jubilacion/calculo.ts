@@ -132,9 +132,7 @@ export function calcularJubilacionConParametros(
   opciones: OpcionesJubilacion = {},
 ): ResultadoJubilacion {
   if (modalidad === 'activa' || modalidad === 'flexible') {
-    throw new RangeError(
-      `La modalidad «${modalidad}» se calcula con calcularJubilacionCompatible (compatibilidad.ts)`,
-    );
+    throw new RangeError(`La modalidad «${modalidad}» se calcula con calcularJubilacionCompatible`);
   }
   const nac = parsearFecha(nacimiento);
   const hc = parsearFecha(fechaJubilacion);

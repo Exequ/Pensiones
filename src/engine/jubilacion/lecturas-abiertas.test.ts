@@ -26,6 +26,7 @@ describe('valores por defecto = lecturas ya reflejadas en /data', () => {
       salvaguardaDT34: 'A',
       maximaEnParcial: 'antes-de-reducir',
       minimaParcial: 'segun-edad',
+      baseActiva: 'con-complemento-demora',
     });
   });
 

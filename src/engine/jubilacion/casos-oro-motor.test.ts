@@ -423,7 +423,7 @@ describe('caso de oro 15 · jubilación activa: el año de demora (art. 214.1)',
     expect(requisito(r, 'demora-jubilacion-activa').cumple).toBe(false);
     expect(r.estado).toBe('no-causa-derecho');
   });
-  it('con un año justo cumple y la escala da el 45 %: 2.142,86 × 1,04 × 0,45 = 1.002,86 €', () => {
+  it('con un año justo cumple y la escala da el 45 %: 2.142,84 × 1,04 × 0,45 = 1.002,85 €', () => {
     const r = calc(carrera('2029-12'), '1964-01-01', '2030-01-01', 'activa', BASE);
     expect(requisito(r, 'demora-jubilacion-activa').valor).toBe(12);
     expect(r.cumpleRequisitos).toBe(true);
