@@ -18,7 +18,8 @@
       "fetchedAt": "2026-11-11",
       "confidence": "alta",
       "quote": "a) El IPREM diario, 15,35 euros. b) El IPREM mensual, 460,50 euros. c) El IPREM anual, 5.526 euros",
-      "location": "Artículo sobre el IPREM"
+      "location": "Artículo 2",
+      "notes": "Rige solo del 1 de julio al 31 de diciembre de 2004 (Real Decreto-ley 3/2004, art. 2.2); antes, la referencia era el salario mínimo interprofesional."
     },
     {
       "id": "2005",
@@ -34,7 +35,7 @@
       "fetchedAt": "2026-11-11",
       "confidence": "alta",
       "quote": "a) El IPREM diario: 15,66 euros. b) El IPREM mensual: 469,80 euros. c) El IPREM anual: 5.637,60 euros",
-      "location": "Artículo sobre el IPREM"
+      "location": "Disposición adicional decimosexta"
     },
     {
       "id": "2006",
@@ -50,7 +51,7 @@
       "fetchedAt": "2026-11-11",
       "confidence": "alta",
       "quote": "a) El IPREM diario, 15,97 euros. b) El IPREM mensual, 479,10 euros. c) El IPREM anual, 5.749,20 euros",
-      "location": "Artículo sobre el IPREM"
+      "location": "Disposición adicional vigésima segunda"
     },
     {
       "id": "2007",
@@ -66,7 +67,7 @@
       "fetchedAt": "2026-11-11",
       "confidence": "alta",
       "quote": "a) El IPREM diario, 16,64 euros. b) El IPREM mensual, 499,20 euros. c) El IPREM anual, 5.990,40 euros",
-      "location": "Artículo sobre el IPREM"
+      "location": "Disposición adicional trigésima primera"
     },
     {
       "id": "2008",
@@ -83,7 +84,7 @@
       "confidence": "alta",
       "notes": "El RDL 1/2008 sustituye al importe de la Ley 51/2007 de PGE 2008 (509,40 euros/mes).",
       "quote": "a) El IPREM diario, 17,23 euros. b) El IPREM mensual, 516,90 euros. c) El IPREM anual, 6.202,80 euros",
-      "location": "Artículo sobre el IPREM"
+      "location": "Artículo 1"
     },
     {
       "id": "2009",
@@ -99,7 +100,7 @@
       "fetchedAt": "2026-11-11",
       "confidence": "alta",
       "quote": "a) EL IPREM diario, 17,57 euros. b) El IPREM mensual, 527,24 euros. c) El IPREM anual, 6.326,86 euros",
-      "location": "Artículo sobre el IPREM"
+      "location": "Disposición adicional vigésima octava"
     },
     {
       "id": "2010",
@@ -115,7 +116,7 @@
       "fetchedAt": "2026-11-11",
       "confidence": "alta",
       "quote": "a) EL IPREM diario, 17,75 euros. b) El IPREM mensual, 532,51 euros. c) El IPREM anual, 6.390,13 euros",
-      "location": "Artículo sobre el IPREM"
+      "location": "Disposición adicional decimonovena"
     },
     {
       "id": "2011",
@@ -131,7 +132,7 @@
       "fetchedAt": "2026-11-11",
       "confidence": "alta",
       "quote": "a) El IPREM diario, 17,75 euros. b) El IPREM mensual, 532,51 euros. c) El IPREM anual, 6.390,13 euros",
-      "location": "Artículo sobre el IPREM"
+      "location": "Disposición adicional decimoctava"
     },
     {
       "id": "2012",
@@ -179,7 +180,7 @@
       "fetchedAt": "2026-11-11",
       "confidence": "alta",
       "quote": "a) EL IPREM diario, 17,75 euros. b) El IPREM mensual, 532,51 euros. c) El IPREM anual, 6.390,13 euros",
-      "location": "Artículo sobre el IPREM"
+      "location": "Disposición adicional octogésima"
     },
     {
       "id": "2015",
@@ -195,7 +196,7 @@
       "fetchedAt": "2026-11-11",
       "confidence": "alta",
       "quote": "a) EL IPREM diario, 17,75 euros. b) El IPREM mensual, 532,51 euros. c) El IPREM anual, 6.390,13 euros",
-      "location": "Artículo sobre el IPREM"
+      "location": "Disposición adicional octogésima cuarta"
     },
     {
       "id": "2016",
@@ -211,7 +212,7 @@
       "fetchedAt": "2026-11-11",
       "confidence": "alta",
       "quote": "a) El IPREM diario, 17,75 euros. b) El IPREM mensual, 532,51 euros. c) El IPREM anual, 6.390,13 euros",
-      "location": "Artículo sobre el IPREM"
+      "location": "Disposición adicional octogésima cuarta"
     },
     {
       "id": "2017",

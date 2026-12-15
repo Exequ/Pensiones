@@ -5,7 +5,7 @@ import re
 import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from comun import dato, fuente, fusionar, num, texto  # noqa: E402
+from comun import dato, fuente, fusionar, nota_rc4, num, texto, ubicacion  # noqa: E402
 
 SMI = {2000: 'BOE-A-1999-24923', 2001: 'BOE-A-2000-24365', 2002: 'BOE-A-2001-24745', 2003: 'BOE-A-2002-25290',
        2004: 'BOE-A-2003-23711', 2005: 'BOE-A-2004-21909', 2006: 'BOE-A-2005-21610', 2007: 'BOE-A-2006-22959',
@@ -34,8 +34,8 @@ for y, d in SMI.items():
     if y in (2000, 2001):
         nota = 'La norma expresa el importe en pesetas y, entre paréntesis, en euros; se recoge el importe en euros que consta en la norma.'
     q = m.group(0)
-    D.append(dato(y, dia, 'euros/día', fuente(d), q, 'Artículo 1', nota))
-    M.append(dato(y, mes, 'euros/mes', fuente(d), q, 'Artículo 1', nota))
+    D.append(dato(y, dia, 'euros/día', fuente(d), q, 'Artículo 1', nota_rc4('smi-diario', str(y), nota)))
+    M.append(dato(y, mes, 'euros/mes', fuente(d), q, 'Artículo 1', nota_rc4('smi-mensual', str(y), nota)))
 fusionar('parametros', 'smi-diario', D, 'Salario mínimo interprofesional diario', 'Importe diario fijado cada año por real decreto.')
 fusionar('parametros', 'smi-mensual', M, 'Salario mínimo interprofesional mensual',
          'Importe mensual (para salarios fijados por meses) fijado cada año por real decreto. En 2021 constan dos periodos (ver notas).')
@@ -58,8 +58,11 @@ for y, d in IPREM.items():
     q = m.group(0)[:400]
     nota = {2008: 'El RDL 1/2008 sustituye al importe de la Ley 51/2007 de PGE 2008 (509,40 euros/mes).',
             2017: 'La Ley 3/2017 lo fija «durante la vigencia de esta ley».'}.get(y)
-    for lista, g, unidad in ((S1, 1, 'euros/día'), (S2, 2, 'euros/mes'), (S3, 3, 'euros/año')):
-        lista.append(dato(y, num(m.group(g)), unidad, fuente(d), q, UBICACION_IPREM.get(d, 'Artículo sobre el IPREM'), nota))
+    for lista, g, unidad, nombre in ((S1, 1, 'euros/día', 'iprem-diario'), (S2, 2, 'euros/mes', 'iprem-mensual'),
+                                     (S3, 3, 'euros/año', 'iprem-anual')):
+        # Fase RC4: ubicación exacta de las demás normas (entradas/ubicaciones_rc4.json)
+        lista.append(dato(y, num(m.group(g)), unidad, fuente(d), q,
+                          ubicacion(d, nombre, UBICACION_IPREM.get(d, 'Artículo sobre el IPREM')), nota_rc4(nombre, str(y), nota)))
 fusionar('parametros', 'iprem-diario', S1, 'IPREM diario', 'Indicador público de renta de efectos múltiples, importe diario.')
 fusionar('parametros', 'iprem-mensual', S2, 'IPREM mensual', 'Indicador público de renta de efectos múltiples, importe mensual (12 pagas).')
 fusionar('parametros', 'iprem-anual', S3, 'IPREM anual', 'Indicador público de renta de efectos múltiples, importe anual.')

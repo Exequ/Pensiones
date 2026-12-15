@@ -1,0 +1,2029 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<documento fecha_actualizacion="20251218222601">
+  <metadatos>
+    <identificador>BOE-A-2005-1412</identificador>
+    <origen_legislativo codigo="1">Estatal</origen_legislativo>
+    <departamento codigo="4430">Ministerio de Trabajo y Asuntos Sociales</departamento>
+    <rango codigo="1350">Orden</rango>
+    <fecha_disposicion>20050118</fecha_disposicion>
+    <numero_oficial>TAS/77/2005</numero_oficial>
+    <titulo>Orden TAS/77/2005, de 18 de enero, por la que se desarrollan las normas de cotización a la Seguridad Social, Desempleo, Fondo de Garantía Salarial y Formación Profesional, contenidas en la Ley 2/2004, de 27 de diciembre, de Presupuestos Generales del Estado para el año 2005.</titulo>
+    <diario codigo="BOE">Boletín Oficial del Estado</diario>
+    <fecha_publicacion>20050128</fecha_publicacion>
+    <diario_numero>24</diario_numero>
+    <seccion>1</seccion>
+    <subseccion/>
+    <pagina_inicial>3138</pagina_inicial>
+    <pagina_final>3152</pagina_final>
+    <suplemento_pagina_inicial/>
+    <suplemento_pagina_final/>
+    <url_pdf>https://www.boe.es/boe/dias/2005/01/28/pdfs/A03138-03152.pdf</url_pdf>
+    <url_epub/>
+    <url_pdf_catalan/>
+    <url_pdf_euskera/>
+    <url_pdf_gallego/>
+    <url_pdf_valenciano/>
+    <estatus_legislativo>L</estatus_legislativo>
+    <fecha_vigencia>20050129</fecha_vigencia>
+    <estatus_derogacion>N</estatus_derogacion>
+    <fecha_derogacion/>
+    <judicialmente_anulada>N</judicialmente_anulada>
+    <fecha_anulacion/>
+    <vigencia_agotada>S</vigencia_agotada>
+    <estado_consolidacion codigo="0"/>
+    <letra_imagen>A</letra_imagen>
+    <suplemento_letra_imagen/>
+    <url_eli>https://www.boe.es/eli/es/o/2005/01/18/tas77</url_eli>
+  </metadatos>
+  <metadata-eli>
+    <rdf:RDF xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#" xmlns:eli="http://data.europa.eu/eli/ontology#">
+      <eli:LegalResource rdf:about="https://www.boe.es/eli/es/o/2005/01/18/tas77">
+        <eli:jurisdiction rdf:resource="http://www.elidata.es/mdr/authority/jurisdiction/1/es"/>
+        <eli:type_document rdf:resource="http://www.elidata.es/mdr/authority/resource-type/1/o"/>
+        <eli:id_local rdf:datatype="http://www.w3.org/2001/XMLSchema#string">BOE-A-2005-1412</eli:id_local>
+        <eli:date_document rdf:datatype="http://www.w3.org/2001/XMLSchema#date">2005-01-18</eli:date_document>
+        <eli:number rdf:datatype="http://www.w3.org/2001/XMLSchema#string">tas77</eli:number>
+        <eli:is_about rdf:resource="https://www.boe.es/legislacion/eli/materias/1667"/>
+        <eli:is_about rdf:resource="https://www.boe.es/legislacion/eli/materias/1754"/>
+        <eli:is_about rdf:resource="https://www.boe.es/legislacion/eli/materias/2483"/>
+        <eli:is_about rdf:resource="https://www.boe.es/legislacion/eli/materias/3754"/>
+        <eli:is_about rdf:resource="https://www.boe.es/legislacion/eli/materias/5135"/>
+        <eli:is_about rdf:resource="https://www.boe.es/legislacion/eli/materias/5935"/>
+        <eli:is_about rdf:resource="https://www.boe.es/legislacion/eli/materias/5938"/>
+        <eli:is_about rdf:resource="https://www.boe.es/legislacion/eli/materias/6499"/>
+        <eli:is_about rdf:resource="https://www.boe.es/legislacion/eli/materias/6909"/>
+        <eli:has_member>
+          <eli:LegalResource rdf:about="https://www.boe.es/eli/es/o/2005/01/18/tas77/dof">
+            <eli:jurisdiction rdf:resource="http://www.elidata.es/mdr/authority/jurisdiction/1/es"/>
+            <eli:type_document rdf:resource="http://www.elidata.es/mdr/authority/resource-type/1/o"/>
+            <eli:id_local rdf:datatype="http://www.w3.org/2001/XMLSchema#string">BOE-A-2005-1412</eli:id_local>
+            <eli:date_document rdf:datatype="http://www.w3.org/2001/XMLSchema#date">2005-01-18</eli:date_document>
+            <eli:number rdf:datatype="http://www.w3.org/2001/XMLSchema#string">tas77</eli:number>
+            <eli:is_about rdf:resource="https://www.boe.es/legislacion/eli/materias/1667"/>
+            <eli:is_about rdf:resource="https://www.boe.es/legislacion/eli/materias/1754"/>
+            <eli:is_about rdf:resource="https://www.boe.es/legislacion/eli/materias/2483"/>
+            <eli:is_about rdf:resource="https://www.boe.es/legislacion/eli/materias/3754"/>
+            <eli:is_about rdf:resource="https://www.boe.es/legislacion/eli/materias/5135"/>
+            <eli:is_about rdf:resource="https://www.boe.es/legislacion/eli/materias/5935"/>
+            <eli:is_about rdf:resource="https://www.boe.es/legislacion/eli/materias/5938"/>
+            <eli:is_about rdf:resource="https://www.boe.es/legislacion/eli/materias/6499"/>
+            <eli:is_about rdf:resource="https://www.boe.es/legislacion/eli/materias/6909"/>
+            <eli:version rdf:resource="http://www.elidata.es/mdr/authority/version/dof"/>
+            <eli:is_member_of rdf:resource="https://www.boe.es/eli/es/o/2005/01/18/tas77"/>
+            <eli:is_realized_by>
+              <eli:LegalExpression rdf:about="https://www.boe.es/eli/es/o/2005/01/18/tas77/dof/spa">
+                <eli:language rdf:resource="http://www.elidata.es/mdr/authority/language/spa"/>
+                <eli:title rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Orden TAS/77/2005, de 18 de enero, por la que se desarrollan las normas de cotización a la Seguridad Social, Desempleo, Fondo de Garantía Salarial y Formación Profesional, contenidas en la Ley 2/2004, de 27 de diciembre, de Presupuestos Generales del Estado para el año 2005.</eli:title>
+                <eli:publisher_agent rdf:resource="https://www.boe.es"/>
+                <eli:date_publication rdf:datatype="http://www.w3.org/2001/XMLSchema#date">2005-01-28</eli:date_publication>
+                <eli:realizes rdf:resource="https://www.boe.es/eli/es/o/2005/01/18/tas77/dof"/>
+                <eli:is_embodied_by>
+                  <eli:Format rdf:about="https://www.boe.es/eli/es/o/2005/01/18/tas77/dof/spa/html">
+                    <eli:format rdf:resource="http://www.iana.org/assignments/media-types/text/html"/>
+                    <eli:embodies rdf:resource="https://www.boe.es/eli/es/o/2005/01/18/tas77/dof/spa"/>
+                  </eli:Format>
+                </eli:is_embodied_by>
+                <eli:is_embodied_by>
+                  <eli:Format rdf:about="https://www.boe.es/eli/es/o/2005/01/18/tas77/dof/spa/pdf">
+                    <eli:format rdf:resource="http://www.iana.org/assignments/media-types/application/pdf"/>
+                    <eli:embodies rdf:resource="https://www.boe.es/eli/es/o/2005/01/18/tas77/dof/spa"/>
+                  </eli:Format>
+                </eli:is_embodied_by>
+                <eli:is_embodied_by>
+                  <eli:Format rdf:about="https://www.boe.es/eli/es/o/2005/01/18/tas77/dof/spa/xml">
+                    <eli:format rdf:resource="http://www.iana.org/assignments/media-types/application/xml"/>
+                    <eli:embodies rdf:resource="https://www.boe.es/eli/es/o/2005/01/18/tas77/dof/spa"/>
+                  </eli:Format>
+                </eli:is_embodied_by>
+              </eli:LegalExpression>
+            </eli:is_realized_by>
+          </eli:LegalResource>
+        </eli:has_member>
+      </eli:LegalResource>
+    </rdf:RDF>
+  </metadata-eli>
+  <analisis>
+    <materias>
+      <materia codigo="1667" orden="">Contratos de trabajo</materia>
+      <materia codigo="1754" orden="">Cotización a la Seguridad Social</materia>
+      <materia codigo="2483" orden="">Desempleo</materia>
+      <materia codigo="3754" orden="">Fondo de Garantía Salarial</materia>
+      <materia codigo="5135" orden="">Mutuas de Accidentes de Trabajo y Enfermedades Profesionales de la Seguridad Social</materia>
+      <materia codigo="5935" orden="">Régimen General de la Seguridad Social</materia>
+      <materia codigo="5938" orden="">Regímenes especiales de la Seguridad Social</materia>
+      <materia codigo="6499" orden="">Seguridad Social</materia>
+      <materia codigo="6909" orden="">Trabajadores</materia>
+    </materias>
+    <notas>
+      <nota codigo="38" orden="230">Efectos desde el 1 de enero de 2005.</nota>
+      <nota codigo="151" orden="900">Esta disposición ha dejado de estar vigente</nota>
+    </notas>
+    <referencias>
+      <anteriores>
+        <anterior referencia="BOE-A-2004-21688" orden="3060">
+          <palabra codigo="440">DE CONFORMIDAD con</palabra>
+          <texto>art. 100.12 de la Ley 2/2004, de 27 de diciembre</texto>
+        </anterior>
+        <anterior referencia="BOE-A-1996-1579" orden="3060">
+          <palabra codigo="440">DE CONFORMIDAD con</palabra>
+          <texto>Reglamento aprobado por Real Decreto 2064/1995, de 22 de diciembre</texto>
+        </anterior>
+        <anterior referencia="BOE-A-1994-14960" orden="5020">
+          <palabra codigo="330">CITA</palabra>
+          <texto>Ley General de la Seguridad Social, texto refundido aprobado por Real Decreto Legislativo 1/1994, de 20 de junio</texto>
+        </anterior>
+        <anterior referencia="BOE-A-1980-411" orden="5020">
+          <palabra codigo="330">CITA</palabra>
+          <texto>Real Decreto 2930/1979, de 29 de diciembre .</texto>
+        </anterior>
+      </anteriores>
+      <posteriores>
+        <posterior referencia="BOE-A-2005-8986" orden="">
+          <palabra codigo="230">SE DEJA SIN EFECTO</palabra>
+          <texto>la norma cuarta del art. 1.2, desde el 1 de enero de 2005, por Orden TAS/1562/2005, de 25 de mayo</texto>
+        </posterior>
+      </posteriores>
+    </referencias>
+    <alertas>
+      <alerta codigo="125" orden="">Seguridad Social</alerta>
+    </alertas>
+  </analisis>
+  <texto>
+    <p class="ATEXTO_NORMAL">
+El artículo 100 de la Ley 2/2004, de 27 de diciembre, de Presupuestos Generales del Estado para el año 2005, establece las bases y tipos de cotización a la Seguridad Social, Desempleo, Fondo de Garantía Salarial y Formación Profesional para el ejercicio 2005, facultando en su apartado doce al Ministro de Trabajo y Asuntos Sociales para dictar las normas necesarias para la aplicación y desarrollo de lo previsto en el mismo.
+A dicha finalidad responde la presente Orden, mediante la cual se desarrollan las previsiones legales en materia de cotizaciones sociales para el ejercicio 2005. A través de la misma no sólo se reproducen las bases y tipos de cotización reflejados en el texto legal citado, sino que, en desarrollo de las facultades atribuidas por elartículo 110 del Texto Refundido de la Ley General de la Seguridad Social, aprobado por Real Decreto Legislativo 1/1994, de 20 de junio, se adaptan las bases de cotización establecidas con carácter general a los supuestos de contratos a tiempo parcial. Respecto de la determinación de las bases mínimas de cotización de los diferentes Regímenes del sistema de la Seguridad Social, se tienen en cuenta las previsiones contenidas en el apartado once del artículo 100 indicado.
+En materia de accidentes de trabajo y enfermedades profesionales, seguirá siendo de aplicación la vigente tarifa de primas, aprobada por Real Decreto 2930/1979, de 29 de diciembre.
+A su vez y de conformidad con lo dispuesto en el Reglamento General sobre Cotización y Liquidación de otros Derechos de la Seguridad Social, aprobado por Real Decreto 2064/1995, de 22 de diciembre, en la presente Orden se fijan los coeficientes aplicables para determinar la cotización a la Seguridad Social en supuestos específicos, como son los de Convenio Especial, colaboración en la gestión de la Seguridad Social o exclusión de alguna contingencia. De igual modo, se establecen las cuantías a satisfacer por la dispensación de la prestación de asistencia sanitaria de la Seguridad Social a colectivos ajenos a la misma.
+En su virtud y en uso de las atribuciones conferidas en el artículo 100 de la Ley 2/2004, de 27 de diciembre, de Presupuestos Generales del Estado para el año 2005, y en la disposición final única del Reglamento General sobre Cotización y Liquidación de otros Derechos de la Seguridad Social, de acuerdo con el Consejo de Estado, he dispuesto:
+</p>
+    <p class="RVC_CAPITULO">
+CAPÍTULO I
+</p>
+    <p class="NBC_SUBCAPITULO">
+Cotización a la Seguridad Social
+</p>
+    <p class="RHC_SECCION_VERSALITAS">
+Sección 1.ª Régimen General
+</p>
+    <p class="RBF_SFRANySIG_ARTICULO">
+Artículo 1. Determinación de la base de cotización.
+</p>
+    <p class="ATEXTO_NORMAL">
+1. La base de cotización, para todas las contingencias y situaciones comprendidas en la acción protectora del Régimen General de la Seguridad Social, vendrá determinada por la remuneración total, cualquiera que sea su forma o denominación, que mensualmente tenga derecho a percibir el trabajador o asimilado o la que efectivamente perciba, de ser ésta superior, por razón del trabajo que realice por cuenta ajena, sin otras excepciones que las correspondientes a los conceptos no computables determinados en el apartado 2 del artículo 109 del Texto Refundido de la Ley General de la Seguridad Social, aprobado por Real Decreto-Legislativo 1/1994, de 20 de junio, en los términos establecidos en el artículo 23 del Reglamento General sobre Cotización y Liquidación de otros Derechos de la Seguridad Social, aprobado por Real Decreto 2064/1995, de 22 de diciembre.
+2. Para determinar la base de cotización correspondiente a cada mes por las contingencias comunes, se aplicarán las siguientes normas:
+</p>
+    <p class="ATEXTO_BLANCO_4">
+Primera.-Se computará la remuneración devengada en el mes a que se refiere la cotización.
+</p>
+    <p class="ATEXTO_NORMAL">
+Segunda.-A la remuneración computada conforme a la norma anterior se añadirá la parte proporcional de las gratificaciones extraordinarias establecidas y de aquellos otros conceptos retributivos que tengan una periodicidad en su devengo superior a la mensual o que no tengan carácter periódico y se satisfagan dentro del ejercicio económico del año 2005. A tal efecto, el importe anual estimado de dichas gratificaciones extraordinarias y demás conceptos retributivos se dividirá por 365, y el cociente que resulte se multiplicará por el número de días que comprenda el período de cotización de cada mes. En el caso de que la remuneración que corresponda al trabajador tenga carácter mensual, el indicado importe anual se dividirá por 12.
+Tercera.-Si la base de cotización que resulte de acuerdo con las normas anteriores no estuviese comprendida entre la cuantía de la base mínima y de la máxima correspondiente al grupo de cotización de la categoría profesional del trabajador, conforme a la tabla establecida en el artículo 3, se cotizará por la base mínima o máxima, según que la resultante sea inferior a aquélla o superior a ésta. La indicada base mínima será de aplicación cualquiera que fuese el número de horas trabajadas diariamente, excepto en aquellos supuestos en que por disposición legal se establece lo contrario.
+Cuarta.-Las bases de cotización resultantes según las normas anteriores se ajustarán por exceso o por defecto a la unidad de euro más próxima.
+</p>
+    <p class="ATEXTO_BLANCO_6">
+3. Para determinar la base de cotización correspondiente a cada mes por las contingencias de accidentes de trabajo y enfermedades profesionales, se aplicarán las normas primera, segunda y cuarta del apartado anterior. La cantidad que así resulte no podrá ser superior al tope máximo ni inferior al tope mínimo correspondiente, previstos ambos en el artículo 2, cualquiera que sea el número de horas trabajadas diariamente, excepto en aquellos supuestos en que por disposición legal se establece lo contrario.
+</p>
+    <p class="RBF_SFRANySIG_ARTICULO">
+Artículo 2. Topes máximo y mínimo de cotización.
+</p>
+    <p class="ATEXTO_NORMAL">
+1. El tope máximo de la base de cotización al Régimen General de la Seguridad Social será, a partir de 1 de enero de 2005, de 2.813,40 euros mensuales.
+2. A partir de la fecha indicada en el apartado 1, el tope mínimo de cotización para las contingencias de accidente de trabajo y enfermedad profesional será equivalente al salario mínimo interprofesional vigente en cada momento, incrementado por el prorrateo de las percepciones de vencimiento superior al mensual que perciba el trabajador, sin que pueda ser inferior a 598,50 euros mensuales.
+</p>
+    <p class="RBF_SFRANySIG_ARTICULO">
+Artículo 3. Bases máximas y mínimas de cotización.
+</p>
+    <p class="ATEXTO_NORMAL">
+Conforme a lo establecido en el artículo 100 de la Ley 2/2004, de 27 de diciembre, la cotización al Régimen General de la Seguridad Social por contingencias comunes estará limitada para cada grupo de categorías profesionales por las bases mínimas y máximas siguientes:</p>
+    <table>
+      <tr>
+        <td colspan="1" rowspan="1">
+          <p>Grupo de</p>
+          <p> cotización</p>
+        </td>
+        <td colspan="1" rowspan="1">
+          <p>Categorías profesionales</p>
+        </td>
+        <td colspan="1" rowspan="1">
+          <p>Bases</p>
+          <p>mínimas</p>
+          <p>-</p>
+          <p>Euros/mes</p>
+        </td>
+        <td colspan="1" rowspan="1">
+          <p>Bases</p>
+          <p>máximas</p>
+          <p>-</p>
+          <p>Euros/mes</p>
+        </td>
+      </tr>
+      <tr>
+        <td colspan="1" rowspan="1">
+          <p/>
+        </td>
+        <td colspan="1" rowspan="1">
+          <p/>
+        </td>
+        <td colspan="1" rowspan="1">
+          <p/>
+        </td>
+        <td colspan="1" rowspan="1">
+          <p/>
+        </td>
+      </tr>
+      <tr>
+        <td colspan="1" rowspan="1">
+          <p>1</p>
+        </td>
+        <td colspan="1" rowspan="1">
+          <p>Ingenieros y Licenciados. Personal de alta dirección no incluido en el artículo 1.3.c) del Estatuto de los Trabajadores	</p>
+        </td>
+        <td colspan="1" rowspan="1">
+          <p>836,10</p>
+        </td>
+        <td colspan="1" rowspan="1">
+          <p>2.813,40</p>
+        </td>
+      </tr>
+      <tr>
+        <td colspan="1" rowspan="1">
+          <p>2</p>
+        </td>
+        <td colspan="1" rowspan="1">
+          <p>Ingenieros Técnicos, Peritos y Ayudantes Titulados	</p>
+        </td>
+        <td colspan="1" rowspan="1">
+          <p>693,60</p>
+        </td>
+        <td colspan="1" rowspan="1">
+          <p>2.813,40</p>
+        </td>
+      </tr>
+      <tr>
+        <td colspan="1" rowspan="1">
+          <p>3</p>
+        </td>
+        <td colspan="1" rowspan="1">
+          <p>Jefes Administrativos y de Taller	</p>
+        </td>
+        <td colspan="1" rowspan="1">
+          <p>603,00</p>
+        </td>
+        <td colspan="1" rowspan="1">
+          <p>2.813,40</p>
+        </td>
+      </tr>
+      <tr>
+        <td colspan="1" rowspan="1">
+          <p>4</p>
+        </td>
+        <td colspan="1" rowspan="1">
+          <p>Ayudantes no Titulados	</p>
+        </td>
+        <td colspan="1" rowspan="1">
+          <p>598,50</p>
+        </td>
+        <td colspan="1" rowspan="1">
+          <p>2.813,40</p>
+        </td>
+      </tr>
+      <tr>
+        <td colspan="1" rowspan="1">
+          <p>5</p>
+        </td>
+        <td colspan="1" rowspan="1">
+          <p>Oficiales Administrativos	</p>
+        </td>
+        <td colspan="1" rowspan="1">
+          <p>598,50</p>
+        </td>
+        <td colspan="1" rowspan="1">
+          <p>2.813,40</p>
+        </td>
+      </tr>
+      <tr>
+        <td colspan="1" rowspan="1">
+          <p>6</p>
+        </td>
+        <td colspan="1" rowspan="1">
+          <p>Subalternos	</p>
+        </td>
+        <td colspan="1" rowspan="1">
+          <p>598,50</p>
+        </td>
+        <td colspan="1" rowspan="1">
+          <p>2.813,40</p>
+        </td>
+      </tr>
+      <tr>
+        <td colspan="1" rowspan="1">
+          <p>7</p>
+        </td>
+        <td colspan="1" rowspan="1">
+          <p>Auxiliares Administrativos	</p>
+        </td>
+        <td colspan="1" rowspan="1">
+          <p>598,50</p>
+        </td>
+        <td colspan="1" rowspan="1">
+          <p>2.813,40</p>
+        </td>
+      </tr>
+    </table>
+    <table>
+      <tr>
+        <td colspan="1" rowspan="1">
+          <p>Grupo de cotización</p>
+        </td>
+        <td colspan="1" rowspan="1">
+          <p>Categorías profesionales</p>
+        </td>
+        <td colspan="1" rowspan="1">
+          <p>Bases</p>
+          <p>mínimas</p>
+          <p>-</p>
+          <p>Euros/día</p>
+        </td>
+        <td colspan="1" rowspan="1">
+          <p>Bases</p>
+          <p>máximas</p>
+          <p>-</p>
+          <p/>
+          <p>Euros/día</p>
+        </td>
+      </tr>
+      <tr>
+        <td colspan="1" rowspan="1">
+          <p/>
+        </td>
+        <td colspan="1" rowspan="1">
+          <p/>
+        </td>
+        <td colspan="1" rowspan="1">
+          <p/>
+        </td>
+        <td colspan="1" rowspan="1">
+          <p/>
+        </td>
+      </tr>
+      <tr>
+        <td colspan="1" rowspan="1">
+          <p> 8</p>
+        </td>
+        <td colspan="1" rowspan="1">
+          <p>Oficiales de primera y segunda	</p>
+        </td>
+        <td colspan="1" rowspan="1">
+          <p>19,95</p>
+        </td>
+        <td colspan="1" rowspan="1">
+          <p>93,78</p>
+        </td>
+      </tr>
+      <tr>
+        <td colspan="1" rowspan="1">
+          <p> 9</p>
+        </td>
+        <td colspan="1" rowspan="1">
+          <p>Oficiales de tercera y Especialistas	</p>
+        </td>
+        <td colspan="1" rowspan="1">
+          <p>19,95</p>
+        </td>
+        <td colspan="1" rowspan="1">
+          <p>93,78</p>
+        </td>
+      </tr>
+      <tr>
+        <td colspan="1" rowspan="1">
+          <p>10</p>
+        </td>
+        <td colspan="1" rowspan="1">
+          <p>Peones	</p>
+        </td>
+        <td colspan="1" rowspan="1">
+          <p>19,95</p>
+        </td>
+        <td colspan="1" rowspan="1">
+          <p>93,78</p>
+        </td>
+      </tr>
+      <tr>
+        <td colspan="1" rowspan="1">
+          <p>11</p>
+        </td>
+        <td colspan="1" rowspan="1">
+          <p>Trabajadores menores de dieciocho años, cualquiera que sea su categoría profesional 	</p>
+        </td>
+        <td colspan="1" rowspan="1">
+          <p>19,95</p>
+        </td>
+        <td colspan="1" rowspan="1">
+          <p>93,78</p>
+        </td>
+      </tr>
+    </table>
+    <p class="ATEXTO_NORMAL">
+Artículo 4. Tipos de cotización.
+</p>
+    <p class="ATEXTO_BLANCO_4">
+A partir de 1 de enero de 2005, los tipos de cotización al Régimen General de la Seguridad Social serán los siguientes:
+1. Para las contingencias comunes, el 28,30 por 100, del que el 23,60 por 100 será a cargo de la empresa, y el 4,70 por 100 a cargo del trabajador.
+</p>
+    <p class="ATEXTO_NORMAL">
+2. Para las contingencias de accidentes de trabajo y enfermedades profesionales se aplicarán, reducidos en un 10 por 100, los porcentajes de la tarifa de primas aprobada por Real Decreto 2930/1979, de 29 de diciembre, siendo a cargo exclusivo de la empresa.
+</p>
+    <p class="RBF_SFRANySIG_ARTICULO">
+Artículo 5. Cotización adicional por horas extraordinarias.
+</p>
+    <p class="ATEXTO_NORMAL">
+Conforme a lo dispuesto en el artículo 100 de la Ley 2/2004, de 27 de diciembre, la remuneración que obtengan los trabajadores por el concepto de horas extraordinarias queda sujeta a una cotización adicional que no será computable a efectos de determinar la base reguladora de las prestaciones.
+La cotización adicional por las horas extraordinarias motivadas por fuerza mayor, se efectuará aplicando el tipo del 14,00 por 100, del que el 12,00 por 100 será a cargo de la empresa y el 2,00 por 100 a cargo del trabajador.
+La cotización adicional por las horas extraordinarias que no tengan la consideración referida en el párrafo anterior, se efectuará aplicando el tipo del 28,30 por 100; del que el 23,60 por 100 será a cargo de la empresa y el 4,70 por 100 a cargo del trabajador.
+</p>
+    <p class="RBF_SFRANySIG_ARTICULO">
+Artículo 6. Cotización durante las situaciones de incapacidad temporal, riesgo durante el embarazo y maternidad.
+</p>
+    <p class="ATEXTO_NORMAL">
+1. La obligación de cotizar permanece durante las situaciones de incapacidad temporal, riesgo durante el embarazo y de disfrute de los períodos de descanso por maternidad, aunque éstos supongan una causa de suspensión de la relación laboral.
+2. En las situaciones señaladas en el número anterior, la base de cotización aplicable para las contingencias comunes será la correspondiente al mes anterior al de la fecha de la incapacidad, situación de riesgo durante el embarazo o del inicio del disfrute de los períodos de descanso por maternidad.
+Para la aplicación de lo dispuesto en el párrafo anterior, se tendrán en cuenta las siguientes reglas:
+</p>
+    <p class="ATEXTO_BLANCO_4">
+Primera.-En el supuesto de remuneración que se satisfaga con carácter diario o cuando, teniendo dicho carácter, el trabajador no hubiere permanecido en alta en la empresa durante todo el mes natural anterior, el importe de la base de cotización de dicho mes se dividirá por el número de días a que se refiera la cotización. El cociente resultante será la base diaria de cotización, que se multiplicará por el número de días en que el trabajador permanezca en situación de incapacidad temporal, riesgo durante el embarazo o de disfrute de los períodos de descanso por maternidad para determinar la base de cotización durante dicha situación.
+</p>
+    <p class="ATEXTO_NORMAL">
+Segunda.-Cuando el trabajador tuviera remuneración mensual y hubiese permanecido en alta en la empresa durante todo el mes natural anterior al de la iniciación de dicha situación, la base de cotización de ese mes se dividirá por 30. Si no hubiera permanecido en alta en la empresa durante todo el mes natural anterior, el importe de la base de cotización de dicho mes se dividirá por el número de días a que se refiere la cotización. En ambos casos, el cociente resultante será la base diaria de cotización, que se multiplicará por 30, de permanecer todo el mes en la situación de incapacidad temporal, riesgo durante el embarazo o de disfrute de los períodos de descanso por maternidad, o por la diferencia existente entre dicha cifra y el número de días que realmente haya trabajado en dicho mes.
+Tercera.-Cuando el trabajador hubiera ingresado en la empresa en el mismo mes en que haya iniciado la situación de incapacidad temporal, riesgo durante el embarazo o de disfrute de los períodos de descanso por maternidad, se aplicará a ese mes lo establecido en las reglas precedentes.
+</p>
+    <p class="ATEXTO_BLANCO_4">
+3. Lo dispuesto en el número anterior será de aplicación para calcular la base de cotización, a efectos de las contingencias de accidentes de trabajo y enfermedades profesionales, durante las situaciones de incapacidad temporal, riesgo durante el embarazo y maternidad. No obstante, y a fin de determinar la cotización que por el concepto de horas extraordinarias corresponde efectuar, se tendrá en cuenta el promedio de las efectivamente realizadas y cotizadas durante el año inmediatamente anterior a la fecha de iniciación de dicha situación.
+</p>
+    <p class="ATEXTO_NORMAL">
+A tal efecto, el número de horas realizadas se dividirá por 12 ó 365, según que la remuneración del trabajador se satisfaga o no con carácter mensual.
+4. Salvo en los supuestos en que por disposición legal se establece lo contrario, en ningún caso la base de cotización por contingencias comunes, en las situaciones a que se refiere el presente artículo, podrá ser inferior a la base mínima vigente en cada momento correspondiente a la categoría profesional del trabajador. A tal efecto, el subsidio por incapacidad temporal, riesgo durante el embarazo o por maternidad se actualizará a partir de la fecha de entrada en vigor de la nueva base mínima de cotización.
+5. A efectos de la cotización por accidentes de trabajo y enfermedades profesionales, mientras el trabajador se encuentre en situación de incapacidad temporal, riesgo durante el embarazo o maternidad, las empresas podrán aplicar los porcentajes correspondientes al epígrafe 126 de la tarifa de primas vigente, cualquiera que fuese la categoría profesional y la actividad del trabajador.
+</p>
+    <p class="RBF_SFRANySIG_ARTICULO">
+Artículo 7. Cotización en la situación de alta sin percibo de remuneración.
+</p>
+    <p class="ATEXTO_NORMAL">
+1. Cuando el trabajador permanezca en alta en el Régimen General y se mantenga la obligación de cotizar conforme a lo dispuesto en el apartado 2 del artículo 106 del Texto Refundido de la Ley General de la Seguridad Social, sin que perciba remuneración computable, se tomará como base de cotización la mínima correspondiente al grupo de su categoría profesional. A efectos de cotización por las contingencias de accidentes de trabajo y enfermedades profesionales se tendrá en cuenta el tope mínimo de cotización establecido en el apartado 2 del artículo 2.
+2. Lo dispuesto en el número anterior no será de aplicación a las situaciones previstas en la Orden del Ministerio de Trabajo y Seguridad Social, de 27 de octubre de 1992.
+</p>
+    <p class="RBF_SFRANySIG_ARTICULO">
+Artículo 8. Base de cotización en la situación de desempleo protegido.
+</p>
+    <p class="ATEXTO_NORMAL">
+1. La base de cotización por contingencias comunes de aquellos trabajadores que se encuentren en situación legal de desempleo y por los que exista obligación de cotizar, será equivalente al promedio de las bases de los últimos seis meses de ocupación cotizada por dichas contingencias anteriores a la situación legal de desempleo o al momento en que cesó la obligación de cotizar.
+2. En los casos de suspensión y reducción de jornada, la base de cotización de dichos trabajadores, para las contingencias de accidentes de trabajo y enfermedades profesionales, será el promedio de las bases de los últimos seis meses de ocupación cotizada por tales conceptos anteriores a la situación legal de desempleo o al momento en que cesó la obligación de cotizar.
+3. La reanudación de la prestación por desempleo, en los supuestos de suspensión del derecho, supondrá la reanudación de la obligación de cotizar por la base de cotización correspondiente al momento del nacimiento del derecho.
+4. Cuando se hubiere extinguido el derecho a la prestación por desempleo y, en aplicación del apartado 3 del artículo 210 del Texto Refundido de la Ley General de la Seguridad Social, el trabajador opte por reabrir el derecho inicial por el período que le restaba y las bases y tipos que le correspondían, la base de cotización a la Seguridad Social, durante la percepción de dicha prestación, será la correspondiente al derecho inicial por el que opta.
+</p>
+    <p class="RBF_SFRANySIG_ARTICULO">
+Artículo 9. Cotización en la situación de pluriempleo.
+</p>
+    <p class="ATEXTO_NORMAL">
+1. Cuando el trabajador se encuentre en situación de pluriempleo se aplicarán las siguientes normas:
+</p>
+    <p class="ATEXTO_BLANCO_4">
+A) Para las contingencias comunes:
+Primera.-El tope máximo de las bases de cotización, establecido en 2.813,40 euros mensuales, se distribuirá entre todas las empresas en proporción a la remuneración abonada al trabajador en cada una de ellas.
+</p>
+    <p class="ATEXTO_NORMAL">
+Segunda.-Cada una de las empresas cotizará por los conceptos retributivos computables que satisfaga al trabajador, con el límite que corresponda a la fracción del tope máximo que se le asigne.
+Tercera.-La base mínima correspondiente al trabajador, según su categoría profesional, se distribuirá entre las distintas empresas y será aplicada para cada una de ellas en forma análoga a la señalada para el tope máximo. Si al trabajador le correspondieran diferentes bases mínimas de cotización por su clasificación laboral se tomará para su distribución la base mínima de superior cuantía.
+</p>
+    <p class="ATEXTO_BLANCO_6">
+B) Para las contingencias de accidentes de trabajo y enfermedades profesionales:
+</p>
+    <p class="ATEXTO_BLANCO_4">
+Primera.-El tope máximo de la base de cotización, establecido en 2.813,40 euros mensuales, se distribuirá entre todas las empresas en proporción a la remuneración abonada al trabajador en cada una de ellas.
+</p>
+    <p class="ATEXTO_NORMAL">
+Segunda.-El tope mínimo de cotización se distribuirá entre las distintas empresas y será aplicado para cada una de ellas, en forma análoga a la señalada para el tope máximo.
+Tercera.-La base de cotización será para cada empresa la que resulte conforme a lo señalado en el artículo 1, con los límites que se le hayan asignado, según las normas primera y segunda inmediatamente anteriores.
+</p>
+    <p class="ATEXTO_BLANCO_4">
+2. En el supuesto de que uno de los empleos conlleve la inclusión en el Régimen General de la Seguridad Social en los términos indicados en la disposición adicional octava de esta Orden, la distribución del tope máximo correspondiente a las contingencias de accidentes de trabajo y enfermedades profesionales sólo se efectuará al objeto de determinar las cuotas y demás conceptos de recaudación conjuntos con las mismas correspondientes a las contingencias comúnmente protegidas por ambas modalidades de inclusión.
+</p>
+    <p class="ATEXTO_NORMAL">
+A tal fin, se efectuará una doble distribución del tope máximo de cotización citado, una de ellas para determinar la cotización por accidentes de trabajo y enfermedades profesionales, así como para Formación Profesional, y la otra para determinar la cotización por Desempleo y para el Fondo de Garantía Salarial.
+3. Los prorrateos indicados en los números anteriores se llevarán a cabo, a petición de las empresas o trabajadores afectados o, en su caso, de oficio, por las Direcciones Provinciales de la Tesorería General de la Seguridad Social o Administraciones de la misma, con la salvedad prevista en el apartado 4 del presente artículo. La distribución así determinada tendrá efectos a partir de la liquidación de cuotas que corresponda al mes en que se acredite la existencia de la situación de pluriempleo, salvo que se trate de períodos en los que hubiera prescrito la obligación de cotizar.
+4. Las Direcciones Provinciales de la Tesorería General de la Seguridad Social o Administraciones de la misma, de oficio o a instancia del trabajador o empresario afectados, podrán rectificar la distribución entre las distintas empresas, efectuada conforme a lo dispuesto en el apartado 1, cuando de acuerdo con dicha distribución se produzcan desviaciones en las bases de cotización resultantes.
+</p>
+    <p class="RBF_SFRANySIG_ARTICULO">
+Artículo 10. Cotización de los representantes de comercio.
+</p>
+    <p class="ATEXTO_NORMAL">
+De conformidad con lo previsto en el artículo 100 de la Ley 2/2004, de 27 de diciembre, la base máxima de cotización por contingencias comunes aplicable a partir de 1 de enero de 2005, a los representantes de comercio, será de 2.813,40 euros mensuales.
+</p>
+    <p class="RBF_SFRANySIG_ARTICULO">
+Artículo 11. Cotización de los artistas.
+</p>
+    <p class="ATEXTO_NORMAL">
+1. Las bases máximas de cotización por contingencias comunes de los artistas serán, a partir de 1 de enero de 2005, las siguientes:
+</p>
+    <p class="ATEXTO_BLANCO_4">
+1.1 Trabajos de teatro, circo, música, variedades y folklore, incluidos los que se realicen para radio y televisión o mediante grabaciones:</p>
+    <table>
+      <tr>
+        <td colspan="1" rowspan="1">
+          <p>Categoría profesional</p>
+        </td>
+        <td colspan="1" rowspan="1">
+          <p>Grupo de cotización</p>
+        </td>
+        <td colspan="1" rowspan="1">
+          <p>Euros/mes</p>
+        </td>
+        <td colspan="" rowspan="">
+          <p/>
+        </td>
+      </tr>
+      <tr>
+        <td colspan="1" rowspan="1">
+          <p/>
+        </td>
+        <td colspan="1" rowspan="1">
+          <p/>
+        </td>
+        <td colspan="1" rowspan="1">
+          <p/>
+        </td>
+      </tr>
+      <tr>
+        <td colspan="1" rowspan="1">
+          <p>Directores, directores coreográficos, de escena y artísticos, primeros maestros directores    y presentadores de radio y televisión	.</p>
+        </td>
+        <td colspan="1" rowspan="1">
+          <p>1</p>
+        </td>
+        <td colspan="1" rowspan="1">
+          <p>2.813,40</p>
+        </td>
+      </tr>
+      <tr>
+        <td colspan="1" rowspan="1">
+          <p>Segundos y terceros maestros directores, primeros y segundos maestros su stitutos, y directores de orquesta.	.</p>
+        </td>
+        <td colspan="1" rowspan="1">
+          <p>2</p>
+        </td>
+        <td colspan="1" rowspan="1">
+          <p>2.813,40</p>
+        </td>
+      </tr>
+      <tr>
+        <td colspan="1" rowspan="1">
+          <p>Maestros coreográficos, maestros de coro, maestros apuntadores, directores de banda, regidores, apuntadores y locutores de radio y televisión	</p>
+        </td>
+        <td colspan="1" rowspan="1">
+          <p>3</p>
+        </td>
+        <td colspan="1" rowspan="1">
+          <p>2.813,40</p>
+        </td>
+      </tr>
+      <tr>
+        <td colspan="1" rowspan="1">
+          <p>Actores, cantantes líricos y de música ligera, caricatos, animadores de salas de fiesta, bailarines, músicos y artistas de circo, variedades y folklore	.</p>
+        </td>
+        <td colspan="1" rowspan="1">
+          <p>3</p>
+        </td>
+        <td colspan="1" rowspan="1">
+          <p>2.813,40</p>
+        </td>
+      </tr>
+      <tr>
+        <td colspan="1" rowspan="1">
+          <p>Adjuntos de dirección	.</p>
+        </td>
+        <td colspan="1" rowspan="1">
+          <p>5</p>
+        </td>
+        <td colspan="1" rowspan="1">
+          <p>2.813,40</p>
+        </td>
+      </tr>
+      <tr>
+        <td colspan="1" rowspan="1">
+          <p>Secretarios de dirección	.</p>
+        </td>
+        <td colspan="1" rowspan="1">
+          <p>7</p>
+        </td>
+        <td colspan="1" rowspan="1">
+          <p>2.813,40</p>
+        </td>
+      </tr>
+    </table>
+    <p class="ATEXTO_BLANCO_4">
+1.2 Trabajos de producción, doblaje o sincronización de películas (tanto en las modalidades de largometraje, cortometraje o publicidad) o para televisión:</p>
+    <table>
+      <tr>
+        <td colspan="1" rowspan="1">
+          <p>Categoría profesional</p>
+        </td>
+        <td colspan="1" rowspan="1">
+          <p>Grupo de cotización</p>
+        </td>
+        <td colspan="1" rowspan="1">
+          <p>Euros/mes</p>
+        </td>
+      </tr>
+      <tr>
+        <td colspan="1" rowspan="1">
+          <p/>
+        </td>
+        <td colspan="1" rowspan="1">
+          <p/>
+        </td>
+        <td colspan="1" rowspan="1">
+          <p/>
+        </td>
+      </tr>
+      <tr>
+        <td colspan="1" rowspan="1">
+          <p>Directores.	.</p>
+        </td>
+        <td colspan="1" rowspan="1">
+          <p>1</p>
+        </td>
+        <td colspan="1" rowspan="1">
+          <p>2.813,40</p>
+        </td>
+      </tr>
+      <tr>
+        <td colspan="1" rowspan="1">
+          <p>Directores de fotografía	.</p>
+        </td>
+        <td colspan="1" rowspan="1">
+          <p>2</p>
+        </td>
+        <td colspan="1" rowspan="1">
+          <p>2.813,40</p>
+        </td>
+      </tr>
+      <tr>
+        <td colspan="1" rowspan="1">
+          <p>Directores de producción y actores	.</p>
+        </td>
+        <td colspan="1" rowspan="1">
+          <p>3</p>
+        </td>
+        <td colspan="1" rowspan="1">
+          <p>2.813,40</p>
+        </td>
+      </tr>
+      <tr>
+        <td colspan="1" rowspan="1">
+          <p>Decoradores	.</p>
+        </td>
+        <td colspan="1" rowspan="1">
+          <p>4</p>
+        </td>
+        <td colspan="1" rowspan="1">
+          <p>2.813,40</p>
+        </td>
+      </tr>
+      <tr>
+        <td colspan="1" rowspan="1">
+          <p>Montadores, técnicos de doblaje, jefes técnicos y adaptadores de diálogo, segundos operadores, maquilladores, ayudantes técnicos, primer ayudante de producción, fotógrafo (foto fija), figurinistas, jefes de sonido y ayudantes de dirección	.</p>
+        </td>
+        <td colspan="1" rowspan="1">
+          <p>5</p>
+        </td>
+        <td colspan="1" rowspan="1">
+          <p>2.813,40</p>
+        </td>
+      </tr>
+      <tr>
+        <td colspan="1" rowspan="1">
+          <p> Ayudantes de operador, ayudantes maquilladores, segundos ayudantes de producción, secretarios de rodaje, ayudantes decoradores, peluqueros, ayudantes de peluquería, ayudantes de sonido, secretario de producción en rodaje, ayudantes de montaje, auxiliares de dirección, auxiliares de maquillador y auxiliares de producción, comparsería y figuración	.</p>
+        </td>
+        <td colspan="1" rowspan="1">
+          <p>7</p>
+        </td>
+        <td colspan="1" rowspan="1">
+          <p>2.813,40</p>
+        </td>
+      </tr>
+    </table>
+    <p class="ATEXTO_BLANCO_4">
+Conforme a lo previsto en el artículo 100, apartado dos, párrafo 5.a), de la Ley 2/2004, de 27 de diciembre, de Presupuestos Generales del Estado para el año 2005, así como en el apartado 4 del artículo 32 del Reglamento General sobre Cotización y Liquidación de otros Derechos de la Seguridad Social, el tope máximo de las bases de cotización en razón de las actividades realizadas por un artista, para una o varias empresas, tendrá carácter anual y se determinará por la elevación a cómputo anual de la base mensual máxima señalada.
+</p>
+    <p class="ATEXTO_NORMAL">
+2. Las bases de cotización a cuenta para determinar la cotización de los artistas, previstas en el párrafo b) del apartado 5 del artículo 32 del Reglamento General citado en el número anterior, serán, a partir de 1 de enero de 2005 y para todos los grupos de cotización, las siguientes:</p>
+    <table>
+      <tr>
+        <td colspan="1" rowspan="1">
+          <p>Retribuciones íntegras</p>
+        </td>
+        <td colspan="1" rowspan="1">
+          <p>Euros/día</p>
+        </td>
+        <td colspan="" rowspan="">
+          <p/>
+        </td>
+      </tr>
+      <tr>
+        <td colspan="1" rowspan="1">
+          <p/>
+        </td>
+        <td colspan="1" rowspan="1">
+          <p/>
+        </td>
+      </tr>
+      <tr>
+        <td colspan="1" rowspan="1">
+          <p>Hasta 318,00 euros 	</p>
+        </td>
+        <td colspan="1" rowspan="1">
+          <p>187,00</p>
+        </td>
+      </tr>
+      <tr>
+        <td colspan="1" rowspan="1">
+          <p>Entre 318,01 y 574,00 euros 	</p>
+        </td>
+        <td colspan="1" rowspan="1">
+          <p>235,00</p>
+        </td>
+      </tr>
+      <tr>
+        <td colspan="1" rowspan="1">
+          <p>Entre 574,01 y 957,00 euros 	</p>
+        </td>
+        <td colspan="1" rowspan="1">
+          <p>281,00</p>
+        </td>
+      </tr>
+      <tr>
+        <td colspan="1" rowspan="1">
+          <p>Mayor de 957,00 euros 	</p>
+        </td>
+        <td colspan="1" rowspan="1">
+          <p>376,00</p>
+        </td>
+      </tr>
+    </table>
+    <p class="ATEXTO_NORMAL">
+Artículo 12. Cotización de los profesionales taurinos.
+</p>
+    <p class="ATEXTO_BLANCO_4">
+1. De conformidad con lo dispuesto en el artículo 100 de la Ley 2/2004, de 27 de diciembre, de Presupuestos Generales del Estado para el año 2005, las bases máximas de cotización por contingencias comunes de los profesionales taurinos serán, a partir de 1 de enero de 2005, las siguientes:</p>
+    <table>
+      <tr>
+        <td colspan="1" rowspan="1">
+          <p>Categoría profesional</p>
+        </td>
+        <td colspan="1" rowspan="1">
+          <p>Grupo de cotización</p>
+        </td>
+        <td colspan="1" rowspan="1">
+          <p>Euros/mes</p>
+        </td>
+      </tr>
+      <tr>
+        <td colspan="1" rowspan="1">
+          <p/>
+        </td>
+        <td colspan="1" rowspan="1">
+          <p/>
+        </td>
+        <td colspan="1" rowspan="1">
+          <p/>
+        </td>
+      </tr>
+      <tr>
+        <td colspan="1" rowspan="1">
+          <p>Matadores de toros y rejoneadores, clasificados en los grupos «A» y «B» 	</p>
+        </td>
+        <td colspan="1" rowspan="1">
+          <p>1</p>
+        </td>
+        <td colspan="1" rowspan="1">
+          <p>2.813,40</p>
+        </td>
+      </tr>
+      <tr>
+        <td colspan="1" rowspan="1">
+          <p>Matadores de toros y rejoneadores, clasificados en el grupo «C»	</p>
+        </td>
+        <td colspan="1" rowspan="1">
+          <p>3</p>
+        </td>
+        <td colspan="1" rowspan="1">
+          <p>2.813,40</p>
+        </td>
+      </tr>
+      <tr>
+        <td colspan="1" rowspan="1">
+          <p>Picadores y banderilleros que acompañan a matadores de toros del grupo «A»	</p>
+        </td>
+        <td colspan="1" rowspan="1">
+          <p>2</p>
+        </td>
+        <td colspan="1" rowspan="1">
+          <p>2.813,40</p>
+        </td>
+      </tr>
+      <tr>
+        <td colspan="1" rowspan="1">
+          <p>Restantes picadores y banderilleros	</p>
+        </td>
+        <td colspan="1" rowspan="1">
+          <p>3</p>
+        </td>
+        <td colspan="1" rowspan="1">
+          <p>2.813,40</p>
+        </td>
+      </tr>
+      <tr>
+        <td colspan="1" rowspan="1">
+          <p>Mozos de estoque y ayudantes, puntilleros, novilleros y toreros cómicos	</p>
+        </td>
+        <td colspan="1" rowspan="1">
+          <p>7</p>
+        </td>
+        <td colspan="1" rowspan="1">
+          <p>2.813,40</p>
+        </td>
+      </tr>
+    </table>
+    <p class="ATEXTO_BLANCO_4">
+Conforme a lo previsto en el artículo 100, apartado dos, párrafo 6.a), de la Ley 2/2004, de 27 de diciembre, de Presupuestos Generales del Estado para el año 2005, y en el apartado 4 del artículo 33 del Reglamento General sobre Cotización y Liquidación de otros Derechos de la Seguridad Social, el tope máximo de las bases de cotización para los profesionales taurinos tendrá carácter anual y se determinará por la elevación a cómputo anual de la base mensual máxima señalada.
+2. Las bases de cotización para determinar las liquidaciones provisionales por los profesionales taurinos, previstas en el artículo 33, apartado 5, párrafo b), del Reglamento General sobre Cotización y Liquidación de otros Derechos de la Seguridad Social, serán, a partir de 1 de enero de 2005 y para cada grupo de cotización, las siguientes:</p>
+    <table>
+      <tr>
+        <td colspan="1" rowspan="1">
+          <p>Grupo de cotización</p>
+        </td>
+        <td colspan="1" rowspan="1">
+          <p>Euros/día</p>
+        </td>
+        <td colspan="" rowspan="">
+          <p/>
+        </td>
+      </tr>
+      <tr>
+        <td colspan="1" rowspan="1">
+          <p/>
+        </td>
+        <td colspan="1" rowspan="1">
+          <p/>
+        </td>
+      </tr>
+      <tr>
+        <td colspan="1" rowspan="1">
+          <p>1</p>
+        </td>
+        <td colspan="1" rowspan="1">
+          <p>871,00</p>
+        </td>
+      </tr>
+      <tr>
+        <td colspan="1" rowspan="1">
+          <p>2</p>
+        </td>
+        <td colspan="1" rowspan="1">
+          <p>800,00</p>
+        </td>
+      </tr>
+      <tr>
+        <td colspan="1" rowspan="1">
+          <p>3</p>
+        </td>
+        <td colspan="1" rowspan="1">
+          <p>599,00</p>
+        </td>
+      </tr>
+      <tr>
+        <td colspan="1" rowspan="1">
+          <p>7</p>
+        </td>
+        <td colspan="1" rowspan="1">
+          <p>358,00</p>
+        </td>
+      </tr>
+    </table>
+    <p class="ATEXTO_BLANCO_4">
+Sección 2.ª Régimen Especial Agrario
+</p>
+    <p class="RBF_SFRANySIG_ARTICULO">
+Artículo 13. Bases y tipos de cotización.
+</p>
+    <p class="ATEXTO_NORMAL">
+1. De conformidad con lo establecido en el artículo 100 de la Ley 2/2004, de 27 de diciembre, las bases mensuales y la cuota fija mensual resultante aplicables para los trabajadores por cuenta ajena, serán, a partir de 1 de enero de 2005, las siguientes:</p>
+    <table>
+      <tr>
+        <td colspan="1" rowspan="1">
+          <p>Grupo de</p>
+          <p>cotización</p>
+        </td>
+        <td colspan="1" rowspan="1">
+          <p>Categorías profesionales</p>
+        </td>
+        <td colspan="1" rowspan="1">
+          <p>Bases</p>
+          <p>de cotiación</p>
+          <p>-</p>
+          <p>Euros/mes</p>
+        </td>
+        <td colspan="1" rowspan="1">
+          <p>Cuota</p>
+          <p>fija</p>
+          <p>-</p>
+          <p>Euros/mes</p>
+        </td>
+      </tr>
+      <tr>
+        <td colspan="1" rowspan="1">
+          <p/>
+        </td>
+        <td colspan="1" rowspan="1">
+          <p/>
+        </td>
+        <td colspan="1" rowspan="1">
+          <p/>
+        </td>
+        <td colspan="1" rowspan="1">
+          <p/>
+        </td>
+      </tr>
+      <tr>
+        <td colspan="1" rowspan="1">
+          <p>1</p>
+        </td>
+        <td colspan="1" rowspan="1">
+          <p>Ingenieros y Licenciados. Personal de alta dirección no incluido en el artículo 1.3.c) del Estatuto de los Trabajadores	</p>
+        </td>
+        <td colspan="1" rowspan="1">
+          <p>855,30</p>
+        </td>
+        <td colspan="1" rowspan="1">
+          <p>98,36</p>
+        </td>
+      </tr>
+      <tr>
+        <td colspan="1" rowspan="1">
+          <p>2</p>
+        </td>
+        <td colspan="1" rowspan="1">
+          <p>Ingenieros Técnicos, Peritos y Ayudantes Titulados	</p>
+        </td>
+        <td colspan="1" rowspan="1">
+          <p>709,20</p>
+        </td>
+        <td colspan="1" rowspan="1">
+          <p>81,56</p>
+        </td>
+      </tr>
+      <tr>
+        <td colspan="1" rowspan="1">
+          <p>3</p>
+        </td>
+        <td colspan="1" rowspan="1">
+          <p>Jefes Administrativos y de Taller	</p>
+        </td>
+        <td colspan="1" rowspan="1">
+          <p>616,80</p>
+        </td>
+        <td colspan="1" rowspan="1">
+          <p>70,93</p>
+        </td>
+      </tr>
+      <tr>
+        <td colspan="1" rowspan="1">
+          <p>4</p>
+        </td>
+        <td colspan="1" rowspan="1">
+          <p>Ayudantes no Titulados	</p>
+        </td>
+        <td colspan="1" rowspan="1">
+          <p>598,50</p>
+        </td>
+        <td colspan="1" rowspan="1">
+          <p>68,83</p>
+        </td>
+      </tr>
+      <tr>
+        <td colspan="1" rowspan="1">
+          <p>5</p>
+        </td>
+        <td colspan="1" rowspan="1">
+          <p>Oficiales Administrativos	</p>
+        </td>
+        <td colspan="1" rowspan="1">
+          <p>598,50</p>
+        </td>
+        <td colspan="1" rowspan="1">
+          <p>68,83</p>
+        </td>
+      </tr>
+      <tr>
+        <td colspan="1" rowspan="1">
+          <p>6</p>
+        </td>
+        <td colspan="1" rowspan="1">
+          <p>Subalternos	</p>
+        </td>
+        <td colspan="1" rowspan="1">
+          <p>598,50</p>
+        </td>
+        <td colspan="1" rowspan="1">
+          <p>68,83</p>
+        </td>
+      </tr>
+      <tr>
+        <td colspan="1" rowspan="1">
+          <p>7</p>
+        </td>
+        <td colspan="1" rowspan="1">
+          <p>Auxiliares Administrativos	</p>
+        </td>
+        <td colspan="1" rowspan="1">
+          <p>598,50</p>
+        </td>
+        <td colspan="1" rowspan="1">
+          <p>68,83</p>
+        </td>
+      </tr>
+      <tr>
+        <td colspan="1" rowspan="1">
+          <p>8</p>
+        </td>
+        <td colspan="1" rowspan="1">
+          <p>Oficiales de primera y segunda	</p>
+        </td>
+        <td colspan="1" rowspan="1">
+          <p>598,50</p>
+        </td>
+        <td colspan="1" rowspan="1">
+          <p>68,83</p>
+        </td>
+      </tr>
+      <tr>
+        <td colspan="1" rowspan="1">
+          <p>9</p>
+        </td>
+        <td colspan="1" rowspan="1">
+          <p>Oficiales de tercera y Especialistas	</p>
+        </td>
+        <td colspan="1" rowspan="1">
+          <p>598,50</p>
+        </td>
+        <td colspan="1" rowspan="1">
+          <p>68,83</p>
+        </td>
+      </tr>
+      <tr>
+        <td colspan="1" rowspan="1">
+          <p>10</p>
+        </td>
+        <td colspan="1" rowspan="1">
+          <p>Trabajadores mayores de dieciocho años no cualificados	</p>
+        </td>
+        <td colspan="1" rowspan="1">
+          <p>598,50</p>
+        </td>
+        <td colspan="1" rowspan="1">
+          <p>68,83</p>
+        </td>
+      </tr>
+      <tr>
+        <td colspan="1" rowspan="1">
+          <p>11</p>
+        </td>
+        <td colspan="1" rowspan="1">
+          <p>Trabajadores menores de dieciocho años, cualquiera que sea su categoría profesional</p>
+        </td>
+        <td colspan="1" rowspan="1">
+          <p>598,50</p>
+        </td>
+        <td colspan="1" rowspan="1">
+          <p>68,83</p>
+        </td>
+      </tr>
+    </table>
+    <p class="ATEXTO_NORMAL">
+2. Durante el año 2005, el tipo de cotización respecto a los trabajadores por cuenta ajena será el 11,50 por 100.
+3. Las bases diarias de cotización por jornadas reales, correspondientes a cada uno de los grupos de trabajadores que realicen labores agrarias por cuenta ajena serán, a partir de 1 de enero de 2005, las siguientes:</p>
+    <table>
+      <tr>
+        <td colspan="1" rowspan="1">
+          <p>Grupo de</p>
+          <p>cotización</p>
+        </td>
+        <td colspan="1" rowspan="1">
+          <p>Categorías profesionales</p>
+        </td>
+        <td colspan="1" rowspan="1">
+          <p>Base diaria</p>
+          <p>de cotización</p>
+          <p>-</p>
+          <p>Euros</p>
+          <p/>
+        </td>
+        <td colspan="" rowspan="">
+          <p/>
+        </td>
+      </tr>
+      <tr>
+        <td colspan="1" rowspan="1">
+          <p/>
+        </td>
+        <td colspan="1" rowspan="1">
+          <p/>
+        </td>
+        <td colspan="1" rowspan="1">
+          <p/>
+        </td>
+      </tr>
+      <tr>
+        <td colspan="1" rowspan="1">
+          <p>1</p>
+        </td>
+        <td colspan="1" rowspan="1">
+          <p>Ingenieros y Licenciados. Personal de alta dirección no incluido en el artículo 1.3.c) del Estatuto de los Trabajadores	</p>
+        </td>
+        <td colspan="1" rowspan="1">
+          <p>38,03</p>
+        </td>
+      </tr>
+      <tr>
+        <td colspan="1" rowspan="1">
+          <p>2</p>
+        </td>
+        <td colspan="1" rowspan="1">
+          <p>Ingenieros Técnicos, Peritos y Ayudantes Titulados	</p>
+        </td>
+        <td colspan="1" rowspan="1">
+          <p>31,54</p>
+        </td>
+      </tr>
+      <tr>
+        <td colspan="1" rowspan="1">
+          <p>3</p>
+        </td>
+        <td colspan="1" rowspan="1">
+          <p>Jefes Administrativos y de Taller	</p>
+        </td>
+        <td colspan="1" rowspan="1">
+          <p>27,43</p>
+        </td>
+      </tr>
+      <tr>
+        <td colspan="1" rowspan="1">
+          <p>4</p>
+        </td>
+        <td colspan="1" rowspan="1">
+          <p>Ayudantes no Titulados	</p>
+        </td>
+        <td colspan="1" rowspan="1">
+          <p>25,98</p>
+        </td>
+      </tr>
+      <tr>
+        <td colspan="1" rowspan="1">
+          <p>5</p>
+        </td>
+        <td colspan="1" rowspan="1">
+          <p>Oficiales Administrativos	</p>
+        </td>
+        <td colspan="1" rowspan="1">
+          <p>25,98</p>
+        </td>
+      </tr>
+      <tr>
+        <td colspan="1" rowspan="1">
+          <p>6</p>
+        </td>
+        <td colspan="1" rowspan="1">
+          <p>Subalternos	</p>
+        </td>
+        <td colspan="1" rowspan="1">
+          <p>25,98</p>
+        </td>
+      </tr>
+      <tr>
+        <td colspan="1" rowspan="1">
+          <p>7</p>
+        </td>
+        <td colspan="1" rowspan="1">
+          <p>Auxiliares Administrativos	</p>
+        </td>
+        <td colspan="1" rowspan="1">
+          <p>25,98</p>
+        </td>
+      </tr>
+      <tr>
+        <td colspan="1" rowspan="1">
+          <p>8</p>
+        </td>
+        <td colspan="1" rowspan="1">
+          <p>Oficiales de primera y segunda	</p>
+        </td>
+        <td colspan="1" rowspan="1">
+          <p>25,98</p>
+        </td>
+      </tr>
+      <tr>
+        <td colspan="1" rowspan="1">
+          <p>9</p>
+        </td>
+        <td colspan="1" rowspan="1">
+          <p>Oficiales de tercera y Especialistas 	</p>
+        </td>
+        <td colspan="1" rowspan="1">
+          <p>25,98</p>
+        </td>
+      </tr>
+      <tr>
+        <td colspan="1" rowspan="1">
+          <p>10</p>
+        </td>
+        <td colspan="1" rowspan="1">
+          <p>Trabajadores mayores de dieciocho años no cualificados	</p>
+        </td>
+        <td colspan="1" rowspan="1">
+          <p>25,98</p>
+        </td>
+      </tr>
+      <tr>
+        <td colspan="1" rowspan="1">
+          <p>11</p>
+        </td>
+        <td colspan="1" rowspan="1">
+          <p>Trabajadores menores de dieciocho años, cualquiera que sea su categoría profesional	</p>
+        </td>
+        <td colspan="1" rowspan="1">
+          <p>25,98</p>
+        </td>
+      </tr>
+    </table>
+    <p class="ATEXTO_NORMAL">
+La cotización por cada jornada real se obtendrá aplicando el 15,50 por 100 a la base de cotización señalada en el cuadro anterior.
+4. En la cotización por accidentes de trabajo y enfermedades profesionales se estará a lo establecido en el Real Decreto 2930/1979, de 29 de diciembre.
+No obstante, a las empresas que con anterioridad al 26 de enero de 1996 vinieran cotizando por la modalidad de cuotas por hectáreas, les resultará de aplicación durante el año 2005 una reducción del 40 por 100 en los tipos establecidos en el citado Real Decreto.
+5. A partir de 1 de enero de 2005, la cotización de los trabajadores por cuenta propia a los que sea de aplicación el régimen de cotización previsto en la disposición adicional trigésima sexta del Texto Refundido de la Ley General de la Seguridad Social, se efectuará en los siguientes términos:
+</p>
+    <p class="ATEXTO_BLANCO_4">
+La base máxima de cotización será de 2.813,40 euros mensuales.
+</p>
+    <p class="ATEXTO_NORMAL">
+La base mínima de cotización será de 770,40 euros mensuales.
+El tipo de cotización durante el año 2005 será el 17,80 por 100.
+</p>
+    <p class="ATEXTO_BLANCO_4">
+La base de cotización de los trabajadores por cuenta propia que, a 1 de enero de 2005, tengan una edad inferior a 50 años, será la elegida por ellos dentro de las bases máxima y mínima.
+</p>
+    <p class="ATEXTO_NORMAL">
+La elección de la base de cotización por los trabajadores por cuenta propia que, a 1 de enero de 2005, tuvieran 50 o más años cumplidos, estará limitada a la cuantía de 1.444,20 euros mensuales.
+La cotización, a efectos de contingencias profesionales, se llevará a cabo aplicando a la base de cotización el 0,60 por 100.
+La cotización respecto a la mejora voluntaria de la incapacidad temporal de aquellos trabajadores acogidos a la misma, se efectuará aplicando a la base de cotización el tipo del 3,95 por 100, del que el 3,30 por 100 corresponderá a contingencias comunes y el 0,65 por 100 a contingencias profesionales.
+Dichas cuotas se ingresarán conjuntamente con las obligatorias.
+6. A partir de 1 de enero de 2005, la cotización de los trabajadores por cuenta propia incluidos en el Régimen Especial Agrario con anterioridad al 1 de enero de 2004, que no se hubiesen acogido al régimen de cotización a que se refiere el apartado anterior, se determinará conforme a lo siguiente:
+</p>
+    <p class="ATEXTO_BLANCO_4">
+Base de cotización: 608,70 euros mensuales.
+</p>
+    <p class="ATEXTO_NORMAL">
+Tipo de cotización: 18,75 por 100.
+Cuota fija mensual: 114,13 euros mensuales.
+</p>
+    <p class="ATEXTO_BLANCO_4">
+La cuota fija mensual para la cobertura de las contingencias de incapacidad permanente y muerte y supervivencia derivadas de accidentes de trabajo y enfermedades profesionales será, a partir de 1 de enero de 2005, de 6,09 euros.
+</p>
+    <p class="ATEXTO_NORMAL">
+Los trabajadores acogidos a la mejora voluntaria de la incapacidad temporal, abonarán mensualmente, y a partir de 1 de enero de 2005, una cuota de 22,52 euros, resultantes de aplicar a la base de cotización el tipo del 3,70 por 100 por enfermedad común y accidente no laboral, más otra de 3,96 euros, correspondiente al 0,65 por 100 sobre dicha base, por accidentes de trabajo y enfermedades profesionales.
+Dichas cuotas se ingresarán conjuntamente con las obligatorias.
+</p>
+    <p class="RHC_SECCION_VERSALITAS">
+Sección 3.ª Régimen Especial de los  Trabajadores por Cuenta Propia o Autónomos
+</p>
+    <p class="RBF_SFRANySIG_ARTICULO">
+Artículo 14. Bases y tipos de cotización.
+</p>
+    <p class="ATEXTO_NORMAL">
+A partir de 1 de enero de 2005, las bases y el tipo de cotización por contingencias comunes a este Régimen Especial serán los siguientes:
+</p>
+    <p class="ATEXTO_BLANCO_4">
+1. Tipo de cotización: el 29,80 por 100: No obstante, cuando el trabajador por cuenta propia o autónomo haya optado por no acogerse a la cobertura de la protección por incapacidad temporal, el tipo de cotización será el 26,50 por 100.
+</p>
+    <p class="ATEXTO_NORMAL">
+2. Bases de cotización:
+</p>
+    <p class="ATEXTO_BLANCO_4">
+2.1 Base mínima de cotización: 770,40 euros mensuales.
+</p>
+    <p class="ATEXTO_NORMAL">
+2.2 Base máxima de cotización: 2.813,40 euros mensuales.
+</p>
+    <p class="ATEXTO_BLANCO_4">
+3. La base de cotización para los trabajadores que, a 1 de enero de 2005, sean menores de cincuenta años de edad, será la elegida por éstos, dentro de los límites comprendidos entre las bases mínima y máxima.
+</p>
+    <p class="ATEXTO_NORMAL">
+4. Los trabajadores cuya alta en el Régimen Especial de la Seguridad Social de los Trabajadores por Cuenta Propia o Autónomos se haya practicado de oficio, como consecuencia, a su vez, de una baja de oficio en el Régimen General de la Seguridad Social o en otro Régimen de trabajadores por cuenta ajena, podrán optar, cualquiera que sea su edad en el momento de causar alta, entre mantener la base de cotización por la que venían cotizando en el Régimen en que causaron baja, o elegir una base de cotización aplicando las reglas generales previstas, a tales efectos, en aquel Régimen Especial.
+5. Sin perjuicio de lo establecido en el apartado anterior, y de conformidad con lo establecido en el artículo 100 de la Ley 2/2004, de 27 de diciembre, los trabajadores que, a 1 de enero de 2005, tengan cumplida la edad de cincuenta o más años podrán elegir una base comprendida entre las cuantías de 781,90 y 1.465,60 euros mensuales, salvo que se trate del cónyuge supérstite del titular del negocio que, como consecuencia del fallecimiento de éste, haya tenido que ponerse al frente del mismo y darse de alta en este Régimen Especial con 45 o más años de edad, en cuyo caso la elección de bases estará comprendida entre las cuantías de 770,40 y 1.465,50 euros mensuales.
+No obstante, los trabajadores autónomos que con anterioridad vinieran cotizando por una base de cuantía superior en cualquiera de los Regímenes de la Seguridad Social durante cinco o más años, podrán mantener durante 2005 la base de cotización del año 2004 incrementada en un porcentaje comprendido entre los que haya aumentado la base mínima y la máxima de cotización de este Régimen Especial. A tales efectos se tomará en consideración el promedio de las bases de cotización por las que tales trabajadores hubieran venido cotizando en cualquiera de los Regímenes de la Seguridad Social durante el año 2004.
+6. En los supuestos de trabajadores de 30 o menos años de edad, o de mujeres de 45 o más años de edad, dados de alta en este Régimen Especial en los términos establecidos en la disposición adicional trigésima quinta del Texto Refundido de la Ley General de la Seguridad Social, en la redacción anterior a la entrada en vigor de la Ley 2/2004, de 27de diciembre, la base de cotización será la elegida por ellos entre las cuantías siguientes: 598,50 y 2.813,40 euros mensuales, excepto en el supuesto en que sean de aplicación los límites a que se refiere el apartado anterior.
+7. Para las contingencias de accidentes de trabajo y enfermedades profesionales se aplicarán los porcentajes de la tarifa de primas incluida en el anejo 2 del Real Decreto 2930/1979, de 29 de diciembre, en la redacción dada al mismo por el artículo séptimo de la Ley 36/2003, de 11 de noviembre, de medidas de reforma económica, sobre la misma base de cotización elegida por los interesados para contingencias comunes.
+8. Si la cantidad resultante a que se refieren los apartados anteriores fuese superior a la base máxima de cotización o inferior a la base mínima, fijadas en el apartado 2 de este artículo, se tomará la base máxima o mínima, respectivamente, con la excepción, en cuanto a esta última, de los supuestos a que se refieren los apartados 5 y 6 de este artículo.
+</p>
+    <p class="RHC_SECCION_VERSALITAS">
+Sección 4.ª Régimen Especial de los  Empleados de Hogar
+</p>
+    <p class="RBF_SFRANySIG_ARTICULO">
+Artículo 15. Base y tipo de cotización.
+</p>
+    <p class="ATEXTO_NORMAL">
+El tipo y la base de cotización a este Régimen Especial de la Seguridad Social serán, a partir de 1 de enero de 2005, los siguientes:
+</p>
+    <p class="ATEXTO_BLANCO_4">
+Base de cotización: 598,50 euros mensuales.
+</p>
+    <p class="ATEXTO_NORMAL">
+Tipo de cotización: 22,00 por 100.
+</p>
+    <p class="ATEXTO_BLANCO_4">
+Cuando, de conformidad con la normativa vigente, proceda la distribución del tipo de cotización señalado anteriormente, ésta se realizará de la siguiente forma: a cargo del empleador el 18,30 por 100 y del empleado de hogar el 3,70 por 100. Cuando el empleado de hogar preste sus servicios con carácter parcial o discontinuo a uno o más empleadores, será de su exclusivo cargo el tipo de cotización señalado anteriormente.
+</p>
+    <p class="RHC_SECCION_VERSALITAS">
+Sección 5.ª Régimen Especial de la Seguridad Social de los Trabajadores del Mar
+</p>
+    <p class="RBF_SFRANySIG_ARTICULO">
+Artículo 16. Normas aplicables.
+</p>
+    <p class="ATEXTO_NORMAL">
+1. De conformidad con lo establecido en el artículo 100, apartado seis, de la Ley 2/2004, de 27 de diciembre, lo previsto en la Sección 1.ª de este capítulo será de aplicación al Régimen Especial de la Seguridad Social de los Trabajadores del Mar, sin perjuicio, en su caso y para la cotización por contingencias comunes, de lo dispuesto en la Orden de 22 de noviembre de 1974, y de lo establecido para la cotización de los trabajadores incluidos en los grupos segundo y tercero, a los que se refiere el artículo 19.6 del Texto Refundido de las Leyes 116/1969, de 30 de diciembre, y 24/1972, de 21 de junio, aprobado por Decreto 2864/1974, de 30 de agosto.
+2. A partir de 1 de enero de 2005 el tipo de cotización por contingencias comunes de los trabajadores por cuenta propia será el 29,80 por 100.
+</p>
+    <p class="RHC_SECCION_VERSALITAS">
+Sección 6.ª Coeficientes reductores de la cotización aplicables a las empresas excluidas de alguna contingencia y a las empresas colaboradoras
+</p>
+    <p class="RBF_SFRANySIG_ARTICULO">
+Artículo 17. Coeficientes aplicables a las empresas excluidas de alguna contingencia.
+</p>
+    <p class="ATEXTO_NORMAL">
+Desde el 1 de enero de 2005, los coeficientes reductores que han de aplicarse a las cuotas devengadas por las empresas excluidas de alguna contingencia serán los siguientes:
+</p>
+    <p class="ATEXTO_BLANCO_4">
+a) En las empresas excluidas de las contingencias de jubilación y de incapacidad permanente y muerte y supervivencia, derivadas de enfermedad común y accidente no laboral, se aplicará el coeficiente 0,80, correspondiendo el 0,67 a la cuota empresarial, y el 0,13 a la cuota del trabajador.
+</p>
+    <p class="ATEXTO_NORMAL">
+b) En las empresas excluidas de la contingencia de incapacidad temporal derivada de enfermedad común o accidente no laboral, se aplicará el coeficiente 0,055, correspondiendo el 0,046 a la cuota empresarial, y el 0,009 a la cuota del trabajador.
+c) En las empresas excluidas de la contingencia de asistencia sanitaria por enfermedad común, riesgo durante el embarazo, maternidad y accidente no laboral, se aplicará el coeficiente 0,063, correspondiendo el 0,053 a la cuota empresarial y el 0,010 a la cuota a cargo del trabajador.
+d) En las empresas excluidas de la contingencia de asistencia sanitaria en las que, asimismo, se asuman los gastos derivados de la prestación farmacéutica, se reducirá, además de los coeficientes anteriores, el 0,015 de la cuota de la empresa, y el 0,003 de la cuota a cargo del trabajador.
+</p>
+    <p class="RBF_SFRANySIG_ARTICULO">
+Artículo 18. Coeficientes aplicables a las empresas autorizadas a colaborar voluntariamente en la gestión de la Seguridad Social.
+</p>
+    <p class="ATEXTO_NORMAL">
+De acuerdo con lo establecido en los artículos 9 y 15 ter, apartado 2, de la Orden Ministerial de 25 de noviembre de 1966, por la que se regula la colaboración de las empresas en la gestión del Régimen General de la Seguridad Social, desde el día 1 de enero de 2005, el coeficiente reductor aplicable a las empresas autorizadas para colaborar voluntariamente en la gestión de la prestación económica de incapacidad temporal derivada de enfermedad común o accidente no laboral, en las modalidades previstas en el artículo 77.1, párrafos b) y d), de la Ley General de la Seguridad Social, será el 0,055 sobre la cuota que les correspondería satisfacer de no existir la colaboración.
+</p>
+    <p class="RBF_SFRANySIG_ARTICULO">
+Artículo 19. Aplicación de los coeficientes reductores.
+</p>
+    <p class="ATEXTO_NORMAL">
+El importe a deducir de la cotización en los supuestos referidos en los artículos anteriores, se determinará multiplicando por los coeficientes señalados o suma de los mismos, en su caso, la cuota íntegra resultante de aplicar el tipo único vigente a las correspondientes bases de cotización.
+</p>
+    <p class="RHC_SECCION_VERSALITAS">
+Sección 7.ª Financiación de las funciones y actividades atribuidas a las Mutuas de Accidentes de Trabajo y Enfermedades Profesionales de la Seguridad Social en relación con la cobertura de la prestación económica de incapacidad temporal
+</p>
+    <p class="RBF_SFRANySIG_ARTICULO">
+Artículo 20. Determinación de la fracción de cuota.
+</p>
+    <p class="ATEXTO_NORMAL">
+1. La financiación de las funciones y actividades atribuidas a las Mutuas de Accidentes de Trabajo y Enfermedades Profesionales de la Seguridad Social para la gestión de la prestación económica por incapacidad temporal derivada de contingencias comunes a favor de los trabajadores de las empresas asociadas que hayan optado por formalizar la cobertura con las mismas, se efectuará durante el año 2005 mediante la fracción de cuota a que se refiere el artículo 71.2 del Reglamento General de Colaboración, aprobado por Real Decreto 1993/1995, de 7 de diciembre, en los siguientes términos:
+</p>
+    <p class="ATEXTO_BLANCO_4">
+Con carácter general, mediante la aplicación del coeficiente del 0,059 sobre la cuota íntegra obtenida por dichas empresas como resultado de aplicar el tipo único vigente de cotización por contingencias comunes a las correspondientes bases de cotización.
+</p>
+    <p class="ATEXTO_NORMAL">
+Mediante la transferencia por la Tesorería General de la Seguridad Social del importe que se autorice hasta el límite resultante de aplicar un coeficiente adicional del 0,003 a las cuotas íntegras obtenidas por el conjunto de las empresas asociadas a las Mutuas que cubran las expresadas contingencias comunes, a favor de aquellas Mutuas que acrediten la insuficiencia financiera del coeficiente general en base a circunstancias estructurales, previa autorización de la Dirección General de Ordenación de la Seguridad Social, en los términos y condiciones que establezca la misma.
+</p>
+    <p class="ATEXTO_BLANCO_4">
+2. La fracción de cuota prevista en el artículo 76.2 del Reglamento de colaboración citado en el número anterior, que deben percibir las Mutuas de Accidentes de Trabajo y Enfermedades Profesionales de la Seguridad Social para la financiación de la cobertura de la prestación económica por incapacidad temporal de los trabajadores incluidos en el Régimen Especial de los Trabajadores por Cuenta Propia o Autónomos y de los trabajadores por cuenta propia incluidos en el Régimen Especial Agrario de la Seguridad Social, se fija para el ejercicio del año 2005:
+En el Régimen Especial de los Trabajadores por Cuenta Propia o Autónomos, en el resultado de aplicar el tipo del 3,30 por 100 a la correspondiente base de cotización.
+</p>
+    <p class="ATEXTO_NORMAL">
+En el Régimen Especial Agrario de la Seguridad Social, el resultado de aplicar a las correspondientes bases de cotización el tipo del 3,30 por 100, en el supuesto de trabajadores a los que sea de aplicación el apartado 5 del artículo 13 de esta Orden, y el tipo del 3,70 por 100 en los supuestos a que se refiere el apartado 6 del mismo precepto.
+</p>
+    <p class="RHC_SECCION_VERSALITAS">
+Sección 8.ª Coeficientes aplicables para determinar la cotización en los supuestos de convenio especial y otras situaciones asimiladas a la de alta
+</p>
+    <p class="RBF_SFRANySIG_ARTICULO">
+Artículo 21. Coeficientes aplicables.
+</p>
+    <p class="ATEXTO_NORMAL">
+En el Convenio Especial y otras situaciones asimiladas a la de alta, se aplicarán, a partir de 1 de enero de 2005, los siguientes coeficientes:
+</p>
+    <p class="ATEXTO_BLANCO_4">
+a) Cuando el Convenio Especial tenga por objeto la cobertura de todas las prestaciones derivadas de contingencias comunes a excepción de los subsidios por incapacidad temporal, riesgo durante el embarazo y maternidad, el 0,94.
+</p>
+    <p class="ATEXTO_NORMAL">
+b) Cuando el Convenio Especial se hubiera suscrito con anterioridad a 1 de enero de 1998 y tenga por objeto la cobertura de las prestaciones de jubilación, incapacidad permanente y muerte y supervivencia, derivadas de contingencias comunes, y servicios sociales, el 0,77.
+c) En los supuestos de Convenio Especial suscrito con anterioridad a 1 de enero de 1998 por trabajadores contratados a tiempo parcial y por trabajadores que reduzcan la jornada por cuidado de menor, minusválido o familiar, el 0,77. Si el Convenio Especial se hubiera suscrito con posterioridad a 1 de enero de 1998, en los indicados supuestos o durante la situación de alta especial motivada por huelga legal o cierre patronal, el 0,94.
+d) En los supuestos de trabajadores perceptores del subsidio de desempleo, con derecho a cotización por la contingencia de jubilación, que suscriban el Convenio Especial regulado por el artículo 24 de la Orden TAS/2865/2003, de 13 de octubre:
+</p>
+    <p class="ATEXTO_BLANCO_4">
+por la totalidad de la base de cotización elegida por el interesado, para la cobertura de las contingencias de incapacidad permanente, muerte y supervivencia, el 0,29.
+</p>
+    <p class="ATEXTO_NORMAL">
+por la diferencia entre dicha base de cotización elegida y aquélla por la que cotice en cada momento el Servicio Público de Empleo Estatal, para la cobertura de la contingencia de jubilación, el 0,56.
+</p>
+    <p class="ATEXTO_BLANCO_4">
+Si el Convenio Especial se hubiera suscrito con anterioridad a 1 de enero de 1998, o trajera su causa de Expedientes de Regulación de Empleo autorizados con anterioridad a esa misma fecha, se aplicarán los siguientes coeficientes:
+por la totalidad de la base de cotización elegida por el interesado, para la cobertura de las contingencias de incapacidad permanente, muerte y supervivencia, el 0,33.
+</p>
+    <p class="ATEXTO_NORMAL">
+por la diferencia entre dicha base de cotización elegida y aquélla por la que cotice en cada momento el Servicio Público de Empleo Estatal, para la cobertura de la contingencia de jubilación, el 0,40.
+</p>
+    <p class="ATEXTO_BLANCO_4">
+e) En los Convenios Especiales regulados por el Real Decreto 2805/1979, de 7 de diciembre, sobre inclusión en el Régimen General de la Seguridad Social de los españoles no residentes en territorio nacional que ostenten la condición de funcionarios o empleados de organizaciones internacionales intergubernamentales, cuando se hubieren suscrito antes de 1 de enero de 2000 se aplicará el 0,77. A los suscritos con posterioridad a dicha fecha, les será de aplicación el coeficiente 0,94.
+</p>
+    <p class="ATEXTO_NORMAL">
+f) En los supuestos de Convenio Especial suscrito por quienes pasen a prestar servicios en la Administración de la Unión Europea para la cobertura de las prestaciones por incapacidad permanente, el 0,31.
+g) En los Convenios Especiales regulados por el Real Decreto 996/1986, de 25 de abril, por el que se regula la suscripción de Convenio Especial de emigrantes e hijos de emigrantes, se aplicará el coeficiente 0,77.
+</p>
+    <p class="RBF_SFRANySIG_ARTICULO">
+Artículo 22. Determinación de la cuota.
+</p>
+    <p class="ATEXTO_NORMAL">
+Para determinar la cotización en los supuestos señalados en el artículo anterior, se actuará de la siguiente forma:
+</p>
+    <p class="ATEXTO_BLANCO_4">
+a) Se calculará la cuota íntegra aplicando a la base de cotización que corresponda el tipo único de cotización vigente en el Régimen General.
+</p>
+    <p class="ATEXTO_NORMAL">
+b) El resultado obtenido se multiplicará por el coeficiente que en cada caso corresponda, constituyendo el producto que resulte la cuota a ingresar.
+</p>
+    <p class="RHC_SECCION_VERSALITAS">
+Sección 9.ª Cotización por asistencia sanitaria en supuestos especiales
+</p>
+    <p class="RBF_SFRANySIG_ARTICULO">
+Artículo 23. Determinación de las cuotas.
+</p>
+    <p class="ATEXTO_NORMAL">
+a) La cuota de asistencia médico-farmacéutica por enfermedad común que corresponde satisfacer a los colectivos ajenos y en aplicación de Convenios Internacionales, salvo las excepciones que pudieran contenerse en los mismos, será, a partir de 1 de enero de 2005, de 84,80 euros mensuales.
+La cuota por asistencia médico-farmacéutica por accidente de trabajo y enfermedad profesional, en los supuestos a que se refiere el párrafo anterior, se fija, a partir de 1 de enero de 2005, en 4,53 euros mensuales.
+La Tesorería General de la Seguridad Social aplicará a los conciertos en vigor y a los que se suscriban, a partir de 1 de enero de 2005, la cuota o fracción de cuota, en función de la prestación que en cada uno de ellos se establezca.
+La cuota fijada en los párrafos anteriores será de aplicación, a partir de 1 de enero de 2005, en los Convenios Especiales para la cobertura de la asistencia sanitaria a emigrantes trabajadores que retornen a territorio nacional y a sus familiares, previstos en el artículo 16 de la Orden TAS/2865/2003, de 13 de octubre, por la que se regula el Convenio Especial en el sistema de la Seguridad Social, en el Real Decreto 1564/1998, de 17 de julio, por el que se regula el Convenio Especial de asistencia sanitaria en favor de los trabajadores españoles que realizan una actividad por cuenta propia en el extranjero, y en el Real Decreto 1658/1998, de 24 de julio, por el que se regula el Convenio Especial en materia de asistencia sanitaria en el Régimen General de la Seguridad Social en favor de los españoles residentes en territorio nacional que ostenten la condición de funcionarios o empleados de Organizaciones internacionales intergubernamentales.
+b) A partir de 1 de enero de 2005, se fija en 43,18 euros mensuales, por beneficiario, la cuota en concepto de asistencia médico-farmacéutica y servicios sociales en los supuestos previstos en el Decreto 670/1976, de 5 de marzo; en la Ley 5/1979, de 18 de septiembre; en la Ley 35/1980, de 26 de junio; en la Ley 6/1982, de 29 de marzo; y en el Título II de la Ley 37/1984, de 22 de octubre; supuestos todos ellos a los que se refiere el artículo 54 de la Ley 37/1988, de 28 de diciembre, de Presupuestos Generales del Estado para 1989.
+c) La cuota que corresponde satisfacer en concepto de asistencia sanitaria, a favor de los trabajadores emigrantes y sus familiares residentes en el territorio nacional a que se refiere el Decreto 1075/1970, de 9 de abril, será, a partir de 1 de enero de 2005, de 54,39 euros, de la que el Ministerio de Trabajo y Asuntos Sociales se reintegrará, a cargo del trabajador, 8,25 euros.
+</p>
+    <p class="RHC_SECCION_VERSALITAS">
+Sección 10. Coeficientes aplicables para determinar las aportaciones a cargo de las Mutuas de Accidentes de Trabajo y Enfermedades Profesionales de la Seguridad Social y empresas colaboradoras para el sostenimiento de los Servicios Comunes y Sociales
+</p>
+    <p class="RBF_SFRANySIG_ARTICULO">
+Artículo 24. Coeficientes aplicables.
+</p>
+    <p class="ATEXTO_NORMAL">
+1. Las aportaciones de las Mutuas de Accidentes de Trabajo y Enfermedades Profesionales de la Seguridad Social al sostenimiento de los Servicios Comunes y Sociales de la Seguridad Social, a que se refiere el artículo 75 del Reglamento General sobre Cotización y Liquidación de otros Derechos de la Seguridad Social, aprobado por Real Decreto 2064/1995, de 22 de diciembre, se determinarán aplicando el coeficiente del 26,40 por 100.
+La Tesorería General de la Seguridad Social aplicará el coeficiente señalado en el apartado anterior sobre las cuotas ingresadas que correspondan a cada una de las Mutuas afectadas, una vez descontada la parte relativa al reaseguro obligatorio.
+2. Se fija en el 31,30 por 100 el coeficiente para determinar la cantidad que deben ingresar las empresas autorizadas a colaborar en la gestión de la asistencia sanitaria e incapacidad temporal derivadas de las contingencias de accidentes de trabajo y enfermedades profesionales, en concepto de aportación al sostenimiento de los Servicios Comunes y Sociales de la Seguridad Social y de contribución a los demás gastos generales y a las exigencias de solidaridad nacional.
+El citado coeficiente se aplicará a las cuotas de accidentes de trabajo y enfermedades profesionales recaudadas por incapacidad permanente y muerte y supervivencia.
+</p>
+    <p class="RHC_SECCION_VERSALITAS">
+Sección 11. Coeficientes aplicables para determinar la cotización en supuestos de desempleo de nivel asistencial
+</p>
+    <p class="RBF_SFRANySIG_ARTICULO">
+Artículo 25. Determinación de los coeficientes.
+</p>
+    <p class="ATEXTO_NORMAL">
+Para determinar la cotización que corresponda efectuar por los trabajadores beneficiarios del subsidio de desempleo, a que se refiere el artículo 218 del Texto Refundido de la Ley General de la Seguridad Social, se aplicarán los siguientes coeficientes reductores, a deducir de la cuota íntegra resultante:
+</p>
+    <p class="ATEXTO_BLANCO_4">
+a) En los supuestos previstos en el número 1 de dicho precepto, el 0,69.
+</p>
+    <p class="ATEXTO_NORMAL">
+b) En los supuestos previstos en los números 2 y 3 del mismo artículo, el 0,35.
+</p>
+    <p class="RHC_SECCION_VERSALITAS">
+Sección 12. Cotización a la Seguridad Social en los contratos temporales de corta duración
+</p>
+    <p class="RBF_SFRANySIG_ARTICULO">
+Artículo 26. Incremento en la cuota empresarial por contingencias comunes.
+</p>
+    <p class="ATEXTO_NORMAL">
+En los contratos de carácter temporal cuya duración efectiva sea inferior a siete días, la cuota empresarial a la Seguridad Social por contingencias comunes se incrementará en un 36 por 100. Dicho incremento no será de aplicación a los contratos de interinidad.
+</p>
+    <p class="RVC_CAPITULO">
+CAPÍTULO II
+</p>
+    <p class="NBC_SUBCAPITULO">
+Cotización para Desempleo, Fondo de Garantía Salarial y Formación Profesional
+</p>
+    <p class="RBF_SFRANySIG_ARTICULO">
+Artículo 27. Bases y tipos de cotización.
+</p>
+    <p class="ATEXTO_NORMAL">
+1. La base de cotización para Desempleo, Fondo de Garantía Salarial y Formación Profesional, en todos los Regímenes de la Seguridad Social que tengan cubiertas tales contingencias, a excepción del Régimen Especial Agrario, será la correspondiente a las contingencias de accidentes de trabajo y enfermedades profesionales.
+Con independencia de su inclusión en la base de cotización por desempleo, en el cálculo de la base reguladora de la prestación se excluirá la retribución por horas extraordinarias, según dispone el apartado 1 del artículo 211 del Texto Refundido de la Ley General de la Seguridad Social.
+2. Los tipos de cotización para Desempleo, Fondo de Garantía Salarial y Formación Profesional serán, a partir de 1 de enero de 2005, los siguientes:
+</p>
+    <p class="ATEXTO_BLANCO_4">
+2.1 Desempleo.
+2.1.1 Contratación indefinida, incluidos los contratos indefinidos a tiempo parcial y fijos discontinuos, así como la contratación de duración determinada en las modalidades de contratos formativos en prácticas, de inserción, de relevo, de interinidad y contratos, cualquiera que sea la modalidad utilizada, realizados con trabajadores discapacitados que tengan reconocido un grado de minusvalía no inferior al 33 por ciento: 7,55 por 100, del que el 6,00 por 100 será a cargo de la empresa y el 1,55 por 100 a cargo del trabajador.
+</p>
+    <p class="ATEXTO_NORMAL">
+2.1.2 Contratación de duración determinada:
+</p>
+    <p class="ATEXTO_BLANCO_4">
+2.1.2.1 Contratación de duración determinada a tiempo completo: 8,30 por 100, del que el 6,70 por 100 será a cargo del empresario y el 1,60 por 100 a cargo del trabajador.
+</p>
+    <p class="ATEXTO_NORMAL">
+2.1.2.2 Contratación de duración determinada a tiempo parcial: 9,30 por 100, del que el 7,70 por 100 será a cargo del empresario y el 1,60 por 100 a cargo del trabajador.
+Cuando la contratación de duración determinada, a tiempo completo o parcial, se realice por empresas de trabajo temporal para poner a disposición de las empresas usuarias a los trabajadores contratados: 9,30 por 100, del que el 7,70 por 100 será a cargo del empresario y el 1,60 por 100 a cargo del trabajador. Si el contrato se celebra con un trabajador que tenga reconocido un grado de minusvalía no inferior al 33 por 100 se aplicará el tipo previsto en el apartado 2.1.1 anterior.
+</p>
+    <p class="ATEXTO_BLANCO_6">
+2.1.3 Transformación de la contratación de duración determinada en contratación de duración indefinida.
+</p>
+    <p class="ATEXTO_NORMAL">
+Cuando el contrato de duración determinada, a tiempo completo o parcial, se transforme en un contrato de duración indefinida se aplicará el tipo de cotización previsto en el apartado 2.1.1 anterior desde el día de la fecha de la transformación.
+2.1.4 Socios trabajadores y de trabajo de las cooperativas:
+</p>
+    <p class="ATEXTO_BLANCO_4">
+Los socios trabajadores de las cooperativas de trabajo asociado, los socios trabajadores de las cooperativas de explotación comunitaria de la tierra, así como los socios de trabajo de las cooperativas, incluidos en Regímenes de Seguridad Social que tienen prevista la cotización por desempleo, cotizarán al tipo previsto en el apartado 2.1.1 anterior.
+</p>
+    <p class="ATEXTO_BLANCO_6">
+2.1.5 Colectivos con una relación de servicios de carácter temporal con las Administraciones, los Servicios de Salud o las Fuerzas Armadas.
+</p>
+    <p class="ATEXTO_BLANCO_4">
+Los funcionarios de empleo de las Administraciones Públicas, el personal con nombramiento estatutario temporal de los Servicios de Salud, los militares de complemento y los militares de tropa y marinería de las Fuerzas Armadas que mantienen una relación de servicios de carácter temporal, cotizarán según lo previsto en el apartado 2.1.1 anterior si esos servicios son de interinidad o sustitución, y según lo previsto en el apartado 2.1.2 anterior si esos servicios son de carácter eventual.
+</p>
+    <p class="ATEXTO_BLANCO_6">
+2.1.6 Reconocimiento de minusvalía durante la vigencia del contrato de duración determinada.
+</p>
+    <p class="ATEXTO_BLANCO_4">
+El tipo de cotización previsto en el apartado 2.1.2 anterior se modificará por el establecido en el apartado 2.1.1 anterior a partir de la fecha en que se reconozca al trabajador un grado de minusvalía no inferior al 33 por 100.
+</p>
+    <p class="ATEXTO_BLANCO_6">
+2.1.7 Representantes de comercio que presten servicios para varias empresas.
+</p>
+    <p class="ATEXTO_BLANCO_4">
+A los representantes de comercio que presten servicios como tales para varias empresas les será de aplicación el tipo de cotización por desempleo que corresponda a cada contratación.
+</p>
+    <p class="ATEXTO_BLANCO_6">
+2.1.8 Internos que trabajen en talleres penitenciarios y menores.
+</p>
+    <p class="ATEXTO_BLANCO_4">
+A los penados y menores que realicen actividades laborales en talleres penitenciarios y centros de internamiento, les será de aplicación el tipo previsto en el apartado 2.1.1 anterior.
+</p>
+    <p class="ATEXTO_BLANCO_6">
+2.2 Fondo de Garantía Salarial: el 0,40 por 100, a cargo de la empresa.
+</p>
+    <p class="ATEXTO_NORMAL">
+2.3 Formación Profesional: el 0,70 por 100, del que el 0,60 por 100 será a cargo de la empresa, y el 0,10 por 100, a cargo del trabajador.
+</p>
+    <p class="RBF_SFRANySIG_ARTICULO">
+Artículo 28. Bases y tipos de cotización por Desempleo y Fondo de Garantía Salarial en el Régimen Especial Agrario de la Seguridad Social.
+</p>
+    <p class="ATEXTO_NORMAL">
+1. La cotización para la contingencia de Desempleo de los trabajadores por cuenta ajena tanto de carácter fijo como eventual, incluidos en el Régimen Especial Agrario de la Seguridad Social, se obtendrá aplicando a la base mensual de cotización por jornadas reales, constituida por la suma correspondiente de las bases diarias fijadas en el apartado 3 del artículo 13 de la presente Orden, los siguientes tipos:
+</p>
+    <p class="ATEXTO_BLANCO_4">
+Para los trabajadores por cuenta ajena de carácter fijo, el 7,55 por 100, del que el 6,00 por 100 será a cargo de la empresa y el 1,55 por 100 a cargo del trabajador.
+</p>
+    <p class="ATEXTO_NORMAL">
+Para los trabajadores por cuenta ajena de carácter eventual, el 8,30 por 100, del que el 6,70 por 100 será a cargo de la empresa y el 1,60 por 100 a cargo del trabajador.
+</p>
+    <p class="ATEXTO_BLANCO_6">
+No obstante lo dispuesto en el párrafo anterior, cuando se trate de contratos de duración determinada o celebrados con trabajadores discapacitados a los que se refiere el apartado 2.1.1 del artículo 27 de esta Orden, el tipo aplicable será el 7,55 por 100, del que el 6,00 por 100 será a cargo de la empresa y el 1,55 por 100 a cargo del trabajador.
+</p>
+    <p class="ATEXTO_NORMAL">
+Se aplicarán en todo caso los tipos establecidos en el último párrafo del apartado 2.1.2 del artículo 27 de la presente Orden, cuando la contratación de duración determinada se realice por empresas de trabajo temporal para poner a disposición de las empresas usuarias a los trabajadores contratados.
+2. Respecto a la cotización para la contingencia de Desempleo de los trabajadores eventuales, la cuota a ingresar tanto por los mismos como por los empresarios se reducirá en un 40 por 100, de acuerdo con lo dispuesto en el apartado 1.1 del artículo cuarto de la Ley 45/2002, de 12 de diciembre, de medidas urgentes para la reforma del sistema de protección por desempleo y mejora de la ocupabilidad, así como en el apartado nueve del artículo 100 de la Ley 2/2004, de 27 de diciembre.
+3. La cotización a favor del Fondo de Garantía Salarial de los trabajadores por cuenta ajena, incluidos en este Régimen Especial, se obtendrá aplicando a la base mensual de cotización por jornadas reales el 0,40 por 100, a cargo exclusivo de la empresa.
+</p>
+    <p class="RBF_SFRANySIG_ARTICULO">
+Artículo 29. Normas aplicables en el Régimen Especial de los Trabajadores del Mar.
+</p>
+    <p class="ATEXTO_NORMAL">
+En el Régimen Especial de la Seguridad Social de los Trabajadores del Mar, a la base de cotización para Desempleo, determinada conforme a lo dispuesto en el artículo 27 de la presente Orden, le serán de aplicación los coeficientes correctores a los que se refieren el apartado 6 del artículo 19 del Texto Refundido aprobado por Decreto 2864/1974, de 30 de agosto, y la Orden de 22 de noviembre de 1974, sin perjuicio de lo señalado en el artículo 16 de esta Orden.
+</p>
+    <p class="RVC_CAPITULO">
+CAPÍTULO III
+</p>
+    <p class="NBC_SUBCAPITULO">
+Cotización en los supuestos de contratos a tiempo parcial
+</p>
+    <p class="RBF_SFRANySIG_ARTICULO">
+Artículo 30. Bases de cotización.
+</p>
+    <p class="ATEXTO_NORMAL">
+1. La cotización a la Seguridad Social, Desempleo, Fondo de Garantía Salarial y Formación Profesional derivada de los contratos de trabajo a tiempo parcial, se efectuará en razón de la remuneración efectivamente percibida en función de las horas trabajadas en el mes que se considere.
+2. Para determinar la base de cotización mensual correspondiente a las contingencias comunes, se aplicarán las siguientes normas:
+</p>
+    <p class="ATEXTO_BLANCO_4">
+Primera.-Se computará la remuneración devengada por las horas ordinarias y complementarias en el mes a que se refiere la cotización, cualquiera que sea su forma o denominación, con independencia de que haya sido satisfecha diaria, semanal o mensualmente.
+</p>
+    <p class="ATEXTO_NORMAL">
+Segunda.-A dicha remuneración se adicionará la parte proporcional que corresponda en concepto de descanso semanal y festivos, pagas extraordinarias y aquellos otros conceptos retributivos que tengan una periodicidad en su devengo superior a la mensual o que no tengan carácter periódico y se satisfagan dentro del año 2005.
+Tercera.-Si la base de cotización mensual, calculada conforme a las normas anteriores, fuese inferior a las bases mínimas que resulten de lo dispuesto en los artículos 31 y 32 de esta Orden o superior a las máximas establecidas con carácter general para los distintos grupos de categorías profesionales, se tomarán éstas o aquéllas, respectivamente, como bases de cotización.
+</p>
+    <p class="ATEXTO_BLANCO_6">
+3. Para determinar la base de cotización por las contingencias de accidentes de trabajo y enfermedades profesionales, así como para Desempleo, Fondo de Garantía Salarial y Formación Profesional, se computará, asimismo, la remuneración correspondiente a las horas extraordinarias realizadas motivadas por fuerza mayor, teniéndose en cuenta las normas primera y segunda del apartado anterior. En ningún caso, la base así obtenida podrá ser superior, a partir de 1 de enero de 2005, al tope máximo señalado en el apartado 1 del artículo 2, ni inferior a 2,98 euros por cada hora trabajada.
+</p>
+    <p class="ATEXTO_NORMAL">
+Con independencia de su inclusión en la base de cotización por desempleo, en el cálculo de la base reguladora de la prestación se excluirá la retribución por estas horas extraordinarias, según dispone el apartado 1 del artículo 211 del Texto Refundido de la Ley General de la Seguridad Social.
+4. Conforme a lo dispuesto en el artículo 100 de la Ley 2/2004, de 27 de diciembre, la remuneración que obtengan los trabajadores a tiempo parcial por el concepto de horas extraordinarias motivadas por fuerza mayor a las que se refiere el artículo 35.3 de la Ley del Estatuto de los Trabajadores, queda sujeta a la cotización adicional regulada en el artículo 5 de la presente Orden.
+</p>
+    <p class="RBF_SFRANySIG_ARTICULO">
+Artículo 31. Base mínima de cotización mensual.
+</p>
+    <p class="ATEXTO_NORMAL">
+La base mínima mensual de cotización será el resultado de multiplicar el número de horas realmente trabajadas por la base horaria que se establece en el artículo siguiente.
+</p>
+    <p class="RBF_SFRANySIG_ARTICULO">
+Artículo 32. Bases mínimas por horas.
+</p>
+    <p class="ATEXTO_NORMAL">
+A partir de 1 de enero de 2005, las bases mínimas de cotización por contingencias comunes aplicables a los contratos de trabajo a tiempo parcial, serán las siguientes:</p>
+    <table>
+      <tr>
+        <td colspan="1" rowspan="1">
+          <p>Grupo</p>
+          <p>de</p>
+          <p>cotización</p>
+        </td>
+        <td colspan="1" rowspan="1">
+          <p>Categorías profesionales</p>
+        </td>
+        <td colspan="1" rowspan="1">
+          <p>Base mínima por hora</p>
+          <p>-</p>
+          <p>Euros</p>
+        </td>
+      </tr>
+      <tr>
+        <td colspan="1" rowspan="1">
+          <p/>
+        </td>
+        <td colspan="1" rowspan="1">
+          <p/>
+        </td>
+        <td colspan="1" rowspan="1">
+          <p/>
+        </td>
+      </tr>
+      <tr>
+        <td colspan="1" rowspan="1">
+          <p>1</p>
+        </td>
+        <td colspan="1" rowspan="1">
+          <p>Ingenieros y Licenciados. Personal de alta dirección no incluido en el artículo 1.3.c) del Estatuto de los Trabajadores 	</p>
+        </td>
+        <td colspan="1" rowspan="1">
+          <p>4,19</p>
+        </td>
+      </tr>
+      <tr>
+        <td colspan="1" rowspan="1">
+          <p>2</p>
+        </td>
+        <td colspan="1" rowspan="1">
+          <p>Ingenieros Técnicos, Peritos y Ayudantes Titulados 	</p>
+        </td>
+        <td colspan="1" rowspan="1">
+          <p>3,47</p>
+        </td>
+      </tr>
+      <tr>
+        <td colspan="1" rowspan="1">
+          <p>3</p>
+        </td>
+        <td colspan="1" rowspan="1">
+          <p>Jefes Administrativos y de Taller 	</p>
+        </td>
+        <td colspan="1" rowspan="1">
+          <p>3,02</p>
+        </td>
+      </tr>
+      <tr>
+        <td colspan="1" rowspan="1">
+          <p>4</p>
+        </td>
+        <td colspan="1" rowspan="1">
+          <p>Ayudantes no Titulados 	</p>
+        </td>
+        <td colspan="1" rowspan="1">
+          <p>2,98</p>
+        </td>
+      </tr>
+      <tr>
+        <td colspan="1" rowspan="1">
+          <p>5</p>
+        </td>
+        <td colspan="1" rowspan="1">
+          <p>Oficiales Administrativos 	</p>
+        </td>
+        <td colspan="1" rowspan="1">
+          <p>2,98</p>
+        </td>
+      </tr>
+      <tr>
+        <td colspan="1" rowspan="1">
+          <p>6</p>
+        </td>
+        <td colspan="1" rowspan="1">
+          <p>Subalternos 	</p>
+        </td>
+        <td colspan="1" rowspan="1">
+          <p>2,98</p>
+        </td>
+      </tr>
+      <tr>
+        <td colspan="1" rowspan="1">
+          <p>7</p>
+        </td>
+        <td colspan="1" rowspan="1">
+          <p>Auxiliares Administrativos 	</p>
+        </td>
+        <td colspan="1" rowspan="1">
+          <p>2,98</p>
+        </td>
+      </tr>
+      <tr>
+        <td colspan="1" rowspan="1">
+          <p>8</p>
+        </td>
+        <td colspan="1" rowspan="1">
+          <p>Oficiales de primera y segunda 	</p>
+        </td>
+        <td colspan="1" rowspan="1">
+          <p>2,98</p>
+        </td>
+      </tr>
+      <tr>
+        <td colspan="1" rowspan="1">
+          <p>9</p>
+        </td>
+        <td colspan="1" rowspan="1">
+          <p>Oficiales de tercera y Especialistas 	</p>
+        </td>
+        <td colspan="1" rowspan="1">
+          <p>2,98</p>
+        </td>
+      </tr>
+      <tr>
+        <td colspan="1" rowspan="1">
+          <p>10</p>
+        </td>
+        <td colspan="1" rowspan="1">
+          <p>Trabajadores mayores de dieciocho años no cualificados 	</p>
+        </td>
+        <td colspan="1" rowspan="1">
+          <p>2,98</p>
+        </td>
+      </tr>
+      <tr>
+        <td colspan="1" rowspan="1">
+          <p>11</p>
+        </td>
+        <td colspan="1" rowspan="1">
+          <p>Trabajadores menores de dieciocho años, cualquiera que sea su categoría profesional </p>
+        </td>
+        <td colspan="1" rowspan="1">
+          <p>2,98</p>
+        </td>
+      </tr>
+    </table>
+    <p class="RBF_SFRANySIG_ARTICULO">
+Artículo 33. Cotización en los supuestos de incapacidad temporal, riesgo durante el embarazo y maternidad.
+</p>
+    <p class="ATEXTO_NORMAL">
+Durante las situaciones de incapacidad temporal, riesgo durante el embarazo y maternidad, la base diaria de cotización será el resultado de dividir la suma de las bases de cotización acreditadas en la empresa durante los tres meses inmediatamente anteriores a la fecha del hecho causante entre el número de días efectivamente trabajados y, por tanto, cotizados en dicho período. Esta base se aplicará exclusivamente a los días en que el trabajador hubiera estado obligado a prestar servicios efectivos en la empresa, de no hallarse en alguna de las situaciones anteriores.
+</p>
+    <p class="RBF_SFRANySIG_ARTICULO">
+Artículo 34. Cotización en la situación de pluriempleo.
+</p>
+    <p class="ATEXTO_NORMAL">
+Cuando el trabajador preste sus servicios en dos o más empresas en régimen de contratación a tiempo parcial, cada una de ellas cotizará en razón de la remuneración que le abone. Si la suma de las retribuciones percibidas sobrepasase el tope máximo de cotización a la Seguridad Social, éste se distribuirá en proporción a las abonadas al trabajador en cada una de las empresas.
+</p>
+    <p class="RBF_SFRANySIG_ARTICULO">
+Artículo 35. Cotización en los supuestos de trabajo concentrado en períodos inferiores a los de alta.
+</p>
+    <p class="ATEXTO_NORMAL">
+1. De acuerdo con lo dispuesto en el apartado 3 del artículo 65 del Reglamento General sobre Cotización y Liquidación de otros Derechos de la Seguridad Social, en la redacción dada por la disposición adicional tercera del Real Decreto 1131/2002, de 31 de octubre, por el que se regula la Seguridad Social de los trabajadores contratados a tiempo parcial, así como la jubilación parcial, en aquellos supuestos en que los trabajadores hayan acordado con su empresa que la totalidad de las horas de trabajo que anualmente deben realizar se presten en determinados períodos de cada año, percibiendo todas las remuneraciones anuales o las correspondientes al período inferior de que se trate, en esos períodos de trabajo concentrado, existiendo períodos de inactividad superiores al mensual, la cotización a la Seguridad Social se efectuará de acuerdo con las siguientes reglas:
+</p>
+    <p class="ATEXTO_BLANCO_4">
+1.ª 	La base de cotización se determinará al celebrarse el contrato de trabajo y al inicio de cada año en que el trabajador se encuentre en dicha situación, computando el importe total de las remuneraciones que tenga derecho a percibir el trabajador a tiempo parcial en ese año, con exclusión en todo caso de los importes correspondientes a los conceptos no computables en la base de cotización a la Seguridad Social de acuerdo con lo establecido en el artículo 23 del Reglamento General sobre Cotización y Liquidación de otros Derechos de la Seguridad Social y demás disposiciones complementarias.
+</p>
+    <p class="ATEXTO_NORMAL">
+2.ª El importe obtenido se prorrateará entre los doce meses del año o del período inferior de que se trate, determinándose de este modo la cuantía de la base de cotización correspondiente a cada uno de los mismos y con independencia de que las remuneraciones se perciban íntegramente en los períodos de trabajo concentrado o de forma prorrateada a lo largo del año o período inferior respectivo.
+3.ª La base mensual de cotización, calculada conforme a las reglas anteriores, no podrá ser inferior al importe de las bases mínimas que resulten de lo dispuesto en los artículos 31 y 32 de esta Orden.
+4.ª Si al final del ejercicio o período inferior de que se trate, el trabajador con contrato a tiempo parcial, subsistiendo su relación laboral, hubiese percibido remuneraciones por importe distinto al inicialmente considerado en ese año o período para determinar la base mensual de cotización durante el mismo, conforme a las reglas 1.ª a 3.ª anteriores, se procederá a realizar la correspondiente regularización. A tal efecto, el empresario deberá o bien practicar la correspondiente liquidación complementaria de cuotas por las diferencias en más y efectuar el pago dentro del mes de enero del año siguiente o del mes siguiente a aquel en que se extinga la relación laboral o bien solicitar, en su caso, la devolución de las cuotas que resulten indebidamente ingresadas.
+5.ª Asimismo, la Administración de la Seguridad Social podrá efectuar de oficio las liquidaciones de cuotas y acordar las devoluciones solicitadas que sean procedentes, en especial, en los supuestos de extinción de la relación laboral de estos trabajadores con contrato a tiempo parcial por jubilación ordinaria o anticipada, por reconocimiento de la pensión por incapacidad permanente, por fallecimiento o por cualquier otra causa, con la consiguiente baja en el Régimen correspondiente de la Seguridad Social y cese en la obligación de cotizar.
+</p>
+    <p class="ATEXTO_BLANCO_6">
+2. Lo previsto en el apartado anterior no será de aplicación a los trabajadores fijos-discontinuos a que se refiere el artículo 15.8 de la Ley del Estatuto de los Trabajadores, de acuerdo con lo dispuesto en el apartado 3 de la disposición adicional tercera del Real Decreto 1131/2002, de 31 de octubre.
+</p>
+    <p class="RBF_SFRANySIG_ARTICULO">
+Artículo 36. Cotización en el Régimen Especial Agrario en los supuestos de contratos a tiempo parcial.
+</p>
+    <p class="ATEXTO_NORMAL">
+Lo dispuesto en este capítulo no será de aplicación para la determinación de la cotización, en función de las jornadas reales realizadas, de los trabajadores por cuenta ajena incluidos en el campo de aplicación del Régimen Especial Agrario de la Seguridad Social, contratados a tiempo parcial, respecto de los cuales se estará a lo establecido en el apartado 3 del artículo 13 de la presente Orden.
+</p>
+    <p class="RVC_CAPITULO">
+CAPÍTULO IV
+</p>
+    <p class="NBC_SUBCAPITULO">
+Cotización en los contratos para la formación y de aprendizaje
+</p>
+    <p class="RBF_SFRANySIG_ARTICULO">
+Artículo 37. Determinación de las cuotas.
+</p>
+    <p class="ATEXTO_NORMAL">
+1. De conformidad con lo establecido en el apartado diez del artículo 100 de la Ley 2/2004, de 27 de diciembre, de Presupuestos Generales del Estado para el año 2005, la cotización a la Seguridad Social y demás contingencias protegidas por los trabajadores que hubieran celebrado un contrato para la formación, o de aprendizaje con anterioridad a 17 de mayo de 1997, se efectuará, durante el año 2005, de acuerdo con lo siguiente:
+</p>
+    <p class="ATEXTO_BLANCO_4">
+a) La cotización a la Seguridad Social consistirá en una cuota única mensual, distribuida de la siguiente forma:
+En los contratos para la formación, 31,60 euros por contingencias comunes, de los que 26,35 euros corresponderán al empresario y 5,25 euros al trabajador.
+</p>
+    <p class="ATEXTO_NORMAL">
+En los contratos de aprendizaje, 25,77 euros por contingencias comunes, de los que 21,50 euros corresponderán al empresario y 4,27 euros al trabajador.
+En ambas modalidades de contratos, 3,63 euros por contingencias profesionales, a cargo del empresario, de los que 2,04 euros corresponderán a incapacidad temporal y 1,59 euros a incapacidad permanente, muerte y supervivencia.
+</p>
+    <p class="ATEXTO_BLANCO_6">
+b) La cuota al Fondo de Garantía Salarial será de 2,02 euros/mes, a cargo del empresario.
+</p>
+    <p class="ATEXTO_NORMAL">
+c) A efectos de cotización por Formación Profesional, se abonará una cuota mensual de 1,11 euros, de los que 0,97 euros corresponderán al empresario y 0,14 euros al trabajador.
+</p>
+    <p class="ATEXTO_BLANCO_6">
+2. Las retribuciones que perciban los trabajadores que hubieran celebrado un contrato para la formación, o de aprendizaje, en concepto de horas extraordinarias, estarán sujetas a la cotización adicional regulada en el artículo 5 de esta Orden.
+</p>
+    <p class="RVC_CAPITULO">
+CAPÍTULO V
+</p>
+    <p class="NBC_SUBCAPITULO">
+Cuantía mínima de las bases de cotización en los Regímenes de la Seguridad Social ante modificaciones del salario mínimo interprofesional
+</p>
+    <p class="RBF_SFRANySIG_ARTICULO">
+Artículo 38. Cuantía mínima de las bases de cotización a la Seguridad Social.
+</p>
+    <p class="ATEXTO_NORMAL">
+Salvo los supuestos específicamente previstos en los apartados anteriores, en ningún caso y por aplicación del artículo 16 del Texto Refundido de la Ley General de la Seguridad Social, las bases mínimas o únicas de cualquiera de los Regímenes que integran el sistema de la Seguridad Social podrán ser inferiores a las bases mínimas establecidas en el Régimen General de la Seguridad Social.
+</p>
+    <p class="RBF_SFRANySIG_ARTICULO">
+Disposición adicional primera. Cotización en los supuestos de abono de salarios con carácter retroactivo.
+</p>
+    <p class="ATEXTO_NORMAL">
+1. Cuando hayan de abonarse salarios con carácter retroactivo, el ingreso de las liquidaciones que hayan de efectuarse a la Seguridad Social, Desempleo, Fondo de Garantía Salarial y Formación Profesional, como consecuencia de los mismos, se realizará en los plazos señalados en el artículo 56.1.c) del Reglamento General de Recaudación de la Seguridad Social, aprobado por el Real Decreto 1415/2004, de 11 de junio.
+2. En dichos supuestos, el ingreso se efectuará mediante la correspondiente liquidación complementaria, a cuyo fin se tomarán las bases, topes, tipos y condiciones vigentes en los meses a que los citados salarios correspondan.
+3. De igual forma se liquidarán aquellas gratificaciones que no puedan ser objeto de cuantificación anticipada total o parcialmente, a efectos del prorrateo establecido en el artículo 1 de la presente Orden, a cuyo fin las empresas deberán formalizar una liquidación complementaria por las diferencias de cotización relativas a los meses del año ya transcurridos, e incrementar, en la parte que corresponda, las cotizaciones pendientes de ingresar durante el ejercicio económico del año 2005.
+4. Las liquidaciones complementarias a que se refieren los números anteriores se confeccionarán con detalle separado de cada uno de los meses transcurridos.
+</p>
+    <p class="RBF_SFRANySIG_ARTICULO">
+Disposición adicional segunda. Cotización por percepciones correspondientes a vacaciones devengadas y no disfrutadas.
+</p>
+    <p class="ATEXTO_NORMAL">
+Las percepciones correspondientes a vacaciones anuales devengadas y no disfrutadas y que sean retribuidas a la finalización de la relación laboral serán objeto de liquidación y cotización complementaria a la del mes de la extinción del contrato.
+La liquidación y cotización complementaria comprenderán los días de duración de las vacaciones aun cuando alcancen también el siguiente mes natural o se inicie una nueva relación laboral durante los mismos, sin prorrateo alguno y con aplicación, en su caso, del tope máximo de cotización correspondiente al mes o meses que resulten afectados.
+No obstante lo establecido en el párrafo anterior, en los supuestos en que, mediante ley o en ejecución de la misma, se establezca que la remuneración a percibir por el trabajador deba incluir la parte proporcional correspondiente a las vacaciones devengadas, se aplicarán las normas generales de cotización.
+</p>
+    <p class="RBF_SFRANySIG_ARTICULO">
+Disposición adicional tercera. Cotización por contingencias profesionales en los supuestos de suspensión de la relación laboral o percepción de prestaciones por desempleo parcial.
+</p>
+    <p class="ATEXTO_NORMAL">
+1. La cotización por accidentes de trabajo y enfermedades profesionales por aquellos trabajadores que tengan suspendida la relación laboral por causas económicas, técnicas, organizativas o de producción o derivadas de fuerza mayor, a que se refiere el artículo 47 del Texto Refundido de la Ley del Estatuto de los Trabajadores, que se encuentren en situación de desempleo total, se efectuará aplicando los porcentajes correspondientes al epígrafe 126 de la tarifa de primas vigente, cualquiera que fuese la categoría profesional y la actividad del trabajador.
+2. El epígrafe señalado en el número anterior será de aplicación también en los supuestos de trabajadores que vinieran percibiendo prestaciones por desempleo parcial, por reducción temporal de la jornada ordinaria de trabajo basada en las causas citadas, a cuyo fin aquél se aplicará a la fracción de la base de cotización por dichas contingencias correspondiente a la parte de jornada que dejen de realizar.
+</p>
+    <p class="RBF_SFRANySIG_ARTICULO">
+Disposición adicional cuarta. Cotización en los supuestos de guarda legal o cuidado directo de un familiar.
+</p>
+    <p class="ATEXTO_NORMAL">
+La cotización por los trabajadores que, por razones de guarda legal o cuidado directo de un familiar, y en virtud de lo dispuesto en el apartado 5 del artículo 37 del Texto Refundido de la Ley del Estatuto de los Trabajadores, realicen una jornada reducida, se efectuará en función de las retribuciones que perciban sin que, en ningún caso, la base de cotización pueda ser inferior a la cantidad resultante de multiplicar las horas realmente trabajadas en el mes a que se refiere la cotización por las bases mínimas horarias señaladas en el artículo 32 de esta Orden.
+</p>
+    <p class="RBF_SFRANySIG_ARTICULO">
+Disposición adicional quinta. Cotización en el Régimen Especial para la Minería del Carbón.
+</p>
+    <p class="ATEXTO_NORMAL">
+1. La cotización por contingencias comunes, respecto de los trabajadores pertenecientes a categorías o especialidades profesionales de nueva creación, que no tengan asignada la correspondiente base normalizada, y hasta que ésta se determine, se realizará en función de la base de cotización por accidentes de trabajo y enfermedades profesionales.
+Este criterio será también de aplicación a los supuestos de categorías o especialidades profesionales que, habiendo desaparecido, vuelvan a crearse de nuevo.
+2. La cotización en el Convenio Especial suscrito en el Régimen Especial para la Minería del Carbón, se efectuará del siguiente modo:
+</p>
+    <p class="ATEXTO_BLANCO_4">
+2.1 Categorías o especialidades profesionales que tienen fijada base normalizada de cotización, en el momento de suscripción del Convenio Especial.
+</p>
+    <p class="ATEXTO_NORMAL">
+En los supuestos señalados, se aplicarán las siguientes reglas:
+</p>
+    <p class="ATEXTO_BLANCO_4">
+Primera.-La base inicial de cotización correspondiente al Convenio Especial será la base normalizada vigente en el momento de la suscripción del Convenio, para la categoría o especialidad profesional a la que pertenecía el trabajador. Las sucesivas bases de cotización serán equivalentes a las bases normalizadas que, en cada ejercicio económico, se fijen para la respectiva categoría o especialidad profesional.
+</p>
+    <p class="ATEXTO_NORMAL">
+Segunda.-Si la base normalizada de la categoría o especialidad profesional de que se trate tuviese, en el ejercicio económico correspondiente, un importe inferior a la base del Convenio Especial, ésta permanecerá inalterada hasta que la base normalizada que se fije sea de una cuantía igual o superior a la del Convenio Especial.
+Tercera.-En el supuesto de que desaparezca la categoría o especialidad profesional a la que perteneció, en su momento, el trabajador que suscribió el Convenio Especial, la base de cotización del Convenio Especial podrá ser actualizada de acuerdo con lo establecido en el apartado 2.2 del artículo 6 de la Orden TAS/2865/2003, de 13 de octubre, por la que se regula el Convenio Especial en el sistema de la Seguridad Social, pudiendo incrementarse dicha base, como máximo, en el porcentaje de variación de la base mínima de cotización en el Régimen General.
+A partir del momento en que vuelva a fijarse la base normalizada de cotización para la categoría o especialidad profesional correspondiente, al crearse de nuevo, la base de cotización en el Convenio Especial será dicha base normalizada, sin perjuicio de lo señalado en la regla segunda.
+</p>
+    <p class="ATEXTO_BLANCO_6">
+2.2 Categorías o especialidades profesionales de nueva creación, que no tienen fijada base normalizada, en el momento de la suscripción del Convenio Especial.
+</p>
+    <p class="ATEXTO_NORMAL">
+En los supuestos indicados, la base de cotización, en el momento de suscripción del Convenio Especial, será la que resulte de aplicar el procedimiento establecido en el párrafo b) del apartado 2.1 del artículo 6 de la Orden TAS/2865/2003, de 13 de octubre. La base inicial, así determinada, será sustituida por la base normalizada que, para la categoría o especialidad profesional, se fije por el Ministerio de Trabajo y Asuntos Sociales.
+</p>
+    <p class="ATEXTO_BLANCO_6">
+3. A efectos de determinar la cotización por los pensionistas de incapacidad permanente, en los supuestos referidos en los artículos 20 y 22 de la Orden de 3 de abril de 1973, para la aplicación y desarrollo del Decreto 298/1973, de 8 de febrero, y cuando no exista base normalizada de cotización correspondiente a la categoría o especialidad profesional que ocupaban los pensionistas, en todos o en alguno de los períodos que han de tomarse en cuenta para el cálculo de la pensión de jubilación y a efectos de determinar las cantidades a deducir de la pensión de jubilación, se aplicarán las siguientes reglas:
+</p>
+    <p class="ATEXTO_BLANCO_4">
+Primera.-Se tendrá en cuenta, como base de cotización y por los períodos indicados, la base de cotización fijada para la categoría o especialidad profesional de que se trate, antes de su desaparición.
+</p>
+    <p class="ATEXTO_NORMAL">
+Segunda.-La citada base de cotización se incrementará aplicando a la misma el porcentaje de incremento que haya experimentado la base mínima de cotización en el Régimen General, correspondiente al grupo de cotización en que estuviese encuadrada la categoría o especialidad profesional a las que perteneciese, en su momento, el trabajador.
+</p>
+    <p class="RBF_SFRANySIG_ARTICULO">
+Disposición adicional sexta. Cotización por contingencias profesionales de los trabajadores desempleados que realicen trabajos de colaboración social.
+</p>
+    <p class="ATEXTO_NORMAL">
+1. De acuerdo con lo establecido en la disposición adicional quinta del Reglamento General sobre Cotización y Liquidación de otros Derechos de la Seguridad Social, las Administraciones Públicas que, conforme a lo establecido en el artículo 38 del Real Decreto 1445/1982, de 25 de junio, utilicen trabajadores desempleados para la realización de trabajos de colaboración social, vendrán obligadas a formalizar la cobertura de las contingencias de accidentes de trabajo y enfermedades profesionales por dichos trabajadores, y a ingresar las cuotas correspondientes a las citadas contingencias.
+2. La base de cotización por las contingencias señaladas en el número anterior se calculará conforme al promedio de la base de cotización por dichas contingencias, en los últimos seis meses de ocupación efectiva, sin perjuicio de la aplicación, en su caso, de lo previsto en los apartados 3 y 4 del artículo 8 de la presente Orden.
+En los supuestos de trabajadores perceptores del subsidio de desempleo, la base de cotización será equivalente al tope mínimo de cotización a que se refiere el artículo 2 de la presente Orden.
+3. A la base de cotización, calculada de conformidad con lo previsto en el apartado anterior, se aplicará el tipo de cotización del 1,55 por 100, del que el 0,85 por 100 corresponderá a la incapacidad temporal y el 0,70 por 100 a incapacidad permanente, muerte y supervivencia.
+</p>
+    <p class="RBF_SFRANySIG_ARTICULO">
+Disposición adicional séptima. Cotización por los salarios de tramitación.
+</p>
+    <p class="ATEXTO_NORMAL">
+De acuerdo con lo dispuesto en el apartado 6 del artículo 209 del texto refundido de la Ley General de la Seguridad Social, en la redacción dada por el artículo primero de la Ley 45/2002, de 12 de diciembre, de medidas urgentes para la reforma del sistema de protección por desempleo y mejora de la ocupabilidad, el empresario es el sujeto responsable del cumplimiento de la obligación de cotizar por los salarios de tramitación en los supuestos a que se refiere el artículo 56 del texto refundido de la Ley del Estatuto de los Trabajadores, sin perjuicio de su derecho a reclamar del Estado el importe de dichos salarios y demás compensaciones que pudieran corresponderle, en los términos previstos en el artículo 57, apartado 2, de dicha Ley, y en el Real Decreto 924/1982, de 17 de abril, sobre reclamaciones al Estado por salarios de tramitación en juicios de despido, y demás disposiciones complementarias.
+El ingreso de las cuotas correspondientes se efectuará en el plazo previsto en el artículo 56.1.c), 4.º del Reglamento General de Recaudación de la Seguridad Social, aprobado por el Real Decreto 1415/2004, de 11 de junio.
+</p>
+    <p class="RBF_SFRANySIG_ARTICULO">
+Disposición adicional octava. Código de cuenta de cotización para consejeros y administradores de sociedades mercantiles capitalistas y de sociedades laborales.
+</p>
+    <p class="ATEXTO_NORMAL">
+Para la inclusión en el Régimen de la Seguridad Social que corresponda de los consejeros y administradores de sociedades mercantiles capitalistas y de sociedades laborales, asimilados a trabajadores por cuenta ajena por el artículo 97.2.k) de la Ley General de la Seguridad Social y por el artículo 21.2 de la Ley 4/1997, de 24 de marzo, de Sociedades Laborales, las empresas deberán solicitar un código de cuenta de cotización específico.
+</p>
+    <p class="RBF_SFRANySIG_ARTICULO">
+Disposición adicional novena. Cotización en el sistema especial para las tareas de manipulado y empaquetado de tomate fresco dentro del Régimen General de la Seguridad Social.
+</p>
+    <p class="ATEXTO_NORMAL">
+La cuota por tonelada de tomate fresco empaquetado o fracción de 500 o más kilogramos queda fijada en 1,09 euros.
+</p>
+    <p class="RBF_SFRANySIG_ARTICULO">
+Disposición adicional décima. Tipo de cotización en supuestos especiales.
+</p>
+    <p class="ATEXTO_NORMAL">
+1. El tipo de cotización por incapacidad temporal derivada de contingencias comunes en los supuestos a que se refiere el artículo 112 bis de la Ley General de la Seguridad Social será el 1,70 por 100, del que el 1,42 por 100 será a cargo de la empresa y el 0,28 por 100 a cargo del trabajador.
+2. El tipo de cotización por incapacidad temporal en los supuestos a que se refiere la disposición adicional trigésima segunda de la Ley General de la Seguridad Social será el 3,30 por 100 para los trabajadores por cuenta propia o autónomos y para los trabajadores por cuenta propia del Régimen Especial de los Trabajadores del Mar; el 3,95 por 100 para los trabajadores por cuenta propia del Régimen Especial Agrario a que se refiere el apartado 5 del artículo 13 de esta Orden, y el 4,35 por 100 para los trabajadores incluidos en el apartado 6 del citado artículo.
+3. A efectos de la aplicación de lo previsto en la disposición adicional cuadragésima séptima, apartado tres.8, de la Ley 2/2004, de 27 de diciembre, de Presupuestos Generales del Estado para 2005, las bonificaciones para los trabajadores con sesenta o más años se determinarán sobre las cuotas resultantes de aplicar a la correspondiente base de cotización el tipo de cotización del 22,18 por 100.
+En relación con los trabajadores por cuenta ajena del Régimen Especial Agrario de la Seguridad Social, las bonificaciones a que se refiere el apartado anterior se determinarán sobre las cuotas resultantes de aplicar a la correspondiente base de cotización por jornadas reales el tipo de cotización del 14,57 por 100.
+</p>
+    <p class="RBF_SFRANySIG_ARTICULO">
+Disposición adicional undécima. Cotización en los casos de compatibilidad de la maternidad con períodos de descanso en régimen de jornada a tiempo parcial.
+</p>
+    <p class="ATEXTO_NORMAL">
+Cuando se compatibilice la percepción del subsidio por maternidad con el disfrute de los períodos de descanso en régimen de jornada a tiempo parcial, la base de cotización vendrá determinada por los dos sumandos siguientes:
+</p>
+    <p class="ATEXTO_BLANCO_4">
+a) Base reguladora del subsidio, reducida en proporción inversa a la reducción que haya experimentado la jornada laboral.
+</p>
+    <p class="ATEXTO_NORMAL">
+b)  Remuneraciones sujetas a cotización, en proporción a la jornada efectivamente realizada.
+A efectos de cotización por accidentes de trabajo y enfermedades profesionales respecto de los trabajadores por cuenta ajena, se aplicarán los porcentajes que correspondan a cada uno de los sumandos anteriormente indicados.
+</p>
+    <p class="RBF_SFRANySIG_ARTICULO">
+Disposición transitoria primera. Opción de bases de cotización, en determinados supuestos, en el Régimen Especial de Trabajadores por Cuenta Propia o Autónomos.
+</p>
+    <p class="ATEXTO_NORMAL">
+Los trabajadores comprendidos en el Régimen Especial de la Seguridad Social de los Trabajadores por Cuenta Propia o Autónomos que, en la fecha de surtir efectos las nuevas bases de cotización establecidas por el artículo 100 de la Ley 2/2004, de 27 de diciembre, de Presupuestos Generales del Estado para el año 2005, hubieran optado por las bases máximas permitidas hasta ese momento, podrán elegir, hasta el último día del mes siguiente al de la publicación de la presente Orden en el «Boletín Oficial del Estado», cualquier base de cotización de las comprendidas entre aquella por la que vinieran cotizando y el límite máximo que les sea de aplicación. La nueva base elegida surtirá efectos a partir de 1 de enero de 2005.
+</p>
+    <p class="RBF_SFRANySIG_ARTICULO">
+Disposición transitoria segunda. Ingreso de diferencias de cotización.
+</p>
+    <p class="ATEXTO_NORMAL">
+1. Las diferencias de cotización que se hubieran podido producir por la aplicación de lo dispuesto en esta Orden respecto de las cotizaciones que, a partir de 1 de enero de 2005, se hubieran efectuado, podrán ser ingresadas, sin recargo, en el plazo que finaliza el último día del segundo mes siguiente al de la publicación de esta Orden en el «Boletín Oficial del Estado».
+2. Asimismo, las diferencias de cotización que se produzcan como consecuencia de lo que se establece en la disposición transitoria primera, cuando los trabajadores a los que se refiere la misma opten por una base de cotización superior a aquella por la que vinieren cotizando, se podrán ingresar, sin recargo, hasta el último día del mes siguiente a aquel en que finalice el plazo de opción que se fija en la disposición señalada.
+</p>
+    <p class="RBF_SFRANySIG_ARTICULO">
+Disposición transitoria tercera. Determinación provisional de las bases de cotización aplicables en el Régimen Especial de la Seguridad Social de la Minería del Carbón.
+</p>
+    <p class="ATEXTO_NORMAL">
+La cotización por los trabajadores incluidos en el Régimen Especial de la Seguridad Social para la Minería del Carbón, respecto de contingencias comunes, se efectuará sobre las bases establecidas para 2004, hasta que, de conformidad con lo dispuesto en el artículo 100, apartado siete, de la Ley 2/2004, de 27 de diciembre, se aprueben las bases de cotización que han de regir en el presente ejercicio, sin perjuicio de las regularizaciones a que, con posterioridad, hubiere lugar.
+</p>
+    <p class="RBF_SFRANySIG_ARTICULO">
+Disposición final primera. Entrada en vigor.
+</p>
+    <p class="ATEXTO_NORMAL">
+La presente Orden entrará en vigor al día siguiente de su publicación en el «Boletín Oficial del Estado», con efectos desde el día 1 de enero de 2005.
+</p>
+    <p class="RBF_SFRANySIG_ARTICULO">
+Disposición final segunda. Facultades de aplicación y desarrollo.
+</p>
+    <p class="ATEXTOySIGUIENTE">
+Se faculta a la Dirección General de Ordenación de la Seguridad Social para resolver cuantas cuestiones de índole general puedan plantearse en la aplicación de la presente Orden.
+</p>
+    <p class="ATEXTO_BLANCO_6">
+Madrid, 8 de enero de 2005.
+</p>
+    <p class="RVD_FIRMA">
+CALDERA SÁNCHEZ-CAPITÁN
+</p>
+    <p class="[No paragraph style]">
+Excmo. Sr. Secretario de Estado de la Seguridad Social, Ilma Sra. Subsecretaria de Trabajo y Asuntos Sociales e Ilmo. Sr. Secretario General de Empleo.</p>
+  </texto>
+</documento>

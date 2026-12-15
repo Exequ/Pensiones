@@ -1,0 +1,187 @@
+{
+  "descripcion": "Fase RC4. Ubicación exacta (artículo, disposición o anexo) en la que consta la cita de cada dato de /data cuya fuente es una de las 73 normas de data-raw/boe/LEEME-rc4.txt, cuando la que llevaba el dato era genérica o no coincidía con el texto oficial. Clave: identificador del BOE y, dentro, el id del fichero de /data/parametros. La leen los ETL con comun.ubicacion(); la genera y vigila scripts/etl/comprobar_citas_rc4.py (comprobado el 2026-12-15). La sección «notas» añade, sin cambiar ningún valor, la vigencia parcial de 2004 (SMI e IPREM) que consta en el texto oficial.",
+  "ubicaciones": {
+    "BOE-A-2001-24969": {
+      "limite-ingresos-complementos-minimos": "Artículo 5.3",
+      "pension-maxima": "Artículo 2.2",
+      "pnc-importe-anual": "Artículo 16"
+    },
+    "BOE-A-2002-25416": {
+      "limite-ingresos-complementos-minimos": "Artículo 5.3",
+      "pension-maxima": "Artículo 2.2",
+      "pnc-importe-anual": "Artículo 16"
+    },
+    "BOE-A-2004-12010": {
+      "iprem-anual": "Artículo 2",
+      "iprem-diario": "Artículo 2",
+      "iprem-mensual": "Artículo 2"
+    },
+    "BOE-A-2004-21688": {
+      "iprem-anual": "Disposición adicional decimosexta",
+      "iprem-diario": "Disposición adicional decimosexta",
+      "iprem-mensual": "Disposición adicional decimosexta"
+    },
+    "BOE-A-2004-21839": {
+      "limite-ingresos-complementos-minimos": "Artículo 5.3",
+      "pension-maxima": "Artículo 2.2",
+      "pnc-importe-anual": "Artículo 16",
+      "revalorizacion-general": "Artículo 2.1"
+    },
+    "BOE-A-2004-507": {
+      "limite-ingresos-complementos-minimos": "Artículo 5.3",
+      "pension-maxima": "Artículo 2.2",
+      "pnc-importe-anual": "Artículo 16",
+      "revalorizacion-general": "Artículo 2.1"
+    },
+    "BOE-A-2005-21525": {
+      "iprem-anual": "Disposición adicional vigésima segunda",
+      "iprem-diario": "Disposición adicional vigésima segunda",
+      "iprem-mensual": "Disposición adicional vigésima segunda"
+    },
+    "BOE-A-2005-21608": {
+      "limite-ingresos-complementos-minimos": "Artículo 6.3",
+      "pension-maxima": "Artículo 3.2",
+      "pnc-importe-anual": "Artículo 17.1"
+    },
+    "BOE-A-2006-22865": {
+      "iprem-anual": "Disposición adicional trigésima primera",
+      "iprem-diario": "Disposición adicional trigésima primera",
+      "iprem-mensual": "Disposición adicional trigésima primera"
+    },
+    "BOE-A-2006-22958": {
+      "limite-ingresos-complementos-minimos": "Artículo 6.3",
+      "pension-maxima": "Artículo 3.2",
+      "pnc-importe-anual": "Artículo 17.1"
+    },
+    "BOE-A-2007-22452": {
+      "limite-ingresos-complementos-minimos": "Artículo 6.3",
+      "pension-maxima": "Artículo 3.2",
+      "pnc-importe-anual": "Artículo 17.1"
+    },
+    "BOE-A-2008-20744": {
+      "iprem-anual": "Disposición adicional vigésima octava",
+      "iprem-diario": "Disposición adicional vigésima octava",
+      "iprem-mensual": "Disposición adicional vigésima octava"
+    },
+    "BOE-A-2008-20957": {
+      "limite-ingresos-complementos-minimos": "Artículo 6.3",
+      "pension-maxima": "Artículo 3.2",
+      "pnc-importe-anual": "Artículo 17.1"
+    },
+    "BOE-A-2008-977": {
+      "iprem-anual": "Artículo 1",
+      "iprem-diario": "Artículo 1",
+      "iprem-mensual": "Artículo 1"
+    },
+    "BOE-A-2009-20765": {
+      "iprem-anual": "Disposición adicional decimonovena",
+      "iprem-diario": "Disposición adicional decimonovena",
+      "iprem-mensual": "Disposición adicional decimonovena"
+    },
+    "BOE-A-2009-21052": {
+      "limite-ingresos-complementos-minimos": "Artículo 6.3",
+      "pension-maxima": "Artículo 3.2",
+      "pension-minima-incapacidad": "Anexo (cuadro de cuantías mínimas de las pensiones contributivas)",
+      "pension-minima-jubilacion": "Anexo (cuadro de cuantías mínimas de las pensiones contributivas)",
+      "pension-minima-orfandad-familiares": "Anexo (cuadro de cuantías mínimas de las pensiones contributivas)",
+      "pension-minima-viudedad": "Anexo (cuadro de cuantías mínimas de las pensiones contributivas)",
+      "pnc-importe-anual": "Artículo 17.1"
+    },
+    "BOE-A-2010-19703": {
+      "iprem-anual": "Disposición adicional decimoctava",
+      "iprem-diario": "Disposición adicional decimoctava",
+      "iprem-mensual": "Disposición adicional decimoctava"
+    },
+    "BOE-A-2013-13616": {
+      "iprem-anual": "Disposición adicional octogésima",
+      "iprem-diario": "Disposición adicional octogésima",
+      "iprem-mensual": "Disposición adicional octogésima"
+    },
+    "BOE-A-2013-13763": {
+      "limite-ingresos-complementos-minimos": "Artículo 6.3",
+      "pension-maxima": "Artículo 3.2",
+      "pension-minima-incapacidad": "Anexo (cuadro de cuantías mínimas de las pensiones contributivas)",
+      "pension-minima-jubilacion": "Anexo (cuadro de cuantías mínimas de las pensiones contributivas)",
+      "pension-minima-orfandad-familiares": "Anexo (cuadro de cuantías mínimas de las pensiones contributivas)",
+      "pension-minima-viudedad": "Anexo (cuadro de cuantías mínimas de las pensiones contributivas)",
+      "pnc-importe-anual": "Artículo 17.1"
+    },
+    "BOE-A-2014-1051": {
+      "tipo-cc-empresa": "Artículo 4.1",
+      "tipo-cc-trabajador": "Artículo 4.1"
+    },
+    "BOE-A-2014-13612": {
+      "iprem-anual": "Disposición adicional octogésima cuarta",
+      "iprem-diario": "Disposición adicional octogésima cuarta",
+      "iprem-mensual": "Disposición adicional octogésima cuarta"
+    },
+    "BOE-A-2014-13680": {
+      "limite-ingresos-complementos-minimos": "Artículo 6.3",
+      "pension-maxima": "Artículo 3.2",
+      "pension-minima-incapacidad": "Anexo (cuadro de cuantías mínimas de las pensiones contributivas)",
+      "pension-minima-jubilacion": "Anexo (cuadro de cuantías mínimas de las pensiones contributivas)",
+      "pension-minima-orfandad-familiares": "Anexo (cuadro de cuantías mínimas de las pensiones contributivas)",
+      "pension-minima-viudedad": "Anexo (cuadro de cuantías mínimas de las pensiones contributivas)",
+      "pnc-importe-anual": "Artículo 17.1"
+    },
+    "BOE-A-2015-11644": {
+      "iprem-anual": "Disposición adicional octogésima cuarta",
+      "iprem-diario": "Disposición adicional octogésima cuarta",
+      "iprem-mensual": "Disposición adicional octogésima cuarta"
+    },
+    "BOE-A-2015-14272": {
+      "limite-ingresos-complementos-minimos": "Artículo 6.3",
+      "pension-maxima": "Artículo 3.2",
+      "pension-minima-incapacidad": "Anexo (cuadro de cuantías mínimas de las pensiones contributivas)",
+      "pension-minima-jubilacion": "Anexo (cuadro de cuantías mínimas de las pensiones contributivas)",
+      "pension-minima-orfandad-familiares": "Anexo (cuadro de cuantías mínimas de las pensiones contributivas)",
+      "pension-minima-viudedad": "Anexo (cuadro de cuantías mínimas de las pensiones contributivas)",
+      "pnc-importe-anual": "Artículo 17.1"
+    },
+    "BOE-A-2015-847": {
+      "tipo-cc-empresa": "Artículo 4.1",
+      "tipo-cc-trabajador": "Artículo 4.1"
+    },
+    "BOE-A-2016-12605": {
+      "pension-maxima": "Anexo I",
+      "pnc-importe-anual": "Anexo I"
+    },
+    "BOE-A-2017-15854": {
+      "pension-maxima": "Anexo I",
+      "pnc-importe-anual": "Anexo I",
+      "revalorizacion-general": "Artículo único.1"
+    },
+    "BOE-A-2019-18611": {
+      "base-maxima-rg": "Artículo 7.2 (remite al artículo 3 del RDL 28/2018)"
+    },
+    "BOE-A-2020-501": {
+      "limite-ingresos-complementos-minimos": "Anexo, límite de ingresos para el reconocimiento de complementos por mínimos",
+      "pension-maxima": "Artículo 1",
+      "pension-minima-incapacidad": "Anexo (cuadro de cuantías mínimas de las pensiones contributivas)",
+      "pension-minima-jubilacion": "Anexo (cuadro de cuantías mínimas de las pensiones contributivas)",
+      "pension-minima-orfandad-familiares": "Anexo (cuadro de cuantías mínimas de las pensiones contributivas)",
+      "pension-minima-viudedad": "Anexo (cuadro de cuantías mínimas de las pensiones contributivas)",
+      "pnc-importe-anual": "Anexo"
+    },
+    "BOE-A-2025-1560": {
+      "pension-maxima": "Artículo 64"
+    }
+  },
+  "notas": {
+    "smi-diario": {
+      "2004": "Rige del 1 de enero al 30 de junio de 2004: el Real Decreto-ley 3/2004 (BOE-A-2004-12010, art. 4, apartados 1 y 3) lo eleva a 16,36 euros/día y 490,80 euros/mes del 1 de julio al 31 de diciembre de 2004."
+    },
+    "smi-mensual": {
+      "2004": "Rige del 1 de enero al 30 de junio de 2004: el Real Decreto-ley 3/2004 (BOE-A-2004-12010, art. 4, apartados 1 y 3) lo eleva a 16,36 euros/día y 490,80 euros/mes del 1 de julio al 31 de diciembre de 2004."
+    },
+    "iprem-diario": {
+      "2004": "Rige solo del 1 de julio al 31 de diciembre de 2004 (Real Decreto-ley 3/2004, art. 2.2); antes, la referencia era el salario mínimo interprofesional."
+    },
+    "iprem-mensual": {
+      "2004": "Rige solo del 1 de julio al 31 de diciembre de 2004 (Real Decreto-ley 3/2004, art. 2.2); antes, la referencia era el salario mínimo interprofesional."
+    },
+    "iprem-anual": {
+      "2004": "Rige solo del 1 de julio al 31 de diciembre de 2004 (Real Decreto-ley 3/2004, art. 2.2); antes, la referencia era el salario mínimo interprofesional."
+    }
+  }
+}

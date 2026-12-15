@@ -27,7 +27,7 @@ import re
 import sys
 
 sys.path.insert(0, os.path.dirname(__file__))
-from comun import BOE, REPO, fusionar  # noqa: E402
+from comun import BOE, REPO, fusionar, ubicacion  # noqa: E402
 
 RAW = f'{REPO}/data-raw/boe'
 ORIGEN = json.load(open(f'{RAW}/origen.json', encoding='utf-8'))
@@ -409,7 +409,7 @@ for anio in range(2022, 2027):
             d = {'id': f'{anio}-{clase}-{sit}', 'value': float(v.replace('.', '').replace(',', '.')), 'unit': 'euros/año', 'period': str(anio),
                  'source': {**src(doc), 'docId': doc[0][:-4]}, 'fetchedAt': HOY, 'confidence': 'alta',
                  'notes': f'Cuantía mínima anual ({txt}). Columnas del cuadro: con cónyuge a cargo, sin cónyuge, con cónyuge no a cargo. Extraída en la Fase 2-B-1.',
-                 'quote': cita, 'location': 'Anexo I (cuadro de cuantías mínimas de las pensiones contributivas)'}
+                 'quote': cita, 'location': ubicacion(doc[0][:-4], 'pension-minima-incapacidad', 'Anexo I (cuadro de cuantías mínimas de las pensiones contributivas)')}
             minimas.append(d)
 fusionar('parametros', 'pension-minima-incapacidad', minimas)
 print('datos de reglas:', len(datos), '· mínimas añadidas:', len(minimas))

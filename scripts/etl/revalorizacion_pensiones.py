@@ -12,7 +12,7 @@ import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import minimas  # noqa: E402
-from comun import DESCARGAS, dato, fuente, fusionar, num, texto  # noqa: E402
+from comun import DESCARGAS, dato, fuente, fusionar, num, texto, ubicacion  # noqa: E402
 
 BRUTOS = os.path.join(DESCARGAS, '..', 'brutos')
 PAL = {'cero': 0.0, 'uno': 1.0, 'un': 1.0, 'dos': 2.0, 'tres': 3.0}
@@ -51,7 +51,7 @@ for y, docs in minimas.NORMAS.items():
         t = texto(d)
         m = re.search(r'causadas con anterioridad al 1 de enero de %d[^.]{0,120}?se revalorizar[áa]n(?: en)?(?: un| el)? ([\w,]+) por (?:100|ciento)' % y, t)
         if m:
-            REV[y] = (d, valor(m.group(1)), m.group(0), 'Artículo 3.1')
+            REV[y] = (d, valor(m.group(1)), m.group(0), ubicacion(d, 'revalorizacion-general', 'Artículo 3.1'))  # RC4: art. 2.1 en 2004 y 2005
             break
 ALT = {  # año: (doc, patrón con un grupo numérico, localización)
     2018: ('BOE-A-2017-15854', r'experimentarán en 2018 un incremento del ([\d,]+) por ciento', 'Artículo de revalorización'),
@@ -63,7 +63,7 @@ ALT = {  # año: (doc, patrón con un grupo numérico, localización)
 for y, (d, pat, loc) in ALT.items():
     m = re.search(pat, texto(d))
     if m:
-        REV[y] = (d, valor(m.group(1)), m.group(0), loc)
+        REV[y] = (d, valor(m.group(1)), m.group(0), ubicacion(d, 'revalorizacion-general', loc))
 m = re.search(r'se incrementarán en el año 2013 un uno por ciento[^.]{0,80}', texto('BOE-A-2012-15764'))
 for h in brutos('revalorizacion-2013-2026.json', 'revalorizacion-general').values():
     pass
@@ -120,7 +120,7 @@ for y in range(2000, 2027):
     if y in PM:
         d, v, q = PM[y]
         pm_datos.append(dato(y, v, 'euros/mes', fuente(d), q,
-                             UBICACION_PM.get(d, 'Artículo sobre el importe de la revalorización (límite máximo de percepción)'),
+                             ubicacion(d, 'pension-maxima', UBICACION_PM.get(d, 'Artículo sobre el importe de la revalorización (límite máximo de percepción)')),
                              'Importe de una mensualidad ordinaria (14 pagas anuales).'))
     elif y in pmb:
         pm_datos.append(de_bruto(pmb[y], 'euros/mes'))
@@ -140,10 +140,10 @@ for y, docs in minimas.NORMAS.items():
         if a and not c or s or c:
             src = fuente(d)
             if a and not s:
-                L1.append(dato(y, num(a.group(1)), 'euros/año', src, a.group(0), 'Artículo sobre el límite de ingresos de los complementos por mínimos',
+                L1.append(dato(y, num(a.group(1)), 'euros/año', src, a.group(0), ubicacion(d, 'limite-ingresos-complementos-minimos', 'Artículo sobre el límite de ingresos de los complementos por mínimos'),
                                'Límite único (sin distinción por cónyuge a cargo) hasta 2017.'))
             if s:
-                L1.append(dato(y, num(s.group(1)), 'euros/año', src, s.group(0), 'Anexo I, límite de ingresos para el reconocimiento de complementos por mínimos', 'Sin cónyuge a cargo.'))
+                L1.append(dato(y, num(s.group(1)), 'euros/año', src, s.group(0), ubicacion(d, 'limite-ingresos-complementos-minimos', 'Anexo I, límite de ingresos para el reconocimiento de complementos por mínimos'), 'Sin cónyuge a cargo.'))
             if c:
                 L2.append(dato(y, num(c.group(1)), 'euros/año', src, c.group(0), 'Anexo I, límite de ingresos para el reconocimiento de complementos por mínimos', 'Con cónyuge a cargo.'))
             break
@@ -186,7 +186,7 @@ for y, docs in sorted(minimas.NORMAS.items()):
                           'notes': 'Misma cuantía en otra norma del mismo año.' if d2v[(clave, col)] == v else 'Importe distinto en otra norma del mismo año; se toma la norma posterior (en el orden de NORMAS), que prevalece.'}
                     break
             x = dato(f'{y}-{clave}-{col}', v, 'euros/año', fuente(d), f'{lab.strip()} … {", ".join(str(n) for n in _)}',
-                     'Anexo I (cuadro de cuantías mínimas de las pensiones contributivas)',
+                     ubicacion(d, f'pension-minima-{fam}', 'Anexo I (cuadro de cuantías mínimas de las pensiones contributivas)'),
                      f'Cuantía mínima anual ({CAMPOS[col]}).', cross=cr)
             x['period'] = str(y)
             SALIDA[fam].append(x)

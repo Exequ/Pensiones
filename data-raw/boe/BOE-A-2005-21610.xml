@@ -1,0 +1,187 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<documento fecha_actualizacion="20251218222601">
+  <metadatos>
+    <identificador>BOE-A-2005-21610</identificador>
+    <origen_legislativo codigo="1">Estatal</origen_legislativo>
+    <departamento codigo="4430">Ministerio de Trabajo y Asuntos Sociales</departamento>
+    <rango codigo="1340">Real Decreto</rango>
+    <fecha_disposicion>20051230</fecha_disposicion>
+    <numero_oficial>1613/2005</numero_oficial>
+    <titulo>Real Decreto 1613/2005, de 30 de diciembre, por el que se fija el salario mínimo interprofesional para 2006.</titulo>
+    <diario codigo="BOE">Boletín Oficial del Estado</diario>
+    <fecha_publicacion>20051231</fecha_publicacion>
+    <diario_numero>313</diario_numero>
+    <seccion>1</seccion>
+    <subseccion/>
+    <pagina_inicial>43321</pagina_inicial>
+    <pagina_final>43323</pagina_final>
+    <suplemento_pagina_inicial/>
+    <suplemento_pagina_final/>
+    <url_pdf>https://www.boe.es/boe/dias/2005/12/31/pdfs/A43321-43323.pdf</url_pdf>
+    <url_epub/>
+    <url_pdf_catalan/>
+    <url_pdf_euskera/>
+    <url_pdf_gallego/>
+    <url_pdf_valenciano/>
+    <estatus_legislativo>L</estatus_legislativo>
+    <fecha_vigencia>20060101</fecha_vigencia>
+    <estatus_derogacion>N</estatus_derogacion>
+    <fecha_derogacion/>
+    <judicialmente_anulada>N</judicialmente_anulada>
+    <fecha_anulacion/>
+    <vigencia_agotada>S</vigencia_agotada>
+    <estado_consolidacion codigo="0"/>
+    <letra_imagen>A</letra_imagen>
+    <suplemento_letra_imagen/>
+    <url_eli>https://www.boe.es/eli/es/rd/2005/12/30/1613</url_eli>
+  </metadatos>
+  <metadata-eli>
+    <rdf:RDF xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#" xmlns:eli="http://data.europa.eu/eli/ontology#">
+      <eli:LegalResource rdf:about="https://www.boe.es/eli/es/rd/2005/12/30/1613">
+        <eli:jurisdiction rdf:resource="http://www.elidata.es/mdr/authority/jurisdiction/1/es"/>
+        <eli:type_document rdf:resource="http://www.elidata.es/mdr/authority/resource-type/1/rd"/>
+        <eli:id_local rdf:datatype="http://www.w3.org/2001/XMLSchema#string">BOE-A-2005-21610</eli:id_local>
+        <eli:date_document rdf:datatype="http://www.w3.org/2001/XMLSchema#date">2005-12-30</eli:date_document>
+        <eli:number rdf:datatype="http://www.w3.org/2001/XMLSchema#string">1613</eli:number>
+        <eli:is_about rdf:resource="https://www.boe.es/legislacion/eli/materias/6256"/>
+        <eli:has_member>
+          <eli:LegalResource rdf:about="https://www.boe.es/eli/es/rd/2005/12/30/1613/dof">
+            <eli:jurisdiction rdf:resource="http://www.elidata.es/mdr/authority/jurisdiction/1/es"/>
+            <eli:type_document rdf:resource="http://www.elidata.es/mdr/authority/resource-type/1/rd"/>
+            <eli:id_local rdf:datatype="http://www.w3.org/2001/XMLSchema#string">BOE-A-2005-21610</eli:id_local>
+            <eli:date_document rdf:datatype="http://www.w3.org/2001/XMLSchema#date">2005-12-30</eli:date_document>
+            <eli:number rdf:datatype="http://www.w3.org/2001/XMLSchema#string">1613</eli:number>
+            <eli:is_about rdf:resource="https://www.boe.es/legislacion/eli/materias/6256"/>
+            <eli:version rdf:resource="http://www.elidata.es/mdr/authority/version/dof"/>
+            <eli:is_member_of rdf:resource="https://www.boe.es/eli/es/rd/2005/12/30/1613"/>
+            <eli:is_realized_by>
+              <eli:LegalExpression rdf:about="https://www.boe.es/eli/es/rd/2005/12/30/1613/dof/spa">
+                <eli:language rdf:resource="http://www.elidata.es/mdr/authority/language/spa"/>
+                <eli:title rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Real Decreto 1613/2005, de 30 de diciembre, por el que se fija el salario mínimo interprofesional para 2006.</eli:title>
+                <eli:publisher_agent rdf:resource="https://www.boe.es"/>
+                <eli:date_publication rdf:datatype="http://www.w3.org/2001/XMLSchema#date">2005-12-31</eli:date_publication>
+                <eli:realizes rdf:resource="https://www.boe.es/eli/es/rd/2005/12/30/1613/dof"/>
+                <eli:is_embodied_by>
+                  <eli:Format rdf:about="https://www.boe.es/eli/es/rd/2005/12/30/1613/dof/spa/html">
+                    <eli:format rdf:resource="http://www.iana.org/assignments/media-types/text/html"/>
+                    <eli:embodies rdf:resource="https://www.boe.es/eli/es/rd/2005/12/30/1613/dof/spa"/>
+                  </eli:Format>
+                </eli:is_embodied_by>
+                <eli:is_embodied_by>
+                  <eli:Format rdf:about="https://www.boe.es/eli/es/rd/2005/12/30/1613/dof/spa/pdf">
+                    <eli:format rdf:resource="http://www.iana.org/assignments/media-types/application/pdf"/>
+                    <eli:embodies rdf:resource="https://www.boe.es/eli/es/rd/2005/12/30/1613/dof/spa"/>
+                  </eli:Format>
+                </eli:is_embodied_by>
+                <eli:is_embodied_by>
+                  <eli:Format rdf:about="https://www.boe.es/eli/es/rd/2005/12/30/1613/dof/spa/xml">
+                    <eli:format rdf:resource="http://www.iana.org/assignments/media-types/application/xml"/>
+                    <eli:embodies rdf:resource="https://www.boe.es/eli/es/rd/2005/12/30/1613/dof/spa"/>
+                  </eli:Format>
+                </eli:is_embodied_by>
+              </eli:LegalExpression>
+            </eli:is_realized_by>
+          </eli:LegalResource>
+        </eli:has_member>
+      </eli:LegalResource>
+    </rdf:RDF>
+  </metadata-eli>
+  <analisis>
+    <materias>
+      <materia codigo="6256" orden="">Salario Mínimo Interprofesional</materia>
+    </materias>
+    <notas>
+      <nota codigo="38" orden="230">Efectos desde el 1 de enero hasta el 31 de diciembre de 2006</nota>
+      <nota codigo="151" orden="900">Esta disposición ha dejado de estar vigente</nota>
+    </notas>
+    <referencias>
+      <anteriores>
+        <anterior referencia="BOE-A-1995-7730" orden="3060">
+          <palabra codigo="440">DE CONFORMIDAD con</palabra>
+          <texto>el art. 27.1 de la Ley del Estatuto de los Trabajadores, texto refundido aprobado por Real Decreto Legislativo 1/1995, de 24 de marzo</texto>
+        </anterior>
+      </anteriores>
+      <posteriores/>
+    </referencias>
+    <alertas>
+      <alerta codigo="131" orden="">Trabajo y empleo</alerta>
+    </alertas>
+  </analisis>
+  <texto>
+    <p class="ATEXTO_NORMAL">
+En cumplimiento del mandato al Gobierno para fijar anualmente el salario mínimo interprofesional, contenido en el artículo 27.1 de la Ley del Estatuto de los Trabajadores, texto refundido aprobado por Real Decreto legislativo 1/1995, de 24 de marzo, se procede, mediante este real decreto, a establecer las nuevas cuantías que deberán regir a partir del 1 de enero de 2006, tanto para los trabajadores fijos como para los eventuales o temporeros, así como para el personal al servicio del hogar familiar.
+Las nuevas cuantías, que representan un incremento del 5,4 por ciento respecto de las vigentes entre el 1 de enero y el 31 de diciembre de 2005, son el resultado de tomar en consideración de forma conjunta todos los factores contemplados en el citado artículo 27.1 del Estatuto de los Trabajadores y suponen avanzar en el desarrollo de la estrategia de dignificación del salario mínimo interprofesional que viene impulsando el Gobierno con el consenso de los interlocutores sociales, cuyo primer paso fue la aprobación del Real Decreto-ley 3/2004, de 25 de junio, para la racionalización de la regulación del salario mínimo interprofesional y para el incremento de su cuantía, y que ha permitido que el salario mínimo interprofesional recupere el poder adquisitivo perdido en los últimos años y avance en la reducción de las diferencias de su cuantía con el 60 por ciento del salario medio que existe en nuestro país. Esta tendencia prosigue con el aumento que se establece en el presente real decreto para el salario mínimo interprofesional en 2006.
+Este real decreto ha sido sometido a consulta de las organizaciones sindicales y asociaciones empresariales más representativas.
+En su virtud, a propuesta del Ministro de Trabajo y Asuntos Sociales y previa deliberación del Consejo de Ministros en su reunión del día 30 de diciembre de 2005,
+</p>
+    <p class="RVC_CAPITULO">
+D I S P O N G O :
+</p>
+    <p class="RBF_SFRANySIG_ARTICULO">
+Artículo 1. Cuantía del salario mínimo interprofesional.
+</p>
+    <p class="ATEXTO_BLANCO_4">
+El salario mínimo para cualesquiera actividades en la agricultura, en la industria y en los servicios, sin distinción de sexo ni edad de los trabajadores, queda fijado en 18,03 euros/día o 540,90 euros/mes, según que el salario esté fijado por días o por meses.
+</p>
+    <p class="ATEXTO_NORMAL">
+En el salario mínimo se computan tanto la retribución en dinero como en especie. Este salario se entiende referido a la jornada legal de trabajo en cada actividad, sin incluir en el caso del salario diario la parte proporcional de los domingos y festivos. Si se realizase jornada inferior se percibirá a prorrata.
+Para la aplicación en cómputo anual del salario mínimo se tendrán en cuenta las reglas sobre compensación que se establecen en los artículos siguientes.
+</p>
+    <p class="RBF_SFRANySIG_ARTICULO">
+Artículo 2. Complementos salariales.
+</p>
+    <p class="ATEXTO_BLANCO_4">
+Al salario mínimo consignado en el artículo 1 se adicionarán, sirviendo el mismo como módulo, en su caso, y según lo establecido en los convenios colectivos y contratos de trabajo, los complementos salariales a que se refiere el artículo 26.3 del Estatuto de los Trabajadores, así como el importe correspondiente al incremento garantizado sobre el salario a tiempo en la remuneración a prima o con incentivo a la producción.
+</p>
+    <p class="RBF_SFRANySIG_ARTICULO">
+Artículo 3. Compensación y absorción.
+</p>
+    <p class="ATEXTO_BLANCO_4">
+A efectos de aplicar el último párrafo del artículo 27.1 del Estatuto de los Trabajadores en cuanto a compensación y absorción en cómputo anual por los salarios profesionales del incremento del salario mínimo interprofesional se procederá de la forma siguiente:
+1. La revisión del salario mínimo interprofesional establecida en este real decreto no afectará a la estructura ni a la cuantía de los salarios profesionales que viniesen percibiendo los trabajadores cuando tales salarios en su conjunto y en cómputo anual fuesen superiores a dicho salario mínimo.
+</p>
+    <p class="ATEXTO_NORMAL">
+A tales efectos, el salario mínimo en cómputo anual que se tomará como término de comparación será el resultado de adicionar al salario mínimo fijado en el artículo 1 de este real decreto los devengos a que se refiere el artículo 2, sin que en ningún caso pueda considerarse una cuantía anual inferior a 7.572,60 euros.
+2. Estas percepciones son compensables con los ingresos que por todos los conceptos viniesen percibiendo los trabajadores en cómputo anual y jornada completa con arreglo a normas legales o convencionales, laudos arbitrales y contratos individuales de trabajo en vigor en la fecha de promulgación de este real decreto.
+3. Las normas legales o convencionales y los laudos arbitrales que se encuentren en vigor en la fecha de promulgación de este real decreto subsistirán en sus propios términos, sin más modificación que la que fuese necesaria para asegurar la percepción de las cantidades en cómputo anual que resulten de la aplicación del apartado 1, debiendo, en consecuencia, ser incrementados los salarios profesionales inferiores al indicado total anual en la cuantía necesaria para equipararse a éste.
+</p>
+    <p class="RBF_SFRANySIG_ARTICULO">
+Artículo 4. Trabajadores eventuales y temporeros y empleados de hogar.
+</p>
+    <p class="ATEXTO_BLANCO_4">
+1. Los trabajadores eventuales y temporeros cuyos servicios a una misma empresa no excedan de ciento veinte días percibirán, conjuntamente con el salario mínimo a que se refiere el artículo 1, la parte proporcional de la retribución de los domingos y festivos, así como de las dos gratificaciones extraordinarias a que, como mínimo, tiene derecho todo trabajador, correspondientes al salario de 30 días en cada una de ellas, sin que en ningún caso la cuantía del salario profesional pueda resultar inferior a 25,61 euros por jornada legal en la actividad.
+</p>
+    <p class="ATEXTO_NORMAL">
+En lo que respecta a la retribución de las vacaciones de los trabajadores a que se refiere este artículo, dichos trabajadores percibirán, conjuntamente con el salario mínimo interprofesional fijado en el artículo 1, la parte proporcional de éste correspondiente a las vacaciones legales mínimas en los supuestos en que no existiera coincidencia entre el período de disfrute de las vacaciones y el tiempo de vigencia del contrato. En los demás casos, la retribución del período de vacaciones se efectuará de acuerdo con el artículo 38 del Estatuto de los Trabajadores y demás normas de aplicación.
+2. De acuerdo con el artículo 6.º 5 del Real Decreto 1424/1985, de 1 de agosto, que toma como referencia para la determinación del salario mínimo de los empleados de hogar que trabajen por horas el fijado para los trabajadores eventuales y temporeros, el salario mínimo de dichos empleados de hogar será de 4,23 euros por hora efectivamente trabajada.
+</p>
+    <p class="RBF_SFRANySIG_ARTICULO">
+Disposición transitoria única. Regla de aplicación a determinados convenios colectivos.
+</p>
+    <p class="ATEXTO_BLANCO_4">
+1. De conformidad con lo dispuesto en la disposición transitoria primera del Real Decreto-ley 3/2004, de 25 de junio, para la racionalización de la regulación del salario mínimo interprofesional y para el incremento de su cuantía, en los convenios colectivos vigentes el 1 de julio de 2004 cuya vigencia continúe durante 2006, que utilicen el salario mínimo interprofesional como referencia para determinar la cuantía o el incremento del salario base o de complementos salariales, las cuantías del salario mínimo interprofesional se entenderán referidas durante 2006 a las vigentes durante 2005 por aplicación de los criterios establecidos en la disposición transitoria única del Real Decreto 2388/2004, de 30 de diciembre, por el que se fija el salario mínimo interprofesional para 2005, incrementadas en un dos por ciento, previsión u objetivo de inflación utilizado en la Ley de Presupuestos Generales del Estado para 2006, salvo que las partes legitimadas acuerden otra cosa.
+</p>
+    <p class="ATEXTO_NORMAL">
+2. Lo dispuesto en el apartado anterior se entiende sin perjuicio de que deban ser modificados los salarios establecidos en convenios colectivos inferiores en su conjunto y en cómputo anual a las cuantías del salario mínimo interprofesional que se establecen para 2006 en el presente real decreto en la cuantía necesaria para asegurar la percepción de dichas cuantías, siendo de aplicación las reglas sobre compensación y absorción que se establecen en el artículo 3 de este real decreto.
+</p>
+    <p class="RBF_SFRANySIG_ARTICULO">
+Disposición final primera. Habilitación para la aplicación y desarrollo.
+</p>
+    <p class="ATEXTO_BLANCO_4">
+Se autoriza al Ministro de Trabajo y Asuntos Sociales para dictar las disposiciones de aplicación y desarrollo de este real decreto.
+</p>
+    <p class="RBF_SFRANySIG_ARTICULO">
+Disposición final segunda. Entrada en vigor y periodo de vigencia.
+</p>
+    <p class="ATEXTOySIG_BL_6">
+El presente real decreto entrará en vigor el día siguiente al de su publicación en el Boletín Oficial del Estado y surtirá efectos durante el período comprendido entre el 1 de enero y el 31 de diciembre de 2006, procediendo, en consecuencia, el abono del salario mínimo en el mismo establecido con efectos del 1 de enero de 2006.
+Dado en Madrid, el 30 de diciembre de 2005.
+</p>
+    <p class="RVD_FIRMA">
+JUAN CARLOS R.
+</p>
+    <p class="FIRMA_MINISTRO">
+El Ministro de Trabajo y Asuntos Sociales,
+JESÚS CALDERA SÁNCHEZ-CAPITÁN</p>
+  </texto>
+</documento>
