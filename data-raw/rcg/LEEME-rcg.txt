@@ -35,3 +35,10 @@ nato-def-exp-2025-en.txt
   SHA-256: 4ab08f1ce4069f73f94e1143cd4b4905c0fa317114a0da276a60019c60bd9d27
 
 Defensa (IGAE): la página de la IGAE de la clasificación funcional lista el fichero «Funcional 2020-2024» como el más reciente; no se pudo abrir desde el entorno (respuesta vacía del servidor, 2026-12-15). Ver docs/PENDIENTE_DATOS.md.
+
+un-cofog-estructura.txt
+  Título: Clasificación de las funciones del gobierno (COFOG), estructura en inglés (División de Estadística de las Naciones Unidas).
+  URL: https://unstats.un.org/unsd/classifications/Econ/Download/In%20Text/COFOG_English_structure.txt
+  Descargado el 2026-12-15.
+  Uso: comprobar que la COFOG no tiene una categoría «infraestructuras» (ninguna división ni grupo lleva ese rótulo) y los códigos de los grupos del contador (01.7, 04.5 y las subfunciones de I+D).
+  SHA-256: 5368887bb253a1819bfefc6a9eedc74cb76f50c6a7c35133d2420b1d4a3b39b5
