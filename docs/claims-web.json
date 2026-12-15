@@ -7708,6 +7708,199 @@
       "notas": "Textos oficiales en data-raw/boe/BOE-A-2011-20638.xml, BOE-A-2012-8745.xml y BOE-A-2012-14695.xml (SHA-256 en data-raw/boe/LEEME-rc2.txt). Resuelve la fila «Revalorización general de 2012» de docs/PENDIENTE_DATOS.md. Fase RC3."
     },
     {
+      "id": "web-citas-revalorizacion-2004-2005",
+      "texto": "El incremento del dos por ciento de las pensiones en 2004 figura en el artículo 2.1 del Real Decreto 2/2004 y el de 2005 en el artículo 2.1 del Real Decreto 2350/2004; el artículo 3 de esas dos normas trata otra cuestión.",
+      "ubicacion": "Ubicación de los datos de revalorización general de 2004 y 2005 (fase RC4)",
+      "datos": [
+        "parametros/revalorizacion-general.json#2004",
+        "parametros/revalorizacion-general.json#2005"
+      ],
+      "fuentes": [
+        {
+          "title": "Real Decreto 2/2004, de 9 de enero, sobre revalorización de las pensiones del sistema de la Seguridad Social para el ejercicio 2004.",
+          "publisher": "Boletín Oficial del Estado (BOE)",
+          "url": "https://www.boe.es/buscar/doc.php?id=BOE-A-2004-507",
+          "docId": "BOE-A-2004-507"
+        },
+        {
+          "title": "Real Decreto 2350/2004, de 23 de diciembre, sobre revalorización de las pensiones del sistema de la Seguridad Social para el ejercicio 2005.",
+          "publisher": "Boletín Oficial del Estado (BOE)",
+          "url": "https://www.boe.es/buscar/doc.php?id=BOE-A-2004-21839",
+          "docId": "BOE-A-2004-21839"
+        }
+      ],
+      "fetchedAt": "2026-12-15",
+      "estado": "verificada",
+      "revisionActuarial": "no-requiere",
+      "notas": "Texto oficial en data-raw/boe/ (SHA-256 en data-raw/boe/LEEME-rc4.txt); comprobado con scripts/etl/comprobar_citas_rc4.py y vigilado por scripts/citas-rc4.test.ts. La ubicación de los dos datos decía «Artículo 3.1» (la numeración de las normas de 2006 en adelante)."
+    },
+    {
+      "id": "web-citas-tipos-cotizacion-2014-2015",
+      "texto": "El tipo de cotización por contingencias comunes de 2014 y de 2015 (28,30 por ciento, con 23,60 a cargo de la empresa y 4,70 a cargo del trabajador) está en el apartado 1 del artículo 4 de las órdenes ESS/106/2014 y ESS/86/2015, no en una letra a).",
+      "ubicacion": "Ubicación de los datos de tipos de cotización de 2014 y 2015 (fase RC4)",
+      "datos": [
+        "parametros/tipo-cc-empresa.json#2014",
+        "parametros/tipo-cc-empresa.json#2015",
+        "parametros/tipo-cc-trabajador.json#2014",
+        "parametros/tipo-cc-trabajador.json#2015"
+      ],
+      "fuentes": [
+        {
+          "title": "Orden ESS/106/2014, de 31 de enero, por la que se desarrollan las normas legales de cotización a la Seguridad Social, desempleo, protección por cese de actividad, Fondo de Garantía Salarial y formación profesional, contenidas en la Ley 22/2013, de 23 de diciembre, de Presupuestos Generales del Estado para el año 2014.",
+          "publisher": "Boletín Oficial del Estado (BOE)",
+          "url": "https://www.boe.es/buscar/doc.php?id=BOE-A-2014-1051",
+          "docId": "BOE-A-2014-1051"
+        },
+        {
+          "title": "Orden ESS/86/2015, de 30 de enero, por la que se desarrollan las normas legales de cotización a la Seguridad Social, desempleo, protección por cese de actividad, Fondo de Garantía Salarial y formación profesional, contenidas en la Ley 36/2014, de 26 de diciembre, de Presupuestos Generales del Estado para el año 2015.",
+          "publisher": "Boletín Oficial del Estado (BOE)",
+          "url": "https://www.boe.es/buscar/doc.php?id=BOE-A-2015-847",
+          "docId": "BOE-A-2015-847"
+        }
+      ],
+      "fetchedAt": "2026-12-15",
+      "estado": "verificada",
+      "revisionActuarial": "no-requiere",
+      "notas": "Texto oficial en data-raw/boe/ (SHA-256 en data-raw/boe/LEEME-rc4.txt); comprobado con scripts/etl/comprobar_citas_rc4.py y vigilado por scripts/citas-rc4.test.ts. La ubicación decía «Artículo 4.a)»."
+    },
+    {
+      "id": "web-citas-base-maxima-2020",
+      "texto": "La base máxima de cotización de 2020 se mantiene por el apartado 2 del artículo 7 del Real Decreto-ley 18/2019, que remite al artículo 3 del Real Decreto-ley 28/2018 (4.070,10 euros mensuales).",
+      "ubicacion": "Ubicación del dato de base máxima de 2020 (fase RC4)",
+      "datos": ["parametros/base-maxima-rg.json#2020"],
+      "fuentes": [
+        {
+          "title": "Real Decreto-ley 18/2019, de 27 de diciembre, por el que se adoptan determinadas medidas en materia tributaria, catastral y de seguridad social.",
+          "publisher": "Boletín Oficial del Estado (BOE)",
+          "url": "https://www.boe.es/buscar/doc.php?id=BOE-A-2019-18611",
+          "docId": "BOE-A-2019-18611"
+        },
+        {
+          "title": "Real Decreto-ley 28/2018, de 28 de diciembre, para la revalorización de las pensiones públicas y otras medidas urgentes en materia social, laboral y de empleo.",
+          "publisher": "Boletín Oficial del Estado (BOE)",
+          "url": "https://www.boe.es/buscar/doc.php?id=BOE-A-2018-17992",
+          "docId": "BOE-A-2018-17992"
+        }
+      ],
+      "fetchedAt": "2026-12-15",
+      "estado": "verificada",
+      "revisionActuarial": "no-requiere",
+      "notas": "Texto oficial en data-raw/boe/ (SHA-256 en data-raw/boe/LEEME-rc4.txt); comprobado con scripts/etl/comprobar_citas_rc4.py y vigilado por scripts/citas-rc4.test.ts. El texto del RDL 28/2018 (artículo 3) está en data-raw/boe/BOE-A-2018-17992.xml."
+    },
+    {
+      "id": "web-citas-anexo-unico-pensiones-minimas",
+      "texto": "Los reales decretos de revalorización de los ejercicios 2010, 2014, 2015 y 2016 y el Real Decreto-ley 1/2020 tienen un único anexo, sin numerar, con el cuadro de cuantías mínimas de las pensiones contributivas.",
+      "ubicacion": "Ubicación de los datos de pensiones mínimas de 2010, 2014, 2015, 2016 y 2020 (fase RC4)",
+      "datos": [
+        "parametros/pension-minima-jubilacion.json#2010-jub65-conyuge-cargo",
+        "parametros/pension-minima-jubilacion.json#2014-jub65-conyuge-cargo",
+        "parametros/pension-minima-jubilacion.json#2015-jub65-conyuge-cargo",
+        "parametros/pension-minima-jubilacion.json#2016-jub65-conyuge-cargo",
+        "parametros/pension-minima-jubilacion.json#2020-jub65-conyuge-cargo"
+      ],
+      "fuentes": [
+        {
+          "title": "Real Decreto 2007/2009, 23 de diciembre, sobre revalorización de las pensiones del sistema de la Seguridad Social y de otras prestaciones sociales públicas para el ejercicio 2010.",
+          "publisher": "Boletín Oficial del Estado (BOE)",
+          "url": "https://www.boe.es/buscar/doc.php?id=BOE-A-2009-21052",
+          "docId": "BOE-A-2009-21052"
+        },
+        {
+          "title": "Real Decreto 1045/2013, de 27 de diciembre, sobre revalorización de las pensiones del sistema de la Seguridad Social y de otras prestaciones sociales públicas para el ejercicio 2014.",
+          "publisher": "Boletín Oficial del Estado (BOE)",
+          "url": "https://www.boe.es/buscar/doc.php?id=BOE-A-2013-13763",
+          "docId": "BOE-A-2013-13763"
+        },
+        {
+          "title": "Real Decreto 1107/2014, de 26 de diciembre, sobre revalorización de las pensiones del sistema de la Seguridad Social y de otras prestaciones sociales públicas para el ejercicio 2015.",
+          "publisher": "Boletín Oficial del Estado (BOE)",
+          "url": "https://www.boe.es/buscar/doc.php?id=BOE-A-2014-13680",
+          "docId": "BOE-A-2014-13680"
+        },
+        {
+          "title": "Real Decreto 1170/2015, de 29 de diciembre, sobre revalorización de las pensiones del sistema de la Seguridad Social y de otras prestaciones sociales públicas para el ejercicio 2016.",
+          "publisher": "Boletín Oficial del Estado (BOE)",
+          "url": "https://www.boe.es/buscar/doc.php?id=BOE-A-2015-14272",
+          "docId": "BOE-A-2015-14272"
+        },
+        {
+          "title": "Real Decreto-ley 1/2020, de 14 de enero, por el que se establece la revalorización y mantenimiento de las pensiones y prestaciones públicas del sistema de Seguridad Social.",
+          "publisher": "Boletín Oficial del Estado (BOE)",
+          "url": "https://www.boe.es/buscar/doc.php?id=BOE-A-2020-501",
+          "docId": "BOE-A-2020-501"
+        }
+      ],
+      "fetchedAt": "2026-12-15",
+      "estado": "verificada",
+      "revisionActuarial": "no-requiere",
+      "notas": "Texto oficial en data-raw/boe/ (SHA-256 en data-raw/boe/LEEME-rc4.txt); comprobado con scripts/etl/comprobar_citas_rc4.py y vigilado por scripts/citas-rc4.test.ts. Los datos decían «Anexo I»."
+    },
+    {
+      "id": "web-citas-iprem-disposiciones-adicionales",
+      "texto": "El IPREM de 2005, 2006, 2007, 2009, 2010, 2011, 2014, 2015 y 2016 figura en una disposición adicional de la ley de presupuestos de cada ejercicio, rotulada «Determinación del indicador público de renta de efectos múltiples (IPREM) para [año]», y no en un artículo; el de 2008 lo fija el artículo 1 del Real Decreto-ley 1/2008.",
+      "ubicacion": "Ubicación de los datos del IPREM (fase RC4)",
+      "datos": [
+        "parametros/iprem-mensual.json#2005",
+        "parametros/iprem-mensual.json#2008",
+        "parametros/iprem-mensual.json#2014",
+        "parametros/iprem-mensual.json#2016"
+      ],
+      "fuentes": [
+        {
+          "title": "Ley 2/2004, de 27 de diciembre, de Presupuestos Generales del Estado para el año 2005.",
+          "publisher": "Boletín Oficial del Estado (BOE)",
+          "url": "https://www.boe.es/buscar/doc.php?id=BOE-A-2004-21688",
+          "docId": "BOE-A-2004-21688"
+        },
+        {
+          "title": "Real Decreto-ley 1/2008, de 18 de enero, por el que se determina el Indicador Público de Renta de Efectos Múltiples (IPREM) para 2008 y se concede un crédito extraordinario en el Presupuesto del Ministerio de Trabajo y Asuntos Sociales, por importe de 200.000.000 euros con destino a la acogida e integración de inmigrantes, así como al refuerzo educativo de los mismos.",
+          "publisher": "Boletín Oficial del Estado (BOE)",
+          "url": "https://www.boe.es/buscar/doc.php?id=BOE-A-2008-977",
+          "docId": "BOE-A-2008-977"
+        },
+        {
+          "title": "Ley 22/2013, de 23 de diciembre, de Presupuestos Generales del Estado para el año 2014.",
+          "publisher": "Boletín Oficial del Estado (BOE)",
+          "url": "https://www.boe.es/buscar/doc.php?id=BOE-A-2013-13616",
+          "docId": "BOE-A-2013-13616"
+        },
+        {
+          "title": "Ley 48/2015, de 29 de octubre, de Presupuestos Generales del Estado para el año 2016.",
+          "publisher": "Boletín Oficial del Estado (BOE)",
+          "url": "https://www.boe.es/buscar/doc.php?id=BOE-A-2015-11644",
+          "docId": "BOE-A-2015-11644"
+        }
+      ],
+      "fetchedAt": "2026-12-15",
+      "estado": "verificada",
+      "revisionActuarial": "no-requiere",
+      "notas": "Texto oficial en data-raw/boe/ (SHA-256 en data-raw/boe/LEEME-rc4.txt); comprobado con scripts/etl/comprobar_citas_rc4.py y vigilado por scripts/citas-rc4.test.ts. Nueve leyes de presupuestos (BOE-A-2004-21688, 2005-21525, 2006-22865, 2008-20744, 2009-20765, 2010-19703, 2013-13616, 2014-13612 y 2015-11644)."
+    },
+    {
+      "id": "web-citas-smi-iprem-2004",
+      "texto": "En 2004 el salario mínimo interprofesional fue de 460,50 euros al mes hasta el 30 de junio y de 490,80 euros al mes del 1 de julio al 31 de diciembre (Real Decreto-ley 3/2004, artículo 4), y el IPREM, de 460,50 euros al mes, rigió solo desde el 1 de julio (artículo 2.2).",
+      "ubicacion": "Notas de los datos del SMI y del IPREM de 2004 (fase RC4)",
+      "datos": ["parametros/smi-mensual.json#2004", "parametros/iprem-mensual.json#2004"],
+      "fuentes": [
+        {
+          "title": "Real Decreto-ley 3/2004, de 25 de junio, para la racionalización de la regulación del salario mínimo interprofesional y para el incremento de su cuantía.",
+          "publisher": "Boletín Oficial del Estado (BOE)",
+          "url": "https://www.boe.es/buscar/doc.php?id=BOE-A-2004-12010",
+          "docId": "BOE-A-2004-12010"
+        },
+        {
+          "title": "Real Decreto 1793/2003, de 26 de diciembre, por el que se fija el salario mínimo interprofesional para 2004.",
+          "publisher": "Boletín Oficial del Estado (BOE)",
+          "url": "https://www.boe.es/buscar/doc.php?id=BOE-A-2003-23711",
+          "docId": "BOE-A-2003-23711"
+        }
+      ],
+      "fetchedAt": "2026-12-15",
+      "estado": "verificada",
+      "revisionActuarial": "no-requiere",
+      "notas": "Texto oficial en data-raw/boe/ (SHA-256 en data-raw/boe/LEEME-rc4.txt); comprobado con scripts/etl/comprobar_citas_rc4.py y vigilado por scripts/citas-rc4.test.ts. El dato de /data de 2004 sigue siendo 460,50 euros/mes; la pregunta sobre qué valor representa el año consta en docs/PENDIENTE_DATOS.md (fase RC4). El texto del RD 1793/2003 está en data-raw/boe/BOE-A-2003-23711.xml."
+    },
+    {
       "id": "web-rcg-contador-calculo",
       "texto": "El contador reparte el gasto anual de cada partida por igual entre los segundos de su año y suma los segundos transcurridos desde las 00:00 del día 1 del mes en curso, hora de Madrid (con el cambio de hora contado como segundos reales); se pone a cero al empezar cada mes. Cálculo de la web.",
       "ubicacion": "Portada: contador «Gasto público desde el 1 de [mes]» (fase RCG): título, entrada y desplegable «Definiciones y límites», apartado «Cómo se calcula»",

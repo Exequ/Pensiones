@@ -6,7 +6,7 @@ import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import minimas  # noqa: E402
-from comun import dato, fuente, fusionar, num, texto  # noqa: E402
+from comun import dato, fuente, fusionar, num, texto, ubicacion  # noqa: E402
 from revalorizacion_pensiones import brutos, de_bruto  # noqa: E402,F401
 
 PAT = re.compile(r'[^.]{0,200}no contributiva[^.]{0,260}?([\d.]+,\d\d) euros(?: íntegros)?(?: anuales|/año| al año)?[^.]{0,60}')
@@ -31,7 +31,7 @@ for y in range(2000, 2027):
         nota = 'Importe anual íntegro de la pensión de jubilación e invalidez en su modalidad no contributiva (14 pagas).'
         if y == 2012:
             nota += ' La norma recoge también 4.957,40 euros/año, que corresponde a 2011 una vez aplicada la compensación por desviación del IPC.'
-        out.append(dato(y, v, 'euros/año', fuente(d), q, UBICACION_PNC.get(d, 'Artículo o anexo sobre la pensión no contributiva'), nota))
+        out.append(dato(y, v, 'euros/año', fuente(d), q, ubicacion(d, 'pnc-importe-anual', UBICACION_PNC.get(d, 'Artículo o anexo sobre la pensión no contributiva')), nota))
     elif y in b and b[y]['value'] < 12000:
         out.append(de_bruto(b[y], 'euros/año'))
 fusionar('parametros', 'pnc-importe-anual', out, 'Pensión no contributiva: importe anual',

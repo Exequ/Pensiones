@@ -597,7 +597,7 @@
       "confidence": "alta",
       "notes": "Cuantía mínima anual (importe único).",
       "quote": "Por beneficiario . … 2.511,60",
-      "location": "Anexo I (cuadro de cuantías mínimas de las pensiones contributivas)"
+      "location": "Anexo (cuadro de cuantías mínimas de las pensiones contributivas)"
     },
     {
       "id": "2010-orf-discapacidad65-unico",
@@ -614,7 +614,7 @@
       "confidence": "alta",
       "notes": "Cuantía mínima anual (importe único).",
       "quote": "Por beneficiario discapacitado menor de 18 años con una discapacidad en grado igual o superior al 65 por 100 . … 4.944,80",
-      "location": "Anexo I (cuadro de cuantías mínimas de las pensiones contributivas)"
+      "location": "Anexo (cuadro de cuantías mínimas de las pensiones contributivas)"
     },
     {
       "id": "2010-fam-unico",
@@ -631,7 +631,7 @@
       "confidence": "alta",
       "notes": "Cuantía mínima anual (importe único).",
       "quote": "Por beneficiario . … 2.511,60",
-      "location": "Anexo I (cuadro de cuantías mínimas de las pensiones contributivas)"
+      "location": "Anexo (cuadro de cuantías mínimas de las pensiones contributivas)"
     },
     {
       "id": "2010-fam1-65-unico",
@@ -648,7 +648,7 @@
       "confidence": "alta",
       "notes": "Cuantía mínima anual (importe único).",
       "quote": "Un solo beneficiario con sesenta y cinco años. … 6.074,60",
-      "location": "Anexo I (cuadro de cuantías mínimas de las pensiones contributivas)"
+      "location": "Anexo (cuadro de cuantías mínimas de las pensiones contributivas)"
     },
     {
       "id": "2010-fam1-menor65-unico",
@@ -665,7 +665,7 @@
       "confidence": "alta",
       "notes": "Cuantía mínima anual (importe único).",
       "quote": "Un solo beneficiario menor de sesenta y cinco años. … 5.720,40",
-      "location": "Anexo I (cuadro de cuantías mínimas de las pensiones contributivas)"
+      "location": "Anexo (cuadro de cuantías mínimas de las pensiones contributivas)"
     },
     {
       "id": "2011-orf-unico",
@@ -937,7 +937,7 @@
       "confidence": "alta",
       "notes": "Cuantía mínima anual (importe único).",
       "quote": "Por beneficiario … 2.706,20",
-      "location": "Anexo I (cuadro de cuantías mínimas de las pensiones contributivas)"
+      "location": "Anexo (cuadro de cuantías mínimas de las pensiones contributivas)"
     },
     {
       "id": "2014-fam-unico",
@@ -954,7 +954,7 @@
       "confidence": "alta",
       "notes": "Cuantía mínima anual (importe único).",
       "quote": "Por beneficiario … 2.706,20",
-      "location": "Anexo I (cuadro de cuantías mínimas de las pensiones contributivas)"
+      "location": "Anexo (cuadro de cuantías mínimas de las pensiones contributivas)"
     },
     {
       "id": "2014-fam1-65-unico",
@@ -971,7 +971,7 @@
       "confidence": "alta",
       "notes": "Cuantía mínima anual (importe único).",
       "quote": "Un solo beneficiario con sesenta y cinco años … 6.542,20",
-      "location": "Anexo I (cuadro de cuantías mínimas de las pensiones contributivas)"
+      "location": "Anexo (cuadro de cuantías mínimas de las pensiones contributivas)"
     },
     {
       "id": "2014-fam1-menor65-unico",
@@ -988,7 +988,7 @@
       "confidence": "alta",
       "notes": "Cuantía mínima anual (importe único).",
       "quote": "Un solo beneficiario menor de sesenta y cinco años … 6.161,40",
-      "location": "Anexo I (cuadro de cuantías mínimas de las pensiones contributivas)"
+      "location": "Anexo (cuadro de cuantías mínimas de las pensiones contributivas)"
     },
     {
       "id": "2015-orf-unico",
@@ -1005,7 +1005,7 @@
       "confidence": "alta",
       "notes": "Cuantía mínima anual (importe único).",
       "quote": "Por beneficiario … 2.713,20",
-      "location": "Anexo I (cuadro de cuantías mínimas de las pensiones contributivas)"
+      "location": "Anexo (cuadro de cuantías mínimas de las pensiones contributivas)"
     },
     {
       "id": "2015-orf-discapacidad65-unico",
@@ -1022,7 +1022,7 @@
       "confidence": "alta",
       "notes": "Cuantía mínima anual (importe único).",
       "quote": "Por beneficiario discapacitado menor de 18 años con una discapacidad en grado igual o superior al 65 por 100 … 5.339,60",
-      "location": "Anexo I (cuadro de cuantías mínimas de las pensiones contributivas)"
+      "location": "Anexo (cuadro de cuantías mínimas de las pensiones contributivas)"
     },
     {
       "id": "2015-fam-unico",
@@ -1039,7 +1039,7 @@
       "confidence": "alta",
       "notes": "Cuantía mínima anual (importe único).",
       "quote": "Por beneficiario … 2.713,20",
-      "location": "Anexo I (cuadro de cuantías mínimas de las pensiones contributivas)"
+      "location": "Anexo (cuadro de cuantías mínimas de las pensiones contributivas)"
     },
     {
       "id": "2015-fam1-65-conyuge-cargo",
@@ -1056,7 +1056,7 @@
       "confidence": "alta",
       "notes": "Cuantía mínima anual (con cónyuge a cargo).",
       "quote": "Un solo beneficiario con sesenta y cinco años … 6.559,00, –",
-      "location": "Anexo I (cuadro de cuantías mínimas de las pensiones contributivas)"
+      "location": "Anexo (cuadro de cuantías mínimas de las pensiones contributivas)"
     },
     {
       "id": "2015-fam1-menor65-unico",
@@ -1073,7 +1073,7 @@
       "confidence": "alta",
       "notes": "Cuantía mínima anual (importe único).",
       "quote": "Un solo beneficiario menor de sesenta y cinco años … 6.178,20",
-      "location": "Anexo I (cuadro de cuantías mínimas de las pensiones contributivas)"
+      "location": "Anexo (cuadro de cuantías mínimas de las pensiones contributivas)"
     },
     {
       "id": "2016-orf-unico",
@@ -1090,7 +1090,7 @@
       "confidence": "alta",
       "notes": "Cuantía mínima anual (importe único).",
       "quote": "Por beneficiario … 2.720,20",
-      "location": "Anexo I (cuadro de cuantías mínimas de las pensiones contributivas)"
+      "location": "Anexo (cuadro de cuantías mínimas de las pensiones contributivas)"
     },
     {
       "id": "2016-orf-discapacidad65-unico",
@@ -1107,7 +1107,7 @@
       "confidence": "alta",
       "notes": "Cuantía mínima anual (importe único).",
       "quote": "Por beneficiario con discapacidad menor de 18 años con una discapacidad en grado igual o superior al 65 por 100 … 5.353,60",
-      "location": "Anexo I (cuadro de cuantías mínimas de las pensiones contributivas)"
+      "location": "Anexo (cuadro de cuantías mínimas de las pensiones contributivas)"
     },
     {
       "id": "2016-fam-unico",
@@ -1124,7 +1124,7 @@
       "confidence": "alta",
       "notes": "Cuantía mínima anual (importe único).",
       "quote": "Por beneficiario … 2.720,20",
-      "location": "Anexo I (cuadro de cuantías mínimas de las pensiones contributivas)"
+      "location": "Anexo (cuadro de cuantías mínimas de las pensiones contributivas)"
     },
     {
       "id": "2016-fam1-65-unico",
@@ -1141,7 +1141,7 @@
       "confidence": "alta",
       "notes": "Cuantía mínima anual (importe único).",
       "quote": "Un solo beneficiario con sesenta y cinco años … 6.575,80",
-      "location": "Anexo I (cuadro de cuantías mínimas de las pensiones contributivas)"
+      "location": "Anexo (cuadro de cuantías mínimas de las pensiones contributivas)"
     },
     {
       "id": "2016-fam1-menor65-unico",
@@ -1158,7 +1158,7 @@
       "confidence": "alta",
       "notes": "Cuantía mínima anual (importe único).",
       "quote": "Un solo beneficiario menor de sesenta y cinco años … 6.195,00",
-      "location": "Anexo I (cuadro de cuantías mínimas de las pensiones contributivas)"
+      "location": "Anexo (cuadro de cuantías mínimas de las pensiones contributivas)"
     },
     {
       "id": "2017-orf-unico",
@@ -1430,7 +1430,7 @@
       "confidence": "alta",
       "notes": "Cuantía mínima anual (importe único).",
       "quote": "Por beneficiario. … 2.924,60",
-      "location": "Anexo I (cuadro de cuantías mínimas de las pensiones contributivas)"
+      "location": "Anexo (cuadro de cuantías mínimas de las pensiones contributivas)"
     },
     {
       "id": "2020-orf-discapacidad65-unico",
@@ -1447,7 +1447,7 @@
       "confidence": "alta",
       "notes": "Cuantía mínima anual (importe único).",
       "quote": "Por beneficiario menor de 18 años con discapacidad en grado igual o superior al 65 por 100. … 5.754,00",
-      "location": "Anexo I (cuadro de cuantías mínimas de las pensiones contributivas)"
+      "location": "Anexo (cuadro de cuantías mínimas de las pensiones contributivas)"
     },
     {
       "id": "2020-prest-orf-1-unico",
@@ -1464,7 +1464,7 @@
       "confidence": "alta",
       "notes": "Cuantía mínima anual (importe único).",
       "quote": "Un beneficiario. … 8.820,00",
-      "location": "Anexo I (cuadro de cuantías mínimas de las pensiones contributivas)"
+      "location": "Anexo (cuadro de cuantías mínimas de las pensiones contributivas)"
     },
     {
       "id": "2020-prest-orf-varios-unico",
@@ -1481,7 +1481,7 @@
       "confidence": "alta",
       "notes": "Cuantía mínima anual (importe único).",
       "quote": "Varios beneficiarios: a repartir entre número de beneficiarios 100. … 14.868,00",
-      "location": "Anexo I (cuadro de cuantías mínimas de las pensiones contributivas)"
+      "location": "Anexo (cuadro de cuantías mínimas de las pensiones contributivas)"
     },
     {
       "id": "2020-fam-unico",
@@ -1498,7 +1498,7 @@
       "confidence": "alta",
       "notes": "Cuantía mínima anual (importe único).",
       "quote": "Por beneficiario. … 2.924,60",
-      "location": "Anexo I (cuadro de cuantías mínimas de las pensiones contributivas)"
+      "location": "Anexo (cuadro de cuantías mínimas de las pensiones contributivas)"
     },
     {
       "id": "2020-fam1-65-unico",
@@ -1515,7 +1515,7 @@
       "confidence": "alta",
       "notes": "Cuantía mínima anual (importe único).",
       "quote": "Un solo beneficiario con sesenta y cinco años. … 7.067,20",
-      "location": "Anexo I (cuadro de cuantías mínimas de las pensiones contributivas)"
+      "location": "Anexo (cuadro de cuantías mínimas de las pensiones contributivas)"
     },
     {
       "id": "2020-fam1-menor65-unico",
@@ -1532,7 +1532,7 @@
       "confidence": "alta",
       "notes": "Cuantía mínima anual (importe único).",
       "quote": "Un solo beneficiario menor de sesenta y cinco años. … 6.661,20",
-      "location": "Anexo I (cuadro de cuantías mínimas de las pensiones contributivas)"
+      "location": "Anexo (cuadro de cuantías mínimas de las pensiones contributivas)"
     },
     {
       "id": "2021-orf-unico",

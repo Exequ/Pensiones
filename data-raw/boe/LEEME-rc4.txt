@@ -1,0 +1,514 @@
+Ficheros añadidos en la fase RC4 (comprobación de las 73 normas que RC2 dejó sin texto en data-raw/, 2026-12-15). Solo se añaden ficheros nuevos; los existentes no se tocan.
+Todos se descargaron el 2026-12-15 con curl de https://www.boe.es/diario_boe/xml.php?id=<identificador> (XML del documento original publicado en el BOE, sin consolidar). Una descarga (BOE-A-2015-14273) se repitió una vez por un fallo de conexión.
+Las comprobaciones de cada cita están en docs/ESTADO_FASE_RC4.md (script scripts/etl/comprobar_citas_rc4.py) y las vigila scripts/citas-rc4.test.ts.
+
+BOE-A-1999-24922.xml
+  Título: Real Decreto 2064/1999, de 30 de diciembre, sobre revalorización de las pensiones del sistema de la Seguridad Social para el ejercicio 2000.
+  URL: https://www.boe.es/diario_boe/xml.php?id=BOE-A-1999-24922
+  Descargado el 2026-12-15.
+  Uso: revalorización de las pensiones (porcentaje, límite máximo, límite de ingresos, cuantías mínimas, pensión no contributiva).
+  SHA-256: 7d878fcc2b2d75b112dccb747bdd24b2003e66e4a3d7b2e632248aa39d9efe06
+
+BOE-A-1999-24923.xml
+  Título: Real Decreto 2065/1999, de 30 de diciembre, por el que se fija el salario mínimo interprofesional para 2000.
+  URL: https://www.boe.es/diario_boe/xml.php?id=BOE-A-1999-24923
+  Descargado el 2026-12-15.
+  Uso: salario mínimo interprofesional (art. 1).
+  SHA-256: aa7ed39629d406f2d91d9a6bbd11656f475dc41ad30611ad70fd51baae6e8fea
+
+BOE-A-2000-1799.xml
+  Título: Orden de 28 de enero de 2000 por la que se desarrollan las normas de cotización a la Seguridad Social, Desempleo, Fondo de Garantía Salarial y Formación Profesional, contenidas en la Ley 54/1999, de 29 de diciembre, de Presupuestos Generales del Estado para el año 2000.
+  URL: https://www.boe.es/diario_boe/xml.php?id=BOE-A-2000-1799
+  Descargado el 2026-12-15.
+  Uso: bases y tipos de cotización (arts. 2, 3 y 4).
+  SHA-256: 396730fc4ffb091dee4cb76b460a25f64a20d0e445eb9c2a0561ac0fb07d35ca
+
+BOE-A-2000-24365.xml
+  Título: Real Decreto 3476/2000, de 29 de diciembre, por el que se fija el salario mínimo interprofesional para 2001.
+  URL: https://www.boe.es/diario_boe/xml.php?id=BOE-A-2000-24365
+  Descargado el 2026-12-15.
+  Uso: salario mínimo interprofesional (art. 1).
+  SHA-256: ec73e0de4f1631609a5ee2e9ae85d4f8b808708e2358611f9a760ed292aa6ca3
+
+BOE-A-2001-2156.xml
+  Título: Orden de 29 de enero de 2001 por la que se desarrollan las normas de cotización a la Seguridad Social, Desempleo, Fondo de Garantía Salarial y Formación Profesional, contenidas en la Ley 13/2000, de 28 de diciembre, de Presupuestos Generales del Estado para el año 2001.
+  URL: https://www.boe.es/diario_boe/xml.php?id=BOE-A-2001-2156
+  Descargado el 2026-12-15.
+  Uso: bases y tipos de cotización (arts. 2, 3 y 4).
+  SHA-256: 5496a36debcc6cfb226a7bc22c57242bb871f345a8b9fdd7905a81fafdddd7e9
+
+BOE-A-2001-24745.xml
+  Título: Real Decreto 1466/2001, de 27 de diciembre, por el que se fija el salario mínimo interprofesional para 2002.
+  URL: https://www.boe.es/diario_boe/xml.php?id=BOE-A-2001-24745
+  Descargado el 2026-12-15.
+  Uso: salario mínimo interprofesional (art. 1).
+  SHA-256: 055a4f108b7a5180ec5c5c5dbdc2ee59fc269370d568cf994085e3f2638a71bf
+
+BOE-A-2001-24969.xml
+  Título: Real Decreto 1464/2001, de 27 de diciembre, sobre revalorización de las pensiones del sistema de la Seguridad Social para el ejercicio 2002.
+  URL: https://www.boe.es/diario_boe/xml.php?id=BOE-A-2001-24969
+  Descargado el 2026-12-15.
+  Uso: revalorización de las pensiones (porcentaje, límite máximo, límite de ingresos, cuantías mínimas, pensión no contributiva).
+  SHA-256: 8d24f21e1f96840960d283f412c698920df2151480677643b3bdcd06ea5f3b27
+
+BOE-A-2002-2195.xml
+  Título: Orden TAS/192/2002, de 31 de enero, por la que se desarrollan las normas de cotización a la Seguridad Social, Desempleo, Fondo de Garantía Salarial y Formación Profesional, contenidas en la Ley 23/2001, de 27 de diciembre, de Presupuestos Generales del Estado para el año 2002.
+  URL: https://www.boe.es/diario_boe/xml.php?id=BOE-A-2002-2195
+  Descargado el 2026-12-15.
+  Uso: bases y tipos de cotización (arts. 2, 3 y 4).
+  SHA-256: d9f08d02074f1cd803454996709713efc83a45c081b45b7f5e80e4c1a163c2da
+
+BOE-A-2002-25290.xml
+  Título: Real Decreto 1426/2002, de 27 de diciembre, por el que se fija el salario mínimo interprofesional para 2003.
+  URL: https://www.boe.es/diario_boe/xml.php?id=BOE-A-2002-25290
+  Descargado el 2026-12-15.
+  Uso: salario mínimo interprofesional (art. 1).
+  SHA-256: 34d8c7d0e721b5e53280587d32a984adc18b5d823750eb97d1f3a35ba6a37150
+
+BOE-A-2002-25416.xml
+  Título: Real Decreto 1425/2002, de 27 de diciembre, sobre revalorización de las pensiones del Sistema de la Seguridad Social para el ejercicio 2003.
+  URL: https://www.boe.es/diario_boe/xml.php?id=BOE-A-2002-25416
+  Descargado el 2026-12-15.
+  Uso: revalorización de las pensiones (porcentaje, límite máximo, límite de ingresos, cuantías mínimas, pensión no contributiva).
+  SHA-256: fe626b34cf503a1a2bd2be46db07c9ceee1beb0d94a126c73d330d0ca597bc8b
+
+BOE-A-2003-2099.xml
+  Título: Orden TAS/118/2003, de 31 de enero, por la que se desarrollan las normas de cotización a la Seguridad Social, Desempleo, Fondo de Garantía Salarial y Formación Profesional, contenidas en la Ley 52/2002, de 30 de diciembre, de Presupuestos Generales del Estado para el año 2003.
+  URL: https://www.boe.es/diario_boe/xml.php?id=BOE-A-2003-2099
+  Descargado el 2026-12-15.
+  Uso: bases y tipos de cotización (arts. 2, 3 y 4).
+  SHA-256: 24f2abb0daa8205eeaf3d42c381aacc2bbb3de1f7d4fa406cfc26e9a6b0d1b05
+
+BOE-A-2003-23711.xml
+  Título: Real Decreto 1793/2003, de 26 de diciembre, por el que se fija el salario mínimo interprofesional para 2004.
+  URL: https://www.boe.es/diario_boe/xml.php?id=BOE-A-2003-23711
+  Descargado el 2026-12-15.
+  Uso: salario mínimo interprofesional (art. 1).
+  SHA-256: c2d8a088f5ac52179bffe6a951add3e366c631a584b15f7380f65a04d5c89cc0
+
+BOE-A-2004-12010.xml
+  Título: Real Decreto-ley 3/2004, de 25 de junio, para la racionalización de la regulación del salario mínimo interprofesional y para el incremento de su cuantía.
+  URL: https://www.boe.es/diario_boe/xml.php?id=BOE-A-2004-12010
+  Descargado el 2026-12-15.
+  Uso: creación del IPREM (RDL 3/2004, art. 2).
+  SHA-256: 45b882754ba6ea002a9b4738f1c56a04a1916b533a7205450f7c25ed774a33ee
+
+BOE-A-2004-21688.xml
+  Título: Ley 2/2004, de 27 de diciembre, de Presupuestos Generales del Estado para el año 2005.
+  URL: https://www.boe.es/diario_boe/xml.php?id=BOE-A-2004-21688
+  Descargado el 2026-12-15.
+  Uso: IPREM (disposición adicional) y bases de cotización.
+  SHA-256: f68269b2f880e7a129f8658d7913978833ab80f86c8e2b10e37972e5aa2de75a
+
+BOE-A-2004-21839.xml
+  Título: Real Decreto 2350/2004, de 23 de diciembre, sobre revalorización de las pensiones del sistema de la Seguridad Social para el ejercicio 2005.
+  URL: https://www.boe.es/diario_boe/xml.php?id=BOE-A-2004-21839
+  Descargado el 2026-12-15.
+  Uso: revalorización de las pensiones (porcentaje, límite máximo, límite de ingresos, cuantías mínimas, pensión no contributiva).
+  SHA-256: a8af39bd9085e153b3a844612ae6d8df58190d6ce8ec3a405d2e5cebdf2db648
+
+BOE-A-2004-21909.xml
+  Título: Real Decreto 2388/2004, de 30 de diciembre, por el que se fija el salario mínimo interprofesional para 2005.
+  URL: https://www.boe.es/diario_boe/xml.php?id=BOE-A-2004-21909
+  Descargado el 2026-12-15.
+  Uso: salario mínimo interprofesional (art. 1).
+  SHA-256: 2a30a2b48883181acb6498912cd0f93515bc82ed35c8d707cc08506ac9c2bf9e
+
+BOE-A-2004-3062.xml
+  Título: Orden TAS/368/2004, de 12 de febrero, por la que se desarrollan las normas de cotización a la Seguridad Social, Desempleo, Fondo de Garantía Salarial y Formación Profesional, contenidas en la Ley 61/2003, de 30 de diciembre, de Presupuestos Generales del Estado para el año 2004.
+  URL: https://www.boe.es/diario_boe/xml.php?id=BOE-A-2004-3062
+  Descargado el 2026-12-15.
+  Uso: bases y tipos de cotización (arts. 2, 3 y 4).
+  SHA-256: 9643f895d36d3e6c93ab35b643eadcb382b25da2b6ef66f49b25dbc70ed7a19b
+
+BOE-A-2004-507.xml
+  Título: Real Decreto 2/2004, de 9 de enero, sobre revalorización de las pensiones del sistema de la Seguridad Social para el ejercicio 2004.
+  URL: https://www.boe.es/diario_boe/xml.php?id=BOE-A-2004-507
+  Descargado el 2026-12-15.
+  Uso: revalorización de las pensiones (porcentaje, límite máximo, límite de ingresos, cuantías mínimas, pensión no contributiva).
+  SHA-256: 5dc1ef441af747a5a59f5847600f44eb45b3e605450d07f6edb5fcadc16a9d21
+
+BOE-A-2005-1412.xml
+  Título: Orden TAS/77/2005, de 18 de enero, por la que se desarrollan las normas de cotización a la Seguridad Social, Desempleo, Fondo de Garantía Salarial y Formación Profesional, contenidas en la Ley 2/2004, de 27 de diciembre, de Presupuestos Generales del Estado para el año 2005.
+  URL: https://www.boe.es/diario_boe/xml.php?id=BOE-A-2005-1412
+  Descargado el 2026-12-15.
+  Uso: bases y tipos de cotización (arts. 2, 3 y 4).
+  SHA-256: 813962f840f196b5e2a26c2dc1da07f9f3e11130bf868147aae90977718ff0c9
+
+BOE-A-2005-21525.xml
+  Título: Ley 30/2005, de 29 de diciembre, de Presupuestos Generales del Estado para el año 2006.
+  URL: https://www.boe.es/diario_boe/xml.php?id=BOE-A-2005-21525
+  Descargado el 2026-12-15.
+  Uso: IPREM (disposición adicional) y bases de cotización.
+  SHA-256: f7b9cd74dd3305ba19b1db98732c82bd1ed96e059c31ae0c2a4244aa704bee8b
+
+BOE-A-2005-21608.xml
+  Título: Real Decreto 1611/2005, de 30 de diciembre, sobre revalorización de las pensiones del sistema de la Seguridad Social y de otras prestaciones sociales públicas para el ejercicio 2006.
+  URL: https://www.boe.es/diario_boe/xml.php?id=BOE-A-2005-21608
+  Descargado el 2026-12-15.
+  Uso: revalorización de las pensiones (porcentaje, límite máximo, límite de ingresos, cuantías mínimas, pensión no contributiva).
+  SHA-256: 8e4f48c0782b9f0c02f2ed5b064b8452114436dd24961fd5a9b2e91ec3d9b5b7
+
+BOE-A-2005-21610.xml
+  Título: Real Decreto 1613/2005, de 30 de diciembre, por el que se fija el salario mínimo interprofesional para 2006.
+  URL: https://www.boe.es/diario_boe/xml.php?id=BOE-A-2005-21610
+  Descargado el 2026-12-15.
+  Uso: salario mínimo interprofesional (art. 1).
+  SHA-256: 6b9a72bd85b8fc3d41dfdf416270e5b8a11a6d813dc1ad5872cd6aea4bd2080a
+
+BOE-A-2006-22865.xml
+  Título: Ley 42/2006, de 28 de diciembre, de Presupuestos Generales del Estado para el año 2007.
+  URL: https://www.boe.es/diario_boe/xml.php?id=BOE-A-2006-22865
+  Descargado el 2026-12-15.
+  Uso: IPREM (disposición adicional) y bases de cotización.
+  SHA-256: 2ec85f656697d41ac4081ea64a82a74667e563e38bade62aa9012794a6570b87
+
+BOE-A-2006-22958.xml
+  Título: Real Decreto 1578/2006, de 22 de diciembre, sobre revalorización de las pensiones del sistema de la Seguridad Social y de otras prestaciones sociales públicas para el ejercicio 2007.
+  URL: https://www.boe.es/diario_boe/xml.php?id=BOE-A-2006-22958
+  Descargado el 2026-12-15.
+  Uso: revalorización de las pensiones (porcentaje, límite máximo, límite de ingresos, cuantías mínimas, pensión no contributiva).
+  SHA-256: 74a7183c9292a41010f9bc12d32cac099839cf78479600f939fff25ecf6887ae
+
+BOE-A-2006-22959.xml
+  Título: Real Decreto 1632/2006, de 29 de diciembre, por el que se fija el salario mínimo interprofesional para 2007.
+  URL: https://www.boe.es/diario_boe/xml.php?id=BOE-A-2006-22959
+  Descargado el 2026-12-15.
+  Uso: salario mínimo interprofesional (art. 1).
+  SHA-256: 0030b07044b9e8e7b764aad8a91b1401402f6c5883ffcc4ce9cdc8e08b552fef
+
+BOE-A-2006-842.xml
+  Título: Orden TAS/29/2006, de 18 de enero, por la que se desarrollan las normas de cotización a la Seguridad Social, Desempleo, Fondo de Garantía Salarial y Formación Profesional, contenidas en la Ley 30/2005, de 29 de diciembre, de Presupuestos Generales del Estado para el año 2006.
+  URL: https://www.boe.es/diario_boe/xml.php?id=BOE-A-2006-842
+  Descargado el 2026-12-15.
+  Uso: bases y tipos de cotización (arts. 2, 3 y 4).
+  SHA-256: 54a69246b7ad040122c14097afa0adc7ab460879b531fb33a43db4f642b15854
+
+BOE-A-2007-1113.xml
+  Título: Orden TAS/31/2007, de 16 de enero, por la que se desarrollan las normas de cotización a la Seguridad Social, Desempleo, Fondo de Garantía Salarial y Formación Profesional, contenidas en la Ley 42/2006, de 28 de diciembre, de Presupuestos Generales del Estado para el año 2007.
+  URL: https://www.boe.es/diario_boe/xml.php?id=BOE-A-2007-1113
+  Descargado el 2026-12-15.
+  Uso: bases y tipos de cotización (arts. 2, 3 y 4).
+  SHA-256: 88dc9a0789561bbaca8ce07ca35cdd81aa6afbe1d25fa5d7a206ce5d9b8ac518
+
+BOE-A-2007-22451.xml
+  Título: Real Decreto 1763/2007, de 28 de diciembre, por el que se fija el salario mínimo interprofesional para 2008.
+  URL: https://www.boe.es/diario_boe/xml.php?id=BOE-A-2007-22451
+  Descargado el 2026-12-15.
+  Uso: salario mínimo interprofesional (art. 1).
+  SHA-256: 50475cc9ee87d40885a61314fd49bac1bd20c3e1ec45dbd530e05fdeae875540
+
+BOE-A-2007-22452.xml
+  Título: Real Decreto 1764/2007, de 28 de diciembre, sobre revalorización de las pensiones del sistema de la Seguridad Social y de otras prestaciones sociales públicas para el ejercicio 2008.
+  URL: https://www.boe.es/diario_boe/xml.php?id=BOE-A-2007-22452
+  Descargado el 2026-12-15.
+  Uso: revalorización de las pensiones (porcentaje, límite máximo, límite de ingresos, cuantías mínimas, pensión no contributiva).
+  SHA-256: 29987b4daa9851ddbdccaf693e50d3943acf61edb17f35c808a1a4f582571b98
+
+BOE-A-2008-1466.xml
+  Título: Orden TAS/76/2008, de 22 de enero, por la que se desarrollan las normas de cotización a la Seguridad Social, Desempleo, Fondo de Garantía Salarial y Formación Profesional, contenidas en la Ley 51/2007, de 26 de diciembre, de Presupuestos Generales del Estado para el año 2008.
+  URL: https://www.boe.es/diario_boe/xml.php?id=BOE-A-2008-1466
+  Descargado el 2026-12-15.
+  Uso: bases y tipos de cotización (arts. 2, 3 y 4).
+  SHA-256: b883df2717a14e19081e443aaaebf25a854b0f55cde5abc0a699b12fe9492e13
+
+BOE-A-2008-20744.xml
+  Título: Ley 2/2008, de 23 de diciembre, de Presupuestos Generales del Estado para el año 2009.
+  URL: https://www.boe.es/diario_boe/xml.php?id=BOE-A-2008-20744
+  Descargado el 2026-12-15.
+  Uso: IPREM (disposición adicional) y bases de cotización.
+  SHA-256: 9222024e3d84523dd75c43fe860be2f9224d81175fa01e978370b47681a7812f
+
+BOE-A-2008-20957.xml
+  Título: Real Decreto 2127/2008, de 26 de diciembre, sobre revalorización de las pensiones del sistema de la Seguridad Social y de otras prestaciones sociales públicas para el ejercicio 2009.
+  URL: https://www.boe.es/diario_boe/xml.php?id=BOE-A-2008-20957
+  Descargado el 2026-12-15.
+  Uso: revalorización de las pensiones (porcentaje, límite máximo, límite de ingresos, cuantías mínimas, pensión no contributiva).
+  SHA-256: 0993c2248f2444767d02ede9703ab7b8b1ec2356d89c2e8afb4ac002998e9dcd
+
+BOE-A-2008-20958.xml
+  Título: Real Decreto 2128/2008, de 26 de diciembre, por el que se fija el salario mínimo interprofesional para 2009.
+  URL: https://www.boe.es/diario_boe/xml.php?id=BOE-A-2008-20958
+  Descargado el 2026-12-15.
+  Uso: salario mínimo interprofesional (art. 1).
+  SHA-256: 5bc2e7a9723073617b96e15288a713ed1a9101a34fc37524299cba10096075ec
+
+BOE-A-2008-977.xml
+  Título: Real Decreto-ley 1/2008, de 18 de enero, por el que se determina el Indicador Público de Renta de Efectos Múltiples (IPREM) para 2008 y se concede un crédito extraordinario en el Presupuesto del Ministerio de Trabajo y Asuntos Sociales, por importe de 200.000.000 euros con destino a la acogida e integración de inmigrantes, así como al refuerzo educativo de los mismos.
+  URL: https://www.boe.es/diario_boe/xml.php?id=BOE-A-2008-977
+  Descargado el 2026-12-15.
+  Uso: ver docs/ESTADO_FASE_RC4.md.
+  SHA-256: 7d3c6e967ae3ed022d5f9825940b3793794c6bdbb19dd5633a0ee29de4117639
+
+BOE-A-2009-1169.xml
+  Título: Orden TIN/41/2009, de 20 de enero, por la que se desarrollan las normas de cotización a la Seguridad Social, Desempleo, Fondo de Garantía Salarial y Formación Profesional, contenidas en la Ley 2/2008, de 23 de diciembre, de Presupuestos Generales del Estado para el año 2009.
+  URL: https://www.boe.es/diario_boe/xml.php?id=BOE-A-2009-1169
+  Descargado el 2026-12-15.
+  Uso: bases y tipos de cotización (arts. 2, 3 y 4).
+  SHA-256: 4248e7856b2d80efa59fa3044473ab0db3b692aae5aacd670cc38af20051b011
+
+BOE-A-2009-20765.xml
+  Título: Ley 26/2009, de 23 de diciembre, de Presupuestos Generales del Estado para el año 2010.
+  URL: https://www.boe.es/diario_boe/xml.php?id=BOE-A-2009-20765
+  Descargado el 2026-12-15.
+  Uso: IPREM (disposición adicional) y bases de cotización.
+  SHA-256: 1a7af9b7fb25391d88987452fa07deb961ceb2c0900f02e3ebba16d3a99bb823
+
+BOE-A-2009-21052.xml
+  Título: Real Decreto 2007/2009, 23 de diciembre, sobre revalorización de las pensiones del sistema de la Seguridad Social y de otras prestaciones sociales públicas para el ejercicio 2010.
+  URL: https://www.boe.es/diario_boe/xml.php?id=BOE-A-2009-21052
+  Descargado el 2026-12-15.
+  Uso: revalorización de las pensiones (porcentaje, límite máximo, límite de ingresos, cuantías mínimas, pensión no contributiva).
+  SHA-256: d2032d7f75d2582fa9b630a0c22f168c0a0e6d96bb6f6b859f790e1a393da902
+
+BOE-A-2009-21170.xml
+  Título: Real Decreto 2030/2009, de 30 de diciembre, por el que se fija el Salario Mínimo Interprofesional para 2010.
+  URL: https://www.boe.es/diario_boe/xml.php?id=BOE-A-2009-21170
+  Descargado el 2026-12-15.
+  Uso: salario mínimo interprofesional (art. 1).
+  SHA-256: 0735bc98c1698318b583dbbbc07cc04176c729a481c8093dfa64602e6d5e9545
+
+BOE-A-2010-19703.xml
+  Título: Ley 39/2010, de 22 de diciembre, de Presupuestos Generales del Estado para el año 2011.
+  URL: https://www.boe.es/diario_boe/xml.php?id=BOE-A-2010-19703
+  Descargado el 2026-12-15.
+  Uso: IPREM (disposición adicional) y bases de cotización.
+  SHA-256: cbb03d1d85e9612c126225d44037e91a7fc19dc425dfef2c1b229e5e42c1db47
+
+BOE-A-2010-20150.xml
+  Título: Real Decreto 1795/2010, de 30 de diciembre, por el que se fija el salario mínimo interprofesional para 2011.
+  URL: https://www.boe.es/diario_boe/xml.php?id=BOE-A-2010-20150
+  Descargado el 2026-12-15.
+  Uso: salario mínimo interprofesional (art. 1).
+  SHA-256: a81f261537fab85ae56063c9623f74db14c39607add756dab481980df551c1e2
+
+BOE-A-2010-729.xml
+  Título: Orden TIN/25/2010, de 12 de enero, por la que se desarrollan las normas de cotización a la Seguridad Social, Desempleo, Fondo de Garantía Salarial y Formación Profesional, contenidas en la Ley 26/2009, de 23 de diciembre, de Presupuestos Generales del Estado para el año 2010.
+  URL: https://www.boe.es/diario_boe/xml.php?id=BOE-A-2010-729
+  Descargado el 2026-12-15.
+  Uso: bases y tipos de cotización (arts. 2, 3 y 4).
+  SHA-256: 3a76f55a51f4ab7176f11d738e331f628cf84ec7e1e3dd5153477bf8302632a3
+
+BOE-A-2011-1009.xml
+  Título: Orden TIN/41/2011, de 18 de enero, por la que se desarrollan las normas de cotización a la Seguridad Social, Desempleo, Fondo de Garantía Salarial y Formación Profesional, contenidas en la Ley 39/2010, de 22 de diciembre, de Presupuestos Generales del Estado para el año 2011.
+  URL: https://www.boe.es/diario_boe/xml.php?id=BOE-A-2011-1009
+  Descargado el 2026-12-15.
+  Uso: bases y tipos de cotización (arts. 2, 3 y 4).
+  SHA-256: 5905561d420fa494917a10c36eefbf79d09a4dce7bca82ba57c9a425543ffd56
+
+BOE-A-2011-20645.xml
+  Título: Real Decreto 1888/2011, de 30 de diciembre, por el que se fija el salario mínimo interprofesional para 2012.
+  URL: https://www.boe.es/diario_boe/xml.php?id=BOE-A-2011-20645
+  Descargado el 2026-12-15.
+  Uso: salario mínimo interprofesional (art. 1).
+  SHA-256: 0ab58baad108589cac7cc183e0ada310c90239fcae441c50c87586a47f913024
+
+BOE-A-2012-15766.xml
+  Título: Real Decreto 1717/2012, de 28 de diciembre, por el que se fija el salario mínimo interprofesional para 2013.
+  URL: https://www.boe.es/diario_boe/xml.php?id=BOE-A-2012-15766
+  Descargado el 2026-12-15.
+  Uso: salario mínimo interprofesional (art. 1).
+  SHA-256: 5808d007638e138c29fb2d7c811ba58fa7d9327b68eee79efe5e7323ab6e77d7
+
+BOE-A-2012-1791.xml
+  Título: Orden ESS/184/2012, de 2 de febrero, por la que se desarrollan las normas legales de cotización a la Seguridad Social, desempleo, protección por cese de actividad, Fondo de Garantía Salarial y formación profesional para el ejercicio 2012.
+  URL: https://www.boe.es/diario_boe/xml.php?id=BOE-A-2012-1791
+  Descargado el 2026-12-15.
+  Uso: bases y tipos de cotización (arts. 2, 3 y 4).
+  SHA-256: 29fe4f9a6053307e503f824b904146c84c94d282e546ccc89825f708b2989104
+
+BOE-A-2013-13616.xml
+  Título: Ley 22/2013, de 23 de diciembre, de Presupuestos Generales del Estado para el año 2014.
+  URL: https://www.boe.es/diario_boe/xml.php?id=BOE-A-2013-13616
+  Descargado el 2026-12-15.
+  Uso: IPREM (disposición adicional) y bases de cotización.
+  SHA-256: f57eab2acaacb235c833e96303ddda368499ae0bcda99852b1d4624a2373e026
+
+BOE-A-2013-13763.xml
+  Título: Real Decreto 1045/2013, de 27 de diciembre, sobre revalorización de las pensiones del sistema de la Seguridad Social y de otras prestaciones sociales públicas para el ejercicio 2014.
+  URL: https://www.boe.es/diario_boe/xml.php?id=BOE-A-2013-13763
+  Descargado el 2026-12-15.
+  Uso: revalorización de las pensiones (porcentaje, límite máximo, límite de ingresos, cuantías mínimas, pensión no contributiva).
+  SHA-256: 49053b7b329f6a592b8cadf0159d5e8c38be411c11c275908e77bb8bf3c76fe5
+
+BOE-A-2013-13764.xml
+  Título: Real Decreto 1046/2013, de 27 de diciembre, por el que se fija el salario mínimo interprofesional para 2014.
+  URL: https://www.boe.es/diario_boe/xml.php?id=BOE-A-2013-13764
+  Descargado el 2026-12-15.
+  Uso: salario mínimo interprofesional (art. 1).
+  SHA-256: c8ab3142d3838245389d716e55cfc91f427d29e92a16e5a86544822f01b040d0
+
+BOE-A-2014-1051.xml
+  Título: Orden ESS/106/2014, de 31 de enero, por la que se desarrollan las normas legales de cotización a la Seguridad Social, desempleo, protección por cese de actividad, Fondo de Garantía Salarial y formación profesional, contenidas en la Ley 22/2013, de 23 de diciembre, de Presupuestos Generales del Estado para el año 2014.
+  URL: https://www.boe.es/diario_boe/xml.php?id=BOE-A-2014-1051
+  Descargado el 2026-12-15.
+  Uso: bases y tipos de cotización (arts. 2, 3 y 4).
+  SHA-256: ce32be1b12e2e1b866419217c5df50d157ef981adabde3a6b3f7e2f1343ae4a5
+
+BOE-A-2014-13518.xml
+  Título: Real Decreto 1106/2014, de 26 de diciembre, por el que se fija el salario mínimo interprofesional para 2015.
+  URL: https://www.boe.es/diario_boe/xml.php?id=BOE-A-2014-13518
+  Descargado el 2026-12-15.
+  Uso: salario mínimo interprofesional (art. 1).
+  SHA-256: d9ae59dd22d031067cb913cd378c5685c90b8a84d9b9de0b0e1757c7dadf3580
+
+BOE-A-2014-13612.xml
+  Título: Ley 36/2014, de 26 de diciembre, de Presupuestos Generales del Estado para el año 2015.
+  URL: https://www.boe.es/diario_boe/xml.php?id=BOE-A-2014-13612
+  Descargado el 2026-12-15.
+  Uso: IPREM (disposición adicional) y bases de cotización.
+  SHA-256: 10ff4c6715587a4c8731e8e19bd95c3236af68d4d67c5d0d22a5f402b844995d
+
+BOE-A-2014-13680.xml
+  Título: Real Decreto 1107/2014, de 26 de diciembre, sobre revalorización de las pensiones del sistema de la Seguridad Social y de otras prestaciones sociales públicas para el ejercicio 2015.
+  URL: https://www.boe.es/diario_boe/xml.php?id=BOE-A-2014-13680
+  Descargado el 2026-12-15.
+  Uso: revalorización de las pensiones (porcentaje, límite máximo, límite de ingresos, cuantías mínimas, pensión no contributiva).
+  SHA-256: 4c789215c3b41a4a21ab47f2c3cb3d80c03f28158d09d00b6b1e5315a4e6b470
+
+BOE-A-2015-11644.xml
+  Título: Ley 48/2015, de 29 de octubre, de Presupuestos Generales del Estado para el año 2016.
+  URL: https://www.boe.es/diario_boe/xml.php?id=BOE-A-2015-11644
+  Descargado el 2026-12-15.
+  Uso: IPREM (disposición adicional) y bases de cotización.
+  SHA-256: 0173fdf87d69de272a909d036635579730ed592437f6d69f7072816d7aa9db2a
+
+BOE-A-2015-14272.xml
+  Título: Real Decreto 1170/2015, de 29 de diciembre, sobre revalorización de las pensiones del sistema de la Seguridad Social y de otras prestaciones sociales públicas para el ejercicio 2016.
+  URL: https://www.boe.es/diario_boe/xml.php?id=BOE-A-2015-14272
+  Descargado el 2026-12-15.
+  Uso: revalorización de las pensiones (porcentaje, límite máximo, límite de ingresos, cuantías mínimas, pensión no contributiva).
+  SHA-256: d1c187c814c0d4102da814d8269c58474b6ff6c8bf054eeaa1c518e80ccd2fe5
+
+BOE-A-2015-14273.xml
+  Título: Real Decreto 1171/2015, de 29 de diciembre, por el que se fija el salario mínimo interprofesional para 2016.
+  URL: https://www.boe.es/diario_boe/xml.php?id=BOE-A-2015-14273
+  Descargado el 2026-12-15.
+  Uso: salario mínimo interprofesional (art. 1).
+  SHA-256: 88662f0efc348a32a397b5763ce87c9c72cc998c577fbbf640464b75d1c1abb2
+
+BOE-A-2015-847.xml
+  Título: Orden ESS/86/2015, de 30 de enero, por la que se desarrollan las normas legales de cotización a la Seguridad Social, desempleo, protección por cese de actividad, Fondo de Garantía Salarial y formación profesional, contenidas en la Ley 36/2014, de 26 de diciembre, de Presupuestos Generales del Estado para el año 2015.
+  URL: https://www.boe.es/diario_boe/xml.php?id=BOE-A-2015-847
+  Descargado el 2026-12-15.
+  Uso: bases y tipos de cotización (arts. 2, 3 y 4).
+  SHA-256: 88aaf97e3a9eae356c507effdf0d24053a3f7220e9a0bab949e84e13c050e29d
+
+BOE-A-2016-12598.xml
+  Título: Real Decreto 742/2016, de 30 de diciembre, por el que se fija el salario mínimo interprofesional para 2017.
+  URL: https://www.boe.es/diario_boe/xml.php?id=BOE-A-2016-12598
+  Descargado el 2026-12-15.
+  Uso: salario mínimo interprofesional (art. 1).
+  SHA-256: 2b4a7e33ffa9156a4c527b27ab680f4581a3fc884fadd25916b1b56853e8ea5c
+
+BOE-A-2016-12605.xml
+  Título: Real Decreto 746/2016, de 30 de diciembre, sobre revalorización y complementos de pensiones de Clases Pasivas y sobre revalorización de las pensiones del sistema de la Seguridad Social y de otras prestaciones sociales públicas para el ejercicio 2017.
+  URL: https://www.boe.es/diario_boe/xml.php?id=BOE-A-2016-12605
+  Descargado el 2026-12-15.
+  Uso: revalorización de las pensiones (porcentaje, límite máximo, límite de ingresos, cuantías mínimas, pensión no contributiva).
+  SHA-256: ef5048e291707075f25b3f20de0cccb2fd8e1e0ad9a1ebd9831a91ec78c4cb25
+
+BOE-A-2016-886.xml
+  Título: Orden ESS/70/2016, de 29 de enero, por la que se desarrollan las normas legales de cotización a la Seguridad Social, desempleo, protección por cese de actividad, Fondo de Garantía Salarial y formación profesional, contenidas en la Ley 48/2015, de 29 de octubre, de Presupuestos Generales del Estado para el año 2016.
+  URL: https://www.boe.es/diario_boe/xml.php?id=BOE-A-2016-886
+  Descargado el 2026-12-15.
+  Uso: bases y tipos de cotización (arts. 2, 3 y 4).
+  SHA-256: 022b03b0bd68d04d2eb6b20c1e6ede539d7380fdaa04cf8960f2494945eb1065
+
+BOE-A-2017-1369.xml
+  Título: Orden ESS/106/2017, de 9 de febrero, por la que se desarrollan las normas legales de cotización a la Seguridad Social, desempleo, protección por cese de actividad, Fondo de Garantía Salarial y formación profesional para el ejercicio 2017.
+  URL: https://www.boe.es/diario_boe/xml.php?id=BOE-A-2017-1369
+  Descargado el 2026-12-15.
+  Uso: bases y tipos de cotización (arts. 2, 3 y 4).
+  SHA-256: 9c801c982247014db4a7c6c1a4bc4c0e48668c440b5d46e6319f8d37b93ab96d
+
+BOE-A-2017-15848.xml
+  Título: Real Decreto 1077/2017, de 29 de diciembre, por el que se fija el salario mínimo interprofesional para 2018.
+  URL: https://www.boe.es/diario_boe/xml.php?id=BOE-A-2017-15848
+  Descargado el 2026-12-15.
+  Uso: salario mínimo interprofesional (art. 1).
+  SHA-256: dbb7a7a236efdcd53d849baacda1633fbc1f9a96786cab1b53962fc9c329a2aa
+
+BOE-A-2017-15854.xml
+  Título: Real Decreto 1079/2017, de 29 de diciembre, sobre revalorización de pensiones de Clases Pasivas, de las pensiones del sistema de la Seguridad Social y de otras prestaciones sociales públicas para el ejercicio 2018.
+  URL: https://www.boe.es/diario_boe/xml.php?id=BOE-A-2017-15854
+  Descargado el 2026-12-15.
+  Uso: revalorización de las pensiones (porcentaje, límite máximo, límite de ingresos, cuantías mínimas, pensión no contributiva).
+  SHA-256: 68adc08a5db626327dc57b475f03ef0d8d3e6ceb16b878e9222ca19de774a1e4
+
+BOE-A-2018-1142.xml
+  Título: Orden ESS/55/2018, de 26 de enero, por la que se desarrollan las normas legales de cotización a la Seguridad Social, desempleo, protección por cese de actividad, Fondo de Garantía Salarial y formación profesional para el ejercicio 2018.
+  URL: https://www.boe.es/diario_boe/xml.php?id=BOE-A-2018-1142
+  Descargado el 2026-12-15.
+  Uso: bases y tipos de cotización (arts. 2, 3 y 4).
+  SHA-256: a6edea42c0ecab85a0d1ea7478dd2a803af39d72c7299bfcfaa0374d679ddedf
+
+BOE-A-2018-17773.xml
+  Título: Real Decreto 1462/2018, de 21 de diciembre, por el que se fija el salario mínimo interprofesional para 2019.
+  URL: https://www.boe.es/diario_boe/xml.php?id=BOE-A-2018-17773
+  Descargado el 2026-12-15.
+  Uso: salario mínimo interprofesional (art. 1).
+  SHA-256: 310246a302b2df0ec7c707282e57a95817e877ad004b8d80cbe26d0b8637e506
+
+BOE-A-2019-1366.xml
+  Título: Orden TMS/83/2019, de 31 de enero, por la que se desarrollan las normas legales de cotización a la Seguridad Social, desempleo, protección por cese de actividad, Fondo de Garantía Salarial y formación profesional para el ejercicio 2019.
+  URL: https://www.boe.es/diario_boe/xml.php?id=BOE-A-2019-1366
+  Descargado el 2026-12-15.
+  Uso: bases y tipos de cotización (arts. 2, 3 y 4).
+  SHA-256: 49e7c370ca1ff61d890946c9d316f3e1e9d48a9a3752387516ff3ac5f61c732a
+
+BOE-A-2019-18611.xml
+  Título: Real Decreto-ley 18/2019, de 27 de diciembre, por el que se adoptan determinadas medidas en materia tributaria, catastral y de seguridad social.
+  URL: https://www.boe.es/diario_boe/xml.php?id=BOE-A-2019-18611
+  Descargado el 2026-12-15.
+  Uso: ver docs/ESTADO_FASE_RC4.md.
+  SHA-256: e47bec3925af1edffc94942238e1463101e5eabf59358f7102382e1048cee4b9
+
+BOE-A-2020-1652.xml
+  Título: Real Decreto 231/2020, de 4 de febrero, por el que se fija el salario mínimo interprofesional para 2020.
+  URL: https://www.boe.es/diario_boe/xml.php?id=BOE-A-2020-1652
+  Descargado el 2026-12-15.
+  Uso: salario mínimo interprofesional (art. 1).
+  SHA-256: 7c4a6e83be8f24addd24dea1d0d07a538fe130f01780d85012c5c66249ddc4b0
+
+BOE-A-2020-501.xml
+  Título: Real Decreto-ley 1/2020, de 14 de enero, por el que se establece la revalorización y mantenimiento de las pensiones y prestaciones públicas del sistema de Seguridad Social.
+  URL: https://www.boe.es/diario_boe/xml.php?id=BOE-A-2020-501
+  Descargado el 2026-12-15.
+  Uso: revalorización de las pensiones (porcentaje, límite máximo, límite de ingresos, cuantías mínimas, pensión no contributiva).
+  SHA-256: 8c84d631417f2633badf44359e4a2f9dca2cf43d04e707f9ed1b969d4fe34bff
+
+BOE-A-2021-15770.xml
+  Título: Real Decreto 817/2021, de 28 de septiembre, por el que se fija el salario mínimo interprofesional para 2021.
+  URL: https://www.boe.es/diario_boe/xml.php?id=BOE-A-2021-15770
+  Descargado el 2026-12-15.
+  Uso: salario mínimo interprofesional (art. 1).
+  SHA-256: 8d661c238dd487fe150397b89d5baf3b7151bd0887307eab4239ee2ee390739e
+
+BOE-A-2022-5063.xml
+  Título: Orden PCM/244/2022, de 30 de marzo, por la que se desarrollan las normas legales de cotización a la Seguridad Social, desempleo, protección por cese de actividad, Fondo de Garantía Salarial y formación profesional para el ejercicio 2022.
+  URL: https://www.boe.es/diario_boe/xml.php?id=BOE-A-2022-5063
+  Descargado el 2026-12-15.
+  Uso: bases y tipos de cotización (arts. 2, 3 y 4).
+  SHA-256: 667cb12637825cdbfb8a3b51752fa15409b2c1d48e5e24432267f5373ae03c08
+
+BOE-A-2023-8121.xml
+  Título: Orden PCM/313/2023, de 30 de marzo, por la que se modifica la Orden PCM/74/2023, de 30 de enero, por la que se desarrollan las normas legales de cotización a la Seguridad Social, desempleo, protección por cese de actividad, Fondo de Garantía Salarial y formación profesional para el ejercicio 2023.
+  URL: https://www.boe.es/diario_boe/xml.php?id=BOE-A-2023-8121
+  Descargado el 2026-12-15.
+  Uso: bases y tipos de cotización (arts. 2, 3 y 4).
+  SHA-256: 72606d82565b944899faa45d6b2a7938bb9daa984b580644692eb0e90c6c4877
+
+BOE-A-2024-6218.xml
+  Título: Orden PJC/281/2024, de 27 de marzo, por la que se modifica la Orden PJC/51/2024, de 29 de enero, por la que se desarrollan las normas legales de cotización a la Seguridad Social, desempleo, protección por cese de actividad, Fondo de Garantía Salarial y formación profesional para el ejercicio 2024.
+  URL: https://www.boe.es/diario_boe/xml.php?id=BOE-A-2024-6218
+  Descargado el 2026-12-15.
+  Uso: bases y tipos de cotización (arts. 2, 3 y 4).
+  SHA-256: e96a90004966d5759f388a6e2d49fe7c81e691f8794eb22ee4d6913c1752d807
+
+BOE-A-2025-1560.xml
+  Título: Real Decreto-ley 1/2025, de 28 de enero, por el que se aprueban medidas urgentes en materia económica, de transporte, de Seguridad Social, y para hacer frente a situaciones de vulnerabilidad.
+  URL: https://www.boe.es/diario_boe/xml.php?id=BOE-A-2025-1560
+  Descargado el 2026-12-15.
+  Uso: ver docs/ESTADO_FASE_RC4.md.
+  SHA-256: 8cbb035553ffde9bf329de3ce47979c389f4069b4850004edc057cbf68789e13

@@ -1,0 +1,719 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<documento fecha_actualizacion="20251219132601">
+  <metadatos>
+    <identificador>BOE-A-2009-21052</identificador>
+    <origen_legislativo codigo="1">Estatal</origen_legislativo>
+    <departamento codigo="4435">Ministerio de Trabajo e Inmigración</departamento>
+    <rango codigo="1340">Real Decreto</rango>
+    <fecha_disposicion>20091223</fecha_disposicion>
+    <numero_oficial>2007/2009</numero_oficial>
+    <titulo>Real Decreto 2007/2009, 23 de diciembre, sobre revalorización de las pensiones del sistema de la Seguridad Social y de otras prestaciones sociales públicas para el ejercicio 2010.</titulo>
+    <diario codigo="BOE">Boletín Oficial del Estado</diario>
+    <fecha_publicacion>20091229</fecha_publicacion>
+    <diario_numero>313</diario_numero>
+    <seccion>1</seccion>
+    <subseccion/>
+    <pagina_inicial>111085</pagina_inicial>
+    <pagina_final>111100</pagina_final>
+    <suplemento_pagina_inicial/>
+    <suplemento_pagina_final/>
+    <url_pdf>https://www.boe.es/boe/dias/2009/12/29/pdfs/BOE-A-2009-21052.pdf</url_pdf>
+    <url_epub/>
+    <url_pdf_catalan>/boe_catalan/dias/2009/12/29/pdfs/BOE-A-2009-21052-C.pdf</url_pdf_catalan>
+    <url_pdf_euskera/>
+    <url_pdf_gallego>/boe_gallego/dias/2009/12/29/pdfs/BOE-A-2009-21052-G.pdf</url_pdf_gallego>
+    <url_pdf_valenciano/>
+    <estatus_legislativo>L</estatus_legislativo>
+    <fecha_vigencia>20091229</fecha_vigencia>
+    <estatus_derogacion>N</estatus_derogacion>
+    <fecha_derogacion/>
+    <judicialmente_anulada>N</judicialmente_anulada>
+    <fecha_anulacion/>
+    <vigencia_agotada>N</vigencia_agotada>
+    <estado_consolidacion codigo="0"/>
+    <letra_imagen>A</letra_imagen>
+    <suplemento_letra_imagen/>
+    <url_eli>https://www.boe.es/eli/es/rd/2009/12/23/2007</url_eli>
+  </metadatos>
+  <metadata-eli>
+    <rdf:RDF xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#" xmlns:eli="http://data.europa.eu/eli/ontology#">
+      <eli:LegalResource rdf:about="https://www.boe.es/eli/es/rd/2009/12/23/2007">
+        <eli:jurisdiction rdf:resource="http://www.elidata.es/mdr/authority/jurisdiction/1/es"/>
+        <eli:type_document rdf:resource="http://www.elidata.es/mdr/authority/resource-type/1/rd"/>
+        <eli:id_local rdf:datatype="http://www.w3.org/2001/XMLSchema#string">BOE-A-2009-21052</eli:id_local>
+        <eli:date_document rdf:datatype="http://www.w3.org/2001/XMLSchema#date">2009-12-23</eli:date_document>
+        <eli:number rdf:datatype="http://www.w3.org/2001/XMLSchema#string">2007</eli:number>
+        <eli:is_about rdf:resource="https://www.boe.es/legislacion/eli/materias/5541"/>
+        <eli:is_about rdf:resource="https://www.boe.es/legislacion/eli/materias/6499"/>
+        <eli:is_about rdf:resource="https://www.boe.es/legislacion/eli/materias/6518"/>
+        <eli:has_member>
+          <eli:LegalResource rdf:about="https://www.boe.es/eli/es/rd/2009/12/23/2007/dof">
+            <eli:jurisdiction rdf:resource="http://www.elidata.es/mdr/authority/jurisdiction/1/es"/>
+            <eli:type_document rdf:resource="http://www.elidata.es/mdr/authority/resource-type/1/rd"/>
+            <eli:id_local rdf:datatype="http://www.w3.org/2001/XMLSchema#string">BOE-A-2009-21052</eli:id_local>
+            <eli:date_document rdf:datatype="http://www.w3.org/2001/XMLSchema#date">2009-12-23</eli:date_document>
+            <eli:number rdf:datatype="http://www.w3.org/2001/XMLSchema#string">2007</eli:number>
+            <eli:is_about rdf:resource="https://www.boe.es/legislacion/eli/materias/5541"/>
+            <eli:is_about rdf:resource="https://www.boe.es/legislacion/eli/materias/6499"/>
+            <eli:is_about rdf:resource="https://www.boe.es/legislacion/eli/materias/6518"/>
+            <eli:version rdf:resource="http://www.elidata.es/mdr/authority/version/dof"/>
+            <eli:is_member_of rdf:resource="https://www.boe.es/eli/es/rd/2009/12/23/2007"/>
+            <eli:is_realized_by>
+              <eli:LegalExpression rdf:about="https://www.boe.es/eli/es/rd/2009/12/23/2007/dof/spa">
+                <eli:language rdf:resource="http://www.elidata.es/mdr/authority/language/spa"/>
+                <eli:title rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Real Decreto 2007/2009, 23 de diciembre, sobre revalorización de las pensiones del sistema de la Seguridad Social y de otras prestaciones sociales públicas para el ejercicio 2010.</eli:title>
+                <eli:publisher_agent rdf:resource="https://www.boe.es"/>
+                <eli:date_publication rdf:datatype="http://www.w3.org/2001/XMLSchema#date">2009-12-29</eli:date_publication>
+                <eli:realizes rdf:resource="https://www.boe.es/eli/es/rd/2009/12/23/2007/dof"/>
+                <eli:is_embodied_by>
+                  <eli:Format rdf:about="https://www.boe.es/eli/es/rd/2009/12/23/2007/dof/spa/html">
+                    <eli:format rdf:resource="http://www.iana.org/assignments/media-types/text/html"/>
+                    <eli:embodies rdf:resource="https://www.boe.es/eli/es/rd/2009/12/23/2007/dof/spa"/>
+                  </eli:Format>
+                </eli:is_embodied_by>
+                <eli:is_embodied_by>
+                  <eli:Format rdf:about="https://www.boe.es/eli/es/rd/2009/12/23/2007/dof/spa/pdf">
+                    <eli:format rdf:resource="http://www.iana.org/assignments/media-types/application/pdf"/>
+                    <eli:embodies rdf:resource="https://www.boe.es/eli/es/rd/2009/12/23/2007/dof/spa"/>
+                  </eli:Format>
+                </eli:is_embodied_by>
+                <eli:is_embodied_by>
+                  <eli:Format rdf:about="https://www.boe.es/eli/es/rd/2009/12/23/2007/dof/spa/xml">
+                    <eli:format rdf:resource="http://www.iana.org/assignments/media-types/application/xml"/>
+                    <eli:embodies rdf:resource="https://www.boe.es/eli/es/rd/2009/12/23/2007/dof/spa"/>
+                  </eli:Format>
+                </eli:is_embodied_by>
+              </eli:LegalExpression>
+            </eli:is_realized_by>
+            <eli:is_realized_by>
+              <eli:LegalExpression rdf:about="https://www.boe.es/eli/es/rd/2009/12/23/2007/dof/cat">
+                <eli:language rdf:resource="http://www.elidata.es/mdr/authority/language/cat"/>
+                <eli:title rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Reial decret 2007/2009, 23 de desembre, sobre revaloració de les pensions del sistema de la Seguretat Social i d'altres prestacions socials públiques per a l'exercici 2010.</eli:title>
+                <eli:publisher_agent rdf:resource="https://www.boe.es"/>
+                <eli:date_publication rdf:datatype="http://www.w3.org/2001/XMLSchema#date">2009-12-29</eli:date_publication>
+                <eli:realizes rdf:resource="https://www.boe.es/eli/es/rd/2009/12/23/2007/dof"/>
+                <eli:is_embodied_by>
+                  <eli:Format rdf:about="https://www.boe.es/eli/es/rd/2009/12/23/2007/dof/cat/pdf">
+                    <eli:format rdf:resource="http://www.iana.org/assignments/media-types/application/pdf"/>
+                    <eli:embodies rdf:resource="https://www.boe.es/eli/es/rd/2009/12/23/2007/dof/cat"/>
+                  </eli:Format>
+                </eli:is_embodied_by>
+              </eli:LegalExpression>
+            </eli:is_realized_by>
+            <eli:is_realized_by>
+              <eli:LegalExpression rdf:about="https://www.boe.es/eli/es/rd/2009/12/23/2007/dof/glg">
+                <eli:language rdf:resource="http://www.elidata.es/mdr/authority/language/glg"/>
+                <eli:title rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Real decreto 2007/2009, do 23 de decembro, sobre revalorización das pensións do sistema da Seguridade Social e doutras prestacións sociais públicas para o exercicio 2010.</eli:title>
+                <eli:publisher_agent rdf:resource="https://www.boe.es"/>
+                <eli:date_publication rdf:datatype="http://www.w3.org/2001/XMLSchema#date">2009-12-29</eli:date_publication>
+                <eli:realizes rdf:resource="https://www.boe.es/eli/es/rd/2009/12/23/2007/dof"/>
+                <eli:is_embodied_by>
+                  <eli:Format rdf:about="https://www.boe.es/eli/es/rd/2009/12/23/2007/dof/glg/pdf">
+                    <eli:format rdf:resource="http://www.iana.org/assignments/media-types/application/pdf"/>
+                    <eli:embodies rdf:resource="https://www.boe.es/eli/es/rd/2009/12/23/2007/dof/glg"/>
+                  </eli:Format>
+                </eli:is_embodied_by>
+              </eli:LegalExpression>
+            </eli:is_realized_by>
+          </eli:LegalResource>
+        </eli:has_member>
+      </eli:LegalResource>
+    </rdf:RDF>
+  </metadata-eli>
+  <analisis>
+    <materias>
+      <materia codigo="5541" orden="">Pensiones</materia>
+      <materia codigo="6499" orden="">Seguridad Social</materia>
+      <materia codigo="6518" orden="">Seguro obligatorio de vejez e invalidez</materia>
+    </materias>
+    <notas>
+      <nota codigo="38" orden="230">Efectos desde el 1 de enero de 2010.</nota>
+    </notas>
+    <referencias>
+      <anteriores>
+        <anterior referencia="BOE-A-2009-20765" orden="3060">
+          <palabra codigo="440">DE CONFORMIDAD con</palabra>
+          <texto>la Ley 26/2009, de 23 de diciembre</texto>
+        </anterior>
+      </anteriores>
+      <posteriores>
+        <posterior referencia="BOE-A-2013-13763" orden="">
+          <palabra codigo="270">SE MODIFICA</palabra>
+          <texto>el art. 23.1.d) y SE PRORROGA la vigencia de los arts. 21 a 24 y 26, por Real Decreto 1045/2013, de 27 de diciembre</texto>
+        </posterior>
+        <posterior referencia="BOE-A-2010-20149" orden="">
+          <palabra codigo="270">SE MODIFICA</palabra>
+          <texto>el art. 23.1.d) y SE DECLARA la vigencia de los arts. 21 a 24 y 26, por Real Decreto 1794/2010, de 30 de diciembre</texto>
+        </posterior>
+      </posteriores>
+    </referencias>
+    <alertas>
+      <alerta codigo="104" orden="">Asuntos sociales</alerta>
+      <alerta codigo="125" orden="">Seguridad Social</alerta>
+    </alertas>
+  </analisis>
+  <texto>
+    <p class="parrafo">La Ley 26/2009, de 23 de diciembre, de Presupuestos Generales del Estado para el año 2010, contiene, dentro de su título IV, los criterios de revalorización de las pensiones del sistema de la Seguridad Social para dicho ejercicio, y prevé su revalorización de acuerdo con el índice de inflación previsto.</p>
+    <p class="parrafo">De acuerdo con las previsiones legales, este real decreto establece una revalorización general de las pensiones de la Seguridad Social, incluido el límite máximo de percepción de pensiones públicas, del 1 por ciento.</p>
+    <p class="parrafo">La revalorización de las pensiones de la Seguridad Social en los términos señalados supone el incremento de su poder adquisitivo, superando las previsiones que sobre su mantenimiento se establecen en el artículo 48 del texto refundido de la Ley General de la Seguridad Social, aprobado por el Real Decreto Legislativo 1/1994, de 20 de junio, en la redacción dada por la Ley 24/1997, de 15 de julio, de consolidación y racionalización del sistema de la Seguridad Social.</p>
+    <p class="parrafo">Por otra parte, de conformidad con las previsiones legales y atendiendo el compromiso del Gobierno de mejorar la cuantía de las pensiones mínimas por encima de la revalorización general, se prevén incrementos que, en lo que a las prestaciones de carácter contributivo se refiere, oscilan entre el 4,87 y el 2 por ciento, según los casos.</p>
+    <p class="parrafo">Asimismo, se actualizan las cuantías de las asignaciones en favor de hijos con discapacidad con 18 o más años.</p>
+    <p class="parrafo">Finalmente, en cumplimiento de lo previsto en el artículo 42.Dos de la Ley 26/2009, de 23 de diciembre, contiene las normas de desarrollo necesarias en cuanto al procedimiento de solicitud, reconocimiento y abono del complemento establecido en dicho precepto legal en favor de los perceptores de pensiones de jubilación e invalidez, en su modalidad no contributiva, que residan habitualmente en una vivienda alquilada al pensionista por propietarios que no tengan con él relación de parentesco hasta tercer grado.</p>
+    <p class="parrafo">En su virtud, a propuesta del Ministro de Trabajo e Inmigración, con la aprobación previa de la Vicepresidenta Primera del Gobierno y Ministra de la Presidencia, de acuerdo con el Consejo de Estado, y previa deliberación del Consejo de Ministros en su reunión del día 23 de diciembre de 2009,</p>
+    <p class="centro_redonda">DISPONGO:</p>
+    <p class="titulo_num">TÍTULO I</p>
+    <p class="titulo_tit">Pensiones del sistema de la Seguridad Social en su modalidad contributiva</p>
+    <p class="capitulo_num">CAPÍTULO I</p>
+    <p class="capitulo_tit">Normas comunes</p>
+    <p class="articulo">Artículo 1. Objeto.</p>
+    <p class="parrafo">Mediante este real decreto se procede al desarrollo de las previsiones contenidas, en materia de revalorización de las pensiones del sistema de la Seguridad Social y de otras prestaciones sociales públicas, en la Ley 26/2009, de 23 de diciembre, de Presupuestos Generales del Estado para el año 2010.</p>
+    <p class="articulo">Artículo 2. Ámbito de aplicación.</p>
+    <p class="parrafo">1. Lo establecido en este título será de aplicación a las pensiones de incapacidad permanente, jubilación, viudedad, orfandad y en favor de familiares del sistema de la Seguridad Social en su modalidad contributiva, siempre que se hayan causado con anterioridad al 1 de enero del año 2010.</p>
+    <p class="parrafo">2. Las pensiones del extinguido seguro obligatorio de vejez e invalidez se regirán por las normas específicas contenidas en los artículos 8 y 13.</p>
+    <p class="parrafo">3. Quedan excluidos de lo dispuesto en el apartado 1 los Regímenes Especiales de las Fuerzas Armadas, de Funcionarios Civiles de la Administración del Estado y de los Funcionarios al Servicio de la Administración de Justicia.</p>
+    <p class="capitulo_num">CAPÍTULO II</p>
+    <p class="capitulo_tit">Revalorización de pensiones no concurrentes</p>
+    <p class="seccion">Sección 1.ª Pensiones del Sistema</p>
+    <p class="subseccion">Subsección 1.ª Normas generales</p>
+    <p class="articulo">Artículo 3. Importe de la revalorización.</p>
+    <p class="parrafo">1. Las pensiones comprendidas en el apartado 1 del artículo anterior, causadas con anterioridad al 1 de enero de 2010 y no concurrentes con otras, se revalorizarán el 1 por ciento.</p>
+    <p class="parrafo">2. El importe de la pensión, una vez revalorizada, estará limitado a la cantidad de 2.466,20 euros, entendiendo esta cantidad referida al importe de una mensualidad ordinaria, sin perjuicio de las pagas extraordinarias que pudieran corresponder. Dicho límite mensual será objeto de adecuación en aquellos supuestos en que el pensionista tenga derecho o no a percibir 14 pagas al año, comprendidas en uno u otro caso, las pagas extraordinarias, a los efectos de que la cuantía no supere o pueda alcanzar, respectivamente, 34.526,80 euros, en cómputo anual.</p>
+    <p class="parrafo">3. Las pensiones que excedan de 2.466,20 euros mensuales no se revalorizarán, salvo lo señalado en el apartado 2.</p>
+    <p class="parrafo">4. La revalorización de las pensiones de gran invalidez se efectuará aplicando las reglas previstas en el apartado 1 de manera separada a la pensión y al incremento.</p>
+    <p class="parrafo">A los efectos del límite máximo señalado en el apartado 2, se computará únicamente la pensión sin incremento.</p>
+    <p class="articulo">Artículo 4. Aplicación de la revalorización.</p>
+    <p class="parrafo">La revalorización se aplicará al importe mensual que tuviese la pensión de que se trate el 31 de diciembre de 2009, excluidos los conceptos que a continuación se enumeran:</p>
+    <p class="parrafo_2">a) Los complementos reconocidos para alcanzar los mínimos establecidos con anterioridad.</p>
+    <p class="parrafo">b) El recargo de prestaciones económicas por falta de medidas de seguridad e higiene en el trabajo.</p>
+    <p class="parrafo">c) Las percepciones de rentas temporales por cargas familiares y la indemnización suplementaria para la provisión y renovación de aparatos de prótesis y ortopedia, en el supuesto de pensiones del extinguido seguro de accidentes de trabajo y enfermedades profesionales.</p>
+    <p class="subseccion">Subsección 2.ª Complementos por mínimos</p>
+    <p class="articulo">Artículo 5. Complementos por mínimos de las pensiones contributivas.</p>
+    <p class="parrafo">El importe de las pensiones no concurrentes, una vez revalorizadas, de acuerdo con lo dispuesto en la subsección anterior, se complementará, en su caso, en la cuantía necesaria para alcanzar las cuantías mínimas que se reflejan en el anexo.</p>
+    <p class="articulo">Artículo 6. Límite de ingresos.</p>
+    <p class="parrafo">1. Los complementos por mínimos no tienen carácter consolidable y serán absorbibles con cualquier incremento futuro que puedan experimentar las percepciones del interesado, ya sea en concepto de revalorizaciones o por reconocimiento de nuevas prestaciones de carácter periódico que den lugar a la concurrencia de pensiones, que se regula en el siguiente capítulo de este real decreto. En este último supuesto, la absorción del complemento por mínimo tendrá efectos desde el día primero del mes siguiente a la fecha de la resolución de reconocimiento de la nueva pensión.</p>
+    <p class="parrafo">2. Los complementos por mínimos serán incompatibles con la percepción por el pensionista de rendimientos íntegros de trabajo personal por cuenta propia o ajena, y/o de capital, o cualesquiera otros rendimientos sustitutivos de aquéllos, cuando la suma de todas las percepciones mencionadas, excluida la pensión que se vaya a complementar, exceda de 6.923,90 euros al año, salvo en los supuestos previstos en el apartado siguiente.</p>
+    <p class="parrafo">A tal efecto también se computarán entre tales ingresos las plusvalías o ganancias patrimoniales, valoradas conforme a la legislación fiscal.</p>
+    <p class="parrafo">A los exclusivos efectos del reconocimiento de los complementos por mínimos de las pensiones contributivas de la Seguridad Social, de los rendimientos íntegros percibidos por el pensionista, y computados en los términos establecidos en la legislación fiscal, se excluirán los siguientes:</p>
+    <p class="parrafo_2">a) En los rendimientos íntegros procedentes del trabajo, los gastos deducibles, de acuerdo con la legislación fiscal.</p>
+    <p class="parrafo">b) En los casos de rendimientos íntegros procedentes de actividades empresariales, profesionales y agrícolas o ganaderas, los gastos deducibles, de acuerdo con la legislación fiscal.</p>
+    <p class="parrafo">Los rendimientos íntegros del pensionista, computados en la forma en que se determina en los párrafos anteriores, se tomarán en el valor percibido en el año 2009, y deberán excluirse los dejados de percibir por motivo del hecho causante de las respectivas pensiones, así como aquellos otros que se pruebe que no han de ser percibidos en el ejercicio 2010.</p>
+    <p class="parrafo_2">3. Cuando la suma, en cómputo anual, de los rendimientos referidos en el apartado anterior y los correspondientes a la pensión resulte inferior a la suma de 6.923,90 euros más el importe, también en cómputo anual, de la cuantía mínima fijada para la clase de pensión de que se trate, se reconocerá un complemento igual a la diferencia, distribuido entre el número de mensualidades en que se devenga la pensión.</p>
+    <p class="parrafo">4. Se presumirá que concurren los requisitos indicados en los apartados anteriores cuando el interesado hubiera percibido durante 2009 rendimientos, computados en la forma señalada en el apartado 2, por cuantía igual o inferior a 6.923,90 euros. Esta presunción podrá destruirse, en su caso, por las pruebas obtenidas por la Administración directamente o a través de los propios interesados.</p>
+    <p class="parrafo">5. Los pensionistas perceptores de complementos por mínimos, que durante el año 2009 hayan obtenido rendimientos, por los conceptos referidos en el apartado 2, superiores a 6.923,90 euros, deberán presentar declaración expresiva de dicha circunstancia antes del día 1 de marzo del 2010.</p>
+    <p class="parrafo">Sin perjuicio de la obligación establecida en el párrafo anterior, para acreditar las rentas e ingresos las entidades gestoras de la Seguridad Social podrán en todo momento requerir a los perceptores de complementos por mínimos una declaración de estos, así como de sus bienes patrimoniales y, en su caso, la aportación de las declaraciones tributarias presentadas.</p>
+    <p class="parrafo">6. En el mínimo asignado a las pensiones de gran invalidez, están comprendidos los dos elementos que integran la pensión a que se refiere el artículo 3.4.</p>
+    <p class="parrafo">7. Cuando el complemento por mínimo de pensión se solicite con posterioridad al reconocimiento de aquélla, surtirá efectos a partir de los tres meses anteriores a la fecha de la solicitud, siempre que en aquel momento se reunieran todos los requisitos para tener derecho al mencionado complemento.</p>
+    <p class="articulo">Artículo 7. Complementos por mínimos en función de las diferentes modalidades de convivencia y dependencia económica.</p>
+    <p class="parrafo">1. Se considerará que existe cónyuge a cargo del titular de una pensión, a los efectos del reconocimiento de las cuantías mínimas establecidas en el anexo, cuando aquel se halle conviviendo con el pensionista y dependa económicamente de él.</p>
+    <p class="parrafo">Salvo en el caso de separación judicial, se presumirá la convivencia siempre que se conserve el vínculo matrimonial, sin perjuicio de que esa presunción pueda destruirse por la actividad investigadora de la Administración.</p>
+    <p class="parrafo">Asimismo, se entenderá que existe dependencia económica del cónyuge cuando concurran las circunstancias siguientes:</p>
+    <p class="parrafo_2">a) Que el cónyuge del pensionista no sea, a su vez, titular de una pensión a cargo de un régimen básico público de previsión social, entendiendo comprendidos en dicho concepto los subsidios de garantía de ingresos mínimos y de ayuda por tercera persona, ambos de la Ley 13/1982, de 7 de abril, de integración social de los minusválidos, y las pensiones asistenciales reguladas en la Ley 45/1960, de 21 de julio.</p>
+    <p class="parrafo">b) Que los rendimientos por cualquier naturaleza del pensionista y de su cónyuge, computados en la forma señalada en el apartado 2 del artículo anterior, resulten inferiores a 8.076,80 euros anuales.</p>
+    <p class="parrafo">Cuando la suma, en cómputo anual, de los rendimientos referidos en el párrafo anterior y del importe, también en cómputo anual, de la pensión que se vaya a complementar resulte inferior a la suma de 8.076,80 euros y de la cuantía anual de la pensión mínima con cónyuge a cargo de que se trate, se reconocerá un complemento igual a la diferencia, distribuido entre el número de mensualidades que corresponda.</p>
+    <p class="parrafo_2">2. Se considerará que existe cónyuge no a cargo del titular de una pensión, a los efectos del reconocimiento de las cuantías mínimas establecidas en el anexo, cuando aquél se halle conviviendo con el pensionista y no dependa económicamente de él en los términos previstos en el apartado anterior.</p>
+    <p class="parrafo">3. Se considerará que el pensionista constituye una unidad económica unipersonal, a los efectos de la aplicación de lo previsto en la disposición adicional vigésima cuarta de la Ley 40/2007, de 4 de diciembre, de medidas en materia de Seguridad Social, cuando, acreditando derecho a complemento por mínimos en atención a sus ingresos, conforme a lo dispuesto en el artículo anterior, no se encuentre comprendido en ninguno de los supuestos previstos en los apartados anteriores de este artículo.</p>
+    <p class="parrafo">4. Los perceptores de complementos por cónyuge a cargo vendrán obligados a declarar, dentro del mes siguiente al momento en que se produzca, cualquier variación de su estado civil que afecte a dicha situación, así como cualquier cambio en la situación de dependencia económica de su cónyuge.</p>
+    <p class="parrafo">Sin perjuicio de lo establecido en el párrafo precedente, las entidades gestoras de la Seguridad Social podrán solicitar, en cualquier momento, los datos identificativos del cónyuge, así como declaración de los ingresos que perciban ambos cónyuges.</p>
+    <p class="parrafo">5. La pérdida del derecho al complemento por cónyuge a cargo tendrá efectos a partir del día 1 del mes siguiente a aquel en que cesen las causas que dieron lugar a su reconocimiento.</p>
+    <p class="parrafo">6. La omisión por parte de los beneficiarios del cumplimiento de lo dispuesto en el artículo 6.5 y en el apartado 4 de este artículo será constitutiva de infracción, a tenor de lo dispuesto en la sección 2.ª del capítulo III del texto refundido de la Ley sobre infracciones y sanciones en el orden social, aprobado por el Real Decreto Legislativo 5/2000, de 4 de agosto.</p>
+    <p class="seccion">Sección 2.ª Pensiones del extinguido Seguro Obligatorio de Vejez e Invalidez</p>
+    <p class="articulo">Artículo 8. Revalorización de las pensiones del extinguido seguro obligatorio de vejez e invalidez.</p>
+    <p class="parrafo">1. La revalorización de las pensiones del extinguido seguro obligatorio de vejez e invalidez no concurrentes con otras pensiones públicas, cualquiera que sea la fecha del hecho causante, consistirá en la diferencia entre el importe de la pensión a 31 de diciembre de 2009 y la cuantía de 5.259,80 euros, en cómputo anual.</p>
+    <p class="parrafo">A los efectos de lo previsto en el párrafo anterior, no se considerarán pensiones concurrentes las prestaciones económicas reconocidas al amparo de la Ley 3/2005, de 18 de marzo, a los ciudadanos de origen español desplazados al extranjero, durante su minoría de edad, como consecuencia de la guerra civil, ni las pensiones percibidas por los mutilados útiles o incapacitados de primer grado por causa de la pasada guerra civil española, cualquiera que fuese la legislación aplicable, las pensiones extraordinarias derivadas de actos de terrorismo, ni el subsidio de ayuda por tercera persona, previsto en la Ley 13/1982, de 7 de abril.</p>
+    <p class="parrafo">Cuando, para el reconocimiento de una pensión del extinguido seguro obligatorio de vejez e invalidez, se hayan totalizado períodos de seguro o de residencia cumplidos en otros países vinculados a España por norma internacional de Seguridad Social que prevea dicha totalización, el importe de la pensión prorrateada a cargo de España no podrá ser inferior a 2.629,90 euros en cómputo anual.</p>
+    <p class="parrafo">2. La revalorización establecida en el apartado anterior no tiene carácter consolidable.</p>
+    <p class="capitulo_num">CAPÍTULO III</p>
+    <p class="capitulo_tit">Concurrencia de pensiones</p>
+    <p class="seccion">Sección 1.ª Normas comunes</p>
+    <p class="articulo">Artículo 9. Concurrencia de pensiones.</p>
+    <p class="parrafo">1. A los efectos de lo establecido en este título, se entenderá que existe concurrencia de pensiones cuando un mismo beneficiario tenga reconocida o se le reconozca más de una pensión a cargo de alguna de las siguientes entidades y organismos:</p>
+    <p class="parrafo_2">a) Las abonadas por el Régimen de Clases Pasivas del Estado y, en general, las abonadas con cargo a créditos de la Sección 07 del Presupuesto de Gastos del Estado.</p>
+    <p class="parrafo">b) Las abonadas por el Régimen General y los regímenes especiales de la Seguridad Social, las de la modalidad no contributiva de la Seguridad Social, las prestaciones económicas por ancianidad e incapacidad a favor de los españoles residentes en el exterior y las pensiones asistenciales por ancianidad para españoles de origen retornados.</p>
+    <p class="parrafo">c) Las abonadas por los Fondos Especiales de la Mutualidad General de Funcionarios Civiles del Estado, del Instituto Social de las Fuerzas Armadas y de la Mutualidad General Judicial o por las propias mutualidades citadas, así como las abonadas por el Fondo Especial del Instituto Nacional de la Seguridad Social.</p>
+    <p class="parrafo">d) Las abonadas por los sistemas o regímenes de previsión de las comunidades autónomas y de las corporaciones locales y por los propios entes.</p>
+    <p class="parrafo">e) Las abonadas por las mutualidades, montepíos o entidades de previsión social que se financien en todo o en parte con recursos públicos.</p>
+    <p class="parrafo">f) Las abonadas por empresas o sociedades con participación mayoritaria, directa o indirecta, en su capital del Estado, de las comunidades autónomas o de las corporaciones locales o de los organismos autónomos de uno y otras, bien directamente o mediante la suscripción de la correspondiente póliza de seguro con una institución distinta, cualquiera que sea la naturaleza jurídica de ésta o bien por las mutualidades o entidades de previsión de aquéllas, en las que las aportaciones directas de los causantes de la pensión se complementen con recursos públicos, incluidos los de la propia empresa o sociedad.</p>
+    <p class="parrafo">g) Las abonadas por la Administración del Estado o por las comunidades autónomas en virtud de la Ley de 21 de julio de 1960 y del Real Decreto 2620/1981, de 24 de julio, así como los subsidios económicos de garantía de ingresos mínimos y de ayuda por tercera persona, previstos en la Ley 13/1982, de 7 de abril.</p>
+    <p class="parrafo">h) Cualesquiera otras no enumeradas en los párrafos anteriores, que se abonen total o parcialmente con cargo a recursos públicos.</p>
+    <p class="parrafo_2">2. No obstante, como excepción a lo previsto en el apartado 1 anterior, no tendrán la consideración de pensiones públicas, ni, por tanto, se computarán a efectos de la limitación del señalamiento inicial o de la fijación de la cuantía máxima de percepción de las pensiones públicas, las abonadas a través de planes de pensiones de empleo o contratos de seguro colectivo, incluidos los formalizados por mutualidades de previsión social empresarial, promovidos por las administraciones, organismos, entidades y empresas a que se refiere la disposición final segunda del texto refundido de la Ley de regulación de los planes y fondos de pensiones, aprobado por el Real Decreto Legislativo 1/2002, de 29 de noviembre, y en los términos en ella expresados.</p>
+    <p class="seccion">Sección 2.ª Revalorización aplicable a pensiones del Sistema de la Seguridad Social</p>
+    <p class="subseccion">Subsección 1.ª Normas generales</p>
+    <p class="articulo">Artículo 10. Revalorización de las pensiones concurrentes del sistema de la Seguridad Social.</p>
+    <p class="parrafo">1. Las pensiones concurrentes del sistema de la Seguridad Social se revalorizarán aplicando a cada una de ellas lo previsto en el artículo 3.1, sin que la suma de las pensiones concurrentes, una vez revalorizadas, pueda ser superior a la cuantía indicada en el apartado 2 de dicho artículo.</p>
+    <p class="parrafo">2. Si como consecuencia de la aplicación del tope máximo a que se refiere el artículo 3.2 hubiera de minorarse la cuantía del incremento que se asigne en concepto de revalorización, el exceso que deba absorberse se distribuirá proporcionalmente entre las cuantías que por revalorización hubieran correspondido a cada una de las pensiones de no existir el referido tope.</p>
+    <p class="parrafo">3. Cuando concurran pensiones revalorizables y no revalorizables del sistema de la Seguridad Social, cuya suma de importes en 2009 ascendía a 2.441,75 euros mensuales, se recalcularán, desde su reconocimiento inicial, las revalorizaciones teóricas de las pensiones revalorizables para garantizar, en su caso, el límite máximo establecido en el artículo 3.2.</p>
+    <p class="articulo">Artículo 11. Revalorización de las pensiones del sistema de la Seguridad Social concurrentes con otras pensiones públicas.</p>
+    <p class="parrafo">Cuando un titular tenga reconocidas una o varias pensiones del sistema de la Seguridad Social, en concurrencia con una o más pensiones de las mencionadas en el artículo 9, la revalorización de las pensiones de la Seguridad Social se efectuará conforme a lo dispuesto en los apartados siguientes:</p>
+    <p class="parrafo_2">1. Si la suma de las pensiones concurrentes no alcanza el límite máximo establecido en el artículo 3.2, el importe de la revalorización de la pensión o pensiones de la Seguridad Social se determinará con aplicación de lo dispuesto en el artículo anterior.</p>
+    <p class="parrafo">No obstante, no se tendrán en cuenta, a efectos de la revalorización de las pensiones del sistema de la Seguridad Social, los complementos de pensión otorgados a los trabajadores, en virtud de convenio colectivo o reglamento interior, que, como consecuencia de reestructuración de plantilla o causa similar, anticipen la edad de jubilación, obteniendo la pensión con aplicación del coeficiente reductor del porcentaje de aquélla. Ello sin perjuicio de que se tengan en cuenta a efectos de la aplicación del límite máximo de 2.466,20 euros mensuales.</p>
+    <p class="parrafo">Cuando la pensión ajena al sistema de la Seguridad Social, en virtud de su normativa específica, no experimentase revalorización, la pensión de la Seguridad Social se revalorizará en el porcentaje señalado en el artículo 3.1.</p>
+    <p class="parrafo">2. Si la suma de las pensiones públicas percibidas por el titular, una vez revalorizadas, alcanza el límite máximo señalado en el artículo 3.2, se aplicarán las reglas siguientes:</p>
+    <p class="parrafo_2">Primera.–Cuando todas las pensiones públicas percibidas por el titular sean revalorizables, se tendrá en cuenta lo siguiente:</p>
+    <p class="parrafo_2">a) Se determinará un límite máximo anual para el importe de los pagos que deban hacerse en relación con la pensión de la Seguridad Social. Este límite consistirá en una cifra que guarde con la cuantía de 34.526,80 euros anuales íntegros la misma proporción que la pensión de la Seguridad Social guarda en relación con el conjunto de todas las pensiones concurrentes que correspondan al mismo titular.</p>
+    <p class="parrafo">Dicho límite «L» se obtendrá mediante la aplicación de la siguiente fórmula:</p>
+    <table class="tabla">
+      <tr>
+        <td rowspan="2">
+          <p class="cuerpo_tabla_izq">L=</p>
+        </td>
+        <td>
+          <p class="cuerpo_tabla_izq">P</p>
+        </td>
+        <td rowspan="2">
+          <p class="cuerpo_tabla_izq">x 34.526,80 euros anuales</p>
+        </td>
+      </tr>
+      <tr>
+        <td>
+          <p class="cuerpo_tabla_izq">T</p>
+        </td>
+      </tr>
+    </table>
+    <p class="parrafo">Siendo «P» el valor íntegro teórico anual alcanzado a 31 de diciembre de 2009 de la pensión a cargo de la Seguridad Social, y «T» el resultado de añadir a la cifra anterior el valor íntegro, en términos anuales, de las restantes pensiones concurrentes del mismo titular.</p>
+    <p class="parrafo">b) Obtenido dicho límite, la Seguridad Social sólo abonará en concepto de revalorización de la pensión a su cargo las cantidades debidas en cuanto no excedan de aquél. En otro caso, deberá proceder a la absorción del exceso sobre dicho límite, en proporción a la cuantía de cada una de las pensiones concurrentes y a la del exceso habido en la pensión de la Seguridad Social.</p>
+    <p class="parrafo_2">Segunda.–Cuando las pensiones ajenas al sistema de la Seguridad Social, en virtud de su normativa específica, no sean revalorizables, la pensión de la Seguridad Social se revalorizará en el porcentaje señalado en el artículo 10 o, en su defecto, en la cantidad necesaria para que el importe conjunto de todas las pensiones percibidas por el titular, una vez revalorizadas las de la Seguridad Social, no supere el límite máximo que se señala en el artículo 3.2, aplicando, en su caso, lo previsto en el artículo 10.3.</p>
+    <p class="parrafo_2">3. A efectos de determinar el límite establecido en el apartado 2 de este artículo, cuando entre las pensiones concurrentes coincidan dos o más de la Seguridad Social, se considerarán éstas como una sola pensión por la aplicación previa de lo dispuesto en el apartado anterior.</p>
+    <p class="parrafo">4. Cuando la suma de las pensiones concurrentes supere la cantidad de 34.526,80 euros, en cómputo anual, las de la Seguridad Social no serán objeto de revalorización.</p>
+    <p class="parrafo">5. Cuando, con ocasión de reconocimientos iniciales, haya de aplicarse el límite máximo a que se refiere este artículo, se entenderá que las pensiones concurrentes se han causado simultáneamente, cuando sea la misma la fecha de efectos económicos de las pensiones, con independencia del momento en que se dicten las resoluciones o actos de reconocimiento.</p>
+    <p class="subseccion">Subsección 2.ª Complementos por mínimos</p>
+    <p class="articulo">Artículo 12. Aplicación de los complementos por mínimos en los supuestos de concurrencia de pensiones.</p>
+    <p class="parrafo">1. En los supuestos de concurrencia de pensiones, la aplicación de los complementos por mínimos a que se refieren los artículos 5 a 7 se llevará a cabo de acuerdo con las siguientes normas:</p>
+    <p class="parrafo_2">a) Solamente se reconocerá complemento por mínimo si la suma de todas las pensiones concurrentes, una vez revalorizadas las de la Seguridad Social de acuerdo con la normativa que les sea de aplicación, resulta inferior al mínimo que corresponda a aquella de las del sistema de la Seguridad Social que lo tenga señalado en mayor cuantía, en cómputo anual. Dicho complemento consistirá en la cantidad necesaria para alcanzar la referida cuantía mínima.</p>
+    <p class="parrafo">b) El complemento que corresponda de acuerdo con lo dispuesto en la norma anterior se afectará a la pensión concurrente determinante de la citada cuantía mínima.</p>
+    <p class="parrafo_2">2. A los solos efectos de garantía de complementos por mínimos, se equipararán a ingresos o rendimientos de trabajo las pensiones públicas que no estén a cargo de cualquiera de los regímenes públicos básicos de previsión social.</p>
+    <p class="parrafo">Las cantidades a tanto alzado y los pagos periódicos abonados, con carácter compensatorio, a los pensionistas españoles, al amparo del Acuerdo celebrado entre España y el Reino Unido, el 18 de septiembre de 2006, no se computarán a ningún efecto para el reconocimiento de los complementos para alcanzar la cuantía mínima de las pensiones.</p>
+    <p class="seccion">Sección 3.ª Pensiones del extinguido Seguro Obligatorio de Vejez e Invalidez</p>
+    <p class="articulo">Artículo 13. Revalorización de las pensiones del extinguido seguro obligatorio de vejez e invalidez en concurrencia con otras pensiones.</p>
+    <p class="parrafo">1. No se revalorizarán las pensiones del extinguido seguro obligatorio de vejez e invalidez que concurran con cualquier otra pensión de las mencionadas en el artículo 9, excepto con las prestaciones económicas reconocidas al amparo de la Ley 3/2005, de 18 de marzo, a los ciudadanos de origen español desplazados al extranjero, durante su minoría de edad, como consecuencia de la guerra civil, con la pensión percibida por los mutilados útiles o incapacitados de primer grado por causa de la pasada guerra civil española, cualquiera que fuese la legislación reguladora, con el subsidio de ayuda por tercera persona previsto en la Ley 13/1982, de 7 de abril, y con las pensiones extraordinarias derivadas de actos de terrorismo.</p>
+    <p class="parrafo">2. No obstante lo dispuesto en el apartado anterior, cuando la suma de todas las pensiones concurrentes, una vez revalorizadas, y las del citado seguro obligatorio de vejez e invalidez, calculada una y otra en cómputo anual, sea inferior a 5.259,80 euros, la pensión del mencionado seguro se revalorizará en un importe igual a la diferencia resultante. Esta diferencia no tiene carácter consolidable, siendo absorbible con cualquier incremento que puedan experimentar las percepciones del interesado, ya sea en concepto de revalorizaciones o por reconocimiento de nuevas prestaciones de carácter periódico.</p>
+    <p class="parrafo">3. Con independencia de lo establecido en los apartados precedentes, el importe de las pensiones del extinguido seguro obligatorio de vejez e invalidez se tomará en cuenta a los solos efectos de la suma de las pensiones concurrentes a que se refiere el artículo 10.1.</p>
+    <p class="parrafo">4. En los supuestos de concurrencia de pensiones de vejez o invalidez del extinguido seguro obligatorio de vejez e invalidez con pensiones de viudedad de alguno de los regímenes del sistema de la Seguridad Social o con alguna de estas pensiones y, además, con cualquier otra pensión pública de viudedad, el importe de aquellas pensiones será el que se determina en el artículo 8.1, párrafo primero, sin perjuicio de la aplicación del límite establecido en la disposición transitoria séptima del texto refundido de la Ley General de la Seguridad Social, aprobado por el Real Decreto Legislativo 1/1994, de 20 de junio. En el caso de superarse dicho límite, el aludido importe se minorará en la cuantía necesaria para no superarlo.</p>
+    <p class="parrafo">No obstante lo anterior, en estos supuestos de concurrencia, si los interesados tuvieran reconocidos importes superiores con anterioridad a 1 de septiembre de 2005, se aplicarán las normas generales sobre revalorización contenidas en los apartados anteriores, siempre que, por efecto de estas normas, la suma de las cuantías de las pensiones concurrentes siga siendo superior al límite mencionado en el párrafo anterior.</p>
+    <p class="capitulo_num">CAPÍTULO IV</p>
+    <p class="capitulo_tit">Pensiones reconocidas en aplicación de normas internacionales</p>
+    <p class="articulo">Artículo 14. Revalorización de las pensiones reconocidas en aplicación de normas internacionales.</p>
+    <p class="parrafo">1. La revalorización de pensiones que hayan sido reconocidas en virtud de normas internacionales de las que estén a cargo de la Seguridad Social un tanto por ciento de su cuantía teórica se llevará a cabo aplicando dicho tanto por ciento al incremento que hubiera correspondido de hallarse a cargo de la Seguridad Social española el 100 por cien de la citada pensión.</p>
+    <p class="parrafo">En el importe de la cuantía teórica a que se refiere el párrafo anterior no se considerará incluido el complemento por mínimo que, en su caso, pudiera corresponder, salvo que se disponga otra cosa en un convenio bilateral o multilateral.</p>
+    <p class="parrafo">2. A la pensión prorrateada, una vez revalorizada conforme a lo dispuesto en el apartado anterior, se le añadirá, cuando proceda en aplicación de las normas generales establecidas, el complemento por mínimos que corresponda. Dicho complemento se calculará aplicando el porcentaje tenido en cuenta en el apartado 1 a la diferencia que exista entre la cuantía que hubiese correspondido de hallarse a cargo de la Seguridad Social española el 100 por cien de la pensión y el mínimo que pueda corresponder por aplicación de las normas generales.</p>
+    <p class="parrafo">3. Si, después de haber aplicado lo dispuesto en el apartado anterior, la suma de los importes de las pensiones, reconocidas al amparo de un convenio bilateral de Seguridad Social, tanto por la legislación española como por la extranjera, fuese inferior al importe mínimo de la pensión de que se trate vigente en cada momento en España, se le garantizará al beneficiario, en tanto resida en territorio nacional, la diferencia entre la suma de las pensiones reconocidas, española y extranjera, y el referido importe mínimo de acuerdo con las normas generales establecidas para su concesión.</p>
+    <p class="parrafo">Para la aplicación de este apartado 3 y del artículo 50 del Reglamento (CEE) n.º 1408/1971 del Consejo, de 14 de junio de 1971, relativo a la aplicación de los regímenes de Seguridad Social a los trabajadores por cuenta ajena, a los trabajadores por cuenta propia y sus familias que se desplazan dentro de la Comunidad, las cuantías fijas del extinguido seguro obligatorio de vejez e invalidez tendrán la consideración de importes mínimos.</p>
+    <p class="parrafo">4. A efectos de lo establecido en los artículos 5 a 7, las prestaciones percibidas con cargo a una entidad extranjera serán consideradas ingresos o rendimientos de trabajo, salvo para la aplicación del apartado 3 de este mismo artículo o que en un convenio bilateral o multilateral se disponga otra cosa.</p>
+    <p class="parrafo">5. Para proceder al cálculo del complemento que, en su caso, haya que reconocer al beneficiario, el importe de la pensión extranjera se considerará en euros. El tipo de cambio que se aplicará será el establecido para el 1 de enero de 2010 o para la fecha que corresponda en función de aquella en que se cause el derecho al citado complemento durante 2010. La fijación de dicho cambio se hará de acuerdo con las disposiciones dictadas para la aplicación de los reglamentos comunitarios y de los convenios bilaterales.</p>
+    <p class="capitulo_num">CAPÍTULO V</p>
+    <p class="capitulo_tit">Normas de aplicación</p>
+    <p class="seccion">Sección 1.ª Financiación</p>
+    <p class="articulo">Artículo 15. Financiación de la revalorización de las pensiones.</p>
+    <p class="parrafo">1. La revalorización de las pensiones establecida en este título se financiará con cargo a los recursos generales del sistema de la Seguridad Social, de acuerdo con las dotaciones presupuestarias correspondientes.</p>
+    <p class="parrafo">2. Las mutuas de accidentes de trabajo y enfermedades profesionales de la Seguridad Social participarán en el coste de la revalorización, incluidos los complementos por mínimos, de las pensiones de accidentes de trabajo y enfermedades profesionales, mediante las aportaciones que fije el Ministerio de Trabajo e Inmigración, de acuerdo con lo establecido en el artículo 76 del Reglamento general sobre cotización y liquidación de otros derechos de la Seguridad Social, aprobado por el Real Decreto 2064/1995, de 22 de diciembre, y normas concordantes.</p>
+    <p class="seccion">Sección 2.ª Gestión</p>
+    <p class="articulo">Artículo 16. Reconocimiento del derecho a la revalorización.</p>
+    <p class="parrafo">El Instituto Nacional de la Seguridad Social y el Instituto Social de la Marina, en el ámbito de sus respectivas competencias, procederán de oficio al reconocimiento del derecho a la revalorización establecida en los artículos anteriores.</p>
+    <p class="parrafo">Las entidades y organismos a que se refiere el artículo 9 vendrán obligados a facilitar cuantos datos se consideren precisos para poder efectuar la revalorización y, en especial, deberán especificar si las prestaciones por ellos otorgadas son o no revalorizables, de acuerdo con la normativa aplicable a éstas, o si están constituidas por los complementos a que se refiere el artículo 11.1, párrafo segundo, así como el número de pagas con que se percibe la pensión.</p>
+    <p class="titulo_num">TÍTULO II</p>
+    <p class="titulo_tit">Pensiones de la Seguridad Social en su modalidad no contributiva</p>
+    <p class="capitulo_num">CAPÍTULO I</p>
+    <p class="capitulo_tit">Revalorización de las pensiones de la Seguridad Social en su modalidad no contributiva</p>
+    <p class="articulo">Artículo 17. Cuantía de las pensiones de la Seguridad Social en su modalidad no contributiva.</p>
+    <p class="parrafo">1. Para el año 2010, la cuantía de las pensiones de jubilación e invalidez, en su modalidad no contributiva, queda fijada en 4.755,80 euros íntegros anuales.</p>
+    <p class="parrafo">2. La cuantía de las pensiones de la Seguridad Social por jubilación e invalidez, en su modalidad no contributiva, que se hayan reconocido con anterioridad a 1 de enero de 2010 o puedan reconocerse a partir de dicha fecha, queda fijada en 4.755,80 euros íntegros anuales.</p>
+    <p class="capitulo_num">CAPÍTULO II</p>
+    <p class="capitulo_tit">Complemento a favor de los titulares de una pensión de la Seguridad Social en su modalidad no contributiva que residan en una vivienda alquilada</p>
+    <p class="articulo">Artículo 18. Objeto.</p>
+    <p class="parrafo">Los beneficiarios de pensión de jubilación e invalidez de la Seguridad Social, en su modalidad no contributiva, podrán percibir el complemento anual de pensión previsto en el artículo 42 de la Ley 26/2009, de 23 de diciembre, cuando acrediten fehacientemente carecer de vivienda en propiedad y residir de forma habitual en una vivienda alquilada como titular del contrato, siempre que el propietario de aquella no tenga relación de parentesco con el pensionista hasta el tercer grado.</p>
+    <p class="articulo">Artículo 19. Beneficiarios del complemento.</p>
+    <p class="parrafo">1. Tendrán derecho al complemento previsto en el artículo 42 de la Ley 26/2009, de 23 de diciembre, las personas que cumplan los siguientes requisitos:</p>
+    <p class="parrafo_2">a) Tener reconocida una pensión de jubilación o invalidez de la Seguridad Social en su modalidad no contributiva, en la fecha de la solicitud y en la de resolución.</p>
+    <p class="parrafo">b) Carecer de vivienda en propiedad.</p>
+    <p class="parrafo">c) Ser titular del contrato de arrendamiento de la vivienda en la fecha de la solicitud.</p>
+    <p class="parrafo">d) No tener relación de parentesco hasta el tercer grado con el arrendador de la vivienda alquilada.</p>
+    <p class="parrafo">e) Tener fijada su residencia habitual en la vivienda alquilada.</p>
+    <p class="parrafo_2">2. Si en la misma vivienda alquilada conviven dos o más personas que tuvieran reconocida una pensión de la Seguridad Social en su modalidad no contributiva, sólo tendrá derecho a este complemento aquel que sea el titular del contrato de arrendamiento o, de ser varios, el primero de ellos.</p>
+    <p class="articulo">Artículo 20. Residencia habitual en la vivienda alquilada.</p>
+    <p class="parrafo">El requisito de residencia habitual en la vivienda alquilada exigido para el reconocimiento del derecho al complemento de pensión se entenderá cumplido cuando dicha vivienda sea el domicilio habitual del pensionista. A tal efecto, se entenderá que la vivienda es el domicilio habitual cuando la vigencia del arrendamiento no sea inferior a un año y el pensionista haya residido en ella durante un período mínimo de 180 días inmediatamente anteriores a la fecha de la solicitud.</p>
+    <p class="articulo">Artículo 21. Competencia.</p>
+    <p class="parrafo">La tramitación del procedimiento para el reconocimiento de este complemento de pensión y la emisión de la resolución que ponga fin a dicho procedimiento corresponde a los órganos competentes de las respectivas comunidades autónomas, diputaciones forales del País Vasco y Navarra, y direcciones territoriales del Instituto de Mayores y Servicios Sociales de Ceuta y Melilla, que tienen atribuida la competencia para la gestión de las pensiones no contributivas de la Seguridad Social.</p>
+    <p class="articulo">Artículo 22. Procedimiento.</p>
+    <p class="parrafo">El procedimiento para el reconocimiento del derecho al complemento previsto en el artículo 42 de la Ley 26/2009, de 23 de diciembre, se iniciará por el pensionista no contributivo o su representante legal a través de la presentación hasta el 31 de diciembre de 2010 de una solicitud, que deberá dirigirse al órgano competente en función del domicilio del pensionista, y podrá presentarse en los registros y oficinas a las que se refiere el artículo 38.4 de la Ley 30/1992, de 26 de noviembre, de Régimen Jurídico de las Administraciones Públicas y del Procedimiento Administrativo Común.</p>
+    <p class="articulo">Artículo 23. Acreditación de los requisitos.</p>
+    <p class="parrafo">1. La acreditación del cumplimiento de los requisitos que el pensionista no contributivo debe reunir para tener derecho a percibir este complemento se efectuará por la declaración que realice el pensionista, y se justificará a través de la siguiente documentación:</p>
+    <p class="parrafo_2">a) El requisito de carecer de vivienda en propiedad, se acreditará por certificado catastral telemático.</p>
+    <p class="parrafo">b) El requisito de ser titular del contrato de arrendamiento de la vivienda, se justificará mediante fotocopia compulsada del contrato de arrendamiento en el que figure la localización de la vivienda, la identificación del arrendador y del arrendatario y la duración del contrato. Ante inexistencia del contrato de arrendamiento, la condición de arrendatario se acreditará por otro medio de prueba válido en derecho.</p>
+    <p class="parrafo">c) El requisito de residencia habitual en la vivienda alquilada, se acreditará con la información contenida en el respectivo padrón municipal.</p>
+    <p class="parrafo">d) El requisito de no tener relación de parentesco hasta el tercer grado con el arrendador de la vivienda alquilada se acreditará mediante declaración responsable del pensionista en la que conste que el arrendador o arrendadores de la vivienda alquilada no tienen con él relación de parentesco, por consanguinidad, afinidad o adopción, hasta el tercer grado.</p>
+    <p class="parrafo_2">2. El órgano gestor competente, previa autorización del solicitante, podrá recabar de oficio mediante consulta en los ficheros públicos disponibles los datos, documentos y certificaciones necesarios para acreditar el cumplimiento de los requisitos exigidos y, en especial, la certificación acreditativa de propiedades en la oficina virtual del catastro y el certificado sobre el domicilio de empadronamiento a que se refieren el apartado 1 de este artículo.</p>
+    <p class="parrafo">Si el solicitante no autorizase expresamente al órgano competente a recabar de oficio las certificaciones referidas en el párrafo anterior, la certificación acreditativa de propiedades expedida por la Dirección General del Catastro y el certificado sobre el domicilio de empadronamiento tendrán que ser aportados por el solicitante junto con la solicitud.</p>
+    <p class="articulo">Artículo 24. Resolución y plazo.</p>
+    <p class="parrafo">1. La resolución deberá dictarse y notificarse conforme al artículo 59 de la Ley 30/1992, de 26 de noviembre, en el plazo máximo de tres meses desde la fecha en que la solicitud del complemento de pensión haya tenido entrada en cualquiera de los registros del órgano competente para su tramitación.</p>
+    <p class="parrafo">2. Transcurrido el plazo máximo establecido para resolver, sin que se hubiere dictado y notificado resolución expresa, la solicitud se entenderá desestimada por silencio administrativo, conforme a lo dispuesto en la disposición adicional vigésima quinta, apartado 2, del texto refundido de la Ley General de la Seguridad Social, sin perjuicio de la resolución que se dicte conforme al artículo 43.4 b) de la Ley 30/1992, de 26 de noviembre.</p>
+    <p class="articulo">Artículo 25. Cuantía del complemento.</p>
+    <p class="parrafo">La cuantía del complemento previsto en el artículo 42 de la Ley 26/2009, de 23 de diciembre, ascenderá a 525 euros.</p>
+    <p class="articulo">Artículo 26. Devengo y pago del complemento.</p>
+    <p class="parrafo">El complemento de pensión se devengará anualmente en la cuantía fijada en el artículo anterior y se abonará en un único pago que se hará efectivo con anterioridad al 31 de diciembre de 2010.</p>
+    <p class="parrafo">No obstante, a aquellos pensionistas a los que no se les pudiera abonar el complemento a la fecha indicada en el párrafo anterior, éste se hará efectivo, como máximo, dentro del plazo de los tres meses siguientes a dicha fecha.</p>
+    <p class="articulo">Artículo 27. Exclusión del complemento en el cómputo de ingresos para mantener el derecho a la pensión no contributiva de la Seguridad Social.</p>
+    <p class="parrafo">La cuantía del complemento de pensión reconocido a los perceptores de pensión de jubilación y de invalidez de la Seguridad Social, en su modalidad no contributiva, estará excluida del cómputo de rentas o ingresos a efectos de determinar el mantenimiento del derecho a dicha pensión.</p>
+    <p class="articulo">Disposición adicional primera. Revalorización de las pensiones derivadas de accidentes de trabajo y enfermedades profesionales.</p>
+    <p class="parrafo">Para la revalorización de las pensiones del sistema de la Seguridad Social por incapacidad permanente o muerte y supervivencia, derivadas de accidentes de trabajo o enfermedades profesionales, se tendrá en cuenta lo siguiente:</p>
+    <p class="parrafo_2">a) El importe anual de la pensión se dividirá por 14, y el cociente resultante se considerará como importe mensual de la pensión, a efectos de aplicar la revalorización general a que se refiere el artículo 3.</p>
+    <p class="parrafo">b) Para la determinación de los complementos por mínimos establecidos en los artículos 5 a 7, se procederá en la misma forma indicada en el párrafo precedente, si bien partiendo de la pensión ya revalorizada conforme dispone éste. Cuando el cociente obtenido fuese inferior a la cuantía mínima establecida para las pensiones de su clase, la diferencia constituirá el complemento por mínimo.</p>
+    <p class="parrafo">c) El aumento que resulte de la aplicación de lo dispuesto en el párrafo a) y, en su caso, en el b) de esta disposición se incrementará al importe de cada mensualidad de la pensión, salvo las correspondientes a junio y noviembre, en las que dicho incremento será doble.</p>
+    <p class="articulo">Disposición adicional segunda. Aplicación de los complementos por mínimos en supuestos especiales.</p>
+    <p class="parrafo">1. Los complementos por mínimos establecidos en los artículos 5 a 7 serán también de aplicación a las pensiones causadas a partir de 1 de enero de 2010.</p>
+    <p class="parrafo">2. Las cuantías fijas del extinguido seguro obligatorio de vejez e invalidez, a que se refiere el artículo 8, son igualmente aplicables, de acuerdo con lo establecido en él, a las pensiones causadas a partir del 1 de enero de 2010.</p>
+    <p class="parrafo">3. Los pensionistas que, el 31 de diciembre de 2009, fueran menores de 60 ó 65 años de edad pasarán a percibir, en su caso, las cuantías establecidas, para los que tengan cumplida dicha edad, en los artículos mencionados en los apartados anteriores, a partir del día 1 del mes siguiente a aquel en que cumplan los 60 ó 65 años, respectivamente.</p>
+    <p class="parrafo">4. En aquellos regímenes del sistema de la Seguridad Social que tengan previstos coeficientes reductores de la edad de jubilación, en función de la actividad realizada, la edad de 65 años, a efectos de determinación del derecho a los complementos por mínimos previstos en este real decreto, se entenderá cumplida cuando por aplicación de dichos coeficientes resulte una edad igual o superior a la de 65 años, siempre que los beneficiarios cumplan los demás requisitos exigidos.</p>
+    <p class="parrafo">Igual norma se aplicará en los supuestos de la jubilación especial a los 64 años prevista en el Real Decreto 1194/1985, de 17 de julio.</p>
+    <p class="articulo">Disposición adicional tercera. Revalorización de las pensiones extraordinarias derivadas de actos de terrorismo.</p>
+    <p class="parrafo">Las pensiones extraordinarias de la Seguridad Social originadas por actos de terrorismo, previstas en el Real Decreto 1576/1990, de 7 de diciembre, serán revalorizadas en los mismos términos y condiciones que los previstos en el capítulo II del título I de este real decreto, no estando sujetas, en ningún caso y de conformidad con lo previsto en el artículo 46 de la Ley 26/2009, de 23 de diciembre, a los límites previstos con carácter general. Asimismo, tampoco se computarán los importes de dichas pensiones, a los efectos de la aplicación de los mencionados límites en los supuestos de concurrencia, en un mismo titular, de otras pensiones públicas.</p>
+    <p class="articulo">Disposición adicional cuarta. Rectificación de los actos de revalorización.</p>
+    <p class="parrafo">Los actos de las entidades u organismos a quienes corresponda el reconocimiento de las revalorizaciones de pensión, que hayan sido dictados en aplicación de este real decreto, podrán ser rectificados de oficio en los casos de errores materiales o de hecho o cuando se constaten omisiones o inexactitudes en las declaraciones del beneficiario, siguiendo a tal efecto los procedimientos y con los requisitos establecidos en el ordenamiento jurídico.</p>
+    <p class="articulo">Disposición adicional quinta. Prestaciones familiares de la Seguridad Social.</p>
+    <p class="parrafo">Conforme a lo dispuesto en la disposición adicional primera de la Ley 26/2009, de 23 de diciembre, a partir de 1 de enero de dicho ejercicio económico la cuantía de las prestaciones familiares de la Seguridad Social, en su modalidad no contributiva, así como el importe del límite de ingresos para el acceso a las mismas, regulados en la sección segunda del capítulo IX del título II del texto refundido de la Ley General de la Seguridad Social, serán los siguientes:</p>
+    <p class="parrafo_2">1. La cuantía de la asignación económica establecida en el artículo 182 bis.1 será en cómputo anual de 500 euros cuando el hijo o menor acogido a cargo tenga una edad inferior a 5 años, y de 291 euros cuando el hijo o menor acogido a cargo tenga una edad comprendida entre los 5 y 18 años de edad.</p>
+    <p class="parrafo">2. Las cuantías de la asignación establecidas en el artículo 182 bis.2 para los casos en que el hijo o menor acogido a cargo tenga la condición de persona con discapacidad, serán:</p>
+    <p class="parrafo_2">a) 1.000 euros cuando el hijo o menor acogido a cargo tenga un grado de discapacidad igual o superior al 33 por ciento.</p>
+    <p class="parrafo">b) 4.076,40 euros cuando el hijo a cargo sea mayor de 18 años y esté afectado por una discapacidad en un grado igual o superior al 65 por ciento.</p>
+    <p class="parrafo">c) 6.115,20 euros cuando el hijo a cargo sea mayor de 18 años, esté afectado por una discapacidad en un grado igual o superior al 75 por ciento y, como consecuencia de pérdidas anatómicas o funcionales, necesite el concurso de otra persona para realizar los actos más esenciales de la vida, tales como vestirse, desplazarse, comer o análogos.</p>
+    <p class="parrafo_2">3. La cuantía de la prestación por nacimiento o adopción de hijo establecida en el artículo 186.1 será de 1.000 euros.</p>
+    <p class="parrafo">4. La cuantía de la prestación por nacimiento o adopción de hijo establecida en el artículo 188 ter será de 2.500 euros.</p>
+    <p class="parrafo">5. El límite de ingresos a que se refiere el primer párrafo del artículo 182.1.c) queda fijado en 11.264,01 euros anuales.</p>
+    <p class="parrafo">El límite de ingresos a que se refiere el segundo párrafo del artículo 182.1.c) queda fijado en 16.953,05 euros anuales, incrementándose en 2.745,93 euros por cada hijo a cargo a partir del cuarto, éste incluido.</p>
+    <p class="articulo">Disposición adicional sexta. Subsidio de movilidad y compensación para gastos de transporte.</p>
+    <p class="parrafo">A partir del 1 de enero de 2010, el subsidio de movilidad y compensación para gastos de transporte, regulado por la Ley 13/1982, de 7 de abril, queda fijado en 58,10 euros mes.</p>
+    <p class="articulo">Disposición final primera. Título competencial.</p>
+    <p class="parrafo">Este real decreto se dicta al amparo de lo dispuesto en el artículo 149.1.17.ª de la Constitución, que atribuye al Estado la competencia exclusiva en materia de régimen económico de la Seguridad Social.</p>
+    <p class="articulo">Disposición final segunda. Habilitación para el desarrollo reglamentario.</p>
+    <p class="parrafo">Se habilita al Ministro de Trabajo e Inmigración para desarrollar lo dispuesto en este real decreto.</p>
+    <p class="articulo">Disposición final tercera. Entrada en vigor.</p>
+    <p class="parrafo">El presente real decreto entrará en vigor el día de su publicación en el «Boletín Oficial del Estado», con efectos, respecto a la revalorización de las pensiones, así como de los importes de las asignaciones económicas por hijo a cargo y del subsidio de movilidad y compensación para gastos de transporte, desde el día 1 de enero de 2010.</p>
+    <p class="parrafo_2">Dado en Madrid, el 23 de diciembre de 2009.</p>
+    <p class="firma_rey">JUAN CARLOS R.</p>
+    <p class="firma_ministro">El Ministro de Trabajo e Inmigración,</p>
+    <p class="firma_ministro">CELESTINO CORBACHO CHAVES</p>
+    <p class="anexo_num">ANEXO</p>
+    <p class="anexo_tit">Sistema de la Seguridad Social</p>
+    <p class="centro_cursiva">Cuadro de cuantías mínimas de las pensiones de la modalidad contributiva para el año 2010</p>
+    <table class="tabla_ancha">
+      <tr>
+        <td rowspan="2">
+          <p class="cabeza_tabla">Clase de pensión</p>
+        </td>
+        <td colspan="3">
+          <p class="cabeza_tabla">Titulares</p>
+        </td>
+      </tr>
+      <tr>
+        <td>
+          <p class="cabeza_tabla">Con cónyuge a cargo <br/>– <br/>Euros/año</p>
+        </td>
+        <td>
+          <p class="cabeza_tabla">Sin cónyuge: Unidad económica unipersonal <br/>– <br/>Euros/año</p>
+        </td>
+        <td>
+          <p class="cabeza_tabla">Con cónyuge no a cargo <br/>– <br/>Euros/año</p>
+        </td>
+      </tr>
+      <tr>
+        <td>
+          <p class="cuerpo_tabla_centro">Jubilación</p>
+        </td>
+        <td>
+          <p class="cuerpo_tabla_centro">   </p>
+        </td>
+        <td>
+          <p class="cuerpo_tabla_centro">   </p>
+        </td>
+        <td>
+          <p class="cuerpo_tabla_centro">   </p>
+        </td>
+      </tr>
+      <tr>
+        <td>
+          <p class="cuerpo_tabla_izq">Titular con sesenta y cinco años.</p>
+        </td>
+        <td>
+          <p class="cuerpo_tabla_der">10.152,80</p>
+        </td>
+        <td>
+          <p class="cuerpo_tabla_der">8.229,20</p>
+        </td>
+        <td>
+          <p class="cuerpo_tabla_der">7.805,00</p>
+        </td>
+      </tr>
+      <tr>
+        <td>
+          <p class="cuerpo_tabla_izq">Titular menor de sesenta y cinco años.</p>
+        </td>
+        <td>
+          <p class="cuerpo_tabla_der">9.515,80</p>
+        </td>
+        <td>
+          <p class="cuerpo_tabla_der">7.697,20</p>
+        </td>
+        <td>
+          <p class="cuerpo_tabla_der">7.273,00</p>
+        </td>
+      </tr>
+      <tr>
+        <td>
+          <p class="cuerpo_tabla_centro">Incapacidad permanente</p>
+        </td>
+        <td>
+          <p class="cuerpo_tabla_centro">   </p>
+        </td>
+        <td>
+          <p class="cuerpo_tabla_centro">   </p>
+        </td>
+        <td>
+          <p class="cuerpo_tabla_centro">   </p>
+        </td>
+      </tr>
+      <tr>
+        <td>
+          <p class="cuerpo_tabla_izq">Gran invalidez.</p>
+        </td>
+        <td>
+          <p class="cuerpo_tabla_der">15.229,20</p>
+        </td>
+        <td>
+          <p class="cuerpo_tabla_der">12.343,80</p>
+        </td>
+        <td>
+          <p class="cuerpo_tabla_der">11.708,20</p>
+        </td>
+      </tr>
+      <tr>
+        <td>
+          <p class="cuerpo_tabla_izq">Absoluta.</p>
+        </td>
+        <td>
+          <p class="cuerpo_tabla_der">10.152,80</p>
+        </td>
+        <td>
+          <p class="cuerpo_tabla_der">8.229,20</p>
+        </td>
+        <td>
+          <p class="cuerpo_tabla_der">7.805,00</p>
+        </td>
+      </tr>
+      <tr>
+        <td>
+          <p class="cuerpo_tabla_izq">Total: Titular con sesenta y cinco años.</p>
+        </td>
+        <td>
+          <p class="cuerpo_tabla_der">10.152,80</p>
+        </td>
+        <td>
+          <p class="cuerpo_tabla_der">8.229,20</p>
+        </td>
+        <td>
+          <p class="cuerpo_tabla_der">7.805,00</p>
+        </td>
+      </tr>
+      <tr>
+        <td>
+          <p class="cuerpo_tabla_izq">Total: Titular con edad entre sesenta y sesenta y cuatro años.</p>
+        </td>
+        <td>
+          <p class="cuerpo_tabla_der">9.515,80</p>
+        </td>
+        <td>
+          <p class="cuerpo_tabla_der">7.697,20</p>
+        </td>
+        <td>
+          <p class="cuerpo_tabla_der">7.273,00</p>
+        </td>
+      </tr>
+      <tr>
+        <td>
+          <p class="cuerpo_tabla_izq">Total: Derivada de enfermedad común menor de sesenta años.</p>
+        </td>
+        <td>
+          <p class="cuerpo_tabla_der">5.115,60</p>
+        </td>
+        <td>
+          <p class="cuerpo_tabla_der">5.115,60</p>
+        </td>
+        <td>
+          <p class="cuerpo_tabla_der">55% base mínima cotización Régimen General</p>
+        </td>
+      </tr>
+      <tr>
+        <td>
+          <p class="cuerpo_tabla_izq">Parcial del régimen de accidentes de trabajo:</p>
+        </td>
+        <td>
+          <p class="cuerpo_tabla_centro">   </p>
+        </td>
+        <td>
+          <p class="cuerpo_tabla_centro">   </p>
+        </td>
+        <td>
+          <p class="cuerpo_tabla_centro">   </p>
+        </td>
+      </tr>
+      <tr>
+        <td>
+          <p class="cuerpo_tabla_izq">Titular con sesenta y cinco años.</p>
+        </td>
+        <td>
+          <p class="cuerpo_tabla_der">10.152,80</p>
+        </td>
+        <td>
+          <p class="cuerpo_tabla_der">8.229,20</p>
+        </td>
+        <td>
+          <p class="cuerpo_tabla_der">7.805,00</p>
+        </td>
+      </tr>
+      <tr>
+        <td>
+          <p class="cuerpo_tabla_centro">Viudedad</p>
+        </td>
+        <td rowspan="5">
+</td>
+        <td>
+          <p class="cuerpo_tabla_centro">   </p>
+        </td>
+        <td>
+          <p class="cuerpo_tabla_centro">   </p>
+        </td>
+      </tr>
+      <tr>
+        <td>
+          <p class="cuerpo_tabla_izq">Titular con cargas familiares.</p>
+        </td>
+        <td>
+          <p class="cuerpo_tabla_der">9.515,80</p>
+        </td>
+        <td>
+          <p class="cuerpo_tabla_centro">   </p>
+        </td>
+      </tr>
+      <tr>
+        <td>
+          <p class="cuerpo_tabla_izq">Titular con sesenta y cinco años o con discapacidad en grado igual o superior al 65 por 100.</p>
+        </td>
+        <td>
+          <p class="cuerpo_tabla_der">8.229,20</p>
+        </td>
+        <td>
+          <p class="cuerpo_tabla_centro">   </p>
+        </td>
+      </tr>
+      <tr>
+        <td>
+          <p class="cuerpo_tabla_izq">Titular con edad entre sesenta y sesenta y cuatro años.</p>
+        </td>
+        <td>
+          <p class="cuerpo_tabla_der">7.697,20</p>
+        </td>
+        <td>
+          <p class="cuerpo_tabla_centro">   </p>
+        </td>
+      </tr>
+      <tr>
+        <td>
+          <p class="cuerpo_tabla_izq">Titular con menos de sesenta años.</p>
+        </td>
+        <td>
+          <p class="cuerpo_tabla_der">6.228,60</p>
+        </td>
+        <td>
+          <p class="cuerpo_tabla_centro">   </p>
+        </td>
+      </tr>
+    </table>
+    <table class="tabla_ancha">
+      <tr>
+        <td>
+          <p class="cabeza_tabla">Clase de pensión</p>
+        </td>
+        <td>
+          <p class="cabeza_tabla">Euros/año</p>
+        </td>
+      </tr>
+      <tr>
+        <td>
+          <p class="cuerpo_tabla_izq">Orfandad</p>
+        </td>
+        <td>
+          <p class="cuerpo_tabla_centro">   </p>
+        </td>
+      </tr>
+      <tr>
+        <td>
+          <p class="cuerpo_tabla_izq">Por beneficiario .</p>
+        </td>
+        <td>
+          <p class="cuerpo_tabla_centro">2.511,60</p>
+        </td>
+      </tr>
+      <tr>
+        <td>
+          <p class="cuerpo_tabla_izq">Por beneficiario discapacitado menor de 18 años con una discapacidad en grado igual o superior al 65 por 100 .</p>
+        </td>
+        <td>
+          <p class="cuerpo_tabla_centro">4.944,80</p>
+        </td>
+      </tr>
+      <tr>
+        <td>
+          <p class="cuerpo_tabla_izq">En la orfandad absoluta el mínimo se incrementará en 6.228,60 euros/año distribuidos, en su caso, entre los beneficiarios.</p>
+        </td>
+        <td>
+          <p class="cuerpo_tabla_centro">   </p>
+        </td>
+      </tr>
+      <tr>
+        <td>
+          <p class="cuerpo_tabla_izq">En favor de familiares</p>
+        </td>
+        <td>
+          <p class="cuerpo_tabla_centro">   </p>
+        </td>
+      </tr>
+      <tr>
+        <td>
+          <p class="cuerpo_tabla_izq">Por beneficiario .</p>
+        </td>
+        <td>
+          <p class="cuerpo_tabla_centro">2.511,60</p>
+        </td>
+      </tr>
+      <tr>
+        <td>
+          <p class="cuerpo_tabla_izq">Si no existe viudo ni huérfano pensionistas:</p>
+        </td>
+        <td>
+          <p class="cuerpo_tabla_centro">   </p>
+        </td>
+      </tr>
+      <tr>
+        <td>
+          <p class="cuerpo_tabla_izq">Un solo beneficiario con sesenta y cinco años.</p>
+        </td>
+        <td>
+          <p class="cuerpo_tabla_centro">6.074,60</p>
+        </td>
+      </tr>
+      <tr>
+        <td>
+          <p class="cuerpo_tabla_izq">Un solo beneficiario menor de sesenta y cinco años.</p>
+        </td>
+        <td>
+          <p class="cuerpo_tabla_centro">5.720,40</p>
+        </td>
+      </tr>
+      <tr>
+        <td>
+          <p class="cuerpo_tabla_izq">Varios beneficiarios: El mínimo asignado a cada uno de ellos se incrementará en el importe que resulte de prorratear 3.717,00 euros/año entre el número de beneficiarios.</p>
+        </td>
+        <td>
+          <p class="cuerpo_tabla_centro">   </p>
+        </td>
+      </tr>
+    </table>
+  </texto>
+</documento>
