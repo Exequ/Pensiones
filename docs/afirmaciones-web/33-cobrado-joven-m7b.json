@@ -14,9 +14,8 @@
       ],
       "fetchedAt": "2026-12-15",
       "estado": "verificada",
-      "revisionActuarial": "pendiente",
-      "preguntaActuarial": "Confianza de M7b baja: la cohorte de 2001 depende de un escenario de salarios y precios (crecimiento real del 1 % y IPC del 2 %, mantenidos tras 2050) y de la lectura del motor de las DT 38.ª y 39.ª. ¿Se mantiene la comparación con 1961 en la voz directa, con esa confianza dicha en el desplegable?",
-      "notas": "Cifras de data/proyecciones/m7b-resumen.json (columnas mwr_jub_2_imputable y mwr_jub_2_total, mínimo y máximo de las seis filas por cohorte), que reproduce modelos/m7/m7b_resumen.csv (prueba scripts/proyecciones-m7.test.ts). La cohorte de 1961 coincide con m7-resumen.json."
+      "notas": "Cifras de data/proyecciones/m7b-resumen.json (columnas mwr_jub_2_imputable y mwr_jub_2_total, mínimo y máximo de las seis filas por cohorte), que reproduce modelos/m7/m7b_resumen.csv (prueba scripts/proyecciones-m7.test.ts). La cohorte de 1961 coincide con m7-resumen.json. La cuestión actuarial de las cifras de M7 (confianza baja) está agrupada en la pregunta pendiente de web-cobrado-ejemplos-base-media, para no abrir otra sobre el mismo modelo; las hipótesis de M7b (tipo imputable constante, base mínima con el mismo crecimiento real) constan en docs/DECISIONES.md (fase M7b).",
+      "revisionActuarial": "no-requiere"
     },
     {
       "id": "web-cobrado-joven-supuestos",
@@ -35,9 +34,8 @@
       ],
       "fetchedAt": "2026-12-15",
       "estado": "verificada",
-      "revisionActuarial": "pendiente",
-      "preguntaActuarial": "El tipo imputable a la jubilación se mantiene constante en el valor del último año disponible (la cohorte de 2001 cotiza hasta 2065) y la base mínima crece con el mismo supuesto de salarios que la base media. ¿Es esa la hipótesis que se quiere por defecto?",
-      "notas": "Parámetros del encabezado de data/proyecciones/m7b-resumen.json (parametros) y modelos/m7/LEEME_m7b.txt; sensibilidad al crecimiento real en m7b-sensibilidad-g.json. Decisiones en docs/DECISIONES.md (fase M7b)."
+      "notas": "Parámetros del encabezado de data/proyecciones/m7b-resumen.json (parametros) y modelos/m7/LEEME_m7b.txt; sensibilidad al crecimiento real en m7b-sensibilidad-g.json. Decisiones en docs/DECISIONES.md (fase M7b). La cuestión actuarial de las cifras de M7 (confianza baja) está agrupada en la pregunta pendiente de web-cobrado-ejemplos-base-media, para no abrir otra sobre el mismo modelo; las hipótesis de M7b (tipo imputable constante, base mínima con el mismo crecimiento real) constan en docs/DECISIONES.md (fase M7b).",
+      "revisionActuarial": "no-requiere"
     }
   ]
 }
