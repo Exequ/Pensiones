@@ -5,6 +5,8 @@
 import { describe, expect, it } from 'vitest';
 import {
   compararModalidad,
+  compararOpcionesDemora,
+  compararParcial,
   diferenciaFrente,
   efectoTope,
   mesesEntre,
@@ -123,6 +125,70 @@ describe('compararModalidad', () => {
     if (!c.ok) throw new Error(c.mensaje);
     expect(c.comparativa.puntos.some((p) => p.elegido)).toBe(false);
     expect(c.comparativa.diferencia).toBeUndefined();
+  });
+});
+
+describe('compararParcial', () => {
+  const conParcial = (fecha: string, modalidad: Parameters<typeof entradaPara>[1]) => ({
+    ...entradaPara(fecha, modalidad),
+    opciones: {
+      sexo: 'hombre' as const,
+      escenario: { ipc: 0.02 },
+      parcial: { reduccionJornadaPct: 50, conRelevo: false },
+    },
+  });
+  const entornoParcial: EntornoComparativa = { motor, entradaPara: conParcial };
+
+  it('da dos puntos, la ordinaria y la parcial, y la parcial es el cincuenta por ciento', () => {
+    const c = compararParcial(entornoParcial, '2029-06-01');
+    expect(c.ok).toBe(true);
+    if (!c.ok) return;
+    expect(c.comparativa.puntos.map((p) => p.modalidad)).toEqual(['ordinaria', 'parcial']);
+    const ordinaria = c.comparativa.ordinaria.pensionMensual;
+    const parcial = c.comparativa.puntos.find((p) => p.modalidad === 'parcial');
+    expect(parcial?.pensionMensual).toBeCloseTo(ordinaria / 2, 2);
+    expect(c.comparativa.diferencia?.porcentaje).toBeCloseTo(-50, 6);
+    const directa = motor.jubilacion(conParcial('2029-06-01', 'parcial'));
+    expect(directa.ok && directa.detalle.pensionMensual).toBe(parcial?.pensionMensual);
+  });
+
+  it('sin derecho (antes de la edad ordinaria y sin relevo) solo queda la ordinaria', () => {
+    const c = compararParcial(entornoParcial, '2028-06-01');
+    expect(c.ok).toBe(true);
+    if (!c.ok) return;
+    expect(c.comparativa.puntos.map((p) => p.modalidad)).toEqual(['ordinaria']);
+    expect(c.comparativa.diferencia).toBeUndefined();
+  });
+});
+
+describe('compararOpcionesDemora', () => {
+  const entrada = entradaPara('2032-06-01', 'demorada');
+
+  it('calcula las tres formas con el motor y cada cifra coincide con la llamada directa', () => {
+    const r = compararOpcionesDemora(motor, entrada);
+    expect(r.map((o) => o.opcion)).toEqual(['porcentaje', 'tanto-alzado', 'mixta']);
+    for (const o of r) {
+      const directa = motor.jubilacion({
+        ...entrada,
+        opciones: { ...entrada.opciones, demora: { opcion: o.opcion } },
+      });
+      expect(o.ok).toBe(true);
+      if (!o.ok || !directa.ok) continue;
+      expect(o.pensionMensual).toBe(directa.detalle.pensionMensual);
+      expect(o.pagoUnico).toBe(directa.detalle.pagoUnicoDemora);
+    }
+    const [porcentaje, tantoAlzado, mixta] = r;
+    expect(porcentaje?.ok && porcentaje.pagoUnico).toBe(0);
+    expect(tantoAlzado?.ok && tantoAlzado.pagoUnico).toBeGreaterThan(0);
+    expect(mixta?.ok && mixta.pagoUnico).toBeGreaterThan(0);
+  });
+
+  it('la combinada no está disponible con menos de dos años y lo dice', () => {
+    const r = compararOpcionesDemora(motor, entradaPara('2030-06-01', 'demorada'));
+    const mixta = r[2];
+    expect(mixta?.ok).toBe(false);
+    if (mixta && !mixta.ok) expect(mixta.mensaje.length).toBeGreaterThan(5);
+    expect(r[0]?.ok).toBe(true);
   });
 });
 

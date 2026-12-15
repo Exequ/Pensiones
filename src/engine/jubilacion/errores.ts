@@ -59,6 +59,18 @@ export const LIMITACIONES: readonly { readonly regla: string; readonly motivo: s
       'La norma no dice con qué pensión máxima se compara: la lectura A usa la máxima actualizada solo con el art. 58.2 y la B no aplica la comparación (lectura jubilacion.salvaguardaDT34, pendiente). No se calculan los hechos causantes de 2022 y 2023.',
   },
   {
+    regla:
+      'Jubilación parcial con relevo en la industria manufacturera para pensiones causadas antes de 2030 (DT 4.ª.6)',
+    motivo:
+      'Rige la regulación anterior a la Ley 27/2011 (con otros márgenes de reducción de jornada y cotización gradual), que no se ha incorporado a los datos de la web: el motor aplica siempre la regulación vigente desde 2025.',
+  },
+  {
+    regla:
+      'Jubilación parcial: modificación de la reducción de jornada después del primer año, condiciones del contrato de relevo y pluriempleo (art. 215.2 TRLGSS; arts. 12.2 y 12.3 RD 1131/2002)',
+    motivo:
+      'El motor calcula la pensión inicial con la reducción indicada y los requisitos de edad, cotización, antigüedad y reducción; no verifica el contrato de relevo ni recalcula la pensión cuando cambia la jornada.',
+  },
+  {
     regla: 'Límite de los incrementos salariales de los dos últimos años (art. 209.2-4)',
     motivo: 'Depende del convenio colectivo aplicable.',
   },

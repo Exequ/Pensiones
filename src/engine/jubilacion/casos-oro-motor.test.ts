@@ -191,3 +191,170 @@ describe('caso de oro 7 · anticipada voluntaria topada con la salvaguarda de la
     expect(con('A').pensionMensual).toBeGreaterThan(con('B').pensionMensual);
   });
 });
+
+// Fase RS2: jubilación parcial y demora con pago único. Cuentas en docs/CASOS_ORO_MOTOR.md (casos 8 a 13).
+const BR_2031 = (312 * 2500) / 364; // 312 mejores bases de 324 meses entre 364 (DT 40.ª, 2031)
+const PAGO_UNICO = (anual: number, numerador: number) =>
+  numerador * Math.pow(anual / 500, 1 / 1.65); // art. 210.2.b) y Ley 21/2021, art. 1.Ocho
+
+describe('caso de oro 8 · jubilación parcial sin relevo (art. 215.1)', () => {
+  // Nacida el 1-1-1965, a 1-1-2030 tiene 65 años y 516 meses cotizados (a 2.500 €): la edad ordinaria es la de 65 años.
+  const carrera = [continua('1987-01', '2029-12', 2500)];
+  const con = (reduccion: number) =>
+    calc(carrera, '1965-01-01', '2030-01-01', 'parcial', {
+      ...BASE,
+      parcial: { reduccionJornadaPct: reduccion, conRelevo: false },
+    });
+  it('cumple y la pensión a jornada completa es la del caso 1: 2.142,84 € por paga', () => {
+    const r = con(50);
+    expect(r.cumpleRequisitos).toBe(true);
+    expect(Number(paso(r, 'parcial-pension-jornada-completa').valor)).toBeCloseTo(BR_2030, 6);
+  });
+  it('reducción del 50 %: 2.142,84 × 0,50 = 1.071,42 € por paga y 14.999,86 € al año', () => {
+    const r = con(50);
+    expect(r.pensionMensual).toBeCloseTo(BR_2030 * 0.5, 6);
+    expect(r.pensionMensual).toBeCloseTo(1071.42, 2);
+    expect(r.pensionAnual).toBeCloseTo(14999.86, 2);
+    expect(r.estado).toBe('contributiva');
+  });
+  it('reducción del 75 %: 2.142,84 × 0,75 = 1.607,13 € por paga', () => {
+    expect(con(75).pensionMensual).toBeCloseTo(1607.13, 2);
+  });
+  it('fuera del margen del 25 al 75 % no cumple el requisito de reducción de jornada', () => {
+    expect(requisito(con(24), 'reduccion-jornada').cumple).toBe(false);
+    expect(requisito(con(76), 'reduccion-jornada').cumple).toBe(false);
+  });
+});
+
+describe('caso de oro 9 · jubilación parcial con relevo (art. 215.2)', () => {
+  // Nacida el 1-1-1965: a 1-1-2030 tiene 65 años. Carrera de 396 meses (33 años, 1-1997 a 12-2029) a 2.500 €: no llega
+  // a los 462 de la carrera larga de 2027, así que la edad ordinaria es la de la DT 7.ª para 2030 (67 años = 804 meses).
+  const carrera = [continua('1997-01', '2029-12', 2500)];
+  const con = (extra: object = {}) =>
+    calc(carrera, '1965-01-01', '2030-01-01', 'parcial', {
+      ...BASE,
+      parcial: { reduccionJornadaPct: 50, conRelevo: true, antiguedadEmpresaMeses: 72, ...extra },
+    });
+  it('cumple: 24 meses de anticipación (máximo 36), 396 meses cotizados (33 años) y 72 de antigüedad', () => {
+    const r = con();
+    expect(r.cumpleRequisitos).toBe(true);
+    expect(requisito(r, 'edad').valor).toBe(12); // 36 − 24 meses de margen
+    expect(requisito(r, 'cotizacion-efectiva').exigido).toBe(396);
+    expect(requisito(r, 'antiguedad-empresa').exigido).toBe(72);
+  });
+  it('porcentaje: 50 % + 0,19 % × (396 − 180) = 91,04 %, sin coeficiente reductor por edad', () => {
+    const r = con();
+    expect(r.porcentaje).toBeCloseTo(91.04, 6);
+    expect(r.pasos.some((p) => p.id === 'coeficiente-reductor')).toBe(false);
+  });
+  it('pensión a jornada completa 2.142,84 × 0,9104 = 1.950,84 €; con el 50 %: 975,42 € por paga', () => {
+    const r = con();
+    expect(Number(paso(r, 'parcial-pension-jornada-completa').valor)).toBeCloseTo(
+      BR_2030 * 0.9104,
+      6,
+    );
+    expect(r.pensionMensual).toBeCloseTo(BR_2030 * 0.9104 * 0.5, 6);
+    expect(r.pensionMensual).toBeCloseTo(975.42, 2);
+  });
+  it('con discapacidad igual o superior al 33 % bastan 25 años (300 meses) cotizados', () => {
+    expect(requisito(con({ discapacidad33: true }), 'cotizacion-efectiva').exigido).toBe(300);
+  });
+});
+
+describe('caso de oro 10 · jubilación parcial con relevo y más de dos años de anticipación (art. 215.2.c)', () => {
+  // Nacida el 1-1-1966: a 1-1-2030 tiene 64 años; con 396 meses cotizados la edad ordinaria es de 67 años (804 meses):
+  // 36 meses de anticipación, más de dos años, así que la reducción del primer año debe estar entre el 20 y el 33 %.
+  const carrera = [continua('1997-01', '2029-12', 2500)];
+  const con = (reduccion: number, tramoPrimerAnio?: boolean) =>
+    calc(carrera, '1966-01-01', '2030-01-01', 'parcial', {
+      ...BASE,
+      parcial: {
+        reduccionJornadaPct: reduccion,
+        conRelevo: true,
+        antiguedadEmpresaMeses: 72,
+        ...(tramoPrimerAnio === undefined ? {} : { tramoPrimerAnio }),
+      },
+    });
+  it('reducción del 30 % el primer año: cumple y la pensión es 1.950,84 × 0,30 = 585,25 €', () => {
+    const r = con(30, true);
+    expect(r.cumpleRequisitos).toBe(true);
+    expect(requisito(r, 'reduccion-jornada').exigido).toBe(20);
+    expect(r.pensionMensual).toBeCloseTo(BR_2030 * 0.9104 * 0.3, 6);
+    expect(r.pensionMensual).toBeCloseTo(585.25, 2);
+  });
+  it('reducción del 50 % el primer año: no cumple el margen del 20 al 33 %', () => {
+    const r = con(50, true);
+    expect(requisito(r, 'reduccion-jornada').cumple).toBe(false);
+    expect(requisito(r, 'reduccion-jornada').articulo).toBe('art. 215.2.c) TRLGSS');
+    expect(r.cumpleRequisitos).toBe(false);
+  });
+  it('sin indicar que es la del primer año, rige el margen general (el resultado anterior no cambia)', () => {
+    expect(requisito(con(50), 'reduccion-jornada').cumple).toBe(true);
+    expect(requisito(con(50), 'reduccion-jornada').articulo).toBe('art. 215.1 TRLGSS');
+  });
+});
+
+describe('caso de oro 11 · demora con cantidad a tanto alzado, 44 años y 6 meses cotizados y un semestre (art. 210.2.b)', () => {
+  // Nacida el 1-1-1964: cumple 65 años el 1-1-2029 con 534 meses cotizados (7-1984 a 12-2028 = 44 años y 6 meses): rige
+  // la cifra de 880. Sigue cotizando hasta 7-2031 y se jubila el 1-8-2031: 31 meses de demora = 2 años y 7 meses.
+  const r = calc([continua('1984-07', '2031-07', 2500)], '1964-01-01', '2031-08-01', 'demorada', {
+    ...BASE,
+    demora: { opcion: 'tanto-alzado' },
+  });
+  it('cumple; la pensión no lleva porcentaje adicional: 312 × 2.500 ÷ 364 = 2.142,86 € por paga', () => {
+    expect(r.cumpleRequisitos).toBe(true);
+    expect(r.porcentaje).toBe(100);
+    expect(r.pensionMensual).toBeCloseTo(BR_2031, 6);
+  });
+  it('pago único por año: 880 × (2.142,86 × 14 ÷ 500)^(1/1,65) = 10.523,26 €', () => {
+    const porAnio = PAGO_UNICO(BR_2031 * 14, 880);
+    expect(porAnio).toBeCloseTo(10523.26, 2);
+    expect(Number(paso(r, 'demora-pago-unico').detalle?.split(' ')[0])).toBeCloseTo(porAnio, 2);
+  });
+  it('dos años completos y el semestre cuenta la mitad: 2,5 × 10.523,26 = 26.308,14 €', () => {
+    expect(r.pagoUnicoDemora).toBeCloseTo(2.5 * PAGO_UNICO(BR_2031 * 14, 880), 6);
+    expect(r.pagoUnicoDemora).toBeCloseTo(26308.14, 2);
+  });
+});
+
+describe('caso de oro 12 · demora con la opción mixta, de dos a ocho años y seis meses (art. 3.2 RD 371/2023)', () => {
+  // Como el caso 4: edad ordinaria el 1-1-2029 con 516 meses cotizados (menos de 534: cifra de 800) y jubilación el 1-1-2031.
+  // Dos años completos: se dividen en dos partes iguales; uno va al 4 % adicional y otro al tanto alzado.
+  const r = calc([continua('1986-01', '2030-12', 2500)], '1964-01-01', '2031-01-01', 'demorada', {
+    ...BASE,
+    demora: { opcion: 'mixta' },
+  });
+  it('porcentaje adicional de un año: 4 %, y la pensión es 2.142,86 × 1,04 = 2.228,57 € por paga', () => {
+    expect(paso(r, 'demora-mixta').valor).toBe(4);
+    expect(r.porcentaje).toBe(104);
+    expect(r.pensionMensual).toBeCloseTo(BR_2031 * 1.04, 6);
+    expect(r.pensionMensual).toBeCloseTo(2228.57, 2);
+  });
+  it('tanto alzado de un año: 800 × (2.228,57 × 14 ÷ 500)^(1/1,65) = 9.796,72 €', () => {
+    const unico = PAGO_UNICO(BR_2031 * 1.04 * 14, 800);
+    expect(unico).toBeCloseTo(9796.72, 2);
+    expect(r.pagoUnicoDemora).toBeCloseTo(unico, 6);
+  });
+});
+
+describe('caso de oro 13 · demora con la opción mixta, nueve o más años (art. 3.3 RD 371/2023)', () => {
+  // Nacida el 1-1-1955, con carrera de 1-2004 a 12-2029 (312 meses a 2.500 €). La edad ordinaria de 2020 es de 65 años y
+  // 10 meses (790 meses; 202 meses cotizados no llegan a 444): el 1-11-2020, con 202 meses cotizados (menos de 534: 800).
+  // Jubilada el 1-1-2030: 110 meses de demora cotizados. Se toman semestres completos: 108 meses = 9 años.
+  const r = calc([continua('2004-01', '2029-12', 2500)], '1955-01-01', '2030-01-01', 'demorada', {
+    ...BASE,
+    demora: { opcion: 'mixta' },
+  });
+  it('cinco años a tanto alzado y cuatro años al 4 %: 16 % adicional sobre 50 % + 0,19 % × 132 = 75,08 %', () => {
+    expect(r.cumpleRequisitos).toBe(true);
+    expect(paso(r, 'demora-mixta').valor).toBe(16);
+    expect(r.porcentaje).toBeCloseTo(91.08, 6);
+  });
+  it('pensión 2.142,84 × 0,9108 = 1.951,70 € y pago único 5 × 800 × (anual ÷ 500)^(1/1,65) = 45.199,42 €', () => {
+    expect(r.pensionMensual).toBeCloseTo(BR_2030 * 0.9108, 6);
+    expect(r.pensionMensual).toBeCloseTo(1951.7, 2);
+    const unico = PAGO_UNICO(BR_2030 * 0.9108 * 14, 800);
+    expect(r.pagoUnicoDemora).toBeCloseTo(5 * unico, 6);
+    expect(r.pagoUnicoDemora).toBeCloseTo(45199.42, 2);
+  });
+});

@@ -1,3 +1,4 @@
+import type { ModalidadSimulada } from '../../engine/comparar-modalidad';
 import type { LecturaVista } from './supuestos';
 import type { FormularioTuPension } from './tipos';
 
@@ -38,6 +39,12 @@ export function lecturasQueIntervienenSupervivencia(
     .toSorted((a, b) => ORDEN_ESTADO[a.estado] - ORDEN_ESTADO[b.estado]);
 }
 
+/** Lecturas que solo se aplican a la jubilación parcial (Fase RS2): no se muestran en las demás. */
+const LECTURAS_SOLO_PARCIAL: readonly string[] = [
+  'jubilacion.maximaEnParcial',
+  'jubilacion.minimaParcial',
+];
+
 /**
  * Lecturas que se muestran junto al resultado de la jubilación anticipada o demorada (Fase RS): las
  * que siguen sin decidir con firmeza (pendientes o provisionales) y las que cambian este resultado con
@@ -45,8 +52,10 @@ export function lecturasQueIntervienenSupervivencia(
  */
 export function lecturasQueIntervienenModalidad(
   lecturas: readonly LecturaVista[],
+  modalidad?: ModalidadSimulada,
 ): readonly LecturaVista[] {
   return lecturas
+    .filter((l) => modalidad === 'parcial' || !LECTURAS_SOLO_PARCIAL.includes(l.id))
     .filter((l) => l.estado !== 'decidida' || l.afectaAlResultado)
     .toSorted((a, b) => ORDEN_ESTADO[a.estado] - ORDEN_ESTADO[b.estado]);
 }

@@ -203,6 +203,20 @@ export function validarFormulario(
       }
     }
   }
+  if (formulario.prestacion === 'jubilacion' && formulario.modalidad === 'parcial') {
+    const reduccion = leerNumero(formulario.reduccionJornada);
+    if (reduccion === undefined || reduccion <= 0 || reduccion >= 100) {
+      errores.reduccionJornada =
+        'Escribe la reducción de jornada como un porcentaje mayor que cero y menor que cien (por ejemplo, 50).';
+    }
+    if (formulario.parcialConRelevo) {
+      const antiguedad = leerEntero(formulario.antiguedadEmpresa);
+      if (antiguedad === undefined || antiguedad < 0) {
+        errores.antiguedadEmpresa =
+          'Escribe la antigüedad en la empresa en meses, como un entero (0 si no tienes antigüedad).';
+      }
+    }
+  }
   if (
     ini &&
     jub &&
@@ -345,13 +359,30 @@ export function analizarTramos(
 }
 
 /**
- * Opciones del motor propias de la modalidad (Fase RS): solo la anticipada por causa no imputable
- * usa la inscripción como demandante de empleo y la causa del cese; lo no indicado no se envía y el
- * motor lo supone cumplido y lo avisa. La demora usa la opción por defecto del motor (porcentaje).
+ * Opciones del motor propias de la modalidad: la anticipada por causa no imputable usa la inscripción
+ * como demandante de empleo y la causa del cese (lo no indicado no se envía y el motor lo supone
+ * cumplido y lo avisa, Fase RS); la demora, la forma de cobrar el complemento y la parcial, los datos
+ * del art. 215 (Fase RS2).
  */
 function opcionesDeModalidad(
   f: FormularioTuPension,
-): Pick<OpcionesJubilacion, 'mesesDemandanteEmpleo' | 'ceseCausaTasada'> {
+): Pick<OpcionesJubilacion, 'mesesDemandanteEmpleo' | 'ceseCausaTasada' | 'demora' | 'parcial'> {
+  if (f.modalidad === 'demorada') return { demora: { opcion: f.demoraOpcion } };
+  if (f.modalidad === 'parcial') {
+    const reduccion = leerNumero(f.reduccionJornada) ?? 0;
+    return {
+      parcial: f.parcialConRelevo
+        ? {
+            reduccionJornadaPct: reduccion,
+            conRelevo: true,
+            antiguedadEmpresaMeses: leerEntero(f.antiguedadEmpresa) ?? 0,
+            discapacidad33: f.parcialDiscapacidad,
+            // Con relevo y más de dos años de anticipación la reducción indicada es la del primer año.
+            tramoPrimerAnio: true,
+          }
+        : { reduccionJornadaPct: reduccion, conRelevo: false },
+    };
+  }
   if (f.modalidad !== 'anticipada-involuntaria') return {};
   const meses = f.mesesDemandante.trim() === '' ? undefined : leerEntero(f.mesesDemandante);
   return {

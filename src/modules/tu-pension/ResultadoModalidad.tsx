@@ -78,6 +78,25 @@ export function ResultadoModalidad({ modelo }: ResultadoModalidadProps) {
           />
         </section>
       ) : null}
+      {modelo.opcionesDemora ? (
+        <section className="tp-subseccion" aria-labelledby="tp-demora-titulo">
+          <h4 id="tp-demora-titulo">{T.demoraOpcionesTitulo}</h4>
+          <DataTable
+            titulo={T.demoraOpcionesTabla}
+            ocultarTitulo
+            columnas={[
+              { clave: 'forma', titulo: 'Forma de cobrar el complemento', tipo: 'texto' },
+              { clave: 'pension', titulo: 'Pensión inicial (por paga)', tipo: 'texto' },
+              { clave: 'porcentaje', titulo: 'Porcentaje de la base reguladora', tipo: 'texto' },
+              { clave: 'pagoUnico', titulo: 'Pago único (tanto alzado)', tipo: 'texto' },
+              { clave: 'cantidadAnual', titulo: 'Cantidad anual por el exceso', tipo: 'texto' },
+            ]}
+            filas={modelo.opcionesDemora.filas.map((f) => ({ ...f }))}
+          />
+          <p>{T.demoraOpcionesFrase}</p>
+          {modelo.opcionesDemora.lectura ? <p>{modelo.opcionesDemora.lectura}</p> : null}
+        </section>
+      ) : null}
       {modelo.tope ? <p className="tp-tope">{modelo.tope}</p> : null}
       {modelo.dt34 ? (
         <section className="tp-subseccion tp-dt34" aria-labelledby="tp-dt34-titulo">

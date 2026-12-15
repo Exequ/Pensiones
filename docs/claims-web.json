@@ -6841,6 +6841,143 @@
       "revisionActuarial": "no-requiere"
     },
     {
+      "id": "web-tu-pension-parcial-sin-relevo",
+      "texto": "La jubilación parcial sin contrato de relevo exige haber cumplido la edad ordinaria de jubilación y una reducción de la jornada de trabajo de entre el 25 % y el 75 %, referida a la jornada de una persona trabajadora a tiempo completo comparable (art. 215.1 del texto refundido de la Ley General de la Seguridad Social).",
+      "ubicacion": "Página «Tu pensión», jubilación parcial y demora con pago único (Fase RS2)",
+      "datos": [
+        "parametros/jubilacion-anticipada-reglas.json#parcial-reduccion-jornada-minima-pct",
+        "parametros/jubilacion-anticipada-reglas.json#parcial-reduccion-jornada-maxima-pct"
+      ],
+      "fuentes": [
+        {
+          "title": "Real Decreto Legislativo 8/2015, texto refundido de la Ley General de la Seguridad Social (texto consolidado con todas las versiones de cada precepto, última actualización publicada el 21/10/2026)",
+          "publisher": "Boletín Oficial del Estado (BOE)",
+          "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2015-11724"
+        }
+      ],
+      "fetchedAt": "2026-11-11",
+      "estado": "verificada"
+    },
+    {
+      "id": "web-tu-pension-parcial-con-relevo",
+      "texto": "La jubilación parcial con contrato de relevo permite acceder hasta tres años antes de la edad ordinaria (calculada como si se siguiera cotizando hasta ella) con 33 años de cotización, 25 si la discapacidad es igual o superior al 33 %, seis años de antigüedad en la empresa y una reducción de jornada de entre el 25 % y el 75 % (art. 215.2 del texto refundido de la Ley General de la Seguridad Social).",
+      "ubicacion": "Página «Tu pensión», jubilación parcial y demora con pago único (Fase RS2)",
+      "datos": [
+        "parametros/jubilacion-anticipada-reglas.json#parcial-relevo-anticipo-maximo-meses",
+        "parametros/jubilacion-anticipada-reglas.json#parcial-relevo-cotizacion-meses",
+        "parametros/jubilacion-anticipada-reglas.json#parcial-relevo-cotizacion-discapacidad-meses",
+        "parametros/jubilacion-anticipada-reglas.json#parcial-relevo-antiguedad-empresa-meses"
+      ],
+      "fuentes": [
+        {
+          "title": "Real Decreto Legislativo 8/2015, texto refundido de la Ley General de la Seguridad Social (texto consolidado con todas las versiones de cada precepto, última actualización publicada el 21/10/2026)",
+          "publisher": "Boletín Oficial del Estado (BOE)",
+          "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2015-11724"
+        }
+      ],
+      "fetchedAt": "2026-11-11",
+      "estado": "verificada"
+    },
+    {
+      "id": "web-tu-pension-parcial-primer-anio",
+      "texto": "Si el acceso a la jubilación parcial con relevo se anticipa más de dos años respecto de la edad ordinaria, la reducción de jornada del primer año se fija entre el 20 % y el 33 %; desde el segundo año las partes pueden alterarla dentro del margen general (art. 215.2.c) del texto refundido de la Ley General de la Seguridad Social).",
+      "ubicacion": "Página «Tu pensión», jubilación parcial y demora con pago único (Fase RS2)",
+      "datos": [
+        "parametros/jubilacion-anticipada-reglas.json#parcial-primer-anio-reduccion-minima-pct",
+        "parametros/jubilacion-anticipada-reglas.json#parcial-primer-anio-reduccion-maxima-pct",
+        "parametros/jubilacion-anticipada-reglas.json#parcial-primer-anio-anticipacion-umbral-meses"
+      ],
+      "fuentes": [
+        {
+          "title": "Real Decreto Legislativo 8/2015, texto refundido de la Ley General de la Seguridad Social (texto consolidado con todas las versiones de cada precepto, última actualización publicada el 21/10/2026)",
+          "publisher": "Boletín Oficial del Estado (BOE)",
+          "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2015-11724"
+        }
+      ],
+      "fetchedAt": "2026-11-11",
+      "estado": "verificada"
+    },
+    {
+      "id": "web-tu-pension-parcial-cuantia",
+      "texto": "La pensión de la jubilación parcial es el resultado de aplicar a la pensión de jubilación que correspondería con las normas generales el porcentaje de reducción de la jornada de trabajo, sin coeficientes reductores por edad (art. 12.1 del Real Decreto 1131/2002).",
+      "ubicacion": "Página «Tu pensión», jubilación parcial y demora con pago único (Fase RS2)",
+      "datos": [
+        "parametros/jubilacion-anticipada-reglas.json#parcial-reduccion-jornada-minima-pct"
+      ],
+      "fuentes": [
+        {
+          "title": "Real Decreto 1131/2002, de 31 de octubre, por el que se regula la Seguridad Social de los trabajadores contratados a tiempo parcial, así como la jubilación parcial",
+          "publisher": "Boletín Oficial del Estado (BOE)",
+          "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2002-23037"
+        }
+      ],
+      "fetchedAt": "2026-12-15",
+      "estado": "verificada"
+    },
+    {
+      "id": "web-tu-pension-demora-tanto-alzado",
+      "texto": "El complemento por demora puede cobrarse como una cantidad a tanto alzado, que se paga una sola vez y se calcula por cada año completo cotizado desde la edad ordinaria con una fórmula que depende de la pensión inicial anual y que aumenta un 10 % si se han cotizado al menos 44 años y 6 meses; a partir del segundo año completo, un periodo superior a seis meses e inferior a un año se computa con el factor 0,5 (art. 210.2.b del texto refundido de la Ley General de la Seguridad Social).",
+      "ubicacion": "Página «Tu pensión», jubilación parcial y demora con pago único (Fase RS2)",
+      "datos": [
+        "parametros/jubilacion-demora-reglas.json#tanto-alzado-base-menos-44-6",
+        "parametros/jubilacion-demora-reglas.json#tanto-alzado-base-44-6-o-mas",
+        "parametros/jubilacion-demora-reglas.json#tanto-alzado-divisor-pension",
+        "parametros/jubilacion-demora-reglas.json#tanto-alzado-exponente-divisor",
+        "parametros/jubilacion-demora-reglas.json#tanto-alzado-umbral-cotizacion-meses",
+        "parametros/jubilacion-demora-reglas.json#tanto-alzado-factor-semestre"
+      ],
+      "fuentes": [
+        {
+          "title": "Real Decreto Legislativo 8/2015, texto refundido de la Ley General de la Seguridad Social (texto consolidado con todas las versiones de cada precepto, última actualización publicada el 21/10/2026)",
+          "publisher": "Boletín Oficial del Estado (BOE)",
+          "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2015-11724"
+        },
+        {
+          "title": "Real Decreto 371/2023, de 16 de mayo, por el que se desarrolla el régimen jurídico del complemento económico establecido en el artículo 210.2 del texto refundido de la Ley General de la Seguridad Social (texto consolidado, última actualización publicada el 28/05/2026)",
+          "publisher": "Boletín Oficial del Estado (BOE)",
+          "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2023-11645"
+        }
+      ],
+      "fetchedAt": "2026-11-11",
+      "estado": "verificada"
+    },
+    {
+      "id": "web-tu-pension-demora-mixta",
+      "texto": "La opción combinada del complemento por demora exige al menos dos años completos de cotización desde la edad ordinaria; con menos de nueve años, los años se dividen en dos partes iguales, una con porcentaje adicional y otra a tanto alzado, y con nueve o más, cinco años se cobran a tanto alzado y el resto con porcentaje adicional (art. 3 del Real Decreto 371/2023).",
+      "ubicacion": "Página «Tu pensión», jubilación parcial y demora con pago único (Fase RS2)",
+      "datos": [
+        "parametros/jubilacion-demora-reglas.json#mixta-minimo-anios",
+        "parametros/jubilacion-demora-reglas.json#mixta-tramo1-maximo-meses",
+        "parametros/jubilacion-demora-reglas.json#mixta-tramo1-divisor-anios",
+        "parametros/jubilacion-demora-reglas.json#mixta-tramo2-minimo-anios",
+        "parametros/jubilacion-demora-reglas.json#mixta-tramo2-anios-tanto-alzado"
+      ],
+      "fuentes": [
+        {
+          "title": "Real Decreto 371/2023, de 16 de mayo, por el que se desarrolla el régimen jurídico del complemento económico establecido en el artículo 210.2 del texto refundido de la Ley General de la Seguridad Social (texto consolidado, última actualización publicada el 28/05/2026)",
+          "publisher": "Boletín Oficial del Estado (BOE)",
+          "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2023-11645"
+        }
+      ],
+      "fetchedAt": "2026-11-11",
+      "estado": "verificada"
+    },
+    {
+      "id": "web-tu-pension-demora-eleccion",
+      "texto": "La elección entre porcentaje adicional, cantidad a tanto alzado y combinación se hace una sola vez, al solicitar la pensión, y no puede modificarse después; si no se ejerce, se aplica el porcentaje adicional; el complemento no se aplica en la jubilación parcial (art. 210.2 del texto refundido de la Ley General de la Seguridad Social).",
+      "ubicacion": "Página «Tu pensión», jubilación parcial y demora con pago único (Fase RS2)",
+      "datos": ["parametros/jubilacion-demora-reglas.json#porcentaje-adicional-anual"],
+      "fuentes": [
+        {
+          "title": "Real Decreto Legislativo 8/2015, texto refundido de la Ley General de la Seguridad Social (texto consolidado con todas las versiones de cada precepto, última actualización publicada el 21/10/2026)",
+          "publisher": "Boletín Oficial del Estado (BOE)",
+          "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2015-11724"
+        }
+      ],
+      "fetchedAt": "2026-11-11",
+      "estado": "verificada"
+    },
+    {
       "id": "web-portada-rm-garantias",
       "texto": "Ninguna norma garantiza que tu pensión guarde una relación determinada con lo que cotizaste: la Constitución encarga pensiones suficientes y actualizadas, y la fórmula la fija la ley, que ha cambiado varias veces. La Constitución encarga un régimen público de Seguridad Social con prestaciones suficientes ante situaciones de necesidad (art. 41) y pensiones adecuadas y periódicamente actualizadas (art. 50); los dos son principios rectores, que solo pueden alegarse ante los tribunales según las leyes que los desarrollen (art. 53.3). Según el Tribunal Constitucional (STC 134/1987, FJ 4), los afiliados no tienen un derecho subjetivo a una cuantía determinada de las pensiones futuras, y la cotización no asegura automáticamente una pensión determinada (FJ 6).",
       "ubicacion": "Portada: bloque «Lo esencial» (fase RM): entrada visible y desplegable «Por qué lo decimos»",

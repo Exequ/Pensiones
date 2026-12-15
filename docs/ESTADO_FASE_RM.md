@@ -21,7 +21,7 @@
 - **Pruebas**: unidad (`mensaje-central.test.ts`, `mensaje-central.test.tsx`, `financiacion-calculos`,
   `rm2.test.tsx`), voz por rutas sin excepciones nuevas, y Playwright `e2e/portada-rm.spec.ts` (portada y
   tarjeta 5, axe y desborde a 1360, 768, 390 y 360 px).
-- **Afirmaciones**: `docs/afirmaciones-web/34-portada-rm.json` (siete nuevas); `docs/claims-web.json`,
+- **Afirmaciones**: `docs/afirmaciones-web/35-portada-rm.json` (siete nuevas); `docs/claims-web.json`,
   `docs/claims.json` y `docs/FUENTES.md` regenerados.
 
 ## Pendiente

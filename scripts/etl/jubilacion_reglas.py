@@ -210,6 +210,7 @@ fusionar('parametros', 'jubilacion-coeficientes-voluntaria-limite', datos,
 art207 = bloque(TRLGSS, 'Artículo 207. ', 'Artículo 208. ')
 art208 = bloque(TRLGSS, 'Artículo 208. ', 'Artículo 209. ')
 art215 = bloque(TRLGSS, 'Artículo 215. ', 'CAPÍTULO XIV')
+Q215_1A = 'En los supuestos de anticipación del acceso a la jubilación parcial en más de dos años respecto de la edad ordinaria de jubilación, la reducción de jornada de trabajo durante el primer año se fijará entre un 20 y un 33 por ciento.'
 M = 'meses'
 L207, L208, L210, L215 = 'art. 207.1 TRLGSS', 'art. 208 TRLGSS', 'art. 210.4 TRLGSS', 'art. 215 TRLGSS'
 datos = [
@@ -243,6 +244,12 @@ datos = [
        'el período de cotización de 33 años indicado en el párrafo anterior se reducirá al de veinticinco años', L215 + '.2.a)', 'Veinticinco años = 300 meses.'),
     mk('parcial-relevo-antiguedad-empresa-meses', 2025, 72, 'meses de antigüedad en la empresa exigidos (con relevo)', TRLGSS, art215,
        'Acreditar un período de antigüedad en la empresa de, al menos, seis años inmediatamente anteriores', L215 + '.2.b)', 'Seis años = 72 meses.'),
+    mk('parcial-primer-anio-reduccion-minima-pct', 2025, 20, '% mínimo de reducción de jornada durante el primer año (anticipación de más de dos años, con relevo)', TRLGSS, art215,
+       Q215_1A, L215 + '.2.c), párrafo 2.º', 'Desde el segundo año las partes pueden alterar la reducción dentro de los márgenes generales (25 a 75 %).'),
+    mk('parcial-primer-anio-reduccion-maxima-pct', 2025, 33, '% máximo de reducción de jornada durante el primer año (anticipación de más de dos años, con relevo)', TRLGSS, art215,
+       Q215_1A, L215 + '.2.c), párrafo 2.º', None),
+    mk('parcial-primer-anio-anticipacion-umbral-meses', 2025, 24, 'meses de anticipación a partir de los cuales (estrictamente más) rige el margen del primer año', TRLGSS, art215,
+       Q215_1A, L215 + '.2.c), párrafo 2.º', '«Más de dos años» = más de 24 meses.'),
 ]
 # Salvaguarda de la DT 34.ª.1 (lectura `salvaguardaDT34`): la pensión «no inferior a la que habría
 # correspondido con la aplicación de las normas vigentes en 2021». Esas normas son el art. 208.2 y el
@@ -272,7 +279,7 @@ datos += [
 ]
 fusionar('parametros', 'jubilacion-anticipada-reglas', datos,
          'Requisitos numéricos de las jubilaciones anticipadas y de la jubilación parcial (arts. 207, 208, 210.4 y 215 TRLGSS)',
-         'Meses máximos de anticipación, cotización efectiva exigida, demanda de empleo, tope de pensión por trimestre y condiciones de la jubilación parcial. Anticipadas: redacción de la Ley 21/2021 (desde 2022). Parcial: redacción vigente desde 01/04/2025.')
+         'Meses máximos de anticipación, cotización efectiva exigida, demanda de empleo, tope de pensión por trimestre y condiciones de la jubilación parcial (incluido el margen de reducción del primer año). Anticipadas: redacción de la Ley 21/2021 (desde 2022). Parcial: redacción vigente desde 01/04/2025.')
 
 # ---------------------------------------------------------------------------------------------
 # 5. Jubilación demorada (art. 210.2, Ley 21/2021, RD 371/2023)

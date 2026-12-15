@@ -29,6 +29,7 @@ export const MODALIDADES: readonly {
     nombre: 'la jubilación anticipada voluntaria',
   },
   { valor: 'demorada', etiqueta: 'Demorada', nombre: 'la jubilación demorada' },
+  { valor: 'parcial', etiqueta: 'Parcial', nombre: 'la jubilación parcial' },
 ];
 
 export const esModalidad = (v: string): v is ModalidadSimulada =>
@@ -42,6 +43,7 @@ export const CODIGO_MODALIDAD: Readonly<Record<Exclude<ModalidadSimulada, 'ordin
   'anticipada-involuntaria': 'ai',
   'anticipada-voluntaria': 'av',
   demorada: 'dem',
+  parcial: 'par',
 };
 
 interface MesAnio {

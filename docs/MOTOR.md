@@ -68,6 +68,8 @@ Una lectura abierta es una duda de interpretación que el motor no decide: es un
 | `jubilacion.fraccionDemora`                          | `desde-segundo-anio`       | `desde-primer-anio`            | decidida    | `param-jubilacion-demora-reglas`                  |
 | `jubilacion.maximaDesde2051`                         | `incremento-acumulado`     | `incremento-anual-literal`     | decidida    | `param-pension-maxima-incremento-2051-2065`       |
 | `jubilacion.salvaguardaDT34`                         | `A`                        | `B`                            | pendiente   | `param-jubilacion-coeficientes-voluntaria-limite` |
+| `jubilacion.maximaEnParcial`                         | `antes-de-reducir`         | `despues-de-reducir`           | pendiente   | `param-jubilacion-anticipada-reglas`              |
+| `jubilacion.minimaParcial`                           | `segun-edad`               | `siempre-mayores-de-65`        | pendiente   | `param-jubilacion-anticipada-reglas`              |
 | `incapacidad.edadFiccion`                            | `carrera-proyectada`       | `edad-general`                 | decidida    | `param-incapacidad-permanente-reglas`             |
 | `incapacidad.computoFiccion`                         | `meses`                    | `anios-completos`              | provisional | `param-incapacidad-permanente-reglas`             |
 | `incapacidad.divisorPeriodoCorto`                    | `coeficiente-rd-1799-1985` | `catorce-doceavos`             | decidida    | `param-incapacidad-permanente-reglas`             |
