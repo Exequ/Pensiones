@@ -1,0 +1,877 @@
+{
+  "jubilacion-ordinaria": {
+    "tras": "articulos",
+    "formulaEstructurada": {
+      "titulo": "Base reguladora y cuantía de la pensión de jubilación",
+      "alcance": "completa",
+      "ecuaciones": [
+        {
+          "izquierda": {
+            "tipo": "simbolo",
+            "id": "base-reguladora"
+          },
+          "derecha": {
+            "tipo": "cociente",
+            "numerador": {
+              "tipo": "grupo",
+              "delimitador": "corchetes",
+              "cuerpo": {
+                "tipo": "suma",
+                "terminos": [
+                  {
+                    "tipo": "sumatorio",
+                    "variable": "indice-mes",
+                    "hasta": {
+                      "tipo": "numero",
+                      "ref": {
+                        "fichero": "actualizacion-bases",
+                        "id": "2026-meses-nominales"
+                      },
+                      "etiqueta": "Meses más recientes del periodo, que se computan sin actualizar"
+                    },
+                    "cuerpo": {
+                      "tipo": "simbolo",
+                      "id": "base-cotizacion",
+                      "subindice": {
+                        "tipo": "simbolo",
+                        "id": "indice-mes"
+                      }
+                    }
+                  },
+                  {
+                    "tipo": "sumatorio",
+                    "variable": "indice-mes",
+                    "desde": {
+                      "tipo": "numero",
+                      "ref": {
+                        "fichero": "actualizacion-bases",
+                        "id": "2026-mes-indice-referencia"
+                      },
+                      "etiqueta": "Mes de referencia cuyo índice de precios se usa para actualizar las bases"
+                    },
+                    "hasta": {
+                      "tipo": "numero",
+                      "ref": {
+                        "fichero": "periodo-calculo-base-reguladora",
+                        "id": "2037"
+                      },
+                      "etiqueta": "Meses del periodo de cálculo de la base reguladora",
+                      "transitorio": "periodo-calculo-base-reguladora"
+                    },
+                    "cuerpo": {
+                      "tipo": "producto",
+                      "factores": [
+                        {
+                          "tipo": "simbolo",
+                          "id": "base-cotizacion",
+                          "subindice": {
+                            "tipo": "simbolo",
+                            "id": "indice-mes"
+                          }
+                        },
+                        {
+                          "tipo": "cociente",
+                          "numerador": {
+                            "tipo": "simbolo",
+                            "id": "indice-precios",
+                            "subindice": {
+                              "tipo": "numero",
+                              "ref": {
+                                "fichero": "actualizacion-bases",
+                                "id": "2026-mes-indice-referencia"
+                              },
+                              "etiqueta": "Mes de referencia cuyo índice de precios se usa para actualizar las bases"
+                            }
+                          },
+                          "denominador": {
+                            "tipo": "simbolo",
+                            "id": "indice-precios",
+                            "subindice": {
+                              "tipo": "simbolo",
+                              "id": "indice-mes"
+                            }
+                          }
+                        }
+                      ]
+                    }
+                  }
+                ]
+              }
+            },
+            "denominador": {
+              "tipo": "numero",
+              "ref": {
+                "fichero": "divisor-base-reguladora",
+                "id": "2037"
+              },
+              "etiqueta": "Divisor de la suma de las bases",
+              "transitorio": "divisor-base-reguladora"
+            }
+          }
+        },
+        {
+          "izquierda": {
+            "tipo": "simbolo",
+            "id": "pension"
+          },
+          "derecha": {
+            "tipo": "producto",
+            "factores": [
+              {
+                "tipo": "simbolo",
+                "id": "base-reguladora"
+              },
+              {
+                "tipo": "simbolo",
+                "id": "porcentaje"
+              }
+            ]
+          }
+        }
+      ],
+      "simbolos": [
+        {
+          "id": "base-reguladora",
+          "notacion": "BR",
+          "nombre": "Base reguladora",
+          "significado": "Importe mensual sobre el que se aplica el porcentaje de la pensión.",
+          "unidad": "euros al mes"
+        },
+        {
+          "id": "base-cotizacion",
+          "notacion": "B",
+          "nombre": "Base de cotización",
+          "significado": "Base de cotización de cada mes del periodo de cálculo, contado hacia atrás desde el mes previo al del hecho causante. Las bases descartadas, las de menor importe, valen cero. Los meses sin obligación de cotizar se integran con la base mínima de cotización del mes y, pasado el límite que fija la norma, con una parte de ella.",
+          "unidad": "euros al mes"
+        },
+        {
+          "id": "indice-precios",
+          "notacion": "I",
+          "nombre": "Índice de precios al consumo",
+          "significado": "Índice de precios del mes que indica el subíndice; actualiza las bases de los meses más antiguos.",
+          "unidad": "índice"
+        },
+        {
+          "id": "indice-mes",
+          "notacion": "i",
+          "nombre": "Índice del mes",
+          "significado": "Número de orden de cada mes del periodo: el mes anterior al mes previo al del hecho causante es el primero (i igual a uno) y se cuenta hacia atrás.",
+          "unidad": "mes"
+        },
+        {
+          "id": "porcentaje",
+          "notacion": "P",
+          "nombre": "Porcentaje por cotización",
+          "significado": "Porcentaje de la base reguladora que corresponde a los años cotizados, según la escala de la norma.",
+          "unidad": "% de la base reguladora"
+        },
+        {
+          "id": "pension",
+          "notacion": "Pensión",
+          "nombre": "Cuantía de la pensión",
+          "significado": "Importe mensual de la pensión de jubilación que resulta de aplicar el porcentaje a la base reguladora.",
+          "unidad": "euros al mes"
+        }
+      ],
+      "notas": [
+        "La cuantía está sujeta al límite máximo y, si procede, al complemento a mínimos.",
+        "El periodo de cálculo, el divisor y las bases que cuentan siguen un calendario transitorio hasta la plena aplicación del texto de la norma; la leyenda de cifras da los valores del año de los datos y los de la plena aplicación, y la opción del cálculo anterior."
+      ],
+      "leyendaDelAnio": {
+        "periodo": "periodo-calculo-base-reguladora",
+        "divisor": "divisor-base-reguladora",
+        "pagas": {
+          "fichero": "complemento-brecha-genero-reglas",
+          "id": "pagas-anuales"
+        },
+        "anioPleno": "2037",
+        "opcion": {
+          "disponible": "opcion-25-anos-aplicable",
+          "ventana": "opcion-25-anos-ventana",
+          "divisor": "opcion-25-anos-divisor",
+          "articulo": "DT 4.ª.7"
+        }
+      }
+    }
+  },
+  "jubilacion-anticipada-involuntaria": {
+    "tras": "formula",
+    "formulaEstructurada": {
+      "titulo": "Pensión de la jubilación anticipada por causa no imputable a la persona trabajadora",
+      "alcance": "completa",
+      "ecuaciones": [
+        {
+          "izquierda": {
+            "tipo": "simbolo",
+            "id": "pension-sin-tope"
+          },
+          "derecha": {
+            "tipo": "producto",
+            "factores": [
+              {
+                "tipo": "simbolo",
+                "id": "base-reguladora"
+              },
+              {
+                "tipo": "simbolo",
+                "id": "porcentaje"
+              },
+              {
+                "tipo": "grupo",
+                "cuerpo": {
+                  "tipo": "resta",
+                  "minuendo": {
+                    "tipo": "unidad"
+                  },
+                  "sustraendo": {
+                    "tipo": "simbolo",
+                    "id": "coeficiente-reductor"
+                  }
+                }
+              }
+            ]
+          }
+        },
+        {
+          "izquierda": {
+            "tipo": "simbolo",
+            "id": "tope"
+          },
+          "derecha": {
+            "tipo": "producto",
+            "factores": [
+              {
+                "tipo": "simbolo",
+                "id": "pension-maxima"
+              },
+              {
+                "tipo": "grupo",
+                "cuerpo": {
+                  "tipo": "resta",
+                  "minuendo": {
+                    "tipo": "unidad"
+                  },
+                  "sustraendo": {
+                    "tipo": "producto",
+                    "factores": [
+                      {
+                        "tipo": "numero",
+                        "ref": {
+                          "fichero": "jubilacion-anticipada-reglas",
+                          "id": "involuntaria-tope-pension-pct-trimestre"
+                        },
+                        "etiqueta": "Reducción del tope de la pensión máxima por cada trimestre o fracción de anticipación",
+                        "como": "porcentaje"
+                      },
+                      {
+                        "tipo": "simbolo",
+                        "id": "trimestres"
+                      }
+                    ]
+                  }
+                }
+              }
+            ]
+          }
+        }
+      ],
+      "simbolos": [
+        {
+          "id": "pension-sin-tope",
+          "notacion": "Pensión_sin tope",
+          "nombre": "Pensión antes del tope",
+          "significado": "Importe mensual que resulta de aplicar el coeficiente reductor a la pensión calculada con la base reguladora y el porcentaje por años cotizados.",
+          "unidad": "euros al mes"
+        },
+        {
+          "id": "tope",
+          "notacion": "Tope",
+          "nombre": "Tope de la pensión",
+          "significado": "Pensión máxima reducida por los trimestres de anticipación.",
+          "unidad": "euros al mes"
+        },
+        {
+          "id": "pension-maxima",
+          "notacion": "Pensión_máx",
+          "nombre": "Pensión máxima",
+          "significado": "Límite de la cuantía inicial de las pensiones del año del hecho causante.",
+          "unidad": "euros al mes"
+        },
+        {
+          "id": "trimestres",
+          "notacion": "T",
+          "nombre": "Trimestres de anticipación",
+          "significado": "Número de trimestres o fracción de trimestre en que se anticipa la jubilación.",
+          "unidad": "trimestres"
+        },
+        {
+          "id": "base-reguladora",
+          "notacion": "BR",
+          "nombre": "Base reguladora",
+          "significado": "Importe mensual sobre el que se aplica el porcentaje de la pensión.",
+          "unidad": "euros al mes"
+        },
+        {
+          "id": "porcentaje",
+          "notacion": "P",
+          "nombre": "Porcentaje por cotización",
+          "significado": "Porcentaje de la base reguladora que corresponde a los años cotizados, según la escala de la norma.",
+          "unidad": "% de la base reguladora"
+        },
+        {
+          "id": "coeficiente-reductor",
+          "notacion": "C",
+          "nombre": "Coeficiente reductor",
+          "significado": "Parte de la pensión que se descuenta por anticipar la jubilación, en tanto por uno: depende de los meses o fracción de mes de anticipación y de la cotización acumulada, según el cuadro de la norma.",
+          "unidad": "tanto por uno (el porcentaje del cuadro dividido entre cien)"
+        }
+      ],
+      "notas": [
+        "La pensión es la menor de estas dos cantidades: la pensión antes del tope y el tope.",
+        "El coeficiente reductor se aplica sobre el importe que resulta de aplicar a la base reguladora el porcentaje por meses cotizados."
+      ]
+    }
+  },
+  "jubilacion-anticipada-voluntaria": {
+    "tras": "formula",
+    "formulaEstructurada": {
+      "titulo": "Pensión de la jubilación anticipada por voluntad de la persona",
+      "alcance": "completa",
+      "ecuaciones": [
+        {
+          "izquierda": {
+            "tipo": "simbolo",
+            "id": "pension"
+          },
+          "derecha": {
+            "tipo": "producto",
+            "factores": [
+              {
+                "tipo": "simbolo",
+                "id": "base-reguladora"
+              },
+              {
+                "tipo": "simbolo",
+                "id": "porcentaje"
+              },
+              {
+                "tipo": "grupo",
+                "cuerpo": {
+                  "tipo": "resta",
+                  "minuendo": {
+                    "tipo": "unidad"
+                  },
+                  "sustraendo": {
+                    "tipo": "simbolo",
+                    "id": "coeficiente-reductor"
+                  }
+                }
+              }
+            ]
+          }
+        }
+      ],
+      "simbolos": [
+        {
+          "id": "pension",
+          "notacion": "Pensión",
+          "nombre": "Cuantía de la pensión",
+          "significado": "Importe mensual de la pensión de jubilación anticipada voluntaria que resulta de reducir la pensión con el coeficiente.",
+          "unidad": "euros al mes"
+        },
+        {
+          "id": "base-reguladora",
+          "notacion": "BR",
+          "nombre": "Base reguladora",
+          "significado": "Importe mensual sobre el que se aplica el porcentaje de la pensión.",
+          "unidad": "euros al mes"
+        },
+        {
+          "id": "porcentaje",
+          "notacion": "P",
+          "nombre": "Porcentaje por cotización",
+          "significado": "Porcentaje de la base reguladora que corresponde a los años cotizados, según la escala de la norma.",
+          "unidad": "% de la base reguladora"
+        },
+        {
+          "id": "coeficiente-reductor",
+          "notacion": "C",
+          "nombre": "Coeficiente reductor",
+          "significado": "Parte de la pensión que se descuenta por anticipar la jubilación, en tanto por uno: depende de los meses o fracción de mes de anticipación y de la cotización acumulada, según el cuadro de la norma.",
+          "unidad": "tanto por uno (el porcentaje del cuadro dividido entre cien)"
+        }
+      ],
+      "notas": [
+        "El coeficiente reductor se aplica sobre el importe que resulta de aplicar a la base reguladora el porcentaje por años cotizados.",
+        "Si ese importe supera el límite de la pensión máxima, los coeficientes se aplican sobre el límite, con una aplicación gradual que fija una disposición transitoria.",
+        "En determinados supuestos que prevé la norma rige además un tope de la pensión máxima reducida por cada trimestre o fracción de anticipación."
+      ]
+    }
+  },
+  "jubilacion-demorada": {
+    "tras": "formula",
+    "formulaEstructurada": {
+      "titulo": "Complemento por demora: porcentaje adicional y pago único",
+      "alcance": "completa",
+      "ecuaciones": [
+        {
+          "izquierda": {
+            "tipo": "simbolo",
+            "id": "pension-adicional"
+          },
+          "derecha": {
+            "tipo": "producto",
+            "factores": [
+              {
+                "tipo": "simbolo",
+                "id": "base-reguladora"
+              },
+              {
+                "tipo": "grupo",
+                "cuerpo": {
+                  "tipo": "suma",
+                  "terminos": [
+                    {
+                      "tipo": "simbolo",
+                      "id": "porcentaje"
+                    },
+                    {
+                      "tipo": "producto",
+                      "factores": [
+                        {
+                          "tipo": "simbolo",
+                          "id": "anios-demora"
+                        },
+                        {
+                          "tipo": "numero",
+                          "ref": {
+                            "fichero": "jubilacion-demora-reglas",
+                            "id": "porcentaje-adicional-anual"
+                          },
+                          "etiqueta": "Porcentaje adicional de la base reguladora por cada año completo de demora",
+                          "como": "porcentaje"
+                        }
+                      ]
+                    },
+                    {
+                      "tipo": "producto",
+                      "factores": [
+                        {
+                          "tipo": "simbolo",
+                          "id": "fraccion"
+                        },
+                        {
+                          "tipo": "numero",
+                          "ref": {
+                            "fichero": "jubilacion-demora-reglas",
+                            "id": "porcentaje-adicional-semestre"
+                          },
+                          "etiqueta": "Porcentaje adicional por la fracción de año que se computa",
+                          "como": "porcentaje"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              }
+            ]
+          }
+        },
+        {
+          "izquierda": {
+            "tipo": "simbolo",
+            "id": "pago-unico-inferior"
+          },
+          "derecha": {
+            "tipo": "producto",
+            "factores": [
+              {
+                "tipo": "numero",
+                "ref": {
+                  "fichero": "jubilacion-demora-reglas",
+                  "id": "tanto-alzado-base-menos-44-6"
+                },
+                "etiqueta": "Importe base del pago único con cotización inferior al umbral, en euros"
+              },
+              {
+                "tipo": "potencia",
+                "base": {
+                  "tipo": "grupo",
+                  "cuerpo": {
+                    "tipo": "cociente",
+                    "numerador": {
+                      "tipo": "simbolo",
+                      "id": "pension-inicial"
+                    },
+                    "denominador": {
+                      "tipo": "numero",
+                      "ref": {
+                        "fichero": "jubilacion-demora-reglas",
+                        "id": "tanto-alzado-divisor-pension"
+                      },
+                      "etiqueta": "Divisor de la pensión inicial anual en la fórmula del pago único, en euros"
+                    }
+                  }
+                },
+                "exponente": {
+                  "tipo": "cociente",
+                  "numerador": {
+                    "tipo": "unidad"
+                  },
+                  "denominador": {
+                    "tipo": "numero",
+                    "ref": {
+                      "fichero": "jubilacion-demora-reglas",
+                      "id": "tanto-alzado-exponente-divisor"
+                    },
+                    "etiqueta": "Divisor del exponente de la fórmula del pago único"
+                  }
+                }
+              }
+            ]
+          }
+        },
+        {
+          "izquierda": {
+            "tipo": "simbolo",
+            "id": "pago-unico-superior"
+          },
+          "derecha": {
+            "tipo": "producto",
+            "factores": [
+              {
+                "tipo": "numero",
+                "ref": {
+                  "fichero": "jubilacion-demora-reglas",
+                  "id": "tanto-alzado-base-44-6-o-mas"
+                },
+                "etiqueta": "Importe base del pago único con cotización igual o superior al umbral, en euros"
+              },
+              {
+                "tipo": "potencia",
+                "base": {
+                  "tipo": "grupo",
+                  "cuerpo": {
+                    "tipo": "cociente",
+                    "numerador": {
+                      "tipo": "simbolo",
+                      "id": "pension-inicial"
+                    },
+                    "denominador": {
+                      "tipo": "numero",
+                      "ref": {
+                        "fichero": "jubilacion-demora-reglas",
+                        "id": "tanto-alzado-divisor-pension"
+                      },
+                      "etiqueta": "Divisor de la pensión inicial anual en la fórmula del pago único, en euros"
+                    }
+                  }
+                },
+                "exponente": {
+                  "tipo": "cociente",
+                  "numerador": {
+                    "tipo": "unidad"
+                  },
+                  "denominador": {
+                    "tipo": "numero",
+                    "ref": {
+                      "fichero": "jubilacion-demora-reglas",
+                      "id": "tanto-alzado-exponente-divisor"
+                    },
+                    "etiqueta": "Divisor del exponente de la fórmula del pago único"
+                  }
+                }
+              }
+            ]
+          }
+        },
+        {
+          "izquierda": {
+            "tipo": "simbolo",
+            "id": "complemento"
+          },
+          "derecha": {
+            "tipo": "producto",
+            "factores": [
+              {
+                "tipo": "simbolo",
+                "id": "pago-unico"
+              },
+              {
+                "tipo": "grupo",
+                "cuerpo": {
+                  "tipo": "suma",
+                  "terminos": [
+                    {
+                      "tipo": "simbolo",
+                      "id": "anios-demora"
+                    },
+                    {
+                      "tipo": "producto",
+                      "factores": [
+                        {
+                          "tipo": "numero",
+                          "ref": {
+                            "fichero": "jubilacion-demora-reglas",
+                            "id": "tanto-alzado-factor-semestre"
+                          },
+                          "etiqueta": "Parte del pago único que corresponde a la fracción de año que se computa"
+                        },
+                        {
+                          "tipo": "simbolo",
+                          "id": "fraccion"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              }
+            ]
+          }
+        }
+      ],
+      "simbolos": [
+        {
+          "id": "pension-adicional",
+          "notacion": "Pensión",
+          "nombre": "Pensión con porcentaje adicional",
+          "significado": "Importe mensual de la pensión cuando el complemento por demora se abona como porcentaje adicional.",
+          "unidad": "euros al mes"
+        },
+        {
+          "id": "base-reguladora",
+          "notacion": "BR",
+          "nombre": "Base reguladora",
+          "significado": "Importe mensual sobre el que se aplica el porcentaje de la pensión.",
+          "unidad": "euros al mes"
+        },
+        {
+          "id": "porcentaje",
+          "notacion": "P",
+          "nombre": "Porcentaje por cotización",
+          "significado": "Porcentaje de la base reguladora que corresponde a los años cotizados, según la escala de la norma.",
+          "unidad": "% de la base reguladora"
+        },
+        {
+          "id": "anios-demora",
+          "notacion": "A",
+          "nombre": "Años completos de demora",
+          "significado": "Años completos cotizados entre el cumplimiento de la edad ordinaria y el hecho causante.",
+          "unidad": "años"
+        },
+        {
+          "id": "fraccion",
+          "notacion": "F",
+          "nombre": "Fracción de año computable",
+          "significado": "Uno si hay una fracción de año de demora que la norma computa y cero en caso contrario.",
+          "unidad": "indicador"
+        },
+        {
+          "id": "pago-unico-inferior",
+          "notacion": "PU_inf",
+          "nombre": "Pago único por año, cotización inferior al umbral",
+          "significado": "Importe a tanto alzado por cada año completo de demora cuando la cotización acumulada es inferior al umbral de la leyenda de cifras.",
+          "unidad": "euros"
+        },
+        {
+          "id": "pago-unico-superior",
+          "notacion": "PU_sup",
+          "nombre": "Pago único por año, cotización igual o superior al umbral",
+          "significado": "Importe a tanto alzado por cada año completo de demora cuando la cotización acumulada alcanza o supera el umbral de la leyenda de cifras.",
+          "unidad": "euros"
+        },
+        {
+          "id": "pension-inicial",
+          "notacion": "Pensión_inicial",
+          "nombre": "Pensión inicial anual",
+          "significado": "Pensión inicial anual sin el complemento por demora; si la pensión supera el límite de la pensión máxima, se toma como pensión inicial anual la pensión máxima.",
+          "unidad": "euros al año"
+        },
+        {
+          "id": "pago-unico",
+          "notacion": "PU",
+          "nombre": "Pago único por año",
+          "significado": "El pago único por año completo que corresponda de los dos anteriores, según la cotización acumulada.",
+          "unidad": "euros"
+        },
+        {
+          "id": "complemento",
+          "notacion": "Complemento",
+          "nombre": "Complemento total por demora",
+          "significado": "Cantidad total a tanto alzado por la demora.",
+          "unidad": "euros"
+        }
+      ],
+      "cifrasAuxiliares": [
+        {
+          "ref": {
+            "fichero": "jubilacion-demora-reglas",
+            "id": "tanto-alzado-umbral-cotizacion-meses"
+          },
+          "etiqueta": "Cotización acumulada que separa los dos importes del pago único",
+          "como": "duracion"
+        }
+      ],
+      "notas": [
+        "El porcentaje adicional y el pago único son dos formas de abonar el complemento; la norma admite también combinarlas.",
+        "La pensión con el porcentaje adicional no puede superar la pensión máxima; si la alcanza sin aplicar todo el porcentaje, se cobra además cada año el porcentaje no utilizado sobre la pensión máxima, en catorce pagas, sin que el total supere la base máxima de cotización anual."
+      ]
+    }
+  },
+  "jubilacion-parcial": {
+    "tras": "formula",
+    "formulaEstructurada": {
+      "titulo": "Pensión de la jubilación parcial",
+      "alcance": "parcial",
+      "ecuaciones": [
+        {
+          "izquierda": {
+            "tipo": "simbolo",
+            "id": "pension-parcial"
+          },
+          "derecha": {
+            "tipo": "producto",
+            "factores": [
+              {
+                "tipo": "simbolo",
+                "id": "base-reguladora"
+              },
+              {
+                "tipo": "simbolo",
+                "id": "porcentaje"
+              },
+              {
+                "tipo": "simbolo",
+                "id": "reduccion-jornada"
+              }
+            ]
+          }
+        }
+      ],
+      "simbolos": [
+        {
+          "id": "pension-parcial",
+          "notacion": "Pensión_parcial",
+          "nombre": "Pensión de la jubilación parcial",
+          "significado": "Importe mensual de la pensión mientras dura la jubilación parcial, antes de aplicar la pensión mínima de esta modalidad.",
+          "unidad": "euros al mes"
+        },
+        {
+          "id": "base-reguladora",
+          "notacion": "BR",
+          "nombre": "Base reguladora",
+          "significado": "Importe mensual sobre el que se aplica el porcentaje de la pensión.",
+          "unidad": "euros al mes"
+        },
+        {
+          "id": "porcentaje",
+          "notacion": "P",
+          "nombre": "Porcentaje por cotización",
+          "significado": "Porcentaje de la base reguladora que corresponde a los años cotizados, según la escala de la norma.",
+          "unidad": "% de la base reguladora"
+        },
+        {
+          "id": "reduccion-jornada",
+          "notacion": "J",
+          "nombre": "Reducción de jornada",
+          "significado": "Reducción de la jornada de la persona, en tanto por uno de la jornada completa.",
+          "unidad": "tanto por uno de la jornada"
+        }
+      ],
+      "notas": ["La norma fija además una pensión mínima proporcional a la reducción de jornada."]
+    }
+  },
+  "incapacidad-permanente": {
+    "tras": "articulos",
+    "formulaEstructurada": {
+      "titulo": "Complemento de la gran incapacidad",
+      "alcance": "parcial",
+      "ecuaciones": [
+        {
+          "izquierda": {
+            "tipo": "simbolo",
+            "id": "complemento"
+          },
+          "derecha": {
+            "tipo": "suma",
+            "terminos": [
+              {
+                "tipo": "producto",
+                "factores": [
+                  {
+                    "tipo": "numero",
+                    "ref": {
+                      "fichero": "incapacidad-permanente-reglas",
+                      "id": "gran-incapacidad-complemento-pct-base-minima"
+                    },
+                    "etiqueta": "Parte de la base mínima de cotización que se suma al complemento",
+                    "como": "porcentaje"
+                  },
+                  {
+                    "tipo": "simbolo",
+                    "id": "base-minima"
+                  }
+                ]
+              },
+              {
+                "tipo": "producto",
+                "factores": [
+                  {
+                    "tipo": "numero",
+                    "ref": {
+                      "fichero": "incapacidad-permanente-reglas",
+                      "id": "gran-incapacidad-complemento-pct-ultima-base"
+                    },
+                    "etiqueta": "Parte de la última base de cotización que se suma al complemento",
+                    "como": "porcentaje"
+                  },
+                  {
+                    "tipo": "simbolo",
+                    "id": "ultima-base"
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ],
+      "simbolos": [
+        {
+          "id": "complemento",
+          "notacion": "C",
+          "nombre": "Complemento de la gran incapacidad",
+          "significado": "Importe que se suma a la pensión vitalicia de la gran incapacidad.",
+          "unidad": "euros al mes"
+        },
+        {
+          "id": "base-minima",
+          "notacion": "B_mín",
+          "nombre": "Base mínima de cotización",
+          "significado": "Base mínima de cotización vigente en el momento del hecho causante.",
+          "unidad": "euros al mes"
+        },
+        {
+          "id": "ultima-base",
+          "notacion": "B_últ",
+          "nombre": "Última base de cotización",
+          "significado": "Última base de cotización de la persona trabajadora correspondiente a la contingencia de la que derive la situación de incapacidad permanente.",
+          "unidad": "euros al mes"
+        }
+      ],
+      "notas": [
+        "El complemento no puede ser inferior al porcentaje de la pensión sin el complemento que indica la leyenda de cifras.",
+        "Los porcentajes del grado y el baremo de las demás situaciones se fijan por desarrollo reglamentario, y la norma no da para ellas una fórmula de cuantía."
+      ],
+      "cifrasAuxiliares": [
+        {
+          "ref": {
+            "fichero": "incapacidad-permanente-reglas",
+            "id": "gran-incapacidad-complemento-minimo-pct"
+          },
+          "etiqueta": "Mínimo del complemento, en porcentaje de la pensión que se percibe sin el complemento",
+          "como": "porcentaje"
+        }
+      ]
+    }
+  }
+}
