@@ -10,7 +10,12 @@
  * formulario, bloques junto al resultado) están en `Pagina.tsx` y `FormularioIncapacidad.tsx`.
  */
 import { ejecutarJubilacion } from '../../engine/comparar-lecturas';
-import { compararModalidad, efectoTope } from '../../engine/comparar-modalidad';
+import {
+  compararModalidad,
+  compararOpcionesDemora,
+  compararParcial,
+  efectoTope,
+} from '../../engine/comparar-modalidad';
 import type {
   EntradaIncapacidad,
   EntradaJubilacion,
@@ -71,6 +76,7 @@ const recetaJubilacion: Receta<EntradaJubilacion, ResultadoOk<'jubilacion'>> = {
       leerReferencia: deps.leerReferencia,
       factorMinimo: lecturaPorDefecto('jubilacion.actualizacionFactorMinimo'),
       modalidad: f.modalidad,
+      demoraOpcion: f.demoraOpcion,
     }),
   bases: (r) => r.detalle.basesPeriodo,
 };
@@ -96,8 +102,16 @@ function modeloModalidad(
     modalidad,
     resultado,
     comparativa: entradaPara
-      ? compararModalidad({ motor, entradaPara }, modalidad, m.entrada.fechaJubilacion)
+      ? modalidad === 'parcial'
+        ? compararParcial({ motor, entradaPara }, m.entrada.fechaJubilacion)
+        : compararModalidad({ motor, entradaPara }, modalidad, m.entrada.fechaJubilacion)
       : undefined,
+    ...(modalidad === 'demorada'
+      ? {
+          opcionesDemora: compararOpcionesDemora(motor, m.entrada),
+          opcionDemora: f.demoraOpcion,
+        }
+      : {}),
     tope: efectoTope(motor, m.entrada, resultado.detalle),
     dosLecturasDT34: afectaSalvaguardaDT34(resultado.detalle.pasos)
       ? lecturasDT34(f, deps)

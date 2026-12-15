@@ -30,6 +30,8 @@
  * | `mod`     | Solo jubilación (Fase RS): modalidad, `ai` (anticipada por causa no imputable), `av` (anticipada voluntaria) o `dem` (demorada). Sin `mod`: ordinaria; el enlace de la ordinaria no cambia. |
  * | `edad`    | Solo con `mod`: edad de jubilación, `años-meses` (`63-6`). Si el enlace trae `nac`, la fecha `jub` se obtiene de la edad. |
  * | `dem`, `cese` | Solo con `mod=ai`: meses como demandante de empleo (entero) y cese por causa tasada (`1` o `0`). |
+ * | `dop`     | Solo con `mod=dem` (Fase RS2): forma de cobrar el complemento por demora, `p` (porcentaje adicional), `t` (tanto alzado) o `m` (combinada). Sin `dop`: porcentaje adicional. |
+ * | `red`, `rel`, `ant`, `dis` | Solo con `mod=par` (Fase RS2): reducción de jornada en % (tal como se escribió), contrato de relevo (`1` o `0`) y, solo con relevo, antigüedad en la empresa en meses (entero) y discapacidad igual o superior al treinta y tres por ciento (`1` o `0`). |
  *
  * Al leer un enlace todo se valida: lo que no es válido (fechas o números fuera de rango, lecturas o
  * valores que no están en el registro, ids desconocidos, tramos mal formados) se **ignora** y se
@@ -57,6 +59,7 @@ import {
   LIMITES_ENLACE,
   numeroValido,
 } from './enlace-validadores.ts';
+import type { OpcionDemora } from '../../engine/jubilacion/tipos.ts';
 import type { FormularioTuPension, IdPrestacion } from './tipos.ts';
 import { nuevoIdTramo, type ReferenciaTramo, type TramoFormulario } from './tramos.ts';
 
@@ -110,11 +113,25 @@ const PARAMETROS = [
   'edad',
   'dem',
   'cese',
+  'dop',
+  'red',
+  'rel',
+  'ant',
+  'dis',
   ...CLAVES_SUPERVIVENCIA,
 ] as const;
 
+const CODIGO_DEMORA: Readonly<Record<OpcionDemora, string>> = {
+  porcentaje: 'p',
+  'tanto-alzado': 't',
+  mixta: 'm',
+};
+const OPCION_DE_CODIGO_DEMORA = new Map<string, OpcionDemora>(
+  Object.entries(CODIGO_DEMORA).map(([opcion, codigo]) => [codigo, opcion as OpcionDemora]),
+);
+
 /** Parámetros que solo existen en el enlace de la jubilación (Fase RS). */
-const SOLO_JUBILACION = ['mod', 'edad', 'dem', 'cese'] as const;
+const SOLO_JUBILACION = ['mod', 'edad', 'dem', 'cese', 'dop', 'red', 'rel', 'ant', 'dis'] as const;
 const MODALIDAD_DE_CODIGO = new Map<string, ModalidadSimulada>(
   Object.entries(CODIGO_MODALIDAD).map(([modalidad, codigo]) => [
     codigo,
@@ -220,6 +237,19 @@ export function escribirEnlace(formulario: FormularioTuPension, personaId?: stri
       if (enteroValido(dem, LIMITES_ENLACE.mesesMaximo) !== undefined) poner('dem', dem);
       if (formulario.ceseCausaTasada !== '') {
         poner('cese', formulario.ceseCausaTasada === 'si' ? '1' : '0');
+      }
+    }
+    if (formulario.modalidad === 'demorada') {
+      poner('dop', CODIGO_DEMORA[formulario.demoraOpcion]);
+    }
+    if (formulario.modalidad === 'parcial') {
+      const red = formulario.reduccionJornada.trim();
+      if (numeroValido(red, 0, 100) !== undefined) poner('red', red);
+      poner('rel', formulario.parcialConRelevo ? '1' : '0');
+      if (formulario.parcialConRelevo) {
+        const ant = formulario.antiguedadEmpresa.trim();
+        if (enteroValido(ant, LIMITES_ENLACE.mesesMaximo) !== undefined) poner('ant', ant);
+        poner('dis', formulario.parcialDiscapacidad ? '1' : '0');
       }
     }
   }
@@ -499,6 +529,47 @@ export function leerEnlace(search: string, contexto: ContextoEnlace): ResultadoE
       } else if (cese === '1') cambios.ceseCausaTasada = 'si';
       else if (cese === '0') cambios.ceseCausaTasada = 'no';
       else ignorar('la causa del cese', 'el valor no es válido');
+    }
+    const dop = dato('dop');
+    if (dop !== undefined) {
+      const opcion = OPCION_DE_CODIGO_DEMORA.get(dop);
+      if (modalidad !== 'demorada') {
+        ignorar('la forma de cobrar el complemento por demora', 'solo se usa con la demorada');
+      } else if (opcion === undefined) {
+        ignorar('la forma de cobrar el complemento por demora', 'el valor no es válido');
+      } else cambios.demoraOpcion = opcion;
+    }
+    const red = dato('red');
+    if (red !== undefined) {
+      if (modalidad !== 'parcial') {
+        ignorar('la reducción de jornada', 'solo se usa con la jubilación parcial');
+      } else if (numeroValido(red, 0, 100) === undefined) {
+        ignorar('la reducción de jornada', 'no es un porcentaje válido');
+      } else cambios.reduccionJornada = red;
+    }
+    const rel = dato('rel');
+    if (rel !== undefined) {
+      if (modalidad !== 'parcial') {
+        ignorar('el contrato de relevo', 'solo se usa con la jubilación parcial');
+      } else if (rel === '1') cambios.parcialConRelevo = true;
+      else if (rel === '0') cambios.parcialConRelevo = false;
+      else ignorar('el contrato de relevo', 'el valor no es válido');
+    }
+    const ant = dato('ant');
+    if (ant !== undefined) {
+      if (modalidad !== 'parcial') {
+        ignorar('la antigüedad en la empresa', 'solo se usa con la jubilación parcial');
+      } else if (enteroValido(ant, LIMITES_ENLACE.mesesMaximo) === undefined) {
+        ignorar('la antigüedad en la empresa', 'no es un entero en el rango admitido');
+      } else cambios.antiguedadEmpresa = ant;
+    }
+    const dis = dato('dis');
+    if (dis !== undefined) {
+      if (modalidad !== 'parcial') {
+        ignorar('la discapacidad', 'solo se usa con la jubilación parcial');
+      } else if (dis === '1') cambios.parcialDiscapacidad = true;
+      else if (dis === '0') cambios.parcialDiscapacidad = false;
+      else ignorar('la discapacidad', 'el valor no es válido');
     }
   }
 

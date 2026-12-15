@@ -178,6 +178,36 @@ export const TEXTOS_LECTURAS: Readonly<Record<string, TextoLectura>> = {
       },
     },
   },
+  'jubilacion.maximaEnParcial': {
+    titulo: 'Límite de la pensión máxima en la jubilación parcial',
+    valores: {
+      'antes-de-reducir': {
+        etiqueta: 'Sobre la pensión a jornada completa',
+        queCambia:
+          'El límite de la pensión máxima se aplica a la pensión que correspondería a jornada completa y después se multiplica por el porcentaje de reducción de jornada. Solo cambia el resultado si esa pensión supera el límite.',
+      },
+      'despues-de-reducir': {
+        etiqueta: 'Sobre la pensión ya reducida',
+        queCambia:
+          'Primero se multiplica la pensión a jornada completa por el porcentaje de reducción de jornada y el límite de la pensión máxima se aplica a la pensión parcial resultante. Solo cambia el resultado si esa pensión supera el límite.',
+      },
+    },
+  },
+  'jubilacion.minimaParcial': {
+    titulo: 'Pensión mínima en la jubilación parcial',
+    valores: {
+      'segun-edad': {
+        etiqueta: 'La mínima que corresponde por la edad',
+        queCambia:
+          'El complemento a mínimos de la pensión parcial toma la cuantía mínima que correspondería a la edad en la fecha de jubilación, multiplicada por el porcentaje de reducción de jornada.',
+      },
+      'siempre-mayores-de-65': {
+        etiqueta: 'Siempre la de mayores de sesenta y cinco años',
+        queCambia:
+          'El complemento a mínimos de la pensión parcial toma siempre la cuantía mínima de las personas de más de sesenta y cinco años, multiplicada por el porcentaje de reducción de jornada. Solo cambia el resultado si la pensión queda por debajo de la mínima.',
+      },
+    },
+  },
   // --- Incapacidad permanente (Fase 3-C1) ---
   'incapacidad.edadFiccion': {
     titulo: 'Edad ordinaria con la que se añaden los años que faltan hasta la jubilación',

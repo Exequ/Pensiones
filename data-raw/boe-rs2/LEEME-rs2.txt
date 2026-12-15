@@ -1,0 +1,19 @@
+Descargas de la fase RS2 (15-dic-2026). Ficheros nuevos; no se modifica ningún fichero existente de data-raw/.
+Los SHA-256 son los de los ficheros guardados aquí. Los ficheros se leen con `python3 -I` (datos no confiables).
+
+FICHEROS GUARDADOS
+- BOE-A-2002-23037.xml  52013ff5e62307b0b76b47b3a4da88bc1997c5822eaa4805de391b045a700a3e
+  Real Decreto 1131/2002, de 31 de octubre, por el que se regula la Seguridad Social de los trabajadores contratados a tiempo parcial, así como la jubilación parcial.
+  URL: https://www.boe.es/diario_boe/xml.php?id=BOE-A-2002-23037 (HTTP 200, 2026-12-15). Texto consolidado en el XML del BOE (fecha_actualizacion 20251218205601 en el propio fichero).
+  Se usa el art. 12 (cuantía de la pensión de jubilación parcial: porcentaje de reducción de jornada sobre la pensión que correspondería; mínimo; sin coeficientes reductores por edad antes de los 65). El texto consolidado conserva referencias derogadas (coeficiente adicional del 2 por 100 del antiguo art. 163.2 LGSS; edad de 65 años).
+- BOE-A-2024-26917.xml  46560957bfebeeed81498f8d1197e1be18d2cce33612329de302cb97848f2d2e
+  Real Decreto-ley 11/2024, de 23 de diciembre (art. 1.Cuatro: nueva redacción del art. 215 TRLGSS; art. 1.Nueve: DT 4.ª.6; art. 1.Diez: supresión de la DT 10.ª; DF 3.ª: vigencia desde el 1-4-2025, salvo los apartados ocho y nueve del art. 1).
+  URL: https://www.boe.es/diario_boe/xml.php?id=BOE-A-2024-26917 (HTTP 200, 2026-12-15).
+
+NO SE DESCARGA (ya está en data-raw/boe/)
+- Art. 210.2 y 215 TRLGSS y DT 4.ª.6 y 10.ª: data-raw/boe/trlgss-2015-consolidado.txt (texto consolidado; el art. 215 en vigor desde 1-4-2025, el art. 210.2 desde 1-1-2022).
+- RD 371/2023 (arts. 2 y 3, redacción del RD 416/2026 en vigor desde 28-8-2026): data-raw/boe/rd-371-2023.txt.
+- Fórmula del pago único (800 / 880, divisor 500, exponente 1/1,65): Ley 21/2021, art. 1.Ocho, data-raw/boe/ley-21-2021.pdf.
+
+INTENTOS FALLIDOS
+- Ninguno.

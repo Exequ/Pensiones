@@ -43,9 +43,40 @@ export const TEXTOS_MODALIDAD = {
   lecturasMotivo: 'Motivo del registro',
   lecturasEfecto: 'Efecto en tu resultado',
   lecturasSinEfecto: 'No cambia este resultado.',
+  demoraOpcionLeyenda: 'Cómo cobrar el complemento por demora',
+  demoraOpcionAyuda:
+    'La elección se hace una sola vez, al pedir la pensión. Debajo del resultado se comparan las tres formas con tu carrera.',
+  demoraOpciones: {
+    porcentaje: 'Porcentaje adicional',
+    'tanto-alzado': 'Tanto alzado',
+    mixta: 'Combinada',
+  },
+  demoraOpcionesTitulo: 'Formas de cobrar el complemento por demora',
+  demoraOpcionesTabla:
+    'Pensión inicial y pago único según la forma de cobrar el complemento por demora',
+  demoraOpcionesFrase:
+    'Cada fila es la misma jubilación con una forma distinta de cobrar el complemento: el porcentaje adicional sube la pensión, la cantidad a tanto alzado se cobra una vez y la combinada reparte los años entre las dos.',
+  demoraOpcionesElegida: 'elegida',
+  demoraOpcionesNoDisponible: 'No disponible',
+  demoraMixtaLectura:
+    'En la combinada, la pensión de la que parte la fórmula de la cantidad a tanto alzado incluye el porcentaje adicional de la parte que se cobra como porcentaje: es una lectura propia, porque la norma no lo precisa.',
+  parcialRelevoLeyenda: '¿Se accede con un contrato de relevo?',
+  parcialRelevoAyuda:
+    'Sin relevo hay que haber cumplido la edad ordinaria. Con relevo se puede acceder antes de la edad ordinaria, hasta el límite de anticipación que fija la norma, y se exigen una cotización mínima y una antigüedad en la empresa.',
+  parcialReduccionEtiqueta: 'Reducción de la jornada de trabajo (%)',
+  parcialReduccionAyuda:
+    'Porcentaje en que se reduce la jornada frente a la de una persona trabajadora a tiempo completo comparable. Con relevo y una anticipación de más de dos años, es la reducción del primer año.',
+  parcialAntiguedadEtiqueta: 'Antigüedad en la empresa (meses)',
+  parcialAntiguedadAyuda:
+    'Meses inmediatamente anteriores a la jubilación parcial en la misma empresa o en empresas de su grupo.',
+  parcialDiscapacidadLeyenda:
+    '¿Tienes reconocida una discapacidad igual o superior al treinta y tres por ciento?',
+  parcialDiscapacidadAyuda: 'Reduce la cotización mínima que se exige con relevo.',
+  parcialTitulo: 'Jubilación parcial',
+  parcialEdadNota:
+    'Con relevo y una anticipación de más de dos años, la reducción de jornada del primer año debe estar en el margen que fija la norma; desde el segundo año se puede modificar dentro del margen general y la pensión se recalcula en proporción.',
   limitacionesModalidades: [
-    'Jubilación parcial: el simulador no la ofrece.',
-    'Demora con la cantidad a tanto alzado o con la opción mixta: el simulador calcula la demora con el porcentaje adicional.',
+    'Jubilación parcial: no se verifican las condiciones del contrato de relevo ni se recalcula la pensión cuando cambia la reducción de jornada; el régimen transitorio de la industria manufacturera (disposición transitoria cuarta, apartado sexto) no se aplica.',
     'Anticipada voluntaria con el coeficiente de la involuntaria por haber cobrado el subsidio por desempleo: el simulador no pide los meses de subsidio.',
   ],
 } as const;
@@ -59,5 +90,7 @@ export const AYUDA_MODALIDAD: Readonly<Record<ModalidadSimulada, string>> = {
   'anticipada-voluntaria':
     'Se jubila antes de la edad ordinaria por decisión propia; la pensión se reduce con un coeficiente que depende de los meses de adelanto y del tiempo cotizado.',
   demorada:
-    'Se jubila después de la edad ordinaria habiendo seguido cotizando; la pensión suma un porcentaje adicional por cada año de demora.',
+    'Se jubila después de la edad ordinaria habiendo seguido cotizando; el complemento por demora se cobra como porcentaje adicional de la pensión, como cantidad a tanto alzado o de forma combinada.',
+  parcial:
+    'Se cobra una parte de la pensión de jubilación mientras se sigue trabajando con la jornada reducida; la pensión es proporcional a la reducción de jornada.',
 };

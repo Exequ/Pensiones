@@ -1,6 +1,7 @@
 /** Tipos de la capa de entrada y presentación del simulador «Tu pensión» (Fases 3-A a 3-C1). */
 import type { ModalidadSimulada } from '../../engine/comparar-modalidad.ts';
 import type { GradoIncapacidad, OrigenIncapacidad } from '../../engine/incapacidad/tipos.ts';
+import type { OpcionDemora } from '../../engine/jubilacion/tipos.ts';
 import type { FormularioSupervivencia } from './supervivencia-tipos.ts';
 import type { TramoFormulario } from './tramos.ts';
 
@@ -37,6 +38,20 @@ export interface FormularioTuPension {
    */
   readonly mesesDemandante: string;
   readonly ceseCausaTasada: '' | 'si' | 'no';
+  /**
+   * Demora (Fase RS2): cómo se cobra el complemento del art. 210.2: porcentaje adicional (por defecto),
+   * cantidad a tanto alzado o una combinación. Solo se usa con la modalidad demorada.
+   */
+  readonly demoraOpcion: OpcionDemora;
+  /**
+   * Jubilación parcial (Fase RS2): con contrato de relevo (antes de la edad ordinaria, art. 215.2) o sin él
+   * (art. 215.1), reducción de la jornada en % (texto), antigüedad en la empresa en meses (texto, solo con
+   * relevo) y discapacidad igual o superior al 33 % (solo con relevo). Solo se usan con la modalidad parcial.
+   */
+  readonly parcialConRelevo: boolean;
+  readonly reduccionJornada: string;
+  readonly antiguedadEmpresa: string;
+  readonly parcialDiscapacidad: boolean;
   readonly nacimientoMes: string;
   readonly nacimientoAnio: string;
   readonly sexo: Sexo | '';
