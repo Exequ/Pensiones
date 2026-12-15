@@ -8,7 +8,7 @@ Rama `fase/rn-no-cotizado`. Fecha: 15-dic-2026.
 - **Sección** «¿Quién recibe más dinero no cotizado?» en «Cobrado frente a cotizado» (`NoCotizado.tsx`, `src/engine/no-cotizado.ts`): tres frases, gráfico de barras con la PNC como referencia y tabla alternativa; los tres descuentos y los dos tipos de cotización, en «Más detalle».
 - **Tarjeta 14 de «Mitos y realidades»** «Las pensiones sirven para ayudar a los más necesitados» (`TarjetaNecesitados.tsx`, `datos-necesitados.ts`, `repartoGastoPensiones` en `src/engine/financiacion-calculos.ts`): respuesta «En su mayor parte, no» (5,6 % del gasto en pensiones de 2025 va a pensiones no contributivas y complemento a mínimos), ejemplo de M7 con enlace a la sección y las tres piezas redistributivas.
 - **Pruebas**: pytest de la salida nueva; unidad (`no-cotizado.test.ts`, `financiacion-calculos.test.ts`, `cobrado.test.tsx`, `proyecciones-m7.test.ts`, `mitos-fase.test.ts`); Playwright `e2e/no-cotizado-rn.spec.ts` (las dos páginas, axe a 1360, 768, 390 y 360 px, sin desbordes, etiquetas del gráfico dentro del lienzo, enlace de la tarjeta a la sección).
-- **Afirmaciones**: `docs/afirmaciones-web/40-no-cotizado-rn.json` (siete). Decisiones en `docs/DECISIONES.md` (fase RN).
+- **Afirmaciones**: `docs/afirmaciones-web/41-no-cotizado-rn.json` (siete). Decisiones en `docs/DECISIONES.md` (fase RN).
 
 ## Resultados al 2 % real (euros de 2026, a la jubilación)
 
