@@ -1025,7 +1025,170 @@
       "calculo": {
         "baseReguladora": "No se recalcula: se parte del importe de la pensión reconocida (art. 210) o la que se esté percibiendo, incluido el complemento de maternidad o de brecha de género y excluido el complemento a mínimos.",
         "porcentaje": "Según años de demora: 1 año, 45 %; 2 años, 55 %; 3 años, 65 %; 4 años, 80 %; 5 o más años, 100 %. Se incrementa 5 puntos por cada 12 meses ininterrumpidos en jubilación activa, con máximo del 100 %. Por cuenta propia con al menos un trabajador indefinido con antigüedad mínima de 18 meses (o contratación indefinida de un nuevo trabajador sin vínculo en los 2 años anteriores): 75 % con demora de 1 a 3 años; desde el 4.º año, la escala general; también con incremento de 5 puntos por cada 12 meses.",
-        "formula": "Pensión compatible = (pensión inicial o actual + revalorizaciones acumuladas, sin mínimos) × porcentaje de la escala (+5 p.p. por cada 12 meses ininterrumpidos, máx. 100 %). Años completos, sin fracciones.",
+        "formula": "Pensión compatible = (pensión inicial o actual + revalorizaciones acumuladas, sin mínimos) × porcentaje, con porcentaje = porcentaje de la escala + 5 puntos por cada periodo de 12 meses ininterrumpidos en jubilación activa, con máximo del 100 %. Escala: con 1 año de demora, 45 %; 2 años, 55 %; 3 años, 65 %; 4 años, 80 %; 5 o más años, 100 %. Por cuenta propia con trabajador contratado y demora de 1 a 3 años, 75 %. Años completos, sin fracciones, y demora mínima de 1 año.",
+        "formulaEstructurada": {
+          "titulo": "Pensión compatible con el trabajo en la jubilación activa",
+          "alcance": "parcial",
+          "ecuaciones": [
+            {
+              "izquierda": {
+                "tipo": "simbolo",
+                "id": "pension-activa"
+              },
+              "derecha": {
+                "tipo": "producto",
+                "factores": [
+                  {
+                    "tipo": "simbolo",
+                    "id": "pension-base"
+                  },
+                  {
+                    "tipo": "simbolo",
+                    "id": "porcentaje-activa"
+                  }
+                ]
+              }
+            },
+            {
+              "izquierda": {
+                "tipo": "simbolo",
+                "id": "porcentaje-activa"
+              },
+              "derecha": {
+                "tipo": "suma",
+                "terminos": [
+                  {
+                    "tipo": "simbolo",
+                    "id": "porcentaje-escala"
+                  },
+                  {
+                    "tipo": "producto",
+                    "factores": [
+                      {
+                        "tipo": "simbolo",
+                        "id": "periodos-activa"
+                      },
+                      {
+                        "tipo": "numero",
+                        "ref": {
+                          "fichero": "jubilacion-compatibilidad-reglas",
+                          "id": "activa-incremento-puntos"
+                        },
+                        "etiqueta": "Puntos que se añaden al porcentaje por cada periodo ininterrumpido en jubilación activa"
+                      }
+                    ]
+                  }
+                ]
+              }
+            }
+          ],
+          "simbolos": [
+            {
+              "id": "pension-activa",
+              "notacion": "Pensión_activa",
+              "nombre": "Pensión compatible con el trabajo",
+              "significado": "Importe mensual de la pensión que se cobra mientras se trabaja, sin complemento a mínimos.",
+              "unidad": "euros al mes"
+            },
+            {
+              "id": "pension-base",
+              "notacion": "Pensión",
+              "nombre": "Pensión reconocida",
+              "significado": "Importe de la pensión de jubilación reconocida, con el complemento de la brecha de género y sin el de mínimos.",
+              "unidad": "euros al mes"
+            },
+            {
+              "id": "porcentaje-activa",
+              "notacion": "P",
+              "nombre": "Porcentaje de la pensión que se cobra",
+              "significado": "Parte de la pensión que se cobra con el trabajo, con el máximo que fija la norma.",
+              "unidad": "% de la pensión"
+            },
+            {
+              "id": "porcentaje-escala",
+              "notacion": "E",
+              "nombre": "Porcentaje de la escala",
+              "significado": "Porcentaje que corresponde a los años completos de demora desde la edad ordinaria, según la escala de la norma (o el del trabajo por cuenta propia con trabajador contratado).",
+              "unidad": "% de la pensión"
+            },
+            {
+              "id": "periodos-activa",
+              "notacion": "k",
+              "nombre": "Periodos ininterrumpidos en jubilación activa",
+              "significado": "Periodos completos de doce meses seguidos en jubilación activa.",
+              "unidad": "periodos"
+            }
+          ],
+          "cifrasAuxiliares": [
+            {
+              "ref": {
+                "fichero": "jubilacion-compatibilidad-reglas",
+                "id": "activa-demora-minima-meses"
+              },
+              "etiqueta": "Demora mínima desde la edad ordinaria para acceder a la jubilación activa",
+              "como": "duracion"
+            },
+            {
+              "ref": {
+                "fichero": "jubilacion-compatibilidad-reglas",
+                "id": "activa-pct-demora-1-anio"
+              },
+              "etiqueta": "Porcentaje de la pensión con un año completo de demora",
+              "como": "porcentaje"
+            },
+            {
+              "ref": {
+                "fichero": "jubilacion-compatibilidad-reglas",
+                "id": "activa-pct-demora-2-anios"
+              },
+              "etiqueta": "Porcentaje de la pensión con dos años completos de demora",
+              "como": "porcentaje"
+            },
+            {
+              "ref": {
+                "fichero": "jubilacion-compatibilidad-reglas",
+                "id": "activa-pct-demora-3-anios"
+              },
+              "etiqueta": "Porcentaje de la pensión con tres años completos de demora",
+              "como": "porcentaje"
+            },
+            {
+              "ref": {
+                "fichero": "jubilacion-compatibilidad-reglas",
+                "id": "activa-pct-demora-4-anios"
+              },
+              "etiqueta": "Porcentaje de la pensión con cuatro años completos de demora",
+              "como": "porcentaje"
+            },
+            {
+              "ref": {
+                "fichero": "jubilacion-compatibilidad-reglas",
+                "id": "activa-pct-demora-5-anios-o-mas"
+              },
+              "etiqueta": "Porcentaje de la pensión con cinco o más años completos de demora",
+              "como": "porcentaje"
+            },
+            {
+              "ref": {
+                "fichero": "jubilacion-compatibilidad-reglas",
+                "id": "activa-autonomo-pct"
+              },
+              "etiqueta": "Porcentaje de la pensión en el trabajo por cuenta propia con trabajador contratado y demora de uno a tres años",
+              "como": "porcentaje"
+            },
+            {
+              "ref": {
+                "fichero": "jubilacion-compatibilidad-reglas",
+                "id": "activa-maximo-pct"
+              },
+              "etiqueta": "Máximo del porcentaje de la pensión",
+              "como": "porcentaje"
+            }
+          ],
+          "notas": [
+            "El porcentaje se aplica con años completos de demora, sin fracciones; la cotización durante la jubilación activa no aumenta la pensión."
+          ]
+        },
         "articulos": "art. 214.2, 214.3 y 214.5 TRLGSS"
       },
       "limites": "Sin complemento a mínimos mientras se compatibiliza (art. 214.6). La cotización durante la jubilación activa no aumenta el porcentaje aplicable a la BR ni el complemento por demora (art. 214.4).",
@@ -1092,7 +1255,245 @@
       "calculo": {
         "baseReguladora": "No se recalcula durante la compatibilidad (salvo regla del art. 7.4 RD 416/2026 al cesar, para jubilados anticipados involuntarios).",
         "porcentaje": "Por cuenta ajena: la pensión se reduce en proporción inversa a la reducción de jornada. Si la actividad por cuenta ajena se inicia por primera vez transcurridos al menos 6 meses desde el hecho causante: incremento adicional del 25 % (jornada ≥55 % y ≤80 %) o del 15 % (jornada ≥33 % y <55 %), calculado sobre la pensión que se percibía antes. Por cuenta propia: la pensión a percibir es el 25 %.",
-        "formula": "Por cuenta ajena: Pensión flexible = Pensión × (1 − % de jornada realizada) [+ 25 % o 15 % de la pensión previa si el trabajo se inicia tras ≥6 meses de jubilación, según jornada]. Por cuenta propia: Pensión × 25 %. El complemento de maternidad o brecha de género se reduce/aumenta en la misma proporción; se excluye el complemento a mínimos.",
+        "formula": "Por cuenta ajena, con jornada de 33 % a 80 %: Pensión flexible = Pensión × (1 − jornada realizada) [+ 25 % de la pensión previa con jornada de 55 % o más, o 15 % con jornada menor, si el trabajo se inicia 6 meses o más después del hecho causante]. Por cuenta propia, sin alta como autónomo en los 3 años anteriores: Pensión × 25 %. El complemento de maternidad o brecha de género se reduce/aumenta en la misma proporción; se excluye el complemento a mínimos.",
+        "formulaEstructurada": {
+          "titulo": "Pensión compatible con el trabajo en la jubilación flexible",
+          "alcance": "completa",
+          "ecuaciones": [
+            {
+              "izquierda": {
+                "tipo": "simbolo",
+                "id": "pension-flexible-ajena"
+              },
+              "derecha": {
+                "tipo": "producto",
+                "factores": [
+                  {
+                    "tipo": "simbolo",
+                    "id": "pension-previa"
+                  },
+                  {
+                    "tipo": "grupo",
+                    "cuerpo": {
+                      "tipo": "resta",
+                      "minuendo": {
+                        "tipo": "unidad"
+                      },
+                      "sustraendo": {
+                        "tipo": "simbolo",
+                        "id": "jornada"
+                      }
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "izquierda": {
+                "tipo": "simbolo",
+                "id": "pension-flexible-ajena-incremento-alto"
+              },
+              "derecha": {
+                "tipo": "producto",
+                "factores": [
+                  {
+                    "tipo": "simbolo",
+                    "id": "pension-previa"
+                  },
+                  {
+                    "tipo": "grupo",
+                    "cuerpo": {
+                      "tipo": "suma",
+                      "terminos": [
+                        {
+                          "tipo": "grupo",
+                          "cuerpo": {
+                            "tipo": "resta",
+                            "minuendo": {
+                              "tipo": "unidad"
+                            },
+                            "sustraendo": {
+                              "tipo": "simbolo",
+                              "id": "jornada"
+                            }
+                          }
+                        },
+                        {
+                          "tipo": "numero",
+                          "ref": {
+                            "fichero": "jubilacion-compatibilidad-reglas",
+                            "id": "flexible-incremento-alto-pct"
+                          },
+                          "etiqueta": "Incremento sobre la pensión previa con jornada igual o superior al umbral, si la actividad empieza tras el plazo desde el hecho causante",
+                          "como": "porcentaje"
+                        }
+                      ]
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "izquierda": {
+                "tipo": "simbolo",
+                "id": "pension-flexible-ajena-incremento-bajo"
+              },
+              "derecha": {
+                "tipo": "producto",
+                "factores": [
+                  {
+                    "tipo": "simbolo",
+                    "id": "pension-previa"
+                  },
+                  {
+                    "tipo": "grupo",
+                    "cuerpo": {
+                      "tipo": "suma",
+                      "terminos": [
+                        {
+                          "tipo": "grupo",
+                          "cuerpo": {
+                            "tipo": "resta",
+                            "minuendo": {
+                              "tipo": "unidad"
+                            },
+                            "sustraendo": {
+                              "tipo": "simbolo",
+                              "id": "jornada"
+                            }
+                          }
+                        },
+                        {
+                          "tipo": "numero",
+                          "ref": {
+                            "fichero": "jubilacion-compatibilidad-reglas",
+                            "id": "flexible-incremento-bajo-pct"
+                          },
+                          "etiqueta": "Incremento sobre la pensión previa con jornada inferior al umbral, si la actividad empieza tras el plazo desde el hecho causante",
+                          "como": "porcentaje"
+                        }
+                      ]
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "izquierda": {
+                "tipo": "simbolo",
+                "id": "pension-flexible-propia"
+              },
+              "derecha": {
+                "tipo": "producto",
+                "factores": [
+                  {
+                    "tipo": "simbolo",
+                    "id": "pension-previa"
+                  },
+                  {
+                    "tipo": "numero",
+                    "ref": {
+                      "fichero": "jubilacion-compatibilidad-reglas",
+                      "id": "flexible-autonomo-pct"
+                    },
+                    "etiqueta": "Parte de la pensión que se percibe con actividad por cuenta propia",
+                    "como": "porcentaje"
+                  }
+                ]
+              }
+            }
+          ],
+          "simbolos": [
+            {
+              "id": "pension-flexible-ajena",
+              "notacion": "Pensión_ajena",
+              "nombre": "Pensión con actividad por cuenta ajena",
+              "significado": "Importe mensual de la pensión con un trabajo por cuenta ajena a tiempo parcial, sin complemento a mínimos.",
+              "unidad": "euros al mes"
+            },
+            {
+              "id": "pension-flexible-ajena-incremento-alto",
+              "notacion": "Pensión_ajena,alta",
+              "nombre": "Pensión con actividad por cuenta ajena iniciada tarde y jornada alta",
+              "significado": "Importe mensual cuando la actividad por cuenta ajena empieza después del plazo que fija la norma y la jornada alcanza el umbral del incremento mayor.",
+              "unidad": "euros al mes"
+            },
+            {
+              "id": "pension-flexible-ajena-incremento-bajo",
+              "notacion": "Pensión_ajena,baja",
+              "nombre": "Pensión con actividad por cuenta ajena iniciada tarde y jornada baja",
+              "significado": "Importe mensual cuando la actividad por cuenta ajena empieza después del plazo que fija la norma y la jornada no alcanza el umbral del incremento mayor.",
+              "unidad": "euros al mes"
+            },
+            {
+              "id": "pension-flexible-propia",
+              "notacion": "Pensión_propia",
+              "nombre": "Pensión con actividad por cuenta propia",
+              "significado": "Importe mensual de la pensión con una actividad por cuenta propia, sin complemento a mínimos.",
+              "unidad": "euros al mes"
+            },
+            {
+              "id": "pension-previa",
+              "notacion": "Pensión",
+              "nombre": "Pensión que se percibía antes",
+              "significado": "Importe de la pensión de jubilación antes de compatibilizarla con la actividad, con el complemento de la brecha de género y sin el de mínimos.",
+              "unidad": "euros al mes"
+            },
+            {
+              "id": "jornada",
+              "notacion": "J",
+              "nombre": "Jornada de la actividad",
+              "significado": "Jornada de la actividad por cuenta ajena frente a la de una persona trabajadora a tiempo completo comparable.",
+              "unidad": "tanto por uno de la jornada completa"
+            }
+          ],
+          "cifrasAuxiliares": [
+            {
+              "ref": {
+                "fichero": "jubilacion-compatibilidad-reglas",
+                "id": "flexible-jornada-minima-pct"
+              },
+              "etiqueta": "Jornada mínima de la actividad por cuenta ajena",
+              "como": "porcentaje"
+            },
+            {
+              "ref": {
+                "fichero": "jubilacion-compatibilidad-reglas",
+                "id": "flexible-jornada-maxima-pct"
+              },
+              "etiqueta": "Jornada máxima de la actividad por cuenta ajena",
+              "como": "porcentaje"
+            },
+            {
+              "ref": {
+                "fichero": "jubilacion-compatibilidad-reglas",
+                "id": "flexible-incremento-desde-meses"
+              },
+              "etiqueta": "Plazo desde el hecho causante a partir del cual el inicio de la actividad da derecho al incremento",
+              "como": "duracion"
+            },
+            {
+              "ref": {
+                "fichero": "jubilacion-compatibilidad-reglas",
+                "id": "flexible-incremento-alto-jornada-minima-pct"
+              },
+              "etiqueta": "Jornada desde la que se aplica el incremento mayor",
+              "como": "porcentaje"
+            },
+            {
+              "ref": {
+                "fichero": "jubilacion-compatibilidad-reglas",
+                "id": "flexible-autonomo-sin-alta-meses"
+              },
+              "etiqueta": "Periodo anterior al hecho causante sin alta por cuenta propia que se exige para la actividad por cuenta propia",
+              "como": "duracion"
+            }
+          ],
+          "notas": [
+            "El complemento por demora, si lo hubiera, queda suspendido mientras dura la jubilación flexible.",
+            "La pensión se reduce en proporción inversa a la jornada: se mantiene la parte de la pensión que no corresponde a la jornada trabajada."
+          ]
+        },
         "articulos": "art. 4 RD 416/2026"
       },
       "limites": "Sin complemento a mínimos durante la compatibilidad (art. 6.4 RD 416/2026). Las cotizaciones durante la jubilación flexible no mejoran la pensión ni el complemento por demora (art. 7.2).",

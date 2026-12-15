@@ -48,7 +48,6 @@
   gap: var(--espacio-2);
 }
 
-.tp-proximamente,
 .tp-aviso-supuesto,
 .tp-normativa,
 .tp-sin-resultado,
@@ -57,11 +56,6 @@
   font-size: var(--texto-etiqueta);
   line-height: var(--interlineado-etiqueta);
   color: var(--color-tinta-2);
-}
-
-.tp-proximamente {
-  border: var(--grosor-filete) dashed var(--color-tinta);
-  padding: var(--espacio-3);
 }
 
 .tp-aviso-supuesto {

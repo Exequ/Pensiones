@@ -16,10 +16,19 @@ import type { EstadoPension, Modalidad, OpcionDemora } from './jubilacion/tipos.
 
 /** Modalidades que ofrece el simulador. */
 export type ModalidadSimulada =
-  'ordinaria' | 'anticipada-involuntaria' | 'anticipada-voluntaria' | 'demorada' | 'parcial';
+  | 'ordinaria'
+  | 'anticipada-involuntaria'
+  | 'anticipada-voluntaria'
+  | 'demorada'
+  | 'parcial'
+  | 'activa'
+  | 'flexible';
 
-/** Modalidades con curva de la pensión según la edad (la ordinaria es la referencia y la parcial no tiene curva). */
-export type ModalidadConCurva = Exclude<ModalidadSimulada, 'ordinaria' | 'parcial'>;
+/** Modalidades que se comparan con la ordinaria en dos puntos, sin curva por edad (Fases RS2 y RS3). */
+export type ModalidadSinCurva = 'parcial' | 'activa' | 'flexible';
+
+/** Modalidades con curva de la pensión según la edad (la ordinaria es la referencia; las demás no tienen curva). */
+export type ModalidadConCurva = Exclude<ModalidadSimulada, 'ordinaria' | ModalidadSinCurva>;
 
 /** Tramo de la curva de la anticipada: cada cuántos meses de adelanto se calcula un punto. */
 export const PASO_ANTICIPO_MESES = 3;
@@ -278,11 +287,12 @@ export function compararModalidad(
 }
 
 /**
- * Compara la jubilación parcial elegida con la ordinaria a la edad ordinaria (Fase RS2): dos puntos,
- * la ordinaria a su edad y la parcial en la fecha elegida. No hay curva por edad.
+ * Compara la jubilación parcial, activa o flexible elegida con la ordinaria a la edad ordinaria (Fases RS2
+ * y RS3): dos puntos, la ordinaria a su edad y la modalidad elegida en la fecha elegida. No hay curva por edad.
  */
-export function compararParcial(
+export function compararSinCurva(
   entorno: EntornoComparativa,
+  modalidad: ModalidadSinCurva,
   fechaElegida: string,
 ): ResultadoComparativa {
   const busqueda = buscarOrdinaria(
@@ -292,8 +302,8 @@ export function compararParcial(
   if (!busqueda.ok) return busqueda;
   const { ordinaria } = busqueda;
   const { fechaOrdinaria } = ordinaria;
-  const parcial = puntoDe(entorno, fechaOrdinaria, fechaElegida, fechaElegida, 'parcial');
-  const puntos = [puntoOrdinaria(ordinaria, fechaElegida), ...(parcial ? [parcial] : [])].toSorted(
+  const elegida = puntoDe(entorno, fechaOrdinaria, fechaElegida, fechaElegida, modalidad);
+  const puntos = [puntoOrdinaria(ordinaria, fechaElegida), ...(elegida ? [elegida] : [])].toSorted(
     (a, b) =>
       a.fechaJubilacion < b.fechaJubilacion ? -1 : a.fechaJubilacion > b.fechaJubilacion ? 1 : 0,
   );
@@ -305,11 +315,19 @@ export function compararParcial(
       ordinaria: resumenOrdinaria(ordinaria),
       mesesElegidaDesdeOrdinaria: mesesEntre(fechaOrdinaria, fechaElegida),
       puntos,
-      diferencia: parcial
-        ? diferenciaFrente(ordinaria.detalle.pensionMensual, parcial.pensionMensual)
+      diferencia: elegida
+        ? diferenciaFrente(ordinaria.detalle.pensionMensual, elegida.pensionMensual)
         : undefined,
     },
   };
+}
+
+/** Compara la jubilación parcial elegida con la ordinaria a la edad ordinaria (Fase RS2). */
+export function compararParcial(
+  entorno: EntornoComparativa,
+  fechaElegida: string,
+): ResultadoComparativa {
+  return compararSinCurva(entorno, 'parcial', fechaElegida);
 }
 
 /** Resultado de la jubilación demorada con una de las tres formas de cobrar el complemento (art. 210.2). */

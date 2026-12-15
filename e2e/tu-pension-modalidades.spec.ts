@@ -42,7 +42,7 @@ test.describe('Tu pensión · jubilación anticipada y demorada', () => {
     await esperarPagina(page);
     const grupo = page.getByRole('group', { name: 'Modalidad' });
     await expect(grupo.getByRole('radio', { name: 'Ordinaria' })).toBeChecked();
-    await expect(grupo.getByRole('radio')).toHaveCount(5);
+    await expect(grupo.getByRole('radio')).toHaveCount(7);
     await expect(page.getByLabel('Mes de jubilación')).toBeVisible();
   });
 

@@ -76,6 +76,8 @@ describe('configuración única de las lecturas abiertas', () => {
     const pendientesConMotivo: string[] = [
       'jubilacion.maximaEnParcial',
       'jubilacion.minimaParcial',
+      // Fase RS3 (15-12-2026): la base de la jubilación activa conserva su motivo.
+      'jubilacion.baseActiva',
     ];
     for (const l of LECTURAS_ABIERTAS) {
       if (l.estado === 'pendiente' && !pendientesConMotivo.includes(l.id))
@@ -88,10 +90,11 @@ describe('configuración única de las lecturas abiertas', () => {
     // Cuarta tanda (19-11-2026): el redondeo de la edad de la carencia pasa de provisional a decidida.
     expect(estados.filter((e) => e === 'decidida')).toHaveLength(18);
     expect(estados.filter((e) => e === 'provisional')).toHaveLength(10);
-    expect(estados.filter((e) => e === 'pendiente')).toHaveLength(3);
+    expect(estados.filter((e) => e === 'pendiente')).toHaveLength(4);
     expect(lecturaPorId('jubilacion.salvaguardaDT34')?.estado).toBe('pendiente');
     expect(lecturaPorId('jubilacion.maximaEnParcial')?.estado).toBe('pendiente');
     expect(lecturaPorId('jubilacion.minimaParcial')?.estado).toBe('pendiente');
+    expect(lecturaPorId('jubilacion.baseActiva')?.estado).toBe('pendiente');
     expect(lecturaPorId('jubilacion.interpolacionIPC')?.estado).toBe('decidida');
     expect(lecturaPorId('incapacidad.lagunasAccidenteNoLaboral')?.estado).toBe('provisional');
   });

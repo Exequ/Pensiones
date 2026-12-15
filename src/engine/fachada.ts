@@ -20,6 +20,7 @@ import type {
   ResultadoIncapacidad,
 } from './incapacidad/tipos.ts';
 import { calcularJubilacionConParametros, fechaEdadOrdinaria } from './jubilacion/calculo.ts';
+import { calcularJubilacionCompatible } from './jubilacion/compatibilidad.ts';
 import { DatoNoDisponible, NoImplementada } from './jubilacion/errores.ts';
 import { construirParametros, type LeerDatos } from './jubilacion/parametros.ts';
 import type {
@@ -358,14 +359,24 @@ export function crearMotor(leer: LeerDatos, configuracion: ConfiguracionMotor = 
 
   const jubilacion: Motor['jubilacion'] = (e) =>
     ejecutar(() => {
-      const r = calcularJubilacionConParametros(
-        jub(),
-        e.carrera,
-        e.nacimiento,
-        e.fechaJubilacion,
-        e.modalidad,
-        opcionesJubilacion(e.opciones),
-      );
+      const r =
+        e.modalidad === 'activa' || e.modalidad === 'flexible'
+          ? calcularJubilacionCompatible(
+              jub(),
+              e.carrera,
+              e.nacimiento,
+              e.fechaJubilacion,
+              e.modalidad,
+              opcionesJubilacion(e.opciones),
+            )
+          : calcularJubilacionConParametros(
+              jub(),
+              e.carrera,
+              e.nacimiento,
+              e.fechaJubilacion,
+              e.modalidad,
+              opcionesJubilacion(e.opciones),
+            );
       const p: PrestacionUnificada = {
         clase: 'jubilacion',
         indice: 0,

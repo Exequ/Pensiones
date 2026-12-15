@@ -2,7 +2,7 @@
 
 Lista de las afirmaciones de `docs/claims.json` que requieren criterio actuarial (no son la transcripción literal de una norma o de una cifra publicada): reglas de cálculo de la pensión de jubilación, reglas de evolución futura, reglas de incapacidad permanente y de muerte y supervivencia, definiciones y las definiciones de salario medio. Para cada una: el identificador del claim, qué se afirma y una pregunta concreta sobre qué debe comprobar el actuario y con qué dato o fórmula. Generado por `scripts/etl/fuentes_claims.py` (diccionario `REVISION`); la pregunta también está en el campo `preguntaActuarial` de `docs/claims.json`.
 
-**Revisadas (120)**: afirmaciones de `docs/claims-web.json` que llevan `revisionActuarial: "revisada"` (la revisión actuarial del 14-11-2026 está incorporada; el criterio está en `notas`); no figuran en las listas siguientes. **Resto de afirmaciones (245)**: no llevan `revisionActuarial` y heredan `revisionActuarialPorDefecto: "no-requiere"` — no requieren revisión actuarial (transcripción literal de una norma o de una cifra publicada, contrastada con su fuente). Para cambiar el estado de una afirmación basta con añadirle `revisionActuarial` (`revisada`, `rechazada` o `pendiente` con `preguntaActuarial`); `npm run validate:data` exige la pregunta en las pendientes.
+**Revisadas (120)**: afirmaciones de `docs/claims-web.json` que llevan `revisionActuarial: "revisada"` (la revisión actuarial del 14-11-2026 está incorporada; el criterio está en `notas`); no figuran en las listas siguientes. **Resto de afirmaciones (253)**: no llevan `revisionActuarial` y heredan `revisionActuarialPorDefecto: "no-requiere"` — no requieren revisión actuarial (transcripción literal de una norma o de una cifra publicada, contrastada con su fuente). Para cambiar el estado de una afirmación basta con añadirle `revisionActuarial` (`revisada`, `rechazada` o `pendiente` con `preguntaActuarial`); `npm run validate:data` exige la pregunta en las pendientes.
 
 Para marcar una revisión: poner `revisionActuarial: "revisada"` (o `"rechazada"`) en la afirmación de `docs/claims.json` y anotar el criterio en `notas`.
 
@@ -24,7 +24,15 @@ Para marcar una revisión: poner `revisionActuarial: "revisada"` (o `"rechazada"
 
 **Datos**: parametros/jubilacion-anticipada-reglas.json#parcial-relevo-cotizacion-meses
 
-### 3. `param-lagunas-integracion-brecha-genero`
+### 3. `param-jubilacion-compatibilidad-reglas`
+
+**Afirmación**: Compatibilidad de la pensión de jubilación con el trabajo: jubilación activa (art. 214 TRLGSS) y jubilación flexible (RD 416/2026): 20260828 (fecha AAAAMMDD desde la que rige el RD 416/2026 (a los tres meses de su publicación en el BOE del 28-05-2026)) en 2026.
+
+**Qué debe comprobar el actuario**: Jubilación activa (art. 214 TRLGSS) y flexible (RD 416/2026; el RD 1132/2002 está derogado desde el 28-8-2026). Una lectura del art. 214.2: la escala por años de demora (45 a 100 %) se aplica al «importe resultante en el reconocimiento inicial en los términos establecidos en el artículo 210» (lectura baseActiva = con-complemento-demora, por defecto: incluye el porcentaje adicional del complemento por demora) o a la pensión sin ese complemento. La norma no lo precisa. La jubilación flexible no abre lecturas: la reducción en proporción inversa a la jornada y los incrementos del 25 % y del 15 % son texto literal. Confirmar o decidir la lectura.
+
+**Datos**: parametros/jubilacion-compatibilidad-reglas.json#flexible-vigencia-desde
+
+### 4. `param-lagunas-integracion-brecha-genero`
 
 **Afirmación**: Integración de lagunas con porcentajes adicionales de las mensualidades 49.ª a 84.ª (DT 41.ª TRLGSS): 5 (% de brecha de género de las pensiones de jubilación por encima del cual rige la medida) en 2026.
 
@@ -38,7 +46,7 @@ Para marcar una revisión: poner `revisionActuarial: "revisada"` (o `"rechazada"
 
 ## Reglas de las pensiones no contributivas y del MEI
 
-### 4. `param-pnc-reglas`
+### 5. `param-pnc-reglas`
 
 **Afirmación**: Pensiones no contributivas: requisitos (mayor de 18 y menor de 65 años con discapacidad de al menos el 65 % y cinco años de residencia en incapacidad; 65 años y diez años de residencia en jubilación), cuantía íntegra anual, reducción de las rentas propias que superan el 35 %, mínimo del 25 %, límite de acumulación de recursos de la unidad económica (70 % por cada conviviente adicional), complemento del 50 % por tercera persona y compatibilidad con el trabajo (arts. 363 a 370 TRLGSS y guías del IMSERSO); el cálculo sobre la cuantía íntegra, el límite de compatibilidad con el trabajo y el límite con el complemento de tercera persona se apoyan en la guía del IMSERSO y no en el texto de la ley.
 
@@ -48,7 +56,7 @@ Para marcar una revisión: poner `revisionActuarial: "revisada"` (o `"rechazada"
 
 ## Reglas de cálculo de muerte y supervivencia
 
-### 5. `param-supervivencia-reglas-cuantia`
+### 6. `param-supervivencia-reglas-cuantia`
 
 **Afirmación**: Cuantía de la viudedad, la orfandad y el favor de familiares: viudedad 52 % de la base reguladora (60 % con 65 o más años sin otras rentas; 70 % con cargas familiares y rentas bajas), orfandad y familiares 20 % por beneficiario, incremento del 52 % repartido en la orfandad absoluta; separados y divorciados hasta la pensión compensatoria y, si concurren varios, en proporción al tiempo convivido con el 40 % garantizado al cónyuge o pareja superviviente. Cuando el causante es pensionista, la pensión se incrementa con las mejoras o revalorizaciones de las prestaciones de igual naturaleza por muerte y supervivencia (art. 7.3 del Decreto 1646/1972): el motor usa la revalorización general, que difiere en los años de revalorización diferenciada (por ejemplo, 2013).
 
@@ -56,7 +64,7 @@ Para marcar una revisión: poner `revisionActuarial: "revisada"` (o `"rechazada"
 
 **Datos**: parametros/supervivencia-reglas.json#viudedad-pct, parametros/supervivencia-reglas.json#viudedad-65-pct, parametros/supervivencia-reglas.json#viudedad-cargas-pct, parametros/supervivencia-reglas.json#viudedad-cargas-reduccion-limite, parametros/supervivencia-reglas.json#orfandad-pct, parametros/supervivencia-reglas.json#orfandad-absoluta-incremento-pct, parametros/supervivencia-reglas.json#familiares-cuantia-igual-orfandad, parametros/supervivencia-reglas.json#familiares-incremento-sin-viudo, parametros/supervivencia-reglas.json#divorcio-limite-compensatoria, parametros/supervivencia-reglas.json#concurrencia-garantia-pct
 
-### 6. `param-supervivencia-reglas-limites`
+### 7. `param-supervivencia-reglas-limites`
 
 **Afirmación**: Límite conjunto de muerte y supervivencia: la suma de las pensiones no excede de la base reguladora (salvo viudedad de más del 52 % con varias orfandades, que pueden llegar al 48 %), con preferencia de la orfandad sobre los familiares y orden nietos y hermanos, padres, abuelos, hijos y hermanos de pensionistas (art. 229 TRLGSS); parejas de hecho y prestación temporal de dos años (arts. 221 y 222). Requisitos de la pareja de hecho (art. 221.2) por periodos: del 2-1-2016 al 31-12-2021, con o sin hijos, convivencia de al menos cinco años más inscripción o documento público con dos años de antelación; del 1-1-2022 al 20-10-2026, con hijos en común basta acreditar la constitución de la pareja; desde el 21-10-2026, con hijos en común se exige una convivencia de al menos dos años ininterrumpidos.
 
@@ -72,7 +80,7 @@ Para marcar una revisión: poner `revisionActuarial: "revisada"` (o `"rechazada"
 
 ## Afirmaciones circulantes (definiciones de cada una)
 
-### 7. `mito-mayores-en-pobreza`
+### 8. `mito-mayores-en-pobreza`
 
 **Afirmación**: Afirmación circulante: «Los pensionistas españoles viven en la pobreza.» El catálogo muestra los datos y las definiciones que la condicionan; no emite veredicto.
 
@@ -80,7 +88,7 @@ Para marcar una revisión: poner `revisionActuarial: "revisada"` (o `"rechazada"
 
 **Datos**: internacional/eurostat-espana.json#pobreza-o-exclusion-total-y-ge65-pc, internacional/ocde-espana.json#oaip-total-y-ge66-z-pt-pop-sex-age
 
-### 8. `mito-mas-cotizantes-sistema-mas-sano`
+### 9. `mito-mas-cotizantes-sistema-mas-sano`
 
 **Afirmación**: Afirmación circulante: «Cuantos más cotizantes por pensionista, más sano está el sistema de pensiones.» El catálogo muestra los datos y las definiciones que la condicionan; no emite veredicto.
 
@@ -90,7 +98,7 @@ Para marcar una revisión: poner `revisionActuarial: "revisada"` (o `"rechazada"
 
 ## Mortalidad en edades altas y supuestos de la OCDE
 
-### 9. `demografia-triangulacion-mortalidad-ine-tablas-recalculo-censo-2021`
+### 10. `demografia-triangulacion-mortalidad-ine-tablas-recalculo-censo-2021`
 
 **Afirmación**: Con el censo de 2021 se calcularon en 2023 nuevas series intercensales (2012-2020) y en noviembre de 2023 se publicaron las tablas de mortalidad sobre la nueva base poblacional.
 
@@ -98,7 +106,7 @@ Para marcar una revisión: poner `revisionActuarial: "revisada"` (o `"rechazada"
 
 **Datos**: demografia/triangulacion-mortalidad.json#ine-tablas-recalculo-censo-2021
 
-### 10. `internacional-ocde-supuestos-reposicion-ocde-pag-2025-politica-fiscal-constante`
+### 11. `internacional-ocde-supuestos-reposicion-ocde-pag-2025-politica-fiscal-constante`
 
 **Afirmación**: Impuestos y cotizaciones de la tasa neta: se supone que no cambian en el futuro; los parámetros de «valor» (mínimos exentos, topes de cotización) se ajustan cada año con el salario medio y los de «tipo» (escala del IRPF, tipos de cotización) no varían.
 

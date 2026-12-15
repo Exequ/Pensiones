@@ -75,9 +75,30 @@ export const TEXTOS_MODALIDAD = {
   parcialTitulo: 'Jubilación parcial',
   parcialEdadNota:
     'Con relevo y una anticipación de más de dos años, la reducción de jornada del primer año debe estar en el margen que fija la norma; desde el segundo año se puede modificar dentro del margen general y la pensión se recalcula en proporción.',
+  activaMesesEtiqueta: 'Meses ininterrumpidos ya en jubilación activa',
+  activaMesesAyuda:
+    'Cada periodo completo de doce meses seguidos en jubilación activa sube el porcentaje de la pensión que se cobra. Déjalo en cero si empiezas ahora.',
+  activaAutonomoLeyenda:
+    '¿Trabajas por cuenta propia y has contratado a una persona trabajadora por cuenta ajena?',
+  activaAutonomoAyuda:
+    'Con una persona contratada, el porcentaje de la pensión que se cobra es el que fija la norma para el trabajo por cuenta propia con trabajador contratado, si los años de demora están en su margen.',
+  flexibleCuentaPropiaLeyenda: '¿La actividad es por cuenta propia?',
+  flexibleCuentaPropiaAyuda: 'Si no, se calcula como actividad por cuenta ajena a tiempo parcial.',
+  flexibleAltaLeyenda:
+    '¿Has estado de alta como persona trabajadora por cuenta propia en los tres años anteriores?',
+  flexibleAltaAyuda:
+    'Quien ha estado de alta en ese periodo no cumple el requisito de la jubilación flexible con actividad por cuenta propia.',
+  flexibleJornadaEtiqueta: 'Jornada de la actividad por cuenta ajena (%)',
+  flexibleJornadaAyuda:
+    'Porcentaje de la jornada de una persona trabajadora a tiempo completo comparable. La pensión se reduce en proporción inversa a esta jornada.',
+  flexibleInicioEtiqueta: 'Meses entre la jubilación y el inicio de la actividad',
+  flexibleInicioAyuda:
+    'Si la actividad por cuenta ajena empieza al menos seis meses después de la jubilación, se añade un porcentaje sobre la pensión que se percibía antes. Déjalo en cero si empieza en el mismo mes.',
   limitacionesModalidades: [
     'Jubilación parcial: no se verifican las condiciones del contrato de relevo ni se recalcula la pensión cuando cambia la reducción de jornada; el régimen transitorio de la industria manufacturera (disposición transitoria cuarta, apartado sexto) no se aplica.',
     'Anticipada voluntaria con el coeficiente de la involuntaria por haber cobrado el subsidio por desempleo: el simulador no pide los meses de subsidio.',
+    'Jubilación activa: se calcula con la redacción vigente del artículo de la Ley General de la Seguridad Social que la regula; no se verifican el contrato de la persona trabajadora contratada ni los supuestos de actividad en el sector público.',
+    'Jubilación flexible: se calcula con el reglamento vigente, que sustituyó al anterior de la jubilación flexible; no se calcula si la actividad empieza antes de su entrada en vigor ni la jubilación flexible tras una anticipada.',
   ],
 } as const;
 
@@ -93,4 +114,8 @@ export const AYUDA_MODALIDAD: Readonly<Record<ModalidadSimulada, string>> = {
     'Se jubila después de la edad ordinaria habiendo seguido cotizando; el complemento por demora se cobra como porcentaje adicional de la pensión, como cantidad a tanto alzado o de forma combinada.',
   parcial:
     'Se cobra una parte de la pensión de jubilación mientras se sigue trabajando con la jornada reducida; la pensión es proporcional a la reducción de jornada.',
+  activa:
+    'Se cobra un porcentaje de la pensión de jubilación mientras se trabaja; el porcentaje crece con los años completos que se retrasa la jubilación tras la edad ordinaria.',
+  flexible:
+    'Se compagina la pensión de jubilación con una actividad a tiempo parcial; la pensión se reduce en proporción inversa a la jornada.',
 };

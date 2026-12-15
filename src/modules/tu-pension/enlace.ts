@@ -32,6 +32,8 @@
  * | `dem`, `cese` | Solo con `mod=ai`: meses como demandante de empleo (entero) y cese por causa tasada (`1` o `0`). |
  * | `dop`     | Solo con `mod=dem` (Fase RS2): forma de cobrar el complemento por demora, `p` (porcentaje adicional), `t` (tanto alzado) o `m` (combinada). Sin `dop`: porcentaje adicional. |
  * | `red`, `rel`, `ant`, `dis` | Solo con `mod=par` (Fase RS2): reducción de jornada en % (tal como se escribió), contrato de relevo (`1` o `0`) y, solo con relevo, antigüedad en la empresa en meses (entero) y discapacidad igual o superior al treinta y tres por ciento (`1` o `0`). |
+ * | `mea`, `aut` | Solo con `mod=act` (Fase RS3): meses ininterrumpidos en jubilación activa (entero; sin `mea`, ninguno) y trabajo por cuenta propia con un trabajador contratado (`1` o `0`). |
+ * | `fcp`, `jor`, `fmi`, `fal` | Solo con `mod=flx` (Fase RS3): actividad por cuenta propia (`1`) o por cuenta ajena (`0`), jornada en % (solo cuenta ajena, tal como se escribió), meses desde el hecho causante hasta el inicio de la actividad (entero, solo cuenta ajena) y alta como persona trabajadora por cuenta propia en los tres años anteriores (`1` o `0`, solo cuenta propia). |
  *
  * Al leer un enlace todo se valida: lo que no es válido (fechas o números fuera de rango, lecturas o
  * valores que no están en el registro, ids desconocidos, tramos mal formados) se **ignora** y se
@@ -118,6 +120,12 @@ const PARAMETROS = [
   'rel',
   'ant',
   'dis',
+  'mea',
+  'aut',
+  'fcp',
+  'jor',
+  'fmi',
+  'fal',
   ...CLAVES_SUPERVIVENCIA,
 ] as const;
 
@@ -131,7 +139,23 @@ const OPCION_DE_CODIGO_DEMORA = new Map<string, OpcionDemora>(
 );
 
 /** Parámetros que solo existen en el enlace de la jubilación (Fase RS). */
-const SOLO_JUBILACION = ['mod', 'edad', 'dem', 'cese', 'dop', 'red', 'rel', 'ant', 'dis'] as const;
+const SOLO_JUBILACION = [
+  'mod',
+  'edad',
+  'dem',
+  'cese',
+  'dop',
+  'red',
+  'rel',
+  'ant',
+  'dis',
+  'mea',
+  'aut',
+  'fcp',
+  'jor',
+  'fmi',
+  'fal',
+] as const;
 const MODALIDAD_DE_CODIGO = new Map<string, ModalidadSimulada>(
   Object.entries(CODIGO_MODALIDAD).map(([modalidad, codigo]) => [
     codigo,
@@ -250,6 +274,25 @@ export function escribirEnlace(formulario: FormularioTuPension, personaId?: stri
         const ant = formulario.antiguedadEmpresa.trim();
         if (enteroValido(ant, LIMITES_ENLACE.mesesMaximo) !== undefined) poner('ant', ant);
         poner('dis', formulario.parcialDiscapacidad ? '1' : '0');
+      }
+    }
+    if (formulario.modalidad === 'activa') {
+      const mea = formulario.activaMeses.trim();
+      if (mea !== '' && enteroValido(mea, LIMITES_ENLACE.mesesMaximo) !== undefined)
+        poner('mea', mea);
+      poner('aut', formulario.activaAutonomo ? '1' : '0');
+    }
+    if (formulario.modalidad === 'flexible') {
+      poner('fcp', formulario.flexibleCuentaPropia ? '1' : '0');
+      if (formulario.flexibleCuentaPropia) {
+        poner('fal', formulario.flexibleAltaAutonomo ? '1' : '0');
+      } else {
+        const jor = formulario.flexibleJornada.trim();
+        if (numeroValido(jor, 0, 100) !== undefined) poner('jor', jor);
+        const fmi = formulario.flexibleMesesInicio.trim();
+        if (fmi !== '' && enteroValido(fmi, LIMITES_ENLACE.mesesMaximo) !== undefined) {
+          poner('fmi', fmi);
+        }
       }
     }
   }
@@ -570,6 +613,71 @@ export function leerEnlace(search: string, contexto: ContextoEnlace): ResultadoE
       } else if (dis === '1') cambios.parcialDiscapacidad = true;
       else if (dis === '0') cambios.parcialDiscapacidad = false;
       else ignorar('la discapacidad', 'el valor no es válido');
+    }
+    const mea = dato('mea');
+    if (mea !== undefined) {
+      if (modalidad !== 'activa') {
+        ignorar('los meses en jubilación activa', 'solo se usan con la jubilación activa');
+      } else if (enteroValido(mea, LIMITES_ENLACE.mesesMaximo) === undefined) {
+        ignorar('los meses en jubilación activa', 'no son un entero en el rango admitido');
+      } else cambios.activaMeses = mea;
+    }
+    const aut = dato('aut');
+    if (aut !== undefined) {
+      if (modalidad !== 'activa') {
+        ignorar(
+          'el trabajo por cuenta propia con trabajador contratado',
+          'solo se usa con la jubilación activa',
+        );
+      } else if (aut === '1') cambios.activaAutonomo = true;
+      else if (aut === '0') cambios.activaAutonomo = false;
+      else
+        ignorar('el trabajo por cuenta propia con trabajador contratado', 'el valor no es válido');
+    }
+    const fcp = dato('fcp');
+    if (fcp !== undefined) {
+      if (modalidad !== 'flexible') {
+        ignorar(
+          'el tipo de actividad de la jubilación flexible',
+          'solo se usa con la jubilación flexible',
+        );
+      } else if (fcp === '1') cambios.flexibleCuentaPropia = true;
+      else if (fcp === '0') cambios.flexibleCuentaPropia = false;
+      else ignorar('el tipo de actividad de la jubilación flexible', 'el valor no es válido');
+    }
+    const jor = dato('jor');
+    if (jor !== undefined) {
+      if (modalidad !== 'flexible') {
+        ignorar('la jornada de la jubilación flexible', 'solo se usa con la jubilación flexible');
+      } else if (numeroValido(jor, 0, 100) === undefined) {
+        ignorar('la jornada de la jubilación flexible', 'no es un porcentaje válido');
+      } else cambios.flexibleJornada = jor;
+    }
+    const fmi = dato('fmi');
+    if (fmi !== undefined) {
+      if (modalidad !== 'flexible') {
+        ignorar(
+          'los meses hasta el inicio de la actividad',
+          'solo se usan con la jubilación flexible',
+        );
+      } else if (enteroValido(fmi, LIMITES_ENLACE.mesesMaximo) === undefined) {
+        ignorar(
+          'los meses hasta el inicio de la actividad',
+          'no son un entero en el rango admitido',
+        );
+      } else cambios.flexibleMesesInicio = fmi;
+    }
+    const fal = dato('fal');
+    if (fal !== undefined) {
+      if (modalidad !== 'flexible') {
+        ignorar(
+          'el alta por cuenta propia en los tres años anteriores',
+          'solo se usa con la jubilación flexible',
+        );
+      } else if (fal === '1') cambios.flexibleAltaAutonomo = true;
+      else if (fal === '0') cambios.flexibleAltaAutonomo = false;
+      else
+        ignorar('el alta por cuenta propia en los tres años anteriores', 'el valor no es válido');
     }
   }
 

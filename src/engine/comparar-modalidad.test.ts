@@ -7,6 +7,7 @@ import {
   compararModalidad,
   compararOpcionesDemora,
   compararParcial,
+  compararSinCurva,
   diferenciaFrente,
   efectoTope,
   mesesEntre,
@@ -158,6 +159,47 @@ describe('compararParcial', () => {
     if (!c.ok) return;
     expect(c.comparativa.puntos.map((p) => p.modalidad)).toEqual(['ordinaria']);
     expect(c.comparativa.diferencia).toBeUndefined();
+  });
+});
+
+describe('compararSinCurva con la jubilación activa y la flexible (Fase RS3)', () => {
+  const conOpciones =
+    (extra: object) => (fecha: string, modalidad: Parameters<typeof entradaPara>[1]) => ({
+      ...entradaPara(fecha, modalidad),
+      opciones: { sexo: 'hombre' as const, escenario: { ipc: 0.02 }, ...extra },
+    });
+
+  it('la activa con dos años de demora da dos puntos y el cincuenta y cinco por ciento de la demorada', () => {
+    const entradaActiva = conOpciones({
+      activa: { mesesEnActiva: 0, autonomoConTrabajador: false },
+    });
+    const c = compararSinCurva({ motor, entradaPara: entradaActiva }, 'activa', '2031-06-01');
+    expect(c.ok).toBe(true);
+    if (!c.ok) return;
+    expect(c.comparativa.puntos.map((p) => p.modalidad)).toEqual(['ordinaria', 'activa']);
+    const directa = motor.jubilacion(entradaActiva('2031-06-01', 'activa'));
+    const activa = c.comparativa.puntos.find((p) => p.modalidad === 'activa');
+    expect(directa.ok && directa.detalle.pensionMensual).toBe(activa?.pensionMensual);
+    const demorada = motor.jubilacion({
+      ...entradaPara('2031-06-01', 'demorada'),
+      opciones: { sexo: 'hombre', escenario: { ipc: 0.02 }, aplicarMinimos: false },
+    });
+    expect(demorada.ok && demorada.detalle.pensionMensual * 0.55).toBeCloseTo(
+      activa?.pensionMensual ?? 0,
+      2,
+    );
+  });
+
+  it('la flexible con jornada del cincuenta por ciento es la mitad de la ordinaria', () => {
+    const entradaFlexible = conOpciones({
+      flexible: { cuentaPropia: false, jornadaPct: 50, mesesHastaInicio: 0 },
+    });
+    const c = compararSinCurva({ motor, entradaPara: entradaFlexible }, 'flexible', '2029-06-01');
+    expect(c.ok).toBe(true);
+    if (!c.ok) return;
+    const flexible = c.comparativa.puntos.find((p) => p.modalidad === 'flexible');
+    expect(flexible?.pensionMensual).toBeCloseTo(c.comparativa.ordinaria.pensionMensual / 2, 2);
+    expect(c.comparativa.diferencia?.porcentaje).toBeCloseTo(-50, 6);
   });
 });
 

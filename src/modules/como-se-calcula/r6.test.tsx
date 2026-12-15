@@ -203,6 +203,8 @@ describe('fórmulas de las modalidades con leyenda', () => {
       'jubilacion-anticipada-voluntaria',
       'jubilacion-anticipada-involuntaria',
       'jubilacion-demorada',
+      'jubilacion-activa',
+      'jubilacion-flexible',
       'jubilacion-parcial',
     ]);
     const { container } = pintar();
@@ -220,15 +222,18 @@ describe('fórmulas de las modalidades con leyenda', () => {
     }
   });
 
-  it('las dos modalidades sin parámetros para sus cifras conservan la fórmula en texto', () => {
-    const sin = modalidadesJubilacion().filter((m) => m.formula === null);
-    expect(sin.map((m) => m.id)).toEqual(['jubilacion-activa', 'jubilacion-flexible']);
+  it('la activa y la flexible muestran su fórmula estructurada con las cifras de los parámetros (Fase RS3)', () => {
+    expect(modalidadesJubilacion().filter((m) => m.formula === null)).toEqual([]);
     const { container } = pintar();
-    for (const m of sin) {
-      const a = container.querySelector<HTMLElement>(`#como-modalidad-${m.id}`)!;
-      expect(a.querySelector('figure.formula')).toBeNull();
-      expect(a.textContent).toContain(m.textos.formula);
+    for (const id of ['jubilacion-activa', 'jubilacion-flexible']) {
+      const a = container.querySelector<HTMLElement>(`#como-modalidad-${id}`)!;
+      expect(a.querySelector('figure.formula')).not.toBeNull();
     }
+    const activa = modalidadesJubilacion().find((m) => m.id === 'jubilacion-activa')!;
+    const escala = elementosDe('jubilacion-compatibilidad-reglas').find(
+      (d) => d.id === 'activa-pct-demora-2-anios',
+    )!;
+    expect(activa.formula?.cifras.some((c) => c.valor === escala.value)).toBe(true);
   });
 
   it('la leyenda de la demora muestra el umbral de cotización con su duración, leído de los datos', () => {

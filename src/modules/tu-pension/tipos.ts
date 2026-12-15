@@ -52,6 +52,24 @@ export interface FormularioTuPension {
   readonly reduccionJornada: string;
   readonly antiguedadEmpresa: string;
   readonly parcialDiscapacidad: boolean;
+  /**
+   * Jubilación activa (Fase RS3): meses ininterrumpidos que lleva en la situación (texto; vacío = ninguno) y
+   * trabajo por cuenta propia con un trabajador por cuenta ajena indefinido contratado. Solo se usan con la
+   * modalidad activa.
+   */
+  readonly activaMeses: string;
+  readonly activaAutonomo: boolean;
+  /**
+   * Jubilación flexible (Fase RS3): actividad por cuenta propia (si no, por cuenta ajena a tiempo parcial), jornada
+   * en % de la de una persona a tiempo completo comparable (texto, solo por cuenta ajena), meses desde el hecho
+   * causante hasta el inicio de la actividad (texto; vacío = el mismo mes, solo por cuenta ajena) y alta como
+   * persona trabajadora por cuenta propia en los tres años anteriores al hecho causante (solo por cuenta propia).
+   * Solo se usan con la modalidad flexible.
+   */
+  readonly flexibleCuentaPropia: boolean;
+  readonly flexibleJornada: string;
+  readonly flexibleMesesInicio: string;
+  readonly flexibleAltaAutonomo: boolean;
   readonly nacimientoMes: string;
   readonly nacimientoAnio: string;
   readonly sexo: Sexo | '';

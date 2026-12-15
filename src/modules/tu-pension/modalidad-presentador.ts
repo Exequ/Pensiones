@@ -30,7 +30,7 @@ import { MESES } from './textos';
 import { TEXTOS_MODALIDAD } from './textos-modalidad';
 
 export type ModalidadConModelo = Exclude<ModalidadSimulada, 'ordinaria'>;
-type ModalidadConCurva = Exclude<ModalidadConModelo, 'parcial'>;
+type ModalidadConCurva = Exclude<ModalidadConModelo, 'parcial' | 'activa' | 'flexible'>;
 
 const euros = (v: number): string => formatearEuros(v, { decimales: 2 });
 const eurosMes = (v: number): string => `${euros(v)} al mes`;
@@ -123,6 +123,8 @@ const TITULOS: Record<ModalidadConModelo, string> = {
   'anticipada-voluntaria': 'Jubilación anticipada voluntaria',
   demorada: 'Jubilación demorada',
   parcial: 'Jubilación parcial',
+  activa: 'Jubilación activa',
+  flexible: 'Jubilación flexible',
 };
 
 const plural = (n: number, uno: string, varios: string): string =>
@@ -167,6 +169,14 @@ export function porQueNoSeCumple(
       return 'el cese no es por una de las causas que enumera la norma';
     case 'pension-superior-a-la-minima':
       return `la pensión reducida, ${euros(q.valor)} al año, no supera la mínima que correspondería a la edad ordinaria, ${euros(q.exigido)} al año`;
+    case 'demora-jubilacion-activa':
+      return `entre la edad ordinaria y el hecho causante transcurren ${dur(q.valor)} y se exigen ${dur(q.exigido)}`;
+    case 'jornada-flexible':
+      return `la jornada indicada es del ${pct(q.valor)}`;
+    case 'sin-alta-cuenta-propia':
+      return 'consta alta como persona trabajadora por cuenta propia en ese periodo';
+    case 'demora-sin-pago-unico':
+      return 'se ha elegido cobrar el complemento por demora como cantidad a tanto alzado o de forma combinada, y esa forma es incompatible con la jubilación flexible';
     case 'demora':
       return `tras la edad ordinaria se acreditan ${plural(q.valor, 'año completo', 'años completos')} de cotización y se exige al menos ${plural(q.exigido, 'año completo', 'años completos')}`;
     default:
@@ -265,6 +275,77 @@ function aplicado(
         etiqueta: 'Adelanto respecto de la edad ordinaria',
         valor: dur(anticipoParcial.valor),
         detalle: `Base legal: ${anticipoParcial.articulo}`,
+      });
+    }
+    return cifras;
+  }
+  if (modalidad === 'activa') {
+    const anios = pasoDe(pasos, 'activa-demora-anios');
+    const base = pasoDe(pasos, 'activa-pension-base');
+    const porcentaje = pasoDe(pasos, 'activa-porcentaje');
+    if (anios && typeof anios.valor === 'number') {
+      cifras.push({
+        etiqueta: 'Años completos de demora desde la edad ordinaria',
+        valor: plural(anios.valor, 'año', 'años'),
+        detalle: `Base legal: ${anios.articulo}`,
+      });
+    }
+    if (base && typeof base.valor === 'number') {
+      cifras.push({
+        etiqueta: 'Pensión reconocida de la que se parte, sin complemento a mínimos',
+        valor: eurosMes(base.valor),
+        detalle: `Base legal: ${base.articulo}`,
+      });
+    }
+    if (porcentaje && typeof porcentaje.valor === 'number') {
+      cifras.push({
+        etiqueta: 'Porcentaje de la pensión compatible con el trabajo',
+        valor: `${formatearNumero(porcentaje.valor)} %`,
+        detalle: `Base legal: ${porcentaje.articulo}${porcentaje.detalle === undefined ? '' : `. ${porcentaje.detalle}`}`,
+      });
+    }
+    return cifras;
+  }
+  if (modalidad === 'flexible') {
+    const base = pasoDe(pasos, 'flexible-pension-base');
+    const reduccion = pasoDe(pasos, 'flexible-reduccion');
+    const porcentajeCuentaPropia = pasoDe(pasos, 'flexible-porcentaje');
+    const incremento = pasoDe(pasos, 'flexible-incremento');
+    const jornada = valorDe(d.requisitos, 'jornada-flexible');
+    if (base && typeof base.valor === 'number') {
+      cifras.push({
+        etiqueta:
+          'Pensión que se percibía antes de la jubilación flexible, sin complemento a mínimos',
+        valor: eurosMes(base.valor),
+        detalle: `Base legal: ${base.articulo}`,
+      });
+    }
+    if (jornada) {
+      cifras.push({
+        etiqueta: 'Jornada de la actividad por cuenta ajena',
+        valor: `${formatearNumero(jornada.valor)} %`,
+        detalle: `Base legal: ${jornada.articulo}`,
+      });
+    }
+    if (reduccion && typeof reduccion.valor === 'number') {
+      cifras.push({
+        etiqueta: 'Parte de la pensión que se mantiene, en proporción inversa a la jornada',
+        valor: `${formatearNumero(reduccion.valor)} %`,
+        detalle: `Base legal: ${reduccion.articulo}`,
+      });
+    }
+    if (porcentajeCuentaPropia && typeof porcentajeCuentaPropia.valor === 'number') {
+      cifras.push({
+        etiqueta: 'Parte de la pensión que se percibe con actividad por cuenta propia',
+        valor: `${formatearNumero(porcentajeCuentaPropia.valor)} %`,
+        detalle: `Base legal: ${porcentajeCuentaPropia.articulo}`,
+      });
+    }
+    if (incremento && typeof incremento.valor === 'number') {
+      cifras.push({
+        etiqueta: 'Incremento sobre la pensión que se percibía antes',
+        valor: `${formatearNumero(incremento.valor)} %`,
+        detalle: `Base legal: ${incremento.articulo}`,
       });
     }
     return cifras;
@@ -407,7 +488,9 @@ export function presentarModalidad(a: ArgumentosModalidad): ModeloModalidad {
   let sinComparacion: string | undefined;
   if (comparativa?.ok === true) {
     if (!sinDerecho) efecto = efectoDe(modalidad, comparativa.comparativa, resultado);
-    if (modalidad !== 'parcial') curva = curvaDe(modalidad, comparativa.comparativa);
+    if (modalidad !== 'parcial' && modalidad !== 'activa' && modalidad !== 'flexible') {
+      curva = curvaDe(modalidad, comparativa.comparativa);
+    }
   } else if (comparativa?.ok === false) {
     sinComparacion = comparativa.error
       ? traducirError(comparativa.error, 'jubilacion').mensaje

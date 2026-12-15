@@ -30,6 +30,8 @@ export const MODALIDADES: readonly {
   },
   { valor: 'demorada', etiqueta: 'Demorada', nombre: 'la jubilación demorada' },
   { valor: 'parcial', etiqueta: 'Parcial', nombre: 'la jubilación parcial' },
+  { valor: 'activa', etiqueta: 'Activa', nombre: 'la jubilación activa' },
+  { valor: 'flexible', etiqueta: 'Flexible', nombre: 'la jubilación flexible' },
 ];
 
 export const esModalidad = (v: string): v is ModalidadSimulada =>
@@ -44,6 +46,8 @@ export const CODIGO_MODALIDAD: Readonly<Record<Exclude<ModalidadSimulada, 'ordin
   'anticipada-voluntaria': 'av',
   demorada: 'dem',
   parcial: 'par',
+  activa: 'act',
+  flexible: 'flx',
 };
 
 interface MesAnio {

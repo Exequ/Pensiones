@@ -46,9 +46,11 @@ describe('fórmulas estructuradas de las prestaciones', () => {
   it('hay fórmula estructurada en la jubilación ordinaria, en la gran incapacidad y en las modalidades con fórmula cerrada y cifras en los parámetros', () => {
     expect(conFormula.map((p) => p.id).sort()).toEqual([
       'incapacidad-permanente',
+      'jubilacion-activa',
       'jubilacion-anticipada-involuntaria',
       'jubilacion-anticipada-voluntaria',
       'jubilacion-demorada',
+      'jubilacion-flexible',
       'jubilacion-ordinaria',
       'jubilacion-parcial',
     ]);
@@ -56,10 +58,6 @@ describe('fórmulas estructuradas de las prestaciones', () => {
 
   it('las prestaciones sin fórmula cerrada en la norma no llevan fórmula estructurada', () => {
     for (const id of [
-      // Sus cifras (cantidades y porcentajes de la jubilación activa y de la flexible) no constan en
-      // `data/parametros`: no se estructura una fórmula que no pueda referenciarlas.
-      'jubilacion-activa',
-      'jubilacion-flexible',
       'viudedad',
       'orfandad',
       'favor-de-familiares',

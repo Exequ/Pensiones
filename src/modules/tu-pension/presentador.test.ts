@@ -176,7 +176,11 @@ describe('presentarResultado', () => {
   });
 });
 
-const LECTURAS_PARCIAL = ['jubilacion.maximaEnParcial', 'jubilacion.minimaParcial'];
+const LECTURAS_PARCIAL = [
+  'jubilacion.maximaEnParcial',
+  'jubilacion.minimaParcial',
+  'jubilacion.baseActiva',
+];
 
 describe('panel de lecturas', () => {
   it('lista solo las lecturas de la jubilación con estado, motivo y efecto', () => {
@@ -186,7 +190,7 @@ describe('panel de lecturas', () => {
       expect(l.id.startsWith('jubilacion.')).toBe(true);
       expect(['decidida', 'provisional', 'pendiente']).toContain(l.estado);
       expect(l.etiquetaEstado.length).toBeGreaterThan(3);
-      // Las dos lecturas de la jubilación parcial (Fase RS2) son pendientes y llevan su motivo.
+      // Las lecturas de la parcial (Fase RS2) y de la activa (Fase RS3) son pendientes y llevan su motivo.
       if (l.estado === 'pendiente' && !LECTURAS_PARCIAL.includes(l.id)) expect(l.motivo).toBeNull();
       else expect(l.motivo).toBeTruthy();
       expect(l.efecto).toBeTruthy();

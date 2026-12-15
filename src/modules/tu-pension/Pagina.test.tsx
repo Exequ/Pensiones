@@ -58,7 +58,7 @@ describe('página «Tu pensión»', () => {
     // Dos líneas de fuente («Fuente(s): título del campo») y ninguna fecha de descarga a la vista.
     expect(screen.getAllByRole('button', { name: /^Fuentes?(: .+)?$/ }).length).toBe(2);
     expect(screen.queryByText(/descargado el/)).toBeNull();
-    expect(screen.getByText(/Próximamente: jubilación parcial/)).toBeVisible();
+    expect(screen.queryByText(/Próximamente/)).toBeNull();
   });
 
   it('el campo de hijos aparece solo para mujeres', async () => {

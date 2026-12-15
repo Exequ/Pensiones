@@ -406,6 +406,70 @@ function pasosDeModalidad(
           },
         ];
   }
+  if (modalidad === 'activa') {
+    const anios = paso(pasos, 'activa-demora-anios');
+    const base = paso(pasos, 'activa-pension-base');
+    const porcentaje = paso(pasos, 'activa-porcentaje');
+    const parrafos: string[] = [];
+    if (anios && typeof anios.valor === 'number') {
+      parrafos.push(`Años completos de demora desde la edad ordinaria: ${String(anios.valor)}.`);
+    }
+    if (base && typeof base.valor === 'number') {
+      parrafos.push(`Pensión reconocida de la que se parte, sin mínimos: ${eurosMes(base.valor)}.`);
+    }
+    if (porcentaje && typeof porcentaje.valor === 'number') {
+      parrafos.push(
+        `Se cobra el ${formatearNumero(porcentaje.valor)} % de esa pensión mientras se trabaja. ${porcentaje.detalle ?? ''}`.trim(),
+      );
+    }
+    return parrafos.length === 0
+      ? []
+      : [
+          {
+            id: 'activa',
+            titulo: 'Pensión de la jubilación activa',
+            parrafos,
+            articulo: porcentaje?.articulo ?? 'art. 214 TRLGSS',
+          },
+        ];
+  }
+  if (modalidad === 'flexible') {
+    const base = paso(pasos, 'flexible-pension-base');
+    const reduccion = paso(pasos, 'flexible-reduccion');
+    const cuentaPropia = paso(pasos, 'flexible-porcentaje');
+    const incremento = paso(pasos, 'flexible-incremento');
+    const parrafos: string[] = [];
+    if (base && typeof base.valor === 'number') {
+      parrafos.push(
+        `Pensión que se percibía antes de la jubilación flexible, sin mínimos: ${eurosMes(base.valor)}.`,
+      );
+    }
+    if (reduccion && typeof reduccion.valor === 'number') {
+      parrafos.push(
+        `La pensión se reduce en proporción inversa a la jornada: se mantiene el ${formatearNumero(reduccion.valor)} %.`,
+      );
+    }
+    if (cuentaPropia && typeof cuentaPropia.valor === 'number') {
+      parrafos.push(
+        `Con actividad por cuenta propia se percibe el ${formatearNumero(cuentaPropia.valor)} % de la pensión.`,
+      );
+    }
+    if (incremento && typeof incremento.valor === 'number') {
+      parrafos.push(
+        `Se añade un ${formatearNumero(incremento.valor)} % de la pensión que se percibía antes. ${incremento.detalle ?? ''}`.trim(),
+      );
+    }
+    return parrafos.length === 0
+      ? []
+      : [
+          {
+            id: 'flexible',
+            titulo: 'Pensión de la jubilación flexible',
+            parrafos,
+            articulo: (incremento ?? reduccion ?? cuentaPropia)?.articulo ?? 'art. 213 TRLGSS',
+          },
+        ];
+  }
   return [];
 }
 
