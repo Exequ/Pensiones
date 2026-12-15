@@ -206,7 +206,7 @@
       "confidence": "alta",
       "notes": "Importe de una mensualidad ordinaria (14 pagas anuales).",
       "quote": "Límite máximo de percepción de pensión pública: 2.522,89 euros",
-      "location": "Artículo sobre el importe de la revalorización (límite máximo de percepción)"
+      "location": "Anexo I"
     },
     {
       "id": "2013",
@@ -325,7 +325,7 @@
       "confidence": "alta",
       "notes": "Importe de una mensualidad ordinaria (14 pagas anuales).",
       "quote": "límite máximo establecido para la percepción de pensiones públicas para 2019 será de 2.659,41 euros",
-      "location": "Artículo sobre el importe de la revalorización (límite máximo de percepción)"
+      "location": "Artículo 1.1"
     },
     {
       "id": "2020",
@@ -359,7 +359,7 @@
       "confidence": "alta",
       "notes": "Importe de una mensualidad ordinaria (14 pagas anuales).",
       "quote": "limitado a la cantidad de 2.707,49 euros",
-      "location": "Artículo sobre el importe de la revalorización (límite máximo de percepción)"
+      "location": "Artículo 3.2"
     },
     {
       "id": "2022",
@@ -444,7 +444,7 @@
       "confidence": "alta",
       "notes": "Importe de una mensualidad ordinaria (14 pagas anuales).",
       "quote": "límite máximo para la percepción de las pensiones públicas del sistema de la Seguridad Social y de Clases Pasivas del Estado causadas en 2026 será de 3.359,60 euros",
-      "location": "Artículo sobre el importe de la revalorización (límite máximo de percepción)"
+      "location": "Artículo 1"
     }
   ]
 }

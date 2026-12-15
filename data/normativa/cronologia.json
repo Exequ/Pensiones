@@ -635,18 +635,19 @@
       "confidence": "alta",
       "resumen": "Suspende para 2013 la revalorización por IPC previsto y fija un incremento general del 1 % (con un punto adicional para las pensiones más bajas).",
       "entradaEnVigor": {
-        "fecha": null,
-        "base": "sin-texto",
-        "cita": null,
-        "ubicacion": "Sin texto de la norma ni metadatos de vigencia."
+        "fecha": "2012-12-01",
+        "base": "disposicion-final",
+        "cita": "El presente Real Decreto-ley entrará en vigor el día de su publicación en el «Boletín Oficial del Estado».",
+        "ubicacion": "Disposición final tercera; la fecha es la de publicación."
       },
+      "textoDescargado": "data-raw/boe/BOE-A-2012-14695.txt",
       "cambios": [
         {
           "parametro": "revalorizacion",
           "antes": null,
           "despues": "Incremento general del 1 % en 2013, tomando como referencia la cuantía a 31 de diciembre de 2012.",
           "transicion": "Solo para 2013; el texto indica que las pensiones que no superen el umbral fijado se incrementan un punto adicional.",
-          "articulos": "Artículo sobre revalorización de pensiones en 2013",
+          "articulos": "Artículo segundo, apartados Uno y Dos; disposición adicional segunda",
           "evidencia": "Las pensiones abonadas por el sistema de la Seguridad Social, así como de Clases Pasivas, se incrementarán en 2013 un uno por ciento tomando como referencia la cuantía legalmente establecida a 31 de diciembre de 2012."
         }
       ],
@@ -792,7 +793,7 @@
           "antes": null,
           "despues": "Factor que ajusta la pensión inicial de jubilación a la evolución de la esperanza de vida a los 67 años, revisado cada cinco años.",
           "transicion": "Aplicable a las pensiones de jubilación causadas a partir del 1 de enero de 2019.",
-          "articulos": "Artículos 4 a 6",
+          "articulos": "Artículos 4 a 6; disposición final quinta, apartado 2",
           "evidencia": "El factor de sostenibilidad se aplicará a las pensiones de jubilación del sistema de la Seguridad Social que se causen a partir del 1 de enero de 2019."
         }
       ],
@@ -864,7 +865,7 @@
           "antes": null,
           "despues": "Incremento del 1,6 % en 2019 sobre el importe que habrían tenido en 2018 si se hubieran revalorizado en ese porcentaje.",
           "transicion": "Solo para 2019.",
-          "articulos": "Artículo sobre revalorización de pensiones en 2019",
+          "articulos": "Artículo 1.1",
           "evidencia": "experimentarán en 2019 un incremento del 1,6 por ciento"
         },
         {
@@ -907,7 +908,7 @@
           "antes": null,
           "despues": "El complemento de maternidad por aportación demográfica pasa a ser un complemento dirigido a la reducción de la brecha de género, con el número de hijos como criterio objetivo.",
           "transicion": "Se aplica a pensiones causadas desde su entrada en vigor.",
-          "articulos": "Disposición adicional decimoctava del TRLGSS (modificada)",
+          "articulos": "Artículo 1 (nueva redacción del artículo 60 TRLGSS) y artículo 2 (disposición adicional decimoctava del texto refundido de la Ley de Clases Pasivas del Estado)",
           "evidencia": "sustituye el complemento de maternidad por aportación demográfica por un complemento dirigido a la reducción de la brecha de género"
         }
       ],

@@ -1,0 +1,148 @@
+Ficheros añadidos en la fase RC2 (comprobación de citas normativas, 2026-12-15). Solo se añaden ficheros nuevos; los existentes no se tocan.
+Todos se descargaron el 2026-12-15 con curl de https://www.boe.es/diario_boe/xml.php?id=<identificador> (XML del documento original publicado en el BOE, sin consolidar).
+Las comprobaciones de cada cita están en docs/ESTADO_FASE_RC2.md y las vigila scripts/citas-rc2.test.ts.
+
+BOE-A-2012-14695.xml
+  Título: Real Decreto-ley 28/2012, de 30 de noviembre, de medidas de consolidación y garantía del sistema de la Seguridad Social (BOE núm. 289, 1-12-2012).
+  URL: https://www.boe.es/diario_boe/xml.php?id=BOE-A-2012-14695
+  Descargado el 2026-12-15.
+  Uso: Obligatoria (RDL 28/2012): artículo segundo, disposición adicional segunda y disposición final tercera.
+  SHA-256: b50328a60c3dea89a866cfbca694d5be5b64db2018c0b532ac2dac65cdd2b5fe
+
+BOE-A-2012-15651.xml
+  Título: Ley 17/2012, de 27 de diciembre, de Presupuestos Generales del Estado para el año 2013.
+  URL: https://www.boe.es/diario_boe/xml.php?id=BOE-A-2012-15651
+  Descargado el 2026-12-15.
+  Uso: Obligatoria (Ley 17/2012): artículos 39, 42 y 43; disposición adicional octogésima segunda (IPREM de 2013).
+  SHA-256: 46e0db50a57b70b9cdd5297f127cd1cd859c33191b024a9ef833c410225e1b93
+
+BOE-A-2012-8745.xml
+  Título: Ley 2/2012, de 29 de junio, de Presupuestos Generales del Estado para el año 2012.
+  URL: https://www.boe.es/diario_boe/xml.php?id=BOE-A-2012-8745
+  Descargado el 2026-12-15.
+  Uso: Contraste de la revalorización de 2012 (artículo 42.Uno remite al artículo 5 del RDL 20/2011).
+  SHA-256: a217cf3c95f51f81d71ec3ded4aefaa1cd3318ce0d4a0b6c157eab89c17e8d3e
+
+BOE-A-2011-20638.xml
+  Título: Real Decreto-ley 20/2011, de 30 de diciembre, de medidas urgentes en materia presupuestaria, tributaria y financiera para la corrección del déficit público.
+  URL: https://www.boe.es/diario_boe/xml.php?id=BOE-A-2011-20638
+  Descargado el 2026-12-15.
+  Uso: Artículo 5 (revalorización de 2012) y anexo I.
+  SHA-256: 30cd30a9f68b7d2790eeb916a3824b43a1ced70c6b3d14fea3967ec10bf40ff1
+
+BOE-A-2000-24364.xml
+  Título: Real Decreto 3475/2000, de 29 de diciembre, sobre revalorización de las pensiones del sistema de la Seguridad Social para el ejercicio 2001.
+  URL: https://www.boe.es/diario_boe/xml.php?id=BOE-A-2000-24364
+  Descargado el 2026-12-15.
+  Uso: Artículos 2 y 16 y disposición adicional primera.
+  SHA-256: 46fca60be2cfb48529ed75969665f46420f0e396e89ab7aa47e8c80d3ed8e9a0
+
+BOE-A-2021-1135.xml
+  Título: Real Decreto 46/2021, de 26 de enero, sobre revalorización de las pensiones para 2021.
+  URL: https://www.boe.es/diario_boe/xml.php?id=BOE-A-2021-1135
+  Descargado el 2026-12-15.
+  Uso: Artículo 3.
+  SHA-256: d23739a8c580f661a6624c7955a1ec088b8bcf5f4593961adbc039187278d25a
+
+BOE-A-2013-835.xml
+  Título: Orden ESS/56/2013, de 28 de enero, por la que se desarrollan las normas legales de cotización de 2013.
+  URL: https://www.boe.es/diario_boe/xml.php?id=BOE-A-2013-835
+  Descargado el 2026-12-15.
+  Uso: Artículos 2, 3 y 4.
+  SHA-256: c0cb20d3d723384d34fe579157f83a6db53e6114dba811db90f91df631f49a9d
+
+BOE-A-2017-7387.xml
+  Título: Ley 3/2017, de 27 de junio, de Presupuestos Generales del Estado para el año 2017.
+  URL: https://www.boe.es/diario_boe/xml.php?id=BOE-A-2017-7387
+  Descargado el 2026-12-15.
+  Uso: Disposición adicional novena (préstamos) y disposición adicional centésima séptima (IPREM).
+  SHA-256: 9876ee3319021f4a5e60cb629f8a3fc55656a9eb8e11880c76eaca300b27be90
+
+BOE-A-2020-5315.xml
+  Título: Real Decreto-ley 19/2020, de 26 de mayo, por el que se adoptan medidas complementarias en materia agraria, científica, económica, de empleo y Seguridad Social.
+  URL: https://www.boe.es/diario_boe/xml.php?id=BOE-A-2020-5315
+  Descargado el 2026-12-15.
+  Uso: Artículo 11 (préstamo a la Tesorería General de la Seguridad Social).
+  SHA-256: 5075e59e2f007e121819d684f44326fa6bb93b29ddc4650790359575452c4535
+
+BOE-A-2018-17992.xml
+  Título: Real Decreto-ley 28/2018, de 28 de diciembre, para la revalorización de las pensiones públicas y otras medidas urgentes en materia social, laboral y de empleo.
+  URL: https://www.boe.es/diario_boe/xml.php?id=BOE-A-2018-17992
+  Descargado el 2026-12-15.
+  Uso: Artículos 1 y 3, disposición final undécima y anexo I.
+  SHA-256: 0fb083fd71c7b7b8885abb9e4e25510babafd2d54a49c8e0a961722bfd6efa49
+
+BOE-A-2021-1529.xml
+  Título: Real Decreto-ley 3/2021, de 2 de febrero (brecha de género).
+  URL: https://www.boe.es/diario_boe/xml.php?id=BOE-A-2021-1529
+  Descargado el 2026-12-15.
+  Uso: Artículos 1 y 2 y disposición final tercera.
+  SHA-256: 94bf870d35b9d9d3495881d0dd254c8c111bb2023ef018dafb02c83fadf59c22
+
+BOE-A-1985-16119.xml
+  Título: Ley 26/1985, de 31 de julio.
+  URL: https://www.boe.es/diario_boe/xml.php?id=BOE-A-1985-16119
+  Descargado el 2026-12-15.
+  Uso: Cronología de «Reformas».
+  SHA-256: 9a31e532f79caf930c4e41ec88614a04887f7ed4ba653db8dd430c908d71b0aa
+
+BOE-A-1994-14960.xml
+  Título: Real Decreto Legislativo 1/1994, de 20 de junio (texto refundido de la LGSS, redacción original).
+  URL: https://www.boe.es/diario_boe/xml.php?id=BOE-A-1994-14960
+  Descargado el 2026-12-15.
+  Uso: Cronología de «Reformas» y disposición final única.
+  SHA-256: c59399dc5e6e121bab365363eda9f9c3b1ccf5ba3884bb0e8410a565256b85c9
+
+BOE-A-1997-15810.xml
+  Título: Ley 24/1997, de 15 de julio.
+  URL: https://www.boe.es/diario_boe/xml.php?id=BOE-A-1997-15810
+  Descargado el 2026-12-15.
+  Uso: Cronología de «Reformas».
+  SHA-256: f656829da119ce31d1722b4e5f525b536e0b28145e4467277ba29df8d3057d4d
+
+BOE-A-2001-24965.xml
+  Título: Ley 24/2001, de 27 de diciembre.
+  URL: https://www.boe.es/diario_boe/xml.php?id=BOE-A-2001-24965
+  Descargado el 2026-12-15.
+  Uso: Cronología de «Reformas» y disposición final tercera.
+  SHA-256: 4e4f373957d0fc8facb5700c18d7fd8da146c831882a18b3ac315059745d0a16
+
+BOE-A-2002-13972.xml
+  Título: Ley 35/2002, de 12 de julio.
+  URL: https://www.boe.es/diario_boe/xml.php?id=BOE-A-2002-13972
+  Descargado el 2026-12-15.
+  Uso: Cronología de «Reformas».
+  SHA-256: 59efc08544c3da330c49366c3611c5bb32fc57b0e07f05233ac13ab923fb75da
+
+BOE-A-2003-18089.xml
+  Título: Ley 28/2003, de 29 de septiembre.
+  URL: https://www.boe.es/diario_boe/xml.php?id=BOE-A-2003-18089
+  Descargado el 2026-12-15.
+  Uso: Cronología de «Reformas».
+  SHA-256: e3d68a385f12f7e285f26e2a269aa59bd853633f94c7dcecf04e86e1f64d05ac
+
+BOE-A-2007-20910.xml
+  Título: Ley 40/2007, de 4 de diciembre.
+  URL: https://www.boe.es/diario_boe/xml.php?id=BOE-A-2007-20910
+  Descargado el 2026-12-15.
+  Uso: Cronología de «Reformas».
+  SHA-256: 7f9054b4036519f131a3d598cc841f9d8eed3b88b07ae2e69943de7037485f53
+
+BOE-A-2011-13242.xml
+  Título: Ley 27/2011, de 1 de agosto.
+  URL: https://www.boe.es/diario_boe/xml.php?id=BOE-A-2011-13242
+  Descargado el 2026-12-15.
+  Uso: Cronología de «Reformas».
+  SHA-256: f69f44c390368ab876931c5ec87d305ec3c5f26043487c4d6b01186521cda51f
+
+BOE-A-2013-13617.xml
+  Título: Ley 23/2013, de 23 de diciembre.
+  URL: https://www.boe.es/diario_boe/xml.php?id=BOE-A-2013-13617
+  Descargado el 2026-12-15.
+  Uso: Cronología de «Reformas».
+  SHA-256: 629af328e042e0c89a6b40299e875c80cff25f789676ed3732e8ceeda7b71874
+
+BOE-A-2012-14695.txt
+  Texto plano del fichero BOE-A-2012-14695.xml: se toma lo que sigue a la etiqueta de cierre del análisis, se quitan las etiquetas, se resuelven las entidades HTML y se unen las líneas no vacías; la primera línea es un encabezado con el título y la referencia del BOE. Lo usa la ficha del RDL 28/2012 de «Reformas» como texto descargado.
+  Descargado/generado el 2026-12-15.
+  SHA-256: 6ba5b3d53a92bcd4e329240bb94ac76366da9b5758eeaf056e93135ed717be62

@@ -1,0 +1,261 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<documento fecha_actualizacion="20251216222601">
+  <metadatos>
+    <identificador>BOE-A-1985-16119</identificador>
+    <origen_legislativo codigo="1">Estatal</origen_legislativo>
+    <departamento codigo="7723">Jefatura del Estado</departamento>
+    <rango codigo="1300">Ley</rango>
+    <fecha_disposicion>19850731</fecha_disposicion>
+    <numero_oficial>26/1985</numero_oficial>
+    <titulo>Ley 26/1985, de 31 de julio, medidas urgentes para la racionalización de la estructura y de la acción protectora de la Seguridad Social.</titulo>
+    <diario codigo="BOE">Boletín Oficial del Estado</diario>
+    <fecha_publicacion>19850801</fecha_publicacion>
+    <diario_numero>183</diario_numero>
+    <seccion>1</seccion>
+    <subseccion/>
+    <pagina_inicial>24452</pagina_inicial>
+    <pagina_final>24454</pagina_final>
+    <suplemento_pagina_inicial/>
+    <suplemento_pagina_final/>
+    <url_pdf>https://www.boe.es/boe/dias/1985/08/01/pdfs/A24452-24454.pdf</url_pdf>
+    <url_epub/>
+    <url_pdf_catalan/>
+    <url_pdf_euskera/>
+    <url_pdf_gallego/>
+    <url_pdf_valenciano/>
+    <estatus_legislativo>L</estatus_legislativo>
+    <fecha_vigencia>19850801</fecha_vigencia>
+    <estatus_derogacion>S</estatus_derogacion>
+    <fecha_derogacion>19940901</fecha_derogacion>
+    <judicialmente_anulada>N</judicialmente_anulada>
+    <fecha_anulacion/>
+    <vigencia_agotada>S</vigencia_agotada>
+    <estado_consolidacion codigo="0"/>
+    <letra_imagen>A</letra_imagen>
+    <suplemento_letra_imagen/>
+    <url_eli>https://www.boe.es/eli/es/l/1985/07/31/26</url_eli>
+  </metadatos>
+  <metadata-eli>
+    <rdf:RDF xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#" xmlns:eli="http://data.europa.eu/eli/ontology#">
+      <eli:LegalResource rdf:about="https://www.boe.es/eli/es/l/1985/07/31/26">
+        <eli:jurisdiction rdf:resource="http://www.elidata.es/mdr/authority/jurisdiction/1/es"/>
+        <eli:type_document rdf:resource="http://www.elidata.es/mdr/authority/resource-type/1/l"/>
+        <eli:id_local rdf:datatype="http://www.w3.org/2001/XMLSchema#string">BOE-A-1985-16119</eli:id_local>
+        <eli:date_document rdf:datatype="http://www.w3.org/2001/XMLSchema#date">1985-07-31</eli:date_document>
+        <eli:number rdf:datatype="http://www.w3.org/2001/XMLSchema#string">26</eli:number>
+        <eli:is_about rdf:resource="https://www.boe.es/legislacion/eli/materias/1754"/>
+        <eli:is_about rdf:resource="https://www.boe.es/legislacion/eli/materias/4515"/>
+        <eli:is_about rdf:resource="https://www.boe.es/legislacion/eli/materias/4555"/>
+        <eli:is_about rdf:resource="https://www.boe.es/legislacion/eli/materias/5541"/>
+        <eli:is_about rdf:resource="https://www.boe.es/legislacion/eli/materias/5938"/>
+        <eli:is_about rdf:resource="https://www.boe.es/legislacion/eli/materias/6499"/>
+        <eli:is_about rdf:resource="https://www.boe.es/legislacion/eli/materias/6909"/>
+        <eli:has_member>
+          <eli:LegalResource rdf:about="https://www.boe.es/eli/es/l/1985/07/31/26/dof">
+            <eli:jurisdiction rdf:resource="http://www.elidata.es/mdr/authority/jurisdiction/1/es"/>
+            <eli:type_document rdf:resource="http://www.elidata.es/mdr/authority/resource-type/1/l"/>
+            <eli:id_local rdf:datatype="http://www.w3.org/2001/XMLSchema#string">BOE-A-1985-16119</eli:id_local>
+            <eli:date_document rdf:datatype="http://www.w3.org/2001/XMLSchema#date">1985-07-31</eli:date_document>
+            <eli:number rdf:datatype="http://www.w3.org/2001/XMLSchema#string">26</eli:number>
+            <eli:is_about rdf:resource="https://www.boe.es/legislacion/eli/materias/1754"/>
+            <eli:is_about rdf:resource="https://www.boe.es/legislacion/eli/materias/4515"/>
+            <eli:is_about rdf:resource="https://www.boe.es/legislacion/eli/materias/4555"/>
+            <eli:is_about rdf:resource="https://www.boe.es/legislacion/eli/materias/5541"/>
+            <eli:is_about rdf:resource="https://www.boe.es/legislacion/eli/materias/5938"/>
+            <eli:is_about rdf:resource="https://www.boe.es/legislacion/eli/materias/6499"/>
+            <eli:is_about rdf:resource="https://www.boe.es/legislacion/eli/materias/6909"/>
+            <eli:version rdf:resource="http://www.elidata.es/mdr/authority/version/dof"/>
+            <eli:corrected_by rdf:resource="https://www.boe.es/eli/es/l/1985/07/31/26/corrigendum/19860318/dof"/>
+            <eli:is_member_of rdf:resource="https://www.boe.es/eli/es/l/1985/07/31/26"/>
+            <eli:is_realized_by>
+              <eli:LegalExpression rdf:about="https://www.boe.es/eli/es/l/1985/07/31/26/dof/spa">
+                <eli:language rdf:resource="http://www.elidata.es/mdr/authority/language/spa"/>
+                <eli:title rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Ley 26/1985, de 31 de julio, medidas urgentes para la racionalización de la estructura y de la acción protectora de la Seguridad Social.</eli:title>
+                <eli:publisher_agent rdf:resource="https://www.boe.es"/>
+                <eli:date_publication rdf:datatype="http://www.w3.org/2001/XMLSchema#date">1985-08-01</eli:date_publication>
+                <eli:realizes rdf:resource="https://www.boe.es/eli/es/l/1985/07/31/26/dof"/>
+                <eli:is_embodied_by>
+                  <eli:Format rdf:about="https://www.boe.es/eli/es/l/1985/07/31/26/dof/spa/html">
+                    <eli:format rdf:resource="http://www.iana.org/assignments/media-types/text/html"/>
+                    <eli:embodies rdf:resource="https://www.boe.es/eli/es/l/1985/07/31/26/dof/spa"/>
+                  </eli:Format>
+                </eli:is_embodied_by>
+                <eli:is_embodied_by>
+                  <eli:Format rdf:about="https://www.boe.es/eli/es/l/1985/07/31/26/dof/spa/pdf">
+                    <eli:format rdf:resource="http://www.iana.org/assignments/media-types/application/pdf"/>
+                    <eli:embodies rdf:resource="https://www.boe.es/eli/es/l/1985/07/31/26/dof/spa"/>
+                  </eli:Format>
+                </eli:is_embodied_by>
+                <eli:is_embodied_by>
+                  <eli:Format rdf:about="https://www.boe.es/eli/es/l/1985/07/31/26/dof/spa/xml">
+                    <eli:format rdf:resource="http://www.iana.org/assignments/media-types/application/xml"/>
+                    <eli:embodies rdf:resource="https://www.boe.es/eli/es/l/1985/07/31/26/dof/spa"/>
+                  </eli:Format>
+                </eli:is_embodied_by>
+              </eli:LegalExpression>
+            </eli:is_realized_by>
+          </eli:LegalResource>
+        </eli:has_member>
+      </eli:LegalResource>
+    </rdf:RDF>
+  </metadata-eli>
+  <analisis>
+    <materias>
+      <materia codigo="1754" orden="1">Cotización a la Seguridad Social</materia>
+      <materia codigo="4515" orden="2">Invalidez</materia>
+      <materia codigo="4555" orden="3">Jubilación</materia>
+      <materia codigo="5541" orden="4">Pensiones</materia>
+      <materia codigo="5938" orden="5">Regímenes especiales de la Seguridad Social</materia>
+      <materia codigo="6499" orden="6">Seguridad Social</materia>
+      <materia codigo="6909" orden="7">Trabajadores</materia>
+    </materias>
+    <notas/>
+    <referencias>
+      <anteriores>
+        <anterior referencia="BOE-A-1985-4250" orden="5020">
+          <palabra codigo="330">CITA</palabra>
+          <texto>Orden de 12 de marzo de 1985</texto>
+        </anterior>
+        <anterior referencia="BOE-A-1984-28337" orden="5020">
+          <palabra codigo="330">CITA</palabra>
+          <texto>Ley 50/1984, de 30 de diciembre</texto>
+        </anterior>
+        <anterior referencia="BOE-A-1984-17004" orden="5020">
+          <palabra codigo="330">CITA</palabra>
+          <texto>Ley 27/1984, de 26 de julio</texto>
+        </anterior>
+        <anterior referencia="BOE-A-1982-15033" orden="5020">
+          <palabra codigo="330">CITA</palabra>
+          <texto>Ley 21/1982, de 9 de junio</texto>
+        </anterior>
+      </anteriores>
+      <posteriores>
+        <posterior referencia="BOE-A-1994-14960" orden="1">
+          <palabra codigo="210">SE DEROGA</palabra>
+          <texto>, por Real Decreto Legislativo 1/1994, de 20 de junio</texto>
+        </posterior>
+        <posterior referencia="BOE-A-1986-7189" orden="8">
+          <palabra codigo="201">CORRECCIÓN de errores</palabra>
+          <texto>en BOE núm. 66, de 18 de marzo de 1986</texto>
+        </posterior>
+        <posterior referencia="BOE-A-1985-26589" orden="3">
+          <palabra codigo="490">SE DESARROLLA</palabra>
+          <texto>el art. 5, por Real Decreto 2364/1985, de 18 de diciembre</texto>
+        </posterior>
+        <posterior referencia="BOE-A-1985-20582" orden="4">
+          <palabra codigo="490">SE DESARROLLA</palabra>
+          <texto>, por Real Decreto 1799/1985, de 2 de octubre</texto>
+        </posterior>
+        <posterior referencia="BOE-A-1988-29697" orden="2">
+          <palabra codigo="440">SE DICTA DE CONFORMIDAD</palabra>
+          <texto>, Revalorizando para 1989 Pensiones: Real Decreto 1584/1988, de 29 de diciembre</texto>
+        </posterior>
+        <posterior referencia="BOE-A-1986-33764" orden="6">
+          <palabra codigo="440">SE DICTA DE CONFORMIDAD</palabra>
+          <texto>: Real Decreto 2622/1986, de 24 de diciembre</texto>
+        </posterior>
+      </posteriores>
+    </referencias>
+    <alertas/>
+  </analisis>
+  <texto>
+    <p class="centro_redonda">JUAN CARLOS I,</p>
+    <p class="centro_redonda">REY DE ESPAÑA</p>
+    <p class="parrafo_2">A todos los que la presente vieren y entendieren,</p>
+    <p class="parrafo_2">Sabed: Que las Cortes Generales han aprobado y Yo vengo en sancionar la siguiente Ley:</p>
+    <p class="parrafo_2">Desde los años iniciales de la crisis económica ha sido constante y generalizada la opinión de que la Seguridad Social está necesitada de profundas reformas, punto sobre el que, puede afirmarse, existe hoy una práctica unanimidad por parte de las fuerzas sociales y políticas mas representativas.</p>
+    <p class="parrafo">Pero el ya muy largo proceso indicado ha hecho que los desequilibrios producidos en el sistema estén actuando negativamente sobre la economía y el empleo y poniendo en peligro el propio éxito de la reforma que se está abordando, en orden a garantizar su viabilidad y particularmente el mantenimiento del nivel y necesaria actualización de las pensiones.</p>
+    <p class="parrafo">Por otra parte, la enorme complejidad del Sistema, su grado de consolidación y extensión a la inmensa mayoría de los españoles y la larga duración del tiempo de producción de los efectos de la relación jurídica de la Seguridad Social, hacen inviable o muy difícil y quizá estéril un intento de llevar a cabo una reforma omnicomprensiva y formalmente unitaria. Por el contrario, el actual desarrollo alcanzado por el Sistema español de Seguridad Social aconseja, al igual que ha ocurrido en otros países de nuestro entorno, un proceso gradual de reforma que, partiendo del nivel de protección social alcanzado, corrija las desviaciones y desequilibrios que están poniendo en peligro su mantenimiento y sirva de base sólida para la culminación del proceso en un sistema protector más justo, eficaz y completo.</p>
+    <p class="parrafo">Las medidas que se aprueban en la presente Ley se inscriben en esa primera fase de rectificación de los defectos y desviaciones más notorias y urgentes, y persiguen los siguientes objetivos: reforzamiento del carácter profesional, contributivo y proporcional de las pensiones de jubilación e invalidez; correlativa mejora de la protección no contributiva; mejora de la eficacia protectora por la reordenación de recursos, y racionalización de la estructura del Sistema.</p>
+    <p class="parrafo">Para su cumplimiento, la Ley introduce la garantía de que las pensiones serán actualizadas cada año según la evolución del Índice de Precios al Consumo, manteniendo así los pensionistas el poder adquisitivo de sus pensiones; facilita el derecho a causar pensión al suprimir el requisito, hoy existente, de estar en alta en el momento del hecho causante; al mismo tiempo, el incremento del período de carencia y la modificación del cómputo de la base reguladora supone una garantía de que se tiene en cuenta realmente la vida laboral del trabajador, evitando simultáneamente el fraude que se venía ocasionando, en especial en determinados Regímenes Especiales, que favorecían la práctica insolidaria de la compra de pensiones, haciendo recaer, en definitiva, el coste del fraude sobre los demás trabajadores y pensionistas. Refuerza, por último, el carácter redistributivo del Sistema, reordenando las prestaciones familiares mediante la concentración de la ayuda en las familias con menores ingresos o mayor desprotección, pudiendo ésta ir destinada a desempleados subsidiarios, pensionistas y trabajadores en activo con bajas rentas.</p>
+    <p class="parrafo">Del mismo modo, en línea con la finalidad perseguida de garantizar la justicia y eficacia de la acción protectora y de asegurar la debida redistribución que corrija situaciones de necesidad, se tienen en cuenta las desviaciones que, eventualmente, pudieran producirse sobre la previsión de inflación de cada año para mejorar las pensiones del sistema que sean inferiores al Salario Mínimo Interprofesional.</p>
+    <p class="parrafo">Por otra parte, la revisión conjunta de otras manifestaciones protectoras, hasta ahora reguladas con independencia de las prestaciones de la Seguridad Social, inicia la transición hacia un nuevo modelo universalista y unitario de protección social en orden al cumplimiento de los mandatos constitucionales. En este sentido, la Ley dispone un incremento adicional en la cuantía de las pensiones asistenciales para personas sin recursos que, al tiempo que mejora en general la condición de sus beneficiarios, intensifica su carácter de protección supletoria para aquellas personas que sean declaradas incapacitadas permanentes o lleguen a la vejez sin reunir los períodos mínimos de cotización exigidos para el acceso a las pensiones contributivas. El siguiente paso habrá de ser una regulación unitaria de las distintas acciones de los poderes públicos para integrarlas en un nivel no contributivo de pensiones a favor de aquellos ciudadanos que, encontrándose en situación de necesidad protegible, carezcan de recursos económicos propios suficientes para su subsistencia.</p>
+    <p class="parrafo">Por último, la Ley garantiza mediante las disposiciones transitorias oportunas, el paso sin trauma del anterior sistema al que ahora se implanta y, en especial, permite a trabajadores mayores de sesenta años el derecho a optar libremente, en el momento del hecho causante, entre uno u otro Sistema.</p>
+    <p class="articulo">Artículo primero. Supresión del requisito de alta para causar derecho a pensiones de jubilación e invalidez.</p>
+    <p class="parrafo_2">1. Las pensiones de jubilación e invalidez permanente en los grados de incapacidad permanente absoluta para todo trabajo o gran invalidez derivada de contingencias comunes, podrán causarse, aunque los interesados no se encuentren en el momento del hecho causante en alta o situación asimilada a la de alta, siempre que, además de los restantes requisitos generales exigidos, reúnan el período mínimo de cotización establecido en el artículo siguiente.</p>
+    <p class="parrafo">2. Para tener derecho a la pensión de jubilación en el caso a que se refiere el número anterior, será necesario haber cumplido la edad de sesenta y cinco años.</p>
+    <p class="parrafo">3. Para causar pensión en más de un Régimen de la Seguridad Social, en el supuesto previsto en el número 1 del presente artículo, será necesario que las cotizaciones acreditadas en cada uno de ellos se superpongan, al menos, durante quince años.</p>
+    <p class="articulo">Artículo segundo. Período mínimo de cotización exigible para causar derecho a las pensiones de jubilación y de invalidez permanente.</p>
+    <p class="parrafo_2">1. El periodo mínimo de cotización exigible para causar derecho a pensión de jubilación será de quince años, de los cuales, al menos, dos deberán estar comprendidos dentro de los ocho años inmediatamente anteriores al momento de causar el derecho.</p>
+    <p class="parrafo">2. Para las pensiones de invalidez permanente derivadas de enfermedad común, el período mínimo de cotización exigible será:</p>
+    <p class="parrafo_2">a)	Si el sujeto causante tiene menos de veintiséis años de edad, la mitad del tiempo transcurrido entre la fecha en que cumplió los dieciséis años y la del hecho causante de la pensión.</p>
+    <p class="parrafo">b)	Si el causante tiene cumplidos veintiséis años de edad, un cuarto del tiempo transcurrido entre la fecha en que haya cumplido los veinte años y el día en que se hubiese producido el hecho causante, con un mínimo, en todo caso, de cinco años.</p>
+    <p class="parrafo_2">En los supuestos previstos en el anterior apartado b) al menos la quinta parte del período de cotización exigible deberá estar comprendida dentro de los diez años inmediatamente anteriores al hecho causante.</p>
+    <p class="parrafo">3. Para causar derecho a pensión de invalidez permanente en los grados de incapacidad permanente absoluta para todo trabajo o gran invalidez, derivada de contingencias comunes, en los supuestos en que el beneficiario no se encontrase en alta o en situación asimilada a la de alta, en el momento del hecho causante, el período mínimo de cotización exigible será, en todo caso, de quince años distribuidos en la forma prevista en el último párrafo del número anterior.</p>
+    <p class="articulo">Artículo tercero. Base reguladora de las pensiones de jubilación e invalidez permanente derivada de contingencias comunes.</p>
+    <p class="parrafo_2">1. La base reguladora de las pensiones de jubilación e invalidez permanente derivada de enfermedad común será el cociente que resulte dividir por 112 las bases de cotización del interesado durante los noventa y seis meses inmediatamente anteriores a aquél en que se produzca el hecho causante.</p>
+    <p class="parrafo">El cómputo de dichas bases se realizará conforme a las siguientes reglas, de las que es expresión matemática la fórmula que figura en el anexo de la presente Ley:</p>
+    <p class="parrafo_2">Primera: Las bases correspondientes a los veinticuatro meses anteriores a aquel en que se produzca el hecho causante se computarán en su valor nominal.</p>
+    <p class="parrafo">Segunda: Las restantes bases de cotización se actualizarán de acuerdo con la evolución que haya experimentado el Índice de Precios al Consumo desde los meses a que aquéllas correspondan hasta el mes inmediato anterior a aquél en que se inicie el período de bases no actualizables a que se refiere la regla anterior.</p>
+    <p class="parrafo_2">2. En los supuestos contemplados en esta Ley, de pensiones de invalidez permanente derivadas de enfermedad común, en que se exija un período mínimo de cotización inferior a ocho años, la base reguladora se obtendrá de forma análoga a la establecida en el número anterior, pero computando bases mensuales de cotización en número igual al de meses de que conste el período mínimo exigible, sin tener en cuenta las fracciones de mes, excluyendo, en todo caso, de la actualización las bases correspondiente a los veinticuatro meses inmediatamente anteriores a aquél en que se produzca el hecho causante.</p>
+    <p class="parrafo">3. Respecto de las pensiones de invalidez absoluta o gran invalidez derivadas de accidente no laboral, a que se refiere el número 3 del artículo segundo, para el cómputo de su base reguladora, se aplicarán las reglas previstas en el número 1 del presente artículo.</p>
+    <p class="parrafo">4. Para los trabajadores por cuenta ajena del Régimen General y de los Regímenes Especiales de la Minería del Carbón, de Trabajadores Ferroviarios, Agrario y Trabajadores del Mar, si en el período que haya de tomarse para el cálculo de la base reguladora aparecieran meses durante los cuales no hubiese existido obligación de cotizar, dichas lagunas se integrarán con la base mínima de entre todas las existentes en cada momento para trabajadores mayores de dieciocho años.</p>
+    <p class="articulo">Artículo cuarto. Revalorización.</p>
+    <p class="parrafo_2">Las pensiones que se causen con aplicación de las modificaciones introducidas en la presente Ley, serán revalorizadas al comienzo de cada año, de acuerdo con el Índice de Precios al Consumo previsto para dicho año.</p>
+    <p class="articulo">Artículo quinto. Reordenación de prestaciones económicas.</p>
+    <p class="parrafo_2">A partir de la entrada en vigor de la presente Ley, la acción protectora del sistema de la Seguridad Social en materia de prestaciones económicas de protección a la familia, comprenderá exclusivamente las asignaciones periódicas por hijos a cargo, legal o reglamentariamente establecidas.</p>
+    <p class="parrafo">El Gobierno, por Real Decreto, determinará la nueva cuantía de la asignación mensual por hijos, a cuyo fin se destinarán los recursos económicos que se liberen, como consecuencia de la reordenación de las prestaciones de protección a la familia dispuesta en el párrafo anterior. A tal efecto, podrá disponer que el incremento de la asignación citada se destine exclusivamente a determinados colectivos de afiliados con menores ingresos.</p>
+    <p class="articulo">Artículo sexto. Ámbito de aplicación.</p>
+    <p class="parrafo_2">1. Lo dispuesto en los artículos primero, segundo, cuarto y quinto, de la presente Ley, será de aplicación a todos los Regímenes que integran el Sistema de la Seguridad Social.</p>
+    <p class="parrafo">2. Los números 1, 2 y 3 del articulo tercero se aplicaran a los siguientes Regímenes de la Seguridad Social.</p>
+    <p class="parrafo_2">a)	Régimen General.</p>
+    <p class="parrafo">b)	Régimen Especial de Trabajadores del Mar.</p>
+    <p class="parrafo">c)	Régimen Especial de Minería del Carbón.</p>
+    <p class="parrafo">d)	Régimen Especial de Trabajadores Ferroviarios.</p>
+    <p class="parrafo">e)	Régimen Especial Agrario.</p>
+    <p class="parrafo">f)	Régimen Especial de Trabajadores Autónomos.</p>
+    <p class="parrafo">g)	Régimen Especial de Empleados de Hogar.</p>
+    <p class="parrafo">h)	Régimen Especial de Futbolistas.</p>
+    <p class="capitulo">DISPOSICIONES ADICIONALES</p>
+    <p class="articulo">Primera.</p>
+    <p class="parrafo_2">La cuantía de la pensión de jubilación en el Régimen Especial de Trabajadores Autónomos se determinará, para cada trabajador, aplicando a la base reguladora el porcentaje procedente de acuerdo con la escala establecida para el Régimen General, en función exclusivamente de los años de cotización efectiva del beneficiario.</p>
+    <p class="articulo">Segunda.</p>
+    <p class="parrafo_2">El Gobierno, en el plazo de seis meses desde la entrada en vigor de la presente Ley, procederá a integrar en el Régimen General o en otros Especiales, los Regímenes de Trabajadores Ferroviarios, de Artistas, de Toreros, de Representantes de Comercio, de Escritores de Libros y de Futbolistas, fijando las formas y condiciones de la respectiva integración.</p>
+    <p class="articulo">Tercera.</p>
+    <p class="parrafo_2">Las asignaciones mensuales por esposa, reconocidas a pensionistas de la seguridad social con anterioridad a la entrada en vigor de la presente Ley, seguirán percibiéndose hasta el 31 de diciembre de 1985.</p>
+    <p class="parrafo">A partir de dicha fecha, la cuantía de la citada asignación se incorporará a la pensión que tuvieran reconocida dichos pensionistas en la forma y condiciones que por el Gobierno se determinen.</p>
+    <p class="articulo">Cuarta.</p>
+    <p class="parrafo_2">La cuantía de las pensiones asistenciales, a que se refiere la disposición adicional séptima de la Ley 50/1984, de Presupuestos Generales del Estado para 1985, se fija en 12 mensualidades de 12.000 pesetas cada una, más dos pagas extraordinarias del mismo importe que se devengarán en los meses de junio y diciembre.</p>
+    <p class="parrafo">A partir del 1 de enero de 1986 la cuantía mensual de las indicadas pensiones asistenciales será de 14.000 pesetas.</p>
+    <p class="articulo">Quinta.</p>
+    <p class="parrafo_2">Las desviaciones que pudieran producirse, sobre las previsiones de inflación para cada año a que se refiere el artículo cuarto de la presente Ley, serán tenidas en cuenta en el año siguiente para mejorar todas las pensiones del Sistema que sean inferiores al salario mínimo interprofesional.</p>
+    <p class="capitulo">DISPOSICIONES TRANSITORIAS</p>
+    <p class="articulo">Primera.</p>
+    <p class="parrafo_2">1. Los trabajadores que, reuniendo todos los requisitos para obtener el reconocimiento del derecho a pensión de jubilación, no lo hubieran ejercitado, podrán acogerse a la legislación anterior para obtener la pensión en las condiciones y cuantía a que hubieren tenido derecho el día anterior al de entrada en vigor de la presente Ley.</p>
+    <p class="parrafo">2. Asimismo, podrán acogerse a la legislación anterior aquellos trabajadores que tuvieran reconocidas, antes de la entrada en vigor de la presente Ley, ayudas equivalentes a jubilación anticipada, determinadas en función de su futura pensión de jubilación del Sistema de la Seguridad Social, bien al amparo de planes de reconversión de empresas, aprobados conforme a las Leyes 27/1984, de 26 de julio, y 21/1982, de 9 de junio; bien al amparo de la correspondiente autorización del Ministerio de Trabajo y Seguridad Social, dentro de las previsiones de los correspondientes programas que venía desarrollando la extinguida unidad administradora del Fondo Nacional de Protección al Trabajo, o de los programas de apoyo al empleo aprobados por Orden de dicho Ministerio de 12 de marzo de 1985.</p>
+    <p class="parrafo">El derecho establecido en el párrafo anterior también alcanzará a aquellos trabajadores comprendidos en planes de reconversión ya aprobados a la entrada en vigor de esta Ley, de acuerdo con la normativa citada en dicho párrafo, aunque aún no tengan solicitada individualmente la ayuda equivalente a jubilación anticipada.</p>
+    <p class="articulo">Segunda.</p>
+    <p class="parrafo_2">1. Para los trabajadores por cuenta ajena del Régimen General y de los Regímenes Especiales de la Minería del Carbón, Ferroviarios, Agrario y Mar, el período máximo exigible para causar derecho a jubilación será el que resulte de sumar al período mínimo establecido en la legislación anterior, la mitad del tiempo transcurrido entre la fecha de entrada en vigor de la presente Ley y la del hecho causante de la jubilación, hasta que el período así determinado alcance los quince años.</p>
+    <p class="parrafo">2. En los Regímenes Especiales de Autónomos, Artistas, Representantes de Comercio, Empleados de Hogar, Toreros y Escritores de Libros, así como en el caso de trabajadores por cuenta propia de los Regímenes Especiales Agrario y del Mar, el período mínimo de cotización exigible para causar derecho a jubilación a quienes, en el momento de la entrada en vigor de la presente Ley, tengan cumplida la edad de sesenta o más años, será el que resulte de sumar al período mínimo exigido en la legislación anterior, el lapso de tiempo que, en aquel momento, le falte para cumplir los sesenta y cinco años de edad.</p>
+    <p class="parrafo">3. Lo dispuesto en los números anteriores no será de aplicarían a quienes soliciten pensión de jubilación sin encontrarse en alta o situación asimilada a la de alta.</p>
+    <p class="articulo">Tercera.</p>
+    <p class="parrafo_2">1. Lo dispuesto en el artículo tercero, número 1, de la presente Ley, se aplicará paulatinamente, de forma que, la base reguladora de las pensiones de jubilación e invalidez permanente derivada de enfermedad común, de aquellos regímenes en que, en la legislación anterior, se tomaban para su cálculo períodos inferiores a sesenta meses, será:</p>
+    <p class="parrafo_2">a)	Durante el primer año de vigencia de esta Ley, el cociente que resulte de dividir por 70 las bases de cotización del interesado durante los sesenta meses inmediatamente anteriores a aquél en que se produzca el hecho causante.</p>
+    <p class="parrafo">b)	Durante el segundo año de vigencia de esta Ley, el cociente que resulte de dividir por 84 las bases de cotización del interesado durante los setenta y dos meses inmediatamente anteriores a aquél en que se produzca el hecho causante.</p>
+    <p class="parrafo">c)	Durante el tercer año de vigencia de esta Ley, el cociente que resulte de dividir por 98 las bases de cotización del interesado durante los ochenta y cuatro meses inmediatamente anteriores a aquél en que se produzca el hecho causante.</p>
+    <p class="parrafo_2">Para el cómputo de las bases de cotización mencionadas en los anteriores apartados, serán de aplicación las reglas primera y segunda del citado artículo tercero, número 1.</p>
+    <p class="parrafo">2. La norma transitoria del número anterior será también de aplicación a los supuestos previstos en el número 2 del artículo tercero, en tanto en cuanto del período de bases de cotización a computar según los precedentes apartados a), b) o c), sea inferior al que resulte de lo dispuesto en el citado artículo tercero, número 2.</p>
+    <p class="parrafo">3. La fórmula de cálculo expresada en el anexo de la presente Ley, será adaptada para su aplicación durante el período transitorio, de conformidad con las variables contenidas respectivamente en los apartados a), b) y c), del número 1 anterior.</p>
+    <p class="capitulo">DISPOSICIONES FINALES</p>
+    <p class="articulo">Primera.</p>
+    <p class="parrafo_2">Quedan derogadas todas las disposiciones que se opongan a lo establecido en la presente Ley.</p>
+    <p class="articulo">Segunda.</p>
+    <p class="parrafo_2">Se faculta al Gobierno para dictar las normas de aplicación y desarrollo de esta Ley que entrará en vigor el día de su publicación en el «Boletín Oficial del Estado».</p>
+    <p class="parrafo_2">Por tanto,</p>
+    <p class="parrafo">Mando a todos los españoles particulares y autoridades que guarden y hagan guardar esta Ley.</p>
+    <p class="parrafo_2">Dado en Palma de Mallorca a 31 de julio de 1985.</p>
+    <p class="firma_rey">JUAN CARLOS R.</p>
+    <p class="firma_ministro">El Presidente del Gobierno,</p>
+    <p class="firma_ministro">FELIPE GONZÁLEZ MÁRQUEZ</p>
+    <p class="anexo">ANEXO</p>
+    <p class="centro_cursiva">Fórmula de cálculo de la base reguladora a que se refiere el artículo 3, número 1</p>
+    <p class="imagen">
+      <img src="/datos/imagenes/disp/1985/183/16119_001.png" width="194" height="67"/>
+    </p>
+    <p class="parrafo">Siendo:</p>
+    <p class="parrafo_2">B<sub>r </sub>= Base reguladora.</p>
+    <p class="parrafo">B<sub>i</sub> = Base de cotización del mes i-ésimo anterior al del hecho causante.</p>
+    <p class="parrafo">I<sub>r </sub>= Índice General de Precios al Consumo del mes i-ésimo anterior al hecho del causante.</p>
+    <p class="parrafo_2">Siendo: i = 1, 2, ........, 96</p>
+  </texto>
+</documento>
