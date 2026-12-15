@@ -26,7 +26,8 @@ import type {
 import { MESES, TEXTOS, type TextosPrestacion } from './textos';
 import { TEXTOS_INCAPACIDAD_PROPIOS } from './textos-incapacidad';
 import { AYUDA_MODALIDAD, TEXTOS_MODALIDAD } from './textos-modalidad';
-import type { ModalidadSimulada } from '../../engine/comparar-modalidad';
+import { OPCIONES_DEMORA, type ModalidadSimulada } from '../../engine/comparar-modalidad';
+import type { OpcionDemora } from '../../engine/jubilacion/tipos';
 import { fechaPorEdad, MODALIDADES, usaEdad } from './modalidad';
 import type { ErroresFormulario, FormularioTuPension, Sexo, TipoCarrera } from './tipos';
 import type { ErrorTramo, ResultadoTramos, TramoFormulario } from './tramos';
@@ -276,6 +277,64 @@ export function Formulario({
                 />
                 <p className="campo-ayuda">{TEXTOS_MODALIDAD.ceseAyuda}</p>
               </div>
+            </>
+          ) : null}
+          {valores.modalidad === 'demorada' && jubilacion ? (
+            <div className="tp-bloque">
+              <SegmentedPills<OpcionDemora>
+                leyenda={TEXTOS_MODALIDAD.demoraOpcionLeyenda}
+                opciones={OPCIONES_DEMORA.map((o) => ({
+                  valor: o,
+                  etiqueta: TEXTOS_MODALIDAD.demoraOpciones[o],
+                }))}
+                valor={valores.demoraOpcion}
+                onCambio={(v) => {
+                  onCambio({ demoraOpcion: v });
+                }}
+              />
+              <p className="campo-ayuda">{TEXTOS_MODALIDAD.demoraOpcionAyuda}</p>
+            </div>
+          ) : null}
+          {valores.modalidad === 'parcial' && jubilacion ? (
+            <>
+              <PreguntaSiNo
+                leyenda={TEXTOS_MODALIDAD.parcialRelevoLeyenda}
+                ayuda={TEXTOS_MODALIDAD.parcialRelevoAyuda}
+                valor={valores.parcialConRelevo}
+                onCambio={(v) => {
+                  onCambio({ parcialConRelevo: v });
+                }}
+              />
+              <CampoTexto
+                etiqueta={TEXTOS_MODALIDAD.parcialReduccionEtiqueta}
+                ayuda={TEXTOS_MODALIDAD.parcialReduccionAyuda}
+                valor={valores.reduccionJornada}
+                error={errores.reduccionJornada}
+                onCambio={(v) => {
+                  onCambio({ reduccionJornada: v });
+                }}
+              />
+              {valores.parcialConRelevo ? (
+                <>
+                  <CampoTexto
+                    etiqueta={TEXTOS_MODALIDAD.parcialAntiguedadEtiqueta}
+                    ayuda={TEXTOS_MODALIDAD.parcialAntiguedadAyuda}
+                    valor={valores.antiguedadEmpresa}
+                    error={errores.antiguedadEmpresa}
+                    onCambio={(v) => {
+                      onCambio({ antiguedadEmpresa: v });
+                    }}
+                  />
+                  <PreguntaSiNo
+                    leyenda={TEXTOS_MODALIDAD.parcialDiscapacidadLeyenda}
+                    ayuda={TEXTOS_MODALIDAD.parcialDiscapacidadAyuda}
+                    valor={valores.parcialDiscapacidad}
+                    onCambio={(v) => {
+                      onCambio({ parcialDiscapacidad: v });
+                    }}
+                  />
+                </>
+              ) : null}
             </>
           ) : null}
           {jubilacion ? <p className="tp-proximamente">{TEXTOS.proximamente}</p> : null}

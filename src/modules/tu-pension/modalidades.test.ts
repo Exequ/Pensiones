@@ -115,6 +115,7 @@ describe('edad y fecha de jubilación', () => {
       'anticipada-involuntaria',
       'anticipada-voluntaria',
       'demorada',
+      'parcial',
     ]);
     for (const m of MODALIDADES) {
       expect(m.etiqueta).not.toMatch(/\d/);

@@ -185,6 +185,24 @@ export const LECTURAS_ABIERTAS: readonly LecturaAbierta[] = [
     '(a) DT 34.ª, salvaguarda',
     'param-jubilacion-coeficientes-voluntaria-limite',
   ),
+  lectura(
+    'jubilacion',
+    'maximaEnParcial',
+    'En la jubilación parcial, si el límite de la pensión máxima se aplica a la pensión que correspondería a jornada completa y después se reduce con el porcentaje de reducción de jornada, o si se aplica a la pensión parcial ya reducida.',
+    ['antes-de-reducir', 'despues-de-reducir'],
+    S_2A,
+    '(e) jubilación parcial, límite de la pensión máxima',
+    'param-jubilacion-anticipada-reglas',
+  ),
+  lectura(
+    'jubilacion',
+    'minimaParcial',
+    'En la jubilación parcial, qué cuantía mínima se prorratea con la reducción de jornada: la que corresponde a la edad de la persona o, siempre, la de los jubilados mayores de una edad fijada por el reglamento.',
+    ['segun-edad', 'siempre-mayores-de-65'],
+    S_2A,
+    '(e) jubilación parcial, pensión mínima',
+    'param-jubilacion-anticipada-reglas',
+  ),
   // Incapacidad permanente (Fase 2-B-1)
   lectura(
     'incapacidad',

@@ -2,7 +2,7 @@
   "tipo": "datos",
   "id": "jubilacion-anticipada-reglas",
   "title": "Requisitos numéricos de las jubilaciones anticipadas y de la jubilación parcial (arts. 207, 208, 210.4 y 215 TRLGSS)",
-  "description": "Meses máximos de anticipación, cotización efectiva exigida, demanda de empleo, tope de pensión por trimestre y condiciones de la jubilación parcial. Anticipadas: redacción de la Ley 21/2021 (desde 2022). Parcial: redacción vigente desde 01/04/2025.",
+  "description": "Meses máximos de anticipación, cotización efectiva exigida, demanda de empleo, tope de pensión por trimestre y condiciones de la jubilación parcial (incluido el margen de reducción del primer año). Anticipadas: redacción de la Ley 21/2021 (desde 2022). Parcial: redacción vigente desde 01/04/2025.",
   "data": [
     {
       "id": "salvaguarda-dt34-coeficiente-2021-t1",
@@ -335,6 +335,53 @@
       "notes": "Seis años = 72 meses.",
       "quote": "Acreditar un período de antigüedad en la empresa de, al menos, seis años inmediatamente anteriores",
       "location": "art. 215 TRLGSS.2.b)"
+    },
+    {
+      "id": "parcial-primer-anio-reduccion-minima-pct",
+      "value": 20,
+      "unit": "% mínimo de reducción de jornada durante el primer año (anticipación de más de dos años, con relevo)",
+      "period": "2025",
+      "source": {
+        "title": "Real Decreto Legislativo 8/2015, texto refundido de la Ley General de la Seguridad Social (texto consolidado, última actualización publicada el 21/10/2026)",
+        "publisher": "Boletín Oficial del Estado (BOE)",
+        "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2015-11724"
+      },
+      "fetchedAt": "2026-11-11",
+      "confidence": "alta",
+      "notes": "Desde el segundo año las partes pueden alterar la reducción dentro de los márgenes generales (25 a 75 %).",
+      "quote": "En los supuestos de anticipación del acceso a la jubilación parcial en más de dos años respecto de la edad ordinaria de jubilación, la reducción de jornada de trabajo durante el primer año se fijará entre un 20 y un 33 por ciento.",
+      "location": "art. 215 TRLGSS.2.c), párrafo 2.º"
+    },
+    {
+      "id": "parcial-primer-anio-reduccion-maxima-pct",
+      "value": 33,
+      "unit": "% máximo de reducción de jornada durante el primer año (anticipación de más de dos años, con relevo)",
+      "period": "2025",
+      "source": {
+        "title": "Real Decreto Legislativo 8/2015, texto refundido de la Ley General de la Seguridad Social (texto consolidado, última actualización publicada el 21/10/2026)",
+        "publisher": "Boletín Oficial del Estado (BOE)",
+        "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2015-11724"
+      },
+      "fetchedAt": "2026-11-11",
+      "confidence": "alta",
+      "quote": "En los supuestos de anticipación del acceso a la jubilación parcial en más de dos años respecto de la edad ordinaria de jubilación, la reducción de jornada de trabajo durante el primer año se fijará entre un 20 y un 33 por ciento.",
+      "location": "art. 215 TRLGSS.2.c), párrafo 2.º"
+    },
+    {
+      "id": "parcial-primer-anio-anticipacion-umbral-meses",
+      "value": 24,
+      "unit": "meses de anticipación a partir de los cuales (estrictamente más) rige el margen del primer año",
+      "period": "2025",
+      "source": {
+        "title": "Real Decreto Legislativo 8/2015, texto refundido de la Ley General de la Seguridad Social (texto consolidado, última actualización publicada el 21/10/2026)",
+        "publisher": "Boletín Oficial del Estado (BOE)",
+        "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2015-11724"
+      },
+      "fetchedAt": "2026-11-11",
+      "confidence": "alta",
+      "notes": "«Más de dos años» = más de 24 meses.",
+      "quote": "En los supuestos de anticipación del acceso a la jubilación parcial en más de dos años respecto de la edad ordinaria de jubilación, la reducción de jornada de trabajo durante el primer año se fijará entre un 20 y un 33 por ciento.",
+      "location": "art. 215 TRLGSS.2.c), párrafo 2.º"
     }
   ]
 }

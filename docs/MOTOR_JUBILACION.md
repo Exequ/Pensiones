@@ -51,7 +51,7 @@ Para scripts de Node, `calcularJubilacionConParametros(params, …)` recibe los 
 
 ### Pasos del desglose
 
-`meses-cotizados` → `edad-legal` → `periodo-calculo` → `base-reguladora-general` → `base-reguladora-opcion-25` → `base-reguladora` → `porcentaje` → (según la modalidad) `coeficiente-reductor` / `coeficiente-sobre-limite` / `tope-trimestres` / `demora-*` / `parcial-reduccion` → `limite-maximo` → `pension-contributiva` → `complemento-minimos` → `complemento-brecha` → `pension-final`.
+`meses-cotizados` → `edad-legal` → `periodo-calculo` → `base-reguladora-general` → `base-reguladora-opcion-25` → `base-reguladora` → `porcentaje` → (según la modalidad) `coeficiente-reductor` / `coeficiente-sobre-limite` / `tope-trimestres` / `demora-*` / `parcial-anticipacion` / `parcial-pension-jornada-completa` / `parcial-reduccion` → `limite-maximo` → `pension-contributiva` → `complemento-minimos` → `complemento-brecha` → `pension-final`.
 
 ## Bases del periodo de cálculo (`basesPeriodo`, solo lectura)
 

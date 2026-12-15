@@ -182,6 +182,11 @@ export default function TuPension() {
       edadMeses: '',
       mesesDemandante: '',
       ceseCausaTasada: '',
+      demoraOpcion: 'porcentaje',
+      parcialConRelevo: false,
+      reduccionJornada: '',
+      antiguedadEmpresa: '',
+      parcialDiscapacidad: false,
       grado: '',
       origen: '',
       enAlta: true,
@@ -530,7 +535,10 @@ export default function TuPension() {
               }
               aviso={
                 respuesta.modalidad ? (
-                  <LecturasModalidad lecturas={respuesta.lecturas} />
+                  <LecturasModalidad
+                    lecturas={respuesta.lecturas}
+                    modalidad={respuesta.modalidad.modalidad}
+                  />
                 ) : incapacidad ? (
                   <LecturasQueIntervienen lecturas={respuesta.lecturas} origen={calculado.origen} />
                 ) : supervivencia ? (

@@ -10,13 +10,16 @@
  *   mes: se elige un muestreo, no una regla) y las demoradas a semestres completos de demora, más la jubilación elegida.
  * - Los importes son los del motor: euros del año de cada jubilación (no se convierten).
  */
-import type { EntradaJubilacion, ErrorMotor, Motor } from './fachada.ts';
+import type { EntradaJubilacion, ErrorMotor, Motor, ResultadoOk } from './fachada.ts';
 import { parsearFecha, sumarMeses } from './jubilacion/tiempo.ts';
-import type { EstadoPension, Modalidad } from './jubilacion/tipos.ts';
+import type { EstadoPension, Modalidad, OpcionDemora } from './jubilacion/tipos.ts';
 
 /** Modalidades que ofrece el simulador. */
 export type ModalidadSimulada =
-  'ordinaria' | 'anticipada-involuntaria' | 'anticipada-voluntaria' | 'demorada';
+  'ordinaria' | 'anticipada-involuntaria' | 'anticipada-voluntaria' | 'demorada' | 'parcial';
+
+/** Modalidades con curva de la pensión según la edad (la ordinaria es la referencia y la parcial no tiene curva). */
+export type ModalidadConCurva = Exclude<ModalidadSimulada, 'ordinaria' | 'parcial'>;
 
 /** Tramo de la curva de la anticipada: cada cuántos meses de adelanto se calcula un punto. */
 export const PASO_ANTICIPO_MESES = 3;
@@ -133,20 +136,19 @@ export function efectoTope(
   };
 }
 
-/**
- * Compara la jubilación elegida con la ordinaria a la edad ordinaria y calcula la curva de la
- * pensión según la edad de jubilación de esa modalidad. Para la ordinaria no hay comparación.
- */
-export function compararModalidad(
+interface Ordinaria {
+  readonly fechaOrdinaria: string;
+  readonly detalle: ResultadoOk<'jubilacion'>['detalle'];
+}
+
+/** Fecha en que se cumple la edad ordinaria con la carrera de la persona y la pensión ordinaria de ese día. */
+function buscarOrdinaria(
   entorno: EntornoComparativa,
-  modalidad: Exclude<ModalidadSimulada, 'ordinaria'>,
-  fechaElegida: string,
-): ResultadoComparativa {
+  horizonte: string,
+):
+  | { readonly ok: true; readonly ordinaria: Ordinaria }
+  | Extract<ResultadoComparativa, { ok: false }> {
   const { motor, entradaPara } = entorno;
-  const anticipada = modalidad !== 'demorada';
-  const horizonte = anticipada
-    ? sumarMesesAFecha(fechaElegida, HORIZONTE_BUSQUEDA_MESES)
-    : fechaElegida;
   const busqueda = motor.fechaEdadOrdinaria(entradaPara(horizonte, 'ordinaria'));
   if (!busqueda.ok) {
     return { ok: false, mensaje: busqueda.error.mensaje, error: busqueda.error };
@@ -162,40 +164,83 @@ export function compararModalidad(
   if (!resOrdinaria.ok) {
     return { ok: false, mensaje: resOrdinaria.error.mensaje, error: resOrdinaria.error };
   }
-  const o = resOrdinaria.detalle;
+  return { ok: true, ordinaria: { fechaOrdinaria, detalle: resOrdinaria.detalle } };
+}
+
+function puntoDe(
+  entorno: EntornoComparativa,
+  fechaOrdinaria: string,
+  fechaElegida: string,
+  fecha: string,
+  mod: Modalidad,
+): PuntoEdad | undefined {
+  const r = entorno.motor.jubilacion(entorno.entradaPara(fecha, mod));
+  if (!r.ok) return undefined;
+  const d = r.detalle;
+  if (!d.cumpleRequisitos) return undefined;
+  return {
+    edadMeses: d.edadMeses,
+    fechaJubilacion: fecha,
+    modalidad: mod,
+    mesesDesdeOrdinaria: mesesEntre(fechaOrdinaria, fecha),
+    pensionMensual: d.pensionMensual,
+    anioNormativa: d.anioNormativa,
+    estado: d.estado,
+    elegido: fecha === fechaElegida,
+  };
+}
+
+function resumenOrdinaria(o: Ordinaria): ComparativaModalidad['ordinaria'] {
+  return {
+    pensionMensual: o.detalle.pensionMensual,
+    anioNormativa: o.detalle.anioNormativa,
+    estado: o.detalle.estado,
+    baseReguladora: o.detalle.baseReguladora,
+    mesesCotizados: o.detalle.mesesCotizados,
+  };
+}
+
+function puntoOrdinaria(o: Ordinaria, fechaElegida: string): PuntoEdad {
+  return {
+    edadMeses: o.detalle.edadMeses,
+    fechaJubilacion: o.fechaOrdinaria,
+    modalidad: 'ordinaria',
+    mesesDesdeOrdinaria: 0,
+    pensionMensual: o.detalle.pensionMensual,
+    anioNormativa: o.detalle.anioNormativa,
+    estado: o.detalle.estado,
+    elegido: o.fechaOrdinaria === fechaElegida,
+  };
+}
+
+/**
+ * Compara la jubilación elegida con la ordinaria a la edad ordinaria y calcula la curva de la
+ * pensión según la edad de jubilación de esa modalidad. Para la ordinaria no hay comparación.
+ */
+export function compararModalidad(
+  entorno: EntornoComparativa,
+  modalidad: ModalidadConCurva,
+  fechaElegida: string,
+): ResultadoComparativa {
+  const { motor, entradaPara } = entorno;
+  const anticipada = modalidad !== 'demorada';
+  const horizonte = anticipada
+    ? sumarMesesAFecha(fechaElegida, HORIZONTE_BUSQUEDA_MESES)
+    : fechaElegida;
+  const busqueda = buscarOrdinaria(entorno, horizonte);
+  if (!busqueda.ok) return busqueda;
+  const { ordinaria } = busqueda;
+  const { fechaOrdinaria } = ordinaria;
   const mesesElegida = mesesEntre(fechaOrdinaria, fechaElegida);
 
-  const punto = (fecha: string, mod: Modalidad): PuntoEdad | undefined => {
-    const r = motor.jubilacion(entradaPara(fecha, mod));
-    if (!r.ok) return undefined;
-    const d = r.detalle;
-    if (!d.cumpleRequisitos) return undefined;
-    return {
-      edadMeses: d.edadMeses,
-      fechaJubilacion: fecha,
-      modalidad: mod,
-      mesesDesdeOrdinaria: mesesEntre(fechaOrdinaria, fecha),
-      pensionMensual: d.pensionMensual,
-      anioNormativa: d.anioNormativa,
-      estado: d.estado,
-      elegido: fecha === fechaElegida,
-    };
-  };
+  const punto = (fecha: string, mod: Modalidad): PuntoEdad | undefined =>
+    puntoDe(entorno, fechaOrdinaria, fechaElegida, fecha, mod);
 
   const puntos = new Map<string, PuntoEdad>();
   const anadir = (p: PuntoEdad | undefined): void => {
     if (p) puntos.set(p.fechaJubilacion, p);
   };
-  anadir({
-    edadMeses: o.edadMeses,
-    fechaJubilacion: fechaOrdinaria,
-    modalidad: 'ordinaria',
-    mesesDesdeOrdinaria: 0,
-    pensionMensual: o.pensionMensual,
-    anioNormativa: o.anioNormativa,
-    estado: o.estado,
-    elegido: fechaOrdinaria === fechaElegida,
-  });
+  anadir(puntoOrdinaria(ordinaria, fechaElegida));
   const mod: Modalidad = modalidad;
   if (anticipada) {
     // Se recorren los adelantos hasta que el motor dice que se supera el máximo de la modalidad.
@@ -221,17 +266,101 @@ export function compararModalidad(
     ok: true,
     comparativa: {
       fechaOrdinaria,
-      edadOrdinariaMeses: o.edadMeses,
-      ordinaria: {
-        pensionMensual: o.pensionMensual,
-        anioNormativa: o.anioNormativa,
-        estado: o.estado,
-        baseReguladora: o.baseReguladora,
-        mesesCotizados: o.mesesCotizados,
-      },
+      edadOrdinariaMeses: ordinaria.detalle.edadMeses,
+      ordinaria: resumenOrdinaria(ordinaria),
       mesesElegidaDesdeOrdinaria: mesesElegida,
       puntos: ordenados,
-      diferencia: elegido ? diferenciaFrente(o.pensionMensual, elegido.pensionMensual) : undefined,
+      diferencia: elegido
+        ? diferenciaFrente(ordinaria.detalle.pensionMensual, elegido.pensionMensual)
+        : undefined,
     },
   };
+}
+
+/**
+ * Compara la jubilación parcial elegida con la ordinaria a la edad ordinaria (Fase RS2): dos puntos,
+ * la ordinaria a su edad y la parcial en la fecha elegida. No hay curva por edad.
+ */
+export function compararParcial(
+  entorno: EntornoComparativa,
+  fechaElegida: string,
+): ResultadoComparativa {
+  const busqueda = buscarOrdinaria(
+    entorno,
+    sumarMesesAFecha(fechaElegida, HORIZONTE_BUSQUEDA_MESES),
+  );
+  if (!busqueda.ok) return busqueda;
+  const { ordinaria } = busqueda;
+  const { fechaOrdinaria } = ordinaria;
+  const parcial = puntoDe(entorno, fechaOrdinaria, fechaElegida, fechaElegida, 'parcial');
+  const puntos = [puntoOrdinaria(ordinaria, fechaElegida), ...(parcial ? [parcial] : [])].toSorted(
+    (a, b) =>
+      a.fechaJubilacion < b.fechaJubilacion ? -1 : a.fechaJubilacion > b.fechaJubilacion ? 1 : 0,
+  );
+  return {
+    ok: true,
+    comparativa: {
+      fechaOrdinaria,
+      edadOrdinariaMeses: ordinaria.detalle.edadMeses,
+      ordinaria: resumenOrdinaria(ordinaria),
+      mesesElegidaDesdeOrdinaria: mesesEntre(fechaOrdinaria, fechaElegida),
+      puntos,
+      diferencia: parcial
+        ? diferenciaFrente(ordinaria.detalle.pensionMensual, parcial.pensionMensual)
+        : undefined,
+    },
+  };
+}
+
+/** Resultado de la jubilación demorada con una de las tres formas de cobrar el complemento (art. 210.2). */
+export type ResultadoOpcionDemora =
+  | {
+      readonly opcion: OpcionDemora;
+      readonly ok: true;
+      readonly pensionMensual: number;
+      readonly pensionAnual: number;
+      readonly porcentaje: number;
+      /** Cantidad a tanto alzado (pago único); cero con el porcentaje adicional. */
+      readonly pagoUnico: number;
+      /** Cantidad anual por el porcentaje adicional que no cabe bajo el límite de la pensión máxima. */
+      readonly cantidadAnual: number;
+    }
+  | {
+      readonly opcion: OpcionDemora;
+      readonly ok: false;
+      readonly mensaje: string;
+      readonly error?: ErrorMotor;
+    };
+
+export const OPCIONES_DEMORA: readonly OpcionDemora[] = ['porcentaje', 'tanto-alzado', 'mixta'];
+
+/**
+ * Calcula la demora con las tres formas de cobrar el complemento (porcentaje adicional, cantidad a
+ * tanto alzado y combinación), con el resto de la entrada igual. Cada cifra es del motor; una opción
+ * que el motor no puede calcular (por ejemplo, la mixta con menos de dos años de demora) lleva su
+ * mensaje.
+ */
+export function compararOpcionesDemora(
+  motor: Motor,
+  entrada: EntradaJubilacion,
+): readonly ResultadoOpcionDemora[] {
+  return OPCIONES_DEMORA.map((opcion): ResultadoOpcionDemora => {
+    const r = motor.jubilacion({
+      ...entrada,
+      modalidad: 'demorada',
+      opciones: { ...entrada.opciones, demora: { opcion } },
+    });
+    if (!r.ok) return { opcion, ok: false, mensaje: r.error.mensaje, error: r.error };
+    const d = r.detalle;
+    if (!d.cumpleRequisitos) return { opcion, ok: false, mensaje: 'No se cumplen los requisitos.' };
+    return {
+      opcion,
+      ok: true,
+      pensionMensual: d.pensionMensual,
+      pensionAnual: d.pensionAnual,
+      porcentaje: d.porcentaje,
+      pagoUnico: d.pagoUnicoDemora,
+      cantidadAnual: d.cantidadAnualDemora,
+    };
+  });
 }

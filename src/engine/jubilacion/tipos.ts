@@ -95,6 +95,20 @@ export interface LecturasAbiertas {
    * aplica comparación (el cálculo es el del párrafo 2.º del art. 210.3 con los cuadros de la DT 34.ª).
    */
   readonly salvaguardaDT34: 'A' | 'B';
+  /**
+   * Jubilación parcial (art. 215 TRLGSS y art. 12.1 del RD 1131/2002): el límite de la pensión máxima
+   * se aplica a la pensión que correspondería a jornada completa y después se reduce por el porcentaje
+   * de reducción de jornada (`antes-de-reducir`), o se aplica a la pensión parcial ya reducida
+   * (`despues-de-reducir`).
+   */
+  readonly maximaEnParcial: 'antes-de-reducir' | 'despues-de-reducir';
+  /**
+   * Jubilación parcial: cuantía mínima que se prorratea con la reducción de jornada. El art. 12.1 del
+   * RD 1131/2002 habla de la pensión mínima «para los jubilados mayores de sesenta y cinco años»: con
+   * `segun-edad` se usa la mínima de la edad de la persona (menor de 65 años con relevo); con
+   * `siempre-mayores-de-65`, la de los mayores de 65 años en todos los casos.
+   */
+  readonly minimaParcial: 'segun-edad' | 'siempre-mayores-de-65';
 }
 
 export const LECTURAS_POR_DEFECTO: LecturasAbiertas =
@@ -149,6 +163,12 @@ export interface OpcionesJubilacion {
     readonly conRelevo: boolean;
     readonly antiguedadEmpresaMeses?: number;
     readonly discapacidad33?: boolean;
+    /**
+     * La reducción indicada es la del primer año. Con relevo y una anticipación de más de dos años
+     * respecto de la edad ordinaria, ese año la reducción debe estar entre el 20 y el 33 % (art.
+     * 215.2.c, párrafo 2.º). Sin este indicador se exige el margen general (25 a 75 %).
+     */
+    readonly tramoPrimerAnio?: boolean;
   };
   /** Meses de demanda de empleo inmediatamente anteriores a la solicitud (involuntaria). */
   readonly mesesDemandanteEmpleo?: number;

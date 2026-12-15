@@ -10,8 +10,10 @@ import type {
   ComparativaModalidad,
   EfectoTope,
   ModalidadSimulada,
+  ResultadoOpcionDemora,
 } from '../../engine/comparar-modalidad';
 import type { ResultadoComparativa } from '../../engine/comparar-modalidad';
+import type { OpcionDemora } from '../../engine/jubilacion/tipos';
 import type { ResultadoOk } from '../../engine/fachada';
 import {
   formatearDuracion,
@@ -25,8 +27,10 @@ import { traducirError } from './errores';
 import { nombreModalidad } from './modalidad';
 import { FRASE_DT34 } from './presentador';
 import { MESES } from './textos';
+import { TEXTOS_MODALIDAD } from './textos-modalidad';
 
 export type ModalidadConModelo = Exclude<ModalidadSimulada, 'ordinaria'>;
+type ModalidadConCurva = Exclude<ModalidadConModelo, 'parcial'>;
 
 const euros = (v: number): string => formatearEuros(v, { decimales: 2 });
 const eurosMes = (v: number): string => `${euros(v)} al mes`;
@@ -74,6 +78,15 @@ export interface PuntoGrafico {
   readonly ordinaria: boolean;
 }
 
+/** Fila de la tabla de las formas de cobrar el complemento por demora (texto ya formateado). */
+export interface FilaOpcionDemora {
+  readonly forma: string;
+  readonly pension: string;
+  readonly porcentaje: string;
+  readonly pagoUnico: string;
+  readonly cantidadAnual: string;
+}
+
 export interface ModeloModalidad {
   readonly modalidad: ModalidadConModelo;
   readonly titulo: string;
@@ -84,6 +97,12 @@ export interface ModeloModalidad {
   /** Cuánto cambia la pensión y por qué: meses, coeficiente o porcentaje adicional y su base legal. */
   readonly aplicado: readonly CifraModalidad[];
   readonly efecto?: { readonly filas: readonly FilaEfecto[] };
+  /** Demora: las tres formas de cobrar el complemento, con la elegida señalada. */
+  readonly opcionesDemora?: {
+    readonly filas: readonly FilaOpcionDemora[];
+    /** Aviso de la lectura propia de la combinada, si esa forma se muestra. */
+    readonly lectura?: string;
+  };
   readonly tope?: string;
   readonly dt34?: {
     readonly frase: string;
@@ -103,6 +122,7 @@ const TITULOS: Record<ModalidadConModelo, string> = {
   'anticipada-involuntaria': 'Jubilación anticipada por causa no imputable',
   'anticipada-voluntaria': 'Jubilación anticipada voluntaria',
   demorada: 'Jubilación demorada',
+  parcial: 'Jubilación parcial',
 };
 
 const plural = (n: number, uno: string, varios: string): string =>
@@ -117,13 +137,14 @@ export function porQueNoSeCumple(
   q: Requisito,
   requisitos: readonly Requisito[],
   modalidad: ModalidadSimulada,
+  anticipoParcial?: number,
 ): string {
   switch (q.id) {
     case 'anticipacion':
       return 'la fecha elegida no es anterior a la edad ordinaria de jubilación';
     case 'edad': {
       if (q.unidad === 'meses de margen') {
-        const anticipo = valorDe(requisitos, 'anticipacion')?.valor ?? 0;
+        const anticipo = valorDe(requisitos, 'anticipacion')?.valor ?? anticipoParcial ?? 0;
         return `se anticipan ${dur(anticipo)} y el máximo de la modalidad es ${dur(anticipo + q.valor)}`;
       }
       if (modalidad === 'demorada') {
@@ -136,6 +157,10 @@ export function porQueNoSeCumple(
     case 'periodo-previo':
     case 'cotizacion-efectiva':
       return `se acreditan ${dur(q.valor)} y se exigen ${dur(q.exigido)}`;
+    case 'antiguedad-empresa':
+      return `se acreditan ${dur(q.valor)} de antigüedad en la empresa y se exigen ${dur(q.exigido)}`;
+    case 'reduccion-jornada':
+      return `la reducción de jornada indicada es del ${pct(q.valor)}`;
     case 'demandante-empleo':
       return `se acreditan ${dur(q.valor)} de inscripción como demandante de empleo y se exigen ${dur(q.exigido)}`;
     case 'causa-cese':
@@ -152,10 +177,15 @@ export function porQueNoSeCumple(
 function incumplidos(
   requisitos: readonly Requisito[],
   modalidad: ModalidadSimulada,
+  pasos: readonly Paso[],
 ): readonly string[] {
+  const anticipo = pasos.find((p) => p.id === 'parcial-anticipacion')?.valor;
   return requisitos
     .filter((q) => !q.cumple)
-    .map((q) => `${q.descripcion}: ${porQueNoSeCumple(q, requisitos, modalidad)} (${q.articulo}).`);
+    .map(
+      (q) =>
+        `${q.descripcion}: ${porQueNoSeCumple(q, requisitos, modalidad, typeof anticipo === 'number' ? anticipo : undefined)} (${q.articulo}).`,
+    );
 }
 
 const pasoDe = (pasos: readonly Paso[], id: string): Paso | undefined =>
@@ -192,6 +222,49 @@ function aplicado(
         etiqueta: 'Cantidad anual por el porcentaje adicional que no cabe bajo el límite',
         valor: euros(anual.valor),
         detalle: `Base legal: ${anual.articulo}`,
+      });
+    }
+    const mixta = pasoDe(pasos, 'demora-mixta');
+    if (mixta && typeof mixta.valor === 'number') {
+      cifras.push({
+        etiqueta: 'Porcentaje adicional de la parte que se cobra como porcentaje',
+        valor: pct(mixta.valor),
+        detalle: `Base legal: ${mixta.articulo}`,
+      });
+    }
+    const unico = pasoDe(pasos, 'demora-pago-unico') ?? mixta;
+    if (unico && d.pagoUnicoDemora > 0) {
+      cifras.push({
+        etiqueta: 'Cantidad a tanto alzado (pago único)',
+        valor: euros(d.pagoUnicoDemora),
+        detalle: `Base legal: ${unico.articulo}${unico.id === 'demora-mixta' ? '; art. 210.2.b) TRLGSS' : ''}`,
+      });
+    }
+    return cifras;
+  }
+  if (modalidad === 'parcial') {
+    const reduccion = valorDe(d.requisitos, 'reduccion-jornada');
+    const completa = pasoDe(pasos, 'parcial-pension-jornada-completa');
+    const anticipoParcial = pasoDe(pasos, 'parcial-anticipacion');
+    if (reduccion) {
+      cifras.push({
+        etiqueta: 'Reducción de la jornada de trabajo',
+        valor: pct(reduccion.valor),
+        detalle: `Base legal: ${reduccion.articulo}`,
+      });
+    }
+    if (completa && typeof completa.valor === 'number') {
+      cifras.push({
+        etiqueta: 'Pensión que correspondería a jornada completa',
+        valor: eurosMes(completa.valor),
+        detalle: `Sin coeficiente reductor por edad. Base legal: ${completa.articulo}`,
+      });
+    }
+    if (anticipoParcial && typeof anticipoParcial.valor === 'number' && anticipoParcial.valor > 0) {
+      cifras.push({
+        etiqueta: 'Adelanto respecto de la edad ordinaria',
+        valor: dur(anticipoParcial.valor),
+        detalle: `Base legal: ${anticipoParcial.articulo}`,
       });
     }
     return cifras;
@@ -259,7 +332,7 @@ function efectoDe(
   return { filas };
 }
 
-function curvaDe(modalidad: ModalidadConModelo, c: ComparativaModalidad): ModeloModalidad['curva'] {
+function curvaDe(modalidad: ModalidadConCurva, c: ComparativaModalidad): ModeloModalidad['curva'] {
   const base = c.ordinaria.pensionMensual;
   const filas: FilaCurva[] = c.puntos.map((p) => ({
     edad: dur(p.edadMeses),
@@ -278,6 +351,38 @@ function curvaDe(modalidad: ModalidadConModelo, c: ComparativaModalidad): Modelo
   return { filas, puntos };
 }
 
+function opcionesDemoraDe(
+  opciones: readonly ResultadoOpcionDemora[],
+  elegida: OpcionDemora,
+): NonNullable<ModeloModalidad['opcionesDemora']> {
+  const T = TEXTOS_MODALIDAD;
+  const filas = opciones.map((o): FilaOpcionDemora => {
+    const forma =
+      o.opcion === elegida
+        ? `${T.demoraOpciones[o.opcion]} (${T.demoraOpcionesElegida})`
+        : T.demoraOpciones[o.opcion];
+    if (!o.ok) {
+      const motivo = o.error ? traducirError(o.error, 'jubilacion').mensaje : o.mensaje;
+      return {
+        forma,
+        pension: `${T.demoraOpcionesNoDisponible}: ${motivo}`,
+        porcentaje: '—',
+        pagoUnico: '—',
+        cantidadAnual: '—',
+      };
+    }
+    return {
+      forma,
+      pension: eurosMes(o.pensionMensual),
+      porcentaje: pct(o.porcentaje),
+      pagoUnico: o.pagoUnico > 0 ? euros(o.pagoUnico) : '—',
+      cantidadAnual: o.cantidadAnual > 0 ? euros(o.cantidadAnual) : '—',
+    };
+  });
+  const hayMixta = opciones.some((o) => o.opcion === 'mixta' && o.ok);
+  return { filas, ...(hayMixta ? { lectura: T.demoraMixtaLectura } : {}) };
+}
+
 export interface ArgumentosModalidad {
   readonly modalidad: ModalidadConModelo;
   readonly resultado: ResultadoOk<'jubilacion'>;
@@ -286,11 +391,15 @@ export interface ArgumentosModalidad {
   readonly tope: EfectoTope | undefined;
   /** Solo en la anticipada voluntaria por encima de la máxima. */
   readonly dosLecturasDT34: DosLecturasDT34 | undefined;
+  /** Solo en la demora: las tres formas de cobrar el complemento y la elegida. */
+  readonly opcionesDemora?: readonly ResultadoOpcionDemora[] | undefined;
+  readonly opcionDemora?: OpcionDemora | undefined;
 }
 
 /** Modelo de vista del bloque de la modalidad (anticipada o demora) junto al resultado. */
 export function presentarModalidad(a: ArgumentosModalidad): ModeloModalidad {
-  const { modalidad, resultado, comparativa, tope, dosLecturasDT34 } = a;
+  const { modalidad, resultado, comparativa, tope, dosLecturasDT34, opcionesDemora, opcionDemora } =
+    a;
   const d = resultado.detalle;
   const sinDerecho = !d.cumpleRequisitos;
   let efecto: ModeloModalidad['efecto'];
@@ -298,7 +407,7 @@ export function presentarModalidad(a: ArgumentosModalidad): ModeloModalidad {
   let sinComparacion: string | undefined;
   if (comparativa?.ok === true) {
     if (!sinDerecho) efecto = efectoDe(modalidad, comparativa.comparativa, resultado);
-    curva = curvaDe(modalidad, comparativa.comparativa);
+    if (modalidad !== 'parcial') curva = curvaDe(modalidad, comparativa.comparativa);
   } else if (comparativa?.ok === false) {
     sinComparacion = comparativa.error
       ? traducirError(comparativa.error, 'jubilacion').mensaje
@@ -322,9 +431,12 @@ export function presentarModalidad(a: ArgumentosModalidad): ModeloModalidad {
     modalidad,
     titulo: TITULOS[modalidad],
     frase: `Pensión inicial de ${nombreModalidad(modalidad)} a la edad elegida, frente a la jubilación ordinaria a la edad ordinaria.`,
-    incumplidos: incumplidos(d.requisitos, modalidad),
+    incumplidos: incumplidos(d.requisitos, modalidad, resultado.prestaciones[0]?.pasos ?? d.pasos),
     aplicado: sinDerecho ? [] : aplicado(modalidad, resultado),
     ...(efecto === undefined ? {} : { efecto }),
+    ...(opcionesDemora === undefined || opcionesDemora.length === 0
+      ? {}
+      : { opcionesDemora: opcionesDemoraDe(opcionesDemora, opcionDemora ?? 'porcentaje') }),
     ...(tope === undefined || tope.diferencia < 0.005
       ? {}
       : {

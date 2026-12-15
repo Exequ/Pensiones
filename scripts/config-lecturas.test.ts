@@ -69,10 +69,14 @@ describe('configuración única de las lecturas abiertas', () => {
   });
 
   it('las lecturas no pendientes llevan motivo, expuesto por el registro; las pendientes, no (salvo la que documenta una decisión de Sergio)', () => {
-    // Una lectura pendiente puede llevar motivo si hay una decisión que documentar: hoy, ninguna.
+    // Una lectura pendiente puede llevar motivo si hay una decisión que documentar: hoy, las dos de la
+    // jubilación parcial (Fase RS2, 15-12-2026), cuyo valor por defecto conserva el comportamiento anterior.
     // Desde el 16-11-2026 solo queda pendiente la salvaguarda de la DT 34.ª (jubilacion.salvaguardaDT34, nueva
     // en la Revisión 3 del motor); las lagunas del accidente no laboral pasaron a provisional.
-    const pendientesConMotivo: string[] = [];
+    const pendientesConMotivo: string[] = [
+      'jubilacion.maximaEnParcial',
+      'jubilacion.minimaParcial',
+    ];
     for (const l of LECTURAS_ABIERTAS) {
       if (l.estado === 'pendiente' && !pendientesConMotivo.includes(l.id))
         expect(l.motivo, l.id).toBeNull();
@@ -84,8 +88,10 @@ describe('configuración única de las lecturas abiertas', () => {
     // Cuarta tanda (19-11-2026): el redondeo de la edad de la carencia pasa de provisional a decidida.
     expect(estados.filter((e) => e === 'decidida')).toHaveLength(18);
     expect(estados.filter((e) => e === 'provisional')).toHaveLength(10);
-    expect(estados.filter((e) => e === 'pendiente')).toHaveLength(1);
+    expect(estados.filter((e) => e === 'pendiente')).toHaveLength(3);
     expect(lecturaPorId('jubilacion.salvaguardaDT34')?.estado).toBe('pendiente');
+    expect(lecturaPorId('jubilacion.maximaEnParcial')?.estado).toBe('pendiente');
+    expect(lecturaPorId('jubilacion.minimaParcial')?.estado).toBe('pendiente');
     expect(lecturaPorId('jubilacion.interpolacionIPC')?.estado).toBe('decidida');
     expect(lecturaPorId('incapacidad.lagunasAccidenteNoLaboral')?.estado).toBe('provisional');
   });
