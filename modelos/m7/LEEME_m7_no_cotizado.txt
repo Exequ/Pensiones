@@ -1,0 +1,19 @@
+LEEME de la ejecución de M7 · no cotizado (2026-12-15)
+
+Commit del repositorio en la ejecución: e1b6b8dc8c1552ea8da98f23c73d809d44c76415 (más los cambios sin confirmar de la rama de la fase RN).
+Aplicación de M7 (m7_cobrado_cotizado.py, sin cambios en sus resultados) a una pregunta nueva: cuánto dinero no cotizado recibe cada persona tipo, frente a una pensión no contributiva.
+
+PARÁMETROS
+- Generación de 1961 (cohorte de M7), mortalidad INE de la generación, sin viudedad ni complemento a mínimos (las filas de la medida principal de m7_resultados.csv).
+- Tipos de descuento reales: 0%, 1%, 2% [CONSULTA S8].
+- Importe no cotizado = valor actual de las pensiones de jubilación − valor actual de lo cotizado, ambos a la edad de jubilación (vp_jub_i − vc_jub_i de m7_resultados.csv). Con el tipo imputable, lo cotizado es la parte del tipo de contingencias comunes imputada a la jubilación (reparto propio de M7, ninguna norma lo fija); con el tipo total, todo el tipo de contingencias comunes de empresa y trabajador.
+- Pensión no contributiva: importe anual íntegro de 2026 (8803.2 euros al año, 14 pagas; https://www.boe.es/buscar/doc.php?id=BOE-A-2026-6977), constante en euros de 2026. Su valor actual a la edad de jubilación es ese importe por el mismo factor de renta vitalicia prepagable (ä) y la misma mortalidad de la generación que usa la persona tipo de su sexo. No se aplican requisitos de rentas, residencia ni grado de discapacidad: es el importe íntegro. Quien la cobra no ha cotizado nada, de modo que todo lo que cobra es dinero no cotizado.
+- Factor ä a la edad de jubilación (hombres, mujeres): 0%: 21.614449, 25.459744; 1%: 19.194887, 22.274214; 2%: 17.185252, 19.675397.
+
+SALIDA: m7_no_cotizado.csv (36 filas: persona × sexo × tipo de cotización × tipo de descuento).
+
+FICHEROS USADOS (SHA-256, 16 primeros caracteres)
+- modelos/m7/m7_resultados.csv  8ddaeb4aa36f94ac
+- data/parametros/pnc-importe-anual.json  633f63597ad01eec
+- data/demografia/mortalidad-ine.csv  481738d26bab096f
+- data/demografia/proyecciones-mortalidad.csv  a60bf6d8debf0d28

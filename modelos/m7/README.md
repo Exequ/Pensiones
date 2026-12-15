@@ -26,6 +26,7 @@ Fuente de verdad: `M7_especificacion.md` (versión 1). Texto para el lector: `M7
 | `m7b_sensibilidad_g.csv`, `m7b_carrera_2001.csv`, `m7b_concordancia_m5.csv` | M7b: la cohorte de 2001 con g = 0, 1 y 2 %; la carrera proyectada (base por año, tipos); la misma carrera con M5 v2 y con el motor (pensión y tasas de reposición) |
 | `m7b_parametros_futuros.json`, `m7b_motor_entrada.json`, `m7b_pension_inicial_motor.csv`, `m7b_g0_*`, `m7b_g2_*`, `m7b_m5_*` | M7b: base máxima y pensión máxima de 2025 a 2066 según el motor (`scripts/m7b-parametros-futuros.ts`) y entradas y salidas del motor (pensiones en euros corrientes del año de jubilación) |
 | `LEEME_m7b.txt` | M7b: parámetros de la ejecución, tratamiento de lo que falta, concordancia con M5 y huellas de los ficheros |
+| `m7_no_cotizado.py`, `m7_no_cotizado.csv`, `LEEME_m7_no_cotizado.txt`, `test_m7_no_cotizado.py` | Fase RN: para la cohorte de 1961, el importe no cotizado (valor actual de las pensiones menos valor actual de lo cotizado, a la jubilación) de cada persona tipo y sexo, con el tipo imputable y el total y tres tipos de descuento, frente al valor actual de una pensión no contributiva del importe de 2026 con el mismo factor de renta y la misma mortalidad. Solo lee `m7_resultados.csv`; no cambia ninguna salida de M7 |
 
 ## Ejecución
 
@@ -39,6 +40,8 @@ python -m pytest -q test_m7.py
 python m7b_cohorte2001.py                  # M7b: regenera los parámetros y las pensiones del motor y las salidas m7b_*
 python m7b_cohorte2001.py --sin-motor      # M7b con los ficheros del motor guardados
 python m7_ref_excel.py                     # comprobación del Excel (script de referencia)
+python m7_no_cotizado.py                   # RN: dinero no cotizado frente a la PNC (lee m7_resultados.csv)
+python -m pytest -q test_m7_no_cotizado.py
 ```
 
 ## Dependencias
