@@ -9,6 +9,7 @@ import {
 } from '../../engine/contador-gasto';
 import { formatearEuros, formatearNumero } from '../../engine/formato';
 import { datosContador, type Partida } from './datos-contador';
+import { Rodillo } from './Rodillo';
 import { useAhora } from './useAhora';
 import './ContadorGasto.css';
 
@@ -18,18 +19,31 @@ import './ContadorGasto.css';
  * una. Pensiones, Sanidad y Educación van siempre las primeras y a la vista, también en móvil.
  *
  * Accesibilidad: la cifra que cambia no la lee el lector de pantalla (`aria-hidden`, sin región
- * `aria-live`); al lado va el ritmo en texto estático. Se detiene con la pestaña oculta y con
- * movimiento reducido se actualiza cada diez segundos (`useAhora`). Texto sin cifras escritas a mano.
+ * `aria-live`); al lado va el ritmo en texto estático. Se actualiza cada cinco segundos con los dígitos
+ * rodando (`Rodillo`); se detiene con la pestaña oculta (al volver salta al valor actual sin animar) y
+ * con movimiento reducido cambia directo cada diez segundos (`useAhora`). Texto sin cifras escritas a mano.
  */
-function FilaPartida({ partida, ahora }: { readonly partida: Partida; readonly ahora: number }) {
+function FilaPartida({
+  partida,
+  ahora,
+  animar,
+}: {
+  readonly partida: Partida;
+  readonly ahora: number;
+  readonly animar: boolean;
+}) {
   const ritmo = eurosPorSegundo(partida.gastoAnualMillones, partida.anio);
   const acumulado = gastoDesdeInicioDeMes(partida.gastoAnualMillones, partida.anio, ahora);
   return (
     <li className="contador-partida" data-partida={partida.id}>
       <h3 className="contador-nombre">{partida.nombre}</h3>
-      <p className="contador-cifra" aria-hidden="true" data-contador={partida.id}>
-        {formatearEuros(Math.floor(acumulado))}
-      </p>
+      <Rodillo
+        className="contador-cifra"
+        aria-hidden="true"
+        data-contador={partida.id}
+        texto={formatearEuros(Math.floor(acumulado))}
+        animar={animar}
+      />
       <p className="contador-ritmo">
         {formatearNumero(ritmo, { decimales: 0 })} euros por segundo, al ritmo de {partida.anio}
       </p>
@@ -39,7 +53,7 @@ function FilaPartida({ partida, ahora }: { readonly partida: Partida; readonly a
 }
 
 export default function ContadorGasto() {
-  const ahora = useAhora();
+  const { ahora, animar } = useAhora();
   const d = datosContador();
   const porId = (id: Partida['id']): Partida => {
     const p = d.partidas.find((x) => x.id === id);
@@ -72,7 +86,7 @@ export default function ContadorGasto() {
 
       <ul className="contador-partidas">
         {d.partidas.map((p) => (
-          <FilaPartida key={p.id} partida={p} ahora={ahora} />
+          <FilaPartida key={p.id} partida={p} ahora={ahora} animar={animar} />
         ))}
       </ul>
 
@@ -175,6 +189,9 @@ export default function ContadorGasto() {
         <h3>I+D</h3>
         <p>
           {`Suma de las subfunciones de I+D de la COFOG (${d.subfuncionesIdi.map((s) => s.codigo).join(', ')}), del año ${String(idi.anio)}.`}
+        </p>
+        <p>
+          {`Las filas se solapan y no se suman: la I+D incluye la I+D en sanidad (${formatearNumero(d.idiEnOtrasPartidas.sanidad, { decimales: 0 })} millones de euros), en educación (${formatearNumero(d.idiEnOtrasPartidas.educacion, { decimales: 0 })}) y en defensa (${formatearNumero(d.idiEnOtrasPartidas.defensa, { decimales: 0 })}), que ya están dentro de esas tres partidas, y la investigación básica (${formatearNumero(d.idiEnOtrasPartidas.basica, { decimales: 0 })}). Importes de ${String(d.idiEnOtrasPartidas.anio)}.`}
         </p>
         <SourceLine datos={idi.datos} titulo="Definición de I+D" />
 

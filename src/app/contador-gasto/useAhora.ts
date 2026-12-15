@@ -1,8 +1,8 @@
 import { useEffect, useState } from 'react';
 
 const CONSULTA_MOVIMIENTO_REDUCIDO = '(prefers-reduced-motion: reduce)';
-/** Cada cuánto se actualiza el contador (ms): cada segundo; cada diez con movimiento reducido. */
-export const INTERVALO_NORMAL_MS = 1000;
+/** Cada cuánto se actualiza el contador (ms): cada cinco segundos; cada diez con movimiento reducido. */
+export const INTERVALO_NORMAL_MS = 5000;
 export const INTERVALO_REDUCIDO_MS = 10_000;
 
 function prefiereMovimientoReducido(): boolean {
@@ -12,14 +12,21 @@ function prefiereMovimientoReducido(): boolean {
   );
 }
 
+/** Intervalo de actualización según la preferencia de movimiento (ms). */
+export function intervaloActualizacion(reducido: boolean): number {
+  return reducido ? INTERVALO_REDUCIDO_MS : INTERVALO_NORMAL_MS;
+}
+
 /**
- * Instante actual (ms desde la época) que se actualiza con un intervalo: cada segundo, o cada diez si
- * la persona prefiere movimiento reducido. Se detiene mientras la pestaña no es visible y, al volver,
- * recalcula el instante al momento (el valor sale del reloj, no de sumar ticks, así que no se
- * desfasa).
+ * Instante actual (ms desde la época) que se actualiza con un intervalo: cada cinco segundos, o cada
+ * diez si la persona prefiere movimiento reducido. Se detiene mientras la pestaña no es visible y, al
+ * volver, recalcula el instante al momento (el valor sale del reloj, no de sumar ticks, así que no se
+ * desfasa). `animar` es verdadero solo en las actualizaciones del intervalo con movimiento normal: el
+ * primer pintado, el regreso a la pestaña y el movimiento reducido cambian la cifra directamente.
  */
-export function useAhora(): number {
+export function useAhora(): { readonly ahora: number; readonly animar: boolean } {
   const [ahora, setAhora] = useState(() => Date.now());
+  const [animar, setAnimar] = useState(false);
   const [reducido, setReducido] = useState(prefiereMovimientoReducido);
 
   useEffect(() => {
@@ -35,7 +42,7 @@ export function useAhora(): number {
   }, []);
 
   useEffect(() => {
-    const intervalo = reducido ? INTERVALO_REDUCIDO_MS : INTERVALO_NORMAL_MS;
+    const intervalo = intervaloActualizacion(reducido);
     let temporizador: number | undefined;
     const parar = (): void => {
       if (temporizador !== undefined) window.clearInterval(temporizador);
@@ -43,8 +50,10 @@ export function useAhora(): number {
     };
     const arrancar = (): void => {
       parar();
+      setAnimar(false);
       setAhora(Date.now());
       temporizador = window.setInterval(() => {
+        setAnimar(!reducido);
         setAhora(Date.now());
       }, intervalo);
     };
@@ -60,5 +69,5 @@ export function useAhora(): number {
     };
   }, [reducido]);
 
-  return ahora;
+  return { ahora, animar };
 }

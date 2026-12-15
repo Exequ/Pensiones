@@ -56,6 +56,62 @@
   overflow-wrap: anywhere;
 }
 
+/* Cifra tipo cuentakilómetros (fase RCG2): cada dígito es una tira 0-9 dentro de una ventana de una
+   línea. El giro lo hace la API de animaciones web (Rodillo.tsx), no CSS; aquí solo la posición final. */
+.rodillo-ventana {
+  display: inline-block;
+  height: 1lh;
+  overflow: hidden;
+  vertical-align: top;
+}
+
+.rodillo-tira {
+  display: flex;
+  flex-direction: column;
+}
+
+.rodillo-cifra {
+  display: block;
+  height: 1lh;
+}
+
+.rodillo-fijo {
+  display: inline-block;
+  vertical-align: top;
+  white-space: pre;
+}
+
+.rodillo-d0 {
+  transform: translateY(0);
+}
+.rodillo-d1 {
+  transform: translateY(-1lh);
+}
+.rodillo-d2 {
+  transform: translateY(-2lh);
+}
+.rodillo-d3 {
+  transform: translateY(-3lh);
+}
+.rodillo-d4 {
+  transform: translateY(-4lh);
+}
+.rodillo-d5 {
+  transform: translateY(-5lh);
+}
+.rodillo-d6 {
+  transform: translateY(-6lh);
+}
+.rodillo-d7 {
+  transform: translateY(-7lh);
+}
+.rodillo-d8 {
+  transform: translateY(-8lh);
+}
+.rodillo-d9 {
+  transform: translateY(-9lh);
+}
+
 .contador-ritmo {
   font-family: var(--fuente-interfaz);
   font-size: var(--texto-etiqueta);
