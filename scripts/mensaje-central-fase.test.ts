@@ -14,3 +14,12 @@ describe('fase RM: bloque «Lo esencial» de la portada', () => {
     },
   );
 });
+
+describe('fase RCG: contador de gasto público de la portada', () => {
+  it.each(['src/app/contador-gasto/ContadorGasto.tsx'])(
+    'no escribe cifras a mano en los textos visibles de %s',
+    (ruta) => {
+      expect(textosConCifras(ruta)).toEqual([]);
+    },
+  );
+});
