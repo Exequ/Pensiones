@@ -58,3 +58,13 @@ export const FICHEROS_BRECHA = [
   'data/sistema/clases-pasivas-estado.json',
   'data/normativa/trlgss-financiacion.json',
 ] as const;
+
+/**
+ * Ficheros de /data de la tarjeta «Las pensiones sirven para ayudar a los más necesitados»
+ * (`datos-necesitados.ts`; fase RN): el dinero no cotizado de M7 y el importe de la pensión no
+ * contributiva. El gasto en pensiones llega por `datos-brecha.ts`.
+ */
+export const FICHEROS_NECESITADOS = [
+  'data/proyecciones/m7-no-cotizado.json',
+  'data/parametros/pnc-importe-anual.json',
+] as const;

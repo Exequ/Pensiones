@@ -70,12 +70,13 @@ parámetros del LEEME (año de los euros, viudedad y su variante), cada uno con 
 `docs/DECISIONES_ACTUARIALES.md`, A10). La prueba `scripts/proyecciones-m7.test.ts` comprueba la huella
 y cada celda frente al CSV.
 
-| id                   | CSV de origen                        | Contenido                                                                    |
-| -------------------- | ------------------------------------ | ---------------------------------------------------------------------------- |
-| `m7-resultados`      | `m7/m7_resultados.csv`               | Columnas que usa la página: TIR, cocientes con tres descuentos, pensión, e65 |
-| `m7-resumen`         | `m7/m7_resumen.csv`                  | Resumen de la medida principal (persona, sexo, tipo)                         |
-| `m7-variantes`       | `m7/m7_variantes.csv`                | Complemento a mínimos, viudedad del porcentaje alto, mortalidad, tipo tema 9 |
-| `m7-contraste-fdea`  | `m7/m7_contraste_fdea_publicado.csv` | Cocientes de M7 con los tipos de descuento de Devesa et al. (2025)           |
-| `m7-contraste-tema9` | `m7/m7_contraste_tema9_nominal.csv`  | TIR nominal publicada y de M7 con la misma configuración, con la tolerancia  |
-| `m7b-resumen`        | `m7/m7b_resumen.csv`                 | Cohorte de 2001 (alta en 2026) frente a 1961: 12 filas, con y sin MEI        |
-| `m7b-sensibilidad-g` | `m7/m7b_sensibilidad_g.csv`          | Cohorte de 2001 con crecimiento real del 0, 1 y 2 %                          |
+| id                   | CSV de origen                        | Contenido                                                                                        |
+| -------------------- | ------------------------------------ | ------------------------------------------------------------------------------------------------ |
+| `m7-resultados`      | `m7/m7_resultados.csv`               | Columnas que usa la página: TIR, cocientes con tres descuentos, pensión, e65                     |
+| `m7-resumen`         | `m7/m7_resumen.csv`                  | Resumen de la medida principal (persona, sexo, tipo)                                             |
+| `m7-variantes`       | `m7/m7_variantes.csv`                | Complemento a mínimos, viudedad del porcentaje alto, mortalidad, tipo tema 9                     |
+| `m7-contraste-fdea`  | `m7/m7_contraste_fdea_publicado.csv` | Cocientes de M7 con los tipos de descuento de Devesa et al. (2025)                               |
+| `m7-contraste-tema9` | `m7/m7_contraste_tema9_nominal.csv`  | TIR nominal publicada y de M7 con la misma configuración, con la tolerancia                      |
+| `m7b-resumen`        | `m7/m7b_resumen.csv`                 | Cohorte de 2001 (alta en 2026) frente a 1961: 12 filas, con y sin MEI                            |
+| `m7b-sensibilidad-g` | `m7/m7b_sensibilidad_g.csv`          | Cohorte de 2001 con crecimiento real del 0, 1 y 2 %                                              |
+| `m7-no-cotizado`     | `m7/m7_no_cotizado.csv`              | Fase RN: dinero no cotizado de la cohorte de 1961 frente a la pensión no contributiva (36 filas) |

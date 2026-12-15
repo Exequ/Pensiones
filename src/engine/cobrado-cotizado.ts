@@ -59,7 +59,7 @@ export interface FilaM7 {
   readonly tirApriori: number;
 }
 
-function deTabla(
+export function deTabla(
   columnas: readonly { readonly id: string }[],
   fila: readonly Celda[],
 ): (id: string) => Celda {
@@ -72,12 +72,12 @@ function deTabla(
   };
 }
 
-function num(v: Celda, id: string): number {
+export function num(v: Celda, id: string): number {
   if (typeof v !== 'number') throw new Error(`La columna «${id}» debe ser numérica`);
   return v;
 }
 
-function uno<T extends string>(lista: readonly T[], v: Celda, id: string): T {
+export function uno<T extends string>(lista: readonly T[], v: Celda, id: string): T {
   const encontrado = lista.find((x) => x === v);
   if (encontrado === undefined) throw new Error(`Valor no admitido en «${id}»: ${String(v)}`);
   return encontrado;

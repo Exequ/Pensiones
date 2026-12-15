@@ -20,6 +20,7 @@ import {
   FICHEROS_GARVEY,
   FICHEROS_JUBILADOS,
   FICHEROS_MITOS,
+  FICHEROS_NECESITADOS,
   FICHEROS_POBREZA,
 } from '../src/modules/mitos-y-realidades/ficheros.ts';
 import { SECCIONES } from '../src/modules/secciones.ts';
@@ -51,7 +52,7 @@ describe('procedencia de los ficheros que usa la página', () => {
   it('el catálogo de afirmaciones se valida con su esquema', () => {
     expect(
       ArchivoMitos.parse(JSON.parse(leer('data/mitos/afirmaciones-circulantes.json'))).mitos,
-    ).toHaveLength(13);
+    ).toHaveLength(14);
   });
 
   const importesDeData = (ruta: string) =>
@@ -66,6 +67,7 @@ describe('procedencia de los ficheros que usa la página', () => {
           '/datos-garvey.ts',
           '/datos-jubilados.ts',
           '/datos-brecha.ts',
+          '/datos-necesitados.ts',
         ].some((f) => ruta.endsWith(f))
       )
         continue;
@@ -110,6 +112,21 @@ describe('procedencia de los ficheros que usa la página', () => {
     }
   });
 
+  it('datos-necesitados.ts importa exactamente los ficheros que declara, con fuente, fecha y confianza', () => {
+    const importados = importesDeData(`${DIR}/datos-necesitados.ts`)
+      .map((r) => r.replace(/^(\.\.\/)+/, ''))
+      .sort();
+    expect(importados).toEqual([...FICHEROS_NECESITADOS].sort());
+    const m7 = ArchivoSalidaM7.parse(JSON.parse(leer('data/proyecciones/m7-no-cotizado.json')));
+    expect(m7.source.url).toMatch(/^https:\/\//);
+    expect(confianzas).toContain(m7.confidence);
+    const pnc = ArchivoDatos.parse(JSON.parse(leer('data/parametros/pnc-importe-anual.json')));
+    for (const e of pnc.data ?? []) {
+      expect(e.source.url, e.id).toMatch(/^https:\/\//);
+      expect(confianzas, e.id).toContain(e.confidence);
+    }
+  });
+
   it('datos-mitos.ts importa exactamente los ficheros que declara', () => {
     const importados = importesDeData(`${DIR}/datos-mitos.ts`)
       .map((r) => r.replace(/^(\.\.\/)+/, '').replace(/\?raw$/, ''))
@@ -128,6 +145,7 @@ describe('sin cifras escritas a mano en los textos de la página', () => {
       !r.endsWith('/datos-garvey.ts') &&
       !r.endsWith('/datos-jubilados.ts') &&
       !r.endsWith('/datos-brecha.ts') &&
+      !r.endsWith('/datos-necesitados.ts') &&
       !r.endsWith('/ficheros.ts') &&
       !r.endsWith('/ids-datos.ts'),
   );
@@ -208,9 +226,14 @@ describe('catálogo de afirmaciones y tarjetas', () => {
       expect(m?.revisionActuarial, id).toBe('revisada');
       expect(m?.respuestaActuarial, id).toBe(respuesta);
     }
-    // La afirmación nueva de la fase R11 («más cotizantes, sistema más sano») no está en la tanda 3.
+    // Las afirmaciones nuevas de la fase R11 («más cotizantes, sistema más sano») y de la fase RN
+    // («ayudan a los más necesitados») no están en la tanda 3.
+    const posteriores = [
+      'mas-cotizantes-sistema-mas-sano',
+      'pensiones-ayudan-a-los-mas-necesitados',
+    ];
     const pendientes = catalogo.mitos.filter(
-      (m) => m.revisionActuarial === 'pendiente' && m.id !== 'mas-cotizantes-sistema-mas-sano',
+      (m) => m.revisionActuarial === 'pendiente' && !posteriores.includes(m.id),
     );
     expect(pendientes.map((m) => m.id).sort()).toEqual(
       filas
@@ -307,7 +330,10 @@ describe('claims de la página en docs/claims-web.json', () => {
         // que son cálculos directos sobre datos ya revisados (y las de la fase RM2b: la brecha
         // contributiva, la cifra atribuida a EsadeEcPol y el reparto de las transferencias; y la de la fase RM:
         // la cobertura del resto de la brecha, identidad contable de la ejecución).
-        if (/^web-mitos-(r11|rv|rm2|rm2b|rm)-/.test(c.id) && c.revisionActuarial === 'no-requiere')
+        if (
+          /^web-mitos-(r11|rv|rm2|rm2b|rm|rn)-/.test(c.id) &&
+          c.revisionActuarial === 'no-requiere'
+        )
           continue;
         expect(c.revisionActuarial, c.id).toBe(m.revisionActuarial);
         if (m.revisionActuarial === 'revisada') {
