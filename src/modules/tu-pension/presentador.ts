@@ -14,6 +14,7 @@ import {
   formatearPorcentaje,
 } from '../../engine/formato';
 import type { ModalidadSimulada } from '../../engine/comparar-modalidad';
+import type { OpcionDemora } from '../../engine/jubilacion/tipos';
 import type { Paso, Requisito } from '../../engine/jubilacion/tipos';
 import { nombreModalidad } from './modalidad';
 import type { Sexo } from './tipos';
@@ -92,6 +93,8 @@ export interface ContextoPresentacion {
   readonly dosLecturasDT34?: DosLecturasDT34;
   /** Modalidad de jubilación (Fase RS); sin ella, la ordinaria (el resultado no cambia). */
   readonly modalidad?: ModalidadSimulada;
+  /** Forma de cobrar el complemento por demora (Fase RS2); sin ella, el porcentaje adicional. */
+  readonly demoraOpcion?: OpcionDemora;
 }
 
 /** Frase que acompaña al rango de la DT 34.ª (Ajustes actuariales 4, punto 4). */
@@ -286,7 +289,11 @@ function pasoPorcentaje(pasos: readonly Paso[], mesesCotizados: number): PasoVis
 }
 
 /** Pasos propios de la anticipada y de la demora (Fase RS), con las cifras del motor. */
-function pasosDeModalidad(pasos: readonly Paso[], modalidad: ModalidadSimulada): PasoVista[] {
+function pasosDeModalidad(
+  pasos: readonly Paso[],
+  modalidad: ModalidadSimulada,
+  pagoUnico: number,
+): PasoVista[] {
   if (modalidad === 'anticipada-involuntaria' || modalidad === 'anticipada-voluntaria') {
     const coef = paso(pasos, 'coeficiente-reductor') ?? paso(pasos, 'coeficiente-sobre-limite');
     const salvaguarda = paso(pasos, 'salvaguarda-dt34');
@@ -349,14 +356,53 @@ function pasosDeModalidad(pasos: readonly Paso[], modalidad: ModalidadSimulada):
         `La parte del porcentaje adicional que no cabe bajo el límite de la pensión máxima se abona como cantidad anual: ${euros(anual.valor)}. ${anual.detalle ?? ''}`.trim(),
       );
     }
+    const unico = paso(pasos, 'demora-pago-unico');
+    const mixta = paso(pasos, 'demora-mixta');
+    if (unico && typeof unico.valor === 'number') {
+      parrafos.push(
+        `Cantidad a tanto alzado por la demora, que se cobra una sola vez: ${euros(unico.valor)}. La pensión no lleva porcentaje adicional.`,
+      );
+    }
+    if (mixta && typeof mixta.valor === 'number') {
+      parrafos.push(
+        `Porcentaje adicional de la parte que se cobra como porcentaje: ${formatearPorcentaje(mixta.valor / 100, { decimales: 2 })}. El resto de la demora se cobra como cantidad a tanto alzado, ${euros(pagoUnico)}.`,
+      );
+    }
+    const articulo =
+      unico?.articulo ?? mixta?.articulo ?? adicional?.articulo ?? 'art. 210.2 TRLGSS';
     return parrafos.length === 0
       ? []
       : [
           {
             id: 'demora',
-            titulo: 'Porcentaje adicional por demora',
+            titulo: unico || mixta ? 'Complemento por demora' : 'Porcentaje adicional por demora',
             parrafos,
-            articulo: adicional?.articulo ?? 'art. 210.2 TRLGSS',
+            articulo,
+          },
+        ];
+  }
+  if (modalidad === 'parcial') {
+    const completa = paso(pasos, 'parcial-pension-jornada-completa');
+    const reducida = paso(pasos, 'parcial-reduccion');
+    const parrafos: string[] = [];
+    if (completa && typeof completa.valor === 'number') {
+      parrafos.push(
+        `Pensión que correspondería a jornada completa, sin coeficiente reductor por edad: ${eurosMes(completa.valor)}.`,
+      );
+    }
+    if (reducida && typeof reducida.valor === 'number') {
+      parrafos.push(
+        `La pensión parcial es la parte de esa pensión que corresponde a la reducción de jornada: ${eurosMes(reducida.valor)}.`,
+      );
+    }
+    return parrafos.length === 0
+      ? []
+      : [
+          {
+            id: 'parcial',
+            titulo: 'Pensión de la jubilación parcial',
+            parrafos,
+            articulo: reducida?.articulo ?? 'art. 215 TRLGSS',
           },
         ];
   }
@@ -445,7 +491,7 @@ export function presentarResultado(
     { etiqueta: 'Base reguladora', valor: eurosMes(d.baseReguladora) },
     {
       etiqueta:
-        mod === 'demorada'
+        mod === 'demorada' && ctx.demoraOpcion !== 'tanto-alzado'
           ? 'Porcentaje aplicable (con el porcentaje adicional)'
           : 'Porcentaje aplicable',
       valor: formatearPorcentaje(d.porcentaje / 100, { decimales: 2 }),
@@ -463,7 +509,7 @@ export function presentarResultado(
     pasoActualizacion(pasos, ctx),
     pasoLagunas(pasos, ctx),
     pasoPorcentaje(pasos, d.mesesCotizados),
-    ...pasosDeModalidad(pasos, mod),
+    ...pasosDeModalidad(pasos, mod, d.pagoUnicoDemora),
   ];
   if (cumple) {
     pasosVista.push(pasoLimites(pasos, ctx, estado), {

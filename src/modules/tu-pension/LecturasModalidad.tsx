@@ -1,3 +1,4 @@
+import type { ModalidadSimulada } from '../../engine/comparar-modalidad';
 import { Collapsible } from '../../components/Collapsible';
 import { lecturasQueIntervienenModalidad } from './intervienen';
 import type { LecturaVista } from './supuestos';
@@ -8,8 +9,14 @@ import { TEXTOS_MODALIDAD as T } from './textos-modalidad';
  * desplegable cerrado: título, estado, motivo del registro (con su fecha) y efecto en el resultado.
  * Cambiar el valor de una lectura se hace en «Supuestos y lecturas».
  */
-export function LecturasModalidad({ lecturas }: { lecturas: readonly LecturaVista[] }) {
-  const visibles = lecturasQueIntervienenModalidad(lecturas);
+export function LecturasModalidad({
+  lecturas,
+  modalidad,
+}: {
+  lecturas: readonly LecturaVista[];
+  modalidad?: ModalidadSimulada;
+}) {
+  const visibles = lecturasQueIntervienenModalidad(lecturas, modalidad);
   if (visibles.length === 0) return null;
   return (
     <Collapsible titulo={T.lecturasTitulo} className="tp-intervienen">

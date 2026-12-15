@@ -20,7 +20,7 @@ function por(
   carrera: PeriodoCarrera[],
   nacimiento: string,
   fecha: string,
-  modalidad: 'ordinaria' | 'demorada' | 'anticipada-voluntaria',
+  modalidad: 'ordinaria' | 'demorada' | 'anticipada-voluntaria' | 'parcial',
   lecturas: Partial<LecturasAbiertas>,
   extra: OpcionesJubilacion = {},
 ): ResultadoJubilacion {
@@ -174,6 +174,34 @@ fila(
   'sin salvaguarda (B)',
   th({}),
   th({ salvaguardaDT34: 'B' }),
+  'pensionMensual',
+);
+
+// (e) jubilación parcial sin relevo, 2030, salario topado y reducción del 50 %: el límite de la pensión máxima
+const parcialSinRelevo = (l: Partial<LecturasAbiertas>) =>
+  por(alta2030, '1965-01-01', '2030-01-01', 'parcial', l, {
+    parcial: { reduccionJornadaPct: 50, conRelevo: false },
+  });
+fila(
+  '(e) jubilación parcial, límite de la pensión máxima',
+  'topada, sin relevo, reducción del 50 %, 2030',
+  'límite después de reducir',
+  parcialSinRelevo({}),
+  parcialSinRelevo({ maximaEnParcial: 'despues-de-reducir' }),
+  'pensionMensual',
+);
+// (e) jubilación parcial con relevo, 2030, a los 63 años y con la pensión por debajo de la mínima
+const baja2030 = [{ desde: '1988-01', hasta: '2029-12', baseMensual: 450 }];
+const parcialRelevo = (l: Partial<LecturasAbiertas>) =>
+  por(baja2030, '1967-01-01', '2030-01-01', 'parcial', l, {
+    parcial: { reduccionJornadaPct: 50, conRelevo: true, antiguedadEmpresaMeses: 72 },
+  });
+fila(
+  '(e) jubilación parcial, pensión mínima',
+  'con relevo, 63 años, bases de 450 €, reducción del 50 %, 2030',
+  'mínima de los mayores de 65 años',
+  parcialRelevo({}),
+  parcialRelevo({ minimaParcial: 'siempre-mayores-de-65' }),
   'pensionMensual',
 );
 

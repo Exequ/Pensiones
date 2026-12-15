@@ -341,6 +341,47 @@ describe('jubilación parcial (art. 215)', () => {
   it('exige indicar los datos de la parcial', () => {
     expect(() => calc(carrera, '1965-01-01', '2030-01-01', 'parcial', BASE)).toThrow(RangeError);
   });
+  it('lectura maximaEnParcial: el límite de la pensión máxima antes o después de reducir la jornada', () => {
+    const alta = [continua('1987-01', '2029-12', 9000)];
+    const con = (lectura: 'antes-de-reducir' | 'despues-de-reducir') =>
+      calc(alta, '1965-01-01', '2030-01-01', 'parcial', {
+        escenario: { ipc: 0.02 },
+        usarOpcion25Anos: false,
+        parcial: { reduccionJornadaPct: 50, conRelevo: false },
+        lecturas: { maximaEnParcial: lectura },
+      });
+    const maxima = 3359.6 * Math.pow(1.02115, 4);
+    // Por defecto: 3.652,97 de límite a jornada completa y después el 50 %.
+    expect(con('antes-de-reducir').pensionMensual).toBeCloseTo(maxima * 0.5, 6);
+    expect(
+      Number(paso(con('antes-de-reducir'), 'parcial-pension-jornada-completa').valor),
+    ).toBeCloseTo(maxima, 6);
+    // Alternativa: el 50 % de la pensión sin límite (mayor que la máxima) queda limitado a la máxima si la supera.
+    const despues = con('despues-de-reducir');
+    expect(despues.pensionMensual).toBeLessThanOrEqual(maxima + 1e-9);
+    expect(despues.pensionMensual).toBeGreaterThan(con('antes-de-reducir').pensionMensual);
+  });
+  it('lectura minimaParcial: con relevo y menos de 65 años, la mínima de la edad o la de los mayores de 65', () => {
+    const baja = [continua('1988-01', '2029-12', 450)];
+    const con = (lectura: 'segun-edad' | 'siempre-mayores-de-65') =>
+      calc(baja, '1967-01-01', '2030-01-01', 'parcial', {
+        escenario: { ipc: 0.02 },
+        actualizarBases: false,
+        usarOpcion25Anos: false,
+        parcial: { reduccionJornadaPct: 50, conRelevo: true, antiguedadEmpresaMeses: 72 },
+        lecturas: { minimaParcial: lectura },
+      });
+    const mensual = (clave: string) => (PARAMS.pensionMinima.get(clave) ?? 0) * Math.pow(1.02, 4);
+    expect(con('segun-edad').estado).toBe('minima');
+    expect(con('segun-edad').pensionMensual).toBeCloseTo(
+      (mensual('2026-jub-menor65-unipersonal') / 14) * 0.5,
+      6,
+    );
+    expect(con('siempre-mayores-de-65').pensionMensual).toBeCloseTo(
+      (mensual('2026-jub65-unipersonal') / 14) * 0.5,
+      6,
+    );
+  });
   it('no da complemento de brecha de género', () => {
     const r = calc(carrera, '1965-01-01', '2030-01-01', 'parcial', {
       ...BASE,

@@ -332,20 +332,33 @@ export function calcularJubilacionConParametros(
     // parcial
     const par = opciones.parcial;
     if (par === undefined) throw new RangeError('La jubilación parcial exige opciones.parcial');
-    const minPct = parametro(reglasAn, 'parcial-reduccion-jornada-minima-pct', FAN);
-    const maxPct = parametro(reglasAn, 'parcial-reduccion-jornada-maxima-pct', FAN);
+    // Con relevo y más de dos años de anticipación, la reducción del primer año se fija entre el 20 y el
+    // 33 % (art. 215.2.c, párrafo 2.º); solo si quien llama indica que la reducción es la del primer año.
+    const anticipoRelevo = par.conRelevo
+      ? mesesHastaRedondeandoArriba(hc, sumarMeses(nac, legalProyectada.meses))
+      : 0;
+    const primerAnio =
+      par.tramoPrimerAnio === true &&
+      anticipoRelevo > parametro(reglasAn, 'parcial-primer-anio-anticipacion-umbral-meses', FAN);
+    const idMin = primerAnio
+      ? 'parcial-primer-anio-reduccion-minima-pct'
+      : 'parcial-reduccion-jornada-minima-pct';
+    const idMax = primerAnio
+      ? 'parcial-primer-anio-reduccion-maxima-pct'
+      : 'parcial-reduccion-jornada-maxima-pct';
+    const minPct = parametro(reglasAn, idMin, FAN);
+    const maxPct = parametro(reglasAn, idMax, FAN);
     requisitos.push(
       req(
         'reduccion-jornada',
-        `Reducción de jornada entre ${minPct} y ${maxPct} %`,
+        primerAnio
+          ? `Reducción de jornada del primer año entre ${minPct} y ${maxPct} %`
+          : `Reducción de jornada entre ${minPct} y ${maxPct} %`,
         par.reduccionJornadaPct,
         minPct,
         '%',
-        [
-          ref(FAN, 'parcial-reduccion-jornada-minima-pct'),
-          ref(FAN, 'parcial-reduccion-jornada-maxima-pct'),
-        ],
-        'art. 215.1 TRLGSS',
+        [ref(FAN, idMin), ref(FAN, idMax)],
+        primerAnio ? 'art. 215.2.c) TRLGSS' : 'art. 215.1 TRLGSS',
         par.reduccionJornadaPct >= minPct && par.reduccionJornadaPct <= maxPct,
       ),
     );
@@ -364,6 +377,14 @@ export function calcularJubilacionConParametros(
     } else {
       legal = legalProyectada;
       anticipo = mesesHastaRedondeandoArriba(hc, sumarMeses(nac, legal.meses));
+      paso(
+        'parcial-anticipacion',
+        'Anticipación respecto de la edad ordinaria (con relevo)',
+        anticipo,
+        'meses',
+        legal.refs,
+        'art. 215.2.a) TRLGSS',
+      );
       const maxAnt = parametro(reglasAn, 'parcial-relevo-anticipo-maximo-meses', FAN);
       const cotizacion = parametro(
         reglasAn,
@@ -862,15 +883,40 @@ export function calcularJubilacionConParametros(
   } else {
     const par = opciones.parcial;
     const reduccion = (par?.reduccionJornadaPct ?? 0) / 100;
-    pension =
-      topar(
-        pension,
-        limiteMensual,
-        'limite-maximo',
-        'Límite de la pensión máxima',
-        'art. 57 TRLGSS',
-        maxima.refs,
-      ) * reduccion;
+    // Lectura `maximaEnParcial`: por defecto el límite se aplica a la pensión a jornada completa, y
+    // luego se reduce con el porcentaje de jornada (art. 12.1 RD 1131/2002).
+    const limiteAntes = ctx.lecturas.maximaEnParcial === 'antes-de-reducir';
+    const completa = limiteAntes
+      ? topar(
+          pension,
+          limiteMensual,
+          'limite-maximo',
+          'Límite de la pensión máxima',
+          'art. 57 TRLGSS',
+          maxima.refs,
+        )
+      : pension;
+    paso(
+      'parcial-pension-jornada-completa',
+      'Pensión que correspondería a jornada completa',
+      completa,
+      'euros/mes',
+      [],
+      'art. 12.1 RD 1131/2002',
+      limiteAntes
+        ? 'Con el límite de la pensión máxima y sin coeficientes reductores por edad.'
+        : 'Sin el límite de la pensión máxima (se aplica a la pensión ya reducida) y sin coeficientes reductores por edad.',
+    );
+    pension = limiteAntes
+      ? completa * reduccion
+      : topar(
+          completa * reduccion,
+          limiteMensual,
+          'limite-maximo',
+          'Límite de la pensión máxima',
+          'art. 57 TRLGSS',
+          maxima.refs,
+        );
     paso(
       'parcial-reduccion',
       'Pensión proporcional a la reducción de jornada',
@@ -920,7 +966,13 @@ export function calcularJubilacionConParametros(
   // 7. Complemento a mínimos (art. 59) ----------------------------------------------------------------------------
   if (opciones.aplicarMinimos ?? true) {
     const situacion = claveSituacion(opciones);
-    const clase = edadMeses >= params.edad65MinimasMeses ? 'jub65' : 'jub-menor65';
+    // Lectura `minimaParcial`: con `siempre-mayores-de-65`, la jubilación parcial usa la mínima de los
+    // mayores de 65 años (art. 12.1 RD 1131/2002) también antes de esa edad.
+    const clase =
+      edadMeses >= params.edad65MinimasMeses ||
+      (modalidad === 'parcial' && ctx.lecturas.minimaParcial === 'siempre-mayores-de-65')
+        ? 'jub65'
+        : 'jub-menor65';
     const minima = ctx.pensionMinimaAnual(anio, `${clase}-${situacion}`);
     const limite = ctx.limiteIngresosMinimos(anio);
     const rentas = opciones.rentasAnuales ?? 0;
