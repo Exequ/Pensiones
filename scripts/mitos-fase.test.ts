@@ -16,6 +16,7 @@ import path from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { ArchivoDatos, ArchivoMitos, ArchivoSalidaM7 } from '../src/engine/esquema-datos.ts';
 import {
+  FICHEROS_BRECHA,
   FICHEROS_GARVEY,
   FICHEROS_JUBILADOS,
   FICHEROS_MITOS,
@@ -59,9 +60,13 @@ describe('procedencia de los ficheros que usa la página', () => {
   it('ningún componente de la página importa /data directamente', () => {
     for (const ruta of fuentesDe) {
       if (
-        ['/datos-mitos.ts', '/datos-pobreza.ts', '/datos-garvey.ts', '/datos-jubilados.ts'].some(
-          (f) => ruta.endsWith(f),
-        )
+        [
+          '/datos-mitos.ts',
+          '/datos-pobreza.ts',
+          '/datos-garvey.ts',
+          '/datos-jubilados.ts',
+          '/datos-brecha.ts',
+        ].some((f) => ruta.endsWith(f))
       )
         continue;
       expect(importesDeData(ruta), ruta).toEqual([]);
@@ -71,6 +76,7 @@ describe('procedencia de los ficheros que usa la página', () => {
   it.each([
     ['datos-pobreza.ts', FICHEROS_POBREZA],
     ['datos-garvey.ts', FICHEROS_GARVEY],
+    ['datos-brecha.ts', FICHEROS_BRECHA],
   ] as const)(
     '%s (carga diferida) importa exactamente los ficheros que declara',
     (modulo, declarados) => {
@@ -121,6 +127,7 @@ describe('sin cifras escritas a mano en los textos de la página', () => {
       !r.endsWith('/datos-pobreza.ts') &&
       !r.endsWith('/datos-garvey.ts') &&
       !r.endsWith('/datos-jubilados.ts') &&
+      !r.endsWith('/datos-brecha.ts') &&
       !r.endsWith('/ficheros.ts') &&
       !r.endsWith('/ids-datos.ts'),
   );
@@ -298,8 +305,9 @@ describe('claims de la página en docs/claims-web.json', () => {
         // Igual las de la fase RV que repiten salidas de un modelo cuya cuestión actuarial está agrupada
         // en otra afirmación pendiente (la de M7, en «Cobrado frente a cotizado»), y las de la fase RM2
         // que son cálculos directos sobre datos ya revisados (y las de la fase RM2b: la brecha
-        // contributiva, la cifra atribuida a EsadeEcPol y el reparto de las transferencias).
-        if (/^web-mitos-(r11|rv|rm2|rm2b)-/.test(c.id) && c.revisionActuarial === 'no-requiere')
+        // contributiva, la cifra atribuida a EsadeEcPol y el reparto de las transferencias; y la de la fase RM:
+        // la cobertura del resto de la brecha, identidad contable de la ejecución).
+        if (/^web-mitos-(r11|rv|rm2|rm2b|rm)-/.test(c.id) && c.revisionActuarial === 'no-requiere')
           continue;
         expect(c.revisionActuarial, c.id).toBe(m.revisionActuarial);
         if (m.revisionActuarial === 'revisada') {

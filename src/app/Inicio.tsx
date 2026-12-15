@@ -1,3 +1,4 @@
+import { lazy, Suspense } from 'react';
 import { Link } from 'react-router-dom';
 import { Kicker } from '../components/Kicker';
 import { Lead } from '../components/Lead';
@@ -6,6 +7,12 @@ import { GRUPOS_NAVEGACION } from '../modules/navegacion';
 import { SECCIONES, type Seccion } from '../modules/secciones';
 import { useTituloPagina } from './useTituloPagina';
 import './Inicio.css';
+
+/**
+ * Bloque «Lo esencial» (fase RM): arrastra los cálculos de la brecha contributiva, de M7 y de M4, que
+ * no deben engordar la carga inicial; se descarga en cuanto se pinta la portada.
+ */
+const MensajeCentral = lazy(() => import('./mensaje-central/MensajeCentral'));
 
 /**
  * Secciones de cada grupo del menú, en su orden (los grupos salen de `GRUPOS_NAVEGACION`). Las
@@ -41,6 +48,16 @@ export function Inicio() {
           </p>
         </MarginNote>
       </div>
+
+      <Suspense
+        fallback={
+          <p className="esencial-cargando texto-interfaz" role="status">
+            Cargando lo esencial…
+          </p>
+        }
+      >
+        <MensajeCentral />
+      </Suspense>
 
       <section className="seccion" aria-labelledby="titulo-indice">
         <h2 id="titulo-indice" className="indice-titulo">

@@ -1,0 +1,113 @@
+/* Bloque «Lo esencial» de la portada (fase RM): solo tokens de src/styles/tokens.css. */
+
+.esencial {
+  display: grid;
+  gap: var(--espacio-4);
+  margin-top: var(--espacio-6);
+  padding-top: var(--espacio-5);
+  border-top: var(--grosor-filete-cabecera) solid var(--color-tinta);
+}
+
+.esencial > * {
+  min-width: 0;
+}
+
+.esencial-titulo {
+  font-size: var(--texto-h1);
+  font-weight: var(--peso-h1);
+  line-height: var(--interlineado-h1);
+  letter-spacing: var(--tracking-h1);
+  max-width: var(--ancho-texto);
+}
+
+.esencial-entrada {
+  font-size: var(--texto-lead);
+  line-height: var(--interlineado-lead);
+  color: var(--color-tinta);
+  max-width: var(--ancho-texto);
+}
+
+.esencial-cifras {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: var(--separacion-columnas);
+  list-style: none;
+  padding: 0;
+  margin-top: var(--espacio-4);
+}
+
+.esencial-cifra {
+  display: grid;
+  align-content: start;
+  gap: var(--espacio-2);
+  padding-block: var(--espacio-4) var(--espacio-5);
+  border-top: var(--grosor-filete) solid var(--color-tinta);
+}
+
+.esencial-numero {
+  font-family: var(--fuente-lectura);
+  font-size: var(--texto-h2);
+  font-weight: var(--peso-h2);
+  line-height: var(--interlineado-h2);
+  font-variant-numeric: tabular-nums;
+  color: var(--color-acento);
+}
+
+.esencial-texto {
+  font-size: var(--texto-cuerpo);
+  line-height: var(--interlineado-cuerpo);
+}
+
+.esencial-aviso,
+.esencial-criterio {
+  font-family: var(--fuente-interfaz);
+  font-size: var(--texto-etiqueta);
+  line-height: var(--interlineado-etiqueta);
+  color: var(--color-tinta-2);
+}
+
+.esencial-enlace {
+  font-family: var(--fuente-interfaz);
+  font-size: var(--texto-etiqueta);
+}
+
+.esencial-enlace a {
+  /* Objetivo táctil de al menos 24 px de alto sin mover la maquetación. */
+  display: inline-block;
+  padding-block: var(--espacio-1);
+  margin-block: calc(-1 * var(--espacio-1));
+}
+
+.esencial-conclusion {
+  display: grid;
+  gap: var(--espacio-3);
+  padding-top: var(--espacio-4);
+  border-top: var(--grosor-filete) solid var(--color-tinta);
+  max-width: var(--ancho-texto);
+  font-size: var(--texto-cuerpo);
+  line-height: var(--interlineado-cuerpo);
+}
+
+.esencial-desplegable {
+  max-width: var(--ancho-texto);
+}
+
+.esencial-desplegable h3 {
+  margin-top: var(--espacio-5);
+  font-size: var(--texto-h3);
+}
+
+.esencial-desplegable p,
+.esencial-desplegable ul {
+  margin-top: var(--espacio-3);
+}
+
+.esencial-desplegable ul {
+  padding-left: 1.25em;
+}
+
+@media (width < 720px) {
+  .esencial-cifras {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

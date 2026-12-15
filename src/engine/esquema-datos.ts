@@ -509,6 +509,12 @@ export const CambioNormativo = z.strictObject({
   transicion: textoObligatorio('transicion'),
   articulos: textoObligatorio('articulos'),
   evidencia: textoObligatorio('evidencia'),
+  /**
+   * Fase RM: solo en cambios de revalorización. `true` si la norma fija la revalorización del año
+   * aplicando la regla legal en vigor (lo dice su texto, en `evidencia` o `despues`), sin cambiarla
+   * ni apartarse de ella. Sirve para no contar esas normas como cambios de la revalorización.
+   */
+  aplicaReglaVigente: z.literal(true).optional(),
 });
 
 /**

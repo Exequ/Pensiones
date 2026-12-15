@@ -188,6 +188,32 @@ export const CONCEPTOS_GASTO_BRECHA = {
     'SUMA DE PENSIONES NO CONTR. Y COMPL. A MÍNIMOS DE PENSIONES CONTR.',
 } as const;
 
+/**
+ * Filas de la ejecución con las que se cubre la parte de la brecha de la Seguridad Social que no cubren
+ * las transferencias del Estado (fase RM). Son los rótulos de la fuente.
+ */
+export const CONCEPTOS_RESTO_BRECHA = {
+  pasivosFinancieros: '9. PASIVOS FINANCIEROS',
+  otrosIngresosPropios: [
+    '3. TASAS Y OTROS INGRESOS',
+    '5. INGRESOS PATRIMONIALES',
+    'SUMA DE OPERACIONES DE CAPITAL',
+    '8. ACTIVOS FINANCIEROS',
+  ],
+  transferenciasCorrientes: '4. TRANSFERENCIAS CORRIENTES',
+  transferenciasEstado: 'DEL ESTADO Y ORG.AUTÓNOMOS',
+  otrasTransferenciasPagadas: 'SUMA DE OTRAS TRANSFERENCIAS CORRIENTES',
+  activosFinancieros: '8. ACTIVOS FINANCIEROS',
+  gastosGestion: [
+    '1. GASTOS DE PERSONAL',
+    '2. GASTOS CORRIENTES BIENES Y SERVICIOS',
+    '3. GASTOS FINANCIEROS',
+    'SUMA DE OPERACIONES DE CAPITAL',
+  ],
+  totalIngresos: 'TOTAL INGRESOS',
+  totalGastos: 'TOTAL GASTOS',
+} as const;
+
 /** Datos de Clases Pasivas (IGAE) y de la brecha de EsadeEcPol (fase RM2b). */
 export const CLASES_PASIVAS = {
   pensiones: 'pensiones-clases-pasivas-2025',

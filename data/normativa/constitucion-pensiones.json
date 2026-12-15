@@ -1,0 +1,108 @@
+{
+  "tipo": "datos",
+  "id": "constitucion-pensiones",
+  "title": "Constitución y Tribunal Constitucional: qué se garantiza sobre las pensiones",
+  "description": "Frases literales de los arts. 41, 50 y 53.3 de la Constitución Española y de la STC 134/1987 sobre la relación entre cotización y pensión. Las usa el bloque de la portada.",
+  "data": [
+    {
+      "id": "ce-41",
+      "value": "Los poderes públicos mantendrán un régimen público de Seguridad Social para todos los ciudadanos, que garantice la asistencia y prestaciones sociales suficientes ante situaciones de necesidad",
+      "unit": "cita literal",
+      "period": "1978",
+      "source": {
+        "title": "Constitución Española (texto consolidado)",
+        "publisher": "Boletín Oficial del Estado (BOE)",
+        "url": "https://www.boe.es/buscar/act.php?id=BOE-A-1978-31229",
+        "docId": "BOE-A-1978-31229"
+      },
+      "fetchedAt": "2026-12-15",
+      "confidence": "alta",
+      "notes": "Principio rector de la política social y económica (capítulo tercero del título I). Encarga un régimen público con prestaciones suficientes ante situaciones de necesidad; no fija cuantías ni una relación con lo cotizado.",
+      "quote": "Los poderes públicos mantendrán un régimen público de Seguridad Social para todos los ciudadanos, que garantice la asistencia y prestaciones sociales suficientes ante situaciones de necesidad",
+      "location": "art. 41"
+    },
+    {
+      "id": "ce-50",
+      "value": "Los poderes públicos garantizarán, mediante pensiones adecuadas y periódicamente actualizadas, la suficiencia económica a los ciudadanos durante la tercera edad",
+      "unit": "cita literal",
+      "period": "1978",
+      "source": {
+        "title": "Constitución Española (texto consolidado)",
+        "publisher": "Boletín Oficial del Estado (BOE)",
+        "url": "https://www.boe.es/buscar/act.php?id=BOE-A-1978-31229",
+        "docId": "BOE-A-1978-31229"
+      },
+      "fetchedAt": "2026-12-15",
+      "confidence": "alta",
+      "notes": "Principio rector de la política social y económica (capítulo tercero del título I).",
+      "quote": "Los poderes públicos garantizarán, mediante pensiones adecuadas y periódicamente actualizadas, la suficiencia económica a los ciudadanos durante la tercera edad",
+      "location": "art. 50"
+    },
+    {
+      "id": "ce-capitulo-tercero",
+      "value": "De los principios rectores de la política social y económica",
+      "unit": "cita literal",
+      "period": "1978",
+      "source": {
+        "title": "Constitución Española (texto consolidado)",
+        "publisher": "Boletín Oficial del Estado (BOE)",
+        "url": "https://www.boe.es/buscar/act.php?id=BOE-A-1978-31229",
+        "docId": "BOE-A-1978-31229"
+      },
+      "fetchedAt": "2026-12-15",
+      "confidence": "alta",
+      "notes": "Rúbrica del capítulo tercero del título I, que contiene los arts. 39 a 52 (entre ellos, el 41 y el 50).",
+      "quote": "De los principios rectores de la política social y económica",
+      "location": "título I, capítulo tercero (rúbrica)"
+    },
+    {
+      "id": "ce-53-3",
+      "value": "Sólo podrán ser alegados ante la Jurisdicción ordinaria de acuerdo con lo que dispongan las leyes que los desarrollen",
+      "unit": "cita literal",
+      "period": "1978",
+      "source": {
+        "title": "Constitución Española (texto consolidado)",
+        "publisher": "Boletín Oficial del Estado (BOE)",
+        "url": "https://www.boe.es/buscar/act.php?id=BOE-A-1978-31229",
+        "docId": "BOE-A-1978-31229"
+      },
+      "fetchedAt": "2026-12-15",
+      "confidence": "alta",
+      "notes": "Se refiere a los principios del capítulo tercero del título I: informan la legislación, la práctica judicial y la actuación de los poderes públicos, y ante los tribunales solo se pueden alegar según las leyes que los desarrollen.",
+      "quote": "Sólo podrán ser alegados ante la Jurisdicción ordinaria de acuerdo con lo que dispongan las leyes que los desarrollen",
+      "location": "art. 53.3, segunda frase"
+    },
+    {
+      "id": "stc-134-1987-cuantia",
+      "value": "los afiliados a la Seguridad Social no ostentan un derecho subjetivo a una cuantía determinada de las pensiones futuras, es decir, de las pensiones respecto a las cuales no se ha producido el hecho que las causa",
+      "unit": "cita literal",
+      "period": "1987",
+      "source": {
+        "title": "Sentencia 134/1987, de 21 de julio, del Pleno del Tribunal Constitucional",
+        "publisher": "Tribunal Constitucional",
+        "url": "https://hj.tribunalconstitucional.es/es/Resolucion/Show/866"
+      },
+      "fetchedAt": "2026-12-15",
+      "confidence": "alta",
+      "notes": "Fundamento jurídico 4. Contraste: la misma frase figura en la publicación de la sentencia en el BOE de 11-08-1987 (suplemento del Tribunal Constitucional, https://www.boe.es/boe/dias/1987/08/11/pdfs/T00030-00035.pdf). Texto leído entero (data-raw/tc/).",
+      "quote": "los afiliados a la Seguridad Social no ostentan un derecho subjetivo a una cuantía determinada de las pensiones futuras, es decir, de las pensiones respecto a las cuales no se ha producido el hecho que las causa",
+      "location": "fundamento jurídico 4"
+    },
+    {
+      "id": "stc-134-1987-cotizacion",
+      "value": "La cotización no es, en nuestro sistema de Seguridad Social, ni una aportación que asegure automáticamente una pensión determinada ni una contribución a un sistema ajeno a la determinación de cada pensión",
+      "unit": "cita literal",
+      "period": "1987",
+      "source": {
+        "title": "Sentencia 134/1987, de 21 de julio, del Pleno del Tribunal Constitucional",
+        "publisher": "Tribunal Constitucional",
+        "url": "https://hj.tribunalconstitucional.es/es/Resolucion/Show/866"
+      },
+      "fetchedAt": "2026-12-15",
+      "confidence": "alta",
+      "notes": "Fundamento jurídico 6: la cotización es uno de los elementos, pero no el único, que determina la pensión («sistema mixto»).",
+      "quote": "La cotización no es, en nuestro sistema de Seguridad Social, ni una aportación que asegure automáticamente una pensión determinada ni una contribución a un sistema ajeno a la determinación de cada pensión",
+      "location": "fundamento jurídico 6"
+    }
+  ]
+}

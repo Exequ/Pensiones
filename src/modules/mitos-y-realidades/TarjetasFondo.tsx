@@ -640,6 +640,35 @@ export function TarjetaSaldo({ mito, indice, total }: TarjetaProps) {
       importe: br.brechaClasesPasivas,
     },
   ];
+  // Fase RM: cómo se cubre la parte de la brecha de la Seguridad Social que no cubren las
+  // transferencias (identidad contable de la ejecución del presupuesto del mismo año).
+  const rb = d.restoBrecha;
+  const fondo = d.disposicionFondoUltimo;
+  const sinFondo = fondo !== null && fondo.anio === br.anio && (fondo.valor ?? 0) === 0;
+  const lineaRestoBrecha =
+    rb.restoSinCubrir > 0
+      ? `Los ${millonesEuros(rb.restoSinCubrir)} restantes los cierran el préstamo del Estado del año (${millonesEuros(rb.prestamoEstado)}) y el resto de ingresos de la Seguridad Social, neto (${millonesEuros(rb.otrosIngresosNetos)})${rb.deficitTotal > 0 ? `, más un saldo presupuestario total negativo de ${millonesEuros(rb.deficitTotal)}, que se cubre con tesorería` : ''}; con ellos se pagan también los gastos de gestión (${millonesEuros(rb.gastosGestion)}).${sinFondo ? ` El Fondo de Reserva no aportó nada en ${String(br.anio)}: recibe el MEI.` : ''}`
+      : `Las transferencias que quedan tras el gasto no contributivo cubren la brecha de la Seguridad Social en ${String(br.anio)}.`;
+  const filasRestoBrecha: FilaTexto[] = [
+    {
+      partida: 'Brecha de la Seguridad Social que no cubren las transferencias',
+      importe: rb.restoSinCubrir,
+    },
+    { partida: 'Préstamo del Estado del año (pasivos financieros)', importe: rb.prestamoEstado },
+    {
+      partida:
+        'Resto de ingresos, neto: tasas, ingresos patrimoniales, de capital y financieros, transferencias que no son del Estado menos las pagadas, MEI menos activos financieros y cese de actividad',
+      importe: rb.otrosIngresosNetos,
+    },
+    {
+      partida: 'Saldo presupuestario total negativo (se cubre con tesorería)',
+      importe: rb.deficitTotal,
+    },
+    {
+      partida: 'Menos gastos de gestión (personal, bienes y servicios, financieros y de capital)',
+      importe: -rb.gastosGestion,
+    },
+  ];
   const columnasReparto: Columna<FilaTexto>[] = [
     { clave: 'partida', titulo: 'Partida' },
     { clave: 'importe', titulo: 'Millones de euros al año', tipo: 'numero', decimales: 0 },
@@ -709,6 +738,7 @@ export function TarjetaSaldo({ mito, indice, total }: TarjetaProps) {
             de Clases Pasivas ({millonesEuros(br.brechaClasesPasivas)}) la paga el Estado en su
             propio presupuesto.
           </p>
+          <p>{lineaRestoBrecha}</p>
           {saldos.length === 3 ? (
             <p>
               {todasNegativas
@@ -796,6 +826,14 @@ export function TarjetaSaldo({ mito, indice, total }: TarjetaProps) {
         filas={filasReparto}
         fuentes={d.datosReparto}
         pie="Cálculo de la web. Las transferencias son las corrientes; los préstamos del Estado no se suman: son pasivos que se devuelven."
+      />
+
+      <TablaConFuente
+        titulo={`Cómo se cubre la brecha de la Seguridad Social que no cubren las transferencias, ${String(br.anio)}`}
+        columnas={columnasReparto}
+        filas={filasRestoBrecha}
+        fuentes={d.datosRestoBrecha}
+        pie="Cálculo de la web: identidad contable de la ejecución del presupuesto de la Seguridad Social (derechos y obligaciones reconocidos). Las cuatro partidas suman el importe de la primera fila; el dinero es el mismo en una caja común, así que la tabla dice qué cierra el hueco, no qué paga cada euro."
       />
 
       <GraficoSeries

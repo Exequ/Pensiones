@@ -8,6 +8,7 @@ import {
   ratioNecesaria,
   saldoSinTransferencias,
   ultimoAnioComun,
+  coberturaRestoBrecha,
   transferenciasFrenteABrecha,
   ultimoAnioConDisposicion,
 } from './financiacion-calculos';
@@ -162,5 +163,31 @@ describe('transferenciasFrenteABrecha', () => {
     const r = transferenciasFrenteABrecha(100, 40, 75);
     expect(r.restantes).toBe(60);
     expect(r.brechaTrasTransferencias).toBe(15);
+  });
+});
+
+describe('coberturaRestoBrecha (fase RM)', () => {
+  const base = {
+    restoSinCubrir: 100,
+    pasivosFinancieros: 90,
+    otrosIngresosPropios: 20,
+    otrasTransferenciasRecibidas: 30,
+    otrasTransferenciasPagadas: 35,
+    mei: 40,
+    activosFinancierosGasto: 38,
+    ceseActividadCotizaciones: 4,
+    ceseActividadGasto: 1,
+    gastosGestion: 50,
+    saldoTotal: -40,
+  };
+  it('agrupa el resto de ingresos netos y cierra la identidad contable', () => {
+    const r = coberturaRestoBrecha(base);
+    expect(r.otrosIngresosNetos).toBe(20 + 30 - 35 + 40 - 38 + 4 - 1);
+    expect(r.deficitTotal).toBe(40);
+    expect(r.descuadre).toBe(90 + 20 + 40 - 50 - 100);
+  });
+  it('un descuadre distinto de cero delata una partida que falta', () => {
+    const r = coberturaRestoBrecha({ ...base, restoSinCubrir: 90 });
+    expect(r.descuadre).toBe(10);
   });
 });

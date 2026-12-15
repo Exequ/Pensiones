@@ -24,7 +24,6 @@ export const FICHEROS_MITOS = [
   'data/normativa/revalorizacion-2011-regla.json',
   'data/parametros/revalorizacion-general.json',
   'data/parametros/revalorizacion-regla.json',
-  'data/sistema/clases-pasivas-estado.json',
   'data/sistema/esadeecpol-brecha-contributiva.json',
   'data/normativa/trlgss-financiacion.json',
 ] as const;
@@ -48,4 +47,14 @@ export const FICHEROS_GARVEY = ['data/sistema/garvey-balance-actuarial.json'] as
 export const FICHEROS_JUBILADOS = [
   'data/proyecciones/m7-resumen.json',
   'data/sistema/fdea-devesa-2025.json',
+] as const;
+
+/**
+ * Ficheros de /data de la brecha contributiva y de cómo se cubre (`datos-brecha.ts`; fases RM2b y RM),
+ * que usan la tarjeta del déficit y el bloque «Lo esencial» de la portada. La ejecución del presupuesto
+ * y el PIB llegan por `historico/datos-financiacion.ts`.
+ */
+export const FICHEROS_BRECHA = [
+  'data/sistema/clases-pasivas-estado.json',
+  'data/normativa/trlgss-financiacion.json',
 ] as const;
