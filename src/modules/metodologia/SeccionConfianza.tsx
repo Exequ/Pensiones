@@ -14,6 +14,16 @@ function etiquetaRonda(referencia: string): string {
   return referencia.replace(/^Consulta del/, 'Revisión del').replace(/^Tanda (\d)/, 'Ronda $1');
 }
 
+/** Texto de una afirmación pendiente sin nombres de fase, de ronda ni de «revisor» (términos internos). */
+function textoPublico(texto: string): string {
+  return texto
+    .replace(/\(fases? [^;)]*;\s*/gi, '(')
+    .replace(/\s*\(fases? [^)]*\)/gi, '')
+    .replace(/\s*\(cuarta tanda\)/gi, '')
+    .replace(/según el revisor/g, 'según la revisión')
+    .replace(/\blectura provisional\b/gi, 'lectura de confianza baja o media');
+}
+
 export function SeccionConfianza() {
   const { afirmaciones, tandas, lecturas } = recuentos;
   const t3 = tandas.tanda3;
@@ -201,9 +211,9 @@ export function SeccionConfianza() {
         ]}
         filas={afirmaciones.pendientes.map((p) => ({
           id: p.id,
-          ubicacion: p.ubicacion.replace(/\s*\(Fase [^)]*\)/g, ''),
+          ubicacion: textoPublico(p.ubicacion),
           origen: p.posteriorATanda3 ? 'Posterior a la tercera ronda' : 'Tercera ronda',
-          pregunta: p.pregunta.replace(/según el revisor/g, 'según la revisión'),
+          pregunta: textoPublico(p.pregunta),
         }))}
       />
       <p className="texto-interfaz">

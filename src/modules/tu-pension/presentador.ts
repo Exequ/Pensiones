@@ -223,7 +223,7 @@ function pasoActualizacion(pasos: readonly Paso[], ctx: ContextoPresentacion): P
   }
   if (ctx.factorMinimo === 'suelo-1') {
     parrafos.push(
-      'El factor de actualización de cada base no baja de uno (lectura provisional: véase «Supuestos y lecturas»).',
+      'El factor de actualización de cada base no baja de uno (lectura con alternativa: véase «Supuestos y lecturas»).',
     );
   }
   return {
