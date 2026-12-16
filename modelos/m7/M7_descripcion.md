@@ -5,6 +5,8 @@ Para una persona con una carrera de cotización concreta: ¿cuánto espera cobra
 - **El cociente cobrado / cotizado** (en inglés, *money's worth ratio*). Un cociente de 1,30 significa que, en valor actual, se esperan cobrar 1,30 euros por cada euro cotizado; uno de 0,90, que se esperan cobrar 90 céntimos. Cuando se mide **a la jubilación** (ver el apartado 2), es la misma medida que publican Devesa y otros autores con el nombre de **factor de equidad actuarial (FdEA)**; en la web solo se llama FdEA a esa medida.
 - **La rentabilidad implícita (TIR)**: el interés real anual que tendría que dar una cuenta de ahorro para que, ingresando en ella las mismas cotizaciones, se pudiera pagar la misma pensión. Una TIR del 3 % significa que el sistema «devuelve» lo cotizado como si hubiera rendido un 3 % al año por encima de la inflación. Es la cifra principal, porque no depende de elegir un tipo de descuento.
 
+Se calcula para dos generaciones: quien se jubila ahora (nacido en 1961, jubilado en 2026) y quien empieza a cotizar hoy (nacido en 2001, alta en 2026 a los 25 años y jubilación a los 65 en 2066). Para esta segunda generación la pregunta es: **si las reglas de hoy no cambian, ¿cuánto cobraría por cada euro cotizado, y está mejor o peor que quien se jubila ahora?** Esa parte se llama M7b.
+
 No dice si el sistema es sostenible: mide lo que recibe una persona, no las cuentas del conjunto. Tampoco valora el seguro que da el sistema (pensión de incapacidad, protección si se vive muchos años más de lo normal).
 
 ## 2. Cómo funciona
@@ -20,6 +22,14 @@ Las dos formas de mirarlo:
 La diferencia entre las dos es el **dividendo por supervivencia**: lo que ganan quienes sobreviven gracias a quienes no llegan.
 
 **Qué parte de la cotización se cuenta.** La ley no dice qué parte de la cotización por contingencias comunes paga la jubilación. M7 la estima cada año con el peso del gasto en jubilación sobre el gasto en prestaciones contributivas (sale entre un 17 % y un 19 % del salario, según el año): es el **tipo imputable**, la cifra baja. La cifra alta cuenta todo el tipo de contingencias comunes, de empresa y trabajador (en torno al 28 %). Los resultados se dan con las dos, como un rango.
+
+**Quien empieza a cotizar hoy (M7b).** Para la generación de 2001 casi toda la carrera está en el futuro, así que hay que suponer cómo evolucionan las cosas. Se usan los mismos supuestos que las proyecciones de la web (M2 a M4, escenario base) y la ley actual sin cambios:
+- Los salarios, y con ellos las bases mínima y media, crecen un 1 % al año por encima de la inflación, y la inflación es del 2 %. Después de 2050, último año de esas proyecciones, se mantienen los mismos supuestos.
+- La base máxima sube 1,2 puntos más que la inflación hasta 2050 y luego solo con la inflación (DT 38.ª). La pensión máxima sube 0,115 puntos más que la inflación hasta 2050, de 2051 a 2065 sigue la tabla de la DT 39.ª.4 y luego solo la inflación. Es la lectura que hace el simulador de la web.
+- La parte de la cotización que se cuenta para la jubilación es la del último año conocido (2025) y no cambia.
+- La pensión inicial la calcula el mismo motor que el simulador, con las bases proyectadas, y se pasa a euros de 2026.
+- La mortalidad es la proyectada por M1 para la generación de 2001.
+- El MEI (cotización adicional de la DT 43.ª) no se cuenta en el resultado principal, porque no da derecho a más pensión; se da como variante.
 
 ## 3. Resultados que produce
 Para cada persona tipo, sexo y opción: pensión inicial, total cotizado, esperanza de vida al jubilarse, cociente cobrado/cotizado (a la jubilación y a priori) con tipos de descuento reales del 0 %, 1 % y 2 %, TIR a la jubilación y a priori, la pensión que le correspondería en un sistema en el que cada uno cobra exactamente lo que aporta («pensión actuarialmente equivalente») y la edad a la que habría recuperado lo cotizado.
@@ -56,6 +66,25 @@ El FdEA es el cociente entre los dos valores actuales en la fecha de jubilación
 - Cociente igual a 1 significa «actuarialmente justo» con ese tipo de descuento. Cuando es mayor que 1, la diferencia se financia con otros recursos (cotizaciones de otras personas o impuestos).
 - Con viudedad, el cociente con el tipo imputable baja (se cuenta también la parte de la cotización que paga la viudedad) y con el tipo total sube (se añade una pensión más sin cambiar las cotizaciones).
 
+**Quien empieza a cotizar hoy frente a quien se jubila ahora** (M7b; las mismas tres personas tipo con 40 años cotizados, euros de 2026, tipo imputable, a la jubilación, sin viudedad ni complemento a mínimos):
+
+| Persona | Sexo | Pensión inicial 1961 → 2001 (€/mes) | TIR a la jubilación 1961 → 2001 | FdEA al 2 % real 1961 → 2001 |
+|---|---|---|---|---|
+| A | Hombre | 864 → 1.507 | 3,41 % → 3,63 % | 1,58 → 1,71 |
+| A | Mujer | 864 → 1.507 | 3,76 % → 3,84 % | 1,81 → 1,87 |
+| B | Hombre | 2.002 → 2.740 | 3,35 % → 3,83 % | 1,55 → 1,80 |
+| B | Mujer | 2.002 → 2.740 | 3,70 % → 4,05 % | 1,78 → 1,97 |
+| C | Hombre | 3.360 → 4.022 | 2,84 % → 2,73 % | 1,32 → 1,27 |
+| C | Mujer | 3.360 → 4.022 | 3,21 % → 2,96 % | 1,52 → 1,39 |
+
+Con todo el tipo de contingencias comunes, el FdEA al 2 % queda entre 0,83 y 1,28 para la generación de 2001 y entre 0,82 y 1,12 para la de 1961.
+
+**Cómo leerlos:**
+- La pensión de 2066 es mayor en euros de 2026 porque los salarios, y con ellos las bases, crecen un 1 % real al año durante 40 años.
+- Las personas A y B salen mejor: su pensión crece más que lo cotizado y viven más años.
+- La persona C sale peor: su base máxima sube más deprisa que la pensión máxima, así que cotiza bastante más y su pensión sigue topada.
+- Si los salarios crecen más, el cociente sube; para el hombre de base media, 1,67 con un crecimiento real del 0 %, 1,80 con el 1 % y 1,94 con el 2 %. La persona C no cambia, porque cobra la máxima en todos los casos.
+
 ## 4. Datos de entrada
 - Bases mínima y máxima del Régimen General y tipos de cotización de cada año desde 1986 (de 1986 a 1999, de las órdenes anuales de cotización del BOE).
 - Base media del Régimen General desde 2018; de 1995 a 2017 se reconstruye con la evolución de la remuneración por asalariado del INE, y antes de 1995 se mantiene en términos reales.
@@ -71,7 +100,10 @@ El FdEA es el cociente entre los dos valores actuales en la fecha de jubilación
 - **Mortalidad**: la del INE de la generación de la persona, la del INE de un año (2024), o una aproximación a la de los pensionistas, que viven algo más que la población general, y más cuanto más alta es su pensión.
 - **Viudedad**: sin cónyuge, o con cónyuge 2 años más joven (la diferencia media de edad en los matrimonios según el INE ronda los 2,5 años) que cobraría el 52 % de la base reguladora; como variante, el 60 % desde que el cónyuge cumple 65 años, si no tuviera otra pensión ni rentas.
 - **Complemento a mínimos**: contarlo como parte de lo cobrado o no (solo cambia la persona de base mínima).
-- La carrera (edad de inicio, edad de jubilación, años sin cotizar) y la generación están fijas en esta versión; cambiarlas exige tocar el código.
+- **Generación**: 1961 (quien se jubila ahora) o 2001 (quien empieza a cotizar hoy).
+- **Crecimiento real de los salarios** (solo para 2001): 0 %, 1 % (por defecto) o 2 % al año.
+- **MEI** (solo para 2001): contarlo o no como cotización.
+- La carrera (edad de inicio, edad de jubilación, años sin cotizar) está fija en esta versión; cambiarla exige tocar el código.
 
 ## 6. Pruebas sugeridas (valores obtenidos)
 **Comprobación con el Excel del tema 4** (hombre, cotiza el 24 % de 20 a 64 años, interés real del 2 %, mortalidad INE 2020): el modelo de referencia reproduce las pensiones del Excel de 25.163,61 € sin dividendo y 27.857,24 € con dividendo a los 65 años, y las de los 60 años, sin diferencia. A los 70 años el Excel tiene un error de fórmula en una fila (falta un año de intereses en la cotización de los 50 años); corregido, la pensión es de 36.649,63 € sin dividendo y 43.457,17 € con dividendo, un 0,04 % más que en el Excel.
@@ -80,7 +112,9 @@ Observa qué pasa con esas pensiones del Excel, que están diseñadas para ser a
 
 Con la pensión de 65 años sin dividendo, el cociente a la jubilación vale 1,84 con el 0 %, 1,36 con el 1 %, 1 con el 2 % y 0,73 con el 3 %: el mismo caso puede parecer muy favorable o desfavorable según el tipo de descuento.
 
-**Personas tipo**: los valores de la tabla del apartado 3. Pruebas fáciles: cambiar de hombre a mujer (sube la TIR), activar la viudedad con el tipo total (sube el cociente) o pasar del tipo imputable al total (baja todo).
+**Comprobación con M5 (tasa de reposición)** para la generación de 2001, con la misma carrera y jubilación en 2066: cuando la pensión no está topada, la pensión y la tasa de reposición de los dos modelos coinciden (diferencia de unas milbillonésimas). Cuando la pensión está topada por la máxima, el simulador da un 14,4 % más que M5, porque M5 sigue subiendo la pensión máxima 0,115 puntos por encima de la inflación después de 2050 y no aplica la tabla de la DT 39.ª.4. M7b usa la lectura del simulador; la diferencia está pendiente de revisar en M5.
+
+**Personas tipo**: los valores de las tablas del apartado 3. Los resultados de 1961 son los mismos con y sin la parte de 2001. Pruebas fáciles: cambiar de hombre a mujer (sube la TIR), activar la viudedad con el tipo total (sube el cociente) o pasar del tipo imputable al total (baja todo).
 
 ## 7. Cómo de fiable es: comprobaciones realizadas
 - **Contra el Excel del tema 4**: anualidades, capitales y pensiones reproducidos con una diferencia de una parte en mil billones a los 60 y a los 65 años; a los 70 años, la diferencia se explica entera por el error de fórmula del Excel.
@@ -97,6 +131,7 @@ Con la pensión de 65 años sin dividendo, el cociente a la jubilación vale 1,8
 - Solo cuenta la jubilación y la viudedad que deja un jubilado. No incluye la viudedad por fallecimiento antes de jubilarse, la incapacidad, la orfandad ni el complemento por brecha de género.
 - Supone que la ley no cambia y que las pensiones se revalorizan con el IPC.
 - La tabla del INE de 2020 se usa solo para comprobar el Excel: fue un año de mortalidad muy alta por la COVID.
+- La generación de 2001 es un cálculo a 40 años con salarios, inflación y ley congelados. Depende sobre todo del crecimiento de los salarios (se supone el mismo para la base mínima que para la media), de que la parte de la cotización imputable a la jubilación no cambie, de la lectura de las DT 38.ª y 39.ª después de 2050 y de alargar más allá de 2050 los supuestos de M2 a M4. No incluye la subida del MEI que la DA 2.ª del RDL 2/2023 prevé si lo pide el informe de la AIReF.
 
 ## 9. Ejecución
-En la carpeta `modelos/m7` del repositorio: `python -m pytest -q test_m7.py` y `python m7_cobrado_cotizado.py`. Genera `m7_resultados.csv`, `m7_resumen.csv` y `m7_variantes.csv`, más los ficheros de contraste. La comprobación con el Excel también se puede lanzar sola: `python m7_ref_excel.py`. Necesita Node (la pensión inicial la calcula el motor de la web con `scripts/m7-pension-inicial-motor.ts`), M1 y los datos del repositorio actualizados (`git pull`).
+En la carpeta `modelos/m7` del repositorio: `python -m pytest -q test_m7.py` y `python m7_cobrado_cotizado.py`. Genera `m7_resultados.csv`, `m7_resumen.csv` y `m7_variantes.csv`, más los ficheros de contraste. La generación de 2001 se calcula con `python m7b_cohorte2001.py`, que genera `m7b_resultados.csv`, `m7b_resumen.csv`, `m7b_sensibilidad_g.csv`, `m7b_concordancia_m5.csv` y `m7b_carrera_2001.csv` (supuestos en `LEEME_m7b.txt`). La comprobación con el Excel también se puede lanzar sola: `python m7_ref_excel.py`. Necesita Node (la pensión inicial la calcula el motor de la web con `scripts/m7-pension-inicial-motor.ts`), M1 y los datos del repositorio actualizados (`git pull`).
