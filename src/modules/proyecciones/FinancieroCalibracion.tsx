@@ -92,7 +92,7 @@ export function FinancieroCalibracion({ d }: { d: DatosFinanciero }) {
         <TextoDividido>
           La descripción del modelo atribuye la diferencia a los complementos a mínimos, que la
           ejecución contabiliza aparte, y supone que la pensión media estadística los incluye. Es
-          una hipótesis de su autor que no se ha verificado contra la metodología de la fuente: que
+          una hipótesis del modelo que no se ha verificado contra la metodología de la fuente: que
           el cociente se acerque a uno al sumar los complementos es una coincidencia aritmética, no
           una confirmación. Tampoco se ha verificado el origen del resto de la diferencia.
         </TextoDividido>

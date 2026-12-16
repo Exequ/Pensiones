@@ -50,8 +50,8 @@ export function FinancieroSensibilidades({ d }: { d: DatosFinanciero }) {
         />
       </div>
       <p aria-live="polite" className="proy-sensibilidades-aviso">
-        <strong>Año mostrado:</strong> {tabla.anio}. Los casos están en el orden del LEEME de la
-        salida, no por tamaño.
+        <strong>Año mostrado:</strong> {tabla.anio}. Los casos están en el orden de la salida del
+        modelo, no por tamaño.
       </p>
 
       <div className="proy-sensibilidades">
@@ -60,7 +60,7 @@ export function FinancieroSensibilidades({ d }: { d: DatosFinanciero }) {
           columnas={[
             {
               clave: 'cambia',
-              titulo: 'Palanca que cambia y su valor (según el LEEME de la salida)',
+              titulo: 'Palanca que cambia y su valor (según la descripción de la salida)',
             },
             {
               clave: 'gasto',
@@ -100,7 +100,7 @@ export function FinancieroSensibilidades({ d }: { d: DatosFinanciero }) {
         <summary>Ver lo que es igual en todos los casos</summary>
         <p>
           El caso base es el escenario base de la salida de escenarios, y cada caso cambia una
-          palanca respecto a él. Según el LEEME de la salida:
+          palanca respecto a él. Según la descripción de la salida:
         </p>
         <ul className="hist-estado-lista">
           <li>{s.descripcionBase}</li>
@@ -125,18 +125,16 @@ export function FinancieroSensibilidades({ d }: { d: DatosFinanciero }) {
             puede depender del escenario del que se parte.
           </li>
           <li>
-            Los casos van en el orden del LEEME de la salida y ninguno está resaltado. La diferencia
-            en puntos de PIB depende también del denominador: cada caso se divide por su propio PIB
-            aproximado, y cuando este cambia, la diferencia mezcla el cambio del gasto o del saldo y
-            el del PIB aproximado.
+            Los casos van en el orden de la salida del modelo y ninguno está resaltado. La
+            diferencia en puntos de PIB depende también del denominador: cada caso se divide por su
+            propio PIB aproximado, y cuando este cambia, la diferencia mezcla el cambio del gasto o
+            del saldo y el del PIB aproximado.
           </li>
           <li>
             <strong>Procedencia.</strong> Los {s.casos.length} casos se ejecutaron el{' '}
             <time dateTime={s.ejecutadoEl}>{s.ejecutadoEl}</time> con el código de los modelos, en
-            un entorno de ejecución automatizado, no en local por el autor. El caso base es el
-            escenario base de la salida de escenarios, que coincide con la ejecución local del
-            autor. Reproducción local por el autor de todos los casos:{' '}
-            {s.reproduccionLocalPorAutor ? 'sí.' : 'no, todavía no.'}
+            un entorno de ejecución automatizado. El caso base es el escenario base de la salida de
+            escenarios.
           </li>
         </ul>
       </ComoLeerlo>

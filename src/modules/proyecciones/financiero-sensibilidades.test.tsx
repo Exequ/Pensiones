@@ -166,22 +166,17 @@ describe('tabla «Sensibilidades» del bloque financiero', () => {
     expect(texto).toMatch(/Los casos no se\s+combinan/);
     expect(texto).toMatch(/No es una predicción/);
     expect(texto).toMatch(/puede depender del escenario del que se parte/);
-    expect(texto).toMatch(/orden del LEEME/);
+    expect(texto).toMatch(/orden de la salida del modelo/);
     expect(texto).toMatch(/Procedencia/);
     expect(texto).toMatch(
       /con el código de los modelos, en un\s+entorno de ejecución automatizado/,
     );
-    expect(texto).toMatch(/no en local por el autor/);
-    expect(texto).toMatch(/coincide con la ejecución local del autor/);
+    expect(texto).toMatch(/escenario base de la salida de escenarios/);
   });
 
-  it('la reproducción local por el autor se muestra según el campo del fichero (falso: «no, todavía no»)', () => {
+  it('la procedencia no habla de quién reproduce los casos en local (voz impersonal)', () => {
     const { container } = pintar();
-    expect(s.reproduccionLocalPorAutor).toBe(false);
-    expect(container.textContent).toMatch(
-      /Reproducción local por el\s+autor de todos los casos:\s+no, todavía no\./,
-    );
-    expect(container.textContent).not.toMatch(/reproducidas por el autor/);
+    expect(container.textContent).not.toMatch(/por el\s+autor|ejecución local|todavía no/);
   });
 });
 
