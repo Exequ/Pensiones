@@ -19,7 +19,7 @@ import './ContadorGasto.css';
  * una. Pensiones, Sanidad y Educación van siempre las primeras y a la vista, también en móvil.
  *
  * Accesibilidad: la cifra que cambia no la lee el lector de pantalla (`aria-hidden`, sin región
- * `aria-live`); al lado va el ritmo en texto estático. Se actualiza cada cinco segundos con los dígitos
+ * `aria-live`); al lado va el ritmo en texto estático. Se actualiza cada dos segundos con los dígitos
  * rodando (`Rodillo`); se detiene con la pestaña oculta (al volver salta al valor actual sin animar) y
  * con movimiento reducido cambia directo cada diez segundos (`useAhora`). Texto sin cifras escritas a mano.
  */

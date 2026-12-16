@@ -209,8 +209,8 @@ describe('contador de gasto de la portada (fase RCG)', () => {
 });
 
 describe('ritmo de actualización y animación (fase RCG2)', () => {
-  it('se actualiza cada cinco segundos y cada diez con movimiento reducido', () => {
-    expect(INTERVALO_NORMAL_MS).toBe(5000);
+  it('se actualiza cada dos segundos y cada diez con movimiento reducido', () => {
+    expect(INTERVALO_NORMAL_MS).toBe(2000);
     expect(INTERVALO_REDUCIDO_MS).toBe(10_000);
     expect(intervaloActualizacion(false)).toBe(INTERVALO_NORMAL_MS);
     expect(intervaloActualizacion(true)).toBe(INTERVALO_REDUCIDO_MS);

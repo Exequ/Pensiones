@@ -110,25 +110,25 @@ test.describe('portada: contador de gasto público (fase RCG)', () => {
     await expect(bloque.locator('details')).not.toHaveAttribute('open', '');
   });
 
-  test('la cifra crece cada cinco segundos al ritmo que dice el texto', async ({ page }) => {
+  test('la cifra crece cada dos segundos al ritmo que dice el texto', async ({ page }) => {
     await abrirPortada(page);
     for (const id of IDS) {
       const antes = await cifra(page, id);
       const r = await ritmo(page, id);
-      await page.clock.runFor(5000);
+      await page.clock.runFor(2000);
       const despues = await cifra(page, id);
       // Cinco segundos al ritmo mostrado; el ritmo del texto va redondeado a euros y la cifra al euro.
-      expect(despues - antes, id).toBeGreaterThanOrEqual(5 * r - 5 * 0.5 - 1);
-      expect(despues - antes, id).toBeLessThanOrEqual(5 * r + 5 * 0.5 + 1);
+      expect(despues - antes, id).toBeGreaterThanOrEqual(2 * r - 2 * 0.5 - 1);
+      expect(despues - antes, id).toBeLessThanOrEqual(2 * r + 2 * 0.5 + 1);
     }
   });
 
-  test('tras avanzar cinco segundos cambia el valor y no antes', async ({ page }) => {
+  test('tras avanzar dos segundos cambia el valor y no antes', async ({ page }) => {
     await abrirPortada(page);
     const antes = await cifra(page, 'pensiones');
-    await page.clock.runFor(4000);
-    expect(await cifra(page, 'pensiones')).toBe(antes);
     await page.clock.runFor(1000);
+    expect(await cifra(page, 'pensiones')).toBe(antes);
+    await page.clock.runFor(1500);
     expect(await cifra(page, 'pensiones')).toBeGreaterThan(antes);
   });
 
@@ -136,7 +136,7 @@ test.describe('portada: contador de gasto público (fase RCG)', () => {
     page,
   }) => {
     await abrirPortada(page);
-    await page.clock.runFor(5000);
+    await page.clock.runFor(2000);
     const animaciones = await page.evaluate(
       () =>
         document.querySelector('section.contador')?.getAnimations({ subtree: true }).length ?? 0,
@@ -174,14 +174,14 @@ test.describe('portada: contador de gasto público (fase RCG)', () => {
     const a = await cifra(page, 'pensiones');
     await ocultar(false);
     // El valor sale del reloj, así que lo que no se pinta es el aviso; con la pestaña oculta no hay
-    // actualizaciones aunque pasen cinco segundos.
-    await page.clock.runFor(5000);
+    // actualizaciones aunque pasen dos segundos.
+    await page.clock.runFor(2000);
     expect(await cifra(page, 'pensiones')).toBe(a);
     await ocultar(true);
     // Al volver salta al valor actual sin animar el recorrido.
     expect(await page.evaluate(() => document.getAnimations().length)).toBe(0);
     const b = await cifra(page, 'pensiones');
-    expect(b - a).toBeGreaterThanOrEqual(5 * (await ritmo(page, 'pensiones')) - 10);
+    expect(b - a).toBeGreaterThanOrEqual(2 * (await ritmo(page, 'pensiones')) - 10);
   });
 
   test('con movimiento reducido se actualiza cada diez segundos', async ({ page }) => {
@@ -189,9 +189,9 @@ test.describe('portada: contador de gasto público (fase RCG)', () => {
     await abrirPortada(page);
     await page.clock.runFor(1000);
     const a = await cifra(page, 'sanidad');
-    await page.clock.runFor(5000);
+    await page.clock.runFor(2000);
     expect(await cifra(page, 'sanidad')).toBe(a);
-    await page.clock.runFor(6000);
+    await page.clock.runFor(8000);
     const b = await cifra(page, 'sanidad');
     expect(b).toBeGreaterThan(a);
     const r = await ritmo(page, 'sanidad');

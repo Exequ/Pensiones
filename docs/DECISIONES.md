@@ -2033,3 +2033,11 @@ Criterio de la fase (sustituye al anterior): la web afirma lo que muestran sus d
 - **«Metodología»**: «tanda» y «Consulta del …» pasan a «ronda de revisión» y «Revisión del …» en el texto (los datos de las afirmaciones no cambian); se quitan «(Fase …)» de las ubicaciones, «según el revisor», «el autor en local», el nombre del asistente de inteligencia artificial (se conserva que la web se ha desarrollado con uno) y «pendiente de confirmación por la revisión actuarial». En «Dónde consta», las descripciones dejan de nombrar fases. La lista de ficheros y comandos del repositorio se mantiene tal cual (zona permitida): incluye `CLAUDE.md` y la descripción del comando `comprobar:pr`, que vienen del propio fichero.
 - **Se mantiene** «autor» cuando es la autoría editorial pública («Del autor: recogen la lectura del autor de la web, actuario»; «estimación del autor») y cuando es el autor de una fuente externa («el autor del tema 9»).
 - **Pendiente de RV2a**: `Proyecciones` conserva «ejecución local por el autor» (`FinancieroSensibilidades.tsx`); la pertenencia a esa fase se respeta para no solapar.
+
+## Fase RV2c (16-12-2026): aviso global, mención de IA y contador a 2 s
+
+Decisiones del usuario del 16-12-2026:
+
+- Aviso global (`TEXTO_BANNER_DESARROLLO`): «Proyecto divulgativo independiente, en desarrollo.» sustituye a «Versión en desarrollo · Datos de muestra, pendientes de revisión», que ya no era cierto. Para no duplicarlo en la misma pantalla, la nota «Sobre esta web» de la portada conserva solo la frase sobre cambios hasta la versión definitiva.
+- Metodología: la frase sobre la IA nombra la herramienta («La web se ha desarrollado con ayuda de Claude, asistente de inteligencia artificial de Anthropic.»), sin contar el proceso interno. Excepción permanente con motivo en `scripts/lib/meta-texto.ts`.
+- Contador de gasto: se actualiza cada 2 s (antes 5 s); el giro del rodillo (0,8 s) se mantiene; con movimiento reducido, cada 10 s y sin animación.

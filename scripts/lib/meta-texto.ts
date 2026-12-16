@@ -109,6 +109,11 @@ export interface ExcepcionMetaTexto {
  */
 export const EXCEPCIONES_META_TEXTO: readonly ExcepcionMetaTexto[] = [
   {
+    fragmento: 'con ayuda de claude, asistente de inteligenc',
+    motivo:
+      'Mención pública y breve de la herramienta de IA en «Metodología» (decisión del 16-12-2026); no cuenta el proceso interno.',
+  },
+  {
     fragmento: 'origen.leeme',
     motivo: 'Nombre de un campo del esquema de datos (validación), no un texto que vea el lector.',
   },

@@ -8,8 +8,7 @@
  */
 export const MOSTRAR_BANNER_DESARROLLO = true;
 
-export const TEXTO_BANNER_DESARROLLO =
-  'Versión en desarrollo · Datos de muestra, pendientes de revisión';
+export const TEXTO_BANNER_DESARROLLO = 'Proyecto divulgativo independiente, en desarrollo.';
 
 export const NOMBRE_SITIO = 'Pensiones, con datos';
 
