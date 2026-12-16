@@ -45,16 +45,27 @@ Pruebas actualizadas (no cambia ninguna cifra): `scripts/config-lecturas.test.ts
 `src/engine/confianza-palabras.test.ts`, `Incapacidad.test.tsx`, `Lecturas.test.tsx`, `Pagina.test.tsx`
 de «Tu pensión», `pagina.test.tsx` de «Metodología» y `e2e/incapacidad.spec.ts`.
 
+## Prueba meta-texto
+
+RV2a (ya fusionada, #104) dejó `scripts/lib/meta-texto.ts` con excepciones temporales marcadas
+«pendiente de RV2b». Esta rama actualiza con `main`, las retira todas y la prueba pasa en todo el sitio
+(`scripts/meta-texto.test.ts` y `src/app/voz-rutas.test.tsx`). Las que no eran un texto que lea el
+público pasan a `EXCEPCIONES_META_TEXTO`, cada una con su motivo: el campo `origen.leeme` del esquema, las
+referencias a secciones del informe de verificación del registro de lecturas, las cadenas que la
+prueba de «Metodología» busca en `docs/` y `CLAUDE.md`, el nombre `CLAUDE.md` y la descripción del
+comando `comprobar:pr` en «Dónde consta» y «Cómo reproducirlo» (zona permitida), y la autoría editorial
+(«lectura del autor de la web, actuario»). `EXCEPCIONES_TEMPORALES` queda vacía.
+
+Además, tras ver el resultado de la prueba: se quitan «(Fase …)» y «(cuarta tanda)» de las ubicaciones y
+preguntas de las afirmaciones pendientes de «Metodología», «lectura provisional» pasa a «lectura de
+confianza baja o media» allí y «lectura con alternativa» en el texto de «Tu pensión».
+
 ## Lo que queda
 
 - Banner de desarrollo («Versión en desarrollo · Datos de muestra, pendientes de revisión»): es global,
   lo controla `MOSTRAR_BANNER_DESARROLLO` y no se ha tocado.
 - «Metodología», zona permitida: nombres de ficheros del repositorio (`CLAUDE.md`, `docs/…`) y la
-  descripción de `comprobar:pr` (procede del propio `CLAUDE.md`).
-- «Autor» en «Metodología» y «Mitos y realidades» cuando es la autoría editorial pública.
-- `FinancieroSensibilidades.tsx` («Proyecciones», fase RV2a) todavía dice «no en local por el autor» y
-  «Reproducción local por el autor de todos los casos».
-- `scripts/lib/meta-texto.ts` lo crea RV2a; al fusionarse, esta rama actualiza con `main`, retira de la
-  lista de excepciones temporales las de sus páginas y comprueba la prueba en todo el sitio.
+  descripción de `comprobar:pr` (procede del propio `CLAUDE.md`), como excepciones justificadas.
+- «Autor» en «Metodología» y en «Mitos y realidades» cuando es la autoría editorial pública.
 - El test `scripts/registro-cambios.test.ts` falla en clones superficiales de git (sin las fusiones de
-  PR en el historial); no depende de esta fase.
+  PR en el historial); con el historial completo pasa y no depende de esta fase.
