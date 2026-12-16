@@ -2023,6 +2023,7 @@ Criterio de la fase (sustituye al anterior): la web afirma lo que muestran sus d
 - **Qué se reescribió.** Ver `docs/ESTADO_FASE_RV2a.md`. Se dejó sin tocar lo que es un tercero (el «autor del tema 9» de un cálculo publicado, «estimación de EsadeEcPol») y el texto protegido de la tarjeta 1 de Mitos.
 - **Decisión sobre la procedencia de las sensibilidades de M4.** El texto ya no dice quién reproduce los casos en local ni «no, todavía no»: dice cuándo y cómo se ejecutaron (entorno automatizado, con el código de los modelos). El campo `reproduccionLocalPorAutor` sigue en `data/`, sin mostrarse.
 - **No se cambió:** ninguna cifra, cálculo, fuente, enlace ni estructura de página; el registro de cambios (no enlazado); nada de `docs/` salvo este fichero y el ESTADO.
+
 ## Fase RV2b (16-dic-2026): voz impersonal en «Tu pensión», «Cómo se calcula», «Metodología» y el resto (segunda mitad)
 
 - **Criterio**: la web es pública e impersonal. Ningún texto visible habla al dueño o al desarrollador ni justifica decisiones internas; se sigue tratando de «tú» al lector. Se reescribe en voz directa sin tocar cifras, cálculos, fuentes, enlaces ni la estructura de las páginas. Los textos de «Portada», «Mitos y realidades», «Cobrado frente a cotizado» y «Proyecciones» son de la fase RV2a.
