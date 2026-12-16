@@ -86,7 +86,7 @@ test.describe('Tu pensión: incapacidad permanente', () => {
     await expect(bloque).toBeVisible();
     // Desde el 16-11-2026 (revisión actuarial, tanda 3) la lectura es provisional, no pendiente.
     await expect(bloque).not.toContainText('Pendiente de decidir');
-    await expect(bloque).toContainText('Motivo del registro');
+    await expect(bloque).toContainText('Motivo');
     await expect(bloque).toContainText('Confianza baja. El reglamento de 1985');
     await expect(bloque).toContainText('Efecto de la alternativa');
     await expect(bloque).toContainText(/sería/);

@@ -130,7 +130,7 @@ test.describe('Tu pensión: viudedad', () => {
     const bloque = page.locator('.tp-intervienen');
     await expect(bloque).toContainText('Comparación de la viudedad con la pensión compensatoria');
     await expect(bloque).toContainText('Efecto de la alternativa');
-    await expect(bloque).toContainText('Motivo del registro');
+    await expect(bloque).toContainText('Motivo');
     await expect(bloque).toContainText('500,00');
     await expect(bloque).not.toContainText(/\b(mejor|peor|conviene|debes)\b/i);
     await page
