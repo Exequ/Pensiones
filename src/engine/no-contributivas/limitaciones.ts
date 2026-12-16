@@ -7,20 +7,21 @@ export const LIMITACIONES_PNC: readonly { readonly regla: string; readonly motiv
   {
     regla: 'Años anteriores a 2022 y posteriores a 2026 (cuantía anual)',
     motivo:
-      'Las citas de /data se han comprobado desde 2022 (NoImplementada) y la cuantía de cada año la fija una norma de revalorización (DatoNoDisponible si falta).',
+      'Las citas de la web se han comprobado desde 2022 y la cuantía de cada año la fija una norma de revalorización; si falta la norma, el simulador no calcula ese año.',
   },
   {
     regla: 'Complemento de alquiler de 2024',
     motivo:
-      'El RDL 8/2023 descargado no repite el importe (PENDIENTE_DATOS.md): DatoNoDisponible en 2024.',
+      'El RDL 8/2023 no repite el importe del complemento: el simulador no lo calcula en 2024.',
   },
   {
     regla: 'Compatibilidad con el trabajo (art. 366) con el IPREM de 2024 a 2026',
-    motivo: 'El IPREM de esos años no está en /data (PENDIENTE_DATOS.md): DatoNoDisponible.',
+    motivo: 'No se dispone del IPREM de esos años: el simulador no calcula esta compatibilidad.',
   },
   {
     regla: 'Baremo de la discapacidad y de la necesidad de tercera persona (art. 367)',
-    motivo: 'El grado se recibe como dato; el baremo lo aprueba el Gobierno y no está en /data.',
+    motivo:
+      'El grado se recibe como dato; el baremo lo aprueba el Gobierno y no figura en los datos de la web.',
   },
   {
     regla: 'Clasificación de las rentas computables y valoración de bienes (art. 363.5)',

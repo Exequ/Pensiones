@@ -230,7 +230,7 @@ describe('formulario de incapacidad', () => {
     expect(bloque).toHaveTextContent(TEXTOS_INCAPACIDAD_PROPIOS.intervienenAnlTitulo);
     // Valor por defecto «sin-integrar»; la lectura pasa de pendiente a provisional el 16-11-2026 (tanda 3), con su motivo.
     expect(bloque).not.toHaveTextContent('Pendiente de decidir');
-    expect(bloque).toHaveTextContent(/Decisión del 16-11-2026/);
+    expect(bloque).toHaveTextContent(/Confianza baja\. El reglamento de 1985/);
     // La confianza se muestra en palabras (fase RA3): el 60 % queda por debajo del corte de «media».
     expect(bloque).toHaveTextContent(/confianza baja/);
     expect(bloque).not.toHaveTextContent(/confianza del 60/);

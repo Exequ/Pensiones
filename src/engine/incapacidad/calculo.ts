@@ -477,7 +477,7 @@ export function calcularIncapacidadPermanenteConParametros(
       'Calculada fuera del motor con el salario real; el motor no la comprueba.',
     );
     ctx.avisos.add(
-      'Contingencia profesional: la base reguladora la ha facilitado el usuario; el motor no la calcula.',
+      'Contingencia profesional: la base reguladora es un dato que se introduce; el motor no la calcula.',
     );
   } else if (origen === 'accidente-no-laboral' && enAlta) {
     const integrar = lecturas.lagunasAccidenteNoLaboral === 'integrar';
@@ -691,7 +691,7 @@ export function calcularIncapacidadPermanenteConParametros(
       );
       if (opciones.totalCualificada === undefined) {
         ctx.avisos.add(
-          'Total cualificada: se presume la dificultad de obtener empleo por la edad (opciones.totalCualificada para indicarlo).',
+          'Total cualificada: se presume la dificultad de obtener empleo por la edad.',
         );
       }
     }
@@ -729,7 +729,7 @@ export function calcularIncapacidadPermanenteConParametros(
       const meses = [...bases.keys()].filter((m) => m < mesHC);
       ultima = meses.length === 0 ? 0 : (bases.get(Math.max(...meses)) ?? 0);
       ctx.avisos.add(
-        'Gran incapacidad: se toma como última base de cotización la del último mes cotizado de la carrera (opciones.ultimaBaseCotizacion).',
+        'Gran incapacidad: se toma como última base de cotización la del último mes cotizado de la carrera.',
       );
     }
     const calculado =

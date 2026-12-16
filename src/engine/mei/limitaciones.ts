@@ -8,7 +8,7 @@ export const LIMITACIONES_MEI: readonly { readonly regla: string; readonly motiv
   {
     regla: 'Proyecciones del MEI y de la solidaridad',
     motivo:
-      'Una función por año, con la ley vigente; después de 2050 el MEI lanza NoImplementada y las bases máximas posteriores a 2026 exigen un escenario.',
+      'Una función por año, con la ley vigente; el simulador no calcula el MEI después de 2050 y las bases máximas posteriores a 2026 exigen un escenario.',
   },
   {
     regla:
@@ -23,6 +23,7 @@ export const LIMITACIONES_MEI: readonly { readonly regla: string; readonly motiv
   },
   {
     regla: 'Tipos de contingencias comunes posteriores a 2026',
-    motivo: 'Reparto de la solidaridad: DatoNoDisponible salvo opciones.tiposContingenciasComunes.',
+    motivo:
+      'Reparto de la solidaridad: el simulador no lo calcula salvo que se aporten los tipos de contingencias comunes.',
   },
 ];

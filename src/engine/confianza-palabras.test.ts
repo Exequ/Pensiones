@@ -45,6 +45,6 @@ describe('confianza en palabras (RA3)', () => {
     }
     // Una decisión con porcentaje en origen se ve en palabras
     const l = LECTURAS_ABIERTAS.find((x) => x.id === 'jubilacion.referenciaBaseMinimaLagunas');
-    expect(l?.motivo).toMatch(/^Decisión del 14-11-2026; confianza alta\./);
+    expect(l?.motivo).toMatch(/^Confianza alta\./);
   });
 });

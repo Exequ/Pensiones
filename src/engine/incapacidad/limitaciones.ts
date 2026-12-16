@@ -6,13 +6,13 @@ export const LIMITACIONES_INCAPACIDAD: readonly {
   {
     regla: 'Hechos causantes anteriores a 2022',
     motivo:
-      'Las reglas de la web se han verificado para la normativa vigente desde 2022 (lanza NoImplementada).',
+      'Las reglas de la web se han verificado para la normativa vigente desde 2022; el simulador no calcula hechos causantes anteriores.',
   },
   {
     regla:
       'Base reguladora de las contingencias profesionales (accidente de trabajo y enfermedad profesional)',
     motivo:
-      'Se calcula con el salario real del capítulo V (arts. 58 a 63) del Reglamento de accidentes del trabajo de 1956 (Decreto de 22/06/1956, BOE núm. 197, de 15/07/1956). Su texto consta por OCR, pero no se ha convertido en datos del motor: lanza NoImplementada salvo que se pase calculada (opciones.baseReguladoraProfesional).',
+      'Se calcula con el salario real del capítulo V (arts. 58 a 63) del Reglamento de accidentes del trabajo de 1956 (Decreto de 22/06/1956, BOE núm. 197, de 15/07/1956). Su texto consta por OCR, pero no se ha convertido en datos del motor: el simulador no la calcula salvo que se aporte la base ya calculada.',
   },
   {
     regla: 'Lesiones permanentes no incapacitantes (art. 201 TRLGSS)',
@@ -35,7 +35,8 @@ export const LIMITACIONES_INCAPACIDAD: readonly {
   },
   {
     regla: 'Trabajo de pensionistas de absoluta o gran incapacidad antes del 22/12/2024',
-    motivo: 'La redacción anterior del art. 198.2 no se ha transcrito (lanza NoImplementada).',
+    motivo:
+      'La redacción anterior del art. 198.2 no se ha transcrito; el simulador no calcula fechas anteriores a esa norma.',
   },
   {
     regla:

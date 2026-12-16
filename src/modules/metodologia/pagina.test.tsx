@@ -188,7 +188,7 @@ describe('recuentos mostrados', () => {
 
   it('las tandas muestran el estado de cada parte, también las preguntas pendientes', () => {
     const { container } = pintar();
-    const tabla = tablaPorTitulo(container, 'Tercera tanda: preguntas por parte y estado final');
+    const tabla = tablaPorTitulo(container, 'Tercera ronda: preguntas por parte y estado final');
     const filas = filasDe(tabla);
     expect(filas.length).toBe(recuentos.tandas.tanda3.partes.length);
     for (const [i, f] of filas.entries()) {

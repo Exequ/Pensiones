@@ -50,8 +50,9 @@ export function SeccionLecturas() {
         ))}
       </ul>
       <p>
-        El estado informa sobre la revisión actuarial. Una lectura pendiente no impide calcular: el
-        cálculo usa el valor por defecto mientras no se revise.
+        El estado informa de cuánta certeza da la norma sobre la lectura. Una lectura pendiente no
+        impide calcular: el cálculo usa el valor por defecto y la web muestra el efecto de las
+        demás.
       </p>
 
       <h3>Recuento actual</h3>

@@ -31,8 +31,10 @@ export const ETIQUETA_ESTADO: Record<EstadoLecturaVista, string> = {
 
 export const EXPLICACION_ESTADO: Record<EstadoLecturaVista, string> = {
   decidida: 'Lectura firme: la duda de interpretación está cerrada.',
-  provisional: 'Lectura adoptada con confianza baja o media; sigue abierta a revisión.',
-  pendiente: 'Lectura sin decidir: el cálculo usa la opción más sencilla mientras no se revise.',
+  provisional:
+    'Lectura adoptada con confianza baja o media; hay otra lectura posible, que se muestra como alternativa.',
+  pendiente:
+    'Lectura sin fijar: el cálculo usa la opción más sencilla y se muestra el efecto de las demás.',
 };
 
 export interface OpcionLecturaVista {

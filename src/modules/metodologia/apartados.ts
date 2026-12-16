@@ -22,7 +22,7 @@ export const APARTADOS_INDICE: readonly ApartadoMetodologia[] = [
   {
     id: 'met-confianza',
     titulo: 'Qué significa la confianza y la revisión actuarial',
-    resumen: 'Niveles, estados y calendario de las tandas, con las pendientes.',
+    resumen: 'Niveles, estados y calendario de las rondas de revisión, con las pendientes.',
   },
   {
     id: 'met-lecturas',

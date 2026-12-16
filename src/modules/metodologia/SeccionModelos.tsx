@@ -23,8 +23,8 @@ export function SeccionModelos() {
         {tituloApartado('met-modelos')}
       </h2>
       <TextoDividido>
-        Los modelos son programas propios, escritos en Python, que ejecuta el autor en local: no
-        forman parte de la web ni de su integración continua. Hay {formatearNumero(modelos.length)}{' '}
+        Los modelos son programas propios, escritos en Python, que se ejecutan en local: no forman
+        parte de la web ni de su integración continua. Hay {formatearNumero(modelos.length)}{' '}
         descritos en el repositorio ({modelos[0]?.modelo} a {modelos[modelos.length - 1]?.modelo}).
         La web publica las salidas de {formatearNumero(conSalidas.length)} de ellos, con su fecha de
         ejecución, su escenario y su confianza. Los demás tienen descripción y código, pero ninguna

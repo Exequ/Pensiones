@@ -50,7 +50,7 @@ describe('selector de lecturas', () => {
     // Conserva lo que ya mostraba: estado en texto, motivo y descripción en lenguaje llano.
     const item = g.closest('li')!;
     expect(item).toHaveTextContent(/Estado: Provisional/);
-    expect(item).toHaveTextContent(/Motivo del registro/);
+    expect(item).toHaveTextContent(/Motivo/);
   });
 
   it('solo se ofrecen lecturas de la jubilación, sin alternativas inventadas', () => {

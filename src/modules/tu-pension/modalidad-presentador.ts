@@ -503,7 +503,7 @@ export function presentarModalidad(a: ArgumentosModalidad): ModeloModalidad {
           frase: FRASE_DT34,
           filas: [
             {
-              lectura: 'Lectura A (por defecto, pendiente de revisión)',
+              lectura: 'Lectura A (por defecto; la norma admite otra lectura)',
               pension: eurosMes(dosLecturasDT34.lecturaA),
             },
             { lectura: 'Lectura B', pension: eurosMes(dosLecturasDT34.lecturaB) },

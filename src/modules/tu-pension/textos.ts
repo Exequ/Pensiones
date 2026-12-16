@@ -71,8 +71,8 @@ export const TEXTOS = {
   restablecerLecturas: 'Restablecer lecturas',
   restablecerAyuda: 'Devuelve todas las lecturas a su valor por defecto.',
   lecturasRestablecidas: 'Lecturas restablecidas: todas están en su valor por defecto.',
-  lecturaMotivo: 'Motivo del registro',
-  lecturaSinDecidir: 'Sin decidir todavía.',
+  lecturaMotivo: 'Motivo',
+  lecturaSinDecidir: 'Sin lectura fijada.',
   // --- Comparación con las lecturas por defecto (Fase 3-B2) ---
   comparacionTitulo: 'Con tus lecturas y con las lecturas por defecto',
   comparacionSinCambios: 'Todas las lecturas están en su valor por defecto.',

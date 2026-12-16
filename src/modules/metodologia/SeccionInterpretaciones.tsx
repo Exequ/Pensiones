@@ -77,9 +77,8 @@ export function SeccionInterpretaciones() {
 
       <h3>Grado de confianza</h3>
       <p>
-        Cada caja muestra su grado de confianza como una etiqueta neutra. La escala es provisional,
-        pendiente de confirmación por la revisión actuarial, y tiene{' '}
-        {formatearNumero(GRADOS_INTERPRETACION.length)} niveles:
+        Cada caja muestra su grado de confianza como una etiqueta neutra. La escala es provisional y
+        tiene {formatearNumero(GRADOS_INTERPRETACION.length)} niveles:
       </p>
       <ul>
         {GRADOS_INTERPRETACION.map((g) => (
