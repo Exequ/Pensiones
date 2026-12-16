@@ -777,7 +777,7 @@ export function TarjetaSaldo({ mito, indice, total }: TarjetaProps) {
             de los ingresos las cotizaciones sobre la parte del salario que supera la base que da la
             pensión máxima (unos {millonesEuros(numeroEsade(es.iss))}, según De la Fuente) y del
             gasto los complementos por maternidad y por brecha de género (unos{' '}
-            {millonesEuros(numeroEsade(es.complementosGenero))}, estimación del autor, que la
+            {millonesEuros(numeroEsade(es.complementosGenero))}, estimación de EsadeEcPol, que la
             ejecución del presupuesto no separa). En cambio, suma los gastos de gestión (incapacidad
             temporal, otras prestaciones y gestión: el{' '}
             {puntosAPorcentaje(numeroEsade(es.itOtrasGestionPib), 2)} del PIB, frente al{' '}

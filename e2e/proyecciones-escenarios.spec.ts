@@ -105,7 +105,7 @@ test.describe('escenarios de sensibilidad de M4 en «Proyecciones»', () => {
       name: /^Gasto de la ejecución del presupuesto de 2025/,
     });
     await expect(calibracion.locator('tbody tr')).toHaveCount(6);
-    await expect(bloque(page)).toContainText('hipótesis de su autor que no se ha verificado');
+    await expect(bloque(page)).toContainText('hipótesis del modelo que no se ha verificado');
     const plegable = bloque(page)
       .locator('details:has(> summary:has-text("punto de partida"))')
       .first();

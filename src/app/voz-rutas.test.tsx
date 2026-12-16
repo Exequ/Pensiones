@@ -9,6 +9,12 @@ import { cleanup, fireEvent, render } from '@testing-library/react';
 import { createElement } from 'react';
 import { afterEach, describe, expect, it } from 'vitest';
 import { frasesMetaEn } from '../../scripts/lib/frases-meta.ts';
+import {
+  EXCEPCIONES_TEMPORALES,
+  excepcionesDe,
+  metaTextoEn,
+  type ExcepcionMetaTexto,
+} from '../../scripts/lib/meta-texto.ts';
 import { relativizacionEn } from '../../scripts/lib/relativizacion.ts';
 import { ZONA_PERMITIDA, familiasExentasEn, vozEn } from '../../scripts/lib/voz.ts';
 import { App } from '../App';
@@ -150,6 +156,8 @@ function textosDeDesplegables(container: HTMLElement): string[] {
   return textos;
 }
 
+const EXCEPCIONES_USADAS = new Set<ExcepcionMetaTexto>();
+
 describe('voz de la web en todas las rutas', () => {
   const textos = new Map<string, string>();
 
@@ -173,6 +181,14 @@ describe('voz de la web en todas las rutas', () => {
         frasesMetaEn(texto).map((h) => `${h.nombre}: …${h.contexto}…`),
         ruta,
       ).toEqual([]);
+      // Fase RV2: voz impersonal; ni usuario, ni proceso interno, ni justificaciones defensivas
+      // (`scripts/lib/meta-texto.ts`). Las excepciones temporales llevan «pendiente de RV2b».
+      expect(
+        metaTextoEn(texto, excepcionesDe(rutaSola), 60, EXCEPCIONES_USADAS).map(
+          (h) => `${h.nombre}: …${h.contexto}…`,
+        ),
+        `${ruta} (voz impersonal)`,
+      ).toEqual([]);
       // Fase RV: sin relativización vacía en el texto visible (en «Mitos», en ningún texto).
       if (!RUTAS_CON_LIMITACIONES.has(rutaSola)) {
         const revisado = RUTAS_SIN_RELATIVIZACION_EN_PLEGADO.has(rutaSola)
@@ -186,6 +202,13 @@ describe('voz de la web en todas las rutas', () => {
       }
     }, 60000);
   }
+
+  it('cada excepción temporal «pendiente de RV2b» de una ruta se sigue usando', () => {
+    const sinUso = EXCEPCIONES_TEMPORALES.filter(
+      (e) => e.ambito.startsWith('/') && !EXCEPCIONES_USADAS.has(e),
+    ).map((e) => `${e.ambito}: ${e.fragmento}`);
+    expect(sinUso).toEqual([]);
+  });
 
   it('la zona permitida es la única exención y sigue renderizándose', async () => {
     const rutas = new Set(ZONA_PERMITIDA.map((e) => e.ruta));
