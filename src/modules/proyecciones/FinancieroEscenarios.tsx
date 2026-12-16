@@ -155,7 +155,7 @@ export function FinancieroEscenarios({ d, escenario, onCambio }: Props) {
         <TextoDividido>
           La salida de {MODELO.m4} incluye una fila de {d.filaObservada.anio} que no calcula el
           modelo: son datos observados, iguales en todos los escenarios. Así se obtiene cada
-          magnitud, según el LEEME de la salida:
+          magnitud, según la descripción de la salida:
         </TextoDividido>
         <ul className="hist-estado-lista">
           {d.filaObservada.descripcion.map((linea) => (

@@ -27,7 +27,7 @@ export function FinancieroComoFunciona({ d }: { d: DatosFinanciero }) {
         calculado con los datos consultados, está en el apartado «Del número de pensiones al gasto».
         La descripción atribuye la diferencia a los complementos a mínimos, que el presupuesto
         contabiliza aparte, y al desfase entre contar las pensiones a una fecha del año y su
-        promedio anual; es una hipótesis de su autor, no verificada contra la metodología de la
+        promedio anual; es una hipótesis del modelo, no verificada contra la metodología de la
         fuente. Lo que sí consta en los datos es que los complementos a mínimos no están en la suma
         de pensiones de la ejecución y sí en el resto de gastos del año base, que en el modelo
         evoluciona con el PIB y no con el número de pensiones. Cada año todas las pensiones se

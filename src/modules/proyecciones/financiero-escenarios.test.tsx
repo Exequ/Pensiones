@@ -244,7 +244,7 @@ describe('factor de calibración', () => {
     );
     expect(texto).toMatch(/partida aparte/);
     expect(texto).toMatch(
-      /hipótesis de su autor que no se ha verificado contra la metodología de la fuente/,
+      /hipótesis del modelo que no se ha verificado contra la metodología de la fuente/,
     );
     // No afirma que la pensión media incluya los complementos ni que la diferencia se deba a ellos.
     expect(texto).not.toMatch(/causa principal/i);
