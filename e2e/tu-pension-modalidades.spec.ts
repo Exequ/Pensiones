@@ -130,7 +130,7 @@ test.describe('Tu pensión · jubilación anticipada y demorada', () => {
     const dt = page.locator('.tp-dt34');
     await expect(dt).toBeVisible();
     await expect(dt).toContainText('Lectura A');
-    await expect(dt).toContainText('pendiente de revisión');
+    await expect(dt).toContainText('la norma admite otra lectura');
     await expect(dt).toContainText('Lectura B');
     const principalA = await page.locator('.tp-cifra-principal dd').innerText();
     // Con la lectura B elegida en el enlace la cabecera cambia y el bloque sigue mostrando las dos.
