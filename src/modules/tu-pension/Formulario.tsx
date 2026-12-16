@@ -710,7 +710,7 @@ export function Formulario({
       <fieldset className="tp-grupo">
         <legend>{TEXTOS.tituloEscenario}</legend>
         <p className="tp-aviso-supuesto">
-          <strong>Supuesto del usuario.</strong> {TEXTOS.avisoIpc}
+          <strong>Supuesto tuyo.</strong> {TEXTOS.avisoIpc}
         </p>
         <CampoTexto
           etiqueta="IPC anual supuesto (%)"

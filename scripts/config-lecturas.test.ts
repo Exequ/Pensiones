@@ -145,7 +145,7 @@ describe('configuración única de las lecturas abiertas', () => {
       const e = entradaDeLectura(id);
       expect([e.estado, e.valor, e.fecha], id).toEqual(['provisional', valor, '2026-11-14']);
     }
-    // Siguen provisionales y la confirmación se añade al motivo.
+    // Siguen provisionales; su motivo da la confianza en palabras y la alternativa.
     for (const id of [
       'jubilacion.lagunasAnterioresAlPrimerAlta',
       'jubilacion.actualizacionFactorMinimo',
@@ -156,10 +156,10 @@ describe('configuración única de las lecturas abiertas', () => {
     ]) {
       const e = entradaDeLectura(id);
       expect(e.estado, id).toBe('provisional');
-      expect(e.motivo, id).toContain('Confirmada el 14-11-2026');
+      expect(e.motivo, id).toMatch(/^Confianza (media|baja)\./);
     }
     expect(entradaDeLectura('no-contributivas.limiteConTerceraPersona').motivo).toContain(
-      'real decreto de revalorización de 2026',
+      'la guía del IMSERSO',
     );
   });
 
@@ -170,8 +170,7 @@ describe('configuración única de las lecturas abiertas', () => {
     const provisionales = LECTURAS_ABIERTAS.filter((l) => l.estado === 'provisional');
     expect(provisionales).toHaveLength(10);
     for (const l of provisionales) {
-      expect(l.motivo, l.id).toContain('Cuarta tanda (19-11-2026): sigue provisional.');
-      expect(l.motivo, l.id).toContain('Alternativa visible:');
+      expect(l.motivo, l.id).toContain('Alternativa:');
       // La alternativa citada existe en el registro (es la que no es por defecto).
       expect(l.alternativas.filter((a) => a !== l.porDefecto).length, l.id).toBeGreaterThan(0);
     }

@@ -6,13 +6,13 @@ export const LIMITACIONES_SUPERVIVENCIA: readonly {
   {
     regla: 'Hechos causantes anteriores a 2022',
     motivo:
-      'Las citas de la web se han comprobado en las redacciones vigentes desde 2022 (lanza NoImplementada).',
+      'Las citas de la web se han comprobado en las redacciones vigentes desde 2022; el simulador no calcula hechos causantes anteriores.',
   },
   {
     regla:
       'Base reguladora de las contingencias profesionales (accidente de trabajo y enfermedad profesional)',
     motivo:
-      'Salario real del capítulo V (arts. 58 a 63) del Reglamento de accidentes del trabajo de 1956 (Decreto de 22/06/1956, BOE núm. 197, de 15/07/1956). Su texto consta por OCR, pero no se ha convertido en datos del motor: lanza NoImplementada salvo base calculada fuera (causante.baseReguladoraProfesional).',
+      'Salario real del capítulo V (arts. 58 a 63) del Reglamento de accidentes del trabajo de 1956 (Decreto de 22/06/1956, BOE núm. 197, de 15/07/1956). Su texto consta por OCR, pero no se ha convertido en datos del motor: el simulador no la calcula salvo que se aporte la base ya calculada.',
   },
   {
     regla:
@@ -24,16 +24,17 @@ export const LIMITACIONES_SUPERVIVENCIA: readonly {
     regla:
       'Separaciones y divorcios anteriores al 01/01/2008 (DT 13.ª) y nulidad matrimonial (art. 220.3)',
     motivo:
-      'Reglas transitorias no incorporadas a los datos de la web (lanza NoImplementada o no se modela el vínculo).',
+      'Reglas transitorias no incorporadas a los datos de la web (el simulador no las calcula o no modela el vínculo).',
   },
   {
     regla:
       'Prestación y pensión de orfandad por violencia contra la mujer (arts. 224.1, 228 y 233.3) y supuestos del art. 231 a 234',
-    motivo: 'Régimen especial (doble del SMI, 70 % y 118 %) no estructurado en esta fase.',
+    motivo: 'Régimen especial (doble del SMI, 70 % y 118 %) no calculado por el simulador.',
   },
   {
     regla: 'Subsidio temporal en favor de familiares (arts. 25 a 27 de la Orden de 1967)',
-    motivo: 'No se ha estructurado (doce mensualidades para hijos y hermanos mayores de 22 años).',
+    motivo:
+      'El simulador no lo calcula (doce mensualidades para hijos y hermanos mayores de 22 años).',
   },
   {
     regla:
@@ -53,6 +54,6 @@ export const LIMITACIONES_SUPERVIVENCIA: readonly {
   {
     regla: 'Límite de ingresos de los mínimos con cónyuge a cargo y SMI anual posterior a 2026',
     motivo:
-      'No constan en los datos de la web: el SMI posterior a 2026 lanza DatoNoDisponible cuando lo exige un requisito de ingresos.',
+      'No constan en los datos de la web: sin SMI posterior a 2026, el simulador no calcula las prestaciones cuyo requisito de ingresos lo exige.',
   },
 ];

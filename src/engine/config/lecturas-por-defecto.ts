@@ -25,7 +25,7 @@ const Entrada = z
     pregunta: z.string().min(1),
   })
   .refine((e) => e.estado === 'pendiente' || e.motivo !== undefined, {
-    message: 'Una lectura provisional o decidida necesita motivo',
+    message: 'Una lectura que no está pendiente necesita motivo',
     path: ['motivo'],
   });
 const Configuracion = z.strictObject({

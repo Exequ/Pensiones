@@ -49,7 +49,7 @@ const TERMINOS: readonly { readonly termino: string; readonly texto: string }[] 
   {
     termino: 'Lectura abierta',
     texto:
-      'Duda de interpretación de la norma que el motor de cálculo no resuelve con certeza. Cada una tiene un valor por defecto, alternativas y un estado: decidida (firme), provisional (adoptada con confianza baja o media y abierta a revisión) o pendiente de decidir.',
+      'Duda de interpretación de la norma que el motor de cálculo no resuelve con certeza. Cada una tiene un valor por defecto, alternativas y un estado: decidida (firme), provisional (adoptada con confianza baja o media, con otra lectura posible) o pendiente de decidir.',
   },
 ];
 

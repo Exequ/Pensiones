@@ -103,10 +103,71 @@ export interface ExcepcionMetaTexto {
 }
 
 /**
- * Excepciones justificadas y permanentes: por ejemplo, la cita literal de una norma con «a petición».
- * Vacía hoy: ningún texto visible las necesita.
+ * Excepciones justificadas y permanentes. Ninguna es un texto que el lector vea hablando a quien
+ * desarrolla la web: son nombres de ficheros del repositorio en «Metodología» (zona permitida), referencias
+ * internas que no se muestran, textos que las pruebas buscan en un fichero y la autoría editorial pública.
  */
-export const EXCEPCIONES_META_TEXTO: readonly ExcepcionMetaTexto[] = [];
+export const EXCEPCIONES_META_TEXTO: readonly ExcepcionMetaTexto[] = [
+  {
+    fragmento: 'origen.leeme',
+    motivo: 'Nombre de un campo del esquema de datos (validación), no un texto que vea el lector.',
+  },
+  {
+    fragmento: 'fase 2-a: motor de',
+    motivo:
+      'Referencia a una sección de docs/INFORME_VERIFICACION.md en el registro de lecturas; no se muestra.',
+  },
+  {
+    fragmento: 'fase 2-b-1: motor ',
+    motivo:
+      'Referencia a una sección de docs/INFORME_VERIFICACION.md en el registro de lecturas; no se muestra.',
+  },
+  {
+    fragmento: 'fase 2-b-2: motor ',
+    motivo:
+      'Referencia a una sección de docs/INFORME_VERIFICACION.md en el registro de lecturas; no se muestra.',
+  },
+  {
+    fragmento: 'fase 2-b-3: pensio',
+    motivo:
+      'Referencia a una sección de docs/INFORME_VERIFICACION.md en el registro de lecturas; no se muestra.',
+  },
+  {
+    fragmento: 'a lectura del autor de la web, actuario',
+    motivo:
+      'Autoría editorial pública de las cajas «Interpretación» del autor (se declara en «Metodología»); no es una referencia a quien encargó la web.',
+  },
+  {
+    fragmento: 'fase r2 «fuentes ',
+    motivo:
+      'Texto que la prueba de «Metodología» busca en docs/DECISIONES.md para comprobar el respaldo; no se muestra.',
+  },
+  {
+    fragmento: 'fase ri «interpre',
+    motivo:
+      'Texto que la prueba de «Metodología» busca en docs/DECISIONES.md para comprobar el respaldo; no se muestra.',
+  },
+  {
+    fragmento: 'ada en la sesion de trabajo',
+    motivo:
+      'Texto que la prueba de «Metodología» busca en CLAUDE.md para comprobar el respaldo; no se muestra.',
+  },
+  {
+    fragmento: 'utado por claude con el co',
+    motivo:
+      'Texto que la prueba de «Metodología» busca en docs/DECISIONES.md para comprobar el respaldo; no se muestra.',
+  },
+  {
+    fragmento: 'claude.md',
+    motivo:
+      'Nombre del fichero de reglas del repositorio en «Dónde consta» y en los comandos de «Cómo reproducirlo» (zona permitida de «Metodología»).',
+  },
+  {
+    fragmento: 'comprobar:pr comprobac',
+    motivo:
+      'Descripción del comando tal como consta en las reglas del repositorio, en «Cómo reproducirlo» (zona permitida de «Metodología»).',
+  },
+];
 
 /** Excepción temporal: coincidencia de una página que aún no se ha revisado. */
 export interface ExcepcionTemporalMetaTexto extends ExcepcionMetaTexto {
@@ -120,278 +181,10 @@ export interface ExcepcionTemporalMetaTexto extends ExcepcionMetaTexto {
 }
 
 /**
- * Excepciones temporales de la fase RV2a, para las páginas de la segunda mitad (RV2b). Cada una se
- * retira cuando se reescribe el texto; la prueba falla si una excepción ya no se usa.
+ * Excepciones temporales: vacías desde la fase RV2b, que resolvió las de las páginas de la segunda mitad.
+ * Una nueva se marca con la fase que la resuelve; la prueba falla si deja de usarse.
  */
-const MOTIVO =
-  'Pendiente de RV2b: el texto pertenece a una página de la segunda mitad de la auditoría de voz impersonal y se reescribe allí.';
-
-export const EXCEPCIONES_TEMPORALES: readonly ExcepcionTemporalMetaTexto[] = [
-  {
-    ambito: 'src/engine/config/lecturas-por-defecto.ts',
-    fragmento: 'una lectura provisional o decidid',
-    pendiente: 'RV2b',
-    motivo: MOTIVO,
-  },
-  {
-    ambito: 'src/engine/esquema-datos.ts',
-    fragmento: 'origen.leeme',
-    pendiente: 'RV2b',
-    motivo: MOTIVO,
-  },
-  {
-    ambito: 'src/engine/incapacidad/calculo.ts',
-    fragmento: 'acilitado el usuario; el motor',
-    pendiente: 'RV2b',
-    motivo: MOTIVO,
-  },
-  {
-    ambito: 'src/engine/lecturas.ts',
-    fragmento: 'fase 2-a: motor de',
-    pendiente: 'RV2b',
-    motivo: MOTIVO,
-  },
-  {
-    ambito: 'src/engine/lecturas.ts',
-    fragmento: 'fase 2-b-1: motor ',
-    pendiente: 'RV2b',
-    motivo: MOTIVO,
-  },
-  {
-    ambito: 'src/engine/lecturas.ts',
-    fragmento: 'fase 2-b-2: motor ',
-    pendiente: 'RV2b',
-    motivo: MOTIVO,
-  },
-  {
-    ambito: 'src/engine/lecturas.ts',
-    fragmento: 'fase 2-b-3: pensio',
-    pendiente: 'RV2b',
-    motivo: MOTIVO,
-  },
-  {
-    ambito: 'src/modules/metodologia/SeccionInterpretaciones.tsx',
-    fragmento: 'a lectura del autor de la web, actuario',
-    pendiente: 'RV2b',
-    motivo: MOTIVO,
-  },
-  {
-    ambito: 'src/modules/metodologia/SeccionReproducir.tsx',
-    fragmento: 'tificial (claude code, de ',
-    pendiente: 'RV2b',
-    motivo: MOTIVO,
-  },
-  {
-    ambito: 'src/modules/metodologia/respaldo.ts',
-    fragmento: 'fase r2 «fuentes ',
-    pendiente: 'RV2b',
-    motivo: MOTIVO,
-  },
-  {
-    ambito: 'src/modules/metodologia/respaldo.ts',
-    fragmento: 'claude.md',
-    pendiente: 'RV2b',
-    motivo: MOTIVO,
-  },
-  {
-    ambito: 'src/modules/metodologia/respaldo.ts',
-    fragmento: 'ada en la sesion de trabajo',
-    pendiente: 'RV2b',
-    motivo: MOTIVO,
-  },
-  {
-    ambito: 'src/modules/metodologia/respaldo.ts',
-    fragmento: 'fase ri «interpre',
-    pendiente: 'RV2b',
-    motivo: MOTIVO,
-  },
-  {
-    ambito: 'src/modules/metodologia/respaldo.ts',
-    fragmento: 'utado por claude con el co',
-    pendiente: 'RV2b',
-    motivo: MOTIVO,
-  },
-  {
-    ambito: 'src/modules/tu-pension/Formulario.tsx',
-    fragmento: 'supuesto del usuario.',
-    pendiente: 'RV2b',
-    motivo: MOTIVO,
-  },
-  {
-    ambito: 'src/modules/tu-pension/presentador.ts',
-    fragmento: 'a de uno (lectura provisional: vease «s',
-    pendiente: 'RV2b',
-    motivo: MOTIVO,
-  },
-  {
-    ambito: '/tu-pension',
-    fragmento: ' supuesto del usuario. el ipc f',
-    pendiente: 'RV2b',
-    motivo: MOTIVO,
-  },
-  {
-    ambito: '/tu-pension',
-    fragmento: ' registro fase rs2. el art. ',
-    pendiente: 'RV2b',
-    motivo: MOTIVO,
-  },
-  {
-    ambito: '/tu-pension',
-    fragmento: ' registro fase rs3. el art. ',
-    pendiente: 'RV2b',
-    motivo: MOTIVO,
-  },
-  {
-    ambito: '/tu-pension',
-    fragmento: 'ado en la fase 2-e); apoyo s',
-    pendiente: 'RV2b',
-    motivo: MOTIVO,
-  },
-  {
-    ambito: '/tu-pension',
-    fragmento: 'a de uno (lectura provisional: vease «s',
-    pendiente: 'RV2b',
-    motivo: MOTIVO,
-  },
-  {
-    ambito: '/como-se-calcula',
-    fragmento: ' decision fase rs2. el rd 11',
-    pendiente: 'RV2b',
-    motivo: MOTIVO,
-  },
-  {
-    ambito: '/como-se-calcula',
-    fragmento: ' decision fase rs3. la norma',
-    pendiente: 'RV2b',
-    motivo: MOTIVO,
-  },
-  {
-    ambito: '/como-se-calcula',
-    fragmento: 'ado en la fase 2-e); apoyo s',
-    pendiente: 'RV2b',
-    motivo: MOTIVO,
-  },
-  {
-    ambito: '/metodologia',
-    fragmento: 'rtalidad (fase 1b-4) tercer',
-    pendiente: 'RV2b',
-    motivo: MOTIVO,
-  },
-  {
-    ambito: '/metodologia',
-    fragmento: 'nacional (fase 1c) tercera ',
-    pendiente: 'RV2b',
-    motivo: MOTIVO,
-  },
-  {
-    ambito: '/metodologia',
-    fragmento: 'culantes (fase 1c) tercera ',
-    pendiente: 'RV2b',
-    motivo: MOTIVO,
-  },
-  {
-    ambito: '/metodologia',
-    fragmento: 'culantes (fase 1c) posterio',
-    pendiente: 'RV2b',
-    motivo: MOTIVO,
-  },
-  {
-    ambito: '/metodologia',
-    fragmento: ' parcial (fase rs2; art. 215',
-    pendiente: 'RV2b',
-    motivo: MOTIVO,
-  },
-  {
-    ambito: '/metodologia',
-    fragmento: 'ion-sec» (fase r7): no se m',
-    pendiente: 'RV2b',
-    motivo: MOTIVO,
-  },
-  {
-    ambito: '/metodologia',
-    fragmento: 'omatico» (fase r10b) posterio',
-    pendiente: 'RV2b',
-    motivo: MOTIVO,
-  },
-  {
-    ambito: '/metodologia',
-    fragmento: 'jemplos» (fase r13) posterio',
-    pendiente: 'RV2b',
-    motivo: MOTIVO,
-  },
-  {
-    ambito: '/metodologia',
-    fragmento: 'blicado» (fase r13) posterio',
-    pendiente: 'RV2b',
-    motivo: MOTIVO,
-  },
-  {
-    ambito: '/metodologia',
-    fragmento: 'calcula» (fases rm2 y rm2b) p',
-    pendiente: 'RV2b',
-    motivo: MOTIVO,
-  },
-  {
-    ambito: '/metodologia',
-    fragmento: 'comprobar:pr comprobac',
-    pendiente: 'RV2b',
-    motivo: MOTIVO,
-  },
-  {
-    ambito: '/metodologia',
-    fragmento: 'a lectura del autor de la web, actuario',
-    pendiente: 'RV2b',
-    motivo: MOTIVO,
-  },
-  {
-    ambito: '/metodologia',
-    fragmento: 'os datos. claude.md regla ',
-    pendiente: 'RV2b',
-    motivo: MOTIVO,
-  },
-  {
-    ambito: '/metodologia',
-    fragmento: 's detalle claude.md politi',
-    pendiente: 'RV2b',
-    motivo: MOTIVO,
-  },
-  {
-    ambito: '/metodologia',
-    fragmento: 'consta en claude.md . los ',
-    pendiente: 'RV2b',
-    motivo: MOTIVO,
-  },
-  {
-    ambito: '/metodologia',
-    fragmento: 'consta en claude.md . como',
-    pendiente: 'RV2b',
-    motivo: MOTIVO,
-  },
-  {
-    ambito: '/metodologia',
-    fragmento: 'tificial (claude code, de ',
-    pendiente: 'RV2b',
-    motivo: MOTIVO,
-  },
-  {
-    ambito: '/metodologia',
-    fragmento: ' comando. claude.md reglas',
-    pendiente: 'RV2b',
-    motivo: MOTIVO,
-  },
-  {
-    ambito: '/metodologia',
-    fragmento: 'plemento. lectura provisional; falta el',
-    pendiente: 'RV2b',
-    motivo: MOTIVO,
-  },
-  {
-    ambito: '/metodologia',
-    fragmento: 'ueda como lectura provisional con su al',
-    pendiente: 'RV2b',
-    motivo: MOTIVO,
-  },
-];
+export const EXCEPCIONES_TEMPORALES: readonly ExcepcionTemporalMetaTexto[] = [];
 
 export interface HallazgoMetaTexto {
   readonly nombre: string;

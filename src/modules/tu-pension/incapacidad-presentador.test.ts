@@ -149,7 +149,7 @@ describe('contingencias profesionales: la base reguladora es la introducida', ()
       const base = r.modelo.pasos.find((p) => p.id === 'base')!;
       expect(base.parrafos.join(' ')).toMatch(/la que has introducido, 2\.500,00\u00a0€ al mes/);
       expect(base.parrafos.join(' ')).toMatch(/no la calcula/);
-      expect(r.modelo.avisos.join(' ')).toMatch(/base reguladora la ha facilitado/);
+      expect(r.modelo.avisos.join(' ')).toMatch(/base reguladora es un dato que se introduce/);
     },
   );
 

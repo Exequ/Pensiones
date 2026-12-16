@@ -48,7 +48,7 @@ export const RESPALDO: Readonly<Record<IdApartado, readonly Respaldo[]>> = {
     },
     {
       fichero: 'docs/DECISIONES.md',
-      para: 'Decisiones de la fase «Fuentes desplegables»: cada fuente en un desplegable, sin fecha de descarga ni confianza a la vista.',
+      para: 'Decisiones sobre las fuentes desplegables: cada fuente en un desplegable, sin fecha de descarga ni confianza a la vista.',
       contiene: 'Fase R2 «Fuentes desplegables»',
     },
     {
@@ -120,7 +120,7 @@ export const RESPALDO: Readonly<Record<IdApartado, readonly Respaldo[]>> = {
     },
     {
       fichero: 'docs/INFORME_VERIFICACION.md',
-      para: 'Informe de verificación de cada fase, con las limitaciones de la verificación.',
+      para: 'Informe de verificación, con las limitaciones de la verificación.',
       contiene: 'Limitaciones de la verificación',
     },
     {
@@ -192,12 +192,12 @@ export const RESPALDO: Readonly<Record<IdApartado, readonly Respaldo[]>> = {
     },
     {
       fichero: 'docs/ESTADO_AJUSTES_ACTUARIALES_3.md',
-      para: 'Tercera tanda de la revisión actuarial: qué se comprobó y qué quedó pendiente.',
+      para: 'Tercera ronda de la revisión actuarial: qué se comprobó y qué quedó pendiente.',
       contiene: 'Tercera tanda de la revisión actuarial',
     },
     {
       fichero: 'docs/revision-actuarial/aplicacion-tanda3.json',
-      para: 'Una fila por pregunta de la tercera tanda, con su estado final.',
+      para: 'Una fila por pregunta de la tercera ronda, con su estado final.',
       contiene: 'Aplicación de la tercera tanda',
     },
     {
@@ -241,7 +241,7 @@ export const RESPALDO: Readonly<Record<IdApartado, readonly Respaldo[]>> = {
   modelos: [
     {
       fichero: 'modelos/README.md',
-      para: 'Los modelos están escritos en Python y los ejecuta el autor en local; no forman parte de la web.',
+      para: 'Los modelos están escritos en Python y se ejecutan en local; no forman parte de la web.',
       contiene: 'no forma parte de la web ni de su CI',
     },
     {
@@ -336,14 +336,14 @@ export const RESPALDO: Readonly<Record<IdApartado, readonly Respaldo[]>> = {
     },
     {
       fichero: 'docs/DECISIONES.md',
-      para: 'Decisiones de la fase: autoría, excepción de fuentes y excepción acotada de las pruebas de valoraciones.',
+      para: 'Decisiones sobre las cajas «Interpretación»: autoría, excepción de fuentes y excepción acotada de las pruebas de valoraciones.',
       contiene: 'Fase RI «Interpretaciones»',
     },
   ],
   reproducir: [
     {
       fichero: 'docs/DECISIONES.md',
-      para: 'Registro de que las sensibilidades del modelo financiero las ejecutó el asistente de inteligencia artificial con el código de los modelos, no el autor en local.',
+      para: 'Registro de que las sensibilidades del modelo financiero se ejecutaron con el código de los modelos en un entorno de ejecución automatizado.',
       contiene: 'ejecutado por Claude con el código de los modelos del repositorio',
     },
     {

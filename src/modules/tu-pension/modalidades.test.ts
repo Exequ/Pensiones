@@ -266,7 +266,7 @@ describe('salvaguarda de la DT 34.ª con las lecturas A y B', () => {
     const r = respuesta(alta);
     const dt = r.modalidad?.dt34;
     expect(dt).toBeDefined();
-    expect(dt?.filas.map((f) => f.lectura)[0]).toMatch(/Lectura A.*pendiente de revisión/);
+    expect(dt?.filas.map((f) => f.lectura)[0]).toMatch(/Lectura A.*la norma admite otra lectura/);
     expect(dt?.filas.map((f) => f.lectura)[1]).toMatch(/Lectura B/);
     expect(dt?.frase).toMatch(/falta un criterio/);
     const motorA = respuesta(alta);

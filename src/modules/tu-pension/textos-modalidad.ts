@@ -40,7 +40,7 @@ export const TEXTOS_MODALIDAD = {
   lecturasIntro:
     'Lecturas abiertas con una duda de interpretación sin cerrar, o que cambian este resultado.',
   lecturasEstado: 'Estado',
-  lecturasMotivo: 'Motivo del registro',
+  lecturasMotivo: 'Motivo',
   lecturasEfecto: 'Efecto en tu resultado',
   lecturasSinEfecto: 'No cambia este resultado.',
   demoraOpcionLeyenda: 'Cómo cobrar el complemento por demora',

@@ -41,7 +41,7 @@ export function LecturasQueIntervienenSupervivencia({
                           {l.motivo} (<time dateTime={l.fechaEstado}>{l.fechaEstado}</time>)
                         </>
                       ) : (
-                        'Sin decidir todavía.'
+                        'Sin lectura fijada.'
                       )}
                     </dd>
                   </div>

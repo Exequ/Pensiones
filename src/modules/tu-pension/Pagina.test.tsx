@@ -51,7 +51,7 @@ describe('página «Tu pensión»', () => {
     render(<TuPension />);
     expect(screen.getByRole('heading', { level: 1, name: 'Tu pensión' })).toBeInTheDocument();
     expect(screen.getByText(/estimación divulgativa, no un cálculo oficial/i)).toBeInTheDocument();
-    expect(screen.getAllByText(/Supuesto del usuario/).length).toBeGreaterThan(0);
+    expect(screen.getAllByText(/Supuesto tuyo/).length).toBeGreaterThan(0);
     // Valores iniciales que salen de /data (coma decimal, sin cifras escritas en el código).
     expect(screen.getByLabelText('IPC anual supuesto (%)')).toHaveValue('2');
     expect(screen.getByLabelText('Base mensual de cotización (euros)')).toHaveValue('2286,22');

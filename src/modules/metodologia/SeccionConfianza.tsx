@@ -9,6 +9,21 @@ import { InternalLink } from '../../components/InternalLink';
 import { TextoDividido } from '../../components/TextoDividido';
 
 /** Apartado «Qué significa la confianza y la revisión actuarial». */
+/** Nombre público de una ronda de revisión: sin «Consulta» ni «Tanda» (término interno). */
+function etiquetaRonda(referencia: string): string {
+  return referencia.replace(/^Consulta del/, 'Revisión del').replace(/^Tanda (\d)/, 'Ronda $1');
+}
+
+/** Texto de una afirmación pendiente sin nombres de fase, de ronda ni de «revisor» (términos internos). */
+function textoPublico(texto: string): string {
+  return texto
+    .replace(/\(fases? [^;)]*;\s*/gi, '(')
+    .replace(/\s*\(fases? [^)]*\)/gi, '')
+    .replace(/\s*\(cuarta tanda\)/gi, '')
+    .replace(/según el revisor/g, 'según la revisión')
+    .replace(/\blectura provisional\b/gi, 'lectura de confianza baja o media');
+}
+
 export function SeccionConfianza() {
   const { afirmaciones, tandas, lecturas } = recuentos;
   const t3 = tandas.tanda3;
@@ -91,9 +106,8 @@ export function SeccionConfianza() {
 
       <h3>Revisión actuarial</h3>
       <Definition termino="Revisión actuarial">
-        Lectura de una afirmación o de una regla de cálculo por un revisor con criterio actuarial.
-        Se pide cuando la afirmación no es la transcripción literal de una norma o de una cifra
-        publicada.
+        Lectura de una afirmación o de una regla de cálculo con criterio actuarial. Se pide cuando
+        la afirmación no es la transcripción literal de una norma o de una cifra publicada.
       </Definition>
       <TextoDividido>
         Cada afirmación tiene uno de estos estados de revisión: «no requiere revisión», «revisada»
@@ -116,13 +130,12 @@ export function SeccionConfianza() {
         ]}
       />
 
-      <h3>Calendario y estado de cada tanda</h3>
+      <h3>Calendario y estado de cada ronda de revisión</h3>
       <TextoDividido>
-        Una tanda es una ronda de preguntas al revisor y de respuestas que se incorporan al
-        registro. La documentación del repositorio recoge{' '}
-        {referenciaUnica.map((g) => `«${g.referencia}»`).join(' y ')} y la tercera tanda
-        {t3.fecha !== null ? ` (respuestas del ${t3.fecha})` : ''}; no identifica con ese nombre una
-        primera y una segunda tanda, y esa falta queda anotada como pendiente.
+        Una ronda de revisión reúne preguntas de interpretación y las respuestas que se incorporan
+        al registro. Constan{' '}
+        {referenciaUnica.map((g) => `«${etiquetaRonda(g.referencia)}»`).join(' y ')} y la tercera
+        ronda{t3.fecha !== null ? ` (respuestas del ${t3.fecha})` : ''}.
       </TextoDividido>
       <DataTable
         titulo="Afirmaciones revisadas, según la referencia de su respuesta"
@@ -131,12 +144,12 @@ export function SeccionConfianza() {
           { clave: 'afirmaciones', titulo: 'Afirmaciones revisadas', tipo: 'numero' },
         ]}
         filas={tandas.gruposRevisados.map((g) => ({
-          referencia: g.referencia,
+          referencia: etiquetaRonda(g.referencia),
           afirmaciones: g.afirmaciones,
         }))}
       />
       <DataTable
-        titulo="Tercera tanda: preguntas por parte y estado final"
+        titulo="Tercera ronda: preguntas por parte y estado final"
         columnas={[
           { clave: 'parte', titulo: 'Parte' },
           { clave: 'revisadas', titulo: 'Preguntas revisadas', tipo: 'numero' },
@@ -151,7 +164,7 @@ export function SeccionConfianza() {
         }))}
         pie={
           <>
-            La tercera tanda tiene {formatearNumero(t3.preguntas)} preguntas, con{' '}
+            La tercera ronda tiene {formatearNumero(t3.preguntas)} preguntas, con{' '}
             {formatearNumero(t3.filasRevisadas)} filas revisadas y{' '}
             {formatearNumero(t3.filasPendientes)} pendientes en su tabla de aplicación.
             {t3.preguntasSeparadas > 0
@@ -182,7 +195,7 @@ export function SeccionConfianza() {
         {formatearNumero(
           afirmaciones.revision.pendiente - afirmaciones.pendientesPosterioresATanda3,
         )}{' '}
-        corresponden a preguntas de la tercera tanda sin cerrar y{' '}
+        corresponden a preguntas de la tercera ronda sin cerrar y{' '}
         {formatearNumero(afirmaciones.pendientesPosterioresATanda3)} se añadieron con posterioridad.
         Se listan todas, una a una y con su pregunta; las pruebas automáticas fijan un tope de
         pendientes y no admiten agruparlas. Las lecturas pendientes del motor se ven en el apartado{' '}
@@ -198,13 +211,13 @@ export function SeccionConfianza() {
         ]}
         filas={afirmaciones.pendientes.map((p) => ({
           id: p.id,
-          ubicacion: p.ubicacion,
-          origen: p.posteriorATanda3 ? 'Posterior a la tercera tanda' : 'Tercera tanda',
-          pregunta: p.pregunta,
+          ubicacion: textoPublico(p.ubicacion),
+          origen: p.posteriorATanda3 ? 'Posterior a la tercera ronda' : 'Tercera ronda',
+          pregunta: textoPublico(p.pregunta),
         }))}
       />
       <p className="texto-interfaz">
-        Las decisiones sobre las lecturas y su motivo constan en la documentación del repositorio.{' '}
+        Las decisiones sobre las lecturas y su motivo constan en la documentación del proyecto.{' '}
         <Link to="/como-se-calcula">Cómo se calcula</Link> muestra las lecturas que influyen en cada
         prestación.
       </p>

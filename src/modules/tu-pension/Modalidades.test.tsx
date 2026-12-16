@@ -139,7 +139,7 @@ describe('salvaguarda de la disposición transitoria trigésima cuarta', () => {
     await screen.findByRole('heading', { name: 'Jubilación anticipada voluntaria' });
     const dt = document.querySelector<HTMLElement>('.tp-modalidad .tp-dt34')!;
     expect(within(dt).getByRole('heading', { name: TEXTOS_MODALIDAD.dt34Titulo })).toBeVisible();
-    expect(within(dt).getByText(/Lectura A.*pendiente de revisión/)).toBeInTheDocument();
+    expect(within(dt).getByText(/Lectura A.*la norma admite otra lectura/)).toBeInTheDocument();
     expect(within(dt).getByText(/Lectura B/)).toBeInTheDocument();
     expect(within(dt).getByText(/falta un criterio/)).toBeVisible();
   });

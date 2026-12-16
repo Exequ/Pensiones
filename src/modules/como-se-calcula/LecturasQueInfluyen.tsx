@@ -141,10 +141,10 @@ export function LecturasQueInfluyen({
                   </dd>
                 </div>
                 <div>
-                  <dt>Motivo de la decisión</dt>
+                  <dt>Motivo</dt>
                   <dd>
                     {l.motivo === null ? (
-                      'Sin decidir todavía.'
+                      'Sin lectura fijada.'
                     ) : (
                       <>
                         {sinCitasDeLectura(l.motivo)} (

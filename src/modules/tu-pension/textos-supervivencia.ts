@@ -197,7 +197,7 @@ export const TEXTOS_SUPERVIVENCIA = {
   intervienenNinguna:
     'Ninguna de las lecturas abiertas de esta prestación cambia el resultado con tus datos. El panel «Supuestos y lecturas» las lista todas con su estado.',
   intervienenEstado: 'Estado',
-  intervienenMotivo: 'Motivo del registro',
+  intervienenMotivo: 'Motivo',
   intervienenEfecto: 'Efecto de la alternativa',
   intervienenSinEfecto: 'Con tus datos no se ha podido medir el efecto de la alternativa.',
   intervienenNota:

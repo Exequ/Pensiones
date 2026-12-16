@@ -60,12 +60,12 @@ export const TEXTOS_INCAPACIDAD_PROPIOS = {
   // Resultado: lecturas que intervienen
   intervienenTitulo: 'Lecturas abiertas que intervienen en tu resultado',
   intervienenIntro:
-    'En este resultado influyen dudas de interpretación de la norma que todavía no están decididas con firmeza. Se muestran con su estado y con el efecto de la alternativa.',
+    'En este resultado influyen dudas de interpretación de la norma que no están cerradas. Se muestran con su estado y con el efecto de la alternativa.',
   intervienenAnlTitulo: 'Accidente no laboral: meses sin cotizar dentro del periodo elegido',
   intervienenAnlIntro:
-    'Con este origen, la forma de tratar los meses sin cotizar del periodo elegido puede cambiar la base reguladora. La lectura sigue abierta a revisión: su estado y su motivo se muestran debajo, junto con el efecto de la alternativa.',
+    'Con este origen, la forma de tratar los meses sin cotizar del periodo elegido puede cambiar la base reguladora. La norma admite otra lectura: su estado y su motivo se muestran debajo, junto con el efecto de la alternativa.',
   intervienenEstado: 'Estado',
-  intervienenMotivo: 'Motivo del registro',
+  intervienenMotivo: 'Motivo',
   intervienenEfecto: 'Efecto de la alternativa',
   intervienenSinEfecto: 'Con tus datos no se ha podido medir el efecto de la alternativa.',
   intervienenNota:
