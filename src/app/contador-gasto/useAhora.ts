@@ -1,8 +1,8 @@
 import { useEffect, useState } from 'react';
 
 const CONSULTA_MOVIMIENTO_REDUCIDO = '(prefers-reduced-motion: reduce)';
-/** Cada cuánto se actualiza el contador (ms): cada cinco segundos; cada diez con movimiento reducido. */
-export const INTERVALO_NORMAL_MS = 5000;
+/** Cada cuánto se actualiza el contador (ms): cada dos segundos; cada diez con movimiento reducido. */
+export const INTERVALO_NORMAL_MS = 2000;
 export const INTERVALO_REDUCIDO_MS = 10_000;
 
 function prefiereMovimientoReducido(): boolean {
@@ -18,7 +18,7 @@ export function intervaloActualizacion(reducido: boolean): number {
 }
 
 /**
- * Instante actual (ms desde la época) que se actualiza con un intervalo: cada cinco segundos, o cada
+ * Instante actual (ms desde la época) que se actualiza con un intervalo: cada dos segundos, o cada
  * diez si la persona prefiere movimiento reducido. Se detiene mientras la pestaña no es visible y, al
  * volver, recalcula el instante al momento (el valor sale del reloj, no de sumar ticks, así que no se
  * desfasa). `animar` es verdadero solo en las actualizaciones del intervalo con movimiento normal: el

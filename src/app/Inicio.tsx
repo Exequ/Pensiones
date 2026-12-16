@@ -48,10 +48,7 @@ export function Inicio() {
           </Lead>
         </header>
         <MarginNote etiqueta="Sobre esta web">
-          <p>
-            Proyecto divulgativo independiente, en desarrollo. Algunas secciones y datos pueden
-            cambiar hasta la versión definitiva.
-          </p>
+          <p>Algunas secciones y datos pueden cambiar hasta la versión definitiva.</p>
         </MarginNote>
       </div>
 
