@@ -20,7 +20,7 @@ Cuenta de textos distintos que se ven en los desplegables, antes → después, y
 | Tipos de pensión | 14 | 10 | 14 | 11 | 285 → 124 |
 | Escala del gasto | 5 | 5 | 5 | 0 | 89 → 96 |
 | Cómo se calcula | 17 | 13 | 17 | 15 | 285 → 111 |
-| Calcula tu pensión | 2 | 2 | 2 | 0 | — |
+| Calcula tu pensión (ejemplo de jubilación) | 2 | 2 | 2 | 0 | 93 → 93 |
 
 Además, la página «Fuentes» pasa de 322 direcciones listadas a una entrada por texto corto y organismo; «Metodología» agrupa sus denominaciones de organismo; seis celdas de «La hucha» y la columna «Norma» (7 filas).
 
