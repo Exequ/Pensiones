@@ -5,7 +5,7 @@
  * `aria-live`, el desplegable de definiciones está cerrado, y el texto no valora ni relativiza ni lleva
  * cifras escritas a mano.
  */
-import { cleanup, render } from '@testing-library/react';
+import { cleanup, fireEvent, render } from '@testing-library/react';
 import { createElement } from 'react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { frasesMetaEn } from '../../../scripts/lib/frases-meta.ts';
@@ -13,7 +13,15 @@ import { politicaEn } from '../../../scripts/lib/politica.ts';
 import { relativizacionEn } from '../../../scripts/lib/relativizacion.ts';
 import { valoracionesEn, veredictosEn } from '../../../scripts/lib/valoraciones.ts';
 import { App } from '../../App';
-import { eurosPorSegundo, gastoDesdeInicioDeMes } from '../../engine/contador-gasto';
+import {
+  anioEnMadrid,
+  enMilesDeMillones,
+  eurosPorSegundo,
+  gastoAcumuladoEnAnio,
+  gastoDesdeInicioDeAnio,
+  gastoDesdeInicioDeMes,
+  inicioDeAnio,
+} from '../../engine/contador-gasto';
 import { formatearEuros, formatearNumero } from '../../engine/formato';
 import { esperarDiferidos } from '../../test/diferidos';
 import { INTERVALO_NORMAL_MS, INTERVALO_REDUCIDO_MS, intervaloActualizacion } from './useAhora';
@@ -35,8 +43,8 @@ afterEach(() => {
   vi.useRealTimers();
 });
 
-async function bloque(): Promise<HTMLElement> {
-  window.location.hash = '#/';
+async function bloque(ruta = '#/'): Promise<HTMLElement> {
+  window.location.hash = ruta;
   const { container } = render(createElement(App));
   await esperarDiferidos(container);
   const seccion = container.querySelector<HTMLElement>('section.contador');
@@ -44,22 +52,23 @@ async function bloque(): Promise<HTMLElement> {
   return seccion;
 }
 
-describe('datos del contador (fase RCG)', () => {
-  it('Pensiones, Sanidad y Educación van las primeras y con gasto positivo', () => {
+const NOMBRES = ['Pensiones', 'Sanidad', 'Educación', 'Transporte', 'Defensa'];
+
+describe('datos del contador (fase RCG, RCG3)', () => {
+  it('quedan Pensiones, Sanidad, Educación, Transporte y Defensa, en ese orden y con gasto positivo', () => {
     const { partidas } = datosContador();
     expect(partidas.slice(0, 3).map((p) => p.id)).toEqual([...PARTIDAS_OBLIGATORIAS]);
     expect(partidas.map((p) => p.id)).toEqual([
       'pensiones',
       'sanidad',
       'educacion',
-      'defensa',
       'transporte',
-      'idi',
-      'deuda',
+      'defensa',
     ]);
     for (const p of partidas) {
       expect(p.gastoAnualMillones, p.id).toBeGreaterThan(0);
       expect(p.datos.length, p.id).toBeGreaterThan(0);
+      expect(p.fuentes.length, p.id).toBeGreaterThan(0);
     }
   });
 
@@ -98,27 +107,15 @@ describe('datos del contador (fase RCG)', () => {
     );
   });
 
-  it('el gasto de la COFOG es el último año con dato de cada serie, y I+D suma las diez subfunciones', () => {
+  it('el gasto de la COFOG es el último año con dato de cada serie', () => {
     const d = datosContador();
     const sanidad = d.partidas.find((p) => p.id === 'sanidad')!;
     expect(sanidad.anio).toBe(2024);
     expect(sanidad.gastoAnualMillones).toBeCloseTo(102_942, 6);
-    const idi = d.partidas.find((p) => p.id === 'idi')!;
-    expect(idi.datos).toHaveLength(10);
-    expect(d.subfuncionesIdi.map((s) => s.codigo)).toEqual([
-      '01.4',
-      '02.4',
-      '03.5',
-      '04.8',
-      '05.5',
-      '06.5',
-      '07.5',
-      '08.5',
-      '09.7',
-      '10.8',
-    ]);
-    // 2024: 8.513 + 712 + 2 + 5.485 + 597 + 185 + 4.713 + 175 + 1.397 + 5 millones de euros.
-    expect(idi.gastoAnualMillones).toBeCloseTo(21_784, 6);
+    expect(d.partidas.find((p) => p.id === 'transporte')!.gastoAnualMillones).toBeCloseTo(
+      28_634,
+      6,
+    );
   });
 
   it('da el código legible de una división y de un grupo', () => {
@@ -127,7 +124,7 @@ describe('datos del contador (fase RCG)', () => {
   });
 });
 
-describe('contador de gasto de la portada (fase RCG)', () => {
+describe('contador de gasto de la portada (fase RCG, RCG3)', () => {
   it('está antes de «Lo esencial» y del índice, con Pensiones, Sanidad y Educación a la vista', async () => {
     const seccion = await bloque();
     const esencial = seccion.ownerDocument.querySelector('section.esencial');
@@ -137,20 +134,21 @@ describe('contador de gasto de la portada (fase RCG)', () => {
     ).toBeTruthy();
     expect(seccion.closest('details')).toBeNull();
     const filas = [...seccion.querySelectorAll<HTMLElement>('li.contador-partida')];
-    expect(filas.map((f) => f.querySelector('h3')?.textContent)).toEqual([
-      'Pensiones',
-      'Sanidad',
-      'Educación',
-      'Defensa',
-      'Transporte',
-      'I+D',
-      'Intereses de la deuda',
-    ]);
+    expect(filas.map((f) => f.querySelector('h3')?.textContent)).toEqual(NOMBRES);
     for (const f of filas.slice(0, 3)) expect(f.closest('details')).toBeNull();
-    expect(seccion.querySelector('h2')?.textContent).toBe('Gasto público desde el 1 de diciembre');
+    expect(seccion.querySelector('h2')?.textContent).toBe('Gasto público desde el 1 de enero');
   }, 60000);
 
-  it('cada cifra sale del motor, va con aria-hidden y su ritmo está en texto estático, sin aria-live', async () => {
+  it('I+D y los intereses de la deuda ya no aparecen en ninguna parte del bloque', async () => {
+    const seccion = await bloque();
+    expect(seccion.querySelector('[data-partida="idi"], [data-partida="deuda"]')).toBeNull();
+    const texto = seccion.textContent;
+    expect(texto).not.toMatch(/I\+D/);
+    expect(texto).not.toMatch(/[Ii]ntereses de la deuda/);
+    expect(texto).not.toMatch(/se solapan/);
+  }, 60000);
+
+  it('por defecto cuenta desde el 1 de enero; cada cifra sale del motor, va con aria-hidden y su ritmo está en texto estático, sin aria-live', async () => {
     const seccion = await bloque();
     const { partidas } = datosContador();
     for (const p of partidas) {
@@ -158,44 +156,124 @@ describe('contador de gasto de la portada (fase RCG)', () => {
       const cifra = fila.querySelector<HTMLElement>('.contador-cifra')!;
       expect(cifra.getAttribute('aria-hidden')).toBe('true');
       expect(cifra.getAttribute('data-valor')).toBe(
-        formatearEuros(Math.floor(gastoDesdeInicioDeMes(p.gastoAnualMillones, p.anio, AHORA))),
+        formatearEuros(Math.floor(gastoDesdeInicioDeAnio(p.gastoAnualMillones, p.anio, AHORA))),
       );
       expect(fila.querySelector('.contador-ritmo')?.textContent).toBe(
         `${formatearNumero(eurosPorSegundo(p.gastoAnualMillones, p.anio), { decimales: 0 })} euros por segundo, al ritmo de ${String(p.anio)}`,
       );
-      expect(fila.querySelector('.linea-fuente-boton'), p.id).not.toBeNull();
+      expect(fila.querySelector('.contador-fuente'), p.id).not.toBeNull();
     }
     expect(seccion.querySelector('[aria-live], [role="status"], [role="alert"]')).toBeNull();
   }, 60000);
 
-  it('el desplegable «Definiciones y límites» está cerrado y reúne las definiciones de cada partida', async () => {
+  it('con ?p=mes cuenta desde el día 1 del mes y cambia el título', async () => {
+    const seccion = await bloque('#/?p=mes');
+    const { partidas } = datosContador();
+    expect(seccion.querySelector('h2')?.textContent).toBe('Gasto público desde el 1 de diciembre');
+    for (const p of partidas) {
+      const cifra = seccion.querySelector<HTMLElement>(`[data-contador="${p.id}"]`)!;
+      expect(cifra.getAttribute('data-valor')).toBe(
+        formatearEuros(Math.floor(gastoDesdeInicioDeMes(p.gastoAnualMillones, p.anio, AHORA))),
+      );
+    }
+  }, 60000);
+
+  it('un valor desconocido de «p» se trata como «anio»', async () => {
+    const seccion = await bloque('#/?p=semana');
+    expect(seccion.querySelector('h2')?.textContent).toBe('Gasto público desde el 1 de enero');
+  }, 60000);
+
+  it('el selector de periodo es un grupo de dos opciones: «Desde el 1 de enero» (por defecto) y «Desde el 1 del mes»; elegir una cambia la dirección', async () => {
+    const seccion = await bloque();
+    const grupo = seccion.querySelector('fieldset.pildoras')!;
+    expect(grupo.querySelector('legend')?.textContent).toBe('Periodo del contador');
+    const opciones = [...grupo.querySelectorAll<HTMLInputElement>('input[type="radio"]')];
+    expect(opciones.map((o) => o.nextElementSibling?.textContent)).toEqual([
+      'Desde el 1 de enero',
+      'Desde el 1 del mes',
+    ]);
+    expect(opciones.map((o) => o.checked)).toEqual([true, false]);
+    fireEvent.click(opciones[1]!);
+    expect(window.location.hash).toBe('#/?p=mes');
+    expect(seccion.querySelector('h2')?.textContent).toBe('Gasto público desde el 1 de diciembre');
+    expect(
+      [...grupo.querySelectorAll<HTMLInputElement>('input[type="radio"]')].map((o) => o.checked),
+    ).toEqual([false, true]);
+    fireEvent.click(opciones[0]!);
+    expect(window.location.hash).toBe('#/?p=anio');
+    expect(seccion.querySelector('h2')?.textContent).toBe('Gasto público desde el 1 de enero');
+  }, 60000);
+
+  it('las fuentes visibles son el organismo y el conjunto de datos en forma corta, sin rótulos ni identificadores', async () => {
+    const seccion = await bloque();
+    const fuentes = [
+      ...seccion.querySelectorAll<HTMLElement>('li.contador-partida .contador-fuente'),
+    ].map((f) => f.textContent);
+    expect(fuentes[0]).toBe(
+      'Fuente: Seguridad Social e Intervención General de la Administración del Estado (IGAE)',
+    );
+    expect(fuentes[1]).toBe(
+      'Fuente: Eurostat, gasto de las Administraciones Públicas por función, según la Clasificación de las Funciones de las Administraciones Públicas (COFOG)',
+    );
+    for (const f of fuentes.slice(2)) {
+      expect(f).toBe(
+        'Fuente: Eurostat, gasto de las Administraciones Públicas por función (COFOG)',
+      );
+    }
+    const texto = seccion.textContent;
+    expect(texto).not.toMatch(/gov_10a_exp|cofog99|Rótulo del código|GF0\d|Statistics Explained/);
+    expect(seccion.querySelector('.linea-fuente-boton')).toBeNull();
+  }, 60000);
+
+  it('el primer uso de cada sigla del bloque lleva el nombre completo', async () => {
+    const seccion = await bloque();
+    const texto = seccion.textContent;
+    const siglas: Readonly<Record<string, string>> = {
+      COFOG: 'Clasificación de las Funciones de las Administraciones Públicas (COFOG)',
+      IGAE: 'Intervención General de la Administración del Estado (IGAE)',
+      OTAN: 'Organización del Tratado del Atlántico Norte (OTAN)',
+    };
+    for (const [sigla, completo] of Object.entries(siglas)) {
+      const primera = texto.indexOf(sigla);
+      expect(primera, sigla).toBeGreaterThan(-1);
+      expect(texto.indexOf(completo) + completo.indexOf(`(${sigla})`) + 1, sigla).toBe(primera);
+    }
+  }, 60000);
+
+  it('el desplegable «Definiciones y límites» está cerrado y define cada partida en una frase', async () => {
     const seccion = await bloque();
     const desplegables = seccion.querySelectorAll('details[data-plegable]');
-    expect(desplegables).toHaveLength(1);
-    const d = desplegables[0] as HTMLDetailsElement;
+    // Los del bloque: el del gráfico («Ver los datos…») no lleva `data-plegable`.
+    const d = [...desplegables].find(
+      (x) => x.querySelector('summary')?.textContent === 'Definiciones y límites',
+    ) as HTMLDetailsElement;
+    expect(d).toBeDefined();
     expect(d.open).toBe(false);
-    expect(d.querySelector('summary')?.textContent).toBe('Definiciones y límites');
-    const texto = d.textContent;
-    for (const titulo of [
+    const titulos = [...d.querySelectorAll('h3')].map((h) => h.textContent);
+    expect(titulos).toEqual([
       'Cómo se calcula',
       'Pensiones',
-      'Sanidad y Educación',
-      'Defensa',
+      'Sanidad',
+      'Educación',
       'Transporte',
-      'I+D',
-      'Intereses de la deuda',
-    ]) {
-      expect(texto, titulo).toContain(titulo);
-    }
-    expect(texto).toContain('más alto');
-    expect(texto).toContain('OTAN');
+      'Defensa',
+    ]);
+    const texto = d.textContent;
+    // Se quita la explicación de euros por segundo.
+    expect(texto).not.toMatch(/El ritmo es el gasto anual de cada partida/);
+    expect(texto).toContain('Gasto relacionado con la sanidad.');
+    expect(texto).toContain('Gasto relacionado con la educación.');
+    expect(texto).toContain('Gasto relacionado con el transporte.');
+    expect(texto).toContain('Gasto relacionado con la defensa.');
+    // Pensiones conserva su detalle.
     expect(texto).toContain('no son un gasto más');
     expect(texto).toContain('lo contaría dos veces');
+    // Defensa conserva el aviso de la OTAN.
+    expect(texto).toContain('más bajo');
+    expect(texto).toContain('Organización del Tratado del Atlántico Norte (OTAN)');
     expect(texto).toContain('las comunidades autónomas');
-    expect(texto).toContain('infraestructuras');
-    // Tabla con las siete partidas.
-    expect(d.querySelectorAll('table')).toHaveLength(2);
-    expect(d.querySelectorAll('table')[0]!.querySelectorAll('tbody tr')).toHaveLength(7);
+    // Tabla con las cinco partidas.
+    expect(d.querySelectorAll('table')[0]!.querySelectorAll('tbody tr')).toHaveLength(5);
   }, 60000);
 
   it('no nombra partidos ni términos electorales, ni valora, ni relativiza', async () => {
@@ -205,6 +283,67 @@ describe('contador de gasto de la portada (fase RCG)', () => {
     expect(veredictosEn(texto)).toEqual([]);
     expect(relativizacionEn(texto).map((h) => h.contexto)).toEqual([]);
     expect(frasesMetaEn(texto).map((h) => h.contexto)).toEqual([]);
+  }, 60000);
+});
+
+describe('gráfico anual del contador (fase RCG3)', () => {
+  it('es una figura con título, descripción, tabla alternativa y fuente con el año de cada dato', async () => {
+    const seccion = await bloque();
+    const figura = seccion.querySelector('figure.grafico')!;
+    expect(figura).not.toBeNull();
+    expect(figura.querySelector('figcaption')?.textContent).toContain(
+      'Gasto acumulado a lo largo de 2026: Pensiones y resto',
+    );
+    expect(figura.querySelector('figcaption')?.textContent).toContain('miles de millones de euros');
+    expect(figura.querySelector('svg[role="img"]')).not.toBeNull();
+    expect(figura.querySelector('table')).not.toBeNull();
+    const nota = figura.querySelector('.grafico-nota')!.textContent;
+    expect(nota).toContain('Pensiones (2025)');
+    expect(nota).toContain('Sanidad, Educación, Transporte y Defensa (2024, provisional)');
+    // Sin leyenda aparte: las etiquetas van sobre las líneas.
+    expect(figura.querySelector('[class*="leyenda-color"], [aria-label*="eyenda"]')).toBeNull();
+  }, 60000);
+
+  it('sus valores salen del mismo cálculo que el contador: la tabla trae el acumulado en miles de millones de euros', async () => {
+    const seccion = await bloque();
+    const { partidas } = datosContador();
+    const ritmos = (ids: readonly string[]) =>
+      partidas
+        .filter((p) => ids.includes(p.id))
+        .map((p) => ({ gastoAnualMillones: p.gastoAnualMillones, anioDato: p.anio }));
+    const pensiones = ritmos(['pensiones']);
+    const resto = ritmos(['sanidad', 'educacion', 'transporte', 'defensa']);
+    const filas = [...seccion.querySelectorAll('figure.grafico tbody tr')].map((tr) =>
+      [...tr.children].map((c) => c.textContent),
+    );
+    // 13 puntos (el día 1 de cada mes y fin de año) más la fila de «hoy».
+    expect(filas).toHaveLength(14);
+    expect(filas[0]![0]).toBe('1 de enero');
+    expect(filas[0]![1]).toBe(formatearNumero(0, { decimales: 1 }));
+    const fin = inicioDeAnio(anioEnMadrid(AHORA) + 1);
+    const finFila = filas.find((f) => f[0] === 'Fin del año')!;
+    expect(finFila[1]).toBe(
+      formatearNumero(enMilesDeMillones(gastoAcumuladoEnAnio(pensiones, 2026, fin)), {
+        decimales: 1,
+      }),
+    );
+    expect(finFila[2]).toBe(
+      formatearNumero(enMilesDeMillones(gastoAcumuladoEnAnio(resto, 2026, fin)), { decimales: 1 }),
+    );
+    const hoy = filas.find((f) => f[0]?.startsWith('Hoy'))!;
+    expect(hoy[0]).toBe('Hoy, 15 de diciembre');
+    expect(hoy[1]).toBe(
+      formatearNumero(enMilesDeMillones(gastoAcumuladoEnAnio(pensiones, 2026, AHORA)), {
+        decimales: 1,
+      }),
+    );
+  }, 60000);
+
+  it('no depende del periodo elegido: con «mes» el gráfico es el mismo', async () => {
+    const anio = (await bloque('#/?p=anio')).querySelector('figure.grafico table')!.textContent;
+    cleanup();
+    const mes = (await bloque('#/?p=mes')).querySelector('figure.grafico table')!.textContent;
+    expect(mes).toBe(anio);
   }, 60000);
 });
 
@@ -225,14 +364,5 @@ describe('ritmo de actualización y animación (fase RCG2)', () => {
     );
     expect(cifra.querySelector('.rodillo-fijo')?.textContent).toBe('.');
     expect(typeof cifra.getAnimations === 'function' ? cifra.getAnimations() : []).toHaveLength(0);
-  }, 60000);
-
-  it('el desplegable explica que I+D se solapa con otras partidas, con sus importes', async () => {
-    const seccion = await bloque();
-    const { idiEnOtrasPartidas: s } = datosContador();
-    const texto = seccion.textContent;
-    expect(texto).toContain('Las filas se solapan y no se suman');
-    expect(texto).toContain(formatearNumero(s.sanidad, { decimales: 0 }));
-    expect(texto).toContain(formatearNumero(s.defensa, { decimales: 0 }));
   }, 60000);
 });

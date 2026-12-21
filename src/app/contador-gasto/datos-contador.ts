@@ -1,5 +1,6 @@
 /**
- * Datos del contador de gasto público de la portada (fase RCG). Reúne siete partidas con las mismas
+ * Datos del contador de gasto público de la portada (fase RCG; RCG3 deja cinco partidas: Pensiones,
+ * Sanidad, Educación, Transporte y Defensa). Reúne las partidas con las mismas
  * reglas: gasto anual del último año con dato, en millones de euros, y las fuentes de cada una.
  *
  * - Pensiones: la suma de las pensiones contributivas de la Seguridad Social, el complemento a mínimos
@@ -7,8 +8,8 @@
  *   ejercicio de la ejecución del presupuesto de la Seguridad Social (los mismos datos que la brecha
  *   contributiva de «Mitos y realidades»). No suma las transferencias del Estado, que financian ese
  *   gasto y no son un gasto más.
- * - Sanidad, Educación, Defensa, Transporte, I+D e Intereses de la deuda: gasto de las Administraciones
- *   Públicas (S13) por función (COFOG, Eurostat), último año con dato de cada serie.
+ * - Sanidad, Educación, Defensa y Transporte: gasto de las Administraciones Públicas (S13) por función
+ *   (COFOG, Eurostat), último año con dato de cada serie.
  *
  * Solo lee, valida y suma; el cálculo del contador está en `src/engine/contador-gasto.ts`. Se carga de
  * forma diferida, con el bloque.
@@ -25,20 +26,30 @@ import { cifra, datosBrecha } from '../../modules/mitos-y-realidades/datos-brech
 import { CLASES_PASIVAS, CONCEPTOS_GASTO_BRECHA } from '../../modules/mitos-y-realidades/ids-datos';
 import {
   DEFINICIONES,
-  DEFINICION_SECTOR,
   DIVISION_DEFENSA,
   DIVISION_EDUCACION,
   DIVISION_SANIDAD,
-  GRUPOS_IDI,
-  GRUPO_DEUDA,
   GRUPO_TRANSPORTE,
 } from './ids';
 
-export type IdPartida =
-  'pensiones' | 'sanidad' | 'educacion' | 'defensa' | 'transporte' | 'idi' | 'deuda';
+export type IdPartida = 'pensiones' | 'sanidad' | 'educacion' | 'transporte' | 'defensa';
 
 /** Partidas que tienen que verse siempre, en este orden, al principio. */
 export const PARTIDAS_OBLIGATORIAS: readonly IdPartida[] = ['pensiones', 'sanidad', 'educacion'];
+
+/**
+ * Fuente en el texto visible (fase RCG3): organismo y conjunto de datos en forma corta, con enlace a la
+ * fuente. El detalle exacto (título del conjunto, rótulos, identificadores de serie) queda en /data.
+ */
+export interface FuenteCorta {
+  readonly texto: string;
+  /**
+   * Texto de la primera aparición en la página, con el nombre completo de la sigla; si falta, se usa
+   * `texto`.
+   */
+  readonly textoPrimeraVez?: string;
+  readonly url: string;
+}
 
 export interface Partida {
   readonly id: IdPartida;
@@ -53,7 +64,10 @@ export interface Partida {
   readonly perimetro: string;
   /** La fuente marca como provisional el año del dato (Eurostat, marca «p»). */
   readonly provisional: boolean;
+  /** Datos con su fuente exacta (para trazabilidad; la interfaz muestra `fuentes`). */
   readonly datos: readonly DatoRotulado[];
+  /** Fuentes en forma corta para el texto visible, en su orden. */
+  readonly fuentes: readonly FuenteCorta[];
 }
 
 export interface ComponentePensiones {
@@ -70,30 +84,13 @@ export interface DatosContador {
   readonly partidas: readonly Partida[];
   readonly componentesPensiones: readonly ComponentePensiones[];
   readonly definiciones: {
-    readonly sanidad: DefinicionTexto;
-    readonly educacion: DefinicionTexto;
-    readonly defensa: DefinicionTexto;
-    readonly transporte: DefinicionTexto;
-    readonly deuda: DefinicionTexto;
-    readonly subsectores: DefinicionTexto;
-    readonly sector: DefinicionTexto;
+    /** La definición de la OTAN incluye las pensiones pagadas a los retirados. */
     readonly otanPensiones: DefinicionTexto;
   };
   /** Gasto de España en defensa según la OTAN (estimación de 2024, millones de euros) y su `Dato`. */
   readonly otan: { readonly anio: number; readonly millones: number; readonly dato: Dato };
-  /** Subfunciones de I+D con su rótulo de la fuente (para la definición de la partida). */
-  readonly subfuncionesIdi: readonly { readonly codigo: string; readonly rotulo: string }[];
-  /**
-   * Importes de I+D (millones de euros, año de la partida I+D) que están también dentro de otras
-   * partidas (sanidad, educación, defensa) y el de la investigación básica, que solo cuenta en I+D.
-   */
-  readonly idiEnOtrasPartidas: {
-    readonly anio: number;
-    readonly sanidad: number;
-    readonly educacion: number;
-    readonly defensa: number;
-    readonly basica: number;
-  };
+  /** Fuente corta de la cifra de la OTAN. */
+  readonly fuenteOtan: FuenteCorta;
 }
 
 /**
@@ -128,6 +125,15 @@ function rotuloDe(titulo: string, codigo: string): string {
   if (i <= 0) throw new Error(`El título «${titulo}» no lleva el código ${codigo}`);
   return titulo.slice(0, i);
 }
+
+/** Fuentes en forma corta del texto visible (sin cifras: los años salen de los datos). */
+const TEXTO_FUENTE_COFOG = 'Eurostat, gasto de las Administraciones Públicas por función (COFOG)';
+const TEXTO_FUENTE_COFOG_PRIMERA_VEZ =
+  'Eurostat, gasto de las Administraciones Públicas por función, según la Clasificación de las Funciones de las Administraciones Públicas (COFOG)';
+const TEXTO_FUENTE_SEGURIDAD_SOCIAL = 'Seguridad Social';
+const TEXTO_FUENTE_IGAE = 'Intervención General de la Administración del Estado (IGAE)';
+const TEXTO_FUENTE_OTAN =
+  'Organización del Tratado del Atlántico Norte (OTAN), gasto en defensa de los países miembros';
 
 export const datosContador = memorizar((): DatosContador => {
   const cofog = validarArchivo(cofogJson);
@@ -169,6 +175,13 @@ export const datosContador = memorizar((): DatosContador => {
       perimetro,
       provisional: s.provisionales.includes(ultimo.anio),
       datos: [s.dato],
+      fuentes: [
+        {
+          texto: TEXTO_FUENTE_COFOG,
+          textoPrimeraVez: TEXTO_FUENTE_COFOG_PRIMERA_VEZ,
+          url: s.dato.source.url,
+        },
+      ],
     };
   };
 
@@ -190,6 +203,7 @@ export const datosContador = memorizar((): DatosContador => {
     { nombre: 'Pensiones de Clases Pasivas', millones: b.brecha.pensionesClasesPasivas },
     { nombre: 'Pensiones no contributivas', millones: b.pensionesNoContributivas },
   ];
+  const datoSumaPensiones = b.datoFila(CONCEPTO.sumaPensiones, LUGAR_GASTOS);
   const pensiones: Partida = {
     id: 'pensiones',
     nombre: 'Pensiones',
@@ -200,32 +214,15 @@ export const datosContador = memorizar((): DatosContador => {
       'Pensiones contributivas con complemento a mínimos, Clases Pasivas y pensiones no contributivas',
     provisional: false,
     datos: [
-      b.datoFila(CONCEPTO.sumaPensiones, LUGAR_GASTOS),
+      datoSumaPensiones,
       b.datoFila(CONCEPTO.complementoMinimos, LUGAR_NO_CONTRIBUTIVO),
       cpPensiones.dato,
       b.datoFila(CONCEPTOS_GASTO_BRECHA.pensionesNoContributivasYMinimos, LUGAR_NO_CONTRIBUTIVO),
     ],
-  };
-
-  // I+D: suma de las diez subfunciones en el último año en que están todas.
-  const idi = GRUPOS_IDI.map((c) => serie(grupos, c));
-  const aniosComunes = idi
-    .map((s) => s.puntos.map((p) => p.anio))
-    .reduce((a, anios) => a.filter((x) => anios.includes(x)));
-  const anioIdi = Math.max(...aniosComunes);
-  if (!Number.isFinite(anioIdi))
-    throw new Error('Las subfunciones de I+D no coinciden en ningún año');
-  const gastoIdi = idi.reduce((suma, s) => {
-    const p = s.puntos.find((x) => x.anio === anioIdi);
-    if (p === undefined) throw new Error(`Falta ${s.codigo} en ${anioIdi}`);
-    return suma + p.valor;
-  }, 0);
-
-  const importeIdi = (codigo: string): number => {
-    const sub = idi.find((x) => x.codigo === codigo);
-    const punto = sub?.puntos.find((x) => x.anio === anioIdi);
-    if (punto === undefined) throw new Error(`Falta ${codigo} en ${anioIdi}`);
-    return punto.valor;
+    fuentes: [
+      { texto: TEXTO_FUENTE_SEGURIDAD_SOCIAL, url: datoSumaPensiones.source.url },
+      { texto: TEXTO_FUENTE_IGAE, url: cpPensiones.dato.source.url },
+    ],
   };
 
   const partidas: readonly Partida[] = [
@@ -245,36 +242,18 @@ export const datosContador = memorizar((): DatosContador => {
       'Gasto de todas las Administraciones Públicas',
     ),
     cofogPartida(
-      'defensa',
-      'Defensa',
-      cofog,
-      DIVISION_DEFENSA,
-      'Definición de la COFOG, gasto de todas las Administraciones Públicas',
-    ),
-    cofogPartida(
       'transporte',
       'Transporte',
       grupos,
       GRUPO_TRANSPORTE,
       'Grupo de transporte de la COFOG, gasto de todas las Administraciones Públicas',
     ),
-    {
-      id: 'idi',
-      nombre: 'I+D',
-      gastoAnualMillones: gastoIdi,
-      anio: anioIdi,
-      codigoCofog: null,
-      perimetro:
-        'Suma de las subfunciones de I+D de las diez divisiones de la COFOG, gasto de todas las Administraciones Públicas',
-      provisional: idi.some((s) => s.provisionales.includes(anioIdi)),
-      datos: idi.map((s) => s.dato),
-    },
     cofogPartida(
-      'deuda',
-      'Intereses de la deuda',
-      grupos,
-      GRUPO_DEUDA,
-      'Grupo de operaciones de deuda pública de la COFOG, gasto de todas las Administraciones Públicas',
+      'defensa',
+      'Defensa',
+      cofog,
+      DIVISION_DEFENSA,
+      'Definición de la COFOG, gasto de todas las Administraciones Públicas',
     ),
   ];
 
@@ -296,23 +275,9 @@ export const datosContador = memorizar((): DatosContador => {
     partidas,
     componentesPensiones,
     definiciones: {
-      sanidad: texto(grupos, DEFINICIONES.sanidad),
-      educacion: texto(grupos, DEFINICIONES.educacion),
-      defensa: texto(grupos, DEFINICIONES.defensa),
-      transporte: texto(grupos, DEFINICIONES.transporte),
-      deuda: texto(grupos, DEFINICIONES.deuda),
-      subsectores: texto(grupos, DEFINICIONES.subsectores),
-      sector: texto(cofog, DEFINICION_SECTOR),
       otanPensiones: texto(grupos, DEFINICIONES.otanPensiones),
     },
     otan: { anio: Number(otanCifra.period), millones: otanCifra.value, dato: otanDato },
-    idiEnOtrasPartidas: {
-      anio: anioIdi,
-      sanidad: importeIdi('GF0705'),
-      educacion: importeIdi('GF0907'),
-      defensa: importeIdi('GF0204'),
-      basica: importeIdi('GF0104'),
-    },
-    subfuncionesIdi: idi.map((s) => ({ codigo: codigoLegible(s.codigo), rotulo: s.rotulo })),
+    fuenteOtan: { texto: TEXTO_FUENTE_OTAN, url: otanDato.source.url },
   };
 });

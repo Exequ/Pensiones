@@ -2,8 +2,8 @@
   "claims": [
     {
       "id": "web-rcg-contador-calculo",
-      "texto": "El contador reparte el gasto anual de cada partida por igual entre los segundos de su año y suma los segundos transcurridos desde las 00:00 del día 1 del mes en curso, hora de Madrid (con el cambio de hora contado como segundos reales); se pone a cero al empezar cada mes. Cálculo de la web.",
-      "ubicacion": "Portada: contador «Gasto público desde el 1 de [mes]» (fase RCG): título, entrada y desplegable «Definiciones y límites», apartado «Cómo se calcula»",
+      "texto": "El contador reparte el gasto anual de cada partida por igual entre los segundos de su año y suma los segundos transcurridos desde las 00:00 del 1 de enero del año en curso (periodo por defecto) o del día 1 del mes en curso, hora de Madrid, a elección del lector (con el cambio de hora contado como segundos reales); se pone a cero al empezar el año o el mes. Cálculo de la web.",
+      "ubicacion": "Portada: contador «Gasto público desde el 1 de enero» o «desde el 1 de [mes]» (fases RCG y RCG3): título, selector de periodo y desplegable «Definiciones y límites», apartado «Cómo se calcula»",
       "datos": ["internacional/eurostat-cofog-espana.json#gasto-gf07-es"],
       "fuentes": [
         {
@@ -15,12 +15,12 @@
       "fetchedAt": "2026-12-15",
       "estado": "verificada",
       "revisionActuarial": "no-requiere",
-      "notas": "Cálculo propio de la web (src/engine/contador-gasto.ts, con pruebas de inicio de mes, cambio de hora, último segundo del mes y año bisiesto). Euros por segundo = gasto anual del año del dato entre los segundos de ese año (31.536.000, o 31.622.400 si es bisiesto); valor mostrado = euros por segundo por los segundos transcurridos desde las 00:00 del día 1 del mes en curso en Europe/Madrid."
+      "notas": "Cálculo propio de la web (src/engine/contador-gasto.ts, con pruebas de inicio de año y de mes, cambio de hora, último segundo, año bisiesto y periodo). Euros por segundo = gasto anual del año del dato entre los segundos de ese año (31.536.000, o 31.622.400 si es bisiesto); valor mostrado = euros por segundo por los segundos transcurridos desde las 00:00 del 1 de enero (periodo «anio», por defecto) o del día 1 del mes (periodo «mes») en Europe/Madrid. El periodo va en la dirección (parámetro p, valores anio y mes)."
     },
     {
       "id": "web-rcg-pensiones-2025",
       "texto": "Pensiones suma, con las obligaciones reconocidas de 2025, las pensiones contributivas de la Seguridad Social, el complemento a mínimos de esas pensiones, las pensiones de Clases Pasivas y las pensiones no contributivas: 218.157 millones de euros, es decir, 6.918 euros por segundo. No suma las transferencias del Estado a la Seguridad Social, que financian ese gasto, ni la incapacidad temporal ni otras prestaciones que no son pensiones.",
-      "ubicacion": "Portada: contador «Gasto público desde el 1 de [mes]» (fase RCG): partida «Pensiones» y desplegable «Definiciones y límites», apartado «Pensiones»",
+      "ubicacion": "Portada: contador «Gasto público desde el 1 de enero» o «desde el 1 de [mes]» (fases RCG y RCG3): partida «Pensiones» y desplegable «Definiciones y límites», apartado «Pensiones»",
       "datos": [
         "sistema/deficit-presupuestario-seguridad-social.json#obligaciones-no-financieras",
         "sistema/clases-pasivas-estado.json#pensiones-clases-pasivas-2025"
@@ -44,13 +44,11 @@
     },
     {
       "id": "web-rcg-sanidad-educacion-cofog",
-      "texto": "Sanidad (división 07 de la COFOG) y Educación (división 09) son gasto de todas las Administraciones Públicas (administración central, administración regional, corporaciones locales y fondos de la Seguridad Social). En 2024 fueron 102.942 y 65.862 millones de euros (3.255 y 2.083 euros por segundo); Eurostat marca 2024 como provisional. La sanidad reúne productos, aparatos y equipos médicos, servicios ambulatorios, hospitalarios y de salud pública e I+D en salud; la educación, desde la educación infantil y primaria hasta la terciaria, los servicios auxiliares y la I+D en educación.",
-      "ubicacion": "Portada: contador «Gasto público desde el 1 de [mes]» (fase RCG): partidas «Sanidad» y «Educación» y desplegable «Definiciones y límites», apartado «Sanidad y Educación»",
+      "texto": "Sanidad (división 07 de la COFOG) y Educación (división 09) son gasto de todas las Administraciones Públicas (administración central, administración regional, corporaciones locales y fondos de la Seguridad Social). En 2024 fueron 102.942 y 65.862 millones de euros (3.255 y 2.083 euros por segundo); Eurostat marca 2024 como provisional.",
+      "ubicacion": "Portada: contador «Gasto público desde el 1 de enero» o «desde el 1 de [mes]» (fases RCG y RCG3): partidas «Sanidad» y «Educación» y desplegable «Definiciones y límites», apartados «Cómo se calcula», «Sanidad» y «Educación»",
       "datos": [
         "internacional/eurostat-cofog-espana.json#gasto-gf07-es",
         "internacional/eurostat-cofog-espana.json#gasto-gf09-es",
-        "internacional/eurostat-cofog-grupos-espana.json#contenido-sanidad-cofog",
-        "internacional/eurostat-cofog-grupos-espana.json#contenido-educacion-cofog",
         "internacional/eurostat-cofog-grupos-espana.json#subsectores-administraciones-publicas",
         "internacional/eurostat-cofog-espana.json#sector-administraciones-publicas"
       ],
@@ -64,16 +62,6 @@
           "title": "General government expenditure by function (COFOG) (gov_10a_exp)",
           "publisher": "Eurostat",
           "url": "https://ec.europa.eu/eurostat/databrowser/view/gov_10a_exp/default/table?lang=en"
-        },
-        {
-          "title": "Statistics Explained, glosario: Classification of the functions of government (COFOG)",
-          "publisher": "Eurostat",
-          "url": "https://ec.europa.eu/eurostat/statistics-explained/index.php?title=Glossary:Classification_of_the_functions_of_government_(COFOG)"
-        },
-        {
-          "title": "Statistics Explained, glosario: Classification of the functions of government (COFOG)",
-          "publisher": "Eurostat",
-          "url": "https://ec.europa.eu/eurostat/statistics-explained/index.php?title=Glossary:Classification_of_the_functions_of_government_(COFOG)"
         },
         {
           "title": "Statistics Explained, glosario: General government sector",
@@ -93,11 +81,10 @@
     },
     {
       "id": "web-rcg-defensa-cofog-otan",
-      "texto": "Defensa se mide con la definición de la COFOG (división 02: defensa militar, defensa civil, ayuda militar al exterior, I+D en defensa y otros gastos de defensa): 14.233 millones de euros en 2024, 450 euros por segundo. Con la definición de la OTAN el gasto de España en 2024 fue más alto: 22.693 millones de euros (estimación de la OTAN), porque su gasto de personal incluye las pensiones pagadas a los retirados.",
-      "ubicacion": "Portada: contador «Gasto público desde el 1 de [mes]» (fase RCG): partida «Defensa» y desplegable «Definiciones y límites», apartado «Defensa»",
+      "texto": "Defensa se mide con la definición de la COFOG (división 02): 14.233 millones de euros en 2024, 450 euros por segundo. Con la definición de la OTAN el gasto de España en 2024 fue más alto: 22.693 millones de euros (estimación de la OTAN), porque su gasto de personal incluye las pensiones pagadas a los retirados.",
+      "ubicacion": "Portada: contador «Gasto público desde el 1 de enero» o «desde el 1 de [mes]» (fases RCG y RCG3): partida «Defensa» y desplegable «Definiciones y límites», apartado «Defensa»",
       "datos": [
         "internacional/eurostat-cofog-espana.json#gasto-gf02-es",
-        "internacional/eurostat-cofog-grupos-espana.json#contenido-defensa-cofog",
         "internacional/eurostat-cofog-grupos-espana.json#otan-defensa-espana-2024",
         "internacional/eurostat-cofog-grupos-espana.json#otan-defensa-incluye-pensiones"
       ],
@@ -106,11 +93,6 @@
           "title": "General government expenditure by function (COFOG) (gov_10a_exp)",
           "publisher": "Eurostat",
           "url": "https://ec.europa.eu/eurostat/databrowser/view/gov_10a_exp/default/table?lang=en"
-        },
-        {
-          "title": "Statistics Explained, glosario: Classification of the functions of government (COFOG)",
-          "publisher": "Eurostat",
-          "url": "https://ec.europa.eu/eurostat/statistics-explained/index.php?title=Glossary:Classification_of_the_functions_of_government_(COFOG)"
         },
         {
           "title": "Defence Expenditure of NATO Countries (2014-2025)",
@@ -130,22 +112,14 @@
     },
     {
       "id": "web-rcg-transporte-cofog",
-      "texto": "Transporte es el grupo 04.5 de la COFOG, dentro de la división de asuntos económicos: 28.634 millones de euros en 2024, 905 euros por segundo. Se usa en lugar de «infraestructuras», que no es una categoría de la COFOG.",
-      "ubicacion": "Portada: contador «Gasto público desde el 1 de [mes]» (fase RCG): partida «Transporte» y desplegable «Definiciones y límites», apartado «Transporte»",
-      "datos": [
-        "internacional/eurostat-cofog-grupos-espana.json#gasto-gf0405-es",
-        "internacional/eurostat-cofog-grupos-espana.json#contenido-asuntos-economicos-cofog"
-      ],
+      "texto": "Transporte es el grupo 04.5 de la COFOG, dentro de la división de asuntos económicos: 28.634 millones de euros en 2024, 905 euros por segundo.",
+      "ubicacion": "Portada: contador «Gasto público desde el 1 de enero» o «desde el 1 de [mes]» (fases RCG y RCG3): partida «Transporte» y desplegable «Definiciones y límites», apartado «Transporte»",
+      "datos": ["internacional/eurostat-cofog-grupos-espana.json#gasto-gf0405-es"],
       "fuentes": [
         {
           "title": "General government expenditure by function (COFOG) (gov_10a_exp)",
           "publisher": "Eurostat",
           "url": "https://ec.europa.eu/eurostat/databrowser/view/gov_10a_exp/default/table?lang=en"
-        },
-        {
-          "title": "Statistics Explained, glosario: Classification of the functions of government (COFOG)",
-          "publisher": "Eurostat",
-          "url": "https://ec.europa.eu/eurostat/statistics-explained/index.php?title=Glossary:Classification_of_the_functions_of_government_(COFOG)"
         }
       ],
       "fetchedAt": "2026-12-15",
@@ -154,66 +128,27 @@
       "notas": "Que la COFOG no tiene una categoría «infraestructuras» se comprueba en la estructura de la clasificación de las Naciones Unidas (https://unstats.un.org/unsd/classifications/Econ/Download/In%20Text/COFOG_English_structure.txt, descargada el 2026-12-15, 8.159 bytes): ninguna división ni grupo lleva ese rótulo."
     },
     {
-      "id": "web-rcg-idi-cofog",
-      "texto": "I+D suma las diez subfunciones de I+D de la COFOG (01.4, 02.4, 03.5, 04.8, 05.5, 06.5, 07.5, 08.5, 09.7 y 10.8): 21.784 millones de euros en 2024, 689 euros por segundo.",
-      "ubicacion": "Portada: contador «Gasto público desde el 1 de [mes]» (fase RCG): partida «I+D» y desplegable «Definiciones y límites», apartado «I+D»",
+      "id": "web-rcg3-grafico-acumulado",
+      "texto": "El gráfico del contador muestra el gasto acumulado de enero a diciembre de 2026 al ritmo del contador: a final de año, 218,2 miles de millones de euros en Pensiones y 211,1 en el resto (Sanidad, Educación, Transporte y Defensa). Cálculo de la web.",
+      "ubicacion": "Portada: gráfico «Gasto acumulado a lo largo de 2026: Pensiones y resto» del contador (fase RCG3)",
       "datos": [
-        "internacional/eurostat-cofog-grupos-espana.json#gasto-gf0104-es",
-        "internacional/eurostat-cofog-grupos-espana.json#gasto-gf0204-es",
-        "internacional/eurostat-cofog-grupos-espana.json#gasto-gf0305-es",
-        "internacional/eurostat-cofog-grupos-espana.json#gasto-gf0408-es",
-        "internacional/eurostat-cofog-grupos-espana.json#gasto-gf0505-es",
-        "internacional/eurostat-cofog-grupos-espana.json#gasto-gf0605-es",
-        "internacional/eurostat-cofog-grupos-espana.json#gasto-gf0705-es",
-        "internacional/eurostat-cofog-grupos-espana.json#gasto-gf0805-es",
-        "internacional/eurostat-cofog-grupos-espana.json#gasto-gf0907-es",
-        "internacional/eurostat-cofog-grupos-espana.json#gasto-gf1008-es"
+        "sistema/deficit-presupuestario-seguridad-social.json#obligaciones-no-financieras",
+        "sistema/clases-pasivas-estado.json#pensiones-clases-pasivas-2025",
+        "internacional/eurostat-cofog-espana.json#gasto-gf07-es",
+        "internacional/eurostat-cofog-espana.json#gasto-gf09-es",
+        "internacional/eurostat-cofog-espana.json#gasto-gf02-es",
+        "internacional/eurostat-cofog-grupos-espana.json#gasto-gf0405-es"
       ],
       "fuentes": [
         {
-          "title": "General government expenditure by function (COFOG) (gov_10a_exp)",
-          "publisher": "Eurostat",
-          "url": "https://ec.europa.eu/eurostat/databrowser/view/gov_10a_exp/default/table?lang=en"
+          "title": "Resumen Ejecución del Presupuesto de la Seguridad Social (Sistema de la Seguridad Social), a diciembre",
+          "publisher": "Seguridad Social (Ministerio de Inclusión, Seguridad Social y Migraciones)",
+          "url": "https://www.seg-social.es/wps/portal/wss/internet/InformacionEconomicoFinanciera/393/394"
         },
         {
-          "title": "General government expenditure by function (COFOG) (gov_10a_exp)",
-          "publisher": "Eurostat",
-          "url": "https://ec.europa.eu/eurostat/databrowser/view/gov_10a_exp/default/table?lang=en"
-        },
-        {
-          "title": "General government expenditure by function (COFOG) (gov_10a_exp)",
-          "publisher": "Eurostat",
-          "url": "https://ec.europa.eu/eurostat/databrowser/view/gov_10a_exp/default/table?lang=en"
-        },
-        {
-          "title": "General government expenditure by function (COFOG) (gov_10a_exp)",
-          "publisher": "Eurostat",
-          "url": "https://ec.europa.eu/eurostat/databrowser/view/gov_10a_exp/default/table?lang=en"
-        },
-        {
-          "title": "General government expenditure by function (COFOG) (gov_10a_exp)",
-          "publisher": "Eurostat",
-          "url": "https://ec.europa.eu/eurostat/databrowser/view/gov_10a_exp/default/table?lang=en"
-        },
-        {
-          "title": "General government expenditure by function (COFOG) (gov_10a_exp)",
-          "publisher": "Eurostat",
-          "url": "https://ec.europa.eu/eurostat/databrowser/view/gov_10a_exp/default/table?lang=en"
-        },
-        {
-          "title": "General government expenditure by function (COFOG) (gov_10a_exp)",
-          "publisher": "Eurostat",
-          "url": "https://ec.europa.eu/eurostat/databrowser/view/gov_10a_exp/default/table?lang=en"
-        },
-        {
-          "title": "General government expenditure by function (COFOG) (gov_10a_exp)",
-          "publisher": "Eurostat",
-          "url": "https://ec.europa.eu/eurostat/databrowser/view/gov_10a_exp/default/table?lang=en"
-        },
-        {
-          "title": "General government expenditure by function (COFOG) (gov_10a_exp)",
-          "publisher": "Eurostat",
-          "url": "https://ec.europa.eu/eurostat/databrowser/view/gov_10a_exp/default/table?lang=en"
+          "title": "Estadísticas de ejecución del presupuesto del Estado y de sus organismos, diciembre de 2025 (provisional)",
+          "publisher": "Intervención General de la Administración del Estado (IGAE), Ministerio de Hacienda",
+          "url": "https://www.igae.pap.hacienda.gob.es/sitios/igae/es-ES/Contabilidad/ContabilidadPublica/CPE/EjecucionPresupuestaria/Documents/MENSUAL%2012-25.pdf"
         },
         {
           "title": "General government expenditure by function (COFOG) (gov_10a_exp)",
@@ -224,31 +159,7 @@
       "fetchedAt": "2026-12-15",
       "estado": "verificada",
       "revisionActuarial": "no-requiere",
-      "notas": "Suma de las diez series de Eurostat en 2024: 8.513 + 712 + 2 + 5.485 + 597 + 185 + 4.713 + 175 + 1.397 + 5 millones de euros."
-    },
-    {
-      "id": "web-rcg-deuda-cofog",
-      "texto": "Intereses de la deuda es el grupo 01.7 de la COFOG (operaciones de deuda pública), que contiene casi exclusivamente los intereses de la deuda bruta de las administraciones y los servicios de intermediación financiera medidos indirectamente: 39.644 millones de euros en 2024, 1.254 euros por segundo.",
-      "ubicacion": "Portada: contador «Gasto público desde el 1 de [mes]» (fase RCG): partida «Intereses de la deuda» y desplegable «Definiciones y límites», apartado «Intereses de la deuda»",
-      "datos": [
-        "internacional/eurostat-cofog-grupos-espana.json#gasto-gf0107-es",
-        "internacional/eurostat-cofog-grupos-espana.json#contenido-deuda-publica-cofog"
-      ],
-      "fuentes": [
-        {
-          "title": "General government expenditure by function (COFOG) (gov_10a_exp)",
-          "publisher": "Eurostat",
-          "url": "https://ec.europa.eu/eurostat/databrowser/view/gov_10a_exp/default/table?lang=en"
-        },
-        {
-          "title": "Statistics Explained: Government expenditure on general public services",
-          "publisher": "Eurostat",
-          "url": "https://ec.europa.eu/eurostat/statistics-explained/index.php/Government_expenditure_on_general_public_services"
-        }
-      ],
-      "fetchedAt": "2026-12-15",
-      "estado": "verificada",
-      "revisionActuarial": "no-requiere"
+      "notas": "Cálculo propio de la web (gastoAcumuladoEnAnio en src/engine/contador-gasto.ts): lineal, ritmo de cada partida (euros por segundo de su año de dato) por los segundos desde las 00:00 del 1 de enero de 2026 hasta las 00:00 del 1 de enero de 2027, hora de Madrid. Pensiones: 218.157,37 millones de euros de 2025 (año de 365 días) = 218,2 miles de millones. Resto: 102.942 + 65.862 + 28.634 + 14.233 = 211.671 millones de euros de 2024 (año bisiesto de 366 días) por 365/366 = 211.092,6 millones = 211,1 miles de millones. El gráfico no depende del periodo elegido en el contador."
     }
   ]
 }

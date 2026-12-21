@@ -12,6 +12,9 @@
  *   Madrid (Europe/Madrid). Los segundos son los realmente transcurridos: el mes del cambio de hora de
  *   marzo tiene una hora menos y el de octubre, una hora más.
  * - Se pone a cero a las 00:00 del día 1 de cada mes, hora de Madrid.
+ * - Periodo «año» (fase RCG3, por defecto): el valor es el mismo ritmo por los segundos transcurridos
+ *   desde las 00:00 del 1 de enero del año en curso, hora de Madrid; se pone a cero a las 00:00 del
+ *   1 de enero.
  * - Los instantes se pasan en milisegundos desde la época (como `Date.now()`), para poder probarlos con
  *   un reloj falso.
  */
@@ -141,4 +144,121 @@ export function etiquetaInicioDeMes(instante: number): string {
     day: 'numeric',
     month: 'long',
   }).format(new Date(inicioDelMesEnCurso(instante)));
+}
+
+/** Periodo que cuenta el contador: desde el 1 de enero («anio», por defecto) o desde el 1 del mes. */
+export const PERIODOS = ['anio', 'mes'] as const;
+export type Periodo = (typeof PERIODOS)[number];
+export const PERIODO_POR_DEFECTO: Periodo = 'anio';
+
+/** Valor de un parámetro de dirección (`p`) como periodo; lo que no sea `anio` o `mes` es el de por defecto. */
+export function leerPeriodo(crudo: string | null): Periodo {
+  return PERIODOS.find((p) => p === crudo) ?? PERIODO_POR_DEFECTO;
+}
+
+/** Año natural (hora de Madrid) en que cae el instante. */
+export function anioEnMadrid(instante: number): number {
+  return partesEnMadrid(instante).anio;
+}
+
+/** Instante de las 00:00 del 1 de enero del año indicado, hora de Madrid. */
+export function inicioDeAnio(anio: number): number {
+  return inicioDeMes(anio, 1);
+}
+
+/** Instante de las 00:00 del 1 de enero del año en que cae el instante dado, hora de Madrid. */
+export function inicioDelAnioEnCurso(instante: number): number {
+  return inicioDeAnio(anioEnMadrid(instante));
+}
+
+/** Segundos realmente transcurridos desde las 00:00 del 1 de enero del año en curso (hora de Madrid). */
+export function segundosDesdeInicioDeAnio(instante: number): number {
+  return (instante - inicioDelAnioEnCurso(instante)) / MS_POR_SEGUNDO;
+}
+
+/**
+ * Euros gastados desde las 00:00 del 1 de enero del año en curso hasta `instante`, al ritmo del año
+ * del dato. Vale cero en el primer instante del año.
+ */
+export function gastoDesdeInicioDeAnio(
+  gastoAnualMillones: number,
+  anioDato: number,
+  instante: number,
+): number {
+  return eurosPorSegundo(gastoAnualMillones, anioDato) * segundosDesdeInicioDeAnio(instante);
+}
+
+/** Euros gastados desde el inicio del periodo elegido hasta `instante`, al ritmo del año del dato. */
+export function gastoDesdeInicioDePeriodo(
+  periodo: Periodo,
+  gastoAnualMillones: number,
+  anioDato: number,
+  instante: number,
+): number {
+  return periodo === 'anio'
+    ? gastoDesdeInicioDeAnio(gastoAnualMillones, anioDato, instante)
+    : gastoDesdeInicioDeMes(gastoAnualMillones, anioDato, instante);
+}
+
+/** Rótulo del inicio del periodo («1 de enero», o «1 de diciembre» con el periodo «mes»), hora de Madrid. */
+export function etiquetaInicioDePeriodo(periodo: Periodo, instante: number): string {
+  const inicio =
+    periodo === 'anio' ? inicioDelAnioEnCurso(instante) : inicioDelMesEnCurso(instante);
+  return new Intl.DateTimeFormat('es-ES', {
+    timeZone: ZONA_HORARIA,
+    day: 'numeric',
+    month: 'long',
+  }).format(new Date(inicio));
+}
+
+/** Partida con su gasto anual (millones de euros) y el año al que se refiere. */
+export interface GastoDePartida {
+  readonly gastoAnualMillones: number;
+  readonly anioDato: number;
+}
+
+/**
+ * Instantes en que el gráfico anual tiene un punto: las 00:00 del día 1 de cada mes del año indicado
+ * y las 00:00 del 1 de enero del año siguiente (13 instantes), hora de Madrid.
+ */
+export function instantesDelAnio(anio: number): number[] {
+  const meses = Array.from({ length: 12 }, (_, i) => inicioDeMes(anio, i + 1));
+  return [...meses, inicioDeAnio(anio + 1)];
+}
+
+/**
+ * Gasto acumulado, en euros, desde el 1 de enero de `anioCurso` hasta `instante`, sumando las partidas
+ * dadas, cada una a su ritmo (euros por segundo del año de su dato). Es lineal en el tiempo. A
+ * diferencia de `gastoDesdeInicioDeAnio`, `instante` puede ser el 1 de enero del año siguiente (fin de
+ * año): da el gasto de los segundos del año completo.
+ */
+export function gastoAcumuladoEnAnio(
+  partidas: readonly GastoDePartida[],
+  anioCurso: number,
+  instante: number,
+): number {
+  const segundos = (instante - inicioDeAnio(anioCurso)) / MS_POR_SEGUNDO;
+  return partidas.reduce(
+    (suma, p) => suma + eurosPorSegundo(p.gastoAnualMillones, p.anioDato) * segundos,
+    0,
+  );
+}
+
+const EUROS_POR_MIL_MILLONES = 1_000_000_000;
+
+/** Euros en miles de millones de euros (unidad del eje del gráfico anual). */
+export function enMilesDeMillones(euros: number): number {
+  return euros / EUROS_POR_MIL_MILLONES;
+}
+
+/**
+ * Rótulo de cada opción del selector de periodo, con el día calculado (no escrito a mano):
+ * «Desde el 1 de enero» y «Desde el 1 del mes».
+ */
+export function etiquetaSelectorPeriodo(periodo: Periodo, instante: number): string {
+  if (periodo === 'anio') return `Desde el ${etiquetaInicioDePeriodo('anio', instante)}`;
+  const dia = new Intl.DateTimeFormat('es-ES', { timeZone: ZONA_HORARIA, day: 'numeric' }).format(
+    new Date(inicioDelMesEnCurso(instante)),
+  );
+  return `Desde el ${dia} del mes`;
 }
