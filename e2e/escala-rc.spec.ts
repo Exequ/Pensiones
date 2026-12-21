@@ -90,13 +90,14 @@ test.describe('«Escala del gasto en pensiones» (RC)', () => {
     expect(guardado).toBe(0);
   });
 
-  test('«Fuentes» de la tabla trae el rótulo de la división como cita', async ({ page }) => {
+  test('«Fuentes» de la tabla no trae el rótulo de la división', async ({ page }) => {
     await abrir(page);
     const linea = page.locator('.escala-cuerpo > .linea-fuente').first();
     await linea.getByRole('button', { name: /^Fuentes?/ }).click();
     const dialogo = page.getByRole('dialog');
     await expect(dialogo).toBeVisible();
-    await expect(dialogo).toContainText('Social protection');
+    await expect(dialogo).not.toContainText('Social protection');
+    await expect(dialogo.getByRole('link').first()).toBeVisible();
     await sinDesborde(page);
   });
 

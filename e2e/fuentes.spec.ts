@@ -55,7 +55,7 @@ for (const { ruta, titulo } of RUTAS_FUENTES) {
       const dialogo = await dialogoAbierto(boton);
       await expect(dialogo.getByRole('button', { name: 'Cerrar' })).toBeFocused();
       await expect(dialogo.getByRole('link').first()).toBeVisible();
-      await expect(dialogo).toContainText('Organismo');
+      await expect(dialogo).not.toContainText('Identificador del documento');
       await expect(dialogo).not.toContainText(FECHA_O_CONFIANZA);
 
       // El foco no se pierde: con Tab y con Mayús+Tab sigue dentro del desplegable.
@@ -95,7 +95,7 @@ for (const { ruta, titulo } of RUTAS_FUENTES) {
       dialogo = await dialogoAbierto(boton);
       // Un clic dentro no cierra.
       await dialogo.getByRole('link').first().hover();
-      await dialogo.locator('dt').first().click();
+      await dialogo.locator('.fuentes-dialogo-titulo').click();
       await expect(dialogo).toBeVisible();
       // Un clic en la esquina de la ventana, fuera del desplegable, sí.
       await page.mouse.click(2, 2);
