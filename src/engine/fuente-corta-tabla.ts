@@ -198,6 +198,22 @@ export const NORMAS_CORTAS: readonly (readonly [RegExp, string])[] = [
     /^Real Decreto-ley 20\/2022\b/,
     'Real Decreto-ley 20/2022, respuesta a las consecuencias de la guerra de Ucrania y medidas de vulnerabilidad',
   ],
+  [
+    /^Real Decreto 1131\/2002\b/,
+    'Real Decreto 1131/2002, Seguridad Social de los trabajadores contratados a tiempo parcial y jubilación parcial',
+  ],
+  [
+    /^Real Decreto 241\/2026, de 25 de marzo$/,
+    'Real Decreto 241/2026, limitación de la cuantía inicial y revalorización de las pensiones para 2026',
+  ],
+  [
+    /^Real Decreto 316\/2025, de 15 de abril$/,
+    'Real Decreto 316/2025, limitación de la cuantía inicial y revalorización de las pensiones para 2025',
+  ],
+  [
+    /^Real Decreto-ley 3\/2026\b/,
+    'Real Decreto-ley 3/2026, revalorización de las pensiones públicas y otras medidas urgentes de Seguridad Social',
+  ],
   [/^Real Decreto 1071\/1984\b/, 'Real Decreto 1071/1984, invalidez permanente'],
 ];
 
@@ -360,6 +376,10 @@ export const TITULOS_CORTOS: readonly ReglaTitulo[] = [
     'afiliados en alta laboral',
   ],
   [/^Estadística de Bases de Cotización/, 'estadística de bases de cotización'],
+  [
+    /^Principales Series del Ministerio de Trabajo/,
+    'estadística de afiliados y pensiones contributivas',
+  ],
   [/^Nota metodológica de bases de cotización/, 'bases de cotización, nota metodológica'],
   [/^Pensionistas: serie histórica/, 'serie histórica de pensionistas y pensiones'],
   [/^Altas y bajas de pensiones contributivas/, 'altas y bajas de pensiones contributivas'],
@@ -459,6 +479,7 @@ export const TITULOS_CORTOS: readonly ReglaTitulo[] = [
   [/^M2 · /, 'modelo de cotizantes y bases de cotización (M2)'],
   [/^M3 · /, 'modelo de pensiones contributivas en vigor (M3)'],
   [/^M4 · /, 'modelo financiero del sistema (M4)'],
+  [/^M7b · /, 'modelo de cobrado frente a cotizado, cohorte de 2001 (M7b)'],
   [/^M7 · /, 'modelo de cobrado frente a cotizado (M7)'],
   [/^Ejemplos de cálculo de la página/, 'ejemplos ilustrativos de cálculo'],
   [

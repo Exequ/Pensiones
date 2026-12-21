@@ -111,7 +111,7 @@ function ficherosJson(dir: string): string[] {
   });
 }
 
-/** Pares (título, organismo) distintos de todos los `source` de `/data`. */
+/** Pares (título, organismo) distintos de todos los `source` de `/data` y de `docs/claims*.json`. */
 function fuentesDeData(): Map<string, FuenteDeDatos> {
   const pares = new Map<string, FuenteDeDatos>();
   const recorrer = (v: unknown): void => {
@@ -132,6 +132,10 @@ function fuentesDeData(): Map<string, FuenteDeDatos> {
       Object.values(o).forEach(recorrer);
     }
   };
+  // También las fuentes de las afirmaciones (`docs/claims*.json`), que recoge el catálogo de «Fuentes».
+  for (const f of ['docs/claims-web.json', 'docs/claims.json']) {
+    recorrer(JSON.parse(readFileSync(path.join(RAIZ, f), 'utf8')) as unknown);
+  }
   for (const f of ficherosJson(path.join(RAIZ, 'data'))) {
     recorrer(JSON.parse(readFileSync(f, 'utf8')) as unknown);
   }

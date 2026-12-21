@@ -103,7 +103,7 @@ function limpiarDescripcion(bruta: string): string {
   d = d.replace(/\s*[:,]\s*(?:TRLGSS:\s*)?art(?:ículo|\.)\s.*$/i, '');
   d = d.replace(/^TRLGSS(?::.*)?$/, 'texto refundido de la Ley General de la Seguridad Social');
   d = d.replace(/^Ley General de la Seguridad Social$/, 'Ley General de la Seguridad Social');
-  d = d.replace(/\s*\((?:texto consolidado|PDF)[^)]*\)\s*$/i, '');
+  d = d.replace(/\s*\((?:texto consolidado|PDF|art\.|metadatos)[^)]*\)\s*$/i, '');
   d = d.replace(/\s*\(([^)]*)\)\s*$/, (_, dentro: string) => `, ${dentro}`);
   d = d.replace(/\.\s*$/, '').trim();
   for (const [patron, sustituto] of REGLAS_DESCRIPCION) {
