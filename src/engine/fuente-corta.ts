@@ -12,7 +12,7 @@
  * Para una fuente nueva: una línea en `TITULOS_CORTOS` (`fuente-corta-tabla.ts`); si la prueba de
  * `/data` falla, indica cuál falta.
  */
-import { ORGANISMOS_CORTOS, TITULOS_CORTOS, NORMAS_CORTAS } from './fuente-corta-tabla';
+import { ORGANISMOS_CORTOS, TITULOS_CORTOS, NORMAS_CORTAS } from './fuente-corta-tabla.ts';
 
 export interface FuenteCorta {
   /** Texto que se muestra: «Organismo, conjunto de datos», o el nombre de la norma. */
@@ -185,6 +185,29 @@ export function fuenteCorta(source: {
   }
   const titulo = tituloGenerico(source.title);
   return { texto: unir(organismo, titulo, false), organismo, titulo, origen: 'generico' };
+}
+
+/**
+ * Referencia al articulado de una norma, en forma corta («art. 205.1.b) TRLGSS»): solo para fuentes que
+ * son normas y solo las partes que son artículos o disposiciones, sin páginas del PDF ni del BOE, sin
+ * tablas ni anexos y de no más de 110 caracteres. Todo lo demás de `location` queda en `/data`.
+ */
+export function articulosDe(publisher: string, location: string | undefined): readonly string[] {
+  if (location === undefined) return [];
+  if (!ES_BOE.test(publisher) && !/^Tribunal Constitucional/.test(publisher)) return [];
+  const partes: string[] = [];
+  for (const bruta of location.split(/;\s+/)) {
+    const parte = bruta
+      .trim()
+      .replace(/\s*\((?:BOE|PDF|p[áa]g)[^)]*\)\s*$/i, '')
+      .replace(/,?\s*(?:p[áa]gs?\.|p[áa]ginas?|p\.)\s.*$/i, '')
+      .trim();
+    if (!/^(?:art\.|art[íi]culos?\b|DA\b|DT\b|disposici[óo]n|disp\.)/i.test(parte)) continue;
+    if (/\b(?:tablas?|cuadros?|hojas?|anexos?|gr[áa]ficos?|PDF)\b/i.test(parte)) continue;
+    if (parte.length > 110 || partes.includes(parte)) continue;
+    partes.push(parte);
+  }
+  return partes;
 }
 
 function unir(organismo: string, titulo: string, sinOrganismo: boolean): string {

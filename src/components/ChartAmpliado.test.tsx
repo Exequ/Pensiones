@@ -146,7 +146,9 @@ describe('gráfico ampliado', () => {
     const fuente = within(dialogo()).getByRole('button', { name: 'Fuente: Gráfico de prueba' });
     await userEvent.click(fuente);
     const desplegable = screen.getByRole('dialog', { name: 'Fuente: Gráfico de prueba' });
-    expect(within(desplegable).getByRole('link', { name: 'Documento A' })).toBeInTheDocument();
+    expect(
+      within(desplegable).getByRole('link', { name: 'Organismo A, Documento A' }),
+    ).toBeInTheDocument();
     await userEvent.keyboard('{Escape}');
     expect(screen.queryByRole('dialog', { name: 'Fuente: Gráfico de prueba' })).toBeNull();
     expect(dialogo()).toBeInTheDocument();

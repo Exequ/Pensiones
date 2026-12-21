@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { fuenteCorta, normaCorta, organismoCorto } from './fuente-corta';
+import { articulosDe, fuenteCorta, normaCorta, organismoCorto } from './fuente-corta.ts';
 
 const BOE = 'Boletín Oficial del Estado (BOE)';
 
@@ -144,5 +144,29 @@ describe('organismoCorto', () => {
       organismoCorto('Seguridad Social (Ministerio de Inclusión, Seguridad Social y Migraciones)'),
     ).toBe('Seguridad Social');
     expect(organismoCorto('Organismo raro (con detalle)')).toBe('Organismo raro');
+  });
+});
+
+describe('articulosDe: solo artículos de normas, sin páginas ni tablas', () => {
+  const BOE = 'Boletín Oficial del Estado (BOE)';
+  it('conserva el artículo y quita las páginas del PDF y del BOE', () => {
+    expect(
+      articulosDe(BOE, 'Artículo 4.Uno, segundo párrafo; página 47 del PDF (BOE, pág. 45116)'),
+    ).toEqual(['Artículo 4.Uno, segundo párrafo']);
+    expect(articulosDe(BOE, 'art. 205.1.b) TRLGSS')).toEqual(['art. 205.1.b) TRLGSS']);
+    expect(articulosDe(BOE, 'art. 205 TRLGSS; art. 31 Decreto 3158/1966; art. 205 TRLGSS')).toEqual(
+      ['art. 205 TRLGSS', 'art. 31 Decreto 3158/1966'],
+    );
+  });
+
+  it('descarta anexos, cuadros, tablas y páginas', () => {
+    expect(articulosDe(BOE, 'Cuadro I.3 (página 19 del PDF), columna «01-01-20»')).toEqual([]);
+    expect(articulosDe(BOE, 'Anexo I (Viudedad) del RD 241/2026')).toEqual([]);
+    expect(articulosDe(BOE, 'art. 3, tabla de coeficientes')).toEqual([]);
+  });
+
+  it('solo para normas: una publicación de otro organismo no lleva artículos', () => {
+    expect(articulosDe('Eurostat', 'art. 3')).toEqual([]);
+    expect(articulosDe(BOE, undefined)).toEqual([]);
   });
 });

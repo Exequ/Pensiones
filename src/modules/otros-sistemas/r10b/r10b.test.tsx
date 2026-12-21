@@ -91,7 +91,7 @@ describe('procedencia de los datos de la fase R10b', () => {
 });
 
 describe('glosario con definición citada', () => {
-  it('reparto, capitalización y cuentas nocionales se apoyan en el glosario y llevan su cita en «Fuentes»', () => {
+  it('reparto, capitalización y cuentas nocionales se apoyan en el glosario y nombran su fuente (la cita queda en /data)', () => {
     const { container } = pintar();
     for (const id of ['reparto', 'capitalizacion', 'cuentas-nocionales']) {
       const def = container.querySelector(`#definicion-${id}`);
@@ -99,11 +99,11 @@ describe('glosario con definición citada', () => {
       const leidas = leerFuentes(def);
       expect(leidas.lineas, id).toBeGreaterThan(0);
       expect(leidas.texto, id).toMatch(
-        /Ordlista|Ageing Report|Pensions at a Glance|Holzmann|Palmer/,
+        /Agencia sueca|envejecimiento|Pensions at a Glance|Banco Mundial|Eurostat|Organización para la Cooperación/,
       );
     }
     const reparto = container.querySelector('#definicion-reparto');
-    expect(plano(leerFuentes(reparto).texto)).toContain('fördelningssystem');
+    expect(plano(leerFuentes(reparto).texto)).not.toContain('fördelningssystem');
     expect(plano(reparto?.textContent ?? '')).not.toMatch(/no hay en ellas una definición general/);
   });
 });
@@ -138,12 +138,12 @@ describe('apartados de carga diferida', () => {
     ]);
     expect(plano(s.textContent)).toContain('no menciona las Clases Pasivas');
     expect(tablas[1]?.querySelectorAll('tbody tr')).toHaveLength(9);
-    // Cada columna tiene su «Fuentes» con citas y ubicaciones que no están en el cuerpo.
+    // Cada columna tiene su «Fuentes»; las citas y ubicaciones quedan en /data (fase RF1).
     const lineas = s.querySelectorAll('.linea-fuente');
     expect(lineas.length).toBeGreaterThanOrEqual(4);
     expect(plano(s.textContent)).not.toMatch(/provide a replacement income/);
     const abierta = abrirFuente(lineas[0] ?? null);
-    expect(plano(abierta.textContent)).toMatch(/provide a replacement income/);
+    expect(plano(abierta.textContent)).not.toMatch(/provide a replacement income/);
     cerrarFuente(lineas[0] ?? null);
   });
 

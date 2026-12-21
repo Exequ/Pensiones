@@ -27,7 +27,7 @@ const dato = (ref: string): DatoRotulado => ({
 });
 
 describe('DefinitionById', () => {
-  it('pinta el término, la explicación, el perímetro, el criterio y «Fuentes» con las citas', () => {
+  it('pinta el término, la explicación, el perímetro, el criterio y «Fuentes» sin cita ni rótulo', () => {
     const d = definicionPorId('gasto-pensiones-esspros-vejez');
     const { container } = render(<DefinitionById id={d.id} fuentes={dato} />);
     expect(container.querySelector(`#${anclaDefinicion(d.id)}`)).not.toBeNull();
@@ -37,12 +37,13 @@ describe('DefinitionById', () => {
     expect(container.textContent).toContain('No incluye');
     expect(container.textContent).toContain('Sin detalle en las fuentes');
     expect(container.textContent).toContain(d.criterio);
-    // Sin abrir, la cita no se ve.
+    // La cita y el rótulo del dato quedan en /data: ni cerrada ni abierta la fuente los muestra (fase RF1).
     expect(container.textContent).not.toContain(`Cita de ${d.datos[0]}`);
     const boton = screen.getByRole('button', { name: `Fuente: Definición: ${d.termino}` });
     const linea = abrirFuente(boton.closest('.linea-fuente'));
-    expect(linea.textContent).toContain(`Cita de ${d.datos[0]}`);
-    expect(linea.textContent).toContain('Se refiere a la prueba');
+    expect(linea.textContent).toContain(`Organismo, Fuente de ${d.datos[0]}`);
+    expect(linea.textContent).not.toContain(`Cita de ${d.datos[0]}`);
+    expect(linea.textContent).not.toContain('Se refiere a la prueba');
   });
 
   it('pinta la fórmula con su leyenda cuando la definición es un cálculo propio', () => {

@@ -22,7 +22,8 @@ const GRUPO_FUENTES = crearGrupoDialogos();
  * Línea de fuente generada a partir de los datos: la palabra «Fuentes» (o «Fuente») como botón que
  * abre un desplegable con una línea por fuente: el organismo y el conjunto de datos en forma corta
  * (fase RF1, `src/engine/fuente-corta.ts`), como enlace a la fuente oficial, y la naturaleza si el
- * dato la declara. El título completo, la cita y la ubicación siguen en `/data`. Si el dato declara
+ * dato la declara. Si la fuente es una norma, los artículos que respaldan el dato. El título completo,
+ * la cita literal y el resto de la ubicación siguen en `/data`. Si el dato declara
  * su naturaleza, se muestra siempre junto al botón, sin abrir nada: una proyección de modelo nunca
  * debe leerse como un dato observado.
  *
@@ -104,12 +105,20 @@ function DialogoFuentes({
               <a className="fuentes-dialogo-enlace" href={fuente.url}>
                 {fuente.texto}
               </a>
-              {fuente.naturaleza ? (
+              {fuente.naturaleza || fuente.articulos.length > 0 ? (
                 <dl className="fuentes-dialogo-datos">
-                  <div>
-                    <dt>Naturaleza</dt>
-                    <dd>{ETIQUETA_NATURALEZA[fuente.naturaleza]}</dd>
-                  </div>
+                  {fuente.naturaleza ? (
+                    <div>
+                      <dt>Naturaleza</dt>
+                      <dd>{ETIQUETA_NATURALEZA[fuente.naturaleza]}</dd>
+                    </div>
+                  ) : null}
+                  {fuente.articulos.length > 0 ? (
+                    <div>
+                      <dt>{fuente.articulos.length === 1 ? 'Artículo' : 'Artículos'}</dt>
+                      <dd>{fuente.articulos.join('; ')}</dd>
+                    </div>
+                  ) : null}
                 </dl>
               ) : null}
             </li>

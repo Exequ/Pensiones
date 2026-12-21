@@ -92,7 +92,7 @@ describe('página «Proyecciones»', () => {
     // La naturaleza se ve sin abrir «Fuentes»; el organismo, al abrir.
     expect(linea?.textContent).toMatch(/naturaleza: proyección de modelo propio/);
     const fuente = textoDeFuentes(linea?.parentElement ?? null);
-    expect(fuente).toMatch(/Elaboración propia: modelo de proyección/);
+    expect(fuente).toMatch(/Elaboración propia, modelo de pensiones contributivas en vigor \(M3\)/);
     expect(fuente).toMatch(/Naturaleza[\s\S]*proyección de modelo propio/);
     // Y el dato observado de la misma figura no se presenta como proyección.
     expect(fuente).toMatch(/Seguridad Social/);

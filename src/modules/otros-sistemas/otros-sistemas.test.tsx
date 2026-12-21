@@ -202,7 +202,7 @@ describe('página «Otros sistemas»', () => {
     });
   });
 
-  it('la estructura de cada país lleva sus rasgos en español y la cita literal solo en «Fuentes», sin la confianza', () => {
+  it('la estructura de cada país lleva sus rasgos en español, sin cita literal ni confianza (la cita queda en /data)', () => {
     const { container } = pintar();
     const espana = [...container.querySelectorAll('.sistemas-pais')].find(
       (a) => a.getAttribute('aria-label') === 'España',
@@ -217,7 +217,7 @@ describe('página «Otros sistemas»', () => {
     expect(espana?.querySelector('.linea-fuente')).not.toBeNull();
     const fuentes = leerFuentes(espana ?? null).texto;
     for (const r of datosSistemas().rasgos.filter((x) => x.pais === 'ESP')) {
-      if (!RASGOS_EXCLUIDOS.includes(r.id)) expect(fuentes, r.id).toContain(r.cita);
+      if (!RASGOS_EXCLUIDOS.includes(r.id)) expect(fuentes, r.id).not.toContain(r.cita);
     }
     expect(fuentes).not.toMatch(/confianza/i);
   });
