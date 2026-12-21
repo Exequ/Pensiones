@@ -78,10 +78,10 @@ export function SeccionDatos() {
       </TextoDividido>
       <TextoDividido>
         En cada gráfico, tabla o bloque, el botón «Fuente» o «Fuentes» abre el organismo y el
-        conjunto de datos de cada fuente, con el enlace a la publicación oficial. El título
-        completo, la ubicación exacta y la cita siguen en los ficheros de datos. Junto al botón se
-        ve siempre la naturaleza del dato cuando el dato la declara, para que una proyección de
-        modelo no se lea como un dato observado.
+        conjunto de datos de cada fuente, con el enlace a la publicación oficial y, en las normas,
+        los artículos. El título completo, la ubicación exacta y la cita siguen en los ficheros de
+        datos. Junto al botón se ve siempre la naturaleza del dato cuando el dato la declara, para
+        que una proyección de modelo no se lea como un dato observado.
       </TextoDividido>
       <p>
         Puede haber datos más recientes que los mostrados; se intenta mantener la web actualizada.

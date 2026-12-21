@@ -2079,7 +2079,6 @@ Criterio común con RF2 (decisiones del usuario del 21-12-2026): no cambia ningu
 - **Menos detalle fuera de pensiones.** En las páginas de RF1 no hay enumeraciones de subcategorías de sanidad, educación, transporte o defensa (las menciones a la sanidad de «Financiación y déficit» explican un cambio de perímetro y se mantienen). La reducción de «Escala del gasto» y del contador corresponde a RF2.
 - **Siglas.** Las pruebas de RV3 (`scripts/siglas.test.ts`, `src/app/siglas-rutas.test.tsx`) siguen pasando en las páginas tocadas.
 
-
 ## Fase RF2 (21-dic-2026): fuentes sencillas y titulares de cifras, segunda mitad
 
 Criterio común con la fase RF1 (decisiones del usuario del 17 y del 21-12-2026): el texto visible de una fuente es el organismo y el conjunto de datos en forma corta (`src/engine/fuente-corta.ts`, de RF1), sin rótulos de tablas, hojas, series ni citas de página; el enlace a la fuente oficial se mantiene; el título completo, la ubicación, la cita y la huella siguen en `data/` y `data-raw/`. Esta fase aplica ese criterio a «Calcula tu pensión», «Otros sistemas», «Fuentes», «Metodología», «La hucha», «Cotizantes y pensionistas», «Tipos de pensión», «Escala del gasto» y «Cómo se calcula».
