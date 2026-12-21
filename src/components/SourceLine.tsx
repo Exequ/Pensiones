@@ -20,10 +20,11 @@ const GRUPO_FUENTES = crearGrupoDialogos();
 
 /**
  * Línea de fuente generada a partir de los datos: la palabra «Fuentes» (o «Fuente») como botón que
- * abre un desplegable con título (enlace), organismo, identificador del documento, naturaleza y,
- * solo si el dato los lleva, la cita y la ubicación en el documento. Si el dato declara su
- * naturaleza, se muestra siempre junto al botón, sin abrir nada: una proyección de modelo nunca debe
- * leerse como un dato observado.
+ * abre un desplegable con una línea por fuente: el organismo y el conjunto de datos en forma corta
+ * (fase RF1, `src/engine/fuente-corta.ts`), como enlace a la fuente oficial, y la naturaleza si el
+ * dato la declara. El título completo, la cita y la ubicación siguen en `/data`. Si el dato declara
+ * su naturaleza, se muestra siempre junto al botón, sin abrir nada: una proyección de modelo nunca
+ * debe leerse como un dato observado.
  *
  * La fecha de descarga y la confianza siguen en los datos (`fetchedAt`, `confidence`) y se validan
  * con `npm run validate:data`, pero la interfaz no las muestra, ni siquiera a los lectores de pantalla.
@@ -101,48 +102,16 @@ function DialogoFuentes({
           {fuentes.map((fuente) => (
             <li key={fuente.clave} className="fuentes-dialogo-fuente">
               <a className="fuentes-dialogo-enlace" href={fuente.url}>
-                {fuente.titulo}
+                {fuente.texto}
               </a>
-              <dl className="fuentes-dialogo-datos">
-                <div>
-                  <dt>Organismo</dt>
-                  <dd>{fuente.organismo}</dd>
-                </div>
-                {fuente.docId ? (
-                  <div>
-                    <dt>Identificador del documento</dt>
-                    <dd>{fuente.docId}</dd>
-                  </div>
-                ) : null}
-                {fuente.naturaleza ? (
+              {fuente.naturaleza ? (
+                <dl className="fuentes-dialogo-datos">
                   <div>
                     <dt>Naturaleza</dt>
                     <dd>{ETIQUETA_NATURALEZA[fuente.naturaleza]}</dd>
                   </div>
-                ) : null}
-                {fuente.citas.map((c, i) => (
-                  <div key={i}>
-                    {c.rotulo === undefined ? null : (
-                      <>
-                        <dt>Se refiere a</dt>
-                        <dd className="fuentes-dialogo-rotulo">{c.rotulo}</dd>
-                      </>
-                    )}
-                    {c.cita === undefined ? null : (
-                      <>
-                        <dt>Cita</dt>
-                        <dd className="fuentes-dialogo-cita">{c.cita}</dd>
-                      </>
-                    )}
-                    {c.ubicacion === undefined ? null : (
-                      <>
-                        <dt>Ubicación en el documento</dt>
-                        <dd>{c.ubicacion}</dd>
-                      </>
-                    )}
-                  </div>
-                ))}
-              </dl>
+                </dl>
+              ) : null}
             </li>
           ))}
         </ul>
