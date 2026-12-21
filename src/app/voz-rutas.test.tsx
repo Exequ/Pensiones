@@ -15,6 +15,12 @@ import {
   metaTextoEn,
   type ExcepcionMetaTexto,
 } from '../../scripts/lib/meta-texto.ts';
+import {
+  EXCEPCIONES_FUENTES_VISIBLES,
+  EXCEPCIONES_TEMPORALES_FUENTES,
+  fuenteVisibleEn,
+  type ExcepcionFuenteVisible,
+} from '../../scripts/lib/fuentes-visibles.ts';
 import { relativizacionEn } from '../../scripts/lib/relativizacion.ts';
 import { ZONA_PERMITIDA, familiasExentasEn, vozEn } from '../../scripts/lib/voz.ts';
 import { App } from '../App';
@@ -121,6 +127,9 @@ const RUTAS_SIN_RELATIVIZACION_EN_PLEGADO = new Set(['/mitos-y-realidades']);
 const RUTAS_CON_LIMITACIONES = new Set(['/metodologia']);
 const TEXTO_SIN_PLEGAR = new Map<string, string>();
 
+/** Textos de fuente visibles de cada ruta (fase RF1): cada enlace y cada artículo de los desplegables. */
+const TEXTOS_DE_FUENTE = new Map<string, string[]>();
+
 /** Enlaces al «Registro de cambios» de cada ruta (fase RT: ninguna página lo enlaza). */
 const ENLACES_A_CAMBIOS = new Map<string, string[]>();
 
@@ -137,7 +146,29 @@ async function textoDeRuta(ruta: string): Promise<string> {
       .map((a) => a.getAttribute('href') ?? '')
       .filter((h) => /\/cambios(\?|#|$)/.test(h)),
   );
+  TEXTOS_DE_FUENTE.set(ruta, textosDeFuente(container));
   return [textosVisibles(container), ...textosDeDesplegables(container)].join('\n');
+}
+
+/**
+ * Textos de fuente que ve el lector al abrir cada «Fuente(s)»: el enlace de cada fuente y los artículos
+ * (fase RF1, `scripts/lib/fuentes-visibles.ts`).
+ */
+function textosDeFuente(container: HTMLElement): string[] {
+  const textos: string[] = [];
+  for (const boton of container.querySelectorAll<HTMLButtonElement>('.linea-fuente-boton')) {
+    fireEvent.click(boton);
+    const dialogo = container.querySelector('dialog');
+    if (dialogo) {
+      for (const a of dialogo.querySelectorAll('.fuentes-dialogo-enlace'))
+        textos.push(a.textContent.replace(/\s+/g, ' ').trim());
+      for (const dd of dialogo.querySelectorAll('.fuentes-dialogo-fuente dd'))
+        textos.push(dd.textContent.replace(/\s+/g, ' ').trim());
+    }
+    const cerrar = container.querySelector<HTMLButtonElement>('.fuentes-dialogo-cerrar');
+    if (cerrar) fireEvent.click(cerrar);
+  }
+  return textos;
 }
 
 /**
@@ -157,6 +188,7 @@ function textosDeDesplegables(container: HTMLElement): string[] {
 }
 
 const EXCEPCIONES_USADAS = new Set<ExcepcionMetaTexto>();
+const FUENTES_USADAS = new Set<ExcepcionFuenteVisible>();
 
 describe('voz de la web en todas las rutas', () => {
   const textos = new Map<string, string>();
@@ -189,6 +221,18 @@ describe('voz de la web en todas las rutas', () => {
         ),
         `${ruta} (voz impersonal)`,
       ).toEqual([]);
+      // Fase RF1: fuentes sencillas; el organismo y el conjunto de datos, sin rótulos ni más de 140 caracteres
+      // (`scripts/lib/fuentes-visibles.ts`). Las excepciones temporales llevan «pendiente de RF2».
+      const excepcionesFuentes: readonly ExcepcionFuenteVisible[] = [
+        ...EXCEPCIONES_FUENTES_VISIBLES,
+        ...EXCEPCIONES_TEMPORALES_FUENTES.filter((e) => e.ambito === rutaSola),
+      ];
+      expect(
+        (TEXTOS_DE_FUENTE.get(ruta) ?? []).flatMap((t) =>
+          fuenteVisibleEn(t, excepcionesFuentes, FUENTES_USADAS).map((h) => `${h.nombre}: ${t}`),
+        ),
+        `${ruta} (fuentes sencillas)`,
+      ).toEqual([]);
       // Fase RV: sin relativización vacía en el texto visible (en «Mitos», en ningún texto).
       if (!RUTAS_CON_LIMITACIONES.has(rutaSola)) {
         const revisado = RUTAS_SIN_RELATIVIZACION_EN_PLEGADO.has(rutaSola)
@@ -208,6 +252,13 @@ describe('voz de la web en todas las rutas', () => {
       (e) => e.ambito.startsWith('/') && !EXCEPCIONES_USADAS.has(e),
     ).map((e) => `${e.ambito}: ${e.fragmento}`);
     expect(sinUso).toEqual([]);
+  });
+
+  it('cada excepción de fuentes visibles se sigue usando; si ya no, se retira (fase RF1)', () => {
+    const sinUso = [...EXCEPCIONES_FUENTES_VISIBLES, ...EXCEPCIONES_TEMPORALES_FUENTES].filter(
+      (e) => !FUENTES_USADAS.has(e),
+    );
+    expect(sinUso.map((e) => e.fragmento)).toEqual([]);
   });
 
   it('la zona permitida es la única exención y sigue renderizándose', async () => {

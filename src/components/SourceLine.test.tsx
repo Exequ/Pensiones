@@ -182,7 +182,8 @@ describe('SourceLine abierta', () => {
       }),
     ).toBeInTheDocument();
     expect(dialogo).toHaveTextContent('Artículos');
-    expect(dialogo).toHaveTextContent('art. 205.1.b) TRLGSS; art. 210 TRLGSS');
+    expect(within(dialogo).getByText('art. 205.1.b) TRLGSS')).toBeInTheDocument();
+    expect(within(dialogo).getByText('art. 210 TRLGSS')).toBeInTheDocument();
     expect(dialogo.textContent).not.toMatch(/PDF|Texto literal|Organismo/);
   });
 

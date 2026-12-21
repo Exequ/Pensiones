@@ -323,7 +323,7 @@
       "definiciones": [
         {
           "nombre": "Riesgo de pobreza o exclusión social (AROPE) de los mayores de 65",
-          "literal": "Personas de 65 o más años en riesgo de pobreza o exclusión social según el indicador de Eurostat (ilc_peps01n); la definición detallada del indicador es la de Eurostat y no consta en las fuentes consultadas.",
+          "literal": "Personas de 65 o más años en riesgo de pobreza o exclusión social según el indicador de Eurostat; la definición detallada del indicador es la de Eurostat y no consta en las fuentes consultadas.",
           "datos": ["internacional/eurostat-espana.json#pobreza-o-exclusion-total-y-ge65-pc"]
         },
         {
@@ -518,7 +518,7 @@
         },
         {
           "nombre": "Relación entre cotizantes y pensionistas (según los autores citados)",
-          "literal": "Cifra de la tabla 7 del documento de los autores; mide algo distinto del cociente de afiliados por pensión.",
+          "literal": "Cifra del documento de los autores; mide algo distinto del cociente de afiliados por pensión.",
           "datos": ["sistema/garvey-balance-actuarial.json#ratio-cotizantes-pensionistas-2018"]
         }
       ],

@@ -46,7 +46,7 @@ export function leerFuentes(contenedor: Element | null, selector = '.linea-fuent
     textos.push(linea.textContent);
     for (const a of linea.querySelectorAll('dialog a[href]')) {
       enlaces.push(a.getAttribute('href') ?? '');
-      nombres.push((a.textContent ?? '').replace(/\s+/g, ' ').trim());
+      nombres.push(a.textContent.replace(/\s+/g, ' ').trim());
     }
     cerrarFuente(linea);
   }

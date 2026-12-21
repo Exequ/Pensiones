@@ -50,21 +50,16 @@
   }
 }
 
-.cc-cifra dt {
-  font-family: var(--fuente-interfaz);
-  font-size: var(--texto-etiqueta);
-  line-height: var(--interlineado-etiqueta);
-  color: var(--color-tinta-2);
-}
-
-.cc-cifra dd {
+/* Titular de cada cifra (fase RF1): el número con su sujeto, en una sola frase. */
+.cc-titular {
   margin: 0;
   font-family: var(--fuente-lectura);
-  font-size: var(--texto-h2);
+  font-size: var(--texto-h3);
   font-weight: var(--peso-medio);
+  line-height: var(--interlineado-h2);
   font-variant-numeric: tabular-nums;
 }
 
-.cc-cifra--principal dd {
+.cc-cifra--principal .cc-titular {
   color: var(--color-acento);
 }
