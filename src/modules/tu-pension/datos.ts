@@ -1,5 +1,5 @@
 /**
- * Datos de /data que usa la página «Tu pensión» fuera del motor: el valor sugerido de la base de
+ * Datos de /data que usa la página «Calcula tu pensión» fuera del motor: el valor sugerido de la base de
  * cotización y el IPC supuesto por defecto. Cada uno con su fuente (se muestran con `SourceLine`).
  * Se validan con el esquema de /data al cargar; si la estructura cambia, falla aquí y no en pantalla.
  */

@@ -73,7 +73,7 @@ test.describe('página «Cómo se calcula»', () => {
       await expect(s.locator('.como-lectura').first()).toContainText(/Estado/);
       await expect(s.locator('.como-no-calcula')).toContainText('no calculadas aquí todavía');
       await expect(s.getByRole('link', { name: /«Tipos de pensión»/ })).toBeVisible();
-      await expect(s.getByRole('link', { name: /«Tu pensión»/ })).toBeVisible();
+      await expect(s.getByRole('link', { name: /«Calcula tu pensión»/ })).toBeVisible();
     }
   });
 
@@ -117,14 +117,14 @@ test.describe('página «Cómo se calcula»', () => {
     await expect(ejemplo).not.toHaveAttribute('open', '');
   });
 
-  test('el enlace a «Tu pensión» lleva al simulador', async ({ page }) => {
+  test('el enlace a «Calcula tu pensión» lleva al simulador', async ({ page }) => {
     await abrirPagina(page);
     await page
       .locator('#como-orfandad')
-      .getByRole('link', { name: /«Tu pensión»/ })
+      .getByRole('link', { name: /«Calcula tu pensión»/ })
       .click();
     await expect(page).toHaveURL(/#\/tu-pension$/);
-    await expect(page.getByRole('heading', { level: 1, name: 'Tu pensión' })).toBeVisible();
+    await expect(page.getByRole('heading', { level: 1, name: 'Calcula tu pensión' })).toBeVisible();
   });
 
   test('las cuatro figuras de la jubilación tienen tabla, fuente y «Cómo leerlo»', async ({

@@ -78,7 +78,7 @@ export const RESPALDO: Readonly<Record<IdApartado, readonly Respaldo[]>> = {
     },
     {
       fichero: 'docs/DECISIONES.md',
-      para: 'Los perfiles de ejemplo de «Tu pensión» son de elaboración propia y lo dicen en su fuente.',
+      para: 'Los perfiles de ejemplo de «Calcula tu pensión» son de elaboración propia y lo dicen en su fuente.',
       contiene: 'data/ejemplos/personas.json',
     },
     {
@@ -229,7 +229,7 @@ export const RESPALDO: Readonly<Record<IdApartado, readonly Respaldo[]>> = {
     },
     {
       fichero: 'src/modules/tu-pension/supuestos.ts',
-      para: 'Etiqueta y explicación de cada estado tal como se muestran en «Tu pensión».',
+      para: 'Etiqueta y explicación de cada estado tal como se muestran en «Calcula tu pensión».',
       contiene: 'Lectura firme',
     },
     {
@@ -429,7 +429,7 @@ export const LIMITES: readonly Limite[] = [
   },
   {
     texto:
-      'No da una cifra oficial de pensión. El resultado de «Tu pensión» es orientativo y la propia página enumera lo que el cálculo no tiene en cuenta.',
+      'No da una cifra oficial de pensión. El resultado de «Calcula tu pensión» es orientativo y la propia página enumera lo que el cálculo no tiene en cuenta.',
     fichero: 'src/modules/secciones.ts',
     contiene: 'por qué el resultado es orientativo',
   },

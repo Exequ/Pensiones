@@ -185,7 +185,7 @@ describe('página «Tipos de pensión»', () => {
     }
   });
 
-  it('enlaza a «Tu pensión» solo en jubilación e incapacidad permanente', () => {
+  it('enlaza a «Calcula tu pensión» solo en jubilación e incapacidad permanente', () => {
     const { container } = pintar();
     const enlaces = [...container.querySelectorAll('a[href="/tu-pension"]')];
     expect(enlaces.length).toBe(2);

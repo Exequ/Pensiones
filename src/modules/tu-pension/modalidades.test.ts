@@ -1,5 +1,5 @@
 /**
- * Jubilación anticipada y demorada en «Tu pensión» (Fase RS): la interfaz llama al motor con la
+ * Jubilación anticipada y demorada en «Calcula tu pensión» (Fase RS): la interfaz llama al motor con la
  * entrada correcta, todo importe del resultado es el del motor, los requisitos que no se cumplen se
  * dicen con su norma y la salvaguarda de la DT 34.ª se muestra con sus dos lecturas.
  */

@@ -1,5 +1,5 @@
 /**
- * Ejecutor de la viudedad y la orfandad de «Tu pensión» (Fase 3-C2). Llama a `motor.supervivencia`
+ * Ejecutor de la viudedad y la orfandad de «Calcula tu pensión» (Fase 3-C2). Llama a `motor.supervivencia`
  * (el límite conjunto del art. 229 se aplica al grupo de pensiones del mismo causante) y deja a
  * mano la prestación de la persona que pregunta con los campos que la comparación de lecturas
  * necesita (`cumpleRequisitos`, `pensionMensual`, `baseReguladora`). No calcula nada.

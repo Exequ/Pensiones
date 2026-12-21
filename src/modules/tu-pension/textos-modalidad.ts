@@ -1,5 +1,5 @@
 /**
- * Textos de la modalidad de jubilación de «Tu pensión» (Fase RS). Sin cifras (regla a de CLAUDE.md;
+ * Textos de la modalidad de jubilación de «Calcula tu pensión» (Fase RS). Sin cifras (regla a de CLAUDE.md;
  * lo comprueba un test): toda cifra que se ve sale del motor o de /data.
  */
 import type { ModalidadSimulada } from '../../engine/comparar-modalidad';
@@ -36,13 +36,6 @@ export const TEXTOS_MODALIDAD = {
   graficoNota:
     'La comparación incluye la evolución de las bases y de los límites entre un año y otro.',
   sinComparacion: 'No se ha podido calcular la comparación con la jubilación ordinaria',
-  lecturasTitulo: 'Lecturas que intervienen',
-  lecturasIntro:
-    'Lecturas abiertas con una duda de interpretación sin cerrar, o que cambian este resultado.',
-  lecturasEstado: 'Estado',
-  lecturasMotivo: 'Motivo',
-  lecturasEfecto: 'Efecto en tu resultado',
-  lecturasSinEfecto: 'No cambia este resultado.',
   demoraOpcionLeyenda: 'Cómo cobrar el complemento por demora',
   demoraOpcionAyuda:
     'La elección se hace una sola vez, al pedir la pensión. Debajo del resultado se comparan las tres formas con tu carrera.',

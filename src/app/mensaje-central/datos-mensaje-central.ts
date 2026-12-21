@@ -42,6 +42,8 @@ export interface DatosMensajeCentral {
   };
   readonly reformas: {
     readonly desde: number;
+    /** Nombre corto de la norma que abre el recuento («Ley 27/2011»), del título de la cronología. */
+    readonly nombreInicio: string;
     readonly numero: number;
     /** Títulos de las normas que cuentan, en orden de fecha. */
     readonly titulos: readonly string[];
@@ -85,6 +87,11 @@ export interface DatosMensajeCentral {
   };
 }
 
+/** «Ley 27/2011, de 1 de agosto, sobre…» → «Ley 27/2011»: lo que va antes de la primera coma. */
+function nombreCorto(titulo: string): string {
+  return (titulo.split(',')[0] ?? titulo).trim();
+}
+
 export const datosMensajeCentral = memorizar((): DatosMensajeCentral => {
   // Brecha contributiva: la de la tarjeta del déficit de «Mitos y realidades».
   const { brecha: br, datosBrecha: fuentesBrecha } = datosBrecha();
@@ -92,6 +99,8 @@ export const datosMensajeCentral = memorizar((): DatosMensajeCentral => {
   // Reformas: normas con rango de ley que cambian la fórmula o la revalorización desde 2011.
   const cronologia = ArchivoCronologia.parse(cronologiaJson);
   const recuento = reformasDesde(cronologia.normas, NORMA_INICIO_RECUENTO);
+  const inicioRecuento = cronologia.normas.find((n) => n.id === NORMA_INICIO_RECUENTO);
+  if (inicioRecuento === undefined) throw new Error('Falta la norma que abre el recuento');
   const datosReformas = recuento.normas.map((n) =>
     Dato.parse({
       value: n.titulo,
@@ -162,6 +171,7 @@ export const datosMensajeCentral = memorizar((): DatosMensajeCentral => {
     },
     reformas: {
       desde: recuento.desde,
+      nombreInicio: nombreCorto(inicioRecuento.titulo),
       numero: recuento.normas.length,
       titulos: recuento.normas.map((n) => n.titulo),
       datos: datosReformas,

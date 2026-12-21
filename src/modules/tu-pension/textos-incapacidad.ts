@@ -1,5 +1,5 @@
 /**
- * Textos de la incapacidad permanente en «Tu pensión» (Fase 3-C1). Sin cifras (regla a de
+ * Textos de la incapacidad permanente en «Calcula tu pensión» (Fase 3-C1). Sin cifras (regla a de
  * CLAUDE.md; lo comprueba un test): toda cifra que se ve sale de /data o del motor. Tono neutro:
  * explican qué calcula el simulador, no recomiendan nada.
  */
@@ -21,8 +21,6 @@ export const TEXTOS_INCAPACIDAD: TextosPrestacion = {
     'Indica antes tu fecha de nacimiento y la del hecho causante: la persona-ejemplo se coloca en esas fechas.',
   avisoIpcVacio:
     'Si dejas el campo vacío y la fecha del hecho causante necesita un IPC supuesto, el cálculo no podrá hacerse.',
-  supuestosIntro:
-    'Una lectura abierta es una duda de interpretación de la norma que el cálculo no resuelve por sí sola: se aplica una opción por defecto y se deja constancia. Aquí aparecen las que afectan a la incapacidad permanente, con su estado. Puedes elegir otra opción en cualquiera de ellas para ver cuánto cambia tu resultado.',
   etiquetaMes: 'Mes del hecho causante',
   etiquetaAnio: 'Año del hecho causante',
   ayudaFecha:
@@ -58,25 +56,7 @@ export const TEXTOS_INCAPACIDAD_PROPIOS = {
   gradoAyudaParcial:
     'La incapacidad parcial no da una pensión periódica, sino una cantidad a tanto alzado.',
   // Resultado: lecturas que intervienen
-  intervienenTitulo: 'Lecturas abiertas que intervienen en tu resultado',
-  intervienenIntro:
-    'En este resultado influyen dudas de interpretación de la norma que no están cerradas. Se muestran con su estado y con el efecto de la alternativa.',
-  intervienenAnlTitulo: 'Accidente no laboral: meses sin cotizar dentro del periodo elegido',
-  intervienenAnlIntro:
-    'Con este origen, la forma de tratar los meses sin cotizar del periodo elegido puede cambiar la base reguladora. La norma admite otra lectura: su estado y su motivo se muestran debajo, junto con el efecto de la alternativa.',
-  intervienenEstado: 'Estado',
-  intervienenMotivo: 'Motivo',
-  intervienenEfecto: 'Efecto de la alternativa',
-  intervienenSinEfecto: 'Con tus datos no se ha podido medir el efecto de la alternativa.',
-  intervienenNota:
-    'Un estado provisional o pendiente significa que la lectura no está cerrada; no indica cuál es la correcta. Puedes cambiarla en «Supuestos y lecturas».',
   // Nota plegable de las lecturas de jubilación que rigen en la incapacidad
-  jubilacionAplicadaTitulo: 'Qué lecturas de jubilación se aplican aquí',
-  jubilacionAplicadaIntro:
-    'El cálculo de la incapacidad comparte con el de la jubilación parte de su mecánica: la actualización de las bases con el IPC, el relleno de los meses sin cotizar y los límites de la base y de la pensión máxima. Por eso le afectan estas lecturas de jubilación. Aquí se aplican con el valor de por defecto del registro y no se pueden cambiar: las que se cambian en la pantalla de jubilación no pasan a la incapacidad.',
-  jubilacionAplicadaValor: 'Valor aplicado',
-  jubilacionAplicadaEstado: 'Estado',
-  jubilacionAplicadaEnlace: 'Ir a la pantalla de jubilación',
   // Gráfico
   sinGrafico:
     'El motor de incapacidad no expone las bases mes a mes del periodo de cálculo, por lo que este resultado no incluye el gráfico de bases.',

@@ -63,6 +63,10 @@ export interface LecturaVista {
   /** Efecto en el resultado de la persona, o `undefined` si no se ha podido medir. */
   readonly efecto?: string;
   readonly afectaAlResultado: boolean;
+  /** Alternativas que cambian el importe de la persona, con el importe que darían. */
+  readonly alternativas: readonly AlternativaMedida[];
+  /** Lo que mide el importe de las alternativas («la pensión mensual»). */
+  readonly importeNombre: string;
 }
 
 /** Lecturas que ofrece el simulador (jubilación), en el orden del registro. */
@@ -85,6 +89,24 @@ const euros = (v: number): string => formatearEuros(v, { decimales: 2, conSigno:
 const eurosSinSigno = (v: number): string => formatearEuros(v, { decimales: 2 });
 const IGUAL = 0.005;
 
+/** Lo que da una alternativa de una lectura cuando cambia el importe de la persona. */
+export interface AlternativaMedida {
+  readonly valor: string;
+  readonly etiqueta: string;
+  /** Importe con esa alternativa (el que mide `importe`), en euros. */
+  readonly importe: number;
+}
+
+/** Efecto de una lectura: el texto, si cambia el resultado y las alternativas que cambian el importe. */
+export interface EfectoLectura {
+  readonly texto: string;
+  readonly afecta: boolean;
+  /** Alternativas que cambian el importe principal (no incluye las que solo cambian la base). */
+  readonly alternativas: readonly AlternativaMedida[];
+  /** «la pensión mensual», «la cantidad a tanto alzado»: lo que mide el importe de las alternativas. */
+  readonly importeNombre: string;
+}
+
 /**
  * Efecto de cada alternativa de cada lectura en la pensión y en la base reguladora. Cada
  * alternativa se evalúa con una configuración que solo cambia esa lectura.
@@ -98,11 +120,12 @@ export function efectoPorLectura<E = EntradaJubilacion>(
   motorLecturas: MotorOfrecido = 'jubilacion',
   /** «la pensión mensual», «la cantidad a tanto alzado»: lo que mide el importe comparado. */
   importe = 'la pensión mensual',
-): ReadonlyMap<string, { texto: string; afecta: boolean }> {
-  const salida = new Map<string, { texto: string; afecta: boolean }>();
+): ReadonlyMap<string, EfectoLectura> {
+  const salida = new Map<string, EfectoLectura>();
   const actuales = valoresElegidos(configuracion.lecturas, motorLecturas);
   for (const lectura of lecturasOfrecidas(motorLecturas)) {
     const partes: string[] = [];
+    const alternativas: AlternativaMedida[] = [];
     let afecta = false;
     let fallo = false;
     for (const alternativa of lectura.alternativas.filter((a) => a !== actuales[lectura.id])) {
@@ -121,6 +144,11 @@ export function efectoPorLectura<E = EntradaJubilacion>(
         const dBase = r.detalle.baseReguladora - base.detalle.baseReguladora;
         if (Math.abs(dPension) >= IGUAL) {
           afecta = true;
+          alternativas.push({
+            valor: alternativa,
+            etiqueta: nombre,
+            importe: importePrincipal(r.detalle),
+          });
           partes.push(
             `con «${nombre}» ${importe} sería ${eurosSinSigno(importePrincipal(r.detalle))} (${euros(dPension)})`,
           );
@@ -140,7 +168,12 @@ export function efectoPorLectura<E = EntradaJubilacion>(
       partes.length === 0
         ? 'No se ha podido medir su efecto con estos datos.'
         : `${partes.join('; ')}${fallo ? '; alguna alternativa no se ha podido evaluar' : ''}.`;
-    salida.set(lectura.id, { texto: texto.charAt(0).toUpperCase() + texto.slice(1), afecta });
+    salida.set(lectura.id, {
+      texto: texto.charAt(0).toUpperCase() + texto.slice(1),
+      afecta,
+      alternativas,
+      importeNombre: importe,
+    });
   }
   return salida;
 }
@@ -150,7 +183,7 @@ export function efectoPorLectura<E = EntradaJubilacion>(
  * (elección de lecturas) se marca el valor elegido de cada una.
  */
 export function filasDelPanel(
-  efectos?: ReadonlyMap<string, { texto: string; afecta: boolean }>,
+  efectos?: ReadonlyMap<string, EfectoLectura>,
   elegidas?: Readonly<Record<string, string>>,
   motorLecturas: MotorOfrecido = 'jubilacion',
 ): readonly LecturaVista[] {
@@ -179,6 +212,8 @@ export function filasDelPanel(
       fechaEstado: l.fechaEstado,
       ...(e ? { efecto: e.texto } : {}),
       afectaAlResultado: e?.afecta ?? false,
+      alternativas: e?.alternativas ?? [],
+      importeNombre: e?.importeNombre ?? 'la pensión mensual',
     };
   });
 }

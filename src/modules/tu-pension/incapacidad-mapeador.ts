@@ -1,5 +1,5 @@
 /**
- * Mapeador del formulario de «Tu pensión» a la entrada del motor de incapacidad permanente
+ * Mapeador del formulario de «Calcula tu pensión» a la entrada del motor de incapacidad permanente
  * (Fase 3-C1). Como el de la jubilación, solo traduce y valida; no calcula nada de la pensión.
  *
  * Convenciones (docs/SIMULADOR.md y docs/DECISIONES.md):

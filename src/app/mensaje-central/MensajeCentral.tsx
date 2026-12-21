@@ -15,6 +15,9 @@ import './MensajeCentral.css';
 /** Ancla del encabezado de la tarjeta del déficit en «Mitos y realidades». */
 const ANCLA_DEFICIT = 'sistema-en-deficit-titulo';
 
+/** Nombre completo con la sigla, para la primera mención de «PIB» en la página. */
+const PIB = 'Producto Interior Bruto (PIB)';
+
 /**
  * Definición «Reparto» del módulo de definiciones (la misma que en «Otros sistemas») con sus fuentes
  * del glosario, sin cargar el módulo entero de definiciones.
@@ -78,12 +81,15 @@ export default function MensajeCentral() {
 
       <ul className="esencial-cifras">
         <li className="esencial-cifra">
-          <p className="esencial-numero">{formatearPorcentaje(br.cobertura, { decimales: 1 })}</p>
+          <h3 className="esencial-titular">
+            {formatearPorcentaje(br.cobertura, { decimales: 1 })} del gasto en prestaciones
+            contributivas de {br.anio}
+          </h3>
           <p className="esencial-texto">
-            del gasto en prestaciones contributivas de {br.anio} lo pagan las cotizaciones.{' '}
+            lo pagan las cotizaciones.{' '}
             {faltan
-              ? `Faltan ${millonesEuros(br.importe)}, el ${pct2(br.pib)} del PIB.`
-              : `Sobran ${millonesEuros(-br.importe)}, el ${pct2(-br.pib)} del PIB.`}
+              ? `Faltan ${millonesEuros(br.importe)}, el ${pct2(br.pib)} del ${PIB}.`
+              : `Sobran ${millonesEuros(-br.importe)}, el ${pct2(-br.pib)} del ${PIB}.`}
           </p>
           <p className="esencial-enlace">
             <InternalLink pagina="/mitos-y-realidades" destino={ANCLA_DEFICIT}>
@@ -94,10 +100,10 @@ export default function MensajeCentral() {
         </li>
 
         <li className="esencial-cifra">
-          <p className="esencial-numero">{entero(rf.numero)}</p>
+          <h3 className="esencial-titular">{entero(rf.numero)} leyes y decretos-leyes</h3>
           <p className="esencial-texto">
-            leyes y decretos-leyes han cambiado desde {rf.desde} la fórmula de la pensión de
-            jubilación o la revalorización de las pensiones.
+            han cambiado la fórmula de la pensión de jubilación o la revalorización de las pensiones
+            desde la reforma de {rf.desde} ({rf.nombreInicio}).
           </p>
           <p className="esencial-enlace">
             <Link to="/reformas">Las normas, en «Reformas»</Link>
@@ -106,14 +112,14 @@ export default function MensajeCentral() {
         </li>
 
         <li className="esencial-cifra">
-          <p className="esencial-numero">
-            {decimal2(cc.rango.minimo)} a {decimal2(cc.rango.maximo)}
-          </p>
+          <h3 className="esencial-titular">
+            {decimal2(cc.rango.minimo)} a {decimal2(cc.rango.maximo)} euros cobrados por cada euro
+            cotizado
+          </h3>
           <p className="esencial-texto">
-            euros cobrará por cada euro cotizado para la jubilación quien se jubila en {cc.anio} con
-            carrera completa, según su base y su sexo (cálculo de la web, modelo {cc.modelo}, valor
-            actual al {descuento} real). La diferencia la pagan las cotizaciones y las aportaciones
-            del Estado de cada año.
+            para la jubilación de quien se jubila en {cc.anio} con carrera completa, según su base y
+            su sexo (cálculo de la web, modelo {cc.modelo}, valor actual al {descuento} real). La
+            diferencia la pagan las cotizaciones y las aportaciones del Estado de cada año.
           </p>
           <p className="esencial-enlace">
             <Link to="/cobrado-frente-a-cotizado">El cálculo, en «Cobrado frente a cotizado»</Link>
@@ -122,11 +128,13 @@ export default function MensajeCentral() {
         </li>
 
         <li className="esencial-cifra">
-          <p className="esencial-numero">{aumento}</p>
+          <h3 className="esencial-titular">
+            {aumento} puntos del PIB {crece ? 'más' : 'menos'} en {pr.anioFinal} que en{' '}
+            {pr.anioObservado}
+          </h3>
           <p className="esencial-texto">
-            puntos del PIB {crece ? 'más' : 'menos'} en {pr.anioFinal} que en {pr.anioObservado}: lo
-            que la proyección de la web, con la ley actual, {crece ? 'añade a' : 'quita de'} la
-            diferencia entre cotizaciones y pensiones de la Seguridad Social (cálculo de la web,
+            es lo que la proyección de la web, con la ley actual, {crece ? 'añade a' : 'quita de'}{' '}
+            la diferencia entre cotizaciones y pensiones de la Seguridad Social (cálculo de la web,
             modelo {pr.modelo}).
           </p>
           <p className="esencial-enlace">
@@ -193,11 +201,11 @@ export default function MensajeCentral() {
         <p>
           Se muestra el aumento de la diferencia y no su nivel en cada año porque el perímetro de{' '}
           {pr.modelo} no es el de la primera cifra. {pr.modelo} compara las cotizaciones sociales
-          totales de la Seguridad Social, con el MEI, con el gasto en pensiones de la Seguridad
+          totales de la Seguridad Social, con el Mecanismo de Equidad Intergeneracional (MEI), con el gasto en pensiones de la Seguridad
           Social, sin Clases Pasivas; la primera cifra compara las cotizaciones que dan derecho a
           prestaciones, sin el MEI, con el gasto en pensiones y en otras prestaciones contributivas,
           con Clases Pasivas. Además, en {pr.anioFinal} {pr.modelo} divide por el PIB aproximado del
-          modelo, no por el del INE. Por eso el bloque muestra lo que la proyección añade a la
+          modelo, no por el del Instituto Nacional de Estadística (INE). Por eso el bloque muestra lo que la proyección añade a la
           diferencia de {pr.anioObservado} y no los niveles.
         </p>
         <SourceLine

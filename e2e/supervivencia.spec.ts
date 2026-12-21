@@ -54,7 +54,7 @@ async function orfandadConFamilia(page: Page) {
   await expect(page.getByRole('heading', { name: 'Tu pensión estimada' })).toBeVisible();
 }
 
-test.describe('Tu pensión: viudedad', () => {
+test.describe('Calcula tu pensión: viudedad', () => {
   test('flujo completo: rellenar, ver el resultado, la receta y las lecturas', async ({ page }) => {
     const registro = vigilar(page);
     await page.goto(url('/tu-pension'));
@@ -204,7 +204,7 @@ test.describe('Tu pensión: viudedad', () => {
   });
 });
 
-test.describe('Tu pensión: orfandad', () => {
+test.describe('Calcula tu pensión: orfandad', () => {
   test('flujo completo: un huérfano de 10 años cobra el 20 % de la base reguladora', async ({
     page,
   }) => {
@@ -276,7 +276,7 @@ test.describe('Tu pensión: orfandad', () => {
   });
 });
 
-test.describe('Tu pensión: accesibilidad y vista móvil de viudedad y orfandad', () => {
+test.describe('Calcula tu pensión: accesibilidad y vista móvil de viudedad y orfandad', () => {
   test('sin desbordes y con objetivos táctiles de 44 px en viudedad con todas las preguntas abiertas', async ({
     page,
   }) => {

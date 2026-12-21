@@ -1,4 +1,4 @@
-/** Utilidades de los tests de «Tu pensión» (no se incluyen en la compilación de la web). */
+/** Utilidades de los tests de «Calcula tu pensión» (no se incluyen en la compilación de la web). */
 import { HUERFANO_VACIO, SUPERVIVENCIA_VACIA, VIUDO_VACIO } from './supervivencia-tipos.ts';
 import type { FormularioTuPension } from './tipos.ts';
 

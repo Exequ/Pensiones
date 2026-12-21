@@ -1,5 +1,5 @@
 /**
- * El mapeador de «Tu pensión» con la carrera simple equivalente da la misma pensión que la llamada
+ * El mapeador de «Calcula tu pensión» con la carrera simple equivalente da la misma pensión que la llamada
  * directa al motor en el caso `jub-ord-2026-plana-40a` de Sergio (±0,01). Está en `scripts/` porque
  * lee `data-raw/casos-oro/casos-sergio.md` con Node.
  */

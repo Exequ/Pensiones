@@ -44,7 +44,8 @@
   border-top: var(--grosor-filete) solid var(--color-tinta);
 }
 
-.esencial-numero {
+.esencial-titular {
+  max-width: var(--ancho-texto);
   font-family: var(--fuente-lectura);
   font-size: var(--texto-h2);
   font-weight: var(--peso-h2);

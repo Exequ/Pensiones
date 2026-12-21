@@ -1,5 +1,5 @@
 /**
- * Tipos del formulario de viudedad y orfandad de «Tu pensión» (Fase 3-C2). Como el resto del
+ * Tipos del formulario de viudedad y orfandad de «Calcula tu pensión» (Fase 3-C2). Como el resto del
  * formulario, todos los valores son texto o casillas tal como los escribe la persona; la validación
  * y la conversión a la entrada del motor están en `supervivencia-mapeador.ts`.
  *

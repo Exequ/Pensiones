@@ -1,6 +1,6 @@
 /**
  * Acceso al motor y a /data desde el navegador. Este módulo (y con él los ficheros de
- * /data/parametros, vía `import.meta.glob` de Vite) solo se carga con la página «Tu pensión»
+ * /data/parametros, vía `import.meta.glob` de Vite) solo se carga con la página «Calcula tu pensión»
  * (carga perezosa en `src/modules/paginas.ts`).
  */
 import type { ConfiguracionMotor, Motor } from '../../engine/fachada';

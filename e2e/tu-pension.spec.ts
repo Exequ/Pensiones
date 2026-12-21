@@ -13,7 +13,7 @@ async function rellenar(page: Page, anioJubilacion = '2026') {
   await page.getByLabel('Base mensual de cotización (euros)').fill('2500');
 }
 
-test.describe('Tu pensión', () => {
+test.describe('Calcula tu pensión', () => {
   test('flujo completo: rellenar, ver el resultado y la explicación', async ({ page }) => {
     const registro = vigilar(page);
     await page.goto(url('/tu-pension'));
@@ -140,7 +140,7 @@ async function rellenarTramo(
   await page.getByLabel(`${t}, Base: importe en euros`).fill(importe);
 }
 
-test.describe('Tu pensión: carrera por tramos', () => {
+test.describe('Calcula tu pensión: carrera por tramos', () => {
   test('construir una carrera por tramos y ver el resultado y el gráfico', async ({ page }) => {
     const registro = vigilar(page);
     await page.goto(url('/tu-pension'));

@@ -109,7 +109,7 @@ test.describe('página «Metodología»', () => {
     }
   });
 
-  test('los enlaces a «Tu pensión» y «Cómo se calcula» llevan a esas páginas', async ({ page }) => {
+  test('los enlaces a «Calcula tu pensión» y «Cómo se calcula» llevan a esas páginas', async ({ page }) => {
     await abrirPagina(page);
     await page.locator('#met-lecturas').getByRole('link', { name: 'Tu pensión' }).click();
     await expect(page).toHaveURL(/#\/tu-pension$/);

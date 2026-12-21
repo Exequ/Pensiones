@@ -28,7 +28,7 @@ const grupo = (page: Page, titulo: string) =>
 const LAGUNAS_ANL = 'Meses sin cotizar dentro del periodo elegido en el accidente no laboral';
 const pensionPrincipal = (page: Page) => page.locator('.tp-cifra-principal dd');
 
-test.describe('Tu pensión: incapacidad permanente', () => {
+test.describe('Calcula tu pensión: incapacidad permanente', () => {
   test('flujo completo: rellenar, ver el resultado y la explicación', async ({ page }) => {
     const registro = vigilar(page);
     await page.goto(url('/tu-pension'));

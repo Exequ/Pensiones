@@ -1,5 +1,5 @@
 /**
- * Interfaz de la jubilación anticipada y demorada en «Tu pensión» (Fase RS): selector de modalidad,
+ * Interfaz de la jubilación anticipada y demorada en «Calcula tu pensión» (Fase RS): selector de modalidad,
  * edad, resultado con el bloque de modalidad, enlace compartible y desplegables cerrados.
  */
 import { cleanup, render, screen, within } from '@testing-library/react';
@@ -97,10 +97,10 @@ describe('resultado de la anticipada voluntaria', () => {
     ).toBeInTheDocument();
   });
 
-  it('el apoyo (requisitos, cómo se ha calculado, lecturas) está en desplegables cerrados', async () => {
+  it('el apoyo (requisitos, cómo se ha calculado) está en desplegables cerrados', async () => {
     abrir(voluntaria);
     await screen.findByRole('heading', { name: 'Jubilación anticipada voluntaria' });
-    for (const titulo of [/Requisitos de/, /Cómo se ha calculado/, /Lecturas que intervienen/]) {
+    for (const titulo of [/Requisitos de/, /Cómo se ha calculado/]) {
       const resumen = screen
         .getAllByText(titulo)
         .map((e) => e.closest('summary'))

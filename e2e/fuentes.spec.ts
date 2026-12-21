@@ -12,7 +12,7 @@ const RUTAS_FUENTES = [
   { ruta: '/financiacion-y-deficit', titulo: 'Financiación y déficit' },
   { ruta: '/proyecciones', titulo: 'Proyecciones' },
   { ruta: '/mitos-y-realidades', titulo: 'Mitos y realidades' },
-  { ruta: '/tu-pension', titulo: 'Tu pensión' },
+  { ruta: '/tu-pension', titulo: 'Calcula tu pensión' },
 ] as const;
 
 const FECHA_O_CONFIANZA = /descargad|confianza/i;

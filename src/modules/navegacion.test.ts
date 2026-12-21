@@ -26,7 +26,7 @@ describe('grupos del menú (única fuente de verdad)', () => {
 
   it('los grupos y su contenido son los acordados', () => {
     expect(GRUPOS_NAVEGACION.map((g) => [g.titulo, g.enlaces.map((e) => e.slug)])).toEqual([
-      ['Tu pensión', ['tu-pension']],
+      ['Calcula tu pensión', ['tu-pension']],
       [
         'Cómo funciona',
         ['tipos-de-pension', 'como-se-calcula', 'reformas', 'cobrado-frente-a-cotizado'],

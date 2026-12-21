@@ -1,5 +1,5 @@
 /**
- * Textos de la viudedad y la orfandad en «Tu pensión» (Fase 3-C2). Sin cifras (regla a de
+ * Textos de la viudedad y la orfandad en «Calcula tu pensión» (Fase 3-C2). Sin cifras (regla a de
  * CLAUDE.md; lo comprueba un test): toda cifra que se ve (edades, plazos, porcentajes, importes)
  * sale de /data o del motor. Tono neutro: explican qué pregunta el simulador y para qué lo usa el
  * cálculo, no recomiendan nada.
@@ -32,14 +32,10 @@ const COMUNES = {
 
 export const TEXTOS_VIUDEDAD: TextosPrestacion = {
   ...COMUNES,
-  supuestosIntro:
-    'Una lectura abierta es una duda de interpretación de la norma que el cálculo no resuelve por sí sola: se aplica una opción por defecto y se deja constancia. Aquí aparecen las que afectan a la viudedad, con su estado. Puedes elegir otra opción en cualquiera de ellas para ver cuánto cambia tu resultado.',
 };
 
 export const TEXTOS_ORFANDAD: TextosPrestacion = {
   ...COMUNES,
-  supuestosIntro:
-    'Una lectura abierta es una duda de interpretación de la norma que el cálculo no resuelve por sí sola: se aplica una opción por defecto y se deja constancia. Aquí aparecen las que afectan a la orfandad, con su estado. Puedes elegir otra opción en cualquiera de ellas para ver cuánto cambia tu resultado.',
 };
 
 export const TEXTOS_SUPERVIVENCIA = {
@@ -191,23 +187,6 @@ export const TEXTOS_SUPERVIVENCIA = {
   quitarHuerfano: 'Quitar',
   sinOtrosHuerfanos: 'No hay otros huérfanos.',
   // --- Resultado ---
-  intervienenTitulo: 'Lecturas abiertas que intervienen en tu resultado',
-  intervienenIntro:
-    'Estas son las lecturas del cálculo que, con tus datos, cambian el resultado si se elige su alternativa. Se muestran todas, con su estado (decidida, provisional o pendiente) y con el efecto de la alternativa, sin indicar cuál elegir.',
-  intervienenNinguna:
-    'Ninguna de las lecturas abiertas de esta prestación cambia el resultado con tus datos. El panel «Supuestos y lecturas» las lista todas con su estado.',
-  intervienenEstado: 'Estado',
-  intervienenMotivo: 'Motivo',
-  intervienenEfecto: 'Efecto de la alternativa',
-  intervienenSinEfecto: 'Con tus datos no se ha podido medir el efecto de la alternativa.',
-  intervienenNota:
-    'Un estado provisional o pendiente significa que la lectura no está cerrada; no indica cuál es la correcta. Puedes cambiarla en «Supuestos y lecturas».',
-  jubilacionAplicadaTitulo: 'Qué lecturas de jubilación se aplican aquí',
-  jubilacionAplicadaIntro:
-    'El cálculo de las prestaciones de muerte y supervivencia comparte con el de la jubilación la parte que fija los límites: la base máxima de cotización y la pensión máxima. Por eso le afectan estas lecturas de jubilación. Aquí se aplican con el valor de por defecto del registro y no se pueden cambiar: las que se cambian en la pantalla de jubilación no pasan a esta prestación. Las demás lecturas de la jubilación (actualización de las bases con el IPC, relleno de los meses sin cotizar) no se usan aquí: las bases van por su valor nominal y los meses sin cotizar cuentan como cero.',
-  jubilacionAplicadaValor: 'Valor aplicado',
-  jubilacionAplicadaEstado: 'Estado',
-  jubilacionAplicadaEnlace: 'Ir a la pantalla de jubilación',
   sinGrafico:
     'El motor de supervivencia no expone las bases mes a mes del periodo de cálculo, por lo que este resultado no incluye el gráfico de bases.',
   repartoEncabezados: {

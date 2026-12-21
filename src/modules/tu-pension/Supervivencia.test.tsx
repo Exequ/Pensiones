@@ -13,8 +13,6 @@ type Usuario = ReturnType<typeof userEvent.setup>;
 /** El texto de la pantalla se normaliza (el espacio de no separación pasa a espacio): el patrón también. */
 const euros = (v: number): string => formatearEuros(v, { decimales: 2 }).replace(/\u00a0/g, ' ');
 const grupo = (nombre: string) => screen.getByRole('group', { name: nombre });
-const panel = () =>
-  screen.getByRole('heading', { name: 'Supuestos y lecturas' }).closest('section')!;
 
 async function elegirPrestacion(usuario: Usuario, nombre: 'Viudedad' | 'Orfandad') {
   await usuario.click(screen.getByRole('radio', { name: nombre }));
@@ -89,7 +87,6 @@ describe('textos de la viudedad y la orfandad', () => {
   it('no usan lenguaje de consejo ni de lectura correcta', () => {
     const textos: string[] = [];
     for (const v of Object.values(TEXTOS_SUPERVIVENCIA)) if (typeof v === 'string') textos.push(v);
-    textos.push(TEXTOS_VIUDEDAD.supuestosIntro, TEXTOS_ORFANDAD.supuestosIntro);
     const todo = textos.join(' ').toLowerCase();
     expect(todo).not.toMatch(/\b(mejor|peor|conviene|debes|debería)\b|recomend|aconsej/);
   });
@@ -106,7 +103,7 @@ describe('selector de prestación con viudedad y orfandad', () => {
     ).toBeDisabled();
   });
 
-  it('elegir viudedad cambia el formulario, el panel de lecturas y las limitaciones', async () => {
+  it('elegir viudedad cambia el formulario y las limitaciones', async () => {
     const usuario = userEvent.setup();
     render(<TuPension />);
     await elegirPrestacion(usuario, 'Viudedad');
@@ -116,17 +113,7 @@ describe('selector de prestación con viudedad y orfandad', () => {
     expect(
       screen.getByRole('group', { name: 'Vínculo con la persona fallecida' }),
     ).toBeInTheDocument();
-    const nombres = [
-      ...new Set(
-        within(panel())
-          .getAllByRole('radio')
-          .map((r) => (r as HTMLInputElement).name),
-      ),
-    ];
-    // Cinco lecturas de supervivencia que cambian la viudedad (las de familiares no se ofrecen).
-    expect(nombres).toHaveLength(5);
-    expect(nombres.every((n) => n.startsWith('supervivencia.'))).toBe(true);
-    expect(nombres).not.toContain('supervivencia.carenciaOrfandad');
+    expect(screen.queryByRole('heading', { name: 'Supuestos y lecturas' })).toBeNull();
     const lim = screen
       .getByRole('heading', { name: TEXTOS.limitacionesTitulo })
       .closest('section')!;
@@ -134,23 +121,14 @@ describe('selector de prestación con viudedad y orfandad', () => {
     expect(lim).not.toHaveTextContent(/anticipada/);
   });
 
-  it('elegir orfandad ofrece las lecturas de la orfandad y el formulario del huérfano', async () => {
+  it('elegir orfandad ofrece el formulario del huérfano', async () => {
     const usuario = userEvent.setup();
     render(<TuPension />);
     await elegirPrestacion(usuario, 'Orfandad');
     expect(
       screen.getByRole('group', { name: '¿Estás incapacitado para el trabajo?' }),
     ).toBeInTheDocument();
-    const nombres = [
-      ...new Set(
-        within(panel())
-          .getAllByRole('radio')
-          .map((r) => (r as HTMLInputElement).name),
-      ),
-    ];
-    expect(nombres).toHaveLength(4);
-    expect(nombres).toContain('supervivencia.carenciaOrfandad');
-    expect(nombres).not.toContain('supervivencia.reduccionViudedad70');
+    expect(screen.queryByRole('heading', { name: 'Supuestos y lecturas' })).toBeNull();
   });
 });
 
@@ -205,7 +183,7 @@ describe('flujo de la viudedad', () => {
     expect(screen.getByLabelText('Base reguladora mensual de su pensión (€)')).toBeInTheDocument();
   });
 
-  it('calcula el cónyuge de 49 años: 52 % y explica el cálculo con la sección de lecturas', async () => {
+  it('calcula el cónyuge de 49 años: 52 % y explica el cálculo', async () => {
     const usuario = userEvent.setup();
     render(<TuPension />);
     await elegirPrestacion(usuario, 'Viudedad');
@@ -223,49 +201,8 @@ describe('flujo de la viudedad', () => {
     );
     expect(screen.getByRole('heading', { name: 'Cómo se ha calculado' })).toBeInTheDocument();
     expect(screen.getByRole('heading', { name: 'Requisitos de la viudedad' })).toBeInTheDocument();
-    expect(
-      screen.getByRole('heading', { name: 'Lecturas abiertas que intervienen en tu resultado' }),
-    ).toBeInTheDocument();
-    expect(
-      screen.getByText(/Ninguna de las lecturas abiertas de esta prestación cambia/),
-    ).toBeInTheDocument();
+    expect(screen.queryByText(/Lecturas abiertas que intervienen/)).toBeNull();
     expect(screen.getByText(/no incluye el gráfico de bases/)).toBeInTheDocument();
-  });
-
-  it('muestra la lectura que interviene, con su estado, el motivo y el efecto de la alternativa', async () => {
-    const usuario = userEvent.setup();
-    window.location.hash = `#/tu-pension${escribirEnlace({
-      ...FORMULARIO_VIUDEDAD,
-      aplicarMinimos: false,
-      supervivencia: {
-        ...FORMULARIO_VIUDEDAD.supervivencia,
-        viudo: {
-          ...FORMULARIO_VIUDEDAD.supervivencia.viudo,
-          vinculo: 'excónyuge',
-          compensatoriaAnual: '6000',
-        },
-      },
-    })}`;
-    render(<TuPension />);
-    const bloque = (
-      await screen.findByRole('heading', {
-        name: 'Lecturas abiertas que intervienen en tu resultado',
-      })
-    ).closest('section')!;
-    expect(
-      within(bloque).getByText('Comparación de la viudedad con la pensión compensatoria'),
-    ).toBeVisible();
-    expect(bloque).toHaveTextContent('Estado');
-    expect(bloque).toHaveTextContent('Efecto de la alternativa');
-    expect(bloque).toHaveTextContent(/500,00/);
-    expect(bloque).not.toHaveTextContent(/\b(mejor|peor|conviene|debes)\b/i);
-    // Cambiarla en el panel actualiza el resultado y la comparación.
-    const g = within(panel()).getByRole('group', {
-      name: 'Cómo se lee: Comparación de la viudedad con la pensión compensatoria',
-    });
-    await usuario.click(within(g).getByRole('radio', { name: /En importes mensuales/ }));
-    expect(screen.getAllByText(euros(500)).length).toBeGreaterThan(0);
-    expect(screen.getByText('Con tus lecturas y con las lecturas por defecto')).toBeInTheDocument();
   });
 
   it('un fallecimiento anterior al primer año que cubre el cálculo da el mensaje, sin cifras', async () => {
@@ -406,14 +343,3 @@ describe('enlace compartible de viudedad y orfandad', () => {
   });
 });
 
-describe('lecturas de jubilación que rigen en la viudedad', () => {
-  it('la nota plegable lista las tres que fijan los límites con su valor y estado', async () => {
-    const usuario = userEvent.setup();
-    render(<TuPension />);
-    await elegirPrestacion(usuario, 'Viudedad');
-    const nota = screen.getByText('Qué lecturas de jubilación se aplican aquí').closest('details')!;
-    expect(within(nota).getAllByRole('listitem')).toHaveLength(3);
-    expect(nota).toHaveTextContent('Base máxima de cotización en los años futuros');
-    expect(nota).not.toHaveTextContent('Índice de precios de cada mes');
-  });
-});

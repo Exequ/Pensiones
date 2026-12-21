@@ -33,7 +33,7 @@ async function elegirEdad(page: Page, anios: string, meses = '0') {
   await page.getByLabel('Edad de jubilación: meses cumplidos').fill(meses);
 }
 
-test.describe('Tu pensión · jubilación activa y flexible (RS3)', () => {
+test.describe('Calcula tu pensión · jubilación activa y flexible (RS3)', () => {
   test('activa con dos años de demora: porcentaje de la escala, norma y comparación con la ordinaria', async ({
     page,
   }) => {

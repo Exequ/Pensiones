@@ -87,7 +87,7 @@ describe('estructura de la página', () => {
       2,
     );
     expect(s.querySelector('.como-no-calcula')?.textContent).toMatch(/no calculadas aquí todavía/);
-    // Remite a «Tipos de pensión» y a «Tu pensión» sin duplicarlos.
+    // Remite a «Tipos de pensión» y a «Calcula tu pensión» sin duplicarlos.
     const enlaces = [...s.querySelectorAll('a')].map((a) => a.getAttribute('href'));
     expect(enlaces).toContain('/tipos-de-pension');
     expect(enlaces).toContain('/tu-pension');

@@ -107,7 +107,7 @@ test.describe('«Cómo se calcula»: citas, modalidades, fórmula y tabla del ef
     ).toBeVisible();
     await expect(bloque.locator('.como-leerlo')).toBeVisible();
     // Enlace al simulador, que calcula la ordinaria, la anticipada y la demorada.
-    await expect(bloque.getByRole('link', { name: /«Tu pensión»/ })).toBeVisible();
+    await expect(bloque.getByRole('link', { name: /«Calcula tu pensión»/ })).toBeVisible();
     await paginaSinDesborde(page);
   });
 

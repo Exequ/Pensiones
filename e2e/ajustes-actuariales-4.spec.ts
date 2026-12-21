@@ -7,7 +7,7 @@ import { esperarPagina, url, vigilar } from './utilidades.ts';
  * (escritorio, 1360 px, y móvil, 390 px). Las cifras esperadas son las de /data (las recalculan los
  * tests unitarios del motor); aquí se comprueba que la página las muestra.
  *
- * El rango de la salvaguarda de la DT 34.ª no tiene prueba aquí: el formulario de «Tu pensión» solo
+ * El rango de la salvaguarda de la DT 34.ª no tiene prueba aquí: el formulario de «Calcula tu pensión» solo
  * ofrece la jubilación ordinaria y el rango solo aparece en la anticipada voluntaria (se prueba con la
  * entrada del motor en src/modules/tu-pension/salvaguarda-dt34.test.ts; docs/DECISIONES.md).
  */

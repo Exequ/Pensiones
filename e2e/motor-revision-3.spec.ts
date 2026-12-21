@@ -4,7 +4,7 @@ import { esperarPagina, url, vigilar, cargarBloqueFinanciero } from './utilidade
 
 /**
  * Motor: cambios de la revisión actuarial 3. Lo que ve la persona: la lectura nueva de la salvaguarda
- * de la DT 34.ª en el panel de «Tu pensión» (pendiente, con sus dos opciones y sin efecto en una
+ * de la DT 34.ª en el panel de «Calcula tu pensión» (pendiente, con sus dos opciones y sin efecto en una
  * jubilación ordinaria) y el rótulo corregido de la sensibilidad de las mujeres en «Proyecciones».
  */
 
@@ -20,7 +20,7 @@ async function rellenar(page: Page) {
 }
 
 test.describe('Motor: cambios de la revisión actuarial 3', () => {
-  test('«Tu pensión»: la lectura de la salvaguarda consta como pendiente, con A por defecto y sin efecto en este caso', async ({
+  test('«Calcula tu pensión»: la lectura de la salvaguarda consta como pendiente, con A por defecto y sin efecto en este caso', async ({
     page,
   }) => {
     const registro = vigilar(page);
@@ -43,7 +43,7 @@ test.describe('Motor: cambios de la revisión actuarial 3', () => {
     expect(registro.externas, 'peticiones externas').toEqual([]);
   });
 
-  test('«Tu pensión»: axe sin violaciones y sin desborde horizontal con la lectura nueva', async ({
+  test('«Calcula tu pensión»: axe sin violaciones y sin desborde horizontal con la lectura nueva', async ({
     page,
   }) => {
     await page.goto(url('/tu-pension'));

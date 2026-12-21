@@ -60,14 +60,28 @@ test.describe('portada: bloque «Lo esencial» (fase RM)', () => {
     await expect(cifras).toHaveCount(4);
     for (let i = 0; i < 4; i++) {
       const cifra = cifras.nth(i);
-      await expect(cifra.locator('.esencial-numero')).toBeVisible();
-      await expect(cifra.locator('.esencial-numero')).toHaveText(/\d/);
+      await expect(cifra.locator('.esencial-titular')).toBeVisible();
+      await expect(cifra.locator('.esencial-titular')).toHaveText(/\d/);
       await expect(cifra.locator('.esencial-enlace a')).toHaveAttribute('href', /^#\/[a-z-]+/);
       await expect(cifra.locator('.linea-fuente')).toHaveCount(1);
     }
     // Fase RM3: la cuarta cifra da solo el aumento de la diferencia, sin el nivel de ningún año.
-    await expect(cifras.nth(3).locator('.esencial-numero')).toHaveText(/^\d+,\d{2}$/);
-    await expect(cifras.nth(3).locator('.esencial-texto')).toContainText(/^puntos del PIB más en/);
+    // Fase RV3: el titular es el número con su sujeto y se lee solo; debajo va el resto de la frase.
+    await expect(cifras.nth(0).locator('.esencial-titular')).toHaveText(
+      /^\d+,\d % del gasto en prestaciones contributivas de \d{4}$/,
+    );
+    await expect(cifras.nth(1).locator('.esencial-titular')).toHaveText(
+      /^\d+ leyes y decretos-leyes$/,
+    );
+    await expect(cifras.nth(2).locator('.esencial-titular')).toHaveText(
+      /^\d+,\d{2} a \d+,\d{2} euros cobrados por cada euro cotizado$/,
+    );
+    await expect(cifras.nth(3).locator('.esencial-titular')).toHaveText(
+      /^\d+,\d{2} puntos del PIB más en \d{4} que en \d{4}$/,
+    );
+    await expect(cifras.nth(3).locator('.esencial-texto')).toContainText(
+      /^es lo que la proyección de la web/,
+    );
     await expect(bloque.locator('.esencial-aviso')).toHaveCount(0);
     await expect(bloque.locator('.esencial-conclusion')).toBeVisible();
     await expect(bloque.locator('.esencial-conclusion')).toContainText('Conclusión de la web');

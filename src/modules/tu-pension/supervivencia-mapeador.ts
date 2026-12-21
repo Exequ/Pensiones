@@ -1,5 +1,5 @@
 /**
- * Mapeador del formulario de «Tu pensión» a la entrada del motor de supervivencia (Fase 3-C2):
+ * Mapeador del formulario de «Calcula tu pensión» a la entrada del motor de supervivencia (Fase 3-C2):
  * viudedad y orfandad. Como los demás, solo traduce y valida; no calcula nada de la pensión.
  *
  * Convenciones (docs/INVENTARIO_3C2.md y docs/DECISIONES.md):

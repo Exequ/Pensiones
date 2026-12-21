@@ -3,19 +3,13 @@ import { useTituloPagina } from '../../app/useTituloPagina';
 import { Collapsible } from '../../components/Collapsible';
 import { Kicker } from '../../components/Kicker';
 import { Lead } from '../../components/Lead';
-import { normalizarEleccion } from '../../engine/comparar-lecturas';
 import { LIMITACIONES_MOTOR } from '../../engine/limitaciones';
 import { antetituloSeccion, buscarSeccion } from '../secciones';
 import { calcularTuPension, type RespuestaCalculo } from './calcular';
-import { ComparacionLecturas } from './ComparacionLecturas';
-import { LecturasModalidad } from './LecturasModalidad';
 import { ResultadoModalidad } from './ResultadoModalidad';
 import { conModalidad } from './modalidad';
 import { TEXTOS_MODALIDAD } from './textos-modalidad';
 import type { ModalidadSimulada } from '../../engine/comparar-modalidad';
-import { LecturasJubilacionEnIncapacidad } from './LecturasJubilacionEnIncapacidad';
-import { LecturasQueIntervienen } from './LecturasQueIntervienen';
-import { LecturasQueIntervienenSupervivencia } from './LecturasQueIntervienenSupervivencia';
 import { prestacionDe } from './prestaciones';
 import { SelectorPrestacion } from './SelectorPrestacion';
 import { TEXTOS_INCAPACIDAD, TEXTOS_INCAPACIDAD_PROPIOS } from './textos-incapacidad';
@@ -37,9 +31,8 @@ import { type PersonaCargada } from './PersonasEjemplo';
 import type { CatalogoReferencias } from './referencias';
 import { catalogoPorDefecto } from './referencias-datos';
 import { crearMotorDelRepositorio, leerReferenciaDeRepositorio } from './motor';
-import { PanelSupuestos } from './PanelSupuestos';
+import { InterpretacionesAplicadas } from './InterpretacionesAplicadas';
 import { ErrorMotorVista, Resultado } from './Resultado';
-import { filasDelPanel } from './supuestos';
 import { TEXTOS, TEXTOS_JUBILACION, type TextosPrestacion } from './textos';
 import type { ErroresFormulario, FormularioTuPension, IdPrestacion, TipoCarrera } from './tipos';
 import { tramoVacio, type ErrorTramo, type TramoFormulario } from './tramos';
@@ -249,8 +242,7 @@ export default function TuPension() {
     estadoInicial?.personaCargada,
   );
   const [mensajePersona, setMensajePersona] = useState<string | undefined>(undefined);
-  const [restablecidas, setRestablecidas] = useState(false);
-  /** Formulario con el que se calculó el resultado que se ve (las lecturas se cambian sobre él). */
+  /** Formulario con el que se calculó el resultado que se ve. */
   const ultimoCalculado = useRef<FormularioTuPension | undefined>(estadoInicial?.ultimoCalculado);
   const encabezadoResultado = useRef<HTMLHeadingElement>(null);
   const errorMotor = useRef<HTMLDivElement>(null);
@@ -304,7 +296,6 @@ export default function TuPension() {
       setErroresVista({});
       setErroresTramos([]);
       setMensajePersona(undefined);
-      setRestablecidas(false);
       setPersonaCargada(e.personaCargada);
       ultimoCalculado.current = e.ultimoCalculado;
       setRespuesta(e.respuesta);
@@ -328,16 +319,6 @@ export default function TuPension() {
     };
   }, [contextoEnlace, aplicarEnlace]);
 
-  /** Cambia las lecturas elegidas y, si ya había resultado, lo recalcula sin mover el foco. */
-  const cambiarLecturas = (nuevas: Readonly<Record<string, string>>, reiniciadas: boolean) => {
-    const lecturas = normalizarEleccion(nuevas, prestacion.id);
-    setValores((v) => ({ ...v, lecturas }));
-    setRestablecidas(reiniciadas);
-    if (ultimoCalculado.current) {
-      calcular({ ...ultimoCalculado.current, lecturas }, { silencioso: true, enfocar: false });
-    }
-  };
-
   /** Cambia de prestación: la carrera y los datos personales se conservan; el resultado y las lecturas, no. */
   const cambiarPrestacion = (id: IdPrestacion) => {
     if (id === valores.prestacion) return;
@@ -346,7 +327,6 @@ export default function TuPension() {
     setErroresVista({});
     setErroresTramos([]);
     setMensajePersona(undefined);
-    setRestablecidas(false);
     ultimoCalculado.current = undefined;
   };
 
@@ -431,10 +411,6 @@ export default function TuPension() {
     [valores, catalogo],
   );
 
-  const lecturas =
-    respuesta?.tipo === 'resultado'
-      ? respuesta.lecturas
-      : filasDelPanel(undefined, valores.lecturas, prestacion.id);
   const busquedaActual = useMemo(
     () => escribirEnlace(valores, personaCargada?.id),
     [valores, personaCargada],
@@ -445,7 +421,6 @@ export default function TuPension() {
     [valores],
   );
   const limitaciones = LIMITACIONES_MOTOR.filter((l) => l.motor === prestacion.motorLimitaciones);
-  const calculado = respuesta?.tipo === 'resultado' ? respuesta.formulario : valores;
 
   return (
     <article className="contenedor pagina tp-pagina">
@@ -527,56 +502,21 @@ export default function TuPension() {
                     ? TEXTOS_SUPERVIVENCIA.sinGrafico
                     : undefined
               }
-              comparacion={
-                <ComparacionLecturas
-                  comparacion={respuesta.comparacion}
-                  restablecidas={restablecidas}
-                  etiquetas={prestacion.etiquetasComparacion(calculado)}
-                />
-              }
               modalidad={
                 respuesta.modalidad ? (
                   <ResultadoModalidad modelo={respuesta.modalidad} />
                 ) : undefined
               }
               aviso={
-                respuesta.modalidad ? (
-                  <LecturasModalidad
-                    lecturas={respuesta.lecturas}
-                    modalidad={respuesta.modalidad.modalidad}
-                  />
-                ) : incapacidad ? (
-                  <LecturasQueIntervienen lecturas={respuesta.lecturas} origen={calculado.origen} />
-                ) : supervivencia ? (
-                  <LecturasQueIntervienenSupervivencia lecturas={respuesta.lecturas} />
-                ) : undefined
+                <InterpretacionesAplicadas
+                  lecturas={respuesta.lecturas}
+                  {...(respuesta.modalidad ? { modalidad: respuesta.modalidad.modalidad } : {})}
+                />
               }
               ref={encabezadoResultado}
             />
           )}
         </section>
-
-        <PanelSupuestos
-          lecturas={lecturas}
-          conEfecto={respuesta?.tipo === 'resultado'}
-          introduccion={textos.supuestosIntro}
-          pie={
-            incapacidad || supervivencia ? (
-              <LecturasJubilacionEnIncapacidad
-                prestacion={supervivencia ? 'supervivencia' : 'incapacidad'}
-                onIrAJubilacion={() => {
-                  cambiarPrestacion('jubilacion');
-                }}
-              />
-            ) : undefined
-          }
-          onElegir={(id, valor) => {
-            cambiarLecturas({ ...valores.lecturas, [id]: valor }, false);
-          }}
-          onRestablecer={() => {
-            cambiarLecturas({}, true);
-          }}
-        />
 
         <EnlaceCompartible
           enlace={enlaceCompleto(busquedaActual)}

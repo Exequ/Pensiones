@@ -1,5 +1,5 @@
 /**
- * Textos de la página «Tu pensión». No contienen cifras (regla a de CLAUDE.md; lo comprueba un
+ * Textos de la página «Calcula tu pensión». No contienen cifras (regla a de CLAUDE.md; lo comprueba un
  * test): toda cifra que se ve sale de /data o del motor.
  */
 export const MESES = [
@@ -58,34 +58,7 @@ export const TEXTOS = {
   comoTitulo: 'Cómo se ha calculado',
   requisitosTitulo: 'Requisitos de la jubilación ordinaria',
   avisosTitulo: 'Avisos del cálculo',
-  supuestosTitulo: 'Supuestos y lecturas',
-  supuestosIntro:
-    'Una lectura abierta es una duda de interpretación de la norma que el cálculo no resuelve por sí solo: se aplica una opción por defecto y se deja constancia. Aquí aparecen las que afectan a la jubilación, con su estado. Puedes elegir otra opción en cualquiera de ellas para ver cuánto cambia tu resultado.',
-  supuestosEstadoNota:
-    'El estado indica en qué punto está cada lectura. Las lecturas provisionales y las pendientes se muestran igual que las decididas.',
-  supuestosEfecto: 'Efecto en tu resultado',
-  supuestosEfectoNota:
-    'El efecto de cada alternativa se mide frente a tu elección actual, cambiando solo esa lectura.',
-  valorElegidoEtiqueta: 'Elegida',
-  opcionPorDefecto: 'valor con el que se calcula si no eliges otro',
-  restablecerLecturas: 'Restablecer lecturas',
-  restablecerAyuda: 'Devuelve todas las lecturas a su valor por defecto.',
-  lecturasRestablecidas: 'Lecturas restablecidas: todas están en su valor por defecto.',
-  lecturaMotivo: 'Motivo',
-  lecturaSinDecidir: 'Sin lectura fijada.',
   // --- Comparación con las lecturas por defecto (Fase 3-B2) ---
-  comparacionTitulo: 'Con tus lecturas y con las lecturas por defecto',
-  comparacionSinCambios: 'Todas las lecturas están en su valor por defecto.',
-  comparacionConTusLecturas: 'Con tus lecturas',
-  comparacionPorDefecto: 'Con las lecturas por defecto',
-  comparacionConcepto: 'Concepto',
-  comparacionDiferenciaEuros: 'Diferencia (euros al mes)',
-  comparacionDiferenciaPorcentaje: 'Diferencia (%)',
-  comparacionTabla: 'Pensión y base reguladora con tus lecturas y con las lecturas por defecto',
-  comparacionFilaPension: 'Pensión mensual bruta (por paga)',
-  comparacionFilaBase: 'Base reguladora (euros al mes)',
-  comparacionNota:
-    'Las lecturas por defecto son el punto de referencia de la comparación: son la opción que aplica el cálculo mientras no se elige otra.',
   // --- Enlace compartible (Fase 3-B2) ---
   enlaceTitulo: 'Compartir tu simulación',
   enlaceIntro:
@@ -183,7 +156,6 @@ export interface TextosPrestacion {
   readonly personasIntro: string;
   readonly personaSinFechas: string;
   readonly avisoIpcVacio: string;
-  readonly supuestosIntro: string;
   readonly etiquetaMes: string;
   readonly etiquetaAnio: string;
   readonly ayudaFecha: string;
@@ -201,7 +173,6 @@ export const TEXTOS_JUBILACION: TextosPrestacion = {
   personasIntro: TEXTOS.personasIntro,
   personaSinFechas: TEXTOS.personaSinFechas,
   avisoIpcVacio: TEXTOS.avisoIpcVacio,
-  supuestosIntro: TEXTOS.supuestosIntro,
   etiquetaMes: 'Mes de jubilación',
   etiquetaAnio: 'Año de jubilación',
   ayudaFecha: TEXTOS.ayudaFechaJubilacion,

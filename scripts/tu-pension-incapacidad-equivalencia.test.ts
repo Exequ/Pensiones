@@ -1,6 +1,6 @@
 // @vitest-environment node
 /**
- * Fase 3-C1, paso 4: el mapeador de incapacidad de «Tu pensión», con la carrera equivalente, da el
+ * Fase 3-C1, paso 4: el mapeador de incapacidad de «Calcula tu pensión», con la carrera equivalente, da el
  * mismo resultado que la llamada directa al motor (±0,01) en casos de oro de la incapacidad
  * (`src/engine/incapacidad/casos-oro-incapacidad.test.ts`, «derivados de la norma»).
  *

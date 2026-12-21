@@ -82,7 +82,7 @@ export function SeccionPrestacion({ esquema }: { readonly esquema: Esquema }) {
       <QueNoCalcula esquema={esquema} />
 
       <p className="como-enlace-simulador">
-        <Link to="/tu-pension">Calcular un caso propio en «Tu pensión»</Link>
+        <Link to="/tu-pension">Calcular un caso propio en «Calcula tu pensión»</Link>
       </p>
     </section>
   );

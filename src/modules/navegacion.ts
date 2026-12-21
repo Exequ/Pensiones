@@ -48,7 +48,7 @@ interface DefinicionGrupo {
 }
 
 const DEFINICION: readonly DefinicionGrupo[] = [
-  { id: 'tu-pension', titulo: 'Tu pensión', directo: true, slugs: ['tu-pension'] },
+  { id: 'tu-pension', titulo: 'Calcula tu pensión', directo: true, slugs: ['tu-pension'] },
   {
     id: 'como-funciona',
     titulo: 'Cómo funciona',

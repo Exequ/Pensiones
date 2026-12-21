@@ -34,7 +34,7 @@ const informe = (r: Awaited<ReturnType<AxeBuilder['analyze']>>) =>
     (v) => `${v.id}: ${v.help} → ${v.nodes.map((n) => n.target.join(' ')).join(', ')}`,
   );
 
-test.describe('Tu pensión · jubilación anticipada y demorada', () => {
+test.describe('Calcula tu pensión · jubilación anticipada y demorada', () => {
   test('la ordinaria sigue igual y las demás modalidades se ofrecen en un selector', async ({
     page,
   }) => {

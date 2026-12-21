@@ -45,7 +45,7 @@ describe('menú agrupado', () => {
     pintar();
     const botones = within(nav()).getAllByRole('button');
     expect(botones.map((b) => b.textContent)).toEqual(GRUPOS_DESPLEGABLES.map((g) => g.titulo));
-    // Cerrados, solo se ve el enlace directo («Tu pensión»).
+    // Cerrados, solo se ve el enlace directo («Calcula tu pensión»).
     const directos = GRUPOS_NAVEGACION.filter((g) => g.directo).flatMap((g) => g.enlaces);
     expect(
       within(nav())

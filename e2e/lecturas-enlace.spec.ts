@@ -26,7 +26,7 @@ const FACTOR = 'Factor de actualización de las bases cuando los precios han baj
 
 const pensionPrincipal = (page: Page) => page.locator('.tp-cifra-principal dd');
 
-test.describe('Tu pensión: lecturas alternativas', () => {
+test.describe('Calcula tu pensión: lecturas alternativas', () => {
   test('cambiar una lectura muestra la comparación con las lecturas por defecto', async ({
     page,
   }) => {
@@ -141,7 +141,7 @@ test.describe('Tu pensión: lecturas alternativas', () => {
   });
 });
 
-test.describe('Tu pensión: enlace compartible', () => {
+test.describe('Calcula tu pensión: enlace compartible', () => {
   test('copiar el enlace y abrirlo en una pestaña nueva da el mismo resultado', async ({
     page,
     context,
@@ -239,7 +239,7 @@ test.describe('Tu pensión: enlace compartible', () => {
     ]) {
       await page.goto(url(ruta));
       await esperarPagina(page);
-      await expect(page.getByRole('heading', { level: 1, name: 'Tu pensión' })).toBeVisible();
+      await expect(page.getByRole('heading', { level: 1, name: 'Calcula tu pensión' })).toBeVisible();
       await expect(page.locator('.tp-aviso-enlace')).toContainText('se ha ignorado entero');
       await expect(page.getByLabel('Año de nacimiento')).toHaveValue('');
     }

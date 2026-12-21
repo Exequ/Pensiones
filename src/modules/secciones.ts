@@ -21,8 +21,8 @@ export interface Seccion {
 export const SECCIONES = [
   {
     slug: 'tu-pension',
-    titulo: 'Tu pensión',
-    tituloNav: 'Tu pensión',
+    titulo: 'Calcula tu pensión',
+    tituloNav: 'Calcula tu pensión',
     resumen:
       'Un simulador orientativo para estimar una pensión de jubilación ordinaria o de incapacidad permanente a partir de tu trayectoria, con el cálculo explicado paso a paso y los supuestos a la vista.',
     previsto: [
@@ -221,7 +221,7 @@ export const SECCIONES = [
       'De dónde salen los datos: fuentes, descarga, huella, fecha de descarga y confianza de cada dato, con el recuento actual (disponible).',
       'Cómo se comprueban: validaciones, pruebas de coherencia, contraste con una segunda fuente, discrepancias documentadas y casos de oro (disponible).',
       'Qué significan la confianza y la revisión actuarial, con el recuento actual, el calendario de las rondas de revisión y todas las afirmaciones pendientes (disponible).',
-      'Lecturas del motor: qué son, sus tres estados, el recuento y la lista completa, con enlaces a «Tu pensión» y a «Cómo se calcula» (disponible).',
+      'Lecturas del motor: qué son, sus tres estados, el recuento y la lista completa, con enlaces a «Calcula tu pensión» y a «Cómo se calcula» (disponible).',
       'Los modelos de proyección: qué responde cada uno, qué hipótesis usa, qué fiabilidad indica y qué límites declara, sin cifras de resultados (disponible).',
       'Neutralidad y verificación: la política y las pruebas que la comprueban (disponible).',
       'Qué no hace la web y cómo reproducir el trabajo: repositorio, comandos y extracción de datos (disponible).',

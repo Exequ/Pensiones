@@ -169,20 +169,20 @@ test.describe('página «Tipos de pensión»', () => {
       await expect(f.locator('table').first()).toBeVisible();
       await comprobarFuente(f);
     }
-    // Solo la jubilación y la incapacidad permanente enlazan a «Tu pensión».
+    // Solo la jubilación y la incapacidad permanente enlazan a «Calcula tu pensión».
     await expect(page.locator('.tipos-ficha a[href$="#/tu-pension"]')).toHaveCount(2);
     expect(registro.errores, 'errores de consola').toEqual([]);
     expect(registro.externas, 'peticiones a dominios externos').toEqual([]);
   });
 
-  test('el enlace de la ficha de jubilación abre «Tu pensión»', async ({ page }) => {
+  test('el enlace de la ficha de jubilación abre «Calcula tu pensión»', async ({ page }) => {
     await page.goto(url('/tipos-de-pension'));
     await esperarPagina(page);
     await page
       .locator('#ficha-jubilacion')
       .getByRole('link', { name: /Estimar esta pensión/ })
       .click();
-    await expect(page.getByRole('heading', { level: 1, name: 'Tu pensión' })).toBeVisible({
+    await expect(page.getByRole('heading', { level: 1, name: 'Calcula tu pensión' })).toBeVisible({
       timeout: TIEMPO,
     });
   });

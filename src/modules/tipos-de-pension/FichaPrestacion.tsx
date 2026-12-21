@@ -204,7 +204,7 @@ export function FichaPrestacion({ ficha }: { readonly ficha: DatosFicha }) {
       {config.tuPension ? (
         <p className="tipos-enlace">
           <Link to="/tu-pension" className="enlace-suelto">
-            Estimar esta pensión en «Tu pensión»
+            Estimar esta pensión en «Calcula tu pensión»
           </Link>
         </p>
       ) : null}

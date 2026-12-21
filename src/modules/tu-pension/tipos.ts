@@ -1,4 +1,4 @@
-/** Tipos de la capa de entrada y presentación del simulador «Tu pensión» (Fases 3-A a 3-C1). */
+/** Tipos de la capa de entrada y presentación del simulador «Calcula tu pensión» (Fases 3-A a 3-C1). */
 import type { ModalidadSimulada } from '../../engine/comparar-modalidad.ts';
 import type { GradoIncapacidad, OrigenIncapacidad } from '../../engine/incapacidad/tipos.ts';
 import type { OpcionDemora } from '../../engine/jubilacion/tipos.ts';
