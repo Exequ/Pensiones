@@ -188,29 +188,30 @@ export function Calculo({
       </div>
 
       <div className="cc-resultado" aria-live="polite" data-testid="cc-resultado">
-        <dl className="cc-cifras">
-          <div className="cc-cifra cc-cifra--principal">
-            <dt>Rentabilidad implícita real (TIR), a la jubilación</dt>
-            <dd>{pct(fila.tirJub)}</dd>
-          </div>
-          <div className="cc-cifra">
-            <dt>TIR real vista desde el inicio de la vida laboral</dt>
-            <dd>{pct(fila.tirApriori)}</dd>
-          </div>
-          <div className="cc-cifra">
-            <dt>
-              Euros por euro cotizado, a la jubilación, descontados al {pctDescuento(descuento)}
-            </dt>
-            <dd>{cociente(fila.mwrJub[i])}</dd>
-          </div>
-          <div className="cc-cifra">
-            <dt>
-              Euros por euro cotizado, desde el inicio de la vida laboral, descontados al{' '}
+        <ul className="cc-cifras">
+          <li className="cc-cifra cc-cifra--principal">
+            <h3 className="cc-titular">
+              {pct(fila.tirJub)} de rentabilidad implícita real (TIR) a la jubilación
+            </h3>
+          </li>
+          <li className="cc-cifra">
+            <h3 className="cc-titular">
+              {pct(fila.tirApriori)} de TIR real vista desde el inicio de la vida laboral
+            </h3>
+          </li>
+          <li className="cc-cifra">
+            <h3 className="cc-titular">
+              {cociente(fila.mwrJub[i])} euros por euro cotizado, a la jubilación, descontados al{' '}
               {pctDescuento(descuento)}
-            </dt>
-            <dd>{cociente(fila.mwrApriori[i])}</dd>
-          </div>
-        </dl>
+            </h3>
+          </li>
+          <li className="cc-cifra">
+            <h3 className="cc-titular">
+              {cociente(fila.mwrApriori[i])} euros por euro cotizado, desde el inicio de la vida
+              laboral, descontados al {pctDescuento(descuento)}
+            </h3>
+          </li>
+        </ul>
         <p className="cc-detalle">
           Pensión inicial: {eurosMes(fila.pensionMensual)} al mes. Esperanza de vida a los{' '}
           {fila.edadJubilacion} años con esta tabla: {anios(fila.esperanzaVida)} años.

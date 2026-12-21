@@ -147,7 +147,7 @@ describe('tabla «Sensibilidades» del bloque financiero', () => {
     expect(fuente.textContent).toMatch(/naturaleza: proyección de modelo/);
     // La fecha de descarga de los datos no se muestra junto a la fuente.
     const abierta = textoDeFuentes(fuente.parentElement, ':scope > .linea-fuente');
-    expect(abierta).toMatch(/Organismo/);
+    expect(abierta).toMatch(/Elaboración propia, modelo financiero del sistema \(M4\)/);
     expect(abierta).not.toMatch(/descargad|confianza/i);
     // Definición de las magnitudes y del PIB aproximado en la nota de la tabla.
     expect(bloque.textContent).toMatch(/Saldo no financiero: ingresos/);

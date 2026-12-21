@@ -39,7 +39,7 @@ const informeAxe = (r: Awaited<ReturnType<AxeBuilder['analyze']>>) =>
   );
 
 test.describe('«Cómo se calcula»: citas, modalidades, fórmula y tabla del efecto', () => {
-  test('«Fuentes» de un paso del esquema trae la norma con el paso como etiqueta; el cuerpo no la muestra', async ({
+  test('«Fuentes» de un paso del esquema trae la norma y su artículo; el cuerpo no la muestra', async ({
     page,
   }) => {
     const registro = vigilar(page);
@@ -53,10 +53,9 @@ test.describe('«Cómo se calcula»: citas, modalidades, fórmula y tabla del ef
     await boton.click();
     const dialogo = page.getByRole('dialog');
     await expect(dialogo).toBeVisible();
-    await expect(dialogo).toContainText('Se refiere a');
-    await expect(dialogo).toContainText('Se comprueban los requisitos');
+    await expect(dialogo).not.toContainText('Se refiere a');
     await expect(dialogo).toContainText(/art\. 205/);
-    await expect(dialogo).toContainText('Ubicación en el documento');
+    await expect(dialogo).not.toContainText('Ubicación en el documento');
     await dialogo.getByRole('button', { name: 'Cerrar' }).click();
     await expect(dialogo).toBeHidden();
     expect(registro.errores, 'errores de consola').toEqual([]);

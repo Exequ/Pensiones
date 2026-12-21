@@ -72,19 +72,19 @@ describe('citas, literales y ubicaciones fuera del cuerpo', () => {
     for (const l of literales) expect(cuerpo, l).not.toContain(plano(l));
   });
 
-  it('el literal de ELMEA ya no está en el cuerpo y sí en «Fuentes» del gráfico', () => {
+  it('el literal de ELMEA no está en el cuerpo ni en «Fuentes» del gráfico (queda en /data)', () => {
     const { container } = pintar();
     const d = datosSistemas();
     const literal = d.ocde.literalMedida(MEDIDA.edadSalida);
     const f = figura(container, 'Edad efectiva de salida del mercado laboral');
     expect(plano(f.textContent)).not.toContain(literal);
     const texto = leerFuentes(f).texto;
-    expect(texto).toContain(literal);
-    expect(texto).toContain(MEDIDA.edadSalida);
-    expect(texto).toContain('Se refiere a');
+    expect(texto).not.toContain(literal);
+    expect(texto).not.toContain(MEDIDA.edadSalida);
+    expect(texto).not.toContain('Se refiere a');
   });
 
-  it('«Fuentes» de los gráficos de países trae el literal de la medida y su ubicación', () => {
+  it('«Fuentes» de los gráficos de países no trae el literal de la medida ni su ubicación (quedan en /data)', () => {
     const { container } = pintar();
     const d = datosSistemas();
     const casos: readonly [string, string][] = [
@@ -98,15 +98,15 @@ describe('citas, literales y ubicaciones fuera del cuerpo', () => {
       const f = figura(container, titulo);
       expect(plano(f.textContent), titulo).not.toContain(d.ocde.literalMedida(codigo));
       const texto = leerFuentes(f).texto;
-      expect(texto, titulo).toContain(d.ocde.literalMedida(codigo));
-      expect(texto, titulo).toContain(`medida ${codigo}`);
+      expect(texto, titulo).not.toContain(d.ocde.literalMedida(codigo));
+      expect(texto, titulo).not.toContain(`medida ${codigo}`);
     }
     const eurostat = leerFuentes(figura(container, 'según Eurostat, ')).texto;
-    expect(eurostat).toContain('spr_exp_func');
-    expect(eurostat).toContain('Se refiere a');
+    expect(eurostat).not.toContain('spr_exp_func');
+    expect(eurostat).not.toContain('Se refiere a');
   });
 
-  it('«Fuentes» de cada país en la estructura trae su etiqueta en español, la cita y la ubicación', () => {
+  it('«Fuentes» de cada país en la estructura no trae la etiqueta, la cita ni la ubicación (quedan en /data)', () => {
     const { container } = pintar();
     const d = datosSistemas();
     for (const pais of container.querySelectorAll('.sistemas-pais')) {
@@ -120,9 +120,8 @@ describe('citas, literales y ubicaciones fuera del cuerpo', () => {
       const delPais = pais.querySelectorAll('.sistemas-rasgo').length;
       expect(delPais, nombre).toBeGreaterThan(0);
       for (const r of rasgos.filter((x) => cuerpo.includes(quitarUbicacionDeTabla(x.etiqueta)))) {
-        expect(fuentes, r.id).toContain(plano(r.cita));
-        expect(fuentes, r.id).toContain(plano(r.ubicacion));
-        expect(fuentes, r.id).toContain(plano(r.etiqueta));
+        expect(fuentes, r.id).not.toContain(plano(r.cita));
+        expect(fuentes, r.id).not.toContain(plano(r.ubicacion));
         expect(cuerpo, r.id).not.toContain(plano(r.cita));
         expect(cuerpo, r.id).not.toContain(plano(r.ubicacion));
       }
@@ -172,8 +171,7 @@ describe('definiciones del módulo en la página', () => {
         ),
       });
       const linea = abrirFuente(boton.closest('.linea-fuente'));
-      expect(linea.textContent, id).toMatch(/Organismo/);
-      expect(linea.textContent, id).not.toMatch(/descargad|confianza/i);
+      expect(linea.textContent, id).not.toMatch(/descargad|confianza|Organismo/i);
       cerrarFuente(linea);
     }
   });

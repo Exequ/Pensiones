@@ -1,6 +1,7 @@
 import { Link } from 'react-router-dom';
 import { Collapsible } from '../../components/Collapsible';
 import { SourceLine } from '../../components/SourceLine';
+import { normaCorta } from '../../engine/fuente-corta';
 import type { ReformaVista, TablaVista } from './datos-reformas';
 import { ETIQUETA_DESTINO, RUTA_DESTINO } from './ids-datos';
 import { TablaReforma } from './TablaReforma';
@@ -27,7 +28,7 @@ export function FichaReforma({ reforma }: { readonly reforma: ReformaVista }) {
       <h2 id={`${id}-titulo`} tabIndex={-1}>
         {reforma.nombre}
       </h2>
-      <p className="ref-titulo-oficial">{norma.titulo}</p>
+      <p className="ref-titulo-oficial">{normaCorta(norma.titulo) ?? norma.titulo}</p>
 
       <h3 id={`${id}-norma`}>La norma</h3>
       <dl className="ref-datos">

@@ -66,7 +66,7 @@ describe('citas fuera del cuerpo y de las tablas', () => {
     }
   });
 
-  it('las normas de cada paso del esquema están en «Fuentes», con la descripción del paso como etiqueta', () => {
+  it('las normas de cada paso del esquema están en «Fuentes», con su nombre corto y sin rótulos', () => {
     const { container } = pintar();
     for (const e of ESQUEMAS) {
       const s = container.querySelector<HTMLElement>(`#como-${e.ancla}`)!;
@@ -76,13 +76,12 @@ describe('citas fuera del cuerpo y de las tablas', () => {
       abrirFuente(linea);
       const texto = linea.textContent;
       for (const p of e.pasos) {
-        expect(texto, p.titulo).toContain(p.titulo);
         for (const id of p.normas)
           expect(texto, id).toContain(norma(id).etiqueta.split(' ')[1] ?? '');
       }
-      // Una norma concreta con su ubicación completa.
-      expect(texto).toContain('Se refiere a');
-      expect(texto).toContain('Ubicación en el documento');
+      // El detalle (descripción del paso y ubicación completa) queda en /data (fase RF1).
+      expect(texto).not.toContain('Se refiere a');
+      expect(texto).not.toContain('Ubicación en el documento');
       cerrarFuente(linea);
     }
   });
@@ -103,7 +102,7 @@ describe('citas fuera del cuerpo y de las tablas', () => {
       for (const articulo of filas) {
         for (const parte of articulo.split(';')) {
           const t = parte.trim();
-          // Cada ubicación con norma reconocida consta, tal cual, en el desplegable.
+          // Cada artículo con norma reconocida consta, tal cual, en el desplegable.
           if (t !== '' && partesSinNorma(t).length === 0) expect(linea.textContent, t).toContain(t);
         }
       }

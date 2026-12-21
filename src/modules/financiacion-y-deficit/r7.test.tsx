@@ -87,7 +87,7 @@ describe('citas y rótulos de la fuente fuera del cuerpo', () => {
     expect(cuerpo).not.toMatch(/Health competencies|State government|Social security funds/);
   });
 
-  it('la nota del cambio de perímetro dice el año de los datos y lleva la cita en «Fuentes»', () => {
+  it('la nota del cambio de perímetro dice el año de los datos; la cita queda en /data', () => {
     const { container } = pintar();
     const nota = datosFinanciacion().definiciones.find((d) => d.id === 'nota-espana-sanidad-2002');
     const anio = /(\d{4})\.?$/.exec(nota?.literal ?? '')?.[1];
@@ -97,7 +97,7 @@ describe('citas y rótulos de la fuente fuera del cuerpo', () => {
     );
     expect(margen?.textContent).toContain(`Hasta ${anio ?? ''}, las competencias de sanidad`);
     const linea = abrirFuente(margen?.querySelector('.linea-fuente') ?? null);
-    expect(linea.textContent).toContain(nota?.literal ?? '—');
+    expect(linea.textContent).not.toContain(nota?.literal ?? '—');
   });
 });
 
@@ -121,7 +121,7 @@ describe('definiciones del módulo en la página', () => {
     );
   });
 
-  it('«Fuentes» de cada definición del saldo muestra el literal completo de la fuente', () => {
+  it('«Fuentes» de cada definición del saldo nombra la fuente y no repite el literal (queda en /data)', () => {
     const { container } = pintar();
     const definiciones = datosFinanciacion().definiciones;
     const literal = (id: string) => definiciones.find((d) => d.id === id)?.literal ?? '—';
@@ -143,31 +143,31 @@ describe('definiciones del módulo en la página', () => {
         name: `${botonFuentes}: Definición: ${definicionPorId(id).termino}`,
       });
       const linea = abrirFuente(boton.closest('.linea-fuente'));
-      for (const l of literales) expect(linea.textContent, id).toContain(l);
-      expect(linea.textContent).toContain('Se refiere a');
+      for (const l of literales) expect(linea.textContent, id).not.toContain(l);
+      expect(linea.textContent).not.toContain('Se refiere a');
       cerrarFuente(linea);
     }
   });
 
-  it('los literales de la OCDE del gasto público y de las filas de la ejecución están en «Fuentes»', () => {
+  it('los literales de la OCDE del gasto público y de las filas de la ejecución no se ven (quedan en /data)', () => {
     const { container } = pintar();
     const ocde = datosFinanciacion().gastoSobrePib.ocde;
     const literal = literalDelTitulo(ocde.serie.title);
     expect(literal).toBe('Public expenditure on pensions');
     expect(container.textContent).not.toContain(literal);
     const bloque = container.querySelector(`#${anclaDefinicion('gasto-pensiones-ocde')}`);
-    expect(leerFuentes(bloque).texto).toContain(literal);
+    expect(leerFuentes(bloque).texto).not.toContain(literal);
     const conComplemento = container.querySelector(
       `#${anclaDefinicion('gasto-pensiones-contributivas-con-complemento')}`,
     );
     const texto = leerFuentes(conComplemento).texto;
-    expect(texto).toContain('SUMA DE PENSIONES');
-    expect(texto).toContain('COMPL. A MÍNIMOS PENSIONES CONTRIBUTIVAS');
+    expect(texto).not.toContain('SUMA DE PENSIONES');
+    expect(texto).not.toContain('COMPL. A MÍNIMOS PENSIONES CONTRIBUTIVAS');
   });
 });
 
-describe('«Mitos y realidades»: literales ELMEA y OAIP en «Fuentes»', () => {
-  it('el título literal de cada serie es la cita de su dato y no se ve en el cuerpo', () => {
+describe('«Mitos y realidades»: literales ELMEA y OAIP (quedan en /data)', () => {
+  it('el título literal de cada serie es la cita de su dato y no se ve ni en el cuerpo ni en «Fuentes»', () => {
     const m = datosMitos();
     const series = [
       m.edad.salidaHombres,
@@ -192,8 +192,8 @@ describe('«Mitos y realidades»: literales ELMEA y OAIP en «Fuentes»', () => 
     expect(container.textContent).not.toContain('Effective labour market exit age');
     expect(container.textContent).not.toContain('Old age income poverty rate');
     const fuentes = leerFuentes(container).texto;
-    expect(fuentes).toContain('Effective labour market exit age');
-    expect(fuentes).toContain('Old age income poverty rate below 50% of median income');
+    expect(fuentes).not.toContain('Effective labour market exit age');
+    expect(fuentes).not.toContain('Old age income poverty rate below 50% of median income');
   });
 });
 

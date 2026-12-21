@@ -1,29 +1,22 @@
 import type { Dato } from '../engine/esquema-datos';
-
-/** Cita del documento y ubicación en él, tal como constan en el dato (`quote`, `location`). */
-export interface CitaFuente {
-  readonly cita: string | undefined;
-  readonly ubicacion: string | undefined;
-  /** A qué parte del bloque se refiere la cita (p. ej., el requisito de una tabla), si se indica. */
-  readonly rotulo?: string | undefined;
-}
+import { articulosDe, fuenteCorta } from '../engine/fuente-corta.ts';
 
 /**
- * Dato con un rótulo opcional (Fase R5): permite que el desplegable de fuentes diga a qué parte del
- * bloque corresponde cada cita o ubicación. El rótulo no forma parte del esquema de `/data`.
+ * Dato con un rótulo opcional (Fase R5): describe a qué parte del bloque corresponde el dato. Desde
+ * la fase RF1 la interfaz no lo muestra (el detalle exacto queda en `/data`); se conserva para quien
+ * construye la lista de datos de un bloque.
  */
 export type DatoRotulado = Dato & { readonly rotulo?: string | undefined };
 
 export interface ReferenciaFuente {
   readonly clave: string;
-  readonly titulo: string;
-  readonly organismo: string;
+  /** Texto corto que se muestra: «Organismo, conjunto de datos», o el nombre de la norma (fase RF1). */
+  readonly texto: string;
   readonly url: string;
-  readonly docId: string | undefined;
   /** Naturaleza del dato, si se indica (observado, derivado o proyección de modelo). */
   readonly naturaleza: Dato['naturaleza'];
-  /** Citas y ubicaciones de los datos de esta fuente, sin repetir; vacío si ninguno las lleva. */
-  readonly citas: readonly CitaFuente[];
+  /** Artículos o disposiciones de la norma que respaldan los datos («art. 205.1.b) TRLGSS»), sin repetir. */
+  readonly articulos: readonly string[];
 }
 
 /** Texto con el que se rotula cada naturaleza junto a la fuente. */
@@ -35,44 +28,24 @@ export const ETIQUETA_NATURALEZA = {
 } as const;
 
 /**
- * Agrupa las fuentes distintas, conservando el orden de aparición. La fecha de descarga y la
- * confianza (`fetchedAt`, `confidence`) siguen en los datos, pero no forman parte de la referencia
- * que muestra la interfaz.
+ * Agrupa las fuentes distintas, conservando el orden de aparición. Dos datos con el mismo texto corto
+ * cuentan como una sola fuente (el enlace es el del primero), aunque sus títulos completos o citas difieran: ese
+ * detalle sigue en los datos (`/data`), no en la interfaz. De la ubicación solo se conservan los artículos
+ * de las normas (`articulosDe`). La fecha de descarga y la
+ * confianza tampoco forman parte de la referencia.
  */
 export function fuentesUnicas(datos: readonly DatoRotulado[]): ReferenciaFuente[] {
-  const vistas = new Map<string, Omit<ReferenciaFuente, 'citas'> & { citas: CitaFuente[] }>();
+  const vistas = new Map<string, Omit<ReferenciaFuente, 'articulos'> & { articulos: string[] }>();
   for (const dato of datos) {
-    const clave = [
-      dato.source.url,
-      dato.source.docId ?? '',
-      dato.source.title,
-      dato.source.publisher,
-      dato.naturaleza ?? '',
-    ].join('|');
+    const { texto } = fuenteCorta(dato.source);
+    const clave = [texto, dato.naturaleza ?? ''].join('|');
     let fuente = vistas.get(clave);
     if (!fuente) {
-      fuente = {
-        clave,
-        titulo: dato.source.title,
-        organismo: dato.source.publisher,
-        url: dato.source.url,
-        docId: dato.source.docId,
-        naturaleza: dato.naturaleza,
-        citas: [],
-      };
+      fuente = { clave, texto, url: dato.source.url, naturaleza: dato.naturaleza, articulos: [] };
       vistas.set(clave, fuente);
     }
-    if (dato.quote !== undefined || dato.location !== undefined) {
-      const repetida = fuente.citas.some(
-        (c) => c.cita === dato.quote && c.ubicacion === dato.location && c.rotulo === dato.rotulo,
-      );
-      if (!repetida) {
-        fuente.citas.push({
-          cita: dato.quote,
-          ubicacion: dato.location,
-          ...(dato.rotulo === undefined ? {} : { rotulo: dato.rotulo }),
-        });
-      }
+    for (const a of articulosDe(dato.source.publisher, dato.location)) {
+      if (!fuente.articulos.includes(a)) fuente.articulos.push(a);
     }
   }
   return [...vistas.values()];

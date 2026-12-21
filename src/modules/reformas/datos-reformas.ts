@@ -26,6 +26,7 @@ import {
   formatearNumero,
   formatearPorcentaje,
 } from '../../engine/formato';
+import { articulosDe } from '../../engine/fuente-corta';
 import { memorizar } from '../historico/cargar';
 import type { SerieGrafico, RupturaGrafico } from '../historico/GraficoSeries';
 import { FICHERO_GRAFICO, type NombreParametro } from './ficheros';
@@ -175,8 +176,8 @@ function tablaCalendario(c: CalendarioConfig, n: number): TablaVista {
       datos.push(d);
       return formatearValor(d.value, col.formato);
     });
-    const ubicacion = buscar(primera.fichero, primera.id.replace('{anio}', String(anio)))?.location;
-    return [String(anio), ...celdas, ubicacion ?? ''];
+    const ubicacion = buscar(primera.fichero, primera.id.replace('{anio}', String(anio)));
+    return [String(anio), ...celdas, ubicacionVisible(ubicacion)];
   });
   const anterior = buscar(primera.fichero, primera.id.replace('{anio}', String(desde - 1)));
   const ultimo = buscar(primera.fichero, primera.id.replace('{anio}', String(hasta)));
@@ -201,13 +202,18 @@ function tablaCalendario(c: CalendarioConfig, n: number): TablaVista {
   };
 }
 
+/** Dónde figura el dato en la norma, en forma corta: solo el artículo o la disposición (fase RF1). */
+function ubicacionVisible(d: DatoConId | undefined): string {
+  return d === undefined ? '' : articulosDe(d.source.publisher, d.location).join('; ');
+}
+
 function tablaValores(v: ValorConfig, n: number): TablaVista {
   const datos: DatoConId[] = [];
   const filas = v.filas.map((f) => {
     const d = buscar(f.fichero, f.id);
     if (d === undefined) throw new Error(`Falta el dato ${f.fichero}#${f.id}`);
     datos.push(d);
-    return [f.rotulo, formatearValor(d.value, f.formato), d.period, d.location ?? ''];
+    return [f.rotulo, formatearValor(d.value, f.formato), d.period, ubicacionVisible(d)];
   });
   const despues = v.filas
     .map((f, i) => {
