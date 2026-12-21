@@ -153,3 +153,11 @@
     grid-column: 2;
   }
 }
+
+/* Fuente corta de cada partida y del gráfico (fase RCG3): organismo y conjunto de datos, con enlace. */
+.contador-fuente {
+  font-family: var(--fuente-interfaz);
+  font-size: var(--texto-etiqueta-s);
+  line-height: var(--interlineado-etiqueta);
+  color: var(--color-apagado);
+}
