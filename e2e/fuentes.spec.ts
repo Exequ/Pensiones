@@ -177,7 +177,7 @@ for (const { ruta, titulo } of RUTAS_FUENTES) {
 }
 
 test.describe('contenido del desplegable', () => {
-  test('«Financiación y déficit»: las definiciones llevan sus citas, ubicaciones y organismos', async ({
+  test('«Financiación y déficit»: las definiciones nombran su fuente, sin citas ni ubicaciones', async ({
     page,
   }) => {
     await page.goto(url('/financiacion-y-deficit'));
@@ -203,9 +203,10 @@ test.describe('contenido del desplegable', () => {
       await linea.getByRole('button', { name: /^Fuentes?\b/ }).click();
       const dialogo = linea.getByRole('dialog');
       await expect(dialogo).toBeVisible();
-      await expect(dialogo).toContainText(literal);
-      await expect(dialogo).toContainText('Cita');
-      await expect(dialogo).toContainText('Ubicación en el documento');
+      await expect(dialogo).not.toContainText(literal);
+      await expect(dialogo).not.toContainText('Cita');
+      await expect(dialogo).not.toContainText('Ubicación en el documento');
+      await expect(dialogo.getByRole('link').first()).toBeVisible();
       await expect(dialogo).not.toContainText(FECHA_O_CONFIANZA);
       // La de contabilidad nacional tiene más de una fuente (metadatos y datos de Eurostat).
       if (id === 'capacidad-necesidad-financiacion-sec')

@@ -321,7 +321,12 @@ export const TITULOS_CORTOS: readonly ReglaTitulo[] = [
     /General government expenditure by function \(COFOG\)/,
     'gasto de las Administraciones Públicas por función (COFOG)',
   ],
+  [/gov_10a_taxag.*metadatos/, 'agregados de impuestos de las cuentas nacionales, metodología'],
   [/gov_10a_taxag/, 'agregados de impuestos de las cuentas nacionales'],
+  [
+    /gov_10a_main.*(?:metadatos|ESMS)/,
+    'ingresos, gastos y principales agregados de las Administraciones Públicas, metodología',
+  ],
   [/gov_10a_main/, 'ingresos, gastos y principales agregados de las Administraciones Públicas'],
   [
     /Eurostat: spr_exp_func, ilc_peps01n, lfsi_emp_a y lfsi_dwl_a/,
@@ -425,7 +430,7 @@ export const TITULOS_CORTOS: readonly ReglaTitulo[] = [
   [/^Boletín Estadístico: Deuda PDE/, 'deuda de la Administración de la Seguridad Social'],
   [
     /^Guía resumen de aplicación de las pensiones no contributivas.*año (\d{4})/,
-    'guía de aplicación de las pensiones no contributivas',
+    (m) => `guía de aplicación de las pensiones no contributivas, año ${m[1] ?? ''}`,
   ],
   [
     /^Perfil del pensionista de pensiones no contributivas/,

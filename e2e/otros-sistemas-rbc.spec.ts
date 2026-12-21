@@ -54,7 +54,7 @@ test.describe('«Otros sistemas»: brecha contributiva comparada (RBC)', () => {
     expect(registro.externas, 'peticiones a dominios externos').toEqual([]);
   });
 
-  test('«Fuentes» de la tabla trae la cita y la página del informe', async ({ page }) => {
+  test('«Fuentes» de la tabla nombra el informe, sin cita ni página', async ({ page }) => {
     await abrir(page);
     const boton = page
       .locator(SECCION)
@@ -63,8 +63,9 @@ test.describe('«Otros sistemas»: brecha contributiva comparada (RBC)', () => {
     await boton.click();
     const dialogo = page.getByRole('dialog');
     await expect(dialogo).toBeVisible();
-    await expect(dialogo).toContainText('Ubicación en el documento');
-    await expect(dialogo).toContainText('página');
+    await expect(dialogo).toContainText('Itinerari Previdenziali');
+    await expect(dialogo).not.toContainText('Ubicación en el documento');
+    await expect(dialogo).not.toContainText('página');
     await sinDesborde(page);
     await dialogo.getByRole('button', { name: 'Cerrar' }).click();
     await expect(dialogo).toBeHidden();

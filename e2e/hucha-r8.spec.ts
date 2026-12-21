@@ -24,7 +24,7 @@ async function paginaSinDesborde(page: Page): Promise<void> {
 }
 
 test.describe('«La hucha»: definiciones, «Fuentes» y fórmulas', () => {
-  test('«Fuentes» de las reglas de dotación y de disposición trae el literal, que no está en el cuerpo', async ({
+  test('«Fuentes» de las reglas de dotación y de disposición trae el artículo; el literal no se ve (queda en /data)', async ({
     page,
   }) => {
     const registro = vigilar(page);
@@ -52,9 +52,9 @@ test.describe('«La hucha»: definiciones, «Fuentes» y fórmulas', () => {
       await boton.click();
       const dialogo = page.getByRole('dialog');
       await expect(dialogo).toBeVisible();
-      await expect(dialogo).toContainText(literal);
+      await expect(dialogo).not.toContainText(literal);
       await expect(dialogo).toContainText(ubicacion);
-      await expect(dialogo).toContainText('Se refiere a');
+      await expect(dialogo).not.toContainText('Se refiere a');
       await paginaSinDesborde(page);
       await dialogo.getByRole('button', { name: 'Cerrar' }).click();
       await expect(dialogo).toBeHidden();

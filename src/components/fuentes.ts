@@ -28,8 +28,8 @@ export const ETIQUETA_NATURALEZA = {
 } as const;
 
 /**
- * Agrupa las fuentes distintas, conservando el orden de aparición. Dos datos con el mismo enlace y el
- * mismo texto corto cuentan como una sola fuente, aunque sus títulos completos o citas difieran: ese
+ * Agrupa las fuentes distintas, conservando el orden de aparición. Dos datos con el mismo texto corto
+ * cuentan como una sola fuente (el enlace es el del primero), aunque sus títulos completos o citas difieran: ese
  * detalle sigue en los datos (`/data`), no en la interfaz. De la ubicación solo se conservan los artículos
  * de las normas (`articulosDe`). La fecha de descarga y la
  * confianza tampoco forman parte de la referencia.
@@ -38,7 +38,7 @@ export function fuentesUnicas(datos: readonly DatoRotulado[]): ReferenciaFuente[
   const vistas = new Map<string, Omit<ReferenciaFuente, 'articulos'> & { articulos: string[] }>();
   for (const dato of datos) {
     const { texto } = fuenteCorta(dato.source);
-    const clave = [dato.source.url, texto, dato.naturaleza ?? ''].join('|');
+    const clave = [texto, dato.naturaleza ?? ''].join('|');
     let fuente = vistas.get(clave);
     if (!fuente) {
       fuente = { clave, texto, url: dato.source.url, naturaleza: dato.naturaleza, articulos: [] };
