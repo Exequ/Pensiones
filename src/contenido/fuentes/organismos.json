@@ -33,7 +33,7 @@
     },
     {
       "id": "comision-europea",
-      "nombre": "Comisión Europea (DG ECFIN) y Comité de Política Económica",
+      "nombre": "Comisión Europea",
       "editores": ["^Comisión Europea"],
       "dominios": ["economy-finance.ec.europa.eu"]
     },
@@ -70,7 +70,7 @@
     },
     {
       "id": "etk",
-      "nombre": "Finnish Centre for Pensions (Eläketurvakeskus, Finlandia)",
+      "nombre": "Finnish Centre for Pensions (Finlandia)",
       "editores": ["^Finnish Centre for Pensions"],
       "dominios": ["etk.fi"]
     },
@@ -118,7 +118,7 @@
     },
     {
       "id": "osfi",
-      "nombre": "Office of the Chief Actuary, OSFI (Canadá)",
+      "nombre": "Office of the Chief Actuary (Canadá)",
       "editores": ["^Office of the Chief Actuary"],
       "dominios": ["osfi-bsif.gc.ca"]
     },
@@ -136,7 +136,7 @@
     },
     {
       "id": "pensionsmyndigheten",
-      "nombre": "Pensionsmyndigheten (Agencia sueca de pensiones)",
+      "nombre": "Agencia sueca de pensiones",
       "editores": ["^Pensionsmyndigheten"],
       "dominios": ["pensionsmyndigheten.se"]
     },
@@ -165,13 +165,13 @@
     },
     {
       "id": "ucm",
-      "nombre": "Universidad Complutense de Madrid (Instituto Complutense de Análisis Económico)",
+      "nombre": "Instituto Complutense de Análisis Económico (ICAE)",
       "editores": ["Universidad Complutense de Madrid"],
       "dominios": ["ucm.es"]
     },
     {
       "id": "bundestag",
-      "nombre": "Wissenschaftliche Dienste des Deutschen Bundestages (Alemania)",
+      "nombre": "Servicios Científicos del Bundestag (Alemania)",
       "editores": ["^Wissenschaftliche Dienste des Deutschen Bundestages"],
       "dominios": ["bundestag.de"]
     },

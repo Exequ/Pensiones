@@ -125,6 +125,22 @@ function ListaFuentes({ organismo }: { readonly organismo: OrganismoCatalogo }) 
             {f.titulo}
           </a>
           <dl className="fue-datos">
+            {f.urlsAdicionales === undefined ? null : (
+              <div>
+                <dt>Otros enlaces</dt>
+                <dd>
+                  <ul className="fue-paginas">
+                    {f.urlsAdicionales.map((u, i) => (
+                      <li key={u}>
+                        <a href={u} rel="noopener noreferrer">
+                          Enlace {i + 2}
+                        </a>
+                      </li>
+                    ))}
+                  </ul>
+                </dd>
+              </div>
+            )}
             {f.fechaConsulta === null ? null : (
               <div>
                 <dt>Última consulta</dt>

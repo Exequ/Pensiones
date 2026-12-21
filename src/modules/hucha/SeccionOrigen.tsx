@@ -67,7 +67,7 @@ export function SeccionOrigen() {
         periodo: periodo23,
         importe: sumaEntre(d.transferencias.delEstado.puntos, desde23, hasta23),
         fuente:
-          'Seguridad Social, ejecución del presupuesto: mismo concepto que la primera fila, con el periodo de la declaración más reciente del Tribunal',
+          'Seguridad Social, ejecución del presupuesto: mismo concepto que la primera fila, con el periodo de la declaración más reciente',
       },
       {
         clasificacion:
@@ -75,7 +75,7 @@ export function SeccionOrigen() {
         periodo: periodo23,
         importe: cifra23(ID23.transferenciasTotal),
         fuente:
-          'Tribunal de Cuentas, Declaración sobre la Cuenta General del Estado: mismo concepto que la tercera fila, ampliado a un año más',
+          'Tribunal de Cuentas, Cuenta General del Estado: mismo concepto que la tercera fila, ampliado a un año más',
       },
       {
         clasificacion:
@@ -95,7 +95,7 @@ export function SeccionOrigen() {
         periodo: periodoPrestamos23,
         importe: cifra23(ID23.prestamosRecientes),
         fuente:
-          'Tribunal de Cuentas, Declaración sobre la Cuenta General del Estado: suma de las líneas de préstamos concedidos entre esos años (anexo de préstamos)',
+          'Tribunal de Cuentas, Cuenta General del Estado: suma de los préstamos concedidos entre esos años',
       },
     ];
     return [
@@ -104,7 +104,7 @@ export function SeccionOrigen() {
         periodo,
         importe: sumaEntre(d.transferencias.delEstado.puntos, desde, hasta),
         fuente:
-          'Seguridad Social, ejecución del presupuesto: derechos reconocidos de ingresos por transferencias corrientes del Estado y organismos autónomos',
+          'Seguridad Social, ejecución del presupuesto: transferencias corrientes del Estado y organismos autónomos',
       },
       {
         clasificacion:
@@ -119,7 +119,7 @@ export function SeccionOrigen() {
         periodo,
         importe: cifra(ID.tcTransferenciasTotal),
         fuente:
-          'Tribunal de Cuentas, Declaración sobre la Cuenta General del Estado: apoyo al equilibrio presupuestario y costes que el Informe del Pacto de Toledo considera ajenos al ámbito de la Seguridad Social',
+          'Tribunal de Cuentas, Cuenta General del Estado: apoyo al equilibrio presupuestario y costes que el Pacto de Toledo considera ajenos',
       },
       {
         clasificacion:
@@ -138,7 +138,7 @@ export function SeccionOrigen() {
         periodo: periodoPrestamos,
         importe: cifra(ID.tcPrestamosConcedidos),
         fuente:
-          'Tribunal de Cuentas, Declaración sobre la Cuenta General del Estado: préstamos a largo plazo del Estado a la Tesorería',
+          'Tribunal de Cuentas, Cuenta General del Estado: préstamos a largo plazo del Estado a la Tesorería',
       },
       ...filasNuevas,
     ];

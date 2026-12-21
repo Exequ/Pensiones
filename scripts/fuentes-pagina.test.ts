@@ -7,6 +7,7 @@ import { readFileSync } from 'node:fs';
 import path from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { SECCIONES } from '../src/modules/secciones.ts';
+import { fuenteVisibleEn } from './lib/fuentes-visibles.ts';
 import {
   construirCatalogo,
   ficherosDeDatos,
@@ -18,7 +19,11 @@ import {
 
 const RAIZ = path.resolve(import.meta.dirname, '..');
 const catalogo = construirCatalogo(RAIZ);
-const urls = new Set(catalogo.organismos.flatMap((o) => o.fuentes.map((f) => f.url)));
+const urls = new Set(
+  catalogo.organismos.flatMap((o) =>
+    o.fuentes.flatMap((f) => [f.url, ...(f.urlsAdicionales ?? [])]),
+  ),
+);
 
 /** Rutas del enrutador (`src/App.tsx`): las secciones y las páginas generales. */
 function rutasDelEnrutador(): Set<string> {
@@ -83,6 +88,23 @@ describe('catálogo de la página «Fuentes»', () => {
     for (const r of reglas) {
       expect(r.nombre.length).toBeGreaterThan(0);
       for (const e of r.editores) expect(() => new RegExp(e, 'i')).not.toThrow();
+    }
+  });
+
+  it('el texto de cada fuente y el nombre de cada organismo son sencillos (fase RF2)', () => {
+    const problemas: string[] = [];
+    for (const o of catalogo.organismos) {
+      for (const t of [o.nombre, ...o.fuentes.map((f) => f.titulo)]) {
+        for (const h of fuenteVisibleEn(t)) problemas.push(`${h.nombre}: ${t}`);
+      }
+    }
+    expect(problemas).toEqual([]);
+  });
+
+  it('no hay dos fuentes con el mismo texto dentro de un organismo', () => {
+    for (const o of catalogo.organismos) {
+      const textos = o.fuentes.map((f) => f.titulo);
+      expect(new Set(textos).size, o.nombre).toBe(textos.length);
     }
   });
 

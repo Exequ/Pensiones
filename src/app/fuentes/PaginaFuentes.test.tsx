@@ -61,6 +61,37 @@ describe('página «Fuentes»', () => {
     ).toBe('/fuentes?organismo=ine');
   });
 
+  it('una fuente con varias direcciones enlaza las adicionales junto a la principal', () => {
+    const datos: CatalogoFuentes = {
+      totalFuentes: 1,
+      editoresEnOtros: [],
+      organismos: [
+        {
+          id: 'ine',
+          nombre: 'Instituto Nacional de Estadística (INE)',
+          fuentes: [
+            {
+              url: 'https://www.ine.es/a',
+              urlsAdicionales: ['https://www.ine.es/b', 'https://www.ine.es/c'],
+              titulo: 'Instituto Nacional de Estadística (INE), proyecciones de población',
+              fechaConsulta: null,
+              paginas: [],
+            },
+          ],
+        },
+      ],
+    };
+    pintar(datos);
+    fireEvent.click(screen.getByRole('button', { name: /Instituto Nacional/ }));
+    expect(screen.getAllByRole('link', { name: /proyecciones de población/ }).length).toBe(1);
+    expect(screen.getByRole('link', { name: 'Enlace 2' }).getAttribute('href')).toBe(
+      'https://www.ine.es/b',
+    );
+    expect(screen.getByRole('link', { name: 'Enlace 3' }).getAttribute('href')).toBe(
+      'https://www.ine.es/c',
+    );
+  });
+
   it('un desplegable cerrado por organismo: encabezado con botón, nombre y número de fuentes', () => {
     const { container } = pintar(catalogo);
     const secciones = container.querySelectorAll<HTMLElement>('section.fue-organismo');

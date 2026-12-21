@@ -30,6 +30,7 @@ import '../historico/Historico.css';
 import { antetituloSeccion, buscarSeccion } from '../secciones';
 import './Hucha.css';
 import { SeccionContraste } from './SeccionContraste';
+import { normaCorta } from '../../engine/fuente-corta';
 import { SeccionFondoTransferencias } from './SeccionFondoTransferencias';
 import { SeccionOrigen } from './SeccionOrigen';
 import { SeccionPosicion } from './SeccionPosicion';
@@ -134,7 +135,7 @@ export default function Hucha() {
   };
   const filasNormas = d.normas.map((n) => ({
     fecha: n.fecha,
-    norma: n.titulo,
+    norma: normaCorta(n.titulo) ?? n.titulo,
     regla: regla(n).texto,
   }));
 
