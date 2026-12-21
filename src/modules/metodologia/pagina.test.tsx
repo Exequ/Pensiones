@@ -11,6 +11,7 @@ import { formatearNumero } from '../../engine/formato';
 import { buscarSeccion } from '../secciones';
 import { APARTADOS_INDICE } from './apartados';
 import Metodologia from './Pagina';
+import { organismosCortos } from './organismos';
 import { recuentos } from './recuentos';
 import { LIMITES, REPOSITORIO, RESPALDO } from './respaldo';
 import { TEXTOS_MODELOS } from './modelos';
@@ -143,7 +144,7 @@ describe('recuentos mostrados', () => {
     const { fuentes, datos } = recuentos;
     for (const n of [
       fuentes.distintas,
-      fuentes.organismos,
+      organismosCortos(fuentes.porOrganismo).length,
       datos.ficheros,
       datos.json,
       datos.csv,

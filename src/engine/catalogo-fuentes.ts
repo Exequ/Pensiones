@@ -5,10 +5,14 @@
  * organismo con una tabla de correspondencia editable (`src/contenido/fuentes/organismos.json`).
  *
  * Una fuente es una dirección (`url`). Si la misma dirección aparece con varios títulos, se usa el
- * más frecuente (y, a igualdad, el primero en orden alfabético). La fecha de consulta es la más
+ * más frecuente (y, a igualdad, el primero en orden alfabético). Lo que se muestra de cada fuente
+ * es su texto corto (fase RF2, `fuenteCorta`): organismo y conjunto de datos, o la norma; varias
+ * direcciones con el mismo texto corto dentro de un organismo forman una sola entrada, con la
+ * primera dirección como principal y las demás en `urlsAdicionales`. La fecha de consulta es la más
  * reciente de las fechas de descarga registradas. El orden es estable: organismos por nombre
- * («Otros», al final) y, dentro, fuentes por título y dirección.
+ * («Otros», al final) y, dentro, fuentes por texto y dirección.
  */
+import { fuenteCorta } from './fuente-corta.ts';
 
 /** Una aparición de una fuente en los datos o en el registro de afirmaciones. */
 export interface RegistroFuente {
@@ -38,7 +42,14 @@ export interface ReglaOrganismo {
 }
 
 export interface FuenteCatalogo {
+  /** Enlace a la fuente oficial (el primero, por orden alfabético, si varias direcciones comparten texto). */
   readonly url: string;
+  /**
+   * Otras direcciones con el mismo texto corto (versiones, tablas o ejercicios del mismo conjunto de
+   * datos): la página las enlaza junto a la principal. Ausente si la fuente tiene una sola dirección.
+   */
+  readonly urlsAdicionales?: readonly string[];
+  /** Texto corto de la fuente (fase RF2, `fuenteCorta`): organismo y conjunto de datos, o la norma. */
   readonly titulo: string;
   /** Fecha de consulta más reciente (AAAA-MM-DD) o `null`. */
   readonly fechaConsulta: string | null;
@@ -100,6 +111,13 @@ function masFrecuente(valores: readonly string[]): string {
   return [...cuenta.entries()].sort((a, b) => b[1] - a[1] || comparar(a[0], b[0]))[0]?.[0] ?? '';
 }
 
+interface FuenteMutable {
+  readonly titulo: string;
+  readonly urls: string[];
+  readonly fechas: string[];
+  readonly paginas: string[];
+}
+
 /** Agrupa los registros por fuente y las fuentes por organismo. */
 export function agruparFuentes(
   registros: readonly RegistroFuente[],
@@ -119,7 +137,7 @@ export function agruparFuentes(
   };
   const organismos = new Map<
     string,
-    { nombre: string; remision: string | undefined; fuentes: FuenteCatalogo[] }
+    { nombre: string; remision: string | undefined; fuentes: Map<string, FuenteMutable> }
   >();
   const editoresEnOtros = new Set<string>();
   for (const [url, lista] of porUrl) {
@@ -130,30 +148,45 @@ export function agruparFuentes(
       .map((r) => (r.fecha === null ? null : r.fecha.slice(0, 10)))
       .filter((f): f is string => f !== null)
       .sort();
-    const paginas = [...new Set(lista.flatMap((r) => r.paginas))].sort(
-      (a, b) => posicion(a) - posicion(b) || comparar(a, b),
-    );
-    const fuente: FuenteCatalogo = {
-      url,
-      titulo: masFrecuente(lista.map((r) => r.titulo.trim())),
-      fechaConsulta: fechas.at(-1) ?? null,
-      paginas,
-    };
-    const grupo = organismos.get(organismo.id);
-    if (grupo) grupo.fuentes.push(fuente);
-    else
-      organismos.set(organismo.id, {
-        nombre: organismo.nombre,
-        remision: organismo.remision,
-        fuentes: [fuente],
-      });
+    const paginas = lista.flatMap((r) => r.paginas);
+    const titulo = fuenteCorta({
+      title: masFrecuente(lista.map((r) => r.titulo.trim())),
+      publisher: editor,
+    }).texto;
+    let grupo = organismos.get(organismo.id);
+    if (!grupo) {
+      grupo = { nombre: organismo.nombre, remision: organismo.remision, fuentes: new Map() };
+      organismos.set(organismo.id, grupo);
+    }
+    // Varias direcciones con el mismo texto corto son una sola fuente de la página (fase RF2).
+    const existente = grupo.fuentes.get(titulo);
+    if (existente) {
+      existente.urls.push(url);
+      existente.fechas.push(...fechas);
+      existente.paginas.push(...paginas);
+    } else {
+      grupo.fuentes.set(titulo, { titulo, urls: [url], fechas, paginas });
+    }
   }
+  const aFuente = (f: FuenteMutable): FuenteCatalogo => {
+    const urls = [...new Set(f.urls)].sort(comparar);
+    const [url = '', ...resto] = urls;
+    return {
+      url,
+      ...(resto.length === 0 ? {} : { urlsAdicionales: resto }),
+      titulo: f.titulo,
+      fechaConsulta: f.fechas.sort().at(-1) ?? null,
+      paginas: [...new Set(f.paginas)].sort((a, b) => posicion(a) - posicion(b) || comparar(a, b)),
+    };
+  };
   const lista = [...organismos.entries()]
     .map(([id, g]) => ({
       id,
       nombre: g.nombre,
       ...(g.remision === undefined ? {} : { remision: g.remision }),
-      fuentes: g.fuentes.sort((a, b) => comparar(a.titulo, b.titulo) || comparar(a.url, b.url)),
+      fuentes: [...g.fuentes.values()]
+        .map(aFuente)
+        .sort((a, b) => comparar(a.titulo, b.titulo) || comparar(a.url, b.url)),
     }))
     .sort((a, b) => {
       const otrosA = a.id === ORGANISMO_OTROS.id ? 1 : 0;
@@ -163,6 +196,6 @@ export function agruparFuentes(
   return {
     organismos: lista,
     editoresEnOtros: [...editoresEnOtros].sort(comparar),
-    totalFuentes: porUrl.size,
+    totalFuentes: lista.reduce((suma, o) => suma + o.fuentes.length, 0),
   };
 }

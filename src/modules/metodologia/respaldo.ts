@@ -56,6 +56,11 @@ export const RESPALDO: Readonly<Record<IdApartado, readonly Respaldo[]>> = {
       contiene: 'pero la interfaz no las muestra',
     },
     {
+      fichero: 'src/engine/fuente-corta.ts',
+      para: 'Formateador del texto que se ve de cada fuente: el organismo y el conjunto de datos, o el nombre corto de la norma. El título completo, la ubicación y la cita siguen en los datos.',
+      contiene: 'Texto corto de una fuente',
+    },
+    {
       fichero: 'CLAUDE.md',
       para: 'Regla de procedencia: cada dato sale de una fuente descargada durante el trabajo.',
       contiene: 'descargada en la sesión de trabajo',

@@ -2,6 +2,7 @@ import { Link } from 'react-router-dom';
 import { DataTable } from '../../components/DataTable';
 import { Definition } from '../../components/Definition';
 import { formatearNumero } from '../../engine/formato';
+import { organismosCortos } from './organismos';
 import { recuentos } from './recuentos';
 import { Respaldo } from './Respaldo';
 import { tituloApartado } from './apartados';
@@ -12,14 +13,15 @@ const ORGANISMOS_MOSTRADOS = 6;
 /** Apartado «De dónde salen los datos». */
 export function SeccionDatos() {
   const { fuentes, datos } = recuentos;
-  const principales = fuentes.porOrganismo.slice(0, ORGANISMOS_MOSTRADOS);
-  const resto = fuentes.porOrganismo.slice(ORGANISMOS_MOSTRADOS);
+  const organismos = organismosCortos(fuentes.porOrganismo);
+  const principales = organismos.slice(0, ORGANISMOS_MOSTRADOS);
+  const resto = organismos.slice(ORGANISMOS_MOSTRADOS);
   const filasOrganismos = [
     ...principales.map((o) => ({ organismo: o.organismo, fuentes: o.fuentes })),
     ...(resto.length > 0
       ? [
           {
-            organismo: `Resto (${formatearNumero(resto.length)} denominaciones)`,
+            organismo: `Resto (${formatearNumero(resto.length)} organismos)`,
             fuentes: resto.reduce((suma, o) => suma + o.fuentes, 0),
           },
         ]
@@ -75,11 +77,11 @@ export function SeccionDatos() {
         que usa.
       </TextoDividido>
       <TextoDividido>
-        En cada gráfico, tabla o bloque, el botón «Fuente» o «Fuentes» abre el título de la fuente
-        con su enlace, el organismo que la publica y, si constan en el dato, el identificador del
-        documento, la naturaleza y la cita. Junto al botón se ve siempre la naturaleza del dato
-        cuando el dato la declara, para que una proyección de modelo no se lea como un dato
-        observado.
+        En cada gráfico, tabla o bloque, el botón «Fuente» o «Fuentes» abre el organismo y el
+        conjunto de datos de cada fuente, con el enlace a la publicación oficial y, en las normas,
+        los artículos. El título completo, la ubicación exacta y la cita siguen en los ficheros de
+        datos. Junto al botón se ve siempre la naturaleza del dato cuando el dato la declara, para
+        que una proyección de modelo no se lea como un dato observado.
       </TextoDividido>
       <p>
         Puede haber datos más recientes que los mostrados; se intenta mantener la web actualizada.
@@ -98,9 +100,8 @@ export function SeccionDatos() {
       </p>
       <ul>
         <li>
-          {formatearNumero(fuentes.distintas)} fuentes distintas en el registro de fuentes, con{' '}
-          {formatearNumero(fuentes.organismos)} denominaciones de organismo (un mismo organismo
-          puede figurar con más de una).
+          {formatearNumero(fuentes.distintas)} fuentes distintas en el registro de fuentes, de{' '}
+          {formatearNumero(organismos.length)} organismos.
         </li>
         <li>
           {formatearNumero(datos.ficheros)} ficheros en /data: {formatearNumero(datos.json)} en
@@ -122,7 +123,7 @@ export function SeccionDatos() {
         filas={datos.porCarpeta.map((f) => ({ carpeta: f.carpeta, json: f.json, csv: f.csv }))}
       />
       <DataTable
-        titulo="Fuentes por organismo, tal como constan en el registro de fuentes"
+        titulo="Fuentes por organismo"
         columnas={[
           { clave: 'organismo', titulo: 'Organismo' },
           { clave: 'fuentes', titulo: 'Fuentes', tipo: 'numero' },

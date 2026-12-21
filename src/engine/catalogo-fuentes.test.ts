@@ -44,6 +44,25 @@ describe('organismo de una fuente', () => {
 });
 
 describe('agrupación del catálogo', () => {
+  it('varias direcciones con el mismo texto corto son una sola entrada, con las demás como adicionales', () => {
+    const c = agruparFuentes(
+      [
+        r({ url: 'https://www.ine.es/2', editor: 'X (INE)', titulo: 'Tabla', paginas: ['b'] }),
+        r({ url: 'https://www.ine.es/1', editor: 'X (INE)', titulo: 'Tabla', paginas: ['a'] }),
+        r({ url: 'https://www.ine.es/3', editor: 'X (INE)', titulo: 'Otra' }),
+      ],
+      REGLAS,
+      ['a', 'b'],
+    );
+    const fuentes = c.organismos[0]?.fuentes ?? [];
+    expect(fuentes.map((f) => f.titulo)).toEqual(['X, Otra', 'X, Tabla']);
+    expect(fuentes[0]?.urlsAdicionales).toBeUndefined();
+    expect(fuentes[1]?.url).toBe('https://www.ine.es/1');
+    expect(fuentes[1]?.urlsAdicionales).toEqual(['https://www.ine.es/2']);
+    expect(fuentes[1]?.paginas).toEqual(['a', 'b']);
+    expect(c.totalFuentes).toBe(2);
+  });
+
   it('une las apariciones de una misma dirección, con la fecha más reciente y la unión de páginas', () => {
     const c = agruparFuentes(
       [
@@ -74,7 +93,7 @@ describe('agrupación del catálogo', () => {
     );
     expect(c.totalFuentes).toBe(1);
     const f = c.organismos[0]?.fuentes[0];
-    expect(f?.titulo).toBe('B');
+    expect(f?.titulo).toBe('INE, B');
     expect(f?.fechaConsulta).toBe('2026-11-15');
     expect(f?.paginas).toEqual(['reformas', 'hucha']);
   });
@@ -91,7 +110,7 @@ describe('agrupación del catálogo', () => {
       [],
     );
     expect(c.organismos.map((o) => o.id)).toEqual(['boe', 'ine', 'otros']);
-    expect(c.organismos[1]?.fuentes.map((f) => f.titulo)).toEqual(['Alfa', 'Beta']);
+    expect(c.organismos[1]?.fuentes.map((f) => f.titulo)).toEqual(['X, Alfa', 'X, Beta']);
     expect(c.editoresEnOtros).toEqual(['Editor desconocido']);
   });
 
