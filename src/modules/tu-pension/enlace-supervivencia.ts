@@ -1,5 +1,5 @@
 /**
- * Parte del enlace compartible de «Tu pensión» propia de la viudedad y la orfandad (Fase 3-C2).
+ * Parte del enlace compartible de «Calcula tu pensión» propia de la viudedad y la orfandad (Fase 3-C2).
  * Lógica pura. Los parámetros nuevos solo existen con `p=viu` o `p=orf`; el formato `v=1` y los
  * enlaces de jubilación y de incapacidad no cambian.
  *

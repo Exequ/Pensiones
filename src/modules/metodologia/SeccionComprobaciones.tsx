@@ -82,7 +82,7 @@ export function SeccionComprobaciones() {
         Ejemplo de pensión con un resultado esperado conocido, contra el que se prueba el motor de
         cálculo. Los hay de dos clases: «independiente», cuando el resultado está publicado en una
         fuente oficial, y «derivado de la norma», cuando se calcula a mano a partir del texto legal.
-        Estos últimos comprueban que el motor aplica la lectura del proyecto, pero no son una
+        Estos últimos comprueban que el motor aplica la interpretación del proyecto, pero no son una
         validación independiente.
       </Definition>
       <TextoDividido>

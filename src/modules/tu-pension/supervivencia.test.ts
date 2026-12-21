@@ -1,5 +1,5 @@
 /**
- * Casos de la viudedad y la orfandad de «Tu pensión» (Fase 3-C2), de formulario a resultado, con el
+ * Casos de la viudedad y la orfandad de «Calcula tu pensión» (Fase 3-C2), de formulario a resultado, con el
  * resultado esperado calculado a mano (la operación está en el comentario de cada caso).
  *
  * Cifras de /data de 2026 que usan las cuentas (las mismas que fija el encabezado de

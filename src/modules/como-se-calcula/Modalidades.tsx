@@ -81,7 +81,7 @@ export function Modalidades() {
       ))}
       <TablaEfectoMeses />
       <p className="como-enlace-simulador">
-        <Link to="/tu-pension">Estimar la jubilación en «Tu pensión»</Link>
+        <Link to="/tu-pension">Estimar la jubilación en «Calcula tu pensión»</Link>
       </p>
     </section>
   );

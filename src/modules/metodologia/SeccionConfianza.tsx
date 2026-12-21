@@ -2,10 +2,10 @@ import { Link } from 'react-router-dom';
 import { DataTable } from '../../components/DataTable';
 import { Definition } from '../../components/Definition';
 import { formatearNumero } from '../../engine/formato';
+import { definirSiglasEnOrden } from '../../engine/siglas';
 import { recuentos } from './recuentos';
 import { Respaldo } from './Respaldo';
 import { tituloApartado } from './apartados';
-import { InternalLink } from '../../components/InternalLink';
 import { TextoDividido } from '../../components/TextoDividido';
 
 /** Apartado «Qué significa la confianza y la revisión actuarial». */
@@ -24,10 +24,33 @@ function textoPublico(texto: string): string {
     .replace(/\blectura provisional\b/gi, 'lectura de confianza baja o media');
 }
 
+/** Siglas que las prosas de «Metodología» anteriores a la tabla de pendientes ya escriben completas. */
+const SIGLAS_DEFINIDAS_ANTES = ['BOE', 'INE', 'OCDE', 'IGAE'];
+
+/** Filas de la tabla de pendientes, con las siglas completas en su primera mención. */
+function filasConSiglas(
+  pendientes: ReadonlyArray<{
+    id: string;
+    ubicacion: string;
+    pregunta: string;
+    posteriorATanda3: boolean;
+  }>,
+) {
+  const textos = pendientes.flatMap((p) => [textoPublico(p.ubicacion), textoPublico(p.pregunta)]);
+  const definidos = definirSiglasEnOrden(textos, SIGLAS_DEFINIDAS_ANTES);
+  return pendientes.map((p, i) => ({
+    id: p.id,
+    ubicacion: definidos[2 * i] as string,
+    origen: p.posteriorATanda3 ? 'Posterior a la tercera ronda' : 'Tercera ronda',
+    pregunta: definidos[2 * i + 1] as string,
+  }));
+}
+
 export function SeccionConfianza() {
-  const { afirmaciones, tandas, lecturas } = recuentos;
+  const { afirmaciones, tandas } = recuentos;
   const t3 = tandas.tanda3;
   const referenciaUnica = tandas.gruposRevisados.filter((g) => !g.referencia.startsWith('Tanda'));
+  const filasPendientes = filasConSiglas(afirmaciones.pendientes);
   return (
     <section
       className="seccion prosa met-seccion"
@@ -38,11 +61,10 @@ export function SeccionConfianza() {
         {tituloApartado('met-confianza')}
       </h2>
       <TextoDividido>
-        Hay tres conceptos distintos que no se mezclan: la confianza de cada dato, el estado de cada
-        lectura de la norma y la confianza de las salidas de los modelos. Aparte está la revisión
-        actuarial de las afirmaciones y de las reglas de cálculo. Cada uno se registra por separado.
-        El criterio es profesional, sin una norma que lo fije, y ningún nivel de confianza expresa
-        una probabilidad de acierto.
+        Hay dos conceptos distintos que no se mezclan: la confianza de cada dato y la confianza de
+        las salidas de los modelos. Aparte está la revisión actuarial de las afirmaciones y de las
+        reglas de cálculo. Cada uno se registra por separado. El criterio es profesional, sin una
+        norma que lo fije, y ningún nivel de confianza expresa una probabilidad de acierto.
       </TextoDividido>
 
       <h3>Confianza del dato</h3>
@@ -53,8 +75,9 @@ export function SeccionConfianza() {
       <ul>
         <li>
           Alta: cifra copiada sin transformar de una fuente oficial primaria (BOE, INE, Seguridad
-          Social, IGAE, Eurostat, OCDE, Tribunal de Cuentas), o recalculada desde datos de confianza
-          alta con una operación exacta que comprueba una prueba automática.
+          Social, Intervención General de la Administración del Estado (IGAE), Eurostat, OCDE,
+          Tribunal de Cuentas), o recalculada desde datos de confianza alta con una operación exacta
+          que comprueba una prueba automática.
         </li>
         <li>
           Media: documento oficial que no es la fuente primaria; dato derivado con un supuesto
@@ -66,14 +89,6 @@ export function SeccionConfianza() {
           convención ilustrativa o fuente no oficial.
         </li>
       </ul>
-
-      <h3>Estado de la lectura de la norma</h3>
-      <p>
-        Las lecturas del motor son dudas de interpretación de la norma y se marcan como decididas,
-        provisionales o pendientes. Es otro concepto: una cifra del BOE tiene confianza alta aunque
-        la lectura que la usa sea provisional. Se describen en el apartado{' '}
-        <InternalLink destino="met-lecturas-titulo">{tituloApartado('met-lecturas')}</InternalLink>.
-      </p>
 
       <h3>Confianza de las salidas de los modelos</h3>
       <TextoDividido>
@@ -175,19 +190,6 @@ export function SeccionConfianza() {
           </>
         }
       />
-      <p>
-        El calendario de decisiones sobre las lecturas del motor ({formatearNumero(lecturas.total)}{' '}
-        lecturas) se ve por la fecha de su último cambio de estado:
-      </p>
-      <DataTable
-        titulo="Lecturas del motor por fecha de su último cambio de estado"
-        columnas={[
-          { clave: 'fecha', titulo: 'Fecha' },
-          { clave: 'lecturas', titulo: 'Lecturas', tipo: 'numero' },
-        ]}
-        filas={lecturas.porFecha.map((f) => ({ fecha: f.fecha, lecturas: f.lecturas }))}
-      />
-
       <h3>Afirmaciones con revisión pendiente</h3>
       <p>
         Hoy hay {formatearNumero(afirmaciones.revision.pendiente)} afirmaciones con la revisión
@@ -198,8 +200,7 @@ export function SeccionConfianza() {
         corresponden a preguntas de la tercera ronda sin cerrar y{' '}
         {formatearNumero(afirmaciones.pendientesPosterioresATanda3)} se añadieron con posterioridad.
         Se listan todas, una a una y con su pregunta; las pruebas automáticas fijan un tope de
-        pendientes y no admiten agruparlas. Las lecturas pendientes del motor se ven en el apartado{' '}
-        <InternalLink destino="met-lecturas-titulo">{tituloApartado('met-lecturas')}</InternalLink>.
+        pendientes y no admiten agruparlas.
       </p>
       <DataTable
         titulo="Afirmaciones con revisión actuarial pendiente"
@@ -209,17 +210,11 @@ export function SeccionConfianza() {
           { clave: 'origen', titulo: 'Origen' },
           { clave: 'pregunta', titulo: 'Pregunta pendiente' },
         ]}
-        filas={afirmaciones.pendientes.map((p) => ({
-          id: p.id,
-          ubicacion: textoPublico(p.ubicacion),
-          origen: p.posteriorATanda3 ? 'Posterior a la tercera ronda' : 'Tercera ronda',
-          pregunta: textoPublico(p.pregunta),
-        }))}
+        filas={filasPendientes}
       />
       <p className="texto-interfaz">
-        Las decisiones sobre las lecturas y su motivo constan en la documentación del proyecto.{' '}
-        <Link to="/como-se-calcula">Cómo se calcula</Link> muestra las lecturas que influyen en cada
-        prestación.
+        <Link to="/como-se-calcula">Cómo se calcula</Link> muestra las interpretaciones de la norma
+        que influyen en cada prestación.
       </p>
       <Respaldo apartado="confianza" />
     </section>

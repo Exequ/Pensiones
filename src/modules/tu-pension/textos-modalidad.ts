@@ -1,5 +1,5 @@
 /**
- * Textos de la modalidad de jubilación de «Tu pensión» (Fase RS). Sin cifras (regla a de CLAUDE.md;
+ * Textos de la modalidad de jubilación de «Calcula tu pensión» (Fase RS). Sin cifras (regla a de CLAUDE.md;
  * lo comprueba un test): toda cifra que se ve sale del motor o de /data.
  */
 import type { ModalidadSimulada } from '../../engine/comparar-modalidad';
@@ -24,7 +24,9 @@ export const TEXTOS_MODALIDAD = {
   efectoTabla: 'Pensión inicial de la jubilación elegida y de la ordinaria a la edad ordinaria',
   aplicadoTitulo: 'Qué cambia en la pensión',
   dt34Titulo: 'Salvaguarda de la disposición transitoria trigésima cuarta',
-  dt34Tabla: 'Pensión mensual con cada lectura de la salvaguarda',
+  dt34Tabla: 'Pensión mensual con cada interpretación de la salvaguarda',
+  dt34ConComparacion: 'comparando con las normas anteriores',
+  dt34SinComparacion: 'sin comparación adicional',
   graficoSeccion: 'Pensión según la edad de jubilación',
   graficoTitulo: 'Pensión mensual inicial según la edad de jubilación',
   graficoDescripcion:
@@ -36,13 +38,6 @@ export const TEXTOS_MODALIDAD = {
   graficoNota:
     'La comparación incluye la evolución de las bases y de los límites entre un año y otro.',
   sinComparacion: 'No se ha podido calcular la comparación con la jubilación ordinaria',
-  lecturasTitulo: 'Lecturas que intervienen',
-  lecturasIntro:
-    'Lecturas abiertas con una duda de interpretación sin cerrar, o que cambian este resultado.',
-  lecturasEstado: 'Estado',
-  lecturasMotivo: 'Motivo',
-  lecturasEfecto: 'Efecto en tu resultado',
-  lecturasSinEfecto: 'No cambia este resultado.',
   demoraOpcionLeyenda: 'Cómo cobrar el complemento por demora',
   demoraOpcionAyuda:
     'La elección se hace una sola vez, al pedir la pensión. Debajo del resultado se comparan las tres formas con tu carrera.',

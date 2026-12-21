@@ -27,9 +27,7 @@ interface ResultadoProps {
   ipcUsado: string | undefined;
   /** Bases mes a mes del periodo de cálculo; `undefined` si el motor no las expone (incapacidad). */
   bases: BasesPeriodoCalculo | undefined;
-  /** Bloque de comparación con las lecturas por defecto (va justo después de las cifras). */
-  comparacion?: ReactNode;
-  /** Bloque propio de la prestación junto al resultado (lecturas abiertas que intervienen). */
+  /** Bloque junto al resultado (interpretaciones de la norma que cambian el importe). */
   aviso?: ReactNode;
   /** Nota que explica por qué no hay gráfico de bases (cuando el motor no las expone). */
   notaSinBases?: string | undefined;
@@ -42,7 +40,7 @@ interface ResultadoProps {
 
 /** Cifras principales, requisitos y explicación paso a paso. */
 export const Resultado = forwardRef<HTMLHeadingElement, ResultadoProps>(function Resultado(
-  { modelo, ipcUsado, bases, comparacion, aviso, notaSinBases, modalidad },
+  { modelo, ipcUsado, bases, aviso, notaSinBases, modalidad },
   ref,
 ) {
   const plegar = modalidad !== undefined;
@@ -103,7 +101,6 @@ export const Resultado = forwardRef<HTMLHeadingElement, ResultadoProps>(function
         ))}
       </dl>
       {modalidad}
-      {comparacion}
       {aviso}
       <p className="tp-normativa">
         Normativa aplicada: la del año {modelo.momentoNormativa} ({modelo.anioNormativa}). Importes

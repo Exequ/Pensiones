@@ -8,7 +8,6 @@ import { MemoryRouter } from 'react-router-dom';
 import { beforeAll, describe, expect, it, vi } from 'vitest';
 import { valoracionesEn, veredictosEn } from '../../../scripts/lib/valoraciones.ts';
 import { formatearNumero } from '../../engine/formato';
-import { LECTURAS_ABIERTAS } from '../../engine/lecturas';
 import { buscarSeccion } from '../secciones';
 import { APARTADOS_INDICE } from './apartados';
 import Metodologia from './Pagina';
@@ -94,8 +93,7 @@ describe('estructura de la página', () => {
     const destinos = [...container.querySelectorAll('a')]
       .map((a) => a.getAttribute('href'))
       .filter((h): h is string => h !== null && h.startsWith('/'));
-    for (const ruta of ['/tu-pension', '/como-se-calcula', '/proyecciones'])
-      expect(destinos).toContain(ruta);
+    for (const ruta of ['/como-se-calcula', '/proyecciones']) expect(destinos).toContain(ruta);
   });
 });
 
@@ -159,20 +157,16 @@ describe('recuentos mostrados', () => {
     expect(filasDe(tabla).length).toBe(datos.porCarpeta.length);
   });
 
-  it('las lecturas se muestran todas, con su estado, y los recuentos por estado', () => {
+  it('no lista las lecturas del motor ni sus estados; deja una frase general sobre las interpretaciones (fase RV3)', () => {
     const { container } = pintar();
-    const tabla = tablaPorTitulo(
-      container,
-      'Lecturas abiertas del motor, con su estado y su valor por defecto',
+    expect(container.querySelector('#met-lecturas')).toBeNull();
+    const texto = container.textContent;
+    expect(texto).not.toMatch(/Lecturas del motor|lecturas abiertas|Pendiente de decidir/);
+    expect(texto).not.toMatch(/Decididas|Provisionales/);
+    const limites = container.querySelector('#met-limites')?.textContent ?? '';
+    expect(limites).toContain(
+      'Cuando la norma admite más de una interpretación, el cálculo aplica la más extendida y lo indica junto al resultado.',
     );
-    expect(filasDe(tabla).length).toBe(LECTURAS_ABIERTAS.length);
-    const estados = filasDe(tabla).map((f) => f.querySelectorAll('td, th')[1]?.textContent);
-    expect(estados.filter((e) => e === 'Pendiente de decidir').length).toBe(
-      recuentos.lecturas.estado.pendiente,
-    );
-    const texto = container.querySelector('#met-lecturas')?.textContent ?? '';
-    expect(texto).toContain(`${formatearNumero(recuentos.lecturas.total)} lecturas abiertas`);
-    expect(LECTURAS_ABIERTAS.length).toBe(recuentos.lecturas.total);
   });
 
   it('las afirmaciones con revisión pendiente se listan una a una, con su pregunta', () => {
@@ -221,7 +215,7 @@ describe('recuentos mostrados', () => {
   it('las tablas tienen título, cabeceras de columna y de fila', () => {
     const { container } = pintar();
     const tablas = [...container.querySelectorAll('table')];
-    expect(tablas.length).toBeGreaterThanOrEqual(12);
+    expect(tablas.length).toBeGreaterThanOrEqual(10);
     for (const t of tablas) {
       expect(t.querySelector('caption')?.textContent.length).toBeGreaterThan(5);
       expect(t.querySelectorAll('thead th[scope="col"]').length).toBeGreaterThan(1);

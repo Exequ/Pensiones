@@ -2,7 +2,7 @@ import { lazy, type ComponentType } from 'react';
 import type { SlugSeccion } from './secciones';
 
 /**
- * «Tu pensión» se carga solo al visitarla: arrastra el motor y los ficheros de /data/parametros
+ * «Calcula tu pensión» se carga solo al visitarla: arrastra el motor y los ficheros de /data/parametros
  * (`import.meta.glob`), que no deben engordar el resto de la web.
  */
 const TuPension = lazy(() => import('./tu-pension/Pagina'));

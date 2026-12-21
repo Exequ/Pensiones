@@ -1,22 +1,16 @@
 import { useEffect, useMemo, useState } from 'react';
-import { Collapsible } from '../../components/Collapsible';
 import { SourceLine } from '../../components/SourceLine';
 import type { MotorOfrecido } from '../../engine/comparar-lecturas';
-import { filasDelPanel, type LecturaVista } from '../tu-pension/supuestos';
-import {
-  filasLecturasJubilacionEnIncapacidad,
-  LECTURAS_JUBILACION_EN_SUPERVIVENCIA,
-} from '../tu-pension/lecturas-jubilacion-en-incapacidad';
+import type { LecturaVista } from '../tu-pension/supuestos';
 import { idLectura } from './apartados';
+import { interpretacionesDe } from './interpretaciones-de';
 import { datosDeUbicacion } from './datos-como';
 import type { EfectosLectura, EjemploCalculado } from './ejemplos';
 import { sinCitasDeLectura, ubicacionDeLectura } from './lecturas-sin-citas';
 
 /** Todo el texto de una lectura que puede llevar citas de la norma (para su desplegable «Fuentes»). */
 const textoDeLectura = (l: LecturaVista): string =>
-  [l.titulo, l.motivo ?? '', l.explicacionEstado, ...l.opciones.map((o) => o.queCambia)].join(' ');
-
-const ORDEN_ESTADO = { pendiente: 0, provisional: 1, decidida: 2 } as const;
+  [l.titulo, l.motivo ?? '', ...l.opciones.map((o) => o.queCambia)].join(' ');
 
 interface FilaLectura {
   readonly lectura: LecturaVista;
@@ -25,9 +19,9 @@ interface FilaLectura {
 }
 
 /**
- * Lecturas abiertas que condicionan el cálculo de la prestación, con su estado, su motivo, qué
+ * Interpretaciones de la norma que condicionan el cálculo de la prestación y siguen sin fijar: qué
  * cambia cada alternativa y el efecto medido con el motor en los ejemplos de la sección. Las que
- * cambian algún ejemplo van primero; después, las pendientes y las provisionales.
+ * cambian algún ejemplo van primero. Sin estado ni motivo del registro (fase RV3).
  */
 export function LecturasQueInfluyen({
   motor,
@@ -51,8 +45,7 @@ export function LecturasQueInfluyen({
   }, [ejemplos]);
 
   const filas = useMemo((): readonly FilaLectura[] => {
-    const lecturas = filasDelPanel(undefined, undefined, motor);
-    return lecturas
+    return interpretacionesDe(motor)
       .map((lectura) => ({
         lectura,
         efectos: (medidos ?? []).flatMap((e) => {
@@ -60,37 +53,18 @@ export function LecturasQueInfluyen({
           return ef?.afecta === true ? [{ ejemplo: e.titulo, texto: ef.texto }] : [];
         }),
       }))
-      .toSorted(
-        (a, b) =>
-          Number(b.efectos.length > 0) - Number(a.efectos.length > 0) ||
-          ORDEN_ESTADO[a.lectura.estado] - ORDEN_ESTADO[b.lectura.estado],
-      );
+      .toSorted((a, b) => Number(b.efectos.length > 0) - Number(a.efectos.length > 0));
   }, [motor, medidos]);
 
-  const aplicadasDeJubilacion = useMemo(() => {
-    if (motor === 'incapacidad') return filasLecturasJubilacionEnIncapacidad();
-    if (motor === 'viudedad' || motor === 'orfandad')
-      return filasLecturasJubilacionEnIncapacidad(LECTURAS_JUBILACION_EN_SUPERVIVENCIA);
-    return [];
-  }, [motor]);
-
+  if (filas.length === 0) return null;
   return (
     <div className="como-lecturas">
       <p>
-        Una lectura abierta es una duda de interpretación de la norma. El cálculo usa su valor por
-        defecto y el estado dice cuánta firmeza tiene esa decisión.
+        La norma admite más de una interpretación en estos puntos. El cálculo aplica la indicada y
+        los ejemplos miden cuánto cambiaría con la otra.
       </p>
-      <Collapsible titulo="Más detalle">
-        <p>
-          Se muestran todas las lecturas de esta prestación; el efecto en los ejemplos está medido
-          con el motor, cambiando solo esa lectura.
-        </p>
-      </Collapsible>
       <ul className="como-lecturas-lista">
         {filas.map(({ lectura: l, efectos }) => {
-          // Una lectura decidida ya no depende de una duda abierta: sus opciones y su efecto van plegados.
-          // Las provisionales y las pendientes se muestran enteras, tal como están.
-          const lecturaFirme = l.estado === 'decidida';
           const opcionesYEfecto = (
             <dl className="como-lectura-datos">
               <div>
@@ -100,7 +74,7 @@ export function LecturasQueInfluyen({
                     {l.opciones.map((o) => (
                       <li key={o.valor}>
                         <strong>{o.etiqueta}</strong>
-                        {o.esPorDefecto ? ' (valor por defecto)' : ''}.{' '}
+                        {o.esPorDefecto ? ' (la que aplica el cálculo)' : ''}.{' '}
                         {sinCitasDeLectura(o.queCambia)}
                       </li>
                     ))}
@@ -128,37 +102,11 @@ export function LecturasQueInfluyen({
             </dl>
           );
           return (
-            <li key={l.id} className={`como-lectura como-lectura-${l.estado}`}>
+            <li key={l.id} className="como-lectura">
               <h4 id={idLectura(motor, l.id)} tabIndex={-1}>
                 {sinCitasDeLectura(l.titulo)}
               </h4>
-              <dl className="como-lectura-datos">
-                <div>
-                  <dt>Estado</dt>
-                  <dd>
-                    <span className="como-etiqueta-estado">{l.etiquetaEstado}.</span>{' '}
-                    {sinCitasDeLectura(l.explicacionEstado)}
-                  </dd>
-                </div>
-                <div>
-                  <dt>Motivo</dt>
-                  <dd>
-                    {l.motivo === null ? (
-                      'Sin lectura fijada.'
-                    ) : (
-                      <>
-                        {sinCitasDeLectura(l.motivo)} (
-                        <time dateTime={l.fechaEstado}>{l.fechaEstado}</time>)
-                      </>
-                    )}
-                  </dd>
-                </div>
-              </dl>
-              {lecturaFirme ? (
-                <Collapsible titulo="Más detalle">{opcionesYEfecto}</Collapsible>
-              ) : (
-                opcionesYEfecto
-              )}
+              {opcionesYEfecto}
               <SourceLine
                 datos={datosDeUbicacion(
                   sinCitasDeLectura(l.titulo),
@@ -170,30 +118,6 @@ export function LecturasQueInfluyen({
           );
         })}
       </ul>
-      {aplicadasDeJubilacion.length > 0 ? (
-        <div className="como-lecturas-jubilacion">
-          <h4>Lecturas de la jubilación que también rigen aquí</h4>
-          <p>
-            El motor de esta prestación comparte con el de la jubilación el contexto de límites y,
-            en la incapacidad, la actualización de las bases. Estas lecturas se aplican con su valor
-            por defecto y no se pueden cambiar en este cálculo.
-          </p>
-          <ul className="como-opciones">
-            {aplicadasDeJubilacion.map((f) => (
-              <li key={f.id}>
-                <strong>{sinCitasDeLectura(f.titulo)}.</strong> Valor aplicado: {f.valorAplicado}.
-                Estado:{' '}
-                {f.estado === 'decidida'
-                  ? 'decidida'
-                  : f.estado === 'provisional'
-                    ? 'provisional'
-                    : 'pendiente de decidir'}
-                .
-              </li>
-            ))}
-          </ul>
-        </div>
-      ) : null}
     </div>
   );
 }

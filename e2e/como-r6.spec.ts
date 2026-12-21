@@ -107,21 +107,18 @@ test.describe('«Cómo se calcula»: citas, modalidades, fórmula y tabla del ef
     ).toBeVisible();
     await expect(bloque.locator('.como-leerlo')).toBeVisible();
     // Enlace al simulador, que calcula la ordinaria, la anticipada y la demorada.
-    await expect(bloque.getByRole('link', { name: /«Tu pensión»/ })).toBeVisible();
+    await expect(bloque.getByRole('link', { name: /«Calcula tu pensión»/ })).toBeVisible();
     await paginaSinDesborde(page);
   });
 
-  test('el enlace de la lectura de la salvaguarda lleva a ella sin cambiar la dirección', async ({
+  test('el enlace de la interpretación de la salvaguarda lleva a ella sin cambiar la dirección', async ({
     page,
   }) => {
     await abrirPagina(page);
     // El enlace está en la nota de la tabla, plegada tras «Notas sobre los datos».
     await abrirPlegables(page);
     const antes = await page.evaluate(() => window.location.hash);
-    await page
-      .locator('.como-efecto')
-      .getByRole('link', { name: 'ver la lectura y su estado' })
-      .click();
+    await page.locator('.como-efecto').getByRole('link', { name: 'ver la interpretación' }).click();
     await expect(page.locator('#como-jubilacion .como-lectura h4:focus')).toHaveCount(1);
     expect(await page.evaluate(() => window.location.hash)).toBe(antes);
   });

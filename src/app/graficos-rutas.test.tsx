@@ -17,7 +17,7 @@ afterEach(() => {
   cleanup();
 });
 
-/** Rutas de la web, con las tres variantes de «Tu pensión» (como `voz-rutas.test.tsx`). */
+/** Rutas de la web, con las tres variantes de «Calcula tu pensión» (como `voz-rutas.test.tsx`). */
 const RUTAS: readonly string[] = [
   '/',
   ...SECCIONES.map((s) => `/${s.slug}`),

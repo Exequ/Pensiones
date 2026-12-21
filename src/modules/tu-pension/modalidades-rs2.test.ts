@@ -1,5 +1,5 @@
 /**
- * Jubilación parcial y demora con pago único en «Tu pensión» (Fase RS2): la interfaz llama al motor
+ * Jubilación parcial y demora con pago único en «Calcula tu pensión» (Fase RS2): la interfaz llama al motor
  * con la entrada correcta, las cifras que se ven son las del motor, lo que falla se dice con su
  * norma y el estado va en el enlace.
  */

@@ -1,5 +1,5 @@
 /**
- * Jubilación activa y flexible en «Tu pensión» (Fase RS3): la interfaz llama al motor con la entrada
+ * Jubilación activa y flexible en «Calcula tu pensión» (Fase RS3): la interfaz llama al motor con la entrada
  * correcta, las cifras que se ven son las del motor, lo que falla se dice con su norma y el estado va
  * en el enlace sin romper los enlaces anteriores.
  */

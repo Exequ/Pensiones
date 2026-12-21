@@ -21,15 +21,15 @@ export interface Seccion {
 export const SECCIONES = [
   {
     slug: 'tu-pension',
-    titulo: 'Tu pensión',
-    tituloNav: 'Tu pensión',
+    titulo: 'Calcula tu pensión',
+    tituloNav: 'Calcula tu pensión',
     resumen:
       'Un simulador orientativo para estimar una pensión de jubilación ordinaria o de incapacidad permanente a partir de tu trayectoria, con el cálculo explicado paso a paso y los supuestos a la vista.',
     previsto: [
       'Jubilación ordinaria con una carrera simple: fecha de inicio, meses sin cotizar y base constante (disponible).',
       'Carrera por tramos y personas de ejemplo.',
-      'Incapacidad permanente por enfermedad común y accidente no laboral, con el cálculo explicado y las lecturas abiertas a la vista (disponible).',
-      'Supuestos explícitos y modificables: lecturas abiertas, bases de cotización, lagunas.',
+      'Incapacidad permanente por enfermedad común y accidente no laboral, con el cálculo explicado (disponible).',
+      'Supuestos explícitos y modificables: bases de cotización, lagunas.',
       'Comparación entre jubilación anticipada, ordinaria y demorada.',
       'Qué no tiene en cuenta el cálculo y por qué el resultado es orientativo (disponible).',
     ],
@@ -170,7 +170,7 @@ export const SECCIONES = [
     titulo: 'Otros sistemas',
     tituloNav: 'Otros sistemas',
     resumen:
-      'Cómo se organizan y qué miden las pensiones en otros países, con datos de la OCDE, Eurostat y la Comisión Europea y las definiciones de cada medida.',
+      'Cómo se organizan y qué miden las pensiones en otros países, con datos de la Organización para la Cooperación y el Desarrollo Económicos (OCDE), Eurostat y la Comisión Europea y las definiciones de cada medida.',
     previsto: [
       'Gasto en pensiones sobre el PIB según la OCDE y según Eurostat, como medidas distintas mostradas lado a lado, por país y en su evolución (disponible).',
       'Edad normal de jubilación de la OCDE, actual y futura, y edad efectiva de salida del mercado laboral, con el contraste de la edad de la normativa española (disponible).',
@@ -216,12 +216,11 @@ export const SECCIONES = [
     titulo: 'Metodología',
     tituloNav: 'Metodología',
     resumen:
-      'Cómo se hace esta web: de dónde salen los datos, cómo se comprueban, qué significan la confianza y la revisión de los datos, qué son las lecturas del motor, qué modelos de proyección hay y qué límites tienen, y cómo reproducir el trabajo.',
+      'Cómo se hace esta web: de dónde salen los datos, cómo se comprueban, qué significan la confianza y la revisión de los datos, qué modelos de proyección hay y qué límites tienen, y cómo reproducir el trabajo.',
     previsto: [
       'De dónde salen los datos: fuentes, descarga, huella, fecha de descarga y confianza de cada dato, con el recuento actual (disponible).',
       'Cómo se comprueban: validaciones, pruebas de coherencia, contraste con una segunda fuente, discrepancias documentadas y casos de oro (disponible).',
       'Qué significan la confianza y la revisión actuarial, con el recuento actual, el calendario de las rondas de revisión y todas las afirmaciones pendientes (disponible).',
-      'Lecturas del motor: qué son, sus tres estados, el recuento y la lista completa, con enlaces a «Tu pensión» y a «Cómo se calcula» (disponible).',
       'Los modelos de proyección: qué responde cada uno, qué hipótesis usa, qué fiabilidad indica y qué límites declara, sin cifras de resultados (disponible).',
       'Neutralidad y verificación: la política y las pruebas que la comprueban (disponible).',
       'Qué no hace la web y cómo reproducir el trabajo: repositorio, comandos y extracción de datos (disponible).',

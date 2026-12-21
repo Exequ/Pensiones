@@ -88,9 +88,9 @@ export const ESQUEMAS: readonly Esquema[] = [
       },
       {
         id: 'actualizacion',
-        titulo: 'Se actualizan las bases con el IPC',
+        titulo: 'Se actualizan las bases según la inflación',
         texto: [
-          'Las bases de los meses más recientes se toman por su valor nominal. Las anteriores se actualizan con la evolución del Índice de Precios de Consumo (IPC) desde su mes hasta el mes de referencia, de modo que las bases antiguas se expresan en euros próximos a los del momento de la jubilación. Las bases de entrada que superan la base máxima de cotización de su mes se reducen a ella antes de actualizar, y el motor lo anota en sus avisos. Cómo se aplica exactamente el suelo del factor de actualización es una lectura abierta (véase «Lecturas que influyen»).',
+          'Las bases de los meses más recientes se toman por su valor nominal. Las anteriores se actualizan con la evolución del Índice de Precios de Consumo (IPC) desde su mes hasta el mes de referencia, de modo que las bases antiguas se expresan en euros próximos a los del momento de la jubilación. Las bases de entrada que superan la base máxima de cotización de su mes se reducen a ella antes de actualizar, y el motor lo anota en sus avisos. Cómo se aplica exactamente el suelo del factor de actualización es una interpretación de la norma que influye en el resultado (véase «Interpretaciones que influyen»).',
         ],
         normas: [N.a209, N.dt38],
         pasosMotor: ['periodo-calculo'],

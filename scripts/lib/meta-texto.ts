@@ -10,7 +10,7 @@
  *     «pendiente de revisar por el actuario», «nota interna», «se ha decidido», «hemos optado»…);
  *   - justificaciones defensivas («no hemos podido», «para no confundir», «conviene aclarar que»,
  *     «queremos dejar claro»).
- * Tratar de «tú» al lector («Tu pensión», «si cotizas…») sí está permitido: se dirige a cualquier visitante.
+ * Tratar de «tú» al lector («Calcula tu pensión», «si cotizas…») sí está permitido: se dirige a cualquier visitante.
  *
  * Dónde se aplica: el texto de todas las rutas renderizadas (`src/app/voz-rutas.test.tsx`), los literales
  * de texto de `src/` y los contenidos JSON que alimentan las páginas (`scripts/meta-texto.test.ts`).

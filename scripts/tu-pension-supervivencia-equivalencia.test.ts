@@ -1,6 +1,6 @@
 // @vitest-environment node
 /**
- * Fase 3-C2, paso 5: el mapeador de viudedad y orfandad de «Tu pensión» (formulario → entrada), con la
+ * Fase 3-C2, paso 5: el mapeador de viudedad y orfandad de «Calcula tu pensión» (formulario → entrada), con la
  * llamada a la fachada, da el mismo resultado que la llamada directa al motor (±0,01) y el que se ha
  * calculado a mano en los casos de oro de supervivencia
  * (`src/engine/supervivencia/casos-oro-supervivencia.test.ts`, «derivados de la norma»).
@@ -203,7 +203,7 @@ const CASOS: readonly Caso[] = [
   },
 ];
 
-describe('«Tu pensión» (viudedad y orfandad) equivale al motor y a las cuentas a mano de los casos de oro', () => {
+describe('«Calcula tu pensión» (viudedad y orfandad) equivale al motor y a las cuentas a mano de los casos de oro', () => {
   for (const c of CASOS) {
     it(`${c.id}: ${c.cuenta}`, () => {
       const mapeo = formularioAEntradaSupervivencia(c.formulario, c.quien, catalogo);

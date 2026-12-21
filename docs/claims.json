@@ -4154,7 +4154,7 @@
     {
       "id": "web-tu-pension-base-sugerida",
       "texto": "El simulador propone como base mensual inicial la base media de cotización por contingencias comunes del Régimen General en el último año completo de la serie (media ponderada por cotizantes); es una referencia de los datos, no la base de la persona.",
-      "ubicacion": "Página «Tu pensión» (Fase 3-A)",
+      "ubicacion": "Página «Calcula tu pensión» (Fase 3-A)",
       "datos": ["macro/salario-medio-definiciones.json#base-media-cotizacion-rg-ambos"],
       "fuentes": [
         {
@@ -4173,7 +4173,7 @@
     {
       "id": "web-tu-pension-ipc-supuesto",
       "texto": "El IPC anual supuesto por defecto es el supuesto de inflación del escenario base de «Pensions at a Glance 2025» (OCDE); es un supuesto de cálculo y no una previsión de inflación para España.",
-      "ubicacion": "Página «Tu pensión» (Fase 3-A)",
+      "ubicacion": "Página «Calcula tu pensión» (Fase 3-A)",
       "datos": ["internacional/ocde-supuestos-reposicion.json#ocde-pag-2025-inflacion-base"],
       "fuentes": [
         {
@@ -4189,7 +4189,7 @@
     {
       "id": "web-tu-pension-actualizacion-ipc",
       "texto": "En el cálculo de la base reguladora, los meses más recientes entran por su valor nominal y las bases anteriores se actualizan con el IPC hasta el mes de referencia que fija la norma (art. 209.1 TRLGSS).",
-      "ubicacion": "Página «Tu pensión» (Fase 3-A)",
+      "ubicacion": "Página «Calcula tu pensión» (Fase 3-A)",
       "datos": ["parametros/actualizacion-bases.json#2026-meses-nominales"],
       "fuentes": [
         {
@@ -4204,7 +4204,7 @@
     {
       "id": "web-tu-pension-lagunas",
       "texto": "Los meses sin base dentro del periodo de cálculo se integran con la base mínima de cotización: los primeros meses con laguna, contados desde la jubilación hacia atrás, al cien por cien y el resto a un porcentaje menor (art. 209.1.b TRLGSS).",
-      "ubicacion": "Página «Tu pensión» (Fase 3-A)",
+      "ubicacion": "Página «Calcula tu pensión» (Fase 3-A)",
       "datos": ["parametros/lagunas-integracion.json#2026-tramo1-meses"],
       "fuentes": [
         {
@@ -4219,7 +4219,7 @@
     {
       "id": "web-tu-pension-lagunas-reforzada",
       "texto": "Para las mujeres, la regla general aplica una integración de lagunas reforzada (DT 41.ª TRLGSS) cuando rige en el año de jubilación.",
-      "ubicacion": "Página «Tu pensión» (Fase 3-A)",
+      "ubicacion": "Página «Calcula tu pensión» (Fase 3-A)",
       "datos": ["parametros/lagunas-integracion-brecha-genero.json#2026-tramo-a-desde-mes"],
       "fuentes": [
         {
@@ -4234,7 +4234,7 @@
     {
       "id": "web-tu-pension-periodo-calculo",
       "texto": "La regla general toma las bases de mayor importe de una ventana de meses anteriores a la jubilación y descarta las más bajas; la opción de 25 años (DT 4.ª.7 TRLGSS) toma todas las bases de su ventana; se aplica la que da la base reguladora más alta.",
-      "ubicacion": "Página «Tu pensión» (Fase 3-A)",
+      "ubicacion": "Página «Calcula tu pensión» (Fase 3-A)",
       "datos": ["parametros/periodo-calculo-base-reguladora.json#2026"],
       "fuentes": [
         {
@@ -4250,7 +4250,7 @@
     {
       "id": "web-tu-pension-porcentaje",
       "texto": "El porcentaje de la base reguladora depende de los meses cotizados según una escala (art. 210.1 y DT 9.ª TRLGSS).",
-      "ubicacion": "Página «Tu pensión» (Fase 3-A)",
+      "ubicacion": "Página «Calcula tu pensión» (Fase 3-A)",
       "datos": ["parametros/escala-jubilacion-tramos.json#2013-tramo1-pct"],
       "fuentes": [
         {
@@ -4265,7 +4265,7 @@
     {
       "id": "web-tu-pension-pension-maxima",
       "texto": "La pensión inicial está limitada por una cuantía máxima anual (art. 57 TRLGSS).",
-      "ubicacion": "Página «Tu pensión» (Fase 3-A)",
+      "ubicacion": "Página «Calcula tu pensión» (Fase 3-A)",
       "datos": ["parametros/pension-maxima.json#2026"],
       "fuentes": [
         {
@@ -4281,7 +4281,7 @@
     {
       "id": "web-tu-pension-minimos",
       "texto": "El complemento a mínimos eleva la pensión contributiva hasta la cuantía mínima de su clase cuando se cumplen las condiciones (art. 59 TRLGSS).",
-      "ubicacion": "Página «Tu pensión» (Fase 3-A)",
+      "ubicacion": "Página «Calcula tu pensión» (Fase 3-A)",
       "datos": ["parametros/pension-minima-jubilacion.json#2026-jub65-unipersonal"],
       "fuentes": [
         {
@@ -4297,7 +4297,7 @@
     {
       "id": "web-tu-pension-hijos",
       "texto": "El complemento por hijos se suma a la pensión y no cuenta para el límite de pensión máxima; el simulador lo aplica a las mujeres.",
-      "ubicacion": "Página «Tu pensión» (Fase 3-A)",
+      "ubicacion": "Página «Calcula tu pensión» (Fase 3-A)",
       "datos": ["parametros/complemento-brecha-genero-reglas.json#computa-limite-pension-maxima"],
       "fuentes": [
         {
@@ -4312,7 +4312,7 @@
     {
       "id": "web-tu-pension-carencia-edad",
       "texto": "La jubilación ordinaria exige un periodo mínimo de cotización y una edad ordinaria que depende de los meses cotizados (art. 205 TRLGSS).",
-      "ubicacion": "Página «Tu pensión» (Fase 3-A)",
+      "ubicacion": "Página «Calcula tu pensión» (Fase 3-A)",
       "datos": ["parametros/carencia-jubilacion.json#2026"],
       "fuentes": [
         {
@@ -4328,7 +4328,7 @@
     {
       "id": "web-tu-pension-tramos-base-maxima",
       "texto": "La base de cotización de cada mes está limitada por la base máxima de cotización del Régimen General de ese año, y la base mínima de cada año es la que sirve de referencia para integrar las lagunas.",
-      "ubicacion": "Página «Tu pensión», carrera por tramos (Fase 3-B1)",
+      "ubicacion": "Página «Calcula tu pensión», carrera por tramos (Fase 3-B1)",
       "datos": ["parametros/base-maxima-rg.json#2026", "parametros/base-minima-rg.json#2026"],
       "fuentes": [
         {
@@ -4344,7 +4344,7 @@
     {
       "id": "web-tu-pension-tramos-definiciones-salario",
       "texto": "Las definiciones de salario medio (base media de cotización, salario medio bruto, coste salarial y remuneración por asalariado) difieren en ámbito y concepto y no son intercambiables.",
-      "ubicacion": "Página «Tu pensión», referencias de base de los tramos (Fase 3-B1)",
+      "ubicacion": "Página «Calcula tu pensión», referencias de base de los tramos (Fase 3-B1)",
       "datos": [
         "macro/salario-medio-definiciones.json#base-media-cotizacion-rg-ambos",
         "macro/salario-medio-definiciones.json#eaes-ambos",
@@ -4382,8 +4382,8 @@
     },
     {
       "id": "web-tu-pension-lecturas-incrementos-maximos",
-      "texto": "La base máxima de cotización y el límite de la pensión máxima tienen un incremento adicional anual sobre la revalorización fijado por la norma (disposiciones transitorias 38.ª y 39.ª del TRLGSS); cómo se aplican esos incrementos año a año es una lectura abierta que el simulador deja elegir.",
-      "ubicacion": "Página «Tu pensión», selector de lecturas (Fase 3-B2)",
+      "texto": "La base máxima de cotización y el límite de la pensión máxima tienen un incremento adicional anual sobre la revalorización fijado por la norma (disposiciones transitorias 38.ª y 39.ª del TRLGSS); cómo se aplican esos incrementos año a año admite más de una interpretación y el cálculo aplica la indicada por defecto.",
+      "ubicacion": "Página «Calcula tu pensión», interpretaciones junto al resultado (Fase 3-B2; hasta la fase RV3, selector de lecturas)",
       "datos": [
         "parametros/base-maxima-incremento-futuro.json#2050",
         "parametros/pension-maxima-incremento-futuro.json#2050"
@@ -4400,8 +4400,8 @@
     },
     {
       "id": "web-tu-pension-lecturas-indice-precios",
-      "texto": "El cálculo usa por defecto el índice de precios al consumo mensual (índice general nacional) que publica el INE para actualizar las bases; las alternativas del selector parten de las medias anuales de ese índice.",
-      "ubicacion": "Página «Tu pensión», selector de lecturas (Fase 3-B2)",
+      "texto": "El cálculo usa por defecto el índice de precios al consumo mensual (índice general nacional) que publica el INE para actualizar las bases; las interpretaciones alternativas parten de las medias anuales de ese índice.",
+      "ubicacion": "Página «Calcula tu pensión», interpretaciones junto al resultado (Fase 3-B2; hasta la fase RV3, selector de lecturas)",
       "datos": ["parametros/ipc-indice-mensual.json#1992-01"],
       "fuentes": [
         {
@@ -4416,8 +4416,8 @@
     },
     {
       "id": "web-tu-pension-lecturas-demora",
-      "texto": "El complemento por jubilación demorada se calcula por fracciones de año completas de demora, y las fracciones superiores a un mínimo de meses se computan desde el segundo año completo; desde cuándo cuentan esas fracciones es una lectura abierta que el simulador deja elegir (art. 210.2 TRLGSS).",
-      "ubicacion": "Página «Tu pensión», selector de lecturas (Fase 3-B2)",
+      "texto": "El complemento por jubilación demorada se calcula por fracciones de año completas de demora, y las fracciones superiores a un mínimo de meses se computan desde el segundo año completo; desde cuándo cuentan esas fracciones admite más de una interpretación y el cálculo aplica la indicada por defecto (art. 210.2 TRLGSS).",
+      "ubicacion": "Página «Calcula tu pensión», interpretaciones junto al resultado (Fase 3-B2; hasta la fase RV3, selector de lecturas)",
       "datos": ["parametros/jubilacion-demora-reglas.json#fraccion-minima-meses"],
       "fuentes": [
         {
@@ -4432,7 +4432,7 @@
     {
       "id": "web-tu-pension-incapacidad-grados",
       "texto": "Los grados de incapacidad permanente que calcula el simulador son parcial, total, absoluta y gran incapacidad, con las definiciones de la disposición transitoria vigésima sexta del texto refundido de la Ley General de la Seguridad Social, que rigen mientras no haya una lista reglamentaria de enfermedades.",
-      "ubicacion": "Página «Tu pensión», incapacidad permanente (Fase 3-C1)",
+      "ubicacion": "Página «Calcula tu pensión», incapacidad permanente (Fase 3-C1)",
       "datos": [
         "parametros/incapacidad-permanente-reglas.json#grado-parcial",
         "parametros/incapacidad-permanente-reglas.json#grado-total",
@@ -4453,7 +4453,7 @@
     {
       "id": "web-tu-pension-incapacidad-parcial",
       "texto": "La incapacidad permanente parcial no da una pensión periódica sino una cantidad a tanto alzado, igual a un número fijo de mensualidades de la base reguladora de la incapacidad temporal (art. 196.1 TRLGSS y art. 9 del Decreto 1646/1972).",
-      "ubicacion": "Página «Tu pensión», incapacidad permanente (Fase 3-C1)",
+      "ubicacion": "Página «Calcula tu pensión», incapacidad permanente (Fase 3-C1)",
       "datos": [
         "parametros/incapacidad-permanente-reglas.json#parcial-mensualidades",
         "parametros/incapacidad-permanente-reglas.json#parcial-tanto-alzado"
@@ -4476,7 +4476,7 @@
     {
       "id": "web-tu-pension-incapacidad-sin-alta",
       "texto": "Sin alta o situación asimilada, la ley solo reconoce la incapacidad permanente absoluta y la gran incapacidad por contingencias comunes, con un periodo mínimo de cotización propio (art. 195.4 TRLGSS).",
-      "ubicacion": "Página «Tu pensión», incapacidad permanente (Fase 3-C1)",
+      "ubicacion": "Página «Calcula tu pensión», incapacidad permanente (Fase 3-C1)",
       "datos": ["parametros/incapacidad-permanente-reglas.json#carencia-sin-alta-meses"],
       "fuentes": [
         {
@@ -4491,7 +4491,7 @@
     {
       "id": "web-tu-pension-incapacidad-trabajo",
       "texto": "La pensión de incapacidad total es compatible con el salario de un trabajo en funciones distintas de las de la profesión habitual; en la absoluta y en la gran incapacidad, desde la fecha que fija la norma, el pago se suspende mientras se trabaja, salvo el complemento de gran incapacidad (art. 198 TRLGSS).",
-      "ubicacion": "Página «Tu pensión», incapacidad permanente (Fase 3-C1)",
+      "ubicacion": "Página «Calcula tu pensión», incapacidad permanente (Fase 3-C1)",
       "datos": [
         "parametros/incapacidad-permanente-reglas.json#compatibilidad-total-salario",
         "parametros/incapacidad-permanente-reglas.json#compatibilidad-absoluta-suspension-desde",
@@ -4510,7 +4510,7 @@
     {
       "id": "web-tu-pension-incapacidad-profesionales",
       "texto": "En el accidente de trabajo y la enfermedad profesional, la base reguladora se calcula con el salario real según el reglamento de 1969; el simulador no la calcula porque la carrera de cotización no recoge esos conceptos, y por eso pide la base reguladora ya calculada (la de la resolución o la que la persona haya calculado por su cuenta).",
-      "ubicacion": "Página «Tu pensión», incapacidad permanente (Fase 3-C1; formulario de la base reguladora, ajustes actuariales 1)",
+      "ubicacion": "Página «Calcula tu pensión», incapacidad permanente (Fase 3-C1; formulario de la base reguladora, ajustes actuariales 1)",
       "datos": ["parametros/incapacidad-permanente-reglas.json#br-profesional-salario-real"],
       "fuentes": [
         {
@@ -4525,7 +4525,7 @@
     {
       "id": "web-tu-pension-incapacidad-grado-organismo",
       "texto": "El grado de incapacidad permanente lo reconoce el organismo competente: el Instituto Nacional de la Seguridad Social declara la situación de incapacidad permanente (art. 200.1 TRLGSS) y la clasificación en grados depende del porcentaje de reducción de la capacidad de trabajo (art. 194 TRLGSS), que solo se aplica desde que se apruebe la lista reglamentaria de enfermedades; mientras tanto rigen las definiciones de la disposición transitoria vigésima sexta.",
-      "ubicacion": "Página «Tu pensión», aviso de la incapacidad permanente (Fase 3-C1; claim registrado en los ajustes actuariales 1)",
+      "ubicacion": "Página «Calcula tu pensión», aviso de la incapacidad permanente (Fase 3-C1; claim registrado en los ajustes actuariales 1)",
       "datos": ["parametros/incapacidad-permanente-reglas.json#grados-aplicables-hasta-desarrollo"],
       "fuentes": [
         {
@@ -6220,7 +6220,7 @@
     {
       "id": "web-tu-pension-supervivencia-base-reguladora",
       "texto": "La base reguladora de la viudedad y de la orfandad es la de la persona fallecida: los meses que se eligen, el periodo en el que se eligen y el divisor los fija la norma (art. 228 del texto refundido de la Ley General de la Seguridad Social y art. 7 del Decreto 1646/1972); si la persona fallecida cobraba una pensión de jubilación o de incapacidad permanente, se parte de la base reguladora de esa pensión con las revalorizaciones generales posteriores (art. 7.3 del Decreto 1646/1972).",
-      "ubicacion": "Página «Tu pensión», viudedad y orfandad (Fase 3-C2)",
+      "ubicacion": "Página «Calcula tu pensión», viudedad y orfandad (Fase 3-C2)",
       "datos": [
         "parametros/supervivencia-reglas.json#br-meses",
         "parametros/supervivencia-reglas.json#br-ventana-meses",
@@ -6241,7 +6241,7 @@
     {
       "id": "web-tu-pension-supervivencia-periodo-previo",
       "texto": "Con la persona fallecida en alta o en situación asimilada se exigen días cotizados en los últimos años anteriores al fallecimiento; sin alta, un periodo mínimo de cotización a lo largo de la vida laboral; y la muerte por accidente o enfermedad profesional exime del periodo previo en la viudedad (art. 219.1 del texto refundido de la Ley General de la Seguridad Social).",
-      "ubicacion": "Página «Tu pensión», viudedad y orfandad (Fase 3-C2)",
+      "ubicacion": "Página «Calcula tu pensión», viudedad y orfandad (Fase 3-C2)",
       "datos": [
         "parametros/supervivencia-reglas.json#carencia-alta-dias",
         "parametros/supervivencia-reglas.json#carencia-alta-ventana-meses",
@@ -6261,7 +6261,7 @@
     {
       "id": "web-tu-pension-supervivencia-separados",
       "texto": "Las personas separadas o divorciadas solo tienen derecho a la viudedad si eran acreedoras de una pensión compensatoria que se extingue con la muerte (o si eran víctimas de violencia de género sin pensión compensatoria) y no han contraído un nuevo vínculo; la pensión no puede superar la compensatoria (art. 220.1 del texto refundido de la Ley General de la Seguridad Social); y si hay varios beneficiarios, se reparte en proporción al tiempo vivido con el causante, con el porcentaje garantizado al cónyuge o pareja superviviente que fija la norma (art. 220.2).",
-      "ubicacion": "Página «Tu pensión», viudedad y orfandad (Fase 3-C2)",
+      "ubicacion": "Página «Calcula tu pensión», viudedad y orfandad (Fase 3-C2)",
       "datos": [
         "parametros/supervivencia-reglas.json#divorcio-requiere-compensatoria",
         "parametros/supervivencia-reglas.json#divorcio-limite-compensatoria",
@@ -6282,7 +6282,7 @@
     {
       "id": "web-tu-pension-supervivencia-pareja-hecho",
       "texto": "La viudedad de las parejas de hecho exige una convivencia estable e ininterrumpida de una duración mínima y la inscripción o el documento público con una antelación mínima al fallecimiento; con hijos en común, la redacción vigente hasta el 20 de octubre de 2026 solo exige la inscripción con esa antelación y la redacción que entra en vigor el 21 de octubre de 2026 exige una convivencia mínima menor y no exige la inscripción; sin la inscripción de la antelación exigida, la ley solo reconoce la prestación temporal de viudedad (arts. 221 y 222 del texto refundido de la Ley General de la Seguridad Social).",
-      "ubicacion": "Página «Tu pensión», viudedad y orfandad (Fase 3-C2)",
+      "ubicacion": "Página «Calcula tu pensión», viudedad y orfandad (Fase 3-C2)",
       "datos": [
         "parametros/supervivencia-reglas.json#pareja-convivencia-meses",
         "parametros/supervivencia-reglas.json#pareja-registro-antelacion-meses",
@@ -6304,7 +6304,7 @@
     {
       "id": "web-tu-pension-supervivencia-redaccion-anterior",
       "texto": "El artículo del texto refundido de la Ley General de la Seguridad Social sobre la viudedad de las parejas de hecho tuvo antes de la primera redacción que recoge el simulador otra redacción, distinta, con requisitos propios; el simulador calcula la viudedad y la orfandad solo para hechos causantes desde esa primera redacción comprobada y no aplica otras redacciones ni las sustituye por estimaciones.",
-      "ubicacion": "Página «Tu pensión», viudedad y orfandad (Fase 3-C2)",
+      "ubicacion": "Página «Calcula tu pensión», viudedad y orfandad (Fase 3-C2)",
       "datos": ["parametros/supervivencia-reglas.json#pareja-convivencia-meses"],
       "fuentes": [
         {
@@ -6319,7 +6319,7 @@
     {
       "id": "web-tu-pension-supervivencia-porcentajes",
       "texto": "El porcentaje de la base reguladora de la viudedad es el general; es mayor para quien tiene la edad que fija la ley, no tiene otra pensión pública ni rentas del trabajo y tiene rentas del capital por debajo del límite (art. 3 del Real Decreto 900/2018); y es mayor con cargas familiares (convivir con hijos menores de una edad que fija la norma, o incapacitados, o con menores acogidos) si se cumplen los límites de renta y la pensión es la principal fuente de ingresos (art. 31.2 del Decreto 3158/1966), con una reducción si se supera el límite de rendimientos.",
-      "ubicacion": "Página «Tu pensión», viudedad y orfandad (Fase 3-C2)",
+      "ubicacion": "Página «Calcula tu pensión», viudedad y orfandad (Fase 3-C2)",
       "datos": [
         "parametros/supervivencia-reglas.json#viudedad-pct",
         "parametros/supervivencia-reglas.json#viudedad-65-pct",
@@ -6350,7 +6350,7 @@
     {
       "id": "web-tu-pension-supervivencia-orfandad",
       "texto": "La pensión de orfandad se reconoce a los hijos de la persona fallecida menores de una edad que fija la ley, o sin límite de edad si están incapacitados para el trabajo; hasta una edad mayor si no trabajan o sus ingresos del trabajo son inferiores al salario mínimo interprofesional anual (art. 224 del texto refundido de la Ley General de la Seguridad Social); y es un porcentaje de la base reguladora por cada huérfano (art. 36 del Decreto 3158/1966).",
-      "ubicacion": "Página «Tu pensión», viudedad y orfandad (Fase 3-C2)",
+      "ubicacion": "Página «Calcula tu pensión», viudedad y orfandad (Fase 3-C2)",
       "datos": [
         "parametros/supervivencia-reglas.json#orfandad-edad-limite-meses",
         "parametros/supervivencia-reglas.json#orfandad-edad-ampliada-meses",
@@ -6380,7 +6380,7 @@
     {
       "id": "web-tu-pension-supervivencia-orfandad-absoluta",
       "texto": "En la orfandad absoluta la pensión se incrementa con un porcentaje de la base reguladora que se reparte a partes iguales entre los huérfanos con derecho; si hay viudedad, el incremento es el porcentaje de viudedad que no se ha asignado (art. 38 del Decreto 3158/1966).",
-      "ubicacion": "Página «Tu pensión», viudedad y orfandad (Fase 3-C2)",
+      "ubicacion": "Página «Calcula tu pensión», viudedad y orfandad (Fase 3-C2)",
       "datos": [
         "parametros/supervivencia-reglas.json#orfandad-absoluta-incremento-pct",
         "parametros/supervivencia-reglas.json#orfandad-absoluta-porcentaje-no-asignado",
@@ -6399,7 +6399,7 @@
     {
       "id": "web-tu-pension-supervivencia-limite-conjunto",
       "texto": "La suma de las pensiones de viudedad y de orfandad de un mismo causante no puede superar la base reguladora, con la excepción de la norma cuando la viudedad supera el porcentaje general y hay varias orfandades (art. 229 del texto refundido de la Ley General de la Seguridad Social); la forma de aplicar la reducción es una lectura abierta del simulador.",
-      "ubicacion": "Página «Tu pensión», viudedad y orfandad (Fase 3-C2)",
+      "ubicacion": "Página «Calcula tu pensión», viudedad y orfandad (Fase 3-C2)",
       "datos": [
         "parametros/supervivencia-reglas.json#limite-conjunto-pct-br",
         "parametros/supervivencia-reglas.json#limite-excepcion-viudedad-umbral-pct",
@@ -6419,7 +6419,7 @@
     {
       "id": "web-tu-pension-supervivencia-complemento-hijos",
       "texto": "El complemento para la reducción de la brecha de género se reconoce en la viudedad a las mujeres con hijos y, en el caso de los hombres, solo si algún hijo en común tiene derecho a la pensión de orfandad; es uno por hijo y no se cobra dos veces con distintas pensiones (art. 60 del texto refundido de la Ley General de la Seguridad Social).",
-      "ubicacion": "Página «Tu pensión», viudedad y orfandad (Fase 3-C2)",
+      "ubicacion": "Página «Calcula tu pensión», viudedad y orfandad (Fase 3-C2)",
       "datos": [
         "parametros/supervivencia-reglas.json#brecha-incluye-viudedad",
         "parametros/supervivencia-reglas.json#brecha-hombre-viudedad-con-orfandad",
@@ -10449,7 +10449,7 @@
     {
       "id": "web-tu-pension-modalidad-coeficientes-anticipada",
       "texto": "En la jubilación anticipada por causa no imputable a la persona trabajadora (art. 207.2 del texto refundido de la Ley General de la Seguridad Social) y en la voluntaria (art. 208.2), la pensión se reduce, por cada mes o fracción de mes que falte para la edad legal de jubilación, con un coeficiente que depende de los meses de anticipación y del periodo de cotización acreditado.",
-      "ubicacion": "Página «Tu pensión», jubilación anticipada y demorada (Fase RS)",
+      "ubicacion": "Página «Calcula tu pensión», jubilación anticipada y demorada (Fase RS)",
       "datos": [
         "parametros/jubilacion-coeficientes-involuntaria.json#t1-48",
         "parametros/jubilacion-coeficientes-voluntaria.json#t1-24"
@@ -10467,7 +10467,7 @@
     {
       "id": "web-tu-pension-modalidad-requisitos-anticipada",
       "texto": "La jubilación anticipada por causa no imputable exige tener cumplida una edad inferior en cuatro años, como máximo, a la ordinaria, seis meses de inscripción como demandante de empleo y 33 años de cotización efectiva (art. 207.1 del texto refundido de la Ley General de la Seguridad Social); la voluntaria, dos años como máximo de adelanto y 35 años de cotización efectiva (art. 208.1).",
-      "ubicacion": "Página «Tu pensión», jubilación anticipada y demorada (Fase RS)",
+      "ubicacion": "Página «Calcula tu pensión», jubilación anticipada y demorada (Fase RS)",
       "datos": [
         "parametros/jubilacion-anticipada-reglas.json#involuntaria-anticipo-maximo-meses",
         "parametros/jubilacion-anticipada-reglas.json#involuntaria-demandante-empleo-meses",
@@ -10488,7 +10488,7 @@
     {
       "id": "web-tu-pension-modalidad-tope-anticipada-involuntaria",
       "texto": "En la jubilación anticipada por causa no imputable, una vez aplicados los coeficientes reductores, la pensión no puede superar el tope máximo reducido en un 0,50 % por cada trimestre o fracción de anticipación (art. 210.4 del texto refundido de la Ley General de la Seguridad Social).",
-      "ubicacion": "Página «Tu pensión», jubilación anticipada y demorada (Fase RS)",
+      "ubicacion": "Página «Calcula tu pensión», jubilación anticipada y demorada (Fase RS)",
       "datos": [
         "parametros/jubilacion-anticipada-reglas.json#involuntaria-tope-pension-pct-trimestre"
       ],
@@ -10505,7 +10505,7 @@
     {
       "id": "web-tu-pension-modalidad-porcentaje-adicional-demora",
       "texto": "Quien accede a la jubilación a una edad superior a la ordinaria, con el periodo mínimo de cotización reunido a esa edad, recibe un porcentaje adicional de un 4 % por cada año completo cotizado desde que cumplió la edad ordinaria, y un 2 % adicional por un periodo superior a seis meses e inferior a un año a partir del segundo año completo de demora (art. 210.2.a del texto refundido de la Ley General de la Seguridad Social).",
-      "ubicacion": "Página «Tu pensión», jubilación anticipada y demorada (Fase RS)",
+      "ubicacion": "Página «Calcula tu pensión», jubilación anticipada y demorada (Fase RS)",
       "datos": [
         "parametros/jubilacion-demora-reglas.json#porcentaje-adicional-anual",
         "parametros/jubilacion-demora-reglas.json#porcentaje-adicional-semestre"
@@ -10999,7 +10999,7 @@
     {
       "id": "web-tu-pension-parcial-sin-relevo",
       "texto": "La jubilación parcial sin contrato de relevo exige haber cumplido la edad ordinaria de jubilación y una reducción de la jornada de trabajo de entre el 25 % y el 75 %, referida a la jornada de una persona trabajadora a tiempo completo comparable (art. 215.1 del texto refundido de la Ley General de la Seguridad Social).",
-      "ubicacion": "Página «Tu pensión», jubilación parcial y demora con pago único (Fase RS2)",
+      "ubicacion": "Página «Calcula tu pensión», jubilación parcial y demora con pago único (Fase RS2)",
       "datos": [
         "parametros/jubilacion-anticipada-reglas.json#parcial-reduccion-jornada-minima-pct",
         "parametros/jubilacion-anticipada-reglas.json#parcial-reduccion-jornada-maxima-pct"
@@ -11017,7 +11017,7 @@
     {
       "id": "web-tu-pension-parcial-con-relevo",
       "texto": "La jubilación parcial con contrato de relevo permite acceder hasta tres años antes de la edad ordinaria (calculada como si se siguiera cotizando hasta ella) con 33 años de cotización, 25 si la discapacidad es igual o superior al 33 %, seis años de antigüedad en la empresa y una reducción de jornada de entre el 25 % y el 75 % (art. 215.2 del texto refundido de la Ley General de la Seguridad Social).",
-      "ubicacion": "Página «Tu pensión», jubilación parcial y demora con pago único (Fase RS2)",
+      "ubicacion": "Página «Calcula tu pensión», jubilación parcial y demora con pago único (Fase RS2)",
       "datos": [
         "parametros/jubilacion-anticipada-reglas.json#parcial-relevo-anticipo-maximo-meses",
         "parametros/jubilacion-anticipada-reglas.json#parcial-relevo-cotizacion-meses",
@@ -11037,7 +11037,7 @@
     {
       "id": "web-tu-pension-parcial-primer-anio",
       "texto": "Si el acceso a la jubilación parcial con relevo se anticipa más de dos años respecto de la edad ordinaria, la reducción de jornada del primer año se fija entre el 20 % y el 33 %; desde el segundo año las partes pueden alterarla dentro del margen general (art. 215.2.c) del texto refundido de la Ley General de la Seguridad Social).",
-      "ubicacion": "Página «Tu pensión», jubilación parcial y demora con pago único (Fase RS2)",
+      "ubicacion": "Página «Calcula tu pensión», jubilación parcial y demora con pago único (Fase RS2)",
       "datos": [
         "parametros/jubilacion-anticipada-reglas.json#parcial-primer-anio-reduccion-minima-pct",
         "parametros/jubilacion-anticipada-reglas.json#parcial-primer-anio-reduccion-maxima-pct",
@@ -11056,7 +11056,7 @@
     {
       "id": "web-tu-pension-parcial-cuantia",
       "texto": "La pensión de la jubilación parcial es el resultado de aplicar a la pensión de jubilación que correspondería con las normas generales el porcentaje de reducción de la jornada de trabajo, sin coeficientes reductores por edad (art. 12.1 del Real Decreto 1131/2002).",
-      "ubicacion": "Página «Tu pensión», jubilación parcial y demora con pago único (Fase RS2)",
+      "ubicacion": "Página «Calcula tu pensión», jubilación parcial y demora con pago único (Fase RS2)",
       "datos": [
         "parametros/jubilacion-anticipada-reglas.json#parcial-reduccion-jornada-minima-pct"
       ],
@@ -11073,7 +11073,7 @@
     {
       "id": "web-tu-pension-demora-tanto-alzado",
       "texto": "El complemento por demora puede cobrarse como una cantidad a tanto alzado, que se paga una sola vez y se calcula por cada año completo cotizado desde la edad ordinaria con una fórmula que depende de la pensión inicial anual y que aumenta un 10 % si se han cotizado al menos 44 años y 6 meses; a partir del segundo año completo, un periodo superior a seis meses e inferior a un año se computa con el factor 0,5 (art. 210.2.b del texto refundido de la Ley General de la Seguridad Social).",
-      "ubicacion": "Página «Tu pensión», jubilación parcial y demora con pago único (Fase RS2)",
+      "ubicacion": "Página «Calcula tu pensión», jubilación parcial y demora con pago único (Fase RS2)",
       "datos": [
         "parametros/jubilacion-demora-reglas.json#tanto-alzado-base-menos-44-6",
         "parametros/jubilacion-demora-reglas.json#tanto-alzado-base-44-6-o-mas",
@@ -11100,7 +11100,7 @@
     {
       "id": "web-tu-pension-demora-mixta",
       "texto": "La opción combinada del complemento por demora exige al menos dos años completos de cotización desde la edad ordinaria; con menos de nueve años, los años se dividen en dos partes iguales, una con porcentaje adicional y otra a tanto alzado, y con nueve o más, cinco años se cobran a tanto alzado y el resto con porcentaje adicional (art. 3 del Real Decreto 371/2023).",
-      "ubicacion": "Página «Tu pensión», jubilación parcial y demora con pago único (Fase RS2)",
+      "ubicacion": "Página «Calcula tu pensión», jubilación parcial y demora con pago único (Fase RS2)",
       "datos": [
         "parametros/jubilacion-demora-reglas.json#mixta-minimo-anios",
         "parametros/jubilacion-demora-reglas.json#mixta-tramo1-maximo-meses",
@@ -11121,7 +11121,7 @@
     {
       "id": "web-tu-pension-demora-eleccion",
       "texto": "La elección entre porcentaje adicional, cantidad a tanto alzado y combinación se hace una sola vez, al solicitar la pensión, y no puede modificarse después; si no se ejerce, se aplica el porcentaje adicional; el complemento no se aplica en la jubilación parcial (art. 210.2 del texto refundido de la Ley General de la Seguridad Social).",
-      "ubicacion": "Página «Tu pensión», jubilación parcial y demora con pago único (Fase RS2)",
+      "ubicacion": "Página «Calcula tu pensión», jubilación parcial y demora con pago único (Fase RS2)",
       "datos": ["parametros/jubilacion-demora-reglas.json#porcentaje-adicional-anual"],
       "fuentes": [
         {
@@ -11682,7 +11682,7 @@
     {
       "id": "web-tu-pension-activa-requisito",
       "texto": "La jubilación activa exige haber demorado al menos un año el acceso a la pensión de jubilación desde la edad ordinaria; si el periodo mínimo de cotización se reúne después de esa edad, el año se cuenta desde ese momento (art. 214.1 del texto refundido de la Ley General de la Seguridad Social).",
-      "ubicacion": "Página «Tu pensión», jubilación activa y flexible (Fase RS3)",
+      "ubicacion": "Página «Calcula tu pensión», jubilación activa y flexible (Fase RS3)",
       "datos": ["parametros/jubilacion-compatibilidad-reglas.json#activa-demora-minima-meses"],
       "fuentes": [
         {
@@ -11697,7 +11697,7 @@
     {
       "id": "web-tu-pension-activa-escala",
       "texto": "Con la jubilación activa se cobra un porcentaje de la pensión que depende de los años completos de demora: el 45 % con un año, el 55 % con dos, el 65 % con tres, el 80 % con cuatro y el 100 % con cinco o más (art. 214.2 del texto refundido de la Ley General de la Seguridad Social).",
-      "ubicacion": "Página «Tu pensión», jubilación activa y flexible (Fase RS3)",
+      "ubicacion": "Página «Calcula tu pensión», jubilación activa y flexible (Fase RS3)",
       "datos": [
         "parametros/jubilacion-compatibilidad-reglas.json#activa-pct-demora-1-anio",
         "parametros/jubilacion-compatibilidad-reglas.json#activa-pct-demora-2-anios",
@@ -11718,7 +11718,7 @@
     {
       "id": "web-tu-pension-activa-incremento",
       "texto": "El porcentaje de la jubilación activa se incrementa 5 puntos por cada 12 meses ininterrumpidos en esa situación, con el máximo del 100 % de la pensión (art. 214.2 del texto refundido de la Ley General de la Seguridad Social).",
-      "ubicacion": "Página «Tu pensión», jubilación activa y flexible (Fase RS3)",
+      "ubicacion": "Página «Calcula tu pensión», jubilación activa y flexible (Fase RS3)",
       "datos": [
         "parametros/jubilacion-compatibilidad-reglas.json#activa-incremento-puntos",
         "parametros/jubilacion-compatibilidad-reglas.json#activa-incremento-periodo-meses",
@@ -11737,7 +11737,7 @@
     {
       "id": "web-tu-pension-activa-cuenta-propia",
       "texto": "En el trabajo por cuenta propia con al menos una persona trabajadora por cuenta ajena contratada con carácter indefinido, la pensión compatible con el trabajo alcanza el 75 % cuando la demora ha sido de entre uno y tres años (art. 214.3 del texto refundido de la Ley General de la Seguridad Social).",
-      "ubicacion": "Página «Tu pensión», jubilación activa y flexible (Fase RS3)",
+      "ubicacion": "Página «Calcula tu pensión», jubilación activa y flexible (Fase RS3)",
       "datos": [
         "parametros/jubilacion-compatibilidad-reglas.json#activa-autonomo-pct",
         "parametros/jubilacion-compatibilidad-reglas.json#activa-autonomo-demora-minima-anios",
@@ -11757,7 +11757,7 @@
     {
       "id": "web-tu-pension-flexible-requisitos",
       "texto": "La jubilación flexible por cuenta ajena exige una jornada de entre el 33 % y el 80 % de la de una persona trabajadora a tiempo completo comparable; por cuenta propia, no haber estado de alta como persona trabajadora por cuenta propia en los tres años anteriores al hecho causante (art. 3 del Real Decreto 416/2026).",
-      "ubicacion": "Página «Tu pensión», jubilación activa y flexible (Fase RS3)",
+      "ubicacion": "Página «Calcula tu pensión», jubilación activa y flexible (Fase RS3)",
       "datos": [
         "parametros/jubilacion-compatibilidad-reglas.json#flexible-jornada-minima-pct",
         "parametros/jubilacion-compatibilidad-reglas.json#flexible-jornada-maxima-pct",
@@ -11776,7 +11776,7 @@
     {
       "id": "web-tu-pension-flexible-cuantia",
       "texto": "En la jubilación flexible por cuenta ajena la pensión se reduce en proporción inversa a la reducción de jornada; si la actividad empieza por primera vez al menos seis meses después del hecho causante, se añade el 25 % de la pensión previa con jornada del 55 % al 80 %, o el 15 % con jornada del 33 % a menos del 55 % (art. 4 del Real Decreto 416/2026).",
-      "ubicacion": "Página «Tu pensión», jubilación activa y flexible (Fase RS3)",
+      "ubicacion": "Página «Calcula tu pensión», jubilación activa y flexible (Fase RS3)",
       "datos": [
         "parametros/jubilacion-compatibilidad-reglas.json#flexible-incremento-desde-meses",
         "parametros/jubilacion-compatibilidad-reglas.json#flexible-incremento-alto-pct",
@@ -11796,7 +11796,7 @@
     {
       "id": "web-tu-pension-flexible-cuenta-propia",
       "texto": "En la jubilación flexible por cuenta propia la pensión que se percibe es el 25 % (art. 4.3 del Real Decreto 416/2026).",
-      "ubicacion": "Página «Tu pensión», jubilación activa y flexible (Fase RS3)",
+      "ubicacion": "Página «Calcula tu pensión», jubilación activa y flexible (Fase RS3)",
       "datos": ["parametros/jubilacion-compatibilidad-reglas.json#flexible-autonomo-pct"],
       "fuentes": [
         {
@@ -11811,7 +11811,7 @@
     {
       "id": "web-tu-pension-flexible-vigencia",
       "texto": "El Real Decreto 416/2026 regula la jubilación flexible desde el 28 de agosto de 2026, tres meses después de su publicación, y deroga el Real Decreto 1132/2002; las pensiones de jubilación flexible iniciadas antes se rigen por la normativa anterior (disposiciones transitoria y derogatoria únicas y disposición final cuarta del Real Decreto 416/2026).",
-      "ubicacion": "Página «Tu pensión», jubilación activa y flexible (Fase RS3)",
+      "ubicacion": "Página «Calcula tu pensión», jubilación activa y flexible (Fase RS3)",
       "datos": ["parametros/jubilacion-compatibilidad-reglas.json#flexible-vigencia-desde"],
       "fuentes": [
         {

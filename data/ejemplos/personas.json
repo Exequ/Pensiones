@@ -1,7 +1,7 @@
 {
   "tipo": "personas",
   "id": "personas-ejemplo",
-  "title": "Personas-ejemplo de «Tu pensión» (ilustrativas)",
+  "title": "Personas-ejemplo de «Calcula tu pensión» (ilustrativas)",
   "description": "Perfiles ilustrativos para rellenar la carrera por tramos del simulador. No son estadísticas ni casos reales: la edad de inicio y las duraciones son convenciones de la ilustración (elaboración propia, confianza baja). Las bases no se escriben aquí: cada tramo se refiere a una serie de /data (base mínima, media o máxima de cotización) y se rellena con los valores de esa serie para las fechas de la persona que usa el simulador.",
   "personas": [
     {

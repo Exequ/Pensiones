@@ -1,5 +1,5 @@
 /**
- * Enlace compartible de «Tu pensión» (Fase 3-B2). Lógica pura, sin React ni DOM.
+ * Enlace compartible de «Calcula tu pensión» (Fase 3-B2). Lógica pura, sin React ni DOM.
  *
  * La web usa HashRouter: el estado de la simulación va en los parámetros de la parte de hash de la
  * URL (`#/tu-pension?v=1&nac=1961-11&…`), nunca en el servidor: todo es local y el enlace es la única

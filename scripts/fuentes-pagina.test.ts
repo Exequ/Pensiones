@@ -74,7 +74,7 @@ describe('catálogo de la página «Fuentes»', () => {
     const porPagina = ficherosDeDatosPorPagina(RAIZ);
     expect(porPagina.get('hucha')?.has('data/sistema/fondo-reserva-series.json')).toBe(true);
     expect(porPagina.get('reformas')?.has('data/normativa/cronologia.json')).toBe(true);
-    expect(paginasDeUbicacion('Página «Tu pensión» (Fase 3-A)')).toEqual(['tu-pension']);
+    expect(paginasDeUbicacion('Página «Calcula tu pensión» (Fase 3-A)')).toEqual(['tu-pension']);
   });
 
   it('la tabla de organismos tiene ids únicos, nombres y expresiones válidas', () => {

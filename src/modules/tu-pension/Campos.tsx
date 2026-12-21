@@ -1,4 +1,4 @@
-/** Campos de formulario compartidos por «Tu pensión»: mes, texto, sí o no y error de grupo. */
+/** Campos de formulario compartidos por «Calcula tu pensión»: mes, texto, sí o no y error de grupo. */
 import { Field } from '../../components/Field';
 import { SegmentedPills } from '../../components/SegmentedPills';
 import { MESES } from './textos';

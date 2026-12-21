@@ -19,7 +19,7 @@ interface CasoGrafico {
   readonly titulo: RegExp;
   /** Si el gráfico lleva «Cómo leerlo». */
   readonly comoLeerlo: boolean;
-  /** Pasos previos para que el gráfico se pinte (p. ej., calcular en «Tu pensión»). */
+  /** Pasos previos para que el gráfico se pinte (p. ej., calcular en «Calcula tu pensión»). */
   readonly preparar?: (page: Page) => Promise<void>;
 }
 

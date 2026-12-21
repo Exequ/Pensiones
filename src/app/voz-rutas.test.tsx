@@ -28,7 +28,7 @@ afterEach(() => {
 });
 
 /**
- * Jubilación anticipada y demorada de «Tu pensión» (Fase RS): enlaces que calculan el resultado, con
+ * Jubilación anticipada y demorada de «Calcula tu pensión» (Fase RS): enlaces que calculan el resultado, con
  * su bloque de modalidad, el gráfico por edad y los desplegables.
  */
 const ENLACES_MODALIDAD: readonly string[] = (
@@ -53,7 +53,7 @@ const ENLACES_MODALIDAD: readonly string[] = (
     })}`,
 );
 
-/** Rutas de la web, con las tres variantes de «Tu pensión» (p=inc, p=viu, p=orf). */
+/** Rutas de la web, con las tres variantes de «Calcula tu pensión» (p=inc, p=viu, p=orf). */
 const RUTAS: readonly string[] = [
   '/',
   ...SECCIONES.map((s) => `/${s.slug}`),

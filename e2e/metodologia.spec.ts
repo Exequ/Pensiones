@@ -86,17 +86,16 @@ test.describe('página «Metodología»', () => {
     }
   });
 
-  test('todas las lecturas, todos los modelos y todas las afirmaciones pendientes están a la vista', async ({
+  test('todos los modelos y todas las afirmaciones pendientes están a la vista', async ({
     page,
   }) => {
     await abrirPagina(page);
     const tabla = (titulo: string) =>
       page.locator('table', { has: page.locator(`caption:text-is("${titulo}")`) });
-    await expect(
-      tabla('Lecturas abiertas del motor, con su estado y su valor por defecto').locator(
-        'tbody tr',
-      ),
-    ).toHaveCount(recuentos.lecturas.total);
+    // Fase RV3: sin tabla de lecturas ni estados.
+    await expect(page.locator('caption', { hasText: 'Lecturas abiertas del motor' })).toHaveCount(
+      0,
+    );
     await expect(page.locator('article.met-modelo')).toHaveCount(recuentos.modelos.length);
     await expect(
       tabla('Afirmaciones con revisión actuarial pendiente').locator('tbody tr'),
@@ -109,13 +108,9 @@ test.describe('página «Metodología»', () => {
     }
   });
 
-  test('los enlaces a «Tu pensión» y «Cómo se calcula» llevan a esas páginas', async ({ page }) => {
+  test('el enlace a «Cómo se calcula» lleva a esa página', async ({ page }) => {
     await abrirPagina(page);
-    await page.locator('#met-lecturas').getByRole('link', { name: 'Tu pensión' }).click();
-    await expect(page).toHaveURL(/#\/tu-pension$/);
-    await page.goBack();
-    await esperarPagina(page);
-    await page.locator('#met-lecturas').getByRole('link', { name: 'Cómo se calcula' }).click();
+    await page.locator('#met-confianza').getByRole('link', { name: 'Cómo se calcula' }).click();
     await expect(page).toHaveURL(/#\/como-se-calcula$/);
     await expect(page.getByRole('heading', { level: 1, name: 'Cómo se calcula' })).toBeVisible();
   });
@@ -125,7 +120,7 @@ test.describe('página «Metodología»', () => {
   }) => {
     await abrirPagina(page);
     const regiones = page.locator('.tabla-datos-desplazable');
-    expect(await regiones.count()).toBeGreaterThanOrEqual(12);
+    expect(await regiones.count()).toBeGreaterThanOrEqual(10);
     // Fase R17b: toda tabla más ancha que su sitio es una región con nombre y foco por teclado; las
     // que caben no lo son. En móvil hay al menos una que se desplaza.
     const estados = await regiones.evaluateAll((els) =>

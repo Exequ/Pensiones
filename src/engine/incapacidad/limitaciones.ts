@@ -12,7 +12,7 @@ export const LIMITACIONES_INCAPACIDAD: readonly {
     regla:
       'Base reguladora de las contingencias profesionales (accidente de trabajo y enfermedad profesional)',
     motivo:
-      'Se calcula con el salario real del capítulo V (arts. 58 a 63) del Reglamento de accidentes del trabajo de 1956 (Decreto de 22/06/1956, BOE núm. 197, de 15/07/1956). Su texto consta por OCR, pero no se ha convertido en datos del motor: el simulador no la calcula salvo que se aporte la base ya calculada.',
+      'Se calcula con el salario real del capítulo V (arts. 58 a 63) del Reglamento de accidentes del trabajo de 1956 (Decreto de 22/06/1956, Boletín Oficial del Estado (BOE) núm. 197, de 15/07/1956). Su texto consta por OCR, pero no se ha convertido en datos del motor: el simulador no la calcula salvo que se aporte la base ya calculada.',
   },
   {
     regla: 'Lesiones permanentes no incapacitantes (art. 201 TRLGSS)',
@@ -30,7 +30,7 @@ export const LIMITACIONES_INCAPACIDAD: readonly {
   },
   {
     regla:
-      'Actividades penosas, regímenes especiales, RETA, pluriactividad (art. 195.5) y pensiones concurrentes',
+      'Actividades penosas, regímenes especiales, Régimen Especial de Trabajadores Autónomos (RETA), pluriactividad (art. 195.5) y pensiones concurrentes',
     motivo: 'El motor modela el Régimen General con una base de cotización por mes.',
   },
   {

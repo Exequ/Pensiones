@@ -1,5 +1,5 @@
 /**
- * Validadores y límites del enlace compartible de «Tu pensión» (Fases 3-B2 a 3-C2). Lógica pura.
+ * Validadores y límites del enlace compartible de «Calcula tu pensión» (Fases 3-B2 a 3-C2). Lógica pura.
  * Devuelven el valor leído o `undefined`; el aviso al usuario lo pone quien llama.
  */
 import { leerEntero, leerNumero } from './lectura.ts';

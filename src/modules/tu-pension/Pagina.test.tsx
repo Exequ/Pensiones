@@ -4,7 +4,6 @@ import { describe, expect, it } from 'vitest';
 import { Field } from '../../components/Field';
 import { SECCIONES } from '../secciones';
 import TuPension from './Pagina';
-import { ETIQUETA_ESTADO, lecturasDeJubilacion } from './supuestos';
 import { MESES, TEXTOS } from './textos';
 
 async function rellenar(usuario: ReturnType<typeof userEvent.setup>, anioJubilacion = '2026') {
@@ -46,10 +45,12 @@ describe('Field', () => {
   });
 });
 
-describe('página «Tu pensión»', () => {
+describe('página «Calcula tu pensión»', () => {
   it('muestra el aviso, el IPC supuesto con su fuente y la base sugerida con su fuente', () => {
     render(<TuPension />);
-    expect(screen.getByRole('heading', { level: 1, name: 'Tu pensión' })).toBeInTheDocument();
+    expect(
+      screen.getByRole('heading', { level: 1, name: 'Calcula tu pensión' }),
+    ).toBeInTheDocument();
     expect(screen.getByText(/estimación divulgativa, no un cálculo oficial/i)).toBeInTheDocument();
     expect(screen.getAllByText(/Supuesto tuyo/).length).toBeGreaterThan(0);
     // Valores iniciales que salen de /data (coma decimal, sin cifras escritas en el código).
@@ -69,33 +70,12 @@ describe('página «Tu pensión»', () => {
     expect(screen.getByLabelText('Número de hijos')).toBeInTheDocument();
   });
 
-  it('el panel de supuestos se ve antes de calcular, con estados en texto', () => {
+  it('no ofrece panel de supuestos ni etiquetas de estado de las lecturas (fase RV3)', () => {
     render(<TuPension />);
-    const panel = screen.getByRole('heading', { name: 'Supuestos y lecturas' }).closest('section')!;
-    const estados = within(panel).getAllByText(/^Estado: /);
-    expect(estados.length).toBeGreaterThan(5);
-    const textos = new Set(estados.map((e) => e.textContent));
-    // Los estados que se ven son exactamente los de las lecturas de jubilación del registro
-    // (el 14-11-2026 ninguna de ellas queda pendiente: solo hay una pendiente, la de incapacidad).
-    const esperados = new Set(
-      lecturasDeJubilacion().map((l) => `Estado: ${ETIQUETA_ESTADO[l.estado]}`),
-    );
-    expect(textos).toEqual(esperados);
-    expect(textos).toContain('Estado: Provisional');
-    expect(textos).toContain('Estado: Decidida');
-    // Desde la Fase 3-B2 cada lectura es un grupo de opciones con una elegida (la de por defecto).
-    // Los <details> también tienen el rol «group»: se cuentan solo los grupos de opciones.
-    const grupos = within(panel)
-      .getAllByRole('group')
-      .filter((g) => g.tagName !== 'DETAILS');
-    expect(grupos.length).toBeGreaterThan(5);
-    for (const g of grupos) {
-      expect(
-        within(g)
-          .getAllByRole('radio')
-          .filter((r) => (r as HTMLInputElement).checked),
-      ).toHaveLength(1);
-    }
+    expect(screen.queryByRole('heading', { name: 'Supuestos y lecturas' })).toBeNull();
+    expect(screen.queryAllByRole('radio', { name: /Con suelo igual a uno/ })).toHaveLength(0);
+    expect(document.body.textContent).not.toMatch(/Estado: /);
+    expect(document.body.textContent).not.toMatch(/Restablecer lecturas/);
   });
 
   it('muestra las limitaciones del motor sin esconderlas', () => {
@@ -128,8 +108,10 @@ describe('página «Tu pensión»', () => {
       screen.getByRole('heading', { name: 'Periodo de cálculo y base reguladora' }),
     ).toBeInTheDocument();
     expect(screen.getByRole('table', { name: /Requisitos/ })).toBeInTheDocument();
-    // Con resultado, cada lectura indica su efecto en el cálculo.
-    expect(screen.getAllByText('Efecto en tu resultado').length).toBeGreaterThan(5);
+    // Fase RV3: sin panel de lecturas ni estados; solo una línea si una interpretación pendiente cambia el importe.
+    expect(screen.queryByRole('heading', { name: 'Supuestos y lecturas' })).toBeNull();
+    expect(screen.queryByText('Efecto en tu resultado')).toBeNull();
+    expect(document.body.textContent).not.toMatch(/Estado: (Decidida|Provisional|Pendiente)/);
   });
 
   it('error del motor: mensaje claro con la acción a seguir', async () => {

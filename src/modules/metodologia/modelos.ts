@@ -86,7 +86,7 @@ export const TEXTOS_MODELOS: Readonly<Record<string, TextoModelo>> = {
       'Su descripción indica una fiabilidad media y que hereda la incertidumbre del modelo de cotizantes (fiabilidad baja), del demográfico y del de pensiones; la calibración fija el punto de partida, no la trayectoria. Con el criterio de esta página sus ficheros llevan confianza baja: el contraste con la proyección de la Comisión Europea no tiene una tolerancia escrita.',
     limites: [
       'Legislación congelada y sin ciclo económico.',
-      'El PIB es un indicador aproximado, no una previsión macroeconómica.',
+      'El Producto Interior Bruto (PIB) es un indicador aproximado, no una previsión macroeconómica.',
       'El Mecanismo de Equidad Intergeneracional solo se modela hasta el último año que fija la norma.',
       'La pensión de las altas sigue las reglas del modelo de reposición solo para dos perfiles de carrera, no para la distribución real de salarios.',
     ],
@@ -134,7 +134,7 @@ export const TEXTOS_MODELOS: Readonly<Record<string, TextoModelo>> = {
     responde:
       'Para tres personas tipo con la misma carrera completa (base mínima, media y máxima de cada año), como hombre y como mujer: cuánto se espera cobrar de pensión de jubilación, y de viudedad si deja cónyuge, en comparación con lo que se cotizó, como cociente y como rentabilidad implícita (TIR).',
     hipotesis: [
-      'Carrera histórica: bases y tipos de cotización de cada año, en euros constantes con el IPC; la pensión inicial la calcula el motor de la web con las reglas vigentes.',
+      'Carrera histórica: bases y tipos de cotización de cada año, en euros constantes con el Índice de Precios de Consumo (IPC); la pensión inicial la calcula el motor de la web con las reglas vigentes.',
       'La pensión se pondera por la probabilidad de estar vivo (mortalidad del INE de la generación, o una aproximación a la de los pensionistas) y se mantiene constante en términos reales.',
       'Se cuenta la parte del tipo de contingencias comunes imputada a la jubilación, que es un reparto propio, o el tipo entero, y se descuenta con varios tipos de interés reales.',
     ],

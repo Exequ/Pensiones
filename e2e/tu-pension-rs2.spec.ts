@@ -33,7 +33,7 @@ async function elegirEdad(page: Page, anios: string, meses = '0') {
   await page.getByLabel('Edad de jubilación: meses cumplidos').fill(meses);
 }
 
-test.describe('Tu pensión · jubilación parcial y demora con pago único (RS2)', () => {
+test.describe('Calcula tu pensión · jubilación parcial y demora con pago único (RS2)', () => {
   test('parcial sin relevo: reducción de jornada, resultado y comparación con la ordinaria', async ({
     page,
   }) => {

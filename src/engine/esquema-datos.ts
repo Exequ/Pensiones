@@ -1118,7 +1118,7 @@ export const ArchivoSalidaM7 = z
 export type ArchivoSalidaM7 = z.infer<typeof ArchivoSalidaM7>;
 
 // ---------------------------------------------------------------------------
-// Personas-ejemplo de «Tu pensión» (ilustrativas, elaboración propia)
+// Personas-ejemplo de «Calcula tu pensión» (ilustrativas, elaboración propia)
 // ---------------------------------------------------------------------------
 
 /** Referencia de base de un tramo de una persona-ejemplo: una serie de /data o un periodo sin cotizar. */

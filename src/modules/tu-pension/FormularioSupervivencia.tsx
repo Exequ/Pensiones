@@ -1,5 +1,5 @@
 /**
- * Partes del formulario de «Tu pensión» propias de la viudedad y la orfandad (Fase 3-C2): la
+ * Partes del formulario de «Calcula tu pensión» propias de la viudedad y la orfandad (Fase 3-C2): la
  * persona fallecida, la persona viuda, los huérfanos. Preguntas progresivas: cada bloque aparece
  * solo cuando hace falta. Los textos están en `textos-supervivencia.ts` (sin cifras).
  */

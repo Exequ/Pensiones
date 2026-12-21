@@ -23,7 +23,7 @@ export interface ConfigFicha {
   readonly minimas: { readonly fichero: FicheroMinimas; readonly patron: RegExp } | null;
   /** Elementos de `supervivencia-reglas` con el porcentaje de la base reguladora y su rótulo. */
   readonly porcentajes: readonly PorcentajeFicha[];
-  /** La ficha enlaza a «Tu pensión» solo si el simulador admite la prestación. */
+  /** La ficha enlaza a «Calcula tu pensión» solo si el simulador admite la prestación. */
   readonly tuPension: boolean;
   /** La ficha remite a «Cómo se calcula» para las modalidades que ajustan la cuantía (Fase R5). */
   readonly remiteAModalidades: boolean;

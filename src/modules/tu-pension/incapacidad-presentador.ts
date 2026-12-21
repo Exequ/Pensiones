@@ -120,7 +120,7 @@ function pasoBase(
     parrafos.push(
       periodo.lagunas === 0
         ? 'Todos los meses del periodo elegido tienen base: no hay lagunas que tratar.'
-        : `En el periodo elegido hay ${formatearNumero(periodo.lagunas)} meses sin cotizar. Su tratamiento depende de una lectura abierta (véase «Supuestos y lecturas»).`,
+        : `En el periodo elegido hay ${formatearNumero(periodo.lagunas)} meses sin cotizar. Su tratamiento depende de una interpretación de la norma.`,
     );
     const br = numeroDe(elegido);
     if (br !== undefined) parrafos.push(`Base reguladora: ${eurosMes(br)}.`);
@@ -134,7 +134,7 @@ function pasoBase(
       const corto = ventana !== undefined && l.bases < ventana;
       parrafos.push(
         corto
-          ? `Como el periodo mínimo exigido es corto, se toman solo las ${formatearNumero(l.bases)} bases de los meses anteriores al mes previo al hecho causante y se dividen entre ${formatearNumero(l.divisor, { decimales: 2 })}, que depende de una lectura abierta (véase «Supuestos y lecturas»).`
+          ? `Como el periodo mínimo exigido es corto, se toman solo las ${formatearNumero(l.bases)} bases de los meses anteriores al mes previo al hecho causante y se dividen entre ${formatearNumero(l.divisor, { decimales: 2 })}, que depende de una interpretación de la norma.`
           : `Se toman las ${formatearNumero(l.bases)} bases de los meses anteriores al mes previo al hecho causante y se dividen entre ${formatearNumero(l.divisor, { decimales: 0 })}.`,
       );
       if (nominales !== undefined && indice !== undefined) {
@@ -157,7 +157,7 @@ function pasoBase(
     const computados = leerMesesComputados(pct);
     if (faltan !== undefined && pctV !== undefined && computados !== undefined) {
       parrafos.push(
-        `En la enfermedad común se suman a los ${formatearDuracion(d.mesesCotizados)} cotizados los ${formatearDuracion(faltan)} que faltan hasta la edad ordinaria de jubilación${edadF === undefined ? '' : ` (${formatearDuracion(edadF)}; lectura abierta, véase «Supuestos y lecturas»)`}: ${formatearDuracion(computados)} computados, que dan el ${porc(pctV)} de la base. Base reguladora resultante: ${eurosMes(d.baseReguladora)}.`,
+        `En la enfermedad común se suman a los ${formatearDuracion(d.mesesCotizados)} cotizados los ${formatearDuracion(faltan)} que faltan hasta la edad ordinaria de jubilación${edadF === undefined ? '' : ` (${formatearDuracion(edadF)}; depende de una interpretación de la norma)`}: ${formatearDuracion(computados)} computados, que dan el ${porc(pctV)} de la base. Base reguladora resultante: ${eurosMes(d.baseReguladora)}.`,
       );
     } else if (d.origen === 'accidente-no-laboral') {
       parrafos.push(`Base reguladora: ${eurosMes(d.baseReguladora)}.`);

@@ -66,7 +66,7 @@ describe('resultado de la incapacidad permanente', () => {
     // Los pasos llevan las cifras reales del motor.
     const base = r.modelo.pasos.find((p) => p.id === 'base')!;
     expect(base.parrafos.join(' ')).toMatch(/\d/);
-    expect(base.parrafos.join(' ')).toMatch(/lectura abierta/);
+    expect(base.parrafos.join(' ')).toMatch(/interpretación de la norma/);
   });
 
   it('gran incapacidad: muestra el complemento como cifra y como paso', () => {
@@ -98,7 +98,7 @@ describe('resultado de la incapacidad permanente', () => {
     expect(r.modelo.pasos.map((p) => p.id)).toEqual(['carrera', 'requisitos']);
   });
 
-  it('el accidente no laboral explica el periodo elegido y la lectura de las lagunas', () => {
+  it('el accidente no laboral explica el periodo elegido y la interpretación de las lagunas', () => {
     const r = resultado({
       ...F,
       origen: 'accidente-no-laboral',
@@ -107,7 +107,7 @@ describe('resultado de la incapacidad permanente', () => {
     });
     const base = r.modelo.pasos.find((p) => p.id === 'base')!;
     expect(base.parrafos.join(' ')).toMatch(/periodo ininterrumpido/);
-    expect(base.parrafos.join(' ')).toMatch(/lectura abierta/);
+    expect(base.parrafos.join(' ')).toMatch(/interpretación de la norma/);
   });
 
   it('los textos de los pasos no contienen más cifras que las que salen del motor y de /data', () => {

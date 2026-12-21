@@ -1,6 +1,6 @@
 /**
  * Motor de jubilación con los parámetros de /data del repositorio (solo Vite o Vitest).
- * Es la entrada que usará la interfaz del simulador «Tu pensión».
+ * Es la entrada que usará la interfaz del simulador «Calcula tu pensión».
  */
 import { calcularJubilacionConParametros, fechaEdadOrdinaria } from './calculo.ts';
 import { parametrosDelRepositorio } from './parametros-datos.ts';

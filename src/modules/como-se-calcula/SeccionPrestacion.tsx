@@ -13,6 +13,7 @@ import {
   PARAMETROS_SUPERVIVENCIA,
   type ParametroConfig,
 } from './ids-datos';
+import { interpretacionesDe } from './interpretaciones-de';
 import { LecturasQueInfluyen } from './LecturasQueInfluyen';
 import { QueNoCalcula } from './QueNoCalcula';
 import { TablaParametros } from './TablaParametros';
@@ -75,14 +76,18 @@ export function SeccionPrestacion({ esquema }: { readonly esquema: Esquema }) {
         <EjemploPasoAPaso key={e.id} ejemplo={e} esquema={esquema} />
       ))}
 
-      <h3 id={`${id}-lecturas`}>Lecturas que influyen</h3>
-      <LecturasQueInfluyen motor={MOTOR[esquema.id]} ejemplos={ejemplos} />
+      {interpretacionesDe(MOTOR[esquema.id]).length > 0 ? (
+        <>
+          <h3 id={`${id}-lecturas`}>Interpretaciones que influyen</h3>
+          <LecturasQueInfluyen motor={MOTOR[esquema.id]} ejemplos={ejemplos} />
+        </>
+      ) : null}
 
       <h3 id={`${id}-no-calcula`}>Qué queda fuera del cálculo</h3>
       <QueNoCalcula esquema={esquema} />
 
       <p className="como-enlace-simulador">
-        <Link to="/tu-pension">Calcular un caso propio en «Tu pensión»</Link>
+        <Link to="/tu-pension">Calcular un caso propio en «Calcula tu pensión»</Link>
       </p>
     </section>
   );

@@ -4,7 +4,7 @@ import { esperarPagina, url, vigilar, cargarBloqueFinanciero } from './utilidade
 
 /**
  * Motor: cambios de la revisión actuarial 3. Lo que ve la persona: la lectura nueva de la salvaguarda
- * de la DT 34.ª en el panel de «Tu pensión» (pendiente, con sus dos opciones y sin efecto en una
+ * de la DT 34.ª en el panel de «Calcula tu pensión» (pendiente, con sus dos opciones y sin efecto en una
  * jubilación ordinaria) y el rótulo corregido de la sensibilidad de las mujeres en «Proyecciones».
  */
 
@@ -20,7 +20,7 @@ async function rellenar(page: Page) {
 }
 
 test.describe('Motor: cambios de la revisión actuarial 3', () => {
-  test('«Tu pensión»: la lectura de la salvaguarda consta como pendiente, con A por defecto y sin efecto en este caso', async ({
+  test('«Calcula tu pensión»: la salvaguarda no se ofrece como selector y no afecta a este caso', async ({
     page,
   }) => {
     const registro = vigilar(page);
@@ -29,21 +29,16 @@ test.describe('Motor: cambios de la revisión actuarial 3', () => {
     await rellenar(page);
     await page.getByRole('button', { name: 'Calcular mi pensión' }).click();
     await expect(page.getByRole('heading', { name: 'Tu pensión estimada' })).toBeVisible();
-    const lectura = page
-      .locator('.tp-lectura')
-      .filter({ hasText: 'Salvaguarda de la disposición transitoria' });
-    await expect(lectura).toHaveCount(1);
-    await expect(lectura).toContainText('Estado: Pendiente de decidir');
-    await expect(lectura).toContainText('No afecta a tu resultado');
-    await expect(lectura.getByRole('radio')).toHaveCount(2);
-    await expect(
-      lectura.getByRole('radio', { name: /Se compara con el resultado de las normas anteriores/ }),
-    ).toBeChecked();
+    // Fase RV3: sin selector ni estado; la salvaguarda no cambia este caso, así que no se dice nada junto al resultado.
+    await expect(page.locator('.tp-lectura')).toHaveCount(0);
+    await expect(page.getByText(/Estado: |Pendiente de decidir/)).toHaveCount(0);
+    await expect(page.getByText(/Salvaguarda de la disposición transitoria/)).toHaveCount(0);
+    await expect(page.getByRole('radio', { name: /Se compara con el resultado/ })).toHaveCount(0);
     expect(registro.errores, 'errores de consola').toEqual([]);
     expect(registro.externas, 'peticiones externas').toEqual([]);
   });
 
-  test('«Tu pensión»: axe sin violaciones y sin desborde horizontal con la lectura nueva', async ({
+  test('«Calcula tu pensión»: axe sin violaciones y sin desborde horizontal con la lectura nueva', async ({
     page,
   }) => {
     await page.goto(url('/tu-pension'));

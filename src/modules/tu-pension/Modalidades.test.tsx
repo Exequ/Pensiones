@@ -1,5 +1,5 @@
 /**
- * Interfaz de la jubilación anticipada y demorada en «Tu pensión» (Fase RS): selector de modalidad,
+ * Interfaz de la jubilación anticipada y demorada en «Calcula tu pensión» (Fase RS): selector de modalidad,
  * edad, resultado con el bloque de modalidad, enlace compartible y desplegables cerrados.
  */
 import { cleanup, render, screen, within } from '@testing-library/react';
@@ -97,10 +97,10 @@ describe('resultado de la anticipada voluntaria', () => {
     ).toBeInTheDocument();
   });
 
-  it('el apoyo (requisitos, cómo se ha calculado, lecturas) está en desplegables cerrados', async () => {
+  it('el apoyo (requisitos, cómo se ha calculado) está en desplegables cerrados', async () => {
     abrir(voluntaria);
     await screen.findByRole('heading', { name: 'Jubilación anticipada voluntaria' });
-    for (const titulo of [/Requisitos de/, /Cómo se ha calculado/, /Lecturas que intervienen/]) {
+    for (const titulo of [/Requisitos de/, /Cómo se ha calculado/]) {
       const resumen = screen
         .getAllByText(titulo)
         .map((e) => e.closest('summary'))
@@ -134,13 +134,14 @@ describe('requisitos que no se cumplen', () => {
 });
 
 describe('salvaguarda de la disposición transitoria trigésima cuarta', () => {
-  it('con la pensión por encima del límite muestra la lectura A (pendiente) y la B', async () => {
+  it('con la pensión por encima del límite muestra las dos interpretaciones de la salvaguarda', async () => {
     abrir({ ...voluntaria, baseMensual: '20000', aplicarMinimos: false });
     await screen.findByRole('heading', { name: 'Jubilación anticipada voluntaria' });
     const dt = document.querySelector<HTMLElement>('.tp-modalidad .tp-dt34')!;
     expect(within(dt).getByRole('heading', { name: TEXTOS_MODALIDAD.dt34Titulo })).toBeVisible();
-    expect(within(dt).getByText(/Lectura A.*la norma admite otra lectura/)).toBeInTheDocument();
-    expect(within(dt).getByText(/Lectura B/)).toBeInTheDocument();
+    expect(within(dt).getByText('Comparando con las normas anteriores')).toBeInTheDocument();
+    expect(within(dt).getByText('Sin comparación adicional')).toBeInTheDocument();
+    expect(dt.textContent).not.toMatch(/Lectura [AB]/);
     expect(within(dt).getByText(/falta un criterio/)).toBeVisible();
   });
 });

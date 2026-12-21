@@ -1,10 +1,7 @@
 import { cleanup, render, screen, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
-import { lecturaPorId } from '../../engine/lecturas';
 import { escribirEnlace } from './enlace';
-import { LECTURAS_JUBILACION_EN_INCAPACIDAD } from './lecturas-jubilacion-en-incapacidad';
-import { ETIQUETA_ESTADO } from './supuestos';
 import TuPension from './Pagina';
 import { FORMULARIO_BASE, FORMULARIO_INCAPACIDAD } from './pruebas';
 import { MESES, TEXTOS, TEXTOS_JUBILACION } from './textos';
@@ -31,9 +28,6 @@ async function rellenarIncapacidad(usuario: Usuario, grado = 'Total', origen = '
   await usuario.click(screen.getByRole('radio', { name: grado }));
   await usuario.click(screen.getByRole('radio', { name: origen }));
 }
-
-const panel = () =>
-  screen.getByRole('heading', { name: 'Supuestos y lecturas' }).closest('section')!;
 
 beforeEach(() => {
   window.location.hash = '';
@@ -65,11 +59,6 @@ describe('textos de la incapacidad', () => {
     const todo = [TEXTOS_INCAPACIDAD.aviso, TEXTOS_INCAPACIDAD_PROPIOS.introIncapacidad].join(' ');
     expect(todo).not.toMatch(/médic/i);
     expect(todo).not.toMatch(/tribunal/i);
-  });
-
-  it('el texto de la opción por defecto no puede leerse como una recomendación (Paso 0)', () => {
-    expect(TEXTOS.opcionPorDefecto).toBe('valor con el que se calcula si no eliges otro');
-    expect(TEXTOS.opcionPorDefecto).not.toMatch(/recomend|mejor|correcta|del cálculo/i);
   });
 
   it('los textos de las lecturas de incapacidad explican qué cambia y no recomiendan', () => {
@@ -118,18 +107,15 @@ describe('selector de prestación', () => {
     expect(screen.getByLabelText('Mes del hecho causante')).toBeInTheDocument();
   });
 
-  it('elegir incapacidad cambia el formulario, el panel de lecturas y las limitaciones', async () => {
+  it('elegir incapacidad cambia el formulario y las limitaciones', async () => {
     const usuario = userEvent.setup();
     render(<TuPension />);
     await elegirIncapacidad(usuario);
     expect(screen.getByRole('group', { name: 'Grado de incapacidad' })).toBeInTheDocument();
     expect(screen.getByRole('group', { name: 'Origen de la incapacidad' })).toBeInTheDocument();
     expect(screen.queryByLabelText('Mes de jubilación')).toBeNull();
-    const nombres = within(panel())
-      .getAllByRole('radio')
-      .map((r) => (r as HTMLInputElement).name);
-    expect(nombres.length).toBe(12);
-    expect(nombres.every((n) => n.startsWith('incapacidad.'))).toBe(true);
+    // Fase RV3: ya no hay panel de lecturas ni selector de interpretaciones.
+    expect(screen.queryByRole('heading', { name: 'Supuestos y lecturas' })).toBeNull();
     // Ajustes actuariales 1: los orígenes profesionales se activan y se explica por qué se pide la base reguladora.
     expect(screen.getByText(TEXTOS_INCAPACIDAD_PROPIOS.origenAyuda)).toBeVisible();
     expect(
@@ -217,121 +203,6 @@ describe('formulario de incapacidad', () => {
     const error = await screen.findByText('Este caso queda fuera del simulador');
     expect(error.closest('[role="alert"]')).toHaveTextContent(/hecho causante/);
   });
-
-  it('accidente no laboral: muestra siempre la lectura de los meses sin cotizar con estado y motivo', async () => {
-    const usuario = userEvent.setup();
-    render(<TuPension />);
-    await elegirIncapacidad(usuario);
-    await rellenarIncapacidad(usuario, 'Total', 'Accidente no laboral');
-    await usuario.click(screen.getByRole('button', { name: 'Calcular mi pensión' }));
-    const bloque = (
-      await screen.findByRole('heading', { name: TEXTOS_INCAPACIDAD_PROPIOS.intervienenTitulo })
-    ).closest('section')!;
-    expect(bloque).toHaveTextContent(TEXTOS_INCAPACIDAD_PROPIOS.intervienenAnlTitulo);
-    // Valor por defecto «sin-integrar»; la lectura pasa de pendiente a provisional el 16-11-2026 (tanda 3), con su motivo.
-    expect(bloque).not.toHaveTextContent('Pendiente de decidir');
-    expect(bloque).toHaveTextContent(/Confianza baja\. El reglamento de 1985/);
-    // La confianza se muestra en palabras (fase RA3): el 60 % queda por debajo del corte de «media».
-    expect(bloque).toHaveTextContent(/confianza baja/);
-    expect(bloque).not.toHaveTextContent(/confianza del 60/);
-    // La alternativa que se mide ahora es «integrar» y el texto no dice cuál es la correcta.
-    expect(bloque).toHaveTextContent(/Rellenarlos con la base mínima/);
-    expect(bloque).not.toHaveTextContent(/La lectura está en estado provisional/);
-    expect(bloque).toHaveTextContent(TEXTOS_INCAPACIDAD_PROPIOS.intervienenEfecto);
-    expect(bloque).toHaveTextContent(/no cambia el resultado|sería/);
-  });
-
-  it('con enfermedad común y sin efecto de lecturas sin decidir, no se muestra el bloque', async () => {
-    const usuario = userEvent.setup();
-    render(<TuPension />);
-    await elegirIncapacidad(usuario);
-    await rellenarIncapacidad(usuario, 'Absoluta');
-    await usuario.click(screen.getByRole('button', { name: 'Calcular mi pensión' }));
-    await screen.findByRole('heading', { name: TEXTOS.resultadoTitulo });
-    // Si alguna lectura sin decidir afecta, el bloque aparece y solo contiene lecturas con efecto;
-    // la de las lagunas del accidente no laboral no se fuerza con otro origen.
-    const bloque = screen.queryByRole('heading', {
-      name: TEXTOS_INCAPACIDAD_PROPIOS.intervienenTitulo,
-    });
-    if (bloque) {
-      expect(bloque.closest('section')).not.toHaveTextContent(
-        TEXTOS_INCAPACIDAD_PROPIOS.intervienenAnlTitulo,
-      );
-    }
-  });
-});
-
-describe('panel de lecturas de incapacidad', () => {
-  it('cambiar una lectura muestra la comparación con los valores por defecto', async () => {
-    const usuario = userEvent.setup();
-    render(<TuPension />);
-    await elegirIncapacidad(usuario);
-    await rellenarIncapacidad(usuario, 'Total', 'Accidente no laboral');
-    const mes = screen.getByLabelText('Meses sin cotizar (lagunas)');
-    await usuario.clear(mes);
-    await usuario.type(mes, '70');
-    await usuario.click(screen.getByRole('radio', { name: 'Justo antes del hecho causante' }));
-    await usuario.click(screen.getByRole('button', { name: 'Calcular mi pensión' }));
-    await screen.findByRole('heading', { name: TEXTOS.resultadoTitulo });
-    const grupo = within(panel()).getByRole('group', {
-      name: `Cómo se lee: ${TEXTOS_LECTURAS['incapacidad.lagunasAccidenteNoLaboral']!.titulo}`,
-    });
-    // El valor por defecto es «Contarlos como cero» (decisión del 14-11-2026).
-    expect(within(grupo).getByRole('radio', { name: /Contarlos como cero/ })).toBeChecked();
-    expect(grupo).toHaveTextContent(TEXTOS.opcionPorDefecto);
-    await usuario.click(
-      within(grupo).getByRole('radio', { name: /Rellenarlos con la base mínima/ }),
-    );
-    const comparacion = screen
-      .getByRole('heading', { name: TEXTOS.comparacionTitulo })
-      .closest('section')!;
-    expect(comparacion).toHaveTextContent(/Has cambiado una lectura/);
-    expect(within(comparacion).getByRole('table')).toBeInTheDocument();
-    expect(comparacion).toHaveTextContent(
-      'la opción que aplica el cálculo mientras no se elige otra',
-    );
-  });
-});
-
-describe('nota «Qué lecturas de jubilación se aplican aquí»', () => {
-  it('solo está en la pantalla de incapacidad, plegable y con los valores aplicados leídos del registro', async () => {
-    const usuario = userEvent.setup();
-    render(<TuPension />);
-    expect(screen.queryByText(TEXTOS_INCAPACIDAD_PROPIOS.jubilacionAplicadaTitulo)).toBeNull();
-    await elegirIncapacidad(usuario);
-    const resumen = screen.getByText(TEXTOS_INCAPACIDAD_PROPIOS.jubilacionAplicadaTitulo);
-    const nota = resumen.closest('details')!;
-    expect(nota).not.toHaveAttribute('open');
-    await usuario.click(resumen);
-    expect(nota).toHaveAttribute('open');
-    const filas = within(nota).getAllByRole('listitem');
-    expect(filas.map((f) => f.textContent)).toHaveLength(LECTURAS_JUBILACION_EN_INCAPACIDAD.length);
-    for (const id of LECTURAS_JUBILACION_EN_INCAPACIDAD) {
-      const l = lecturaPorId(id)!;
-      const t = TEXTOS_LECTURAS[id]!;
-      const fila = filas.find((f) => f.textContent.includes(t.titulo));
-      expect(fila, id).toBeDefined();
-      expect(fila).toHaveTextContent(t.valores[l.porDefecto]!.etiqueta);
-      expect(fila).toHaveTextContent(ETIQUETA_ESTADO[l.estado]);
-    }
-    // No son editables aquí: la nota no añade controles de elección al panel de lecturas.
-    expect(within(nota).queryAllByRole('radio')).toHaveLength(0);
-    expect(nota).toHaveTextContent(/no se pueden cambiar/);
-  });
-
-  it('el botón lleva a la pantalla de jubilación sin perder los datos personales', async () => {
-    const usuario = userEvent.setup();
-    render(<TuPension />);
-    await elegirIncapacidad(usuario);
-    await usuario.type(screen.getByLabelText('Año de nacimiento'), '1981');
-    await usuario.click(screen.getByText(TEXTOS_INCAPACIDAD_PROPIOS.jubilacionAplicadaTitulo));
-    await usuario.click(
-      screen.getByRole('button', { name: TEXTOS_INCAPACIDAD_PROPIOS.jubilacionAplicadaEnlace }),
-    );
-    expect(screen.getByRole('radio', { name: 'Jubilación' })).toBeChecked();
-    expect(screen.getByLabelText('Año de nacimiento')).toHaveValue('1981');
-    expect(screen.queryByText(TEXTOS_INCAPACIDAD_PROPIOS.jubilacionAplicadaTitulo)).toBeNull();
-  });
 });
 
 describe('incapacidad por accidente de trabajo y enfermedad profesional', () => {
@@ -418,10 +289,11 @@ describe('enlaces', () => {
     expect(
       await screen.findByRole('heading', { name: TEXTOS.resultadoTitulo }),
     ).toBeInTheDocument();
-    expect(screen.getByRole('radio', { name: /Proporción de catorce doceavos/ })).toBeChecked();
+    // El enlace antiguo con lecturas se acepta y se conserva al compartir, sin control que lo cambie.
+    expect(screen.queryByRole('radio', { name: /Proporción de catorce doceavos/ })).toBeNull();
     expect(
       screen.getByRole<HTMLTextAreaElement>('textbox', { name: 'Enlace a esta simulación' }).value,
-    ).toContain('p=inc');
+    ).toContain('lec=incapacidad.divisorPeriodoCorto:catorce-doceavos');
   });
 
   it('un enlace antiguo de jubilación (sin p=) sigue siendo una jubilación', async () => {

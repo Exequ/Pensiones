@@ -13,7 +13,7 @@ async function rellenar(page: Page, anioJubilacion = '2026') {
   await page.getByLabel('Base mensual de cotización (euros)').fill('2500');
 }
 
-test.describe('Tu pensión', () => {
+test.describe('Calcula tu pensión', () => {
   test('flujo completo: rellenar, ver el resultado y la explicación', async ({ page }) => {
     const registro = vigilar(page);
     await page.goto(url('/tu-pension'));
@@ -24,10 +24,9 @@ test.describe('Tu pensión', () => {
     await expect(page.locator('.tp-cifra-principal dd')).toHaveText('2.721,39 €');
     await expect(page.getByRole('heading', { name: 'Cómo se ha calculado' })).toBeVisible();
     await expect(page.locator('.tp-paso')).toHaveCount(7);
-    await expect(page.getByRole('heading', { name: 'Supuestos y lecturas' })).toBeVisible();
-    await expect(page.getByText('Estado: Provisional').first()).toBeVisible();
-    // Desde el 14-11-2026 casi ninguna lectura de jubilación queda pendiente; la única, la salvaguarda de la DT 34.ª (Revisión 3 del motor).
-    await expect(page.getByText('Estado: Decidida').first()).toBeVisible();
+    // Fase RV3: sin panel de lecturas ni estados; el resultado es el de siempre.
+    await expect(page.getByRole('heading', { name: 'Supuestos y lecturas' })).toHaveCount(0);
+    await expect(page.getByText(/Estado: /)).toHaveCount(0);
     await expect(
       page.getByRole('heading', { name: 'Qué no tiene en cuenta el cálculo' }),
     ).toBeVisible();
@@ -140,7 +139,7 @@ async function rellenarTramo(
   await page.getByLabel(`${t}, Base: importe en euros`).fill(importe);
 }
 
-test.describe('Tu pensión: carrera por tramos', () => {
+test.describe('Calcula tu pensión: carrera por tramos', () => {
   test('construir una carrera por tramos y ver el resultado y el gráfico', async ({ page }) => {
     const registro = vigilar(page);
     await page.goto(url('/tu-pension'));

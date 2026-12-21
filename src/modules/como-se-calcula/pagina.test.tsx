@@ -65,11 +65,15 @@ describe('estructura de la página', () => {
       'Cómo se calcula, paso a paso',
       'Parámetros vigentes',
       'Ejemplos calculados con el motor',
-      'Lecturas que influyen',
       'Qué queda fuera del cálculo',
     ])
       expect(titulos, `${id}: ${t}`).toContain(t);
-    // Fuente de los parámetros, ejemplos con tabla de pasos, lecturas con estado y límites.
+    // Fase RV3: solo las interpretaciones pendientes, y el apartado no existe si no hay ninguna.
+    const pendientes = lecturasOfrecidas(id).filter((l) => l.estado === 'pendiente').length;
+    if (pendientes > 0) expect(titulos).toContain('Interpretaciones que influyen');
+    else expect(titulos).not.toContain('Interpretaciones que influyen');
+    expect(titulos).not.toContain('Lecturas que influyen');
+    // Fuente de los parámetros, ejemplos con tabla de pasos, interpretaciones pendientes y límites.
     expect(s.querySelector('.como-parametros .linea-fuente'), `${id}: fuente`).not.toBeNull();
     expect(s.querySelectorAll('.como-ejemplo').length, `${id}: ejemplos`).toBe(
       ejemplosDe(id).length,
@@ -77,17 +81,15 @@ describe('estructura de la página', () => {
     expect(s.querySelectorAll('.como-ejemplo table').length).toBeGreaterThanOrEqual(
       3 * ejemplosDe(id).length,
     );
-    expect(s.querySelectorAll('.como-lectura').length, `${id}: lecturas`).toBe(
-      lecturasOfrecidas(id).length,
-    );
+    expect(s.querySelectorAll('.como-lectura').length, `${id}: lecturas`).toBe(pendientes);
     for (const l of s.querySelectorAll('.como-lectura')) {
-      expect(l.textContent).toMatch(/Decidida|Provisional|Pendiente de decidir/);
+      expect(l.textContent).not.toMatch(/Estado|Decidida|Provisional|Pendiente/);
     }
     expect(s.querySelectorAll('.como-no-calcula li').length, `${id}: no calcula`).toBeGreaterThan(
       2,
     );
     expect(s.querySelector('.como-no-calcula')?.textContent).toMatch(/no calculadas aquí todavía/);
-    // Remite a «Tipos de pensión» y a «Tu pensión» sin duplicarlos.
+    // Remite a «Tipos de pensión» y a «Calcula tu pensión» sin duplicarlos.
     const enlaces = [...s.querySelectorAll('a')].map((a) => a.getAttribute('href'));
     expect(enlaces).toContain('/tipos-de-pension');
     expect(enlaces).toContain('/tu-pension');
@@ -137,7 +139,7 @@ describe('estructura de la página', () => {
 });
 
 describe('efecto de las lecturas', () => {
-  it('se mide con el motor después de pintar la sección y se muestra en cada lectura', async () => {
+  it('se mide con el motor después de pintar la sección y se muestra en cada interpretación', async () => {
     const { container } = pintar();
     expect(container.textContent).toContain('Calculando el efecto');
     await waitFor(() => {
@@ -146,16 +148,15 @@ describe('efecto de las lecturas', () => {
     const textos = [...container.querySelectorAll('#como-jubilacion .como-lectura')].map(
       (n) => n.textContent,
     );
-    expect(textos).toHaveLength(lecturasOfrecidas('jubilacion').length);
-    // Alguna lectura cambia algún ejemplo y otra no cambia ninguno.
-    expect(
-      textos.some((t) =>
-        /con «[^»]+» (la pensión mensual sería|la base reguladora cambiaría)/.test(t),
-      ),
-    ).toBe(true);
-    expect(
-      textos.some((t) => t.includes('No cambia el resultado de ninguno de los ejemplos')),
-    ).toBe(true);
+    expect(textos).toHaveLength(
+      lecturasOfrecidas('jubilacion').filter((l) => l.estado === 'pendiente').length,
+    );
+    // Cada interpretación pendiente indica su efecto medido en los ejemplos (los ejemplos son
+    // casos ordinarios: la salvaguarda y las de la parcial y la activa no los cambian).
+    for (const t of textos) {
+      expect(t).toContain('Efecto en los ejemplos');
+      expect(t).toMatch(/No cambia el resultado de ninguno de los ejemplos|sería|cambiaría/);
+    }
   });
 });
 

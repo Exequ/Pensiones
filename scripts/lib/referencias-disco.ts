@@ -1,4 +1,4 @@
-/** Catálogo de referencias de base de «Tu pensión» leído de /data con Node (para los tests de scripts/). */
+/** Catálogo de referencias de base de «Calcula tu pensión» leído de /data con Node (para los tests de scripts/). */
 import { readFileSync } from 'node:fs';
 import path from 'node:path';
 import {

@@ -19,7 +19,7 @@ const seccion = buscarSeccion('como-se-calcula');
 /**
  * Módulo «como-se-calcula»: para cada prestación (jubilación, incapacidad permanente, viudedad y
  * orfandad), qué entra, qué reglas se aplican y en qué orden, con qué parámetros y con qué lecturas
- * dudosas, con ejemplos que calcula el motor. No cambia el motor ni «Tu pensión».
+ * dudosas, con ejemplos que calcula el motor. No cambia el motor ni «Calcula tu pensión».
  */
 export default function ComoSeCalcula() {
   useTituloPagina(seccion.titulo);

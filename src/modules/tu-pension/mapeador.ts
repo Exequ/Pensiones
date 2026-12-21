@@ -1,5 +1,5 @@
 /**
- * Mapeador del formulario de «Tu pensión» a la entrada del motor de jubilación ordinaria.
+ * Mapeador del formulario de «Calcula tu pensión» a la entrada del motor de jubilación ordinaria.
  *
  * Solo traduce y valida lo que la persona escribe; no calcula nada de la pensión (eso es del
  * motor, `src/engine`). Las únicas reglas propias son de forma: fechas y periodos bien formados.

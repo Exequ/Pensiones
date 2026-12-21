@@ -8,7 +8,7 @@ import type { TramoEfecto } from '../../engine/jubilacion/efecto-meses';
 import { formatearDuracion, formatearNumero, formatearPorcentaje } from '../../engine/formato';
 import { DESTINO_EFECTO_MESES, idLectura } from './apartados';
 import { datosEfecto } from './datos-efecto';
-import { ID_LECTURA_FRACCION, ID_LECTURA_SALVAGUARDA } from './pasos-motor';
+import { ID_LECTURA_SALVAGUARDA } from './pasos-motor';
 
 const TITULO = 'Cambio de la pensión de jubilación según los meses que se adelanta o se retrasa';
 
@@ -89,8 +89,8 @@ export function TablaEfectoMeses() {
         La tabla compara, mes a mes, una jubilación adelantada o retrasada con una jubilación a la
         edad ordinaria que tuviera la misma base reguladora y el mismo porcentaje por años
         cotizados. Es orientativa: no estima la pensión de ninguna persona. El simulador{' '}
-        <Link to="/tu-pension">«Tu pensión»</Link> calcula la jubilación ordinaria, la anticipada y
-        la demorada.
+        <Link to="/tu-pension">«Calcula tu pensión»</Link> calcula la jubilación ordinaria, la
+        anticipada y la demorada.
       </p>
       <DataTable
         titulo={TITULO}
@@ -120,23 +120,19 @@ export function TablaEfectoMeses() {
               </p>
               <p>
                 En la demora, «puntos de la base» es el porcentaje adicional que se suma al
-                porcentaje por años cotizados (por cada año completo de demora y, según la lectura
-                abierta sobre la{' '}
-                <InternalLink destino={idLectura('jubilacion', ID_LECTURA_FRACCION)}>
-                  fracción de año
-                </InternalLink>
-                , una parte por la fracción). «Cambio» es el cambio de la pensión si el porcentaje
-                por años cotizados es el máximo de la escala vigente en el año {efecto.anio} (
-                {pct(efecto.maximoEscalaPct)}): esos puntos entre ese máximo. Con un porcentaje por
-                años cotizados menor, el mismo adicional supone un cambio relativo mayor. Las otras
-                formas de abono del complemento por demora no están en la tabla.
+                porcentaje por años cotizados (por cada año completo de demora y una parte por la
+                fracción de año, en los casos que fija la norma). «Cambio» es el cambio de la
+                pensión si el porcentaje por años cotizados es el máximo de la escala vigente en el
+                año {efecto.anio} ({pct(efecto.maximoEscalaPct)}): esos puntos entre ese máximo. Con
+                un porcentaje por años cotizados menor, el mismo adicional supone un cambio relativo
+                mayor. Las otras formas de abono del complemento por demora no están en la tabla.
               </p>
               <p>
                 <strong>Qué no incluye.</strong> La interacción con la pensión máxima, el
                 complemento a mínimos ni la salvaguarda de la disposición transitoria trigésima
-                cuarta, que es una lectura abierta del cálculo (
+                cuarta, que admite más de una interpretación (
                 <InternalLink destino={idLectura('jubilacion', ID_LECTURA_SALVAGUARDA)}>
-                  ver la lectura y su estado
+                  ver la interpretación
                 </InternalLink>
                 ). Si la pensión supera el límite de la pensión máxima, la anticipada voluntaria
                 aplica otros coeficientes sobre ese límite, de forma gradual hasta el año{' '}

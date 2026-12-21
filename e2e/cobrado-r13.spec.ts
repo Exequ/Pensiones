@@ -1,7 +1,7 @@
 /**
  * Fase R13: «Cobrado frente a cotizado». Ejemplos visibles antes de los selectores, confianza visible,
  * estado en la dirección (recarga incluida), índice y enlace al contraste, enlaces desde «Mitos» y
- * «Tu pensión», sin desbordes ni peticiones externas, y axe sin violaciones (con los desplegables
+ * «Calcula tu pensión», sin desbordes ni peticiones externas, y axe sin violaciones (con los desplegables
  * abiertos) a 1360, 768, 390 y 360 px.
  */
 import AxeBuilder from '@axe-core/playwright';
@@ -110,7 +110,7 @@ test.describe('«Cobrado frente a cotizado» (R13)', () => {
     await expect(page.locator('#cc-lectura')).toBeFocused();
   });
 
-  test('se llega desde la tarjeta de «Mitos» y desde «Tu pensión»', async ({ page }) => {
+  test('se llega desde la tarjeta de «Mitos» y desde «Calcula tu pensión»', async ({ page }) => {
     await page.goto(url('/mitos-y-realidades'));
     await esperarPagina(page);
     const tarjeta = page.locator('#jubilados-cobran-mas-de-lo-cotizado');

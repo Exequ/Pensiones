@@ -25,11 +25,6 @@ export const APARTADOS_INDICE: readonly ApartadoMetodologia[] = [
     resumen: 'Niveles, estados y calendario de las rondas de revisión, con las pendientes.',
   },
   {
-    id: 'met-lecturas',
-    titulo: 'Lecturas del motor',
-    resumen: 'Qué son, sus tres estados y su recuento.',
-  },
-  {
     id: 'met-modelos',
     titulo: 'Los modelos de proyección',
     resumen: 'Qué responde cada uno, qué supone y qué límites tiene.',
