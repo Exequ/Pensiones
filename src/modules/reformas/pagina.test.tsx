@@ -106,7 +106,8 @@ describe('estructura de la página', () => {
       expect(f.querySelector(':scope > .linea-fuente'), f.id).not.toBeNull();
       expectFuente(f, f.id);
       expect(
-        within(f).getAllByRole('link', { name: new RegExp(r.norma.titulo.split(',')[0] ?? '—') }).length,
+        within(f).getAllByRole('link', { name: new RegExp(r.norma.titulo.split(',')[0] ?? '—') })
+          .length,
       ).toBeGreaterThan(0);
     }
   });

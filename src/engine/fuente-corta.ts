@@ -196,17 +196,42 @@ export function articulosDe(publisher: string, location: string | undefined): re
   if (location === undefined) return [];
   if (!ES_BOE.test(publisher) && !/^Tribunal Constitucional/.test(publisher)) return [];
   const partes: string[] = [];
-  for (const bruta of location.split(/;\s+/)) {
+  for (const bruta of partirFueraDeParentesis(location)) {
     const parte = bruta
       .trim()
       .replace(/\s*\((?:BOE|PDF|p[áa]g)[^)]*\)\s*$/i, '')
       .replace(/,?\s*(?:p[áa]gs?\.|p[áa]ginas?|p\.)\s.*$/i, '')
+      // Aclaraciones de versión: «(art. único.23 RDL 2/2023)», «, en vigor desde 01/01/2026».
+      .replace(/\s*\([^()]*\)/g, '')
+      .replace(/,?\s*en vigor\b.*$/i, '')
+      // Texto literal de la norma tras los dos puntos: queda en /data.
+      .replace(/\s*:\s*[«"“].*$/, '')
+      .replace(/\s{2,}/g, ' ')
       .trim();
     if (!/^(?:art\.|art[íi]culos?\b|DA\b|DT\b|disposici[óo]n|disp\.)/i.test(parte)) continue;
     if (/\b(?:tablas?|cuadros?|hojas?|anexos?|gr[áa]ficos?|PDF)\b/i.test(parte)) continue;
     if (parte.length > 110 || partes.includes(parte)) continue;
     partes.push(parte);
   }
+  return partes;
+}
+
+/** Separa por «;» solo fuera de paréntesis. */
+function partirFueraDeParentesis(texto: string): string[] {
+  const partes: string[] = [];
+  let nivel = 0;
+  let actual = '';
+  for (const c of texto) {
+    if (c === '(') nivel += 1;
+    if (c === ')') nivel = Math.max(0, nivel - 1);
+    if (c === ';' && nivel === 0) {
+      partes.push(actual);
+      actual = '';
+    } else {
+      actual += c;
+    }
+  }
+  partes.push(actual);
   return partes;
 }
 

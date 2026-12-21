@@ -159,6 +159,18 @@ describe('articulosDe: solo artículos de normas, sin páginas ni tablas', () =>
     );
   });
 
+  it('quita las aclaraciones entre paréntesis y la vigencia, y no parte por el «;» de un paréntesis', () => {
+    expect(
+      articulosDe(
+        BOE,
+        'art. 209.1.b TRLGSS (art. único.23 RDL 2/2023; en vigor), en vigor desde 01/01/2026; DT 7.ª TRLGSS',
+      ),
+    ).toEqual(['art. 209.1.b TRLGSS', 'DT 7.ª TRLGSS']);
+    expect(
+      articulosDe(BOE, 'art. 31 Decreto 3158/1966 (redacción del RD 1795/2003), apartado 1'),
+    ).toEqual(['art. 31 Decreto 3158/1966, apartado 1']);
+  });
+
   it('descarta anexos, cuadros, tablas y páginas', () => {
     expect(articulosDe(BOE, 'Cuadro I.3 (página 19 del PDF), columna «01-01-20»')).toEqual([]);
     expect(articulosDe(BOE, 'Anexo I (Viudedad) del RD 241/2026')).toEqual([]);

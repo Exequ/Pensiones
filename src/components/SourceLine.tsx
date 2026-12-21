@@ -116,7 +116,9 @@ function DialogoFuentes({
                   {fuente.articulos.length > 0 ? (
                     <div>
                       <dt>{fuente.articulos.length === 1 ? 'Artículo' : 'Artículos'}</dt>
-                      <dd>{fuente.articulos.join('; ')}</dd>
+                      {fuente.articulos.map((a) => (
+                        <dd key={a}>{a}</dd>
+                      ))}
                     </div>
                   ) : null}
                 </dl>
