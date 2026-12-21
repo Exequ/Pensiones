@@ -1,22 +1,32 @@
+import { useSearchParams } from 'react-router-dom';
 import { Collapsible } from '../../components/Collapsible';
 import { DataTable } from '../../components/DataTable';
 import { Kicker } from '../../components/Kicker';
-import { SourceLine } from '../../components/SourceLine';
+import { SegmentedPills } from '../../components/SegmentedPills';
 import {
   eurosPorSegundo,
-  etiquetaInicioDeMes,
-  gastoDesdeInicioDeMes,
+  etiquetaInicioDePeriodo,
+  etiquetaSelectorPeriodo,
+  gastoDesdeInicioDePeriodo,
+  leerPeriodo,
+  type Periodo,
 } from '../../engine/contador-gasto';
 import { formatearEuros, formatearNumero } from '../../engine/formato';
 import { datosContador, type Partida } from './datos-contador';
+import { FuentesCortas } from './FuentesCortas';
+import { GraficoAcumulado } from './GraficoAcumulado';
 import { Rodillo } from './Rodillo';
 import { useAhora } from './useAhora';
 import './ContadorGasto.css';
 
+/** Parámetro de la dirección con el periodo elegido (`anio` o `mes`); sin él vale `anio`. */
+export const PARAMETRO_PERIODO = 'p';
+
 /**
  * Contador de gasto público de la portada (fase RCG, idea del usuario): lo gastado desde las 00:00 del
- * día 1 del mes en curso (hora de Madrid) en siete partidas, al ritmo del último año con dato de cada
- * una. Pensiones, Sanidad y Educación van siempre las primeras y a la vista, también en móvil.
+ * 1 de enero del año en curso o del día 1 del mes en curso (hora de Madrid, a elegir; fase RCG3) en
+ * cinco partidas, al ritmo del último año con dato de cada una. Pensiones, Sanidad y Educación van
+ * siempre las primeras y a la vista, también en móvil. Debajo, el gráfico del gasto acumulado del año.
  *
  * Accesibilidad: la cifra que cambia no la lee el lector de pantalla (`aria-hidden`, sin región
  * `aria-live`); al lado va el ritmo en texto estático. Se actualiza cada dos segundos con los dígitos
@@ -25,15 +35,25 @@ import './ContadorGasto.css';
  */
 function FilaPartida({
   partida,
+  periodo,
   ahora,
   animar,
+  primeraCofog,
 }: {
   readonly partida: Partida;
+  readonly periodo: Periodo;
   readonly ahora: number;
   readonly animar: boolean;
+  /** Es la primera fuente de la página con la sigla COFOG: lleva el nombre completo. */
+  readonly primeraCofog: boolean;
 }) {
   const ritmo = eurosPorSegundo(partida.gastoAnualMillones, partida.anio);
-  const acumulado = gastoDesdeInicioDeMes(partida.gastoAnualMillones, partida.anio, ahora);
+  const acumulado = gastoDesdeInicioDePeriodo(
+    periodo,
+    partida.gastoAnualMillones,
+    partida.anio,
+    ahora,
+  );
   return (
     <li className="contador-partida" data-partida={partida.id}>
       <h3 className="contador-nombre">{partida.nombre}</h3>
@@ -47,13 +67,22 @@ function FilaPartida({
       <p className="contador-ritmo">
         {formatearNumero(ritmo, { decimales: 0 })} euros por segundo, al ritmo de {partida.anio}
       </p>
-      <SourceLine datos={partida.datos} titulo={partida.nombre} />
+      <p className="contador-fuente">
+        Fuente: <FuentesCortas fuentes={partida.fuentes} primera={primeraCofog} />
+      </p>
     </li>
   );
 }
 
 export default function ContadorGasto() {
   const { ahora, animar } = useAhora();
+  const [parametros, setParametros] = useSearchParams();
+  const periodo = leerPeriodo(parametros.get(PARAMETRO_PERIODO));
+  const elegir = (nuevo: Periodo): void => {
+    const siguientes = new URLSearchParams(parametros);
+    siguientes.set(PARAMETRO_PERIODO, nuevo);
+    setParametros(siguientes, { replace: true });
+  };
   const d = datosContador();
   const porId = (id: Partida['id']): Partida => {
     const p = d.partidas.find((x) => x.id === id);
@@ -61,8 +90,6 @@ export default function ContadorGasto() {
     return p;
   };
   const defensa = porId('defensa');
-  const transporte = porId('transporte');
-  const idi = porId('idi');
   const pensiones = porId('pensiones');
   const provisionales = d.partidas.filter((p) => p.provisional);
   const filas = d.partidas.map((p) => ({
@@ -72,32 +99,49 @@ export default function ContadorGasto() {
     ritmo: eurosPorSegundo(p.gastoAnualMillones, p.anio),
   }));
   const mismoAnioOtan = d.otan.anio === defensa.anio;
+  const inicio = etiquetaInicioDePeriodo(periodo, ahora);
+  const idPrimeraCofog = d.partidas.find((p) =>
+    p.fuentes.some((f) => f.textoPrimeraVez !== undefined),
+  )?.id;
 
   return (
     <section className="contador" aria-labelledby="contador-titulo">
       <Kicker>Gasto público</Kicker>
       <h2 id="contador-titulo" className="contador-titulo">
-        Gasto público desde el {etiquetaInicioDeMes(ahora)}
+        Gasto público desde el {inicio}
       </h2>
+      <SegmentedPills<Periodo>
+        leyenda="Periodo del contador"
+        ocultarLeyenda
+        opciones={(['anio', 'mes'] as const).map((valor) => ({
+          valor,
+          etiqueta: etiquetaSelectorPeriodo(valor, ahora),
+        }))}
+        valor={periodo}
+        onCambio={elegir}
+      />
       <p className="contador-entrada">
-        Lo gastado desde la medianoche del primer día del mes, hora de Madrid, al ritmo del último
-        año con dato de cada partida.
+        Lo gastado desde la medianoche del {inicio}, hora de Madrid, al ritmo del último año con
+        dato de cada partida.
       </p>
 
       <ul className="contador-partidas">
         {d.partidas.map((p) => (
-          <FilaPartida key={p.id} partida={p} ahora={ahora} animar={animar} />
+          <FilaPartida
+            key={p.id}
+            partida={p}
+            periodo={periodo}
+            ahora={ahora}
+            animar={animar}
+            primeraCofog={p.id === idPrimeraCofog}
+          />
         ))}
       </ul>
 
+      <GraficoAcumulado partidas={d.partidas} ahora={ahora} />
+
       <Collapsible titulo="Definiciones y límites" className="contador-desplegable">
         <h3>Cómo se calcula</h3>
-        <p>
-          El ritmo es el gasto anual de cada partida entre los segundos de su año. La cifra es ese
-          ritmo por los segundos transcurridos desde la medianoche del primer día del mes en curso,
-          hora de Madrid, con el cambio de hora contado como segundos reales. Vuelve a cero al
-          empezar cada mes.
-        </p>
         <DataTable
           titulo="Gasto anual y ritmo de cada partida"
           columnas={[
@@ -119,6 +163,10 @@ export default function ContadorGasto() {
             provisional.
           </p>
         ) : null}
+        <p>
+          Sanidad, Educación, Transporte y Defensa son gasto de todas las Administraciones Públicas:
+          el Estado, las comunidades autónomas, las corporaciones locales y la Seguridad Social.
+        </p>
 
         <h3>Pensiones</h3>
         <p>
@@ -143,64 +191,30 @@ export default function ContadorGasto() {
           son un gasto más, así que sumarlas lo contaría dos veces.
         </p>
 
-        <h3>Sanidad y Educación</h3>
-        <p>
-          {d.definiciones.sanidad.texto} {d.definiciones.educacion.texto}
-        </p>
-        <p>
-          Las dos son gasto de todas las Administraciones Públicas: el Estado, las comunidades
-          autónomas, las corporaciones locales y la Seguridad Social.
-        </p>
-        <SourceLine
-          datos={[
-            d.definiciones.sanidad.dato,
-            d.definiciones.educacion.dato,
-            d.definiciones.subsectores.dato,
-            d.definiciones.sector.dato,
-          ]}
-          titulo="Definiciones de Sanidad y Educación"
-        />
+        <h3>Sanidad</h3>
+        <p>Gasto relacionado con la sanidad.</p>
 
-        <h3>Defensa</h3>
-        <p>{d.definiciones.defensa.texto}</p>
-        {mismoAnioOtan ? (
-          <p>
-            Con la definición de la OTAN el gasto es{' '}
-            {d.otan.millones > defensa.gastoAnualMillones ? 'más alto' : 'distinto'}: en{' '}
-            {d.otan.anio} fue de {formatearNumero(d.otan.millones, { decimales: 0 })} millones de
-            euros (estimación de la OTAN), frente a{' '}
-            {formatearNumero(defensa.gastoAnualMillones, { decimales: 0 })} millones con la de la
-            COFOG. {d.definiciones.otanPensiones.texto}
-          </p>
-        ) : null}
-        <SourceLine
-          datos={[d.definiciones.defensa.dato, d.otan.dato, d.definiciones.otanPensiones.dato]}
-          titulo="Definiciones de Defensa"
-        />
+        <h3>Educación</h3>
+        <p>Gasto relacionado con la educación.</p>
 
         <h3>Transporte</h3>
-        <p>
-          Se usa el grupo de transporte de la COFOG, que forma parte de la división de asuntos
-          económicos, en lugar de «infraestructuras», que la COFOG no tiene como categoría.{' '}
-          {d.definiciones.transporte.texto}
-        </p>
-        <SourceLine datos={transporte.datos} titulo="Definición de Transporte" />
+        <p>Gasto relacionado con el transporte.</p>
 
-        <h3>I+D</h3>
-        <p>
-          {`Suma de las subfunciones de I+D de la COFOG (${d.subfuncionesIdi.map((s) => s.codigo).join(', ')}), del año ${String(idi.anio)}.`}
+        <h3>Defensa</h3>
+        <p>Gasto relacionado con la defensa.</p>
+        {mismoAnioOtan ? (
+          <p>
+            La definición de la COFOG da un gasto{' '}
+            {d.otan.millones > defensa.gastoAnualMillones ? 'más bajo' : 'distinto'} que la de la
+            Organización del Tratado del Atlántico Norte (OTAN): en {d.otan.anio} la OTAN estimó{' '}
+            {formatearNumero(d.otan.millones, { decimales: 0 })} millones de euros, frente a{' '}
+            {formatearNumero(defensa.gastoAnualMillones, { decimales: 0 })} millones con la COFOG.{' '}
+            {d.definiciones.otanPensiones.texto}
+          </p>
+        ) : null}
+        <p className="contador-fuente">
+          Fuente: <FuentesCortas fuentes={[d.fuenteOtan]} />
         </p>
-        <p>
-          {`Las filas se solapan y no se suman: la I+D incluye la I+D en sanidad (${formatearNumero(d.idiEnOtrasPartidas.sanidad, { decimales: 0 })} millones de euros), en educación (${formatearNumero(d.idiEnOtrasPartidas.educacion, { decimales: 0 })}) y en defensa (${formatearNumero(d.idiEnOtrasPartidas.defensa, { decimales: 0 })}), que ya están dentro de esas tres partidas, y la investigación básica (${formatearNumero(d.idiEnOtrasPartidas.basica, { decimales: 0 })}). Importes de ${String(d.idiEnOtrasPartidas.anio)}.`}
-        </p>
-        <SourceLine datos={idi.datos} titulo="Definición de I+D" />
-
-        <h3>Intereses de la deuda</h3>
-        <p>{d.definiciones.deuda.texto}</p>
-        <SourceLine
-          datos={d.definiciones.deuda.dato}
-          titulo="Definición de Intereses de la deuda"
-        />
       </Collapsible>
     </section>
   );

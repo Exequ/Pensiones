@@ -1,13 +1,15 @@
 import AxeBuilder from '@axe-core/playwright';
 import { expect, test, type Page } from '@playwright/test';
-import { abrirPlegables, comprobarFuente, esperarPagina, url, vigilar } from './utilidades.ts';
+import { abrirPlegables, esperarPagina, url, vigilar } from './utilidades.ts';
 
 /**
- * Fase RCG: contador de gasto público de la portada. Va antes de «Lo esencial»; Pensiones, Sanidad y
- * Educación se ven siempre, también en móvil y sin desplegar; la cifra crece con el reloj de la página
- * (reloj falso de Playwright), se detiene con la pestaña oculta, se actualiza cada diez segundos con
- * movimiento reducido y vuelve a cero al empezar el mes. No hay desbordes ni infracciones de axe a
- * 1360, 768, 390 y 360 px. Las cifras no se escriben aquí: las comprueban las pruebas de unidad.
+ * Fases RCG y RCG3: contador de gasto público de la portada. Va antes de «Lo esencial» con cinco
+ * partidas; Pensiones, Sanidad y Educación se ven siempre, también en móvil y sin desplegar; la cifra
+ * crece con el reloj de la página (reloj falso de Playwright), se detiene con la pestaña oculta, se
+ * actualiza cada diez segundos con movimiento reducido y vuelve a cero al empezar el año (o el mes). El
+ * periodo («p=anio», por defecto, o «p=mes») va en la dirección. El gráfico anual tiene su tabla. No hay
+ * desbordes ni infracciones de axe a 1360, 768, 390 y 360 px. Las cifras no se escriben aquí: las
+ * comprueban las pruebas de unidad.
  */
 
 const ETIQUETAS = ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa'];
@@ -15,9 +17,14 @@ const ETIQUETAS = ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa'];
 const T0 = Date.parse('2026-12-15T14:15:00Z');
 const OBLIGATORIAS = ['Pensiones', 'Sanidad', 'Educación'];
 
-async function abrirPortada(page: Page, hora: number = T0, congelar = true): Promise<void> {
+async function abrirPortada(
+  page: Page,
+  hora: number = T0,
+  congelar = true,
+  ruta = '/',
+): Promise<void> {
   await page.clock.install({ time: hora });
-  await page.goto(url('/'));
+  await page.goto(url(ruta));
   await esperarPagina(page);
   await expect(page.locator('#contador-titulo')).toBeVisible();
   await page.waitForLoadState('networkidle');
@@ -55,17 +62,18 @@ async function ritmo(page: Page, id: string): Promise<number> {
   return Number(/^([\d.]+) euros por segundo/.exec(texto)?.[1]?.replace(/\./g, ''));
 }
 
-const IDS = ['pensiones', 'sanidad', 'educacion', 'defensa', 'transporte', 'idi', 'deuda'];
+const IDS = ['pensiones', 'sanidad', 'educacion', 'transporte', 'defensa'];
+const NOMBRES = ['Pensiones', 'Sanidad', 'Educación', 'Transporte', 'Defensa'];
 
-test.describe('portada: contador de gasto público (fase RCG)', () => {
-  test('va antes de «Lo esencial» y del índice, y muestra siete partidas con su ritmo y su fuente', async ({
+test.describe('portada: contador de gasto público (fases RCG y RCG3)', () => {
+  test('va antes de «Lo esencial» y del índice, y muestra cinco partidas con su ritmo y su fuente', async ({
     page,
   }) => {
     const registro = vigilar(page);
     await abrirPortada(page);
     const bloque = page.locator('section.contador');
     await expect(
-      bloque.getByRole('heading', { level: 2, name: 'Gasto público desde el 1 de diciembre' }),
+      bloque.getByRole('heading', { level: 2, name: 'Gasto público desde el 1 de enero' }),
     ).toBeVisible();
     expect(await bloque.evaluate((e) => e.closest('details') === null)).toBe(true);
     const orden = await bloque.evaluate((e) => {
@@ -78,18 +86,22 @@ test.describe('portada: contador de gasto público (fase RCG)', () => {
     });
     expect(orden).toEqual({ esencial: true, indice: true });
     const filas = bloque.locator('li.contador-partida');
-    await expect(filas).toHaveCount(7);
-    for (let i = 0; i < 7; i++) {
+    await expect(filas).toHaveCount(5);
+    expect(await filas.locator('h3').allTextContents()).toEqual(NOMBRES);
+    for (let i = 0; i < 5; i++) {
       const fila = filas.nth(i);
       await expect(fila.locator('.contador-cifra')).toHaveAttribute('data-valor', /^[\d.]+\s€$/);
       await expect(fila.locator('.contador-cifra')).toHaveAttribute('aria-hidden', 'true');
       await expect(fila.locator('.contador-ritmo')).toHaveText(
         /^[\d.]+ euros por segundo, al ritmo de \d{4}$/,
       );
-      await expect(fila.locator('.linea-fuente')).toHaveCount(1);
+      await expect(fila.locator('.contador-fuente')).toContainText(/^Fuente: \S/);
+      await expect(fila.locator('.contador-fuente a')).not.toHaveCount(0);
     }
+    // Ni I+D ni los intereses de la deuda.
+    await expect(bloque).not.toContainText('I+D');
+    await expect(bloque).not.toContainText('Intereses de la deuda');
     await expect(bloque.locator('[aria-live], [role="status"], [role="alert"]')).toHaveCount(0);
-    await comprobarFuente(filas.first());
     expect(registro.errores, 'errores de consola').toEqual([]);
     expect(registro.externas, 'peticiones a dominios externos').toEqual([]);
   });
@@ -107,7 +119,7 @@ test.describe('portada: contador de gasto público (fase RCG)', () => {
     }
     const nombres = await bloque.locator('li.contador-partida h3').allTextContents();
     expect(nombres.slice(0, 3)).toEqual(OBLIGATORIAS);
-    await expect(bloque.locator('details')).not.toHaveAttribute('open', '');
+    await expect(bloque.locator('details[open]')).toHaveCount(0);
   });
 
   test('la cifra crece cada dos segundos al ritmo que dice el texto', async ({ page }) => {
@@ -199,11 +211,29 @@ test.describe('portada: contador de gasto público (fase RCG)', () => {
     expect(b - a).toBeGreaterThanOrEqual(10 * r - 10);
   });
 
-  test('a las 00:00 de Madrid del día 1 vuelve a cero y cambia el título', async ({ page }) => {
+  test('a las 00:00 de Madrid del 1 de enero el contador de año vuelve a cero', async ({
+    page,
+  }) => {
     // Minuto y medio antes de la medianoche del 31 de diciembre en Madrid (22:58:30 UTC). El reloj no
     // puede ser anterior a la descarga de los datos, que los valida.
     const antesDeMedianoche = Date.parse('2026-12-31T22:58:30Z');
     await abrirPortada(page, antesDeMedianoche);
+    const bloque = page.locator('section.contador');
+    await expect(bloque.locator('h2')).toHaveText('Gasto público desde el 1 de enero');
+    const casiUnAnio = await cifra(page, 'pensiones');
+    const r = await ritmo(page, 'pensiones');
+    // Casi todo el año, al ritmo de pensiones.
+    expect(casiUnAnio).toBeGreaterThan(360 * 86_400 * r);
+    await page.clock.runFor(60_000);
+    await expect(bloque.locator('h2')).toHaveText('Gasto público desde el 1 de enero');
+    expect(await cifra(page, 'pensiones')).toBeLessThan(40 * r);
+  });
+
+  test('con «p=mes», a las 00:00 de Madrid del día 1 vuelve a cero y cambia el título', async ({
+    page,
+  }) => {
+    const antesDeMedianoche = Date.parse('2026-12-31T22:58:30Z');
+    await abrirPortada(page, antesDeMedianoche, true, '/?p=mes');
     const bloque = page.locator('section.contador');
     await expect(bloque.locator('h2')).toHaveText('Gasto público desde el 1 de diciembre');
     const casiUnMes = await cifra(page, 'pensiones');
@@ -215,11 +245,84 @@ test.describe('portada: contador de gasto público (fase RCG)', () => {
     expect(await cifra(page, 'pensiones')).toBeLessThan(40 * r);
   });
 
+  test('el selector de periodo cambia el valor, el título y la dirección, y se mantiene al recargar', async ({
+    page,
+  }) => {
+    await abrirPortada(page);
+    const bloque = page.locator('section.contador');
+    const grupo = bloque.getByRole('group', { name: 'Periodo del contador' });
+    const anio = grupo.getByRole('radio', { name: 'Desde el 1 de enero' });
+    const mes = grupo.getByRole('radio', { name: 'Desde el 1 del mes' });
+    await expect(anio).toBeChecked();
+    await expect(mes).not.toBeChecked();
+    const valorAnio = await cifra(page, 'pensiones');
+    const r = await ritmo(page, 'pensiones');
+    // A mitad de diciembre el acumulado del año es mucho mayor que el del mes.
+    expect(valorAnio).toBeGreaterThan(300 * 86_400 * r);
+
+    await mes.click();
+    await expect(bloque.locator('h2')).toHaveText('Gasto público desde el 1 de diciembre');
+    await expect.poll(() => page.url()).toContain('p=mes');
+    const valorMes = await cifra(page, 'pensiones');
+    expect(valorMes).toBeLessThan(40 * 86_400 * r);
+    expect(valorMes).toBeLessThan(valorAnio);
+
+    // Recargar mantiene la elección.
+    await page.reload();
+    await esperarPagina(page);
+    await page.clock.resume();
+    await expect(page.locator('#contador-titulo')).toHaveText(
+      'Gasto público desde el 1 de diciembre',
+    );
+    await expect(
+      page.locator('section.contador').getByRole('radio', { name: 'Desde el 1 del mes' }),
+    ).toBeChecked();
+
+    await page
+      .locator('section.contador')
+      .getByRole('radio', { name: 'Desde el 1 de enero' })
+      .click();
+    await expect(page.locator('#contador-titulo')).toHaveText('Gasto público desde el 1 de enero');
+    await expect.poll(() => page.url()).toContain('p=anio');
+  });
+
+  test('el gráfico anual existe, con su descripción, su tabla y sus fuentes, y no depende del periodo', async ({
+    page,
+  }) => {
+    await abrirPortada(page);
+    const figura = page.locator('section.contador figure.grafico');
+    await expect(figura).toBeVisible();
+    await expect(figura.locator('figcaption')).toContainText('Gasto acumulado a lo largo de 2026');
+    await expect(figura.locator('figcaption')).toContainText('miles de millones de euros');
+    await expect(figura.locator('svg[role="img"]')).toBeVisible();
+    // Dos líneas (Pensiones y Resto) con etiquetas directas, sin leyenda aparte.
+    await expect(figura.locator('svg')).toContainText('Pensiones');
+    await expect(figura.locator('svg')).toContainText('Resto');
+    await expect(figura.locator('svg')).toContainText('Hoy');
+    await figura.locator('details.grafico-datos summary').click();
+    const tabla = figura.locator('table');
+    await expect(tabla).toBeVisible();
+    await expect(tabla.locator('thead th').first()).toHaveText('Fecha');
+    await expect(tabla.locator('tbody tr')).toHaveCount(14);
+    await expect(figura.locator('.grafico-nota')).toContainText('Pensiones (2025)');
+    const antes = await tabla.textContent();
+    await page
+      .locator('section.contador')
+      .getByRole('radio', { name: 'Desde el 1 del mes' })
+      .click();
+    await expect(page.locator('#contador-titulo')).toHaveText(
+      'Gasto público desde el 1 de diciembre',
+    );
+    expect(await figura.locator('table').textContent()).toBe(antes);
+  });
+
   test('el desplegable de definiciones está cerrado, se abre con el teclado y trae las definiciones', async ({
     page,
   }) => {
     await abrirPortada(page);
-    const plegable = page.locator('section.contador details');
+    const plegable = page.locator('section.contador details', {
+      has: page.locator('summary', { hasText: /^Definiciones y límites$/ }),
+    });
     await expect(plegable).toHaveCount(1);
     await expect(plegable).not.toHaveAttribute('open', '');
     const resumen = plegable.locator('summary').first();
@@ -230,17 +333,16 @@ test.describe('portada: contador de gasto público (fase RCG)', () => {
     for (const titulo of [
       'Cómo se calcula',
       'Pensiones',
-      'Sanidad y Educación',
-      'Defensa',
+      'Sanidad',
+      'Educación',
       'Transporte',
-      'I+D',
-      'Intereses de la deuda',
+      'Defensa',
     ]) {
       await expect(plegable.getByRole('heading', { level: 3, name: titulo })).toBeVisible();
     }
     await expect(plegable).toContainText('lo contaría dos veces');
-    await expect(plegable).toContainText('OTAN');
-    await expect(plegable).toContainText('Las filas se solapan y no se suman');
+    await expect(plegable).toContainText('Organización del Tratado del Atlántico Norte (OTAN)');
+    await expect(plegable).not.toContainText('I+D');
   });
 
   for (const ancho of [1360, 768, 390, 360]) {
@@ -251,6 +353,8 @@ test.describe('portada: contador de gasto público (fase RCG)', () => {
       await sinDesborde(page);
       expect(await axe(page, 'section.contador')).toEqual([]);
       await abrirPlegables(page);
+      // También con la tabla del gráfico abierta.
+      await page.locator('section.contador details.grafico-datos summary').click();
       await sinDesborde(page);
       expect(await axe(page, 'section.contador')).toEqual([]);
     });
