@@ -161,9 +161,9 @@ function textosDeFuente(container: HTMLElement): string[] {
     const dialogo = container.querySelector('dialog');
     if (dialogo) {
       for (const a of dialogo.querySelectorAll('.fuentes-dialogo-enlace'))
-        textos.push((a.textContent ?? '').replace(/\s+/g, ' ').trim());
+        textos.push(a.textContent.replace(/\s+/g, ' ').trim());
       for (const dd of dialogo.querySelectorAll('.fuentes-dialogo-fuente dd'))
-        textos.push((dd.textContent ?? '').replace(/\s+/g, ' ').trim());
+        textos.push(dd.textContent.replace(/\s+/g, ' ').trim());
     }
     const cerrar = container.querySelector<HTMLButtonElement>('.fuentes-dialogo-cerrar');
     if (cerrar) fireEvent.click(cerrar);
