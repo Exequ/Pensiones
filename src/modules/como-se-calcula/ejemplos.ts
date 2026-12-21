@@ -123,7 +123,8 @@ function filaIpc(ipc: number | undefined): FilaEntrada[] {
     ? []
     : [
         {
-          etiqueta: 'Variación anual del Índice de Precios de Consumo (IPC) supuesta para los años sin dato',
+          etiqueta:
+            'Variación anual del Índice de Precios de Consumo (IPC) supuesta para los años sin dato',
           valor: formatearPorcentaje(ipc, { maxDecimales: 2 }),
         },
       ];

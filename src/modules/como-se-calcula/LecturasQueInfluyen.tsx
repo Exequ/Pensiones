@@ -1,8 +1,9 @@
 import { useEffect, useMemo, useState } from 'react';
 import { SourceLine } from '../../components/SourceLine';
 import type { MotorOfrecido } from '../../engine/comparar-lecturas';
-import { filasDelPanel, type LecturaVista } from '../tu-pension/supuestos';
+import type { LecturaVista } from '../tu-pension/supuestos';
 import { idLectura } from './apartados';
+import { interpretacionesDe } from './interpretaciones-de';
 import { datosDeUbicacion } from './datos-como';
 import type { EfectosLectura, EjemploCalculado } from './ejemplos';
 import { sinCitasDeLectura, ubicacionDeLectura } from './lecturas-sin-citas';
@@ -10,14 +11,6 @@ import { sinCitasDeLectura, ubicacionDeLectura } from './lecturas-sin-citas';
 /** Todo el texto de una lectura que puede llevar citas de la norma (para su desplegable «Fuentes»). */
 const textoDeLectura = (l: LecturaVista): string =>
   [l.titulo, l.motivo ?? '', ...l.opciones.map((o) => o.queCambia)].join(' ');
-
-/**
- * Interpretaciones de la norma que se enseñan en «Cómo se calcula» (fase RV3): solo las que siguen
- * sin fijar (estado «pendiente» del registro). No se muestran ni el estado ni las ya decididas.
- */
-export function interpretacionesDe(motor: MotorOfrecido): readonly LecturaVista[] {
-  return filasDelPanel(undefined, undefined, motor).filter((l) => l.estado === 'pendiente');
-}
 
 interface FilaLectura {
   readonly lectura: LecturaVista;

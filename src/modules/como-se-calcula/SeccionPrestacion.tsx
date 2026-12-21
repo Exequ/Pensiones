@@ -13,7 +13,8 @@ import {
   PARAMETROS_SUPERVIVENCIA,
   type ParametroConfig,
 } from './ids-datos';
-import { interpretacionesDe, LecturasQueInfluyen } from './LecturasQueInfluyen';
+import { interpretacionesDe } from './interpretaciones-de';
+import { LecturasQueInfluyen } from './LecturasQueInfluyen';
 import { QueNoCalcula } from './QueNoCalcula';
 import { TablaParametros } from './TablaParametros';
 

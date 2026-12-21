@@ -29,7 +29,8 @@ export const LIMITACIONES_SUPERVIVENCIA: readonly {
   {
     regla:
       'Prestación y pensión de orfandad por violencia contra la mujer (arts. 224.1, 228 y 233.3) y supuestos del art. 231 a 234',
-    motivo: 'Régimen especial, con el doble del Salario Mínimo Interprofesional (SMI), el 70 % y el 118 %, no calculado por el simulador.',
+    motivo:
+      'Régimen especial, con el doble del Salario Mínimo Interprofesional (SMI), el 70 % y el 118 %, no calculado por el simulador.',
   },
   {
     regla: 'Subsidio temporal en favor de familiares (arts. 25 a 27 de la Orden de 1967)',
