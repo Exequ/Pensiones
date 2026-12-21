@@ -50,7 +50,7 @@ test.describe('«Cotizantes y pensionistas» (R14)', () => {
     expect(registro.externas, 'peticiones a dominios externos').toEqual([]);
   });
 
-  test('la definición de la serie larga trae en «Fuentes» la nota de la fuente', async ({
+  test('la definición de la serie larga cita en «Fuentes» solo las fuentes, sin la nota literal', async ({
     page,
   }) => {
     await abrir(page);
@@ -61,7 +61,8 @@ test.describe('«Cotizantes y pensionistas» (R14)', () => {
     await def.getByRole('button', { name: /^Fuentes?:/ }).click();
     const dialogo = page.getByRole('dialog');
     await expect(dialogo).toBeVisible();
-    await expect(dialogo).toContainText('situaciones que generan obligación de cotizar');
+    await expect(dialogo).not.toContainText('situaciones que generan obligación de cotizar');
+    await expect(dialogo.getByRole('link').first()).toBeVisible();
     await sinDesborde(page);
   });
 

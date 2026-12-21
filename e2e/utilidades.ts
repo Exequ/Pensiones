@@ -66,7 +66,7 @@ export async function comprobarFuente(contenedor: Locator): Promise<void> {
   const dialogo = linea.getByRole('dialog');
   await expect(dialogo).toBeVisible();
   await expect(dialogo.getByRole('link').first()).toBeVisible();
-  await expect(dialogo).toContainText('Organismo');
+  await expect(dialogo).not.toContainText('Identificador del documento');
   await expect(dialogo).not.toContainText(/descargad|confianza/i);
   await dialogo.getByRole('button', { name: 'Cerrar' }).click();
   await expect(dialogo).toHaveCount(0);
