@@ -1,5 +1,5 @@
 import type { Dato } from '../engine/esquema-datos';
-import { fuenteCorta } from '../engine/fuente-corta';
+import { articulosDe, fuenteCorta } from '../engine/fuente-corta.ts';
 
 /**
  * Dato con un rótulo opcional (Fase R5): describe a qué parte del bloque corresponde el dato. Desde
@@ -15,6 +15,8 @@ export interface ReferenciaFuente {
   readonly url: string;
   /** Naturaleza del dato, si se indica (observado, derivado o proyección de modelo). */
   readonly naturaleza: Dato['naturaleza'];
+  /** Artículos o disposiciones de la norma que respaldan los datos («art. 205.1.b) TRLGSS»), sin repetir. */
+  readonly articulos: readonly string[];
 }
 
 /** Texto con el que se rotula cada naturaleza junto a la fuente. */
@@ -26,18 +28,24 @@ export const ETIQUETA_NATURALEZA = {
 } as const;
 
 /**
- * Agrupa las fuentes distintas, conservando el orden de aparición. Dos datos con el mismo enlace y el
- * mismo texto corto cuentan como una sola fuente, aunque sus títulos completos, citas o ubicaciones
- * difieran: ese detalle sigue en los datos (`/data`), no en la interfaz. La fecha de descarga y la
+ * Agrupa las fuentes distintas, conservando el orden de aparición. Dos datos con el mismo texto corto
+ * cuentan como una sola fuente (el enlace es el del primero), aunque sus títulos completos o citas difieran: ese
+ * detalle sigue en los datos (`/data`), no en la interfaz. De la ubicación solo se conservan los artículos
+ * de las normas (`articulosDe`). La fecha de descarga y la
  * confianza tampoco forman parte de la referencia.
  */
 export function fuentesUnicas(datos: readonly DatoRotulado[]): ReferenciaFuente[] {
-  const vistas = new Map<string, ReferenciaFuente>();
+  const vistas = new Map<string, Omit<ReferenciaFuente, 'articulos'> & { articulos: string[] }>();
   for (const dato of datos) {
     const { texto } = fuenteCorta(dato.source);
-    const clave = [dato.source.url, texto, dato.naturaleza ?? ''].join('|');
-    if (!vistas.has(clave)) {
-      vistas.set(clave, { clave, texto, url: dato.source.url, naturaleza: dato.naturaleza });
+    const clave = [texto, dato.naturaleza ?? ''].join('|');
+    let fuente = vistas.get(clave);
+    if (!fuente) {
+      fuente = { clave, texto, url: dato.source.url, naturaleza: dato.naturaleza, articulos: [] };
+      vistas.set(clave, fuente);
+    }
+    for (const a of articulosDe(dato.source.publisher, dato.location)) {
+      if (!fuente.articulos.includes(a)) fuente.articulos.push(a);
     }
   }
   return [...vistas.values()];

@@ -24,7 +24,7 @@ async function paginaSinDesborde(page: Page): Promise<void> {
 }
 
 test.describe('«Otros sistemas»: definiciones, «Fuentes» y fórmulas', () => {
-  test('«Fuentes» de un gráfico de países trae el literal de la medida, que no está en el cuerpo', async ({
+  test('«Fuentes» de un gráfico de países nombra la fuente; el literal de la medida no se ve (queda en /data)', async ({
     page,
   }) => {
     const registro = vigilar(page);
@@ -50,9 +50,9 @@ test.describe('«Otros sistemas»: definiciones, «Fuentes» y fórmulas', () =>
       await boton.click();
       const dialogo = page.getByRole('dialog');
       await expect(dialogo).toBeVisible();
-      await expect(dialogo).toContainText(literal);
-      await expect(dialogo).toContainText('Se refiere a');
-      await expect(dialogo).toContainText('Ubicación en el documento');
+      await expect(dialogo).not.toContainText(literal);
+      await expect(dialogo).not.toContainText('Se refiere a');
+      await expect(dialogo).not.toContainText('Ubicación en el documento');
       await paginaSinDesborde(page);
       await dialogo.getByRole('button', { name: 'Cerrar' }).click();
       await expect(dialogo).toBeHidden();
@@ -103,7 +103,7 @@ test.describe('«Otros sistemas»: definiciones, «Fuentes» y fórmulas', () =>
     await paginaSinDesborde(page);
   });
 
-  test('«Fuentes» de un país en la estructura trae la etiqueta, la cita y su ubicación', async ({
+  test('«Fuentes» de un país en la estructura nombra la fuente, sin cita ni ubicación', async ({
     page,
   }) => {
     await abrirPagina(page);
@@ -115,9 +115,9 @@ test.describe('«Otros sistemas»: definiciones, «Fuentes» y fórmulas', () =>
     await boton.click();
     const dialogo = page.getByRole('dialog');
     await expect(dialogo).toBeVisible();
-    await expect(dialogo).toContainText('Se refiere a');
-    await expect(dialogo).toContainText('pay-as-you-go');
-    await expect(dialogo).toContainText('Overview of the pension system');
+    await expect(dialogo).not.toContainText('Se refiere a');
+    await expect(dialogo).not.toContainText('pay-as-you-go');
+    await expect(dialogo).not.toContainText('Overview of the pension system');
     await paginaSinDesborde(page);
     await dialogo.getByRole('button', { name: 'Cerrar' }).click();
     await expect(dialogo).toBeHidden();

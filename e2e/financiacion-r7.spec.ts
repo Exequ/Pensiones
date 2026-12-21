@@ -24,7 +24,7 @@ async function paginaSinDesborde(page: Page): Promise<void> {
 }
 
 test.describe('«Financiación y déficit»: definiciones, «Fuentes» y fórmulas', () => {
-  test('«Fuentes» de las definiciones del saldo trae el literal, que no está en el cuerpo', async ({
+  test('«Fuentes» de las definiciones del saldo nombra la fuente; el literal no se ve (queda en /data)', async ({
     page,
   }) => {
     const registro = vigilar(page);
@@ -48,8 +48,8 @@ test.describe('«Financiación y déficit»: definiciones, «Fuentes» y fórmul
       await boton.click();
       const dialogo = page.getByRole('dialog');
       await expect(dialogo).toBeVisible();
-      await expect(dialogo).toContainText(literal);
-      await expect(dialogo).toContainText('Se refiere a');
+      await expect(dialogo).not.toContainText(literal);
+      await expect(dialogo).not.toContainText('Se refiere a');
       await paginaSinDesborde(page);
       await dialogo.getByRole('button', { name: 'Cerrar' }).click();
       await expect(dialogo).toBeHidden();

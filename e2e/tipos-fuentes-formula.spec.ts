@@ -45,16 +45,14 @@ test.describe('«Tipos de pensión»: citas en «Fuentes» y fórmula', () => {
       // La tabla de requisitos no tiene columna «Norma».
       const tabla = ficha.getByRole('table', { name: /^Requisitos principales de la prestación/ });
       await expect(tabla.getByRole('columnheader')).toHaveText(['Requisito', 'Qué exige']);
-      // «Fuentes» de los requisitos: el artículo, con el requisito como rótulo.
+      // «Fuentes» de los requisitos: el artículo; el rótulo y la ubicación completa quedan en /data.
       const boton = ficha.getByRole('button', { name: /^Fuentes?: Requisitos principales/ });
       await boton.click();
       const dialogo = page.getByRole('dialog');
       await expect(dialogo).toBeVisible();
       await expect(dialogo).toContainText(/art\./);
-      await expect(dialogo).toContainText('Se refiere a');
-      await expect(dialogo).toContainText('Ubicación en el documento');
-      const primerRequisito = await tabla.locator('tbody tr').first().locator('td').innerText();
-      await expect(dialogo).toContainText(primerRequisito.slice(0, 40));
+      await expect(dialogo).not.toContainText('Se refiere a');
+      await expect(dialogo).not.toContainText('Ubicación en el documento');
       await dialogo.getByRole('button', { name: 'Cerrar' }).click();
       await expect(dialogo).toBeHidden();
     }

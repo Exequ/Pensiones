@@ -8,12 +8,13 @@ import { MemoryRouter } from 'react-router-dom';
 import { describe, expect, it } from 'vitest';
 import { definicionPorId } from '../../contenido/definiciones';
 import { anclaDefinicion } from '../../engine/definiciones';
+import { articulosDe } from '../../engine/fuente-corta';
 import type { ExprFormula } from '../../engine/esquema-datos';
 import { filasCsv, type PuntoAnual } from '../../engine/series-historicas';
 import { mesesDeGasto } from '../../engine/sistema-historico';
 import { suma } from '../../engine/series-historicas';
 import { apoyoFinancieroDelEstado, mesesDeFlujo, posicionNeta } from '../../engine/transferencias';
-import { abrirFuente, cerrarFuente, leerFuentes } from '../../test/fuentes';
+import { expectFuente, leerFuentes } from '../../test/fuentes';
 import normaTxt from '../../../data-raw/boe/trlgss-2015-consolidado.txt?raw';
 import desembolsoJson from '../../../data/parametros/fondo-reserva-desembolso-maximo.json';
 import meiDestinoJson from '../../../data/parametros/mei-destino.json';
@@ -103,7 +104,7 @@ describe('citas, artículos y rótulos de la fuente fuera del cuerpo', () => {
   it('los artículos y los literales de las normas, las reglas y el anexo están en «Fuentes»', () => {
     const { container } = pintar();
     const d = datosHucha();
-    // Tabla de normas: la ubicación (artículos) y el literal de la ley.
+    // Tabla de normas: los artículos de la norma constan en «Fuentes»; el literal de la ley, no (fase RF1).
     const tabla = [...container.querySelectorAll('table')].find((t) =>
       /Normas que regulan el Fondo de Reserva/.test(t.querySelector('caption')?.textContent ?? ''),
     );
@@ -114,28 +115,31 @@ describe('citas, artículos y rótulos de la fuente fuera del cuerpo', () => {
       .flatMap((n) => n.cambios.filter((c) => c.parametro === 'fondo-reserva'))
       .map((c) => c.articulos);
     expect(articulos.length).toBeGreaterThan(0);
-    for (const a of articulos) expect(fuentes, a).toContain(a);
-    expect(fuentes).toContain('prioritaria y mayoritariamente');
+    for (const a of articulos) {
+      // Solo la parte que es un artículo o disposición, sin páginas del PDF ni del BOE.
+      const corto = articulosDe('Boletín Oficial del Estado (BOE)', a);
+      for (const c of corto) expect(fuentes, c).toContain(c);
+    }
+    expect(fuentes).not.toContain('prioritaria y mayoritariamente');
     // Anexo de préstamos: la ubicación «Anexo 10» y los artículos de cada línea.
     const anexo = [...container.querySelectorAll('table')].find((t) =>
       /Préstamos otorgados por el Estado/.test(t.querySelector('caption')?.textContent ?? ''),
     );
     expect(anexo?.textContent).not.toMatch(/artículo|D\.A\./);
     const fuentesAnexo = leerFuentes(anexo?.closest('.hist-definiciones') ?? null).texto;
-    expect(fuentesAnexo).toContain(d.anexoPrestamos.nombre);
-    expect(fuentesAnexo).toMatch(/artículo 11\.4/);
-    expect(fuentesAnexo).toMatch(/D\.A\. 9ª/);
-    // Anotaciones de la deuda: la recomendación del Tribunal, con su literal.
+    // El nombre del anexo y las referencias a su articulado quedan en /data (fase RF1).
+    expect(fuentesAnexo).not.toContain(d.anexoPrestamos.nombre);
+    // Anotaciones de la deuda: la recomendación del Tribunal, con su literal (en /data).
     const anotaciones = [...container.querySelectorAll('table')].find((t) =>
       /Anotaciones de la serie de deuda/.test(t.querySelector('caption')?.textContent ?? ''),
     );
     const literalTribunal = d.tribunal['recomendacion-amortizacion-insalud']?.cita ?? '—';
-    expect(leerFuentes(anotaciones?.closest('.hist-definiciones') ?? null).texto).toContain(
+    expect(leerFuentes(anotaciones?.closest('.hist-definiciones') ?? null).texto).not.toContain(
       literalTribunal,
     );
   });
 
-  it('«Fuentes» de las transferencias muestra los rótulos literales de la liquidación y de la ejecución', () => {
+  it('«Fuentes» de las transferencias no muestra los rótulos literales de la liquidación y de la ejecución (quedan en /data)', () => {
     const { container } = pintar();
     const figura = [...container.querySelectorAll('figure.grafico')].find(
       (f) =>
@@ -145,8 +149,8 @@ describe('citas, artículos y rótulos de la fuente fuera del cuerpo', () => {
         ),
     );
     const texto = leerFuentes(figura ?? null).texto;
-    expect(texto).toContain(ROTULO_FUENTE.transferenciasLiquidacion);
-    expect(texto).toContain(ROTULO_FUENTE.transferenciasEjecucion);
+    expect(texto).not.toContain(ROTULO_FUENTE.transferenciasLiquidacion);
+    expect(texto).not.toContain(ROTULO_FUENTE.transferenciasEjecucion);
   });
 });
 
@@ -175,38 +179,42 @@ describe('definiciones del módulo en la página', () => {
           `Fuentes?: Definición: ${definicionPorId(id).termino.replace(/[()]/g, '.')}`,
         ),
       });
-      const linea = abrirFuente(boton.closest('.linea-fuente'));
-      expect(linea.textContent, id).toMatch(/Organismo/);
-      cerrarFuente(linea);
+      expect(boton.closest('.linea-fuente')).not.toBeNull();
+      expectFuente(bloque, id);
     }
   });
 
-  it('las reglas de dotación y de disposición muestran su literal y su ubicación en «Fuentes»', () => {
+  it('las reglas de dotación y de disposición muestran su artículo, sin literal ni páginas (quedan en /data)', () => {
     const { container } = pintar();
     const d = datosHucha();
     const dotacion = container.querySelector(`#${anclaDefinicion('fondo-de-reserva')}`);
     const textoDotacion = leerFuentes(dotacion).texto;
-    expect(textoDotacion).toContain(d.destinoMei.dato.quote ?? '—');
-    expect(textoDotacion).toContain(d.destinoMei.dato.location ?? '—');
+    expect(textoDotacion).not.toContain(d.destinoMei.dato.quote ?? '—');
+    for (const a of articulosDe(d.destinoMei.dato.source.publisher, d.destinoMei.dato.location))
+      expect(textoDotacion).toContain(a);
     const disposicion = container.querySelector(
       `#${anclaDefinicion('fondo-de-reserva-limite-de-desembolso')}`,
     );
     const textoDisposicion = leerFuentes(disposicion).texto;
-    expect(textoDisposicion).toContain(d.limiteDesembolso.dato.quote ?? '—');
-    expect(textoDisposicion).toContain(d.limiteDesembolso.dato.location ?? '—');
+    expect(textoDisposicion).not.toContain(d.limiteDesembolso.dato.quote ?? '—');
+    for (const a of articulosDe(
+      d.limiteDesembolso.dato.source.publisher,
+      d.limiteDesembolso.dato.location,
+    ))
+      expect(textoDisposicion).toContain(a);
     // Ni el literal ni el artículo están en el cuerpo de esas definiciones.
     expect(dotacion?.textContent).not.toContain(d.destinoMei.dato.quote ?? '—');
   });
 
-  it('el gasto contributivo con complemento sustituye al párrafo propio y su fuente nombra las dos filas', () => {
+  it('el gasto contributivo con complemento sustituye al párrafo propio; los rótulos de las filas quedan en /data', () => {
     const { container } = pintar();
     expect(container.textContent).not.toContain('SUMA DE PENSIONES');
     const bloque = container.querySelector(
       `#${anclaDefinicion('gasto-pensiones-contributivas-con-complemento')}`,
     );
     const texto = leerFuentes(bloque).texto;
-    expect(texto).toContain('SUMA DE PENSIONES');
-    expect(texto).toContain('COMPL. A MÍNIMOS PENSIONES CONTRIBUTIVAS');
+    expect(texto).not.toContain('SUMA DE PENSIONES');
+    expect(texto).not.toContain('COMPL. A MÍNIMOS PENSIONES CONTRIBUTIVAS');
   });
 
   it('cada referencia de las definiciones nuevas tiene su fuente en la página', () => {

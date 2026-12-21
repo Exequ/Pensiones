@@ -93,7 +93,7 @@ describe('SourceLine cerrada', () => {
 });
 
 describe('SourceLine abierta', () => {
-  it('muestra título (enlace), organismo e identificador del documento', async () => {
+  it('muestra una línea por fuente: organismo y conjunto de datos como enlace, sin identificador', async () => {
     render(<SourceLine datos={[DATO, OTRO]} />);
     await userEvent.click(screen.getByRole('button', { name: 'Fuentes' }));
     const dialogo = screen.getByRole('dialog');
@@ -101,18 +101,16 @@ describe('SourceLine abierta', () => {
       'aria-expanded',
       'true',
     );
-    expect(within(dialogo).getByRole('link', { name: 'Documento A' })).toHaveAttribute(
+    expect(within(dialogo).getByRole('link', { name: 'Organismo A, Documento A' })).toHaveAttribute(
       'href',
       'https://example.org/a',
     );
-    expect(within(dialogo).getByRole('link', { name: 'Documento B' })).toHaveAttribute(
+    expect(within(dialogo).getByRole('link', { name: 'Organismo B, Documento B' })).toHaveAttribute(
       'href',
       'https://example.org/b',
     );
-    expect(dialogo).toHaveTextContent('Organismo A');
-    expect(dialogo).toHaveTextContent('Organismo B');
-    expect(dialogo).toHaveTextContent('Identificador del documento');
-    expect(dialogo).toHaveTextContent('ID-B');
+    expect(dialogo).not.toHaveTextContent('Identificador del documento');
+    expect(dialogo).not.toHaveTextContent('ID-B');
   });
 
   it('el diálogo lleva nombre accesible y repite el título si lo hay', async () => {
@@ -141,30 +139,76 @@ describe('SourceLine abierta', () => {
     expect(screen.getByRole('dialog')).toHaveTextContent('proyección de modelo propio');
   });
 
-  it('muestra la cita y la ubicación solo si el dato las lleva', async () => {
-    const { rerender } = render(<SourceLine datos={DATO} />);
-    await userEvent.click(screen.getByRole('button', { name: 'Fuente' }));
-    expect(screen.getByRole('dialog').textContent).not.toMatch(/Cita|Ubicación/);
-    await userEvent.keyboard('{Escape}');
-
-    rerender(
+  it('no muestra la cita ni la ubicación, aunque el dato las lleve (el detalle queda en /data)', async () => {
+    render(
       <SourceLine
         datos={[
           { ...DATO, quote: 'Texto citado.', location: 'artículo 3' },
-          { ...DATO, quote: 'Texto citado.', location: 'artículo 3' },
-          { ...DATO, quote: 'Solo cita.' },
+          { ...DATO, quote: 'Solo cita.', rotulo: 'Parte del bloque' },
         ]}
       />,
     );
     await userEvent.click(screen.getByRole('button', { name: 'Fuente' }));
     const dialogo = screen.getByRole('dialog');
-    expect(dialogo).toHaveTextContent('Texto citado.');
-    expect(dialogo).toHaveTextContent('artículo 3');
-    expect(dialogo).toHaveTextContent('Solo cita.');
-    // La cita repetida se muestra una sola vez.
-    expect(dialogo.textContent.split('Texto citado.').length - 1).toBe(1);
-    // Una única fuente, aunque tenga varias citas.
+    expect(dialogo.textContent).not.toMatch(
+      /Cita|Ubicación|Se refiere a|Texto citado|artículo 3|Solo cita/,
+    );
+    // Una única fuente, aunque los datos tengan citas distintas.
     expect(within(dialogo).getAllByRole('link')).toHaveLength(1);
+  });
+
+  it('de una norma muestra el artículo, sin páginas del PDF, y el nombre corto sin organismo', async () => {
+    const norma = (location: string): Dato => ({
+      ...DATO,
+      source: {
+        title:
+          'Real Decreto Legislativo 8/2015, de 30 de octubre, por el que se aprueba el texto refundido de la Ley General de la Seguridad Social (texto consolidado)',
+        publisher: 'Boletín Oficial del Estado (BOE)',
+        url: 'https://www.boe.es/buscar/act.php?id=BOE-A-2015-11724',
+      },
+      location,
+      quote: 'Texto literal de la norma.',
+    });
+    render(
+      <SourceLine
+        datos={[norma('art. 205.1.b) TRLGSS; página 12 del PDF'), norma('art. 210 TRLGSS')]}
+      />,
+    );
+    await userEvent.click(screen.getByRole('button', { name: 'Fuente' }));
+    const dialogo = screen.getByRole('dialog');
+    expect(
+      within(dialogo).getByRole('link', {
+        name: 'Real Decreto Legislativo 8/2015, texto refundido de la Ley General de la Seguridad Social',
+      }),
+    ).toBeInTheDocument();
+    expect(dialogo).toHaveTextContent('Artículos');
+    expect(dialogo).toHaveTextContent('art. 205.1.b) TRLGSS; art. 210 TRLGSS');
+    expect(dialogo.textContent).not.toMatch(/PDF|Texto literal|Organismo/);
+  });
+
+  it('dos títulos completos que dan el mismo texto corto y el mismo enlace cuentan como una fuente', async () => {
+    const eurostat = (title: string): Dato => ({
+      ...DATO,
+      source: { title, publisher: 'Eurostat', url: 'https://example.org/cofog' },
+    });
+    render(
+      <SourceLine
+        datos={[
+          eurostat('General government expenditure by function (COFOG) (gov_10a_exp)'),
+          eurostat(
+            'General government expenditure by function (COFOG) (gov_10a_exp): metadatos de referencia',
+          ),
+          eurostat('General government expenditure by function (COFOG)'),
+        ]}
+      />,
+    );
+    await userEvent.click(screen.getByRole('button', { name: /Fuente/ }));
+    const dialogo = screen.getByRole('dialog');
+    expect(within(dialogo).getAllByRole('link')).toHaveLength(2);
+    expect(dialogo).toHaveTextContent(
+      'Eurostat, gasto de las Administraciones Públicas por función (COFOG)',
+    );
+    expect(dialogo.textContent).not.toMatch(/gov_10a|metadatos/);
   });
 });
 
@@ -209,7 +253,7 @@ describe('SourceLine: teclado y foco', () => {
     const boton = screen.getByRole('button', { name: 'Fuente' });
     await userEvent.click(boton);
     const dialogo = screen.getByRole('dialog');
-    await userEvent.click(within(dialogo).getByText('Organismo A'));
+    await userEvent.click(within(dialogo).getByText('Organismo A, Documento A'));
     expect(screen.getByRole('dialog')).toBeInTheDocument();
     await userEvent.click(dialogo);
     expect(screen.queryByRole('dialog')).toBeNull();
@@ -221,14 +265,14 @@ describe('SourceLine: teclado y foco', () => {
     await userEvent.click(screen.getByRole('button', { name: 'Fuentes' }));
     const dialogo = screen.getByRole('dialog');
     const cerrar = within(dialogo).getByRole('button', { name: 'Cerrar' });
-    const ultimo = within(dialogo).getByRole('link', { name: 'Documento B' });
+    const ultimo = within(dialogo).getByRole('link', { name: 'Organismo B, Documento B' });
     expect(cerrar).toHaveFocus();
     await userEvent.tab({ shift: true });
     expect(ultimo).toHaveFocus();
     await userEvent.tab();
     expect(cerrar).toHaveFocus();
     await userEvent.tab();
-    expect(within(dialogo).getByRole('link', { name: 'Documento A' })).toHaveFocus();
+    expect(within(dialogo).getByRole('link', { name: 'Organismo A, Documento A' })).toHaveFocus();
   });
 
   it('solo hay un desplegable abierto a la vez', async () => {

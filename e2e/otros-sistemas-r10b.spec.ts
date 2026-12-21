@@ -74,7 +74,7 @@ test.describe('«Otros sistemas» ampliado (R10b)', () => {
     await sinDesborde(page);
   });
 
-  test('«Fuentes» de una ficha trae la cita y la ubicación, que el cuerpo no muestra', async ({
+  test('«Fuentes» de una ficha nombra la fuente; la cita y la ubicación no se ven (quedan en /data)', async ({
     page,
   }) => {
     await abrir(page);
@@ -86,8 +86,9 @@ test.describe('«Otros sistemas» ampliado (R10b)', () => {
     await boton.click();
     const dialogo = page.getByRole('dialog');
     await expect(dialogo).toBeVisible();
-    await expect(dialogo).toContainText('notionally defined contribution');
-    await expect(dialogo).toContainText('Ubicación en el documento');
+    await expect(dialogo).not.toContainText('notionally defined contribution');
+    await expect(dialogo).not.toContainText('Ubicación en el documento');
+    await expect(dialogo.getByRole('link').first()).toBeVisible();
     await sinDesborde(page);
     await dialogo.getByRole('button', { name: 'Cerrar' }).click();
     await expect(dialogo).toBeHidden();

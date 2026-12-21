@@ -44,7 +44,7 @@ describe('«Financiación y déficit»: ingresos', () => {
     expect(texto).toMatch(/no se pueden conciliar una a una/);
   });
 
-  it('describe la fila del complemento a mínimos según la ejecución, con los rótulos de la fuente en «Fuentes»', () => {
+  it('describe la fila del complemento a mínimos según la ejecución; los rótulos de la fuente quedan en /data', () => {
     const { container } = pintar();
     const f = figura(container, 'Gasto en pensiones contributivas por clase');
     // Fase RT: el resto de la nota larga está en el «Cómo leerlo» plegado del mismo bloque.
@@ -52,13 +52,14 @@ describe('«Financiación y déficit»: ingresos', () => {
     expect(f.closest('.bloque-grafico')?.textContent).toMatch(
       /no forma parte de la fila que suma las pensiones/,
     );
-    // Fase R7: el rótulo literal de las filas no está en el cuerpo, sino en el desplegable.
+    // Fase R7: el rótulo literal de las filas no está en el cuerpo; desde la fase RF1 tampoco en el
+    // desplegable (queda en /data).
     expect(container.textContent).not.toMatch(/«suma de pensiones»|SUMA DE PENSIONES/i);
     expect(container.textContent).not.toMatch(/COMPL\. A MÍNIMOS/);
     const fuentes = leerFuentes(f).texto;
-    expect(fuentes).toContain(CONCEPTO.sumaPensiones);
-    expect(fuentes).toContain(CONCEPTO.complementoMinimos);
-    expect(fuentes).toContain(CONCEPTO.bloqueNoContributivas);
+    expect(fuentes).not.toContain(CONCEPTO.sumaPensiones);
+    expect(fuentes).not.toContain(CONCEPTO.complementoMinimos);
+    expect(fuentes).not.toContain(CONCEPTO.bloqueNoContributivas);
   });
 });
 

@@ -3,7 +3,14 @@ import { render, screen, within } from '@testing-library/react';
 import { MemoryRouter } from 'react-router-dom';
 import { describe, expect, it } from 'vitest';
 import { formatearEuros, formatearNumero, formatearPorcentaje } from '../../engine/formato';
-import { abrirFuente, cerrarFuente, leerFuentes, textoDeFuentes } from '../../test/fuentes';
+import {
+  abrirFuente,
+  cerrarFuente,
+  expectFuente,
+  leerFuentes,
+  textoDeFuentes,
+} from '../../test/fuentes';
+import { articulosDe } from '../../engine/fuente-corta';
 import { quitarCitas } from '../../engine/citas-normativas';
 import { buscarSeccion } from '../secciones';
 import { datosTipos } from './datos-tipos';
@@ -89,9 +96,9 @@ describe('página «Tipos de pensión»', () => {
       ]);
       for (const fila of filas(requisitos)) expect(fila).toHaveLength(2);
       expect(filas(tabla(f, /Número y pensión media/)).length).toBeGreaterThan(0);
-      // La fuente se abre con «Fuente(s)»: título con enlace y organismo; ni fecha ni confianza.
+      // La fuente se abre con «Fuente(s)»: nombre corto con enlace; ni fecha ni confianza.
       const { texto, enlaces } = leerFuentes(f);
-      expect(texto).toMatch(/Organismo/);
+      expectFuente(f, c.titulo);
       expect(texto).not.toMatch(/descargad|confianza/i);
       expect(enlaces.some((e) => e.startsWith('https://www.boe.es/'))).toBe(true);
     }
@@ -150,7 +157,7 @@ describe('página «Tipos de pensión»', () => {
     ).toBeNull();
   });
 
-  it('la viudedad y la orfandad muestran el porcentaje del reglamento, y su cita literal está en «Fuentes»', () => {
+  it('la viudedad y la orfandad muestran el porcentaje del reglamento, y su artículo está en «Fuentes» (la cita literal queda en /data)', () => {
     const { container } = pintar();
     const d = datosTipos();
     for (const ancla of ['viudedad', 'orfandad']) {
@@ -165,7 +172,8 @@ describe('página «Tipos de pensión»', () => {
         expect(f.textContent).not.toContain(p.dato.quote ?? 'sin cita');
         expect(f.textContent).not.toContain(p.dato.location ?? 'sin ubicación');
       }
-      // En el desplegable de los porcentajes: la cita, la ubicación y la situación.
+      // En el desplegable de los porcentajes: el nombre de la norma; la cita, la ubicación completa y la
+      // situación quedan en /data (fase RF1).
       const linea = lineaDe(
         f,
         new RegExp(`Porcentajes de la base reguladora: ${datos?.config.titulo}`),
@@ -173,9 +181,10 @@ describe('página «Tipos de pensión»', () => {
       const abierta = abrirFuente(linea);
       const texto = abierta.textContent;
       for (const p of datos?.porcentajes ?? []) {
-        expect(texto).toContain(p.dato.quote ?? 'sin cita');
-        expect(texto).toContain(p.dato.location ?? 'sin ubicación');
-        expect(texto).toContain(p.rotulo);
+        expect(texto).not.toContain(p.dato.quote ?? 'sin cita');
+        for (const a of articulosDe(p.dato.source.publisher, p.dato.location))
+          expect(texto).toContain(a);
+        expect(texto).not.toContain(p.rotulo);
       }
       const enlaces = [...abierta.querySelectorAll('dialog a[href]')].map((a) =>
         a.getAttribute('href'),
@@ -263,34 +272,35 @@ describe('página «Tipos de pensión»', () => {
     }
   });
 
-  it('las citas de cada bloque están en el desplegable «Fuentes» de ese bloque', () => {
+  it('los artículos de cada bloque están en el desplegable «Fuentes» de ese bloque; las citas, no', () => {
     const { container } = pintar();
     const d = datosTipos();
     for (const x of d.fichas) {
       const f = ficha(container, x.config.ancla);
       const p = x.prestacion;
-      // Requisitos: el artículo de cada requisito, con la descripción del requisito como rótulo.
+      // Requisitos: el artículo de cada requisito; ni la descripción ni el rótulo (quedan en /data).
       const requisitos = abrirFuente(
         lineaDe(f, new RegExp(`^Fuentes?: Requisitos principales: ${x.config.titulo}$`)),
       );
-      for (const [i, r] of p.requisitos.entries()) {
-        expect(requisitos.textContent, `${x.config.titulo}: ${r.articulo}`).toContain(r.articulo);
-        expect(requisitos.textContent).toContain(x.textos.requisitos[i]?.descripcion ?? 'falta');
+      for (const r of p.requisitos) {
+        for (const a of articulosDe('Boletín Oficial del Estado (BOE)', r.articulo))
+          expect(requisitos.textContent, `${x.config.titulo}: ${a}`).toContain(a);
       }
-      expect(requisitos.textContent).toMatch(/Se refiere a/);
+      expect(requisitos.textContent).not.toMatch(/Se refiere a/);
       cerrarFuente(requisitos);
       // Quién puede cobrarla, y el cálculo con sus artículos.
       const quien = abrirFuente(
         lineaDe(f, new RegExp(`^Fuentes?: Quién puede cobrarla: ${x.config.titulo}$`)),
       );
-      expect(quien.textContent).toContain('A quién cubre');
+      expect(quien.textContent).not.toContain('A quién cubre');
       expect(quien.textContent).toMatch(/art\./);
       cerrarFuente(quien);
       const calculo = abrirFuente(
         lineaDe(f, new RegExp(`^Fuentes?: Cálculo de la cuantía y límites: ${x.config.titulo}$`)),
       );
-      expect(calculo.textContent).toContain(p.calculo.articulos);
-      expect(calculo.textContent).toContain('Límites');
+      for (const a of articulosDe('Boletín Oficial del Estado (BOE)', p.calculo.articulos))
+        expect(calculo.textContent).toContain(a);
+      expect(calculo.textContent).not.toContain('Límites');
       cerrarFuente(calculo);
     }
   });
@@ -399,7 +409,7 @@ describe('«Tipos de pensión»: complementos por brecha de género y por matern
     const linea = s.querySelector('.linea-fuente');
     expect(linea?.textContent).toMatch(/naturaleza: observado/);
     const fuente = textoDeFuentes(s);
-    expect(fuente).toMatch(/Organismo/);
+    expect(fuente).toMatch(/Instituto Nacional de la Seguridad Social|Seguridad Social/);
     expect(fuente).not.toMatch(/descargad|2026-11-16|confianza/i);
     const como = s.querySelector('.como-leerlo')?.textContent ?? '';
     expect(como).toMatch(/No miden la brecha de género de las pensiones de jubilación/);

@@ -6,7 +6,7 @@
 import { readFileSync, readdirSync, statSync } from 'node:fs';
 import path from 'node:path';
 import { describe, expect, it } from 'vitest';
-import { fuenteCorta } from '../src/engine/fuente-corta.ts';
+import { articulosDe, fuenteCorta } from '../src/engine/fuente-corta.ts';
 import {
   EXCEPCIONES_FUENTES_VISIBLES,
   EXCEPCIONES_TEMPORALES_FUENTES,
@@ -103,6 +103,9 @@ interface FuenteDeDatos {
   readonly publisher: string;
 }
 
+/** Pares (organismo, ubicación) de todos los datos de `/data` que llevan `location`. */
+const UBICACIONES = new Map<string, { publisher: string; location: string }>();
+
 function ficherosJson(dir: string): string[] {
   return readdirSync(dir).flatMap((nombre) => {
     const ruta = path.join(dir, nombre);
@@ -128,6 +131,9 @@ function fuentesDeData(): Map<string, FuenteDeDatos> {
       ) {
         const { title, publisher } = s as FuenteDeDatos;
         pares.set(`${title}|${publisher}`, { title, publisher });
+        if (typeof o['location'] === 'string') {
+          UBICACIONES.set(`${publisher}|${o['location']}`, { publisher, location: o['location'] });
+        }
       }
       Object.values(o).forEach(recorrer);
     }
@@ -155,6 +161,17 @@ describe('todas las fuentes de /data en forma corta (fase RF1)', () => {
       const corta = fuenteCorta(f);
       for (const h of fuenteVisibleEn(corta.texto))
         fallos.push(`${h.nombre}: ${corta.texto}  ← ${f.title.slice(0, 90)}`);
+    }
+    expect(fallos).toEqual([]);
+  });
+
+  it('los artículos que se muestran de cada ubicación de /data no llevan rótulos ni páginas', () => {
+    expect(UBICACIONES.size).toBeGreaterThan(100);
+    const fallos: string[] = [];
+    for (const { publisher, location } of UBICACIONES.values()) {
+      for (const a of articulosDe(publisher, location)) {
+        for (const h of fuenteVisibleEn(a)) fallos.push(`${h.nombre}: ${a}`);
+      }
     }
     expect(fallos).toEqual([]);
   });
