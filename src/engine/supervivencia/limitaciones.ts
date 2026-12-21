@@ -12,7 +12,7 @@ export const LIMITACIONES_SUPERVIVENCIA: readonly {
     regla:
       'Base reguladora de las contingencias profesionales (accidente de trabajo y enfermedad profesional)',
     motivo:
-      'Salario real del capítulo V (arts. 58 a 63) del Reglamento de accidentes del trabajo de 1956 (Decreto de 22/06/1956, BOE núm. 197, de 15/07/1956). Su texto consta por OCR, pero no se ha convertido en datos del motor: el simulador no la calcula salvo que se aporte la base ya calculada.',
+      'Salario real del capítulo V (arts. 58 a 63) del Reglamento de accidentes del trabajo de 1956 (Decreto de 22/06/1956, Boletín Oficial del Estado (BOE) núm. 197, de 15/07/1956). Su texto consta por OCR, pero no se ha convertido en datos del motor: el simulador no la calcula salvo que se aporte la base ya calculada.',
   },
   {
     regla:
@@ -29,7 +29,7 @@ export const LIMITACIONES_SUPERVIVENCIA: readonly {
   {
     regla:
       'Prestación y pensión de orfandad por violencia contra la mujer (arts. 224.1, 228 y 233.3) y supuestos del art. 231 a 234',
-    motivo: 'Régimen especial (doble del SMI, 70 % y 118 %) no calculado por el simulador.',
+    motivo: 'Régimen especial, con el doble del Salario Mínimo Interprofesional (SMI), el 70 % y el 118 %, no calculado por el simulador.',
   },
   {
     regla: 'Subsidio temporal en favor de familiares (arts. 25 a 27 de la Orden de 1967)',
@@ -38,7 +38,7 @@ export const LIMITACIONES_SUPERVIVENCIA: readonly {
   },
   {
     regla:
-      'Pensiones concurrentes entre causantes (orfandad de padre y madre, varias viudedades), regímenes especiales, RETA y pluriactividad',
+      'Pensiones concurrentes entre causantes (orfandad de padre y madre, varias viudedades), regímenes especiales, Régimen Especial de Trabajadores Autónomos (RETA) y pluriactividad',
     motivo: 'El motor calcula las prestaciones de un causante del Régimen General.',
   },
   {

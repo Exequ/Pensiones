@@ -63,7 +63,10 @@ describe('interpretaciones que cambian el importe (fase RV3)', () => {
     expect(fila.aplicada).toBe('Con el complemento por demora');
     expect(fila.otras.map((o) => o.etiqueta)).toEqual(['Sin el complemento por demora']);
     // El importe de la otra interpretación es el del motor con esa lectura elegida.
-    const conOtra = pensionMensual({ ...ACTIVA, lecturas: { [BASE_ID]: 'sin-complemento-demora' } });
+    const conOtra = pensionMensual({
+      ...ACTIVA,
+      lecturas: { [BASE_ID]: 'sin-complemento-demora' },
+    });
     expect(fila.otras[0]?.importe).toBeCloseTo(conOtra, 2);
     expect(conOtra).not.toBeCloseTo(pensionMensual(ACTIVA), 2);
   });
@@ -101,7 +104,10 @@ describe('interpretaciones que cambian el importe (fase RV3)', () => {
     const { container } = render(
       <InterpretacionesAplicadas lecturas={r.lecturas} modalidad="activa" />,
     );
-    const conOtra = pensionMensual({ ...ACTIVA, lecturas: { [BASE_ID]: 'sin-complemento-demora' } });
+    const conOtra = pensionMensual({
+      ...ACTIVA,
+      lecturas: { [BASE_ID]: 'sin-complemento-demora' },
+    });
     const plano = (t: string) => t.replace(/\s+/g, ' ');
     const texto = plano(container.textContent);
     expect(texto).toContain('Pensión de la que se parte en la jubilación activa.');

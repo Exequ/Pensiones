@@ -259,22 +259,22 @@ describe('requisitos que no se cumplen', () => {
   });
 });
 
-describe('salvaguarda de la DT 34.ª con las lecturas A y B', () => {
+describe('salvaguarda de la DT 34.ª con sus dos interpretaciones', () => {
   const alta: FormularioTuPension = { ...voluntaria, baseMensual: '20000', aplicarMinimos: false };
 
-  it('muestra las dos lecturas cuando cambian el resultado; la cabecera sigue la lectura A', () => {
+  it('muestra las dos interpretaciones cuando cambian el resultado; la cabecera sigue la de por defecto', () => {
     const r = respuesta(alta);
     const dt = r.modalidad?.dt34;
     expect(dt).toBeDefined();
-    expect(dt?.filas.map((f) => f.lectura)[0]).toMatch(/Lectura A.*la norma admite otra lectura/);
-    expect(dt?.filas.map((f) => f.lectura)[1]).toMatch(/Lectura B/);
+    expect(dt?.filas.map((f) => f.lectura)[0]).toBe('Comparando con las normas anteriores');
+    expect(dt?.filas.map((f) => f.lectura)[1]).toBe('Sin comparación adicional');
     expect(dt?.frase).toMatch(/falta un criterio/);
     const motorA = respuesta(alta);
     const mensual = motorA.modelo.cifras.find((c) => c.etiqueta.startsWith('Pensión mensual'));
     expect(dt?.filas[0]?.pension).toContain(mensual?.valor ?? '??');
   });
 
-  it('la lectura B elegida en el panel cambia la cabecera y es la que da el motor', () => {
+  it('la interpretación B, elegida en un enlace antiguo, cambia la cabecera y es la que da el motor', () => {
     const conB = { ...alta, lecturas: { 'jubilacion.salvaguardaDT34': 'B' } };
     const r = respuesta(conB);
     const mensual = r.modelo.cifras.find((c) => c.etiqueta.startsWith('Pensión mensual'));

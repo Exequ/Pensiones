@@ -123,7 +123,7 @@ function filaIpc(ipc: number | undefined): FilaEntrada[] {
     ? []
     : [
         {
-          etiqueta: 'Variación anual del IPC supuesta para los años sin dato',
+          etiqueta: 'Variación anual del Índice de Precios de Consumo (IPC) supuesta para los años sin dato',
           valor: formatearPorcentaje(ipc, { maxDecimales: 2 }),
         },
       ];
@@ -195,7 +195,7 @@ function prepararJubilacion(e: Extract<EjemploCalculo, { prestacion: 'jubilacion
     ],
     supuestos: [
       {
-        etiqueta: 'Actualización de las bases con el IPC',
+        etiqueta: 'Actualización de las bases con el Índice de Precios de Consumo (IPC)',
         valor: siNo(o?.actualizarBases !== false),
       },
       {
@@ -251,7 +251,7 @@ function prepararIncapacidad(e: Extract<EjemploCalculo, { prestacion: 'incapacid
     ],
     supuestos: [
       {
-        etiqueta: 'Actualización de las bases con el IPC',
+        etiqueta: 'Actualización de las bases con el Índice de Precios de Consumo (IPC)',
         valor: siNo(o?.actualizarBases !== false),
       },
       ...filaIpc(e.escenarioIpc),

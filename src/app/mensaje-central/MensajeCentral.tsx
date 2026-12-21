@@ -201,12 +201,13 @@ export default function MensajeCentral() {
         <p>
           Se muestra el aumento de la diferencia y no su nivel en cada año porque el perímetro de{' '}
           {pr.modelo} no es el de la primera cifra. {pr.modelo} compara las cotizaciones sociales
-          totales de la Seguridad Social, con el Mecanismo de Equidad Intergeneracional (MEI), con el gasto en pensiones de la Seguridad
-          Social, sin Clases Pasivas; la primera cifra compara las cotizaciones que dan derecho a
-          prestaciones, sin el MEI, con el gasto en pensiones y en otras prestaciones contributivas,
-          con Clases Pasivas. Además, en {pr.anioFinal} {pr.modelo} divide por el PIB aproximado del
-          modelo, no por el del Instituto Nacional de Estadística (INE). Por eso el bloque muestra lo que la proyección añade a la
-          diferencia de {pr.anioObservado} y no los niveles.
+          totales de la Seguridad Social, con el Mecanismo de Equidad Intergeneracional (MEI), con
+          el gasto en pensiones de la Seguridad Social, sin Clases Pasivas; la primera cifra compara
+          las cotizaciones que dan derecho a prestaciones, sin el MEI, con el gasto en pensiones y
+          en otras prestaciones contributivas, con Clases Pasivas. Además, en {pr.anioFinal}{' '}
+          {pr.modelo} divide por el PIB aproximado del modelo, no por el del Instituto Nacional de
+          Estadística (INE). Por eso el bloque muestra lo que la proyección añade a la diferencia de{' '}
+          {pr.anioObservado} y no los niveles.
         </p>
         <SourceLine
           datos={[

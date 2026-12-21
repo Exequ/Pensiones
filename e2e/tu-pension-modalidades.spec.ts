@@ -82,17 +82,16 @@ test.describe('Calcula tu pensión · jubilación anticipada y demorada', () => 
       await expect(bloque.locator('figure')).toBeVisible();
       await expect(bloque.getByRole('table').first()).toBeAttached();
       // El apoyo está en desplegables cerrados.
-      for (const titulo of [
-        /^Requisitos de/,
-        /^Cómo se ha calculado/,
-        /^Lecturas que intervienen/,
-      ]) {
+      for (const titulo of [/^Requisitos de/, /^Cómo se ha calculado/]) {
         const resumen = page.locator('summary', { hasText: titulo }).first();
         await expect(resumen).toBeVisible();
         expect(await resumen.evaluate((s) => (s.parentElement as HTMLDetailsElement).open)).toBe(
           false,
         );
       }
+      await expect(page.locator('summary', { hasText: /^Lecturas que intervienen/ })).toHaveCount(
+        0,
+      );
       expect(registro.errores, 'errores de consola').toEqual([]);
       expect(registro.externas, 'peticiones externas').toEqual([]);
     });
@@ -120,27 +119,25 @@ test.describe('Calcula tu pensión · jubilación anticipada y demorada', () => 
     await expect(page.locator('.tp-modalidad')).toHaveCount(0);
   });
 
-  test('salvaguarda de la DT 34.ª: lectura A por defecto y lectura B a la vista', async ({
-    page,
-  }) => {
+  test('salvaguarda de la DT 34.ª: las dos interpretaciones a la vista', async ({ page }) => {
     await page.goto(
       url(`/tu-pension?${COMUN.replace('base=2500', 'base=20000')}&mod=av&edad=64-0&min=0`),
     );
     await esperarPagina(page);
     const dt = page.locator('.tp-dt34');
     await expect(dt).toBeVisible();
-    await expect(dt).toContainText('Lectura A');
-    await expect(dt).toContainText('la norma admite otra lectura');
-    await expect(dt).toContainText('Lectura B');
+    await expect(dt).toContainText('Comparando con las normas anteriores');
+    await expect(dt).toContainText('Sin comparación adicional');
+    await expect(dt).not.toContainText('Lectura A');
     const principalA = await page.locator('.tp-cifra-principal dd').innerText();
-    // Con la lectura B elegida en el enlace la cabecera cambia y el bloque sigue mostrando las dos.
+    // Con la interpretación B elegida en un enlace antiguo la cabecera cambia y el bloque sigue mostrando las dos.
     await page.goto(
       url(
         `/tu-pension?${COMUN.replace('base=2500', 'base=20000')}&mod=av&edad=64-0&min=0&lec=jubilacion.salvaguardaDT34:B`,
       ),
     );
     await esperarPagina(page);
-    await expect(page.locator('.tp-dt34')).toContainText('Lectura B');
+    await expect(page.locator('.tp-dt34')).toContainText('Sin comparación adicional');
     const principalB = await page.locator('.tp-cifra-principal dd').innerText();
     expect(principalB).not.toBe(principalA);
   });

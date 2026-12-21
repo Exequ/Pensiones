@@ -342,4 +342,3 @@ describe('enlace compartible de viudedad y orfandad', () => {
     expect(screen.getByText(/fecha de nacimiento de la persona viuda/)).toBeInTheDocument();
   });
 });
-

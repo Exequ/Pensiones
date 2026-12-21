@@ -23,9 +23,6 @@ async function calcular(page: Page, grado?: string, origen?: string) {
   await expect(page.getByRole('heading', { name: 'Tu pensión estimada' })).toBeVisible();
 }
 
-const grupo = (page: Page, titulo: string) =>
-  page.getByRole('group', { name: `Cómo se lee: ${titulo}` });
-const LAGUNAS_ANL = 'Meses sin cotizar dentro del periodo elegido en el accidente no laboral';
 const pensionPrincipal = (page: Page) => page.locator('.tp-cifra-principal dd');
 
 test.describe('Calcula tu pensión: incapacidad permanente', () => {
@@ -73,30 +70,7 @@ test.describe('Calcula tu pensión: incapacidad permanente', () => {
     await expect(page.getByLabel('Mes del hecho causante')).toBeVisible();
   });
 
-  test('accidente no laboral: junto al resultado, la lectura provisional con su estado y motivo', async ({
-    page,
-  }) => {
-    await page.goto(url('/tu-pension'));
-    await esperarPagina(page);
-    await rellenar(page, 'Total', 'Accidente no laboral');
-    await page.getByLabel('Meses sin cotizar (lagunas)').fill('70');
-    await page.getByRole('radio', { name: 'Justo antes del hecho causante' }).check();
-    await page.getByRole('button', { name: 'Calcular mi pensión' }).click();
-    const bloque = page.locator('.tp-intervienen');
-    await expect(bloque).toBeVisible();
-    // Desde el 16-11-2026 (revisión actuarial, tanda 3) la lectura es provisional, no pendiente.
-    await expect(bloque).not.toContainText('Pendiente de decidir');
-    await expect(bloque).toContainText('Motivo');
-    await expect(bloque).toContainText('Confianza baja. El reglamento de 1985');
-    await expect(bloque).toContainText('Efecto de la alternativa');
-    await expect(bloque).toContainText(/sería/);
-    // La alternativa es ahora «integrar» y el texto no recomienda ninguna lectura.
-    await expect(bloque).toContainText('Rellenarlos con la base mínima');
-    await expect(bloque).not.toContainText(/\b(mejor|peor|conviene|debes)\b/i);
-    await expect(bloque).toContainText('no indica cuál es la correcta');
-  });
-
-  test('cambiar una lectura muestra la comparación con los valores por defecto', async ({
+  test('accidente no laboral: sin panel de lecturas, estados ni motivos junto al resultado', async ({
     page,
   }) => {
     await page.goto(url('/tu-pension'));
@@ -106,23 +80,13 @@ test.describe('Calcula tu pensión: incapacidad permanente', () => {
     await page.getByRole('radio', { name: 'Justo antes del hecho causante' }).check();
     await page.getByRole('button', { name: 'Calcular mi pensión' }).click();
     await expect(page.getByRole('heading', { name: 'Tu pensión estimada' })).toBeVisible();
-    const antes = await pensionPrincipal(page).innerText();
-    const bloque = page.locator('.tp-comparacion');
-    await expect(bloque).toContainText('Todas las lecturas están en su valor por defecto.');
-    // El valor por defecto es «Contarlos como cero» (decisión del 14-11-2026).
+    // Fase RV3: ninguna lectura de incapacidad está pendiente, así que no hay nada que decir junto al resultado.
+    await expect(page.locator('.tp-intervienen')).toHaveCount(0);
+    await expect(page.locator('.tp-comparacion')).toHaveCount(0);
+    await expect(page.getByRole('group', { name: /^Cómo se lee:/ })).toHaveCount(0);
     await expect(
-      grupo(page, LAGUNAS_ANL).getByRole('radio', { name: /Contarlos como cero/ }),
-    ).toBeChecked();
-    await grupo(page, LAGUNAS_ANL)
-      .getByRole('radio', { name: /Rellenarlos con la base mínima/ })
-      .check();
-    await expect(bloque.getByRole('status')).toContainText('Has cambiado una lectura');
-    await expect(bloque.getByRole('table')).toBeVisible();
-    await expect(bloque).toContainText('la opción que aplica el cálculo mientras no se elige otra');
-    const despues = await pensionPrincipal(page).innerText();
-    expect(despues).not.toBe(antes);
-    // La columna de los valores por defecto conserva el resultado inicial.
-    await expect(bloque.getByRole('row').nth(1).getByRole('cell').nth(1)).toHaveText(antes);
+      page.getByText(/Estado: |Motivo de la decisión|Efecto de la alternativa/),
+    ).toHaveCount(0);
   });
 
   test('copiar el enlace de incapacidad y abrirlo en una pestaña nueva da el mismo resultado', async ({
@@ -213,9 +177,7 @@ test.describe('Calcula tu pensión: incapacidad permanente', () => {
     expect(problemas).toEqual([]);
   });
 
-  test('axe sin violaciones: formulario, resultado, lecturas y bloque de lecturas que intervienen', async ({
-    page,
-  }) => {
+  test('axe sin violaciones: formulario y resultado', async ({ page }) => {
     await page.goto(url('/tu-pension'));
     await esperarPagina(page);
     await page.getByRole('radio', { name: 'Incapacidad permanente' }).check();
@@ -223,10 +185,6 @@ test.describe('Calcula tu pensión: incapacidad permanente', () => {
     const sinFormulario = await new AxeBuilder({ page }).withTags(configuracion).analyze();
     expect(sinFormulario.violations.map((v) => v.id + ': ' + v.help)).toEqual([]);
     await calcular(page, 'Total', 'Accidente no laboral');
-    await grupo(page, LAGUNAS_ANL)
-      .getByRole('radio', { name: /Rellenarlos con la base mínima/ })
-      .check();
-    await expect(page.locator('.tp-comparacion').getByRole('table')).toBeVisible();
     const resultado = await new AxeBuilder({ page }).withTags(configuracion).analyze();
     expect(
       resultado.violations.map(
@@ -235,7 +193,7 @@ test.describe('Calcula tu pensión: incapacidad permanente', () => {
     ).toEqual([]);
   });
 
-  test('accidente no laboral: valor por defecto «contarlos como cero», alternativa «integrar» y enlace compartible', async ({
+  test('accidente no laboral: el enlace antiguo con una lectura sigue aplicándose, sin selector', async ({
     page,
     context,
   }) => {
@@ -247,9 +205,6 @@ test.describe('Calcula tu pensión: incapacidad permanente', () => {
     await page.getByRole('radio', { name: 'Justo antes del hecho causante' }).check();
     await page.getByRole('button', { name: 'Calcular mi pensión' }).click();
     await expect(page.getByRole('heading', { name: 'Tu pensión estimada' })).toBeVisible();
-    const radio = (p: Page, nombre: RegExp) =>
-      grupo(p, LAGUNAS_ANL).getByRole('radio', { name: nombre });
-    await expect(radio(page, /Contarlos como cero/)).toBeChecked();
     const porDefecto = await pensionPrincipal(page).innerText();
     const enlaceDefecto = await page
       .getByRole('textbox', { name: 'Enlace a esta simulación' })
@@ -258,33 +213,23 @@ test.describe('Calcula tu pensión: incapacidad permanente', () => {
     expect(enlaceDefecto).not.toContain('lec=');
     expect(enlaceDefecto).toContain('or=anl');
 
-    await radio(page, /Rellenarlos con la base mínima/).check();
-    await expect(page.locator('.tp-comparacion').getByRole('table')).toBeVisible();
-    const integrada = await pensionPrincipal(page).innerText();
-    expect(integrada).not.toBe(porDefecto);
-    const enlaceIntegrar = await page
-      .getByRole('textbox', { name: 'Enlace a esta simulación' })
-      .inputValue();
-    expect(enlaceIntegrar).toContain('lec=incapacidad.lagunasAccidenteNoLaboral:integrar');
-
-    // El enlace con «integrar» da el mismo resultado y la lectura marcada en una pestaña nueva.
+    // Un enlace antiguo con «integrar» se aplica y da otro resultado, sin selector ni avisos.
     const nueva = await context.newPage();
     const registroNueva = vigilar(nueva);
-    await nueva.goto(enlaceIntegrar);
+    await nueva.goto(`${enlaceDefecto}&lec=incapacidad.lagunasAccidenteNoLaboral:integrar`);
     await esperarPagina(nueva);
     await expect(nueva.getByRole('heading', { name: 'Tu pensión estimada' })).toBeVisible();
-    await expect(nueva.locator('.tp-cifra-principal dd')).toHaveText(integrada);
-    await expect(radio(nueva, /Rellenarlos con la base mínima/)).toBeChecked();
+    await expect(nueva.locator('.tp-cifra-principal dd')).not.toHaveText(porDefecto);
+    await expect(nueva.getByRole('group', { name: /^Cómo se lee:/ })).toHaveCount(0);
+    await expect(nueva.getByText(/Se ha ignorado/)).toHaveCount(0);
 
-    // El enlace antiguo con «sin-integrar» explícito (alternativa antes del 14-11-2026, valor por defecto
-    // ahora) se abre sin avisos, con la lectura por defecto y el resultado por defecto.
+    // El enlace antiguo con «sin-integrar» explícito (valor por defecto desde el 14-11-2026) da el resultado por defecto.
     const antiguo = await context.newPage();
     const registroAntiguo = vigilar(antiguo);
     await antiguo.goto(`${enlaceDefecto}&lec=incapacidad.lagunasAccidenteNoLaboral:sin-integrar`);
     await esperarPagina(antiguo);
     await expect(antiguo.getByRole('heading', { name: 'Tu pensión estimada' })).toBeVisible();
     await expect(antiguo.locator('.tp-cifra-principal dd')).toHaveText(porDefecto);
-    await expect(radio(antiguo, /Contarlos como cero/)).toBeChecked();
     await expect(antiguo.getByText(/Se ha ignorado/)).toHaveCount(0);
     for (const r of [registro, registroNueva, registroAntiguo]) {
       expect(r.errores, 'errores de consola').toEqual([]);
@@ -364,38 +309,15 @@ test.describe('Calcula tu pensión: incapacidad permanente', () => {
     });
   });
 
-  test('nota plegable «Qué lecturas de jubilación se aplican aquí»', async ({ page }) => {
+  test('sin nota de «lecturas de jubilación» en incapacidad (fase RV3)', async ({ page }) => {
     await page.goto(url('/tu-pension'));
     await esperarPagina(page);
-    await expect(page.getByText('Qué lecturas de jubilación se aplican aquí')).toHaveCount(0);
     await page.getByRole('radio', { name: 'Incapacidad permanente' }).check();
-    const nota = page.locator('details.tp-jubilacion-aplicada');
-    await expect(nota).not.toHaveAttribute('open', '');
-    await nota.locator('summary').click();
-    await expect(nota).toHaveAttribute('open', '');
-    await expect(nota.getByRole('listitem')).toHaveCount(7);
-    await expect(nota).toContainText('Valor aplicado');
-    await expect(nota).toContainText('no se pueden cambiar');
-    // No son editables aquí: el panel de lecturas sigue teniendo solo las de incapacidad.
-    await expect(nota.getByRole('radio')).toHaveCount(0);
-    const problemas = await page.evaluate(() => {
-      const salida: string[] = [];
-      const raiz = document.documentElement;
-      if (raiz.scrollWidth > raiz.clientWidth) salida.push('desborde horizontal del documento');
-      for (const el of document.querySelectorAll<HTMLElement>(
-        '.tp-jubilacion-aplicada summary, .tp-jubilacion-aplicada button',
-      )) {
-        if (el.getBoundingClientRect().height < 43.5) salida.push(`${el.tagName}: alto`);
-      }
-      return salida;
-    });
-    expect(problemas).toEqual([]);
+    await expect(page.getByText('Qué lecturas de jubilación se aplican aquí')).toHaveCount(0);
+    await expect(page.locator('details.tp-jubilacion-aplicada')).toHaveCount(0);
     const configuracion = ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa'];
     const axe = await new AxeBuilder({ page }).withTags(configuracion).analyze();
     expect(axe.violations.map((v) => `${v.id}: ${v.help}`)).toEqual([]);
-    await nota.getByRole('button', { name: 'Ir a la pantalla de jubilación' }).click();
-    await expect(page.getByRole('radio', { name: 'Jubilación', exact: true })).toBeChecked();
-    await expect(page.getByText('Qué lecturas de jubilación se aplican aquí')).toHaveCount(0);
   });
 
   test('axe sin violaciones con origen profesional: formulario con la base reguladora y resultado', async ({

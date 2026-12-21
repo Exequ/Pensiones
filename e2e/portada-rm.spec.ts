@@ -68,7 +68,7 @@ test.describe('portada: bloque «Lo esencial» (fase RM)', () => {
     // Fase RM3: la cuarta cifra da solo el aumento de la diferencia, sin el nivel de ningún año.
     // Fase RV3: el titular es el número con su sujeto y se lee solo; debajo va el resto de la frase.
     await expect(cifras.nth(0).locator('.esencial-titular')).toHaveText(
-      /^\d+,\d % del gasto en prestaciones contributivas de \d{4}$/,
+      /^\d+,\d\s%\sdel gasto en prestaciones contributivas de \d{4}$/,
     );
     await expect(cifras.nth(1).locator('.esencial-titular')).toHaveText(
       /^\d+ leyes y decretos-leyes$/,

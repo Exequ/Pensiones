@@ -203,7 +203,6 @@ describe('formulario de incapacidad', () => {
     const error = await screen.findByText('Este caso queda fuera del simulador');
     expect(error.closest('[role="alert"]')).toHaveTextContent(/hecho causante/);
   });
-
 });
 
 describe('incapacidad por accidente de trabajo y enfermedad profesional', () => {

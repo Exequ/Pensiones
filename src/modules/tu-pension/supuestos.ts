@@ -1,8 +1,9 @@
 /**
- * Panel «Supuestos y lecturas»: lecturas abiertas que afectan a la jubilación, con su valor elegido,
- * su estado y el motivo del registro, más su efecto en el cálculo concreto de la persona.
- *
- * Desde la Fase 3-B2 cada lectura se puede cambiar (la elección vive en el formulario). El efecto de
+ * Lecturas abiertas de cada prestación, con su valor elegido, su estado y el motivo del registro,
+ * más su efecto en el cálculo concreto de la persona. Desde la fase RV3 el panel y el selector ya no
+ * se ven: la interfaz solo usa las alternativas medidas de las lecturas pendientes que cambian el
+ * importe (`InterpretacionesAplicadas`), y «Cómo se calcula» las describe. La elección sigue en el
+ * formulario (viene de los enlaces antiguos). El efecto de
  * cada alternativa se mide volviendo a llamar al motor con una configuración que solo cambia esa
  * lectura respecto a la elección actual; no se calcula nada fuera del motor.
  */

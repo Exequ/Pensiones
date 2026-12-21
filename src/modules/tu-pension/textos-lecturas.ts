@@ -1,5 +1,5 @@
 /**
- * Textos del selector de lecturas abiertas (Fase 3-B2). Para cada lectura que ofrece el simulador:
+ * Textos de las lecturas abiertas (Fase 3-B2; desde la fase RV3 no hay selector). Para cada lectura que ofrece el simulador:
  * un título corto y, por cada valor del registro, una etiqueta y una frase que explica **qué cambia
  * en el cálculo**. Son descripciones neutras: no recomiendan ninguna lectura ni dicen cuál es la
  * correcta (el estado de la lectura, decidida o provisional, se muestra aparte como información).

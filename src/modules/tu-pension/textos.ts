@@ -44,7 +44,7 @@ export const TEXTOS = {
   ayudaIpc:
     'Para los meses de los que aún no hay dato publicado, el cálculo necesita un IPC anual supuesto. No es una previsión: es un supuesto que tú puedes cambiar.',
   avisoIpc:
-    'El IPC futuro es desconocido. El valor inicial es el supuesto de inflación del escenario base de un informe de la OCDE, no una previsión para España.',
+    'El Índice de Precios de Consumo (IPC) futuro es desconocido. El valor inicial es el supuesto de inflación del escenario base de un informe de la Organización para la Cooperación y el Desarrollo Económicos (OCDE), no una previsión para España.',
   avisoIpcVacio:
     'Si dejas el campo vacío y la fecha de jubilación necesita un IPC supuesto, el cálculo no podrá hacerse.',
   calcular: 'Calcular mi pensión',
@@ -62,7 +62,7 @@ export const TEXTOS = {
   // --- Enlace compartible (Fase 3-B2) ---
   enlaceTitulo: 'Compartir tu simulación',
   enlaceIntro:
-    'El enlace contiene los valores del formulario, la carrera, las opciones, el IPC supuesto y las lecturas elegidas. Al abrirlo, el formulario se rellena y se calcula el resultado.',
+    'El enlace contiene los valores del formulario, la carrera, las opciones y el IPC supuesto. Al abrirlo, el formulario se rellena y se calcula el resultado.',
   enlaceCampo: 'Enlace a esta simulación',
   enlaceCopiar: 'Copiar enlace',
   enlaceCopiado: 'Enlace copiado al portapapeles.',
@@ -138,7 +138,7 @@ export const TEXTOS = {
   graficoLagunaDescartada: 'Laguna integrada (se descarta)',
   graficoPrevioAlta: 'Previo al primer alta (no cuenta)',
   graficoComoLeerPrevio:
-    'Los cuadrados son meses anteriores al primer alta que, con la lectura elegida, no cuentan.',
+    'Los cuadrados son meses anteriores al primer alta que, con la interpretación aplicada, no cuentan.',
 } as const;
 
 /**

@@ -128,7 +128,7 @@ function pasoCausante(
   const ventana = ref(ctx.leerReferencia, 'carencia-alta-ventana-meses');
   if (q?.id === 'carencia-alta') {
     parrafos.push(
-      `La persona fallecida estaba en alta o situación asimilada: se exigen ${valorRequisito(q, q.exigido)} cotizados dentro de los ${ventana === undefined ? 'años' : formatearDuracion(ventana)} anteriores al fallecimiento. Se acreditan ${valorRequisito(q, q.valor)} (${q.cumple ? 'se cumple' : 'no se cumple'}). Cómo se cuentan los días es una lectura abierta (véase «Supuestos y lecturas»).`,
+      `La persona fallecida estaba en alta o situación asimilada: se exigen ${valorRequisito(q, q.exigido)} cotizados dentro de los ${ventana === undefined ? 'años' : formatearDuracion(ventana)} anteriores al fallecimiento. Se acreditan ${valorRequisito(q, q.valor)} (${q.cumple ? 'se cumple' : 'no se cumple'}). Cómo se cuentan los días depende de una interpretación de la norma.`,
     );
   } else if (q?.id === 'carencia-sin-alta') {
     parrafos.push(
@@ -144,7 +144,7 @@ function pasoCausante(
     );
   } else {
     parrafos.push(
-      'Con la lectura elegida para la orfandad no se exige a la persona fallecida un periodo previo de cotización (véase «Supuestos y lecturas»).',
+      'Con la interpretación aplicada para la orfandad no se exige a la persona fallecida un periodo previo de cotización.',
     );
   }
   return {
@@ -180,7 +180,7 @@ function pasoBase(
     const n = ref(ctx.leerReferencia, 'br-meses');
     const v = ref(ctx.leerReferencia, 'br-ventana-meses');
     parrafos.push(
-      `Se eligen los ${n === undefined ? 'meses' : formatearDuracion(n)} ininterrumpidos que dan la base más favorable dentro de los ${v === undefined ? 'años' : formatearDuracion(v)} anteriores al mes previo al fallecimiento (hasta qué mes llega la ventana es una lectura abierta). Las bases van por su valor nominal.`,
+      `Se eligen los ${n === undefined ? 'meses' : formatearDuracion(n)} ininterrumpidos que dan la base más favorable dentro de los ${v === undefined ? 'años' : formatearDuracion(v)} anteriores al mes previo al fallecimiento (hasta qué mes llega la ventana depende de una interpretación de la norma). Las bases van por su valor nominal.`,
     );
     if (l) {
       parrafos.push(
@@ -236,7 +236,7 @@ function pasoPorcentaje(
       );
     } else if (reduccion !== undefined) {
       parrafos.push(
-        `Con cargas familiares correspondería el ${p70 === undefined ? 'porcentaje de las cargas' : porc(p70)}, pero la pensión más los rendimientos del ejercicio anterior superan el límite que fija la norma: se reduce el porcentaje hasta ${porc(pct)} de la base reguladora (el suelo depende de una lectura abierta, véase «Supuestos y lecturas»).`,
+        `Con cargas familiares correspondería el ${p70 === undefined ? 'porcentaje de las cargas' : porc(p70)}, pero la pensión más los rendimientos del ejercicio anterior superan el límite que fija la norma: se reduce el porcentaje hasta ${porc(pct)} de la base reguladora (el suelo depende de una interpretación de la norma).`,
       );
     } else if (p60 !== undefined && pct === p60) {
       parrafos.push(
@@ -279,7 +279,7 @@ function pasoLimites(r: ResultadoTuSupervivencia, ctx: ContextoSupervivencia): P
   const comp = paso(pasos, 'limite-compensatoria');
   if (comp !== undefined && typeof comp.valor === 'number') {
     parrafos.push(
-      `Como persona separada o divorciada, la pensión no puede superar la pensión compensatoria que se extingue con la muerte: queda en ${eurosMes(comp.valor)} (la forma de compararlas es una lectura abierta).`,
+      `Como persona separada o divorciada, la pensión no puede superar la pensión compensatoria que se extingue con la muerte: queda en ${eurosMes(comp.valor)} (la forma de compararlas depende de una interpretación de la norma).`,
     );
   }
   const global = leerLimiteConjunto(paso(d.pasos, 'limite-conjunto'));
@@ -288,7 +288,7 @@ function pasoLimites(r: ResultadoTuSupervivencia, ctx: ContextoSupervivencia): P
   if (limite !== undefined) {
     if (global && global.antes - global.despues > 0.005) {
       parrafos.push(
-        `La suma de las pensiones de muerte y supervivencia no puede superar la base reguladora, ${eurosMes(limite)}: la suma antes del límite era ${eurosMes(global.antes)} y queda en ${eurosMes(global.despues)}${global.excepcion ? ' (con la excepción de la norma para las orfandades cuando la viudedad supera el porcentaje general)' : ''}. Qué pensiones se reducen es una lectura abierta (véase «Supuestos y lecturas»).`,
+        `La suma de las pensiones de muerte y supervivencia no puede superar la base reguladora, ${eurosMes(limite)}: la suma antes del límite era ${eurosMes(global.antes)} y queda en ${eurosMes(global.despues)}${global.excepcion ? ' (con la excepción de la norma para las orfandades cuando la viudedad supera el porcentaje general)' : ''}. Qué pensiones se reducen depende de una interpretación de la norma.`,
       );
       if (escalado === undefined) {
         parrafos.push('La pensión de esta prestación no se reduce por ese límite.');

@@ -63,7 +63,9 @@ describe('bloque «Lo esencial» de la portada (fase RM)', () => {
     expect(titular(0)?.textContent).toBe(
       `${formatearPorcentaje(d.brecha.cobertura, { decimales: 1 })} del gasto en prestaciones contributivas de ${String(d.brecha.anio)}`,
     );
-    expect(texto(0)).toMatch(/^lo pagan las cotizaciones\. Faltan .+, el .+ del Producto Interior Bruto \(PIB\)\.$/);
+    expect(texto(0)).toMatch(
+      /^lo pagan las cotizaciones\. Faltan .+, el .+ del Producto Interior Bruto \(PIB\)\.$/,
+    );
     expect(titular(1)?.textContent).toBe(`${String(d.reformas.numero)} leyes y decretos-leyes`);
     expect(texto(1)).toBe(
       `han cambiado la fórmula de la pensión de jubilación o la revalorización de las pensiones desde la reforma de ${String(d.reformas.desde)} (Ley 27/2011).`,
@@ -72,7 +74,9 @@ describe('bloque «Lo esencial» de la portada (fase RM)', () => {
     expect(titular(2)?.textContent).toBe(
       `${decimal2(d.cobrado.rango.minimo)} a ${decimal2(d.cobrado.rango.maximo)} euros cobrados por cada euro cotizado`,
     );
-    expect(texto(2)).toMatch(/^para la jubilación de quien se jubila en \d{4} con carrera completa/);
+    expect(texto(2)).toMatch(
+      /^para la jubilación de quien se jubila en \d{4} con carrera completa/,
+    );
     // El año 2011 se explica en la frase de debajo, no en el titular.
     expect(titular(1)?.textContent).not.toContain(String(d.reformas.desde));
   }, 60000);

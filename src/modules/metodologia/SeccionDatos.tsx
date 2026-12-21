@@ -38,10 +38,11 @@ export function SeccionDatos() {
       <TextoDividido>
         Las cifras de la web salen de ficheros de la carpeta de datos del repositorio (/data), no de
         los textos de las páginas. En general, cada fichero se genera con un script de extracción a
-        partir de documentos que se descargan de su fuente original (el Boletín Oficial del Estado,
-        la Seguridad Social, el INE, Eurostat, la OCDE, la Comisión Europea) durante el trabajo.
-        Algunos ficheros, como los perfiles de ejemplo de «Calcula tu pensión», son de elaboración propia y
-        lo dicen en su fuente.
+        partir de documentos que se descargan de su fuente original (el Boletín Oficial del Estado
+        (BOE), la Seguridad Social, el Instituto Nacional de Estadística (INE), Eurostat, la
+        Organización para la Cooperación y el Desarrollo Económicos (OCDE), la Comisión Europea)
+        durante el trabajo. Algunos ficheros, como los perfiles de ejemplo de «Calcula tu pensión»,
+        son de elaboración propia y lo dicen en su fuente.
       </TextoDividido>
       <div className="met-definiciones">
         <Definition termino="Fuente">

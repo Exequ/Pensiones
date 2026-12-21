@@ -19,7 +19,6 @@ export const APARTADOS = [
   'datos',
   'comprobaciones',
   'confianza',
-  'lecturas',
   'modelos',
   'interpretaciones',
   'neutralidad',
@@ -142,7 +141,7 @@ export const RESPALDO: Readonly<Record<IdApartado, readonly Respaldo[]>> = {
   confianza: [
     {
       fichero: 'docs/DECISIONES.md',
-      para: 'Criterio de confianza en tres conceptos separados (dato, lectura de la norma y salidas de los modelos), aprobado por la cuarta revisión actuarial.',
+      para: 'Criterio de confianza de los datos y de las salidas de los modelos, aprobado por la cuarta revisión actuarial.',
       contiene: 'Criterio de confianza en tres conceptos',
     },
     {
@@ -204,38 +203,6 @@ export const RESPALDO: Readonly<Record<IdApartado, readonly Respaldo[]>> = {
       fichero: 'scripts/reformas-fase.test.ts',
       para: 'Prueba que limita el número de afirmaciones pendientes y exige su pregunta.',
       contiene: 'toBeLessThanOrEqual(70)',
-    },
-  ],
-  lecturas: [
-    {
-      fichero: 'src/engine/lecturas.ts',
-      para: 'Registro único de las lecturas abiertas, con su descripción, alternativas y estado.',
-      contiene: 'es una duda de interpretación de la norma que el motor no decide',
-    },
-    {
-      fichero: 'src/engine/config/lecturas-por-defecto.json',
-      para: 'Valor por defecto, estado y fecha de cada lectura.',
-      contiene: '«provisional»: decidida con confianza actuarial baja o media',
-    },
-    {
-      fichero: 'docs/DECISIONES_ACTUARIALES.md',
-      para: 'Registro de decisiones y significado de los tres estados.',
-      contiene: 'Los estados son tres',
-    },
-    {
-      fichero: 'docs/INFORME_VERIFICACION.md',
-      para: 'Efecto medido de cada lectura sobre el resultado de un caso típico.',
-      contiene: 'Cómo cambia el resultado',
-    },
-    {
-      fichero: 'src/modules/tu-pension/supuestos.ts',
-      para: 'Etiqueta y explicación de cada estado tal como se muestran en «Calcula tu pensión».',
-      contiene: 'Lectura firme',
-    },
-    {
-      fichero: 'src/modules/como-se-calcula/LecturasQueInfluyen.tsx',
-      para: 'Lecturas que influyen en cada prestación, en «Cómo se calcula».',
-      contiene: 'filasDelPanel',
     },
   ],
   modelos: [

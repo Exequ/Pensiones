@@ -259,14 +259,14 @@ test.describe('teclado y lectores de pantalla en los desplegables (fase R17b)', 
 });
 
 test.describe('anclas y enlaces compartibles (fase R17b)', () => {
-  test('«Cómo se calcula»: el enlace a una lectura abre lo que la contiene y le pasa el foco', async ({
+  test('«Cómo se calcula»: el enlace a una interpretación abre lo que la contiene y le pasa el foco', async ({
     page,
   }) => {
     await page.goto(url('/como-se-calcula'));
     await esperarPagina(page);
     // El enlace puede estar plegado (fuera del árbol de accesibilidad): se busca por su texto y se abre
     // lo que lo contiene, como haría quien lee.
-    const enlace = page.locator('a', { hasText: 'ver la lectura y su estado' }).first();
+    const enlace = page.locator('a', { hasText: 'ver la interpretación' }).first();
     await enlace.evaluate((el) => {
       for (let p = el.parentElement; p; p = p.parentElement)
         if (p instanceof HTMLDetailsElement) p.open = true;

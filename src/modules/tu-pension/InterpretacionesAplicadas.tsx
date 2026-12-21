@@ -25,7 +25,8 @@ export function InterpretacionesAplicadas({
           {f.otras.map((o, i) => (
             <span key={o.etiqueta}>
               {i > 0 ? ' ' : ''}
-              Con «{o.etiqueta}», {f.importeNombre} sería {formatearEuros(o.importe, { decimales: 2 })}.
+              Con «{o.etiqueta}», {f.importeNombre} sería{' '}
+              {formatearEuros(o.importe, { decimales: 2 })}.
             </span>
           ))}
         </p>

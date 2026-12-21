@@ -19,15 +19,10 @@ async function calcular(page: Page) {
   await expect(page.getByRole('heading', { name: 'Tu pensión estimada' })).toBeVisible();
 }
 
-const grupo = (page: Page, titulo: string) =>
-  page.getByRole('group', { name: `Cómo se lee: ${titulo}` });
-const INTERPOLACION = 'Índice de precios de cada mes';
-const FACTOR = 'Factor de actualización de las bases cuando los precios han bajado';
-
 const pensionPrincipal = (page: Page) => page.locator('.tp-cifra-principal dd');
 
-test.describe('Calcula tu pensión: lecturas alternativas', () => {
-  test('cambiar una lectura muestra la comparación con las lecturas por defecto', async ({
+test.describe('Calcula tu pensión: interpretaciones de la norma (fase RV3)', () => {
+  test('no hay selector, estados ni comparación de lecturas, y el resultado es el de siempre', async ({
     page,
   }) => {
     const registro = vigilar(page);
@@ -35,109 +30,62 @@ test.describe('Calcula tu pensión: lecturas alternativas', () => {
     await esperarPagina(page);
     await calcular(page);
     await expect(pensionPrincipal(page)).toHaveText('2.721,39 €');
-    const bloque = page.locator('.tp-comparacion');
-    await expect(bloque).toContainText('Todas las lecturas están en su valor por defecto.');
-    await expect(bloque.getByRole('table')).toHaveCount(0);
-
-    await grupo(page, INTERPOLACION)
-      .getByRole('radio', { name: /Medias anuales en escalones/ })
-      .check();
-    await expect(bloque.getByRole('status')).toContainText('Has cambiado una lectura');
-    await expect(bloque.getByRole('table')).toBeVisible();
-    await expect(bloque.getByRole('columnheader')).toHaveText([
-      'Concepto',
-      'Con tus lecturas',
-      'Con las lecturas por defecto',
-      'Diferencia (euros al mes)',
-      'Diferencia (%)',
-    ]);
-    // La columna de las lecturas por defecto conserva el resultado de la 3-A.
-    await expect(bloque.getByRole('row').nth(1).getByRole('cell').nth(1)).toHaveText('2.721,39 €');
-    await expect(bloque).toContainText('la opción que aplica el cálculo mientras no se elige otra');
-    // El foco se queda en la opción elegida.
-    await expect(
-      grupo(page, INTERPOLACION).getByRole('radio', { name: /Medias anuales en escalones/ }),
-    ).toBeFocused();
+    await expect(page.getByRole('heading', { name: 'Supuestos y lecturas' })).toHaveCount(0);
+    await expect(page.getByRole('group', { name: /^Cómo se lee:/ })).toHaveCount(0);
+    await expect(page.getByRole('button', { name: 'Restablecer lecturas' })).toHaveCount(0);
+    await expect(page.locator('.tp-comparacion')).toHaveCount(0);
+    await expect(page.getByText(/Estado: /)).toHaveCount(0);
     expect(registro.errores, 'errores de consola').toEqual([]);
     expect(registro.externas, 'peticiones externas').toEqual([]);
   });
 
-  test('el teclado basta: flechas dentro del grupo y espacio para elegir', async ({ page }) => {
+  test('un enlace antiguo con una lectura se abre sin aviso y se aplica', async ({ page }) => {
+    const registro = vigilar(page);
     await page.goto(url('/tu-pension'));
     await esperarPagina(page);
     await calcular(page);
-    const g = grupo(page, FACTOR);
-    await g.getByRole('radio', { name: /Con suelo igual a uno/ }).focus();
-    await page.keyboard.press('ArrowDown');
-    await expect(g.getByRole('radio', { name: /Sin suelo/ })).toBeChecked();
-    await expect(page.locator('.tp-comparacion-frase')).toContainText('Has cambiado una lectura');
+    await page.getByRole('button', { name: 'Copiar enlace' }).click();
+    const enlace = await page.getByLabel('Enlace a esta simulación').inputValue();
+    expect(enlace).toContain('#/tu-pension?v=1&');
+    expect(enlace).not.toContain('lec=');
+    await page.goto(`${enlace}&lec=jubilacion.actualizacionFactorMinimo:sin-suelo`);
+    await esperarPagina(page);
+    await expect(page.getByRole('heading', { name: 'Tu pensión estimada' })).toBeVisible();
+    await expect(page.getByText('Qué se ha ignorado del enlace')).toHaveCount(0);
+    await expect(page.getByLabel('Enlace a esta simulación')).toHaveValue(
+      /lec=jubilacion\.actualizacionFactorMinimo:sin-suelo/,
+    );
+    await expect(page.getByRole('group', { name: /^Cómo se lee:/ })).toHaveCount(0);
+    expect(registro.errores, 'errores de consola').toEqual([]);
   });
 
-  test('restablecer devuelve todas las lecturas al valor por defecto', async ({ page }) => {
+  test('sin desbordes en escritorio y en móvil, y axe sin violaciones', async ({ page }) => {
     await page.goto(url('/tu-pension'));
     await esperarPagina(page);
     await calcular(page);
-    await grupo(page, INTERPOLACION)
-      .getByRole('radio', { name: /escalones/ })
-      .check();
-    await grupo(page, FACTOR)
-      .getByRole('radio', { name: /Sin suelo/ })
-      .check();
-    await expect(page.locator('.tp-comparacion-frase')).toContainText('Has cambiado 2 lecturas');
-    await page.getByRole('button', { name: 'Restablecer lecturas' }).click();
-    await expect(
-      grupo(page, INTERPOLACION).getByRole('radio', { name: /Índice mensual publicado/ }),
-    ).toBeChecked();
-    await expect(
-      grupo(page, FACTOR).getByRole('radio', { name: /Con suelo igual a uno/ }),
-    ).toBeChecked();
-    await expect(page.locator('.tp-comparacion-frase')).toContainText('Lecturas restablecidas');
-    await expect(pensionPrincipal(page)).toHaveText('2.721,39 €');
-  });
-
-  test('vista móvil y de escritorio: sin desbordes y opciones de al menos 44 px', async ({
-    page,
-  }) => {
-    await page.goto(url('/tu-pension'));
-    await esperarPagina(page);
-    await calcular(page);
-    await grupo(page, INTERPOLACION)
-      .getByRole('radio', { name: /escalones/ })
-      .check();
-    await expect(page.locator('.tp-comparacion').getByRole('table')).toBeVisible();
-    const problemas = await page.evaluate(() => {
-      const salida: string[] = [];
-      const raiz = document.documentElement;
-      if (raiz.scrollWidth > raiz.clientWidth) salida.push('desborde horizontal del documento');
-      for (const el of document.querySelectorAll<HTMLElement>(
-        '.tp-opcion-etiqueta, .tp-restablecer button, .tp-enlace textarea',
-      )) {
-        const caja = el.getBoundingClientRect();
-        if (caja.height < 43.5) salida.push(`${el.className}: alto ${caja.height}`);
-      }
-      return salida;
-    });
-    expect(problemas).toEqual([]);
-  });
-
-  test('axe sin violaciones con las lecturas, la comparación y el enlace a la vista', async ({
-    page,
-  }) => {
-    await page.goto(url('/tu-pension'));
-    await esperarPagina(page);
-    await calcular(page);
-    await grupo(page, FACTOR)
-      .getByRole('radio', { name: /Sin suelo/ })
-      .check();
-    await expect(page.locator('.tp-comparacion').getByRole('table')).toBeVisible();
-    const resultado = await new AxeBuilder({ page })
-      .withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa'])
-      .analyze();
-    expect(
-      resultado.violations.map(
-        (v) => `${v.id}: ${v.help} → ${v.nodes.map((n) => n.target.join(' ')).join(', ')}`,
-      ),
-    ).toEqual([]);
+    for (const ancho of [1360, 390]) {
+      await page.setViewportSize({ width: ancho, height: 900 });
+      const problemas = await page.evaluate(() => {
+        const salida: string[] = [];
+        const raiz = document.documentElement;
+        if (raiz.scrollWidth > raiz.clientWidth) salida.push('desborde horizontal del documento');
+        for (const el of document.querySelectorAll<HTMLElement>('.tp-boton, .tp-enlace textarea')) {
+          const caja = el.getBoundingClientRect();
+          if (caja.height < 43.5) salida.push(`${el.className}: alto ${caja.height}`);
+        }
+        return salida;
+      });
+      expect(problemas, `ancho ${ancho}`).toEqual([]);
+      const resultado = await new AxeBuilder({ page })
+        .withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa'])
+        .analyze();
+      expect(
+        resultado.violations.map(
+          (v) => `${v.id}: ${v.help} → ${v.nodes.map((n) => n.target.join(' ')).join(', ')}`,
+        ),
+        `axe a ${ancho} px`,
+      ).toEqual([]);
+    }
   });
 });
 
@@ -150,18 +98,12 @@ test.describe('Calcula tu pensión: enlace compartible', () => {
     await page.goto(url('/tu-pension'));
     await esperarPagina(page);
     await calcular(page);
-    await grupo(page, FACTOR)
-      .getByRole('radio', { name: /Sin suelo/ })
-      .check();
-    await expect(page.locator('.tp-comparacion-frase')).toContainText('Has cambiado una lectura');
     const pension = await pensionPrincipal(page).innerText();
-    const frase = await page.locator('.tp-comparacion-frase').innerText();
 
     await page.getByRole('button', { name: 'Copiar enlace' }).click();
     await expect(page.getByText('Enlace copiado al portapapeles.')).toBeVisible();
     const enlace = await page.evaluate(() => navigator.clipboard.readText());
     expect(enlace).toContain('#/tu-pension?v=1&');
-    expect(enlace).toContain('lec=jubilacion.actualizacionFactorMinimo:sin-suelo');
     expect(await page.getByLabel('Enlace a esta simulación').inputValue()).toBe(enlace);
 
     const nueva = await context.newPage();
@@ -172,8 +114,6 @@ test.describe('Calcula tu pensión: enlace compartible', () => {
     await expect(nueva.getByLabel('Año de nacimiento')).toHaveValue('1961');
     await expect(nueva.getByLabel('Base mensual de cotización (euros)')).toHaveValue('2500');
     await expect(nueva.locator('.tp-cifra-principal dd')).toHaveText(pension);
-    await expect(nueva.locator('.tp-comparacion-frase')).toHaveText(frase);
-    await expect(grupo(nueva, FACTOR).getByRole('radio', { name: /Sin suelo/ })).toBeChecked();
     await expect(nueva.getByText('Qué se ha ignorado del enlace')).toHaveCount(0);
     expect(registro.errores, 'errores de consola').toEqual([]);
     expect(registro.externas, 'peticiones externas').toEqual([]);
@@ -239,7 +179,9 @@ test.describe('Calcula tu pensión: enlace compartible', () => {
     ]) {
       await page.goto(url(ruta));
       await esperarPagina(page);
-      await expect(page.getByRole('heading', { level: 1, name: 'Calcula tu pensión' })).toBeVisible();
+      await expect(
+        page.getByRole('heading', { level: 1, name: 'Calcula tu pensión' }),
+      ).toBeVisible();
       await expect(page.locator('.tp-aviso-enlace')).toContainText('se ha ignorado entero');
       await expect(page.getByLabel('Año de nacimiento')).toHaveValue('');
     }

@@ -58,13 +58,13 @@ export const LIMITACIONES: readonly { readonly regla: string; readonly motivo: s
   {
     regla: 'Reducción de la brecha de las mínimas con el umbral de pobreza (DA 53.ª, 2027)',
     motivo:
-      'Exige el umbral de pobreza de la ECV, que no figura en las fuentes consultadas. Desde 2027 las mínimas se revalorizan con el IPC del escenario.',
+      'Exige el umbral de pobreza de la Encuesta de Condiciones de Vida (ECV), que no figura en las fuentes consultadas. Desde 2027 las mínimas se revalorizan con el IPC del escenario.',
   },
   {
     regla:
-      'Salvaguarda de la DT 34.ª.1 (no inferior a la pensión con las normas de 2021): solo con la lectura A y de 2024 a 2033',
+      'Salvaguarda de la DT 34.ª.1 (no inferior a la pensión con las normas de 2021): solo con la interpretación que compara con las normas anteriores y de 2024 a 2033',
     motivo:
-      'La norma no dice con qué pensión máxima se compara: la lectura A usa la máxima actualizada solo con el art. 58.2 y la B no aplica la comparación (lectura jubilacion.salvaguardaDT34, pendiente). No se calculan los hechos causantes de 2022 y 2023.',
+      'La norma no dice con qué pensión máxima se compara: una interpretación usa la máxima actualizada solo con el art. 58.2 y la otra no aplica la comparación. No se calculan los hechos causantes de 2022 y 2023.',
   },
   {
     regla:
@@ -84,7 +84,7 @@ export const LIMITACIONES: readonly { readonly regla: string; readonly motivo: s
   },
   {
     regla:
-      'Regímenes especiales y RETA; bases de cotización por contingencias distintas de las comunes',
+      'Regímenes especiales y Régimen Especial de Trabajadores Autónomos (RETA); bases de cotización por contingencias distintas de las comunes',
     motivo: 'El motor modela el Régimen General con una base de cotización por mes.',
   },
 ];

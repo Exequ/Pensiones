@@ -48,7 +48,9 @@ describe('Field', () => {
 describe('página «Calcula tu pensión»', () => {
   it('muestra el aviso, el IPC supuesto con su fuente y la base sugerida con su fuente', () => {
     render(<TuPension />);
-    expect(screen.getByRole('heading', { level: 1, name: 'Calcula tu pensión' })).toBeInTheDocument();
+    expect(
+      screen.getByRole('heading', { level: 1, name: 'Calcula tu pensión' }),
+    ).toBeInTheDocument();
     expect(screen.getByText(/estimación divulgativa, no un cálculo oficial/i)).toBeInTheDocument();
     expect(screen.getAllByText(/Supuesto tuyo/).length).toBeGreaterThan(0);
     // Valores iniciales que salen de /data (coma decimal, sin cifras escritas en el código).

@@ -133,18 +133,12 @@ describe('citas fuera del cuerpo y de las tablas', () => {
     expect(datos.map((d) => d.location)).toEqual(['art. 205 TRLGSS', 'art. 31 Decreto 3158/1966']);
   });
 
-  it('las lecturas no llevan artículos en el cuerpo y su norma está en «Fuentes»', () => {
+  it('las interpretaciones no llevan artículos en el cuerpo', () => {
     const { container } = pintar();
     const lecturas = container.querySelectorAll('.como-lectura');
-    expect(lecturas.length).toBeGreaterThan(10);
+    // Fase RV3: solo las interpretaciones pendientes de la jubilación.
+    expect(lecturas.length).toBeGreaterThanOrEqual(4);
     for (const l of lecturas) expect(l.textContent).not.toMatch(CITA_VISIBLE);
-    // La lectura de la fracción de demora cita su artículo en «Fuentes».
-    const fraccion = container.querySelector<HTMLElement>(
-      `#${idLectura('jubilacion', 'jubilacion.fraccionDemora')}`,
-    )!;
-    const linea = fraccion.closest('li')!.querySelector('.linea-fuente')!;
-    abrirFuente(linea);
-    expect(linea.textContent).toMatch(/art\. 210\.2/);
   });
 });
 

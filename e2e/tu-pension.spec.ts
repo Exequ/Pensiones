@@ -24,10 +24,9 @@ test.describe('Calcula tu pensión', () => {
     await expect(page.locator('.tp-cifra-principal dd')).toHaveText('2.721,39 €');
     await expect(page.getByRole('heading', { name: 'Cómo se ha calculado' })).toBeVisible();
     await expect(page.locator('.tp-paso')).toHaveCount(7);
-    await expect(page.getByRole('heading', { name: 'Supuestos y lecturas' })).toBeVisible();
-    await expect(page.getByText('Estado: Provisional').first()).toBeVisible();
-    // Desde el 14-11-2026 casi ninguna lectura de jubilación queda pendiente; la única, la salvaguarda de la DT 34.ª (Revisión 3 del motor).
-    await expect(page.getByText('Estado: Decidida').first()).toBeVisible();
+    // Fase RV3: sin panel de lecturas ni estados; el resultado es el de siempre.
+    await expect(page.getByRole('heading', { name: 'Supuestos y lecturas' })).toHaveCount(0);
+    await expect(page.getByText(/Estado: /)).toHaveCount(0);
     await expect(
       page.getByRole('heading', { name: 'Qué no tiene en cuenta el cálculo' }),
     ).toBeVisible();

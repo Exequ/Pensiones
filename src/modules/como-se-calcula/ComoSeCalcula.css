@@ -208,11 +208,6 @@
   color: var(--color-tinta-2);
 }
 
-.como-etiqueta-estado {
-  font-weight: var(--peso-semi);
-  color: var(--color-tinta);
-}
-
 .como-opciones {
   padding-left: 1.25em;
   margin: 0;

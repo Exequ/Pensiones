@@ -15,7 +15,9 @@ export function SeccionLimites() {
       </h2>
       <p>
         Los límites generales de los datos y los cálculos se explican aquí una vez; los de cada
-        cifra están en los desplegables de su sección. Junto a cada uno, el fichero donde consta:
+        cifra están en los desplegables de su sección. Cuando la norma admite más de una
+        interpretación, el cálculo aplica la más extendida y lo indica junto al resultado. Junto a
+        cada límite, el fichero donde consta:
       </p>
       <ul className="met-limites">
         {LIMITES.map((l) => (

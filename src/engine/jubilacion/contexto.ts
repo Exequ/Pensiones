@@ -148,7 +148,7 @@ export function crearContexto(
     const guardado = cacheMensual.get(mes);
     if (guardado !== undefined) return guardado;
     avisos.add(
-      `IPC posterior a ${formatearMes(mensual.ultimo)} (último mes publicado por el INE): se usa la tasa anual del escenario repartida en tasas mensuales iguales.`,
+      `Para los meses posteriores a ${formatearMes(mensual.ultimo)}, último mes publicado por el Instituto Nacional de Estadística (INE), el Índice de Precios de Consumo (IPC) se calcula con la tasa anual del escenario repartida en tasas mensuales iguales.`,
     );
     let v = mensual.valores.get(mensual.ultimo) as number;
     for (let t = mensual.ultimo + 1; t <= mes; t++) {

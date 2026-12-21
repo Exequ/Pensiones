@@ -55,7 +55,7 @@ async function orfandadConFamilia(page: Page) {
 }
 
 test.describe('Calcula tu pensión: viudedad', () => {
-  test('flujo completo: rellenar, ver el resultado, la receta y las lecturas', async ({ page }) => {
+  test('flujo completo: rellenar, ver el resultado y la receta', async ({ page }) => {
     const registro = vigilar(page);
     await page.goto(url('/tu-pension'));
     await esperarPagina(page);
@@ -69,14 +69,12 @@ test.describe('Calcula tu pensión: viudedad', () => {
     await expect(page.getByRole('heading', { name: 'Requisitos de la viudedad' })).toBeVisible();
     await expect(page.locator('#tp-bases')).toHaveCount(0);
     await expect(page.getByText(/no incluye el gráfico de bases/)).toBeVisible();
-    // La sección de lecturas está siempre: aquí ninguna cambia el resultado y lo dice.
+    // Fase RV3: sin sección de lecturas, sin estados y sin nota de lecturas de jubilación.
     await expect(
       page.getByRole('heading', { name: 'Lecturas abiertas que intervienen en tu resultado' }),
-    ).toBeVisible();
-    await expect(
-      page.getByText(/Ninguna de las lecturas abiertas de esta prestación cambia/),
-    ).toBeVisible();
-    await expect(page.getByText('Qué lecturas de jubilación se aplican aquí')).toBeVisible();
+    ).toHaveCount(0);
+    await expect(page.getByText('Qué lecturas de jubilación se aplican aquí')).toHaveCount(0);
+    await expect(page.locator('.tp-intervienen')).toHaveCount(0);
     await expect(
       page.getByRole('heading', { name: 'Qué no tiene en cuenta el cálculo' }),
     ).toBeVisible();
@@ -105,7 +103,7 @@ test.describe('Calcula tu pensión: viudedad', () => {
     await expect(page.getByLabel('Base reguladora mensual de su pensión (€)')).toBeVisible();
   });
 
-  test('cambiar una lectura muestra la comparación y la lectura entre las que intervienen', async ({
+  test('viudedad con compensatoria: resultado por defecto sin selector y el enlace antiguo con otra lectura se aplica', async ({
     page,
   }) => {
     await page.goto(url('/tu-pension'));
@@ -127,21 +125,16 @@ test.describe('Calcula tu pensión: viudedad', () => {
     await page.getByRole('button', { name: 'Calcular mi pensión' }).click();
     // 6.000 / 14 pagas = 428,57 (anual) y 6.000 / 12 = 500,00 (mensual).
     await expect(pensionPrincipal(page)).toHaveText('428,57 €');
-    const bloque = page.locator('.tp-intervienen');
-    await expect(bloque).toContainText('Comparación de la viudedad con la pensión compensatoria');
-    await expect(bloque).toContainText('Efecto de la alternativa');
-    await expect(bloque).toContainText('Motivo');
-    await expect(bloque).toContainText('500,00');
-    await expect(bloque).not.toContainText(/\b(mejor|peor|conviene|debes)\b/i);
-    await page
-      .getByRole('group', {
-        name: 'Cómo se lee: Comparación de la viudedad con la pensión compensatoria',
-      })
-      .getByRole('radio', { name: /En importes mensuales/ })
-      .check();
+    await expect(page.locator('.tp-intervienen')).toHaveCount(0);
+    await expect(page.locator('.tp-comparacion')).toHaveCount(0);
+    await expect(page.getByRole('group', { name: /^Cómo se lee:/ })).toHaveCount(0);
+    const enlace = await page
+      .getByRole('textbox', { name: 'Enlace a esta simulación' })
+      .inputValue();
+    await page.goto(`${enlace}&lec=supervivencia.comparacionCompensatoria:mensual`);
+    await esperarPagina(page);
     await expect(pensionPrincipal(page)).toHaveText('500,00 €');
-    await expect(page.locator('.tp-comparacion')).toContainText('Has cambiado una lectura');
-    await expect(page.locator('.tp-comparacion').getByRole('table')).toBeVisible();
+    await expect(page.getByText(/Se ha ignorado/)).toHaveCount(0);
   });
 
   test('copiar el enlace y abrirlo en una pestaña nueva da el mismo resultado', async ({
@@ -223,7 +216,7 @@ test.describe('Calcula tu pensión: orfandad', () => {
     await expect(page.getByText(/no incluye el gráfico de bases/)).toBeVisible();
     await expect(
       page.getByRole('heading', { name: 'Lecturas abiertas que intervienen en tu resultado' }),
-    ).toBeVisible();
+    ).toHaveCount(0);
     expect(registro.errores, 'errores de consola').toEqual([]);
     expect(registro.externas, 'peticiones externas').toEqual([]);
   });
@@ -337,17 +330,10 @@ test.describe('Calcula tu pensión: accesibilidad y vista móvil de viudedad y o
     expect(errores.violations.map((v) => `${v.id}: ${v.help}`)).toEqual([]);
   });
 
-  test('axe sin violaciones: resultado de orfandad con reparto, lecturas y comparación', async ({
-    page,
-  }) => {
+  test('axe sin violaciones: resultado de orfandad con reparto', async ({ page }) => {
     await page.goto(url('/tu-pension'));
     await esperarPagina(page);
     await orfandadConFamilia(page);
-    await page
-      .getByRole('group', { name: 'Cómo se lee: Qué pensiones se reducen por el límite conjunto' })
-      .getByRole('radio', { name: /Se reducen todas en proporción/ })
-      .check();
-    await expect(page.locator('.tp-comparacion').getByRole('table')).toBeVisible();
     const resultado = await new AxeBuilder({ page }).withTags(ETIQUETAS_WCAG).analyze();
     expect(resultado.violations.map((v) => `${v.id}: ${v.help}`)).toEqual([]);
   });

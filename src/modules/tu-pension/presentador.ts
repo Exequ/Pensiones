@@ -17,6 +17,7 @@ import type { ModalidadSimulada } from '../../engine/comparar-modalidad';
 import type { OpcionDemora } from '../../engine/jubilacion/tipos';
 import type { Paso, Requisito } from '../../engine/jubilacion/tipos';
 import { nombreModalidad } from './modalidad';
+import { TEXTOS_MODALIDAD } from './textos-modalidad';
 import type { Sexo } from './tipos';
 
 export type EstadoVista = 'contributiva' | 'minima' | 'maxima' | 'no-causa-derecho';
@@ -101,14 +102,14 @@ export interface ContextoPresentacion {
 export const FRASE_DT34 =
   'La norma no precisa con qué pensión máxima se compara; falta un criterio de la entidad gestora.';
 
-/** «entre X (lectura B) y Y (lectura A)», o `undefined` si las dos lecturas dan lo mismo. */
+/** «entre X (sin comparación adicional) y Y (comparando con las normas anteriores)», o `undefined` si dan lo mismo. */
 export function rangoDT34(
   d: DosLecturasDT34 | undefined,
   formato: (v: number) => string,
   factor = 1,
 ): string | undefined {
   if (d === undefined || Math.abs(d.lecturaA - d.lecturaB) < 0.005) return undefined;
-  return `entre ${formato(d.lecturaB * factor)} (lectura B) y ${formato(d.lecturaA * factor)} (lectura A)`;
+  return `entre ${formato(d.lecturaB * factor)} (${TEXTOS_MODALIDAD.dt34SinComparacion}) y ${formato(d.lecturaA * factor)} (${TEXTOS_MODALIDAD.dt34ConComparacion})`;
 }
 
 const TEXTO_ESTADO: Record<EstadoVista, string> = {
@@ -223,7 +224,7 @@ function pasoActualizacion(pasos: readonly Paso[], ctx: ContextoPresentacion): P
   }
   if (ctx.factorMinimo === 'suelo-1') {
     parrafos.push(
-      'El factor de actualización de cada base no baja de uno (lectura con alternativa: véase «Supuestos y lecturas»).',
+      'El factor de actualización de cada base no baja de uno (la norma admite otra interpretación).',
     );
   }
   return {
@@ -582,7 +583,7 @@ export function presentarResultado(
       parrafos: [
         rangoMensual === undefined || rangoAnual === undefined
           ? `${eurosMes(d.pensionMensual)} en cada una de las ${formatearNumero(d.pagas)} pagas, es decir, ${euros(d.pensionAnual)} al año, en euros del año de la jubilación.`
-          : `Según la lectura de la salvaguarda de la disposición transitoria trigésima cuarta, ${rangoMensual} en cada una de las ${formatearNumero(d.pagas)} pagas, es decir, ${rangoAnual} al año, en euros del año de la jubilación. ${FRASE_DT34}`,
+          : `Según la interpretación de la salvaguarda de la disposición transitoria trigésima cuarta, ${rangoMensual} en cada una de las ${formatearNumero(d.pagas)} pagas, es decir, ${rangoAnual} al año, en euros del año de la jubilación. ${FRASE_DT34}`,
       ],
       articulo: 'art. 210 TRLGSS',
     });

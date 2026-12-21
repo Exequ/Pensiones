@@ -62,7 +62,7 @@ test.describe('página «Cómo se calcula»', () => {
     expect(registro.externas, 'peticiones a dominios externos').toEqual([]);
   });
 
-  test('cada sección tiene fuente, ejemplo calculado, lecturas con su estado y «Qué no calcula»', async ({
+  test('cada sección tiene fuente, ejemplo calculado, interpretaciones sin estados y «Qué no calcula»', async ({
     page,
   }) => {
     await abrirPagina(page);
@@ -70,7 +70,7 @@ test.describe('página «Cómo se calcula»', () => {
       const s = page.locator(`#como-${e.ancla}`);
       await expect(s.locator('.como-parametros .linea-fuente')).toBeVisible();
       await expect(s.locator('.como-ejemplo').first()).toBeVisible();
-      await expect(s.locator('.como-lectura').first()).toContainText(/Estado/);
+      await expect(s.getByText(/Estado: /)).toHaveCount(0);
       await expect(s.locator('.como-no-calcula')).toContainText('no calculadas aquí todavía');
       await expect(s.getByRole('link', { name: /«Tipos de pensión»/ })).toBeVisible();
       await expect(s.getByRole('link', { name: /«Calcula tu pensión»/ })).toBeVisible();

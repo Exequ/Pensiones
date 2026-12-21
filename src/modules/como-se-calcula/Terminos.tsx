@@ -47,9 +47,9 @@ const TERMINOS: readonly { readonly termino: string; readonly texto: string }[] 
       'La pensión mínima es la cuantía que la norma asigna a cada situación. Si la pensión calculada queda por debajo y se cumplen los requisitos de rentas, se añade un complemento hasta alcanzarla.',
   },
   {
-    termino: 'Lectura abierta',
+    termino: 'Interpretación de la norma',
     texto:
-      'Duda de interpretación de la norma que el motor de cálculo no resuelve con certeza. Cada una tiene un valor por defecto, alternativas y un estado: decidida (firme), provisional (adoptada con confianza baja o media, con otra lectura posible) o pendiente de decidir.',
+      'Punto en el que la norma admite más de una lectura. El cálculo aplica la más extendida y, cuando la otra cambia el importe de una pensión, lo indica junto al resultado.',
   },
 ];
 

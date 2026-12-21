@@ -89,13 +89,13 @@ describe('rango de la salvaguarda de la DT 34.ª en el resultado (Ajustes actuar
   };
   const euros = (v: number) => formatearEuros(v, { decimales: 2 });
 
-  it('anticipada voluntaria por encima de la máxima: «entre X (lectura B) y Y (lectura A)» con la frase', () => {
+  it('anticipada voluntaria por encima de la máxima: «entre X (sin comparación adicional) y Y (comparando con las normas anteriores)» con la frase', () => {
     const { dos, m } = modelo(20000);
     expect(dos).toBeDefined();
     if (!dos) return;
     const mensual = m.cifras.find((c) => c.etiqueta.startsWith('Pensión mensual'));
     expect(mensual?.valor).toBe(
-      `entre ${euros(dos.lecturaB)} (lectura B) y ${euros(dos.lecturaA)} (lectura A)`,
+      `entre ${euros(dos.lecturaB)} (sin comparación adicional) y ${euros(dos.lecturaA)} (comparando con las normas anteriores)`,
     );
     expect(mensual?.detalle).toBe(FRASE_DT34);
     expect(FRASE_DT34).toBe(

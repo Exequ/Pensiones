@@ -48,6 +48,7 @@ export function valorConUnidad(valor: number | string | boolean, unidad: string)
         : `${formatearNumero(valor, { maxDecimales: 2 })} meses`;
     default:
       // La unidad de un dato puede nombrar su artículo: va a «Fuentes», no al texto.
-      return `${formatearNumero(valor, { maxDecimales: 4 })} ${quitarCitas(unidad)}`.trim();
+      // Las siglas de la unidad se escriben con su nombre completo (criterio RV3).
+      return `${formatearNumero(valor, { maxDecimales: 4 })} ${quitarCitas(unidad).replace(/\bSMI\b/g, 'Salario Mínimo Interprofesional (SMI)')}`.trim();
   }
 }

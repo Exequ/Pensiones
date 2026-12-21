@@ -105,7 +105,7 @@ export function ResultadoModalidad({ modelo }: ResultadoModalidadProps) {
             titulo={T.dt34Tabla}
             ocultarTitulo
             columnas={[
-              { clave: 'lectura', titulo: 'Lectura' },
+              { clave: 'lectura', titulo: 'Interpretación' },
               { clave: 'pension', titulo: 'Pensión mensual (por paga)', tipo: 'texto' },
             ]}
             filas={modelo.dt34.filas.map((f) => ({ ...f }))}

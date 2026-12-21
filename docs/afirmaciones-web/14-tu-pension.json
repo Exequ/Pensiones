@@ -3,7 +3,7 @@
     {
       "id": "web-tu-pension-supervivencia-base-reguladora",
       "texto": "La base reguladora de la viudedad y de la orfandad es la de la persona fallecida: los meses que se eligen, el periodo en el que se eligen y el divisor los fija la norma (art. 228 del texto refundido de la Ley General de la Seguridad Social y art. 7 del Decreto 1646/1972); si la persona fallecida cobraba una pensión de jubilación o de incapacidad permanente, se parte de la base reguladora de esa pensión con las revalorizaciones generales posteriores (art. 7.3 del Decreto 1646/1972).",
-      "ubicacion": "Página «Tu pensión», viudedad y orfandad (Fase 3-C2)",
+      "ubicacion": "Página «Calcula tu pensión», viudedad y orfandad (Fase 3-C2)",
       "datos": [
         "parametros/supervivencia-reglas.json#br-meses",
         "parametros/supervivencia-reglas.json#br-ventana-meses",
@@ -24,7 +24,7 @@
     {
       "id": "web-tu-pension-supervivencia-periodo-previo",
       "texto": "Con la persona fallecida en alta o en situación asimilada se exigen días cotizados en los últimos años anteriores al fallecimiento; sin alta, un periodo mínimo de cotización a lo largo de la vida laboral; y la muerte por accidente o enfermedad profesional exime del periodo previo en la viudedad (art. 219.1 del texto refundido de la Ley General de la Seguridad Social).",
-      "ubicacion": "Página «Tu pensión», viudedad y orfandad (Fase 3-C2)",
+      "ubicacion": "Página «Calcula tu pensión», viudedad y orfandad (Fase 3-C2)",
       "datos": [
         "parametros/supervivencia-reglas.json#carencia-alta-dias",
         "parametros/supervivencia-reglas.json#carencia-alta-ventana-meses",
@@ -44,7 +44,7 @@
     {
       "id": "web-tu-pension-supervivencia-separados",
       "texto": "Las personas separadas o divorciadas solo tienen derecho a la viudedad si eran acreedoras de una pensión compensatoria que se extingue con la muerte (o si eran víctimas de violencia de género sin pensión compensatoria) y no han contraído un nuevo vínculo; la pensión no puede superar la compensatoria (art. 220.1 del texto refundido de la Ley General de la Seguridad Social); y si hay varios beneficiarios, se reparte en proporción al tiempo vivido con el causante, con el porcentaje garantizado al cónyuge o pareja superviviente que fija la norma (art. 220.2).",
-      "ubicacion": "Página «Tu pensión», viudedad y orfandad (Fase 3-C2)",
+      "ubicacion": "Página «Calcula tu pensión», viudedad y orfandad (Fase 3-C2)",
       "datos": [
         "parametros/supervivencia-reglas.json#divorcio-requiere-compensatoria",
         "parametros/supervivencia-reglas.json#divorcio-limite-compensatoria",
@@ -65,7 +65,7 @@
     {
       "id": "web-tu-pension-supervivencia-pareja-hecho",
       "texto": "La viudedad de las parejas de hecho exige una convivencia estable e ininterrumpida de una duración mínima y la inscripción o el documento público con una antelación mínima al fallecimiento; con hijos en común, la redacción vigente hasta el 20 de octubre de 2026 solo exige la inscripción con esa antelación y la redacción que entra en vigor el 21 de octubre de 2026 exige una convivencia mínima menor y no exige la inscripción; sin la inscripción de la antelación exigida, la ley solo reconoce la prestación temporal de viudedad (arts. 221 y 222 del texto refundido de la Ley General de la Seguridad Social).",
-      "ubicacion": "Página «Tu pensión», viudedad y orfandad (Fase 3-C2)",
+      "ubicacion": "Página «Calcula tu pensión», viudedad y orfandad (Fase 3-C2)",
       "datos": [
         "parametros/supervivencia-reglas.json#pareja-convivencia-meses",
         "parametros/supervivencia-reglas.json#pareja-registro-antelacion-meses",
@@ -87,7 +87,7 @@
     {
       "id": "web-tu-pension-supervivencia-redaccion-anterior",
       "texto": "El artículo del texto refundido de la Ley General de la Seguridad Social sobre la viudedad de las parejas de hecho tuvo antes de la primera redacción que recoge el simulador otra redacción, distinta, con requisitos propios; el simulador calcula la viudedad y la orfandad solo para hechos causantes desde esa primera redacción comprobada y no aplica otras redacciones ni las sustituye por estimaciones.",
-      "ubicacion": "Página «Tu pensión», viudedad y orfandad (Fase 3-C2)",
+      "ubicacion": "Página «Calcula tu pensión», viudedad y orfandad (Fase 3-C2)",
       "datos": ["parametros/supervivencia-reglas.json#pareja-convivencia-meses"],
       "fuentes": [
         {
@@ -102,7 +102,7 @@
     {
       "id": "web-tu-pension-supervivencia-porcentajes",
       "texto": "El porcentaje de la base reguladora de la viudedad es el general; es mayor para quien tiene la edad que fija la ley, no tiene otra pensión pública ni rentas del trabajo y tiene rentas del capital por debajo del límite (art. 3 del Real Decreto 900/2018); y es mayor con cargas familiares (convivir con hijos menores de una edad que fija la norma, o incapacitados, o con menores acogidos) si se cumplen los límites de renta y la pensión es la principal fuente de ingresos (art. 31.2 del Decreto 3158/1966), con una reducción si se supera el límite de rendimientos.",
-      "ubicacion": "Página «Tu pensión», viudedad y orfandad (Fase 3-C2)",
+      "ubicacion": "Página «Calcula tu pensión», viudedad y orfandad (Fase 3-C2)",
       "datos": [
         "parametros/supervivencia-reglas.json#viudedad-pct",
         "parametros/supervivencia-reglas.json#viudedad-65-pct",
@@ -133,7 +133,7 @@
     {
       "id": "web-tu-pension-supervivencia-orfandad",
       "texto": "La pensión de orfandad se reconoce a los hijos de la persona fallecida menores de una edad que fija la ley, o sin límite de edad si están incapacitados para el trabajo; hasta una edad mayor si no trabajan o sus ingresos del trabajo son inferiores al salario mínimo interprofesional anual (art. 224 del texto refundido de la Ley General de la Seguridad Social); y es un porcentaje de la base reguladora por cada huérfano (art. 36 del Decreto 3158/1966).",
-      "ubicacion": "Página «Tu pensión», viudedad y orfandad (Fase 3-C2)",
+      "ubicacion": "Página «Calcula tu pensión», viudedad y orfandad (Fase 3-C2)",
       "datos": [
         "parametros/supervivencia-reglas.json#orfandad-edad-limite-meses",
         "parametros/supervivencia-reglas.json#orfandad-edad-ampliada-meses",
@@ -163,7 +163,7 @@
     {
       "id": "web-tu-pension-supervivencia-orfandad-absoluta",
       "texto": "En la orfandad absoluta la pensión se incrementa con un porcentaje de la base reguladora que se reparte a partes iguales entre los huérfanos con derecho; si hay viudedad, el incremento es el porcentaje de viudedad que no se ha asignado (art. 38 del Decreto 3158/1966).",
-      "ubicacion": "Página «Tu pensión», viudedad y orfandad (Fase 3-C2)",
+      "ubicacion": "Página «Calcula tu pensión», viudedad y orfandad (Fase 3-C2)",
       "datos": [
         "parametros/supervivencia-reglas.json#orfandad-absoluta-incremento-pct",
         "parametros/supervivencia-reglas.json#orfandad-absoluta-porcentaje-no-asignado",
@@ -182,7 +182,7 @@
     {
       "id": "web-tu-pension-supervivencia-limite-conjunto",
       "texto": "La suma de las pensiones de viudedad y de orfandad de un mismo causante no puede superar la base reguladora, con la excepción de la norma cuando la viudedad supera el porcentaje general y hay varias orfandades (art. 229 del texto refundido de la Ley General de la Seguridad Social); la forma de aplicar la reducción es una lectura abierta del simulador.",
-      "ubicacion": "Página «Tu pensión», viudedad y orfandad (Fase 3-C2)",
+      "ubicacion": "Página «Calcula tu pensión», viudedad y orfandad (Fase 3-C2)",
       "datos": [
         "parametros/supervivencia-reglas.json#limite-conjunto-pct-br",
         "parametros/supervivencia-reglas.json#limite-excepcion-viudedad-umbral-pct",
@@ -202,7 +202,7 @@
     {
       "id": "web-tu-pension-supervivencia-complemento-hijos",
       "texto": "El complemento para la reducción de la brecha de género se reconoce en la viudedad a las mujeres con hijos y, en el caso de los hombres, solo si algún hijo en común tiene derecho a la pensión de orfandad; es uno por hijo y no se cobra dos veces con distintas pensiones (art. 60 del texto refundido de la Ley General de la Seguridad Social).",
-      "ubicacion": "Página «Tu pensión», viudedad y orfandad (Fase 3-C2)",
+      "ubicacion": "Página «Calcula tu pensión», viudedad y orfandad (Fase 3-C2)",
       "datos": [
         "parametros/supervivencia-reglas.json#brecha-incluye-viudedad",
         "parametros/supervivencia-reglas.json#brecha-hombre-viudedad-con-orfandad",
