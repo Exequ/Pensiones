@@ -97,6 +97,8 @@ export const REGLAS: readonly Regla[] = [
   { patron: 'src/engine/', efecto: compartido('motor compartido (src/engine)') },
 
   // --- Datos: carpetas que solo alimentan algunas páginas. El resto de /data es compartido.
+  // Datos que ninguna página usa (fase RT8).
+  { patron: 'data/sin-publicar/', efecto: ninguna },
   { patron: 'data/mitos/', efecto: rutas('/mitos-y-realidades') },
   { patron: 'data/proyecciones/', efecto: rutas(...PROYECCIONES_Y_FINANCIERAS) },
   // Grupos de la COFOG y definiciones del contador de gasto de la portada (fase RCG).

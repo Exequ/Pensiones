@@ -48,7 +48,8 @@ export const FICHEROS_DE_ENTRADA = [
 ] as const;
 
 export function leerEntradasMetodologia(raiz: string): EntradasMetodologia {
-  const ficherosData = ficherosDe(raiz, 'data');
+  // `data/sin-publicar/` (datos que ninguna página usa) no cuenta en los recuentos de la web.
+  const ficherosData = ficherosDe(raiz, 'data').filter((f) => !f.startsWith('sin-publicar/'));
   const datosJson: FicheroDatos[] = ficherosData
     .filter((f) => f.endsWith('.json'))
     .map((ruta) => ({ ruta, json: leerJson(raiz, `data/${ruta}`) }));

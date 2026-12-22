@@ -166,9 +166,10 @@ export function fuentesDeJson(
 
 /** Ficheros JSON de `data/` (rutas relativas a la raíz, ordenadas). */
 export function ficherosDeDatos(raiz: string): string[] {
-  return recorrer(path.join(raiz, 'data'), (r) => r.endsWith('.json')).map((r) =>
-    barras(path.relative(raiz, r)),
-  );
+  // `data/sin-publicar/`: datos que ninguna página usa todavía; no entran en la página «Fuentes».
+  return recorrer(path.join(raiz, 'data'), (r) => r.endsWith('.json'))
+    .map((r) => barras(path.relative(raiz, r)))
+    .filter((r) => !r.startsWith('data/sin-publicar/'));
 }
 
 interface AfirmacionWeb {
