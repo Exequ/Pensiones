@@ -1,6 +1,12 @@
 import { colorDeClase } from '../../components/coloresConcepto';
 import { formatearNumero } from '../../engine/formato';
-import { recorrido, titularCuota, titularEdadYSexo, titularIndices } from '../../engine/titulares';
+import {
+  recorrido,
+  titularCuota,
+  titularEdadYSexo,
+  AGEING,
+  titularIndices,
+} from '../../engine/titulares';
 import { GraficoPiramide } from '../historico/GraficoPiramide';
 import { useState } from 'react';
 import { DataTable } from '../../components/DataTable';
@@ -238,9 +244,8 @@ export function Pensiones() {
       <GraficoProyeccion
         titulo={`Pensiones del modelo y pensionistas del Ageing Report: índice, año de inicio = ${BASE_INDICE}`}
         titular={titularIndices(
-          { nombre: 'las pensiones del modelo', puntos: indiceModelo },
-          { nombre: 'los pensionistas del Ageing Report', puntos: indiceAgeing },
-          decimal1,
+          { nombre: 'las pensiones', segun: `el modelo ${MODELO.m3}`, puntos: indiceModelo },
+          { nombre: 'los pensionistas', segun: AGEING, puntos: indiceAgeing },
         )}
         descripcion={`Cada serie dividida por su valor en ${anioInicio} y multiplicada por cien. Unidad: índice.`}
         series={serieContraste}

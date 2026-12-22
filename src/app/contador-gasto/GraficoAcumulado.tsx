@@ -314,7 +314,7 @@ export function GraficoAcumulado({
   return (
     <Chart
       titulo={`Gasto acumulado a lo largo de ${String(anio)}: Pensiones y resto`}
-      titular={`A fin de ${String(anio)}, Pensiones suma ${formatearNumero(calculo.fin.pensiones, { decimales: 1 })} miles de millones de euros y el resto de partidas, ${formatearNumero(calculo.fin.resto, { decimales: 1 })}`}
+      titular={`Estimación al ritmo del último año con dato: a fin de ${String(anio)}, Pensiones suma ${formatearNumero(calculo.fin.pensiones, { decimales: 1 })} miles de millones de euros y el resto de partidas, ${formatearNumero(calculo.fin.resto, { decimales: 1 })}`}
       tipos={['calculo']}
       lectura={lectura}
       descripcion={`Gasto acumulado de enero a diciembre al ritmo del contador, en miles de millones de euros. «Resto» suma ${enumerar(nombresResto)}.`}

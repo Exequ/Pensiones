@@ -195,7 +195,7 @@ export function TarjetaHucha({ mito, indice, total }: TarjetaProps) {
           sujeto: 'El Fondo de Reserva',
           puntos: desdeElMaximo(valor),
           valor: entero,
-          unidad: 'millones de euros',
+          unidad: 'millones de euros corrientes',
         })}
         tipos={['observado']}
         hitos={hitos}
@@ -229,7 +229,7 @@ export function TarjetaHucha({ mito, indice, total }: TarjetaProps) {
         titulo="Importe retirado del Fondo de Reserva en cada año"
         titular={
           mayorRetirada.valor < 0
-            ? `La mayor retirada del Fondo es de ${entero(-mayorRetirada.valor)} millones de euros, en ${String(mayorRetirada.anio)}`
+            ? `La mayor retirada del Fondo es de ${entero(-mayorRetirada.valor)} millones de euros corrientes, en ${String(mayorRetirada.anio)}`
             : undefined
         }
         tipos={['calculo']}
@@ -476,7 +476,7 @@ export function TarjetaImpuestos({ mito, indice, total }: TarjetaProps) {
           plural: true,
           puntos: d.transferencias.puntos,
           valor: entero,
-          unidad: 'millones de euros',
+          unidad: 'millones de euros corrientes',
         })}
         tipos={['observado']}
         descripcion="Derechos reconocidos en el presupuesto del Sistema de la Seguridad Social. Unidad: miles de millones de euros."
@@ -544,7 +544,7 @@ export function TarjetaImpuestos({ mito, indice, total }: TarjetaProps) {
           sujeto: 'La deuda de la Seguridad Social',
           puntos: d.deuda.puntos,
           valor: entero,
-          unidad: 'millones de euros',
+          unidad: 'millones de euros corrientes',
         })}
         tipos={['observado']}
         descripcion="Deuda del subsector Seguridad Social según el procedimiento de déficit excesivo. Unidad: miles de millones de euros."

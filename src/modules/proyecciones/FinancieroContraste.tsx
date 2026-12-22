@@ -1,4 +1,4 @@
-import { titularIndices } from '../../engine/titulares';
+import { AGEING, titularIndices } from '../../engine/titulares';
 import { DataTable } from '../../components/DataTable';
 import { SourceLine } from '../../components/SourceLine';
 import { BASE_INDICE } from '../../engine/proyecciones';
@@ -66,9 +66,12 @@ export function FinancieroContraste({ d }: { d: DatosFinanciero }) {
           `Gasto en pensiones sobre el PIB: ${MODELO.m4} y Ageing Report, índice ${c.anioBase} = ${BASE_INDICE}`,
         )}
         titular={titularIndices(
-          { nombre: 'el índice del gasto del modelo', puntos: c.indiceM4 },
-          { nombre: 'el del Ageing Report', puntos: c.indiceAgeing },
-          decimal1,
+          {
+            nombre: 'el peso del gasto en pensiones en el PIB',
+            segun: `el modelo ${MODELO.m4}`,
+            puntos: c.indiceM4,
+          },
+          { segun: AGEING, puntos: c.indiceAgeing },
           { singular: true },
         )}
         descripcion={`Gasto en pensiones en porcentaje del PIB de cada serie, dividido por su valor en ${c.anioBase} y multiplicado por cien. Unidad: índice.`}

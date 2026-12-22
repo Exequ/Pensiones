@@ -1,6 +1,6 @@
 import { formatearNumero } from '../../engine/formato';
 import { PeopleRatio } from '../../components/PeopleRatio';
-import { recorrido, titularIndices } from '../../engine/titulares';
+import { recorrido, AGEING, titularIndices } from '../../engine/titulares';
 import { DataTable } from '../../components/DataTable';
 import { SourceLine } from '../../components/SourceLine';
 import { BASE_INDICE, diferenciasPorAnio, indiceDesdeBase } from '../../engine/proyecciones';
@@ -202,10 +202,10 @@ export function Cotizantes() {
       <GraficoProyeccion
         titulo="Base de cotización total del Régimen General: euros corrientes y euros reales"
         titular={recorrido({
-          sujeto: 'La base de cotización',
+          sujeto: `En euros constantes de ${String(anioBaseReal)}, la base de cotización`,
           puntos: baseRealM2,
           valor: (v) => formatearNumero(v / 1000, { decimales: 0 }),
-          unidad: `miles de millones de euros de ${String(anioBaseReal)}`,
+          unidad: 'miles de millones',
           cola: `, según la proyección del modelo ${MODELO.m2}`,
         })}
         pasadoCalculado
@@ -294,9 +294,12 @@ export function Cotizantes() {
       <GraficoProyeccion
         titulo={`Afiliados por pensión del modelo y cotizantes por pensionista del Ageing Report: índice, año de inicio = ${BASE_INDICE}`}
         titular={titularIndices(
-          { nombre: 'los afiliados por pensión del modelo', puntos: indiceModelo },
-          { nombre: 'los cotizantes por pensionista del Ageing Report', puntos: indiceAgeing },
-          decimal1,
+          {
+            nombre: 'los afiliados por pensión',
+            segun: `el modelo ${MODELO.m2}`,
+            puntos: indiceModelo,
+          },
+          { nombre: 'los cotizantes por pensionista', segun: AGEING, puntos: indiceAgeing },
         )}
         descripcion={`Cada serie dividida por su valor en ${anioInicio} y multiplicada por cien. Unidad: índice.`}
         series={serieContraste}

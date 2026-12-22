@@ -328,7 +328,7 @@ export function SeccionPosicion() {
           titular={
             ultimoApoyo === undefined
               ? undefined
-              : `En ${String(ultimoApoyo.anio)}, la deuda es de ${entero(ultimoApoyo.deuda)} millones de euros y las transferencias acumuladas desde ${String(anioInicio)}, de ${entero(ultimoApoyo.transferencias)}`
+              : `En ${String(ultimoApoyo.anio)}, la deuda es de ${entero(ultimoApoyo.deuda)} millones de euros y las transferencias acumuladas desde ${String(anioInicio)}, de ${entero(ultimoApoyo.transferencias)}, en euros corrientes`
           }
           descripcion="Barras: la deuda con el Estado (saldo a fin de año) y las transferencias acumuladas desde el año de inicio, por separado. Línea: su suma. Unidad: miles de millones de euros."
           componentes={PARTIDAS_APOYO.map((c) => componenteGrafico(c, anioInicio))}
@@ -482,7 +482,7 @@ export function SeccionPosicion() {
           sujeto: 'La deuda de la Seguridad Social',
           puntos: d.deuda.finAno.puntos,
           valor: entero,
-          unidad: 'millones de euros',
+          unidad: 'millones de euros corrientes',
         })}
         tipos={['observado']}
         descripcion="Saldo al cierre de cada año de la deuda según el Protocolo de Déficit Excesivo. Las letras remiten a la tabla de anotaciones. Unidad: miles de millones de euros."

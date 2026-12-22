@@ -147,6 +147,9 @@ describe('edades, calendarios e índices', () => {
       'En todos los grupos de edad, hay más hombres que mujeres',
     );
     expect(titularEdadYSexo([5, 5], [1, 5], [60, 65], frase)).toBeUndefined();
+    expect(titularEdadYSexo([5, 5, 3], [1, 2, 4], [60, 65, 70], frase, { porGrupos: true })).toBe(
+      'En todos los grupos de edad desde los 70 años, hay más mujeres que hombres',
+    );
   });
 
   it('parámetro legal en meses, entre el último año con el valor inicial y el primero con el final', () => {
@@ -158,11 +161,11 @@ describe('edades, calendarios e índices', () => {
   });
 
   it('dos índices, solo si van en el mismo sentido', () => {
-    const a = { nombre: 'las pensiones', puntos: serie(2026, 100, 149.5) };
-    const b = { nombre: 'los pensionistas', puntos: serie(2026, 100, 148.5) };
-    expect(titularIndices(a, b, un)).toBe(
-      'En 2027, las pensiones suben a 149,5 y los pensionistas, a 148,5 (2026 = 100)',
+    const a = { nombre: 'las pensiones', segun: 'uno', puntos: serie(2026, 100, 149.5) };
+    const b = { nombre: 'los pensionistas', segun: 'otro', puntos: serie(2026, 100, 148.5) };
+    expect(titularIndices(a, b)).toBe(
+      'Entre 2026 y 2027, las pensiones suben un 49,5\u00a0% según uno y los pensionistas, un 48,5\u00a0% según otro',
     );
-    expect(titularIndices(a, { ...b, puntos: serie(2026, 100, 90) }, un)).toBeUndefined();
+    expect(titularIndices(a, { ...b, puntos: serie(2026, 100, 90) })).toBeUndefined();
   });
 });

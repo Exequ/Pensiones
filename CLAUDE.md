@@ -151,20 +151,22 @@ con título, entradilla e icono; toda página la usa), `PageIcon`, `BrandSymbol`
 `InteractiveSentence` + `SentenceSelect` + `SentenceValue`, `SegmentedPills`, `Chart`
 (Observable Plot con estilo de la casa: ejes en tinta de 1 px, rejilla tenue o ninguna,
 etiquetas directas en vez de leyendas, colores con `token()`; ver «Gráficos»), `DataTypeTags` (las
-tres etiquetas de qué es cada cifra), `PeopleRatio` (afiliados por pensionista, en figuras),
+etiquetas de qué es cada cifra), `PeopleRatio` (afiliados por pensionista, en figuras),
 `SourceLine` (recibe `Dato`s y genera el botón «Fuente» o «Fuentes»),
 `Definition`, `DataTable`, `MarginNote`, `UnderConstruction`, `Collapsible`. D3 solo si
 un gráfico concreto lo exige, y siempre dentro de `Chart`.
 
 **Gráficos** (fase UX5). Todo gráfico pasa por `Chart`, que pone siempre lo mismo y en el mismo orden:
 
-- **Etiquetas de tipo de dato** (`tipos`): «Dato observado», «Cálculo de la web» y «Proyección», las
-  mismas tres en toda la web, también en tablas y cifras (`src/components/tiposDato.ts`). No se escriben
+- **Etiquetas de tipo de dato** (`tipos`): «Dato observado», «Fijado por ley» (series de una norma con
+  valores para años futuros), «Cálculo de la web» y «Proyección», las mismas en toda la web, también en
+  tablas y cifras (`src/components/tiposDato.ts`). No se escriben
   otras («cálculo propio», «dato derivado», «observado»…). Un gráfico con observado y proyección lleva
   las dos y separa los tramos en el dibujo.
 - **Titular** (`titular`), con el resultado, y debajo el título técnico (`titulo`). Sale de una función de
   `src/engine/titulares.ts` con los mismos datos del gráfico: ninguna cifra ni verbo a mano. Si la frase
   deja de cumplirse o no hay una conclusión clara, la función devuelve `undefined` y queda el título.
+  Con importes en euros de varios años o de años futuros, dice si son euros corrientes o constantes.
   Tono sobrio, con periodo, sin preguntas, adjetivos ni opiniones; si hay proyección, se dice («según la
   proyección del modelo M4»). Con selectores, el titular cambia con la opción.
   `src/app/titulares-rutas.test.tsx` comprueba que cada cifra está en la tabla del gráfico, con cualquier

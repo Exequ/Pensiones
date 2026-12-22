@@ -124,7 +124,7 @@ export function TarjetaPobreza({ mito, indice, total }: TarjetaProps) {
           sujeto: 'La pensión mínima de jubilación',
           puntos: d.minimaJubilacion.puntos,
           valor: entero,
-          unidad: 'euros al año',
+          unidad: 'euros corrientes al año',
         })}
         tipos={['observado']}
         descripcion="Cuantía mínima anual de la jubilación del titular de sesenta y cinco años sin cónyuge a cargo y cuantía de la pensión no contributiva. Unidad: euros al año."

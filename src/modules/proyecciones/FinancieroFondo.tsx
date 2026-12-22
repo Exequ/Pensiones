@@ -98,7 +98,7 @@ export function FinancieroFondo({ d }: { d: DatosFinanciero }) {
           sujeto: 'El Fondo de Reserva',
           puntos: valor,
           valor: (v) => formatearNumero(v / MIL, { decimales: 1 }),
-          unidad: 'miles de millones de euros',
+          unidad: 'miles de millones de euros corrientes',
           cola: `, según la proyección del modelo ${MODELO.m4}`,
         })}
         ancho="completo"
@@ -225,7 +225,7 @@ export function FinancieroFondo({ d }: { d: DatosFinanciero }) {
         titular={
           ultimaAdicional === undefined || ultimaAdicional <= 0
             ? undefined
-            : `La financiación adicional es de ${formatearNumero(ultimaAdicional / MIL, { decimales: 1 })} miles de millones de euros en ${String(ultimoAnioAdicional)}, según la proyección del modelo ${MODELO.m4}`
+            : `La financiación adicional es de ${formatearNumero(ultimaAdicional / MIL, { decimales: 1 })} miles de millones de euros corrientes en ${String(ultimoAnioAdicional)}, según la proyección del modelo ${MODELO.m4}`
         }
         descripcion="Disposición anual del Fondo para cubrir déficit y financiación adicional, que es lo que el Fondo no cubre. Solo hay proyección: no existe un histórico con esta definición. Unidad: miles de millones de euros corrientes."
         series={seriesFinanciacionAdicional(d)}
