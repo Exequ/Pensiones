@@ -217,3 +217,20 @@ La página calcula ahora cuatro prestaciones: jubilación ordinaria, incapacidad
 - **Resultado**: las lagunas se explican con base cero, el gráfico las marca con un triángulo y los meses exentos aparecen en «Tiempo cotizado».
 - **Enlace**: `reg=a` y `fca`. El del Régimen General es idéntico al de antes, y las tres lecturas propias de los autónomos (dos hasta la Fase RA6) solo se escriben con `reg=a`. Un enlace antiguo con `mesesExentosAutonomos` se abre con las lecturas por defecto y su aviso.
 - **Pruebas**: `autonomos-rs4.test.ts` y `e2e/tu-pension-rs4.spec.ts`.
+
+## Fase UX6: frase, resultado a la vista y barras
+
+La interfaz cambia; el camino `formulario → mapeador → motor → presentador` y el formato del enlace, no.
+
+| Fichero                               | Qué hace                                                                                                          |
+| ------------------------------------- | ----------------------------------------------------------------------------------------------------------------- |
+| `Frase.tsx`, `textos-frase.ts`        | Vista inicial de jubilación e incapacidad: el mismo `FormularioTuPension`, con los datos como huecos de una frase |
+| `apartados.ts`                        | Apartados plegados de la frase y cuál abrir cuando un error está dentro                                           |
+| `PartesFormulario.tsx`                | Campos que comparten la frase y el formulario                                                                     |
+| `Ejemplos.tsx`, `ejemplos.ts`         | Ejemplos para empezar, a partir de `data/ejemplos/como-se-calcula.json`                                           |
+| `ResultadoALaVista.tsx`               | Resumen al lado de los datos (ordenador) o pegado abajo (móvil)                                                   |
+| `RequisitosBarras.tsx`                | Requisitos en barras; `barraDeRequisito` (`presentador.ts`) decide si los valores se pueden comparar              |
+| `LineaDeVida.tsx`, `linea-de-vida.ts` | Carrera a escala, con un párrafo equivalente para el lector de pantalla                                           |
+| `motor.ts`                            | Guarda los motores ya construidos por configuración                                                               |
+
+`Pagina.tsx` recalcula solo medio segundo después del último cambio. `enlaces-antiguos.test.ts` fija las cifras de 25 enlaces anteriores a la fase.
