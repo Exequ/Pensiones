@@ -299,6 +299,7 @@ Las imágenes usan el estilo de A2, pero casi todas las ideas sirven con cualqui
 - **Problema:** sugiere un orden de lectura que no existe.
 - **Propuesta:** poner el nombre del bloque: «El sistema por dentro».
 - **Impacto:** bajo. **Esfuerzo:** bajo.
+- **Imagen:** en la lámina de B1, a la izquierda, se ve «Sección 9 de 13» sobre el título.
 
 #### B7. Un pie con todas las páginas
 
@@ -408,6 +409,8 @@ Los titulares con cifras se generarían con los datos, como el resto de la web, 
 - **Problema:** hay párrafos con cuatro o cinco importes seguidos, por ejemplo en la primera tarjeta de Mitos.
 - **Propuesta:** el mismo texto, con las cifras alineadas en una lista corta cuando son una serie.
 - **Impacto:** medio. **Esfuerzo:** bajo.
+
+![Párrafos con muchas cifras, en lista](imagenes/catalogo/cifras-en-lista.webp)
 
 ### E. Gráficos
 
