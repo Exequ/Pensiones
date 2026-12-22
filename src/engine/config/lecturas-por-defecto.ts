@@ -19,6 +19,8 @@ const Entrada = z
     id: z.string().regex(/^[a-z]+(?:-[a-z]+)*\.[A-Za-z0-9]+$/),
     valor: z.string().min(1),
     estado: z.enum(ESTADOS_LECTURA),
+    /** La interfaz muestra una línea junto al resultado si la alternativa cambia el importe (fase RA5). */
+    aviso: z.literal(true).optional(),
     fecha: z.string().regex(/^\d{4}-\d{2}-\d{2}$/),
     /** Motivo corto (con la confianza actuarial, solo con palabras); obligatorio si no es «pendiente». */
     motivo: z.string().min(1).optional(),

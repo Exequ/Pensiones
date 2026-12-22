@@ -2182,3 +2182,16 @@ encargo: se mantienen el titular y la entradilla de la portada, «dinero no coti
   reloj sin animar. No se guarda: al recargar, el contador vuelve a estar en marcha.
 - Las pruebas con reloj fijo pasan del 15 al 28 de diciembre de 2026, porque el esquema rechaza datos
   descargados después de la fecha del reloj y M4 es del día 22.
+
+## Fase RA5 (22-12-2026): lecturas del cálculo tras la respuesta actuarial
+
+- **Alcance.** Puntos 1, 2 y 7 de `docs/consulta-actuarial/RESPUESTA_2026-12-22.md`. Los puntos 3 a 6 (portada, dinero no cotizado, relación con lo cotizado y ratio) son de la fase RA5b.
+- **DT 34.ª.** Se aplica la lectura B con el suelo programado: el resultado no puede ser inferior al de las normas de 2021 calculado con la pensión máxima de 2021. El año sale de `/data` (`salvaguarda-dt34-anio-normas`). Antes, B no comparaba nada; hoy el importe es el mismo porque el suelo no actúa en ninguno de los 960 coeficientes. El paso del cálculo solo se muestra si actúa.
+- **Aviso separado del estado.** Hasta ahora la línea junto al resultado salía solo con las lecturas pendientes. Como ya no queda ninguna, el registro lleva un campo `aviso`. Lo tienen `salvaguardaDT34`, `maximaEnParcial` (la respuesta pide mantenerlo) y `lagunasAnterioresAlPrimerAlta`. La DT 34.ª usa la misma línea que las demás y se quita su bloque con las dos cifras.
+- **`maximaEnParcial` pasa a provisional.** El mensaje no la nombra; la respuesta actuarial la confirma (1.2: OK, con aviso). El valor no cambia.
+- **Lagunas anteriores al primer alta en la incapacidad.** La incapacidad por enfermedad común usa la misma lectura, pero la línea solo se muestra en la jubilación: en 1.439 casos con derecho probados cambia el resultado en uno, porque la ventana casi nunca llega a meses anteriores al primer alta.
+- **Pagas extraordinarias.** El aviso sale en la incapacidad y en la supervivencia cuando falta periodo cotizado y hay algo cotizado, sea cual sea la distancia al mínimo: fijar «cerca» exigiría un número de días que no se programa. No sale en la jubilación (art. 205.1.b TRLGSS).
+- **Familiares y accidente no laboral.** Exenta solo si el causante está en alta o asimilada (art. 165.4 TRLGSS). Sin alta se sigue exigiendo el periodo del art. 219.1, párrafo 2.º. El favor de familiares no se ofrece en la web: cambia solo el motor.
+- **SMI de 2004.** El dato del año es el vigente a 31 de diciembre, como en 2021; el del primer semestre va en la nota.
+- **Sentencias y criterios.** El buscador del CENDOJ responde 403 desde el entorno de trabajo y el criterio de la DT 34.ª no se ha podido descargar. No se cita ninguno en la web ni en los motivos del registro.
+- **Confianza.** «Media-alta» se anota como «media»: el registro usa alta, media y baja.

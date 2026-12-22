@@ -463,7 +463,7 @@ describe('Lecturas abiertas (una prueba por opción)', () => {
     ).toBe(false);
   });
 
-  it('carenciaFamiliaresAccidenteNoLaboral: exenta da derecho al nieto', () => {
+  it('carenciaFamiliaresAccidenteNoLaboral: por defecto exenta (art. 165.4 TRLGSS), solo con el causante en alta', () => {
     const k: Causante = {
       ...ALTA,
       causa: 'accidente-no-laboral',
@@ -477,12 +477,20 @@ describe('Lecturas abiertas (una prueba por opción)', () => {
         huerfanoDePadreYMadre: true,
       },
     ] as const;
-    expect(calcularFavorFamiliares(k, f).favorFamiliares[0]?.cumpleRequisitos).toBe(false);
-    expect(
-      calcularFavorFamiliares(k, f, {
-        lecturasSupervivencia: { carenciaFamiliaresAccidenteNoLaboral: 'exenta' },
-      }).favorFamiliares[0]?.cumpleRequisitos,
-    ).toBe(true);
+    const cumple = (c1: Causante, lectura?: 'exigir' | 'exenta') =>
+      calcularFavorFamiliares(
+        c1,
+        f,
+        lectura === undefined
+          ? {}
+          : { lecturasSupervivencia: { carenciaFamiliaresAccidenteNoLaboral: lectura } },
+      ).favorFamiliares[0]?.cumpleRequisitos;
+    expect(cumple(k)).toBe(true);
+    expect(cumple(k, 'exigir')).toBe(false);
+    // Sin alta rige el párrafo 2.º del art. 219.1 (quince años): el accidente no exime.
+    expect(cumple({ ...k, situacion: 'sin-alta' })).toBe(false);
+    // Por enfermedad común se siguen exigiendo los quinientos días.
+    expect(cumple({ ...k, causa: 'enfermedad-comun' })).toBe(false);
   });
 
   it('comparacionCompensatoria: mensual (entre 12) da más que anual (entre 14)', () => {

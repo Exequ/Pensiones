@@ -68,36 +68,48 @@ describe('configuración única de las lecturas abiertas', () => {
     }
   });
 
-  it('las lecturas no pendientes llevan motivo, expuesto por el registro; las pendientes, no (salvo la que documenta una decisión de Sergio)', () => {
-    // Una lectura pendiente puede llevar motivo si hay una decisión que documentar: hoy, las dos de la
-    // jubilación parcial (Fase RS2, 15-12-2026), cuyo valor por defecto conserva el comportamiento anterior.
-    // Desde el 16-11-2026 solo queda pendiente la salvaguarda de la DT 34.ª (jubilacion.salvaguardaDT34, nueva
-    // en la Revisión 3 del motor); las lagunas del accidente no laboral pasaron a provisional.
-    const pendientesConMotivo: string[] = [
-      'jubilacion.maximaEnParcial',
-      'jubilacion.minimaParcial',
-      // Fase RS3 (15-12-2026): la base de la jubilación activa conserva su motivo.
-      'jubilacion.baseActiva',
-    ];
-    for (const l of LECTURAS_ABIERTAS) {
-      if (l.estado === 'pendiente' && !pendientesConMotivo.includes(l.id))
-        expect(l.motivo, l.id).toBeNull();
-      else expect(l.motivo, l.id).toMatch(/\S/);
-    }
+  it('todas las lecturas llevan motivo, expuesto por el registro, y el recuento por estado es el de la fase RA5', () => {
+    for (const l of LECTURAS_ABIERTAS) expect(l.motivo, l.id).toMatch(/\S/);
     const estados = LECTURAS_ABIERTAS.map((l) => l.estado);
     // Revisión actuarial del 14-11-2026 (Ajustes actuariales 1) y del 16-11-2026 (tanda 3: las lagunas del
     // accidente no laboral pasan de pendiente a provisional).
     // Cuarta tanda (19-11-2026): el redondeo de la edad de la carencia pasa de provisional a decidida.
-    expect(estados.filter((e) => e === 'decidida')).toHaveLength(18);
     // Fase RS4 (22-12-2026): dos lecturas de los autónomos, provisionales.
-    expect(estados.filter((e) => e === 'provisional')).toHaveLength(12);
-    expect(estados.filter((e) => e === 'pendiente')).toHaveLength(4);
-    expect(lecturaPorId('jubilacion.salvaguardaDT34')?.estado).toBe('pendiente');
-    expect(lecturaPorId('jubilacion.maximaEnParcial')?.estado).toBe('pendiente');
-    expect(lecturaPorId('jubilacion.minimaParcial')?.estado).toBe('pendiente');
-    expect(lecturaPorId('jubilacion.baseActiva')?.estado).toBe('pendiente');
+    // Fase RA5 (22-12-2026): las cuatro pendientes se deciden (una) o pasan a provisionales (tres).
+    expect(estados.filter((e) => e === 'decidida')).toHaveLength(19);
+    expect(estados.filter((e) => e === 'provisional')).toHaveLength(15);
+    expect(estados.filter((e) => e === 'pendiente')).toHaveLength(0);
     expect(lecturaPorId('jubilacion.interpolacionIPC')?.estado).toBe('decidida');
     expect(lecturaPorId('incapacidad.lagunasAccidenteNoLaboral')?.estado).toBe('provisional');
+  });
+
+  it('fase RA5 (22-12-2026): valores, estados y avisos de la respuesta actuarial', () => {
+    const esperado = [
+      ['jubilacion.salvaguardaDT34', 'B', 'provisional', true],
+      ['jubilacion.maximaEnParcial', 'antes-de-reducir', 'provisional', true],
+      ['jubilacion.minimaParcial', 'siempre-mayores-de-65', 'decidida', false],
+      ['jubilacion.baseActiva', 'con-complemento-demora', 'provisional', false],
+      ['supervivencia.carenciaFamiliaresAccidenteNoLaboral', 'exenta', 'provisional', false],
+    ] as const;
+    for (const [id, valor, estado, aviso] of esperado) {
+      const l = lecturaPorId(id);
+      expect([l?.porDefecto, l?.estado, l?.aviso, l?.fechaEstado], id).toEqual([
+        valor,
+        estado,
+        aviso,
+        '2026-12-22',
+      ]);
+    }
+    // El aviso junto al resultado es una marca propia, no depende del estado: solo estas tres.
+    expect(LECTURAS_ABIERTAS.filter((l) => l.aviso).map((l) => l.id)).toEqual([
+      'jubilacion.lagunasAnterioresAlPrimerAlta',
+      'jubilacion.salvaguardaDT34',
+      'jubilacion.maximaEnParcial',
+    ]);
+    // El límite de rentas de la no contributiva con tercera persona se apoya en el art. 363.2.
+    const pnc = lecturaPorId('no-contributivas.limiteConTerceraPersona')?.motivo ?? '';
+    expect(pnc).toContain('art. 363.2');
+    expect(pnc).not.toContain('363.1.d');
   });
 
   it('la confianza actuarial del motivo va en palabras o como porcentaje de la revisión del 14-11-2026, nunca con otra cifra', () => {
@@ -160,7 +172,7 @@ describe('configuración única de las lecturas abiertas', () => {
       expect(e.motivo, id).toMatch(/^Confianza (media|baja)\./);
     }
     expect(entradaDeLectura('no-contributivas.limiteConTerceraPersona').motivo).toContain(
-      'la guía del IMSERSO',
+      'guía del IMSERSO',
     );
   });
 
@@ -169,7 +181,7 @@ describe('configuración única de las lecturas abiertas', () => {
     expect([e.estado, e.valor, e.fecha]).toEqual(['decidida', 'sin-redondeo', '2026-11-19']);
     expect(e.motivo).toContain('art. 195.3');
     const provisionales = LECTURAS_ABIERTAS.filter((l) => l.estado === 'provisional');
-    expect(provisionales).toHaveLength(12);
+    expect(provisionales).toHaveLength(15);
     for (const l of provisionales) {
       expect(l.motivo, l.id).toContain('Alternativa:');
       // La alternativa citada existe en el registro (es la que no es por defecto).

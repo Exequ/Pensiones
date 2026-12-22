@@ -144,7 +144,7 @@
       },
       "fetchedAt": "2026-11-12",
       "confidence": "alta",
-      "notes": "La Orden solo exime el accidente de trabajo y la enfermedad profesional; el art. 219.1 TRLGSS exime cualquier accidente en la viudedad (lectura abierta `carenciaFamiliaresAccidenteNoLaboral`). Cita comprobada en las redacciones vigentes desde 20011231 (bloque a22).",
+      "notes": "La Orden solo exime el accidente de trabajo y la enfermedad profesional; el art. 165.4 TRLGSS no exige periodos previos en ningún accidente salvo disposición legal expresa, y por defecto se aplica la exención con el causante en alta o situación asimilada (lectura `carenciaFamiliaresAccidenteNoLaboral`). Cita comprobada en las redacciones vigentes desde 20011231 (bloque a22).",
       "quote": "Será además preciso que el causante, que al fallecer se encontrase en activo o en situación asimilada al alta, hubiese cubierto un período de cotización de quinientos días dentro de los cinco años anteriores a la fecha del fallecimiento, salvo que la causa de éste sea un accidente de trabajo o enfermedad profesional, en cuyo caso no se exigirá este requisito.",
       "location": "art. 22.1 Orden de 13/02/1967"
     },

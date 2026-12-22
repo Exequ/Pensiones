@@ -191,7 +191,7 @@
       "fetchedAt": "2026-12-15",
       "estado": "verificada",
       "revisionActuarial": "no-requiere",
-      "notas": "Texto oficial en data-raw/boe/ (SHA-256 en data-raw/boe/LEEME-rc4.txt); comprobado con scripts/etl/comprobar_citas_rc4.py y vigilado por scripts/citas-rc4.test.ts. El dato de /data de 2004 sigue siendo 460,50 euros/mes; la pregunta sobre qué valor representa el año consta en docs/PENDIENTE_DATOS.md (fase RC4). El texto del RD 1793/2003 está en data-raw/boe/BOE-A-2003-23711.xml."
+      "notas": "Texto oficial en data-raw/boe/ (SHA-256 en data-raw/boe/LEEME-rc4.txt); comprobado con scripts/etl/comprobar_citas_rc4.py y vigilado por scripts/citas-rc4.test.ts. Desde la fase RA5 el dato de /data de 2004 es el vigente a 31 de diciembre (490,80 euros/mes), con el del primer semestre en la nota (respuesta actuarial del 22-12-2026, punto 7). El texto del RD 1793/2003 está en data-raw/boe/BOE-A-2003-23711.xml."
     }
   ]
 }

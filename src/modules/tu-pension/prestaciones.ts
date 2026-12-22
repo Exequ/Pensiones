@@ -22,11 +22,6 @@ import type {
   Motor,
   ResultadoOk,
 } from '../../engine/fachada';
-import {
-  afectaSalvaguardaDT34,
-  dosLecturasDT34,
-  type DosLecturasDT34,
-} from '../../engine/jubilacion/salvaguarda-dt34';
 import { LECTURAS_ABIERTAS } from '../../engine/lecturas';
 import { calcularConReceta, type Dependencias, type Receta, type RespuestaCalculo } from './receta';
 import { formularioAEntradaIncapacidad } from './incapacidad-mapeador';
@@ -63,8 +58,6 @@ const recetaJubilacion: Receta<EntradaJubilacion, ResultadoOk<'jubilacion'>> = {
   importeEfecto: () => 'la pensión mensual',
   mapear: (f, catalogo) => formularioAEntrada(f, catalogo),
   ejecutar: ejecutarJubilacion,
-  // La salvaguarda de la DT 34.ª se muestra aparte (`modeloModalidad`): la cifra principal es la de la
-  // lectura por defecto y la otra lectura va en su propio bloque.
   presentar: (r, f, deps) =>
     presentarResultado(r, {
       sexo: f.sexo === 'mujer' ? 'mujer' : 'hombre',
@@ -81,8 +74,8 @@ const recetaJubilacion: Receta<EntradaJubilacion, ResultadoOk<'jubilacion'>> = {
 
 /**
  * Bloque de la jubilación anticipada o demorada (Fase RS): vuelve a llamar al motor con la misma
- * entrada para el límite de la pensión máxima, la salvaguarda de la DT 34.ª con sus dos lecturas y la
- * comparación con la ordinaria a la edad ordinaria (fecha, pensión y curva por edad).
+ * entrada para el límite de la pensión máxima y la comparación
+ * con la ordinaria a la edad ordinaria (fecha, pensión y curva por edad).
  */
 function modeloModalidad(
   f: FormularioTuPension,
@@ -111,36 +104,7 @@ function modeloModalidad(
         }
       : {}),
     tope: efectoTope(motor, m.entrada, resultado.detalle),
-    dosLecturasDT34: afectaSalvaguardaDT34(resultado.detalle.pasos)
-      ? lecturasDT34(f, deps)
-      : undefined,
   });
-}
-
-/**
- * Pensión con las dos lecturas de la salvaguarda de la DT 34.ª, con el resto de la configuración del
- * formulario igual (solo cambia esa lectura). Solo se llama si el resultado está afectado.
- */
-export function lecturasDT34(
-  f: FormularioTuPension,
-  deps: Dependencias,
-): DosLecturasDT34 | undefined {
-  const m = formularioAEntrada(f, deps.catalogo);
-  if (!m.ok) return undefined;
-  try {
-    return dosLecturasDT34((lectura) => {
-      const r = deps
-        .fabricaMotor({
-          ...m.configuracion,
-          lecturas: { ...m.configuracion.lecturas, 'jubilacion.salvaguardaDT34': lectura },
-        })
-        .jubilacion(m.entrada);
-      if (!r.ok) throw new Error(r.error.mensaje);
-      return r.detalle;
-    });
-  } catch {
-    return undefined;
-  }
 }
 
 const recetaIncapacidad: Receta<EntradaIncapacidad, ResultadoOk<'incapacidad-permanente'>> = {

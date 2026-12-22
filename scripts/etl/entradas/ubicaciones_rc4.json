@@ -14,7 +14,9 @@
     "BOE-A-2004-12010": {
       "iprem-anual": "Artículo 2",
       "iprem-diario": "Artículo 2",
-      "iprem-mensual": "Artículo 2"
+      "iprem-mensual": "Artículo 2",
+      "smi-mensual": "Artículo 4.1.a)",
+      "smi-diario": "Artículo 4.1.a)"
     },
     "BOE-A-2004-21688": {
       "iprem-anual": "Disposición adicional decimosexta",
@@ -169,10 +171,10 @@
   },
   "notas": {
     "smi-diario": {
-      "2004": "Rige del 1 de enero al 30 de junio de 2004: el Real Decreto-ley 3/2004 (BOE-A-2004-12010, art. 4, apartados 1 y 3) lo eleva a 16,36 euros/día y 490,80 euros/mes del 1 de julio al 31 de diciembre de 2004."
+      "2004": "Valor vigente a 31 de diciembre: rige del 1 de julio al 31 de diciembre de 2004 (Real Decreto-ley 3/2004, art. 4, apartados 1 y 3). Del 1 de enero al 30 de junio de 2004 rigieron 15,35 euros/día (Real Decreto 1793/2003, BOE-A-2003-23711, art. 1)."
     },
     "smi-mensual": {
-      "2004": "Rige del 1 de enero al 30 de junio de 2004: el Real Decreto-ley 3/2004 (BOE-A-2004-12010, art. 4, apartados 1 y 3) lo eleva a 16,36 euros/día y 490,80 euros/mes del 1 de julio al 31 de diciembre de 2004."
+      "2004": "Valor vigente a 31 de diciembre: rige del 1 de julio al 31 de diciembre de 2004 (Real Decreto-ley 3/2004, art. 4, apartados 1 y 3). Del 1 de enero al 30 de junio de 2004 rigieron 460,50 euros/mes (Real Decreto 1793/2003, BOE-A-2003-23711, art. 1)."
     },
     "iprem-diario": {
       "2004": "Rige solo del 1 de julio al 31 de diciembre de 2004 (Real Decreto-ley 3/2004, art. 2.2); antes, la referencia era el salario mínimo interprofesional."

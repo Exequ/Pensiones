@@ -360,6 +360,14 @@ for _f in APLICACION_T4:
 REVISADAS_C22 = {'mito-pensiones-ayudan-a-los-mas-necesitados': 'Consulta del 22-12-2026, punto 4'}
 for _id in REVISADAS_C22:
     REVISION.pop(_id, None)
+# Fase RA5: preguntas que quedan tras la respuesta actuarial del 22-12-2026
+# (docs/consulta-actuarial/RESPUESTA_2026-12-22.md). Sustituyen a las de las tandas 3 y 4.
+REVISION['param-jubilacion-coeficientes-voluntaria-limite'] = 'DT 34.ª.1 TRLGSS, suelo de las normas de 2021 en la jubilación anticipada voluntaria por encima de la pensión máxima. Por defecto se calcula con la pensión máxima de 2021 (lectura B): con la máxima actualizada (lectura A) el suelo gana en los 960 coeficientes de 2024 a 2033 y los cuadros de la DT 34.ª.2 no se aplicarían nunca. Falta descargar el criterio publicado de la entidad gestora que lo confirme y comprobar si los cuadros se aplican también a la anticipada por causa no imputable (art. 207), que el motor no contempla.'
+REVISION['param-jubilacion-anticipada-reglas'] = 'Jubilación parcial (art. 215 TRLGSS y art. 12.1 del RD 1131/2002). Queda una lectura abierta: el límite de la pensión máxima se aplica a la pensión a jornada completa y luego se reduce con el porcentaje de jornada (maximaEnParcial = antes-de-reducir, por defecto) o a la pensión parcial ya reducida. Falta un criterio publicado. La cuantía mínima está decidida: la de los mayores de 65 años que cita el reglamento.'
+REVISION['param-jubilacion-compatibilidad-reglas'] = 'Jubilación activa (art. 214 TRLGSS): la escala por años de demora se aplica al importe del reconocimiento inicial con el porcentaje adicional por demora (baseActiva = con-complemento-demora, provisional). Falta una fuente sobre qué ocurre en la jubilación activa con la cantidad anual por el exceso sobre la pensión máxima (art. 210.2). La jubilación flexible (RD 416/2026) no abre lecturas.'
+REVISION['param-pnc-reglas'] = 'Pensiones no contributivas: límite de acumulación de la unidad económica cuando hay complemento de tercera persona (limiteConTerceraPersona = con-complemento, provisional). El art. 363.2 TRLGSS fija el límite sobre la cuantía de la pensión sin nombrar el complemento; la guía del IMSERSO de 2026 publica los límites con él incluido. Falta una norma o un criterio que lo confirme.'
+for _id in ('param-jubilacion-coeficientes-voluntaria-limite', 'param-jubilacion-anticipada-reglas', 'param-jubilacion-compatibilidad-reglas', 'param-pnc-reglas'):
+    assert _id not in REVISADAS_T3 and _id not in REVISADAS_T4, _id
 # Afirmaciones de los textos de la web (Fase 3-A): docs/claims-web.json, generado desde docs/afirmaciones-web/ (fase R15)
 _ruta_web = f'{REPO}/docs/claims-web.json'
 # Revisión actuarial declarada en claims-web.json (revisada, rechazada, pendiente o no-requiere): se respeta.

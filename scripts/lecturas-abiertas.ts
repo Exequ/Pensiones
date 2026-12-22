@@ -175,9 +175,9 @@ const th = (l: Partial<LecturasAbiertas>) =>
 fila(
   '(a) DT 34.ª, salvaguarda',
   'anticipada voluntaria topada, 12 meses de anticipo, 2030',
-  'sin salvaguarda (B)',
+  'suelo con la pensión máxima actualizada (A)',
   th({}),
-  th({ salvaguardaDT34: 'B' }),
+  th({ salvaguardaDT34: 'A' }),
   'pensionMensual',
 );
 
@@ -203,9 +203,9 @@ const parcialRelevo = (l: Partial<LecturasAbiertas>) =>
 fila(
   '(e) jubilación parcial, pensión mínima',
   'con relevo, 63 años, bases de 450 €, reducción del 50 %, 2030',
-  'mínima de los mayores de 65 años',
+  'mínima de la edad (menores de 65 años)',
   parcialRelevo({}),
-  parcialRelevo({ minimaParcial: 'siempre-mayores-de-65' }),
+  parcialRelevo({ minimaParcial: 'segun-edad' }),
   'pensionMensual',
 );
 

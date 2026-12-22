@@ -9,6 +9,10 @@
  * familiares (requisitos por parentesco, 20 % e incremento) → límite conjunto del art. 229 → mínimos
  * → complemento de brecha (viudedad). La revalorización está en `revalorizacion.ts`.
  */
+import {
+  AVISO_PAGAS_EXTRAORDINARIAS,
+  podrianCompletarloLasPagasExtra,
+} from '../comun/periodo-minimo.ts';
 import { crearContexto, type Contexto } from '../jubilacion/contexto.ts';
 import { DatoNoDisponible, NoImplementada } from '../jubilacion/errores.ts';
 import { parametro, ref, valorEn } from '../jubilacion/parametros.ts';
@@ -1102,6 +1106,13 @@ export function calcularSupervivenciaConParametros(
     };
     return b.duracionMeses === undefined ? res : { ...res, duracionMeses: b.duracionMeses };
   };
+  if (
+    [...borradoresV, ...borradoresO, ...borradoresF].some((b) =>
+      podrianCompletarloLasPagasExtra(b.requisitos),
+    )
+  ) {
+    ctx.avisos.add(AVISO_PAGAS_EXTRAORDINARIAS);
+  }
 
   return {
     fechaHechoCausante: causante.fechaFallecimiento,

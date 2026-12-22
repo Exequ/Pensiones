@@ -118,6 +118,10 @@
   gap: var(--espacio-5);
 }
 
+.tp-aviso-periodo {
+  margin: 0;
+}
+
 .tp-estado {
   font-family: var(--fuente-interfaz);
   font-size: var(--texto-etiqueta);
@@ -631,8 +635,4 @@
   font-family: var(--fuente-interfaz);
   font-size: var(--texto-etiqueta);
   color: var(--color-tinta);
-}
-
-.tp-dt34 > p {
-  margin: 0;
 }

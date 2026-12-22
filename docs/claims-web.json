@@ -7917,7 +7917,7 @@
       "fetchedAt": "2026-12-15",
       "estado": "verificada",
       "revisionActuarial": "no-requiere",
-      "notas": "Texto oficial en data-raw/boe/ (SHA-256 en data-raw/boe/LEEME-rc4.txt); comprobado con scripts/etl/comprobar_citas_rc4.py y vigilado por scripts/citas-rc4.test.ts. El dato de /data de 2004 sigue siendo 460,50 euros/mes; la pregunta sobre qué valor representa el año consta en docs/PENDIENTE_DATOS.md (fase RC4). El texto del RD 1793/2003 está en data-raw/boe/BOE-A-2003-23711.xml."
+      "notas": "Texto oficial en data-raw/boe/ (SHA-256 en data-raw/boe/LEEME-rc4.txt); comprobado con scripts/etl/comprobar_citas_rc4.py y vigilado por scripts/citas-rc4.test.ts. Desde la fase RA5 el dato de /data de 2004 es el vigente a 31 de diciembre (490,80 euros/mes), con el del primer semestre en la nota (respuesta actuarial del 22-12-2026, punto 7). El texto del RD 1793/2003 está en data-raw/boe/BOE-A-2003-23711.xml."
     },
     {
       "id": "web-rcg-contador-calculo",
@@ -8340,6 +8340,46 @@
       ],
       "fetchedAt": "2026-12-22",
       "estado": "verificada"
+    },
+    {
+      "id": "web-tu-pension-dt34-suelo",
+      "texto": "En la jubilación anticipada voluntaria con la pensión por encima de la máxima se aplican los cuadros de la disposición transitoria trigésima cuarta del texto refundido de la Ley General de la Seguridad Social sobre la pensión máxima del año, y el resultado no puede ser inferior al de las normas vigentes en 2021. El cálculo toma para ese suelo la pensión máxima de 2021 y la página muestra cuánto sería con la pensión máxima actualizada.",
+      "ubicacion": "Página «Calcula tu pensión», línea junto al resultado de la anticipada voluntaria (Fase RA5)",
+      "datos": [
+        "parametros/jubilacion-anticipada-reglas.json#salvaguarda-dt34-anio-normas",
+        "parametros/jubilacion-coeficientes-voluntaria-limite.json#2026-t1-24"
+      ],
+      "fuentes": [
+        {
+          "title": "Real Decreto Legislativo 8/2015, texto refundido de la Ley General de la Seguridad Social (texto consolidado, última actualización publicada el 21/10/2026)",
+          "publisher": "Boletín Oficial del Estado (BOE)",
+          "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2015-11724"
+        }
+      ],
+      "fetchedAt": "2026-12-22",
+      "estado": "verificada",
+      "notas": "La norma no dice con qué pensión máxima se calcula el suelo: es una lectura provisional (docs/DECISIONES_ACTUARIALES.md). Con la máxima actualizada el suelo gana en los 960 coeficientes y los cuadros no se aplicarían nunca (src/engine/jubilacion/salvaguarda-dt34.test.ts)."
+    },
+    {
+      "id": "web-tu-pension-pagas-extraordinarias",
+      "texto": "En la incapacidad permanente y en las pensiones de supervivencia, los días cotizados por pagas extraordinarias también cuentan para el periodo mínimo de cotización. El cálculo de la página no los suma y lo dice cuando falta periodo.",
+      "ubicacion": "Página «Calcula tu pensión», resultado de la incapacidad permanente, la viudedad y la orfandad cuando falta periodo cotizado (Fase RA5)",
+      "datos": [
+        "parametros/incapacidad-permanente-reglas.json#carencia-general-divisor",
+        "parametros/supervivencia-reglas.json#carencia-alta-dias"
+      ],
+      "fuentes": [
+        {
+          "title": "Real Decreto Legislativo 8/2015, texto refundido de la Ley General de la Seguridad Social (texto consolidado, última actualización publicada el 21/10/2026)",
+          "publisher": "Boletín Oficial del Estado (BOE)",
+          "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2015-11724"
+        }
+      ],
+      "fetchedAt": "2026-12-22",
+      "estado": "pendiente",
+      "revisionActuarial": "revisada",
+      "respuestaActuarial": "Consulta del 22-12-2026, punto 2. Apartado 2.1",
+      "notas": "El art. 205.1.b TRLGSS excluye las pagas extraordinarias solo en la jubilación; las reglas de la incapacidad y de la supervivencia no las excluyen. La jurisprudencia que lo confirma no se ha podido descargar (docs/PENDIENTE_DATOS.md), por lo que la afirmación queda pendiente y la página no cita ninguna sentencia."
     }
   ]
 }

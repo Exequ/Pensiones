@@ -1,8 +1,7 @@
 /**
  * Interpretaciones de la norma que se muestran junto al resultado (fase RV3). Lógica pura: de las
- * lecturas del registro solo cuentan las que están «pendientes» y cuyo cambio modifica el importe de la
- * persona. La salvaguarda de la disposición transitoria trigésima cuarta queda fuera porque la
- * jubilación anticipada ya muestra sus dos resultados en su propio bloque.
+ * lecturas del registro solo cuentan las que llevan aviso (`aviso` en `lecturas-por-defecto.json`, fase
+ * RA5) y cuyo cambio modifica el importe de la persona.
  */
 import type { ModalidadSimulada } from '../../engine/comparar-modalidad';
 import type { LecturaVista } from './supuestos';
@@ -12,9 +11,6 @@ const SOLO_PARCIAL: readonly string[] = ['jubilacion.maximaEnParcial', 'jubilaci
 
 /** Lecturas que solo se aplican a la jubilación activa: no se muestran en las demás. */
 const SOLO_ACTIVA: readonly string[] = ['jubilacion.baseActiva'];
-
-/** Lectura con su propio bloque en el resultado (rango o tabla de la anticipada voluntaria). */
-export const LECTURA_CON_BLOQUE_PROPIO = 'jubilacion.salvaguardaDT34';
 
 export interface InterpretacionAplicada {
   readonly id: string;
@@ -32,7 +28,7 @@ export function interpretacionesQueCambian(
   modalidad?: ModalidadSimulada,
 ): readonly InterpretacionAplicada[] {
   return lecturas
-    .filter((l) => l.estado === 'pendiente' && l.id !== LECTURA_CON_BLOQUE_PROPIO)
+    .filter((l) => l.aviso)
     .filter((l) => modalidad === 'parcial' || !SOLO_PARCIAL.includes(l.id))
     .filter((l) => modalidad === 'activa' || !SOLO_ACTIVA.includes(l.id))
     .filter((l) => l.alternativas.length > 0)

@@ -15,6 +15,10 @@ import {
   integracionEnDosTramos,
   type EntradaBases,
 } from '../comun/base-reguladora.ts';
+import {
+  AVISO_PAGAS_EXTRAORDINARIAS,
+  podrianCompletarloLasPagasExtra,
+} from '../comun/periodo-minimo.ts';
 import { procesarCarrera, mesesCotizadosAntesDe } from '../jubilacion/carrera.ts';
 import { crearContexto, type Contexto } from '../jubilacion/contexto.ts';
 import { NoImplementada } from '../jubilacion/errores.ts';
@@ -376,6 +380,7 @@ export function calcularIncapacidadPermanenteConParametros(
     );
   }
   const cumple = requisitos.every((q) => q.cumple);
+  if (podrianCompletarloLasPagasExtra(requisitos)) ctx.avisos.add(AVISO_PAGAS_EXTRAORDINARIAS);
   const vacio = {
     grado,
     origen,

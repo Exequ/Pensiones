@@ -98,21 +98,6 @@ export function ResultadoModalidad({ modelo }: ResultadoModalidadProps) {
         </section>
       ) : null}
       {modelo.tope ? <p className="tp-tope">{modelo.tope}</p> : null}
-      {modelo.dt34 ? (
-        <section className="tp-subseccion tp-dt34" aria-labelledby="tp-dt34-titulo">
-          <h4 id="tp-dt34-titulo">{T.dt34Titulo}</h4>
-          <DataTable
-            titulo={T.dt34Tabla}
-            ocultarTitulo
-            columnas={[
-              { clave: 'lectura', titulo: 'Interpretación' },
-              { clave: 'pension', titulo: 'Pensión mensual (por paga)', tipo: 'texto' },
-            ]}
-            filas={modelo.dt34.filas.map((f) => ({ ...f }))}
-          />
-          <p>{modelo.dt34.frase}</p>
-        </section>
-      ) : null}
       {modelo.curva ? (
         <section className="tp-subseccion" aria-labelledby="tp-curva-titulo">
           <h4 id="tp-curva-titulo">{T.graficoSeccion}</h4>

@@ -23,10 +23,6 @@ export const TEXTOS_MODALIDAD = {
   efectoTitulo: 'Frente a la jubilación ordinaria',
   efectoTabla: 'Pensión inicial de la jubilación elegida y de la ordinaria a la edad ordinaria',
   aplicadoTitulo: 'Qué cambia en la pensión',
-  dt34Titulo: 'Salvaguarda de la disposición transitoria trigésima cuarta',
-  dt34Tabla: 'Pensión mensual con cada interpretación de la salvaguarda',
-  dt34ConComparacion: 'comparando con las normas anteriores',
-  dt34SinComparacion: 'sin comparación adicional',
   graficoSeccion: 'Pensión según la edad de jubilación',
   graficoTitulo: 'Pensión mensual inicial según la edad de jubilación',
   graficoDescripcion:

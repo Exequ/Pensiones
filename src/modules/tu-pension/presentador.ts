@@ -5,8 +5,8 @@
  * formatea con `src/engine/formato.ts`. Las cifras de reglas (divisor, meses nominales, tramos de
  * lagunas) se leen de /data mediante la referencia que cada paso del motor ya trae.
  */
+import { AVISO_PAGAS_EXTRAORDINARIAS } from '../../engine/comun/periodo-minimo';
 import type { ResultadoOk } from '../../engine/fachada';
-import type { DosLecturasDT34 } from '../../engine/jubilacion/salvaguarda-dt34';
 import {
   formatearDuracion,
   formatearEuros,
@@ -17,7 +17,6 @@ import type { ModalidadSimulada } from '../../engine/comparar-modalidad';
 import type { OpcionDemora, Regimen } from '../../engine/jubilacion/tipos';
 import type { BasesPeriodoCalculo, Paso, Requisito } from '../../engine/jubilacion/tipos';
 import { nombreModalidad } from './modalidad';
-import { TEXTOS_MODALIDAD } from './textos-modalidad';
 import type { Sexo } from './tipos';
 
 export type EstadoVista = 'contributiva' | 'minima' | 'maxima' | 'no-causa-derecho';
@@ -67,6 +66,8 @@ export interface ModeloResultado {
   readonly requisitos: readonly RequisitoVista[];
   readonly pasos: readonly PasoVista[];
   readonly avisos: readonly string[];
+  /** Aviso junto al estado cuando falta periodo mínimo de cotización (fase RA5). */
+  readonly avisoPeriodo?: string;
   /** Año de la normativa aplicada (el de la jubilación o el del hecho causante). */
   readonly anioNormativa: string;
   /** «de la jubilación», «del hecho causante»: a qué fecha se refiere el año de la normativa. */
@@ -87,11 +88,6 @@ export interface ContextoPresentacion {
   readonly leerReferencia: LeerReferencia;
   /** Valor actual de la lectura `jubilacion.actualizacionFactorMinimo`. */
   readonly factorMinimo: string;
-  /**
-   * Pensión con las dos lecturas de la salvaguarda de la DT 34.ª (solo en la anticipada voluntaria
-   * por encima de la máxima; `dosLecturasDT34` del motor). Si difieren, el resultado se da como rango.
-   */
-  readonly dosLecturasDT34?: DosLecturasDT34;
   /** Modalidad de jubilación (Fase RS); sin ella, la ordinaria (el resultado no cambia). */
   readonly modalidad?: ModalidadSimulada;
   /** Forma de cobrar el complemento por demora (Fase RS2); sin ella, el porcentaje adicional. */
@@ -100,18 +96,18 @@ export interface ContextoPresentacion {
   readonly regimen?: Regimen;
 }
 
-/** Frase que acompaña al rango de la DT 34.ª (Ajustes actuariales 4, punto 4). */
-export const FRASE_DT34 =
-  'La norma no precisa con qué pensión máxima se compara; falta un criterio de la entidad gestora.';
-
-/** «entre X (sin comparación adicional) y Y (comparando con las normas anteriores)», o `undefined` si dan lo mismo. */
-export function rangoDT34(
-  d: DosLecturasDT34 | undefined,
-  formato: (v: number) => string,
-  factor = 1,
-): string | undefined {
-  if (d === undefined || Math.abs(d.lecturaA - d.lecturaB) < 0.005) return undefined;
-  return `entre ${formato(d.lecturaB * factor)} (${TEXTOS_MODALIDAD.dt34SinComparacion}) y ${formato(d.lecturaA * factor)} (${TEXTOS_MODALIDAD.dt34ConComparacion})`;
+/**
+ * Saca de los avisos del motor el del periodo mínimo (pagas extraordinarias; fase RA5), que se muestra
+ * junto al estado del resultado y no al final de la página con los demás.
+ */
+export function separarAvisoPeriodo(
+  avisos: readonly string[],
+): Pick<ModeloResultado, 'avisos' | 'avisoPeriodo'> {
+  if (!avisos.includes(AVISO_PAGAS_EXTRAORDINARIAS)) return { avisos };
+  return {
+    avisos: avisos.filter((a) => a !== AVISO_PAGAS_EXTRAORDINARIAS),
+    avisoPeriodo: AVISO_PAGAS_EXTRAORDINARIAS,
+  };
 }
 
 const TEXTO_ESTADO: Record<EstadoVista, string> = {
@@ -566,20 +562,12 @@ export function presentarResultado(
   const cumple = d.cumpleRequisitos;
   const edadLegal = numeroDe(paso(pasos, 'edad-legal'));
   const cifras: Cifra[] = [];
-  const rangoMensual = rangoDT34(ctx.dosLecturasDT34, euros);
-  const rangoAnual = rangoDT34(ctx.dosLecturasDT34, euros, d.pagas);
   if (cumple) {
     cifras.push(
-      rangoMensual === undefined
-        ? { etiqueta: 'Pensión mensual bruta (por paga)', valor: euros(d.pensionMensual) }
-        : {
-            etiqueta: 'Pensión mensual bruta (por paga)',
-            valor: rangoMensual,
-            detalle: FRASE_DT34,
-          },
+      { etiqueta: 'Pensión mensual bruta (por paga)', valor: euros(d.pensionMensual) },
       {
         etiqueta: 'Pensión anual bruta',
-        valor: rangoAnual ?? euros(d.pensionAnual),
+        valor: euros(d.pensionAnual),
         detalle: `${formatearNumero(d.pagas)} pagas`,
       },
     );
@@ -615,9 +603,7 @@ export function presentarResultado(
       id: 'resultado',
       titulo: 'Pensión inicial',
       parrafos: [
-        rangoMensual === undefined || rangoAnual === undefined
-          ? `${eurosMes(d.pensionMensual)} en cada una de las ${formatearNumero(d.pagas)} pagas, es decir, ${euros(d.pensionAnual)} al año, en euros del año de la jubilación.`
-          : `Según la interpretación de la salvaguarda de la disposición transitoria trigésima cuarta, ${rangoMensual} en cada una de las ${formatearNumero(d.pagas)} pagas, es decir, ${rangoAnual} al año, en euros del año de la jubilación. ${FRASE_DT34}`,
+        `${eurosMes(d.pensionMensual)} en cada una de las ${formatearNumero(d.pagas)} pagas, es decir, ${euros(d.pensionAnual)} al año, en euros del año de la jubilación.`,
       ],
       articulo: 'art. 210 TRLGSS',
     });

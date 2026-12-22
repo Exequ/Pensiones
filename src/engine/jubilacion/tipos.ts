@@ -98,10 +98,10 @@ export interface LecturasAbiertas {
   readonly maximaDesde2051: 'incremento-acumulado' | 'incremento-anual-literal';
   /**
    * DT 34.ª.1 (jubilación anticipada voluntaria cuya pensión supera el límite, de 2024 a 2033): la
-   * pensión no es inferior a la que habría correspondido con las normas vigentes en 2021. `A`:
-   * se compara con esa pensión calculada con la pensión máxima actualizada solo con el art. 58.2
-   * (sin el incremento adicional de la DT 39.ª) y reducida por trimestre de anticipación; `B`: no se
-   * aplica comparación (el cálculo es el del párrafo 2.º del art. 210.3 con los cuadros de la DT 34.ª).
+   * pensión no es inferior a la que habría correspondido con las normas vigentes en 2021. `B`
+   * (por defecto): se aplican los cuadros de la DT 34.ª.2 sobre la pensión máxima del año y ese suelo
+   * se calcula con la pensión máxima de 2021; `A`: el suelo se calcula con la pensión máxima del año
+   * actualizada solo con el art. 58.2 (sin el incremento adicional de la DT 39.ª).
    */
   readonly salvaguardaDT34: 'A' | 'B';
   /**

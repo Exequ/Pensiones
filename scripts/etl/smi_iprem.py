@@ -7,8 +7,10 @@ import sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from comun import dato, fuente, fusionar, nota_rc4, num, texto, ubicacion  # noqa: E402
 
+# Criterio de los años con dos importes (2004 y 2021): el valor vigente a 31 de diciembre, con la nota del
+# otro periodo (respuesta actuarial del 22-12-2026, punto 7; fase RA5).
 SMI = {2000: 'BOE-A-1999-24923', 2001: 'BOE-A-2000-24365', 2002: 'BOE-A-2001-24745', 2003: 'BOE-A-2002-25290',
-       2004: 'BOE-A-2003-23711', 2005: 'BOE-A-2004-21909', 2006: 'BOE-A-2005-21610', 2007: 'BOE-A-2006-22959',
+       2004: 'BOE-A-2004-12010', 2005: 'BOE-A-2004-21909', 2006: 'BOE-A-2005-21610', 2007: 'BOE-A-2006-22959',
        2008: 'BOE-A-2007-22451', 2009: 'BOE-A-2008-20958', 2010: 'BOE-A-2009-21170', 2011: 'BOE-A-2010-20150',
        2012: 'BOE-A-2011-20645', 2013: 'BOE-A-2012-15766', 2014: 'BOE-A-2013-13764', 2015: 'BOE-A-2014-13518',
        2016: 'BOE-A-2015-14273', 2017: 'BOE-A-2016-12598', 2018: 'BOE-A-2017-15848', 2019: 'BOE-A-2018-17773',
@@ -25,7 +27,7 @@ PEND = []
 for y, d in SMI.items():
     t = texto(d)
     m = re.search(r'queda fijado en [\d.]+ pesetas/día \(%s euros/día\) o [\d.]+ pesetas/mes \(%s euros/mes\)' % (N, N), t) or \
-        re.search(r'queda fijado en %s euros/día o %s euros/mes' % (N, N), t)
+        re.search(r'queda fijado en %s euros/día(?: o|,) %s euros/mes' % (N, N), t)
     if not m:
         PEND.append(f'SMI {y}')
         continue
@@ -34,8 +36,8 @@ for y, d in SMI.items():
     if y in (2000, 2001):
         nota = 'La norma expresa el importe en pesetas y, entre paréntesis, en euros; se recoge el importe en euros que consta en la norma.'
     q = m.group(0)
-    D.append(dato(y, dia, 'euros/día', fuente(d), q, 'Artículo 1', nota_rc4('smi-diario', str(y), nota)))
-    M.append(dato(y, mes, 'euros/mes', fuente(d), q, 'Artículo 1', nota_rc4('smi-mensual', str(y), nota)))
+    D.append(dato(y, dia, 'euros/día', fuente(d), q, ubicacion(d, 'smi-diario', 'Artículo 1'), nota_rc4('smi-diario', str(y), nota)))
+    M.append(dato(y, mes, 'euros/mes', fuente(d), q, ubicacion(d, 'smi-mensual', 'Artículo 1'), nota_rc4('smi-mensual', str(y), nota)))
 fusionar('parametros', 'smi-diario', D, 'Salario mínimo interprofesional diario', 'Importe diario fijado cada año por real decreto.')
 fusionar('parametros', 'smi-mensual', M, 'Salario mínimo interprofesional mensual',
          'Importe mensual (para salarios fijados por meses) fijado cada año por real decreto. En 2021 constan dos periodos (ver notas).')

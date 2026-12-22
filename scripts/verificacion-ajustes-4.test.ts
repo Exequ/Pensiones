@@ -45,6 +45,11 @@ const tabla = JSON.parse(leer('docs/revision-actuarial/aplicacion-tanda4.json'))
 };
 const normaliza = (t: string) => t.replace(/\s+/g, ' ').toLowerCase();
 
+const PREGUNTAS_DE_RA5: ReadonlySet<string> = new Set([
+  'param-jubilacion-coeficientes-voluntaria-limite',
+  'param-pnc-reglas',
+]);
+
 describe('aplicación de la cuarta tanda (docs/revision-actuarial/aplicacion-tanda4.json)', () => {
   it('tiene los ocho puntos, cada uno con lo que se aplica, lo verificado y lo que no se aplica', () => {
     expect(tabla.puntos.map((p) => p.punto)).toEqual([1, 2, 3, 4, 5, 6, 7, 8]);
@@ -96,7 +101,9 @@ describe('aplicación de la cuarta tanda (docs/revision-actuarial/aplicacion-tan
         expect(c?.respuestaActuarial, f.id).toBe(f.respuestaActuarial);
         expect(c?.preguntaActuarial, f.id).toBeUndefined();
       } else {
-        expect(c?.preguntaActuarial, f.id).toBe(f.preguntaReducida);
+        // La respuesta del 22-12-2026 (fase RA5) sustituye la pregunta de estas (fuentes_claims.py).
+        if (PREGUNTAS_DE_RA5.has(f.id)) expect(c?.preguntaActuarial, f.id).toBeTruthy();
+        else expect(c?.preguntaActuarial, f.id).toBe(f.preguntaReducida);
       }
     }
   });

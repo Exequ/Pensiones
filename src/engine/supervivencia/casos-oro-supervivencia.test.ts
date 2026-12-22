@@ -482,7 +482,7 @@ const CASOS: readonly CasoOro[] = [
     prestacion: 'viudedad',
     etiqueta: 'derivado de la norma',
     cuenta:
-      '393 días en cinco años: por enfermedad común no habría derecho; por accidente no laboral sí (art. 219.1). BR 12 × 2.000 / 28 = 857,14 → 52 % = 445,71 → mínima 709,40. El nieto no tiene derecho (la Orden solo exime AT y EP).',
+      '393 días en cinco años: por enfermedad común no habría derecho; por accidente no laboral sí (art. 219.1). BR 12 × 2.000 / 28 = 857,14 → 52 % = 445,71 → mínima 709,40. El nieto tiene derecho sin periodo previo (art. 165.4 TRLGSS, causante en alta; fase RA5): 20 % de 857,14 = 171,43.',
     causante: {
       fechaFallecimiento: '2026-03-15',
       causa: 'accidente-no-laboral',
@@ -503,7 +503,7 @@ const CASOS: readonly CasoOro[] = [
     esperado: [
       ['viudedad', 0, 'pensionContributiva', 445.71],
       ['viudedad', 0, 'pensionMensual', 709.4],
-      ['favorFamiliares', 0, 'sin-derecho'],
+      ['favorFamiliares', 0, 'pensionContributiva', 171.43],
     ],
   },
   {

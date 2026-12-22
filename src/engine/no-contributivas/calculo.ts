@@ -283,7 +283,7 @@ export function calcularPNCConParametros(
           refPNC('unidad-economica-parentesco-grado'),
           ...(cuantiaLimite === C ? [] : [refPNC('limite-acumulacion-con-tercera-persona')]),
         ],
-        'art. 363.1.d), 363.2 y 363.3 TRLGSS',
+        'art. 363.2 y 363.3 TRLGSS',
       ),
     );
     paso(

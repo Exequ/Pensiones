@@ -12,7 +12,14 @@ import {
   formatearPorcentaje,
 } from '../../engine/formato';
 import type { Paso, Requisito } from '../../engine/jubilacion/tipos';
-import type { EstadoVista, LeerReferencia, ModeloResultado, PasoVista, Cifra } from './presentador';
+import {
+  separarAvisoPeriodo,
+  type Cifra,
+  type EstadoVista,
+  type LeerReferencia,
+  type ModeloResultado,
+  type PasoVista,
+} from './presentador';
 
 export interface ContextoIncapacidad {
   readonly aplicarMinimos: boolean;
@@ -444,7 +451,7 @@ export function presentarIncapacidad(
       articulo: q.articulo,
     })),
     pasos: pasosVista,
-    avisos: r.avisos,
+    ...separarAvisoPeriodo(r.avisos),
     anioNormativa: String(r.anioNormativa),
     momentoNormativa: 'del hecho causante',
     tituloRequisitos: `Requisitos de la incapacidad permanente (grado ${NOMBRE_GRADO[d.grado]}, ${NOMBRE_ORIGEN[d.origen]})`,
