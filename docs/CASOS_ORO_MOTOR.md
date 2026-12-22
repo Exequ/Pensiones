@@ -110,3 +110,31 @@ Las cifras de los casos 14 a 17 se calcularon aparte con un cálculo directo en 
 ## Verificación independiente
 
 Las cifras de los casos 1 a 6 se recalcularon (el caso 7 se calculó a mano con las operaciones escritas arriba) aparte con un cálculo directo en Python a partir de los JSON de `data/parametros` (no con el motor); los valores coinciden con los del motor hasta el céntimo. Los tests comparan el motor con esas cifras (`toBeCloseTo`) y con las fórmulas escritas de forma independiente en el propio test.
+
+## 18 a 22 · Autónomos (Fase RS4)
+
+Casos añadidos el 22-12-2026. **Los casos 1 a 17 no cambian.** Hecho causante el 1-1-2026, opción de 25 años apagada y bases sin actualizar. La ventana del art. 209.1 y la DT 40.ª en 2026 son 304 meses (agosto de 2000 a noviembre de 2025); se suman las 302 bases mayores y se divide entre 352,33. Normas en `data-raw/boe-rs4/` (arts. 311, 318, 320 y 322 TRLGSS) y datos en `data/parametros/reta-*.json`. Las sumas se han repetido aparte en Python, sin el motor.
+
+**Caso 18 · meses sin cotizar (art. 318.d).** Nacida el 1-1-1961, 1.500 € al mes desde enero de 1987, ocho meses sin cotizar en 2015: 460 meses, 100 %. Los ocho meses valen cero; de las 304 bases se descartan dos ceros y quedan 296 de 1.500 € y seis ceros: `296 × 1.500 ÷ 352,33 = 1.260,18 €`. En el Régimen General esos meses se rellenan y la pensión es mayor. Con una mujer el resultado es el mismo (la DT 41.ª es de las trabajadoras por cuenta ajena).
+
+**Caso 19 · límites de cada mes.** Escribe 6.000 € hasta 2012 y 600 € desde 2013. Hasta 2012 se topa en la máxima y desde 2013 se eleva a la mínima. Sumas por año:
+
+| Año            |  Suma (€) | Año  |  Suma (€) | Año             |  Suma (€) |
+| -------------- | --------: | ---- | --------: | --------------- | --------: |
+| 2000 (5 meses) | 12.254,35 | 2009 | 37.994,40 | 2018            | 11.102,10 |
+| 2001           | 29.998,92 | 2010 | 38.376,00 | 2019            | 11.332,80 |
+| 2002           | 30.898,80 | 2011 | 38.761,20 | 2020            | 11.332,80 |
+| 2003           | 31.824,00 | 2012 | 39.150,00 | 2021            | 11.332,80 |
+| 2004           | 32.778,00 | 2013 | 10.303,20 | 2022            | 11.527,20 |
+| 2005           | 33.760,80 | 2014 | 10.508,40 | 2023            |  9.019,56 |
+| 2006           | 34.772,40 | 2015 | 10.612,80 | 2024            |  8.823,48 |
+| 2007           | 35.953,20 | 2016 | 10.717,20 | 2025 (11 meses) |  7.189,49 |
+| 2008           | 36.889,20 | 2017 | 10.877,40 |                 |           |
+
+Se restan las dos menores (2 × 653,59 €) y se divide entre 352,33: **1.608,67 €** de base reguladora. En 2017 la mínima es 893,10 € hasta junio y 919,80 € desde julio; en 2018, 919,80 € hasta julio y 932,70 € desde agosto.
+
+**Caso 20 · anticipada voluntaria (art. 208).** Nacida el 1-1-1962, 2.000 € al mes desde enero de 1984: 504 meses, 64 años, 12 meses de adelanto, coeficiente del 5 %. `302 × 2.000 ÷ 352,33 = 1.714,30 €`; × 0,95 = **1.628,59 €**. La anticipada por causa no imputable no da derecho: el art. 318.d no remite al art. 207.
+
+**Caso 21 · demora con meses exentos (arts. 311, 320.2 y 210.2).** Nacida el 1-1-1959: 65 años el 1-1-2024 con 480 meses. Cotiza por 1.000 € hasta 2022 y por 2.000 € en 2023, y sigue en alta dos años. Base de 2024: `2.000 × 1,035 = 2.070 €` (variación media del IPC de 2023); de 2025: `2.070 × 1,028 = 2.127,96 €` (la de 2024). Suma: `11 × 2.127,96 + 12 × 2.070 + 12 × 2.000 + 267 × 1.000 = 339.247,56`; ÷ 352,33 = 962,87 €. Dos años de demora, 108 %: **1.039,90 €**. Con la lectura alternativa `mesesExentosAutonomos = solo-base-reguladora` (provisional) no hay demora y quedan **962,87 €**: 77,03 € menos por paga. Con 800 € de base en 2023, la de 2024 sube a los 950,98 € del tramo 1 de la tabla general.
+
+**Caso 22 · tras un cese de actividad (art. 322, párrafo 2.º).** Como el 18, con la prestación por cese acabada en marzo de 2024 y nueve meses sin cotizar: seis entran con 950,98 € y tres con cero. `(295 × 1.500 + 6 × 950,98) ÷ 352,33 = 1.272,12 €`; sin el cese, 1.255,92 €. Si la prestación acabó en marzo de 2014 no había tabla general: con la mínima del régimen (875,70 €), **1.270,84 €**; con la alternativa `lagunasCeseSinTablaGeneral = sin-integrar` (provisional), **1.255,92 €**: 14,91 € menos por paga.

@@ -136,7 +136,9 @@ export const TEXTOS = {
   graficoDescartada: 'Se descarta',
   graficoLaguna: 'Laguna integrada (se suma)',
   graficoLagunaDescartada: 'Laguna integrada (se descarta)',
+  graficoSinIntegrar: 'Sin cotizar (base cero)',
   graficoPrevioAlta: 'Previo al primer alta (no cuenta)',
+  graficoComoLeerSinIntegrar: 'Los triángulos son los meses sin cotizar que entran con base cero.',
   graficoComoLeerPrevio:
     'Los cuadrados son meses anteriores al primer alta que, con la interpretación aplicada, no cuentan.',
 } as const;

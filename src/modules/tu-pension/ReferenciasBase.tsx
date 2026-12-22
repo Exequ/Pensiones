@@ -5,6 +5,8 @@ import type { CatalogoReferencias, ReferenciaBase } from './referencias';
 
 interface ReferenciasBaseProps {
   catalogo: CatalogoReferencias;
+  /** Qué son las referencias en el régimen elegido. */
+  introduccion: string;
   /** Identificador de la definición de «base media» elegida. */
   definicionMedia: string;
   onCambio: (id: string) => void;
@@ -24,14 +26,19 @@ function Cobertura({ r }: { r: ReferenciaBase }) {
  * definiciones de salario, que se muestran lado a lado sin recomendar ninguna; por defecto, la que
  * ya usa el valor inicial de la carrera simple.
  */
-export function ReferenciasBase({ catalogo, definicionMedia, onCambio }: ReferenciasBaseProps) {
+export function ReferenciasBase({
+  catalogo,
+  introduccion,
+  definicionMedia,
+  onCambio,
+}: ReferenciasBaseProps) {
   const medias = catalogo.referencias.filter((r) => r.tipo === 'media');
   const elegida = medias.find((r) => r.id === definicionMedia) ?? medias[0];
   const otras = catalogo.referencias.filter((r) => r.tipo !== 'media');
   return (
     <section className="tp-referencias" aria-labelledby="tp-referencias-titulo">
       <h3 id="tp-referencias-titulo">{TEXTOS.referenciasTitulo}</h3>
-      <p className="campo-ayuda">{TEXTOS.referenciasIntro}</p>
+      <p className="campo-ayuda">{introduccion}</p>
       <Field etiqueta={TEXTOS.definicionMediaEtiqueta} ayuda={TEXTOS.neutralidadMedia}>
         {(atributos) => (
           <select

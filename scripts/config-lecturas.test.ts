@@ -169,7 +169,7 @@ describe('configuración única de las lecturas abiertas', () => {
     expect([e.estado, e.valor, e.fecha]).toEqual(['decidida', 'sin-redondeo', '2026-11-19']);
     expect(e.motivo).toContain('art. 195.3');
     const provisionales = LECTURAS_ABIERTAS.filter((l) => l.estado === 'provisional');
-    expect(provisionales).toHaveLength(10);
+    expect(provisionales).toHaveLength(12);
     for (const l of provisionales) {
       expect(l.motivo, l.id).toContain('Alternativa:');
       // La alternativa citada existe en el registro (es la que no es por defecto).

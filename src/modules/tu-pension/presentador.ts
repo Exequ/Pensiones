@@ -14,8 +14,8 @@ import {
   formatearPorcentaje,
 } from '../../engine/formato';
 import type { ModalidadSimulada } from '../../engine/comparar-modalidad';
-import type { OpcionDemora } from '../../engine/jubilacion/tipos';
-import type { Paso, Requisito } from '../../engine/jubilacion/tipos';
+import type { OpcionDemora, Regimen } from '../../engine/jubilacion/tipos';
+import type { BasesPeriodoCalculo, Paso, Requisito } from '../../engine/jubilacion/tipos';
 import { nombreModalidad } from './modalidad';
 import { TEXTOS_MODALIDAD } from './textos-modalidad';
 import type { Sexo } from './tipos';
@@ -96,6 +96,8 @@ export interface ContextoPresentacion {
   readonly modalidad?: ModalidadSimulada;
   /** Forma de cobrar el complemento por demora (Fase RS2); sin ella, el porcentaje adicional. */
   readonly demoraOpcion?: OpcionDemora;
+  /** Régimen (Fase RS4); sin él, el general (el resultado no cambia). */
+  readonly regimen?: Regimen;
 }
 
 /** Frase que acompaña al rango de la DT 34.ª (Ajustes actuariales 4, punto 4). */
@@ -161,13 +163,20 @@ function valorRequisito(r: Requisito, valor: number): string {
 
 function pasoCarrera(pasos: readonly Paso[], mesesCotizados: number): PasoVista {
   const p = paso(pasos, 'meses-cotizados');
+  const exentos = paso(pasos, 'autonomos-meses-exentos');
+  const nExentos = numeroDe(exentos);
   return {
     id: 'carrera',
     titulo: 'Tiempo cotizado',
     parrafos: [
       `Hasta la fecha de jubilación se cuentan ${formatearDuracion(mesesCotizados)} de cotización. Cada mes con base cuenta como un mes cotizado; los meses sin cotizar no suman.`,
+      ...(exentos && nExentos !== undefined
+        ? [
+            `Desde la edad ordinaria hay ${formatearDuracion(nExentos)} en alta sin obligación de cotizar por jubilación. ${exentos.detalle ?? ''}`.trim(),
+          ]
+        : []),
     ],
-    articulo: p?.articulo ?? 'art. 205.1 TRLGSS',
+    articulo: `${p?.articulo ?? 'art. 205.1 TRLGSS'}${exentos ? `; ${exentos.articulo}` : ''}`,
   };
 }
 
@@ -272,6 +281,29 @@ function pasoLagunas(pasos: readonly Paso[], ctx: ContextoPresentacion): PasoVis
     titulo: 'Lagunas de cotización',
     parrafos,
     articulo: 'art. 209.1.b) y DT 41.ª TRLGSS',
+  };
+}
+
+/** Autónomos: los meses sin cotizar entran con base cero, salvo los siguientes a un cese de actividad. */
+function pasoLagunasAutonomos(pasos: readonly Paso[], bases: BasesPeriodoCalculo): PasoVista {
+  const lagunas = leerPeriodoCalculo(paso(pasos, 'periodo-calculo'))?.lagunas ?? 0;
+  const integradas = bases.meses.filter((m) => m.tipo === 'laguna-integrada').length;
+  const parrafos =
+    lagunas === 0
+      ? ['Todos los meses de la ventana de la regla general tienen base: no hay lagunas.']
+      : [
+          `En la ventana de la regla general hay ${formatearNumero(lagunas)} meses sin base (lagunas). En el régimen de autónomos no se rellenan con la base mínima: entran con base cero.`,
+        ];
+  if (integradas > 0) {
+    parrafos.push(
+      `La excepción son los ${formatearNumero(integradas)} meses siguientes al fin de la prestación por cese de actividad, que entran con la base mínima de la tabla general de autónomos.`,
+    );
+  }
+  return {
+    id: 'lagunas',
+    titulo: 'Lagunas de cotización',
+    parrafos,
+    articulo: 'arts. 318.d) y 322 TRLGSS',
   };
 }
 
@@ -572,7 +604,9 @@ export function presentarResultado(
     pasoCarrera(pasos, d.mesesCotizados),
     pasoPeriodo(pasos),
     pasoActualizacion(pasos, ctx),
-    pasoLagunas(pasos, ctx),
+    ctx.regimen === 'autonomos'
+      ? pasoLagunasAutonomos(pasos, d.basesPeriodo)
+      : pasoLagunas(pasos, ctx),
     pasoPorcentaje(pasos, d.mesesCotizados),
     ...pasosDeModalidad(pasos, mod, d.pagoUnicoDemora),
   ];

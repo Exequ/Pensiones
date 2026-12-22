@@ -8,6 +8,7 @@
  * una estimación: la serie original está en /data.
  */
 import { ArchivoDatos, Dato, type Serie } from '../../engine/esquema-datos.ts';
+import type { Regimen } from '../../engine/jubilacion/tipos.ts';
 
 export type TipoReferencia = 'minima' | 'media' | 'maxima';
 
@@ -31,12 +32,44 @@ export interface ReferenciaBase {
   readonly datosFuente: readonly Dato[];
   /** Nota de la fuente sobre el concepto y la cobertura (texto de /data). */
   readonly nota: string | undefined;
+  /**
+   * Series que cambian a mitad de año (autónomos): valor desde cada mes (meses absolutos, año × 12 +
+   * mes − 1), en orden. En `valores` va el más bajo del año (mínima) o el más alto (máxima).
+   */
+  readonly escalones?: readonly { readonly desde: number; readonly valor: number }[];
 }
 
 export interface CatalogoReferencias {
   readonly referencias: readonly ReferenciaBase[];
   /** Definición de la «base media» que ya usa el simulador (la de la carrera simple). */
   readonly mediaPorDefecto: IdReferencia;
+  /** Base mínima y máxima del régimen de autónomos (Fase RS4), con los mismos ids que las generales. */
+  readonly autonomos?: { readonly minima: ReferenciaBase; readonly maxima: ReferenciaBase };
+}
+
+/**
+ * Catálogo con los límites del régimen elegido: en autónomos, la base mínima y la máxima son las de ese
+ * régimen; las definiciones de «base media» son las mismas.
+ */
+export function catalogoDeRegimen(
+  catalogo: CatalogoReferencias,
+  regimen: Regimen,
+): CatalogoReferencias {
+  const propias = catalogo.autonomos;
+  if (regimen !== 'autonomos' || propias === undefined) return catalogo;
+  return {
+    ...catalogo,
+    referencias: catalogo.referencias.map((r) =>
+      r.tipo === 'minima' ? propias.minima : r.tipo === 'maxima' ? propias.maxima : r,
+    ),
+  };
+}
+
+/** Valor de una referencia en un mes (meses absolutos), si lo hay. */
+export function valorEnMes(r: ReferenciaBase | undefined, mes: number): number | undefined {
+  if (r?.escalones === undefined) return r?.valores.get(Math.floor(mes / MESES_POR_ANIO));
+  if (Math.floor(mes / MESES_POR_ANIO) > r.ultimoAnio) return undefined;
+  return r.escalones.findLast((e) => e.desde <= mes)?.valor;
 }
 
 export const ID_MEDIA_POR_DEFECTO: IdReferencia = 'media-cotizacion-rg';
@@ -117,6 +150,43 @@ function desdeParametro(
   };
 }
 
+/** Límite de los autónomos: un `Dato` por cada mes en que cambia (`AAAA-MM` en el identificador). */
+function desdeEscalones(
+  id: 'base-minima' | 'base-maxima',
+  tipo: 'minima' | 'maxima',
+  etiqueta: string,
+  json: unknown,
+): ReferenciaBase {
+  const archivo = ArchivoDatos.parse(json);
+  const datos = [...(archivo.data ?? [])].sort((a, b) => a.id.localeCompare(b.id));
+  const primero = datos[0];
+  const ultimo = datos.at(-1);
+  if (!primero || !ultimo) throw new Error(`Falta ${id} de autónomos en /data/parametros`);
+  const valores = new Map<number, number>();
+  const escalones = datos.map((d) => {
+    const [anio = 0, mes = 1] = d.id.split('-').map(Number);
+    const valor = Number(d.value);
+    const previo = valores.get(anio) ?? valor;
+    valores.set(anio, tipo === 'minima' ? Math.min(previo, valor) : Math.max(previo, valor));
+    return { desde: anio * MESES_POR_ANIO + mes - 1, valor };
+  });
+  const { id: _a, ...sinIdPrimero } = primero;
+  const { id: _b, ...sinIdUltimo } = ultimo;
+  return {
+    id,
+    tipo,
+    etiqueta,
+    valores,
+    escalones,
+    primerAnio: Number(primero.period),
+    ultimoAnio: Number(ultimo.period),
+    unidadOriginal: primero.unit,
+    dividirEntreDoce: false,
+    datosFuente: [Dato.parse(sinIdPrimero), Dato.parse(sinIdUltimo)],
+    nota: archivo.description,
+  };
+}
+
 /** Contenido (sin interpretar) de los ficheros de /data que alimentan las referencias. */
 export interface FicherosReferencias {
   /** `data/parametros/base-minima-rg.json` */
@@ -125,6 +195,9 @@ export interface FicherosReferencias {
   readonly baseMaxima: unknown;
   /** `data/macro/salario-medio-definiciones.json` */
   readonly salarios: unknown;
+  /** `data/parametros/reta-base-minima.json` y `reta-base-maxima.json` (autónomos). */
+  readonly baseMinimaAutonomos: unknown;
+  readonly baseMaximaAutonomos: unknown;
 }
 
 /**
@@ -132,11 +205,25 @@ export interface FicherosReferencias {
  * ficheros ya leídos: `referencias-datos.ts` los importa con Vite; los scripts, con `readFileSync`.
  */
 export function construirCatalogo(ficheros: FicherosReferencias): CatalogoReferencias {
-  const { baseMinima, baseMaxima, salarios } = ficheros;
+  const { baseMinima, baseMaxima, salarios, baseMinimaAutonomos, baseMaximaAutonomos } = ficheros;
   const series = ArchivoDatos.parse(salarios).series ?? [];
   const serie = (id: string) => series.find((s) => s.id === id);
   return {
     mediaPorDefecto: ID_MEDIA_POR_DEFECTO,
+    autonomos: {
+      minima: desdeEscalones(
+        'base-minima',
+        'minima',
+        'Base mínima de cotización de autónomos',
+        baseMinimaAutonomos,
+      ),
+      maxima: desdeEscalones(
+        'base-maxima',
+        'maxima',
+        'Base máxima de cotización de autónomos',
+        baseMaximaAutonomos,
+      ),
+    },
     referencias: [
       desdeParametro('base-minima', 'minima', 'Base mínima de cotización', baseMinima),
       desdeParametro('base-maxima', 'maxima', 'Base máxima de cotización', baseMaxima),

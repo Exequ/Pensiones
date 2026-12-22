@@ -8218,6 +8218,107 @@
       "estado": "verificada",
       "notas": "Reglas vigentes: el complemento a mínimos eleva las pensiones contributivas hasta la cuantía mínima (data/parametros/pension-minima-jubilacion.json), la pensión no contributiva no exige haber cotizado (data/parametros/pnc-reglas.json) y la pensión máxima limita la pensión inicial (data/parametros/pension-maxima.json).",
       "revisionActuarial": "no-requiere"
+    },
+    {
+      "id": "web-tu-pension-autonomos-lagunas",
+      "texto": "En la jubilación de los autónomos los meses sin cotizar no se rellenan con la base mínima: la ley no les aplica la regla de integración de lagunas del Régimen General (art. 318.d del texto refundido de la Ley General de la Seguridad Social).",
+      "ubicacion": "Página «Calcula tu pensión», régimen de autónomos (Fase RS4)",
+      "datos": ["parametros/reta-jubilacion-reglas.json#lagunas-sin-integrar"],
+      "fuentes": [
+        {
+          "title": "Real Decreto Legislativo 8/2015, texto refundido de la Ley General de la Seguridad Social (texto consolidado con todas las versiones de cada precepto, última actualización publicada el 21/10/2026)",
+          "publisher": "Boletín Oficial del Estado (BOE)",
+          "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2015-11724"
+        }
+      ],
+      "fetchedAt": "2026-12-22",
+      "estado": "verificada"
+    },
+    {
+      "id": "web-tu-pension-autonomos-cese-actividad",
+      "texto": "Desde 2026, los seis meses siguientes a una prestación por cese de actividad en los que no haya obligación de cotizar se integran con la base mínima de la tabla general de autónomos (art. 322, párrafo segundo, del texto refundido de la Ley General de la Seguridad Social).",
+      "ubicacion": "Página «Calcula tu pensión», régimen de autónomos (Fase RS4)",
+      "datos": [
+        "parametros/reta-jubilacion-reglas.json#cese-lagunas-desde-anio",
+        "parametros/reta-jubilacion-reglas.json#cese-lagunas-meses",
+        "parametros/reta-jubilacion-reglas.json#cese-lagunas-pct"
+      ],
+      "fuentes": [
+        {
+          "title": "Real Decreto Legislativo 8/2015, texto refundido de la Ley General de la Seguridad Social (texto consolidado con todas las versiones de cada precepto, última actualización publicada el 21/10/2026)",
+          "publisher": "Boletín Oficial del Estado (BOE)",
+          "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2015-11724"
+        }
+      ],
+      "fetchedAt": "2026-12-22",
+      "estado": "verificada"
+    },
+    {
+      "id": "web-tu-pension-autonomos-sin-involuntaria",
+      "texto": "Los autónomos no tienen jubilación anticipada por causa no imputable: el art. 318.d del texto refundido de la Ley General de la Seguridad Social no remite al art. 207, que la regula en el Régimen General; sí remite al art. 208, el de la anticipada voluntaria.",
+      "ubicacion": "Página «Calcula tu pensión», régimen de autónomos (Fase RS4)",
+      "datos": ["parametros/reta-jubilacion-reglas.json#anticipada-involuntaria-aplicable"],
+      "fuentes": [
+        {
+          "title": "Real Decreto Legislativo 8/2015, texto refundido de la Ley General de la Seguridad Social (texto consolidado con todas las versiones de cada precepto, última actualización publicada el 21/10/2026)",
+          "publisher": "Boletín Oficial del Estado (BOE)",
+          "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2015-11724"
+        }
+      ],
+      "fetchedAt": "2026-12-22",
+      "estado": "verificada"
+    },
+    {
+      "id": "web-tu-pension-autonomos-exencion",
+      "texto": "Los autónomos en alta que han cumplido la edad ordinaria de jubilación no cotizan por jubilación, y la base de esos meses es el promedio de las del año natural anterior aumentado con la variación media del IPC, con el suelo de la base mínima del primer tramo de la tabla general (arts. 311 y 320.2 del texto refundido de la Ley General de la Seguridad Social).",
+      "ubicacion": "Página «Calcula tu pensión», régimen de autónomos (Fase RS4)",
+      "datos": [
+        "parametros/reta-jubilacion-reglas.json#exencion-edad-ordinaria-desde-anio",
+        "parametros/reta-jubilacion-reglas.json#bases-exentas-promedio-anio-anterior",
+        "parametros/reta-base-minima-general.json#2026-01"
+      ],
+      "fuentes": [
+        {
+          "title": "Real Decreto Legislativo 8/2015, texto refundido de la Ley General de la Seguridad Social (texto consolidado con todas las versiones de cada precepto, última actualización publicada el 21/10/2026)",
+          "publisher": "Boletín Oficial del Estado (BOE)",
+          "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2015-11724"
+        }
+      ],
+      "fetchedAt": "2026-12-22",
+      "estado": "verificada"
+    },
+    {
+      "id": "web-tu-pension-autonomos-tarifa-plana",
+      "texto": "Con cuota reducida por inicio de actividad (tarifa plana), la base que cuenta para las prestaciones es la mínima del tramo uno de la tabla general de autónomos (art. 320.1 del texto refundido de la Ley General de la Seguridad Social).",
+      "ubicacion": "Página «Calcula tu pensión», régimen de autónomos (Fase RS4)",
+      "datos": ["parametros/reta-base-minima-general.json#2026-01"],
+      "fuentes": [
+        {
+          "title": "Real Decreto Legislativo 8/2015, texto refundido de la Ley General de la Seguridad Social (texto consolidado con todas las versiones de cada precepto, última actualización publicada el 21/10/2026)",
+          "publisher": "Boletín Oficial del Estado (BOE)",
+          "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2015-11724"
+        }
+      ],
+      "fetchedAt": "2026-12-22",
+      "estado": "verificada"
+    },
+    {
+      "id": "web-tu-pension-autonomos-base-garantizada",
+      "texto": "Los autónomos en alta el 31 de diciembre de 2022 con rendimientos dentro de la tabla reducida en 2023 y 2024 tienen garantizada, a efectos de pensiones, una base de 960 euros durante seis meses de cada uno de esos años (disposición transitoria cuarta del Real Decreto-ley 13/2022).",
+      "ubicacion": "Página «Calcula tu pensión», régimen de autónomos (Fase RS4)",
+      "datos": [
+        "parametros/reta-jubilacion-reglas.json#garantia-rdl13-base",
+        "parametros/reta-jubilacion-reglas.json#garantia-rdl13-meses"
+      ],
+      "fuentes": [
+        {
+          "title": "Real Decreto-ley 13/2022, de 26 de julio, por el que se establece un nuevo sistema de cotización para los trabajadores por cuenta propia o autónomos y se mejora la protección por cese de actividad.",
+          "publisher": "Boletín Oficial del Estado (BOE)",
+          "url": "https://www.boe.es/buscar/doc.php?id=BOE-A-2022-12482"
+        }
+      ],
+      "fetchedAt": "2026-12-22",
+      "estado": "verificada"
     }
   ]
 }

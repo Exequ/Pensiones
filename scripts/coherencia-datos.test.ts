@@ -54,6 +54,9 @@ const FICHEROS_REGLAS_2B2 = ['supervivencia-reglas'];
 /** Reglas de las pensiones no contributivas y del MEI de la Fase 2-B-3 (cada dato, con el año de su redacción). */
 const FICHEROS_REGLAS_2B3 = ['pnc-reglas', 'mei-reglas'];
 
+/** Reglas de la jubilación de los autónomos de la Fase RS4 (cada dato, con el año de su redacción). */
+const FICHEROS_REGLAS_RS4 = ['reta-jubilacion-reglas'];
+
 /** Series con varias cuantías por año (clase de pensión, situación familiar, tramo). */
 const MULTIPLES_POR_ANIO = [
   'base-minima-rg-2021-tramos', // dos tramos dentro de 2021 (1-1 a 31-8 y desde el 1-9)
@@ -66,10 +69,13 @@ const MULTIPLES_POR_ANIO = [
   'mei-destino',
   // Serie mensual (id AAAA-MM, periodo = año): su coherencia mensual está en ipc-mensual.test.ts.
   'ipc-indice-mensual',
+  // Autónomos (id AAAA-MM del mes desde el que rige): la base cambió a mitad de 2017 y de 2018.
+  'reta-base-',
   ...FICHEROS_REGLAS_2A,
   ...FICHEROS_REGLAS_2B1,
   ...FICHEROS_REGLAS_2B2,
   ...FICHEROS_REGLAS_2B3,
+  ...FICHEROS_REGLAS_RS4,
 ];
 /** Ficheros por versión de una regla (el periodo es el año desde el que rige): sin exigir años seguidos. */
 const POR_VERSION = [
@@ -83,6 +89,7 @@ const POR_VERSION = [
   ...FICHEROS_REGLAS_2B1,
   ...FICHEROS_REGLAS_2B2,
   ...FICHEROS_REGLAS_2B3,
+  ...FICHEROS_REGLAS_RS4,
 ];
 /** Ficheros de reglas con varios parámetros (unidades distintas) en un mismo fichero. */
 const VARIAS_UNIDADES = [...POR_VERSION, 'pension-minima-regla', 'prestamos-', 'mei-destino'];
