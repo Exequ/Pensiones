@@ -27,8 +27,9 @@ import { MESES, TEXTOS, type TextosPrestacion } from './textos';
 import { TEXTOS_INCAPACIDAD_PROPIOS } from './textos-incapacidad';
 import { AYUDA_MODALIDAD, TEXTOS_MODALIDAD } from './textos-modalidad';
 import { OPCIONES_DEMORA, type ModalidadSimulada } from '../../engine/comparar-modalidad';
-import type { OpcionDemora } from '../../engine/jubilacion/tipos';
-import { fechaPorEdad, MODALIDADES, usaEdad } from './modalidad';
+import type { OpcionDemora, Regimen } from '../../engine/jubilacion/tipos';
+import { fechaPorEdad, modalidadesDe, regimenDe, usaEdad } from './modalidad';
+import { TEXTOS_AUTONOMOS } from './textos-autonomos';
 import type { ErroresFormulario, FormularioTuPension, Sexo, TipoCarrera } from './tipos';
 import type { ErrorTramo, ResultadoTramos, TramoFormulario } from './tramos';
 
@@ -58,6 +59,8 @@ interface FormularioProps {
   avisoParejaHijos: boolean;
   /** Jubilación: cambia la modalidad (Fase RS). */
   onCambioModalidad: (modalidad: ModalidadSimulada) => void;
+  /** Jubilación: cambia el régimen (Fase RS4). */
+  onCambioRegimen: (regimen: Regimen) => void;
 }
 
 const SI_NO = [
@@ -86,6 +89,7 @@ export function Formulario({
   onCambioSv,
   avisoParejaHijos,
   onCambioModalidad,
+  onCambioRegimen,
 }: FormularioProps) {
   const enviar = (e: SyntheticEvent) => {
     e.preventDefault();
@@ -100,6 +104,7 @@ export function Formulario({
   const pensionista = supervivencia && sv.situacion === 'pensionista';
   const viudedad = valores.prestacion === 'viudedad';
   const jubilacion = valores.prestacion === 'jubilacion';
+  const autonomos = regimenDe(valores) === 'autonomos';
   const porEdad = usaEdad(valores);
   const fechaPorEdadElegida = porEdad ? fechaPorEdad(valores) : undefined;
   const cambiarViudo = (c: Partial<FormularioViudo>) => {
@@ -170,7 +175,9 @@ export function Formulario({
                 onCambio({ sexo: v });
               }}
             />
-            <p className="campo-ayuda">{TEXTOS.ayudaSexo}</p>
+            <p className="campo-ayuda">
+              {autonomos ? TEXTOS_AUTONOMOS.ayudaSexo : TEXTOS.ayudaSexo}
+            </p>
             {errores.sexo ? (
               <p className="campo-error" aria-live="polite">
                 <span className="campo-error-prefijo">Error: </span>
@@ -191,9 +198,30 @@ export function Formulario({
           ) : null}
           {jubilacion ? (
             <div className="tp-bloque">
+              <SegmentedPills<Regimen>
+                leyenda={TEXTOS_AUTONOMOS.regimenLeyenda}
+                opciones={[
+                  { valor: 'general', etiqueta: TEXTOS_AUTONOMOS.regimenGeneral },
+                  { valor: 'autonomos', etiqueta: TEXTOS_AUTONOMOS.regimenAutonomos },
+                ]}
+                valor={valores.regimen}
+                onCambio={onCambioRegimen}
+              />
+              <p className="campo-ayuda">
+                {autonomos
+                  ? TEXTOS_AUTONOMOS.regimenAyudaAutonomos
+                  : TEXTOS_AUTONOMOS.regimenAyudaGeneral}
+              </p>
+            </div>
+          ) : null}
+          {jubilacion ? (
+            <div className="tp-bloque">
               <SegmentedPills<ModalidadSimulada>
                 leyenda={TEXTOS_MODALIDAD.selectorLeyenda}
-                opciones={MODALIDADES.map((m) => ({ valor: m.valor, etiqueta: m.etiqueta }))}
+                opciones={modalidadesDe(valores.regimen).map((m) => ({
+                  valor: m.valor,
+                  etiqueta: m.etiqueta,
+                }))}
                 valor={valores.modalidad}
                 onCambio={onCambioModalidad}
               />
@@ -572,7 +600,7 @@ export function Formulario({
               ) : null}
               <CampoTexto
                 etiqueta="Base mensual de cotización (euros)"
-                ayuda={TEXTOS.ayudaBase}
+                ayuda={autonomos ? TEXTOS_AUTONOMOS.ayudaBase : TEXTOS.ayudaBase}
                 modo="decimal"
                 valor={valores.baseMensual}
                 error={errores.baseMensual}
@@ -618,6 +646,9 @@ export function Formulario({
               />
               <ReferenciasBase
                 catalogo={catalogo}
+                introduccion={
+                  autonomos ? TEXTOS_AUTONOMOS.referenciasIntro : TEXTOS.referenciasIntro
+                }
                 definicionMedia={valores.definicionMedia}
                 onCambio={(id) => {
                   onCambio({ definicionMedia: id });
@@ -625,6 +656,29 @@ export function Formulario({
               />
             </>
           )}
+          {autonomos ? (
+            <>
+              <div className="tp-fila">
+                <SelectorMes
+                  etiqueta={TEXTOS_AUTONOMOS.ceseMes}
+                  valor={valores.ceseActividadMes}
+                  error={errores.ceseActividadMes}
+                  onCambio={(v) => {
+                    onCambio({ ceseActividadMes: v });
+                  }}
+                />
+                <CampoTexto
+                  etiqueta={TEXTOS_AUTONOMOS.ceseAnio}
+                  valor={valores.ceseActividadAnio}
+                  error={errores.ceseActividadAnio}
+                  onCambio={(v) => {
+                    onCambio({ ceseActividadAnio: v });
+                  }}
+                />
+              </div>
+              <p className="campo-ayuda">{TEXTOS_AUTONOMOS.ceseAyuda}</p>
+            </>
+          ) : null}
         </fieldset>
       )}
 

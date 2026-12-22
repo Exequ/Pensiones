@@ -15,5 +15,7 @@ export function catalogoDesdeDisco(): CatalogoReferencias {
     baseMinima: leer('parametros/base-minima-rg.json'),
     baseMaxima: leer('parametros/base-maxima-rg.json'),
     salarios: leer('macro/salario-medio-definiciones.json'),
+    baseMinimaAutonomos: leer('parametros/reta-base-minima.json'),
+    baseMaximaAutonomos: leer('parametros/reta-base-maxima.json'),
   });
 }

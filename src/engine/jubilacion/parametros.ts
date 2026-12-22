@@ -27,6 +27,30 @@ export interface SerieMensual {
   readonly ultimo: number;
 }
 
+/** Serie con un valor que rige desde un mes (`AAAA-MM`) hasta que otro lo sustituye. */
+export interface SerieEscalonada {
+  readonly fichero: string;
+  /** Escalones en orden creciente de mes. */
+  readonly escalones: readonly {
+    readonly id: string;
+    /** Mes absoluto desde el que rige. */
+    readonly desde: number;
+    readonly valor: number;
+  }[];
+}
+
+/** Parámetros propios de los autónomos (RETA); solo se usan con `opciones.regimen = 'autonomos'`. */
+export interface ParametrosReta {
+  /** Base mínima del régimen; desde las tablas por rendimientos, la más baja de ellas. */
+  readonly baseMinima: SerieEscalonada;
+  readonly baseMaxima: SerieEscalonada;
+  /** Base mínima del tramo 1 de la tabla general (arts. 320 y 322 TRLGSS). */
+  readonly baseMinimaGeneral: SerieEscalonada;
+  readonly reglas: ReadonlyMap<string, number>;
+  /** Variación media anual del IPC (art. 320.2 TRLGSS). */
+  readonly ipcVariacionMedia: SerieAnual;
+}
+
 export interface ValorConReferencia {
   readonly valor: number;
   /** Referencia «parametros/fichero.json#id» del dato usado. */
@@ -108,6 +132,7 @@ export interface ParametrosJubilacion {
   readonly reglasDemora: ReadonlyMap<string, number>;
   /** Jubilación activa y flexible (data/parametros/jubilacion-compatibilidad-reglas). */
   readonly reglasCompatibilidad: ReadonlyMap<string, number>;
+  readonly reta: ParametrosReta;
 }
 
 /** Referencia a un dato de /data. */
@@ -156,6 +181,33 @@ export function serieMensual(leer: LeerDatos, fichero: string): SerieMensual {
     if (!valores.has(t))
       throw new DatoNoDisponible(`${fichero}: falta un mes entre el primero y el último`);
   return { fichero, valores, primero, ultimo };
+}
+
+/** Serie escalonada: cada identificador `AAAA-MM` es el mes desde el que rige el valor. */
+export function serieEscalonada(leer: LeerDatos, fichero: string): SerieEscalonada {
+  const escalones = (archivo(leer, fichero).data ?? [])
+    .map((d) => {
+      const m = /^(\d{4})-(\d{2})$/.exec(d.id);
+      if (m === null) throw new DatoNoDisponible(`${fichero}: id no mensual (${d.id})`);
+      return {
+        id: d.id,
+        desde: Number(m[1]) * 12 + (Number(m[2]) - 1),
+        valor: numero(d.value, `${fichero}#${d.id}`),
+      };
+    })
+    .sort((a, b) => a.desde - b.desde);
+  if (escalones.length === 0) throw new DatoNoDisponible(`${fichero}: sin datos`);
+  return { fichero, escalones };
+}
+
+/** Escalón que rige en el mes absoluto `mes`; `undefined` si es anterior al primero. */
+export function escalonEn(
+  serie: SerieEscalonada,
+  mes: number,
+): SerieEscalonada['escalones'][number] | undefined {
+  let elegido: SerieEscalonada['escalones'][number] | undefined;
+  for (const e of serie.escalones) if (e.desde <= mes) elegido = e;
+  return elegido;
 }
 
 function mapaPorId(leer: LeerDatos, fichero: string): Map<string, number> {
@@ -319,6 +371,13 @@ export function construirParametros(leer: LeerDatos): ParametrosJubilacion {
     reglasAnticipada: mapaPorId(leer, 'jubilacion-anticipada-reglas'),
     reglasDemora: mapaPorId(leer, 'jubilacion-demora-reglas'),
     reglasCompatibilidad: mapaPorId(leer, 'jubilacion-compatibilidad-reglas'),
+    reta: {
+      baseMinima: serieEscalonada(leer, 'reta-base-minima'),
+      baseMaxima: serieEscalonada(leer, 'reta-base-maxima'),
+      baseMinimaGeneral: serieEscalonada(leer, 'reta-base-minima-general'),
+      reglas: mapaPorId(leer, 'reta-jubilacion-reglas'),
+      ipcVariacionMedia: serieAnual(leer, 'ipc-variacion-media-anual'),
+    },
   };
 }
 

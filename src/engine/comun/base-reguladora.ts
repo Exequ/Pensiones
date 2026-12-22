@@ -9,7 +9,7 @@
  * - `basePeriodoElegido`: suma de un periodo ininterrumpido de meses elegido dentro de una ventana
  *   (art. 7 del Decreto 1646/1972: accidente no laboral; muerte y supervivencia).
  */
-import type { Contexto } from '../jubilacion/contexto.ts';
+import type { Contexto, ImporteConReferencia } from '../jubilacion/contexto.ts';
 import { anioDeMes, formatearMes, type MesAbs } from '../jubilacion/tiempo.ts';
 
 export interface EntradaBases {
@@ -19,8 +19,14 @@ export interface EntradaBases {
   readonly actualizar: boolean;
 }
 
-/** Porcentaje de la base mínima con que se integra la laguna número `orden` (1 = la más próxima). */
-export type IntegracionLaguna = (orden: number) => {
+/**
+ * Porcentaje de la base mínima con que se integra la laguna número `orden` (1 = la más próxima), del mes
+ * `mes`. Un porcentaje de cero es un mes que no se integra: entra en el cálculo con base cero.
+ */
+export type IntegracionLaguna = (
+  orden: number,
+  mes: MesAbs,
+) => {
   readonly pct: number;
   readonly refs: readonly string[];
 };
@@ -36,6 +42,8 @@ export interface ReglaVentana {
   /** Mes (contado hacia atrás desde el mes previo) cuyo IPC actualiza las demás bases. */
   readonly mesIndiceReferencia: number;
   readonly integrarLaguna: IntegracionLaguna;
+  /** Base mínima de cada mes con que se integra; sin ella, la del Régimen General según las lecturas. */
+  readonly baseMinimaLaguna?: (mes: MesAbs) => ImporteConReferencia;
   readonly refs: readonly string[];
 }
 
@@ -50,9 +58,11 @@ export interface MesVentana {
   readonly orden: number;
   /**
    * `cotizado`: mes con base; `laguna-integrada`: sin base, integrado con un porcentaje de la base
-   * mínima; `previo-al-alta-ignorado`: anterior a la primera alta, con la lectura `ignorar` (vale cero).
+   * mínima; `laguna-sin-integrar`: sin base y sin integración (vale cero; autónomos);
+   * `previo-al-alta-ignorado`: anterior a la primera alta, con la lectura `ignorar` (vale cero).
    */
-  readonly tipo: 'cotizado' | 'laguna-integrada' | 'previo-al-alta-ignorado';
+  readonly tipo:
+    'cotizado' | 'laguna-integrada' | 'laguna-sin-integrar' | 'previo-al-alta-ignorado';
   /** Base del mes antes de actualizar (laguna: porcentaje de integración × base mínima de referencia). */
   readonly baseNominal: number;
   /** Factor de actualización con el IPC (1 si el mes no se actualiza). */
@@ -147,11 +157,28 @@ export function basesDeVentana(
   let alCien = 0;
   const refsLagunas = new Set<string>();
   lagunas.forEach(({ i, mes }, idx) => {
-    const { pct, refs } = regla.integrarLaguna(idx + 1);
+    const { pct, refs } = regla.integrarLaguna(idx + 1, mes);
     for (const r of refs) refsLagunas.add(r);
+    if (pct === 0) {
+      valores.push(0);
+      candidatos.push({
+        valor: 0,
+        detalle: {
+          mes: formatearMes(mes),
+          orden: i,
+          tipo: 'laguna-sin-integrar',
+          baseNominal: 0,
+          factor: 1,
+          baseActualizada: 0,
+        },
+      });
+      return;
+    }
     if (pct === 100) alCien++;
-    const hecho = ctx.lecturas.referenciaBaseMinimaLagunas === 'hecho-causante';
-    const bm = ctx.baseMinima(hecho ? anioHechoCausante : anioDeMes(mes));
+    const propia = regla.baseMinimaLaguna;
+    const hecho =
+      propia === undefined && ctx.lecturas.referenciaBaseMinimaLagunas === 'hecho-causante';
+    const bm = propia ? propia(mes) : ctx.baseMinima(hecho ? anioHechoCausante : anioDeMes(mes));
     for (const r of bm.refs) refsLagunas.add(r);
     // Con la base mínima del hecho causante la base ya está en euros actuales: no se actualiza.
     const f = hecho ? 1 : factor(i);
@@ -184,7 +211,10 @@ export function basesDeVentana(
   const meses = candidatos
     .map((c) => ({
       ...c.detalle,
-      usado: usados.has(c.detalle.orden) && c.detalle.tipo !== 'previo-al-alta-ignorado',
+      usado:
+        usados.has(c.detalle.orden) &&
+        c.detalle.tipo !== 'previo-al-alta-ignorado' &&
+        c.detalle.tipo !== 'laguna-sin-integrar',
     }))
     .sort((a, b) => b.orden - a.orden);
   return {
@@ -246,7 +276,7 @@ export function basePeriodoElegido(
     const base = entrada.bases.get(mes);
     if (base !== undefined) return { v: base, laguna: false, refs: [] };
     if (regla.integrarLaguna === undefined) return { v: 0, laguna: true, refs: [] };
-    const { pct, refs } = regla.integrarLaguna(orden);
+    const { pct, refs } = regla.integrarLaguna(orden, mes);
     const bm = ctx.baseMinima(anioDeMes(mes));
     return { v: (pct / 100) * bm.valor, laguna: true, refs: [...refs, ...bm.refs] };
   };

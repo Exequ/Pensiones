@@ -2097,3 +2097,17 @@ Criterio común con la fase RF1 (decisiones del usuario del 17 y del 21-12-2026)
 - **Grupo 18-34.** Ni Eurostat ni el INE publican ese grupo en las series usadas: se descargan los grupos disponibles y no se estima.
 - **Fuente corta.** Se añaden reglas en `fuente-corta-tabla.ts` para las fuentes nuevas (la prueba de fuentes visibles recorre todo `data/`).
 - **Gráficos de borrador** en SVG (`docs/rt8/`), generados sin librerías.
+
+## Fase RS4 (22-12-2026): autónomos en «Calcula tu pensión»
+
+- **Alcance.** Jubilación ordinaria, anticipada voluntaria y demorada de quien ha cotizado toda su carrera como autónomo, con las bases que escribe. Quedan fuera las carreras en dos regímenes, la incapacidad, la supervivencia y las proyecciones. El Régimen General es el valor por defecto y no cambia ningún resultado, enlace ni caso de oro.
+- **Modalidades no ofrecidas.** La anticipada por causa no imputable no existe para los autónomos (el art. 318.d no remite al art. 207). La parcial depende de un reglamento que no se ha dictado. La activa y la flexible no se han pedido y no se calculan.
+- **Jubilaciones desde 2022.** El art. 318.d cambió de remisiones el 1-1-2022; para fechas anteriores el motor responde `NoImplementada`.
+- **Bases fuera de los límites.** Se elevan a la mínima o se bajan a la máxima del régimen en cada mes, porque no pudo existir una base menor o mayor. En el Régimen General las bases bajo la mínima se siguen usando tal cual. Hay un valor por cada mes en que cambia el límite: las mínimas de 2017 y 2018 cambian en julio y en agosto.
+- **Mínima desde 2023.** Se usa la del tramo 1 de la tabla reducida, la más baja de las tablas por rendimientos, porque la web no pide los rendimientos. No se añaden las mínimas de la venta ambulante y otros colectivos.
+- **Mínima futura.** Después del último año publicado crece con el IPC del escenario, como la del Régimen General. La máxima es la misma del Régimen General (art. 19.2).
+- **Seis meses tras el cese de actividad.** El art. 322 habla de «cada uno de dichos períodos»; el preámbulo del Real Decreto-ley 2/2023 lo aclara («los seis meses siguientes a cada situación de cese de actividad»), así que no se abre lectura. El formulario admite una prestación; el motor, varias.
+- **Primer mes exento.** El mes siguiente a aquel en que se cumple la edad ordinaria, o ese mismo si se cumple el día uno. La norma no fija el día y el formulario usa siempre el día uno, de modo que en la web no hay diferencia.
+- **Variación media del IPC negativa.** Se aplica tal cual: el art. 320.2 manda aplicar el «porcentaje de variación media conocida del Índice de Precios de Consumo» sin excluir las negativas. El suelo del tramo 1 se mantiene.
+- **Dos lecturas provisionales** (`mesesExentosAutonomos` y `lagunasCeseSinTablaGeneral`), con su alternativa y su efecto en `docs/ESTADO_FASE_RS4.md`. No se muestran junto al resultado (solo las pendientes lo hacen, fase RV3).
+- **Enlace.** `reg=a` y `fca=AAAA-MM`. Las dos lecturas propias de los autónomos solo se escriben con `reg=a`, para que el enlace del Régimen General no crezca.

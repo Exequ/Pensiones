@@ -1,0 +1,76 @@
+{
+  "tipo": "datos",
+  "id": "reta-base-minima-general",
+  "title": "Base mínima del tramo 1 de la tabla general de los autónomos (RETA), desde 2023",
+  "description": "Base mínima mensual del tramo 1 de la tabla general, a la que remiten los artículos 320 y 322 de la Ley General de la Seguridad Social, desde el mes que indica cada identificador (AAAA-MM).",
+  "data": [
+    {
+      "id": "2023-01",
+      "value": 950.98,
+      "unit": "euros/mes",
+      "period": "2023",
+      "source": {
+        "title": "Orden PCM/74/2023, de 30 de enero, por la que se desarrollan las normas legales de cotización a la Seguridad Social, desempleo, protección por cese de actividad, Fondo de Garantía Salarial y formación profesional para el ejercicio 2023.",
+        "publisher": "Boletín Oficial del Estado (BOE)",
+        "url": "https://www.boe.es/buscar/doc.php?id=BOE-A-2023-2472",
+        "docId": "BOE-A-2023-2472"
+      },
+      "fetchedAt": "2026-12-22",
+      "confidence": "alta",
+      "notes": "Rige desde 2023-01. Base mínima del tramo 1 de la tabla general: la usan los artículos 320 y 322 de la Ley General de la Seguridad Social.",
+      "quote": "Tabla general | Tramo 1 | >= 1.166,70 y <= 1.300 | 950,98 | 1.300",
+      "location": "Artículo 16"
+    },
+    {
+      "id": "2024-01",
+      "value": 950.98,
+      "unit": "euros/mes",
+      "period": "2024",
+      "source": {
+        "title": "Orden PJC/51/2024, de 29 de enero, por la que se desarrollan las normas legales de cotización a la Seguridad Social, desempleo, protección por cese de actividad, Fondo de Garantía Salarial y formación profesional para el ejercicio 2024.",
+        "publisher": "Boletín Oficial del Estado (BOE)",
+        "url": "https://www.boe.es/buscar/doc.php?id=BOE-A-2024-1691",
+        "docId": "BOE-A-2024-1691"
+      },
+      "fetchedAt": "2026-12-22",
+      "confidence": "alta",
+      "notes": "Rige desde 2024-01. Base mínima del tramo 1 de la tabla general: la usan los artículos 320 y 322 de la Ley General de la Seguridad Social.",
+      "quote": "Tabla general. | Tramo 1. | ≥1.166,70 y ≤1.300 | 950,98 | 1.300",
+      "location": "Artículo 16"
+    },
+    {
+      "id": "2025-01",
+      "value": 950.98,
+      "unit": "euros/mes",
+      "period": "2025",
+      "source": {
+        "title": "Orden PJC/178/2025, de 25 de febrero, por la que se desarrollan las normas legales de cotización a la Seguridad Social, desempleo, protección por cese de actividad, Fondo de Garantía Salarial y formación profesional para el ejercicio 2025.",
+        "publisher": "Boletín Oficial del Estado (BOE)",
+        "url": "https://www.boe.es/buscar/doc.php?id=BOE-A-2025-3780",
+        "docId": "BOE-A-2025-3780"
+      },
+      "fetchedAt": "2026-12-22",
+      "confidence": "alta",
+      "notes": "Rige desde 2025-01. Base mínima del tramo 1 de la tabla general: la usan los artículos 320 y 322 de la Ley General de la Seguridad Social.",
+      "quote": "Tabla general | Tramo 1 | ≥ 1.166,70 y ≤ 1.300 | 950,98 | 1.300,00",
+      "location": "Artículo 18"
+    },
+    {
+      "id": "2026-01",
+      "value": 950.98,
+      "unit": "euros/mes",
+      "period": "2026",
+      "source": {
+        "title": "Orden PJC/297/2026, de 30 de marzo, por la que se desarrollan las normas legales de cotización a la Seguridad Social, desempleo, protección por cese de actividad, Fondo de Garantía Salarial y formación profesional para el ejercicio 2026.",
+        "publisher": "Boletín Oficial del Estado (BOE)",
+        "url": "https://www.boe.es/buscar/doc.php?id=BOE-A-2026-7296",
+        "docId": "BOE-A-2026-7296"
+      },
+      "fetchedAt": "2026-12-22",
+      "confidence": "alta",
+      "notes": "Rige desde 2026-01. Base mínima del tramo 1 de la tabla general: la usan los artículos 320 y 322 de la Ley General de la Seguridad Social.",
+      "quote": "Tabla general. | Tramo 1 | ≥ 1.166,70 y ≤ 1.300 | 950,98 | 1.300,00",
+      "location": "Artículo 18"
+    }
+  ]
+}

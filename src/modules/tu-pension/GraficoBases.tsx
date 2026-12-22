@@ -17,6 +17,7 @@ const ESTILO: Record<EstadoMes, { simbolo: string; glifo: string; color: string 
   'se-descarta': { simbolo: 'times', glifo: '✕', color: token('apagado') },
   'laguna-integrada': { simbolo: 'diamond', glifo: '◆', color: token('acento') },
   'laguna-descartada': { simbolo: 'diamond2', glifo: '◇', color: token('acento') },
+  'sin-integrar': { simbolo: 'triangle', glifo: '△', color: token('acento') },
   'previo-al-alta': { simbolo: 'square', glifo: '□', color: token('apagado') },
 };
 
@@ -25,6 +26,7 @@ const ORDEN: readonly EstadoMes[] = [
   'se-descarta',
   'laguna-integrada',
   'laguna-descartada',
+  'sin-integrar',
   'previo-al-alta',
 ];
 
@@ -100,10 +102,11 @@ export function GraficoBases({ bases }: GraficoBasesProps) {
   }, [filas, presentes]);
 
   const hayPrevio = presentes.includes('previo-al-alta');
+  const haySinIntegrar = presentes.includes('sin-integrar');
   return (
     <Chart
       titulo={TEXTOS.graficoTitulo}
-      descripcion={`${TEXTOS.graficoComoLeer}${hayPrevio ? ` ${TEXTOS.graficoComoLeerPrevio}` : ''}`}
+      descripcion={`${TEXTOS.graficoComoLeer}${haySinIntegrar ? ` ${TEXTOS.graficoComoLeerSinIntegrar}` : ''}${hayPrevio ? ` ${TEXTOS.graficoComoLeerPrevio}` : ''}`}
       alto={360}
       opciones={opciones}
       tabla={{

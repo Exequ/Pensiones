@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<response>
+  <status>
+    <code>200</code>
+    <text>ok</text>
+  </status>
+  <data>
+    <bloque id="a311" tipo="precepto" titulo="Artículo 311">
+      <version id_norma="BOE-A-2015-11724" fecha_publicacion="20151031" fecha_vigencia="20160102">
+        <p class="articulo">Artículo 311. Cotización con sesenta y cinco o más años de edad.</p>
+        <p class="parrafo">1. Los trabajadores incluidos en este régimen especial quedarán exentos de cotizar a la Seguridad Social, salvo, en su caso, por incapacidad temporal y por contingencias profesionales, siempre que se encuentren en alguno de estos supuestos:</p>
+        <p class="parrafo_2">a) Sesenta y cinco años de edad y treinta y ocho años y seis meses de cotización.</p>
+        <p class="parrafo">b) Sesenta y siete años de edad y treinta y siete años de cotización.</p>
+        <p class="parrafo_2">En todos los casos citados, a efectos del cómputo de años de cotización no se tomarán en cuenta las partes proporcionales de pagas extraordinarias.</p>
+        <p class="parrafo">2. Si al cumplir la edad correspondiente a que se refiere el apartado anterior el trabajador no tuviera cotizados el número de años en cada caso requerido, la exención prevista en este artículo será aplicable a partir de la fecha en que se acrediten los años de cotización exigidos para cada supuesto.</p>
+      </version>
+      <version id_norma="BOE-A-2018-17992" fecha_publicacion="20181229" fecha_vigencia="20190101">
+        <p class="articulo">Artículo 311. Cotización con sesenta y cinco o más años de edad.</p>
+        <p class="parrafo">1. Los trabajadores incluidos en este régimen especial quedarán exentos de cotizar a la Seguridad Social, salvo, por incapacidad temporal y por contingencias profesionales, siempre que se encuentren en alguno de estos supuestos:</p>
+        <p class="parrafo_2">a) Sesenta y cinco años de edad y treinta y ocho años y seis meses de cotización.</p>
+        <p class="parrafo">b) Sesenta y siete años de edad y treinta y siete años de cotización.</p>
+        <p class="parrafo_2">En todos los casos citados, a efectos del cómputo de años de cotización no se tomarán en cuenta las partes proporcionales de pagas extraordinarias.</p>
+        <p class="parrafo">2. Si al cumplir la edad correspondiente a que se refiere el apartado anterior el trabajador no tuviera cotizados el número de años en cada caso requerido, la exención prevista en este artículo será aplicable a partir de la fecha en que se acrediten los años de cotización exigidos para cada supuesto.</p>
+        <blockquote>
+          <p class="nota_pie">Se modifica el apartado 1 por la disposición final 2.10 del Real Decreto-ley 28/2018, de 28 de diciembre. <a class="refPost">Ref. BOE-A-2018-17992#df-2</a></p>
+        </blockquote>
+      </version>
+      <version id_norma="BOE-A-2021-21652" fecha_publicacion="20211229" fecha_vigencia="20220101">
+        <p class="articulo">Artículo 311. Cotización al régimen especial a partir de la edad de jubilación.</p>
+        <p class="parrafo">Los trabajadores incluidos en este régimen especial quedarán exentos de cotizar a la Seguridad Social, salvo, por incapacidad temporal y por contingencias profesionales, una vez hayan alcanzado la edad de acceso a la pensión de jubilación que en cada caso resulte de aplicación según lo establecido en el artículo 205.1.a).</p>
+        <blockquote>
+          <p class="nota_pie">Se modifica por el art. 1.13 de la Ley 21/2021, de 28 de diciembre. <a class="refPost">Ref. BOE-A-2021-21652#a1</a></p>
+          <p class="nota_pie">Se modifica el apartado 1 por la disposición final 2.10 del Real Decreto-ley 28/2018, de 28 de diciembre. <a class="refPost">Ref. BOE-A-2018-17992#df-2</a></p>
+        </blockquote>
+      </version>
+    </bloque>
+  </data>
+</response>

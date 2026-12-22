@@ -129,14 +129,16 @@ export const TEXTOS = {
   graficoSeccion: 'Las bases del periodo de cálculo, mes a mes',
   graficoTitulo: 'Base nominal y base actualizada de cada mes del periodo de cálculo',
   graficoComoLeer:
-    'Cada marca es un mes del periodo de cálculo, del más antiguo al más reciente. La línea es la base nominal de cada mes y las marcas son su base actualizada con el IPC. Los círculos son los meses que se suman; las cruces, los meses que se descartan por no estar entre las bases de mayor importe; los rombos, los meses sin cotizar que el cálculo integra con una parte de la base mínima (rellenos si se suman y vacíos si se descartan).',
+    'Cada marca es un mes del periodo de cálculo, del más antiguo al más reciente. La línea es la base nominal de cada mes y las marcas son su base actualizada con el IPC. Los círculos son los meses que se suman; las cruces, los meses que se descartan por no estar entre las bases de mayor importe; los rombos, los meses sin cotizar que el cálculo integra con la base mínima o una parte de ella (rellenos si se suman y vacíos si se descartan).',
   graficoNota:
     'Los meses más recientes entran por su valor nominal y los anteriores se actualizan con el IPC, según la regla del cálculo. La base reguladora es la suma de los meses sumados entre el divisor.',
   graficoUsada: 'Se suma',
   graficoDescartada: 'Se descarta',
   graficoLaguna: 'Laguna integrada (se suma)',
   graficoLagunaDescartada: 'Laguna integrada (se descarta)',
+  graficoSinIntegrar: 'Sin cotizar (base cero)',
   graficoPrevioAlta: 'Previo al primer alta (no cuenta)',
+  graficoComoLeerSinIntegrar: 'Los triángulos son los meses sin cotizar que entran con base cero.',
   graficoComoLeerPrevio:
     'Los cuadrados son meses anteriores al primer alta que, con la interpretación aplicada, no cuentan.',
 } as const;

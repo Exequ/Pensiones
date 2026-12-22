@@ -7,9 +7,11 @@ import { LIMITACIONES_MOTOR } from '../../engine/limitaciones';
 import { antetituloSeccion, buscarSeccion } from '../secciones';
 import { calcularTuPension, type RespuestaCalculo } from './calcular';
 import { ResultadoModalidad } from './ResultadoModalidad';
-import { conModalidad } from './modalidad';
+import { conModalidad, conRegimen, regimenDe } from './modalidad';
+import { TEXTOS_AUTONOMOS } from './textos-autonomos';
 import { TEXTOS_MODALIDAD } from './textos-modalidad';
 import type { ModalidadSimulada } from '../../engine/comparar-modalidad';
+import type { Regimen } from '../../engine/jubilacion/tipos';
 import { prestacionDe } from './prestaciones';
 import { SelectorPrestacion } from './SelectorPrestacion';
 import { TEXTOS_INCAPACIDAD, TEXTOS_INCAPACIDAD_PROPIOS } from './textos-incapacidad';
@@ -28,7 +30,7 @@ import {
 import { cargarPersona, type PersonaEjemplo } from './personas';
 import { personasDeRepositorio } from './personas-datos';
 import { type PersonaCargada } from './PersonasEjemplo';
-import type { CatalogoReferencias } from './referencias';
+import { catalogoDeRegimen, type CatalogoReferencias } from './referencias';
 import { catalogoPorDefecto } from './referencias-datos';
 import { crearMotorDelRepositorio, leerReferenciaDeRepositorio } from './motor';
 import { InterpretacionesAplicadas } from './InterpretacionesAplicadas';
@@ -114,7 +116,7 @@ function estadoDeEnlace(
       ? cargarPersona(persona, {
           nacimiento,
           jubilacion,
-          catalogo,
+          catalogo: catalogoDeRegimen(catalogo, regimenDe(enlace.formulario)),
           definicionMedia: enlace.formulario.definicionMedia,
           ...contextoFecha(enlace.formulario.prestacion),
         })
@@ -170,6 +172,9 @@ export default function TuPension() {
   const defecto = useMemo<FormularioTuPension>(
     () => ({
       prestacion: 'jubilacion',
+      regimen: 'general',
+      ceseActividadMes: '',
+      ceseActividadAnio: '',
       modalidad: 'ordinaria',
       edadAnios: '',
       edadMeses: '',
@@ -249,6 +254,9 @@ export default function TuPension() {
 
   const prestacion = prestacionDe(valores.prestacion);
   const textos = textosDe(valores.prestacion);
+  const regimen = regimenDe(valores);
+  /** Con autónomos, la base mínima y la máxima del catálogo son las de su régimen. */
+  const catalogoVisible = useMemo(() => catalogoDeRegimen(catalogo, regimen), [catalogo, regimen]);
   const incapacidad = valores.prestacion === 'incapacidad';
   const supervivencia = valores.prestacion === 'viudedad' || valores.prestacion === 'orfandad';
 
@@ -340,6 +348,17 @@ export default function TuPension() {
     ultimoCalculado.current = undefined;
   };
 
+  /** Cambia el régimen de la jubilación: se conservan la carrera y los datos; el resultado, no. */
+  const cambiarRegimen = (regimen: Regimen) => {
+    if (regimen === valores.regimen) return;
+    setValores((v) => conRegimen(v, regimen));
+    setRespuesta(undefined);
+    setErroresVista({});
+    setErroresTramos([]);
+    setMensajePersona(undefined);
+    ultimoCalculado.current = undefined;
+  };
+
   /** Cambia datos de la parte de supervivencia y retira los errores de ese grupo. */
   const cambiarSupervivencia = (cambios: Partial<FormularioSupervivencia>) => {
     setValores((v) => ({ ...v, supervivencia: { ...v.supervivencia, ...cambios } }));
@@ -390,7 +409,7 @@ export default function TuPension() {
     const carga = cargarPersona(persona, {
       nacimiento,
       jubilacion,
-      catalogo,
+      catalogo: catalogoVisible,
       definicionMedia: valores.definicionMedia,
       ...contextoFecha(valores.prestacion),
     });
@@ -470,7 +489,7 @@ export default function TuPension() {
             analisis={analisis}
             onCambioTipoCarrera={cambiarTipoCarrera}
             onCambioTramos={cambiarTramos}
-            catalogo={catalogo}
+            catalogo={catalogoVisible}
             personas={personas}
             personaCargada={personaCargada}
             mensajePersona={mensajePersona}
@@ -479,6 +498,7 @@ export default function TuPension() {
             onCambioSv={cambiarSupervivencia}
             avisoParejaHijos={avisoParejaHijos}
             onCambioModalidad={cambiarModalidad}
+            onCambioRegimen={cambiarRegimen}
           />
         </section>
 
@@ -535,6 +555,9 @@ export default function TuPension() {
               ))}
               {prestacion.id === 'jubilacion'
                 ? TEXTOS_MODALIDAD.limitacionesModalidades.map((t) => <li key={t}>{t}</li>)
+                : null}
+              {regimen === 'autonomos'
+                ? TEXTOS_AUTONOMOS.limitaciones.map((t) => <li key={t}>{t}</li>)
                 : null}
             </ul>
           </Collapsible>

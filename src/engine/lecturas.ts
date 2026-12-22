@@ -212,6 +212,24 @@ export const LECTURAS_ABIERTAS: readonly LecturaAbierta[] = [
     '(f) jubilación activa, base con el complemento por demora',
     'param-jubilacion-compatibilidad-reglas',
   ),
+  lectura(
+    'jubilacion',
+    'mesesExentosAutonomos',
+    'En los autónomos, si los meses en alta exentos de cotizar desde la edad ordinaria cuentan como cotizados (para el porcentaje, el periodo mínimo y el complemento por demora) o solo dan una base para la base reguladora.',
+    ['cotizados', 'solo-base-reguladora'],
+    S_2A,
+    '(g) autónomos, meses exentos desde la edad ordinaria',
+    'param-reta-jubilacion-reglas',
+  ),
+  lectura(
+    'jubilacion',
+    'lagunasCeseSinTablaGeneral',
+    'En los autónomos, con qué base se rellenan los meses sin cotizar que siguen a un cese de actividad cuando son anteriores a la primera tabla general de bases: la mínima del régimen de ese mes, o ninguna.',
+    ['minima-del-regimen', 'sin-integrar'],
+    S_2A,
+    '(h) autónomos, lagunas tras un cese de actividad',
+    'param-reta-jubilacion-reglas',
+  ),
   // Incapacidad permanente (Fase 2-B-1)
   lectura(
     'incapacidad',

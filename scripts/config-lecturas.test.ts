@@ -89,7 +89,8 @@ describe('configuración única de las lecturas abiertas', () => {
     // accidente no laboral pasan de pendiente a provisional).
     // Cuarta tanda (19-11-2026): el redondeo de la edad de la carencia pasa de provisional a decidida.
     expect(estados.filter((e) => e === 'decidida')).toHaveLength(18);
-    expect(estados.filter((e) => e === 'provisional')).toHaveLength(10);
+    // Fase RS4 (22-12-2026): dos lecturas de los autónomos, provisionales.
+    expect(estados.filter((e) => e === 'provisional')).toHaveLength(12);
     expect(estados.filter((e) => e === 'pendiente')).toHaveLength(4);
     expect(lecturaPorId('jubilacion.salvaguardaDT34')?.estado).toBe('pendiente');
     expect(lecturaPorId('jubilacion.maximaEnParcial')?.estado).toBe('pendiente');
@@ -168,7 +169,7 @@ describe('configuración única de las lecturas abiertas', () => {
     expect([e.estado, e.valor, e.fecha]).toEqual(['decidida', 'sin-redondeo', '2026-11-19']);
     expect(e.motivo).toContain('art. 195.3');
     const provisionales = LECTURAS_ABIERTAS.filter((l) => l.estado === 'provisional');
-    expect(provisionales).toHaveLength(10);
+    expect(provisionales).toHaveLength(12);
     for (const l of provisionales) {
       expect(l.motivo, l.id).toContain('Alternativa:');
       // La alternativa citada existe en el registro (es la que no es por defecto).

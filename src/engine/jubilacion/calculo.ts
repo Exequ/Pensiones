@@ -1,5 +1,6 @@
 /**
- * Cálculo de la pensión de jubilación contributiva del Régimen General (TRLGSS).
+ * Cálculo de la pensión de jubilación contributiva del Régimen General y, con
+ * `opciones.regimen = 'autonomos'`, del Régimen Especial de Trabajadores Autónomos (`autonomos.ts`).
  *
  * `calcularJubilacionConParametros` es la función de alto nivel: recibe la carrera, la fecha de
  * nacimiento, la fecha de jubilación (hecho causante), la modalidad y las opciones, y devuelve la
@@ -12,6 +13,13 @@
  *   Se supone cotización efectiva (sin parte proporcional de pagas extraordinarias) en todos los meses.
  * - El «mes previo» al hecho causante no se computa (art. 209.1): la ventana empieza en el mes anterior.
  */
+import {
+  lagunasAutonomos,
+  procesarCarreraAutonomos,
+  refRegla,
+  regla as reglaReta,
+  type CarreraAutonomos,
+} from './autonomos.ts';
 import { mesesCotizadosAntesDe, mesesCotizadosEntre, procesarCarrera } from './carrera.ts';
 import {
   calcularBaseReguladora,
@@ -41,6 +49,7 @@ import {
 import {
   anioDeMes,
   compararFechas,
+  formatearFecha,
   mesAbsDe,
   mesesCumplidos,
   mesesHastaRedondeandoArriba,
@@ -113,14 +122,47 @@ export function fechaEdadOrdinaria(
   const nac = parsearFecha(nacimiento);
   const ctx = crearContexto(params, opciones);
   const { bases } = procesarCarrera(carrera, ctx, opciones.topeBases ?? true);
+  const f = buscarEdadOrdinaria(ctx, bases, nac);
+  return f === undefined ? undefined : formatearFecha(f);
+}
+
+/** Primera fecha, desde los 60 años, en que se cumple la edad ordinaria con los meses cotizados dados. */
+function buscarEdadOrdinaria(
+  ctx: Contexto,
+  bases: ReadonlyMap<number, number>,
+  nac: Fecha,
+): Fecha | undefined {
   for (let k = 60 * 12; k <= 75 * 12; k++) {
     const f = sumarMeses(nac, k);
     if (mesesCumplidos(nac, f) !== k) continue; // 29-31 de un mes corto: se salta
     const legal = edadLegal(ctx, f.anio, mesesCotizadosAntesDe(bases, mesAbsDe(f)));
-    if (k >= legal.meses)
-      return `${f.anio}-${String(f.mes).padStart(2, '0')}-${String(f.dia).padStart(2, '0')}`;
+    if (k >= legal.meses) return f;
   }
   return undefined;
+}
+
+/**
+ * Autónomos: el motor calcula la jubilación ordinaria, la anticipada y la demorada con las normas
+ * vigentes desde la redacción del art. 318.d) TRLGSS incorporada a /data.
+ */
+function comprobarAlcanceAutonomos(
+  params: ParametrosJubilacion,
+  anio: number,
+  modalidad: Modalidad,
+): void {
+  if (modalidad === 'parcial') {
+    throw new NoImplementada(
+      'Jubilación parcial de autónomos',
+      'El art. 318.d) TRLGSS la deja pendiente de un desarrollo reglamentario.',
+    );
+  }
+  const desde = reglaReta(params.reta, 'exencion-edad-ordinaria-desde-anio');
+  if (anio < desde) {
+    throw new NoImplementada(
+      `Jubilación de autónomos con hecho causante en ${anio}`,
+      `Las reglas de autónomos incorporadas a los datos de la web rigen desde ${desde}.`,
+    );
+  }
 }
 
 export function calcularJubilacionConParametros(
@@ -170,9 +212,21 @@ export function calcularJubilacionConParametros(
 
   // 1. Carrera -------------------------------------------------------------------------------------
   const topeBases = opciones.topeBases ?? true;
-  const carreraP = procesarCarrera(carrera, ctx, topeBases);
+  const esAutonomo = opciones.regimen === 'autonomos';
+  if (esAutonomo) comprobarAlcanceAutonomos(params, anio, modalidad);
+  const autonomos: CarreraAutonomos | undefined = esAutonomo
+    ? procesarCarreraAutonomos(carrera, ctx, topeBases, nac, (b) =>
+        buscarEdadOrdinaria(ctx, b, nac),
+      )
+    : undefined;
+  const carreraP = autonomos ?? procesarCarrera(carrera, ctx, topeBases);
   const bases = carreraP.bases;
-  const mesesCot = mesesCotizadosAntesDe(bases, mesHC);
+  // Meses que cuentan como cotizados: todos, salvo los exentos de los autónomos con la lectura alternativa.
+  const computables =
+    autonomos !== undefined && ctx.lecturas.mesesExentosAutonomos === 'solo-base-reguladora'
+      ? new Map([...bases].filter(([m]) => !autonomos.mesesExentos.has(m)))
+      : bases;
+  const mesesCot = mesesCotizadosAntesDe(computables, mesHC);
   const edadMeses = mesesCumplidos(nac, hc);
   paso(
     'meses-cotizados',
@@ -189,10 +243,33 @@ export function calcularJubilacionConParametros(
     );
   }
 
+  if (autonomos !== undefined) {
+    if (autonomos.mesesElevados > 0) {
+      ctx.avisos.add(
+        `${autonomos.mesesElevados} meses con base inferior a la mínima de autónomos: se han elevado a la base mínima de cada mes.`,
+      );
+    }
+    const exentos = [...autonomos.mesesExentos].filter((m) => m < mesHC).length;
+    if (exentos > 0) {
+      paso(
+        'autonomos-meses-exentos',
+        'Meses en alta exentos de cotizar desde la edad ordinaria',
+        exentos,
+        'meses',
+        [
+          refRegla('exencion-edad-ordinaria-desde-anio'),
+          refRegla('bases-exentas-promedio-anio-anterior'),
+        ],
+        'arts. 311 y 320.2 TRLGSS',
+        'La base de cada mes es el promedio de las del año natural anterior más la variación media del IPC de ese año.',
+      );
+    }
+  }
+
   // 2. Requisitos generales: carencia y periodo previo -----------------------------------------------------
   const carencia = valorEn(params.carencia, anio);
   const previoDesde = mesHC - params.periodoPrevioVentana;
-  const mesesPrevio = mesesCotizadosEntre(bases, previoDesde, mesHC - 1);
+  const mesesPrevio = mesesCotizadosEntre(computables, previoDesde, mesHC - 1);
   requisitos.push(
     req(
       'carencia',
@@ -218,7 +295,8 @@ export function calcularJubilacionConParametros(
   );
 
   // 3. Edad y requisitos de cada modalidad ----------------------------------------------------------------
-  const legalReal = edadLegal(ctx, anio, mesesCot);
+  // La edad ordinaria se fija con todos los meses en alta: la exención no la retrasa.
+  const legalReal = edadLegal(ctx, anio, mesesCotizadosAntesDe(bases, mesHC));
   const faltaHasta65 = Math.max(0, params.edad65Meses - edadMeses);
   const legalProyectada = edadLegal(ctx, anio, mesesCot + faltaHasta65);
   const reglasAn = params.reglasAnticipada;
@@ -287,6 +365,19 @@ export function calcularJubilacionConParametros(
         art + (vol ? '.b)' : '.c)'),
       ),
     );
+    if (!vol && esAutonomo) {
+      requisitos.push(
+        req(
+          'regimen-con-involuntaria',
+          'Régimen que reconoce la jubilación anticipada por causa no imputable',
+          reglaReta(params.reta, 'anticipada-involuntaria-aplicable'),
+          1,
+          'indicador',
+          [refRegla('anticipada-involuntaria-aplicable')],
+          'art. 318.d) TRLGSS',
+        ),
+      );
+    }
     if (!vol) {
       const exigidos = parametro(reglasAn, 'involuntaria-demandante-empleo-meses', FAN);
       requisitos.push(
@@ -443,6 +534,7 @@ export function calcularJubilacionConParametros(
   // 4. Base reguladora y porcentaje (también si no cumple, para informar) ------------------------------------
   const dt41Desde = Math.min(...[...params.lagunasBrecha.keys()].map((k) => Number(k.slice(0, 4))));
   const reforzada =
+    !esAutonomo &&
     anio >= dt41Desde &&
     (opciones.integracionReforzadaLagunas ??
       (opciones.sexo === 'mujer' ||
@@ -461,9 +553,10 @@ export function calcularJubilacionConParametros(
     mesHechoCausante: mesHC,
     actualizar: opciones.actualizarBases ?? true,
   };
-  const brGeneral = calcularBaseReguladora(ctx, entradaBR, general, anio);
+  const lagunas = esAutonomo ? lagunasAutonomos(ctx, anio, opciones) : undefined;
+  const brGeneral = calcularBaseReguladora(ctx, entradaBR, general, anio, lagunas);
   const brOpcion25: DetalleBR | undefined = op25
-    ? calcularBaseReguladora(ctx, entradaBR, op25, anio)
+    ? calcularBaseReguladora(ctx, entradaBR, op25, anio, lagunas)
     : undefined;
   const mejor =
     brOpcion25 !== undefined && brOpcion25.baseReguladora > brGeneral.baseReguladora
@@ -519,7 +612,7 @@ export function calcularJubilacionConParametros(
     pct,
     '%',
     refEscala,
-    'art. 210.1 y DT 9.ª TRLGSS',
+    esAutonomo ? 'arts. 322 y 210.1 y DT 9.ª TRLGSS' : 'art. 210.1 y DT 9.ª TRLGSS',
   );
 
   // 5. Si no causa derecho, se devuelve el resultado vacío ----------------------------------------------------
@@ -713,7 +806,7 @@ export function calcularJubilacionConParametros(
       throw new RangeError('No se cumple la edad ordinaria con la carrera dada');
     const fl = parsearFecha(legalDate);
     const elapsed = Math.max(0, mesesCumplidos(fl, hc));
-    const cotizadosDemora = mesesCotizadosEntre(bases, mesAbsDe(fl), mesHC - 1);
+    const cotizadosDemora = mesesCotizadosEntre(computables, mesAbsDe(fl), mesHC - 1);
     const t = tiempoDemora(
       params.reglasDemora,
       Math.min(elapsed, cotizadosDemora),

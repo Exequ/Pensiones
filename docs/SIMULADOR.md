@@ -88,18 +88,19 @@ La elección vive en `FormularioTuPension.lecturas`. `textos-lecturas.ts` da, po
 
 `#/tu-pension?v=1&…` (HashRouter). Todo es local: el enlace es la única forma de compartir.
 
-| Parámetro            | Contenido                                                                                                         |
-| -------------------- | ----------------------------------------------------------------------------------------------------------------- |
-| `v`                  | Versión del formato (`1`); obligatorio                                                                            |
-| `nac`, `jub`, `ini`  | Nacimiento, jubilación e inicio de la cotización (carrera simple), `AAAA-MM`                                      |
-| `sex`, `hij`         | `h` o `m`; hijos (solo con `m`)                                                                                   |
-| `car`                | `s` (simple) o `t` (tramos)                                                                                       |
-| `lag`, `ubi`, `base` | Meses sin cotizar, ubicación (`m` o `f`) y base de la carrera simple, tal como se escribió                        |
-| `tr`                 | Tramos separados por `~`; cada uno `desde:hasta:base` con fechas `AAAA-MM` y base = importe o `min`, `med`, `max` |
-| `med`, `pe`          | Definición de la «base media» y persona-ejemplo cargada                                                           |
-| `min`, `max`         | Complemento a mínimos y pensión máxima (`1` o `0`)                                                                |
-| `ipc`                | IPC supuesto en %, tal como se escribió; vacío = sin escenario                                                    |
-| `lec`                | Lecturas cambiadas, `id:valor` separadas por comas (solo las que difieren del valor por defecto)                  |
+| Parámetro            | Contenido                                                                                                                                       |
+| -------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------- |
+| `v`                  | Versión del formato (`1`); obligatorio                                                                                                          |
+| `nac`, `jub`, `ini`  | Nacimiento, jubilación e inicio de la cotización (carrera simple), `AAAA-MM`                                                                    |
+| `sex`, `hij`         | `h` o `m`; hijos (solo con `m`)                                                                                                                 |
+| `car`                | `s` (simple) o `t` (tramos)                                                                                                                     |
+| `lag`, `ubi`, `base` | Meses sin cotizar, ubicación (`m` o `f`) y base de la carrera simple, tal como se escribió                                                      |
+| `tr`                 | Tramos separados por `~`; cada uno `desde:hasta:base` con fechas `AAAA-MM` y base = importe o `min`, `med`, `max`                               |
+| `med`, `pe`          | Definición de la «base media» y persona-ejemplo cargada                                                                                         |
+| `min`, `max`         | Complemento a mínimos y pensión máxima (`1` o `0`)                                                                                              |
+| `ipc`                | IPC supuesto en %, tal como se escribió; vacío = sin escenario                                                                                  |
+| `reg`, `fca`         | Solo jubilación (Fase RS4): `reg=a`, autónomos; `fca`, último mes de la prestación por cese de actividad, `AAAA-MM`. Sin `reg`, Régimen General |
+| `lec`                | Lecturas cambiadas, `id:valor` separadas por comas (solo las que difieren del valor por defecto)                                                |
 
 Ejemplo (carrera simple, una lectura cambiada): `#/tu-pension?v=1&nac=1961-11&jub=2026-11&sex=h&car=s&ini=1986-11&lag=0&ubi=m&base=2500&med=media-cotizacion-rg&min=1&max=1&ipc=2&lec=jubilacion.actualizacionFactorMinimo:sin-suelo`.
 
@@ -207,3 +208,12 @@ La página calcula ahora cuatro prestaciones: jubilación ordinaria, incapacidad
 - **Nota plegable «Qué lecturas de jubilación se aplican aquí»** en el panel de supuestos de la incapacidad: siete lecturas `jubilacion.*` con su valor aplicado (el del registro) y su estado; no son editables y los cambios de la pantalla de jubilación no pasan a la incapacidad. Componente `LecturasJubilacionEnIncapacidad`; lista en `lecturas-jubilacion-en-incapacidad.ts`, comprobada contra el motor por `scripts/lecturas-jubilacion-incapacidad.test.ts`.
 - **Personas-ejemplo**: la referencia «media» se rotula «salario medio ilustrativo» y una nota (`notaSalarioMedioIlustrativo`) explica la cobertura de la definición elegida.
 - **Pruebas nuevas**: componentes (`Incapacidad.test.tsx`: origen profesional, nota), mapeador, presentador y enlace de incapacidad, `personas.test.ts`, equivalencia con el motor (`scripts/tu-pension-incapacidad-equivalencia.test.ts`) y Playwright (`e2e/incapacidad.spec.ts`: accidente no laboral con el nuevo valor por defecto y su alternativa, enlace antiguo, origen profesional, nota, móvil y axe).
+
+## Fase RS4 (2026-12-22): autónomos
+
+- **Régimen** (`FormularioTuPension.regimen`): Régimen General por defecto. El de autónomos solo existe en la jubilación (`regimenDe`) y ofrece la ordinaria, la anticipada voluntaria y la demorada (`modalidadesDe`); al elegirlo con otra modalidad se vuelve a la ordinaria (`conRegimen`).
+- **Límites de los tramos** (`catalogoDeRegimen`): la base mínima y la máxima son las de autónomos, con los cambios a mitad de 2017 y de 2018 (`escalones`). El aviso de una base inferior a la mínima dice que el cálculo la eleva.
+- **Cese de actividad**: un mes y un año opcionales; `finesCeseActividad` del motor. Solo se admite una prestación.
+- **Resultado**: las lagunas se explican con base cero, el gráfico las marca con un triángulo y los meses exentos aparecen en «Tiempo cotizado».
+- **Enlace**: `reg=a` y `fca`. El del Régimen General es idéntico al de antes, y las dos lecturas propias de los autónomos solo se escriben con `reg=a`.
+- **Pruebas**: `autonomos-rs4.test.ts` y `e2e/tu-pension-rs4.spec.ts`.

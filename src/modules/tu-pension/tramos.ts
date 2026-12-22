@@ -7,12 +7,13 @@
  * máxima). Los meses sin tramo son lagunas. Los límites de base (mínima y máxima de cada año) no
  * bloquean: se avisa de lo que hará el motor con ellos.
  */
-import type { Carrera, PeriodoCarrera } from '../../engine/jubilacion/tipos.ts';
+import type { Carrera, PeriodoCarrera, Regimen } from '../../engine/jubilacion/tipos.ts';
 import { formatearNumero } from '../../engine/formato.ts';
 import { leerEntero, leerNumero } from './lectura.ts';
 import {
   buscarReferencia,
   referenciaDeTipo,
+  valorEnMes,
   type CatalogoReferencias,
   type ReferenciaBase,
   type TipoReferencia,
@@ -78,6 +79,8 @@ export interface ContextoTramos {
   readonly nacimiento: number | undefined;
   /** «a la jubilación» (por defecto) o «al hecho causante»: cómo se nombra el final de la carrera. */
   readonly anteriorA?: string;
+  /** Régimen de la carrera (por defecto, el general): cambia qué hace el motor bajo la base mínima. */
+  readonly regimen?: Regimen;
 }
 
 export interface ResultadoTramos {
@@ -148,21 +151,13 @@ const aniosDeTramo = (t: { desde: number; hasta: number }): number[] => {
   return anios;
 };
 
-/** Meses de un tramo dentro de un año concreto. */
-function mesesEnAnio(t: { desde: number; hasta: number }, anio: number): number {
-  const ini = Math.max(t.desde, mesAbsoluto(anio, 1));
-  const fin = Math.min(t.hasta, mesAbsoluto(anio, 12));
-  return Math.max(0, fin - ini + 1);
-}
-
-/** Base mensual de un tramo para un año (importe, o valor de la serie), si la hay. */
-function baseDelAnio(
+/** Base de un tramo en un mes (importe, o valor de la serie), si la hay. */
+function baseDelMes(
   t: TramoLeido,
   referencia: ReferenciaBase | undefined,
-  anio: number,
+  mes: number,
 ): number | undefined {
-  if (t.referencia === 'importe') return t.importe;
-  return referencia?.valores.get(anio);
+  return t.referencia === 'importe' ? t.importe : valorEnMes(referencia, mes);
 }
 
 /** Lee y valida las fechas e importe de un tramo; añade los errores que encuentre. */
@@ -336,32 +331,37 @@ export function procesarTramos(
     let bajoMinima = 0;
     let sobreMaxima = 0;
     let sinLimites = 0;
-    const aniosBajo: number[] = [];
-    const aniosSobre: number[] = [];
-    for (const a of aniosDeTramo(t)) {
-      const meses = mesesEnAnio(t, a);
-      const base = baseDelAnio(t, ref, a);
-      const min = minima?.valores.get(a);
-      const max = maxima?.valores.get(a);
+    const bajo = new Set<number>();
+    const sobre = new Set<number>();
+    for (let m = t.desde; m <= t.hasta; m++) {
+      const base = baseDelMes(t, ref, m);
+      const min = valorEnMes(minima, m);
+      const max = valorEnMes(maxima, m);
       if (base === undefined) continue;
       if (min === undefined || max === undefined) {
-        sinLimites += meses;
+        sinLimites++;
         continue;
       }
       if (base < min) {
-        bajoMinima += meses;
-        aniosBajo.push(a);
+        bajoMinima++;
+        bajo.add(anioDe(m));
       }
       if (base > max) {
-        sobreMaxima += meses;
-        aniosSobre.push(a);
+        sobreMaxima++;
+        sobre.add(anioDe(m));
       }
     }
+    const aniosBajo = [...bajo];
+    const aniosSobre = [...sobre];
     const nombre = `Tramo ${String(t.numero)}`;
     if (bajoMinima > 0) {
       avisos.push({
         tramoId: t.id,
-        mensaje: `${nombre}: en ${formatearNumero(bajoMinima)} ${bajoMinima === 1 ? 'mes' : 'meses'} (${rangosDeAnios(aniosBajo)}) la base está por debajo de la base mínima de su año. El cálculo no la sube a la mínima: usa la base indicada.`,
+        mensaje: `${nombre}: en ${formatearNumero(bajoMinima)} ${bajoMinima === 1 ? 'mes' : 'meses'} (${rangosDeAnios(aniosBajo)}) la base está por debajo de la base mínima de su año. ${
+          ctx.regimen === 'autonomos'
+            ? 'El cálculo la eleva a la mínima del régimen de autónomos en cada mes.'
+            : 'El cálculo no la sube a la mínima: usa la base indicada.'
+        }`,
       });
     }
     if (sobreMaxima > 0) {
@@ -422,17 +422,30 @@ export function resumirTramos(
   };
 }
 
-/** Un tramo → periodo del motor: base constante o una base por año de la serie. */
-function tramoAPeriodo(t: TramoLeido, ref: ReferenciaBase | undefined): PeriodoCarrera {
+/**
+ * Un tramo → periodos del motor: base constante, una base por año de la serie o, si la serie cambia a mitad
+ * de año (autónomos), un periodo por cada valor.
+ */
+function tramoAPeriodos(t: TramoLeido, ref: ReferenciaBase | undefined): PeriodoCarrera[] {
   const desde = claveDeMes(t.desde);
   const hasta = claveDeMes(t.hasta);
-  if (t.referencia === 'importe') return { desde, hasta, baseMensual: t.importe ?? 0 };
+  if (t.referencia === 'importe') return [{ desde, hasta, baseMensual: t.importe ?? 0 }];
+  if (ref?.escalones) {
+    const { escalones } = ref;
+    return escalones.flatMap((e, i) => {
+      const ini = Math.max(t.desde, e.desde);
+      const fin = Math.min(t.hasta, (escalones[i + 1]?.desde ?? Number.POSITIVE_INFINITY) - 1);
+      return ini > fin
+        ? []
+        : [{ desde: claveDeMes(ini), hasta: claveDeMes(fin), baseMensual: e.valor }];
+    });
+  }
   const basesPorAnio: Record<string, number> = {};
   for (const a of aniosDeTramo(t)) {
     const v = ref?.valores.get(a);
     if (v !== undefined) basesPorAnio[String(a)] = v;
   }
-  return { desde, hasta, basesPorAnio };
+  return [{ desde, hasta, basesPorAnio }];
 }
 
 function tramosACarrera(
@@ -442,7 +455,7 @@ function tramosACarrera(
 ): Carrera {
   return [...validos]
     .sort((a, b) => a.desde - b.desde)
-    .map((t) => tramoAPeriodo(t, referenciaDe(t)));
+    .flatMap((t) => tramoAPeriodos(t, referenciaDe(t)));
 }
 
 /** Texto de una hueco para la interfaz: «de enero de 2010 a marzo de 2011 (15 meses)». */
