@@ -671,7 +671,7 @@ export default function TuPension() {
         <section className="seccion" aria-labelledby="tp-limitaciones">
           <h2 id="tp-limitaciones">{TEXTOS.limitacionesTitulo}</h2>
           <p>{textos.limitacionesIntro}</p>
-          <Collapsible titulo="Más detalle">
+          <Collapsible titulo="Ver los casos que quedan fuera" tipo="limites">
             <ul className="tp-limitaciones">
               {limitaciones.map((l) => (
                 <li key={l.regla}>

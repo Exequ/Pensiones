@@ -73,7 +73,7 @@ test.describe('«Tipos de pensión»: citas en «Fuentes» y fórmula', () => {
 
   test('la fórmula de la jubilación es visible, tiene leyenda y no desborda', async ({ page }) => {
     await abrirPagina(page);
-    // Las leyendas de la fórmula van en «Más detalle» (fase RT).
+    // Las leyendas de la fórmula van en «Qué significa cada símbolo» (fase RT).
     await abrirPlegables(page);
     const figura = page.locator('#ficha-jubilacion figure.formula');
     await figura.scrollIntoViewIfNeeded();

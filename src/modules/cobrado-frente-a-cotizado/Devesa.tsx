@@ -72,7 +72,7 @@ export function Devesa({ d }: { readonly d: DatosCobrado }) {
         pie="Columnas: tipo de interés real con el que se descuentan las cotizaciones y las pensiones."
       />
       <SourceLine datos={v.datos} titulo="Factor de equidad actuarial según Devesa et al. (2025)" />
-      <Collapsible titulo="Más detalle">
+      <Collapsible titulo="En qué se diferencian los dos cálculos" tipo="metodo">
         <ul>
           <li>
             Personas: la publicación usa altas reales, con sus carreras, sus lagunas y sus

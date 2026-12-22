@@ -250,7 +250,9 @@ describe('página «Proyecciones»', () => {
   it('lista al final lo que cubre y lo que queda fuera', () => {
     pintar();
     const seccion = buscarSeccion('proyecciones');
-    expect(screen.getByText(/Qué cubre esta página/, { selector: 'summary' })).toBeInTheDocument();
+    expect(
+      screen.getByText(/Qué cubre esta página/, { selector: 'summary *' }),
+    ).toBeInTheDocument();
     for (const punto of seccion.previsto) expect(screen.getByText(punto)).toBeInTheDocument();
   });
 

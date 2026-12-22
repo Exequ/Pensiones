@@ -66,7 +66,7 @@ test.describe('«Cómo se calcula»: citas, modalidades, fórmula y tabla del ef
     page,
   }) => {
     await abrirPagina(page);
-    // Las leyendas de la fórmula van en «Más detalle» (fase RT).
+    // Las leyendas de la fórmula van en «Qué significa cada símbolo» (fase RT).
     await abrirPlegables(page);
     const apartado = page.locator(`#${ID_MODALIDADES}`);
     await expect(
@@ -78,7 +78,7 @@ test.describe('«Cómo se calcula»: citas, modalidades, fórmula y tabla del ef
     expect(
       await figura.locator('math[display="block"]').first().getAttribute('aria-label'),
     ).toMatch(/pensión es igual a/i);
-    await expect(figura.getByText('Qué significa cada símbolo')).toBeVisible();
+    await expect(figura.locator('summary')).toContainText('Qué significa cada símbolo');
     await expect(figura.locator('dl.formula-leyenda').first().locator('dt')).not.toHaveCount(0);
     await paginaSinDesborde(page);
     // La demora lleva la leyenda de cifras, con el umbral leído de los datos.

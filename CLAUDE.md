@@ -126,6 +126,13 @@ una sola banda: marca, grupos del menú con panel a todo el ancho (icono y descr
 página) y el botón fijo «Calcula tu pensión»; por debajo de 1200 px, todo tras el botón «Menú».
 Separaciones generosas; filetes de 1 px entre partes. Responsive de 360 a 1440 px.
 
+**Páginas largas** (fase UX7; cómo aplicarlo, en `docs/ESTADO_FASE_UX7.md`): bajo la cabecera, el índice en
+línea (`OnThisPage`), que al bajar deja una barra fija (arriba en ordenador, abajo en móvil), con el botón
+«Abrir todos los desplegables» (`OpenAll`); si la página trata varias cosas independientes, una pestaña para
+cada una (`Tabs`, `TabPanel`, `usePestanaEnUrl`). El contenido de las pestañas que no se ven sigue en la
+página: lo encuentran la búsqueda del navegador y los enlaces. Al final, `NextPages` (lo pone `Layout`): anterior,
+siguiente y tres relacionadas (`src/modules/relacionadas.ts`).
+
 **Portada** (fase UX4): apertura con dibujo y botón, «Lo esencial» (cuatro bloques de color con el número
 en grande), «¿Por dónde empezar?» (tres puertas), contador en barras e índice con icono y frase corta
 (`fraseIndice` en `secciones.ts`: diez palabras como máximo). Los **dibujos de personas**
@@ -153,7 +160,8 @@ con título, entradilla e icono; toda página la usa), `PageIcon`, `BrandSymbol`
 etiquetas directas en vez de leyendas, colores con `token()`; ver «Gráficos»), `DataTypeTags` (las
 etiquetas de qué es cada cifra), `PeopleRatio` (afiliados por pensionista, en figuras),
 `SourceLine` (recibe `Dato`s y genera el botón «Fuente» o «Fuentes»),
-`Definition`, `DataTable`, `MarginNote`, `UnderConstruction`, `Collapsible`. D3 solo si
+`Definition`, `DataTable`, `MarginNote`, `UnderConstruction`, `Collapsible`, `OnThisPage`, `Tabs`, `OpenAll`,
+`NextPages`. D3 solo si
 un gráfico concreto lo exige, y siempre dentro de `Chart`.
 
 **Gráficos** (fase UX5). Todo gráfico pasa por `Chart`, que pone siempre lo mismo y en el mismo orden:
@@ -172,6 +180,9 @@ un gráfico concreto lo exige, y siempre dentro de `Chart`.
   `src/app/titulares-rutas.test.tsx` comprueba que cada cifra está en la tabla del gráfico, con cualquier
   opción, y tiene la lista de los gráficos sin titular con su motivo.
 - **Nombre y último valor** al final de cada serie (`etiquetasAlLado`), sin leyenda aparte.
+- **Ningún rótulo tapa una línea**, a ningún ancho (fase UX7): los de «Proyección →», las rupturas de serie
+  y los hitos se colocan con `src/modules/historico/rotulos-reglas.ts`. Lo comprueba
+  `e2e/rotulos-graficos.spec.ts` a 390 y 360 px, en todas las rutas y con todas las opciones.
 - **Lectura punto a punto** (`lectura`, `ChartReader`): ratón, dedo y flechas; el lector de pantalla
   anuncia el año y sus valores.
 - **Fila de botones** Tabla | Cómo leerlo | Fuente | Ampliar, que abre una cosa cada vez.
@@ -203,9 +214,11 @@ personas. `enlaces-antiguos.test.ts` fija las cifras de enlaces ya compartidos: 
   «Definiciones y límites» (uno por tarjeta de «Mitos y realidades»: qué se mide,
   definiciones, límites de los datos, qué falta), «Definiciones» (`BloqueDefiniciones`),
   «Definición: término» (toda `Definition` o `DefinitionById` suelta se pliega sola; dentro de un
-  desplegable no abre otro), «Notas sobre los datos» (resto de una nota o un pie largos) y «Más
-  detalle» (notas metodológicas, contexto, listas largas y el cierre de página, que se llama
-  «Qué cubre esta página y qué queda fuera»).
+  desplegable no abre otro), «Notas sobre los datos» (resto de una nota o un pie largos) y «Qué cubre
+  esta página y qué queda fuera» (cierre de página). Todo lo demás lleva un **nombre propio que dice
+  qué hay dentro** y su `tipo` («Explicación», «Método», «Normas»…; `TIPOS_PLEGABLE`): ningún
+  desplegable se llama «Más detalle» (lo comprueba `src/app/voz-rutas.test.tsx`). `TextoDividido`
+  recibe `titulo` y `tipo` siempre que se vaya a plegar.
 - Notas de gráfico y pies de tabla en cadena: si pasan de `UMBRAL_PALABRAS_NOTA` palabras
   (`src/engine/notas-plegables.ts`), se ve la primera frase (escribe el aviso primero) y el resto se
   pliega.

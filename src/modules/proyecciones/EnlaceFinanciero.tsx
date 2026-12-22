@@ -28,7 +28,7 @@ export function EnlaceFinanciero({ origen }: { origen: Origen }) {
             muestra, en el bloque «Sistema financiero», el Fondo de Reserva tal como lo calcula un
             modelo propio con la legislación actual congelada.
           </p>
-          <Collapsible titulo="Más detalle">
+          <Collapsible titulo="Qué compara el modelo con esta página" tipo="metodo">
             <TextoDividido>
               El modelo muestra el valor a fin de año, las dotaciones, las disposiciones, el límite
               legal de disposición y la financiación adicional. El histórico de esta página es el
@@ -49,7 +49,7 @@ export function EnlaceFinanciero({ origen }: { origen: Origen }) {
             modelo propio y el gasto en pensiones sobre el PIB: no son idénticas a las de esta
             página.
           </p>
-          <Collapsible titulo="Más detalle">
+          <Collapsible titulo="Qué saldos usa el modelo" tipo="metodo">
             <TextoDividido>
               Los saldos de esta página se calculan con las definiciones de sus fuentes (saldo
               presupuestario no financiero y necesidad de financiación en términos del sistema

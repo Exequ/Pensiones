@@ -120,7 +120,7 @@ export default function CuerpoTiempo({ anio, concepto, onAnio, onConcepto }: Cue
       <h2 id={APARTADOS.tiempo.destino} tabIndex={-1}>
         {APARTADOS.tiempo.titulo}
       </h2>
-      <TextoDividido>
+      <TextoDividido titulo="Qué se puede elegir" tipo="explicacion">
         Cada división de la clasificación funcional del gasto público se expresa aquí como el tiempo
         de gasto en pensiones contributivas del mismo año que tiene la misma cuantía: el gasto de la
         división dividido entre lo que se gasta en pensiones en un día medio de ese año. Se elige el
@@ -237,7 +237,7 @@ function ImportePropio() {
   return (
     <section className="escala-importe" aria-labelledby={`${id}-titulo`}>
       <h3 id={`${id}-titulo`}>Importe propio</h3>
-      <TextoDividido>
+      <TextoDividido titulo="Qué pasa con lo que se escribe" tipo="explicacion">
         Escribe un gasto anual en euros y el año al que se refiere: se convierte con el gasto en
         pensiones de ese año. Lo que se escribe no se guarda ni se envía.
       </TextoDividido>

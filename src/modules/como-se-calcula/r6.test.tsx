@@ -71,7 +71,11 @@ describe('citas fuera del cuerpo y de las tablas', () => {
     for (const e of ESQUEMAS) {
       const s = container.querySelector<HTMLElement>(`#como-${e.ancla}`)!;
       const linea = within(s)
-        .getByRole('button', { name: `Fuentes: Normas de cada paso: ${e.titulo}` })
+        .getByRole('button', {
+          name: `Fuentes: Normas de cada paso: ${e.titulo}`,
+          // Las secciones que no son la de la pestaña elegida no se ven (fase UX7).
+          hidden: true,
+        })
         .closest('.linea-fuente')!;
       abrirFuente(linea);
       const texto = linea.textContent;

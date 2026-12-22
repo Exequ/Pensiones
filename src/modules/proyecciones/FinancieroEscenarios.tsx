@@ -65,7 +65,7 @@ export function FinancieroEscenarios({ d, escenario, onCambio }: Props) {
   return (
     <>
       <h3 id="proy-fin-escenarios">Escenarios de sensibilidad</h3>
-      <TextoDividido>
+      <TextoDividido titulo="Cómo funciona el selector" tipo="explicacion">
         El modelo {MODELO.m4} se ha calculado en {d.escenarios.length} escenarios que combinan dos
         hipótesis: el crecimiento real de los salarios y el IPC. Cada escenario cambia solo una de
         ellas respecto al base; el resto de palancas del modelo es el mismo en todos. El selector
@@ -159,7 +159,7 @@ export function FinancieroEscenarios({ d, escenario, onCambio }: Props) {
 
       <details className="grafico-datos">
         <summary>Ver el punto de partida: datos observados de {d.filaObservada.anio}</summary>
-        <TextoDividido>
+        <TextoDividido titulo="De dónde sale cada magnitud" tipo="lista">
           La salida de {MODELO.m4} incluye una fila de {d.filaObservada.anio} que no calcula el
           modelo: son datos observados, iguales en todos los escenarios. Así se obtiene cada
           magnitud, según la descripción de la salida:

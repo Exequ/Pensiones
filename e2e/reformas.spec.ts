@@ -66,7 +66,7 @@ test.describe('página «Reformas»', () => {
 
   test('todas las fichas tienen los mismos apartados, fechas, cita y fuente', async ({ page }) => {
     await abrirPagina(page);
-    // Las citas, los parámetros y los enlaces de cada ficha van en «Más detalle» (fase RT).
+    // Las citas, los parámetros y los enlaces de cada ficha van en su desplegable (fase RT).
     await abrirPlegables(page);
     const fichas = page.locator('article.ref-ficha');
     for (let i = 0; i < IDS.length; i++) {
@@ -129,7 +129,7 @@ test.describe('página «Reformas»', () => {
 
   test('las tablas de cada ficha se abren con «Cómo leerlo» y tienen fuente', async ({ page }) => {
     await abrirPagina(page);
-    // Solo se abre el «Más detalle» de la ficha: el «Cómo leerlo» de la tabla se abre con el teclado.
+    // Solo se abre el desplegable de la ficha: el «Cómo leerlo» de la tabla se abre con el teclado.
     await page.locator('#ref-ley-27-2011 > details[data-plegable]').evaluate((d) => {
       (d as HTMLDetailsElement).open = true;
     });

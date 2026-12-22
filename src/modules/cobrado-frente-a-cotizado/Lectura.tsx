@@ -126,7 +126,7 @@ export function Lectura({ d }: { readonly d: DatosCobrado }) {
         Las cifras son de tres personas tipo; la del conjunto de las altas de jubilación es la del
         cálculo publicado del apartado anterior.
       </p>
-      <Collapsible titulo="Más detalle">
+      <Collapsible titulo="Cómo leer un cociente" tipo="explicacion">
         <ul>
           <li>
             Miden lo que espera recibir una persona, no las cuentas del conjunto del sistema: su
@@ -145,7 +145,7 @@ export function Lectura({ d }: { readonly d: DatosCobrado }) {
 
       <h3>Limitaciones</h3>
       <p>El cálculo deja fuera partes del sistema que cambian el resultado.</p>
-      <Collapsible titulo="Más detalle">
+      <Collapsible titulo="Qué partes quedan fuera" tipo="limites">
         <ul>
           <li>
             El cálculo no incluye el valor del seguro: la pensión de incapacidad, la protección de
@@ -168,7 +168,7 @@ export function Lectura({ d }: { readonly d: DatosCobrado }) {
         Nacidas en {base.cohorte}, empiezan a cotizar a los {base.edadAlta} años y se jubilan a los{' '}
         {base.edadJubilacion}, con {base.aniosCotizados} años cotizados sin lagunas.
       </p>
-      <Collapsible titulo="Más detalle">
+      <Collapsible titulo="Pensión inicial, viudedad y descuento" tipo="metodo">
         <ul>
           <li>
             {ETIQUETA_PERSONA.A}: pensión inicial de {eurosMes(pension('A'))} al mes, sin el
@@ -202,7 +202,7 @@ export function Lectura({ d }: { readonly d: DatosCobrado }) {
         {r.comparaciones} comparaciones; la mayor diferencia es de {puntos(r.mayorDiferencia)}{' '}
         puntos. Por eso las salidas del modelo tienen confianza {d.confianza}.
       </p>
-      <Collapsible titulo="Más detalle">
+      <Collapsible titulo="Ver las comparaciones, caso a caso" tipo="tabla">
         <p>
           Deciden las bases mínima y máxima; la base media del cálculo publicado no se conoce y sus
           filas no cuentan.

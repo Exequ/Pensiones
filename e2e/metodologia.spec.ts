@@ -100,7 +100,7 @@ test.describe('página «Metodología»', () => {
     await expect(
       tabla('Afirmaciones con revisión actuarial pendiente').locator('tbody tr'),
     ).toHaveCount(recuentos.afirmaciones.revision.pendiente);
-    // Hipótesis, fiabilidad y límites de cada modelo van en «Más detalle» (fase RT).
+    // Hipótesis, fiabilidad y límites de cada modelo van en su desplegable (fase RT).
     await abrirPlegables(page);
     for (const m of await page.locator('article.met-modelo').all()) {
       await expect(m.getByRole('heading', { level: 4, name: 'Fiabilidad indicada' })).toBeVisible();

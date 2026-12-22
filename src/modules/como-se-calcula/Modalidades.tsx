@@ -23,7 +23,7 @@ function ModalidadJubilacion({ m }: { readonly m: DatosModalidad }) {
       </h3>
 
       <h4>Quién puede acogerse</h4>
-      <TextoDividido texto={m.textos.aQuienCubre} />
+      <TextoDividido titulo="Quién más puede acogerse" tipo="normas" texto={m.textos.aQuienCubre} />
       <SourceLine datos={m.fuentes.quien} titulo={`Quién puede acogerse: ${m.nombre}`} />
 
       <h4>Requisitos</h4>
@@ -43,7 +43,7 @@ function ModalidadJubilacion({ m }: { readonly m: DatosModalidad }) {
       <h4>Cómo se calcula la cuantía</h4>
       {m.formula?.alcance === 'completa' ? null : <p>{m.textos.formula}</p>}
       {m.formula ? <Formula formula={m.formula} /> : null}
-      <Collapsible titulo="Más detalle">
+      <Collapsible titulo="Cuánto dura y con qué es compatible" tipo="normas">
         <p className="como-pie-modalidad">
           Duración: {m.textos.duracion} Compatibilidades: {m.textos.compatibilidades}
         </p>

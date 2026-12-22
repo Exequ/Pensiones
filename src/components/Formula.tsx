@@ -151,8 +151,11 @@ export function Formula({ formula }: FormulaProps) {
           </math>
         ))}
       </div>
-      <PlegableSiSuelto titulo="Más detalle">
-        <p className="formula-leyenda-titulo">Qué significa cada símbolo</p>
+      <PlegableSiSuelto
+        titulo="Qué significa cada símbolo"
+        tipo="definiciones"
+        encabezado={<p className="formula-leyenda-titulo">Qué significa cada símbolo</p>}
+      >
         <dl className="formula-leyenda">
           {formula.simbolos.map((s) => (
             <div key={s.id}>

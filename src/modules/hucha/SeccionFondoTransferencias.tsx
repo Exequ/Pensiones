@@ -55,7 +55,7 @@ export function SeccionFondoTransferencias() {
         Otra forma de situar el tamaño del Fondo es compararlo con las transferencias que el Estado
         envía a la Seguridad Social: cuántos meses o trimestres de transferencias equivale su valor.
       </p>
-      <Collapsible titulo="Más detalle">
+      <Collapsible titulo="Dos formas de medir las transferencias" tipo="metodo">
         <p>
           El resultado depende del periodo con el que se midan las transferencias, por lo que se
           muestran dos definiciones: las transferencias de todo el año, que es la medida principal,
@@ -63,7 +63,7 @@ export function SeccionFondoTransferencias() {
         </p>
       </Collapsible>
       <DefinicionHucha id="fondo-en-meses-de-transferencias" />
-      <Collapsible titulo="Más detalle">
+      <Collapsible titulo="Cómo se obtienen los flujos trimestrales" tipo="metodo">
         <p className="hist-aviso">
           Los flujos trimestrales no son un dato publicado por trimestre: son diferencias entre
           acumulados de la ejecución (derechos reconocidos netos, definidos en «

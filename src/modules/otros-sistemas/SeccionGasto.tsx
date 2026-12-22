@@ -94,7 +94,7 @@ export function SeccionGasto({ seleccion }: { readonly seleccion: ReadonlySet<st
         al PIB. Son medidas distintas, con delimitaciones propias: no son dos estimaciones de la
         misma cifra, y el apartado siguiente recoge lo que dice cada documento sobre su perímetro.
       </p>
-      <Collapsible titulo="Más detalle">
+      <Collapsible titulo="Por qué hay dos gráficos" tipo="explicacion">
         <p>
           Aquí se muestran las dos, cada una ordenada por sus propios valores, sin mezclarlas en una
           misma serie. España, en el color de resaltado; las medias, con contorno. El gasto en

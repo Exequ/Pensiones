@@ -149,7 +149,7 @@ export function SeccionPrestamos() {
         {APARTADOS.prestamos.titulo}
       </h2>
       <PrestamosEnLaPractica />
-      <Collapsible titulo="Más detalle">
+      <Collapsible titulo="Los préstamos, uno a uno" tipo="explicacion">
         <p>
           La declaración del Tribunal de Cuentas sobre la Cuenta General del Estado de{' '}
           {anioDeclaracion} incluye, en su {anexo}, cada préstamo concedido por el Estado a la
@@ -164,7 +164,7 @@ export function SeccionPrestamos() {
         </p>
       </Collapsible>
       <p>El anexo no indica la fecha de concesión de cada préstamo.</p>
-      <Collapsible titulo="Más detalle">
+      <Collapsible titulo="Cómo se asigna un año a cada préstamo" tipo="metodo">
         <p>
           Para los de los últimos años se asigna a cada uno el año anterior al de inicio de su plazo
           de cancelación, porque el Tribunal indica que el plazo máximo de diez años empieza el año
@@ -277,7 +277,7 @@ export function SeccionPrestamos() {
         la Tesorería General con un criterio contable distinto del precio de adquisición con el que
         se registra el valor del Fondo en la serie de la Seguridad Social.
       </p>
-      <Collapsible titulo="Más detalle">
+      <Collapsible titulo="Por qué no coinciden las dos cifras" tipo="limites">
         <p>
           Las dos cifras no coinciden y con los datos consultados no se puede conciliarlas partida a
           partida.

@@ -7,7 +7,7 @@ import { token } from '../../components/estiloGrafico';
 import type { LecturaGrafico } from '../../components/lecturaGrafico';
 import type { Dato } from '../../engine/esquema-datos';
 import { formatearNumero } from '../../engine/formato';
-import { TRAZO_ANOTACION } from '../historico/grafico-series';
+import { ANCHO_MARCA_ANIO, TRAZO_ANOTACION } from '../historico/grafico-series';
 import { enUnidadDelEje, rotularSeries } from '../historico/marcas-grafico';
 
 /** Importes en millones de euros y eje en miles de millones. */
@@ -174,7 +174,11 @@ export function GraficoPosicion({
         // Los componentes se mueven con el selector: su nombre y su último valor van siempre arriba.
         const ultima = filas.at(-1);
         const enTexto = (v: number) => enUnidadDelEje(v, DIVISOR, 1);
-        const { dominio: dominioY, marcas: etiquetas } = rotularSeries({
+        const {
+          dominio: dominioY,
+          marcas: etiquetas,
+          techo,
+        } = rotularSeries({
           rotulos: [
             ...mostrados.map((c) => ({
               nombre: c.etiqueta,
@@ -204,7 +208,9 @@ export function GraficoPosicion({
         const anios = filas.map((f) => f.anio);
         const primero = Math.min(...anios);
         const ultimo = Math.max(...anios);
-        const paso = estrecho ? 2 : 1;
+        // Un año de cada varios, los que caben sin pisarse.
+        const hueco = (ancho - margenIzquierdo - 24) / Math.max(1, anios.length);
+        const paso = Math.max(1, Math.ceil(ANCHO_MARCA_ANIO / hueco));
         return {
           marginLeft: margenIzquierdo,
           marginRight: 24,
@@ -249,7 +255,11 @@ export function GraficoPosicion({
               : [
                   Plot.ruleX(
                     rupturas.map((r) => r.anio - 0.5),
-                    { stroke: token('acento'), strokeDasharray: TRAZO_ANOTACION },
+                    {
+                      stroke: token('acento'),
+                      strokeDasharray: TRAZO_ANOTACION,
+                      insetTop: techo,
+                    },
                   ),
                   Plot.text(
                     rupturas.map((r) => ({ x: r.anio - 0.5, texto: r.etiqueta })),

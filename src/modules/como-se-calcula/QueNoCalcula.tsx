@@ -14,7 +14,7 @@ const MOTOR: Record<Esquema['id'], 'jubilacion' | 'incapacidad' | 'supervivencia
 export function QueNoCalcula({ esquema }: { readonly esquema: Esquema }) {
   const limitaciones = LIMITACIONES_MOTOR.filter((l) => l.motor === MOTOR[esquema.id]);
   return (
-    <Collapsible titulo="Más detalle">
+    <Collapsible titulo="Ver lo que no se calcula" tipo="limites">
       <ul className="como-no-calcula">
         {esquema.noCalcula.map((t) => (
           <li key={t}>{quitarCitas(t)}</li>

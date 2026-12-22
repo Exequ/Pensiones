@@ -14,6 +14,7 @@
 import AxeBuilder from '@axe-core/playwright';
 import { expect, test, type Page } from '@playwright/test';
 import {
+  abrirIndice,
   abrirPlegables,
   esperarPagina,
   url,
@@ -203,7 +204,7 @@ test.describe('teclado y lectores de pantalla en los desplegables (fase R17b)', 
   }) => {
     await page.goto(url('/reformas'));
     await esperarPagina(page);
-    // El primer «Más detalle» que contiene otro desplegable.
+    // El primer desplegable que contiene otro desplegable.
     const externo = page
       .locator('details[data-plegable]')
       .filter({ has: page.locator('details') })
@@ -300,9 +301,7 @@ test.describe('anclas y enlaces compartibles (fase R17b)', () => {
   }) => {
     await page.goto(url('/mitos-y-realidades'));
     await esperarPagina(page);
-    const indice = page.getByRole('navigation', { name: 'Afirmaciones' });
-    const boton = indice.getByRole('button', { name: 'Afirmaciones' });
-    if (await boton.isVisible()) await boton.click();
+    const indice = await abrirIndice(page, 'Afirmaciones');
     const enlaces = indice.getByRole('link');
     const ultimo = enlaces.last();
     const texto = (await ultimo.textContent())?.trim() ?? '';

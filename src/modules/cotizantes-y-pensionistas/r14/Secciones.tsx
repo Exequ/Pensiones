@@ -17,7 +17,7 @@ export function SeccionSerieLarga() {
       introduccion={
         <>
           <p>Las series de la Seguridad Social del apartado anterior cubren menos años.</p>
-          <Collapsible titulo="Más detalle">
+          <Collapsible titulo="De dónde sale la serie larga" tipo="metodo">
             <p>
               El Ministerio de Trabajo publica en sus «Principales Series» los afiliados y las
               pensiones en vigor de cada mes desde los años ochenta. Con ellas se calcula aquí el
@@ -44,7 +44,7 @@ export function SeccionNacionalidad() {
             La Seguridad Social publica los afiliados medios de cada mes según el país de
             nacionalidad.
           </p>
-          <Collapsible titulo="Más detalle">
+          <Collapsible titulo="Qué muestra este apartado" tipo="explicacion">
             <p>
               Este apartado separa los de nacionalidad española del resto, muestra cuánto aporta
               cada grupo a la variación anual del total y reparte esa variación entre el cambio de
@@ -67,7 +67,7 @@ export function SeccionSustitucion() {
       introduccion={
         <>
           <p>Cada año entran en el sistema pensiones nuevas y salen otras.</p>
-          <Collapsible titulo="Más detalle">
+          <Collapsible titulo="Qué se llama «efecto sustitución»" tipo="definiciones">
             <p>
               El cociente entre la pensión media de las que entran y la de las que salen, por clase
               de pensión, es lo que esta página llama «efecto sustitución». Se calcula con la

@@ -2,9 +2,10 @@ import { useEffect, useRef } from 'react';
 import { Outlet, useLocation } from 'react-router-dom';
 import { Footer } from '../components/Footer';
 import { Header } from '../components/Header';
+import { NextPages } from '../components/NextPages';
 import './Layout.css';
 
-/** Estructura común: enlace de salto, cabecera, contenido y pie. */
+/** Estructura común: enlace de salto, cabecera, contenido, páginas por las que seguir y pie. */
 export function Layout() {
   const { pathname, state } = useLocation() as {
     pathname: string;
@@ -45,6 +46,7 @@ export function Layout() {
       <Header />
       <main id="contenido" ref={principal} tabIndex={-1} className="principal">
         <Outlet />
+        <NextPages />
       </main>
       <Footer />
     </>

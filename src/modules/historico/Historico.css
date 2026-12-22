@@ -7,15 +7,11 @@
   margin-top: var(--espacio-6);
 }
 
-/* Gráfico principal de una parte (fase UX5): ocupa también la columna de notas. Pasa por delante del
-   índice fijo al desplazar la página; si el foco entra en el índice, el índice vuelve delante. */
+/* Gráfico principal de una parte (fase UX5): ocupa también la columna de notas. */
 @media (width >= 960px) {
   .bloque-grafico--completo,
   .paneles-graficos {
-    position: relative;
-    z-index: 1;
     width: calc(100% + var(--separacion-columnas) + var(--ancho-notas));
-    background: var(--color-papel);
   }
 
   .ancho-completo .bloque-grafico--completo,

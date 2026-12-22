@@ -27,13 +27,13 @@ import {
 import { TextoDividido } from '../../components/TextoDividido';
 
 const OPCIONES_UNIDAD = [
-  { valor: 'euros', etiqueta: 'Euros corrientes' },
   { valor: 'pib', etiqueta: 'Porcentaje del PIB' },
+  { valor: 'euros', etiqueta: 'Euros corrientes' },
 ] as const;
 
 const OPCIONES_PENSION = [
-  { valor: 'corrientes', etiqueta: 'Euros corrientes' },
   { valor: 'constantes', etiqueta: 'Euros constantes' },
+  { valor: 'corrientes', etiqueta: 'Euros corrientes' },
 ] as const;
 
 /**
@@ -54,10 +54,13 @@ export function NotaPib() {
   );
 }
 
-/** Gráficos a y b: gasto en pensiones contributivas y pensión media. */
+/**
+ * Gráficos a y b: gasto en pensiones contributivas y pensión media. Se ven primero lo que se puede
+ * comparar entre años (fase UX7): el gasto en porcentaje del PIB y la pensión en euros constantes.
+ */
 export function FinancieroGasto({ d }: { d: DatosFinanciero }) {
-  const [unidad, setUnidad] = useState<UnidadImporte>('euros');
-  const [pension, setPension] = useState<UnidadPension>('corrientes');
+  const [unidad, setUnidad] = useState<UnidadImporte>('pib');
+  const [pension, setPension] = useState<UnidadPension>('constantes');
 
   const enPib = unidad === 'pib';
   const series = seriesGasto(d, unidad);
@@ -77,7 +80,7 @@ export function FinancieroGasto({ d }: { d: DatosFinanciero }) {
   return (
     <>
       <h3 id="proy-fin-gasto">Gasto en pensiones contributivas</h3>
-      <TextoDividido>
+      <TextoDividido titulo="De dónde sale el histórico" tipo="metodo">
         El modelo calcula el gasto como el número de pensiones de cada clase por la pensión media,
         por catorce pagas y por un factor de calibración de cada clase (se calcula más abajo). El
         histórico es el gasto en pensiones de la ejecución del presupuesto de la Seguridad Social,
@@ -187,11 +190,11 @@ export function FinancieroGasto({ d }: { d: DatosFinanciero }) {
       </details>
 
       <h3 id="proy-fin-pension">Pensión media</h3>
-      <TextoDividido>
+      <TextoDividido titulo="Euros constantes y corrientes" tipo="explicacion">
         El modelo revaloriza todas las pensiones con el IPC y hace que las altas entren con una
         pensión algo mayor que las bajas; el resultado es la pensión media de jubilación y la de
-        todas las clases. Se muestran en euros corrientes y, con el selector, en euros constantes de{' '}
-        {base}.
+        todas las clases. Se muestran en euros constantes de {base} y, con el selector, en euros
+        corrientes.
       </TextoDividido>
       <div className="proy-controles">
         <SegmentedPills

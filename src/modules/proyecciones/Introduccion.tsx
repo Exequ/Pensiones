@@ -41,14 +41,14 @@ export function Introduccion() {
       <h2 id={APARTADOS.queEs.destino} tabIndex={-1}>
         {APARTADOS.queEs.titulo}
       </h2>
-      <TextoDividido>
+      <TextoDividido titulo="Qué hace un modelo" tipo="definiciones">
         Las cifras proyectadas de esta página salen de modelos propios que calculan qué ocurriría si
         se mantuvieran unos supuestos explícitos, con la legislación actual congelada: se supone que
         no habrá reformas y que cada grupo de personas se comporta como en el último año observado.
         Un modelo no observa el futuro: aplica sus supuestos a los datos de partida y devuelve el
         resultado.
       </TextoDividido>
-      <TextoDividido>
+      <TextoDividido titulo="Qué pasa si cambia un supuesto" tipo="explicacion">
         No es una predicción ni un pronóstico oficial, y ninguna de las cifras es un dato observado.
         Cambiar un supuesto cambia el resultado: por eso cada gráfico indica qué supone, qué mide y
         qué no dice, y cada modelo tiene un apartado que explica cómo funciona.
@@ -74,7 +74,7 @@ export function Introduccion() {
         ))}
       </ul>
       <h3 id="proy-distinguir">Cómo distinguir lo observado de lo proyectado</h3>
-      <Collapsible titulo="Más detalle">
+      <Collapsible titulo="Líneas, reglas y tramos del gráfico" tipo="explicacion">
         <ul className="hist-estado-lista">
           <li>Los datos observados se dibujan con línea continua.</li>
           <li>

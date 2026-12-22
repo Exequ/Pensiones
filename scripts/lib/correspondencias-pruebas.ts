@@ -56,6 +56,7 @@ export const REGLAS: readonly Regla[] = [
   { patron: 'src/modules/paginas.ts', efecto: compartido('registro de páginas') },
   { patron: 'src/modules/secciones.ts', efecto: compartido('lista de secciones') },
   { patron: 'src/modules/navegacion.ts', efecto: compartido('navegación') },
+  { patron: 'src/modules/relacionadas.ts', efecto: compartido('final de cada página') },
   { patron: 'src/components/', efecto: compartido('sistema de diseño (componentes)') },
   {
     patron: 'src/contenido/',

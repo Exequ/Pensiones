@@ -1,9 +1,6 @@
 import AxeBuilder from '@axe-core/playwright';
 import { expect, test, type Page } from '@playwright/test';
-import {
-  DESTINO_MODALIDADES,
-  ID_MODALIDADES,
-} from '../src/modules/como-se-calcula/anclas-modalidades.ts';
+import { ID_MODALIDADES } from '../src/modules/como-se-calcula/anclas-modalidades.ts';
 import { ESQUEMAS } from '../src/modules/como-se-calcula/esquemas.ts';
 import {
   abrirIndice,
@@ -28,6 +25,13 @@ async function abrirPagina(page: Page): Promise<void> {
   await page.waitForLoadState('networkidle');
   // Una sección por prestación y, tras la jubilación, el apartado de modalidades (Fase R6).
   await expect(page.locator('section.como-seccion')).toHaveCount(ESQUEMAS.length + 1);
+}
+
+/** Cada prestación está en su pestaña (fase UX7). */
+async function elegirPestana(page: Page, titulo: string): Promise<void> {
+  const pestana = page.getByRole('tab', { name: titulo });
+  await pestana.click();
+  await expect(pestana).toHaveAttribute('aria-selected', 'true');
 }
 
 async function abrirTodo(page: Page): Promise<void> {
@@ -72,6 +76,7 @@ test.describe('página «Cómo se calcula»', () => {
   }) => {
     await abrirPagina(page);
     for (const e of ESQUEMAS) {
+      await elegirPestana(page, e.titulo);
       const s = page.locator(`#como-${e.ancla}`);
       await expect(s.locator('.como-parametros .linea-fuente')).toBeVisible();
       await expect(s.locator('.como-ejemplo').first()).toBeVisible();
@@ -97,21 +102,21 @@ test.describe('página «Cómo se calcula»', () => {
     await abrirPagina(page);
     const indice = await abrirIndice(page);
     const enlaces = indice.getByRole('link');
-    await expect(enlaces).toHaveCount(ESQUEMAS.length + 2);
     await enlaces.first().focus();
     await expect(enlaces.first()).toBeFocused();
     for (let i = 1; i < 3; i++) {
       await page.keyboard.press('Tab');
       await expect(enlaces.nth(i)).toBeFocused();
     }
+    const destino = String(await enlaces.nth(2).getAttribute('data-destino'));
     await page.keyboard.press('Enter');
-    // Tras «Los términos» y «Jubilación» viene el apartado de modalidades.
-    await expect(page.locator(`#${DESTINO_MODALIDADES}`)).toBeFocused();
+    await expect(page.locator(`#${destino}`)).toBeFocused();
     await expect(page).toHaveURL(/#\/como-se-calcula$/);
   });
 
   test('los ejemplos se abren y se cierran con el teclado', async ({ page }) => {
     await abrirPagina(page);
+    await elegirPestana(page, 'Incapacidad permanente');
     const ejemplo = page.locator('#como-incapacidad .como-ejemplo').nth(1);
     await expect(ejemplo).not.toHaveAttribute('open', '');
     await ejemplo.locator(':scope > summary').focus();
@@ -124,6 +129,7 @@ test.describe('página «Cómo se calcula»', () => {
 
   test('el enlace a «Calcula tu pensión» lleva al simulador', async ({ page }) => {
     await abrirPagina(page);
+    await elegirPestana(page, 'Orfandad');
     await page
       .locator('#como-orfandad')
       .getByRole('link', { name: /«Calcula tu pensión»/ })
@@ -153,6 +159,7 @@ test.describe('página «Cómo se calcula»', () => {
   for (const e of ESQUEMAS) {
     test(`axe de la sección «${e.id}» con sus tablas y ejemplos abiertos`, async ({ page }) => {
       await abrirPagina(page);
+      await elegirPestana(page, e.titulo);
       await abrirTodo(page);
       expect(await axe(page, `#como-${e.ancla}`)).toEqual([]);
     });
@@ -163,16 +170,19 @@ test.describe('página «Cómo se calcula»', () => {
   }) => {
     await abrirPagina(page);
     await abrirTodo(page);
-    const desborda = await page.evaluate(
-      () => document.documentElement.scrollWidth > document.documentElement.clientWidth,
-    );
-    expect(desborda).toBe(false);
-    const anchos = await page.evaluate(() =>
-      [...document.querySelectorAll('section.como-seccion, .como-ejemplo')].map((s) => ({
-        id: s.id,
-        desborda: s.scrollWidth > s.clientWidth,
-      })),
-    );
-    expect(anchos.filter((a) => a.desborda)).toEqual([]);
+    for (const e of ESQUEMAS) {
+      await elegirPestana(page, e.titulo);
+      const desborda = await page.evaluate(
+        () => document.documentElement.scrollWidth > document.documentElement.clientWidth,
+      );
+      expect(desborda).toBe(false);
+      const anchos = await page.evaluate(() =>
+        [...document.querySelectorAll('section.como-seccion, .como-ejemplo')].map((s) => ({
+          id: s.id,
+          desborda: s.scrollWidth > s.clientWidth,
+        })),
+      );
+      expect(anchos.filter((a) => a.desborda)).toEqual([]);
+    }
   });
 });

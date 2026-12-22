@@ -158,7 +158,7 @@ export function Cotizantes() {
       <h2 id={APARTADOS.cotizantes.destino} tabIndex={-1}>
         {APARTADOS.cotizantes.titulo}
       </h2>
-      <TextoDividido>
+      <TextoDividido titulo="Qué alcance tiene el modelo" tipo="limites">
         El modelo {MODELO.m2} aplica a la población proyectada por {MODELO.m1} las tasas de
         afiliación y de cotización del último año observado, que mantiene constantes, y hace crecer
         la base media de cotización con el salario real (g) y los precios (IPC) del escenario de
@@ -234,7 +234,7 @@ export function Cotizantes() {
       />
 
       <h3 id="proy-relacion">Afiliados por pensión</h3>
-      <TextoDividido>
+      <TextoDividido titulo="Qué fechas compara el modelo" tipo="metodo">
         El cociente entre afiliados y pensiones depende de qué fechas se comparen. El modelo usa
         afiliados de diciembre y pensiones de octubre del mismo año; el histórico de «Cotizantes y
         pensionistas» ofrece varias definiciones, y la más próxima compara los afiliados de
@@ -285,7 +285,7 @@ export function Cotizantes() {
       />
 
       <h3 id="proy-cotizantes-ageing">Contraste con el Ageing Report de la Comisión Europea</h3>
-      <TextoDividido>
+      <TextoDividido titulo="Qué parte se puede comparar" tipo="limites">
         El Ageing Report publica la relación de cotizantes por cada cien pensionistas. Se compara
         con los afiliados por pensión del modelo en índice, con el año de inicio igual a{' '}
         {BASE_INDICE}, porque las dos series tienen numeradores y denominadores distintos (afiliados

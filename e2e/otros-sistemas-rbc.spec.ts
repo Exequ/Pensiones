@@ -2,7 +2,7 @@
  * Fase RBC: brecha contributiva comparada en «Otros sistemas». A 1360 y 390 px (los dos proyectos de
  * Playwright): el apartado se carga al llegar a él, da la conclusión de España primero, pinta el gráfico
  * de barras con su tabla, una línea por país con su mecanismo de ajuste y la tabla del Ageing Report, no
- * desborda la página y pasa axe con el desplegable «Más detalle» abierto.
+ * desborda la página y pasa axe con el desplegable «Qué entra en cada país» abierto.
  */
 import AxeBuilder from '@axe-core/playwright';
 import { expect, test, type Page } from '@playwright/test';

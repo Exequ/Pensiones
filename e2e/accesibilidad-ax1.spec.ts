@@ -153,7 +153,14 @@ async function recorridoDeTeclado(page: Page): Promise<{ problemas: string[]; pa
         caja.right > 0 &&
         caja.left < window.innerWidth;
       const x = Math.min(Math.max(caja.left + Math.min(caja.width / 2, 20), 0), innerWidth - 1);
-      const y = Math.min(Math.max(caja.top + Math.min(caja.height / 2, 10), 0), innerHeight - 1);
+      // Una tabla más alta que la ventana no cabe entera y el navegador la centra: se mira la parte
+      // que queda bajo la barra fija del índice (fase UX7). Todo lo demás debe verse desde arriba.
+      const margen = parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop) || 0;
+      const desde = caja.height > innerHeight ? margen : 0;
+      const y = Math.min(
+        Math.max(caja.top + Math.min(caja.height / 2, 10), desde),
+        innerHeight - 1,
+      );
       const encima = enPantalla ? document.elementFromPoint(x, y) : null;
       const tapado =
         encima !== null &&

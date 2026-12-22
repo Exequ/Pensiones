@@ -31,7 +31,7 @@ los avisos de confianza.
   citan como cálculo de la web («Según el cálculo de la web (modelo M7), …») y se enlaza la sección
   que lo desarrolla.
 - **Las limitaciones se explican una vez**: en «Metodología» y en los desplegables de cada sección
-  («Definiciones y límites», «Cómo leerlo», «Más detalle»). En el texto visible solo aparecen si
+  («Definiciones y límites», «Cómo leerlo» o el que diga qué hay dentro). En el texto visible solo aparecen si
   cambian la conclusión, en una línea y con lo que sí se sabe («Si se cuenta todo el tipo de
   contingencias comunes, el cociente queda entre … y …»).
 - **La confianza de un dato o de un modelo** no es un aviso ni una cabecera: se dice en palabras

@@ -61,7 +61,7 @@ export function Relacion() {
         La relación entre afiliados y pensiones se calcula dividiendo una cifra de afiliados entre
         una de pensiones o de pensionistas.
       </p>
-      <Collapsible titulo="Más detalle">
+      <Collapsible titulo="Tres elecciones que cambian el resultado" tipo="metodo">
         <p>
           El resultado depende de tres elecciones: si el denominador cuenta pensiones o personas, si
           los afiliados son los de un mes concreto o la media del año, y en qué fecha se toma cada
@@ -86,7 +86,7 @@ export function Relacion() {
           en fechas contiguas (el último día de diciembre y el primer día de enero siguiente), sin
           desfase de meses.
         </p>
-        <Collapsible titulo="Más detalle">
+        <Collapsible titulo="Por qué solo hay un año por pensionista" tipo="limites">
           <p>
             La definición por pensionista con esa pareja de fechas solo existe para un año, porque
             la Seguridad Social publica el número de pensionistas por mes únicamente del año en
@@ -128,7 +128,7 @@ export function Relacion() {
         contributivas del Sistema de la Seguridad Social, que gestionan el Instituto Nacional de la
         Seguridad Social y el Instituto Social de la Marina.
       </p>
-      <Collapsible titulo="Más detalle">
+      <Collapsible titulo="Qué queda fuera de estas series" tipo="limites">
         <p>
           El Régimen de Clases Pasivas del Estado es otro régimen, con su propia norma, y sus
           pensiones no figuran en estas series: la razón no recoge a ese colectivo ni en el

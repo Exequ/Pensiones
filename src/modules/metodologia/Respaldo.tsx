@@ -17,7 +17,7 @@ export function Respaldo({ apartado }: { apartado: IdApartado }) {
   return (
     <div className="met-respaldo">
       <h3 id={`met-${apartado}-respaldo`}>Dónde consta</h3>
-      <Collapsible titulo="Más detalle">
+      <Collapsible titulo="Ver los ficheros" tipo="lista">
         <ul aria-labelledby={`met-${apartado}-respaldo`}>
           {entradas.map((r) => (
             <li key={`${r.fichero}|${r.contiene}`}>

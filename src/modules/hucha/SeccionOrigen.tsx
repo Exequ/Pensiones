@@ -186,7 +186,7 @@ export function SeccionOrigen() {
         La tabla pone, para el mismo periodo, las cifras de la ejecución del presupuesto y las del
         Tribunal de Cuentas, con el periodo de su declaración anterior y con el de la más reciente.
       </p>
-      <Collapsible titulo="Más detalle">
+      <Collapsible titulo="Si las dos cifras coinciden" tipo="limites">
         <p>
           No coinciden, y con los datos consultados no se puede conciliar una cifra con otra partida
           a partida.
@@ -197,7 +197,7 @@ export function SeccionOrigen() {
         presupuesto clasifica las transferencias por su origen y el Tribunal de Cuentas las cifra
         por su finalidad.
       </p>
-      <Collapsible titulo="Más detalle">
+      <Collapsible titulo="La causa de la diferencia" tipo="limites">
         <p>
           La causa completa de la diferencia entre las dos cifras no está verificada con los datos
           consultados.

@@ -38,7 +38,7 @@ export function colocarEtiquetaRegla(
 }
 
 /** Ancho (px) que necesita la marca de un año para no tocar a la siguiente. */
-const ANCHO_MARCA_ANIO = 38;
+export const ANCHO_MARCA_ANIO = 38;
 
 /**
  * Años enteros para el eje, con un paso que no supere `maximoMarcas` marcas; incluye el último año.

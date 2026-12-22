@@ -53,6 +53,34 @@ export function abrirPlegablesQueContienen(elemento: Element): number {
   return cerrados.length;
 }
 
+/** Atributo de los paneles que solo muestran uno a la vez (pestañas, fase UX7). */
+export const ATRIBUTO_PANEL = 'data-panel-pestana';
+
+/** Evento que recibe un panel de pestaña cuando se muestra porque contiene el destino de un enlace. */
+export const EVENTO_PANEL = 'pensiones:panel';
+
+/**
+ * Deja a la vista un panel de pestaña y oculta los demás de su grupo, sin esperar a React: quien lo
+ * llama mide y desplaza la página a continuación. El componente `TabPanel` pone después el mismo
+ * estado.
+ */
+export function mostrarPanel(panel: Element): void {
+  for (const otro of panel.parentElement?.children ?? []) {
+    if (otro !== panel && otro.hasAttribute(ATRIBUTO_PANEL) && !otro.hasAttribute('hidden'))
+      otro.setAttribute('hidden', 'until-found');
+  }
+  panel.removeAttribute('hidden');
+}
+
+/** Muestra los paneles de pestaña ocultos que contienen un elemento (fase UX7). */
+export function mostrarPanelesQueContienen(elemento: Element): void {
+  for (let p: Element | null = elemento; p; p = p.parentElement) {
+    if (!p.hasAttribute(ATRIBUTO_PANEL) || !p.hasAttribute('hidden')) continue;
+    mostrarPanel(p);
+    p.dispatchEvent(new Event(EVENTO_PANEL));
+  }
+}
+
 /**
  * Evento que `irAEncabezado` lanza sobre el destino antes de llevar el foco: lo escucha un componente
  * que pliega su contenido con estado propio (los organismos de «Fuentes», fase R17b) para abrirse.
@@ -62,24 +90,49 @@ export const EVENTO_DESTINO = 'pensiones:destino';
 /** Distancia máxima (px) desde arriba a la que se da por bien colocado el encabezado de destino. */
 export const MARGEN_SUPERIOR_ANCLA = 200;
 
+/** Tiempo (ms) que se vigila que lo que se carga al pasar no aparte el destino de un enlace. */
+const PLAZO_RECOLOCAR = 3000;
+
+/** Lo que hace el lector para moverse por su cuenta: desde ese momento, la página no se recoloca. */
+const GESTOS_DEL_LECTOR = ['wheel', 'touchstart', 'pointerdown', 'keydown'] as const;
+
+/** Deja de vigilar el destino del enlace anterior. */
+let dejarDeRecolocar: (() => void) | undefined;
+
 /**
- * Fase R17b: si al terminar el desplazamiento suave el destino no ha quedado arriba (lo diferido que
- * se carga al pasar por encima mueve el contenido), se recoloca de golpe una vez. Solo escucha el
- * `scrollend` de ese desplazamiento: pasado el plazo, deja de escuchar y no mueve nada.
+ * Fase R17b: lo diferido que se carga al pasar por encima mueve el contenido y aparta el destino. Desde
+ * que termina el desplazamiento suave se recoloca de golpe, también cada vez que la página cambia de
+ * alto (fase UX7: los gráficos pueden llegar después), hasta que vence el plazo o el lector se mueve.
  */
 function recolocarAlTerminar(destino: HTMLElement): void {
+  dejarDeRecolocar?.();
   const recolocar = () => {
-    window.removeEventListener('scrollend', recolocar);
-    window.clearTimeout(plazo);
     const arriba = destino.getBoundingClientRect().top;
     if (arriba < 0 || arriba > MARGEN_SUPERIOR_ANCLA)
       destino.scrollIntoView({ behavior: 'instant', block: 'start' });
   };
-  const plazo = window.setTimeout(() => {
+  // jsdom no implementa `ResizeObserver`.
+  const alto = typeof ResizeObserver === 'function' ? new ResizeObserver(recolocar) : undefined;
+  const alTerminar = () => {
+    window.removeEventListener('scrollend', alTerminar);
+    window.clearTimeout(plazo);
+    plazo = window.setTimeout(terminar, PLAZO_RECOLOCAR);
+    recolocar();
+    alto?.observe(document.body);
+  };
+  const terminar = () => {
+    dejarDeRecolocar = undefined;
+    alto?.disconnect();
     // En las pruebas (jsdom) el entorno puede haberse desmontado ya cuando vence el plazo.
-    if (typeof window !== 'undefined') window.removeEventListener('scrollend', recolocar);
-  }, 3000);
-  window.addEventListener('scrollend', recolocar);
+    if (typeof window === 'undefined') return;
+    window.clearTimeout(plazo);
+    window.removeEventListener('scrollend', alTerminar);
+    for (const g of GESTOS_DEL_LECTOR) window.removeEventListener(g, terminar);
+  };
+  let plazo = window.setTimeout(terminar, PLAZO_RECOLOCAR);
+  window.addEventListener('scrollend', alTerminar);
+  for (const g of GESTOS_DEL_LECTOR) window.addEventListener(g, terminar, { passive: true });
+  dejarDeRecolocar = terminar;
 }
 
 /**
@@ -89,6 +142,7 @@ function recolocarAlTerminar(destino: HTMLElement): void {
 export function irAEncabezado(id: string): boolean {
   const destino = document.getElementById(id);
   if (!destino) return false;
+  mostrarPanelesQueContienen(destino);
   abrirPlegablesQueContienen(destino);
   destino.dispatchEvent(new Event(EVENTO_DESTINO));
   if (!destino.hasAttribute('tabindex')) destino.setAttribute('tabindex', '-1');

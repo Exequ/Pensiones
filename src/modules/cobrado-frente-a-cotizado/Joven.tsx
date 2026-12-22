@@ -337,7 +337,7 @@ export function Joven({ d }: { readonly d: DatosCobrado }) {
         queda entre {cociente(minAhoraTotal)} y {cociente(maxAhoraTotal)} (entre{' '}
         {cociente(minAntesTotal)} y {cociente(maxAntesTotal)} en la de {antes}).
       </p>
-      <Collapsible titulo="Más detalle">
+      <Collapsible titulo="Carrera, salarios y normas del cálculo" tipo="metodo">
         <ul>
           <li>
             Carrera: sin lagunas, {nueva.aniosCotizados} años cotizados desde los {nueva.edadAlta}{' '}

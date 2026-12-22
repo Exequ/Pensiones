@@ -37,7 +37,7 @@ export function SeccionDatos() {
       <h2 id="met-datos-titulo" tabIndex={-1}>
         {tituloApartado('met-datos')}
       </h2>
-      <TextoDividido>
+      <TextoDividido titulo="Cómo se genera cada fichero" tipo="metodo">
         Las cifras de la web salen de ficheros de la carpeta de datos del repositorio (/data), no de
         los textos de las páginas. En general, cada fichero se genera con un script de extracción a
         partir de documentos que se descargan de su fuente original (el Boletín Oficial del Estado
@@ -70,13 +70,13 @@ export function SeccionDatos() {
           como derivado en su título, en su descripción o en sus notas.
         </Definition>
       </div>
-      <TextoDividido>
+      <TextoDividido titulo="Cuándo se usan euros constantes" tipo="explicacion">
         Si una fuente no se puede descargar, el hueco no se rellena con estimaciones: se anota en el
         registro de datos pendientes con la dirección exacta, la fecha y el motivo. Cuando una
         página convierte euros corrientes en euros constantes, lo dice y nombra el índice de precios
         que usa.
       </TextoDividido>
-      <TextoDividido>
+      <TextoDividido titulo="Dónde está la referencia completa" tipo="explicacion">
         En cada gráfico, tabla o bloque, el botón «Fuente» o «Fuentes» abre el organismo y el
         conjunto de datos de cada fuente, con el enlace a la publicación oficial y, en las normas,
         los artículos. El título completo, la ubicación exacta y la cita siguen en los ficheros de

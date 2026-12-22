@@ -60,7 +60,7 @@ export default function Financiero({
       <h2 id={APARTADOS.financiero.destino} tabIndex={-1}>
         {APARTADOS.financiero.titulo}
       </h2>
-      <TextoDividido>
+      <TextoDividido titulo="Qué escenarios hay" tipo="explicacion">
         El modelo {MODELO.m4} junta la población ({MODELO.m1}), los cotizantes y las bases de
         cotización ({MODELO.m2}) y las pensiones en vigor ({MODELO.m3}) para calcular el gasto en
         pensiones contributivas, las cotizaciones, el MEI, el saldo contributivo y otras medidas de
@@ -69,10 +69,12 @@ export default function Financiero({
         legislación congelada); el selector de más abajo permite ver otros cuatro escenarios de
         sensibilidad.
       </TextoDividido>
-      <TextoDividido>
-        Los importes están en euros corrientes (con inflación). Donde existe, se muestra el
-        histórico observado, con línea continua, y la proyección del modelo, con trazo discontinuo.
-        Un cálculo propio no es una previsión: describe qué resultaría con esos supuestos.
+      <TextoDividido titulo="Qué significa que sea un cálculo propio" tipo="explicacion">
+        La pensión media se muestra en euros constantes, y el gasto y los saldos, en porcentaje del
+        PIB; los demás importes están en euros corrientes (con inflación). Donde existe, se muestra
+        el histórico observado, con línea continua, y la proyección del modelo, con trazo
+        discontinuo. Un cálculo propio no es una previsión: describe qué resultaría con esos
+        supuestos.
       </TextoDividido>
       <FinancieroEscenarios d={d} escenario={escenario} onCambio={setEscenario} />
       <FinancieroSensibilidades d={d} />

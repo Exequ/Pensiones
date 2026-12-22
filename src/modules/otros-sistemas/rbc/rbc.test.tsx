@@ -119,9 +119,9 @@ describe('brecha contributiva comparada (fase RBC)', () => {
     // Mecanismo de ajuste: una línea por país.
     const lista = container.querySelector('ul');
     expect(lista?.querySelectorAll(':scope > li')).toHaveLength(5);
-    // Las frases atribuidas y los perímetros están dentro del desplegable «Más detalle».
+    // Las frases atribuidas y los perímetros están dentro del desplegable «Qué entra en cada país».
     const detalles = [...container.querySelectorAll('details')].find((x) =>
-      x.querySelector('summary')?.textContent.includes('Más detalle'),
+      x.querySelector('summary')?.textContent.includes('Qué entra en cada país'),
     );
     expect(detalles?.textContent).toContain('Según Itinerari Previdenziali');
     expect(detalles?.textContent).toContain('Según los Servicios Científicos del Bundestag');

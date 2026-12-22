@@ -108,7 +108,7 @@ export default function CuerpoRecaudacion({ anio, onAnio }: CuerpoRecaudacionPro
       <h2 id={APARTADOS.recaudacion.destino} tabIndex={-1}>
         {APARTADOS.recaudacion.titulo}
       </h2>
-      <TextoDividido>
+      <TextoDividido titulo="Cuándo se puede dividir" tipo="metodo">
         Esta pestaña expresa cada definición de saldo de la Seguridad Social como porcentaje de los
         ingresos por una categoría de impuestos. Se muestran a la vez todas las definiciones que la
         web ya explica. Solo se divide cuando el saldo y los ingresos son del mismo año y tienen el

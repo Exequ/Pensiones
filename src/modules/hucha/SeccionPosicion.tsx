@@ -263,7 +263,7 @@ export function SeccionPosicion() {
         Los préstamos del Estado, las transferencias del Estado y el Fondo de Reserva no son
         partidas aditivas.
       </p>
-      <Collapsible titulo="Más detalle">
+      <Collapsible titulo="Por qué no se suman" tipo="explicacion">
         <p>
           Los préstamos son un pasivo a devolver (la deuda, según el Banco de España, que atribuye
           su variación reciente a los préstamos del Estado); las transferencias son un flujo no
@@ -470,7 +470,7 @@ export function SeccionPosicion() {
         desglosa por acreedor, pero el propio Banco atribuye su variación reciente a los préstamos
         concedidos por el Estado.
       </p>
-      <Collapsible titulo="Más detalle">
+      <Collapsible titulo="Qué señalan las anotaciones" tipo="explicacion">
         <p>
           Las anotaciones recogen hechos con fuente que cambian cómo leer la deuda y las
           transferencias acumuladas.

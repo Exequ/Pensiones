@@ -78,7 +78,7 @@ export function FichaPrestacion({ ficha }: { readonly ficha: DatosFicha }) {
           descripcion: r.descripcion,
         }))}
       />
-      <Collapsible titulo="Más detalle">
+      <Collapsible titulo="Cuánto dura y con qué es compatible" tipo="normas">
         <p className="tipos-pie">
           Duración: {ficha.textos.duracion} Compatibilidades: {ficha.textos.compatibilidades}
         </p>
@@ -90,7 +90,7 @@ export function FichaPrestacion({ ficha }: { readonly ficha: DatosFicha }) {
 
       <h4>Cómo se calcula la cuantía, según la norma</h4>
       {ficha.formula?.alcance === 'completa' ? null : (
-        <TextoDividido texto={ficha.textos.formula} />
+        <TextoDividido titulo="El cálculo completo" tipo="normas" texto={ficha.textos.formula} />
       )}
       {ficha.formula ? <Formula formula={ficha.formula} /> : null}
       {ficha.porcentajes.length > 0 ? (
@@ -112,7 +112,7 @@ export function FichaPrestacion({ ficha }: { readonly ficha: DatosFicha }) {
           />
         </>
       ) : null}
-      <Collapsible titulo="Más detalle">
+      <Collapsible titulo="Qué límites tiene la cuantía" tipo="normas">
         <p className="tipos-pie">Límites: {ficha.textos.limites}</p>
       </Collapsible>
       <SourceLine

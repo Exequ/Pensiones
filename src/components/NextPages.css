@@ -1,0 +1,124 @@
+/* Final de página (fase UX7): anterior y siguiente en el color de su grupo, y tres relacionadas. */
+
+.final-pagina {
+  display: grid;
+  gap: var(--espacio-4);
+  padding-bottom: var(--espacio-parte);
+}
+
+.final-vecinas {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.final-vecina {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-content: center;
+  gap: var(--espacio-1);
+  min-height: 6.5rem;
+  padding: var(--espacio-4) var(--espacio-5);
+  background: var(--color-principal);
+  color: var(--color-papel);
+  text-decoration: none;
+}
+
+.final-vecina:hover {
+  color: var(--color-papel);
+}
+
+.final-vecina[data-grupo='como-funciona'] {
+  background: var(--color-verde-azulado);
+}
+
+.final-vecina[data-grupo='comparar'] {
+  background: var(--color-vino);
+}
+
+.final-vecina[data-grupo='sistema-por-dentro'],
+.final-vecina[data-grupo='sistema-por-dentro']:hover {
+  background: var(--color-ocre-claro);
+  color: var(--color-principal);
+}
+
+.final-vecina[data-grupo='sobre-la-web'],
+.final-vecina[data-grupo='sobre-la-web']:hover {
+  background: var(--color-fondo-suave);
+  color: var(--color-principal);
+}
+
+.final-vecina--siguiente {
+  grid-column: 2;
+  text-align: right;
+}
+
+/* Dos seguidas del mismo grupo: una línea las separa. */
+.final-vecina + .final-vecina {
+  border-left: var(--grosor-filete-cabecera) solid var(--color-papel);
+}
+
+.final-vecina:hover .final-nombre {
+  text-decoration: underline;
+  text-decoration-thickness: var(--grosor-filete-cabecera);
+  text-underline-offset: 0.18em;
+}
+
+.final-rotulo {
+  font-size: var(--texto-etiqueta);
+}
+
+.final-nombre {
+  font-family: var(--fuente-titulares);
+  font-size: var(--texto-destacado);
+  font-weight: var(--peso-fuerte);
+  line-height: var(--interlineado-h3);
+  overflow-wrap: break-word;
+}
+
+.final-tema {
+  margin-top: var(--espacio-3);
+  font-family: var(--fuente-titulares);
+  font-size: var(--texto-destacado);
+  font-weight: var(--peso-fuerte);
+  color: var(--color-principal);
+}
+
+.final-relacionadas {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--espacio-2) var(--espacio-6);
+  padding: 0;
+  margin: 0;
+  list-style: none;
+}
+
+.final-relacionada {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--espacio-3);
+  min-height: var(--objetivo-tactil);
+  font-weight: var(--peso-semi);
+}
+
+.final-icono {
+  flex-shrink: 0;
+  width: 2rem;
+  height: 2rem;
+}
+
+@media (width < 960px) {
+  .final-vecina {
+    padding: var(--espacio-4);
+  }
+
+  .final-relacionadas {
+    display: grid;
+    gap: var(--espacio-1);
+  }
+}
+
+@media print {
+  .final-pagina {
+    display: none;
+  }
+}

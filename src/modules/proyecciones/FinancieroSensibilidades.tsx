@@ -35,7 +35,7 @@ export function FinancieroSensibilidades({ d }: { d: DatosFinanciero }) {
   return (
     <>
       <h3 id="proy-fin-sensibilidades">Sensibilidades: una palanca cada vez</h3>
-      <TextoDividido>
+      <TextoDividido titulo="Qué muestra la tabla" tipo="explicacion">
         Además de los escenarios de crecimiento de los salarios y de IPC, el modelo {MODELO.m4} se
         ha calculado en {s.casos.length} casos que cambian cada uno una sola palanca respecto al
         escenario base; la palanca y su valor figuran en la tabla. La tabla muestra, para el año

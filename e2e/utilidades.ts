@@ -144,17 +144,21 @@ export async function irPorMenuConTeclado(page: Page, titulo: string): Promise<v
   await page.keyboard.press('Enter');
 }
 
+/** Barra fija con la parte que se lee y el botón «Índice» (fase UX7). */
+export const barraIndice = (page: Page, nombre = 'En esta página'): Locator =>
+  page.getByRole('navigation', { name: `Índice: ${nombre}`, exact: true });
+
 /**
- * Devuelve el índice de la página («En esta página» o el nombre que tenga) y, si está plegado (en
- * móvil), lo abre con su botón.
+ * Devuelve el índice de la página («En esta página» o el nombre que tenga): la línea de paradas o, en
+ * móvil, la lista de la barra de abajo, que se abre con su botón.
  */
 export async function abrirIndice(page: Page, nombre = 'En esta página'): Promise<Locator> {
-  const indice = page.getByRole('navigation', { name: nombre });
-  const boton = indice.getByRole('button', { name: nombre });
-  if (await boton.isVisible()) {
-    if ((await boton.getAttribute('aria-expanded')) !== 'true') await boton.click();
-    await expect(boton).toHaveAttribute('aria-expanded', 'true');
-  }
+  const linea = page.getByRole('navigation', { name: nombre, exact: true });
+  if (await linea.isVisible()) return linea;
+  const indice = barraIndice(page, nombre);
+  const boton = indice.getByRole('button', { name: 'Índice', exact: true });
+  if ((await boton.getAttribute('aria-expanded')) !== 'true') await boton.click();
+  await expect(boton).toHaveAttribute('aria-expanded', 'true');
   await expect(indice.getByRole('link').first()).toBeVisible();
   return indice;
 }
@@ -202,6 +206,18 @@ export async function abrirDesplegablesYTablas(page: Page): Promise<void> {
     ))
       b.click();
   });
+  // Al abrirse, cada tabla mide si desborda y, si es así, admite el foco (`useDesbordaHorizontal`): en
+  // una página larga tarda unos fotogramas.
+  await expect
+    .poll(() =>
+      page.evaluate(
+        () =>
+          [...document.querySelectorAll<HTMLElement>('.tabla-datos-desplazable')].filter(
+            (t) => t.checkVisibility() && t.scrollWidth > t.clientWidth + 1 && t.tabIndex !== 0,
+          ).length,
+      ),
+    )
+    .toBe(0);
 }
 
 /** Comprueba la fila de botones de un gráfico: tabla, «Cómo leerlo», fuente y «Ampliar». */

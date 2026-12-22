@@ -61,8 +61,14 @@ const filas = (t: HTMLElement) =>
     [...tr.querySelectorAll('th, td')].map((c) => c.textContent),
   );
 
-/** Texto sin espacios ni títulos de desplegable: un párrafo dividido en «Más detalle» sigue siendo el mismo texto. */
-const sinPliegues = (t: string): string => t.replace(/Más detalle/g, '').replace(/\s+/g, '');
+/** Texto sin espacios. */
+const sinEspacios = (t: string): string => t.replace(/\s+/g, '');
+/** Texto de un bloque sin los nombres de sus desplegables: un párrafo dividido sigue siendo el mismo. */
+function sinPliegues(e: Element): string {
+  const copia = e.cloneNode(true) as Element;
+  for (const s of copia.querySelectorAll('summary')) s.remove();
+  return sinEspacios(copia.textContent);
+}
 
 describe('página «Tipos de pensión»', () => {
   it('renderiza el título y sustituye el marcador en construcción', () => {
@@ -344,7 +350,7 @@ describe('página «Tipos de pensión»', () => {
     expect(x?.formula?.alcance).toBe('parcial');
     const f = ficha(container, 'incapacidad');
     expect(f.querySelectorAll('figure.formula')).toHaveLength(1);
-    expect(sinPliegues(f.textContent)).toContain(sinPliegues(x?.textos.formula ?? 'falta'));
+    expect(sinPliegues(f)).toContain(sinEspacios(x?.textos.formula ?? 'falta'));
     expect(f.querySelector('figure.formula')?.textContent).toContain(
       'Complemento de la gran incapacidad',
     );
@@ -358,7 +364,7 @@ describe('página «Tipos de pensión»', () => {
       expect(x?.formula, ancla).toBeNull();
       const f = ficha(container, ancla);
       expect(f.querySelector('figure.formula'), ancla).toBeNull();
-      expect(sinPliegues(f.textContent)).toContain(sinPliegues(x?.textos.formula ?? 'falta'));
+      expect(sinPliegues(f)).toContain(sinEspacios(x?.textos.formula ?? 'falta'));
     }
   });
 

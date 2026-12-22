@@ -90,7 +90,7 @@ export function SeccionContraste() {
         Para el último ejercicio, la Seguridad Social publica la liquidación del presupuesto del
         sistema en un documento y la ejecución al cierre de diciembre en otro.
       </p>
-      <Collapsible titulo="Más detalle">
+      <Collapsible titulo="Cuántas cifras coinciden" tipo="explicacion">
         <p>
           Esta sección compara las dos, partida por partida. De las {entero(delUltimo.length)}{' '}
           cifras del ejercicio {ultimo} que se pueden casar, coinciden{' '}

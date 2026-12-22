@@ -6,7 +6,8 @@ import '../historico/Historico.css';
 import { antetituloSeccion } from '../navegacion';
 import { buscarSeccion } from '../secciones';
 import './EscalaGasto.css';
-import { Pestanas } from './Pestanas';
+import { OpenAll } from '../../components/OpenAll';
+import { Tabs } from '../../components/Tabs';
 import { PageHeader } from '../../components/PageHeader';
 import {
   escribirEstado,
@@ -51,7 +52,8 @@ export default function EscalaDelGasto() {
           entradilla={seccion.resumen}
         />
 
-        <Pestanas<Pestana>
+        <OpenAll />
+        <Tabs<Pestana>
           etiqueta="Qué se quiere ver"
           prefijo="escala"
           opciones={PESTANAS.map((valor) => ({ valor, etiqueta: ETIQUETA_PESTANA[valor] }))}

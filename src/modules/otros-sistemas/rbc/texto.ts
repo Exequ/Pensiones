@@ -1,6 +1,6 @@
 /**
  * Qué entra en las cotizaciones y en el gasto de cada país en el apartado de la fase RBC (desplegable
- * «Más detalle»). Sin cifras: las cifras están en los datos y en las tablas.
+ * «Qué entra en cada país»). Sin cifras: las cifras están en los datos y en las tablas.
  */
 export const PERIMETRO_TEXTO: Readonly<Record<string, string>> = {
   ESP: 'Gasto: pensiones contributivas de la Seguridad Social sin el complemento a mínimos, pensiones de Clases Pasivas, incapacidad temporal y el resto de prestaciones contributivas, sin el cese de actividad de los autónomos. Cotizaciones: las de la Seguridad Social sin el Mecanismo de Equidad Intergeneracional ni el cese de actividad, más la cuota de derechos pasivos de los funcionarios. Es la cifra de la tarjeta del déficit de «Mitos y realidades».',

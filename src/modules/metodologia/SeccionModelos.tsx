@@ -22,7 +22,7 @@ export function SeccionModelos() {
       <h2 id="met-modelos-titulo" tabIndex={-1}>
         {tituloApartado('met-modelos')}
       </h2>
-      <TextoDividido>
+      <TextoDividido titulo="Cuántos se publican" tipo="explicacion">
         Los modelos son programas propios, escritos en Python, que se ejecutan en local: no forman
         parte de la web ni de su integración continua. Hay {formatearNumero(modelos.length)}{' '}
         descritos en el repositorio ({modelos[0]?.modelo} a {modelos[modelos.length - 1]?.modelo}).
@@ -76,7 +76,7 @@ export function SeccionModelos() {
                 ? `Confianza de sus ficheros en /data: ${m.confianza ?? 'no uniforme'} (${formatearNumero(m.ficheros)} ficheros, ejecutado el ${m.ejecutadoEl ?? 'sin fecha'}).`
                 : 'Sin ficheros ni metadatos de confianza en /data.'}
             </p>
-            <Collapsible titulo="Más detalle">
+            <Collapsible titulo="Hipótesis, fiabilidad y límites" tipo="metodo">
               <h4>Hipótesis</h4>
               <ul>
                 {t.hipotesis.map((h) => (

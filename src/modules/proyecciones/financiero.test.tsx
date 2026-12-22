@@ -107,8 +107,13 @@ describe('bloque «Sistema financiero (M4)»', () => {
     }
   });
 
-  it('la tabla de cada gráfico distingue los años observados de los proyectados sin repetir años', () => {
+  it('la tabla de cada gráfico distingue los años observados de los proyectados sin repetir años', async () => {
     const { container } = pintar();
+    await userEvent.click(
+      within(screen.getByRole('group', { name: 'Unidad' })).getByRole('radio', {
+        name: /corrientes/,
+      }),
+    );
     const filas = filasDeTabla(figuraDe(container, 'Gasto en pensiones contributivas: euros'));
     const anios = filas.map((f) => f.anio);
     expect(new Set(anios).size).toBe(anios.length);
@@ -124,7 +129,9 @@ describe('bloque «Sistema financiero (M4)»', () => {
     // La nota sobre el PIB es visible siempre.
     expect(container.textContent).toMatch(/Cambio de definición del PIB/);
     const grupo = screen.getByRole('group', { name: 'Unidad' });
-    expect(within(grupo).getByRole('radio', { name: 'Euros corrientes' })).toBeChecked();
+    // Fase UX7: primero, en porcentaje del PIB.
+    expect(within(grupo).getByRole('radio', { name: 'Porcentaje del PIB' })).toBeChecked();
+    await usuario.click(within(grupo).getByRole('radio', { name: 'Euros corrientes' }));
     const antes = figuraDe(container, 'Gasto en pensiones contributivas: euros');
     const ultimaEuros = filasDeTabla(antes).at(-1)?.celdas.at(-1);
     expect(antes.querySelector('table thead')?.textContent).not.toMatch(/PIB utilizado/);
@@ -154,11 +161,14 @@ describe('bloque «Sistema financiero (M4)»', () => {
   it('pensión media: el selector pasa a euros constantes con el IPC supuesto del escenario', async () => {
     const usuario = userEvent.setup();
     const { container } = pintar();
+    // Fase UX7: primero, en euros constantes.
+    const grupo = screen.getByRole('group', { name: 'Tipo de euros' });
+    expect(within(grupo).getByRole('radio', { name: 'Euros constantes' })).toBeChecked();
+    await usuario.click(within(grupo).getByRole('radio', { name: 'Euros corrientes' }));
     const corrientes = figuraDe(container, 'Pensión media mensual: euros corrientes');
     const proyectado = (figura: HTMLElement) =>
       filasDeTabla(figura).find((f) => f.anio === d.anioInicio + 1)?.celdas;
     const antes = proyectado(corrientes);
-    const grupo = screen.getByRole('group', { name: 'Tipo de euros' });
     await usuario.click(within(grupo).getByRole('radio', { name: 'Euros constantes' }));
     const constantes = figuraDe(container, `euros constantes de ${d.anioInicio - 1}`);
     expect(constantes.querySelector('.grafico-descripcion')?.textContent).toMatch(
@@ -171,6 +181,10 @@ describe('bloque «Sistema financiero (M4)»', () => {
   it('saldos: el contributivo primero, la definición de cada medida y el enlace a «Financiación y déficit»', async () => {
     const usuario = userEvent.setup();
     const { container } = pintar();
+    // Fase UX7: primero, en porcentaje del PIB.
+    const grupo = screen.getByRole('group', { name: 'Unidad de los saldos' });
+    expect(within(grupo).getByRole('radio', { name: 'Porcentaje del PIB' })).toBeChecked();
+    await usuario.click(within(grupo).getByRole('radio', { name: 'Euros corrientes' }));
     const euros = figuraDe(container, 'Saldos del sistema: euros corrientes');
     const cabeceras = [...euros.querySelectorAll('thead th')].map((c) => c.textContent);
     expect(cabeceras.slice(-3)).toEqual([
@@ -195,7 +209,6 @@ describe('bloque «Sistema financiero (M4)»', () => {
     expect(container.textContent).toMatch(/no son idénticas a las que se muestran en la página/);
 
     // En porcentaje del PIB aparecen la nota del PIB (otra vez) y el balance del Ageing Report.
-    const grupo = screen.getByRole('group', { name: 'Unidad de los saldos' });
     await usuario.click(within(grupo).getByRole('radio', { name: 'Porcentaje del PIB' }));
     const pib = figuraDe(container, 'Saldos del sistema: porcentaje del PIB');
     const enPib = [...pib.querySelectorAll('thead th')].map((c) => c.textContent);

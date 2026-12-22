@@ -51,7 +51,7 @@ export function FinancieroContraste({ d }: { d: DatosFinanciero }) {
   return (
     <>
       <h3 id="proy-fin-ageing">Contraste con el Ageing Report de la Comisión Europea</h3>
-      <TextoDividido>
+      <TextoDividido titulo="Qué se puede comparar y qué no" tipo="limites">
         El Ageing Report proyecta el gasto en pensiones públicas de España en porcentaje del PIB. Se
         compara con el gasto de {MODELO.m4} en índice, con el primer año proyectado igual a{' '}
         {BASE_INDICE}, porque las dos series no miden lo mismo: según la descripción de {MODELO.m4},

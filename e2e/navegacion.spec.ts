@@ -177,32 +177,32 @@ test.describe('índice «En esta página»', () => {
     });
   }
 
-  test('en escritorio va fijo en la columna de notas; en móvil, plegado y cerrado', async ({
+  test('en escritorio, línea de paradas y barra arriba al bajar; en móvil, barra abajo siempre', async ({
     page,
   }) => {
     await page.goto(url('/hucha'));
     await esperarPagina(page);
-    const indice = page.getByRole('navigation', { name: 'En esta página' });
-    const boton = indice.getByRole('button', { name: 'En esta página' });
-    const ancho = page.viewportSize()?.width ?? 0;
-    if (ancho >= 960) {
-      await expect(boton).toBeHidden();
-      await expect(indice.getByRole('link').first()).toBeVisible();
-      // Sigue a la vista al desplazarse y no pisa la columna de texto.
-      await page.locator('#prestamos').scrollIntoViewIfNeeded();
-      await expect(indice).toBeInViewport();
-      const cajaIndice = await indice.boundingBox();
-      const cajaTexto = await page.locator('#prestamos').boundingBox();
-      expect(cajaIndice!.x).toBeGreaterThan(cajaTexto!.x + cajaTexto!.width);
-    } else {
-      await expect(boton).toBeVisible();
-      await expect(boton).toHaveAttribute('aria-expanded', 'false');
-      await expect(indice.getByRole('link').first()).toBeHidden();
-      await boton.click();
-      await expect(indice.getByRole('link').first()).toBeVisible();
-      const caja = await boton.boundingBox();
-      expect(caja?.height ?? 0).toBeGreaterThanOrEqual(44);
-    }
+    const linea = page.locator('.indice-pagina');
+    const barra = page.locator('.indice-barra');
+    const boton = barra.getByRole('button', { name: 'Índice', exact: true });
+    const escritorio = (page.viewportSize()?.width ?? 0) >= 960;
+    const alto = page.viewportSize()?.height ?? 0;
+    if (escritorio) {
+      await expect(linea.getByRole('link').first()).toBeVisible();
+      await expect(barra).toBeHidden();
+    } else await expect(linea).toBeHidden();
+    await page.locator('#prestamos').scrollIntoViewIfNeeded();
+    await expect(barra).toBeInViewport();
+    const caja = await barra.boundingBox();
+    if (escritorio) expect(caja!.y).toBe(0);
+    else expect(Math.round(caja!.y + caja!.height)).toBe(alto);
+    await expect(boton).toHaveAttribute('aria-expanded', 'false');
+    expect((await boton.boundingBox())?.height ?? 0).toBeGreaterThanOrEqual(44);
+    await boton.click();
+    await expect(barra.getByRole('link').first()).toBeInViewport();
+    await page.keyboard.press('Escape');
+    await expect(barra.getByRole('link')).toHaveCount(0);
+    await expect(boton).toBeFocused();
     await sinDesborde(page);
   });
 
