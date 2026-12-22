@@ -50,11 +50,12 @@ test('«Fuentes»: el índice de organismos abre el desplegable y lleva hasta é
 }) => {
   await page.goto(url('/fuentes'));
   await esperarPagina(page);
-  const indice = await abrirIndice(page, 'Organismos');
-  const enlaces = indice.getByRole('link');
+  const enlaces = (await abrirIndice(page, 'Organismos')).getByRole('link');
   const n = await enlaces.count();
   expect(n).toBeGreaterThan(3);
   for (const i of [n > 5 ? 5 : 1, n - 2]) {
+    // La lista de la barra se cierra al elegir un organismo (fase UX7).
+    await abrirIndice(page, 'Organismos');
     const enlace = enlaces.nth(i);
     const destino = (await enlace.getAttribute('href')) ?? '';
     await enlace.click();

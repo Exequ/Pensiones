@@ -12,7 +12,7 @@ import {
 import { ESQUEMAS } from '../src/modules/como-se-calcula/esquemas.ts';
 import { RUTAS_NAVEGACION } from '../src/modules/navegacion.ts';
 import { finalDePagina } from '../src/modules/relacionadas.ts';
-import { barraIndice, esperarPagina, url, vigilar } from './utilidades.ts';
+import { abrirIndice, barraIndice, esperarPagina, url, vigilar } from './utilidades.ts';
 
 const CON_PESTANAS = '/como-se-calcula';
 const pestana = (page: Page, nombre: string) => page.getByRole('tab', { name: nombre });
@@ -137,6 +137,8 @@ test.describe('desplegables y final de página', () => {
   });
 
   test('la barra del índice no tapa lo que recibe el foco', async ({ page }) => {
+    // Sin desplazamiento suave, para medir donde queda y no a mitad de camino.
+    await page.emulateMedia({ reducedMotion: 'reduce' });
     await abrir(page, '/hucha');
     await page.locator('#prestamos').scrollIntoViewIfNeeded();
     const tapados = await page.evaluate(async () => {
@@ -157,4 +159,33 @@ test.describe('desplegables y final de página', () => {
     });
     expect(tapados).toEqual([]);
   });
+});
+
+test('el destino de un enlace sigue a la vista si lo que tiene encima crece después', async ({
+  page,
+}) => {
+  await abrir(page, '/metodologia');
+  const enlaces = (await abrirIndice(page)).getByRole('link');
+  // Sin el anclaje del navegador, para que el resultado no dependa de él.
+  await page.addStyleTag({ content: 'html { overflow-anchor: none; }' });
+  const crecer = () =>
+    page.evaluate(() => {
+      const bloque = document.createElement('div');
+      bloque.style.height = '1500px';
+      document.querySelector('main')?.prepend(bloque);
+    });
+  await page.evaluate(() => {
+    window.addEventListener('scrollend', () => (document.body.dataset['quieta'] = 'si'));
+  });
+  const texto = (await enlaces.nth(3).textContent()) ?? '';
+  await enlaces.nth(3).click();
+  await expect(page.locator('body')).toHaveAttribute('data-quieta', 'si');
+  const titulo = page.getByRole('heading', { level: 2, name: texto, exact: true });
+  await crecer();
+  await expect(titulo).toBeInViewport();
+  // Cuando el lector se mueve, la página ya no se recoloca.
+  await page.mouse.wheel(0, 10);
+  await page.evaluate(() => new Promise((listo) => setTimeout(listo, 300)));
+  await crecer();
+  await expect(titulo).not.toBeInViewport();
 });

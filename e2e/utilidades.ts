@@ -206,6 +206,18 @@ export async function abrirDesplegablesYTablas(page: Page): Promise<void> {
     ))
       b.click();
   });
+  // Al abrirse, cada tabla mide si desborda y, si es así, admite el foco (`useDesbordaHorizontal`): en
+  // una página larga tarda unos fotogramas.
+  await expect
+    .poll(() =>
+      page.evaluate(
+        () =>
+          [...document.querySelectorAll<HTMLElement>('.tabla-datos-desplazable')].filter(
+            (t) => t.checkVisibility() && t.scrollWidth > t.clientWidth + 1 && t.tabIndex !== 0,
+          ).length,
+      ),
+    )
+    .toBe(0);
 }
 
 /** Comprueba la fila de botones de un gráfico: tabla, «Cómo leerlo», fuente y «Ampliar». */

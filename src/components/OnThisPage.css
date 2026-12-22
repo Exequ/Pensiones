@@ -83,6 +83,14 @@
   font-size: var(--texto-etiqueta-s);
 }
 
+.indice-barra-parada {
+  padding: 0;
+  border: 0;
+  border-radius: var(--radio);
+  background: none;
+  cursor: pointer;
+}
+
 @media (width >= 960px) {
   .indice-pagina {
     display: grid;
@@ -315,11 +323,6 @@
     flex: 0 1 5rem;
     min-width: var(--objetivo-tactil);
     height: 3.5rem;
-    padding: 0;
-    border: 0;
-    border-radius: var(--radio);
-    background: none;
-    cursor: pointer;
   }
 
   .indice-barra-parada::before {
