@@ -6662,12 +6662,14 @@
     },
     {
       "id": "web-mitos-rv-jubilados-conclusion",
-      "texto": "En promedio, sí. Contando solo la parte de la cotización que corresponde a la jubilación, Devesa et al. (2025) obtienen 1,44 euros cobrados por cada euro cotizado con 10.498 altas de jubilación de 2023, sin complementos a mínimos y con el mismo descuento real para lo cotizado y lo cobrado (2,24 %); con complementos a mínimos y el mismo descuento, 1,54. Según el cálculo de la web (modelo M7), quien nació en 1961 y se jubila en 2026 a los 65 años con carrera completa cobrará entre 1,32 y 1,81, en valor actual al 2 % real, según su base y su sexo, y entre 0,82 y 1,12 si se cuenta todo el tipo de contingencias comunes.",
+      "texto": "En promedio, sí. Contando solo la parte de la cotización que corresponde a la jubilación, Devesa et al. (2025) obtienen 1,44 euros cobrados por cada euro cotizado con 10.498 altas de jubilación de 2023, sin complementos a mínimos y con el mismo descuento real para lo cotizado y lo cobrado (2,24 %); con complementos a mínimos y el mismo descuento, 1,54; sin complementos, con las pensiones descontadas al 1,23 % y las cotizaciones al 2,24 %, 1,61. Según el cálculo de la web (modelo M7), quien nació en 1961 y se jubila en 2026 a los 65 años con carrera completa cobrará entre 1,32 y 1,81, en valor actual al 2 % real, según su base y su sexo, y entre 0,82 y 1,12 si se cuenta todo el tipo de contingencias comunes.",
       "ubicacion": "Página «Mitos y realidades»: afirmación 4 (lo cotizado frente a lo cobrado), conclusión de la tarjeta (fase RV)",
       "datos": [
         "proyecciones/m7-resumen.json#m7-resumen",
         "sistema/fdea-devesa-2025.json#fdea-contributivo-altas-2023-mismo-tipo",
         "sistema/fdea-devesa-2025.json#fdea-altas-2023-mismo-tipo",
+        "sistema/fdea-devesa-2025.json#fdea-contributivo-altas-2023",
+        "sistema/fdea-devesa-2025.json#tipo-descuento-pensiones-tabla-4",
         "sistema/fdea-devesa-2025.json#tipo-descuento-cotizaciones",
         "sistema/fdea-devesa-2025.json#altas-jubilacion-2023-muestra"
       ],
@@ -10834,7 +10836,7 @@
     },
     {
       "id": "web-mitos-rm2-cotizantes-necesaria",
-      "texto": "Para que las cotizaciones que dan derecho a prestaciones pagaran todas las prestaciones contributivas de la Seguridad Social (pensiones, incapacidad temporal y otras, sin Clases Pasivas), en 2025 habrían hecho falta 2,76 afiliados por pensionista; hubo 2,29, con la media anual de afiliados (cálculo de la web: prestaciones, 206.310 millones de euros, entre la cotización anual media por afiliado sin MEI ni cese de actividad, 7.926 euros, y entre los 9.438.579 pensionistas de diciembre). Las cotizaciones cubren así el 83,1 % de ese gasto. Si pagaran además el complemento a mínimos harían falta 2,87; con todas las cotizaciones sociales frente a ese gasto con el complemento a mínimos y la prestación por cese de actividad, 2,79.",
+      "texto": "Para que las cotizaciones sin MEI ni cese de actividad pagaran todas las prestaciones contributivas de la Seguridad Social (pensiones, incapacidad temporal y otras, sin Clases Pasivas), en 2025 habrían hecho falta 2,76 afiliados por pensionista; hubo 2,29, con la media anual de afiliados (cálculo de la web: prestaciones, 206.310 millones de euros, entre la cotización anual media por afiliado sin MEI ni cese de actividad, 7.926 euros, y entre los 9.438.579 pensionistas de diciembre). Las cotizaciones cubren así el 83,1 % de ese gasto. Si pagaran además el complemento a mínimos harían falta 2,87; con todas las cotizaciones sociales frente a ese gasto con el complemento a mínimos y la prestación por cese de actividad, 2,79.",
       "ubicacion": "Página «Mitos y realidades»: afirmación 3 (cotizantes por pensionista), conclusión y desplegable «Cómo se calcula» (fases RM2, RM2b y RA5b)",
       "datos": [
         "sistema/deficit-presupuestario-seguridad-social.json#obligaciones-no-financieras",
@@ -10911,7 +10913,7 @@
     },
     {
       "id": "web-mitos-rm2b-brecha-contributiva",
-      "texto": "Sí: las cotizaciones no alcanzan para pagar las prestaciones contributivas. En 2025, la brecha contributiva, el gasto en prestaciones contributivas menos las cotizaciones que dan derecho a ellas, es de 57.506 millones de euros al año, el 3,40 % del PIB (cálculo de la web, con las pensiones de Clases Pasivas). Gasto contributivo: 229.694 millones de euros (pensiones contributivas de la Seguridad Social sin el complemento a mínimos, 182.514; pensiones de Clases Pasivas, 23.384; incapacidad temporal, 18.385; resto de prestaciones contributivas sin cese de actividad, 5.411). Ingresos contributivos: 172.188 millones de euros (cotizaciones de la Seguridad Social sin MEI ni cese de actividad, 171.480; cuota de derechos pasivos, 709).",
+      "texto": "Sí: las cotizaciones no alcanzan para pagar las prestaciones contributivas. En 2025, la brecha contributiva, el gasto en prestaciones contributivas menos las cotizaciones sin MEI ni cese de actividad, es de 57.506 millones de euros al año, el 3,40 % del PIB (cálculo de la web, con las pensiones de Clases Pasivas). Gasto contributivo: 229.694 millones de euros (pensiones contributivas de la Seguridad Social sin el complemento a mínimos, 182.514; pensiones de Clases Pasivas, 23.384; incapacidad temporal, 18.385; resto de prestaciones contributivas sin cese de actividad, 5.411). Ingresos contributivos: 172.188 millones de euros (cotizaciones de la Seguridad Social sin MEI ni cese de actividad, 171.480; cuota de derechos pasivos, 709).",
       "ubicacion": "Página «Mitos y realidades»: afirmación 5 (déficit), conclusión y tabla «Brecha contributiva de 2025» (fase RM2b)",
       "datos": [
         "sistema/deficit-presupuestario-seguridad-social.json#obligaciones-no-financieras",
@@ -11378,7 +11380,7 @@
     },
     {
       "id": "web-portada-rm-proyeccion",
-      "texto": "5,34 puntos del PIB más en 2050 que en 2025: lo que la proyección de la web, con la ley actual, añade a la diferencia entre las prestaciones contributivas de la Seguridad Social y las cotizaciones que las pagan, sin Clases Pasivas (cálculo de la web, modelo M4). La diferencia es la de la primera cifra sin Clases Pasivas, que M4 no proyecta: las cotizaciones que dan derecho a prestaciones, sin la del MEI ni la de cese de actividad, menos las pensiones, la incapacidad temporal y las demás prestaciones contributivas de la Seguridad Social. Pasa del 2,06 % del PIB en 2025 al 7,40 % en 2050 (con el PIB aproximado del modelo). Escenario base: salarios reales que crecen un 1 % al año y precios un 2 %.",
+      "texto": "5,34 puntos del PIB más en 2050 que en 2025: lo que la proyección de la web, con la ley actual, añade a la diferencia entre las prestaciones contributivas de la Seguridad Social y las cotizaciones que las pagan, sin Clases Pasivas (cálculo de la web, modelo M4). La diferencia es la de la primera cifra sin Clases Pasivas, que M4 no proyecta: las cotizaciones sin MEI ni cese de actividad menos las pensiones, la incapacidad temporal y las demás prestaciones contributivas de la Seguridad Social. También quedan fuera las prestaciones no contributivas y los complementos a mínimos. Pasa del 2,06 % del PIB en 2025 al 7,40 % en 2050 (con el PIB aproximado del modelo). Escenario base: salarios reales que crecen un 1 % al año y precios un 2 %.",
       "ubicacion": "Portada: bloque «Lo esencial» (fases RM y RM3): cuarta cifra y desplegable «Por qué lo decimos» (Hipótesis de la proyección)",
       "datos": ["proyecciones/m4-escenarios.json#m4-escenarios"],
       "fuentes": [
@@ -11395,7 +11397,7 @@
     },
     {
       "id": "web-portada-rm-conclusion",
-      "texto": "Conclusión de la web: con la ley actual, el sistema no se paga con sus cotizaciones: en 2025 cubren el 75,0 % del gasto contributivo. Según la proyección de la web, la diferencia entre las prestaciones contributivas de la Seguridad Social y las cotizaciones que las pagan, sin Clases Pasivas, aumenta 5,34 puntos del PIB hasta 2050. Cubrirla exige más cotizaciones u otros ingresos, menos gasto en prestaciones o más dinero del Estado. Criterio: el sistema se paga con sus cotizaciones si las que dan derecho a prestaciones alcanzan para el gasto en prestaciones contributivas del mismo año.",
+      "texto": "Conclusión de la web: con la ley actual, el sistema no se paga con sus cotizaciones: en 2025 cubren el 75,0 % del gasto contributivo. Según la proyección de la web, la diferencia entre las prestaciones contributivas de la Seguridad Social y las cotizaciones que las pagan, sin Clases Pasivas, aumenta 5,34 puntos del PIB hasta 2050. Cubrirla exige más cotizaciones u otros ingresos, menos gasto en prestaciones o más dinero del Estado. Criterio: el sistema se paga con sus cotizaciones si las cotizaciones sin el Mecanismo de Equidad Intergeneracional (MEI) ni el cese de actividad alcanzan para el gasto en prestaciones contributivas del mismo año.",
       "ubicacion": "Portada: bloque «Lo esencial» (fase RM): conclusión",
       "datos": [
         "sistema/clases-pasivas-estado.json#pensiones-clases-pasivas-2025",
@@ -12595,6 +12597,59 @@
       "revisionActuarial": "revisada",
       "respuestaActuarial": "Consulta del 22-12-2026, punto 2. Apartado 2.1",
       "notas": "El art. 205.1.b TRLGSS excluye las pagas extraordinarias solo en la jubilación; las reglas de la incapacidad y de la supervivencia no las excluyen. La jurisprudencia que lo confirma no se ha podido descargar (docs/PENDIENTE_DATOS.md), por lo que la afirmación queda pendiente y la página no cita ninguna sentencia."
+    },
+    {
+      "id": "web-tu-pension-autonomos-exentos-porcentaje",
+      "texto": "Los meses en alta sin obligación de cotizar desde la edad ordinaria no cuentan para el porcentaje por años cotizados ni para el periodo mínimo de los autónomos: el porcentaje depende solo de los años de cotización efectiva (art. 322 del texto refundido de la Ley General de la Seguridad Social) y la base que la ley da a esos meses es para la base reguladora (art. 320.2).",
+      "ubicacion": "Página «Calcula tu pensión», régimen de autónomos (Fase RA6)",
+      "datos": [
+        "parametros/reta-jubilacion-reglas.json#exencion-edad-ordinaria-desde-anio",
+        "parametros/reta-jubilacion-reglas.json#bases-exentas-promedio-anio-anterior"
+      ],
+      "fuentes": [
+        {
+          "title": "Real Decreto Legislativo 8/2015, texto refundido de la Ley General de la Seguridad Social (texto consolidado con todas las versiones de cada precepto, última actualización publicada el 21/10/2026)",
+          "publisher": "Boletín Oficial del Estado (BOE)",
+          "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2015-11724"
+        }
+      ],
+      "fetchedAt": "2026-12-22",
+      "estado": "verificada"
+    },
+    {
+      "id": "web-tu-pension-autonomos-exentos-demora",
+      "texto": "El cálculo de la web cuenta los meses en alta sin obligación de cotizar desde la edad ordinaria para el complemento por demora de los autónomos (art. 210.2 del texto refundido de la Ley General de la Seguridad Social) y dice junto al resultado cuánto sería si la Seguridad Social no los cuenta.",
+      "ubicacion": "Página «Calcula tu pensión», régimen de autónomos (Fase RA6)",
+      "datos": ["parametros/reta-jubilacion-reglas.json#exencion-edad-ordinaria-desde-anio"],
+      "fuentes": [
+        {
+          "title": "Real Decreto Legislativo 8/2015, texto refundido de la Ley General de la Seguridad Social (texto consolidado con todas las versiones de cada precepto, última actualización publicada el 21/10/2026)",
+          "publisher": "Boletín Oficial del Estado (BOE)",
+          "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2015-11724"
+        }
+      ],
+      "fetchedAt": "2026-12-22",
+      "estado": "pendiente",
+      "preguntaActuarial": "¿Los meses en alta exentos de cotizar desde la edad ordinaria (art. 311) cuentan para el complemento por demora de los autónomos (art. 210.2)? Falta un criterio oficial."
+    },
+    {
+      "id": "web-tu-pension-autonomos-dos-anios",
+      "texto": "Quien se jubila como autónomo en alta y sin obligación de cotizar cuenta los dos años cotizados que se exigen dentro de los últimos quince hacia atrás desde que cesó esa obligación (art. 205.1.b, párrafo segundo, del texto refundido de la Ley General de la Seguridad Social).",
+      "ubicacion": "Página «Calcula tu pensión», régimen de autónomos (Fase RA6)",
+      "datos": [
+        "parametros/reta-jubilacion-reglas.json#periodo-previo-desde-fin-obligacion",
+        "parametros/jubilacion-periodo-previo.json#2013-meses-minimos",
+        "parametros/jubilacion-periodo-previo.json#2013-ventana-meses"
+      ],
+      "fuentes": [
+        {
+          "title": "Real Decreto Legislativo 8/2015, texto refundido de la Ley General de la Seguridad Social (texto consolidado con todas las versiones de cada precepto, última actualización publicada el 21/10/2026)",
+          "publisher": "Boletín Oficial del Estado (BOE)",
+          "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2015-11724"
+        }
+      ],
+      "fetchedAt": "2026-12-22",
+      "estado": "verificada"
     }
   ]
 }

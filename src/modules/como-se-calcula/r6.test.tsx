@@ -135,8 +135,8 @@ describe('citas fuera del cuerpo y de las tablas', () => {
   it('las interpretaciones no llevan artículos en el cuerpo', () => {
     const { container } = pintar();
     const lecturas = container.querySelectorAll('.como-lectura');
-    // Fase RA5: solo las interpretaciones de la jubilación con aviso.
-    expect(lecturas.length).toBe(3);
+    // Fases RA5 y RA6: solo las interpretaciones de la jubilación con aviso.
+    expect(lecturas.length).toBe(4);
     for (const l of lecturas) expect(l.textContent).not.toMatch(CITA_VISIBLE);
   });
 });

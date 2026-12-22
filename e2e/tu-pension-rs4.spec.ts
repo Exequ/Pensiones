@@ -68,6 +68,26 @@ test.describe('Calcula tu pensión · autónomos (RS4)', () => {
     await expect(enlace).toHaveValue(/fca=2025-04/);
   });
 
+  test('la demorada de los autónomos dice cuánto sería sin contar los meses exentos (RA6)', async ({
+    page,
+  }) => {
+    // Caso de oro 21: 40 años cotizados y dos en alta y exento.
+    const caso =
+      'v=1&nac=1959-01&jub=2026-01&edad=67-0&dop=p&sex=h&car=t&ipc=2' +
+      '&tr=1984-01:2022-12:1000~2023-01:2025-12:2000';
+    const aviso = page.getByText('Si la Seguridad Social no cuenta estos meses para la demora');
+    await page.goto(url(`/tu-pension?${caso}&reg=a&mod=dem`));
+    await esperarPagina(page);
+    await expect(aviso).toBeVisible();
+    await expect(aviso).toContainText(/serían [\d.]+,\d{2}\s€ al mes\./);
+    await sinDesborde(page);
+    // El Régimen General no lleva el aviso.
+    await regimen(page, 'Régimen General').check();
+    await calcular(page);
+    await expect(page.locator('.tp-cifras dd').first()).toBeVisible();
+    await expect(aviso).toHaveCount(0);
+  });
+
   test('la anticipada voluntaria y la demorada se comparan con la ordinaria', async ({ page }) => {
     for (const [mod, titulo] of [
       ['mod=av&edad=64-0', 'Jubilación anticipada voluntaria'],

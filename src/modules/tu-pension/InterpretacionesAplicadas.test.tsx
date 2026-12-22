@@ -185,7 +185,7 @@ describe('interpretaciones que cambian el importe (fases RV3 y RA5)', () => {
       const f: FormularioTuPension = { ...CASO_21, demoraOpcion: 'tanto-alzado' };
       expect(sinDemora(f)).toBeCloseTo(pensionMensual(f), 6);
       expect(texto(f).texto).toContain(
-        plano(`serían ${euros(sinDemora(f))} al mes, con un pago único de ${euros(0)}.`),
+        plano(`serían ${euros(sinDemora(f))} al mes, sin pago único.`),
       );
     });
 

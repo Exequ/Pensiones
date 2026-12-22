@@ -10,11 +10,13 @@ const euros = (v: number): string => formatearEuros(v, { decimales: 2 });
 
 /** Lo que se cobraría por la demora aparte de la pensión, si cambia. */
 function demora(o: InterpretacionAplicada['otras'][number]): string {
-  const partes = [
-    ...(o.pagoUnico === undefined ? [] : [`un pago único de ${euros(o.pagoUnico)}`]),
-    ...(o.cantidadAnual === undefined ? [] : [`una cantidad anual de ${euros(o.cantidadAnual)}`]),
-  ];
-  return partes.length === 0 ? '' : `, con ${partes.join(' y ')}`;
+  const parte = (nombre: string, articulo: string, v: number | undefined): string =>
+    v === undefined
+      ? ''
+      : v === 0
+        ? `, sin ${nombre}`
+        : `, con ${articulo} ${nombre} de ${euros(v)}`;
+  return parte('pago único', 'un', o.pagoUnico) + parte('cantidad anual', 'una', o.cantidadAnual);
 }
 
 /**
