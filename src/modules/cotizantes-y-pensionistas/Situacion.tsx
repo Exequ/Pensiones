@@ -1,3 +1,5 @@
+import { titularEdadYSexo } from '../../engine/titulares';
+import { GraficoPiramide } from '../historico/GraficoPiramide';
 import { useMemo, useState } from 'react';
 import { DataTable } from '../../components/DataTable';
 import { SegmentedPills } from '../../components/SegmentedPills';
@@ -39,11 +41,11 @@ export function Situacion() {
   );
   const etiquetasEdad = useMemo(() => grupos.map(etiquetaEdad), [grupos]);
 
-  const porEdad = (campo: 'numero' | 'pensionMedia'): SerieGrafico[] =>
-    SEXOS.map((s, i) => ({
+  const porEdad = (campo: 'pensionMedia'): SerieGrafico[] =>
+    SEXOS.map((s) => ({
       clave: s.clave,
       etiqueta: s.etiqueta,
-      color: i,
+      color: s.clave === 'mujeres' ? 'pensiones' : 'pensiones-medio',
       puntos: grupos.flatMap((g, indice) => {
         const fila = d.edad.filas.find(
           (f) => f.grupoEdad === g && f.clase === clase && f.sexo === s.clave,
@@ -52,8 +54,30 @@ export function Situacion() {
         return valor === null || valor === undefined ? [] : [{ anio: indice, valor }];
       }),
     }));
-  const numeroPorEdad = porEdad('numero');
+  const numeroDe = (sexo: string) =>
+    grupos.map(
+      (g) =>
+        d.edad.filas.find((f) => f.grupoEdad === g && f.clase === clase && f.sexo === sexo)
+          ?.numero ?? null,
+    );
+  const numeroHombres = numeroDe('hombres');
+  const numeroMujeres = numeroDe('mujeres');
+  const ceroSiFalta = (v: readonly (number | null)[]) => v.map((x) => x ?? 0);
   const mediaPorEdad = porEdad('pensionMedia');
+
+  // La pensión media se compara solo en los grupos de edad con dato de los dos sexos.
+  const [mediaHombres, mediaMujeres] = mediaPorEdad.map((s) => s.puntos);
+  const conDosSexos = (mediaHombres ?? []).flatMap((h) => {
+    const m = mediaMujeres?.find((p) => p.anio === h.anio);
+    return m === undefined ? [] : [{ indice: h.anio, h: h.valor, m: m.valor }];
+  });
+  const titularMedia = titularEdadYSexo(
+    conDosSexos.map((x) => x.h),
+    conDosSexos.map((x) => x.m),
+    conDosSexos.map((x) => inicioDeGrupo(grupos[x.indice] ?? '')),
+    (mayor, menor) =>
+      `la pensión media de ${mayor === 'mujeres' ? 'las mujeres' : 'los hombres'} es mayor que la de ${menor === 'mujeres' ? 'las mujeres' : 'los hombres'}`,
+  );
 
   const totalClase = (sexo: string) =>
     d.edad.filas.find((f) => f.grupoEdad === 'total' && f.clase === clase && f.sexo === sexo);
@@ -69,19 +93,16 @@ export function Situacion() {
     ],
     [d],
   );
-  const afiliadosPorEdad: SerieGrafico[] = SEXOS.map((s, i) => ({
-    clave: s.clave,
-    etiqueta: s.etiqueta,
-    color: i,
-    puntos: tramos.flatMap((t, indice) => {
-      const fila = d.afiliadosEdad.filas.find(
-        (f) => f.anio === ultimoAnioAfiliados && f.sexo === s.clave && f.tramo === t,
-      );
-      return fila?.afiliados === null || fila === undefined
-        ? []
-        : [{ anio: indice, valor: fila.afiliados }];
-    }),
-  }));
+  const etiquetasTramo = useMemo(() => tramos.map(etiquetaTramoAfiliados), [tramos]);
+  const afiliadosDe = (sexo: string) =>
+    tramos.map(
+      (t) =>
+        d.afiliadosEdad.filas.find(
+          (f) => f.anio === ultimoAnioAfiliados && f.sexo === sexo && f.tramo === t,
+        )?.afiliados ?? null,
+    );
+  const afiliadosHombres = afiliadosDe('hombres');
+  const afiliadosMujeres = afiliadosDe('mujeres');
 
   // Cuadro por clase y sexo del último año de las series anuales.
   const filasCuadro = CLASES_PENSION.map((c) => {
@@ -122,16 +143,22 @@ export function Situacion() {
         />
       </div>
 
-      <GraficoSeries
+      <GraficoPiramide
         titulo={`Pensiones en vigor por grupo de edad y sexo: ${(ETIQUETA_CLASE[clase] ?? clase).toLowerCase()}`}
+        titular={titularEdadYSexo(
+          ceroSiFalta(numeroHombres),
+          ceroSiFalta(numeroMujeres),
+          grupos.map(inicioDeGrupo),
+          (mayor, menor) => `hay más pensiones de ${mayor} que de ${menor}`,
+        )}
+        tipos={['observado']}
         descripcion={`Número de pensiones en vigor a principios de ${mesTexto}, por grupo de edad quinquenal de la persona pensionista. Unidad: miles de pensiones.`}
-        series={numeroPorEdad}
-        etiquetasX={etiquetasEdad}
-        tituloX="Grupo de edad"
+        grupos={etiquetasEdad}
+        tituloGrupo="Grupo de edad"
+        hombres={{ valores: numeroHombres, color: 'pensiones-medio' }}
+        mujeres={{ valores: numeroMujeres, color: 'pensiones' }}
         unidadEje="Miles de pensiones"
         divisorEje={1000}
-        decimalesEje={1}
-        incluirCero
         fuentes={d.edad.dato}
         nota="No se representan las pensiones cuyo grupo de edad no consta."
         comoLeerlo={
@@ -142,7 +169,7 @@ export function Situacion() {
               {cuota === null
                 ? ''
                 : ` (las mujeres son el ${puntosAPorcentaje(cuota * 100)} del total de hombres y mujeres)`}
-              . Cada punto es el número de pensiones en un tramo de edad.
+              . Cada barra es el número de pensiones en un tramo de edad.
             </p>
             <p>
               Una pensión pertenece a la persona que la cobra, no a quien cotizó: en viudedad y
@@ -155,6 +182,8 @@ export function Situacion() {
 
       <GraficoSeries
         titulo={`Pensión media por grupo de edad y sexo: ${(ETIQUETA_CLASE[clase] ?? clase).toLowerCase()}`}
+        titular={titularMedia}
+        tipos={['observado']}
         descripcion={`Pensión media mensual de las pensiones en vigor a principios de ${mesTexto}. Unidad: euros al mes.`}
         series={mediaPorEdad}
         etiquetasX={etiquetasEdad}
@@ -178,21 +207,28 @@ export function Situacion() {
         }
       />
 
-      <GraficoSeries
+      <GraficoPiramide
         titulo="Afiliados en alta por tramo de edad y sexo"
+        titular={titularEdadYSexo(
+          ceroSiFalta(afiliadosHombres),
+          ceroSiFalta(afiliadosMujeres),
+          tramos.map((t) => Number(/\d+/.exec(t)?.[0] ?? 0)),
+          (mayor, menor) => `hay más ${mayor} que ${menor} en alta`,
+        )}
+        tipos={['observado']}
         descripcion={`Afiliados medios de diciembre de ${ultimoAnioAfiliados} por tramo de edad. Unidad: miles de afiliados.`}
-        series={afiliadosPorEdad}
-        etiquetasX={tramos.map(etiquetaTramoAfiliados)}
-        tituloX="Tramo de edad"
+        grupos={etiquetasTramo}
+        tituloGrupo="Tramo de edad"
+        hombres={{ valores: afiliadosHombres, color: 'cotizaciones-medio' }}
+        mujeres={{ valores: afiliadosMujeres, color: 'cotizaciones' }}
         unidadEje="Miles de afiliados"
         divisorEje={1000}
-        incluirCero
         fuentes={d.afiliadosEdad.dato}
         nota="Hay un número pequeño de afiliados sin sexo o sin tramo de edad que no se representa: la suma por sexo o por tramo no coincide exactamente con el total."
         comoLeerlo={
           <>
             <p>
-              Cada punto es el número de personas afiliadas en alta de un tramo de edad y sexo. Es
+              Cada barra es el número de personas afiliadas en alta de un tramo de edad y sexo. Es
               la otra cara de la relación entre afiliados y pensiones: muestra por edades a quienes
               cotizan, aunque las fechas de las dos distribuciones no coinciden.
             </p>

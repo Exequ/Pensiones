@@ -1,3 +1,4 @@
+import type { LecturaGrafico } from '../../components/lecturaGrafico';
 import * as Plot from '@observablehq/plot';
 import { useMemo } from 'react';
 import { Chart } from '../../components/Chart';
@@ -110,8 +111,8 @@ function TarjetaEjemplo({
     // ni salirse del lienzo, sea cual sea el alto del gráfico.
     const bandas = ['etiqueta-cotizado', 'barra-cotizado', 'etiqueta-cobrado', 'barra-cobrado'];
     const barras = [
-      { banda: 'barra-cotizado', valor: e.cotizado, relleno: token('cat-2') },
-      { banda: 'barra-cobrado', valor: e.cobrado, relleno: token('cat-1') },
+      { banda: 'barra-cotizado', valor: e.cotizado, relleno: token('cotizaciones') },
+      { banda: 'barra-cobrado', valor: e.cobrado, relleno: token('pensiones') },
     ];
     const etiquetas = [
       { banda: 'etiqueta-cotizado', corta: 'Cotizado', larga: cotizadoLargo, valor: e.cotizado },
@@ -149,10 +150,37 @@ function TarjetaEjemplo({
     };
   }, [e.cotizado, e.cobrado, maximo, cotizadoLargo, cobradoLargo]);
 
+  const lectura = useMemo<LecturaGrafico>(
+    () => ({
+      eje: 'y',
+      unidad: `Euros en valor actual, al ${tipo} real`,
+      posiciones: [
+        {
+          rotulo: 'Pensiones esperadas',
+          desde: 'barra-cobrado',
+          valores: [
+            { etiqueta: 'Valor actual', texto: euros(e.cobrado), color: token('pensiones') },
+          ],
+        },
+        {
+          rotulo: 'Cotizado',
+          desde: 'barra-cotizado',
+          valores: [
+            { etiqueta: 'Valor actual', texto: euros(e.cotizado), color: token('cotizaciones') },
+          ],
+        },
+      ],
+    }),
+    [e.cobrado, e.cotizado, tipo],
+  );
+
   return (
     <div className="cc-ejemplo">
       <Chart
         titulo={titulo}
+        titular={`Se esperan cobrar ${euros(e.cobrado)} por ${euros(e.cotizado)} cotizados, en valor actual`}
+        tipos={['proyeccion']}
+        lectura={lectura}
         descripcion={`Valores actuales en la fecha de jubilación con un interés real del ${tipo}; las pensiones, ponderadas por la probabilidad de seguir con vida cada año`}
         alto={210}
         opciones={opciones}

@@ -1,0 +1,33 @@
+.relacion-personas {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px 48px;
+  margin: 16px 0 8px;
+  padding: 0;
+  list-style: none;
+}
+
+.relacion-personas p {
+  margin: 0;
+}
+
+.relacion-personas svg {
+  display: block;
+  margin: 6px 0;
+}
+
+.relacion-personas-rotulo {
+  font-size: var(--texto-menu);
+  font-weight: 700;
+}
+
+.relacion-personas-cifra {
+  font-size: var(--texto-menu);
+  font-variant-numeric: tabular-nums;
+}
+
+.relacion-personas-separador {
+  fill: none;
+  stroke: var(--color-filete);
+  stroke-width: 1;
+}

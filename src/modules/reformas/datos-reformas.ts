@@ -285,7 +285,7 @@ function serieDe(fichero: NombreParametro, etiqueta: string, clave: string): Ser
     .filter((d) => /^\d{4}$/.test(d.id) && typeof d.value === 'number')
     .map((d) => ({ anio: Number(d.id), valor: d.value as number }))
     .sort((a, b) => a.anio - b.anio);
-  return { clave, etiqueta, puntos };
+  return { clave, etiqueta, puntos, color: 'tinta' };
 }
 
 /**

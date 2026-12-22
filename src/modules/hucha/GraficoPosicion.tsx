@@ -1,13 +1,18 @@
 import * as Plot from '@observablehq/plot';
 import { useMemo, type ReactNode } from 'react';
-import { Chart } from '../../components/Chart';
+import { Chart, type ContextoGrafico } from '../../components/Chart';
+import { colorTrazo, type ColorSerie } from '../../components/coloresConcepto';
 import type { Columna } from '../../components/DataTable';
-import { CATEGORICOS, CATEGORICOS_TEXTO, token } from '../../components/estiloGrafico';
+import { token } from '../../components/estiloGrafico';
+import type { LecturaGrafico } from '../../components/lecturaGrafico';
 import type { Dato } from '../../engine/esquema-datos';
 import { formatearNumero } from '../../engine/formato';
-import { TRAZO_ANOTACION, tramoDelEje } from '../historico/grafico-series';
+import { TRAZO_ANOTACION } from '../historico/grafico-series';
+import { enUnidadDelEje, rotularSeries } from '../historico/marcas-grafico';
 
-const ALTO_ETIQUETA = 18;
+/** Importes en millones de euros y eje en miles de millones. */
+const DIVISOR = 1000;
+const UNIDAD = 'Miles de millones de euros';
 const SIN_RUPTURAS: readonly RupturaPosicion[] = [];
 /** Anchura del grupo de barras de un año, en años (el resto es hueco entre grupos). */
 const ANCHO_GRUPO = 0.84;
@@ -21,8 +26,8 @@ export interface ComponenteGrafico {
   readonly etiqueta: string;
   /** Cabecera de la columna de la tabla de datos. */
   readonly columnaTabla: string;
-  /** Índice del color categórico. */
-  readonly color: number;
+  /** Color del concepto. */
+  readonly color: ColorSerie;
 }
 
 export interface FilaGrafico {
@@ -35,6 +40,7 @@ export interface FilaGrafico {
 
 interface GraficoPosicionProps {
   readonly titulo: string;
+  readonly titular?: string | undefined;
   readonly descripcion: string;
   readonly componentes: readonly ComponenteGrafico[];
   /** Claves de los componentes que se dibujan (los demás solo figuran en la tabla). */
@@ -74,6 +80,7 @@ export interface RupturaPosicion {
  */
 export function GraficoPosicion({
   titulo,
+  titular,
   descripcion,
   componentes,
   activos,
@@ -109,9 +116,40 @@ export function GraficoPosicion({
     return { columnas, filas: datos };
   }, [filas, componentes, columnaResultado, columnaOrigen]);
 
+  const lectura = useMemo<LecturaGrafico>(
+    () => ({
+      unidad: UNIDAD,
+      posiciones: filas.map((f) => ({
+        rotulo: String(f.anio),
+        desde: f.anio - ANCHO_GRUPO / 2,
+        hasta: f.anio + ANCHO_GRUPO / 2,
+        valores: [
+          ...componentes
+            .filter((c) => activos.includes(c.clave))
+            .map((c) => ({
+              etiqueta: c.etiqueta,
+              texto: enUnidadDelEje(f.valores[c.clave] ?? 0, DIVISOR, 1),
+              color: colorTrazo(c.color),
+            })),
+          ...(f.resultado === null
+            ? []
+            : [
+                {
+                  etiqueta: etiquetaResultado,
+                  texto: enUnidadDelEje(f.resultado, DIVISOR, 1),
+                  color: token('tinta'),
+                  valor: f.resultado,
+                },
+              ]),
+        ],
+      })),
+    }),
+    [filas, componentes, activos, etiquetaResultado],
+  );
+
   const opciones = useMemo(
     () =>
-      ({ ancho }: { ancho: number }): Plot.PlotOptions => {
+      ({ ancho, alto: altoGrafico }: ContextoGrafico): Plot.PlotOptions => {
         const estrecho = ancho < 520;
         const mostrados = componentes.filter((c) => activos.includes(c.clave));
         const barras = filas.flatMap((f) =>
@@ -123,7 +161,7 @@ export function GraficoPosicion({
                 desde,
                 hasta: desde + ANCHO_GRUPO / componentes.length,
                 valor: f.valores[c.clave] ?? 0,
-                fill: CATEGORICOS[c.color] ?? token('tinta'),
+                fill: colorTrazo(c.color),
               },
             ];
           }),
@@ -132,46 +170,50 @@ export function GraficoPosicion({
           f.resultado === null ? [] : [{ anio: f.anio, valor: f.resultado }],
         );
         const valores = [...barras.map((b) => b.valor), ...resultados.map((s) => s.valor)];
-        const dominioY = tramoDelEje({
-          series: [valores.length === 0 ? [0] : valores],
-          apilado: false,
+        const margenIzquierdo = estrecho ? 56 : 68;
+        // Los componentes se mueven con el selector: su nombre y su último valor van siempre arriba.
+        const ultima = filas.at(-1);
+        const enTexto = (v: number) => enUnidadDelEje(v, DIVISOR, 1);
+        const { dominio: dominioY, marcas: etiquetas } = rotularSeries({
+          rotulos: [
+            ...mostrados.map((c) => ({
+              nombre: c.etiqueta,
+              ultimo: ultima === undefined ? '' : enTexto(ultima.valores[c.clave] ?? 0),
+              altura: 0,
+              color: c.color,
+              glifo: '■',
+            })),
+            {
+              nombre: mostrados.length === 0 ? etiquetaSinResultado : etiquetaResultado,
+              ultimo:
+                mostrados.length === 0 || ultima === undefined || ultima.resultado === null
+                  ? ''
+                  : enTexto(ultima.resultado),
+              altura: 0,
+              color: 'tinta' as const,
+              glifo: mostrados.length === 0 ? '' : '━',
+            },
+          ],
+          valores: [valores.length === 0 ? [0] : valores],
           incluirCero: true,
-          alturaReservadaPx: 10 + ALTO_ETIQUETA * (mostrados.length + 1),
-          alturaTotalPx: alto - 64,
+          ancho,
+          alto: altoGrafico,
+          margenIzquierdo,
+          alLado: false,
         });
-        const etiquetas = [
-          ...mostrados.map((c, i) =>
-            Plot.text([`■ ${c.etiqueta}`], {
-              frameAnchor: 'top-left',
-              dx: 6,
-              dy: 4 + i * ALTO_ETIQUETA,
-              fill: CATEGORICOS_TEXTO[c.color] ?? token('tinta'),
-              fontWeight: 600,
-              textAnchor: 'start',
-            }),
-          ),
-          Plot.text([mostrados.length === 0 ? etiquetaSinResultado : `━ ${etiquetaResultado}`], {
-            frameAnchor: 'top-left',
-            dx: 6,
-            dy: 4 + mostrados.length * ALTO_ETIQUETA,
-            fill: token('tinta'),
-            fontWeight: 600,
-            textAnchor: 'start',
-          }),
-        ];
         const anios = filas.map((f) => f.anio);
         const primero = Math.min(...anios);
         const ultimo = Math.max(...anios);
         const paso = estrecho ? 2 : 1;
         return {
-          marginLeft: estrecho ? 56 : 68,
+          marginLeft: margenIzquierdo,
           marginRight: 24,
           y: {
-            label: 'Miles de millones de euros',
+            label: UNIDAD,
             domain: dominioY,
             grid: true,
             ticks: 5,
-            tickFormat: (v: number) => formatearNumero(v / 1000, { maxDecimales: 0 }),
+            tickFormat: (v: number) => formatearNumero(v / DIVISOR, { maxDecimales: 0 }),
           },
           x: {
             type: 'linear',
@@ -227,12 +269,15 @@ export function GraficoPosicion({
           ],
         };
       },
-    [filas, componentes, activos, etiquetaResultado, etiquetaSinResultado, alto, rupturas],
+    [filas, componentes, activos, etiquetaResultado, etiquetaSinResultado, rupturas],
   );
 
   return (
     <Chart
       titulo={titulo}
+      titular={titular}
+      tipos={['observado', 'calculo']}
+      lectura={lectura}
       descripcion={descripcion}
       alto={alto}
       opciones={opciones}

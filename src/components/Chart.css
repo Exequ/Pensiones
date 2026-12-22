@@ -10,44 +10,26 @@
 .grafico-leyenda {
   display: grid;
   gap: var(--espacio-1);
-  /* Hueco para el botón «+» de la esquina superior derecha. */
-  padding-right: calc(var(--objetivo-tactil) + var(--espacio-3));
 }
 
-/* Botón «+» que abre el gráfico ampliado: siempre visible, también con teclado. */
-.grafico-ampliar {
-  position: absolute;
-  top: 0;
-  right: 0;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: var(--objetivo-tactil);
-  height: var(--objetivo-tactil);
-  padding: 0;
-  border: var(--grosor-filete) solid var(--color-principal);
-  border-radius: var(--radio);
-  background: var(--color-papel);
-  font-family: var(--fuente-texto);
-  font-size: var(--texto-h3);
-  font-weight: var(--peso-normal);
-  line-height: 1;
-  color: var(--color-tinta);
-  cursor: pointer;
-}
-
-.grafico-ampliar:hover {
-  color: var(--color-enlace);
-  border-color: var(--color-enlace);
-}
-
-.grafico-ampliar[aria-expanded='true'] {
-  background: var(--color-principal);
-  color: var(--color-papel);
+/* Titular: el resultado del gráfico (fase UX5). Debajo, el título técnico, que es el nombre del gráfico. */
+.grafico-titular,
+.grafico-titulo--solo {
+  font-family: var(--fuente-titulares);
+  font-size: var(--texto-cifra);
+  font-weight: var(--peso-fuerte);
+  line-height: var(--interlineado-h3);
+  text-wrap: balance;
+  color: var(--color-principal);
 }
 
 .grafico-titulo {
-  font-family: var(--fuente-titulares);
+  font-weight: var(--peso-semi);
+  line-height: var(--interlineado-etiqueta);
+  color: var(--color-tinta);
+}
+
+.grafico-titulo--solo {
   font-size: var(--texto-destacado);
   font-weight: var(--peso-fuerte);
   line-height: var(--interlineado-h3);
@@ -62,6 +44,7 @@
 }
 
 .grafico-lienzo {
+  position: relative;
   width: 100%;
   min-height: 1px;
   color: var(--color-tinta);
@@ -73,32 +56,164 @@
   height: auto;
 }
 
-.grafico-datos summary {
-  display: inline-flex;
-  align-items: center;
-  min-height: var(--objetivo-tactil);
-  font-family: var(--fuente-texto);
-  font-size: var(--texto-etiqueta-s);
-  color: var(--color-tinta-2);
-  text-decoration: underline;
-  text-decoration-thickness: var(--grosor-filete);
-  text-underline-offset: 0.18em;
-  cursor: pointer;
-}
-
-.grafico-datos summary:hover {
-  color: var(--color-enlace);
-}
-
-.grafico-datos[open] summary {
-  margin-bottom: var(--espacio-3);
-}
-
 .grafico-nota {
   font-family: var(--fuente-texto);
   font-size: var(--texto-etiqueta-s);
   line-height: var(--interlineado-etiqueta);
   color: var(--color-apagado);
+}
+
+/* Lectura punto a punto: capa sobre el gráfico para el ratón y el dedo, con un deslizador nativo sin
+   pintar para el teclado y el lector de pantalla. El dedo sigue desplazando la página en vertical. */
+.grafico-lectura {
+  position: absolute;
+  inset: 0;
+  touch-action: pan-y;
+}
+
+.grafico-lectura:focus-within {
+  outline: var(--grosor-foco) solid var(--color-acento);
+  outline-offset: var(--separacion-foco);
+}
+
+.grafico-recorrido {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.grafico-lienzo .grafico-marca {
+  position: absolute;
+  inset: 0;
+  overflow: visible;
+  pointer-events: none;
+}
+
+.grafico-marca-regla {
+  stroke: var(--color-tinta);
+  stroke-width: 1;
+}
+
+.grafico-marca-banda {
+  fill: none;
+  stroke: var(--color-tinta);
+  stroke-width: 1;
+}
+
+.grafico-marca-punto {
+  fill: var(--color-papel);
+  stroke-width: 3;
+}
+
+.grafico-aviso {
+  display: grid;
+  gap: var(--espacio-1);
+  padding: var(--espacio-2) var(--espacio-3);
+  border: var(--grosor-filete) solid var(--color-principal);
+  background: var(--color-papel);
+  font-family: var(--fuente-texto);
+  font-size: var(--texto-etiqueta-s);
+  line-height: var(--interlineado-etiqueta);
+  color: var(--color-tinta);
+}
+
+.grafico-aviso ul {
+  display: grid;
+  gap: var(--espacio-1);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.grafico-aviso li {
+  display: grid;
+  grid-template-columns: 0.625rem minmax(0, 1fr) auto;
+  gap: var(--espacio-2);
+  align-items: baseline;
+  margin: 0;
+}
+
+.grafico-aviso strong {
+  font-variant-numeric: lining-nums tabular-nums;
+}
+
+.grafico-aviso-titulo {
+  margin: 0;
+  font-weight: var(--peso-fuerte);
+}
+
+.grafico-aviso-unidad {
+  margin: 0;
+  color: var(--color-apagado);
+}
+
+.grafico-aviso .grafico-aviso-muestra {
+  width: 0.625rem;
+  height: 0.625rem;
+}
+
+/* Fila de botones, igual en todos los gráficos: abre una cosa cada vez, justo debajo. */
+.grafico-pie {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.grafico-botones {
+  display: flex;
+  border: var(--grosor-filete) solid var(--color-principal);
+}
+
+.grafico-boton {
+  flex: 1 1 auto;
+  min-width: var(--objetivo-tactil);
+  min-height: var(--objetivo-tactil);
+  padding: 0 var(--espacio-2);
+  border: 0;
+  border-left: var(--grosor-filete) solid var(--color-principal);
+  border-radius: var(--radio);
+  background: var(--color-papel);
+  font-family: var(--fuente-texto);
+  font-size: var(--texto-etiqueta);
+  font-weight: var(--peso-semi);
+  line-height: 1.2;
+  color: var(--color-principal);
+  cursor: pointer;
+}
+
+.grafico-boton:first-child {
+  border-left: 0;
+}
+
+.grafico-boton:hover {
+  background: var(--color-fondo-suave);
+}
+
+.grafico-boton[aria-expanded='true'] {
+  background: var(--color-principal);
+  color: var(--color-papel);
+}
+
+.grafico-panel {
+  min-width: 0;
+  padding: var(--espacio-4);
+  border: var(--grosor-filete) solid var(--color-principal);
+  border-top: 0;
+}
+
+.grafico-panel p {
+  margin: 0;
+}
+
+.grafico-panel ul {
+  padding-left: 1.25em;
+}
+
+.grafico-panel ul.fuentes-lista {
+  padding: 0;
 }
 
 /* Gráfico ampliado: diálogo modal casi a pantalla completa en escritorio y a pantalla completa en
@@ -140,13 +255,25 @@
   background: var(--color-papel);
 }
 
-.grafico-dialogo-titulo {
+.grafico-dialogo-titulos {
   flex: 1 1 auto;
   min-width: 0;
-  margin: 0;
-  padding-top: var(--espacio-3);
-  font-weight: var(--peso-semi);
+  padding-top: var(--espacio-2);
   overflow-wrap: anywhere;
+}
+
+.grafico-dialogo-titulo,
+.grafico-dialogo-titular {
+  margin: 0;
+  font-weight: var(--peso-semi);
+}
+
+.grafico-dialogo-titular {
+  font-family: var(--fuente-titulares);
+  font-size: var(--texto-destacado);
+  font-weight: var(--peso-fuerte);
+  line-height: var(--interlineado-h3);
+  color: var(--color-principal);
 }
 
 .grafico-dialogo-cerrar {

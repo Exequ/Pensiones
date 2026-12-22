@@ -1,3 +1,6 @@
+import { colorDeClase } from '../../components/coloresConcepto';
+import { cuotaUltimoAnio, superaDesde, titularCuota } from '../../engine/titulares';
+import { formatearPorcentaje } from '../../engine/formato';
 import { GraficoSeries, type SerieGrafico } from '../historico/GraficoSeries';
 import {
   diferencia,
@@ -46,12 +49,25 @@ export function Ejecucion({ unidad }: { unidad: Unidad }) {
       ['orfandad', ejecucion.orfandad],
       ['favor-familiares', ejecucion.favorFamiliares],
     ] as const
-  ).map(([clave, s], i) => ({
+  ).map(([clave, s]) => ({
     clave,
     etiqueta: ETIQUETA_CLASE[clave] ?? clave,
-    color: i,
+    color: colorDeClase(clave),
     puntos: s.puntos,
   }));
+  // Titulares: con importes o con su peso en el PIB, el resultado es el mismo.
+  const fuentesIngreso = [
+    ejecucion.cotizaciones.puntos,
+    presupuesto.transferenciasEstado.puntos,
+    resto,
+  ];
+  const pesoCotizaciones = cuotaUltimoAnio(ejecucion.cotizaciones.puntos, fuentesIngreso);
+  const pesoEstado = cuotaUltimoAnio(presupuesto.transferenciasEstado.puntos, fuentesIngreso);
+  const pct = (v: number) => formatearPorcentaje(v, { decimales: 0 });
+  const titularIngresos =
+    pesoCotizaciones === undefined || pesoEstado === undefined
+      ? undefined
+      : `Las cotizaciones son el ${pct(pesoCotizaciones.fraccion)} de los ingresos en ${String(pesoCotizaciones.anio)} y las transferencias corrientes del Estado, el ${pct(pesoEstado.fraccion)}`;
   const sumaPensiones = ejecucion.sumaPensiones.puntos;
   const vPensiones = variacion(sumaPensiones);
   const complemento = ejecucion.complementoMinimos.puntos;
@@ -81,10 +97,24 @@ export function Ejecucion({ unidad }: { unidad: Unidad }) {
 
       <GraficoSeries
         titulo="Ingresos y gastos no financieros del Sistema"
+        titular={superaDesde('Los gastos', 'superan a los ingresos', gastos, ingresos)}
+        tipos={unidad === 'porcentaje' ? ['calculo'] : ['observado']}
+        ancho="completo"
+        diferenciaEntre={['ingresos', 'gastos']}
         descripcion={`Derechos y obligaciones reconocidos por operaciones no financieras. Unidad: ${u.descripcion}.`}
         series={[
-          { clave: 'ingresos', etiqueta: 'Ingresos no financieros', puntos: conv(ingresos) },
-          { clave: 'gastos', etiqueta: 'Gastos no financieros', puntos: conv(gastos) },
+          {
+            clave: 'ingresos',
+            etiqueta: 'Ingresos no financieros',
+            puntos: conv(ingresos),
+            color: 'neutro-medio',
+          },
+          {
+            clave: 'gastos',
+            etiqueta: 'Gastos no financieros',
+            puntos: conv(gastos),
+            color: 'tinta',
+          },
         ]}
         unidadEje={u.eje}
         divisorEje={u.divisor}
@@ -117,20 +147,29 @@ export function Ejecucion({ unidad }: { unidad: Unidad }) {
 
       <GraficoSeries
         titulo="De dónde proceden los ingresos no financieros"
+        titular={titularIngresos}
+        tipos={['observado', 'calculo']}
         descripcion="Cotizaciones sociales, transferencias corrientes del Estado y organismos autónomos y resto (por diferencia), en derechos reconocidos netos. Unidad: miles de millones de euros."
         tipo="barras-apiladas"
         series={[
           {
             clave: 'cot',
+            color: 'cotizaciones',
             etiqueta: 'Cotizaciones sociales',
             puntos: ejecucion.cotizaciones.puntos,
           },
           {
             clave: 'estado',
+            color: 'estado',
             etiqueta: 'Transferencias corrientes del Estado y OO. AA.',
             puntos: presupuesto.transferenciasEstado.puntos,
           },
-          { clave: 'resto', etiqueta: 'Resto (por diferencia)', puntos: resto },
+          {
+            clave: 'resto',
+            etiqueta: 'Resto (por diferencia)',
+            puntos: resto,
+            color: 'neutro-medio',
+          },
         ]}
         unidadEje="Miles de millones de euros"
         divisorEje={1000}
@@ -174,6 +213,13 @@ export function Ejecucion({ unidad }: { unidad: Unidad }) {
 
       <GraficoSeries
         titulo="Gasto en pensiones contributivas por clase"
+        titular={titularCuota(
+          ejecucion.jubilacion.puntos,
+          claseSeries.map((s) => s.puntos),
+          'del gasto en pensiones contributivas',
+          'va a jubilación',
+        )}
+        tipos={['observado']}
         descripcion="Obligaciones reconocidas por pensiones contributivas del Sistema, por clase. Unidad: miles de millones de euros."
         tipo="barras-apiladas"
         series={claseSeries}

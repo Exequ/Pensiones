@@ -1,0 +1,22 @@
+.etiquetas-tipo {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--espacio-1) var(--espacio-4);
+  font-family: var(--fuente-texto);
+  font-size: var(--texto-etiqueta-s);
+  font-weight: var(--peso-semi);
+  line-height: var(--interlineado-etiqueta);
+  color: var(--color-tinta-2);
+}
+
+.etiqueta-tipo {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--espacio-2);
+}
+
+.etiqueta-tipo-muestra {
+  flex: none;
+  width: 0.75rem;
+  height: 0.75rem;
+}

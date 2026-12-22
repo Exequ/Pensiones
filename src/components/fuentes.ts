@@ -1,4 +1,5 @@
 import type { Dato } from '../engine/esquema-datos';
+import { ordenarTipos, TIPO_DE_NATURALEZA, type TipoDato } from './tiposDato.ts';
 import { articulosDe, fuenteCorta } from '../engine/fuente-corta.ts';
 
 /**
@@ -19,12 +20,12 @@ export interface ReferenciaFuente {
   readonly articulos: readonly string[];
 }
 
-/** Texto con el que se rotula cada naturaleza junto a la fuente. */
+/** Texto con el que se detalla cada naturaleza al abrir la fuente. */
 export const ETIQUETA_NATURALEZA = {
-  observado: 'observado',
-  derivado: 'derivado de datos observados',
-  'proyeccion-publicada': 'proyección publicada por la fuente',
-  'proyeccion-de-modelo': 'proyección de modelo propio',
+  observado: 'Dato observado',
+  derivado: 'Cálculo de la web con datos observados',
+  'proyeccion-publicada': 'Proyección publicada por la fuente',
+  'proyeccion-de-modelo': 'Proyección de un modelo de la web',
 } as const;
 
 /**
@@ -51,13 +52,9 @@ export function fuentesUnicas(datos: readonly DatoRotulado[]): ReferenciaFuente[
   return [...vistas.values()];
 }
 
-/** Naturalezas distintas de una lista de fuentes, rotuladas y en orden de aparición. */
-export function etiquetasNaturaleza(fuentes: readonly ReferenciaFuente[]): string[] {
-  const etiquetas: string[] = [];
-  for (const { naturaleza } of fuentes) {
-    if (naturaleza === undefined) continue;
-    const etiqueta = ETIQUETA_NATURALEZA[naturaleza];
-    if (!etiquetas.includes(etiqueta)) etiquetas.push(etiqueta);
-  }
-  return etiquetas;
+/** Etiquetas de tipo de dato de una lista de fuentes (las que declaran su naturaleza). */
+export function tiposDeFuentes(fuentes: readonly ReferenciaFuente[]): TipoDato[] {
+  return ordenarTipos(
+    fuentes.flatMap((f) => (f.naturaleza === undefined ? [] : [TIPO_DE_NATURALEZA[f.naturaleza]])),
+  );
 }

@@ -1,3 +1,4 @@
+import type { LecturaGrafico } from '../../components/lecturaGrafico';
 import * as Plot from '@observablehq/plot';
 import { useMemo } from 'react';
 import { Chart } from '../../components/Chart';
@@ -124,6 +125,33 @@ export function Calculo({
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [seleccionado, estado.viudedad, estado.tipo, estado.mortalidad]);
 
+  const lectura = useMemo<LecturaGrafico>(
+    () => ({
+      eje: 'y',
+      unidad: 'TIR real al año',
+      posiciones: [...filasGrafico].reverse().map((f) => ({
+        rotulo: f.caso,
+        desde: f.caso,
+        valores: [
+          {
+            etiqueta: 'A la jubilación',
+            texto: pct(f.tirJub),
+            color: f.caso === seleccionado ? token('resaltado') : token('resto'),
+          },
+          {
+            etiqueta: 'Desde el inicio de la vida laboral',
+            texto: pct(f.tirApriori),
+            color: token('papel'),
+          },
+        ],
+      })),
+    }),
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+    [seleccionado, estado.viudedad, estado.tipo, estado.mortalidad],
+  );
+  const tires = filasGrafico.map((f) => f.tirJub);
+  const [tirMenor, tirMayor] = [pct(Math.min(...tires)), pct(Math.max(...tires))];
+
   return (
     <section className="seccion prosa" aria-labelledby={APARTADOS.calculo.destino}>
       <h2 id={APARTADOS.calculo.destino} tabIndex={-1}>
@@ -243,6 +271,13 @@ export function Calculo({
 
       <Chart
         titulo="TIR real a la jubilación de las seis personas tipo"
+        titular={
+          tirMenor === tirMayor
+            ? undefined
+            : `La rentabilidad real de las seis personas tipo va del ${tirMenor} al ${tirMayor} al año`
+        }
+        tipos={['proyeccion']}
+        lectura={lectura}
         descripcion={`${ETIQUETA_VIUDEDAD[estado.viudedad]}; ${ETIQUETA_TIPO[estado.tipo].toLowerCase()}; mortalidad ${ETIQUETA_MORTALIDAD[estado.mortalidad]}`}
         alto={300}
         opciones={opciones}

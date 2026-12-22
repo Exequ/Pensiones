@@ -1,3 +1,5 @@
+import { formatearNumero } from '../../../engine/formato';
+import { titularPasan } from '../../../engine/titulares';
 import { useState } from 'react';
 import { DataTable, type Columna } from '../../../components/DataTable';
 import { DefinitionById } from '../../../components/DefinitionById';
@@ -68,8 +70,20 @@ export default function CuerpoNacionalidad() {
       const v = f(x);
       return v === null ? [] : [{ anio: x.anio, valor: v }];
     });
+  const enMillones = (v: number) => formatearNumero(v / 1_000_000, { decimales: 1 });
+  const titularNivel = titularPasan(
+    { nombre: 'los afiliados de nacionalidad española', puntos: serie((x) => x.espanola) },
+    { nombre: 'el resto', puntos: serie((x) => x.resto) },
+    enMillones,
+    'millones',
+  );
   const primera = n.filas[0];
   const ultima = n.filas.at(-1);
+  const [varEspanola, varResto] = [ultima?.variacionEspanola ?? 0, ultima?.variacionResto ?? 0];
+  const titularAportacion =
+    ultima === undefined || varEspanola <= 0 || varResto <= 0
+      ? undefined
+      : `En ${String(ultima.anio)}, los afiliados de nacionalidad española aumentan en ${formatearNumero(varEspanola / 1000, { decimales: 0 })} mil y el resto, en ${formatearNumero(varResto / 1000, { decimales: 0 })} mil`;
   const fuentesNac = [n.total.dato, n.espanola.dato, ...n.notas.slice(0, 2)];
   const descomposicion = grupo === 'espanola' ? p.descomposicionEspanola : p.descomposicionResto;
   const filasTabla: FilaTabla[] = descomposicion.map((f) => ({
@@ -94,14 +108,22 @@ export default function CuerpoNacionalidad() {
     <>
       <GraficoSeries
         titulo="Afiliados medios anuales de nacionalidad española y resto de afiliados"
+        titular={titularNivel}
+        tipos={['observado', 'calculo']}
         descripcion="Media de los doce meses de cada año de los afiliados medios en alta laboral, tabla de afiliados por país de nacionalidad de la Seguridad Social. El resto es el total menos los de nacionalidad española. Unidad: millones de afiliados."
         series={[
           {
             clave: 'espanola',
+            color: 'cotizaciones',
             etiqueta: 'Nacionalidad española',
             puntos: serie((x) => x.espanola),
           },
-          { clave: 'resto', etiqueta: 'Resto', puntos: serie((x) => x.resto) },
+          {
+            clave: 'resto',
+            etiqueta: 'Resto',
+            puntos: serie((x) => x.resto),
+            color: 'cotizaciones-medio',
+          },
         ]}
         unidadEje="Millones de afiliados"
         divisorEje={1_000_000}
@@ -129,15 +151,23 @@ export default function CuerpoNacionalidad() {
       />
       <GraficoSeries
         titulo="Aportación de cada grupo a la variación anual de los afiliados medios"
-        descripcion="Variación de un año al siguiente de los afiliados medios de nacionalidad española y del resto; las dos suman la variación del total. Cálculo propio. Unidad: miles de afiliados."
+        titular={titularAportacion}
+        tipos={['calculo']}
+        descripcion="Variación de un año al siguiente de los afiliados medios de nacionalidad española y del resto; las dos suman la variación del total. Cálculo de la web. Unidad: miles de afiliados."
         tipo="barras-agrupadas"
         series={[
           {
             clave: 'espanola',
+            color: 'cotizaciones',
             etiqueta: 'Nacionalidad española',
             puntos: serie((x) => x.variacionEspanola),
           },
-          { clave: 'resto', etiqueta: 'Resto', puntos: serie((x) => x.variacionResto) },
+          {
+            clave: 'resto',
+            etiqueta: 'Resto',
+            puntos: serie((x) => x.variacionResto),
+            color: 'cotizaciones-medio',
+          },
         ]}
         unidadEje="Miles de afiliados"
         divisorEje={1000}

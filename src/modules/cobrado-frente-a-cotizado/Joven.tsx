@@ -1,3 +1,4 @@
+import type { LecturaGrafico } from '../../components/lecturaGrafico';
 import * as Plot from '@observablehq/plot';
 import { useMemo } from 'react';
 import { Chart } from '../../components/Chart';
@@ -112,7 +113,7 @@ export function Joven({ d }: { readonly d: DatosCobrado }) {
           return {
             caso: nombreCaso(f, larga),
             valor: f.sinMei.imputable.mwrJub[I],
-            relleno: c === ahora ? token('cat-1') : token('cat-2'),
+            relleno: c === ahora ? token('pensiones') : token('pensiones-medio'),
           };
         }),
       ),
@@ -152,6 +153,22 @@ export function Joven({ d }: { readonly d: DatosCobrado }) {
     // eslint-disable-next-line react-hooks/exhaustive-deps
     [tipo, j.filas],
   );
+
+  // El nombre de las barras depende del ancho: la lectura usa las dos formas, y Plot, la que toque.
+  const lecturaDe = (larga: boolean): LecturaGrafico => ({
+    eje: 'y',
+    unidad: `Euros por euro cotizado, al ${tipo} real`,
+    posiciones: barrasDe(larga)
+      .reverse()
+      .map((b) => ({
+        rotulo: b.caso,
+        desde: b.caso,
+        valores: [{ etiqueta: 'Se esperan cobrar', texto: cociente(b.valor), color: b.relleno }],
+      })),
+  });
+  // Los datos no cambian durante la vida del componente.
+  // eslint-disable-next-line react-hooks/exhaustive-deps
+  const lectura = useMemo(() => ({ larga: lecturaDe(true), corta: lecturaDe(false) }), [tipo]);
 
   const columnasGrafico: readonly Columna<FilaTabla>[] = [
     { clave: 'persona', titulo: 'Persona tipo' },
@@ -289,6 +306,9 @@ export function Joven({ d }: { readonly d: DatosCobrado }) {
       </p>
       <Chart
         titulo={`Euros que se esperan cobrar por cada euro cotizado: nacidos en ${String(antes)} y en ${String(ahora)}`}
+        titular={`Por cada euro cotizado se esperan cobrar entre ${cociente(minAhora)} y ${cociente(maxAhora)} euros si se nace en ${String(ahora)}, y entre ${cociente(minAntes)} y ${cociente(maxAntes)} si se nace en ${String(antes)}`}
+        tipos={['proyeccion']}
+        lectura={(ancho) => (ancho >= ANCHO_ETIQUETA_LARGA ? lectura.larga : lectura.corta)}
         descripcion={`Valor actual a la jubilación al ${tipo} real; parte de la cotización imputable a la jubilación, mortalidad del INE de la generación, sin viudedad ni complemento a mínimos`}
         alto={400}
         opciones={opciones}

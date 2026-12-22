@@ -2,9 +2,12 @@
  * Cálculos de maquetación de `GraficoSeries` (sin React): marcas del eje de años y tramo del eje
  * vertical con hueco para las etiquetas directas.
  */
+import { partirEnLineas } from '../../engine/etiquetas-lineas';
 
 /** Trazos distintos por serie (guiones SVG): la lectura no depende solo del color. */
 export const TRAZOS = ['none', '7 3', '2 3', '9 3 2 3', '1 4'] as const;
+/** Trazo de una serie proyectada: discontinuo, el mismo en toda la web. */
+export const TRAZO_PROYECTADO = '7 3';
 /** Trazo de la regla vertical de las anotaciones. */
 export const TRAZO_ANOTACION = '2 3';
 /** Glifos de la etiqueta directa de cada línea, con el mismo trazo. */
@@ -15,28 +18,6 @@ export const GLIFOS_LINEA = ['━', '╍', '┅', '╌', '┈'] as const;
  * margen: medido en Chromium, unos 6,3 px; se usa algo más para que la estimación no se quede corta.
  */
 export const ANCHO_CARACTER_ETIQUETA = 6.8;
-
-/**
- * Parte una etiqueta directa en líneas de como mucho `maxCaracteres` caracteres, por palabras (fase
- * R17b: a 360 px algunas etiquetas se salían del gráfico). Una palabra más larga que el máximo va
- * sola en su línea. Con un máximo menor que uno, devuelve la etiqueta entera.
- */
-export function partirEtiqueta(texto: string, maxCaracteres: number): string[] {
-  const palabras = texto.split(/\s+/).filter((p) => p !== '');
-  if (maxCaracteres < 1 || palabras.length === 0) return [texto];
-  const lineas: string[] = [];
-  let actual = '';
-  for (const palabra of palabras) {
-    if (actual === '') actual = palabra;
-    else if (actual.length + 1 + palabra.length <= maxCaracteres) actual += ` ${palabra}`;
-    else {
-      lineas.push(actual);
-      actual = palabra;
-    }
-  }
-  lineas.push(actual);
-  return lineas;
-}
 
 /**
  * Fase R17b: lado y líneas de la etiqueta de una regla vertical (ruptura de serie). Va a la izquierda
@@ -53,7 +34,7 @@ export function colocarEtiquetaRegla(
   if (texto.length <= caben(espacioDerechaPx)) return { lado: 'derecha', lineas: [texto] };
   const lado = espacioIzquierdaPx >= espacioDerechaPx ? 'izquierda' : 'derecha';
   const px = lado === 'izquierda' ? espacioIzquierdaPx : espacioDerechaPx;
-  return { lado, lineas: partirEtiqueta(texto, caben(px)) };
+  return { lado, lineas: partirEnLineas(texto, caben(px)) };
 }
 
 /** Años enteros para el eje, con un paso que no supere `maximoMarcas` marcas; incluye el último año. */

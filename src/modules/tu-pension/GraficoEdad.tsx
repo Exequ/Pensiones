@@ -1,3 +1,5 @@
+import type { LecturaGrafico } from '../../components/lecturaGrafico';
+import { formatearEuros } from '../../engine/formato';
 import * as Plot from '@observablehq/plot';
 import { useMemo } from 'react';
 import { Chart } from '../../components/Chart';
@@ -72,10 +74,42 @@ export function GraficoEdad({ puntos, filas }: GraficoEdadProps) {
     });
   }, [puntos]);
 
+  const lectura = useMemo<LecturaGrafico>(
+    () => ({
+      unidad: 'Pensión mensual, por paga',
+      posiciones: puntos.map((p, i) => ({
+        rotulo: filas[i]?.edad ?? '',
+        desde: p.anios,
+        valores: [
+          {
+            etiqueta: filas[i]?.modalidad ?? '',
+            texto: formatearEuros(p.pension, { decimales: 2 }),
+            color: p.elegido ? token('resaltado') : token('tinta'),
+            valor: p.pension,
+          },
+        ],
+      })),
+    }),
+    [puntos, filas],
+  );
+  const pensiones = puntos.map((p) => formatearEuros(p.pension, { decimales: 0 }));
+  const orden = [...puntos.keys()].sort(
+    (a, b) => (puntos[a]?.pension ?? 0) - (puntos[b]?.pension ?? 0),
+  );
+  const menor = pensiones[orden[0] ?? 0];
+  const mayor = pensiones[orden.at(-1) ?? 0];
+  const titular =
+    menor === undefined || mayor === undefined || menor === mayor
+      ? undefined
+      : `Según la edad de jubilación, la pensión inicial va de ${menor} a ${mayor} por paga`;
+
   const elegida = filas.findIndex((_, i) => puntos[i]?.elegido === true);
   return (
     <Chart
       titulo={TEXTOS_MODALIDAD.graficoTitulo}
+      titular={titular}
+      tipos={['calculo']}
+      lectura={lectura}
       descripcion={TEXTOS_MODALIDAD.graficoDescripcion}
       alto={320}
       opciones={opciones}

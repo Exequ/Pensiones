@@ -1,3 +1,4 @@
+import type { LecturaGrafico } from '../../components/lecturaGrafico';
 import * as Plot from '@observablehq/plot';
 import { useMemo } from 'react';
 import { Chart } from '../../components/Chart';
@@ -29,10 +30,10 @@ type Fila = Record<string, string | number>;
 
 /** El punto de «hoy» se redondea al minuto: el gráfico no se vuelve a dibujar con cada actualización. */
 const MS_POR_MINUTO = 60_000;
-const COLOR_PENSIONES = token('cat-1');
-const COLOR_RESTO = token('cat-2');
-const TEXTO_PENSIONES = token('cat-principal');
-const TEXTO_RESTO = token('cat-ocre-texto');
+const COLOR_PENSIONES = token('pensiones');
+const COLOR_RESTO = token('neutro-medio');
+const TEXTO_PENSIONES = token('pensiones');
+const TEXTO_RESTO = token('apagado');
 
 const formatoDia = new Intl.DateTimeFormat('es-ES', {
   timeZone: ZONA_HORARIA,
@@ -114,6 +115,34 @@ export function GraficoAcumulado({
       },
     ],
     [],
+  );
+
+  const lectura = useMemo<LecturaGrafico>(
+    () => ({
+      unidad: 'Miles de millones de euros',
+      posiciones: calculo.puntos.map((p, i) => ({
+        rotulo:
+          i === calculo.puntos.length - 1
+            ? `Fin de ${String(anio)}`
+            : `${formatoDia.format(p.fecha)} de ${String(anio)}`,
+        desde: p.fecha.getTime(),
+        valores: [
+          {
+            etiqueta: 'Pensiones',
+            texto: formatearNumero(p.pensiones, { decimales: 1 }),
+            color: COLOR_PENSIONES,
+            valor: p.pensiones,
+          },
+          {
+            etiqueta: 'Resto',
+            texto: formatearNumero(p.resto, { decimales: 1 }),
+            color: COLOR_RESTO,
+            valor: p.resto,
+          },
+        ],
+      })),
+    }),
+    [calculo, anio],
   );
 
   const opciones = useMemo(() => {
@@ -201,7 +230,6 @@ export function GraficoAcumulado({
             y: 'resto',
             stroke: COLOR_RESTO,
             strokeWidth: 2,
-            strokeDasharray: '7 4',
           }),
           Plot.ruleX([calculo.hoy.fecha], {
             y1: 0,
@@ -286,6 +314,9 @@ export function GraficoAcumulado({
   return (
     <Chart
       titulo={`Gasto acumulado a lo largo de ${String(anio)}: Pensiones y resto`}
+      titular={`A fin de ${String(anio)}, Pensiones suma ${formatearNumero(calculo.fin.pensiones, { decimales: 1 })} miles de millones de euros y el resto de partidas, ${formatearNumero(calculo.fin.resto, { decimales: 1 })}`}
+      tipos={['calculo']}
+      lectura={lectura}
       descripcion={`Gasto acumulado de enero a diciembre al ritmo del contador, en miles de millones de euros. «Resto» suma ${enumerar(nombresResto)}.`}
       alto={340}
       opciones={opciones}

@@ -1,6 +1,6 @@
 import * as Plot from '@observablehq/plot';
 import { useMemo, type ReactNode } from 'react';
-import { Chart } from '../../components/Chart';
+import { Chart, type ContextoGrafico } from '../../components/Chart';
 import type { Columna } from '../../components/DataTable';
 import { TINTA_SECUNDARIA, token } from '../../components/estiloGrafico';
 import {
@@ -11,6 +11,8 @@ import {
   type PuntoPais,
   type ValorPais,
 } from '../../engine/comparativa-internacional';
+import type { LecturaGrafico } from '../../components/lecturaGrafico';
+import type { TipoDato } from '../../components/tiposDato';
 import type { Dato } from '../../engine/esquema-datos';
 import { formatearNumero } from '../../engine/formato';
 import { TRAZOS, ticksAnuales } from '../historico/grafico-series';
@@ -21,6 +23,10 @@ type FilaTabla = Record<string, string | number | null>;
 
 interface ComunesProps {
   readonly titulo: string;
+  /** Resultado del gráfico en pocas palabras, calculado con sus datos (`undefined` si no lo hay). */
+  readonly titular?: string | undefined;
+  /** Qué son las cifras; por defecto, datos publicados. */
+  readonly tipos?: readonly TipoDato[];
   /** Qué mide y en qué unidad. */
   readonly descripcion: ReactNode;
   /** Etiqueta del eje de valores (unidad). */
@@ -42,6 +48,7 @@ interface BarrasProps extends ComunesProps {
   readonly tituloDiferencia: string;
 }
 
+const DATO: readonly TipoDato[] = ['observado'];
 const ALTO_FILA = 28;
 const ALTO_BASE = 76;
 
@@ -52,6 +59,8 @@ const ALTO_BASE = 76;
  */
 export function GraficoBarrasPaises({
   titulo,
+  titular,
+  tipos = DATO,
   descripcion,
   unidadEje,
   decimales,
@@ -88,6 +97,35 @@ export function GraficoBarrasPaises({
       { clave: 'diferencia', titulo: tituloDiferencia, tipo: 'numero', decimales },
     ],
     [unidadEje, decimales, tituloDiferencia],
+  );
+
+  // De abajo arriba: la flecha hacia arriba sube en el gráfico.
+  const lectura = useMemo<LecturaGrafico>(
+    () => ({
+      eje: 'y',
+      unidad: unidadEje,
+      posiciones: [...conDato].reverse().map((v) => ({
+        rotulo: nombrePais(v.pais),
+        desde: nombreCortoPais(v.pais),
+        valores: [
+          {
+            etiqueta: 'Valor',
+            texto: formatearNumero(v.valor, { decimales }),
+            color: token(v.pais === CODIGO_ESPANA ? 'resaltado' : 'resto'),
+          },
+          ...(valorEspana === null || v.pais === CODIGO_ESPANA
+            ? []
+            : [
+                {
+                  etiqueta: 'España',
+                  texto: formatearNumero(valorEspana, { decimales }),
+                  color: token('resaltado'),
+                },
+              ]),
+        ],
+      })),
+    }),
+    [conDato, unidadEje, decimales, valorEspana],
   );
 
   const opciones = useMemo(() => {
@@ -145,6 +183,9 @@ export function GraficoBarrasPaises({
       ) : (
         <Chart
           titulo={titulo}
+          titular={titular}
+          tipos={tipos}
+          lectura={lectura}
           descripcion={descripcion}
           alto={ALTO_BASE + ALTO_FILA * conDato.length}
           opciones={opciones}
@@ -179,6 +220,8 @@ const SEPARACION_ETIQUETAS = 16;
  */
 export function GraficoLineasPaises({
   titulo,
+  titular,
+  tipos = DATO,
   descripcion,
   unidadEje,
   decimales,
@@ -214,6 +257,32 @@ export function GraficoLineasPaises({
     return { filas: f, columnas: c };
   }, [conPuntos, decimales]);
 
+  const lectura = useMemo<LecturaGrafico>(
+    () => ({
+      unidad: unidadEje,
+      posiciones: filas.map((f) => {
+        const anio = Number(f['anio']);
+        return {
+          rotulo: String(anio),
+          desde: anio,
+          valores: conPuntos
+            .flatMap((s) => {
+              const valor = f[s.pais];
+              return typeof valor === 'number' ? [{ pais: s.pais, valor }] : [];
+            })
+            .sort((a, b) => b.valor - a.valor)
+            .map((v) => ({
+              etiqueta: nombreCortoPais(v.pais),
+              texto: formatearNumero(v.valor, { decimales }),
+              color: token(v.pais === CODIGO_ESPANA ? 'resaltado' : 'apagado'),
+              valor: v.valor,
+            })),
+        };
+      }),
+    }),
+    [filas, conPuntos, unidadEje, decimales],
+  );
+
   const opciones = useMemo(() => {
     const anios = conPuntos.flatMap((s) => s.puntos.map((p) => p.anio));
     const valores = conPuntos.flatMap((s) => s.puntos.map((p) => p.valor));
@@ -221,30 +290,33 @@ export function GraficoLineasPaises({
     const maximoX = Math.max(...anios);
     const minimoY = Math.floor(Math.min(...valores) * 0.95);
     const maximoY = Math.ceil(Math.max(...valores) * 1.05);
-    const altoInterior = alto - MARGEN_SUPERIOR - MARGEN_INFERIOR;
-    const aPixel = (v: number) => ((maximoY - v) / (maximoY - minimoY)) * altoInterior;
-    const aValor = (px: number) => maximoY - (px / altoInterior) * (maximoY - minimoY);
-    const finales = conPuntos.flatMap((s) => {
-      const ultimo = ultimoPunto(s.puntos);
-      return ultimo === undefined ? [] : [{ pais: s.pais, anio: ultimo.anio, valor: ultimo.valor }];
-    });
-    const ajustados = separarEtiquetas(
-      finales.map((f) => aPixel(f.valor)),
-      SEPARACION_ETIQUETAS,
-      0,
-      altoInterior,
-    );
-    const etiquetas = finales.map((f, i) => ({
-      anio: f.anio,
-      y: aValor(ajustados[i] ?? aPixel(f.valor)),
-      texto: nombreCortoPais(f.pais),
-      destacada: f.pais === CODIGO_ESPANA,
-    }));
-    return ({ ancho }: { ancho: number }): Plot.PlotOptions => {
+    return ({ ancho, alto: altoGrafico }: ContextoGrafico): Plot.PlotOptions => {
       const estrecho = ancho < 520;
+      const altoInterior = altoGrafico - MARGEN_SUPERIOR - MARGEN_INFERIOR;
+      const aPixel = (v: number) => ((maximoY - v) / (maximoY - minimoY)) * altoInterior;
+      const aValor = (px: number) => maximoY - (px / altoInterior) * (maximoY - minimoY);
+      const finales = conPuntos.flatMap((s) => {
+        const ultimo = ultimoPunto(s.puntos);
+        return ultimo === undefined
+          ? []
+          : [{ pais: s.pais, anio: ultimo.anio, valor: ultimo.valor }];
+      });
+      const ajustados = separarEtiquetas(
+        finales.map((f) => aPixel(f.valor)),
+        SEPARACION_ETIQUETAS,
+        0,
+        altoInterior,
+      );
+      const etiquetas = finales.map((f, i) => ({
+        anio: f.anio,
+        y: aValor(ajustados[i] ?? aPixel(f.valor)),
+        texto: `${nombreCortoPais(f.pais)} ${formatearNumero(f.valor, { decimales })}`,
+        destacada: f.pais === CODIGO_ESPANA,
+      }));
+
       return {
         marginLeft: estrecho ? 44 : 52,
-        marginRight: estrecho ? 78 : 92,
+        marginRight: estrecho ? 104 : 116,
         marginTop: MARGEN_SUPERIOR,
         marginBottom: MARGEN_INFERIOR,
         x: {
@@ -313,7 +385,7 @@ export function GraficoLineasPaises({
         ],
       };
     };
-  }, [conPuntos, alto, unidadEje]);
+  }, [conPuntos, decimales, unidadEje]);
 
   return (
     <div className="bloque-grafico">
@@ -326,6 +398,9 @@ export function GraficoLineasPaises({
       ) : (
         <Chart
           titulo={titulo}
+          titular={titular}
+          tipos={tipos}
+          lectura={lectura}
           descripcion={descripcion}
           alto={alto}
           opciones={opciones}

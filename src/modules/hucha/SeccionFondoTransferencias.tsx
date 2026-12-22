@@ -86,14 +86,27 @@ export function SeccionFondoTransferencias() {
       </div>
       <GraficoSeries
         titulo={`El valor del Fondo de Reserva, en ${etiquetaUnidad} de transferencias del Estado`}
+        titular={`El Fondo de Reserva equivale a ${decimal2(ultimoA.valor * factor)} ${etiquetaUnidad} de transferencias del Estado en ${String(ultimoA.anio)}`}
+        tipos={['calculo']}
         descripcion={`Valor del Fondo al cierre del año dividido entre las transferencias de cada periodo, expresado en ${etiquetaUnidad} de transferencias. Unidad: ${etiquetaUnidad}.`}
         series={[
-          { clave: 'anual-liquidacion', etiqueta: etiquetaLiquidacion, puntos: tramoLiquidacion },
-          { clave: 'anual-ejecucion', etiqueta: etiquetaEjecucion, puntos: tramoEjecucion },
+          {
+            clave: 'anual-liquidacion',
+            etiqueta: etiquetaLiquidacion,
+            puntos: tramoLiquidacion,
+            color: 'fondo-reserva' as const,
+          },
+          {
+            clave: 'anual-ejecucion',
+            etiqueta: etiquetaEjecucion,
+            puntos: tramoEjecucion,
+            color: 'fondo-reserva' as const,
+          },
           {
             clave: 'trimestral',
             etiqueta: 'Secundaria: cuarto trimestre (ejecución)',
             puntos: serieTrimestre,
+            color: 'neutro-medio' as const,
           },
         ].filter((serie) => serie.puntos.length > 0)}
         unidadEje={unidad === 'meses' ? 'Meses de transferencias' : 'Trimestres de transferencias'}
@@ -106,7 +119,7 @@ export function SeccionFondoTransferencias() {
           filasFuente.transferenciasEjecucion,
           t.datoTrimestral,
         ]}
-        nota={`Cálculos propios, con la fórmula de «${definicionPorId('fondo-en-meses-de-transferencias').termino}». La medida principal usa las transferencias del año completo y la secundaria, las del cuarto trimestre del mismo año. Los flujos trimestrales son diferencias entre acumulados. Las transferencias son las corrientes del Estado y organismos autónomos de la liquidación del presupuesto (hasta el último año de ese tramo) y de la ejecución (desde el año de la ruptura de serie); el Fondo está a precio de adquisición. La medida secundaria solo existe para la ejecución: las liquidaciones no dan acumulados trimestrales.`}
+        nota={`Cálculos de la web, con la fórmula de «${definicionPorId('fondo-en-meses-de-transferencias').termino}». La medida principal usa las transferencias del año completo y la secundaria, las del cuarto trimestre del mismo año. Los flujos trimestrales son diferencias entre acumulados. Las transferencias son las corrientes del Estado y organismos autónomos de la liquidación del presupuesto (hasta el último año de ese tramo) y de la ejecución (desde el año de la ruptura de serie); el Fondo está a precio de adquisición. La medida secundaria solo existe para la ejecución: las liquidaciones no dan acumulados trimestrales.`}
         comoLeerlo={
           <>
             <p>

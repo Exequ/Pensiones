@@ -7,6 +7,42 @@
   margin-top: var(--espacio-6);
 }
 
+/* Gráfico principal de una parte (fase UX5): ocupa también la columna de notas. Pasa por delante del
+   índice fijo al desplazar la página; si el foco entra en el índice, el índice vuelve delante. */
+@media (width >= 960px) {
+  .bloque-grafico--completo,
+  .paneles-graficos {
+    position: relative;
+    z-index: 1;
+    width: calc(100% + var(--separacion-columnas) + var(--ancho-notas));
+    background: var(--color-papel);
+  }
+
+  .ancho-completo .bloque-grafico--completo,
+  .ancho-completo .paneles-graficos {
+    width: 100%;
+  }
+}
+
+/* Dos gráficos pequeños, uno al lado del otro. */
+.paneles-graficos {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--espacio-6);
+}
+
+@media (width >= 960px) {
+  .paneles-graficos {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--espacio-7);
+  }
+
+  .paneles-graficos > .bloque-grafico {
+    align-content: start;
+    margin-top: 0;
+  }
+}
+
 .hist-bloque {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
