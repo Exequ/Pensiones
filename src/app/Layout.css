@@ -2,21 +2,26 @@
   position: absolute;
   left: var(--espacio-4);
   top: var(--espacio-2);
-  z-index: 10;
+  z-index: 30;
   display: inline-flex;
   align-items: center;
   min-height: var(--objetivo-tactil);
   padding-inline: var(--espacio-4);
   background: var(--color-papel);
   color: var(--color-tinta);
-  border: var(--grosor-filete) solid var(--color-tinta);
-  font-family: var(--fuente-interfaz);
+  border: var(--grosor-filete) solid var(--color-principal);
+  font-family: var(--fuente-texto);
   font-size: var(--texto-etiqueta);
   transform: translateY(-200%);
 }
 
 .saltar-al-contenido:focus {
   transform: none;
+}
+
+/* Contenedor de consultas: mide el ancho de la página para la franja de `PageHeader`. */
+.principal {
+  container-type: inline-size;
 }
 
 .principal:focus {

@@ -53,7 +53,6 @@ interface GraficoProyeccionProps {
 }
 
 const colorDe = (s: SerieProyectada, i: number, texto: boolean): string => {
-  if (s.color === 'tinta') return token('tinta');
   const indice = s.color ?? i;
   return (texto ? CATEGORICOS_TEXTO : CATEGORICOS)[indice] ?? token('tinta');
 };

@@ -52,7 +52,7 @@ export function Demografia() {
       observado: observadoDesde(observado),
       proyeccion: [],
       origen: 'modelo',
-      color: 'tinta',
+      color: 4,
     },
     {
       clave: 'modelo',
@@ -124,7 +124,7 @@ export function Demografia() {
         observado: aEscala(observadoDesde(observado)),
         proyeccion: [],
         origen: 'modelo',
-        color: 'tinta',
+        color: 4,
       },
       {
         clave: 'base',

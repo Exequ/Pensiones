@@ -1,5 +1,5 @@
 /*
- * Estilos base del sistema «Editorial»: reinicio, tipografía y maquetación.
+ * Estilos base del sistema «Generaciones»: reinicio, tipografía y maquetación.
  * Solo se usan tokens de tokens.css.
  */
 
@@ -19,7 +19,7 @@ body {
   min-height: 100vh;
   background: var(--color-papel);
   color: var(--color-tinta);
-  font-family: var(--fuente-lectura);
+  font-family: var(--fuente-texto);
   font-size: var(--texto-cuerpo);
   line-height: var(--interlineado-cuerpo);
   font-optical-sizing: auto;
@@ -42,6 +42,15 @@ ol {
   margin: 0;
 }
 
+h1,
+h2,
+h3,
+h4,
+legend {
+  font-family: var(--fuente-titulares);
+  color: var(--color-principal);
+}
+
 h1 {
   font-size: var(--texto-h1);
   line-height: var(--interlineado-h1);
@@ -54,13 +63,14 @@ h2 {
   font-size: var(--texto-h2);
   line-height: var(--interlineado-h2);
   font-weight: var(--peso-h2);
+  letter-spacing: var(--tracking-h2);
   text-wrap: balance;
 }
 
 h3 {
   font-size: var(--texto-h3);
-  line-height: var(--interlineado-h2);
-  font-weight: var(--peso-semi);
+  line-height: var(--interlineado-h3);
+  font-weight: var(--peso-fuerte);
 }
 
 img,
@@ -77,14 +87,14 @@ textarea {
 }
 
 a {
-  color: var(--color-acento);
+  color: var(--color-enlace);
   text-decoration-line: underline;
   text-decoration-thickness: var(--grosor-filete);
   text-underline-offset: 0.18em;
 }
 
 a:hover {
-  color: var(--color-acento-oscuro);
+  color: var(--color-enlace-oscuro);
   text-decoration-thickness: var(--grosor-filete-cabecera);
 }
 
@@ -169,19 +179,14 @@ a:hover {
 }
 
 .pagina {
-  padding-block: var(--espacio-7) var(--espacio-9);
+  padding-bottom: var(--espacio-9);
 }
 
-.pagina-cabecera {
-  display: grid;
-  gap: var(--espacio-4);
-  padding-bottom: var(--espacio-6);
-}
-
+/* Más aire antes de cada parte que dentro de ella. */
 .seccion {
-  border-top: var(--grosor-filete) solid var(--color-tinta);
+  border-top: var(--grosor-filete-cabecera) solid var(--color-principal);
   padding-top: var(--espacio-6);
-  margin-top: var(--espacio-8);
+  margin-top: var(--espacio-parte);
 }
 
 .prosa > * + * {
@@ -198,7 +203,7 @@ a:hover {
 }
 
 .texto-interfaz {
-  font-family: var(--fuente-interfaz);
+  font-family: var(--fuente-texto);
   font-size: var(--texto-etiqueta);
   line-height: var(--interlineado-etiqueta);
 }

@@ -5,7 +5,7 @@
   gap: var(--espacio-4);
   margin-top: var(--espacio-6);
   padding-top: var(--espacio-5);
-  border-top: var(--grosor-filete-cabecera) solid var(--color-tinta);
+  border-top: var(--grosor-filete-cabecera) solid var(--color-principal);
 }
 
 .contador > * {
@@ -35,7 +35,7 @@
   border: 0;
   border-radius: var(--radio);
   background: none;
-  font-family: var(--fuente-interfaz);
+  font-family: var(--fuente-texto);
   font-size: var(--texto-etiqueta);
   line-height: var(--interlineado-etiqueta);
   font-weight: var(--peso-semi);
@@ -47,7 +47,7 @@
 }
 
 .contador-pausa:hover {
-  color: var(--color-acento);
+  color: var(--color-enlace);
 }
 
 .contador-partidas {
@@ -63,21 +63,21 @@
   align-content: start;
   gap: var(--espacio-1);
   padding-block: var(--espacio-4);
-  border-top: var(--grosor-filete) solid var(--color-tinta);
+  border-top: var(--grosor-filete) solid var(--color-principal);
 }
 
 .contador-nombre {
-  font-size: var(--texto-h3);
+  font-size: var(--texto-destacado);
   font-weight: var(--peso-semi);
 }
 
 .contador-cifra {
-  font-family: var(--fuente-lectura);
-  font-size: var(--texto-h2);
+  font-family: var(--fuente-titulares);
+  font-size: var(--texto-cifra);
   font-weight: var(--peso-h2);
   line-height: var(--interlineado-h2);
   font-variant-numeric: tabular-nums;
-  color: var(--color-acento);
+  color: var(--color-principal);
   overflow-wrap: anywhere;
 }
 
@@ -138,7 +138,7 @@
 }
 
 .contador-ritmo {
-  font-family: var(--fuente-interfaz);
+  font-family: var(--fuente-texto);
   font-size: var(--texto-etiqueta);
   line-height: var(--interlineado-etiqueta);
   font-variant-numeric: tabular-nums;
@@ -181,7 +181,7 @@
 
 /* Fuente corta de cada partida y del gráfico (fase RCG3): organismo y conjunto de datos, con enlace. */
 .contador-fuente {
-  font-family: var(--fuente-interfaz);
+  font-family: var(--fuente-texto);
   font-size: var(--texto-etiqueta-s);
   line-height: var(--interlineado-etiqueta);
   color: var(--color-apagado);

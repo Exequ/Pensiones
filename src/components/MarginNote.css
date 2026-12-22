@@ -1,7 +1,7 @@
 .nota-margen {
-  border-top: var(--grosor-filete) solid var(--color-tinta);
+  border-top: var(--grosor-filete) solid var(--color-principal);
   padding-top: var(--espacio-2);
-  font-family: var(--fuente-interfaz);
+  font-family: var(--fuente-texto);
   font-size: var(--texto-etiqueta);
   line-height: var(--interlineado-etiqueta);
   color: var(--color-tinta-2);

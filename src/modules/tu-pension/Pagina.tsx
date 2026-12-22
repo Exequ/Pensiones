@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { useTituloPagina } from '../../app/useTituloPagina';
 import { Collapsible } from '../../components/Collapsible';
-import { Lead } from '../../components/Lead';
+import { PageHeader } from '../../components/PageHeader';
 import { LIMITACIONES_MOTOR } from '../../engine/limitaciones';
 import { buscarSeccion } from '../secciones';
 import { calcularTuPension, type RespuestaCalculo } from './calcular';
@@ -448,10 +448,7 @@ export default function TuPension() {
   return (
     <article className="contenedor pagina tp-pagina">
       <div className="articulo">
-        <header className="pagina-cabecera">
-          <h1>{seccion.titulo}</h1>
-          <Lead>{seccion.resumen}</Lead>
-        </header>
+        <PageHeader pagina="tu-pension" titulo={seccion.titulo} entradilla={seccion.resumen} />
         <aside className="tp-aviso" aria-label={TEXTOS.avisoTitulo}>
           <p>
             <strong>{TEXTOS.avisoTitulo}.</strong> {textos.aviso}

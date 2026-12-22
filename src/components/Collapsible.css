@@ -6,7 +6,7 @@
   align-items: center;
   gap: var(--espacio-2);
   min-height: var(--objetivo-tactil);
-  font-family: var(--fuente-interfaz);
+  font-family: var(--fuente-texto);
   font-size: var(--texto-etiqueta-s);
   font-weight: var(--peso-semi);
   line-height: var(--interlineado-etiqueta);
@@ -23,7 +23,7 @@
 }
 
 .plegable-titulo:hover {
-  color: var(--color-acento);
+  color: var(--color-enlace);
 }
 
 /* Indicador de estado (plegado o desplegado): no es decorativo. */
@@ -62,7 +62,7 @@
 .plegable-contenido h5,
 .plegable-contenido .plegable-subtitulo {
   margin-top: var(--espacio-2);
-  font-family: var(--fuente-interfaz);
+  font-family: var(--fuente-texto);
   font-size: var(--texto-etiqueta-s);
   font-weight: var(--peso-semi);
   letter-spacing: var(--tracking-kicker);

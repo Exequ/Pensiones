@@ -64,7 +64,7 @@ export function GraficoBases({ bases }: GraficoBasesProps) {
         Plot.lineY(filas, {
           x: 'fecha',
           y: 'baseNominal',
-          stroke: token('cat-azul'),
+          stroke: token('cat-principal'),
           strokeWidth: 1.5,
         }),
         Plot.dot(filas, {
@@ -80,7 +80,7 @@ export function GraficoBases({ bases }: GraficoBasesProps) {
           frameAnchor: 'top-left',
           dx: 4,
           dy: 4,
-          fill: token('cat-azul'),
+          fill: token('cat-principal'),
           fontWeight: 600,
           textAnchor: 'start',
         }),

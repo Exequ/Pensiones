@@ -43,6 +43,12 @@ export const UMBRAL: Record<UsoPar, number> = { texto: 4.5, grafico: 3 };
 export const PARES: readonly ParContraste[] = [
   { primerPlano: '--color-tinta', fondo: '--color-papel', uso: 'texto', donde: 'Texto principal' },
   {
+    primerPlano: '--color-principal',
+    fondo: '--color-papel',
+    uso: 'texto',
+    donde: 'Titulares, nombre de la web',
+  },
+  {
     primerPlano: '--color-tinta-2',
     fondo: '--color-papel',
     uso: 'texto',
@@ -54,18 +60,96 @@ export const PARES: readonly ParContraste[] = [
     uso: 'texto',
     donde: 'Pies, fuentes, metadatos',
   },
-  { primerPlano: '--color-acento', fondo: '--color-papel', uso: 'texto', donde: 'Kicker, enlaces' },
   {
-    primerPlano: '--color-acento-oscuro',
+    primerPlano: '--color-acento',
+    fondo: '--color-papel',
+    uso: 'texto',
+    donde: 'Kicker, errores, texto resaltado',
+  },
+  { primerPlano: '--color-enlace', fondo: '--color-papel', uso: 'texto', donde: 'Enlaces' },
+  {
+    primerPlano: '--color-enlace-oscuro',
     fondo: '--color-papel',
     uso: 'texto',
     donde: 'Enlaces al pasar el ratón',
   },
   {
-    primerPlano: '--color-papel',
-    fondo: '--color-tinta',
+    primerPlano: '--color-tinta',
+    fondo: '--color-fondo-suave',
     uso: 'texto',
-    donde: 'DevBanner, píldora activa',
+    donde: 'Texto de los bloques con fondo',
+  },
+  {
+    primerPlano: '--color-principal',
+    fondo: '--color-fondo-suave',
+    uso: 'texto',
+    donde: 'Título de la página, menú abierto',
+  },
+  {
+    primerPlano: '--color-tinta-2',
+    fondo: '--color-fondo-suave',
+    uso: 'texto',
+    donde: 'Entradilla, descripciones del menú',
+  },
+  {
+    primerPlano: '--color-apagado',
+    fondo: '--color-fondo-suave',
+    uso: 'texto',
+    donde: 'Etiqueta de nota en la cabecera de página',
+  },
+  {
+    primerPlano: '--color-acento',
+    fondo: '--color-fondo-suave',
+    uso: 'texto',
+    donde: 'Kicker de la cabecera de página',
+  },
+  {
+    primerPlano: '--color-enlace',
+    fondo: '--color-fondo-suave',
+    uso: 'texto',
+    donde: 'Enlaces en bloques con fondo',
+  },
+  {
+    primerPlano: '--color-enlace-oscuro',
+    fondo: '--color-fondo-suave',
+    uso: 'texto',
+    donde: 'Enlaces del menú al pasar el ratón',
+  },
+  {
+    primerPlano: '--color-papel',
+    fondo: '--color-principal',
+    uso: 'texto',
+    donde: 'Botones, píldora activa, pie',
+  },
+  {
+    primerPlano: '--color-fondo-suave',
+    fondo: '--color-principal',
+    uso: 'texto',
+    donde: 'Texto secundario del pie',
+  },
+  {
+    primerPlano: '--color-papel',
+    fondo: '--color-verde-azulado',
+    uso: 'texto',
+    donde: 'Cabecera de las páginas de «Cómo funciona»',
+  },
+  {
+    primerPlano: '--color-papel',
+    fondo: '--color-vino',
+    uso: 'texto',
+    donde: 'Cabecera de las páginas de «Comparar y contrastar»',
+  },
+  {
+    primerPlano: '--color-tinta',
+    fondo: '--color-ocre',
+    uso: 'texto',
+    donde: 'Texto en la cabecera ocre, botón del pie',
+  },
+  {
+    primerPlano: '--color-principal',
+    fondo: '--color-ocre',
+    uso: 'texto',
+    donde: 'Título en las páginas de «El sistema por dentro»; botón al pasar el ratón',
   },
   {
     primerPlano: '--color-tinta',
@@ -74,25 +158,25 @@ export const PARES: readonly ParContraste[] = [
     donde: 'Píldora al pasar el ratón',
   },
   {
-    primerPlano: '--color-cat-granate',
+    primerPlano: '--color-cat-principal',
     fondo: '--color-papel',
     uso: 'texto',
     donde: 'Etiqueta directa categoría 1',
   },
   {
-    primerPlano: '--color-cat-azul',
+    primerPlano: '--color-cat-ocre-texto',
     fondo: '--color-papel',
     uso: 'texto',
     donde: 'Etiqueta directa categoría 2',
   },
   {
-    primerPlano: '--color-cat-ocre-texto',
+    primerPlano: '--color-cat-verde-azulado',
     fondo: '--color-papel',
     uso: 'texto',
     donde: 'Etiqueta directa categoría 3',
   },
   {
-    primerPlano: '--color-cat-verde',
+    primerPlano: '--color-cat-vino',
     fondo: '--color-papel',
     uso: 'texto',
     donde: 'Etiqueta directa categoría 4',
@@ -104,25 +188,25 @@ export const PARES: readonly ParContraste[] = [
     donde: 'Etiqueta directa categoría 5',
   },
   {
-    primerPlano: '--color-cat-granate',
+    primerPlano: '--color-cat-principal',
     fondo: '--color-papel',
     uso: 'grafico',
     donde: 'Marca categoría 1',
   },
   {
-    primerPlano: '--color-cat-azul',
+    primerPlano: '--color-cat-ocre',
     fondo: '--color-papel',
     uso: 'grafico',
     donde: 'Marca categoría 2',
   },
   {
-    primerPlano: '--color-cat-ocre',
+    primerPlano: '--color-cat-verde-azulado',
     fondo: '--color-papel',
     uso: 'grafico',
     donde: 'Marca categoría 3',
   },
   {
-    primerPlano: '--color-cat-verde',
+    primerPlano: '--color-cat-vino',
     fondo: '--color-papel',
     uso: 'grafico',
     donde: 'Marca categoría 4',
@@ -133,17 +217,36 @@ export const PARES: readonly ParContraste[] = [
     uso: 'grafico',
     donde: 'Marca categoría 5',
   },
+  { primerPlano: '--color-tinta', fondo: '--color-papel', uso: 'grafico', donde: 'Ejes' },
   {
-    primerPlano: '--color-tinta',
+    primerPlano: '--color-principal',
     fondo: '--color-papel',
     uso: 'grafico',
-    donde: 'Ejes, bordes de controles',
+    donde: 'Bordes de controles, filetes',
+  },
+  {
+    primerPlano: '--color-principal',
+    fondo: '--color-ocre',
+    uso: 'grafico',
+    donde: 'Dibujos: trazo sobre ocre',
   },
   {
     primerPlano: '--color-acento',
     fondo: '--color-papel',
     uso: 'grafico',
     donde: 'Anillo de foco, marca resaltada',
+  },
+  {
+    primerPlano: '--color-acento',
+    fondo: '--color-fondo-suave',
+    uso: 'grafico',
+    donde: 'Anillo de foco en la cabecera de página y el menú',
+  },
+  {
+    primerPlano: '--color-ocre',
+    fondo: '--color-principal',
+    uso: 'grafico',
+    donde: 'Anillo de foco en el pie, símbolo sobre oscuro',
   },
   {
     primerPlano: '--color-resaltado',
@@ -155,10 +258,10 @@ export const PARES: readonly ParContraste[] = [
 
 /** Colores categóricos que deben distinguirse entre sí. */
 export const CATEGORICOS = [
-  '--color-cat-granate',
-  '--color-cat-azul',
+  '--color-cat-principal',
   '--color-cat-ocre',
-  '--color-cat-verde',
+  '--color-cat-verde-azulado',
+  '--color-cat-vino',
   '--color-cat-gris',
 ] as const;
 
@@ -241,7 +344,7 @@ export function evaluarSeparacion(tokens: ReadonlyMap<string, string>): Resultad
   return resultados;
 }
 
-/** La secuencial debe oscurecerse de forma monótona de papel a granate. */
+/** La secuencial debe oscurecerse de forma monótona de claro a oscuro. */
 export function evaluarSecuencial(tokens: ReadonlyMap<string, string>): boolean {
   const luminosidades = [1, 2, 3, 4, 5].map((i) => {
     const hex = tokens.get(`--color-sec-${i}`);

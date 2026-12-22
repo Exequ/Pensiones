@@ -2230,3 +2230,24 @@ encargo: se mantienen el titular y la entradilla de la portada, «dinero no coti
 - **L7.** Nombres en español desde `src/modules/escala-del-gasto/nombres.ts`: las divisiones, de la IGAE; las categorías de impuestos, del SEC 2010 en español (`data-raw/ux2/`). Los datos no cambian y el rótulo en inglés sigue en ellos. En la categoría de sociedades el texto español dice «ganancias de explotación»; se escribe «ganancias de posesión», como el original inglés y la categoría D.51c2.
 - **B6.** El antetítulo es el nombre del grupo del menú. «Calcula tu pensión» no lleva: su grupo se llama como el título.
 - **G7.** Las dos prestaciones que no se calculan dejan de ser botones desactivados; las nombra la línea de ayuda del selector.
+
+## Fase UX3 (22-12-2026): identidad «Generaciones» (fase 1 del plan de `docs/propuestas-interfaz/`)
+
+- **Alcance.** A2 con K1 a K5, B5, B7 y D1. La portada nueva (C1 a C6, K6) y las fases siguientes quedan fuera. Sin cambios en datos, cálculos ni textos. De las maquetas no se copia ningún texto: las descripciones del menú son fragmentos de la entradilla de cada página (`resumenMenu` en `src/modules/secciones.ts`).
+- **Paleta.** La del encargo, exacta, en los colores de identidad: principal `#1F3A5F`, verde azulado `#1F6F6B`, ocre `#D6A144` (solo relleno), vino `#8E3B54`, fondo suave `#E8EEF2`. El fondo de página es blanco. Acento (kicker, foco, errores, resaltado): vino. Enlaces: verde azulado.
+- **Dónde la paleta literal no sirve en gráficos.** El ocre da 2,3:1 sobre blanco y no llega a 3:1: en gráficos se usa `#BA8C3B` (3,04:1) y para texto `#7A5716`. El verde azulado y el vino tienen casi la misma luminosidad (diferencia de 5,4; el mínimo del proyecto es 7): en gráficos el verde pasa a `#217570`. Con cuatro colores no bastaba para los gráficos de cinco series: el quinto es un gris cálido, `#877D6B`.
+- **Orden de la categórica.** Principal, ocre, verde azulado, vino y gris. Los dos primeros, los más usados, son uno oscuro y otro claro, y se distinguen también con daltonismo. Comprobado en `npm run check:contraste` (visión normal, protanopia, deuteranopia y tritanopia).
+- **Secuencial.** Del fondo suave al principal, a pasos iguales en CIELAB. **Resaltado:** vino, con el resto en filete.
+- **Lo observado en «Proyecciones» va en gris.** Iba en tinta, que ahora casi no se distingue del principal.
+- **Franja de cabecera por grupo.** Con un solo color, la web quedaba azul y blanca y no se parecía a la dirección elegida. Cada grupo del menú tiene el suyo: principal, verde azulado, ocre (texto oscuro) y vino.
+- **Símbolo sobre fondo oscuro.** El verde azulado y el vino no se ven sobre el azul del pie (1,9:1 y 1,6:1): ahí el símbolo va en ocre, blanco y filete.
+- **Icono de pestaña.** Tres figuras sin detalle, en ocre y blanco sobre un cuadrado principal. El símbolo a tres colores no se leía a 16 píxeles y sin fondo se perdía en las pestañas oscuras.
+- **Letras.** Bitter y Atkinson Hyperlegible Next, las dos variables y con licencia OFL 1.1, instaladas en local. «Next» es la versión actual de la familia Atkinson Hyperlegible y la única con los pesos 500 y 600 que usa la web. Lleva cifras tabulares.
+- **Escala (D1).** Titulares más grandes; los títulos de gráfico pasan a Bitter. En «Fuentes», los organismos usan la escala de `h3`, porque son una lista larga.
+- **Cabecera (B5).** Una sola banda con la marca, el menú y el botón fijo «Calcula tu pensión». El panel ocupa todo el ancho y cada página lleva icono y descripción. Por debajo de 1200 px, el menú va tras el botón «Menú»: con cinco elementos no cabe en una línea.
+- **Pie (B7).** Las páginas del menú por grupos, el botón de la calculadora y el aviso de desarrollo, que deja la banda superior.
+- **Iconos (K5).** Solo de página y siempre junto a su nombre: menú, cabecera de página e índice de la portada, donde sustituyen al número.
+- **Imagen para redes (K4).** Una para toda la web, con símbolo, nombre y titular de la portada. La web usa rutas con `#`, que los lectores de tarjetas no distinguen: una imagen por página no serviría.
+- **Menú en móvil.** Al pasar de un grupo abierto a otro con el dedo, el primero se plegaba antes de soltar y la pulsación se perdía. Ahora se pliega al terminar la pulsación.
+- **Prueba de accesibilidad con apartados diferidos.** `e2e/accesibilidad-r17b.spec.ts` espera dos fotogramas en cada paso del recorrido. Sin esa espera, el observador podía saltarse un apartado al cambiar la altura de la página, y la prueba fallaba unas veces sí y otras no. No se quita ninguna comprobación.
+- **Prueba de la pausa del contador.** `e2e/contador-rcg.spec.ts` leía la cifra justo al cambiar el rótulo del botón, pero la cifra se pinta entre 8 y 60 ms después (también en la web anterior; medido con el procesador normal y ralentizado). Ahora espera a que salte. El reloj de la prueba está parado, así que sigue comprobando el salto.

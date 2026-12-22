@@ -8,13 +8,13 @@
 }
 
 .cc-ejemplo-frase {
-  font-family: var(--fuente-lectura);
+  font-family: var(--fuente-texto);
 }
 
 .cc-ejemplo-cambio,
 .cc-detalle,
 .cc-aviso {
-  font-family: var(--fuente-interfaz);
+  font-family: var(--fuente-texto);
   font-size: var(--texto-etiqueta);
   line-height: var(--interlineado-etiqueta);
   color: var(--color-tinta-2);
@@ -28,8 +28,8 @@
 }
 
 .cc-resultado {
-  border-top: var(--grosor-filete) solid var(--color-tinta);
-  border-bottom: var(--grosor-filete) solid var(--color-tinta);
+  border-top: var(--grosor-filete) solid var(--color-principal);
+  border-bottom: var(--grosor-filete) solid var(--color-principal);
   padding-block: var(--espacio-4);
   margin-block: var(--espacio-5);
 }
@@ -53,13 +53,13 @@
 /* Titular de cada cifra (fase RF1): el número con su sujeto, en una sola frase. */
 .cc-titular {
   margin: 0;
-  font-family: var(--fuente-lectura);
-  font-size: var(--texto-h3);
+  font-family: var(--fuente-titulares);
+  font-size: var(--texto-cifra);
   font-weight: var(--peso-medio);
   line-height: var(--interlineado-h2);
   font-variant-numeric: tabular-nums;
 }
 
 .cc-cifra--principal .cc-titular {
-  color: var(--color-acento);
+  color: var(--color-principal);
 }

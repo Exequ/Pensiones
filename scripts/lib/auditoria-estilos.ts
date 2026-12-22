@@ -1,6 +1,6 @@
 /**
  * Auditoría estática de estilos: hace cumplir las prohibiciones del sistema
- * de diseño «Editorial» (sin sombras, degradados, desenfoques, radios > 2 px,
+ * de diseño «Generaciones» (sin sombras, degradados, desenfoques, radios > 2 px,
  * animaciones ni colores fuera de los tokens).
  */
 

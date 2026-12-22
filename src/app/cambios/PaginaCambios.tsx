@@ -1,8 +1,7 @@
 import { Link } from 'react-router-dom';
-import { Kicker } from '../../components/Kicker';
-import { Lead } from '../../components/Lead';
 import { MarginNote } from '../../components/MarginNote';
 import { OnThisPage } from '../../components/OnThisPage';
+import { PageHeader } from '../../components/PageHeader';
 import { formatearFechaIso } from '../../engine/formato';
 import {
   agruparPorMes,
@@ -37,20 +36,19 @@ export function ContenidoCambios({ datos }: { readonly datos: RegistroCambios })
   return (
     <article className="contenedor pagina cam-pagina">
       <div className="articulo">
-        <header className="pagina-cabecera">
-          <Kicker>Sobre la web</Kicker>
-          <h1>{CAMBIOS.titulo}</h1>
-          <Lead>
-            Qué ha cambiado en la web y en sus datos, y en qué páginas, de lo más reciente a lo más
-            antiguo.
-          </Lead>
-        </header>
-        <MarginNote>
-          <p>
-            Cada entrada indica si el cambio afecta al contenido, a los datos, al funcionamiento de
-            la web o corrige algo anterior.
-          </p>
-        </MarginNote>
+        <PageHeader
+          antetitulo="Sobre la web"
+          titulo={CAMBIOS.titulo}
+          entradilla="Qué ha cambiado en la web y en sus datos, y en qué páginas, de lo más reciente a lo más antiguo."
+          nota={
+            <MarginNote>
+              <p>
+                Cada entrada indica si el cambio afecta al contenido, a los datos, al funcionamiento
+                de la web o corrige algo anterior.
+              </p>
+            </MarginNote>
+          }
+        />
         {meses.length >= 3 ? (
           <OnThisPage
             entradas={meses.map((m) => ({ destino: anclaMes(m.mes), titulo: nombreDeMes(m.mes) }))}

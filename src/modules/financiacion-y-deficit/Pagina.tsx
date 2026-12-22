@@ -1,7 +1,5 @@
 import { useState } from 'react';
 import { useTituloPagina } from '../../app/useTituloPagina';
-import { Kicker } from '../../components/Kicker';
-import { Lead } from '../../components/Lead';
 import { SegmentedPills } from '../../components/SegmentedPills';
 import { antetituloSeccion } from '../navegacion';
 import { buscarSeccion } from '../secciones';
@@ -13,6 +11,7 @@ import { GastoPib } from './GastoPib';
 import { Saldos } from './Saldos';
 import type { Unidad } from './unidad';
 import { OnThisPage } from '../../components/OnThisPage';
+import { PageHeader } from '../../components/PageHeader';
 import { INDICE } from './apartados';
 
 const seccion = buscarSeccion('financiacion-y-deficit');
@@ -24,11 +23,12 @@ export default function FinanciacionYDeficit() {
   return (
     <article className="contenedor pagina">
       <div className="articulo">
-        <header className="pagina-cabecera">
-          <Kicker>{antetituloSeccion('financiacion-y-deficit')}</Kicker>
-          <h1>{seccion.titulo}</h1>
-          <Lead>{seccion.resumen}</Lead>
-        </header>
+        <PageHeader
+          pagina="financiacion-y-deficit"
+          antetitulo={antetituloSeccion('financiacion-y-deficit')}
+          titulo={seccion.titulo}
+          entradilla={seccion.resumen}
+        />
         <OnThisPage entradas={INDICE} />
         <div className="hist-selector">
           <SegmentedPills

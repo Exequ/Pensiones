@@ -1,7 +1,7 @@
 /* Detalle técnico plegable: filetes de 1 px, sin radios, sombras ni transiciones. */
 
 .detalle-tecnico {
-  border-top: var(--grosor-filete) solid var(--color-tinta);
+  border-top: var(--grosor-filete) solid var(--color-principal);
   border-bottom: var(--grosor-filete) solid var(--color-filete);
 }
 
@@ -23,7 +23,7 @@
   border-radius: var(--radio);
   background: transparent;
   color: var(--color-tinta);
-  font-family: var(--fuente-interfaz);
+  font-family: var(--fuente-texto);
   font-size: var(--texto-etiqueta);
   font-weight: var(--peso-semi);
   line-height: var(--interlineado-etiqueta);
@@ -32,7 +32,7 @@
 }
 
 .detalle-tecnico-boton:hover {
-  color: var(--color-acento);
+  color: var(--color-enlace);
 }
 
 /* Indicador de estado (plegado o desplegado): no es decorativo. */

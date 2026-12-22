@@ -4,7 +4,7 @@
 .como-terminos {
   margin-top: var(--espacio-7);
   padding-top: var(--espacio-5);
-  border-top: var(--grosor-filete) solid var(--color-tinta);
+  border-top: var(--grosor-filete) solid var(--color-principal);
 }
 
 .como-seccion h3 {
@@ -14,7 +14,7 @@
 .como-seccion h4,
 .como-seccion h5 {
   margin-top: var(--espacio-4);
-  font-family: var(--fuente-interfaz);
+  font-family: var(--fuente-texto);
   font-size: var(--texto-etiqueta);
   font-weight: var(--peso-semi);
   line-height: var(--interlineado-etiqueta);
@@ -58,8 +58,8 @@
 
 .como-paso h4 {
   margin-top: 0;
-  font-family: var(--fuente-lectura);
-  font-size: var(--texto-h3);
+  font-family: var(--fuente-titulares);
+  font-size: var(--texto-destacado);
 }
 
 .como-paso h4::before {
@@ -73,7 +73,7 @@
 .como-avisos,
 .como-lista-parametros,
 .como-no-calcula {
-  font-family: var(--fuente-interfaz);
+  font-family: var(--fuente-texto);
   font-size: var(--texto-etiqueta);
   line-height: var(--interlineado-etiqueta);
   color: var(--color-tinta-2);
@@ -106,8 +106,8 @@
 
 .como-ejemplo {
   margin-top: var(--espacio-4);
-  border-top: var(--grosor-filete) solid var(--color-tinta);
-  font-family: var(--fuente-interfaz);
+  border-top: var(--grosor-filete) solid var(--color-principal);
+  font-family: var(--fuente-texto);
 }
 
 .como-ejemplo > summary {
@@ -118,7 +118,7 @@
   padding-block: var(--espacio-2);
   cursor: pointer;
   font-size: var(--texto-etiqueta);
-  color: var(--color-acento);
+  color: var(--color-enlace);
 }
 
 .como-ejemplo-titulo {
@@ -142,7 +142,7 @@
   min-height: var(--objetivo-tactil);
   cursor: pointer;
   font-size: var(--texto-etiqueta);
-  color: var(--color-acento);
+  color: var(--color-enlace);
 }
 
 .como-lista-parametros {
@@ -183,7 +183,7 @@
 .como-lectura {
   padding-top: var(--espacio-3);
   border-top: var(--grosor-filete) solid var(--color-filete);
-  font-family: var(--fuente-interfaz);
+  font-family: var(--fuente-texto);
   font-size: var(--texto-etiqueta);
   line-height: var(--interlineado-etiqueta);
 }
@@ -223,7 +223,7 @@
 
 .como-enlace-simulador {
   margin-top: var(--espacio-5);
-  font-family: var(--fuente-interfaz);
+  font-family: var(--fuente-texto);
   font-size: var(--texto-etiqueta);
 }
 
@@ -245,12 +245,12 @@
 }
 
 .como-efecto {
-  border-top-color: var(--color-tinta);
+  border-top-color: var(--color-principal);
 }
 
 .como-modalidad h4 {
   margin-top: var(--espacio-3);
-  font-family: var(--fuente-interfaz);
+  font-family: var(--fuente-texto);
   font-size: var(--texto-etiqueta);
   font-weight: var(--peso-semi);
   letter-spacing: var(--tracking-kicker);
@@ -259,7 +259,7 @@
 }
 
 .como-pie-modalidad {
-  font-family: var(--fuente-interfaz);
+  font-family: var(--fuente-texto);
   font-size: var(--texto-etiqueta);
   line-height: var(--interlineado-etiqueta);
   color: var(--color-tinta-2);

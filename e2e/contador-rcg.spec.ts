@@ -219,8 +219,11 @@ test.describe('portada: contador de gasto público (fases RCG y RCG3)', () => {
     expect(await cifra(page, 'pensiones')).toBe(antes);
     await reanudar.click();
     await expect(page.getByRole('button', { name: 'Pausar el contador' })).toBeVisible();
+    // La cifra salta un instante después que el rótulo del botón (React lo pinta en dos pasos). El reloj
+    // está parado: si la cifra cambia, es por el salto y no porque pase el tiempo.
+    const minimo = 20 * (await ritmo(page, 'pensiones'));
+    await expect.poll(async () => (await cifra(page, 'pensiones')) - antes).toBeGreaterThan(minimo);
     const despues = await cifra(page, 'pensiones');
-    expect(despues - antes).toBeGreaterThan(20 * (await ritmo(page, 'pensiones')));
     await page.clock.runFor(2_000);
     expect(await cifra(page, 'pensiones')).toBeGreaterThan(despues);
   });

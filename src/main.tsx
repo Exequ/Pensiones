@@ -1,6 +1,6 @@
-import '@fontsource-variable/newsreader/opsz.css';
-import '@fontsource-variable/newsreader/opsz-italic.css';
-import '@fontsource-variable/public-sans/wght.css';
+import '@fontsource-variable/bitter/wght.css';
+import '@fontsource-variable/atkinson-hyperlegible-next/wght.css';
+import '@fontsource-variable/atkinson-hyperlegible-next/wght-italic.css';
 import './styles/tokens.css';
 import './styles/base.css';
 import { StrictMode } from 'react';

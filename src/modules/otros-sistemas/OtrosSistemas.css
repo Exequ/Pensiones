@@ -51,7 +51,7 @@
 }
 
 .sistemas-casillas {
-  border: var(--grosor-filete) solid var(--color-tinta);
+  border: var(--grosor-filete) solid var(--color-principal);
   border-radius: var(--radio);
   padding: var(--espacio-3) var(--espacio-4);
   min-width: 0;
@@ -59,7 +59,7 @@
 
 .sistemas-casillas legend {
   padding-inline: var(--espacio-2);
-  font-family: var(--fuente-interfaz);
+  font-family: var(--fuente-texto);
   font-size: var(--texto-etiqueta);
   font-weight: var(--peso-semi);
   color: var(--color-tinta);
@@ -76,7 +76,7 @@
   align-items: center;
   gap: var(--espacio-3);
   min-height: var(--objetivo-tactil);
-  font-family: var(--fuente-interfaz);
+  font-family: var(--fuente-texto);
   font-size: var(--texto-etiqueta);
   line-height: var(--interlineado-etiqueta);
   color: var(--color-tinta);
@@ -101,11 +101,11 @@
   min-height: var(--objetivo-tactil);
   min-width: var(--objetivo-tactil);
   padding: 0 var(--espacio-4);
-  border: var(--grosor-filete) solid var(--color-tinta);
+  border: var(--grosor-filete) solid var(--color-principal);
   border-radius: var(--radio);
   background: var(--color-papel);
   color: var(--color-tinta);
-  font-family: var(--fuente-interfaz);
+  font-family: var(--fuente-texto);
   font-size: var(--texto-etiqueta);
   font-weight: var(--peso-semi);
   cursor: pointer;
@@ -125,13 +125,13 @@
   grid-template-columns: minmax(0, 1fr);
   gap: var(--espacio-3);
   padding-top: var(--espacio-4);
-  border-top: var(--grosor-filete) solid var(--color-tinta);
+  border-top: var(--grosor-filete) solid var(--color-principal);
   margin-top: var(--espacio-5);
 }
 
 .sistemas-pais h3,
 .sistemas-ficha-pais h3 {
-  font-family: var(--fuente-interfaz);
+  font-family: var(--fuente-texto);
 }
 
 .sistemas-rasgos {
@@ -146,7 +146,7 @@
   display: grid;
   grid-template-columns: minmax(0, 1fr);
   gap: var(--espacio-1);
-  font-family: var(--fuente-interfaz);
+  font-family: var(--fuente-texto);
   font-size: var(--texto-etiqueta);
   line-height: var(--interlineado-etiqueta);
   color: var(--color-tinta-2);
@@ -155,7 +155,7 @@
 .sistemas-rasgo-etiqueta {
   font-size: var(--texto-cuerpo);
   line-height: var(--interlineado-etiqueta);
-  font-family: var(--fuente-lectura);
+  font-family: var(--fuente-titulares);
   color: var(--color-tinta);
 }
 
@@ -188,7 +188,7 @@
 }
 
 .sistemas-ficha dt {
-  font-family: var(--fuente-interfaz);
+  font-family: var(--fuente-texto);
   font-size: var(--texto-etiqueta);
   line-height: var(--interlineado-etiqueta);
   font-weight: 600;
@@ -204,7 +204,7 @@
 }
 
 .sistemas-cargando {
-  font-family: var(--fuente-interfaz);
+  font-family: var(--fuente-texto);
   font-size: var(--texto-etiqueta);
   color: var(--color-apagado);
 }
@@ -238,4 +238,5 @@
 
 .sistemas-brecha > h3 {
   margin-top: var(--espacio-6);
+  margin-bottom: var(--espacio-2);
 }

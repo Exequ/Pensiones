@@ -1,5 +1,5 @@
 .kicker {
-  font-family: var(--fuente-interfaz);
+  font-family: var(--fuente-texto);
   font-size: var(--texto-etiqueta-s);
   font-weight: var(--peso-semi);
   line-height: var(--interlineado-etiqueta);

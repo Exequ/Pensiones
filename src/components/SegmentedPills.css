@@ -8,7 +8,7 @@
 .pildoras-leyenda {
   padding: 0;
   margin-bottom: var(--espacio-2);
-  font-family: var(--fuente-interfaz);
+  font-family: var(--fuente-texto);
   font-size: var(--texto-etiqueta-s);
   font-weight: var(--peso-semi);
   color: var(--color-tinta-2);
@@ -47,11 +47,11 @@
   min-height: var(--objetivo-tactil);
   min-width: var(--objetivo-tactil);
   padding-inline: var(--espacio-4);
-  border: var(--grosor-filete) solid var(--color-tinta);
+  border: var(--grosor-filete) solid var(--color-principal);
   border-radius: var(--radio);
   background: var(--color-papel);
   color: var(--color-tinta);
-  font-family: var(--fuente-interfaz);
+  font-family: var(--fuente-texto);
   font-size: var(--texto-etiqueta);
   font-weight: var(--peso-semi);
   font-variant-numeric: lining-nums tabular-nums;
@@ -62,7 +62,7 @@
 }
 
 .pildora-input:checked + .pildora-texto {
-  background: var(--color-tinta);
+  background: var(--color-principal);
   color: var(--color-papel);
 }
 

@@ -1,7 +1,5 @@
 import { Fragment } from 'react';
 import { useTituloPagina } from '../../app/useTituloPagina';
-import { Kicker } from '../../components/Kicker';
-import { Lead } from '../../components/Lead';
 import { ContenidoPagina } from '../historico/ContenidoPagina';
 import '../historico/Historico.css';
 import { antetituloSeccion } from '../navegacion';
@@ -14,6 +12,7 @@ import { Terminos } from './Terminos';
 import { Modalidades } from './Modalidades';
 import { useAnclaPendiente } from '../../components/useAnclaPendiente';
 import { OnThisPage } from '../../components/OnThisPage';
+import { PageHeader } from '../../components/PageHeader';
 
 const seccion = buscarSeccion('como-se-calcula');
 
@@ -28,11 +27,12 @@ export default function ComoSeCalcula() {
   return (
     <article className="contenedor pagina como-pagina">
       <div className="articulo">
-        <header className="pagina-cabecera">
-          <Kicker>{antetituloSeccion('como-se-calcula')}</Kicker>
-          <h1>{seccion.titulo}</h1>
-          <Lead>{seccion.resumen}</Lead>
-        </header>
+        <PageHeader
+          pagina="como-se-calcula"
+          antetitulo={antetituloSeccion('como-se-calcula')}
+          titulo={seccion.titulo}
+          entradilla={seccion.resumen}
+        />
         <OnThisPage entradas={INDICE} />
         <Terminos />
         {ESQUEMAS.map((e) => (

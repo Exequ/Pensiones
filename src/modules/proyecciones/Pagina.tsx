@@ -1,8 +1,6 @@
 import { lazy, Suspense, useLayoutEffect, useRef, type RefObject } from 'react';
 import { useLocation } from 'react-router-dom';
 import { useTituloPagina } from '../../app/useTituloPagina';
-import { Kicker } from '../../components/Kicker';
-import { Lead } from '../../components/Lead';
 import { antetituloSeccion } from '../navegacion';
 import { buscarSeccion } from '../secciones';
 import { ContenidoPagina } from '../historico/ContenidoPagina';
@@ -13,6 +11,7 @@ import { Introduccion } from './Introduccion';
 import { Pensiones } from './Pensiones';
 import './Proyecciones.css';
 import { OnThisPage } from '../../components/OnThisPage';
+import { PageHeader } from '../../components/PageHeader';
 import { APARTADOS, INDICE } from './apartados';
 import { ANCLA_FINANCIERO } from './ids-financiero';
 import { useCercaDeLaPantalla } from '../otros-sistemas/r10b/useCercaDeLaPantalla';
@@ -88,11 +87,12 @@ export default function Proyecciones() {
   return (
     <article className="contenedor pagina">
       <div className="articulo">
-        <header className="pagina-cabecera">
-          <Kicker>{antetituloSeccion('proyecciones')}</Kicker>
-          <h1>{seccion.titulo}</h1>
-          <Lead>{seccion.resumen}</Lead>
-        </header>
+        <PageHeader
+          pagina="proyecciones"
+          antetitulo={antetituloSeccion('proyecciones')}
+          titulo={seccion.titulo}
+          entradilla={seccion.resumen}
+        />
         <OnThisPage entradas={INDICE} />
         <Introduccion />
         <Demografia />

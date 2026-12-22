@@ -13,7 +13,7 @@
 
 .proy-funciona {
   margin-top: var(--espacio-6);
-  border-top: var(--grosor-filete) solid var(--color-tinta);
+  border-top: var(--grosor-filete) solid var(--color-principal);
   border-bottom: var(--grosor-filete) solid var(--color-filete);
 }
 
@@ -21,7 +21,7 @@
   display: flex;
   align-items: center;
   min-height: var(--objetivo-tactil);
-  font-family: var(--fuente-interfaz);
+  font-family: var(--fuente-texto);
   font-size: var(--texto-etiqueta);
   font-weight: var(--peso-semi);
   color: var(--color-tinta);
@@ -29,7 +29,7 @@
 }
 
 .proy-funciona summary:hover {
-  color: var(--color-acento);
+  color: var(--color-enlace);
 }
 
 .proy-funciona[open] summary {

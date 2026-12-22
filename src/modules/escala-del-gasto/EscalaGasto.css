@@ -5,7 +5,7 @@
 }
 
 .escala-cargando {
-  font-family: var(--fuente-interfaz);
+  font-family: var(--fuente-texto);
   font-size: var(--texto-etiqueta);
   color: var(--color-apagado);
 }
@@ -29,8 +29,8 @@
 }
 
 .escala-notas {
-  border-top: var(--grosor-filete) solid var(--color-tinta);
-  border-bottom: var(--grosor-filete) solid var(--color-tinta);
+  border-top: var(--grosor-filete) solid var(--color-principal);
+  border-bottom: var(--grosor-filete) solid var(--color-principal);
   padding: var(--espacio-4) 0;
 }
 
@@ -42,20 +42,20 @@
   display: grid;
   gap: var(--espacio-2);
   padding-left: var(--espacio-5);
-  font-family: var(--fuente-interfaz);
+  font-family: var(--fuente-texto);
   font-size: var(--texto-etiqueta);
   line-height: var(--interlineado-etiqueta);
   color: var(--color-tinta-2);
 }
 
 .escala-resultado {
-  font-family: var(--fuente-lectura);
+  font-family: var(--fuente-titulares);
   font-weight: var(--peso-medio);
 }
 
 .escala-secundario,
 .escala-nota {
-  font-family: var(--fuente-interfaz);
+  font-family: var(--fuente-texto);
   font-size: var(--texto-etiqueta);
   line-height: var(--interlineado-etiqueta);
   color: var(--color-tinta-2);
@@ -64,7 +64,7 @@
 .escala-importe {
   margin-top: var(--espacio-7);
   padding-top: var(--espacio-5);
-  border-top: var(--grosor-filete) solid var(--color-tinta);
+  border-top: var(--grosor-filete) solid var(--color-principal);
 }
 
 /* El nombre de la categoría de impuestos no se parte palabra a palabra en el móvil. */

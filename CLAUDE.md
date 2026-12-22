@@ -65,60 +65,80 @@ o documenta la decisión en `docs/DECISIONES.md`.
   coma decimal, espacio de no separación antes de `€` y `%`, fechas de fuente `AAAA-MM-DD`.
 - Comillas angulares («»).
 
-## e) Sistema de diseño «Editorial» (obligatorio)
+## e) Sistema de diseño «Generaciones» (obligatorio)
 
-**Identidad**: sobria, editorial, de periodismo de datos. Ni plantilla, ni aspecto de web
-generada por IA, ni aspecto de web oficial.
+**Identidad** (fase UX3, dirección A2 de `docs/propuestas-interfaz/`): cercana, clara y con color, de
+periodismo de datos. Ni plantilla, ni aspecto de web generada por IA, ni aspecto de web oficial. Sin
+colores ni composiciones que recuerden a un partido.
 
 **Tokens** (`src/styles/tokens.css`, único sitio con literales de color):
 
-| Token                   | Valor     | Uso                                 |
-| ----------------------- | --------- | ----------------------------------- |
-| `--color-papel`         | `#F6F1E7` | Fondo                               |
-| `--color-tinta`         | `#1B1A17` | Texto, ejes, filetes                |
-| `--color-tinta-2`       | `#3A372F` | Texto secundario                    |
-| `--color-apagado`       | `#6B6458` | Metadatos, fuentes                  |
-| `--color-filete`        | `#CFC7B6` | Filetes suaves, «resto» en gráficos |
-| `--color-acento`        | `#8C2F1B` | Kicker, enlaces, foco, resaltado    |
-| `--color-acento-oscuro` | `#5E1E10` | Enlaces al pasar el ratón           |
+| Token                   | Valor     | Uso                                                             |
+| ----------------------- | --------- | --------------------------------------------------------------- |
+| `--color-principal`     | `#1F3A5F` | Titulares, botones, barras oscuras, filetes fuertes             |
+| `--color-verde-azulado` | `#1F6F6B` | Enlaces (`--color-enlace`), franjas                             |
+| `--color-ocre`          | `#D6A144` | **Solo relleno**, con texto oscuro encima; nunca texto en claro |
+| `--color-vino`          | `#8E3B54` | Acento (`--color-acento`): kicker, foco, errores, resaltado     |
+| `--color-fondo-suave`   | `#E8EEF2` | Fondos de apoyo                                                 |
+| `--color-papel`         | `#FFFFFF` | Fondo de página y texto sobre barras oscuras                    |
+| `--color-tinta`         | `#1D2B3C` | Texto, ejes                                                     |
+| `--color-tinta-2`       | `#3B4958` | Texto secundario                                                |
+| `--color-apagado`       | `#55626F` | Metadatos, fuentes                                              |
+| `--color-filete`        | `#C2CDD6` | Filetes suaves, «resto» en gráficos                             |
+| `--color-enlace-oscuro` | `#174F4C` | Enlaces al pasar el ratón                                       |
 
-- Categórica (en este orden): `--color-cat-1` granate `#8C2F1B`, `-2` azul tinta `#173658`,
-  `-3` ocre `#B4811E`, `-4` verde `#4F6D3C`, `-5` gris `#7E7667`. Para **texto** en color de
+- Categórica (en este orden): `--color-cat-1` principal `#1F3A5F`, `-2` ocre `#BA8C3B`, `-3` verde
+  azulado `#217570`, `-4` vino `#8E3B54`, `-5` gris `#877D6B`. El ocre y el verde azulado están
+  ajustados respecto a la identidad para llegar a 3:1 sobre blanco y para distinguirse por
+  luminosidad y con daltonismo: en un gráfico usa siempre los `cat-`. Para **texto** en color de
   categoría usa `--color-cat-ocre-texto` y `--color-cat-gris-texto`.
-- Secuencial: `--color-sec-1` … `--color-sec-5` (de papel a granate).
-- Resaltado: **un único** elemento en `--color-resaltado` (acento); el resto en
-  `--color-resto` (filete).
+- Secuencial: `--color-sec-1` … `--color-sec-5` (del fondo suave al principal).
+- Resaltado: **un único** elemento en `--color-resaltado` (vino); el resto en `--color-resto`
+  (filete).
+- Franja de cabecera: el color del grupo del menú (`PageHeader`): «Calcula tu pensión» en principal,
+  «Cómo funciona» en verde azulado, «El sistema por dentro» en ocre con texto oscuro, «Comparar y
+  contrastar» en vino; la portada y «Sobre la web», en fondo suave.
 - Si añades un par de colores nuevo, añádelo a `PARES` en `scripts/lib/paleta.ts`.
 
-**Tipografía**: Newsreader (titulares y lectura) y Public Sans (interfaz, etiquetas, pies,
-fuentes), instaladas en local con `@fontsource-variable`. Cifras con
-`font-variant-numeric: tabular-nums`. Escala en tokens (`--texto-h1` 56/1,05 peso 500 tracking
-−0,02em; `--texto-h2` 28 peso 600; `--texto-lead` 22/1,5; `--texto-cuerpo` 20/1,6; etiquetas
-12–14; kicker en mayúsculas con tracking 0,14em en acento), todas con `clamp()` para móvil.
+**Tipografía**: Bitter (`--fuente-titulares`: titulares, títulos de gráfico y cifras destacadas) y
+Atkinson Hyperlegible Next (`--fuente-texto`: todo lo demás), instaladas en local con
+`@fontsource-variable` (licencia OFL). Cifras con `font-variant-numeric: tabular-nums`. Escala en
+tokens (`--texto-h1` hasta 60 px, `--texto-h2` hasta 46, `--texto-h3` hasta 27, `--texto-destacado`
+hasta 21, `--texto-lead` hasta 22, `--texto-cuerpo` hasta 19; etiquetas 12–15; kicker en mayúsculas
+con tracking 0,08em en acento), con `clamp()` para móvil.
+
+**Símbolo y logotipo**: tres figuras (`BrandSymbol`, logotipo 1). Originales en `docs/identidad/`;
+sobre fondo oscuro, la versión ocre, blanco y filete. El icono de pestaña es la versión simplificada
+(`public/favicon.svg`). `npm run generar:identidad` rehace los ficheros de `public/` y
+`docs/identidad/`; `scripts/identidad.test.ts` vigila que sigan la paleta.
 
 **Maquetación**: contenedor máx. 1232 px con margen lateral de 64 px (24 px en móvil); columna de
-texto máx. 760 px; notas al margen de 280 px a la derecha (en línea en móvil, < 960 px).
-Separaciones generosas; filetes de 1 px en tinta entre secciones. Responsive de 360 a 1440 px.
+texto máx. 760 px; notas al margen de 280 px a la derecha (en línea en móvil, < 960 px). Cabecera en
+una sola banda: marca, grupos del menú con panel a todo el ancho (icono y descripción de cada
+página) y el botón fijo «Calcula tu pensión»; por debajo de 1200 px, todo tras el botón «Menú».
+Separaciones generosas; filetes de 1 px entre partes. Responsive de 360 a 1440 px.
 
 **Prohibido**: sombras, degradados, glassmorphism/desenfoques, radios > 2 px (usa
 `var(--radio)` = 0), tarjetas con borde izquierdo de color, hero centrado gigante con eslogan,
-iconos decorativos, emojis, animaciones y transiciones, estilos en línea (`style=`), colores o
-fuentes fuera de los tokens, recursos de dominios externos. Prohibidas también las librerías
-Tailwind, shadcn/ui, Material, Chakra, Radix, Recharts o cualquier librería de componentes con
-estilo propio (ESLint bloquea sus importaciones). Respeta `prefers-reduced-motion`.
+iconos decorativos (los únicos iconos son los de página, `PageIcon`, siempre junto al nombre de su
+página), emojis, animaciones y transiciones, estilos en línea (`style=`), colores o fuentes fuera de
+los tokens, recursos de dominios externos. Prohibidas también las librerías Tailwind, shadcn/ui,
+Material, Chakra, Radix, Recharts o cualquier librería de componentes con estilo propio (ESLint
+bloquea sus importaciones). Respeta `prefers-reduced-motion`.
 
-**Accesibilidad**: foco visible de 3 px en acento; objetivos táctiles ≥ 44 px; contraste AA;
-HTML semántico (`button`, `a`, `label`, `table` con `th scope`); las tablas son siempre
-`<table>`; cada gráfico es un `<figure>` con `<figcaption>` y su tabla de datos alternativa
-(el componente `Chart` lo hace por ti).
+**Accesibilidad**: foco visible de 3 px en acento (en ocre sobre barras oscuras); objetivos táctiles
+≥ 44 px; contraste AA; HTML semántico (`button`, `a`, `label`, `table` con `th scope`); las tablas
+son siempre `<table>`; cada gráfico es un `<figure>` con `<figcaption>` y su tabla de datos
+alternativa (el componente `Chart` lo hace por ti). Los iconos y el símbolo van con `aria-hidden`.
 
-**Componentes** (`src/components`; úsalos en vez de crear variantes): `DevBanner` (bandera
-`MOSTRAR_BANNER_DESARROLLO` en `src/config.ts`; se quita en la Fase 8), `Header`, `Kicker`,
-`Lead`, `InteractiveSentence` + `SentenceSelect` + `SentenceValue`, `SegmentedPills`, `Chart`
+**Componentes** (`src/components`; úsalos en vez de crear variantes): `Header`, `Footer` (el aviso de
+desarrollo va en el pie; bandera `MOSTRAR_AVISO_DESARROLLO` en `src/config.ts`), `PageHeader` (franja
+con título, entradilla e icono; toda página la usa), `PageIcon`, `BrandSymbol`, `Kicker`, `Lead`,
+`InteractiveSentence` + `SentenceSelect` + `SentenceValue`, `SegmentedPills`, `Chart`
 (Observable Plot con estilo de la casa: ejes en tinta de 1 px, rejilla tenue o ninguna,
 etiquetas directas en vez de leyendas, colores con `token()`), `SourceLine` (recibe `Dato`s y
 genera «Fuente: título (organismo) · descargado el AAAA-MM-DD · confianza: alta»),
-`Definition`, `DataTable`, `MarginNote`, `Footer`, `UnderConstruction`, `Collapsible`. D3 solo si
+`Definition`, `DataTable`, `MarginNote`, `UnderConstruction`, `Collapsible`. D3 solo si
 un gráfico concreto lo exige, y siempre dentro de `Chart`.
 
 **Texto mínimo y lectura fácil** (fase RT, `docs/INVENTARIO_RT_textos.md`):
@@ -222,6 +242,7 @@ npm test               # Vitest
 npm run validate:data  # valida /data y docs/claims.json
 npm run build          # compilación de producción en dist/
 npm run test:e2e       # Playwright, suite completa (compila y sirve dist/ en :4173): la usa el CI
+npm run generar:identidad # icono de pestaña, imagen para redes y logotipos, a partir de los tokens
 npm run comprobar:pr   # comprobación local antes de un PR (solo lo afectado; ver g)
 npm run test:cambiados # Vitest solo sobre lo afectado (vitest related)
 npm run test:e2e:cambiados # Playwright solo sobre las especificaciones afectadas (o humo)

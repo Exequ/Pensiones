@@ -21,7 +21,7 @@
 }
 
 .frase-control:hover::before {
-  border-bottom-color: var(--color-acento-oscuro);
+  border-bottom-color: var(--color-enlace-oscuro);
 }
 
 .frase-control select {
@@ -34,7 +34,7 @@
   border-radius: var(--radio);
   background: transparent;
   color: var(--color-acento);
-  font-family: var(--fuente-lectura);
+  font-family: var(--fuente-titulares);
   font-size: inherit;
   font-weight: var(--peso-semi);
   font-variant-numeric: lining-nums tabular-nums;
@@ -43,7 +43,7 @@
 }
 
 .frase-control select:hover {
-  color: var(--color-acento-oscuro);
+  color: var(--color-enlace-oscuro);
 }
 
 /* Indicador de desplegable: triángulo funcional dibujado con bordes. */
@@ -62,5 +62,5 @@
 .frase-valor {
   font-weight: var(--peso-semi);
   font-variant-numeric: lining-nums tabular-nums;
-  border-bottom: var(--grosor-filete) solid var(--color-tinta);
+  border-bottom: var(--grosor-filete) solid var(--color-principal);
 }

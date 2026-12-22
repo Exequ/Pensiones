@@ -107,9 +107,8 @@ test.describe('menú agrupado', () => {
     const boton = menu(page).getByRole('button', { name: grupo.titulo });
     await boton.click();
     await expect(boton).toHaveAttribute('aria-expanded', 'true');
-    // Se pulsa en el borde derecho del título: el panel, más ancho desde «Calcula tu pensión», puede cubrir su centro.
-    const caja = (await page.locator('h1').boundingBox())!;
-    await page.locator('h1').click({ position: { x: caja.width - 10, y: 10 } });
+    // Se pulsa en el pie: el panel ocupa todo el ancho y puede cubrir el título de la página.
+    await page.getByRole('contentinfo').locator('.pie-aviso').click();
     await expect(boton).toHaveAttribute('aria-expanded', 'false');
   });
 

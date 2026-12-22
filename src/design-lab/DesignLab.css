@@ -1,7 +1,7 @@
 .laboratorio-aviso {
-  border-bottom: var(--grosor-filete) solid var(--color-tinta);
+  border-bottom: var(--grosor-filete) solid var(--color-principal);
   background: var(--color-filete);
-  font-family: var(--fuente-interfaz);
+  font-family: var(--fuente-texto);
   font-size: var(--texto-etiqueta);
   line-height: var(--interlineado-etiqueta);
 }
@@ -28,7 +28,7 @@
   gap: var(--espacio-4);
   list-style: none;
   padding: 0;
-  font-family: var(--fuente-interfaz);
+  font-family: var(--fuente-texto);
   font-size: var(--texto-etiqueta-s);
 }
 
@@ -43,7 +43,7 @@
   grid-row: 1 / span 2;
   width: 2.5rem;
   height: 2.5rem;
-  border: var(--grosor-filete) solid var(--color-tinta);
+  border: var(--grosor-filete) solid var(--color-principal);
 }
 
 .paleta-token {
@@ -51,6 +51,21 @@
   color: var(--color-apagado);
 }
 
+.paleta-muestra--principal {
+  background: var(--color-principal);
+}
+.paleta-muestra--verde-azulado {
+  background: var(--color-verde-azulado);
+}
+.paleta-muestra--ocre {
+  background: var(--color-ocre);
+}
+.paleta-muestra--vino {
+  background: var(--color-vino);
+}
+.paleta-muestra--fondo-suave {
+  background: var(--color-fondo-suave);
+}
 .paleta-muestra--papel {
   background: var(--color-papel);
 }
@@ -69,20 +84,23 @@
 .paleta-muestra--acento {
   background: var(--color-acento);
 }
-.paleta-muestra--acento-oscuro {
-  background: var(--color-acento-oscuro);
+.paleta-muestra--enlace {
+  background: var(--color-enlace);
 }
-.paleta-muestra--cat-granate {
-  background: var(--color-cat-granate);
+.paleta-muestra--enlace-oscuro {
+  background: var(--color-enlace-oscuro);
 }
-.paleta-muestra--cat-azul {
-  background: var(--color-cat-azul);
+.paleta-muestra--cat-principal {
+  background: var(--color-cat-principal);
 }
 .paleta-muestra--cat-ocre {
   background: var(--color-cat-ocre);
 }
-.paleta-muestra--cat-verde {
-  background: var(--color-cat-verde);
+.paleta-muestra--cat-verde-azulado {
+  background: var(--color-cat-verde-azulado);
+}
+.paleta-muestra--cat-vino {
+  background: var(--color-cat-vino);
 }
 .paleta-muestra--cat-gris {
   background: var(--color-cat-gris);
@@ -103,9 +121,20 @@
   background: var(--color-sec-5);
 }
 
+.laboratorio-icono {
+  width: 4rem;
+  height: 4rem;
+}
+
 .tipografia {
   display: grid;
   gap: var(--espacio-3);
+}
+
+.tipografia-h1,
+.tipografia-h2 {
+  font-family: var(--fuente-titulares);
+  color: var(--color-principal);
 }
 
 .tipografia-h1 {

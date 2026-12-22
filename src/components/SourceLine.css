@@ -3,7 +3,7 @@
   flex-wrap: wrap;
   align-items: center;
   column-gap: var(--espacio-3);
-  font-family: var(--fuente-interfaz);
+  font-family: var(--fuente-texto);
   font-size: var(--texto-etiqueta-s);
   line-height: var(--interlineado-etiqueta);
   color: var(--color-apagado);
@@ -28,7 +28,7 @@
 }
 
 .linea-fuente-boton:hover {
-  color: var(--color-acento);
+  color: var(--color-enlace);
 }
 
 .fuentes-dialogo {
@@ -38,18 +38,18 @@
   max-height: calc(100dvh - 2 * var(--espacio-4));
   padding: 0;
   overflow: auto;
-  border: var(--grosor-filete) solid var(--color-tinta);
+  border: var(--grosor-filete) solid var(--color-principal);
   border-radius: var(--radio);
   background: var(--color-papel);
   color: var(--color-tinta);
-  font-family: var(--fuente-interfaz);
+  font-family: var(--fuente-texto);
   font-size: var(--texto-etiqueta);
   line-height: var(--interlineado-etiqueta);
 }
 
 .fuentes-dialogo::backdrop {
   /* Velo de tinta sobre el papel, sin desenfoque ni degradado. */
-  background: var(--color-tinta);
+  background: var(--color-principal);
   opacity: 0.5;
 }
 
@@ -63,7 +63,7 @@
   justify-content: space-between;
   gap: var(--espacio-4);
   padding-bottom: var(--espacio-3);
-  border-bottom: var(--grosor-filete) solid var(--color-tinta);
+  border-bottom: var(--grosor-filete) solid var(--color-principal);
 }
 
 .fuentes-dialogo-titulo {
@@ -80,7 +80,7 @@
   min-width: var(--objetivo-tactil);
   min-height: var(--objetivo-tactil);
   padding: 0 var(--espacio-4);
-  border: var(--grosor-filete) solid var(--color-tinta);
+  border: var(--grosor-filete) solid var(--color-principal);
   border-radius: var(--radio);
   background: var(--color-papel);
   font: inherit;
@@ -90,8 +90,8 @@
 }
 
 .fuentes-dialogo-cerrar:hover {
-  color: var(--color-acento);
-  border-color: var(--color-acento);
+  color: var(--color-enlace);
+  border-color: var(--color-enlace);
 }
 
 .fuentes-dialogo-lista {
@@ -113,11 +113,11 @@
 
 .fuentes-dialogo-enlace {
   font-weight: var(--peso-semi);
-  color: var(--color-acento);
+  color: var(--color-enlace);
 }
 
 .fuentes-dialogo-enlace:hover {
-  color: var(--color-acento-oscuro);
+  color: var(--color-enlace-oscuro);
 }
 
 .fuentes-dialogo-datos {
@@ -137,5 +137,5 @@
 }
 
 .fuentes-dialogo-cita {
-  font-family: var(--fuente-lectura);
+  font-family: var(--fuente-texto);
 }

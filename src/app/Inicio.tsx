@@ -1,10 +1,10 @@
 import { lazy, Suspense } from 'react';
 import { Link } from 'react-router-dom';
-import { Kicker } from '../components/Kicker';
-import { Lead } from '../components/Lead';
 import { MarginNote } from '../components/MarginNote';
+import { PageHeader } from '../components/PageHeader';
+import { PageIcon } from '../components/PageIcon';
 import { GRUPOS_NAVEGACION } from '../modules/navegacion';
-import { SECCIONES, type Seccion } from '../modules/secciones';
+import { SECCIONES } from '../modules/secciones';
 import { useTituloPagina } from './useTituloPagina';
 import './Inicio.css';
 
@@ -26,7 +26,7 @@ const ContadorGasto = lazy(() => import('./contador-gasto/ContadorGasto'));
  */
 const GRUPOS_INDICE = GRUPOS_NAVEGACION.map((grupo) => ({
   grupo,
-  secciones: grupo.enlaces.flatMap((e): Seccion[] => {
+  secciones: grupo.enlaces.flatMap((e) => {
     const seccion = SECCIONES.find((s) => s.slug === e.slug);
     return seccion ? [seccion] : [];
   }),
@@ -38,18 +38,16 @@ export function Inicio() {
   return (
     <div className="contenedor pagina">
       <div className="articulo">
-        <header className="pagina-cabecera">
-          <Kicker>Guía con datos</Kicker>
-          <h1>El sistema de pensiones español, explicado con datos</h1>
-          <Lead>
-            Qué pensiones existen, cómo se calcula cada una, cómo se financia el sistema y qué dicen
-            las estadísticas oficiales sobre su evolución. Cada cifra enlaza a su fuente e indica
-            cuándo se consultó.
-          </Lead>
-        </header>
-        <MarginNote etiqueta="Sobre esta web">
-          <p>Algunas secciones y datos pueden cambiar hasta la versión definitiva.</p>
-        </MarginNote>
+        <PageHeader
+          antetitulo="Guía con datos"
+          titulo="El sistema de pensiones español, explicado con datos"
+          entradilla="Qué pensiones existen, cómo se calcula cada una, cómo se financia el sistema y qué dicen las estadísticas oficiales sobre su evolución. Cada cifra enlaza a su fuente e indica cuándo se consultó."
+          nota={
+            <MarginNote etiqueta="Sobre esta web">
+              <p>Algunas secciones y datos pueden cambiar hasta la versión definitiva.</p>
+            </MarginNote>
+          }
+        />
       </div>
 
       <Suspense
@@ -89,6 +87,7 @@ export function Inicio() {
                 <ol className="indice" {...(grupo.directo ? {} : { 'aria-labelledby': idGrupo })}>
                   {secciones.map((seccion) => (
                     <li key={seccion.slug} className="indice-elemento">
+                      <PageIcon pagina={seccion.slug} className="indice-icono" />
                       <h3 className="indice-seccion">
                         <Link to={`/${seccion.slug}`}>{seccion.titulo}</Link>
                       </h3>

@@ -6,12 +6,12 @@
   gap: var(--espacio-3);
   margin: var(--espacio-4) 0;
   padding: var(--espacio-4) 0;
-  border-top: var(--grosor-filete) solid var(--color-tinta);
+  border-top: var(--grosor-filete) solid var(--color-principal);
   border-bottom: var(--grosor-filete) solid var(--color-filete);
 }
 
 .formula-titulo {
-  font-family: var(--fuente-interfaz);
+  font-family: var(--fuente-texto);
   font-size: var(--texto-etiqueta);
   font-weight: var(--peso-semi);
   color: var(--color-tinta);
@@ -27,8 +27,8 @@
 }
 
 .formula-ecuacion {
-  font-family: var(--fuente-lectura);
-  font-size: var(--texto-h3);
+  font-family: var(--fuente-titulares);
+  font-size: var(--texto-destacado);
   color: var(--color-tinta);
   text-align: left;
   /* Sin esto el bloque MathML se centra y se corta por la izquierda al desbordar. */
@@ -37,7 +37,7 @@
 }
 
 .formula-leyenda-titulo {
-  font-family: var(--fuente-interfaz);
+  font-family: var(--fuente-texto);
   font-size: var(--texto-etiqueta);
   font-weight: var(--peso-semi);
   letter-spacing: var(--tracking-kicker);
@@ -50,7 +50,7 @@
   grid-template-columns: minmax(0, 1fr);
   gap: var(--espacio-3);
   margin: 0;
-  font-family: var(--fuente-interfaz);
+  font-family: var(--fuente-texto);
   font-size: var(--texto-etiqueta);
   line-height: var(--interlineado-etiqueta);
   color: var(--color-tinta-2);
@@ -64,7 +64,7 @@
 }
 
 .formula-leyenda dt {
-  font-family: var(--fuente-lectura);
+  font-family: var(--fuente-titulares);
   font-size: var(--texto-cuerpo);
   color: var(--color-tinta);
   font-variant-numeric: lining-nums tabular-nums;
@@ -82,7 +82,7 @@
 .formula-notas {
   margin: 0;
   padding-left: var(--espacio-5);
-  font-family: var(--fuente-interfaz);
+  font-family: var(--fuente-texto);
   font-size: var(--texto-etiqueta);
   line-height: var(--interlineado-etiqueta);
   color: var(--color-tinta-2);

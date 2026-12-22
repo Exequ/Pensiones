@@ -1,8 +1,6 @@
 import { useMemo } from 'react';
 import { useTituloPagina } from '../../app/useTituloPagina';
 import { Definition } from '../../components/Definition';
-import { Kicker } from '../../components/Kicker';
-import { Lead } from '../../components/Lead';
 import { Collapsible } from '../../components/Collapsible';
 import { formatearNumero } from '../../engine/formato';
 import { ContenidoPagina } from '../historico/ContenidoPagina';
@@ -15,6 +13,7 @@ import { GraficosParametros } from './GraficosParametros';
 import { LineaDelTiempo } from './LineaDelTiempo';
 import './Reformas.css';
 import { OnThisPage } from '../../components/OnThisPage';
+import { PageHeader } from '../../components/PageHeader';
 import { APARTADOS, INDICE } from './apartados';
 
 const seccion = buscarSeccion('reformas');
@@ -33,11 +32,12 @@ export default function Reformas() {
   return (
     <article className="contenedor pagina ref-pagina">
       <div className="articulo">
-        <header className="pagina-cabecera">
-          <Kicker>{antetituloSeccion('reformas')}</Kicker>
-          <h1>{seccion.titulo}</h1>
-          <Lead>{seccion.resumen}</Lead>
-        </header>
+        <PageHeader
+          pagina="reformas"
+          antetitulo={antetituloSeccion('reformas')}
+          titulo={seccion.titulo}
+          entradilla={seccion.resumen}
+        />
         <p className="hist-aviso">
           Esta página describe qué cambió cada norma, cuándo y sobre qué parámetro.
         </p>

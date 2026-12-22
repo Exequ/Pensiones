@@ -1,8 +1,6 @@
 import { useTituloPagina } from '../../app/useTituloPagina';
 import { Collapsible } from '../../components/Collapsible';
 import { DataTable } from '../../components/DataTable';
-import { Kicker } from '../../components/Kicker';
-import { Lead } from '../../components/Lead';
 import { SourceLine } from '../../components/SourceLine';
 import { ContenidoPagina } from '../historico/ContenidoPagina';
 import '../historico/Historico.css';
@@ -15,6 +13,7 @@ import { SeccionComplementos } from './SeccionComplementos';
 import './TiposDePension.css';
 import { APARTADOS, INDICE } from './apartados';
 import { OnThisPage } from '../../components/OnThisPage';
+import { PageHeader } from '../../components/PageHeader';
 
 const seccion = buscarSeccion('tipos-de-pension');
 
@@ -41,11 +40,12 @@ export default function TiposDePension() {
   return (
     <article className="contenedor pagina">
       <div className="articulo">
-        <header className="pagina-cabecera">
-          <Kicker>{antetituloSeccion('tipos-de-pension')}</Kicker>
-          <h1>{seccion.titulo}</h1>
-          <Lead>{seccion.resumen}</Lead>
-        </header>
+        <PageHeader
+          pagina="tipos-de-pension"
+          antetitulo={antetituloSeccion('tipos-de-pension')}
+          titulo={seccion.titulo}
+          entradilla={seccion.resumen}
+        />
         <OnThisPage entradas={INDICE} />
 
         <section className="seccion prosa" aria-labelledby={APARTADOS.panorama.destino}>

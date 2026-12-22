@@ -21,9 +21,13 @@ const RUTAS_R17B = ['/', ...SECCIONES.map((s) => `/${s.slug}`), '/fuentes'] as c
 /** Recorre la página hasta el final para que se carguen los apartados diferidos y vuelve arriba. */
 async function recorrer(page: Page): Promise<void> {
   for (let i = 0; i < 300; i += 1) {
-    const fin = await page.evaluate(() => {
+    const fin = await page.evaluate(async () => {
       // Sin desplazamiento suave (`scroll-behavior: smooth`): cada paso debe llegar de verdad.
       window.scrollBy({ top: window.innerHeight, behavior: 'instant' });
+      // Dos fotogramas por paso: el observador de los apartados diferidos solo mira al pintar.
+      await new Promise((listo) => {
+        requestAnimationFrame(() => requestAnimationFrame(listo));
+      });
       return window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 2;
     });
     if (fin) break;

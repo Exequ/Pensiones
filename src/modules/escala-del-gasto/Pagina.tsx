@@ -1,14 +1,13 @@
 import { lazy, Suspense, useCallback, useMemo } from 'react';
 import { useSearchParams } from 'react-router-dom';
 import { useTituloPagina } from '../../app/useTituloPagina';
-import { Kicker } from '../../components/Kicker';
-import { Lead } from '../../components/Lead';
 import { ContenidoPagina } from '../historico/ContenidoPagina';
 import '../historico/Historico.css';
 import { antetituloSeccion } from '../navegacion';
 import { buscarSeccion } from '../secciones';
 import './EscalaGasto.css';
 import { Pestanas } from './Pestanas';
+import { PageHeader } from '../../components/PageHeader';
 import {
   escribirEstado,
   leerEstado,
@@ -45,11 +44,12 @@ export default function EscalaDelGasto() {
   return (
     <article className="contenedor pagina">
       <div className="articulo">
-        <header className="pagina-cabecera">
-          <Kicker>{antetituloSeccion('escala-del-gasto')}</Kicker>
-          <h1>{seccion.titulo}</h1>
-          <Lead>{seccion.resumen}</Lead>
-        </header>
+        <PageHeader
+          pagina="escala-del-gasto"
+          antetitulo={antetituloSeccion('escala-del-gasto')}
+          titulo={seccion.titulo}
+          entradilla={seccion.resumen}
+        />
 
         <Pestanas<Pestana>
           etiqueta="Qué se quiere ver"
