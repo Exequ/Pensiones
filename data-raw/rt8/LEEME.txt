@@ -1,0 +1,62 @@
+Fase RT8: renta y riesgo de pobreza por edad. Descargado el 2026-12-22 (scripts/etl/rt8_renta_edad.py).
+El fichero .txt es el texto del PDF extraído con pdftotext -layout.
+
+eurostat-glosario-cociente-renta-mediana.html
+  URL: https://ec.europa.eu/eurostat/statistics-explained/index.php?title=Glossary:Relative_median_income_ratio
+  SHA-256: 45bcad52d7daec892216e77eab1b92871b05623d573135ea2d91ba9c0a411b1f
+
+eurostat-glosario-renta-equivalente.html
+  URL: https://ec.europa.eu/eurostat/statistics-explained/index.php?title=Glossary:Equivalised_disposable_income
+  SHA-256: 74af635d817198c4493a3fc9ccea668871259352fbe829cddb4684d13d106735
+
+eurostat-glosario-riesgo-pobreza.html
+  URL: https://ec.europa.eu/eurostat/statistics-explained/index.php?title=Glossary:At-risk-of-poverty_rate
+  SHA-256: 26be589fe3f49756e835174bf96e0cea3ff8c12de35d7e56f2470843c6e8a7d1
+
+eurostat-ilc_di03.json
+  URL: https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/ilc_di03?format=JSON&lang=EN&geo=ES&geo=EU27_2020&sex=T&unit=EUR&unit=PPS&age=TOTAL&age=Y_LT18&age=Y16-24&age=Y18-24&age=Y25-49&age=Y50-64&age=Y18-64&age=Y_GE65&age=Y65-74&age=Y_GE75
+  SHA-256: 50846c8c7344f699166961f0ca753f49397501ac66fa03e534a8a90356190390
+
+eurostat-ilc_li02.json
+  URL: https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/ilc_li02?format=JSON&lang=EN&geo=ES&geo=EU27_2020&sex=T&unit=PC&statinfo=MED_EI&rskpovth=B_60&age=TOTAL&age=Y_LT18&age=Y16-29&age=Y18-24&age=Y25-49&age=Y50-64&age=Y18-64&age=Y_GE65&age=Y65-74&age=Y_GE75
+  SHA-256: 5c3d48ab36810e15cb70f862839604bdb6e033abe70d9384efc96cdd5e01c432
+
+eurostat-ilc_li22.json
+  URL: https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/ilc_li22?format=JSON&lang=EN&geo=ES&geo=EU27_2020&sex=T&age=TOTAL&age=Y_LT18&age=Y18-64&age=Y_GE65
+  SHA-256: ac8a253c09a0ee1348804862baa0c1f7b89490b20123088cd2e03ff6e341ba8a
+
+eurostat-ilc_li22b.json
+  URL: https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/ilc_li22b?format=JSON&lang=EN&geo=ES&geo=EU27_2020&sex=T&age=TOTAL&age=Y_LT18&age=Y18-64&age=Y_GE65
+  SHA-256: 1e5fccebf77689b0f72115f247c6b52180943b64dd3cb3f2c68f17a56c1b19f0
+
+eurostat-ilc_li45.json
+  URL: https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/ilc_li45?format=JSON&lang=EN&geo=ES&geo=EU27_2020&sex=T&unit=PC&age=TOTAL&age=Y_LT18&age=Y18-64&age=Y_GE65
+  SHA-256: 0b677c1a5b94fecaa61fd6e9d4acdf184e4e5e38d8bb7ffe03d2a710de3a68d0
+
+eurostat-ilc_pnp2.json
+  URL: https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/ilc_pnp2?format=JSON&lang=EN&geo=ES&geo=EU27_2020&sex=T
+  SHA-256: 7cf4abd54c3c51658e5628b4de147d055385404a66f91473345a6c5167607802
+
+eurostat-ilc_sieusilc.html
+  URL: https://ec.europa.eu/eurostat/cache/metadata/en/ilc_sieusilc.htm
+  SHA-256: 8cce0006f6fe840c80e1f9a31097bb1e8211fccc99997f1f8e32f7644a30bf14
+
+ine-ecv-29281.json
+  URL: https://servicios.ine.es/wstempus/js/ES/DATOS_TABLA/29281?nult=40
+  SHA-256: d57b597275b97d296140375f823c4c2eea47645b6cff1bc7864e7933be979454
+
+ine-ecv-59962.json
+  URL: https://servicios.ine.es/wstempus/js/ES/DATOS_TABLA/59962?nult=40
+  SHA-256: 42189abb41e34100c0c160b711258bb02a7046075ad2aa3982936763b5dfefae
+
+ine-ecv-9942.json
+  URL: https://servicios.ine.es/wstempus/js/ES/DATOS_TABLA/9942?nult=40
+  SHA-256: 48c34db59896ad865332248cd44a53f2b881216c6af25c0bf7ee37b8bc96d68b
+
+ine-ecv-metodologia.pdf
+  URL: https://www.ine.es/daco/daco42/condivi/ecv_metodo.pdf
+  SHA-256: 9274a5fc164474aa642d899f4a0ccbe495fa11244ab7b21b7b1161f516a34deb
+
+ine-ecv-metodologia.txt
+  URL: (derivado de ine-ecv-metodologia.pdf)
+  SHA-256: d95b206440367d9c7f5fa7f4a6e9af399fd54445c01f7c3c4b9df844bb926b94

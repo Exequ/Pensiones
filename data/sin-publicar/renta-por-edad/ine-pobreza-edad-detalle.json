@@ -1,0 +1,2890 @@
+{
+  "tipo": "datos",
+  "id": "ine-pobreza-edad-detalle",
+  "title": "Riesgo de pobreza por grupos de edad (INE, Encuesta de Condiciones de Vida)",
+  "description": "Datos sin publicar: ninguna página los usa (docs/DATOS_RENTA_POR_EDAD.md). Tasa de riesgo de pobreza por grupos de edad, con umbral anual y con umbral fijo de 2008, con y sin alquiler imputado, España.",
+  "data": [
+    {
+      "id": "definicion-unidad-consumo",
+      "value": "Escala de la OCDE modificada: peso 1 el primer adulto, 0,5 los demás adultos y 0,3 los menores de 14 años.",
+      "unit": "texto",
+      "period": "2026",
+      "source": {
+        "title": "Encuesta de Condiciones de Vida: metodología (revisada en 2026)",
+        "publisher": "Instituto Nacional de Estadística (INE)",
+        "url": "https://www.ine.es/daco/daco42/condivi/ecv_metodo.pdf"
+      },
+      "fetchedAt": "2026-12-22",
+      "confidence": "alta",
+      "quote": "de la OCDE modificada, que concede un peso de 1 al primer adulto, un peso de 0,5 a los demás adultos y un peso de 0,3 a los menores de 14 años.",
+      "location": "Apartado 15.1, unidades de consumo",
+      "notes": "Descargado el 2026-12-22 de https://www.ine.es/daco/daco42/condivi/ecv_metodo.pdf (copia en data-raw/rt8/ine-ecv-metodologia.pdf, SHA-256 9274a5fc164474aa642d899f4a0ccbe495fa11244ab7b21b7b1161f516a34deb)."
+    },
+    {
+      "id": "definicion-umbral-pobreza",
+      "value": "Umbral: 60 % de la mediana de los ingresos por unidad de consumo de las personas, calculado con la renta del año anterior.",
+      "unit": "texto",
+      "period": "2026",
+      "source": {
+        "title": "Encuesta de Condiciones de Vida: metodología (revisada en 2026)",
+        "publisher": "Instituto Nacional de Estadística (INE)",
+        "url": "https://www.ine.es/daco/daco42/condivi/ecv_metodo.pdf"
+      },
+      "fetchedAt": "2026-12-22",
+      "confidence": "alta",
+      "quote": "este umbral se fija en el 60% de la mediana de los ingresos por unidad de consumo de las personas.",
+      "location": "Apartado 15.2, «Riesgo de pobreza»",
+      "notes": "Descargado el 2026-12-22 de https://www.ine.es/daco/daco42/condivi/ecv_metodo.pdf (copia en data-raw/rt8/ine-ecv-metodologia.pdf, SHA-256 9274a5fc164474aa642d899f4a0ccbe495fa11244ab7b21b7b1161f516a34deb)."
+    },
+    {
+      "id": "definicion-alquiler-imputado",
+      "value": "El alquiler imputado es el alquiler de mercado de una vivienda similar, menos el alquiler realmente pagado.",
+      "unit": "texto",
+      "period": "2026",
+      "source": {
+        "title": "Encuesta de Condiciones de Vida: metodología (revisada en 2026)",
+        "publisher": "Instituto Nacional de Estadística (INE)",
+        "url": "https://www.ine.es/daco/daco42/condivi/ecv_metodo.pdf"
+      },
+      "fetchedAt": "2026-12-22",
+      "confidence": "alta",
+      "quote": "El valor que se imputa es el equivalente al alquiler que se pagaría en el mercado por una vivienda similar a la ocupada, menos cualquier alquiler realmente abonado.",
+      "location": "Apartado 10.4, «Alquiler imputado»",
+      "notes": "Descargado el 2026-12-22 de https://www.ine.es/daco/daco42/condivi/ecv_metodo.pdf (copia en data-raw/rt8/ine-ecv-metodologia.pdf, SHA-256 9274a5fc164474aa642d899f4a0ccbe495fa11244ab7b21b7b1161f516a34deb)."
+    },
+    {
+      "id": "ruptura-2013-reconstruida",
+      "value": "La metodología de la renta cambió en 2013 y el INE reconstruyó las series desde 2008 con la nueva.",
+      "unit": "texto",
+      "period": "2026",
+      "source": {
+        "title": "Encuesta de Condiciones de Vida: metodología (revisada en 2026)",
+        "publisher": "Instituto Nacional de Estadística (INE)",
+        "url": "https://www.ine.es/daco/daco42/condivi/ecv_metodo.pdf"
+      },
+      "fetchedAt": "2026-12-22",
+      "confidence": "alta",
+      "quote": "Se han reconstruido los microdatos desde la encuesta de 2008 con la nueva metodología, garantizando la comparabilidad de los indicadores de renta con los datos de 2013.",
+      "location": "Apartado sobre la recogida de la renta (ficheros administrativos)",
+      "notes": "Descargado el 2026-12-22 de https://www.ine.es/daco/daco42/condivi/ecv_metodo.pdf (copia en data-raw/rt8/ine-ecv-metodologia.pdf, SHA-256 9274a5fc164474aa642d899f4a0ccbe495fa11244ab7b21b7b1161f516a34deb)."
+    }
+  ],
+  "series": [
+    {
+      "id": "pobreza-60-mediana-total",
+      "title": "Riesgo de pobreza; total; España",
+      "unit": "% de la población de esa edad",
+      "source": {
+        "title": "Encuesta de Condiciones de Vida: tasa de riesgo de pobreza por edad y sexo (tabla 29281)",
+        "publisher": "Instituto Nacional de Estadística (INE)",
+        "url": "https://www.ine.es/jaxiT3/Tabla.htm?t=29281"
+      },
+      "fetchedAt": "2026-12-22",
+      "confidence": "alta",
+      "naturaleza": "observado",
+      "notes": "Umbral: 60 % de la mediana de los ingresos por unidad de consumo de las personas, calculado cada año. Serie ECV4740 del INE: «Ambos sexos. Total. Total Nacional. Tasa de riesgo de pobreza (renta del año anterior a la entrevista). Base 2013.». El año es el de la encuesta; la renta, la del año anterior. Descargado el 2026-12-22 de https://servicios.ine.es/wstempus/js/ES/DATOS_TABLA/29281?nult=40 (copia en data-raw/rt8/ine-ecv-29281.json, SHA-256 d57b597275b97d296140375f823c4c2eea47645b6cff1bc7864e7933be979454).",
+      "points": [
+        {
+          "period": "2008",
+          "value": 19.8
+        },
+        {
+          "period": "2009",
+          "value": 20.4
+        },
+        {
+          "period": "2010",
+          "value": 20.7
+        },
+        {
+          "period": "2011",
+          "value": 20.6
+        },
+        {
+          "period": "2012",
+          "value": 20.8
+        },
+        {
+          "period": "2013",
+          "value": 20.4
+        },
+        {
+          "period": "2014",
+          "value": 22.2
+        },
+        {
+          "period": "2015",
+          "value": 22.1
+        },
+        {
+          "period": "2016",
+          "value": 22.3
+        },
+        {
+          "period": "2017",
+          "value": 21.6
+        },
+        {
+          "period": "2018",
+          "value": 21.5
+        },
+        {
+          "period": "2019",
+          "value": 20.7
+        },
+        {
+          "period": "2020",
+          "value": 21.0
+        },
+        {
+          "period": "2021",
+          "value": 21.7
+        },
+        {
+          "period": "2022",
+          "value": 20.4
+        },
+        {
+          "period": "2023",
+          "value": 20.2
+        },
+        {
+          "period": "2024",
+          "value": 19.7
+        },
+        {
+          "period": "2025",
+          "value": 19.5
+        }
+      ]
+    },
+    {
+      "id": "pobreza-60-mediana-alquiler-total",
+      "title": "Riesgo de pobreza, con alquiler imputado; total; España",
+      "unit": "% de la población de esa edad",
+      "source": {
+        "title": "Encuesta de Condiciones de Vida: tasa de riesgo de pobreza por edad y sexo (tabla 29281)",
+        "publisher": "Instituto Nacional de Estadística (INE)",
+        "url": "https://www.ine.es/jaxiT3/Tabla.htm?t=29281"
+      },
+      "fetchedAt": "2026-12-22",
+      "confidence": "alta",
+      "naturaleza": "observado",
+      "notes": "Umbral: 60 % de la mediana de los ingresos por unidad de consumo de las personas, calculado cada año. Serie ECV4739 del INE: «Población en riesgo de pobreza relativa (ingresos < 60% mediana) con alquiler imputado (ODS 1.2.1)». El año es el de la encuesta; la renta, la del año anterior. Descargado el 2026-12-22 de https://servicios.ine.es/wstempus/js/ES/DATOS_TABLA/29281?nult=40 (copia en data-raw/rt8/ine-ecv-29281.json, SHA-256 d57b597275b97d296140375f823c4c2eea47645b6cff1bc7864e7933be979454).",
+      "points": [
+        {
+          "period": "2008",
+          "value": 17.1
+        },
+        {
+          "period": "2009",
+          "value": 17.3
+        },
+        {
+          "period": "2010",
+          "value": 17.6
+        },
+        {
+          "period": "2011",
+          "value": 17.8
+        },
+        {
+          "period": "2012",
+          "value": 19.0
+        },
+        {
+          "period": "2013",
+          "value": 18.7
+        },
+        {
+          "period": "2014",
+          "value": 19.9
+        },
+        {
+          "period": "2015",
+          "value": 19.5
+        },
+        {
+          "period": "2016",
+          "value": 19.8
+        },
+        {
+          "period": "2017",
+          "value": 19.7
+        },
+        {
+          "period": "2018",
+          "value": 19.1
+        },
+        {
+          "period": "2019",
+          "value": 18.6
+        },
+        {
+          "period": "2020",
+          "value": 18.6
+        },
+        {
+          "period": "2021",
+          "value": 19.1
+        },
+        {
+          "period": "2022",
+          "value": 17.7
+        },
+        {
+          "period": "2023",
+          "value": 17.4
+        },
+        {
+          "period": "2024",
+          "value": 17.9
+        },
+        {
+          "period": "2025",
+          "value": 17.5
+        }
+      ]
+    },
+    {
+      "id": "pobreza-60-mediana-menos16",
+      "title": "Riesgo de pobreza; menores de 16 años; España",
+      "unit": "% de la población de esa edad",
+      "source": {
+        "title": "Encuesta de Condiciones de Vida: tasa de riesgo de pobreza por edad y sexo (tabla 29281)",
+        "publisher": "Instituto Nacional de Estadística (INE)",
+        "url": "https://www.ine.es/jaxiT3/Tabla.htm?t=29281"
+      },
+      "fetchedAt": "2026-12-22",
+      "confidence": "alta",
+      "naturaleza": "observado",
+      "notes": "Umbral: 60 % de la mediana de los ingresos por unidad de consumo de las personas, calculado cada año. Serie ECV4738 del INE: «Ambos sexos. Menores de 16 años. Total Nacional. Tasa de riesgo de pobreza (renta del año anterior a la entrevista). Base 2013.». El año es el de la encuesta; la renta, la del año anterior. Descargado el 2026-12-22 de https://servicios.ine.es/wstempus/js/ES/DATOS_TABLA/29281?nult=40 (copia en data-raw/rt8/ine-ecv-29281.json, SHA-256 d57b597275b97d296140375f823c4c2eea47645b6cff1bc7864e7933be979454).",
+      "points": [
+        {
+          "period": "2008",
+          "value": 26.8
+        },
+        {
+          "period": "2009",
+          "value": 28.9
+        },
+        {
+          "period": "2010",
+          "value": 28.8
+        },
+        {
+          "period": "2011",
+          "value": 27.2
+        },
+        {
+          "period": "2012",
+          "value": 26.9
+        },
+        {
+          "period": "2013",
+          "value": 26.7
+        },
+        {
+          "period": "2014",
+          "value": 30.1
+        },
+        {
+          "period": "2015",
+          "value": 28.8
+        },
+        {
+          "period": "2016",
+          "value": 28.9
+        },
+        {
+          "period": "2017",
+          "value": 28.1
+        },
+        {
+          "period": "2018",
+          "value": 26.2
+        },
+        {
+          "period": "2019",
+          "value": 27.1
+        },
+        {
+          "period": "2020",
+          "value": 27.6
+        },
+        {
+          "period": "2021",
+          "value": 28.7
+        },
+        {
+          "period": "2022",
+          "value": 27.7
+        },
+        {
+          "period": "2023",
+          "value": 28.5
+        },
+        {
+          "period": "2024",
+          "value": 29.2
+        },
+        {
+          "period": "2025",
+          "value": 28.5
+        }
+      ]
+    },
+    {
+      "id": "pobreza-60-mediana-alquiler-menos16",
+      "title": "Riesgo de pobreza, con alquiler imputado; menores de 16 años; España",
+      "unit": "% de la población de esa edad",
+      "source": {
+        "title": "Encuesta de Condiciones de Vida: tasa de riesgo de pobreza por edad y sexo (tabla 29281)",
+        "publisher": "Instituto Nacional de Estadística (INE)",
+        "url": "https://www.ine.es/jaxiT3/Tabla.htm?t=29281"
+      },
+      "fetchedAt": "2026-12-22",
+      "confidence": "alta",
+      "naturaleza": "observado",
+      "notes": "Umbral: 60 % de la mediana de los ingresos por unidad de consumo de las personas, calculado cada año. Serie ECV4737 del INE: «Ambos sexos. Menores de 16 años. Total Nacional. Tasa de riesgo de pobreza (con alquiler imputado) (renta del año anterior a la entrevista). Base 2013.». El año es el de la encuesta; la renta, la del año anterior. Descargado el 2026-12-22 de https://servicios.ine.es/wstempus/js/ES/DATOS_TABLA/29281?nult=40 (copia en data-raw/rt8/ine-ecv-29281.json, SHA-256 d57b597275b97d296140375f823c4c2eea47645b6cff1bc7864e7933be979454).",
+      "points": [
+        {
+          "period": "2008",
+          "value": 27.7
+        },
+        {
+          "period": "2009",
+          "value": 28.8
+        },
+        {
+          "period": "2010",
+          "value": 27.8
+        },
+        {
+          "period": "2011",
+          "value": 27.1
+        },
+        {
+          "period": "2012",
+          "value": 28.0
+        },
+        {
+          "period": "2013",
+          "value": 27.2
+        },
+        {
+          "period": "2014",
+          "value": 29.6
+        },
+        {
+          "period": "2015",
+          "value": 28.7
+        },
+        {
+          "period": "2016",
+          "value": 28.4
+        },
+        {
+          "period": "2017",
+          "value": 28.3
+        },
+        {
+          "period": "2018",
+          "value": 25.6
+        },
+        {
+          "period": "2019",
+          "value": 27.0
+        },
+        {
+          "period": "2020",
+          "value": 28.0
+        },
+        {
+          "period": "2021",
+          "value": 29.0
+        },
+        {
+          "period": "2022",
+          "value": 27.0
+        },
+        {
+          "period": "2023",
+          "value": 28.4
+        },
+        {
+          "period": "2024",
+          "value": 30.5
+        },
+        {
+          "period": "2025",
+          "value": 29.0
+        }
+      ]
+    },
+    {
+      "id": "pobreza-60-mediana-e16-29",
+      "title": "Riesgo de pobreza; de 16 a 29 años; España",
+      "unit": "% de la población de esa edad",
+      "source": {
+        "title": "Encuesta de Condiciones de Vida: tasa de riesgo de pobreza por edad y sexo (tabla 29281)",
+        "publisher": "Instituto Nacional de Estadística (INE)",
+        "url": "https://www.ine.es/jaxiT3/Tabla.htm?t=29281"
+      },
+      "fetchedAt": "2026-12-22",
+      "confidence": "alta",
+      "naturaleza": "observado",
+      "notes": "Umbral: 60 % de la mediana de los ingresos por unidad de consumo de las personas, calculado cada año. Serie ECV4734 del INE: «Ambos sexos. De 16 a 29 años. Total Nacional. Tasa de riesgo de pobreza (renta del año anterior a la entrevista). Base 2013.». El año es el de la encuesta; la renta, la del año anterior. Descargado el 2026-12-22 de https://servicios.ine.es/wstempus/js/ES/DATOS_TABLA/29281?nult=40 (copia en data-raw/rt8/ine-ecv-29281.json, SHA-256 d57b597275b97d296140375f823c4c2eea47645b6cff1bc7864e7933be979454).",
+      "points": [
+        {
+          "period": "2008",
+          "value": 18.1
+        },
+        {
+          "period": "2009",
+          "value": 18.3
+        },
+        {
+          "period": "2010",
+          "value": 21.4
+        },
+        {
+          "period": "2011",
+          "value": 22.3
+        },
+        {
+          "period": "2012",
+          "value": 25.3
+        },
+        {
+          "period": "2013",
+          "value": 24.2
+        },
+        {
+          "period": "2014",
+          "value": 27.6
+        },
+        {
+          "period": "2015",
+          "value": 29.2
+        },
+        {
+          "period": "2016",
+          "value": 29.6
+        },
+        {
+          "period": "2017",
+          "value": 28.5
+        },
+        {
+          "period": "2018",
+          "value": 28.3
+        },
+        {
+          "period": "2019",
+          "value": 26.5
+        },
+        {
+          "period": "2020",
+          "value": 22.7
+        },
+        {
+          "period": "2021",
+          "value": 24.6
+        },
+        {
+          "period": "2022",
+          "value": 22.3
+        },
+        {
+          "period": "2023",
+          "value": 21.4
+        },
+        {
+          "period": "2024",
+          "value": 20.7
+        },
+        {
+          "period": "2025",
+          "value": 20.9
+        }
+      ]
+    },
+    {
+      "id": "pobreza-60-mediana-alquiler-e16-29",
+      "title": "Riesgo de pobreza, con alquiler imputado; de 16 a 29 años; España",
+      "unit": "% de la población de esa edad",
+      "source": {
+        "title": "Encuesta de Condiciones de Vida: tasa de riesgo de pobreza por edad y sexo (tabla 29281)",
+        "publisher": "Instituto Nacional de Estadística (INE)",
+        "url": "https://www.ine.es/jaxiT3/Tabla.htm?t=29281"
+      },
+      "fetchedAt": "2026-12-22",
+      "confidence": "alta",
+      "naturaleza": "observado",
+      "notes": "Umbral: 60 % de la mediana de los ingresos por unidad de consumo de las personas, calculado cada año. Serie ECV4733 del INE: «Ambos sexos. De 16 a 29 años. Total Nacional. Tasa de riesgo de pobreza (con alquiler imputado) (renta del año anterior a la entrevista). Base 2013.». El año es el de la encuesta; la renta, la del año anterior. Descargado el 2026-12-22 de https://servicios.ine.es/wstempus/js/ES/DATOS_TABLA/29281?nult=40 (copia en data-raw/rt8/ine-ecv-29281.json, SHA-256 d57b597275b97d296140375f823c4c2eea47645b6cff1bc7864e7933be979454).",
+      "points": [
+        {
+          "period": "2008",
+          "value": 18.6
+        },
+        {
+          "period": "2009",
+          "value": 17.8
+        },
+        {
+          "period": "2010",
+          "value": 21.0
+        },
+        {
+          "period": "2011",
+          "value": 21.8
+        },
+        {
+          "period": "2012",
+          "value": 24.6
+        },
+        {
+          "period": "2013",
+          "value": 24.0
+        },
+        {
+          "period": "2014",
+          "value": 27.2
+        },
+        {
+          "period": "2015",
+          "value": 27.8
+        },
+        {
+          "period": "2016",
+          "value": 28.2
+        },
+        {
+          "period": "2017",
+          "value": 27.1
+        },
+        {
+          "period": "2018",
+          "value": 28.1
+        },
+        {
+          "period": "2019",
+          "value": 25.6
+        },
+        {
+          "period": "2020",
+          "value": 22.5
+        },
+        {
+          "period": "2021",
+          "value": 23.8
+        },
+        {
+          "period": "2022",
+          "value": 21.5
+        },
+        {
+          "period": "2023",
+          "value": 20.1
+        },
+        {
+          "period": "2024",
+          "value": 20.7
+        },
+        {
+          "period": "2025",
+          "value": 21.2
+        }
+      ]
+    },
+    {
+      "id": "pobreza-60-mediana-e30-44",
+      "title": "Riesgo de pobreza; de 30 a 44 años; España",
+      "unit": "% de la población de esa edad",
+      "source": {
+        "title": "Encuesta de Condiciones de Vida: tasa de riesgo de pobreza por edad y sexo (tabla 29281)",
+        "publisher": "Instituto Nacional de Estadística (INE)",
+        "url": "https://www.ine.es/jaxiT3/Tabla.htm?t=29281"
+      },
+      "fetchedAt": "2026-12-22",
+      "confidence": "alta",
+      "naturaleza": "observado",
+      "notes": "Umbral: 60 % de la mediana de los ingresos por unidad de consumo de las personas, calculado cada año. Serie ECV4732 del INE: «Ambos sexos. De 30 a 44 años. Total Nacional. Tasa de riesgo de pobreza (renta del año anterior a la entrevista). Base 2013.». El año es el de la encuesta; la renta, la del año anterior. Descargado el 2026-12-22 de https://servicios.ine.es/wstempus/js/ES/DATOS_TABLA/29281?nult=40 (copia en data-raw/rt8/ine-ecv-29281.json, SHA-256 d57b597275b97d296140375f823c4c2eea47645b6cff1bc7864e7933be979454).",
+      "points": [
+        {
+          "period": "2008",
+          "value": 17.6
+        },
+        {
+          "period": "2009",
+          "value": 18.5
+        },
+        {
+          "period": "2010",
+          "value": 18.8
+        },
+        {
+          "period": "2011",
+          "value": 19.7
+        },
+        {
+          "period": "2012",
+          "value": 21.2
+        },
+        {
+          "period": "2013",
+          "value": 20.7
+        },
+        {
+          "period": "2014",
+          "value": 22.9
+        },
+        {
+          "period": "2015",
+          "value": 21.8
+        },
+        {
+          "period": "2016",
+          "value": 21.3
+        },
+        {
+          "period": "2017",
+          "value": 19.7
+        },
+        {
+          "period": "2018",
+          "value": 19.3
+        },
+        {
+          "period": "2019",
+          "value": 18.8
+        },
+        {
+          "period": "2020",
+          "value": 19.4
+        },
+        {
+          "period": "2021",
+          "value": 21.1
+        },
+        {
+          "period": "2022",
+          "value": 19.2
+        },
+        {
+          "period": "2023",
+          "value": 18.7
+        },
+        {
+          "period": "2024",
+          "value": 19.2
+        },
+        {
+          "period": "2025",
+          "value": 18.6
+        }
+      ]
+    },
+    {
+      "id": "pobreza-60-mediana-alquiler-e30-44",
+      "title": "Riesgo de pobreza, con alquiler imputado; de 30 a 44 años; España",
+      "unit": "% de la población de esa edad",
+      "source": {
+        "title": "Encuesta de Condiciones de Vida: tasa de riesgo de pobreza por edad y sexo (tabla 29281)",
+        "publisher": "Instituto Nacional de Estadística (INE)",
+        "url": "https://www.ine.es/jaxiT3/Tabla.htm?t=29281"
+      },
+      "fetchedAt": "2026-12-22",
+      "confidence": "alta",
+      "naturaleza": "observado",
+      "notes": "Umbral: 60 % de la mediana de los ingresos por unidad de consumo de las personas, calculado cada año. Serie ECV4731 del INE: «Ambos sexos. De 30 a 44 años. Total Nacional. Tasa de riesgo de pobreza (con alquiler imputado) (renta del año anterior a la entrevista). Base 2013.». El año es el de la encuesta; la renta, la del año anterior. Descargado el 2026-12-22 de https://servicios.ine.es/wstempus/js/ES/DATOS_TABLA/29281?nult=40 (copia en data-raw/rt8/ine-ecv-29281.json, SHA-256 d57b597275b97d296140375f823c4c2eea47645b6cff1bc7864e7933be979454).",
+      "points": [
+        {
+          "period": "2008",
+          "value": 17.4
+        },
+        {
+          "period": "2009",
+          "value": 17.9
+        },
+        {
+          "period": "2010",
+          "value": 17.8
+        },
+        {
+          "period": "2011",
+          "value": 18.6
+        },
+        {
+          "period": "2012",
+          "value": 21.2
+        },
+        {
+          "period": "2013",
+          "value": 21.2
+        },
+        {
+          "period": "2014",
+          "value": 21.9
+        },
+        {
+          "period": "2015",
+          "value": 20.3
+        },
+        {
+          "period": "2016",
+          "value": 21.1
+        },
+        {
+          "period": "2017",
+          "value": 19.9
+        },
+        {
+          "period": "2018",
+          "value": 18.3
+        },
+        {
+          "period": "2019",
+          "value": 18.9
+        },
+        {
+          "period": "2020",
+          "value": 19.0
+        },
+        {
+          "period": "2021",
+          "value": 20.7
+        },
+        {
+          "period": "2022",
+          "value": 18.7
+        },
+        {
+          "period": "2023",
+          "value": 18.5
+        },
+        {
+          "period": "2024",
+          "value": 19.6
+        },
+        {
+          "period": "2025",
+          "value": 18.3
+        }
+      ]
+    },
+    {
+      "id": "pobreza-60-mediana-e45-64",
+      "title": "Riesgo de pobreza; de 45 a 64 años; España",
+      "unit": "% de la población de esa edad",
+      "source": {
+        "title": "Encuesta de Condiciones de Vida: tasa de riesgo de pobreza por edad y sexo (tabla 29281)",
+        "publisher": "Instituto Nacional de Estadística (INE)",
+        "url": "https://www.ine.es/jaxiT3/Tabla.htm?t=29281"
+      },
+      "fetchedAt": "2026-12-22",
+      "confidence": "alta",
+      "naturaleza": "observado",
+      "notes": "Umbral: 60 % de la mediana de los ingresos por unidad de consumo de las personas, calculado cada año. Serie ECV4730 del INE: «Ambos sexos. De 45 a 64 años. Total Nacional. Tasa de riesgo de pobreza (renta del año anterior a la entrevista). Base 2013.». El año es el de la encuesta; la renta, la del año anterior. Descargado el 2026-12-22 de https://servicios.ine.es/wstempus/js/ES/DATOS_TABLA/29281?nult=40 (copia en data-raw/rt8/ine-ecv-29281.json, SHA-256 d57b597275b97d296140375f823c4c2eea47645b6cff1bc7864e7933be979454).",
+      "points": [
+        {
+          "period": "2008",
+          "value": 15.2
+        },
+        {
+          "period": "2009",
+          "value": 16.0
+        },
+        {
+          "period": "2010",
+          "value": 16.4
+        },
+        {
+          "period": "2011",
+          "value": 17.1
+        },
+        {
+          "period": "2012",
+          "value": 18.0
+        },
+        {
+          "period": "2013",
+          "value": 19.0
+        },
+        {
+          "period": "2014",
+          "value": 21.0
+        },
+        {
+          "period": "2015",
+          "value": 21.4
+        },
+        {
+          "period": "2016",
+          "value": 21.9
+        },
+        {
+          "period": "2017",
+          "value": 20.6
+        },
+        {
+          "period": "2018",
+          "value": 21.3
+        },
+        {
+          "period": "2019",
+          "value": 19.7
+        },
+        {
+          "period": "2020",
+          "value": 19.2
+        },
+        {
+          "period": "2021",
+          "value": 19.7
+        },
+        {
+          "period": "2022",
+          "value": 18.0
+        },
+        {
+          "period": "2023",
+          "value": 17.8
+        },
+        {
+          "period": "2024",
+          "value": 16.8
+        },
+        {
+          "period": "2025",
+          "value": 17.3
+        }
+      ]
+    },
+    {
+      "id": "pobreza-60-mediana-alquiler-e45-64",
+      "title": "Riesgo de pobreza, con alquiler imputado; de 45 a 64 años; España",
+      "unit": "% de la población de esa edad",
+      "source": {
+        "title": "Encuesta de Condiciones de Vida: tasa de riesgo de pobreza por edad y sexo (tabla 29281)",
+        "publisher": "Instituto Nacional de Estadística (INE)",
+        "url": "https://www.ine.es/jaxiT3/Tabla.htm?t=29281"
+      },
+      "fetchedAt": "2026-12-22",
+      "confidence": "alta",
+      "naturaleza": "observado",
+      "notes": "Umbral: 60 % de la mediana de los ingresos por unidad de consumo de las personas, calculado cada año. Serie ECV4729 del INE: «Ambos sexos. De 45 a 64 años. Total Nacional. Tasa de riesgo de pobreza (con alquiler imputado) (renta del año anterior a la entrevista). Base 2013.». El año es el de la encuesta; la renta, la del año anterior. Descargado el 2026-12-22 de https://servicios.ine.es/wstempus/js/ES/DATOS_TABLA/29281?nult=40 (copia en data-raw/rt8/ine-ecv-29281.json, SHA-256 d57b597275b97d296140375f823c4c2eea47645b6cff1bc7864e7933be979454).",
+      "points": [
+        {
+          "period": "2008",
+          "value": 12.0
+        },
+        {
+          "period": "2009",
+          "value": 12.7
+        },
+        {
+          "period": "2010",
+          "value": 13.6
+        },
+        {
+          "period": "2011",
+          "value": 14.1
+        },
+        {
+          "period": "2012",
+          "value": 15.3
+        },
+        {
+          "period": "2013",
+          "value": 15.8
+        },
+        {
+          "period": "2014",
+          "value": 17.3
+        },
+        {
+          "period": "2015",
+          "value": 17.8
+        },
+        {
+          "period": "2016",
+          "value": 18.4
+        },
+        {
+          "period": "2017",
+          "value": 18.1
+        },
+        {
+          "period": "2018",
+          "value": 18.1
+        },
+        {
+          "period": "2019",
+          "value": 17.0
+        },
+        {
+          "period": "2020",
+          "value": 16.5
+        },
+        {
+          "period": "2021",
+          "value": 16.6
+        },
+        {
+          "period": "2022",
+          "value": 15.1
+        },
+        {
+          "period": "2023",
+          "value": 14.6
+        },
+        {
+          "period": "2024",
+          "value": 14.9
+        },
+        {
+          "period": "2025",
+          "value": 15.4
+        }
+      ]
+    },
+    {
+      "id": "pobreza-60-mediana-ge65",
+      "title": "Riesgo de pobreza; 65 y más años; España",
+      "unit": "% de la población de esa edad",
+      "source": {
+        "title": "Encuesta de Condiciones de Vida: tasa de riesgo de pobreza por edad y sexo (tabla 29281)",
+        "publisher": "Instituto Nacional de Estadística (INE)",
+        "url": "https://www.ine.es/jaxiT3/Tabla.htm?t=29281"
+      },
+      "fetchedAt": "2026-12-22",
+      "confidence": "alta",
+      "naturaleza": "observado",
+      "notes": "Umbral: 60 % de la mediana de los ingresos por unidad de consumo de las personas, calculado cada año. Serie ECV4736 del INE: «Ambos sexos. 65 y más años. Total Nacional. Tasa de riesgo de pobreza (renta del año anterior a la entrevista). Base 2013.». El año es el de la encuesta; la renta, la del año anterior. Descargado el 2026-12-22 de https://servicios.ine.es/wstempus/js/ES/DATOS_TABLA/29281?nult=40 (copia en data-raw/rt8/ine-ecv-29281.json, SHA-256 d57b597275b97d296140375f823c4c2eea47645b6cff1bc7864e7933be979454).",
+      "points": [
+        {
+          "period": "2008",
+          "value": 25.5
+        },
+        {
+          "period": "2009",
+          "value": 23.8
+        },
+        {
+          "period": "2010",
+          "value": 21.8
+        },
+        {
+          "period": "2011",
+          "value": 19.8
+        },
+        {
+          "period": "2012",
+          "value": 14.8
+        },
+        {
+          "period": "2013",
+          "value": 12.7
+        },
+        {
+          "period": "2014",
+          "value": 11.4
+        },
+        {
+          "period": "2015",
+          "value": 12.3
+        },
+        {
+          "period": "2016",
+          "value": 13.0
+        },
+        {
+          "period": "2017",
+          "value": 14.8
+        },
+        {
+          "period": "2018",
+          "value": 15.6
+        },
+        {
+          "period": "2019",
+          "value": 14.5
+        },
+        {
+          "period": "2020",
+          "value": 18.8
+        },
+        {
+          "period": "2021",
+          "value": 17.5
+        },
+        {
+          "period": "2022",
+          "value": 18.7
+        },
+        {
+          "period": "2023",
+          "value": 18.3
+        },
+        {
+          "period": "2024",
+          "value": 16.9
+        },
+        {
+          "period": "2025",
+          "value": 16.4
+        }
+      ]
+    },
+    {
+      "id": "pobreza-60-mediana-alquiler-ge65",
+      "title": "Riesgo de pobreza, con alquiler imputado; 65 y más años; España",
+      "unit": "% de la población de esa edad",
+      "source": {
+        "title": "Encuesta de Condiciones de Vida: tasa de riesgo de pobreza por edad y sexo (tabla 29281)",
+        "publisher": "Instituto Nacional de Estadística (INE)",
+        "url": "https://www.ine.es/jaxiT3/Tabla.htm?t=29281"
+      },
+      "fetchedAt": "2026-12-22",
+      "confidence": "alta",
+      "naturaleza": "observado",
+      "notes": "Umbral: 60 % de la mediana de los ingresos por unidad de consumo de las personas, calculado cada año. Serie ECV4735 del INE: «Ambos sexos. 65 y más años. Total Nacional. Tasa de riesgo de pobreza (con alquiler imputado) (renta del año anterior a la entrevista). Base 2013.». El año es el de la encuesta; la renta, la del año anterior. Descargado el 2026-12-22 de https://servicios.ine.es/wstempus/js/ES/DATOS_TABLA/29281?nult=40 (copia en data-raw/rt8/ine-ecv-29281.json, SHA-256 d57b597275b97d296140375f823c4c2eea47645b6cff1bc7864e7933be979454).",
+      "points": [
+        {
+          "period": "2008",
+          "value": 12.0
+        },
+        {
+          "period": "2009",
+          "value": 11.6
+        },
+        {
+          "period": "2010",
+          "value": 10.3
+        },
+        {
+          "period": "2011",
+          "value": 9.6
+        },
+        {
+          "period": "2012",
+          "value": 7.5
+        },
+        {
+          "period": "2013",
+          "value": 6.8
+        },
+        {
+          "period": "2014",
+          "value": 5.9
+        },
+        {
+          "period": "2015",
+          "value": 6.3
+        },
+        {
+          "period": "2016",
+          "value": 6.3
+        },
+        {
+          "period": "2017",
+          "value": 8.9
+        },
+        {
+          "period": "2018",
+          "value": 9.6
+        },
+        {
+          "period": "2019",
+          "value": 8.2
+        },
+        {
+          "period": "2020",
+          "value": 11.0
+        },
+        {
+          "period": "2021",
+          "value": 10.0
+        },
+        {
+          "period": "2022",
+          "value": 10.9
+        },
+        {
+          "period": "2023",
+          "value": 10.2
+        },
+        {
+          "period": "2024",
+          "value": 9.9
+        },
+        {
+          "period": "2025",
+          "value": 9.3
+        }
+      ]
+    },
+    {
+      "id": "pobreza-60-mediana-menos18",
+      "title": "Riesgo de pobreza; menos de 18 años; España",
+      "unit": "% de la población de esa edad",
+      "source": {
+        "title": "Encuesta de Condiciones de Vida: tasa de riesgo de pobreza por edad y sexo (tabla 29281)",
+        "publisher": "Instituto Nacional de Estadística (INE)",
+        "url": "https://www.ine.es/jaxiT3/Tabla.htm?t=29281"
+      },
+      "fetchedAt": "2026-12-22",
+      "confidence": "alta",
+      "naturaleza": "observado",
+      "notes": "Umbral: 60 % de la mediana de los ingresos por unidad de consumo de las personas, calculado cada año. Serie ECV5596 del INE: «Ambos sexos. Menos de 18 años. Total Nacional. Tasa de riesgo de pobreza (renta del año anterior a la entrevista). Base 2013.». El año es el de la encuesta; la renta, la del año anterior. Descargado el 2026-12-22 de https://servicios.ine.es/wstempus/js/ES/DATOS_TABLA/29281?nult=40 (copia en data-raw/rt8/ine-ecv-29281.json, SHA-256 d57b597275b97d296140375f823c4c2eea47645b6cff1bc7864e7933be979454).",
+      "points": [
+        {
+          "period": "2008",
+          "value": 27.3
+        },
+        {
+          "period": "2009",
+          "value": 29.0
+        },
+        {
+          "period": "2010",
+          "value": 29.3
+        },
+        {
+          "period": "2011",
+          "value": 27.5
+        },
+        {
+          "period": "2012",
+          "value": 27.9
+        },
+        {
+          "period": "2013",
+          "value": 27.5
+        },
+        {
+          "period": "2014",
+          "value": 30.5
+        },
+        {
+          "period": "2015",
+          "value": 29.6
+        },
+        {
+          "period": "2016",
+          "value": 29.7
+        },
+        {
+          "period": "2017",
+          "value": 28.3
+        },
+        {
+          "period": "2018",
+          "value": 26.8
+        },
+        {
+          "period": "2019",
+          "value": 27.4
+        },
+        {
+          "period": "2020",
+          "value": 27.4
+        },
+        {
+          "period": "2021",
+          "value": 28.9
+        },
+        {
+          "period": "2022",
+          "value": 27.8
+        },
+        {
+          "period": "2023",
+          "value": 28.9
+        },
+        {
+          "period": "2024",
+          "value": 29.2
+        },
+        {
+          "period": "2025",
+          "value": 28.4
+        }
+      ]
+    },
+    {
+      "id": "pobreza-60-mediana-alquiler-menos18",
+      "title": "Riesgo de pobreza, con alquiler imputado; menos de 18 años; España",
+      "unit": "% de la población de esa edad",
+      "source": {
+        "title": "Encuesta de Condiciones de Vida: tasa de riesgo de pobreza por edad y sexo (tabla 29281)",
+        "publisher": "Instituto Nacional de Estadística (INE)",
+        "url": "https://www.ine.es/jaxiT3/Tabla.htm?t=29281"
+      },
+      "fetchedAt": "2026-12-22",
+      "confidence": "alta",
+      "naturaleza": "observado",
+      "notes": "Umbral: 60 % de la mediana de los ingresos por unidad de consumo de las personas, calculado cada año. Serie ECV5595 del INE: «Ambos sexos. Menos de 18 años. Total Nacional. Tasa de riesgo de pobreza (con alquiler imputado) (renta del año anterior a la entrevista). Base 2013.». El año es el de la encuesta; la renta, la del año anterior. Descargado el 2026-12-22 de https://servicios.ine.es/wstempus/js/ES/DATOS_TABLA/29281?nult=40 (copia en data-raw/rt8/ine-ecv-29281.json, SHA-256 d57b597275b97d296140375f823c4c2eea47645b6cff1bc7864e7933be979454).",
+      "points": [
+        {
+          "period": "2008",
+          "value": 28.0
+        },
+        {
+          "period": "2009",
+          "value": 28.7
+        },
+        {
+          "period": "2010",
+          "value": 28.3
+        },
+        {
+          "period": "2011",
+          "value": 27.5
+        },
+        {
+          "period": "2012",
+          "value": 28.8
+        },
+        {
+          "period": "2013",
+          "value": 27.8
+        },
+        {
+          "period": "2014",
+          "value": 29.9
+        },
+        {
+          "period": "2015",
+          "value": 29.2
+        },
+        {
+          "period": "2016",
+          "value": 29.1
+        },
+        {
+          "period": "2017",
+          "value": 28.3
+        },
+        {
+          "period": "2018",
+          "value": 26.4
+        },
+        {
+          "period": "2019",
+          "value": 27.2
+        },
+        {
+          "period": "2020",
+          "value": 27.7
+        },
+        {
+          "period": "2021",
+          "value": 29.0
+        },
+        {
+          "period": "2022",
+          "value": 27.0
+        },
+        {
+          "period": "2023",
+          "value": 28.5
+        },
+        {
+          "period": "2024",
+          "value": 30.5
+        },
+        {
+          "period": "2025",
+          "value": 28.9
+        }
+      ]
+    },
+    {
+      "id": "pobreza-60-mediana-e18-64",
+      "title": "Riesgo de pobreza; de 18 a 64 años; España",
+      "unit": "% de la población de esa edad",
+      "source": {
+        "title": "Encuesta de Condiciones de Vida: tasa de riesgo de pobreza por edad y sexo (tabla 29281)",
+        "publisher": "Instituto Nacional de Estadística (INE)",
+        "url": "https://www.ine.es/jaxiT3/Tabla.htm?t=29281"
+      },
+      "fetchedAt": "2026-12-22",
+      "confidence": "alta",
+      "naturaleza": "observado",
+      "notes": "Umbral: 60 % de la mediana de los ingresos por unidad de consumo de las personas, calculado cada año. Serie ECV5594 del INE: «Ambos sexos. De 18 a 64 años. Total Nacional. Tasa de riesgo de pobreza (renta del año anterior a la entrevista). Base 2013.». El año es el de la encuesta; la renta, la del año anterior. Descargado el 2026-12-22 de https://servicios.ine.es/wstempus/js/ES/DATOS_TABLA/29281?nult=40 (copia en data-raw/rt8/ine-ecv-29281.json, SHA-256 d57b597275b97d296140375f823c4c2eea47645b6cff1bc7864e7933be979454).",
+      "points": [
+        {
+          "period": "2008",
+          "value": 16.5
+        },
+        {
+          "period": "2009",
+          "value": 17.2
+        },
+        {
+          "period": "2010",
+          "value": 18.1
+        },
+        {
+          "period": "2011",
+          "value": 19.0
+        },
+        {
+          "period": "2012",
+          "value": 20.4
+        },
+        {
+          "period": "2013",
+          "value": 20.4
+        },
+        {
+          "period": "2014",
+          "value": 22.9
+        },
+        {
+          "period": "2015",
+          "value": 22.8
+        },
+        {
+          "period": "2016",
+          "value": 22.9
+        },
+        {
+          "period": "2017",
+          "value": 21.7
+        },
+        {
+          "period": "2018",
+          "value": 21.8
+        },
+        {
+          "period": "2019",
+          "value": 20.6
+        },
+        {
+          "period": "2020",
+          "value": 19.8
+        },
+        {
+          "period": "2021",
+          "value": 20.9
+        },
+        {
+          "period": "2022",
+          "value": 19.0
+        },
+        {
+          "period": "2023",
+          "value": 18.5
+        },
+        {
+          "period": "2024",
+          "value": 18.1
+        },
+        {
+          "period": "2025",
+          "value": 18.2
+        }
+      ]
+    },
+    {
+      "id": "pobreza-60-mediana-alquiler-e18-64",
+      "title": "Riesgo de pobreza, con alquiler imputado; de 18 a 64 años; España",
+      "unit": "% de la población de esa edad",
+      "source": {
+        "title": "Encuesta de Condiciones de Vida: tasa de riesgo de pobreza por edad y sexo (tabla 29281)",
+        "publisher": "Instituto Nacional de Estadística (INE)",
+        "url": "https://www.ine.es/jaxiT3/Tabla.htm?t=29281"
+      },
+      "fetchedAt": "2026-12-22",
+      "confidence": "alta",
+      "naturaleza": "observado",
+      "notes": "Umbral: 60 % de la mediana de los ingresos por unidad de consumo de las personas, calculado cada año. Serie ECV5593 del INE: «Ambos sexos. De 18 a 64 años. Total Nacional. Tasa de riesgo de pobreza (con alquiler imputado) (renta del año anterior a la entrevista). Base 2013.». El año es el de la encuesta; la renta, la del año anterior. Descargado el 2026-12-22 de https://servicios.ine.es/wstempus/js/ES/DATOS_TABLA/29281?nult=40 (copia en data-raw/rt8/ine-ecv-29281.json, SHA-256 d57b597275b97d296140375f823c4c2eea47645b6cff1bc7864e7933be979454).",
+      "points": [
+        {
+          "period": "2008",
+          "value": 15.4
+        },
+        {
+          "period": "2009",
+          "value": 15.6
+        },
+        {
+          "period": "2010",
+          "value": 16.5
+        },
+        {
+          "period": "2011",
+          "value": 17.3
+        },
+        {
+          "period": "2012",
+          "value": 19.2
+        },
+        {
+          "period": "2013",
+          "value": 19.3
+        },
+        {
+          "period": "2014",
+          "value": 20.9
+        },
+        {
+          "period": "2015",
+          "value": 20.5
+        },
+        {
+          "period": "2016",
+          "value": 21.0
+        },
+        {
+          "period": "2017",
+          "value": 20.4
+        },
+        {
+          "period": "2018",
+          "value": 19.9
+        },
+        {
+          "period": "2019",
+          "value": 19.3
+        },
+        {
+          "period": "2020",
+          "value": 18.4
+        },
+        {
+          "period": "2021",
+          "value": 19.1
+        },
+        {
+          "period": "2022",
+          "value": 17.3
+        },
+        {
+          "period": "2023",
+          "value": 16.6
+        },
+        {
+          "period": "2024",
+          "value": 17.2
+        },
+        {
+          "period": "2025",
+          "value": 17.3
+        }
+      ]
+    },
+    {
+      "id": "pobreza-anclada-2008-total",
+      "title": "Riesgo de pobreza con umbral fijo de 2008; total; España",
+      "unit": "% de la población de esa edad",
+      "source": {
+        "title": "Encuesta de Condiciones de Vida: tasa de riesgo de pobreza con umbral fijo de 2008 por edad y sexo (tabla 59962)",
+        "publisher": "Instituto Nacional de Estadística (INE)",
+        "url": "https://www.ine.es/jaxiT3/Tabla.htm?t=59962"
+      },
+      "fetchedAt": "2026-12-22",
+      "confidence": "alta",
+      "naturaleza": "observado",
+      "notes": "Umbral: 60 % de la mediana de 2008, fijado en ese año (nombre de la tabla del INE). Serie ECV6918 del INE: «Total Nacional. Ambos sexos. Total. Tasa de riesgo de pobreza con umbral fijo año 2008 (renta del año anterior a la entrevista). Base 2013.». El año es el de la encuesta; la renta, la del año anterior. Descargado el 2026-12-22 de https://servicios.ine.es/wstempus/js/ES/DATOS_TABLA/59962?nult=40 (copia en data-raw/rt8/ine-ecv-59962.json, SHA-256 42189abb41e34100c0c160b711258bb02a7046075ad2aa3982936763b5dfefae).",
+      "points": [
+        {
+          "period": "2008",
+          "value": 19.8
+        },
+        {
+          "period": "2009",
+          "value": 19.7
+        },
+        {
+          "period": "2010",
+          "value": 20.6
+        },
+        {
+          "period": "2011",
+          "value": 23.7
+        },
+        {
+          "period": "2012",
+          "value": 25.9
+        },
+        {
+          "period": "2013",
+          "value": 28.1
+        },
+        {
+          "period": "2014",
+          "value": 30.9
+        },
+        {
+          "period": "2015",
+          "value": 29.9
+        },
+        {
+          "period": "2016",
+          "value": 29.2
+        },
+        {
+          "period": "2017",
+          "value": 26.5
+        },
+        {
+          "period": "2018",
+          "value": 25.5
+        },
+        {
+          "period": "2019",
+          "value": 24.9
+        },
+        {
+          "period": "2020",
+          "value": 21.8
+        },
+        {
+          "period": "2021",
+          "value": 22.8
+        },
+        {
+          "period": "2022",
+          "value": 20.5
+        },
+        {
+          "period": "2023",
+          "value": 20.1
+        },
+        {
+          "period": "2024",
+          "value": 18.7
+        },
+        {
+          "period": "2025",
+          "value": 17.5
+        }
+      ]
+    },
+    {
+      "id": "pobreza-anclada-2008-alquiler-total",
+      "title": "Riesgo de pobreza con umbral fijo de 2008, con alquiler imputado; total; España",
+      "unit": "% de la población de esa edad",
+      "source": {
+        "title": "Encuesta de Condiciones de Vida: tasa de riesgo de pobreza con umbral fijo de 2008 por edad y sexo (tabla 59962)",
+        "publisher": "Instituto Nacional de Estadística (INE)",
+        "url": "https://www.ine.es/jaxiT3/Tabla.htm?t=59962"
+      },
+      "fetchedAt": "2026-12-22",
+      "confidence": "alta",
+      "naturaleza": "observado",
+      "notes": "Umbral: 60 % de la mediana de 2008, fijado en ese año (nombre de la tabla del INE). Serie ECV6917 del INE: «Total Nacional. Ambos sexos. Total. Tasa de riesgo de pobreza con umbral fijo año 2008 (con alquiler imputado) (renta del año anterior a la entrevista). Base 2013.». El año es el de la encuesta; la renta, la del año anterior. Descargado el 2026-12-22 de https://servicios.ine.es/wstempus/js/ES/DATOS_TABLA/59962?nult=40 (copia en data-raw/rt8/ine-ecv-59962.json, SHA-256 42189abb41e34100c0c160b711258bb02a7046075ad2aa3982936763b5dfefae).",
+      "points": [
+        {
+          "period": "2008",
+          "value": 17.1
+        },
+        {
+          "period": "2009",
+          "value": 17.2
+        },
+        {
+          "period": "2010",
+          "value": 17.3
+        },
+        {
+          "period": "2011",
+          "value": 20.5
+        },
+        {
+          "period": "2012",
+          "value": 23.3
+        },
+        {
+          "period": "2013",
+          "value": 25.8
+        },
+        {
+          "period": "2014",
+          "value": 27.3
+        },
+        {
+          "period": "2015",
+          "value": 27.1
+        },
+        {
+          "period": "2016",
+          "value": 25.7
+        },
+        {
+          "period": "2017",
+          "value": 22.7
+        },
+        {
+          "period": "2018",
+          "value": 21.9
+        },
+        {
+          "period": "2019",
+          "value": 21.5
+        },
+        {
+          "period": "2020",
+          "value": 19.0
+        },
+        {
+          "period": "2021",
+          "value": 19.5
+        },
+        {
+          "period": "2022",
+          "value": 17.0
+        },
+        {
+          "period": "2023",
+          "value": 17.2
+        },
+        {
+          "period": "2024",
+          "value": 16.9
+        },
+        {
+          "period": "2025",
+          "value": 15.7
+        }
+      ]
+    },
+    {
+      "id": "pobreza-anclada-2008-menos16",
+      "title": "Riesgo de pobreza con umbral fijo de 2008; menores de 16 años; España",
+      "unit": "% de la población de esa edad",
+      "source": {
+        "title": "Encuesta de Condiciones de Vida: tasa de riesgo de pobreza con umbral fijo de 2008 por edad y sexo (tabla 59962)",
+        "publisher": "Instituto Nacional de Estadística (INE)",
+        "url": "https://www.ine.es/jaxiT3/Tabla.htm?t=59962"
+      },
+      "fetchedAt": "2026-12-22",
+      "confidence": "alta",
+      "naturaleza": "observado",
+      "notes": "Umbral: 60 % de la mediana de 2008, fijado en ese año (nombre de la tabla del INE). Serie ECV6916 del INE: «Total Nacional. Ambos sexos. Menores de 16 años. Tasa de riesgo de pobreza con umbral fijo año 2008 (renta del año anterior a la entrevista). Base 2013.». El año es el de la encuesta; la renta, la del año anterior. Descargado el 2026-12-22 de https://servicios.ine.es/wstempus/js/ES/DATOS_TABLA/59962?nult=40 (copia en data-raw/rt8/ine-ecv-59962.json, SHA-256 42189abb41e34100c0c160b711258bb02a7046075ad2aa3982936763b5dfefae).",
+      "points": [
+        {
+          "period": "2008",
+          "value": 26.8
+        },
+        {
+          "period": "2009",
+          "value": 28.1
+        },
+        {
+          "period": "2010",
+          "value": 28.7
+        },
+        {
+          "period": "2011",
+          "value": 30.8
+        },
+        {
+          "period": "2012",
+          "value": 32.0
+        },
+        {
+          "period": "2013",
+          "value": 35.2
+        },
+        {
+          "period": "2014",
+          "value": 38.8
+        },
+        {
+          "period": "2015",
+          "value": 36.9
+        },
+        {
+          "period": "2016",
+          "value": 34.9
+        },
+        {
+          "period": "2017",
+          "value": 33.0
+        },
+        {
+          "period": "2018",
+          "value": 29.6
+        },
+        {
+          "period": "2019",
+          "value": 31.1
+        },
+        {
+          "period": "2020",
+          "value": 28.5
+        },
+        {
+          "period": "2021",
+          "value": 30.0
+        },
+        {
+          "period": "2022",
+          "value": 27.8
+        },
+        {
+          "period": "2023",
+          "value": 28.4
+        },
+        {
+          "period": "2024",
+          "value": 28.0
+        },
+        {
+          "period": "2025",
+          "value": 26.0
+        }
+      ]
+    },
+    {
+      "id": "pobreza-anclada-2008-alquiler-menos16",
+      "title": "Riesgo de pobreza con umbral fijo de 2008, con alquiler imputado; menores de 16 años; España",
+      "unit": "% de la población de esa edad",
+      "source": {
+        "title": "Encuesta de Condiciones de Vida: tasa de riesgo de pobreza con umbral fijo de 2008 por edad y sexo (tabla 59962)",
+        "publisher": "Instituto Nacional de Estadística (INE)",
+        "url": "https://www.ine.es/jaxiT3/Tabla.htm?t=59962"
+      },
+      "fetchedAt": "2026-12-22",
+      "confidence": "alta",
+      "naturaleza": "observado",
+      "notes": "Umbral: 60 % de la mediana de 2008, fijado en ese año (nombre de la tabla del INE). Serie ECV6915 del INE: «Total Nacional. Ambos sexos. Menores de 16 años. Tasa de riesgo de pobreza con umbral fijo año 2008 (con alquiler imputado) (renta del año anterior a la entrevista). Base 2013.». El año es el de la encuesta; la renta, la del año anterior. Descargado el 2026-12-22 de https://servicios.ine.es/wstempus/js/ES/DATOS_TABLA/59962?nult=40 (copia en data-raw/rt8/ine-ecv-59962.json, SHA-256 42189abb41e34100c0c160b711258bb02a7046075ad2aa3982936763b5dfefae).",
+      "points": [
+        {
+          "period": "2008",
+          "value": 27.7
+        },
+        {
+          "period": "2009",
+          "value": 28.6
+        },
+        {
+          "period": "2010",
+          "value": 27.3
+        },
+        {
+          "period": "2011",
+          "value": 30.4
+        },
+        {
+          "period": "2012",
+          "value": 32.7
+        },
+        {
+          "period": "2013",
+          "value": 35.6
+        },
+        {
+          "period": "2014",
+          "value": 38.1
+        },
+        {
+          "period": "2015",
+          "value": 36.5
+        },
+        {
+          "period": "2016",
+          "value": 34.7
+        },
+        {
+          "period": "2017",
+          "value": 31.2
+        },
+        {
+          "period": "2018",
+          "value": 28.3
+        },
+        {
+          "period": "2019",
+          "value": 30.0
+        },
+        {
+          "period": "2020",
+          "value": 28.5
+        },
+        {
+          "period": "2021",
+          "value": 29.4
+        },
+        {
+          "period": "2022",
+          "value": 26.4
+        },
+        {
+          "period": "2023",
+          "value": 28.1
+        },
+        {
+          "period": "2024",
+          "value": 29.1
+        },
+        {
+          "period": "2025",
+          "value": 26.7
+        }
+      ]
+    },
+    {
+      "id": "pobreza-anclada-2008-e16-29",
+      "title": "Riesgo de pobreza con umbral fijo de 2008; de 16 a 29 años; España",
+      "unit": "% de la población de esa edad",
+      "source": {
+        "title": "Encuesta de Condiciones de Vida: tasa de riesgo de pobreza con umbral fijo de 2008 por edad y sexo (tabla 59962)",
+        "publisher": "Instituto Nacional de Estadística (INE)",
+        "url": "https://www.ine.es/jaxiT3/Tabla.htm?t=59962"
+      },
+      "fetchedAt": "2026-12-22",
+      "confidence": "alta",
+      "naturaleza": "observado",
+      "notes": "Umbral: 60 % de la mediana de 2008, fijado en ese año (nombre de la tabla del INE). Serie ECV6910 del INE: «Total Nacional. Ambos sexos. De 16 a 29 años. Tasa de riesgo de pobreza con umbral fijo año 2008 (renta del año anterior a la entrevista). Base 2013.». El año es el de la encuesta; la renta, la del año anterior. Descargado el 2026-12-22 de https://servicios.ine.es/wstempus/js/ES/DATOS_TABLA/59962?nult=40 (copia en data-raw/rt8/ine-ecv-59962.json, SHA-256 42189abb41e34100c0c160b711258bb02a7046075ad2aa3982936763b5dfefae).",
+      "points": [
+        {
+          "period": "2008",
+          "value": 18.1
+        },
+        {
+          "period": "2009",
+          "value": 17.7
+        },
+        {
+          "period": "2010",
+          "value": 21.3
+        },
+        {
+          "period": "2011",
+          "value": 24.8
+        },
+        {
+          "period": "2012",
+          "value": 30.1
+        },
+        {
+          "period": "2013",
+          "value": 31.8
+        },
+        {
+          "period": "2014",
+          "value": 36.4
+        },
+        {
+          "period": "2015",
+          "value": 36.9
+        },
+        {
+          "period": "2016",
+          "value": 36.4
+        },
+        {
+          "period": "2017",
+          "value": 32.7
+        },
+        {
+          "period": "2018",
+          "value": 31.8
+        },
+        {
+          "period": "2019",
+          "value": 29.9
+        },
+        {
+          "period": "2020",
+          "value": 23.6
+        },
+        {
+          "period": "2021",
+          "value": 25.6
+        },
+        {
+          "period": "2022",
+          "value": 22.3
+        },
+        {
+          "period": "2023",
+          "value": 21.3
+        },
+        {
+          "period": "2024",
+          "value": 19.7
+        },
+        {
+          "period": "2025",
+          "value": 18.5
+        }
+      ]
+    },
+    {
+      "id": "pobreza-anclada-2008-alquiler-e16-29",
+      "title": "Riesgo de pobreza con umbral fijo de 2008, con alquiler imputado; de 16 a 29 años; España",
+      "unit": "% de la población de esa edad",
+      "source": {
+        "title": "Encuesta de Condiciones de Vida: tasa de riesgo de pobreza con umbral fijo de 2008 por edad y sexo (tabla 59962)",
+        "publisher": "Instituto Nacional de Estadística (INE)",
+        "url": "https://www.ine.es/jaxiT3/Tabla.htm?t=59962"
+      },
+      "fetchedAt": "2026-12-22",
+      "confidence": "alta",
+      "naturaleza": "observado",
+      "notes": "Umbral: 60 % de la mediana de 2008, fijado en ese año (nombre de la tabla del INE). Serie ECV6909 del INE: «Total Nacional. Ambos sexos. De 16 a 29 años. Tasa de riesgo de pobreza con umbral fijo año 2008 (con alquiler imputado) (renta del año anterior a la entrevista). Base 2013.». El año es el de la encuesta; la renta, la del año anterior. Descargado el 2026-12-22 de https://servicios.ine.es/wstempus/js/ES/DATOS_TABLA/59962?nult=40 (copia en data-raw/rt8/ine-ecv-59962.json, SHA-256 42189abb41e34100c0c160b711258bb02a7046075ad2aa3982936763b5dfefae).",
+      "points": [
+        {
+          "period": "2008",
+          "value": 18.6
+        },
+        {
+          "period": "2009",
+          "value": 17.6
+        },
+        {
+          "period": "2010",
+          "value": 20.7
+        },
+        {
+          "period": "2011",
+          "value": 25.0
+        },
+        {
+          "period": "2012",
+          "value": 29.8
+        },
+        {
+          "period": "2013",
+          "value": 32.0
+        },
+        {
+          "period": "2014",
+          "value": 35.3
+        },
+        {
+          "period": "2015",
+          "value": 36.5
+        },
+        {
+          "period": "2016",
+          "value": 35.4
+        },
+        {
+          "period": "2017",
+          "value": 30.7
+        },
+        {
+          "period": "2018",
+          "value": 30.9
+        },
+        {
+          "period": "2019",
+          "value": 29.7
+        },
+        {
+          "period": "2020",
+          "value": 22.9
+        },
+        {
+          "period": "2021",
+          "value": 24.4
+        },
+        {
+          "period": "2022",
+          "value": 20.5
+        },
+        {
+          "period": "2023",
+          "value": 20.0
+        },
+        {
+          "period": "2024",
+          "value": 19.5
+        },
+        {
+          "period": "2025",
+          "value": 19.2
+        }
+      ]
+    },
+    {
+      "id": "pobreza-anclada-2008-e30-44",
+      "title": "Riesgo de pobreza con umbral fijo de 2008; de 30 a 44 años; España",
+      "unit": "% de la población de esa edad",
+      "source": {
+        "title": "Encuesta de Condiciones de Vida: tasa de riesgo de pobreza con umbral fijo de 2008 por edad y sexo (tabla 59962)",
+        "publisher": "Instituto Nacional de Estadística (INE)",
+        "url": "https://www.ine.es/jaxiT3/Tabla.htm?t=59962"
+      },
+      "fetchedAt": "2026-12-22",
+      "confidence": "alta",
+      "naturaleza": "observado",
+      "notes": "Umbral: 60 % de la mediana de 2008, fijado en ese año (nombre de la tabla del INE). Serie ECV6908 del INE: «Total Nacional. Ambos sexos. De 30 a 44 años. Tasa de riesgo de pobreza con umbral fijo año 2008 (renta del año anterior a la entrevista). Base 2013.». El año es el de la encuesta; la renta, la del año anterior. Descargado el 2026-12-22 de https://servicios.ine.es/wstempus/js/ES/DATOS_TABLA/59962?nult=40 (copia en data-raw/rt8/ine-ecv-59962.json, SHA-256 42189abb41e34100c0c160b711258bb02a7046075ad2aa3982936763b5dfefae).",
+      "points": [
+        {
+          "period": "2008",
+          "value": 17.6
+        },
+        {
+          "period": "2009",
+          "value": 17.6
+        },
+        {
+          "period": "2010",
+          "value": 18.7
+        },
+        {
+          "period": "2011",
+          "value": 22.5
+        },
+        {
+          "period": "2012",
+          "value": 25.2
+        },
+        {
+          "period": "2013",
+          "value": 28.1
+        },
+        {
+          "period": "2014",
+          "value": 30.4
+        },
+        {
+          "period": "2015",
+          "value": 28.1
+        },
+        {
+          "period": "2016",
+          "value": 27.5
+        },
+        {
+          "period": "2017",
+          "value": 24.1
+        },
+        {
+          "period": "2018",
+          "value": 22.4
+        },
+        {
+          "period": "2019",
+          "value": 22.5
+        },
+        {
+          "period": "2020",
+          "value": 20.1
+        },
+        {
+          "period": "2021",
+          "value": 22.0
+        },
+        {
+          "period": "2022",
+          "value": 19.2
+        },
+        {
+          "period": "2023",
+          "value": 18.5
+        },
+        {
+          "period": "2024",
+          "value": 18.3
+        },
+        {
+          "period": "2025",
+          "value": 16.6
+        }
+      ]
+    },
+    {
+      "id": "pobreza-anclada-2008-alquiler-e30-44",
+      "title": "Riesgo de pobreza con umbral fijo de 2008, con alquiler imputado; de 30 a 44 años; España",
+      "unit": "% de la población de esa edad",
+      "source": {
+        "title": "Encuesta de Condiciones de Vida: tasa de riesgo de pobreza con umbral fijo de 2008 por edad y sexo (tabla 59962)",
+        "publisher": "Instituto Nacional de Estadística (INE)",
+        "url": "https://www.ine.es/jaxiT3/Tabla.htm?t=59962"
+      },
+      "fetchedAt": "2026-12-22",
+      "confidence": "alta",
+      "naturaleza": "observado",
+      "notes": "Umbral: 60 % de la mediana de 2008, fijado en ese año (nombre de la tabla del INE). Serie ECV6907 del INE: «Total Nacional. Ambos sexos. De 30 a 44 años. Tasa de riesgo de pobreza con umbral fijo año 2008 (con alquiler imputado) (renta del año anterior a la entrevista). Base 2013.». El año es el de la encuesta; la renta, la del año anterior. Descargado el 2026-12-22 de https://servicios.ine.es/wstempus/js/ES/DATOS_TABLA/59962?nult=40 (copia en data-raw/rt8/ine-ecv-59962.json, SHA-256 42189abb41e34100c0c160b711258bb02a7046075ad2aa3982936763b5dfefae).",
+      "points": [
+        {
+          "period": "2008",
+          "value": 17.4
+        },
+        {
+          "period": "2009",
+          "value": 17.8
+        },
+        {
+          "period": "2010",
+          "value": 17.4
+        },
+        {
+          "period": "2011",
+          "value": 21.4
+        },
+        {
+          "period": "2012",
+          "value": 25.1
+        },
+        {
+          "period": "2013",
+          "value": 28.0
+        },
+        {
+          "period": "2014",
+          "value": 29.3
+        },
+        {
+          "period": "2015",
+          "value": 27.5
+        },
+        {
+          "period": "2016",
+          "value": 26.1
+        },
+        {
+          "period": "2017",
+          "value": 22.3
+        },
+        {
+          "period": "2018",
+          "value": 21.1
+        },
+        {
+          "period": "2019",
+          "value": 21.4
+        },
+        {
+          "period": "2020",
+          "value": 19.4
+        },
+        {
+          "period": "2021",
+          "value": 20.9
+        },
+        {
+          "period": "2022",
+          "value": 18.1
+        },
+        {
+          "period": "2023",
+          "value": 18.1
+        },
+        {
+          "period": "2024",
+          "value": 18.6
+        },
+        {
+          "period": "2025",
+          "value": 16.6
+        }
+      ]
+    },
+    {
+      "id": "pobreza-anclada-2008-e45-64",
+      "title": "Riesgo de pobreza con umbral fijo de 2008; de 45 a 64 años; España",
+      "unit": "% de la población de esa edad",
+      "source": {
+        "title": "Encuesta de Condiciones de Vida: tasa de riesgo de pobreza con umbral fijo de 2008 por edad y sexo (tabla 59962)",
+        "publisher": "Instituto Nacional de Estadística (INE)",
+        "url": "https://www.ine.es/jaxiT3/Tabla.htm?t=59962"
+      },
+      "fetchedAt": "2026-12-22",
+      "confidence": "alta",
+      "naturaleza": "observado",
+      "notes": "Umbral: 60 % de la mediana de 2008, fijado en ese año (nombre de la tabla del INE). Serie ECV6906 del INE: «Total Nacional. Ambos sexos. De 45 a 64 años. Tasa de riesgo de pobreza con umbral fijo año 2008 (renta del año anterior a la entrevista). Base 2013.». El año es el de la encuesta; la renta, la del año anterior. Descargado el 2026-12-22 de https://servicios.ine.es/wstempus/js/ES/DATOS_TABLA/59962?nult=40 (copia en data-raw/rt8/ine-ecv-59962.json, SHA-256 42189abb41e34100c0c160b711258bb02a7046075ad2aa3982936763b5dfefae).",
+      "points": [
+        {
+          "period": "2008",
+          "value": 15.2
+        },
+        {
+          "period": "2009",
+          "value": 15.5
+        },
+        {
+          "period": "2010",
+          "value": 16.3
+        },
+        {
+          "period": "2011",
+          "value": 19.4
+        },
+        {
+          "period": "2012",
+          "value": 22.2
+        },
+        {
+          "period": "2013",
+          "value": 24.9
+        },
+        {
+          "period": "2014",
+          "value": 28.4
+        },
+        {
+          "period": "2015",
+          "value": 27.9
+        },
+        {
+          "period": "2016",
+          "value": 27.7
+        },
+        {
+          "period": "2017",
+          "value": 24.6
+        },
+        {
+          "period": "2018",
+          "value": 24.1
+        },
+        {
+          "period": "2019",
+          "value": 22.6
+        },
+        {
+          "period": "2020",
+          "value": 20.0
+        },
+        {
+          "period": "2021",
+          "value": 20.7
+        },
+        {
+          "period": "2022",
+          "value": 18.0
+        },
+        {
+          "period": "2023",
+          "value": 17.7
+        },
+        {
+          "period": "2024",
+          "value": 16.0
+        },
+        {
+          "period": "2025",
+          "value": 15.9
+        }
+      ]
+    },
+    {
+      "id": "pobreza-anclada-2008-alquiler-e45-64",
+      "title": "Riesgo de pobreza con umbral fijo de 2008, con alquiler imputado; de 45 a 64 años; España",
+      "unit": "% de la población de esa edad",
+      "source": {
+        "title": "Encuesta de Condiciones de Vida: tasa de riesgo de pobreza con umbral fijo de 2008 por edad y sexo (tabla 59962)",
+        "publisher": "Instituto Nacional de Estadística (INE)",
+        "url": "https://www.ine.es/jaxiT3/Tabla.htm?t=59962"
+      },
+      "fetchedAt": "2026-12-22",
+      "confidence": "alta",
+      "naturaleza": "observado",
+      "notes": "Umbral: 60 % de la mediana de 2008, fijado en ese año (nombre de la tabla del INE). Serie ECV6905 del INE: «Total Nacional. Ambos sexos. De 45 a 64 años. Tasa de riesgo de pobreza con umbral fijo año 2008 (con alquiler imputado) (renta del año anterior a la entrevista). Base 2013.». El año es el de la encuesta; la renta, la del año anterior. Descargado el 2026-12-22 de https://servicios.ine.es/wstempus/js/ES/DATOS_TABLA/59962?nult=40 (copia en data-raw/rt8/ine-ecv-59962.json, SHA-256 42189abb41e34100c0c160b711258bb02a7046075ad2aa3982936763b5dfefae).",
+      "points": [
+        {
+          "period": "2008",
+          "value": 12.0
+        },
+        {
+          "period": "2009",
+          "value": 12.5
+        },
+        {
+          "period": "2010",
+          "value": 13.3
+        },
+        {
+          "period": "2011",
+          "value": 16.1
+        },
+        {
+          "period": "2012",
+          "value": 19.1
+        },
+        {
+          "period": "2013",
+          "value": 22.2
+        },
+        {
+          "period": "2014",
+          "value": 24.4
+        },
+        {
+          "period": "2015",
+          "value": 25.4
+        },
+        {
+          "period": "2016",
+          "value": 24.2
+        },
+        {
+          "period": "2017",
+          "value": 20.9
+        },
+        {
+          "period": "2018",
+          "value": 20.7
+        },
+        {
+          "period": "2019",
+          "value": 19.5
+        },
+        {
+          "period": "2020",
+          "value": 16.8
+        },
+        {
+          "period": "2021",
+          "value": 17.1
+        },
+        {
+          "period": "2022",
+          "value": 14.5
+        },
+        {
+          "period": "2023",
+          "value": 14.5
+        },
+        {
+          "period": "2024",
+          "value": 13.9
+        },
+        {
+          "period": "2025",
+          "value": 13.7
+        }
+      ]
+    },
+    {
+      "id": "pobreza-anclada-2008-ge65",
+      "title": "Riesgo de pobreza con umbral fijo de 2008; 65 y más años; España",
+      "unit": "% de la población de esa edad",
+      "source": {
+        "title": "Encuesta de Condiciones de Vida: tasa de riesgo de pobreza con umbral fijo de 2008 por edad y sexo (tabla 59962)",
+        "publisher": "Instituto Nacional de Estadística (INE)",
+        "url": "https://www.ine.es/jaxiT3/Tabla.htm?t=59962"
+      },
+      "fetchedAt": "2026-12-22",
+      "confidence": "alta",
+      "naturaleza": "observado",
+      "notes": "Umbral: 60 % de la mediana de 2008, fijado en ese año (nombre de la tabla del INE). Serie ECV6914 del INE: «Total Nacional. Ambos sexos. 65 y más años. Tasa de riesgo de pobreza con umbral fijo año 2008 (renta del año anterior a la entrevista). Base 2013.». El año es el de la encuesta; la renta, la del año anterior. Descargado el 2026-12-22 de https://servicios.ine.es/wstempus/js/ES/DATOS_TABLA/59962?nult=40 (copia en data-raw/rt8/ine-ecv-59962.json, SHA-256 42189abb41e34100c0c160b711258bb02a7046075ad2aa3982936763b5dfefae).",
+      "points": [
+        {
+          "period": "2008",
+          "value": 25.5
+        },
+        {
+          "period": "2009",
+          "value": 23.2
+        },
+        {
+          "period": "2010",
+          "value": 21.4
+        },
+        {
+          "period": "2011",
+          "value": 23.9
+        },
+        {
+          "period": "2012",
+          "value": 22.8
+        },
+        {
+          "period": "2013",
+          "value": 23.0
+        },
+        {
+          "period": "2014",
+          "value": 23.6
+        },
+        {
+          "period": "2015",
+          "value": 23.5
+        },
+        {
+          "period": "2016",
+          "value": 22.9
+        },
+        {
+          "period": "2017",
+          "value": 22.3
+        },
+        {
+          "period": "2018",
+          "value": 23.4
+        },
+        {
+          "period": "2019",
+          "value": 22.0
+        },
+        {
+          "period": "2020",
+          "value": 19.6
+        },
+        {
+          "period": "2021",
+          "value": 19.2
+        },
+        {
+          "period": "2022",
+          "value": 18.7
+        },
+        {
+          "period": "2023",
+          "value": 18.2
+        },
+        {
+          "period": "2024",
+          "value": 15.9
+        },
+        {
+          "period": "2025",
+          "value": 14.2
+        }
+      ]
+    },
+    {
+      "id": "pobreza-anclada-2008-alquiler-ge65",
+      "title": "Riesgo de pobreza con umbral fijo de 2008, con alquiler imputado; 65 y más años; España",
+      "unit": "% de la población de esa edad",
+      "source": {
+        "title": "Encuesta de Condiciones de Vida: tasa de riesgo de pobreza con umbral fijo de 2008 por edad y sexo (tabla 59962)",
+        "publisher": "Instituto Nacional de Estadística (INE)",
+        "url": "https://www.ine.es/jaxiT3/Tabla.htm?t=59962"
+      },
+      "fetchedAt": "2026-12-22",
+      "confidence": "alta",
+      "naturaleza": "observado",
+      "notes": "Umbral: 60 % de la mediana de 2008, fijado en ese año (nombre de la tabla del INE). Serie ECV6913 del INE: «Total Nacional. Ambos sexos. 65 y más años. Tasa de riesgo de pobreza con umbral fijo año 2008 (con alquiler imputado) (renta del año anterior a la entrevista). Base 2013.». El año es el de la encuesta; la renta, la del año anterior. Descargado el 2026-12-22 de https://servicios.ine.es/wstempus/js/ES/DATOS_TABLA/59962?nult=40 (copia en data-raw/rt8/ine-ecv-59962.json, SHA-256 42189abb41e34100c0c160b711258bb02a7046075ad2aa3982936763b5dfefae).",
+      "points": [
+        {
+          "period": "2008",
+          "value": 12.0
+        },
+        {
+          "period": "2009",
+          "value": 11.6
+        },
+        {
+          "period": "2010",
+          "value": 9.8
+        },
+        {
+          "period": "2011",
+          "value": 12.1
+        },
+        {
+          "period": "2012",
+          "value": 12.2
+        },
+        {
+          "period": "2013",
+          "value": 13.6
+        },
+        {
+          "period": "2014",
+          "value": 12.3
+        },
+        {
+          "period": "2015",
+          "value": 13.5
+        },
+        {
+          "period": "2016",
+          "value": 12.0
+        },
+        {
+          "period": "2017",
+          "value": 12.5
+        },
+        {
+          "period": "2018",
+          "value": 12.4
+        },
+        {
+          "period": "2019",
+          "value": 11.4
+        },
+        {
+          "period": "2020",
+          "value": 11.3
+        },
+        {
+          "period": "2021",
+          "value": 10.4
+        },
+        {
+          "period": "2022",
+          "value": 10.0
+        },
+        {
+          "period": "2023",
+          "value": 10.2
+        },
+        {
+          "period": "2024",
+          "value": 9.1
+        },
+        {
+          "period": "2025",
+          "value": 7.8
+        }
+      ]
+    },
+    {
+      "id": "pobreza-anclada-2008-menos18",
+      "title": "Riesgo de pobreza con umbral fijo de 2008; menos de 18 años; España",
+      "unit": "% de la población de esa edad",
+      "source": {
+        "title": "Encuesta de Condiciones de Vida: tasa de riesgo de pobreza con umbral fijo de 2008 por edad y sexo (tabla 59962)",
+        "publisher": "Instituto Nacional de Estadística (INE)",
+        "url": "https://www.ine.es/jaxiT3/Tabla.htm?t=59962"
+      },
+      "fetchedAt": "2026-12-22",
+      "confidence": "alta",
+      "naturaleza": "observado",
+      "notes": "Umbral: 60 % de la mediana de 2008, fijado en ese año (nombre de la tabla del INE). Serie ECV6912 del INE: «Total Nacional. Ambos sexos. Menos de 18 años. Tasa de riesgo de pobreza con umbral fijo año 2008 (renta del año anterior a la entrevista). Base 2013.». El año es el de la encuesta; la renta, la del año anterior. Descargado el 2026-12-22 de https://servicios.ine.es/wstempus/js/ES/DATOS_TABLA/59962?nult=40 (copia en data-raw/rt8/ine-ecv-59962.json, SHA-256 42189abb41e34100c0c160b711258bb02a7046075ad2aa3982936763b5dfefae).",
+      "points": [
+        {
+          "period": "2008",
+          "value": 27.3
+        },
+        {
+          "period": "2009",
+          "value": 28.2
+        },
+        {
+          "period": "2010",
+          "value": 29.2
+        },
+        {
+          "period": "2011",
+          "value": 31.2
+        },
+        {
+          "period": "2012",
+          "value": 33.1
+        },
+        {
+          "period": "2013",
+          "value": 35.8
+        },
+        {
+          "period": "2014",
+          "value": 39.3
+        },
+        {
+          "period": "2015",
+          "value": 37.6
+        },
+        {
+          "period": "2016",
+          "value": 36.1
+        },
+        {
+          "period": "2017",
+          "value": 33.0
+        },
+        {
+          "period": "2018",
+          "value": 30.3
+        },
+        {
+          "period": "2019",
+          "value": 31.5
+        },
+        {
+          "period": "2020",
+          "value": 28.2
+        },
+        {
+          "period": "2021",
+          "value": 30.1
+        },
+        {
+          "period": "2022",
+          "value": 27.9
+        },
+        {
+          "period": "2023",
+          "value": 28.7
+        },
+        {
+          "period": "2024",
+          "value": 27.9
+        },
+        {
+          "period": "2025",
+          "value": 26.0
+        }
+      ]
+    },
+    {
+      "id": "pobreza-anclada-2008-alquiler-menos18",
+      "title": "Riesgo de pobreza con umbral fijo de 2008, con alquiler imputado; menos de 18 años; España",
+      "unit": "% de la población de esa edad",
+      "source": {
+        "title": "Encuesta de Condiciones de Vida: tasa de riesgo de pobreza con umbral fijo de 2008 por edad y sexo (tabla 59962)",
+        "publisher": "Instituto Nacional de Estadística (INE)",
+        "url": "https://www.ine.es/jaxiT3/Tabla.htm?t=59962"
+      },
+      "fetchedAt": "2026-12-22",
+      "confidence": "alta",
+      "naturaleza": "observado",
+      "notes": "Umbral: 60 % de la mediana de 2008, fijado en ese año (nombre de la tabla del INE). Serie ECV6911 del INE: «Total Nacional. Ambos sexos. Menos de 18 años. Tasa de riesgo de pobreza con umbral fijo año 2008 (con alquiler imputado) (renta del año anterior a la entrevista). Base 2013.». El año es el de la encuesta; la renta, la del año anterior. Descargado el 2026-12-22 de https://servicios.ine.es/wstempus/js/ES/DATOS_TABLA/59962?nult=40 (copia en data-raw/rt8/ine-ecv-59962.json, SHA-256 42189abb41e34100c0c160b711258bb02a7046075ad2aa3982936763b5dfefae).",
+      "points": [
+        {
+          "period": "2008",
+          "value": 28.0
+        },
+        {
+          "period": "2009",
+          "value": 28.6
+        },
+        {
+          "period": "2010",
+          "value": 27.8
+        },
+        {
+          "period": "2011",
+          "value": 30.8
+        },
+        {
+          "period": "2012",
+          "value": 33.7
+        },
+        {
+          "period": "2013",
+          "value": 36.2
+        },
+        {
+          "period": "2014",
+          "value": 38.5
+        },
+        {
+          "period": "2015",
+          "value": 37.2
+        },
+        {
+          "period": "2016",
+          "value": 35.7
+        },
+        {
+          "period": "2017",
+          "value": 31.3
+        },
+        {
+          "period": "2018",
+          "value": 29.2
+        },
+        {
+          "period": "2019",
+          "value": 30.4
+        },
+        {
+          "period": "2020",
+          "value": 28.1
+        },
+        {
+          "period": "2021",
+          "value": 29.5
+        },
+        {
+          "period": "2022",
+          "value": 26.4
+        },
+        {
+          "period": "2023",
+          "value": 28.2
+        },
+        {
+          "period": "2024",
+          "value": 29.1
+        },
+        {
+          "period": "2025",
+          "value": 26.7
+        }
+      ]
+    },
+    {
+      "id": "pobreza-anclada-2008-e18-64",
+      "title": "Riesgo de pobreza con umbral fijo de 2008; de 18 a 64 años; España",
+      "unit": "% de la población de esa edad",
+      "source": {
+        "title": "Encuesta de Condiciones de Vida: tasa de riesgo de pobreza con umbral fijo de 2008 por edad y sexo (tabla 59962)",
+        "publisher": "Instituto Nacional de Estadística (INE)",
+        "url": "https://www.ine.es/jaxiT3/Tabla.htm?t=59962"
+      },
+      "fetchedAt": "2026-12-22",
+      "confidence": "alta",
+      "naturaleza": "observado",
+      "notes": "Umbral: 60 % de la mediana de 2008, fijado en ese año (nombre de la tabla del INE). Serie ECV6904 del INE: «Total Nacional. Ambos sexos. De 18 a 64 años. Tasa de riesgo de pobreza con umbral fijo año 2008 (renta del año anterior a la entrevista). Base 2013.». El año es el de la encuesta; la renta, la del año anterior. Descargado el 2026-12-22 de https://servicios.ine.es/wstempus/js/ES/DATOS_TABLA/59962?nult=40 (copia en data-raw/rt8/ine-ecv-59962.json, SHA-256 42189abb41e34100c0c160b711258bb02a7046075ad2aa3982936763b5dfefae).",
+      "points": [
+        {
+          "period": "2008",
+          "value": 16.5
+        },
+        {
+          "period": "2009",
+          "value": 16.5
+        },
+        {
+          "period": "2010",
+          "value": 18.0
+        },
+        {
+          "period": "2011",
+          "value": 21.5
+        },
+        {
+          "period": "2012",
+          "value": 24.7
+        },
+        {
+          "period": "2013",
+          "value": 27.3
+        },
+        {
+          "period": "2014",
+          "value": 30.5
+        },
+        {
+          "period": "2015",
+          "value": 29.5
+        },
+        {
+          "period": "2016",
+          "value": 29.0
+        },
+        {
+          "period": "2017",
+          "value": 25.9
+        },
+        {
+          "period": "2018",
+          "value": 24.9
+        },
+        {
+          "period": "2019",
+          "value": 23.8
+        },
+        {
+          "period": "2020",
+          "value": 20.6
+        },
+        {
+          "period": "2021",
+          "value": 21.9
+        },
+        {
+          "period": "2022",
+          "value": 19.0
+        },
+        {
+          "period": "2023",
+          "value": 18.3
+        },
+        {
+          "period": "2024",
+          "value": 17.2
+        },
+        {
+          "period": "2025",
+          "value": 16.4
+        }
+      ]
+    },
+    {
+      "id": "pobreza-anclada-2008-alquiler-e18-64",
+      "title": "Riesgo de pobreza con umbral fijo de 2008, con alquiler imputado; de 18 a 64 años; España",
+      "unit": "% de la población de esa edad",
+      "source": {
+        "title": "Encuesta de Condiciones de Vida: tasa de riesgo de pobreza con umbral fijo de 2008 por edad y sexo (tabla 59962)",
+        "publisher": "Instituto Nacional de Estadística (INE)",
+        "url": "https://www.ine.es/jaxiT3/Tabla.htm?t=59962"
+      },
+      "fetchedAt": "2026-12-22",
+      "confidence": "alta",
+      "naturaleza": "observado",
+      "notes": "Umbral: 60 % de la mediana de 2008, fijado en ese año (nombre de la tabla del INE). Serie ECV6903 del INE: «Total Nacional. Ambos sexos. De 18 a 64 años. Tasa de riesgo de pobreza con umbral fijo año 2008 (con alquiler imputado) (renta del año anterior a la entrevista). Base 2013.». El año es el de la encuesta; la renta, la del año anterior. Descargado el 2026-12-22 de https://servicios.ine.es/wstempus/js/ES/DATOS_TABLA/59962?nult=40 (copia en data-raw/rt8/ine-ecv-59962.json, SHA-256 42189abb41e34100c0c160b711258bb02a7046075ad2aa3982936763b5dfefae).",
+      "points": [
+        {
+          "period": "2008",
+          "value": 15.4
+        },
+        {
+          "period": "2009",
+          "value": 15.4
+        },
+        {
+          "period": "2010",
+          "value": 16.2
+        },
+        {
+          "period": "2011",
+          "value": 19.9
+        },
+        {
+          "period": "2012",
+          "value": 23.3
+        },
+        {
+          "period": "2013",
+          "value": 26.2
+        },
+        {
+          "period": "2014",
+          "value": 28.3
+        },
+        {
+          "period": "2015",
+          "value": 28.1
+        },
+        {
+          "period": "2016",
+          "value": 26.8
+        },
+        {
+          "period": "2017",
+          "value": 23.2
+        },
+        {
+          "period": "2018",
+          "value": 22.6
+        },
+        {
+          "period": "2019",
+          "value": 22.0
+        },
+        {
+          "period": "2020",
+          "value": 18.8
+        },
+        {
+          "period": "2021",
+          "value": 19.6
+        },
+        {
+          "period": "2022",
+          "value": 16.6
+        },
+        {
+          "period": "2023",
+          "value": 16.4
+        },
+        {
+          "period": "2024",
+          "value": 16.2
+        },
+        {
+          "period": "2025",
+          "value": 15.5
+        }
+      ]
+    }
+  ]
+}
