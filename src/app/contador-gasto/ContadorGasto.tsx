@@ -82,7 +82,7 @@ function FilaPartida({
         )}
       </p>
       <svg className="contador-barra" aria-hidden="true" focusable="false">
-        <rect width={`${largo.toFixed(2)}%`} height="100%" />
+        <rect width={`${largo.toFixed(2)}%`} />
       </svg>
       <p className="contador-ritmo">
         {formatearNumero(ritmo, { decimales: 0 })} euros por segundo, al ritmo de {partida.anio}

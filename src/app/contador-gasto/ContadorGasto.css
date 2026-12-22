@@ -103,6 +103,10 @@
   fill: var(--color-resto);
 }
 
+.contador-barra rect {
+  height: 100%;
+}
+
 .contador-partida[data-partida='pensiones'] .contador-barra {
   fill: var(--color-resaltado);
 }
