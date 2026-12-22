@@ -208,7 +208,6 @@ export const SECCIONES = [
       'Solo se convierten flujos anuales del mismo año: no se interpola ni se convierten saldos como la deuda o el valor de un fondo (disponible).',
       'Todas las definiciones de saldo de la Seguridad Social como porcentaje de los ingresos por cuatro categorías de impuestos, cuando el año y el criterio de registro coinciden; las que usan otro criterio figuran como no convertibles (disponible).',
       'Ingresos por impuestos con el criterio de caja de la Agencia Tributaria y con los derechos reconocidos del presupuesto del Estado, y la correspondencia de las categorías del SEC con los impuestos concretos: pendientes de datos.',
-      'La traducción de los rótulos de las divisiones y de las categorías al español: la fuente los publica en inglés (pendiente).',
     ],
   },
   {
@@ -239,10 +238,4 @@ export function buscarSeccion(slug: SlugSeccion): Seccion {
   const seccion = SECCIONES.find((s) => s.slug === slug);
   if (!seccion) throw new Error(`Sección desconocida: ${slug}`);
   return seccion;
-}
-
-/** Antetítulo con la posición de la sección en el índice: «Sección 3 de 10». */
-export function antetituloSeccion(slug: SlugSeccion): string {
-  const posicion = SECCIONES.findIndex((s) => s.slug === slug) + 1;
-  return `Sección ${posicion} de ${SECCIONES.length}`;
 }

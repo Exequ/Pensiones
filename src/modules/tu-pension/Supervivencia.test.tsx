@@ -93,14 +93,12 @@ describe('textos de la viudedad y la orfandad', () => {
 });
 
 describe('selector de prestación con viudedad y orfandad', () => {
-  it('viudedad y orfandad son opciones activas y el resto sigue como «próximamente»', () => {
+  it('viudedad y orfandad son opciones activas y no se ofrece lo que no se calcula', () => {
     render(<TuPension />);
     const g = screen.getByRole('group', { name: 'Prestación' });
     expect(within(g).getByRole('radio', { name: 'Viudedad' })).toBeEnabled();
     expect(within(g).getByRole('radio', { name: 'Orfandad' })).toBeEnabled();
-    expect(
-      within(g).getByRole('radio', { name: 'Prestación en favor de familiares (próximamente)' }),
-    ).toBeDisabled();
+    expect(within(g).queryByRole('radio', { name: /familiares|próximamente/ })).toBeNull();
   });
 
   it('elegir viudedad cambia el formulario y las limitaciones', async () => {

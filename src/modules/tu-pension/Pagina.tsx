@@ -1,10 +1,9 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { useTituloPagina } from '../../app/useTituloPagina';
 import { Collapsible } from '../../components/Collapsible';
-import { Kicker } from '../../components/Kicker';
 import { Lead } from '../../components/Lead';
 import { LIMITACIONES_MOTOR } from '../../engine/limitaciones';
-import { antetituloSeccion, buscarSeccion } from '../secciones';
+import { buscarSeccion } from '../secciones';
 import { calcularTuPension, type RespuestaCalculo } from './calcular';
 import { ResultadoModalidad } from './ResultadoModalidad';
 import { conModalidad, conRegimen, regimenDe } from './modalidad';
@@ -450,7 +449,6 @@ export default function TuPension() {
     <article className="contenedor pagina tp-pagina">
       <div className="articulo">
         <header className="pagina-cabecera">
-          <Kicker>{antetituloSeccion('tu-pension')}</Kicker>
           <h1>{seccion.titulo}</h1>
           <Lead>{seccion.resumen}</Lead>
         </header>

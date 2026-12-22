@@ -55,8 +55,13 @@ export function FichaReforma({ reforma }: { readonly reforma: ReformaVista }) {
               <>No consta en las fuentes consultadas</>
             ) : (
               <time dateTime={vigor.fecha ?? undefined}>{reforma.entradaEnVigor}</time>
-            )}{' '}
-            <span className="ref-base">({BASE_VIGOR[vigor.base]})</span>
+            )}
+            {reforma.entradaEnVigor === null && vigor.base === 'sin-texto' ? null : (
+              <>
+                {' '}
+                <span className="ref-base">({BASE_VIGOR[vigor.base]})</span>
+              </>
+            )}
             <Collapsible titulo="Más detalle">
               <span className="ref-base">
                 {vigor.cita === null ? null : (

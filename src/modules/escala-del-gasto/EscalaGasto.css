@@ -66,3 +66,8 @@
   padding-top: var(--espacio-5);
   border-top: var(--grosor-filete) solid var(--color-tinta);
 }
+
+/* El nombre de la categoría de impuestos no se parte palabra a palabra en el móvil. */
+.escala-categorias td:nth-child(2) {
+  min-width: 16rem;
+}

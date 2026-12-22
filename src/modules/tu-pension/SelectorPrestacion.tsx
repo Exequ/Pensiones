@@ -1,5 +1,5 @@
 import { SegmentedPills } from '../../components/SegmentedPills';
-import { PRESTACIONES, PRESTACIONES_PROXIMAS } from './prestaciones';
+import { PRESTACIONES } from './prestaciones';
 import { TEXTOS } from './textos';
 import type { IdPrestacion } from './tipos';
 
@@ -10,8 +10,8 @@ interface SelectorPrestacionProps {
 
 /**
  * Selector de prestación (Fase 3-C1): botones de opción nativos (teclado completo, etiqueta y
- * leyenda). Las prestaciones que aún no se calculan aparecen desactivadas y rotuladas «próximamente»,
- * sin cifras.
+ * leyenda). Las prestaciones que aún no se calculan no aparecen como opción: las nombra la línea de
+ * ayuda.
  */
 export function SelectorPrestacion({ valor, onCambio }: SelectorPrestacionProps) {
   return (
@@ -19,14 +19,7 @@ export function SelectorPrestacion({ valor, onCambio }: SelectorPrestacionProps)
       <h2 id="tp-prestacion">{TEXTOS.prestacionTitulo}</h2>
       <SegmentedPills<string>
         leyenda={TEXTOS.prestacionLeyenda}
-        opciones={[
-          ...PRESTACIONES.map((p) => ({ valor: p.id, etiqueta: p.etiqueta })),
-          ...PRESTACIONES_PROXIMAS.map((p) => ({
-            valor: p.id,
-            etiqueta: `${p.etiqueta} (${TEXTOS.prestacionProximamente})`,
-            deshabilitada: true,
-          })),
-        ]}
+        opciones={PRESTACIONES.map((p) => ({ valor: p.id, etiqueta: p.etiqueta }))}
         valor={valor}
         onCambio={(v) => {
           const elegida = PRESTACIONES.find((p) => p.id === v);

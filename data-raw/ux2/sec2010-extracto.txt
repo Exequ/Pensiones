@@ -1,0 +1,9 @@
+D.51a+D.51c1 Impuestos sobre la renta de las personas físicas o los hogares, incluidas las ganancias de posesión D.51a Impuestos sobre la renta de las personas físicas o los hogares, excluidas las ganancias de posesión ( 52 ) D.51
+
+D.51b+D51c2 Impuestos sobre la renta o beneficios de las sociedades, incluidas las ganancias de explotación D.51b Impuestos sobre la renta o los beneficios de las sociedades, excluidas las ganancias de posesión ( 52 ) D.51c2 Impue
+
+Impuestos del tipo valor añadido (IVA) (D.211) 4.17 Definición : El impuesto del tipo valor añadido (IVA) es un impuesto sobre los bienes o servicios, que las empresas recaudan por etapas y que, en última instancia, recae íntegram
+
+D.214a Impuestos sobre consumos específicos e impuestos al consumo D.214b Derechos de timbre D.214c Impuestos sobre operaciones financieras y de capital D.214d Impuestos de matriculación de vehículos D.214e Impuestos sobre espectá
+
+D.51c2 Impuestos sobre las ganancias de posesión de las sociedades ( 52 ) D.51c3 Otros impuestos sobre las ganancias de posesión ( 52 ) D.51c Impuestos sobre las ganancias de posesión D.51d Impuestos sobre los premios de loterías,

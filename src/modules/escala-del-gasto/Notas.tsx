@@ -41,8 +41,9 @@ export function NotasDeLectura() {
             días que el año: no se pasa a años.
           </li>
           <li>
-            Los rótulos de las divisiones son los de la fuente, en inglés. La tabla sigue el orden
-            de su código, no el del tamaño del gasto.
+            Los nombres de las divisiones son los que usa en español la Intervención General de la
+            Administración del Estado (IGAE); la fuente de las cifras los publica en inglés. La
+            tabla sigue el orden de su código, no el del tamaño del gasto.
           </li>
         </ul>
       </Collapsible>

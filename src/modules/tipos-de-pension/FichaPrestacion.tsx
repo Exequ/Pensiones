@@ -61,7 +61,10 @@ export function FichaPrestacion({ ficha }: { readonly ficha: DatosFicha }) {
           , en «Cómo se calcula».
         </p>
       ) : null}
-      <SourceLine datos={ficha.fuentes.quien} titulo={`Quién puede cobrarla: ${config.titulo}`} />
+      <SourceLine
+        datos={[...ficha.fuentes.quien, ficha.datoNorma]}
+        titulo={`Quién puede cobrarla: ${config.titulo}`}
+      />
 
       <h4>Requisitos principales</h4>
       <DataTable
@@ -208,8 +211,6 @@ export function FichaPrestacion({ ficha }: { readonly ficha: DatosFicha }) {
           </Link>
         </p>
       ) : null}
-
-      <SourceLine datos={ficha.datoNorma} titulo={`Norma de la prestación: ${config.titulo}`} />
     </article>
   );
 }

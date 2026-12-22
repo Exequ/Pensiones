@@ -14,12 +14,16 @@ import { cargarSerie, memorizar, validarArchivo } from '../historico/cargar';
 import { datosFinanciacion } from '../historico/datos-financiacion';
 import { rotuloDeLaSerie } from './datos-escala';
 
+import { NOMBRE_IMPUESTO } from './nombres';
+
 export { FICHEROS_ESCALA_RECAUDACION } from './ficheros-escala';
 
 export interface Impuesto {
   readonly codigo: string;
   /** Rótulo de la categoría tal como lo escribe la fuente (en inglés). */
   readonly rotulo: string;
+  /** Nombre en español que se muestra. */
+  readonly nombre: string;
   readonly puntos: readonly PuntoAnual[];
   readonly dato: DatoRotulado;
 }
@@ -60,6 +64,7 @@ export const datosRecaudacion = memorizar((): DatosRecaudacion => {
     return {
       codigo,
       rotulo,
+      nombre: NOMBRE_IMPUESTO[codigo],
       puntos: cargada.puntos,
       dato: {
         ...Dato.parse({

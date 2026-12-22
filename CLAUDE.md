@@ -137,7 +137,8 @@ un gráfico concreto lo exige, y siempre dentro de `Chart`.
   definiciones, límites de los datos, qué falta), «Definiciones» (`BloqueDefiniciones`),
   «Definición: término» (toda `Definition` o `DefinitionById` suelta se pliega sola; dentro de un
   desplegable no abre otro), «Notas sobre los datos» (resto de una nota o un pie largos) y «Más
-  detalle» (notas metodológicas, contexto, listas largas y el cierre «Qué cubre esta página»).
+  detalle» (notas metodológicas, contexto, listas largas y el cierre de página, que se llama
+  «Qué cubre esta página y qué queda fuera»).
 - Notas de gráfico y pies de tabla en cadena: si pasan de `UMBRAL_PALABRAS_NOTA` palabras
   (`src/engine/notas-plegables.ts`), se ve la primera frase (escribe el aviso primero) y el resto se
   pliega.

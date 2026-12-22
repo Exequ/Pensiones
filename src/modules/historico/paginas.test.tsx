@@ -75,8 +75,7 @@ describe.each(PAGINAS)('página «$nombre»', ({ slug, Pagina, minimo }) => {
   it('lista al final lo que cubre y lo que queda fuera', () => {
     pintar(Pagina);
     const seccion = buscarSeccion(slug);
-    const encabezado = screen.getByRole('heading', { name: /Qué cubre esta página/ });
-    expect(encabezado).toBeInTheDocument();
+    expect(screen.getByText(/Qué cubre esta página/, { selector: 'summary' })).toBeInTheDocument();
     for (const punto of seccion.previsto) expect(screen.getByText(punto)).toBeInTheDocument();
   });
 });

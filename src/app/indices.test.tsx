@@ -30,10 +30,8 @@ const CON_INDICE: readonly (readonly [string, string, boolean])[] = [
 /** Rutas sin índice: menos de tres `<h2>` de contenido, o «Calcula tu pensión» (simulador). */
 const SIN_INDICE = ['/', '/tu-pension', '/cambios', '/diseno'];
 
-/** `<h2>` que no van en el índice: el cierre de cada página y las fichas de «Reformas». */
-const fueraDelIndice = (h: Element): boolean =>
-  h.closest('section')?.getAttribute('aria-labelledby') === 'contenido-pagina' ||
-  h.closest('article.ref-ficha') !== null;
+/** `<h2>` que no van en el índice: las fichas de «Reformas». */
+const fueraDelIndice = (h: Element): boolean => h.closest('article.ref-ficha') !== null;
 
 async function pintarRuta(ruta: string): Promise<HTMLElement> {
   window.location.hash = `#${ruta}`;

@@ -37,7 +37,8 @@ function opcionesIntl(opciones: OpcionesNumero, maxPorDefecto: number): Intl.Num
     minimumFractionDigits: decimales ?? 0,
     maximumFractionDigits: decimales ?? maxDecimales,
     useGrouping: agruparCuatroCifras ? 'always' : 'min2',
-    signDisplay: conSigno ? 'exceptZero' : 'auto',
+    // «negative» no pone signo a un cero (tampoco al que queda al redondear una cifra negativa).
+    signDisplay: conSigno ? 'exceptZero' : 'negative',
   };
 }
 
