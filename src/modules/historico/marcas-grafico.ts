@@ -14,6 +14,7 @@ import {
 import { formatearNumero } from '../../engine/formato';
 import type { PuntoAnual } from '../../engine/series-historicas';
 import { ANCHO_CARACTER_ETIQUETA, tramoDelEje } from './grafico-series';
+import { estaLibre, recorrerLinea, type PuntoPx } from './rotulos-reglas';
 
 /** Márgenes verticales de los gráficos de series. */
 export const MARGEN_SUPERIOR = 24;
@@ -30,6 +31,28 @@ const decimalesDeLectura = (divisor: number, decimales: number): number =>
 /** Valor en la unidad del eje («66,8» si el eje va en miles de millones). */
 export const enUnidadDelEje = (valor: number, divisor: number, decimales: number): string =>
   formatearNumero(valor / divisor, { decimales: decimalesDeLectura(divisor, decimales) });
+
+/** Tamaño del trazado y tramo de cada eje, para pasar valores a píxeles. */
+interface Trazado {
+  readonly ancho: number;
+  readonly alto: number;
+  readonly dominioX: readonly [number, number];
+  readonly dominioY: readonly [number, number];
+}
+
+/** Píxeles por los que pasa la línea de una serie. */
+export const lineaEnPx = (
+  puntos: readonly PuntoAnual[],
+  { ancho, alto, dominioX, dominioY }: Trazado,
+  escalones = false,
+): PuntoPx[] =>
+  recorrerLinea(
+    puntos.map((p) => ({
+      x: ((p.anio - dominioX[0]) / Math.max(1, dominioX[1] - dominioX[0])) * ancho,
+      y: ((dominioY[1] - p.valor) / (dominioY[1] - dominioY[0])) * alto,
+    })),
+    escalones,
+  );
 
 export interface SerieRotulada {
   readonly nombre: string;
@@ -61,6 +84,8 @@ export interface RotulosColocados {
   readonly dominio: [number, number];
   /** Margen derecho que ocupan las etiquetas, o `null` si van en la lista de arriba. */
   readonly margenDerecho: number | null;
+  /** Alto (px) de la lista de arriba; cero si las etiquetas van al lado. */
+  readonly techo: number;
   readonly marcas: Plot.Markish[];
 }
 
@@ -111,6 +136,7 @@ export function rotularSeries({
     return {
       dominio,
       margenDerecho: colocadas.margen,
+      techo: 0,
       marcas: colocadas.etiquetas.flatMap((e, i) => {
         const color = colorTexto(rotulos[i]?.color ?? 'tinta');
         return [
@@ -160,7 +186,8 @@ export function rotularSeries({
     antes += propias.length;
     return marca;
   });
-  return { dominio: tramo(8 + antes * ALTO_LISTA + reservaArriba), margenDerecho: null, marcas };
+  const techo = 2 + antes * ALTO_LISTA;
+  return { dominio: tramo(6 + techo + reservaArriba), margenDerecho: null, techo, marcas };
 }
 
 /** Momento que el texto de la página explica y el gráfico señala. */
@@ -173,8 +200,8 @@ export interface HitoGrafico {
   readonly forma: 'punto' | 'linea';
 }
 
-/** Fracción del eje que sube la línea de un hito sobre la serie. */
-const ALTURA_HITO = 0.3;
+/** Fracciones del eje que puede subir la línea de un hito sobre la serie: la primera que no tape nada. */
+const ALTURAS_HITO = [0.3, 0.2, 0.4, 0.5, 0.12, 0.6, 0.7] as const;
 
 export function marcasDeHitos(
   hitos: readonly HitoGrafico[],
@@ -182,16 +209,31 @@ export function marcasDeHitos(
   dominioY: readonly [number, number],
   dominioX: readonly [number, number],
   ancho: number,
+  trazado: {
+    readonly ancho: number;
+    readonly alto: number;
+    readonly techo: number;
+    readonly lineas: readonly PuntoPx[];
+  },
 ): Plot.Markish[] {
   return hitos.flatMap((h) => {
     const valor = valorEn(h.serie, h.anio);
     if (valor === undefined) return [];
     const fraccion = (h.anio - dominioX[0]) / Math.max(1, dominioX[1] - dominioX[0]);
     const ancla = fraccion > 0.8 ? 'end' : fraccion < 0.15 ? 'start' : 'middle';
-    const arriba = Math.min(
-      valor + (dominioY[1] - dominioY[0]) * (h.forma === 'linea' ? ALTURA_HITO : 0),
-      dominioY[1],
-    );
+    const lineas = partirEnLineas(h.texto, ancho < 520 ? 16 : 26);
+    const anchoTexto = Math.max(...lineas.map((l) => l.length)) * ANCHO_CARACTER_ETIQUETA;
+    const altoTexto = lineas.length * ALTO_LINEA_ETIQUETA;
+    const x = fraccion * trazado.ancho;
+    const x0 = ancla === 'end' ? x - anchoTexto : ancla === 'start' ? x : x - anchoTexto / 2;
+    const tramoY = dominioY[1] - dominioY[0];
+    const cabe = (subida: number) => {
+      const y = (1 - (valor - dominioY[0]) / tramoY - subida) * trazado.alto - 4 - altoTexto;
+      const caja = { x0, x1: x0 + anchoTexto, alto: altoTexto };
+      return y >= trazado.techo && estaLibre(caja, y, trazado.lineas);
+    };
+    const subida = h.forma === 'linea' ? (ALTURAS_HITO.find(cabe) ?? ALTURAS_HITO[0]) : 0;
+    const arriba = Math.min(valor + tramoY * subida, dominioY[1]);
     const punto = [{ anio: h.anio, valor, arriba }];
     return [
       ...(h.forma === 'linea'
@@ -201,7 +243,7 @@ export function marcasDeHitos(
       Plot.text(punto, {
         x: 'anio',
         y: 'arriba',
-        text: () => partirEnLineas(h.texto, ancho < 520 ? 16 : 26).join('\n'),
+        text: () => lineas.join('\n'),
         textAnchor: ancla,
         lineAnchor: 'bottom',
         dy: h.forma === 'linea' ? -4 : -9,

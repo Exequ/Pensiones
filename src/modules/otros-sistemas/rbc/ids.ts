@@ -70,7 +70,7 @@ export interface VariantePerimetro {
   readonly gasto?: Seleccion;
 }
 
-/** Otras delimitaciones con las que cambia el resultado (desplegable «Más detalle»). */
+/** Otras delimitaciones con las que cambia el resultado (desplegable «Qué entra en cada país»). */
 export const VARIANTES: readonly VariantePerimetro[] = [
   {
     pais: 'ITA',

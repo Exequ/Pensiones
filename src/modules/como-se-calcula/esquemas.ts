@@ -16,6 +16,8 @@ export interface PasoEsquema {
   readonly id: string;
   readonly titulo: string;
   readonly texto: readonly string[];
+  /** Nombre del desplegable con lo que sigue a las primeras frases, si el texto es largo. */
+  readonly resto?: string;
   /** Identificadores de `NORMAS`. */
   readonly normas: readonly string[];
   /** Pasos del motor que cubre (los de los ejemplos); pueden compartirse entre pasos del esquema. */
@@ -41,6 +43,7 @@ const COMUNES_LIMITES: PasoEsquema = {
   texto: [
     'La cuantía inicial de una pensión no puede superar un límite que se fija cada año: la pensión máxima. Si la pensión calculada queda por debajo de la cuantía mínima que corresponde a la situación de la persona y sus rentas no superan el límite fijado, se añade un complemento hasta alcanzar esa cuantía mínima. Además, las pensiones contributivas pueden llevar un complemento por cada hijo o hija, con un tope de hijos o hijas y un importe que se fija cada año.',
   ],
+  resto: 'Complemento a mínimos y complemento por hijos',
   normas: [N.a57, N.a59, N.a60, N.dt39],
   pasosMotor: ['limite-maximo', 'complemento-minimos', 'complemento-brecha'],
 };
@@ -51,6 +54,7 @@ const RESULTADO: PasoEsquema = {
   texto: [
     'El resultado es la pensión inicial por paga en el año del hecho causante. La revalorización posterior de la pensión en curso se aplica cada año con una norma distinta y no forma parte de este cálculo inicial.',
   ],
+  resto: 'La revalorización de los años siguientes',
   normas: [N.a58],
   pasosMotor: ['pension-contributiva', 'pension-final'],
 };
@@ -74,6 +78,7 @@ export const ESQUEMAS: readonly Esquema[] = [
         texto: [
           'Antes de calcular, se comprueba que la persona cumple tres condiciones: la edad, un periodo mínimo de cotización (la carencia) y que parte de ese periodo esté en los años inmediatamente anteriores al momento de causar la pensión. La edad exigida depende de los años cotizados: con una carrera suficientemente larga se puede acceder a una edad menor. Los meses se cuentan completos, sin parte proporcional de las pagas extraordinarias.',
         ],
+        resto: 'De qué depende la edad exigida',
         normas: [N.a205, N.dt7],
         pasosMotor: ['meses-cotizados', 'edad-legal'],
       },
@@ -83,6 +88,7 @@ export const ESQUEMAS: readonly Esquema[] = [
         texto: [
           'La base reguladora se calcula con las bases de cotización de los meses anteriores al «mes previo» al hecho causante (el mes previo no se cuenta). La norma fija cuántos meses se miran, cuántas de esas bases se suman —las de mayor importe— y entre cuánto se divide la suma. Durante el periodo transitorio esos tres números cambian cada año hasta alcanzar los del texto definitivo del artículo.',
         ],
+        resto: 'Cuántos meses se miran y entre cuánto se divide',
         normas: [N.a209, N.dt8, N.dt40],
         pasosMotor: ['periodo-calculo'],
       },
@@ -92,6 +98,7 @@ export const ESQUEMAS: readonly Esquema[] = [
         texto: [
           'Las bases de los meses más recientes se toman por su valor nominal. Las anteriores se actualizan con la evolución del Índice de Precios de Consumo (IPC) desde su mes hasta el mes de referencia, de modo que las bases antiguas se expresan en euros próximos a los del momento de la jubilación. Las bases de entrada que superan la base máxima de cotización de su mes se reducen a ella antes de actualizar, y el motor lo anota en sus avisos. Cómo se aplica exactamente el suelo del factor de actualización es una interpretación de la norma que influye en el resultado (véase «Interpretaciones que influyen»).',
         ],
+        resto: 'La base máxima y el suelo del factor',
         normas: [N.a209, N.dt38],
         pasosMotor: ['periodo-calculo'],
       },
@@ -101,6 +108,7 @@ export const ESQUEMAS: readonly Esquema[] = [
         texto: [
           'En el Régimen General, si en el periodo de cálculo hay meses sin obligación de cotizar (lagunas), no cuentan como cero: se completan con una parte de la base mínima de cotización de ese mes. Las primeras mensualidades se completan con un porcentaje mayor de la base mínima y las demás con uno menor. La norma prevé además una integración reforzada para determinadas situaciones. En el régimen de autónomos esos meses entran con base cero, salvo los que siguen a la prestación por cese de actividad.',
         ],
+        resto: 'Qué porcentajes se aplican y qué pasa en autónomos',
         normas: [N.a209, N.dt41],
         pasosMotor: ['periodo-calculo'],
       },
@@ -110,6 +118,7 @@ export const ESQUEMAS: readonly Esquema[] = [
         texto: [
           'La base reguladora es la suma de las bases seleccionadas dividida entre el divisor. Para determinados hechos causantes, una disposición transitoria permite aplicar en su integridad la redacción anterior del artículo cuando resulta más favorable; el motor calcula los dos resultados y aplica el mayor.',
         ],
+        resto: 'Cuándo se aplica la redacción anterior',
         normas: [N.a209, N.dt4],
         pasosMotor: ['base-reguladora-general', ID_PASO_OPCION25, 'base-reguladora'],
       },
@@ -119,6 +128,7 @@ export const ESQUEMAS: readonly Esquema[] = [
         texto: [
           'La base reguladora se multiplica por un porcentaje que crece con los meses cotizados: un porcentaje de partida por el periodo mínimo y un incremento por cada mes adicional, en dos tramos con incrementos distintos, hasta un máximo. Los tramos y los incrementos cambian por versiones de la norma, que se aplican según el año del hecho causante.',
         ],
+        resto: 'Qué tramos se aplican cada año',
         normas: [N.a210, N.dt9],
         pasosMotor: ['porcentaje'],
       },
@@ -128,6 +138,7 @@ export const ESQUEMAS: readonly Esquema[] = [
         texto: [
           'En la jubilación anticipada se aplica un coeficiente reductor a la pensión resultante, que depende del tiempo de anticipación y de la cotización acumulada; hay un cuadro de coeficientes para la anticipada voluntaria y otro para la anticipada por causa no imputable a la persona trabajadora. En la jubilación demorada se reconoce un complemento por cada año completo de demora, que puede abonarse como porcentaje adicional, como cantidad a tanto alzado o combinando ambas formas. Cuando la pensión resultante supera el límite de la pensión máxima, la norma prevé reglas propias para cada modalidad.',
         ],
+        resto: 'La jubilación demorada y la pensión máxima',
         normas: [N.a207, N.a208, N.a210, N.dt34, N.rd371_2],
         pasosMotor: [
           'coeficiente-reductor',
@@ -158,6 +169,7 @@ export const ESQUEMAS: readonly Esquema[] = [
         texto: [
           'La norma define los grados de incapacidad mientras no haya un desarrollo reglamentario que los cambie. Cuando la causa es una enfermedad común, se exige un periodo mínimo de cotización que depende de la edad de la persona, y una parte de él debe estar en los años recientes. Si la causa es un accidente o una enfermedad profesional, no se exige periodo mínimo. No se reconoce la incapacidad por contingencias comunes a quien reúne los requisitos de la jubilación.',
         ],
+        resto: 'Qué periodo mínimo se exige',
         normas: [N.a194, N.dt26, N.a195, N.rd1799_4],
         pasosMotor: ['meses-cotizados'],
       },
@@ -167,6 +179,7 @@ export const ESQUEMAS: readonly Esquema[] = [
         texto: [
           'Por enfermedad común, la base reguladora es la suma de las bases de cotización de un número de meses anteriores al mes previo al hecho causante, dividida entre un divisor. Las bases más recientes se toman por su valor nominal, el resto se actualiza con el IPC y los meses sin cotizar se completan con la base mínima. Si el periodo mínimo exigido es corto, se usan tantas bases como meses se exigen, con un divisor propio. Por accidente no laboral, con la persona en alta, se elige un periodo de meses ininterrumpidos dentro de una ventana de años anteriores.',
         ],
+        resto: 'La actualización de las bases y el accidente no laboral',
         normas: [N.a197, N.rd1799_5, N.d1646_7],
         pasosMotor: ['base-reguladora-bases'],
       },
@@ -176,6 +189,7 @@ export const ESQUEMAS: readonly Esquema[] = [
         texto: [
           'En la incapacidad por enfermedad común se aplica a esa base el porcentaje de la escala de la jubilación, pero contando como cotizados, además de los meses realmente cotizados, los que faltan hasta la edad ordinaria de jubilación. Si no se alcanza el mínimo de la escala, se aplica un porcentaje fijo.',
         ],
+        resto: 'Si no se alcanza el mínimo de la escala',
         normas: [N.a197, N.a210, N.dt9],
         pasosMotor: ['anios-hasta-edad', 'porcentaje-cotizacion', 'base-reguladora'],
       },
@@ -194,6 +208,7 @@ export const ESQUEMAS: readonly Esquema[] = [
         texto: [
           'Si la persona tiene una edad mínima y se presume que le resulta difícil encontrar empleo, la pensión de la incapacidad total se incrementa con un porcentaje de la base reguladora. El incremento se suspende mientras se trabaje. El motor presume esa dificultad por la edad.',
         ],
+        resto: 'Cuándo se suspende el incremento',
         normas: [N.a196, N.d1646_6],
         pasosMotor: ['total-cualificada'],
       },
@@ -203,6 +218,7 @@ export const ESQUEMAS: readonly Esquema[] = [
         texto: [
           'A la pensión de la gran incapacidad se suma un complemento por la necesidad de ayuda de otra persona. Se calcula con un porcentaje de la base mínima de cotización y otro de la última base de cotización, con un mínimo expresado como porcentaje de la pensión sin complemento.',
         ],
+        resto: 'Con qué bases se calcula el complemento',
         normas: [N.a196],
         pasosMotor: ['complemento-gran-incapacidad'],
       },
@@ -213,6 +229,7 @@ export const ESQUEMAS: readonly Esquema[] = [
         texto: [
           'En el grado parcial no hay pensión mensual: se paga una cantidad a tanto alzado equivalente a un número de mensualidades de la base reguladora de la incapacidad temporal. Esta página no incluye ejemplo de ese grado.',
         ],
+        resto: 'Si hay ejemplo de este grado',
         normas: [N.a196, N.d1646_9],
         pasosMotor: [],
       },
@@ -234,6 +251,7 @@ export const ESQUEMAS: readonly Esquema[] = [
         texto: [
           'El derecho depende de la situación de la persona fallecida (en alta, sin alta o ya pensionista) y de su cotización previa, y del vínculo con quien sobrevive: cónyuge, excónyuge con pensión compensatoria o pareja de hecho. En algunos casos, por ejemplo un matrimonio reciente tras una enfermedad previa, se reconoce una prestación temporal en lugar de la pensión vitalicia.',
         ],
+        resto: 'Cuándo hay una prestación temporal',
         normas: [N.a217, N.a219, N.a220, N.a221, N.a222],
         pasosMotor: [],
       },
@@ -243,6 +261,7 @@ export const ESQUEMAS: readonly Esquema[] = [
         texto: [
           'Se elige el periodo ininterrumpido de meses más favorable dentro de una ventana de años anteriores al mes previo al fallecimiento y se divide la suma de esas bases entre un divisor. Los meses sin cotizar cuentan como cero y las bases van por su valor nominal. Si la persona fallecida ya cobraba una pensión, se parte de la base de esa pensión con las revalorizaciones posteriores.',
         ],
+        resto: 'Los meses sin cotizar y las personas ya pensionistas',
         normas: [N.a228, N.d1646_7],
         pasosMotor: ['base-reguladora'],
       },
@@ -252,6 +271,7 @@ export const ESQUEMAS: readonly Esquema[] = [
         texto: [
           'Sobre la base reguladora se aplica un porcentaje general. Hay porcentajes mayores para quien tiene edad avanzada y no tiene otras pensiones ni rentas del trabajo, y para quien tiene cargas familiares y rentas bajas; se aplica el más favorable que corresponda. Si hay varias personas beneficiarias, la pensión se reparte en proporción al tiempo de convivencia, con una parte garantizada al cónyuge o a la pareja superviviente.',
         ],
+        resto: 'Si hay varias personas beneficiarias',
         normas: [N.d3158_31, N.rd900_3, N.a220],
         pasosMotor: ['cargas-familiares', 'porcentaje'],
       },

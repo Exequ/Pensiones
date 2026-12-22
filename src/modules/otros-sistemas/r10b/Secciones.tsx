@@ -21,7 +21,7 @@ export function SeccionPerimetro() {
             medida, lo que dicen los documentos de su fuente sobre qué prestaciones y qué regímenes
             entran en el gasto.
           </p>
-          <Collapsible titulo="Más detalle">
+          <Collapsible titulo="Dónde está cada afirmación" tipo="metodo">
             <p>
               La ubicación de cada afirmación (apartado y página del documento) está en «Fuentes».
               Donde el documento no lo dice expresamente, la celda dice que no se indica.
@@ -80,7 +80,7 @@ export function SeccionAjuste() {
             cuando cambian ciertos indicadores. La tabla describe qué mecanismo recoge la fuente de
             cada país, qué indicador lo activa y qué parte ajusta.
           </p>
-          <Collapsible titulo="Más detalle">
+          <Collapsible titulo="El caso de Canadá" tipo="explicacion">
             <p>
               En Canadá el mecanismo es mixto: se activa por defecto si los ministros de Finanzas no
               actúan.

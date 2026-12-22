@@ -1,9 +1,11 @@
 /**
  * Índice «En esta página» (fase R3): enlaces que mueven el desplazamiento y el foco al encabezado sin
- * cambiar la ruta ni el query del hash; plegable (cerrado por defecto) en móvil.
+ * cambiar la ruta ni el query del hash. Fase UX7: línea de paradas, barra fija con el botón «Índice» y
+ * botón que abre todos los desplegables.
  */
-import { render, screen, within } from '@testing-library/react';
+import { render, screen, waitFor, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
+import type { ComponentProps } from 'react';
 import { MemoryRouter, useLocation } from 'react-router-dom';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { apartadoVisible, irAEncabezado, type EntradaIndice } from './anclas';
@@ -20,19 +22,25 @@ function Ruta() {
   return <p data-testid="ruta">{`${pathname}${search}${hash}`}</p>;
 }
 
-function pintar(ruta = '/tu-pension?v=1&p=inc', props: { titulo?: string; fijo?: boolean } = {}) {
+function pintar(
+  ruta = '/tu-pension?v=1&p=inc',
+  props: Omit<ComponentProps<typeof OnThisPage>, 'entradas'> = {},
+) {
   return render(
     <MemoryRouter initialEntries={[ruta]}>
-      <div className="articulo">
+      <article>
         <OnThisPage entradas={ENTRADAS} {...props} />
         {ENTRADAS.map((e) => (
           <section key={e.destino}>
             <h2 id={e.destino} tabIndex={-1}>
               {e.titulo}
             </h2>
+            <details>
+              <summary>{`Detalle de ${e.titulo}`}</summary>
+            </details>
           </section>
         ))}
-      </div>
+      </article>
       <Ruta />
     </MemoryRouter>,
   );
@@ -54,22 +62,6 @@ describe('OnThisPage', () => {
     }
     expect(nav.querySelector('ol')).not.toBeNull();
     expect(nav).toHaveTextContent('Qué cuenta el primero.');
-  });
-
-  it('el «·» del resumen es un elemento propio, para quitarlo cuando el resumen va en su línea (fase R4)', () => {
-    pintar();
-    const resumen = document.querySelector('.indice-pagina-resumen');
-    expect(resumen).toHaveTextContent('Qué cuenta el primero.');
-    const separador = resumen?.querySelector('.indice-pagina-separador');
-    expect(separador?.textContent).toBe(' · ');
-    // El texto del resumen, sin el separador, no empieza por «·».
-    const sinSeparador = [...(resumen?.childNodes ?? [])]
-      .filter((n) => n !== separador)
-      .map((n) => n.textContent)
-      .join('');
-    expect(sinSeparador).toBe('Qué cuenta el primero.');
-    // Las entradas sin resumen no llevan separador.
-    expect(document.querySelectorAll('.indice-pagina-separador')).toHaveLength(1);
   });
 
   it('el clic mueve el foco y el desplazamiento al encabezado sin cambiar la ruta ni el query', async () => {
@@ -100,26 +92,63 @@ describe('OnThisPage', () => {
       expect(a.getAttribute('href')).toBe('/hucha?v=1&p=viu');
   });
 
-  it('en móvil se pliega tras el botón «En esta página», cerrado por defecto', async () => {
+  it('la barra «Índice» abre y cierra la lista completa; Escape devuelve el foco al botón', async () => {
     const usuario = userEvent.setup();
-    pintar();
-    const nav = screen.getByRole('navigation', { name: 'En esta página' });
-    const boton = within(nav).getByRole('button', { name: 'En esta página' });
+    Element.prototype.scrollIntoView = vi.fn();
+    pintar('/', {
+      parte: 'Jubilación',
+      otras: { titulo: 'Otros apartados', entradas: [{ destino: 'x', titulo: 'Viudedad' }] },
+    });
+    const barra = screen.getByRole('navigation', { name: 'Índice: En esta página' });
+    expect(barra).toHaveTextContent('Jubilación');
+    const boton = within(barra).getByRole('button', { name: 'Índice' });
     expect(boton).toHaveAttribute('aria-expanded', 'false');
-    expect(nav).toHaveAttribute('data-abierto', 'no');
-    expect(document.getElementById(boton.getAttribute('aria-controls') ?? '')?.tagName).toBe('OL');
+    const panel = document.getElementById(boton.getAttribute('aria-controls') ?? '');
+    expect(panel).toHaveAttribute('hidden');
     await usuario.click(boton);
     expect(boton).toHaveAttribute('aria-expanded', 'true');
-    expect(nav).toHaveAttribute('data-abierto', 'si');
+    expect(
+      within(barra)
+        .getAllByRole('link')
+        .map((e) => e.textContent),
+    ).toEqual([...ENTRADAS.map((e) => e.titulo), 'Viudedad']);
+    await usuario.keyboard('{Escape}');
+    expect(panel).toHaveAttribute('hidden');
+    expect(boton).toHaveFocus();
+    // Al ir a un apartado, la lista se cierra y el foco queda en él.
     await usuario.click(boton);
-    expect(nav).toHaveAttribute('data-abierto', 'no');
+    await usuario.click(within(barra).getByRole('link', { name: 'Tercer apartado' }));
+    expect(panel).toHaveAttribute('hidden');
+    expect(document.activeElement?.id).toBe('c-titulo');
   });
 
-  it('admite otro nombre y la variante en línea', () => {
-    const { container } = pintar('/', { titulo: 'Afirmaciones', fijo: false });
+  it('los puntos de la barra son un atajo de ratón: fuera del tabulador y del lector', () => {
+    pintar();
+    const puntos = [...document.querySelectorAll('.indice-barra-parada')];
+    expect(puntos).toHaveLength(ENTRADAS.length);
+    for (const p of puntos) {
+      expect(p).toHaveAttribute('tabindex', '-1');
+      expect(p.closest('[aria-hidden="true"]')).not.toBeNull();
+    }
+  });
+
+  it('admite otro nombre', () => {
+    pintar('/', { titulo: 'Afirmaciones' });
     expect(screen.getByRole('navigation', { name: 'Afirmaciones' })).toBeInTheDocument();
-    expect(container.querySelector('.indice-pagina-marco--fijo')).toBeNull();
-    expect(container.querySelector('.indice-pagina-marco')).not.toBeNull();
+  });
+
+  it('«Abrir todos» abre todos los desplegables, también los que llegan después, y los cierra', async () => {
+    const usuario = userEvent.setup();
+    const { container } = pintar();
+    const estados = () => [...container.querySelectorAll('details')].map((d) => d.open);
+    await usuario.click(screen.getByRole('button', { name: 'Abrir todos los desplegables' }));
+    expect(estados()).toEqual([true, true, true]);
+    container.querySelector('article')!.append(document.createElement('details'));
+    await waitFor(() => {
+      expect(estados()).toEqual([true, true, true, true]);
+    });
+    await usuario.click(screen.getByRole('button', { name: 'Cerrar todos los desplegables' }));
+    expect(estados()).toEqual([false, false, false, false]);
   });
 
   it('marca el apartado que se está leyendo con aria-current="location"', () => {

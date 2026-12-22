@@ -255,7 +255,7 @@ describe('página «Hucha»: secciones de transferencias', () => {
 
   it('explica que la ejecución clasifica por origen y el Tribunal de Cuentas por finalidad, y que la causa completa no está verificada', () => {
     const { container } = pintar();
-    // Fase RT: la primera frase queda a la vista y el resto en «Más detalle», justo después.
+    // Fase RT: la primera frase queda a la vista y el resto en un desplegable, justo después.
     const inicio = container.querySelector('#origen-clasificacion');
     const nota = `${inicio?.textContent ?? ''} ${inicio?.nextElementSibling?.textContent ?? ''}`;
     expect(nota).toMatch(/clasifica las transferencias por su origen/);

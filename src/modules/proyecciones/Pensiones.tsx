@@ -101,7 +101,7 @@ export function Pensiones() {
       <h2 id={APARTADOS.pensiones.destino} tabIndex={-1}>
         {APARTADOS.pensiones.titulo}
       </h2>
-      <TextoDividido>
+      <TextoDividido titulo="Qué cuenta y qué no cuenta" tipo="limites">
         El modelo {MODELO.m3} cuenta cuántas pensiones contributivas habrá cada año si la proporción
         de personas de cada edad y sexo que cobra cada clase de pensión se mantiene como en la foto
         de la Seguridad Social del último dato de partida. Cuenta pensiones, no personas, y no
@@ -233,7 +233,7 @@ export function Pensiones() {
       />
 
       <h3 id="proy-pensiones-ageing">Contraste con el Ageing Report de la Comisión Europea</h3>
-      <TextoDividido>
+      <TextoDividido titulo="Por qué coinciden los dos índices" tipo="metodo">
         La Comisión Europea publica una proyección de los pensionistas de España. Se compara con las
         pensiones del modelo en índice, con el año de inicio igual a {BASE_INDICE}, porque las dos
         series miden cosas distintas: el modelo cuenta pensiones y el Ageing Report, pensionistas.

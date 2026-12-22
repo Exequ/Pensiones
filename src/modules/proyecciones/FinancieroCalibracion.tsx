@@ -29,7 +29,7 @@ export function FinancieroCalibracion({ d }: { d: DatosFinanciero }) {
   return (
     <>
       <h3 id="proy-fin-calibracion">Del número de pensiones al gasto: el factor de calibración</h3>
-      <TextoDividido>
+      <TextoDividido titulo="Por qué hace falta el factor" tipo="metodo">
         La descripción de {MODELO.m4} dice que el gasto en pensiones es el número de pensiones de
         cada clase por la pensión media, por catorce pagas y por un factor de calibración de cada
         clase, que se obtiene con el último año observado y se mantiene constante. Este factor
@@ -75,7 +75,7 @@ export function FinancieroCalibracion({ d }: { d: DatosFinanciero }) {
         datos={c.fuentes}
         titulo={`Gasto de la ejecución del presupuesto de ${c.anio} frente a pensiones por pensión media por catorce pagas`}
       />
-      <TextoDividido>
+      <TextoDividido titulo="Qué pasa si se suman los complementos" tipo="explicacion">
         Los complementos a mínimos de las pensiones contributivas figuran en la ejecución como una
         partida aparte, fuera de la suma de pensiones:{' '}
         {formatearNumero(c.complementos.importe, { decimales: 2 })} millones de euros en {c.anio}.

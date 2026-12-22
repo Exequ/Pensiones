@@ -53,6 +53,34 @@ export function abrirPlegablesQueContienen(elemento: Element): number {
   return cerrados.length;
 }
 
+/** Atributo de los paneles que solo muestran uno a la vez (pestañas, fase UX7). */
+export const ATRIBUTO_PANEL = 'data-panel-pestana';
+
+/** Evento que recibe un panel de pestaña cuando se muestra porque contiene el destino de un enlace. */
+export const EVENTO_PANEL = 'pensiones:panel';
+
+/**
+ * Deja a la vista un panel de pestaña y oculta los demás de su grupo, sin esperar a React: quien lo
+ * llama mide y desplaza la página a continuación. El componente `TabPanel` pone después el mismo
+ * estado.
+ */
+export function mostrarPanel(panel: Element): void {
+  for (const otro of panel.parentElement?.children ?? []) {
+    if (otro !== panel && otro.hasAttribute(ATRIBUTO_PANEL) && !otro.hasAttribute('hidden'))
+      otro.setAttribute('hidden', 'until-found');
+  }
+  panel.removeAttribute('hidden');
+}
+
+/** Muestra los paneles de pestaña ocultos que contienen un elemento (fase UX7). */
+export function mostrarPanelesQueContienen(elemento: Element): void {
+  for (let p: Element | null = elemento; p; p = p.parentElement) {
+    if (!p.hasAttribute(ATRIBUTO_PANEL) || !p.hasAttribute('hidden')) continue;
+    mostrarPanel(p);
+    p.dispatchEvent(new Event(EVENTO_PANEL));
+  }
+}
+
 /**
  * Evento que `irAEncabezado` lanza sobre el destino antes de llevar el foco: lo escucha un componente
  * que pliega su contenido con estado propio (los organismos de «Fuentes», fase R17b) para abrirse.
@@ -89,6 +117,7 @@ function recolocarAlTerminar(destino: HTMLElement): void {
 export function irAEncabezado(id: string): boolean {
   const destino = document.getElementById(id);
   if (!destino) return false;
+  mostrarPanelesQueContienen(destino);
   abrirPlegablesQueContienen(destino);
   destino.dispatchEvent(new Event(EVENTO_DESTINO));
   if (!destino.hasAttribute('tabindex')) destino.setAttribute('tabindex', '-1');

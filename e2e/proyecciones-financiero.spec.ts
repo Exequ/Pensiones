@@ -107,7 +107,9 @@ test.describe('bloque «Sistema financiero (M4)» de «Proyecciones»', () => {
   }) => {
     await abrirBloque(page);
     const grupo = page.getByRole('group', { name: 'Unidad', exact: true });
-    await expect(grupo.getByRole('radio', { name: 'Euros corrientes' })).toBeChecked();
+    // Fase UX7: se ve primero el porcentaje del PIB.
+    await expect(grupo.getByRole('radio', { name: 'Porcentaje del PIB' })).toBeChecked();
+    await grupo.getByRole('radio', { name: 'Euros corrientes' }).check();
     const antes = await trazos(page, 'Gasto en pensiones contributivas: euros corrientes');
     await grupo.getByRole('radio', { name: 'Porcentaje del PIB' }).check();
     const figura = page.locator('figure.grafico', {
@@ -128,11 +130,12 @@ test.describe('bloque «Sistema financiero (M4)» de «Proyecciones»', () => {
 
   test('el selector de euros constantes cambia la pensión media', async ({ page }) => {
     await abrirBloque(page);
+    // Fase UX7: se ven primero los euros constantes.
+    const grupo = page.getByRole('group', { name: 'Tipo de euros' });
+    await expect(grupo.getByRole('radio', { name: 'Euros constantes' })).toBeChecked();
+    await grupo.getByRole('radio', { name: 'Euros corrientes' }).check();
     const antes = await trazos(page, 'Pensión media mensual: euros corrientes');
-    await page
-      .getByRole('group', { name: 'Tipo de euros' })
-      .getByRole('radio', { name: 'Euros constantes' })
-      .check();
+    await grupo.getByRole('radio', { name: 'Euros constantes' }).check();
     const figura = page.locator('figure.grafico', {
       hasText: 'Pensión media mensual: euros constantes de',
     });
@@ -147,11 +150,12 @@ test.describe('bloque «Sistema financiero (M4)» de «Proyecciones»', () => {
     page,
   }) => {
     await abrirBloque(page);
+    // Fase UX7: se ve primero el porcentaje del PIB.
+    const grupo = page.getByRole('group', { name: 'Unidad de los saldos' });
+    await expect(grupo.getByRole('radio', { name: 'Porcentaje del PIB' })).toBeChecked();
+    await grupo.getByRole('radio', { name: 'Euros corrientes' }).check();
     const antes = await trazos(page, 'Saldos del sistema: euros corrientes');
-    await page
-      .getByRole('group', { name: 'Unidad de los saldos' })
-      .getByRole('radio', { name: 'Porcentaje del PIB' })
-      .check();
+    await grupo.getByRole('radio', { name: 'Porcentaje del PIB' }).check();
     const figura = page.locator('figure.grafico', {
       hasText: 'Saldos del sistema: porcentaje del PIB',
     });
@@ -206,7 +210,7 @@ test.describe('bloque «Sistema financiero (M4)» de «Proyecciones»', () => {
 
   test('desde el bloque se enlaza a «Hucha» y a «Financiación y déficit»', async ({ page }) => {
     await abrirBloque(page);
-    // Fase RT: la frase que remite a «Hucha» está en «Más detalle».
+    // Fase RT: la frase que remite a «Hucha» está plegada.
     await abrirPlegables(page);
     const seccion = bloque(page);
     await expect(seccion.getByRole('link', { name: '«Hucha»' })).toHaveAttribute(

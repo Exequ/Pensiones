@@ -1,6 +1,7 @@
 import { useMemo } from 'react';
 import { Link } from 'react-router-dom';
 import type { MotorOfrecido } from '../../engine/comparar-lecturas';
+import { idParte, PARTES, tieneParte, type IdParte } from './apartados';
 import { EjemploPasoAPaso } from './EjemploPasoAPaso';
 import { ejemplosDe } from './ejemplos';
 import { EsquemaPasos } from './EsquemaPasos';
@@ -13,7 +14,6 @@ import {
   PARAMETROS_SUPERVIVENCIA,
   type ParametroConfig,
 } from './ids-datos';
-import { interpretacionesDe } from './interpretaciones-de';
 import { LecturasQueInfluyen } from './LecturasQueInfluyen';
 import { QueNoCalcula } from './QueNoCalcula';
 import { TablaParametros } from './TablaParametros';
@@ -32,6 +32,15 @@ const MOTOR: Record<Esquema['id'], MotorOfrecido> = {
   orfandad: 'orfandad',
 };
 
+/** Título de una parte de la prestación, destino de su entrada en el índice. */
+function Titulo({ esquema, parte }: { readonly esquema: Esquema; readonly parte: IdParte }) {
+  return (
+    <h3 id={idParte(esquema, parte)} tabIndex={-1}>
+      {PARTES[parte]}
+    </h3>
+  );
+}
+
 /** Una prestación: quién la cobra, esquema, parámetros, ejemplos, lecturas y límites. */
 export function SeccionPrestacion({ esquema }: { readonly esquema: Esquema }) {
   const id = `como-${esquema.ancla}`;
@@ -42,32 +51,32 @@ export function SeccionPrestacion({ esquema }: { readonly esquema: Esquema }) {
         {esquema.titulo}
       </h2>
 
-      <h3 id={`${id}-quien`}>Quién la cobra</h3>
-      <TextoDividido texto={esquema.quien} />
+      <Titulo esquema={esquema} parte="quien" />
+      <TextoDividido titulo="Dónde están los requisitos" tipo="explicacion" texto={esquema.quien} />
       <p className="texto-interfaz">
         <Link to="/tipos-de-pension" className="enlace-suelto">
           Ver «Tipos de pensión»
         </Link>
       </p>
 
-      <h3 id={`${id}-esquema`}>Cómo se calcula, paso a paso</h3>
+      <Titulo esquema={esquema} parte="esquema" />
       <EsquemaPasos esquema={esquema} />
 
-      <h3 id={`${id}-parametros`}>Parámetros vigentes</h3>
+      <Titulo esquema={esquema} parte="parametros" />
       <p>Estos son los valores que intervienen en el cálculo de {esquema.titulo.toLowerCase()}.</p>
       <TablaParametros
         titulo={`Parámetros vigentes: ${esquema.titulo}`}
         parametros={PARAMETROS[esquema.id]}
       />
 
-      {esquema.id === 'jubilacion' ? (
+      {tieneParte(esquema, 'graficos') ? (
         <>
-          <h3 id={`${id}-graficos`}>La escala y los coeficientes, en gráficos</h3>
+          <Titulo esquema={esquema} parte="graficos" />
           <GraficosJubilacion />
         </>
       ) : null}
 
-      <h3 id={`${id}-ejemplos`}>Ejemplos calculados con el motor</h3>
+      <Titulo esquema={esquema} parte="ejemplos" />
       <p>
         Cada ejemplo parte de unos supuestos ilustrativos y muestra, paso a paso, lo que devuelve el
         motor de cálculo de la web.
@@ -76,14 +85,14 @@ export function SeccionPrestacion({ esquema }: { readonly esquema: Esquema }) {
         <EjemploPasoAPaso key={e.id} ejemplo={e} esquema={esquema} />
       ))}
 
-      {interpretacionesDe(MOTOR[esquema.id]).length > 0 ? (
+      {tieneParte(esquema, 'lecturas') ? (
         <>
-          <h3 id={`${id}-lecturas`}>Interpretaciones que influyen</h3>
+          <Titulo esquema={esquema} parte="lecturas" />
           <LecturasQueInfluyen motor={MOTOR[esquema.id]} ejemplos={ejemplos} />
         </>
       ) : null}
 
-      <h3 id={`${id}-no-calcula`}>Qué queda fuera del cálculo</h3>
+      <Titulo esquema={esquema} parte="no-calcula" />
       <QueNoCalcula esquema={esquema} />
 
       <p className="como-enlace-simulador">

@@ -1,11 +1,18 @@
 import type { ReactNode } from 'react';
-import { DentroDePlegable, useDentroDePlegable } from './plegable';
+import {
+  DentroDePlegable,
+  TIPOS_PLEGABLE,
+  useDentroDePlegable,
+  type TipoPlegable,
+} from './plegable';
 import './Collapsible.css';
 
 interface CollapsibleProps {
   /** Título corto del desplegable (el texto del `summary`, que es su nombre accesible). */
   readonly titulo: string;
   readonly children: ReactNode;
+  /** Qué clase de contenido hay dentro: se ve al otro lado de la fila («Método», «Normas»…). */
+  readonly tipo?: TipoPlegable | undefined;
   /**
    * De qué es el desplegable, cuando en la página hay varios con el mismo título: el nombre accesible
    * es «título: contexto» (empieza por el texto visible). No cambia lo que se ve.
@@ -23,25 +30,42 @@ interface CollapsibleProps {
  */
 export function PlegableSiSuelto({
   titulo,
+  tipo,
+  encabezado,
   children,
 }: {
   readonly titulo: string;
+  readonly tipo?: TipoPlegable;
+  /** Título que hace falta cuando no hay desplegable propio que lo diga. */
+  readonly encabezado?: ReactNode;
   readonly children: ReactNode;
 }) {
   const dentro = useDentroDePlegable();
-  if (dentro) return <>{children}</>;
-  return <Collapsible titulo={titulo}>{children}</Collapsible>;
+  if (dentro)
+    return (
+      <>
+        {encabezado}
+        {children}
+      </>
+    );
+  return (
+    <Collapsible titulo={titulo} tipo={tipo}>
+      {children}
+    </Collapsible>
+  );
 }
 
 /**
  * Desplegable de apoyo (fase RT): lo que no es imprescindible en la primera lectura («Cómo leerlo»,
- * «Definiciones y límites», «Más detalle»…) va plegado, con el mismo aspecto que el botón «Fuentes».
+ * «Definiciones y límites»…) va plegado en una fila con filetes que se pulsa entera (fase UX7, propuesta
+ * F3). El título dice qué hay dentro y, si no es de los títulos fijos, lleva su tipo.
+ *
  * Es un `<details>` nativo: cerrado por defecto, se abre con el teclado (Intro o Espacio sobre el
  * `summary`), su nombre accesible es el título y el contenido está siempre en el DOM (lo encuentran
  * la búsqueda del navegador, los lectores de pantalla al abrirlo y las pruebas de voz). Un enlace a un
  * encabezado de dentro lo abre (`irAEncabezado` en `anclas.ts`). Sin animación ni transición.
  */
-export function Collapsible({ titulo, contexto, children, id, className }: CollapsibleProps) {
+export function Collapsible({ titulo, tipo, contexto, children, id, className }: CollapsibleProps) {
   return (
     <details
       className={className === undefined ? 'plegable' : `plegable ${className}`}
@@ -52,7 +76,8 @@ export function Collapsible({ titulo, contexto, children, id, className }: Colla
         className="plegable-titulo"
         {...(contexto === undefined ? {} : { 'aria-label': `${titulo}: ${contexto}` })}
       >
-        {titulo}
+        <span className="plegable-nombre">{titulo}</span>
+        {tipo === undefined ? null : <span className="plegable-tipo">{TIPOS_PLEGABLE[tipo]}</span>}
       </summary>
       <div className="plegable-contenido">
         <DentroDePlegable.Provider value>{children}</DentroDePlegable.Provider>

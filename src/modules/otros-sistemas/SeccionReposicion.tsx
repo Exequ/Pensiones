@@ -303,7 +303,7 @@ export function SeccionReposicion({ seleccion }: { readonly seleccion: ReadonlyS
         Estos son los supuestos con los que la OCDE calcula las tasas anteriores, tal como los
         publica en su informe sobre pensiones.
       </p>
-      <Collapsible titulo="Más detalle">
+      <Collapsible titulo="Para qué se usa el escenario alternativo" tipo="metodo">
         <p>
           El escenario alternativo se usa solo para comprobar cómo cambia el resultado con otros
           supuestos económicos.
@@ -344,7 +344,7 @@ export function SeccionReposicion({ seleccion }: { readonly seleccion: ReadonlyS
         Los datos de esta web recogen la tasa bruta con el escenario alternativo solo para tres
         países.
       </p>
-      <Collapsible titulo="Más detalle">
+      <Collapsible titulo="Por qué cambia la tasa de cada país" tipo="explicacion">
         <p>
           La cifra de cada país depende de cómo revaloriza los ingresos pasados y, por tanto, de los
           supuestos de crecimiento.{' '}

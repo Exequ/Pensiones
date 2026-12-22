@@ -1,5 +1,5 @@
 import type { PuntoAnual } from '../../engine/series-historicas';
-import { enLetra, rachaFinal, restarSeries } from '../../engine/titulares';
+import { enLetra, rachaFinal, recorrido, restarSeries } from '../../engine/titulares';
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { DataTable } from '../../components/DataTable';
@@ -26,8 +26,8 @@ import { NotaPib } from './FinancieroGasto';
 import { TextoDividido } from '../../components/TextoDividido';
 
 const OPCIONES_UNIDAD = [
-  { valor: 'euros', etiqueta: 'Euros corrientes' },
   { valor: 'pib', etiqueta: 'Porcentaje del PIB' },
+  { valor: 'euros', etiqueta: 'Euros corrientes' },
 ] as const;
 
 /**
@@ -62,7 +62,7 @@ const porcentajePib = (v: number): string => formatearPorcentaje(v / 100, { deci
 
 /** Gráficos c y d: cotizaciones, MEI y gasto en pensiones; y las medidas de saldo. */
 export function FinancieroSaldos({ d }: { d: DatosFinanciero }) {
-  const [unidad, setUnidad] = useState<UnidadImporte>('euros');
+  const [unidad, setUnidad] = useState<UnidadImporte>('pib');
   const enPib = unidad === 'pib';
 
   const cotizaciones = columnaM4(d, COL4.cotizaciones);
@@ -99,14 +99,23 @@ export function FinancieroSaldos({ d }: { d: DatosFinanciero }) {
         ? `El gasto en pensiones supera a las cotizaciones todos los años desde ${String(observado.desde)} y, según el modelo ${MODELO.m4}, hasta ${String(proyectado.hasta)}`
         : `El gasto en pensiones supera a las cotizaciones todos los años entre ${String(proyectado.desde)} y ${String(proyectado.hasta)}, según la proyección del modelo ${MODELO.m4}`;
   const saldosModelo = seriesSaldos(d, unidad).filter((s) => s.origen === 'modelo');
-  const titularSaldos = saldosModelo.every((s) => (s.proyeccion.at(-1)?.valor ?? 0) < 0)
+  // En porcentaje del PIB, el recorrido del saldo contributivo; en euros, solo el signo de los saldos.
+  const titularPib = recorrido({
+    sujeto: 'El saldo contributivo',
+    puntos: columnaM4(d, COL4.saldoContributivoPctPib),
+    valor: (v) => formatearPorcentaje(v / 100, { decimales: 1 }),
+    unidad: 'del PIB',
+    porcentaje: true,
+    cola: `, según la proyección del modelo ${MODELO.m4}`,
+  });
+  const titularSigno = saldosModelo.every((s) => (s.proyeccion.at(-1)?.valor ?? 0) < 0)
     ? `Los ${enLetra(saldosModelo.length)} saldos son negativos en ${String(ultimoAnio ?? '')}, según la proyección del modelo ${MODELO.m4}`
     : undefined;
 
   return (
     <>
       <h3 id="proy-fin-ingresos">Cotizaciones, MEI y gasto en pensiones</h3>
-      <TextoDividido>
+      <TextoDividido titulo="Cómo se cuenta el MEI" tipo="metodo">
         Las cotizaciones del modelo son las del último año observado escaladas con la masa de bases
         de cotización de {MODELO.m2}, más el Mecanismo de Equidad Intergeneracional (MEI) con su
         tipo legal. En la salida, el MEI forma parte de las cotizaciones: se dibuja aparte solo para
@@ -171,7 +180,7 @@ export function FinancieroSaldos({ d }: { d: DatosFinanciero }) {
           d,
           `Saldos del sistema: ${enPib ? 'porcentaje del PIB' : 'euros corrientes'}, observado y proyección`,
         )}
-        titular={titularSaldos}
+        titular={enPib ? titularPib : titularSigno}
         pasadoCalculado
         descripcion={
           enPib
@@ -253,7 +262,7 @@ export function FinancieroSaldos({ d }: { d: DatosFinanciero }) {
         financiero de la Seguridad Social y necesidad de financiación en términos del sistema
         europeo de cuentas), que se calculan con las definiciones de sus fuentes.
       </p>
-      <Collapsible titulo="Más detalle">
+      <Collapsible titulo="Dos supuestos que mueven el saldo" tipo="metodo">
         <TextoDividido>
           Dos supuestos mueven el saldo contributivo. La incapacidad temporal y las demás
           prestaciones contributivas se mantienen en el mismo porcentaje del PIB que en el último

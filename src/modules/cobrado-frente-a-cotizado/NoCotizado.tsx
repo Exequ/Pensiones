@@ -282,7 +282,7 @@ export function NoCotizado({ d }: { readonly d: DatosCobrado }) {
                 ' o ',
               )} sí lo recibe, entre ${euros(rangoMasBajos.minimo)} y ${euros(rangoMasBajos.maximo)}.`}
       </p>
-      <Collapsible titulo="Más detalle">
+      <Collapsible titulo="Con qué supuestos se calcula" tipo="metodo">
         <ul>
           <li>
             Son personas tipo con carrera completa y regular, nacidas en {n.cohorte}, no la

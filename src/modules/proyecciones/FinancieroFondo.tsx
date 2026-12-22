@@ -60,14 +60,14 @@ export function FinancieroFondo({ d }: { d: DatosFinanciero }) {
         lo permite, puede usarse para cubrir déficit con un límite anual expresado en porcentaje del
         PIB. Lo que el Fondo no cubre aparece como financiación adicional.
       </p>
-      <Collapsible titulo="Más detalle">
+      <Collapsible titulo="Dónde está la historia del Fondo" tipo="explicacion">
         <p>
           La página <Link to="/hucha">«Hucha»</Link> muestra la evolución histórica del Fondo, sus
           dotaciones y disposiciones y las reglas de disposición; aquí se añade lo que resulta del
           modelo.
         </p>
       </Collapsible>
-      <TextoDividido minimo={8}>
+      <TextoDividido titulo="De qué valor parte el modelo" tipo="metodo" minimo={8}>
         El Fondo se valora a precio de adquisición en el histórico. Según la descripción del modelo,
         la proyección parte de un valor a precio de adquisición
         {valorInicial === undefined
@@ -250,7 +250,7 @@ export function FinancieroFondo({ d }: { d: DatosFinanciero }) {
         }
       />
       {ultimaAdicional === undefined || ultimoAnioAdicional === undefined ? null : (
-        <TextoDividido>
+        <TextoDividido titulo="Por qué no se suman los años" tipo="metodo">
           En {ultimoAnioAdicional}, el último año calculado, el modelo estima una disposición del
           Fondo de {decimal1((valorEn(disposicion, ultimoAnioAdicional) ?? 0) / MIL)} miles de
           millones de euros y una financiación adicional de {decimal1(ultimaAdicional / MIL)} miles

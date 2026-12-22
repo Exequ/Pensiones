@@ -1,19 +1,15 @@
 /*
- * Índice «En esta página». En línea y a todo el ancho de la rejilla por defecto; en escritorio y
- * con la variante fija, en la columna de notas: el marco se posiciona en absoluto sobre el área de
- * rejilla de esa columna, desde la segunda fila (bajo la nota de la cabecera) hasta el final del
- * artículo, y el índice se pega arriba mientras se desplaza la página.
+ * Índice de una página larga, como una línea de paradas (fase UX7). En ordenador va bajo la cabecera, a
+ * todo el ancho; al dejar de verse lo sustituye la barra fija de arriba. En móvil solo está la barra,
+ * fija abajo.
  */
 
 .articulo > .indice-pagina-marco {
   grid-column: 1 / -1;
 }
 
-.indice-pagina {
-  display: grid;
-  gap: var(--espacio-3);
-  padding-top: var(--espacio-4);
-  border-top: var(--grosor-filete) solid var(--color-principal);
+.indice-pagina-marco {
+  position: relative;
   font-family: var(--fuente-texto);
   font-size: var(--texto-etiqueta);
   line-height: var(--interlineado-etiqueta);
@@ -27,74 +23,49 @@
   color: var(--color-tinta-2);
 }
 
-/* El botón solo se muestra en móvil; el estilo es siempre el mismo (también oculto). */
-.indice-pagina-boton {
-  display: none;
-  align-items: center;
-  justify-content: space-between;
-  width: 100%;
-  min-height: var(--objetivo-tactil);
-  padding-inline: var(--espacio-4);
-  border: var(--grosor-filete) solid var(--color-principal);
-  border-radius: var(--radio);
-  background: var(--color-papel);
-  font-family: var(--fuente-texto);
-  font-size: var(--texto-etiqueta);
-  font-weight: var(--peso-semi);
-  text-align: left;
-  cursor: pointer;
-}
-
-/* Indicador de estado (plegado o desplegado): no es decorativo. */
-.indice-pagina-boton::after {
-  content: '';
-  width: 0.45em;
-  height: 0.45em;
-  margin-top: -0.25em;
-  border-right: var(--grosor-filete) solid currentcolor;
-  border-bottom: var(--grosor-filete) solid currentcolor;
-  transform: rotate(45deg);
-}
-
-.indice-pagina-boton:hover,
-.indice-pagina-boton[aria-expanded='true'] {
-  background: var(--color-principal);
-  color: var(--color-papel);
-}
-
-.indice-pagina-boton[aria-expanded='true']::after {
-  margin-top: 0.25em;
-  transform: rotate(-135deg);
-}
-
-.indice-pagina-lista {
+.indice-pagina-lista,
+.indice-barra-lista {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
   padding: 0;
   margin: 0;
   list-style: none;
-  counter-reset: indice-pagina;
 }
 
 .indice-pagina-elemento {
-  counter-increment: indice-pagina;
-  border-top: var(--grosor-filete) solid var(--color-filete);
+  position: relative;
+  min-width: 0;
 }
 
-.indice-pagina-elemento::before {
-  content: counter(indice-pagina) '.';
-  display: inline-block;
-  min-width: 2.25rem;
-  color: var(--color-apagado);
-  font-variant-numeric: tabular-nums;
+/* Paradas: la línea entre dos es un filete grueso; la parte leída y la actual, en acento. */
+.parada {
+  position: relative;
+  display: block;
+  width: 1.25rem;
+  height: 1.25rem;
+  fill: var(--color-papel);
+  stroke: var(--color-principal);
+  stroke-width: 3;
+}
+
+[data-parada='leida'] > .parada {
+  fill: var(--color-acento);
+  stroke: var(--color-acento);
+}
+
+[data-parada='actual'] > .parada {
+  stroke: var(--color-acento);
+  stroke-width: 5;
 }
 
 .indice-pagina-enlace {
   display: inline-flex;
-  align-items: center;
+  align-items: flex-start;
   min-height: var(--objetivo-tactil);
-  padding-block: var(--espacio-1);
-  color: var(--color-enlace);
+  padding-block: var(--espacio-2);
+  color: var(--color-principal);
+  font-weight: var(--peso-medio);
+  text-decoration-color: var(--color-filete);
 }
 
 .indice-pagina-enlace:hover {
@@ -102,87 +73,353 @@
 }
 
 .indice-pagina-enlace[aria-current='location'] {
-  font-weight: var(--peso-semi);
-  color: var(--color-tinta);
+  font-weight: var(--peso-fuerte);
+  color: var(--color-acento);
 }
 
 .indice-pagina-resumen {
+  display: block;
   color: var(--color-tinta-2);
+  font-size: var(--texto-etiqueta-s);
 }
 
 @media (width >= 960px) {
-  .articulo {
-    position: relative;
-  }
-
-  .articulo > .indice-pagina-marco--fijo {
-    position: absolute;
-    inset: 0;
-    grid-column: 2 / 3;
-    grid-row: 2;
-    pointer-events: none;
-  }
-
-  .indice-pagina-marco--fijo .indice-pagina {
-    position: sticky;
-    top: var(--espacio-5);
-    max-height: calc(100vh - 2 * var(--espacio-5));
-    overflow-y: auto;
-    pointer-events: auto;
-  }
-
-  /* Los gráficos a todo el ancho pasan por delante del índice; con el foco dentro, va él delante. */
-  .articulo > .indice-pagina-marco--fijo:focus-within {
-    z-index: 2;
-  }
-
-  .indice-pagina-marco--fijo:focus-within .indice-pagina {
-    background: var(--color-papel);
-  }
-
-  /* En la columna estrecha, el número a la izquierda y el resumen bajo el título. */
-  .indice-pagina-marco--fijo .indice-pagina-elemento {
+  .indice-pagina {
     display: grid;
-    grid-template-columns: 1.75rem minmax(0, 1fr);
-    padding-bottom: var(--espacio-2);
+    gap: var(--espacio-4);
   }
 
-  .indice-pagina-marco--fijo .indice-pagina-elemento::before {
-    min-width: 0;
-    padding-top: var(--espacio-3);
+  /* El botón «Abrir todos», a la derecha del título del índice. */
+  .indice-pagina-marco > .abrir-todos {
+    position: absolute;
+    top: calc(-1 * var(--espacio-3));
+    right: 0;
   }
 
-  .indice-pagina-marco--fijo .indice-pagina-enlace {
-    grid-column: 2;
+  .indice-pagina-lista {
+    row-gap: var(--espacio-5);
   }
 
-  .indice-pagina-marco--fijo .indice-pagina-resumen {
-    grid-column: 2;
-    font-size: var(--texto-etiqueta-s);
+  .indice-pagina-lista .indice-pagina-elemento {
+    padding-right: var(--espacio-4);
   }
 
-  /* El resumen va en su propia línea, bajo el título: sin el «·» de la variante en línea. */
-  .indice-pagina-marco--fijo .indice-pagina-separador {
+  .indice-pagina-lista .indice-pagina-elemento::before {
+    content: '';
+    position: absolute;
+    top: 0.5rem;
+    left: 0;
+    right: 0;
+    height: 0.25rem;
+    background: var(--color-filete);
+  }
+
+  .indice-pagina-lista .indice-pagina-elemento[data-parada='leida']::before {
+    background: var(--color-acento);
+  }
+
+  /* La línea acaba en la última parada. */
+  .indice-pagina-lista .indice-pagina-elemento:last-child::before {
+    right: auto;
+    width: 0.625rem;
+  }
+
+  .indice-pagina-lista[data-por-fila='3'] {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .indice-pagina-lista[data-por-fila='4'] {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+  .indice-pagina-lista[data-por-fila='5'] {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+  }
+
+  .indice-pagina-lista[data-por-fila='6'] {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+  }
+}
+
+/* Barra fija. */
+.indice-barra {
+  position: fixed;
+  inset-inline: 0;
+  z-index: 15;
+  background: var(--color-papel);
+}
+
+.indice-barra-fila {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: var(--espacio-5);
+  min-height: 3.5rem;
+}
+
+.indice-barra-parte {
+  display: grid;
+  min-width: 0;
+}
+
+.indice-barra-titulo {
+  display: -webkit-box;
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+  font-weight: var(--peso-semi);
+  line-height: 1.25;
+}
+
+.indice-barra-pestana {
+  font-size: var(--texto-mini);
+}
+
+/* Con el nombre de la pestaña encima, una sola línea. */
+.indice-barra-pestana + .indice-barra-titulo {
+  -webkit-line-clamp: 1;
+  line-clamp: 1;
+}
+
+.indice-barra-boton {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--espacio-2);
+  flex-shrink: 0;
+  min-height: var(--objetivo-tactil);
+  padding-inline: var(--espacio-4);
+  border: var(--grosor-filete-cabecera) solid var(--color-principal);
+  border-radius: var(--radio);
+  background: var(--color-papel);
+  color: var(--color-principal);
+  font-family: var(--fuente-texto);
+  font-size: var(--texto-etiqueta);
+  font-weight: var(--peso-semi);
+  cursor: pointer;
+}
+
+.indice-barra-boton:hover,
+.indice-barra-boton[aria-expanded='true'] {
+  background: var(--color-principal);
+  color: var(--color-papel);
+}
+
+/* Indicador de estado (plegado o desplegado): no es decorativo. */
+.indice-barra-boton::after {
+  content: '';
+  width: 0.45em;
+  height: 0.45em;
+  margin-top: -0.25em;
+  border-right: var(--grosor-filete-cabecera) solid currentcolor;
+  border-bottom: var(--grosor-filete-cabecera) solid currentcolor;
+  transform: rotate(45deg);
+}
+
+.indice-barra-panel {
+  position: absolute;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  max-height: min(34rem, calc(100vh - 6rem));
+  padding: var(--espacio-4) var(--espacio-5);
+  border: var(--grosor-filete-cabecera) solid var(--color-principal);
+  background: var(--color-papel);
+  color: var(--color-tinta);
+}
+
+.indice-barra-panel > .indice-pagina-titulo {
+  margin-top: var(--espacio-4);
+}
+
+/* En la lista, la línea de paradas va en vertical. */
+.indice-barra-lista .indice-pagina-elemento {
+  display: grid;
+  grid-template-columns: 1.25rem minmax(0, 1fr);
+  column-gap: var(--espacio-3);
+  padding-bottom: var(--espacio-1);
+}
+
+.indice-barra-lista .indice-pagina-elemento > .parada {
+  margin-top: 0.75rem;
+}
+
+.indice-barra-lista .indice-pagina-elemento::before {
+  content: '';
+  position: absolute;
+  top: 1.375rem;
+  bottom: -1.375rem;
+  left: 0.5rem;
+  width: 0.25rem;
+  background: var(--color-filete);
+}
+
+.indice-barra-lista .indice-pagina-elemento:last-child::before {
+  display: none;
+}
+
+.indice-barra-lista .indice-pagina-elemento[data-parada='leida']::before {
+  background: var(--color-acento);
+}
+
+.indice-barra-lista .indice-pagina-enlace {
+  align-items: center;
+}
+
+.indice-barra-lista .indice-pagina-resumen {
+  grid-column: 2;
+  padding-bottom: var(--espacio-2);
+}
+
+.indice-barra-lista--otras .indice-pagina-elemento {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.indice-barra-lista--otras .indice-pagina-elemento::before,
+.indice-barra-lista--otras .parada {
+  display: none;
+}
+
+.indice-barra-lista--otras .indice-pagina-resumen {
+  grid-column: 1;
+}
+
+@media (width >= 960px) {
+  .indice-barra {
+    top: 0;
+    border-bottom: var(--grosor-filete-cabecera) solid var(--color-principal);
+  }
+
+  .indice-barra[data-fuera='no'] {
     display: none;
+  }
+
+  .indice-barra-parte {
+    flex: 0 1 26rem;
+    color: var(--color-principal);
+  }
+
+  .indice-barra-pestana {
+    color: var(--color-tinta-2);
+  }
+
+  .indice-barra-linea {
+    display: flex;
+    flex: 1 1 0;
+    justify-content: flex-end;
+  }
+
+  .indice-barra-parada {
+    position: relative;
+    display: grid;
+    place-items: center;
+    flex: 0 1 5rem;
+    min-width: var(--objetivo-tactil);
+    height: 3.5rem;
+    padding: 0;
+    border: 0;
+    border-radius: var(--radio);
+    background: none;
+    cursor: pointer;
+  }
+
+  .indice-barra-parada::before {
+    content: '';
+    position: absolute;
+    top: calc(50% - 0.125rem);
+    left: 50%;
+    width: 100%;
+    height: 0.25rem;
+    background: var(--color-filete);
+  }
+
+  .indice-barra-parada[data-parada='leida']::before {
+    background: var(--color-acento);
+  }
+
+  .indice-barra-parada:last-child::before {
+    display: none;
+  }
+
+  /* Nombre de la parada, al señalarla. */
+  .indice-barra-rotulo {
+    display: none;
+    position: absolute;
+    top: calc(100% - var(--espacio-1));
+    right: 0;
+    z-index: 1;
+    width: max-content;
+    max-width: 18rem;
+    padding: var(--espacio-2) var(--espacio-3);
+    background: var(--color-principal);
+    color: var(--color-papel);
+    text-align: left;
+  }
+
+  .indice-barra-parada:hover .indice-barra-rotulo {
+    display: block;
+  }
+
+  .indice-barra-panel {
+    top: calc(100% + var(--grosor-filete-cabecera));
+    right: var(--margen-lateral);
+    width: 30rem;
+  }
+
+  /* La barra no tapa el encabezado al que se va ni lo que recibe el foco. */
+  html:has(.indice-barra) {
+    scroll-padding-top: 5.5rem;
   }
 }
 
 @media (width < 960px) {
-  /* En móvil el título lo da el botón, que pliega y despliega la lista. */
   .indice-pagina {
-    padding-top: 0;
-    border-top: 0;
-  }
-
-  .indice-pagina-titulo {
     display: none;
   }
 
-  .indice-pagina-boton {
-    display: flex;
+  .indice-barra {
+    bottom: 0;
+    padding-bottom: env(safe-area-inset-bottom);
+    background: var(--color-principal);
+    color: var(--color-papel);
   }
 
-  .indice-pagina[data-abierto='no'] .indice-pagina-lista {
+  .indice-barra-fila {
+    justify-content: space-between;
+    gap: var(--espacio-3);
+  }
+
+  .indice-barra-linea {
+    display: none;
+  }
+
+  .indice-barra-boton:focus-visible {
+    outline-color: var(--color-ocre);
+  }
+
+  .indice-barra-boton::after {
+    margin-top: 0.25em;
+    transform: rotate(-135deg);
+  }
+
+  .indice-barra-panel {
+    inset-inline: 0;
+    bottom: 100%;
+    border-inline: 0;
+    padding-inline: var(--margen-lateral);
+  }
+
+  /* La barra no tapa el final de la página ni lo que recibe el foco. */
+  html:has(.indice-barra) {
+    scroll-padding-bottom: 5rem;
+  }
+
+  body:has(.indice-barra) {
+    padding-bottom: calc(3.5rem + env(safe-area-inset-bottom));
+  }
+}
+
+@media print {
+  .indice-barra {
     display: none;
   }
 }

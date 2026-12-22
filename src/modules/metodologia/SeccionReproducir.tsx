@@ -38,7 +38,7 @@ export function SeccionReproducir() {
         ))}
       </ul>
       <h3>Regenerar los datos</h3>
-      <TextoDividido>
+      <TextoDividido titulo="Dónde están los documentos descargados" tipo="explicacion">
         Los scripts de extracción ({formatearNumero(etl.ficheros)} en la carpeta de extracción) se
         ejecutan desde la raíz del repositorio con Python en modo aislado y leen los documentos ya
         descargados. Los documentos brutos de hasta cinco megabytes están en el repositorio; los

@@ -173,7 +173,7 @@ export function SeccionTransferencias() {
         La cifra que se usa aquí son los derechos reconocidos netos de transferencias corrientes
         cuyo origen es el Estado y sus organismos autónomos.
       </p>
-      <Collapsible titulo="Más detalle">
+      <Collapsible titulo="De qué documentos salen las cifras" tipo="metodo">
         <p>
           Proceden de dos documentos de la Seguridad Social: las liquidaciones del presupuesto de
           cada ejercicio (en PDF) y la ejecución del presupuesto, de la que se toma la cifra de
@@ -188,7 +188,7 @@ export function SeccionTransferencias() {
         Ruptura de serie: hasta {ultimaLiquidacion} la cifra es la de la liquidación y desde{' '}
         {anioRuptura}, la de la ejecución.
       </p>
-      <Collapsible titulo="Más detalle">
+      <Collapsible titulo="Por qué se dibujan dos tramos" tipo="limites">
         <p>
           Los dos documentos rotulan la partida de forma distinta (la liquidación suma la del Estado
           y la de sus organismos autónomos administrativos; la ejecución da una sola) y no comparten
@@ -364,7 +364,7 @@ export function SeccionTransferencias() {
         Ni las liquidaciones ni la ejecución separan las transferencias por finalidad: las
         clasifican por el organismo de origen.
       </p>
-      <Collapsible titulo="Más detalle">
+      <Collapsible titulo="Lo que publica el Tribunal de Cuentas" tipo="explicacion">
         <p>
           El Tribunal de Cuentas, en cambio, las cifra por su finalidad en dos declaraciones sobre
           la Cuenta General del Estado, la de {anioDeId(ID.tcSaldoDeuda)} y la de{' '}

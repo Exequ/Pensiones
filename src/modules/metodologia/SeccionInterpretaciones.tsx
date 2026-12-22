@@ -28,7 +28,7 @@ export function SeccionInterpretaciones() {
       <h2 id="met-interpretaciones-titulo" tabIndex={-1}>
         {tituloApartado('met-interpretaciones')}
       </h2>
-      <TextoDividido>
+      <TextoDividido titulo="Dónde va cada caja" tipo="explicacion">
         Junto a algunos datos, la web puede mostrar cajas rotuladas «Interpretación» con una lectura
         experta de esos datos. Cada caja va después del gráfico, la tabla o la cifra que interpreta,
         con un marco y un rótulo propios, para que el lector distinga siempre los datos de su

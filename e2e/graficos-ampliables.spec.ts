@@ -279,26 +279,3 @@ test.describe('gráfico ampliado: accesibilidad y fuentes dentro', () => {
     await expect(figura.locator('.grafico-ampliar')).toBeFocused();
   });
 });
-
-test.describe('índice «En esta página» (retoque de R3)', () => {
-  test('sin «·» delante del resumen cuando va en su propia línea', async ({ page }, info) => {
-    await page.goto(url('/metodologia'));
-    await esperarPagina(page);
-    const resumen = page.locator('.indice-pagina-resumen').first();
-    if (info.project.name === 'movil') {
-      // En móvil el índice va plegado y en línea: el separador se mantiene.
-      await page.getByRole('button', { name: 'En esta página' }).click();
-      await expect(resumen).toBeVisible();
-      await expect(resumen.locator('.indice-pagina-separador')).toBeVisible();
-      return;
-    }
-    await expect(resumen).toBeVisible();
-    await expect(resumen.locator('.indice-pagina-separador')).toBeHidden();
-    expect((await resumen.innerText()).trim().startsWith('·')).toBe(false);
-    // El resumen va en su línea, bajo el título de la entrada.
-    const enlace = page.locator('.indice-pagina-enlace').first();
-    const cajaEnlace = await enlace.boundingBox();
-    const cajaResumen = await resumen.boundingBox();
-    expect(cajaResumen!.y).toBeGreaterThanOrEqual(cajaEnlace!.y + cajaEnlace!.height - 1);
-  });
-});

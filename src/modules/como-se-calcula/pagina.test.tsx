@@ -20,7 +20,8 @@ import { calcularSupervivencia } from '../../engine/supervivencia/repositorio';
 import { buscarSeccion } from '../secciones';
 import { ejemplosCalculo } from './datos-como';
 import { ejemplosCalculados, ejemplosDe, type IdSeccion } from './ejemplos';
-import { DESTINO_MODALIDADES, ID_MODALIDADES, TITULO_MODALIDADES } from './anclas-modalidades';
+import { ID_MODALIDADES } from './anclas-modalidades';
+import { INDICE_DE } from './apartados';
 import { ESQUEMAS } from './esquemas';
 import { sinCitasDeLectura } from './lecturas-sin-citas';
 import ComoSeCalcula from './Pagina';
@@ -103,7 +104,11 @@ describe('estructura de la página', () => {
       expect(pasos).toHaveLength(e.pasos.length);
       for (const p of pasos) expect(p.textContent).not.toMatch(/Norma:|art\.|TRLGSS/);
       expect(
-        within(s).getByRole('button', { name: `Fuentes: Normas de cada paso: ${e.titulo}` }),
+        within(s).getByRole('button', {
+          name: `Fuentes: Normas de cada paso: ${e.titulo}`,
+          // Las secciones que no son la de la pestaña elegida no se ven (fase UX7).
+          hidden: true,
+        }),
       ).toBeInTheDocument();
     }
   });
@@ -163,15 +168,29 @@ describe('navegación', () => {
     const { container } = pintar();
     const usuario = userEvent.setup();
     const indice = within(within(container).getByRole('navigation', { name: 'En esta página' }));
-    const enlaces = indice.getAllByRole('link');
-    expect(enlaces).toHaveLength(IDS.length + 2);
-    for (const e of ESQUEMAS) {
-      await usuario.click(indice.getByRole('link', { name: e.titulo }));
-      expect(document.activeElement?.id).toBe(`como-${e.ancla}-titulo`);
+    // Fase UX7: el índice es el de la pestaña elegida.
+    const partes = INDICE_DE.jubilacion;
+    expect(indice.getAllByRole('link').map((a) => a.textContent)).toEqual(
+      partes.map((p) => p.titulo),
+    );
+    for (const p of partes) {
+      await usuario.click(indice.getByRole('link', { name: p.titulo }));
+      expect(document.activeElement?.id).toBe(p.destino);
     }
-    await usuario.click(indice.getByRole('link', { name: TITULO_MODALIDADES }));
-    expect(document.activeElement?.id).toBe(DESTINO_MODALIDADES);
-    await usuario.click(indice.getByRole('link', { name: 'Los términos de esta página' }));
+    // Las demás prestaciones y los términos, en el botón «Índice»: abren su pestaña.
+    for (const e of ESQUEMAS.slice(1)) {
+      await usuario.click(within(container).getByRole('button', { name: 'Índice' }));
+      await usuario.click(within(container).getByRole('link', { name: e.titulo }));
+      expect(document.activeElement?.id).toBe(`como-${e.ancla}-titulo`);
+      expect(within(container).getByRole('tab', { name: e.titulo })).toHaveAttribute(
+        'aria-selected',
+        'true',
+      );
+    }
+    await usuario.click(within(container).getByRole('button', { name: 'Índice' }));
+    await usuario.click(
+      within(container).getByRole('link', { name: 'Los términos de esta página' }),
+    );
     expect(document.activeElement?.id).toBe('como-terminos-titulo');
   });
 

@@ -3,28 +3,29 @@
  * lleva a un `<h2>` con el mismo texto, `id` estable y `tabIndex={-1}`; cada `<h2>` de contenido
  * está en el índice; y las páginas sin índice son las que se decidió (`docs/DECISIONES.md`).
  */
-import { cleanup, render, waitFor, within } from '@testing-library/react';
+import { cleanup, fireEvent, render, waitFor, within } from '@testing-library/react';
 import { createElement } from 'react';
 import { afterEach, describe, expect, it } from 'vitest';
 import { App } from '../App';
+import { OTRAS_DE } from '../modules/como-se-calcula/apartados';
+import { ESQUEMAS } from '../modules/como-se-calcula/esquemas';
 
 afterEach(() => {
   cleanup();
 });
 
-/** Rutas con índice, su nombre accesible y si va fijo en la columna de notas. */
-const CON_INDICE: readonly (readonly [string, string, boolean])[] = [
-  ['/tipos-de-pension', 'En esta página', true],
-  ['/como-se-calcula', 'En esta página', true],
-  ['/reformas', 'En esta página', false],
-  ['/financiacion-y-deficit', 'En esta página', true],
-  ['/hucha', 'En esta página', true],
-  ['/cotizantes-y-pensionistas', 'En esta página', true],
-  ['/proyecciones', 'En esta página', true],
-  ['/otros-sistemas', 'En esta página', false],
-  ['/mitos-y-realidades', 'Afirmaciones', true],
-  ['/metodologia', 'En esta página', true],
-  ['/fuentes', 'Organismos', true],
+/** Rutas con índice y su nombre accesible. «Cómo se calcula» lo tiene por pestañas y va aparte. */
+const CON_INDICE: readonly (readonly [string, string])[] = [
+  ['/tipos-de-pension', 'En esta página'],
+  ['/reformas', 'En esta página'],
+  ['/financiacion-y-deficit', 'En esta página'],
+  ['/hucha', 'En esta página'],
+  ['/cotizantes-y-pensionistas', 'En esta página'],
+  ['/proyecciones', 'En esta página'],
+  ['/otros-sistemas', 'En esta página'],
+  ['/mitos-y-realidades', 'Afirmaciones'],
+  ['/metodologia', 'En esta página'],
+  ['/fuentes', 'Organismos'],
 ];
 
 /** Rutas sin índice: menos de tres `<h2>` de contenido, o «Calcula tu pensión» (simulador). */
@@ -47,12 +48,11 @@ async function pintarRuta(ruta: string): Promise<HTMLElement> {
 }
 
 describe('índice «En esta página» en cada ruta', () => {
-  for (const [ruta, nombre, fijo] of CON_INDICE) {
+  for (const [ruta, nombre] of CON_INDICE) {
     it(`${ruta}: cada entrada lleva a un encabezado con el mismo texto, y cada h2 está en el índice`, async () => {
       const container = await pintarRuta(ruta);
       const principal = container.querySelector('main')!;
       const nav = within(principal).getByRole('navigation', { name: nombre });
-      expect(nav.closest('.indice-pagina-marco--fijo') !== null, 'variante fija').toBe(fijo);
       const enlaces = within(nav).getAllByRole('link');
       expect(enlaces.length, 'al menos tres entradas').toBeGreaterThanOrEqual(3);
       const destinos = enlaces.map((a) => a.getAttribute('data-destino') ?? '');
@@ -74,6 +74,36 @@ describe('índice «En esta página» en cada ruta', () => {
       for (const a of enlaces) expect(a.getAttribute('href')).toBe(`#${ruta}`);
     }, 60000);
   }
+
+  it('/como-se-calcula: cada pestaña tiene su índice y ningún h2 se queda fuera', async () => {
+    const container = await pintarRuta('/como-se-calcula');
+    const principal = container.querySelector('main')!;
+    const pestanas = within(principal).getAllByRole('tab');
+    expect(pestanas.map((p) => p.textContent)).toEqual(ESQUEMAS.map((e) => e.titulo));
+    for (const [i, e] of ESQUEMAS.entries()) {
+      fireEvent.click(pestanas[i]!);
+      const panel = document.getElementById(pestanas[i]!.getAttribute('aria-controls') ?? '')!;
+      const nav = within(principal).getByRole('navigation', { name: 'En esta página' });
+      const enlaces = within(nav).getAllByRole('link');
+      const destinos = enlaces.map((a) => a.getAttribute('data-destino') ?? '');
+      const encabezados = [...panel.querySelectorAll('h2, h3')];
+      const posiciones = destinos.map((d) => encabezados.findIndex((h) => h.id === d));
+      expect(
+        posiciones.every((n) => n >= 0),
+        e.titulo,
+      ).toBe(true);
+      expect([...posiciones].sort((x, y) => x - y)).toEqual(posiciones);
+      for (const [j, a] of enlaces.entries())
+        expect(encabezados[posiciones[j]!]?.textContent).toBe(a.textContent);
+      // Lo que no está en la pestaña se abre desde la barra «Índice».
+      const alcanzables = [
+        ...destinos,
+        `como-${e.ancla}-titulo`,
+        ...OTRAS_DE[e.id].map((o) => o.destino),
+      ];
+      for (const h of principal.querySelectorAll('h2')) expect(alcanzables).toContain(h.id);
+    }
+  }, 60000);
 
   for (const ruta of SIN_INDICE) {
     it(`${ruta}: no lleva índice`, async () => {

@@ -21,6 +21,7 @@ import {
 } from './grafico-series';
 import {
   enUnidadDelEje,
+  lineaEnPx,
   marcasDeHitos,
   MARGEN_INFERIOR,
   MARGEN_SUPERIOR,
@@ -28,6 +29,7 @@ import {
   rotularSeries,
   type HitoGrafico,
 } from './marcas-grafico';
+import { colocarRotulos, repartirEnFilas } from './rotulos-reglas';
 
 export interface SerieGrafico {
   /** Clave estable (columna de la tabla de datos). */
@@ -68,6 +70,8 @@ const DESPLAZAMIENTO_ETIQUETA = 6;
 /** Posición de una barra agrupada en el eje: su año y el puesto de su serie en el grupo. */
 const posicionDeBarra = (anio: number, puesto: number): string =>
   `${String(anio)}|${String(puesto)}`;
+/** Ancho (px) que necesita un año abreviado («’33») para no pisar al siguiente. */
+const ANCHO_ANIO_CORTO = 24;
 /** Espacio (px) que necesita encima el rótulo de un hito que marca un máximo. */
 const RESERVA_HITO = 26;
 
@@ -243,22 +247,68 @@ export function GraficoSeries({
     return ({ ancho, alto: altoGrafico }: ContextoGrafico): Plot.PlotOptions => {
       const estrecho = ancho < 520;
       const margenIzquierdo = estrecho && formatoValor === undefined ? 56 : 68;
-      const {
-        dominio: dominioY,
-        margenDerecho: margenEtiquetas,
-        marcas: etiquetas,
-      } = rotularSeries({
-        rotulos,
-        valores: series.map((s) => s.puntos.map((p) => p.valor)),
-        apilado: tipo === 'barras-apiladas',
-        incluirCero: cero || conArea,
-        ancho,
-        alto: altoGrafico,
-        margenIzquierdo,
-        reservaArriba: (hitos ?? []).some((h) => h.forma === 'punto') ? RESERVA_HITO : 0,
-        alLado: tipo !== 'barras-agrupadas',
-      });
+      const reservaHitos = (hitos ?? []).some((h) => h.forma === 'punto') ? RESERVA_HITO : 0;
+      const rotular = (reservaArriba: number) =>
+        rotularSeries({
+          rotulos,
+          valores: series.map((s) => s.puntos.map((p) => p.valor)),
+          apilado: tipo === 'barras-apiladas',
+          incluirCero: cero || conArea,
+          ancho,
+          alto: altoGrafico,
+          margenIzquierdo,
+          reservaArriba: reservaArriba + reservaHitos,
+          alLado: tipo !== 'barras-agrupadas',
+        });
+      const { margenDerecho: margenEtiquetas, techo } = rotular(0);
       const margenDerecho = margenEtiquetas ?? (etiquetasX ? 40 : 24);
+      const minimo = Math.min(...anios);
+      const maximo = Math.max(...anios);
+      const anchoTrazado = ancho - margenIzquierdo - margenDerecho;
+      const altoTrazado = altoGrafico - MARGEN_SUPERIOR - MARGEN_INFERIOR;
+      const xDe = (anio: number) => ((anio - minimo) / Math.max(1, maximo - minimo)) * anchoTrazado;
+      const lineasCon = (reserva: number) => {
+        const trazado = {
+          ancho: anchoTrazado,
+          alto: altoTrazado,
+          dominioX: [minimo, maximo] as const,
+          dominioY: rotular(reserva).dominio,
+        };
+        return series.flatMap((s) => lineaEnPx(s.puntos, trazado, escalones));
+      };
+      // Rótulos de las rupturas: no salen del gráfico (fase R17b) ni tapan líneas (fase UX7).
+      // Cada uno se queda entre las reglas vecinas.
+      const conRuptura = tipo === 'lineas' ? (rupturas ?? []) : [];
+      const reglas = conRuptura.map((r) => xDe(r.anio - 0.5));
+      const rotulosRuptura = conRuptura.map((r) => {
+        const x = xDe(r.anio - 0.5);
+        const final = anchoTrazado + (margenEtiquetas === null ? margenDerecho : 0);
+        const { lado, lineas } = colocarEtiquetaRegla(
+          r.etiqueta,
+          x - Math.max(0, ...reglas.filter((o) => o < x)) - DESPLAZAMIENTO_ETIQUETA - 2,
+          Math.min(final, ...reglas.filter((o) => o > x)) - x - DESPLAZAMIENTO_ETIQUETA - 2,
+        );
+        const largo =
+          Math.max(...lineas.map((l) => l.length)) * ANCHO_CARACTER_ETIQUETA +
+          DESPLAZAMIENTO_ETIQUETA;
+        return {
+          anio: r.anio - 0.5,
+          texto: lineas.join('\n'),
+          lado,
+          caja: {
+            x0: lado === 'izquierda' ? x - largo : x,
+            x1: lado === 'izquierda' ? x : x + largo,
+            alto: lineas.length * ALTO_ETIQUETA,
+          },
+        };
+      });
+      const { reserva, arriba: alturasRuptura } = colocarRotulos({
+        cajas: rotulosRuptura.map((r) => r.caja),
+        lineasCon,
+        altoTrazado,
+        techo,
+      });
+      const { dominio: dominioY, marcas: etiquetas } = rotular(reserva);
       const base: Plot.PlotOptions = {
         marginLeft: margenIzquierdo,
         marginRight: margenDerecho,
@@ -274,8 +324,6 @@ export function GraficoSeries({
         color: { type: 'identity' },
       };
       if (tipo === 'lineas') {
-        const minimo = Math.min(...anios);
-        const maximo = Math.max(...anios);
         const curva = escalones ? 'step-after' : 'linear';
         // Con las etiquetas al lado basta el color; en la lista de arriba, cada serie lleva su trazo.
         const trazo = (s: SerieGrafico, i: number) =>
@@ -284,6 +332,13 @@ export function GraficoSeries({
             : margenEtiquetas === null
               ? (TRAZOS[i] ?? 'none')
               : 'none';
+        const filasDeLetras = repartirEnFilas(
+          (anotaciones ?? []).map((a) => ({
+            x0: xDe(a.anio) + 6,
+            x1: xDe(a.anio) + 6 + a.letra.length * ANCHO_CARACTER_ETIQUETA,
+            alto: ALTO_ETIQUETA,
+          })),
+        );
         const valorDe = (clave: string, anio: number) =>
           series.find((s) => s.clave === clave)?.puntos.find((p) => p.anio === anio)?.valor;
         const diferencia =
@@ -301,17 +356,13 @@ export function GraficoSeries({
             label: null,
             domain: [minimo, maximo],
             ticks: etiquetasX
-              ? marcasDeTextos(
-                  etiquetasX,
-                  ancho - margenIzquierdo - margenDerecho,
+              ? // Solo las posiciones con datos: el eje empieza en la primera.
+                marcasDeTextos(
+                  etiquetasX.slice(minimo, maximo + 1),
+                  anchoTrazado,
                   estrecho ? 4 : 8,
-                )
-              : ticksAnuales(
-                  minimo,
-                  maximo,
-                  estrecho ? 4 : 8,
-                  ancho - margenIzquierdo - margenDerecho,
-                ),
+                ).map((i) => i + minimo)
+              : ticksAnuales(minimo, maximo, estrecho ? 4 : 8, anchoTrazado),
             tickFormat: (d: number) => etiquetasX?.[d] ?? String(d),
             line: true,
           },
@@ -364,76 +415,62 @@ export function GraficoSeries({
               : [
                   Plot.ruleX(
                     anotaciones.map((a) => a.anio),
-                    { stroke: token('apagado'), strokeDasharray: TRAZO_ANOTACION },
+                    {
+                      stroke: token('apagado'),
+                      strokeDasharray: TRAZO_ANOTACION,
+                      insetTop: techo,
+                    },
                   ),
-                  Plot.text(anotaciones, {
-                    x: 'anio',
-                    text: 'letra',
-                    frameAnchor: 'bottom',
-                    dy: -6,
-                    dx: 6,
-                    textAnchor: 'start',
-                    fill: token('tinta'),
-                    fontWeight: 600,
-                  }),
+                  // Las letras de años seguidos van en filas distintas si se pisarían.
+                  ...anotaciones.map((a, i) =>
+                    Plot.text([a], {
+                      x: 'anio',
+                      text: 'letra',
+                      frameAnchor: 'bottom',
+                      dy: -6 - (filasDeLetras[i] ?? 0) * ALTO_ETIQUETA,
+                      dx: 6,
+                      textAnchor: 'start',
+                      fill: token('tinta'),
+                      fontWeight: 600,
+                    }),
+                  ),
                 ]),
-            ...(rupturas === undefined || rupturas.length === 0
+            ...(rotulosRuptura.length === 0
               ? []
               : [
                   Plot.ruleX(
-                    rupturas.map((r) => r.anio - 0.5),
-                    { stroke: token('acento'), strokeDasharray: TRAZO_ANOTACION },
+                    rotulosRuptura.map((r) => r.anio),
+                    {
+                      stroke: token('acento'),
+                      strokeDasharray: TRAZO_ANOTACION,
+                      insetTop: techo,
+                    },
                   ),
-                  // Fase R17b: la etiqueta no sale del gráfico en pantallas estrechas.
-                  ...rupturas.map((r) => {
-                    const anchoTrazado = ancho - margenIzquierdo - margenDerecho;
-                    const fraccion =
-                      maximo > minimo ? (r.anio - 0.5 - minimo) / (maximo - minimo) : 0.5;
-                    const margenLibre = margenEtiquetas === null ? margenDerecho : 0;
-                    const { lado, lineas } = colocarEtiquetaRegla(
-                      r.etiqueta,
-                      fraccion * anchoTrazado - DESPLAZAMIENTO_ETIQUETA - 2,
-                      (1 - fraccion) * anchoTrazado + margenLibre - DESPLAZAMIENTO_ETIQUETA - 2,
-                    );
-                    // Va abajo, salvo que tape una línea y arriba haya sitio.
-                    const largo =
-                      (Math.max(...lineas.map((l) => l.length)) * ANCHO_CARACTER_ETIQUETA +
-                        DESPLAZAMIENTO_ETIQUETA) /
-                      Math.max(1, anchoTrazado);
-                    const alturaRotulo =
-                      (lineas.length * ALTO_ETIQUETA + 10) /
-                      (altoGrafico - MARGEN_SUPERIOR - MARGEN_INFERIOR);
-                    const alturas = series
-                      .flatMap((s) => s.puntos)
-                      .filter((p) => {
-                        const d =
-                          ((p.anio - r.anio + 0.5) / Math.max(1, maximo - minimo)) *
-                          (lado === 'izquierda' ? -1 : 1);
-                        return d > -0.02 && d < largo + 0.02;
-                      })
-                      .map((p) => (p.valor - dominioY[0]) / (dominioY[1] - dominioY[0]));
-                    const arriba =
-                      margenEtiquetas !== null &&
-                      Math.min(...alturas) < alturaRotulo &&
-                      Math.max(...alturas) < 1 - alturaRotulo;
-                    return Plot.text([{ x: r.anio - 0.5, texto: lineas.join('\n') }], {
-                      x: 'x',
+                  ...rotulosRuptura.map((r, i) =>
+                    Plot.text([r], {
+                      x: 'anio',
                       text: 'texto',
-                      frameAnchor: arriba ? 'top' : 'bottom',
-                      dy: arriba ? 6 : -6,
-                      dx: lado === 'izquierda' ? -DESPLAZAMIENTO_ETIQUETA : DESPLAZAMIENTO_ETIQUETA,
-                      textAnchor: lado === 'izquierda' ? 'end' : 'start',
-                      lineAnchor: arriba ? 'top' : 'bottom',
+                      frameAnchor: 'top',
+                      dy: (alturasRuptura[i] ?? 0) + 2,
+                      dx:
+                        r.lado === 'izquierda' ? -DESPLAZAMIENTO_ETIQUETA : DESPLAZAMIENTO_ETIQUETA,
+                      textAnchor: r.lado === 'izquierda' ? 'end' : 'start',
+                      lineAnchor: 'top',
                       lineHeight: ALTO_ETIQUETA / TAMANO_ETIQUETA,
                       fill: token('acento'),
                       fontWeight: 600,
                       stroke: token('papel'),
                       strokeWidth: 3,
                       paintOrder: 'stroke',
-                    });
-                  }),
+                    }),
+                  ),
                 ]),
-            ...marcasDeHitos(hitos ?? [], valorDe, dominioY, [minimo, maximo], ancho),
+            ...marcasDeHitos(hitos ?? [], valorDe, dominioY, [minimo, maximo], ancho, {
+              ancho: anchoTrazado,
+              alto: altoTrazado,
+              techo,
+              lineas: lineasCon(reserva),
+            }),
             ...etiquetas,
           ],
         };
@@ -448,12 +485,13 @@ export function GraficoSeries({
         })),
       );
       // Con muchas barras, el año se abrevia («’33») para que las etiquetas no se pisen.
-      const anchoTrazado = ancho - margenIzquierdo - margenDerecho;
       const hueco = anchoTrazado / Math.max(1, anios.length);
       const formatoAnio = (a: number) =>
         etiquetasX?.[a] ?? (hueco < 40 ? `’${String(a).slice(2)}` : String(a));
       if (tipo === 'barras-apiladas') {
-        const paso = etiquetasX ? Math.ceil(76 / hueco) : hueco < 22 ? 2 : 1;
+        const paso = etiquetasX
+          ? Math.ceil(76 / hueco)
+          : Math.max(1, Math.ceil(ANCHO_ANIO_CORTO / hueco));
         return {
           ...base,
           x: {
@@ -479,8 +517,8 @@ export function GraficoSeries({
         ...series.map((_, j) => posicionDeBarra(anio, j)),
         ...(i < anios.length - 1 ? [`${String(anio)}|hueco`] : []),
       ]);
-      // Si los grupos quedan muy juntos, solo se etiqueta un año de cada dos.
-      const salto = hueco < 24 ? 2 : 1;
+      // Si los grupos quedan muy juntos, solo se etiqueta un año de cada varios.
+      const salto = Math.max(1, Math.ceil(ANCHO_ANIO_CORTO / hueco));
       const centrales = anios
         .filter((_, i) => i % salto === 0)
         .map((anio) => posicionDeBarra(anio, central));

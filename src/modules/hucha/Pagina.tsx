@@ -194,7 +194,7 @@ export default function Hucha() {
             {APARTADOS.valor.titulo}
           </h2>
           <DefinicionHucha id="fondo-de-reserva" />
-          <Collapsible titulo="Más detalle">
+          <Collapsible titulo="De dónde salen las aportaciones al Fondo" tipo="explicacion">
             <p>
               Según los datos, los excedentes de las entidades gestoras dotan el Fondo hasta{' '}
               {dotacion.ultimoAnioEntidades}; {textoMutuas}; y la cotización del Mecanismo de
@@ -303,7 +303,7 @@ export default function Hucha() {
             Una forma de medir el tamaño del Fondo es compararlo con el gasto: cuántos meses de
             gasto en pensiones contributivas equivale su valor.
           </p>
-          <Collapsible titulo="Más detalle">
+          <Collapsible titulo="Con qué gasto se compara" tipo="metodo">
             <p>
               El resultado depende de cómo se mida el gasto. La referencia es el gasto contributivo
               con complemento a mínimos; como contraste se muestra un cálculo aproximado a partir

@@ -45,7 +45,7 @@ export default function OtrosSistemas() {
           titulo={seccion.titulo}
           entradilla={seccion.resumen}
         />
-        <OnThisPage entradas={INDICE} fijo={false} />
+        <OnThisPage entradas={INDICE} />
 
         <section
           className="seccion prosa sistemas-seccion"
@@ -63,7 +63,7 @@ export default function OtrosSistemas() {
             Los países no son directamente comparables: cada fuente delimita lo que mide de forma
             distinta y los sistemas difieren.
           </p>
-          <Collapsible titulo="Más detalle">
+          <Collapsible titulo="Tres razones por las que no se comparan sin más" tipo="explicacion">
             <p>
               Los países no son directamente comparables por tres razones, que se repiten en cada
               gráfico. Primera, cada fuente delimita lo que mide de forma distinta: qué prestaciones

@@ -193,7 +193,7 @@ export default function CuerpoNacionalidad() {
         residente y el cambio de su tasa de afiliación (afiliados entre población).
       </p>
       <p>Población de dieciséis a sesenta y cuatro años.</p>
-      <Collapsible titulo="Más detalle">
+      <Collapsible titulo="Qué población se usa" tipo="metodo">
         <p>
           La población es la del INE a uno de julio, en edad de trabajar, de modo que el
           envejecimiento no entra en la tasa. La tabla combina dos fuentes con definiciones
@@ -222,7 +222,7 @@ export default function CuerpoNacionalidad() {
 
       <h3>Afiliados y cotizantes</h3>
       <p>Los afiliados de este apartado no son cotizantes efectivos.</p>
-      <Collapsible titulo="Más detalle">
+      <Collapsible titulo="Qué cuenta la estadística de bases" tipo="limites">
         <p>
           La estadística de bases de cotización del Régimen General de la Seguridad Social cuenta
           como cotizantes a las personas que han cotizado al menos un día del mes, y clasifica las

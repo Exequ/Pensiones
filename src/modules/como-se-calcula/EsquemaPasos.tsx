@@ -18,7 +18,7 @@ export function EsquemaPasos({ esquema }: { readonly esquema: Esquema }) {
         {esquema.pasos.map((p) => (
           <li key={p.id} className="como-paso">
             <h4>{p.titulo}</h4>
-            <TextoDividido texto={p.texto} />
+            <TextoDividido texto={p.texto} titulo={p.resto} tipo="normas" />
           </li>
         ))}
       </ol>

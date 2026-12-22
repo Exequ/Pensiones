@@ -1,0 +1,41 @@
+.articulo > .abrir-todos {
+  grid-column: 1 / -1;
+}
+
+.abrir-todos {
+  display: flex;
+  justify-content: flex-end;
+}
+
+.abrir-todos-boton {
+  min-height: var(--objetivo-tactil);
+  padding: 0;
+  border: 0;
+  border-radius: var(--radio);
+  background: none;
+  color: var(--color-enlace);
+  font-family: var(--fuente-texto);
+  font-size: var(--texto-etiqueta);
+  font-weight: var(--peso-semi);
+  line-height: var(--interlineado-etiqueta);
+  text-decoration: underline;
+  text-decoration-thickness: var(--grosor-filete);
+  text-underline-offset: 0.18em;
+  cursor: pointer;
+}
+
+.abrir-todos-boton:hover {
+  color: var(--color-enlace-oscuro);
+}
+
+@media (width < 960px) {
+  .abrir-todos {
+    justify-content: flex-start;
+  }
+}
+
+@media print {
+  .abrir-todos {
+    display: none;
+  }
+}

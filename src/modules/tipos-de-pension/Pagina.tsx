@@ -57,7 +57,7 @@ export default function TiposDePension() {
             contributivas, en la nómina del último mes de la fuente. Los dos recuentos son de
             pensiones, no de personas.
           </p>
-          <Collapsible titulo="Más detalle">
+          <Collapsible titulo="De dónde sale cada pensión media" tipo="metodo">
             <p>
               Vienen de fuentes distintas: la pensión media de las contributivas es la que publica
               la Seguridad Social y la de las no contributivas es el importe bruto de la nómina

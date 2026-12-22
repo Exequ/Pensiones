@@ -39,7 +39,7 @@ export function SeccionNeutralidad() {
         </li>
       </ul>
       <h3>Cómo se comprueba</h3>
-      <TextoDividido>
+      <TextoDividido titulo="Cuántas pruebas usan las listas" tipo="explicacion">
         Las pruebas automáticas recorren el texto de las páginas con listas de términos de
         valoración ({formatearNumero(listasDeTerminos.valoracion)} términos), de valoración propia
         de las reformas ({formatearNumero(listasDeTerminos.valoracionReformas)}) y de veredicto (
@@ -49,7 +49,7 @@ export function SeccionNeutralidad() {
         esas listas. Esta página las cumple igual que las demás: su prueba las aplica a su propio
         texto y a los textos de sus datos.
       </TextoDividido>
-      <TextoDividido>
+      <TextoDividido titulo="Dónde se admiten esas expresiones" tipo="explicacion">
         Los textos de la web siguen una guía de voz: dicen qué fuente respalda cada dato y, cuando
         una fuente no precisa algo, lo dicen sin recurrir al lenguaje del trabajo interno. Esas
         expresiones solo aparecen en esta página, y una prueba automática recorre todas las rutas y

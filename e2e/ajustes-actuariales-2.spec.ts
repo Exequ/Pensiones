@@ -71,7 +71,7 @@ test.describe('Ajustes actuariales 2: las tres páginas', () => {
     await expect(tabla.getByRole('columnheader', { name: 'El denominador cuenta' })).toBeVisible();
     await expect(tabla.getByText(/Misma fecha de referencia/)).toHaveCount(2);
     await expect(tabla.getByText('Fechas distintas')).toHaveCount(4);
-    // Fase RV: el hueco de los cotizantes efectivos está en «Más detalle» del perímetro.
+    // Fase RV: el hueco de los cotizantes efectivos está en «Qué queda fuera de estas series».
     await expect(
       page.getByText(/cotizantes efectivos \(sin suspendidos ni convenio especial\)/),
     ).toBeAttached();

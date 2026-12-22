@@ -1,7 +1,7 @@
 import type { ReactNode } from 'react';
 import { dividirParrafo } from '../engine/notas-plegables';
 import { Collapsible } from './Collapsible';
-import { useDentroDePlegable } from './plegable';
+import { NOMBRE_POR_DEFECTO, useDentroDePlegable, type TipoPlegable } from './plegable';
 import { textoPlanoDeNota } from './textoNota';
 
 /** Número de palabras a partir del cual un párrafo explicativo se divide. */
@@ -14,6 +14,10 @@ interface TextoDivididoProps {
   readonly texto?: readonly string[] | string;
   /** Contenido de un párrafo (cadenas, números y fragmentos); si lleva otros elementos, no se divide. */
   readonly children?: ReactNode;
+  /** Nombre del desplegable con el resto del texto: dice qué hay dentro. Obligatorio si se pliega. */
+  readonly titulo?: string | undefined;
+  /** Clase de contenido del desplegable. */
+  readonly tipo?: TipoPlegable;
   readonly className?: string;
   readonly id?: string;
   readonly umbral?: number;
@@ -21,13 +25,15 @@ interface TextoDivididoProps {
 }
 
 /**
- * Párrafo de explicación (fase RT): las primeras frases quedan a la vista y el resto va a «Más
- * detalle» si el texto es largo; un texto corto se muestra entero. Dentro de un desplegable no se
+ * Párrafo de explicación (fase RT): las primeras frases quedan a la vista y el resto va a un
+ * desplegable con su propio nombre (`titulo`) si el texto es largo; un texto corto se muestra entero. Dentro de un desplegable no se
  * divide (no se abre un desplegable dentro de otro).
  */
 export function TextoDividido({
   texto,
   children,
+  titulo,
+  tipo,
   className,
   id,
   umbral = UMBRAL_PALABRAS_PARRAFO,
@@ -57,7 +63,7 @@ export function TextoDividido({
     <>
       <p {...propiedades}>{visible}</p>
       {plegado.length === 0 ? null : (
-        <Collapsible titulo="Más detalle">
+        <Collapsible titulo={titulo ?? NOMBRE_POR_DEFECTO} tipo={tipo}>
           {plegado.map((t) => (
             <p key={t}>{t}</p>
           ))}

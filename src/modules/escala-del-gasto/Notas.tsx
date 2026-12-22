@@ -20,7 +20,7 @@ export function NotasDeLectura() {
           concilia.
         </li>
       </ul>
-      <Collapsible titulo="Más detalle">
+      <Collapsible titulo="Qué gasto hay a cada lado de la división" tipo="metodo">
         <ul>
           <li>
             El numerador es gasto de todas las Administraciones Públicas, clasificado por función

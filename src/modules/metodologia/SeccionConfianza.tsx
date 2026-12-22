@@ -60,7 +60,7 @@ export function SeccionConfianza() {
       <h2 id="met-confianza-titulo" tabIndex={-1}>
         {tituloApartado('met-confianza')}
       </h2>
-      <TextoDividido>
+      <TextoDividido titulo="La revisión actuarial y el criterio" tipo="metodo">
         Hay dos conceptos distintos que no se mezclan: la confianza de cada dato y la confianza de
         las salidas de los modelos. Aparte está la revisión actuarial de las afirmaciones y de las
         reglas de cálculo. Cada uno se registra por separado. El criterio es profesional, sin una
@@ -91,7 +91,7 @@ export function SeccionConfianza() {
       </ul>
 
       <h3>Confianza de las salidas de los modelos</h3>
-      <TextoDividido>
+      <TextoDividido titulo="Cómo se lee una salida" tipo="metodo">
         Ninguna proyección lleva confianza alta. Lleva «media» si sus entradas tienen confianza alta
         o media, si su contraste con una fuente externa está documentado con una tolerancia escrita
         y si tiene pruebas automáticas; «baja» si falta algo de eso o si el modelo es una versión
@@ -100,7 +100,7 @@ export function SeccionConfianza() {
       </TextoDividido>
 
       <h3>Estado de cada afirmación</h3>
-      <TextoDividido>
+      <TextoDividido titulo="Qué significa cada estado" tipo="definiciones">
         Las afirmaciones de los textos de la web y de los datos se registran una a una, con su
         fuente. Una afirmación queda «verificada» si la confianza de su fuente es alta; si no, queda
         «pendiente». Es un estado de la fuente, distinto de la revisión actuarial.
@@ -124,7 +124,7 @@ export function SeccionConfianza() {
         Lectura de una afirmación o de una regla de cálculo con criterio actuarial. Se pide cuando
         la afirmación no es la transcripción literal de una norma o de una cifra publicada.
       </Definition>
-      <TextoDividido>
+      <TextoDividido titulo="Qué valor tiene la revisión" tipo="metodo">
         Cada afirmación tiene uno de estos estados de revisión: «no requiere revisión», «revisada»
         (con la referencia a la respuesta que la respalda), «rechazada» o «pendiente» (con la
         pregunta que falta por responder). La revisión es una opinión experta, no una fuente: una
@@ -146,7 +146,7 @@ export function SeccionConfianza() {
       />
 
       <h3>Calendario y estado de cada ronda de revisión</h3>
-      <TextoDividido>
+      <TextoDividido titulo="Qué rondas constan" tipo="lista">
         Una ronda de revisión reúne preguntas de interpretación y las respuestas que se incorporan
         al registro. Constan{' '}
         {referenciaUnica.map((g) => `«${etiquetaRonda(g.referencia)}»`).join(' y ')} y la tercera

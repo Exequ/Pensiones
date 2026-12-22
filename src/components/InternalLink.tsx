@@ -14,6 +14,8 @@ interface InternalLinkProps {
    * `useAnclaPendiente`. No cambia el query del hash.
    */
   readonly pagina?: string;
+  /** Se llama al ir al destino con un clic normal (la barra del índice cierra su lista). */
+  readonly onIr?: () => void;
 }
 
 /**
@@ -27,6 +29,7 @@ export function InternalLink({
   children,
   className,
   pagina,
+  onIr,
   ...resto
 }: InternalLinkProps) {
   const { pathname, search } = useLocation();
@@ -48,6 +51,7 @@ export function InternalLink({
         // Con una tecla modificadora (abrir en otra pestaña) se deja el comportamiento normal.
         if (evento.metaKey || evento.ctrlKey || evento.shiftKey || evento.altKey) return;
         evento.preventDefault();
+        onIr?.();
         irAEncabezado(destino);
       }}
     >

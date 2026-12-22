@@ -41,7 +41,7 @@ export default function Reformas() {
         <p className="hist-aviso">
           Esta página describe qué cambió cada norma, cuándo y sobre qué parámetro.
         </p>
-        <OnThisPage entradas={INDICE} fijo={false} />
+        <OnThisPage entradas={INDICE} />
 
         <section className="seccion prosa ref-alcance" aria-labelledby={APARTADOS.alcance.destino}>
           <h2 id={APARTADOS.alcance.destino} tabIndex={-1}>
@@ -56,7 +56,7 @@ export default function Reformas() {
             El cambio de un parámetro no equivale a un efecto sobre la pensión de una persona: el
             importe depende de la carrera de cotización y de las demás reglas aplicables.
           </p>
-          <Collapsible titulo="Más detalle">
+          <Collapsible titulo="Cuántas normas hay y en qué orden" tipo="explicacion">
             <p>
               De las {formatearNumero(fichas.length)} normas, {formatearNumero(conTexto)} tienen su
               texto completo y {formatearNumero(conVigor)} tienen una fecha de entrada en vigor

@@ -18,14 +18,14 @@ export function SeccionComprobaciones() {
       <h2 id="met-comprobaciones-titulo" tabIndex={-1}>
         {tituloApartado('met-comprobaciones')}
       </h2>
-      <TextoDividido>
+      <TextoDividido titulo="Los límites de las comprobaciones" tipo="limites">
         Una cifra no se publica solo porque tenga fuente: antes pasa por comprobaciones automáticas
         y, en una muestra, por un contraste con una segunda fuente. Estas comprobaciones tienen
         límites, y cada informe de verificación recoge los suyos.
       </TextoDividido>
 
       <h3>Validación del formato</h3>
-      <TextoDividido>
+      <TextoDividido titulo="Cuándo se ejecuta" tipo="explicacion">
         El comando de validación de datos falla si a un dato le falta la fuente con su dirección, la
         fecha de descarga o la confianza, o si un fichero no sigue el formato. Se ejecuta en cada
         cambio.
@@ -40,7 +40,7 @@ export function SeccionComprobaciones() {
       </TextoDividido>
 
       <h3>Segunda fuente</h3>
-      <TextoDividido>
+      <TextoDividido titulo="Las series sin segunda fuente" tipo="limites">
         Para una muestra de {formatearNumero(auditoria.series)} series se buscó una segunda fuente
         independiente y se compararon los valores
         {auditoria.fecha !== null ? ` (registro del ${auditoria.fecha})` : ''}. Las series para las
@@ -85,7 +85,7 @@ export function SeccionComprobaciones() {
         Estos últimos comprueban que el motor aplica la interpretación del proyecto, pero no son una
         validación independiente.
       </Definition>
-      <TextoDividido>
+      <TextoDividido titulo="El contraste con el modelo de reposición" tipo="metodo">
         Hoy hay {formatearNumero(casosOro.total)} casos de oro:{' '}
         {formatearNumero(casosOro.independientes)} independientes y{' '}
         {formatearNumero(casosOro.derivados)} derivados de la norma. Además, el motor se contrasta

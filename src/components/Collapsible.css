@@ -1,19 +1,28 @@
-/* Desplegable de apoyo (fase RT): el aspecto del botón «Fuentes» (etiqueta subrayada en tinta 2),
-   con un indicador de estado. Filetes de 1 px, sin radios, sombras, animaciones ni transiciones. */
+/* Desplegable de apoyo (fases RT y UX7): una fila entre dos filetes, con el nombre de lo que hay dentro,
+   su tipo y el signo de abrir (más) o cerrar (menos). Se pulsa la fila entera. Sin radios, sombras,
+   animaciones ni transiciones. */
+
+.plegable {
+  border-block: var(--grosor-filete) solid var(--color-filete);
+}
+
+/* Dos seguidos comparten el filete. */
+.plegable + .plegable {
+  margin-top: 0;
+  border-top: 0;
+}
 
 .plegable-titulo {
-  display: inline-flex;
+  display: flex;
   align-items: center;
-  gap: var(--espacio-2);
+  gap: var(--espacio-3);
   min-height: var(--objetivo-tactil);
+  padding-block: var(--espacio-2);
   font-family: var(--fuente-texto);
-  font-size: var(--texto-etiqueta-s);
+  font-size: var(--texto-etiqueta);
   font-weight: var(--peso-semi);
   line-height: var(--interlineado-etiqueta);
-  color: var(--color-tinta-2);
-  text-decoration: underline;
-  text-decoration-thickness: var(--grosor-filete);
-  text-underline-offset: 0.18em;
+  color: var(--color-principal);
   cursor: pointer;
   list-style: none;
 }
@@ -22,27 +31,44 @@
   display: none;
 }
 
-.plegable-titulo:hover {
-  color: var(--color-enlace);
+.plegable-nombre {
+  flex: 1 1 0;
+  min-width: 0;
 }
 
-/* Indicador de estado (plegado o desplegado): no es decorativo. */
+.plegable-titulo:hover .plegable-nombre {
+  color: var(--color-enlace);
+  text-decoration: underline;
+  text-underline-offset: 0.18em;
+}
+
+.plegable-tipo {
+  font-size: var(--texto-etiqueta-s);
+  font-weight: var(--peso-normal);
+  color: var(--color-apagado);
+}
+
+/* Indicador de estado: una raya, y otra cruzada mientras está cerrado. No es decorativo. */
+.plegable-titulo::before,
 .plegable-titulo::after {
   content: '';
+  order: 1;
   flex-shrink: 0;
-  width: 0.4em;
-  height: 0.4em;
-  margin-top: -0.2em;
-  /* El cuadrado girado ocupa más que su caja: margen para que no desborde un título a todo el ancho. */
-  margin-inline: 0.1em;
-  border-right: var(--grosor-filete) solid currentcolor;
-  border-bottom: var(--grosor-filete) solid currentcolor;
-  transform: rotate(45deg);
+  width: 0.875rem;
+  height: 0.125rem;
+  background: var(--color-acento);
+}
+
+.plegable-titulo::before {
+  margin-right: calc(-0.875rem - var(--espacio-3));
+}
+
+.plegable-titulo::after {
+  transform: rotate(90deg);
 }
 
 .plegable[open] > .plegable-titulo::after {
-  margin-top: 0.2em;
-  transform: rotate(-135deg);
+  transform: none;
 }
 
 .plegable-contenido {

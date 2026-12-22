@@ -205,7 +205,7 @@ export function Demografia() {
       <h2 id={APARTADOS.demografia.destino} tabIndex={-1}>
         {APARTADOS.demografia.titulo}
       </h2>
-      <TextoDividido>
+      <TextoDividido titulo="Qué hipótesis usa el modelo" tipo="metodo">
         El modelo {MODELO.m1} proyecta la población por sexo y edad con las hipótesis de fecundidad,
         mortalidad y migración de las proyecciones del INE. Aquí se compara con la propia proyección
         del INE, se comprueba hacia atrás con la población ya observada y se muestran los escenarios
@@ -334,7 +334,7 @@ export function Demografia() {
       />
 
       <h3 id="proy-escenarios">Escenarios demográficos</h3>
-      <TextoDividido>
+      <TextoDividido titulo="Qué es el escenario de referencia" tipo="definiciones">
         Cada escenario cambia una sola hipótesis de las proyecciones del INE. El rótulo «{base}» es
         el modelo ejecutado con las hipótesis base del INE. Los rótulos son los de la salida del
         modelo.

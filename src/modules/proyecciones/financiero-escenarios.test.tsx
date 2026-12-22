@@ -89,14 +89,14 @@ describe('selector de escenario', () => {
     expect(ultimaFila(figuraDe(container, 'índice'))).not.toEqual(antes.contraste);
   });
 
-  it('la última fila de la tabla del gasto es la del escenario elegido (euros corrientes, miles de millones)', async () => {
+  it('la última fila de la tabla del gasto es la del escenario elegido (porcentaje del PIB, lo primero que se ve)', async () => {
     const usuario = userEvent.setup();
     const { container } = pintar();
     for (const e of base.escenarios) {
       await usuario.click(within(selector()).getByRole('radio', { name: e.etiqueta }));
-      const esperado = valorEn(columnaM4(datosFinanciero(e.id), COL4.gasto), 2050)! / 1000;
+      const esperado = valorEn(columnaM4(datosFinanciero(e.id), COL4.gastoPctPib), 2050)!;
       const celdas = ultimaFila(figuraDe(container, 'Gasto en pensiones contributivas'));
-      expect(celdas.at(-1)).toBe(formatearNumero(esperado, { decimales: 1 }));
+      expect(celdas.at(-1)).toBe(formatearNumero(esperado, { decimales: 2 }));
     }
   });
 
@@ -123,7 +123,7 @@ describe('selector de escenario', () => {
         name: base.escenarios.find((e) => e.id === 'ipc3')!.etiqueta,
       }),
     );
-    await usuario.click(screen.getByRole('radio', { name: 'Euros constantes' }));
+    expect(screen.getByRole('radio', { name: 'Euros constantes' })).toBeChecked();
     const figura = figuraDe(container, 'Pensión media mensual');
     expect(figura.querySelector('.grafico-descripcion, figcaption')?.textContent).toMatch(
       /3\s%\sanual/,

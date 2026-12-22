@@ -62,7 +62,7 @@ export function FichaReforma({ reforma }: { readonly reforma: ReformaVista }) {
                 <span className="ref-base">({BASE_VIGOR[vigor.base]})</span>
               </>
             )}
-            <Collapsible titulo="Más detalle">
+            <Collapsible titulo="De dónde sale la fecha" tipo="normas">
               <span className="ref-base">
                 {vigor.cita === null ? null : (
                   <>
@@ -86,7 +86,7 @@ export function FichaReforma({ reforma }: { readonly reforma: ReformaVista }) {
 
       <h3 id={`${id}-cambia`}>Qué cambia</h3>
       <p className="ref-resumen">{norma.resumen}</p>
-      <Collapsible titulo="Más detalle">
+      <Collapsible titulo="Artículos y valores antes y después" tipo="normas">
         <ul className="ref-cambios">
           {reforma.cambios.map((c) => (
             <li key={c.parametro} className="ref-cambio">

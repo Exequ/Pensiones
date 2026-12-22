@@ -7,8 +7,21 @@
   border-top: var(--grosor-filete) solid var(--color-principal);
 }
 
+/* Los términos van justo debajo de la cabecera de la página. */
+.como-terminos {
+  margin-top: 0;
+  padding-top: 0;
+  border-top: 0;
+}
+
 .como-seccion h3 {
   margin-top: var(--espacio-6);
+}
+
+/* El filete de abajo es el que separa los pasos. */
+.como-paso > .plegable {
+  margin-top: var(--espacio-2);
+  border-bottom: 0;
 }
 
 .como-seccion h4,

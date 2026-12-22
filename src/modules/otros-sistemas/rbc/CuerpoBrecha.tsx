@@ -117,8 +117,8 @@ export default function CuerpoBrecha() {
         entre el {pctPib(brechaMenor.brechaPib)} y el {pctPib(brechaMayor.brechaPib)} en el resto.
       </p>
       <p className="hist-aviso">
-        Cada país delimita sus cuentas de otra forma: el perímetro de cada uno está en «Más
-        detalle».
+        Cada país delimita sus cuentas de otra forma: el perímetro de cada uno está en «Qué entra en
+        cada país».
         {otrosAnios.length > 0
           ? ` ${unirConY(otrosAnios.map((f) => nombrePais(f.pais)))}: último año publicado, ${unirConY(
               [...new Set(otrosAnios.map((f) => String(f.anio)))],
@@ -151,7 +151,7 @@ export default function CuerpoBrecha() {
             <p>
               El gasto se delimita como en España: prestaciones que dan derecho las cotizaciones,
               sin los suplementos hasta la pensión mínima según los ingresos y sin gastos de
-              administración. Lo que cambia en cada país está en «Más detalle».
+              administración. Lo que cambia en cada país está en «Qué entra en cada país».
             </p>
           </>
         }
@@ -198,8 +198,7 @@ export default function CuerpoBrecha() {
       />
       <SourceLine datos={d.ageing.flatMap((a) => a.datos.slice(0, 2))} titulo={TITULO_AGEING} />
 
-      <Collapsible titulo="Más detalle">
-        <h4>Qué entra en cada país</h4>
+      <Collapsible titulo="Qué entra en cada país" tipo="definiciones">
         {d.filas.map((f) => (
           <p key={f.pais}>
             <strong>{nombrePais(f.pais)}.</strong> {PERIMETRO_TEXTO[f.pais]}

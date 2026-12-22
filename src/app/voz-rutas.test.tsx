@@ -24,6 +24,7 @@ import {
 import { relativizacionEn } from '../../scripts/lib/relativizacion.ts';
 import { ZONA_PERMITIDA, familiasExentasEn, vozEn } from '../../scripts/lib/voz.ts';
 import { App } from '../App';
+import { NOMBRE_POR_DEFECTO } from '../components/plegable';
 import { esperarDiferidos } from '../test/diferidos';
 import { SECCIONES } from '../modules/secciones';
 import { escribirEnlace } from '../modules/tu-pension/enlace';
@@ -134,6 +135,9 @@ const TEXTO_SIN_PLEGAR = new Map<string, string>();
 /** Textos de fuente visibles de cada ruta (fase RF1): cada enlace y cada artículo de los desplegables. */
 const TEXTOS_DE_FUENTE = new Map<string, string[]>();
 
+/** Títulos de los desplegables de cada ruta (fase UX7: cada uno dice qué hay dentro). */
+const NOMBRES_DE_DESPLEGABLE = new Map<string, string[]>();
+
 /** Enlaces al «Registro de cambios» de cada ruta (fase RT: ninguna página lo enlaza). */
 const ENLACES_A_CAMBIOS = new Map<string, string[]>();
 
@@ -144,6 +148,10 @@ async function textoDeRuta(ruta: string): Promise<string> {
   // «Cargando los gráficos…»…). El contenido plegado (`<details>`) está en el DOM y se recorre.
   await esperarDiferidos(container);
   TEXTO_SIN_PLEGAR.set(ruta, textoFueraDeDesplegables(container));
+  NOMBRES_DE_DESPLEGABLE.set(
+    ruta,
+    [...container.querySelectorAll('summary')].map((s) => s.textContent),
+  );
   ENLACES_A_CAMBIOS.set(
     ruta,
     [...container.querySelectorAll('a[href]')]
@@ -212,6 +220,11 @@ describe('voz de la web en todas las rutas', () => {
       // (La propia página, que sigue en su ruta, puede citarse a sí misma en sus entradas.)
       if (ruta !== '/cambios')
         expect(ENLACES_A_CAMBIOS.get(ruta), `${ruta}: enlace al registro de cambios`).toEqual([]);
+      // Fase UX7: cada desplegable dice qué hay dentro (`NOMBRE_POR_DEFECTO` es el nombre que falta).
+      expect(
+        (NOMBRES_DE_DESPLEGABLE.get(ruta) ?? []).filter((n) => n.includes(NOMBRE_POR_DEFECTO)),
+        `${ruta}: desplegable sin nombre propio`,
+      ).toEqual([]);
       // Fase RL: ninguna frase declara la postura de la propia web (`scripts/lib/frases-meta.ts`).
       expect(
         frasesMetaEn(texto).map((h) => `${h.nombre}: …${h.contexto}…`),

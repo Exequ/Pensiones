@@ -38,7 +38,7 @@ export function FinancieroComoFunciona({ d }: { d: DatosFinanciero }) {
         de años de cotización de la etapa transitoria, los topes de base y de pensión máxima y la
         actualización de las bases con los precios.
       </p>
-      <TextoDividido>
+      <TextoDividido titulo="El MEI y las cuatro medidas del saldo" tipo="metodo">
         Los ingresos son las cotizaciones más las transferencias del Estado y otros ingresos. Las
         cotizaciones incluyen el MEI, que en el presupuesto es una partida de las cotizaciones
         sociales: las cotizaciones sin el MEI del año base se escalan con la masa de bases de{' '}
@@ -54,7 +54,7 @@ export function FinancieroComoFunciona({ d }: { d: DatosFinanciero }) {
         gastos, es decir, sin las transferencias del Estado ni otros ingresos), saldo no financiero
         (con todo) y cotizaciones menos pensiones, para el contraste con el Ageing Report.
       </TextoDividido>
-      <TextoDividido>
+      <TextoDividido titulo="Cómo evoluciona el Fondo en el modelo" tipo="metodo">
         El Fondo de Reserva se nutre del MEI (la dotación es una proporción constante del MEI).
         Parte de un valor a precio de adquisición al inicio y crece con una rentabilidad nominal
         constante supuesta, más la dotación y menos la disposición; no es valor de mercado. A partir

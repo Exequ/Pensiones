@@ -117,7 +117,7 @@ export function PrestamosEnLaPractica() {
           </p>
         </ComoLeerlo>
       </div>
-      <Collapsible titulo="Más detalle">
+      <Collapsible titulo="Por qué no suma en la deuda del conjunto" tipo="explicacion">
         <p>
           La consolidación es la regla de la deuda pública según el protocolo de déficit excesivo,
           definida por Eurostat con el sistema europeo de cuentas: la deuda de las Administraciones

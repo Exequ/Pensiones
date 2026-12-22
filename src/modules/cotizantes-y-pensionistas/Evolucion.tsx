@@ -169,7 +169,7 @@ export function Evolucion() {
           Seguridad Social y, por otro, las pensiones contributivas en vigor y las personas que las
           perciben.
         </p>
-        <Collapsible titulo="Más detalle">
+        <Collapsible titulo="Por qué hay más pensiones que pensionistas" tipo="explicacion">
           <p>
             Son magnitudes distintas: una persona puede cobrar más de una pensión, por lo que el
             número de pensiones es mayor que el de pensionistas.
@@ -322,7 +322,7 @@ export function Evolucion() {
           La pensión media es el importe mensual medio de las pensiones en vigor de cada clase a
           principios de diciembre.
         </p>
-        <Collapsible titulo="Más detalle">
+        <Collapsible titulo="Euros corrientes o constantes" tipo="metodo">
           <p>
             Se puede ver en euros de cada año (corrientes) o en euros de un año base (constantes),
             que descuentan la variación de los precios. Como el dato es un valor a principios de

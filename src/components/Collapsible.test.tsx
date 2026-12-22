@@ -34,7 +34,7 @@ describe('Collapsible', () => {
   it('el título recibe el foco con el tabulador y abre y cierra el desplegable', async () => {
     const usuario = userEvent.setup();
     const { container } = render(
-      <Collapsible titulo="Más detalle">
+      <Collapsible titulo="Qué normas lo regulan" tipo="normas">
         <p>Detalle</p>
       </Collapsible>,
     );

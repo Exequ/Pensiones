@@ -57,7 +57,7 @@ test.describe('escenarios de sensibilidad de M4 en «Proyecciones»', () => {
     page,
   }) => {
     await abrirBloque(page);
-    const gasto = 'Gasto en pensiones contributivas: euros corrientes';
+    const gasto = 'Gasto en pensiones contributivas: porcentaje del PIB';
     const base = await trazos(page, gasto);
     const saldos = await trazos(page, 'Saldos del sistema');
     const fondo = await trazos(page, 'Valor del Fondo de Reserva');
