@@ -52,8 +52,7 @@ export const TEXTOS = {
   prestacionTitulo: 'Qué prestación quieres calcular',
   prestacionLeyenda: 'Prestación',
   prestacionAyuda:
-    'Elige la prestación que quieres simular. Las que aparecen como próximamente todavía no se calculan: no tienen cifras ni formulario.',
-  prestacionProximamente: 'próximamente',
+    'Elige la prestación que quieres simular. La prestación en favor de familiares y las pensiones no contributivas todavía no se calculan.',
   resultadoTitulo: 'Tu pensión estimada',
   comoTitulo: 'Cómo se ha calculado',
   requisitosTitulo: 'Requisitos de la jubilación ordinaria',

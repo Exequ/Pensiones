@@ -1,7 +1,8 @@
 import { useTituloPagina } from '../../app/useTituloPagina';
 import { Kicker } from '../../components/Kicker';
 import { Lead } from '../../components/Lead';
-import { antetituloSeccion, buscarSeccion } from '../secciones';
+import { antetituloSeccion } from '../navegacion';
+import { buscarSeccion } from '../secciones';
 import { ContenidoPagina } from '../historico/ContenidoPagina';
 import '../historico/Historico.css';
 import { AltasBajas } from './AltasBajas';

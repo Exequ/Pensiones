@@ -181,13 +181,6 @@ export const ORFANDAD: Prestacion = {
 
 export const PRESTACIONES: readonly Prestacion[] = [JUBILACION, INCAPACIDAD, VIUDEDAD, ORFANDAD];
 
-/** Prestaciones que aún no están: se muestran como «próximamente», sin cifras. */
-export const PRESTACIONES_PROXIMAS: readonly { readonly id: string; readonly etiqueta: string }[] =
-  [
-    { id: 'favor-familiares', etiqueta: 'Prestación en favor de familiares' },
-    { id: 'no-contributivas', etiqueta: 'Pensiones no contributivas' },
-  ];
-
 export function prestacionDe(id: IdPrestacion): Prestacion {
   switch (id) {
     case 'incapacidad':

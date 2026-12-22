@@ -145,7 +145,8 @@ export function Formulario({
         />
       ) : (
         <fieldset className="tp-grupo">
-          <legend>{TEXTOS.tituloDatos}</legend>
+          {/* El título de la sección ya dice «Tus datos»: la leyenda queda para los lectores de pantalla. */}
+          <legend className="visualmente-oculto">{TEXTOS.tituloDatos}</legend>
           <div className="tp-fila">
             <SelectorMes
               etiqueta="Mes de nacimiento"

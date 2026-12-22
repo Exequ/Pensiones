@@ -12,9 +12,8 @@ interface ContenidoPaginaProps {
  */
 export function ContenidoPagina({ contenidos }: ContenidoPaginaProps) {
   return (
-    <section className="seccion prosa" aria-labelledby="contenido-pagina">
-      <h2 id="contenido-pagina">Qué cubre esta página y qué queda fuera</h2>
-      <Collapsible titulo="Más detalle">
+    <section className="seccion prosa" aria-label="Qué cubre esta página y qué queda fuera">
+      <Collapsible titulo="Qué cubre esta página y qué queda fuera">
         <ul className="hist-estado-lista">
           {contenidos.map((c) => (
             <li key={c}>{c}</li>

@@ -14,6 +14,8 @@ import { datoDeArchivo, suma, type PuntoAnual } from '../../engine/series-histor
 import { cargarSerie, memorizar, validarArchivo, type SerieCargada } from '../historico/cargar';
 import { datosFilasEjecucion, datosFinanciacion } from '../historico/datos-financiacion';
 
+import { NOMBRE_DIVISION } from './nombres';
+
 export { FICHEROS_ESCALA_TIEMPO } from './ficheros-escala';
 
 /** Códigos de las diez divisiones de primer nivel, en el orden de su código. */
@@ -38,6 +40,8 @@ export interface DivisionCofog {
   readonly codigo: CodigoDivision;
   /** Rótulo de la división tal como lo escribe la fuente (en inglés). */
   readonly rotulo: string;
+  /** Nombre en español que se muestra. */
+  readonly nombre: string;
   readonly puntos: readonly PuntoAnual[];
   /** `Dato` de la serie con el rótulo de la fuente como cita. */
   readonly dato: DatoRotulado;
@@ -74,6 +78,7 @@ export const datosEscala = memorizar((): DatosEscala => {
     return {
       codigo,
       rotulo,
+      nombre: NOMBRE_DIVISION[codigo],
       puntos: cargada.puntos,
       dato: {
         ...Dato.parse({

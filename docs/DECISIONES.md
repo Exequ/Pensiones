@@ -2219,3 +2219,14 @@ encargo: se mantienen el titular y la entradilla de la portada, «dinero no coti
 - **Empate.** Si las dos cantidades son iguales se aplica la regla de la ley y no hay aviso.
 - **Subsidio por desempleo (art. 208.3).** No se aplica, por encargo. El criterio no lo nombra.
 - **Enlace.** La lectura solo se escribe en `lec=` si la modalidad es la involuntaria, para no pasar del límite de 3.000 caracteres.
+
+## Fase UX2 (22-12-2026): limpieza de la interfaz (fase 0 del plan de `docs/propuestas-interfaz/`)
+
+- **Alcance.** L1 a L7, B6 y G7. Sin cambios en datos, cifras, cálculos, colores ni letras.
+- **L2.** `formato.ts` usa `signDisplay: 'negative'`: ningún cero lleva signo, tampoco el que queda al redondear una cifra negativa. Vale para toda la web.
+- **L3.** El cierre de página es un único desplegable llamado «Qué cubre esta página y qué queda fuera», sin `h2`.
+- **L4.** La fuente de la norma de cada prestación pasa al botón de «Qué es y quién puede cobrarla». Antes quedaba sola al final, pegada a la de las cifras.
+- **L6.** La leyenda «Tus datos» queda solo para lectores de pantalla: el `h2` de encima ya lo dice.
+- **L7.** Nombres en español desde `src/modules/escala-del-gasto/nombres.ts`: las divisiones, de la IGAE; las categorías de impuestos, del SEC 2010 en español (`data-raw/ux2/`). Los datos no cambian y el rótulo en inglés sigue en ellos. En la categoría de sociedades el texto español dice «ganancias de explotación»; se escribe «ganancias de posesión», como el original inglés y la categoría D.51c2.
+- **B6.** El antetítulo es el nombre del grupo del menú. «Calcula tu pensión» no lleva: su grupo se llama como el título.
+- **G7.** Las dos prestaciones que no se calculan dejan de ser botones desactivados; las nombra la línea de ayuda del selector.

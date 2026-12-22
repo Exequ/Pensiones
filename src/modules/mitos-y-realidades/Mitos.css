@@ -78,6 +78,11 @@
   font-weight: var(--peso-semi);
 }
 
+/* Sin el margen entre elementos de `.prosa`: aquí van en fila y deben quedar a la misma altura. */
+ul.mito-enlaces li + li {
+  margin-top: 0;
+}
+
 .mito-enlace-destacado a,
 .mito-enlaces a {
   display: inline-flex;

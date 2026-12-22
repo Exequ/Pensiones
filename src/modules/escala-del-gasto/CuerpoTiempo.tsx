@@ -47,7 +47,7 @@ interface FilaDivision extends Record<string, string | number | null> {
 
 const COLUMNAS: readonly Columna<FilaDivision>[] = [
   { clave: 'codigo', titulo: 'Código' },
-  { clave: 'division', titulo: 'División (rótulo de la fuente)' },
+  { clave: 'division', titulo: 'División' },
   { clave: 'gasto', titulo: 'Gasto del año (millones de euros)', tipo: 'numero', decimales: 0 },
   { clave: 'dias', titulo: 'Días', tipo: 'numero', decimales: 0 },
   { clave: 'horas', titulo: 'Horas', tipo: 'numero', decimales: 0 },
@@ -92,7 +92,7 @@ export default function CuerpoTiempo({ anio, concepto, onAnio, onConcepto }: Cue
             : null;
       return {
         codigo: x.codigo,
-        division: x.rotulo,
+        division: x.nombre,
         gasto: gasto ?? null,
         dias: r?.convertible ? r.tiempo.dias : null,
         horas: r?.convertible ? r.tiempo.horas : null,
@@ -112,7 +112,7 @@ export default function CuerpoTiempo({ anio, concepto, onAnio, onConcepto }: Cue
       anioElegido === undefined
     )
       return null;
-    return `En ${anioElegido}, el gasto de la división «${unaDivision.rotulo}» (${unaDivision.codigo}) equivale a ${tiempoEnFrase({ dias: fila.dias, horas: fila.horas ?? 0, minutos: fila.minutos ?? 0 })} de gasto en pensiones contributivas con complemento a mínimos.`;
+    return `En ${anioElegido}, el gasto de la división «${unaDivision.nombre}» (${unaDivision.codigo}) equivale a ${tiempoEnFrase({ dias: fila.dias, horas: fila.horas ?? 0, minutos: fila.minutos ?? 0 })} de gasto en pensiones contributivas con complemento a mínimos.`;
   })();
 
   return (
@@ -159,7 +159,7 @@ export default function CuerpoTiempo({ anio, concepto, onAnio, onConcepto }: Cue
               <option value={TODAS_LAS_DIVISIONES}>Todas las divisiones</option>
               {d.divisiones.map((x) => (
                 <option key={x.codigo} value={x.codigo}>
-                  {x.codigo} · {x.rotulo}
+                  {x.codigo} · {x.nombre}
                 </option>
               ))}
             </select>

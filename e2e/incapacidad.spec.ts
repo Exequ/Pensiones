@@ -53,7 +53,7 @@ test.describe('Calcula tu pensión: incapacidad permanente', () => {
     expect(registro.externas, 'peticiones externas').toEqual([]);
   });
 
-  test('el selector de prestación se maneja con el teclado y muestra «próximamente» sin cifras', async ({
+  test('el selector de prestación se maneja con el teclado y solo ofrece lo que se calcula', async ({
     page,
   }) => {
     await page.goto(url('/tu-pension'));
@@ -61,9 +61,7 @@ test.describe('Calcula tu pensión: incapacidad permanente', () => {
     const g = page.getByRole('group', { name: 'Prestación' });
     await expect(g.getByRole('radio', { name: 'Jubilación', exact: true })).toBeChecked();
     await expect(g.getByRole('radio', { name: 'Viudedad' })).toBeEnabled();
-    await expect(
-      g.getByRole('radio', { name: 'Prestación en favor de familiares (próximamente)' }),
-    ).toBeDisabled();
+    await expect(g.getByRole('radio', { name: /familiares|próximamente/ })).toHaveCount(0);
     await g.getByRole('radio', { name: 'Jubilación', exact: true }).focus();
     await page.keyboard.press('ArrowRight');
     await expect(g.getByRole('radio', { name: 'Incapacidad permanente' })).toBeChecked();

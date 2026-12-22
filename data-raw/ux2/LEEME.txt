@@ -1,0 +1,16 @@
+Fase UX2: nombres en español de las divisiones COFOG y de cuatro categorías de impuestos del SEC
+(los usa la página «Escala del gasto»; Eurostat publica los rótulos en inglés). Descargado el 2026-12-22.
+
+igae-clasificacion-funcional-2018-2022.pdf
+  IGAE, «Clasificación funcional del gasto de las Administraciones Públicas 2018-2022»: la tabla de
+  «la estructura de divisiones que ofrece la COFOG» da los diez nombres.
+  URL: https://www.igae.pap.hacienda.gob.es/sitios/igae/es-ES/Contabilidad/ContabilidadNacional/Publicaciones/Documents/AAPP_A/Funcional%202018-2022.pdf
+  SHA-256: dbf1ff7399dd73c37e14c6b9226e95a88f4617a2b7b047c1d39b09cffc1d4f23
+
+sec2010-extracto.txt
+  Líneas del Reglamento (UE) n.º 549/2013 (SEC 2010), versión en español, con los nombres de las
+  categorías de impuestos. El fichero completo (16 MB) no se guarda.
+  URL: http://publications.europa.eu/resource/celex/32013R0549 (con Accept-Language: spa)
+  SHA-256 del fichero completo: 9495c0989b3035fde7a56326179ee4049bc8e7848908aaee8d6f1a55ba9837ef
+  Nota: en la fila «D.51b+D51c2» el texto dice «ganancias de explotación»; D.51c2 es «ganancias de
+  posesión de las sociedades» y el original inglés dice «holding gains». La web escribe «posesión».

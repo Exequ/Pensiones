@@ -93,6 +93,13 @@ export function grupoDeRuta(ruta: string): GrupoNavegacion | undefined {
   return GRUPOS_NAVEGACION.find((g) => g.enlaces.some((e) => e.ruta === ruta));
 }
 
+/** Antetítulo de una sección: el nombre de su grupo del menú («El sistema por dentro»). */
+export function antetituloSeccion(slug: SlugSeccion): string {
+  const grupo = grupoDeRuta(`/${slug}`);
+  if (!grupo) throw new Error(`Sección sin grupo en el menú: ${slug}`);
+  return grupo.titulo;
+}
+
 /** Grupo «Sobre la web» (lo repite el pie de página). */
 export function grupoSobreLaWeb(): GrupoNavegacion {
   const grupo = GRUPOS_NAVEGACION.find((g) => g.id === 'sobre-la-web');

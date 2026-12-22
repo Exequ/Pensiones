@@ -5,7 +5,8 @@ import { Kicker } from '../../components/Kicker';
 import { Lead } from '../../components/Lead';
 import { ContenidoPagina } from '../historico/ContenidoPagina';
 import '../historico/Historico.css';
-import { antetituloSeccion, buscarSeccion } from '../secciones';
+import { antetituloSeccion } from '../navegacion';
+import { buscarSeccion } from '../secciones';
 import './EscalaGasto.css';
 import { Pestanas } from './Pestanas';
 import {

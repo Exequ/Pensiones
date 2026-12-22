@@ -90,11 +90,11 @@ export default function CuerpoRecaudacion({ anio, onAnio }: CuerpoRecaudacionPro
 
   const columnasImpuestos: readonly Columna<{
     codigo: string;
-    rotulo: string;
+    nombre: string;
     ingresos: number | null;
   }>[] = [
     { clave: 'codigo', titulo: 'Código' },
-    { clave: 'rotulo', titulo: 'Categoría (rótulo de la fuente)' },
+    { clave: 'nombre', titulo: 'Categoría' },
     {
       clave: 'ingresos',
       titulo: 'Ingresos del año (millones de euros)',
@@ -150,16 +150,18 @@ export default function CuerpoRecaudacion({ anio, onAnio }: CuerpoRecaudacionPro
               </>
             }
           />
-          <DataTable
-            titulo={`Ingresos de las Administraciones Públicas por categoría de impuestos, ${anioElegido}`}
-            columnas={columnasImpuestos}
-            filas={d.impuestos.map((i) => ({
-              codigo: i.codigo,
-              rotulo: i.rotulo,
-              ingresos: valorEn(i.puntos, anioElegido) ?? null,
-            }))}
-            pie={<>Las cifras están en millones de euros corrientes.</>}
-          />
+          <div className="escala-categorias">
+            <DataTable
+              titulo={`Ingresos de las Administraciones Públicas por categoría de impuestos, ${anioElegido}`}
+              columnas={columnasImpuestos}
+              filas={d.impuestos.map((i) => ({
+                codigo: i.codigo,
+                nombre: i.nombre,
+                ingresos: valorEn(i.puntos, anioElegido) ?? null,
+              }))}
+              pie={<>Las cifras están en millones de euros corrientes.</>}
+            />
+          </div>
         </>
       )}
       <SourceLine
@@ -187,8 +189,9 @@ export default function CuerpoRecaudacion({ anio, onAnio }: CuerpoRecaudacionPro
             </li>
           ) : null}
           <li>
-            Un valor negativo indica necesidad de financiación; uno positivo, capacidad. Los rótulos
-            de las categorías son los de la fuente, en inglés.
+            Un valor negativo indica necesidad de financiación; uno positivo, capacidad. Los nombres
+            de las categorías son los del SEC en español; la fuente de las cifras los publica en
+            inglés.
           </li>
         </ul>
       </div>
