@@ -194,10 +194,11 @@ FICHEROS = [
     },
     {
         'modelo': 'm4', 'csv': 'm4/m4_financiero.csv', 'id': 'm4-financiero', 'confidence': 'baja',
+        'leeme': 'm4/LEEME_m4_financiero.txt', 'leemePropio': True,
         'title': 'M4 · Modelo financiero del sistema: gasto en pensiones, ingresos, saldos y Fondo de Reserva (2026-2050)',
         'description': (
             'Gasto en pensiones contributivas (pensiones de cada clase por pensión media y catorce pagas), cotizaciones, Mecanismo de Equidad '
-            'Intergeneracional (MEI), resto de gastos, transferencias del Estado y otros ingresos, tres medidas de saldo, dotación, disposición y '
+            'Intergeneracional (MEI), resto de gastos, transferencias del Estado y otros ingresos, cuatro medidas de saldo, dotación, disposición y '
             'valor del Fondo de Reserva y financiación adicional, calculados por el modelo financiero M4 con la legislación actual congelada. '
             'Junta M1 (población), M2 (cotizantes y bases) y M3 (pensiones) y se calibra con la ejecución presupuestaria de 2025. Es un cálculo '
             'propio con un solo escenario de referencia: no es una previsión.'
@@ -212,7 +213,9 @@ FICHEROS = [
             'mínimos, que el presupuesto contabiliza aparte: es una hipótesis de su autor, no verificada contra la metodología de la fuente '
             '(consta en docs/PENDIENTE_DATOS.md). «saldo_sin_transferencias» es cotizaciones menos gasto en pensiones '
             'menos resto de gastos, es decir, sin las transferencias del Estado ni otros ingresos; «saldo_no_financiero» es ese saldo más '
-            '«transferencias_y_otros» (se comprueba en el mismo test). El Fondo de Reserva parte de un valor a precio de adquisición a fin del '
+            '«transferencias_y_otros» (se comprueba en el mismo test). «saldo_contributivo» compara el mismo perímetro en los dos lados: a las '
+            'cotizaciones que dan derecho a prestación les resta todo lo que pagan (pensiones y demás prestaciones contributivas), sin repartir la '
+            'cotización entre prestaciones. El Fondo de Reserva parte de un valor a precio de adquisición a fin del '
             'último año observado y crece con una rentabilidad nominal constante (la descripción da el valor), más la dotación y menos la '
             'disposición: no es valor de mercado. La fiabilidad asignada a esta salida es baja (criterio de la cuarta revisión actuarial): su '
             'contraste con el Ageing Report 2024 no tiene una tolerancia escrita y M4 usa salidas de M2, de confianza baja.'
@@ -240,6 +243,10 @@ FICHEROS = [
             ('saldo_no_financiero_pct_pib', 'numero', 'Saldo no financiero', PCT_PIB),
             ('fondo_pct_pib', 'numero', 'Valor del Fondo de Reserva a fin de año', PCT_PIB),
             ('afiliados_por_pension', 'numero', 'Afiliados (M2) por pensión (M3)', 'afiliados por pensión'),
+            ('cotizaciones_con_derecho', 'numero', 'Cotizaciones que dan derecho a prestación: las cotizaciones sin el Mecanismo de Equidad Intergeneracional (MEI) ni el cese de actividad de los autónomos', MEUR),
+            ('otras_prestaciones_contributivas', 'numero', 'Demás prestaciones contributivas que pagan esas cotizaciones (incapacidad temporal, nacimiento y cuidado de menor, y otras), sin el cese de actividad; es una parte de «otros_gastos»', MEUR),
+            ('saldo_contributivo', 'numero', 'Saldo contributivo: cotizaciones con derecho a prestación menos pensiones contributivas menos las demás prestaciones contributivas; solo Seguridad Social, sin Clases Pasivas', MEUR),
+            ('saldo_contributivo_pct_pib', 'numero', 'Saldo contributivo', PCT_PIB),
         ],
     },
 ]
@@ -247,7 +254,7 @@ FICHEROS = [
 # M4 con escenarios (Ajustes de M4): mismo CSV largo con la columna «escenario» delante y la fila de 2025.
 _M4 = next(f for f in FICHEROS if f['id'] == 'm4-financiero')
 FICHEROS.append({
-    **_M4,
+    **{k: v for k, v in _M4.items() if k != 'leemePropio'},
     'csv': 'm4/m4_escenarios.csv',
     'id': 'm4-escenarios',
     'leeme': 'm4/LEEME_m4_escenarios.txt',
@@ -272,7 +279,7 @@ FICHEROS.append({
 
 # M4 con sensibilidades (Ajustes de M4, sensibilidades): diez casos que cambian una palanca respecto al base.
 FICHEROS.append({
-    **_M4,
+    **{k: v for k, v in _M4.items() if k != 'leemePropio'},
     'csv': 'm4/m4_sensibilidades.csv',
     'id': 'm4-sensibilidades',
     'leeme': 'm4/LEEME_m4_sensibilidades.txt',
@@ -299,7 +306,7 @@ MODELOS = {
     'm1': ('M1 · Modelo demográfico', 'docs/modelos/M1_descripcion.md', 'modelos/m1/m1_demografia.py'),
     'm2': ('M2 · Cotizantes y bases de cotización (v0)', 'docs/modelos/M2_descripcion.md', 'modelos/m2/m2_cotizantes.py'),
     'm3': ('M3 · Pensiones contributivas en vigor', 'docs/modelos/M3_descripcion.md', 'modelos/m3/m3_pensiones.py'),
-    'm4': ('M4 · Modelo financiero del sistema (v1)', 'docs/modelos/M4_descripcion.md', 'modelos/m4/m4_financiero.py'),
+    'm4': ('M4 · Modelo financiero del sistema (v1.1)', 'docs/modelos/M4_descripcion.md', 'modelos/m4/m4_financiero.py'),
 }
 
 
@@ -313,6 +320,16 @@ def leer_leeme():
     completo = subprocess.run(['git', '-C', REPO, 'rev-parse', commit.group(1)], capture_output=True, text=True, check=True).stdout.strip()
     pct = lambda s: round(float(s.replace(',', '.')) / 100, 10)
     return {'fecha': fecha.group(1), 'commit': completo, 'g': pct(esc.group(1)), 'ipc': pct(esc.group(2)), 'literal': esc.group(0).rstrip('.')}
+
+
+def ejecucion_m4(ruta):
+    """Fecha y commit del código que constan en un LEEME de M4 (el commit va escrito para que no dependa del historial de git)."""
+    texto = open(f'{SALIDAS}/{ruta}', encoding='utf-8').read()
+    fecha = re.search(r'^Fecha: (\d{4}-\d{2}-\d{2})', texto, re.M)
+    commit = re.search(r'Código de la ejecución: commit ([0-9a-f]{40})', texto)
+    if not (fecha and commit):
+        sys.exit(f'{ruta}: falta la fecha o el commit de la ejecución')
+    return {'fecha': fecha.group(1), 'commit': commit.group(1)}
 
 
 def horizonte_m1():
@@ -349,12 +366,9 @@ def lee_csv(ruta, columnas):
 
 
 def leer_leeme_escenarios():
-    """LEEME de los escenarios de M4: fecha, commit previo, tabla de escenarios, palancas comunes y fila de 2025."""
+    """LEEME de los escenarios de M4: fecha, commit, tabla de escenarios, palancas comunes y fila de 2025."""
     texto = open(f'{SALIDAS}/m4/LEEME_m4_escenarios.txt', encoding='utf-8').read()
-    fecha = re.search(r'^Fecha: (\d{4}-\d{2}-\d{2})', texto, re.M)
-    previo = re.search(r'último commit que modifica modelos/ antes de esta ejecución es ([0-9a-f]{7,40})', texto)
-    if not (fecha and previo):
-        sys.exit('El LEEME de escenarios no tiene fecha o commit previo')
+    ejecucion = ejecucion_m4('m4/LEEME_m4_escenarios.txt')
     pct = lambda s: round(float(s.replace(',', '.')) / 100, 10)
     escenarios = [
         {'id': m.group(1), 'g': pct(m.group(2)), 'ipc': pct(m.group(3))}
@@ -371,26 +385,16 @@ def leer_leeme_escenarios():
     comunes = bloque('En los cinco, el resto de palancas', '\nLA FILA DE 2025')
     fila = bloque('LA FILA DE 2025', '\nEJECUCIÓN')
     # La primera línea del bloque de 2025 es la advertencia general; las demás describen cada magnitud.
-    completo = subprocess.run(
-        ['git', '-C', REPO, 'log', '-1', '--format=%H', '--', 'modelos/m4/m4_escenarios.py'],
-        capture_output=True, text=True, check=True,
-    ).stdout.strip()
-    if not completo:
-        sys.exit('No se encuentra en git el commit que añade modelos/m4/m4_escenarios.py')
-    anterior = subprocess.run(['git', '-C', REPO, 'rev-parse', previo.group(1)], capture_output=True, text=True, check=True).stdout.strip()
     return {
-        'fecha': fecha.group(1), 'commit': completo, 'commitPrevio': anterior, 'escenarios': escenarios,
+        **ejecucion, 'escenarios': escenarios,
         'comunes': comunes, 'fila2025': fila,
     }
 
 
 def leer_leeme_sensibilidades():
-    """LEEME de las sensibilidades de M4: fecha, commit previo, casos (en su orden, con su parámetro), base y fila de 2025."""
+    """LEEME de las sensibilidades de M4: fecha, commit, casos (en su orden, con su parámetro), base y fila de 2025."""
     texto = open(f'{SALIDAS}/m4/LEEME_m4_sensibilidades.txt', encoding='utf-8').read()
-    fecha = re.search(r'^Fecha: (\d{4}-\d{2}-\d{2})', texto, re.M)
-    previo = re.search(r'último commit que modifica modelos/ antes de esta ejecución es ([0-9a-f]{7,40})', texto)
-    if not (fecha and previo):
-        sys.exit('El LEEME de sensibilidades no tiene fecha o commit previo')
+    ejecucion = ejecucion_m4('m4/LEEME_m4_sensibilidades.txt')
     a = texto.index('\nCASOS')
     b = texto.index('\nRESULTADOS EN 2050')
     lineas = texto[a:b].splitlines()
@@ -405,15 +409,8 @@ def leer_leeme_sensibilidades():
     fila = re.search(r'^La fila de 2025 es el dato observado[^\n]*', texto, re.M)
     if base is None or fila is None:
         sys.exit('El LEEME de sensibilidades no describe el caso base o la fila de 2025')
-    completo = subprocess.run(
-        ['git', '-C', REPO, 'log', '-1', '--format=%H', '--', 'modelos/m4/m4_sensibilidades.py'],
-        capture_output=True, text=True, check=True,
-    ).stdout.strip()
-    if not completo:
-        sys.exit('No se encuentra en git el commit que añade modelos/m4/m4_sensibilidades.py')
-    anterior = subprocess.run(['git', '-C', REPO, 'rev-parse', previo.group(1)], capture_output=True, text=True, check=True).stdout.strip()
     return {
-        'fecha': fecha.group(1), 'commit': completo, 'commitPrevio': anterior, 'casos': casos,
+        **ejecucion, 'casos': casos,
         'base': base, 'fila2025': [fila.group(0).strip()],
     }
 
@@ -534,6 +531,8 @@ def main():
             filas, extra = separa_sensibilidades(f, filas, sens)
             procedencia = {**leeme, 'fecha': sens['fecha'], 'commit': sens['commit']}
             script = 'modelos/m4/m4_sensibilidades.py'
+        elif f.get('leemePropio'):
+            procedencia = {**leeme, **ejecucion_m4(f['leeme'])}
         # Los enteros del CSV («2026») se guardan como número; los valores con decimales, como están.
         obj = {
             'tipo': 'proyeccion',

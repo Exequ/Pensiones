@@ -1,6 +1,6 @@
-LEEME de la ejecución de M7b (2026-12-15)
+LEEME de la ejecución de M7b (2026-12-22)
 
-Commit del repositorio en la ejecución: abb9df423499ded8a0df71a4ad74ba156e2f81a6 (más los cambios sin confirmar de la rama de M7b).
+Commit del repositorio en la ejecución: 5dc779a7f9327826e743b5ee7f2e01f6c30cc272 (más los cambios sin confirmar de la rama de M7b).
 Versión: M7b, aplicación de M7 (m7_cobrado_cotizado.py, sin cambios en sus resultados de 1961) a la cohorte de 2001; «prioridad 2» de M7_especificacion.md, sección 4.
 
 PARÁMETROS (todos provisionales; los de M7 v1 siguen como en LEEME_ejecucion.txt)
@@ -26,7 +26,7 @@ PROYECCIÓN DE LA CARRERA
 
 CONFIANZA: baja. Proyección de modelo a 40 años con salarios, IPC y legislación congelados; hereda la confianza baja de M7 (5 de 8 comparaciones nominales con el tema 9 dentro de la tolerancia).
 
-CONCORDANCIA CON M5 v2 (misma carrera, jubilación en 2066; m7b_concordancia_m5.csv): sin topes (salario relativo 0.5, 1), diferencia relativa máxima de la pensión 6.0e-15 y de la tasa de reposición 6.0e-15. Con la pensión máxima (salario relativo 1.5, 3) el motor da 14.4% más que M5 v2: M5 v2 sigue sumando 0,115 puntos al IPC tras 2050 y no aplica la tabla de la DT 39.ª.4; el motor sí (y, en la base máxima, deja de sumar 1,2 puntos tras 2050, como la DT 38.ª). M7b usa la lectura del motor.
+CONCORDANCIA CON M5 v2 (misma carrera, jubilación en 2066; m7b_concordancia_m5.csv): sin topes (salario relativo 0.5, 1), diferencia relativa máxima de la pensión 6.0e-15 y de la tasa de reposición 6.0e-15. Con la pensión máxima (salario relativo 1.5, 3), 8.2e-16. Los dos aplican la tabla de la DT 39.ª.4 (2051-2065, incremento acumulado) y dejan de sumar 1,2 puntos a la base máxima después de 2050 (DT 38.ª).
 
 SALIDAS: m7b_resultados.csv (576 filas: cohorte × persona × sexo × mortalidad × viudedad × tipo × complemento × MEI), m7b_resumen.csv (12 filas), m7b_sensibilidad_g.csv, m7b_concordancia_m5.csv, m7b_carrera_2001.csv, m7b_parametros_futuros.json, m7b_motor_entrada.json y m7b_pension_inicial_motor.csv (euros corrientes de 2066), más las del motor de la sensibilidad a g.
 
@@ -37,7 +37,7 @@ FICHEROS USADOS EN M7b (SHA-256, 16 primeros caracteres)
 - data/macro/salario-medio-definiciones.json  ba47745b774223b8
 - data/parametros/actualizacion-bases.json  12603ab09fa3026f
 - data/parametros/base-maxima-rg-1986-1999.json  035a397bfe98db73
-- data/parametros/base-maxima-rg.json  ff7490a8d7e09ba8
+- data/parametros/base-maxima-rg.json  b2f170e3eb8e6eab
 - data/parametros/base-minima-rg-1986-1999.json  8901fef6c8f6c51d
 - data/parametros/base-minima-rg.json  eacc3e957bebabf7
 - data/parametros/carrera-jubilacion-65.json  852553a4b6fcf6c4
@@ -51,17 +51,17 @@ FICHEROS USADOS EN M7b (SHA-256, 16 primeros caracteres)
 - data/parametros/opcion-25-anos-aplicable.json  e935d5dae39577ad
 - data/parametros/opcion-25-anos-divisor.json  fa0709cc3c939a48
 - data/parametros/opcion-25-anos-ventana.json  dc036ed1062c1f8a
-- data/parametros/pension-maxima.json  36b02d777abf52cd
-- data/parametros/pension-minima-jubilacion.json  aff625238a3c8508
+- data/parametros/pension-maxima.json  00947db34e17a7db
+- data/parametros/pension-minima-jubilacion.json  8ceda91deed224bd
 - data/parametros/periodo-calculo-base-reguladora.json  39ccd6d661759ceb
 - data/parametros/tipo-cc-empresa-1986-1999.json  39fbf49b90b99aaa
-- data/parametros/tipo-cc-empresa.json  16cf60c4db773f3d
+- data/parametros/tipo-cc-empresa.json  8c33bfdd75d8402b
 - data/parametros/tipo-cc-trabajador-1986-1999.json  c5fc252c53de1aef
-- data/parametros/tipo-cc-trabajador.json  a523a16f72d6a3fb
+- data/parametros/tipo-cc-trabajador.json  40625a802b5e86a1
 - data/sistema/liquidacion-ss-extraccion.csv  d93e3f6d623e22e9
 - data/sistema/presupuesto-ss-ejecucion.csv  4be5c8e9adcf7d05
 - modelos/m7/m7b_motor_entrada.json  4eea9fffb1063ed0
 - modelos/m7/m7b_parametros_futuros.json  714a28d1b497ba90
 - modelos/m7/m7b_pension_inicial_motor.csv  d0ea9f286360612a
 - scripts/m7b-parametros-futuros.ts  de41c4513723ecc1
-- src/engine/config/lecturas-por-defecto.json  5e5514b6b6ccc686
+- src/engine/config/lecturas-por-defecto.json  4b6b43dbf5059990

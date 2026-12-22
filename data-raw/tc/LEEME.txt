@@ -16,7 +16,7 @@ LO QUE DICE (comprobado en los fundamentos)
 - FJ 5: de los arts. 41 y 50 no puede deducirse que la Constitución obligue a mantener todas las pensiones iniciales en su cuantía prevista ni a que todas las causadas se incrementen cada año; la «pensión adecuada» se mide con el sistema en su conjunto.
 - FJ 6: «La cotización no es, en nuestro sistema de Seguridad Social, ni una aportación que asegure automáticamente una pensión determinada ni una contribución a un sistema ajeno a la determinación de cada pensión».
 - Fallo: desestima las cuestiones 494, 561, 570 y 545/1985; no se pronuncia sobre el fondo de las 807 y 808/1985.
-- Lo que la consulta actuarial de 2026-12-09 (A14) recordaba («garantizar las mismas prestaciones a quienes han realizado cotizaciones superiores… vulneraría la igualdad») no figura con esas palabras en la sentencia: no se cita así.
+- Lo que la consulta actuarial de 2026-12-09 (A14) recordaba («garantizar las mismas prestaciones a quienes han realizado cotizaciones superiores… vulneraría la igualdad») sí está en la sentencia, casi literal, pero en el antecedente 1, no en los fundamentos: «La circunstancia de que se garanticen las mismas prestaciones a quienes han realizado cotizaciones superiores que a quienes las han efectuado inferiores supone una infracción del principio de igualdad que implica tratar de modo igual lo que es desigual». Es un argumento de la Magistratura de Trabajo núm. 18 de Madrid al plantear la cuestión 545/1985, no doctrina del Tribunal, que desestima esa cuestión: no se cita en la web. (Corregido el 2026-12-22 tras releer stc-134-1987.txt; antes se decía aquí que la frase no figuraba.)
 
 USO
 - data/normativa/constitucion-pensiones.json (desplegable «Por qué lo decimos» del bloque de la portada).

@@ -2,7 +2,7 @@ M4 · Escenarios de sensibilidad (m4_escenarios.csv)
 
 QUÉ ES
 Un único CSV largo con las salidas de M4 (modelo financiero del sistema de pensiones) en cinco escenarios. Cada fila es un escenario y un año (2025 a 2050). Tiene las mismas columnas que m4_financiero.csv, con la columna «escenario» delante. Son resultados de un modelo propio con la legislación actual congelada, no datos de una fuente oficial ni una previsión. Las columnas están definidas en docs/modelos/M4_descripcion.md (sección 5).
-El fichero m4_financiero.csv (escenario base, de 2026 a 2050) no se ha modificado. La parte del escenario «base» de 2026 en adelante coincide con él (lo comprueba un test).
+El fichero m4_financiero.csv trae el escenario base, de 2026 a 2050 (ver LEEME_m4_financiero.txt). La parte del escenario «base» de 2026 en adelante coincide con él (lo comprueba un test).
 
 ESCENARIOS
 escenario | crecimiento real de salarios (g) | inflación (IPC)
@@ -26,12 +26,16 @@ LA FILA DE 2025
 La primera fila de cada escenario es 2025 y NO la calcula el modelo: son datos observados, iguales en los cinco escenarios.
 - Gasto en pensiones, cotizaciones, MEI, resto de gastos y otros ingresos: ejecución del presupuesto de la Seguridad Social de 2025 (obligaciones y derechos reconocidos; data/sistema/presupuesto-ss-ejecucion.csv). «Resto de gastos» = gasto total no financiero − pensiones; «transferencias_y_otros» = ingreso total no financiero − cotizaciones.
 - Número de pensiones y pensión media: pensiones contributivas en vigor a 1 de diciembre de 2025 (en 2026 y siguientes, la columna «pensiones_oct» es de octubre, según M3: los dos valores no son del mismo mes). Pensión media de todas las clases = media ponderada por número.
+- Saldo contributivo: cotizaciones con derecho a prestación (cotizaciones sin el MEI ni el cese de actividad de los autónomos) menos pensiones contributivas menos las demás prestaciones contributivas sin el cese de actividad, de la misma ejecución del presupuesto. No incluye Clases Pasivas.
 - Fondo de Reserva: valor a 31 de diciembre de 2025, a precio de adquisición (14.070 M€); dotación del MEI de 2025 (4.356 M€); sin disposiciones.
 - PIB: PIB corriente de 2025 del INE (data/macro/pib-ine.json). En los años siguientes, «pib_proxy» es un indicador aproximado (afiliados × salario nominal), no el PIB del INE.
 - Afiliados por pensión: afiliados de M2 de 2025 entre pensiones en vigor de 1 de diciembre.
 - La columna «financiacion_adicional» está vacía en 2025: no tiene equivalente observado.
 
 EJECUCIÓN
-Fecha: 2026-11-15. Ejecutado por Claude en su entorno de trabajo (no en local), con Python 3.13, pandas 3.0.5 y numpy 2.5.3. El código es el del repositorio en main (commit f409a92 «Descripcion M4»; el último commit que modifica modelos/ antes de esta ejecución es 15651e8). Los ficheros nuevos son modelos/m4/m4_escenarios.py y modelos/m4/test_m4_escenarios.py; el commit que los añade, junto a este fichero y al CSV, es el que figura en Git y no se puede conocer antes de hacerlo.
-Tests: los 20 de modelos/m4 pasan (12 anteriores y 8 nuevos), entre ellos que el escenario base reproduce m4_financiero.csv y que la fila de 2025 es igual en los cinco escenarios.
+Fecha: 2026-12-22. Ejecutado por Claude en su entorno de trabajo (no en local), con Python 3.13, pandas 3.0.5 y numpy 2.5.3.
+Versión del modelo: M4 v1.1 (saldo contributivo). Código de la ejecución: commit 53f1a3547569679b6cb5e88664f1766ead66289c (rama datos/modelos-v21).
+Qué cambia respecto a la ejecución anterior (2026-11-15): se añaden al final cuatro columnas (cotizaciones_con_derecho, otras_prestaciones_contributivas, saldo_contributivo y saldo_contributivo_pct_pib). Las columnas anteriores no cambian (diferencia relativa máxima del orden de 1e-16).
+Reproducción: el 2026-12-22 se volvió a ejecutar con ese código y el CSV sale igual byte a byte.
+Tests: los 29 de modelos/m4 pasan.
 Para reproducirlo: cd modelos/m4 && python m4_escenarios.py ../../data-raw/modelos-salidas/m4 (el resultado es determinista).
