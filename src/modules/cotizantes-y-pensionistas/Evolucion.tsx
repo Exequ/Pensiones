@@ -364,7 +364,7 @@ export function Evolucion() {
             sujeto: 'La pensión media de jubilación',
             puntos: mediaPorClase.find((s) => s.clave === 'jubilacion')?.puntos ?? [],
             valor: entero,
-            unidad: 'euros al mes',
+            unidad: precios === 'corrientes' ? 'euros corrientes al mes' : 'euros al mes',
             cola: precios === 'corrientes' ? '' : `, en euros de ${etiquetaBase}`,
           })}
           tipos={precios === 'corrientes' ? ['observado'] : ['calculo']}

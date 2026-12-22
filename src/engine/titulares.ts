@@ -262,7 +262,7 @@ export function titularEdadYSexo(
   mujeres: readonly number[],
   edades: readonly number[],
   frase: (mayor: 'mujeres' | 'hombres', menor: 'mujeres' | 'hombres') => string,
-  cola = '',
+  { cola = '', porGrupos = false }: { readonly cola?: string; readonly porGrupos?: boolean } = {},
 ): Titular {
   for (const [a, b, mayor, menor] of [
     [mujeres, hombres, 'mujeres', 'hombres'],
@@ -272,7 +272,7 @@ export function titularEdadYSexo(
     if (edad === undefined) continue;
     return edad === 'siempre'
       ? `En todos los grupos de edad, ${frase(mayor, menor)}${cola}`
-      : `A partir de los ${String(edad)} años, ${frase(mayor, menor)}${cola}`;
+      : `${porGrupos ? 'En todos los grupos de edad desde los' : 'A partir de los'} ${String(edad)} años, ${frase(mayor, menor)}${cola}`;
   }
   return undefined;
 }
@@ -324,11 +324,22 @@ export function titularCalendario(sujeto: string, puntos: Puntos): Titular {
   return `${sujeto} sube de ${de} a ${formatearDuracion(ultimo.valor)} entre ${String(desde)} y ${String(hasta)}`;
 }
 
-/** «En 2050, las pensiones del modelo llegan a 149,5 y los pensionistas…, a 148,5 (2026 = 100)». */
+/** Cómo se nombra la proyección de la Comisión Europea en los titulares. */
+export const AGEING = 'el Ageing Report de la Comisión Europea';
+
+interface SerieIndice {
+  readonly puntos: Puntos;
+  /** Quién da la cifra: «el modelo M3». */
+  readonly segun: string;
+}
+
+/**
+ * «Entre 2026 y 2050, las pensiones suben un 49,5 % según el modelo M3 y los pensionistas, un 48,5 %
+ * según el Ageing Report…». Las dos series son índices con base en su primer año.
+ */
 export function titularIndices(
-  a: { readonly nombre: string; readonly puntos: Puntos },
-  b: { readonly nombre: string; readonly puntos: Puntos },
-  valor: (v: number) => string,
+  a: SerieIndice & { readonly nombre: string },
+  b: SerieIndice & { readonly nombre?: string },
   { singular = false }: { readonly singular?: boolean } = {},
 ): Titular {
   const base = a.puntos[0];
@@ -337,5 +348,8 @@ export function titularIndices(
   if (base === undefined || fin === undefined || otro === undefined) return undefined;
   const sentido = signo(fin.valor - base.valor);
   if (sentido === 0 || sentido !== signo(otro - base.valor)) return undefined;
-  return `En ${String(fin.anio)}, ${a.nombre} ${sentido > 0 ? 'sube' : 'baja'}${singular ? '' : 'n'} a ${valor(fin.valor)} y ${b.nombre}, a ${valor(otro)} (${String(base.anio)} = ${formatearNumero(base.valor)})`;
+  const cambio = (v: number) => formatearPorcentaje(Math.abs(v / base.valor - 1), { decimales: 1 });
+  const verbo = `${sentido > 0 ? 'sube' : 'baja'}${singular ? '' : 'n'}`;
+  const segundo = b.nombre === undefined ? '' : `${b.nombre}, `;
+  return `Entre ${String(base.anio)} y ${String(fin.anio)}, ${a.nombre} ${verbo} un ${cambio(fin.valor)} según ${a.segun} y ${segundo}un ${cambio(otro)} según ${b.segun}`;
 }

@@ -126,7 +126,7 @@ export function GraficoEdad({ puntos, filas }: GraficoEdadProps) {
   const titular =
     menor === undefined || mayor === undefined || menor === mayor
       ? undefined
-      : `Según la edad de jubilación, la pensión inicial va de ${menor} a ${mayor} por paga`;
+      : `Según la edad de jubilación, la pensión inicial va de ${menor} a ${mayor} por paga, en euros corrientes`;
 
   const elegida = filas.findIndex((_, i) => puntos[i]?.elegido === true);
   return (

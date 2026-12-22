@@ -109,7 +109,7 @@ export default function Hucha() {
     sujeto: 'El Fondo de Reserva',
     puntos: desdeElMaximo(valor),
     valor: entero,
-    unidad: 'millones de euros',
+    unidad: 'millones de euros corrientes',
   });
   const aniosConDisposicion = disposiciones.filter((p) => p.valor < 0).map((p) => p.anio);
   const [primeraDisposicion, ultimaDisposicion] = [
@@ -421,7 +421,7 @@ export default function Hucha() {
               unidad: 'del PIB',
               porcentaje: true,
             })}
-            tipos={['observado']}
+            tipos={['ley']}
             descripcion="Límite del desembolso de cada año como porcentaje del PIB de ese año. Unidad: porcentaje del PIB."
             tipo="barras-apiladas"
             series={[

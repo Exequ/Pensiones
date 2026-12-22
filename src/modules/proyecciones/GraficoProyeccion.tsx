@@ -27,9 +27,12 @@ const ALTURA_ROTULO = 0.12;
 /** Ancho (px) que necesita el rótulo de lo anterior a la proyección para caber en su tramo. */
 const ANCHO_ROTULO_PASADO: Readonly<Record<TipoDato, number>> = {
   observado: 104,
+  ley: 104,
   calculo: 122,
   proyeccion: 104,
 };
+/** Ancho medio (px) de una letra de los rótulos del periodo. */
+const ANCHO_LETRA = 8;
 const CLAVE_EXTRA = 'definicion';
 
 interface GraficoProyeccionProps {
@@ -251,15 +254,27 @@ export function GraficoProyeccion({
             : []),
         ];
       });
-      // Los rótulos del periodo van abajo, salvo que los tape una línea y arriba haya sitio.
-      const cercaDelInicio = series
+      // Los rótulos del periodo van abajo, salvo que los tape una línea y arriba haya sitio. Se mira
+      // el tramo de años que ocupan: en pantallas estrechas, casi todo lo observado.
+      const hayRotuloPasado = hayPasado && anchoPasado > ANCHO_ROTULO_PASADO[tipoPasado];
+      const aniosPorPixel =
+        (anioFin - anioPrimero) / Math.max(1, ancho - margenIzquierdo - margenDer);
+      const desde =
+        (anioInicio ?? 0) - (hayRotuloPasado ? ANCHO_ROTULO_PASADO[tipoPasado] : 0) * aniosPorPixel;
+      const hasta = (anioInicio ?? 0) + rotuloInicio.length * ANCHO_LETRA * aniosPorPixel;
+      const bajoLosRotulos = series
         .flatMap(puntosDe)
-        .filter((p) => Math.abs(p.anio - (anioInicio ?? 0)) <= (anioFin - anioPrimero) / 6)
-        .map((p) => (p.valor - dominioY[0]) / (dominioY[1] - dominioY[0]));
+        .filter((p) => anioInicio !== undefined && p.anio >= desde && p.anio <= hasta)
+        .map((p) => p.valor);
+      const altura = (v: number) => (v - dominioY[0]) / (dominioY[1] - dominioY[0]);
+      const tapado = altura(Math.min(...bajoLosRotulos)) < ALTURA_ROTULO;
       const arriba =
-        margenDerecho !== null &&
-        Math.min(...cercaDelInicio) < ALTURA_ROTULO &&
-        Math.max(...cercaDelInicio) < 1 - ALTURA_ROTULO;
+        tapado && margenDerecho !== null && altura(Math.max(...bajoLosRotulos)) < 1 - ALTURA_ROTULO;
+      // Si arriba tampoco caben (ahí van los nombres de las series), se baja el suelo del eje.
+      const suelo =
+        tapado && !arriba && !incluirCero
+          ? (Math.min(...bajoLosRotulos) - ALTURA_ROTULO * dominioY[1]) / (1 - ALTURA_ROTULO)
+          : dominioY[0];
       const rotuloPeriodo = (texto: string, lado: 'start' | 'end') =>
         Plot.text([texto], {
           x: anioInicio ?? 0,
@@ -282,9 +297,7 @@ export function GraficoProyeccion({
           ? []
           : [
               rotuloPeriodo(rotuloInicio, 'start'),
-              ...(hayPasado && anchoPasado > ANCHO_ROTULO_PASADO[tipoPasado]
-                ? [rotuloPeriodo(ETIQUETA_TIPO[tipoPasado], 'end')]
-                : []),
+              ...(hayRotuloPasado ? [rotuloPeriodo(ETIQUETA_TIPO[tipoPasado], 'end')] : []),
             ];
       const marcaIlustrativo = hayIlustrativo
         ? [
@@ -314,7 +327,7 @@ export function GraficoProyeccion({
         marginRight: margenDer,
         y: {
           label: unidadEje,
-          domain: dominioY,
+          domain: [suelo, dominioY[1]],
           grid: true,
           ticks: 5,
           tickFormat: (d: number) =>

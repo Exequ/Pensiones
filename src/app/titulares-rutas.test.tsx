@@ -10,6 +10,7 @@
 import { cleanup, fireEvent, render, waitFor } from '@testing-library/react';
 import { createElement } from 'react';
 import { afterEach, describe, expect, it } from 'vitest';
+import m7 from '../../data/proyecciones/m7-resumen.json';
 import { App } from '../App';
 import { ETIQUETA_TIPO } from '../components/tiposDato';
 import { estaEnLaTabla, leerGraficos, numerosDe, type GraficoLeido } from '../test/titulares';
@@ -59,6 +60,11 @@ const peso = (fila: Fila, columna: string): number => {
   return ((fila[columna] ?? NaN) / total) * 100;
 };
 
+/** Cuánto se aparta de cien cada índice de una fila. */
+const cambios = (fila: Fila): number[] =>
+  Object.entries(fila).flatMap(([c, v]) => (c === 'Año' ? [] : [Math.abs(v - 100)]));
+const ANIO_EUROS_M7 = Number(m7.parametros.find((p) => p.id === 'anio-euros')?.valor);
+
 /**
  * Titulares con una cifra que no está escrita en la tabla porque se calcula con varias suyas (un
  * peso, un aumento, un recuento): aquí se repite la cuenta con las cifras de la tabla.
@@ -70,6 +76,13 @@ const CIFRAS_CALCULADAS: Readonly<Record<string, (filas: readonly Fila[]) => num
     peso(ultima(f), 'Cotizaciones sociales'),
     peso(ultima(f), 'Transferencias corrientes del Estado y OO. AA.'),
   ],
+  // El año de los euros constantes lo fija el modelo M7, no la tabla.
+  'Hombre, base media, nacido en 1961': () => [ANIO_EUROS_M7],
+  'Mujer, misma carrera': () => [ANIO_EUROS_M7],
+  // Índices frente al Ageing Report: el titular dice cuánto cambia cada uno desde su base 100.
+  'Pensiones del modelo y pensionistas': (f) => cambios(ultima(f)),
+  'Afiliados por pensión del modelo y cotizantes': (f) => cambios(ultima(f)),
+  'Gasto en pensiones sobre el PIB: M4 y Ageing Report': (f) => cambios(ultima(f)),
   'Base nominal y base actualizada de cada mes del periodo de cálculo': (f) => [f.length],
   'Crecimiento comparado': (f) => [
     (ultima(f)['Pensiones'] ?? NaN) - 100,

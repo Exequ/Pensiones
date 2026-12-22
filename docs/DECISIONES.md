@@ -2283,3 +2283,12 @@ encargo: se mantienen el titular y la entradilla de la portada, «dinero no coti
 - **E7.** Notas solo en los gráficos del Fondo de Reserva, con momentos que el texto de la página ya explica.
 - **E8.** La fuente de un gráfico deja de ser un diálogo y se abre bajo la fila de botones. En tablas y textos sigue el diálogo.
 - **E9.** Pirámide para los gráficos por edad y sexo.
+
+## Fase UX5b (22-12-2026): titulares y etiquetas de los gráficos
+
+- **Euros.** Los titulares con importes de varios años, o de un año futuro, dicen «euros corrientes» o «euros constantes» y su año. Los de un solo año ya observado (saldos de la última ejecución) no cambian. En «Tu pensión», el motor da cada pensión en euros del año en que empieza: son corrientes. Los de «Cobrado frente a cotizado» son de M7, en euros constantes y valor actual.
+- **Contador.** El titular empieza por «Estimación al ritmo del último año con dato».
+- **Índices frente al Ageing Report.** Dicen cuánto sube o baja cada serie entre el primer y el último año, en porcentaje, en lugar del valor del índice.
+- **Pensión media por edad.** «En todos los grupos de edad desde los N años», porque «A partir de los N años» se podía leer como años cotizados.
+- **«Fijado por ley».** Cuarta etiqueta, para los gráficos de series que fija una norma e incluyen años futuros (los tres de parámetros de «Reformas» y el límite de desembolso del Fondo de Reserva), en lugar de «Dato observado» en todo el gráfico: los valores pasados también los fija la norma.
+- **Rótulos del periodo en proyecciones.** Se comprueba todo el tramo que ocupan, no solo el entorno del primer año proyectado; si tapan una línea y arriba van los nombres de las series, se baja el suelo del eje. No se hace en los gráficos con el eje desde cero.
