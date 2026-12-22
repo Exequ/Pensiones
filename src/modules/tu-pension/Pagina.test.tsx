@@ -3,8 +3,9 @@ import userEvent from '@testing-library/user-event';
 import { describe, expect, it } from 'vitest';
 import { Field } from '../../components/Field';
 import { SECCIONES } from '../secciones';
-import TuPension from './Pagina';
 import { MESES, TEXTOS } from './textos';
+import { TEXTOS_FRASE } from './textos-frase';
+import { abrirFormulario } from './pruebas-pagina';
 
 async function rellenar(usuario: ReturnType<typeof userEvent.setup>, anioJubilacion = '2026') {
   await usuario.selectOptions(screen.getByLabelText('Mes de nacimiento'), '11');
@@ -21,7 +22,7 @@ async function rellenar(usuario: ReturnType<typeof userEvent.setup>, anioJubilac
 
 describe('textos de la página', () => {
   it('no contienen cifras escritas a mano', () => {
-    const textos = [...Object.values(TEXTOS), ...MESES].join(' ');
+    const textos = [...Object.values(TEXTOS), ...Object.values(TEXTOS_FRASE), ...MESES].join(' ');
     expect(textos).not.toMatch(/\d/);
     const seccion = SECCIONES.find((s) => s.slug === 'tu-pension')!;
     expect([seccion.resumen, ...seccion.previsto].join(' ')).not.toMatch(/\d/);
@@ -47,7 +48,7 @@ describe('Field', () => {
 
 describe('página «Calcula tu pensión»', () => {
   it('muestra el aviso, el IPC supuesto con su fuente y la base sugerida con su fuente', () => {
-    render(<TuPension />);
+    abrirFormulario();
     expect(
       screen.getByRole('heading', { level: 1, name: 'Calcula tu pensión' }),
     ).toBeInTheDocument();
@@ -64,14 +65,14 @@ describe('página «Calcula tu pensión»', () => {
 
   it('el campo de hijos aparece solo para mujeres', async () => {
     const usuario = userEvent.setup();
-    render(<TuPension />);
+    abrirFormulario();
     expect(screen.queryByLabelText('Número de hijos')).toBeNull();
     await usuario.click(screen.getByRole('radio', { name: 'Mujer' }));
     expect(screen.getByLabelText('Número de hijos')).toBeInTheDocument();
   });
 
   it('no ofrece panel de supuestos ni etiquetas de estado de las lecturas (fase RV3)', () => {
-    render(<TuPension />);
+    abrirFormulario();
     expect(screen.queryByRole('heading', { name: 'Supuestos y lecturas' })).toBeNull();
     expect(screen.queryAllByRole('radio', { name: /Con suelo igual a uno/ })).toHaveLength(0);
     expect(document.body.textContent).not.toMatch(/Estado: /);
@@ -79,7 +80,7 @@ describe('página «Calcula tu pensión»', () => {
   });
 
   it('muestra las limitaciones del motor sin esconderlas', () => {
-    render(<TuPension />);
+    abrirFormulario();
     const sec = screen
       .getByRole('heading', { name: 'Qué no tiene en cuenta el cálculo' })
       .closest('section')!;
@@ -88,7 +89,7 @@ describe('página «Calcula tu pensión»', () => {
 
   it('formulario vacío: errores con role=alert y el foco en el primer campo con error', async () => {
     const usuario = userEvent.setup();
-    render(<TuPension />);
+    abrirFormulario();
     await usuario.click(screen.getByRole('button', { name: 'Calcular mi pensión' }));
     const alerta = await screen.findByRole('alert');
     expect(within(alerta).getAllByRole('listitem').length).toBeGreaterThan(3);
@@ -98,7 +99,7 @@ describe('página «Calcula tu pensión»', () => {
 
   it('flujo completo: rellenar, ver el resultado y la explicación paso a paso', async () => {
     const usuario = userEvent.setup();
-    render(<TuPension />);
+    abrirFormulario();
     await rellenar(usuario);
     await usuario.click(screen.getByRole('button', { name: 'Calcular mi pensión' }));
     expect(await screen.findByRole('heading', { name: 'Tu pensión estimada' })).toBeInTheDocument();
@@ -107,7 +108,11 @@ describe('página «Calcula tu pensión»', () => {
     expect(
       screen.getByRole('heading', { name: 'Periodo de cálculo y base reguladora' }),
     ).toBeInTheDocument();
-    expect(screen.getByRole('table', { name: /Requisitos/ })).toBeInTheDocument();
+    const requisitos = screen
+      .getByRole('heading', { name: /Requisitos de la jubilación ordinaria/ })
+      .closest('section')!;
+    expect(within(requisitos).getAllByRole('listitem')).toHaveLength(3);
+    expect(within(requisitos).getAllByText('Se cumple')).toHaveLength(3);
     // Fase RV3: sin panel de lecturas ni estados; solo una línea si una interpretación pendiente cambia el importe.
     expect(screen.queryByRole('heading', { name: 'Supuestos y lecturas' })).toBeNull();
     expect(screen.queryByText('Efecto en tu resultado')).toBeNull();
@@ -116,7 +121,7 @@ describe('página «Calcula tu pensión»', () => {
 
   it('error del motor: mensaje claro con la acción a seguir', async () => {
     const usuario = userEvent.setup();
-    render(<TuPension />);
+    abrirFormulario();
     await rellenar(usuario, '2031');
     await usuario.clear(screen.getByLabelText('IPC anual supuesto (%)'));
     await usuario.click(screen.getByRole('button', { name: 'Calcular mi pensión' }));
@@ -129,13 +134,14 @@ describe('página «Calcula tu pensión»', () => {
 
   it('una jubilación que no cumple requisitos no muestra pensión', async () => {
     const usuario = userEvent.setup();
-    render(<TuPension />);
+    abrirFormulario();
     await rellenar(usuario);
     await usuario.clear(screen.getByLabelText('Año de inicio de la cotización'));
     await usuario.type(screen.getByLabelText('Año de inicio de la cotización'), '2024');
     await usuario.click(screen.getByRole('button', { name: 'Calcular mi pensión' }));
     expect(await screen.findByRole('heading', { name: 'Tu pensión estimada' })).toBeInTheDocument();
     expect(screen.queryByText('Pensión mensual bruta (por paga)')).toBeNull();
-    expect(screen.getByText(/no se cumplen los requisitos/i)).toBeInTheDocument();
+    // En el resumen a la vista y en el resultado completo.
+    expect(screen.getAllByText(/no se cumplen los requisitos/i)).toHaveLength(2);
   });
 });

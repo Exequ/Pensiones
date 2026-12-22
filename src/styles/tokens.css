@@ -108,6 +108,9 @@
   --texto-destacado: clamp(1.1875rem, 1.12rem + 0.3vw, 1.3125rem);
   --texto-lead: clamp(1.1875rem, 1.1rem + 0.4vw, 1.375rem);
   --interlineado-lead: 1.5;
+  /* Frase que se completa en «Calcula tu pensión»: deja 44 px por línea a sus controles. */
+  --texto-frase: clamp(1.3125rem, 1.15rem + 0.75vw, 1.75rem);
+  --interlineado-frase: 1.95;
   --texto-cuerpo: clamp(1.0625rem, 1.01rem + 0.21vw, 1.1875rem);
   --interlineado-cuerpo: 1.6;
   --texto-etiqueta: 0.875rem;

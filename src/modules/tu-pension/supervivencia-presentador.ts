@@ -14,6 +14,7 @@ import {
 import type { Paso, Requisito } from '../../engine/jubilacion/tipos';
 import type { ResultadoPrestacion } from '../../engine/supervivencia/tipos';
 import {
+  barraDeRequisito,
   separarAvisoPeriodo,
   type Cifra,
   type EstadoVista,
@@ -487,6 +488,7 @@ export function presentarSupervivencia(
       exigido: valorRequisito(q, q.exigido),
       cumple: q.cumple,
       articulo: q.articulo,
+      ...barraDeRequisito(q),
     })),
     pasos: pasosVista,
     ...separarAvisoPeriodo(r.avisos),

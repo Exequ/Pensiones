@@ -2,12 +2,12 @@
  * Interfaz de la jubilación anticipada y demorada en «Calcula tu pensión» (Fase RS): selector de modalidad,
  * edad, resultado con el bloque de modalidad, enlace compartible y desplegables cerrados.
  */
-import { cleanup, render, screen, within } from '@testing-library/react';
+import { cleanup, screen, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 import { escribirEnlace } from './enlace';
-import TuPension from './Pagina';
 import { FORMULARIO_BASE } from './pruebas';
+import { abrirFormulario, copiarEnlace } from './pruebas-pagina';
 import { TEXTOS } from './textos';
 import type { FormularioTuPension } from './tipos';
 
@@ -29,10 +29,8 @@ const voluntaria: FormularioTuPension = {
 
 const abrir = (f: FormularioTuPension) => {
   window.location.hash = `#/tu-pension${escribirEnlace(f)}`;
-  render(<TuPension />);
+  abrirFormulario();
 };
-const urlActual = () =>
-  screen.getByRole<HTMLTextAreaElement>('textbox', { name: 'Enlace a esta simulación' }).value;
 
 beforeEach(() => {
   window.location.hash = '';
@@ -44,7 +42,7 @@ afterEach(() => {
 
 describe('selector de modalidad', () => {
   it('abre en la ordinaria, con la fecha de jubilación y sin campos de edad', () => {
-    render(<TuPension />);
+    abrirFormulario();
     const g = screen.getByRole('group', { name: 'Modalidad' });
     expect(within(g).getByRole('radio', { name: 'Ordinaria' })).toBeChecked();
     expect(within(g).getAllByRole('radio').length).toBe(7);
@@ -110,14 +108,16 @@ describe('resultado de la anticipada voluntaria', () => {
   });
 
   it('el enlace compartible lleva modalidad y edad; con la ordinaria no', async () => {
+    const usuario = userEvent.setup();
     abrir(voluntaria);
     await screen.findByRole('heading', { name: 'Jubilación anticipada voluntaria' });
-    expect(urlActual()).toMatch(/mod=av/);
-    expect(urlActual()).toMatch(/edad=64-0/);
+    const enlace = await copiarEnlace(usuario);
+    expect(enlace).toMatch(/mod=av/);
+    expect(enlace).toMatch(/edad=64-0/);
     cleanup();
     abrir(BASE);
     await screen.findByRole('heading', { name: TEXTOS.resultadoTitulo });
-    expect(urlActual()).not.toMatch(/mod=|edad=/);
+    expect(await copiarEnlace(usuario)).not.toMatch(/mod=|edad=/);
   });
 });
 
@@ -128,7 +128,7 @@ describe('requisitos que no se cumplen', () => {
       await screen.findByRole('heading', { name: 'Jubilación anticipada voluntaria' })
     ).closest('section')!;
     expect(within(bloque).getByText(/No se cumple/)).toBeVisible();
-    expect(screen.getByText(/no se cumplen los requisitos de/i)).toBeInTheDocument();
+    expect(screen.getAllByText(/no se cumplen los requisitos de/i)).toHaveLength(2);
   });
 });
 

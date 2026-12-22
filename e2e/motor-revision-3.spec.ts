@@ -1,6 +1,12 @@
 import AxeBuilder from '@axe-core/playwright';
 import { expect, test, type Page } from '@playwright/test';
-import { esperarPagina, url, vigilar, cargarBloqueFinanciero } from './utilidades.ts';
+import {
+  cargarBloqueFinanciero,
+  esperarPagina,
+  url,
+  verComoFormulario,
+  vigilar,
+} from './utilidades.ts';
 
 /**
  * Motor: cambios de la revisión actuarial 3. Lo que ve la persona: la lectura nueva de la salvaguarda
@@ -25,6 +31,7 @@ test.describe('Motor: cambios de la revisión actuarial 3', () => {
     const registro = vigilar(page);
     await page.goto(url('/tu-pension'));
     await esperarPagina(page);
+    await verComoFormulario(page);
     await rellenar(page);
     await page.getByRole('button', { name: 'Calcular mi pensión' }).click();
     await expect(page.getByRole('heading', { name: 'Tu pensión estimada' })).toBeVisible();
@@ -42,6 +49,7 @@ test.describe('Motor: cambios de la revisión actuarial 3', () => {
   }) => {
     await page.goto(url('/tu-pension'));
     await esperarPagina(page);
+    await verComoFormulario(page);
     await rellenar(page);
     await page.getByRole('button', { name: 'Calcular mi pensión' }).click();
     await expect(page.getByRole('heading', { name: 'Tu pensión estimada' })).toBeVisible();
@@ -64,6 +72,7 @@ test.describe('Motor: cambios de la revisión actuarial 3', () => {
   }) => {
     await page.goto(url('/proyecciones'));
     await esperarPagina(page);
+    await verComoFormulario(page);
     await cargarBloqueFinanciero(page);
     const tabla = page.getByRole('table', { name: /^Sensibilidades de M4 en / });
     await expect(tabla).toContainText(

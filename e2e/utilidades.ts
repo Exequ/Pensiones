@@ -211,3 +211,20 @@ export async function comprobarFilaDeBotones(figura: Locator): Promise<void> {
   await expect(figura.locator('.grafico-panel--tabla table')).toHaveCount(1);
   await expect(figura.locator('.etiquetas-tipo')).toBeVisible();
 }
+
+/**
+ * «Calcula tu pensión» se abre con los datos en una frase (fase UX6): pasa al formulario, con todos los campos
+ * a la vista. En la viudedad y la orfandad, que ya se abren en él, no hace nada.
+ */
+export async function verComoFormulario(page: Page): Promise<void> {
+  const boton = page.getByRole('button', { name: 'Ver como formulario' });
+  if ((await boton.count()) > 0) await boton.click();
+}
+
+/** Pulsa el botón de compartir de «Calcula tu pensión» y devuelve el enlace que ha copiado. */
+export async function copiarEnlace(page: Page): Promise<string> {
+  await page.context().grantPermissions(['clipboard-read', 'clipboard-write']);
+  await page.getByRole('button', { name: 'Copiar enlace con mis datos' }).click();
+  await expect(page.getByText('Enlace copiado. Lleva los datos de tu simulación')).toBeVisible();
+  return page.evaluate(() => navigator.clipboard.readText());
+}

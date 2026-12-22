@@ -11,9 +11,19 @@ export interface OpcionFrase<T extends string | number> {
   readonly texto: string;
 }
 
-interface SentenceSelectProps<T extends string | number> {
+interface PropsControlFrase {
   /** Nombre accesible del control (no se ve: el contexto lo da la frase). */
   etiqueta: string;
+  /** `id` del mensaje de error del control, si lo hay: se marca como no válido y lo lee como descripción. */
+  idError?: string | undefined;
+}
+
+const atributosDeError = (idError: string | undefined) => ({
+  'aria-invalid': idError !== undefined,
+  'aria-describedby': idError,
+});
+
+interface SentenceSelectProps<T extends string | number> extends PropsControlFrase {
   opciones: readonly OpcionFrase<T>[];
   valor: T;
   onCambio: (valor: T) => void;
@@ -25,11 +35,13 @@ export function SentenceSelect<T extends string | number>({
   opciones,
   valor,
   onCambio,
+  idError,
 }: SentenceSelectProps<T>) {
   return (
     <span className="frase-control">
       <select
         aria-label={etiqueta}
+        {...atributosDeError(idError)}
         value={String(valor)}
         onChange={(evento) => {
           const elegida = opciones.find((o) => String(o.valor) === evento.target.value);
@@ -42,6 +54,45 @@ export function SentenceSelect<T extends string | number>({
           </option>
         ))}
       </select>
+    </span>
+  );
+}
+
+interface SentenceInputProps extends PropsControlFrase {
+  valor: string;
+  onCambio: (valor: string) => void;
+  /** Ancho del campo, en caracteres. */
+  caracteres: number;
+  /** Lo que se lee en la frase mientras el campo está vacío («año»). */
+  marcador?: string;
+  modo?: 'numeric' | 'decimal';
+}
+
+/** Campo de texto que se lee como parte de la frase. */
+export function SentenceInput({
+  etiqueta,
+  valor,
+  onCambio,
+  caracteres,
+  marcador,
+  modo = 'numeric',
+  idError,
+}: SentenceInputProps) {
+  return (
+    <span className="frase-control frase-control--texto">
+      <input
+        type="text"
+        inputMode={modo}
+        autoComplete="off"
+        size={caracteres}
+        placeholder={marcador}
+        aria-label={etiqueta}
+        {...atributosDeError(idError)}
+        value={valor}
+        onChange={(evento) => {
+          onCambio(evento.target.value);
+        }}
+      />
     </span>
   );
 }

@@ -1,13 +1,18 @@
-import type { SyntheticEvent } from 'react';
 import { SegmentedPills } from '../../components/SegmentedPills';
 import { SourceLine } from '../../components/SourceLine';
 import type { Dato } from '../../engine/esquema-datos';
-import { PersonasEjemplo, type PersonaCargada } from './PersonasEjemplo';
-import { notaSalarioMedioIlustrativo, type PersonaEjemplo } from './personas';
+import {
+  CamposCese,
+  CamposLagunas,
+  CamposModalidad,
+  CamposOpciones,
+  CamposTramos,
+  CampoTrabaja,
+  MarcoFormulario,
+} from './PartesFormulario';
+import type { PersonaCargada } from './PersonasEjemplo';
+import type { PersonaEjemplo } from './personas';
 import type { CatalogoReferencias } from './referencias';
-import { ReferenciasBase } from './ReferenciasBase';
-import { ResumenTramos } from './ResumenTramos';
-import { TablaTramos } from './TablaTramos';
 import type { GradoIncapacidad, OrigenIncapacidad } from '../../engine/incapacidad/tipos';
 import { esOrigenProfesional, GRADOS, ORIGENES } from './incapacidad-mapeador';
 import { CampoTexto, ErrorGrupo, PreguntaSiNo, SelectorMes } from './Campos';
@@ -27,14 +32,14 @@ import type {
 import { MESES, TEXTOS, type TextosPrestacion } from './textos';
 import { TEXTOS_INCAPACIDAD_PROPIOS } from './textos-incapacidad';
 import { AYUDA_MODALIDAD, TEXTOS_MODALIDAD } from './textos-modalidad';
-import { OPCIONES_DEMORA, type ModalidadSimulada } from '../../engine/comparar-modalidad';
-import type { OpcionDemora, Regimen } from '../../engine/jubilacion/tipos';
+import type { ModalidadSimulada } from '../../engine/comparar-modalidad';
+import type { Regimen } from '../../engine/jubilacion/tipos';
 import { fechaPorEdad, modalidadesDe, regimenDe, usaEdad } from './modalidad';
 import { TEXTOS_AUTONOMOS } from './textos-autonomos';
 import type { ErroresFormulario, FormularioTuPension, Sexo, TipoCarrera } from './tipos';
 import type { ErrorTramo, ResultadoTramos, TramoFormulario } from './tramos';
 
-interface FormularioProps {
+export interface FormularioProps {
   valores: FormularioTuPension;
   errores: ErroresFormulario;
   /** Errores de la tabla de tramos (carrera por tramos). */
@@ -64,12 +69,7 @@ interface FormularioProps {
   onCambioRegimen: (regimen: Regimen) => void;
 }
 
-const SI_NO = [
-  { valor: 'si', etiqueta: 'Sí' },
-  { valor: 'no', etiqueta: 'No' },
-] as const;
-
-/** Formulario de la jubilación ordinaria con carrera simple. */
+/** Formulario completo: todos los campos de la prestación elegida, a la vista. */
 export function Formulario({
   valores,
   errores,
@@ -92,12 +92,6 @@ export function Formulario({
   onCambioModalidad,
   onCambioRegimen,
 }: FormularioProps) {
-  const enviar = (e: SyntheticEvent) => {
-    e.preventDefault();
-    onCalcular();
-  };
-  const lagunas = Number(valores.mesesSinCotizar.replace(',', '.'));
-  const hayErrores = Object.keys(errores).length > 0 || erroresTramos.length > 0;
   const simple = valores.tipoCarrera === 'simple';
   const incapacidad = valores.prestacion === 'incapacidad';
   const supervivencia = valores.prestacion === 'viudedad' || valores.prestacion === 'orfandad';
@@ -115,26 +109,7 @@ export function Formulario({
     onCambioSv({ otrosHuerfanos: otros });
   };
   return (
-    <form
-      className="tp-formulario"
-      onSubmit={enviar}
-      noValidate
-      aria-label="Datos para calcular tu pensión"
-    >
-      {hayErrores ? (
-        <div className="tp-resumen-errores" role="alert" tabIndex={-1}>
-          <p>{TEXTOS.erroresResumen}</p>
-          <ul>
-            {Object.entries(errores).map(([campo, mensaje]) => (
-              <li key={campo}>{mensaje}</li>
-            ))}
-            {erroresTramos.map((e) => (
-              <li key={`${e.tramoId}-${e.mensaje}`}>{e.mensaje}</li>
-            ))}
-          </ul>
-        </div>
-      ) : null}
-
+    <MarcoFormulario errores={errores} erroresTramos={erroresTramos} onCalcular={onCalcular}>
       {supervivencia ? (
         <CausanteSupervivencia
           valores={valores}
@@ -277,156 +252,7 @@ export function Formulario({
               <p className="campo-ayuda">{textos.ayudaFecha}</p>
             </>
           )}
-          {valores.modalidad === 'anticipada-involuntaria' && jubilacion ? (
-            <>
-              <CampoTexto
-                etiqueta={TEXTOS_MODALIDAD.demandanteEtiqueta}
-                ayuda={TEXTOS_MODALIDAD.demandanteAyuda}
-                valor={valores.mesesDemandante}
-                error={errores.mesesDemandante}
-                onCambio={(v) => {
-                  onCambio({ mesesDemandante: v });
-                }}
-              />
-              <div className="tp-bloque">
-                <SegmentedPills<'' | 'si' | 'no'>
-                  leyenda={TEXTOS_MODALIDAD.ceseLeyenda}
-                  opciones={[
-                    { valor: '', etiqueta: TEXTOS_MODALIDAD.ceseNoIndicado },
-                    { valor: 'si', etiqueta: 'Sí' },
-                    { valor: 'no', etiqueta: 'No' },
-                  ]}
-                  valor={valores.ceseCausaTasada}
-                  onCambio={(v) => {
-                    onCambio({ ceseCausaTasada: v });
-                  }}
-                />
-                <p className="campo-ayuda">{TEXTOS_MODALIDAD.ceseAyuda}</p>
-              </div>
-            </>
-          ) : null}
-          {valores.modalidad === 'demorada' && jubilacion ? (
-            <div className="tp-bloque">
-              <SegmentedPills<OpcionDemora>
-                leyenda={TEXTOS_MODALIDAD.demoraOpcionLeyenda}
-                opciones={OPCIONES_DEMORA.map((o) => ({
-                  valor: o,
-                  etiqueta: TEXTOS_MODALIDAD.demoraOpciones[o],
-                }))}
-                valor={valores.demoraOpcion}
-                onCambio={(v) => {
-                  onCambio({ demoraOpcion: v });
-                }}
-              />
-              <p className="campo-ayuda">{TEXTOS_MODALIDAD.demoraOpcionAyuda}</p>
-            </div>
-          ) : null}
-          {valores.modalidad === 'parcial' && jubilacion ? (
-            <>
-              <PreguntaSiNo
-                leyenda={TEXTOS_MODALIDAD.parcialRelevoLeyenda}
-                ayuda={TEXTOS_MODALIDAD.parcialRelevoAyuda}
-                valor={valores.parcialConRelevo}
-                onCambio={(v) => {
-                  onCambio({ parcialConRelevo: v });
-                }}
-              />
-              <CampoTexto
-                etiqueta={TEXTOS_MODALIDAD.parcialReduccionEtiqueta}
-                ayuda={TEXTOS_MODALIDAD.parcialReduccionAyuda}
-                valor={valores.reduccionJornada}
-                error={errores.reduccionJornada}
-                onCambio={(v) => {
-                  onCambio({ reduccionJornada: v });
-                }}
-              />
-              {valores.parcialConRelevo ? (
-                <>
-                  <CampoTexto
-                    etiqueta={TEXTOS_MODALIDAD.parcialAntiguedadEtiqueta}
-                    ayuda={TEXTOS_MODALIDAD.parcialAntiguedadAyuda}
-                    valor={valores.antiguedadEmpresa}
-                    error={errores.antiguedadEmpresa}
-                    onCambio={(v) => {
-                      onCambio({ antiguedadEmpresa: v });
-                    }}
-                  />
-                  <PreguntaSiNo
-                    leyenda={TEXTOS_MODALIDAD.parcialDiscapacidadLeyenda}
-                    ayuda={TEXTOS_MODALIDAD.parcialDiscapacidadAyuda}
-                    valor={valores.parcialDiscapacidad}
-                    onCambio={(v) => {
-                      onCambio({ parcialDiscapacidad: v });
-                    }}
-                  />
-                </>
-              ) : null}
-            </>
-          ) : null}
-          {valores.modalidad === 'activa' && jubilacion ? (
-            <>
-              <CampoTexto
-                etiqueta={TEXTOS_MODALIDAD.activaMesesEtiqueta}
-                ayuda={TEXTOS_MODALIDAD.activaMesesAyuda}
-                valor={valores.activaMeses}
-                error={errores.activaMeses}
-                onCambio={(v) => {
-                  onCambio({ activaMeses: v });
-                }}
-              />
-              <PreguntaSiNo
-                leyenda={TEXTOS_MODALIDAD.activaAutonomoLeyenda}
-                ayuda={TEXTOS_MODALIDAD.activaAutonomoAyuda}
-                valor={valores.activaAutonomo}
-                onCambio={(v) => {
-                  onCambio({ activaAutonomo: v });
-                }}
-              />
-            </>
-          ) : null}
-          {valores.modalidad === 'flexible' && jubilacion ? (
-            <>
-              <PreguntaSiNo
-                leyenda={TEXTOS_MODALIDAD.flexibleCuentaPropiaLeyenda}
-                ayuda={TEXTOS_MODALIDAD.flexibleCuentaPropiaAyuda}
-                valor={valores.flexibleCuentaPropia}
-                onCambio={(v) => {
-                  onCambio({ flexibleCuentaPropia: v });
-                }}
-              />
-              {valores.flexibleCuentaPropia ? (
-                <PreguntaSiNo
-                  leyenda={TEXTOS_MODALIDAD.flexibleAltaLeyenda}
-                  ayuda={TEXTOS_MODALIDAD.flexibleAltaAyuda}
-                  valor={valores.flexibleAltaAutonomo}
-                  onCambio={(v) => {
-                    onCambio({ flexibleAltaAutonomo: v });
-                  }}
-                />
-              ) : (
-                <>
-                  <CampoTexto
-                    etiqueta={TEXTOS_MODALIDAD.flexibleJornadaEtiqueta}
-                    ayuda={TEXTOS_MODALIDAD.flexibleJornadaAyuda}
-                    valor={valores.flexibleJornada}
-                    error={errores.flexibleJornada}
-                    onCambio={(v) => {
-                      onCambio({ flexibleJornada: v });
-                    }}
-                  />
-                  <CampoTexto
-                    etiqueta={TEXTOS_MODALIDAD.flexibleInicioEtiqueta}
-                    ayuda={TEXTOS_MODALIDAD.flexibleInicioAyuda}
-                    valor={valores.flexibleMesesInicio}
-                    error={errores.flexibleMesesInicio}
-                    onCambio={(v) => {
-                      onCambio({ flexibleMesesInicio: v });
-                    }}
-                  />
-                </>
-              )}
-            </>
-          ) : null}
+          <CamposModalidad valores={valores} errores={errores} onCambio={onCambio} />
         </fieldset>
       )}
 
@@ -502,20 +328,7 @@ export function Formulario({
             <p className="campo-ayuda">{TEXTOS_INCAPACIDAD_PROPIOS.enAltaAyuda}</p>
             <ErrorGrupo error={errores.enAlta} id={idErrorGrupo('enAlta', errores.enAlta)} />
           </div>
-          <div className="tp-bloque">
-            <SegmentedPills
-              leyenda={TEXTOS_INCAPACIDAD_PROPIOS.trabajaLeyenda}
-              opciones={[
-                { valor: 'no', etiqueta: TEXTOS_INCAPACIDAD_PROPIOS.trabajaNo },
-                { valor: 'si', etiqueta: TEXTOS_INCAPACIDAD_PROPIOS.trabajaSi },
-              ]}
-              valor={valores.trabaja ? 'si' : 'no'}
-              onCambio={(v) => {
-                onCambio({ trabaja: v === 'si' });
-              }}
-            />
-            <p className="campo-ayuda">{TEXTOS_INCAPACIDAD_PROPIOS.trabajaAyuda}</p>
-          </div>
+          <CampoTrabaja valores={valores} onCambio={onCambio} />
         </fieldset>
       ) : null}
 
@@ -559,31 +372,12 @@ export function Formulario({
                   }}
                 />
               </div>
-              <CampoTexto
-                etiqueta="Meses sin cotizar (lagunas)"
-                ayuda={textos.ayudaLagunas}
-                valor={valores.mesesSinCotizar}
-                error={errores.mesesSinCotizar}
-                onCambio={(v) => {
-                  onCambio({ mesesSinCotizar: v });
-                }}
+              <CamposLagunas
+                valores={valores}
+                errores={errores}
+                onCambio={onCambio}
+                textos={textos}
               />
-              {lagunas > 0 ? (
-                <div className="tp-bloque">
-                  <SegmentedPills
-                    leyenda="Dónde están los meses sin cotizar"
-                    opciones={[
-                      { valor: 'mitad', etiqueta: 'En mitad de la carrera' },
-                      { valor: 'final', etiqueta: textos.ubicacionFinal },
-                    ]}
-                    valor={valores.ubicacionLagunas}
-                    onCambio={(v) => {
-                      onCambio({ ubicacionLagunas: v });
-                    }}
-                  />
-                  <p className="campo-ayuda">{TEXTOS.ayudaUbicacionLagunas}</p>
-                </div>
-              ) : null}
               <CampoTexto
                 etiqueta="Base mensual de cotización (euros)"
                 ayuda={autonomos ? TEXTOS_AUTONOMOS.ayudaBase : TEXTOS.ayudaBase}
@@ -597,73 +391,22 @@ export function Formulario({
               <SourceLine datos={fuenteBase} titulo="Base mensual de cotización" />
             </>
           ) : (
-            <>
-              <p className="campo-ayuda">{TEXTOS.introTramos}</p>
-              {supervivencia ? null : (
-                <PersonasEjemplo
-                  personas={personas}
-                  onCargar={onCargarPersona}
-                  mensaje={mensajePersona}
-                  cargada={personaCargada}
-                  introduccion={textos.personasIntro}
-                  notaMedia={notaSalarioMedioIlustrativo(catalogo, valores.definicionMedia)}
-                />
-              )}
-              <section className="tp-tramos-seccion" aria-labelledby="tp-tramos-titulo">
-                <h3 id="tp-tramos-titulo">{TEXTOS.tramosTitulo}</h3>
-                <TablaTramos
-                  tramos={valores.tramos}
-                  errores={erroresTramos}
-                  onCambio={onCambioTramos}
-                />
-              </section>
-              <ResumenTramos
-                resumen={
-                  analisis?.resumen ?? {
-                    mesesCotizados: 0,
-                    mesesSinCotizar: 0,
-                    huecos: [],
-                    primerMes: undefined,
-                    ultimoMes: undefined,
-                  }
-                }
-                avisos={analisis?.avisos ?? []}
-                textoSinHuecos={textos.resumenSinHuecos}
-              />
-              <ReferenciasBase
-                catalogo={catalogo}
-                introduccion={
-                  autonomos ? TEXTOS_AUTONOMOS.referenciasIntro : TEXTOS.referenciasIntro
-                }
-                definicionMedia={valores.definicionMedia}
-                onCambio={(id) => {
-                  onCambio({ definicionMedia: id });
-                }}
-              />
-            </>
+            <CamposTramos
+              valores={valores}
+              onCambio={onCambio}
+              erroresTramos={erroresTramos}
+              analisis={analisis}
+              onCambioTramos={onCambioTramos}
+              catalogo={catalogo}
+              personas={personas}
+              personaCargada={personaCargada}
+              mensajePersona={mensajePersona}
+              onCargarPersona={onCargarPersona}
+              textos={textos}
+            />
           )}
           {autonomos ? (
-            <>
-              <div className="tp-fila">
-                <SelectorMes
-                  etiqueta={TEXTOS_AUTONOMOS.ceseMes}
-                  valor={valores.ceseActividadMes}
-                  error={errores.ceseActividadMes}
-                  onCambio={(v) => {
-                    onCambio({ ceseActividadMes: v });
-                  }}
-                />
-                <CampoTexto
-                  etiqueta={TEXTOS_AUTONOMOS.ceseAnio}
-                  valor={valores.ceseActividadAnio}
-                  error={errores.ceseActividadAnio}
-                  onCambio={(v) => {
-                    onCambio({ ceseActividadAnio: v });
-                  }}
-                />
-              </div>
-              <p className="campo-ayuda">{TEXTOS_AUTONOMOS.ceseAyuda}</p>
-            </>
+            <CamposCese valores={valores} errores={errores} onCambio={onCambio} />
           ) : null}
         </fieldset>
       )}
@@ -721,53 +464,13 @@ export function Formulario({
         </>
       ) : null}
 
-      <fieldset className="tp-grupo">
-        <legend>{TEXTOS.tituloOpciones}</legend>
-        <div className="tp-bloque">
-          <SegmentedPills
-            leyenda="Aplicar el complemento a mínimos"
-            opciones={SI_NO}
-            valor={valores.aplicarMinimos ? 'si' : 'no'}
-            onCambio={(v) => {
-              onCambio({ aplicarMinimos: v === 'si' });
-            }}
-          />
-          <p className="campo-ayuda">{TEXTOS.ayudaMinimos}</p>
-        </div>
-        <div className="tp-bloque">
-          <SegmentedPills
-            leyenda="Aplicar el límite de pensión máxima"
-            opciones={SI_NO}
-            valor={valores.aplicarPensionMaxima ? 'si' : 'no'}
-            onCambio={(v) => {
-              onCambio({ aplicarPensionMaxima: v === 'si' });
-            }}
-          />
-          <p className="campo-ayuda">{TEXTOS.ayudaMaxima}</p>
-        </div>
-      </fieldset>
-
-      <fieldset className="tp-grupo">
-        <legend>{TEXTOS.tituloEscenario}</legend>
-        <p className="tp-aviso-supuesto">
-          <strong>Supuesto tuyo.</strong> {TEXTOS.avisoIpc}
-        </p>
-        <CampoTexto
-          etiqueta="IPC anual supuesto (%)"
-          ayuda={`${TEXTOS.ayudaIpc} ${textos.avisoIpcVacio}`}
-          modo="decimal"
-          valor={valores.ipcSupuesto}
-          error={errores.ipcSupuesto}
-          onCambio={(v) => {
-            onCambio({ ipcSupuesto: v });
-          }}
-        />
-        <SourceLine datos={fuenteIpc} titulo="IPC anual supuesto" />
-      </fieldset>
-
-      <button type="submit" className="tp-boton">
-        {TEXTOS.calcular}
-      </button>
-    </form>
+      <CamposOpciones
+        valores={valores}
+        errores={errores}
+        onCambio={onCambio}
+        textos={textos}
+        fuenteIpc={fuenteIpc}
+      />
+    </MarcoFormulario>
   );
 }

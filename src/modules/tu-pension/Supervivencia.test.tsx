@@ -1,10 +1,10 @@
-import { cleanup, render, screen, within } from '@testing-library/react';
+import { cleanup, screen, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 import { formatearEuros } from '../../engine/formato';
 import { escribirEnlace } from './enlace';
-import TuPension from './Pagina';
 import { FORMULARIO_ORFANDAD, FORMULARIO_VIUDEDAD } from './pruebas';
+import { abrirFormulario, copiarEnlace } from './pruebas-pagina';
 import { MESES, TEXTOS } from './textos';
 import { TEXTOS_ORFANDAD, TEXTOS_SUPERVIVENCIA, TEXTOS_VIUDEDAD } from './textos-supervivencia';
 
@@ -94,7 +94,7 @@ describe('textos de la viudedad y la orfandad', () => {
 
 describe('selector de prestación con viudedad y orfandad', () => {
   it('viudedad y orfandad son opciones activas y no se ofrece lo que no se calcula', () => {
-    render(<TuPension />);
+    abrirFormulario();
     const g = screen.getByRole('group', { name: 'Prestación' });
     expect(within(g).getByRole('radio', { name: 'Viudedad' })).toBeEnabled();
     expect(within(g).getByRole('radio', { name: 'Orfandad' })).toBeEnabled();
@@ -103,7 +103,7 @@ describe('selector de prestación con viudedad y orfandad', () => {
 
   it('elegir viudedad cambia el formulario y las limitaciones', async () => {
     const usuario = userEvent.setup();
-    render(<TuPension />);
+    abrirFormulario();
     await elegirPrestacion(usuario, 'Viudedad');
     expect(screen.getByLabelText('Mes del fallecimiento')).toBeInTheDocument();
     expect(screen.queryByLabelText('Mes de jubilación')).toBeNull();
@@ -121,7 +121,7 @@ describe('selector de prestación con viudedad y orfandad', () => {
 
   it('elegir orfandad ofrece el formulario del huérfano', async () => {
     const usuario = userEvent.setup();
-    render(<TuPension />);
+    abrirFormulario();
     await elegirPrestacion(usuario, 'Orfandad');
     expect(
       screen.getByRole('group', { name: '¿Estás incapacitado para el trabajo?' }),
@@ -133,7 +133,7 @@ describe('selector de prestación con viudedad y orfandad', () => {
 describe('flujo de la viudedad', () => {
   it('pide los datos antes de calcular y lleva a los errores, en español', async () => {
     const usuario = userEvent.setup();
-    render(<TuPension />);
+    abrirFormulario();
     await elegirPrestacion(usuario, 'Viudedad');
     await usuario.click(screen.getByRole('button', { name: 'Calcular mi pensión' }));
     const alerta = screen.getByRole('alert');
@@ -149,7 +149,7 @@ describe('flujo de la viudedad', () => {
 
   it('las preguntas aparecen según el vínculo y la situación', async () => {
     const usuario = userEvent.setup();
-    render(<TuPension />);
+    abrirFormulario();
     await elegirPrestacion(usuario, 'Viudedad');
     const vinculo = grupo('Vínculo con la persona fallecida');
     await usuario.click(within(vinculo).getByRole('radio', { name: 'Cónyuge' }));
@@ -183,7 +183,7 @@ describe('flujo de la viudedad', () => {
 
   it('calcula el cónyuge de 49 años: 52 % y explica el cálculo', async () => {
     const usuario = userEvent.setup();
-    render(<TuPension />);
+    abrirFormulario();
     await elegirPrestacion(usuario, 'Viudedad');
     await rellenarCausante(usuario);
     await rellenarViudo(usuario);
@@ -205,7 +205,7 @@ describe('flujo de la viudedad', () => {
 
   it('un fallecimiento anterior al primer año que cubre el cálculo da el mensaje, sin cifras', async () => {
     const usuario = userEvent.setup();
-    render(<TuPension />);
+    abrirFormulario();
     await elegirPrestacion(usuario, 'Viudedad');
     await rellenarCausante(usuario, '2018');
     await usuario.clear(screen.getByLabelText('Año de inicio de la cotización'));
@@ -240,7 +240,7 @@ describe('flujo de la viudedad', () => {
 describe('flujo de la orfandad', () => {
   it('calcula un huérfano de 10 años: 20 %', async () => {
     const usuario = userEvent.setup();
-    render(<TuPension />);
+    abrirFormulario();
     await elegirPrestacion(usuario, 'Orfandad');
     await rellenarCausante(usuario);
     await rellenarHuerfano(usuario);
@@ -256,7 +256,7 @@ describe('flujo de la orfandad', () => {
 
   it('con cónyuge superviviente y otros huérfanos muestra el reparto entre beneficiarios', async () => {
     const usuario = userEvent.setup();
-    render(<TuPension />);
+    abrirFormulario();
     await elegirPrestacion(usuario, 'Orfandad');
     await rellenarCausante(usuario);
     await rellenarHuerfano(usuario);
@@ -297,10 +297,10 @@ describe('flujo de la orfandad', () => {
         },
       },
     })}`;
-    render(<TuPension />);
-    expect(
-      await screen.findByText(/no se cumplen los requisitos de la orfandad/i),
-    ).toBeInTheDocument();
+    abrirFormulario();
+    expect(await screen.findAllByText(/no se cumplen los requisitos de la orfandad/i)).toHaveLength(
+      2,
+    );
     expect(screen.getByRole('heading', { name: 'Requisitos de la orfandad' })).toBeInTheDocument();
     expect(usuario).toBeDefined();
   });
@@ -308,34 +308,34 @@ describe('flujo de la orfandad', () => {
 
 describe('enlace compartible de viudedad y orfandad', () => {
   it('un enlace de viudedad rellena el formulario y calcula el resultado', async () => {
+    const usuario = userEvent.setup();
     window.location.hash = `#/tu-pension${escribirEnlace(FORMULARIO_VIUDEDAD)}`;
-    render(<TuPension />);
+    abrirFormulario();
     expect(
       await screen.findByRole('heading', { name: TEXTOS.resultadoTitulo }),
     ).toBeInTheDocument();
     expect(screen.getByRole('radio', { name: 'Viudedad' })).toBeChecked();
     expect(screen.getByLabelText('Año del fallecimiento')).toHaveValue('2026');
     expect(screen.getAllByText(euros(891.43)).length).toBeGreaterThan(0);
-    const campo = screen.getByLabelText<HTMLInputElement>('Enlace a esta simulación');
-    expect(campo.value).toContain('#/tu-pension?v=1&p=viu&hc=2026-03');
+    expect(await copiarEnlace(usuario)).toContain('#/tu-pension?v=1&p=viu&hc=2026-03');
   });
 
   it('un enlace de orfandad rellena el formulario y calcula el resultado', async () => {
+    const usuario = userEvent.setup();
     window.location.hash = `#/tu-pension${escribirEnlace(FORMULARIO_ORFANDAD)}`;
-    render(<TuPension />);
+    abrirFormulario();
     expect(
       await screen.findByRole('heading', { name: TEXTOS.resultadoTitulo }),
     ).toBeInTheDocument();
     expect(screen.getByRole('radio', { name: 'Orfandad' })).toBeChecked();
     expect(screen.getAllByText(euros(342.86)).length).toBeGreaterThan(0);
-    const campo = screen.getByLabelText<HTMLInputElement>('Enlace a esta simulación');
-    expect(campo.value).toContain('p=orf');
+    expect(await copiarEnlace(usuario)).toContain('p=orf');
   });
 
   it('un enlace de supervivencia con valores no válidos avisa de lo ignorado y no falla', async () => {
     window.location.hash =
       '#/tu-pension?v=1&p=viu&hc=2026-03&or=ec&sit=alt&vin=con&vnc=1976-13&vsx=x';
-    render(<TuPension />);
+    abrirFormulario();
     expect(await screen.findByText('Qué se ha ignorado del enlace')).toBeInTheDocument();
     expect(screen.getByText(/fecha de nacimiento de la persona viuda/)).toBeInTheDocument();
   });

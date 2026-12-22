@@ -1,6 +1,6 @@
 import AxeBuilder from '@axe-core/playwright';
 import { expect, test, type Page } from '@playwright/test';
-import { esperarPagina, url, vigilar } from './utilidades.ts';
+import { esperarPagina, url, verComoFormulario, vigilar } from './utilidades.ts';
 
 /**
  * Ajustes actuariales 4 (cuarta tanda actuarial, bloque A): textos tocados, en los dos proyectos
@@ -32,6 +32,7 @@ test.describe('Ajustes actuariales 4', () => {
     const registro = vigilar(page);
     await page.goto(url('/tu-pension'));
     await esperarPagina(page);
+    await verComoFormulario(page);
     await page.getByLabel('Mes de nacimiento').selectOption('11');
     await page.getByLabel('Año de nacimiento').fill('1961');
     await page.getByRole('radio', { name: 'Hombre' }).check();

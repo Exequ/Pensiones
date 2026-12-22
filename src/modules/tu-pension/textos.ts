@@ -63,8 +63,8 @@ export const TEXTOS = {
   enlaceIntro:
     'El enlace contiene los valores del formulario, la carrera, las opciones y el IPC supuesto. Al abrirlo, el formulario se rellena y se calcula el resultado.',
   enlaceCampo: 'Enlace a esta simulación',
-  enlaceCopiar: 'Copiar enlace',
-  enlaceCopiado: 'Enlace copiado al portapapeles.',
+  enlaceCopiar: 'Copiar enlace con mis datos',
+  enlaceCopiado: 'Enlace copiado. Lleva los datos de tu simulación: quien lo abra los verá.',
   enlaceNoCopiado:
     'No se ha podido copiar el enlace automáticamente: selecciónalo en el campo y cópialo.',
   enlacePrivacidad:
@@ -78,7 +78,6 @@ export const TEXTOS = {
   limitacionesIntro:
     'La ley regula situaciones que este cálculo todavía no recoge. Si alguna te afecta, el resultado no es aplicable a tu caso.',
   fuentesTitulo: 'Fuentes de los valores iniciales',
-  sinResultado: 'Rellena el formulario y pulsa «Calcular mi pensión» para ver el resultado.',
   erroresResumen: 'Hay datos que revisar antes de calcular:',
   // --- Carrera por tramos (Fase 3-B1) ---
   tipoCarreraLeyenda: 'Tipo de carrera',

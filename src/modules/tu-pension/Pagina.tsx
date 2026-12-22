@@ -19,7 +19,15 @@ import { SUPERVIVENCIA_VACIA, type FormularioSupervivencia } from './supervivenc
 import { EnlaceCompartible } from './EnlaceCompartible';
 import { escribirEnlace, leerEnlace, tramosParaEnlace, type ResultadoEnlace } from './enlace';
 import { sugerenciaBase, supuestoIpcPorDefecto } from './datos';
-import { Formulario } from './Formulario';
+import { Formulario, type FormularioProps } from './Formulario';
+import { apartadoConErrores, type ApartadoFrase } from './apartados';
+import { Ejemplos } from './Ejemplos';
+import { ejemplosParaEmpezar, type EjemploParaEmpezar } from './ejemplos';
+import { Frase } from './Frase';
+import { lineaDeVida } from './linea-de-vida';
+import { LineaDeVida } from './LineaDeVida';
+import { ResultadoALaVista } from './ResultadoALaVista';
+import { TEXTOS_FRASE } from './textos-frase';
 import {
   analizarTramos,
   leerFechasFormulario,
@@ -79,11 +87,24 @@ const ERRORES_DE_GRUPO: Readonly<Record<keyof FormularioSupervivencia, RegExp>> 
   orfandadAbsoluta: /^$/,
 };
 
-interface OpcionesCalculo {
-  /** No muestra errores de formulario ni mueve el foco (carga desde un enlace, cambio de lectura). */
-  readonly silencioso?: boolean;
-  /** Mueve el foco al resultado (por defecto, sí salvo en modo silencioso). */
-  readonly enfocar?: boolean;
+/**
+ * Espera desde la última tecla hasta recalcular, en milisegundos: el resultado cambia al tocar los datos sin
+ * calcular con números a medio escribir.
+ */
+const ESPERA_RECALCULO = 500;
+
+/** `true` si los dos formularios calculan lo mismo (prestación, modalidad y régimen) con otros datos. */
+const mismoCalculo = (a: FormularioTuPension, b: FormularioTuPension): boolean =>
+  a.prestacion === b.prestacion && a.modalidad === b.modalidad && a.regimen === b.regimen;
+
+/** Lo que anuncia el lector de pantalla cuando el resultado se actualiza solo. */
+function anuncioDe(r: RespuestaCalculo): string {
+  if (r.tipo === 'errores-formulario') return '';
+  if (r.tipo === 'error-motor') return r.error.titulo;
+  const [cifra] = r.modelo.cifras;
+  return r.modelo.cumpleRequisitos && cifra
+    ? `${TEXTOS_FRASE.anuncio}: ${cifra.valor}. ${cifra.etiqueta}.`
+    : `${TEXTOS_FRASE.anuncio}: ${r.modelo.textoEstado}`;
 }
 
 /** Estado que produce un enlace: formulario, avisos, persona cargada y resultado ya calculado. */
@@ -92,7 +113,6 @@ interface EstadoDeEnlace {
   readonly avisos: readonly string[];
   readonly personaCargada: PersonaCargada | undefined;
   readonly respuesta: RespuestaCalculo | undefined;
-  readonly ultimoCalculado: FormularioTuPension | undefined;
 }
 
 /** Cómo se nombra el final de la carrera en los mensajes de las personas-ejemplo. */
@@ -137,7 +157,6 @@ function estadoDeEnlace(
         ? { id: persona.id, notas: carga?.ok ? carga.notas : [] }
         : undefined,
     respuesta: calculado ? r : undefined,
-    ultimoCalculado: calculado ? enlace.formulario : undefined,
   };
 }
 
@@ -168,6 +187,7 @@ export default function TuPension() {
   const ipc = useMemo(() => supuestoIpcPorDefecto(), []);
   const catalogo = useMemo(() => catalogoPorDefecto(), []);
   const personas = useMemo(() => personasDeRepositorio().personas, []);
+  const ejemplos = useMemo(() => ejemplosParaEmpezar(), []);
   const defecto = useMemo<FormularioTuPension>(
     () => ({
       prestacion: 'jubilacion',
@@ -246,8 +266,18 @@ export default function TuPension() {
     estadoInicial?.personaCargada,
   );
   const [mensajePersona, setMensajePersona] = useState<string | undefined>(undefined);
+  /** El resultado que se ve es el de los datos anteriores: con los de ahora no se puede calcular. */
+  const [anterior, setAnterior] = useState(false);
+  const [anuncio, setAnuncio] = useState('');
+  /** La frase es la vista inicial; las dos vistas escriben en los mismos valores. */
+  const [vista, setVista] = useState<'frase' | 'formulario'>('frase');
+  const [apartado, setApartado] = useState<ApartadoFrase | undefined>(undefined);
   /** Formulario con el que se calculó el resultado que se ve. */
-  const ultimoCalculado = useRef<FormularioTuPension | undefined>(estadoInicial?.ultimoCalculado);
+  const ultimoCalculado = useRef<FormularioTuPension | undefined>(
+    estadoInicial?.respuesta ? estadoInicial.valores : undefined,
+  );
+  /** Último formulario que se ha intentado calcular, haya podido o no: no se vuelve a intentar. */
+  const ultimoIntento = useRef<FormularioTuPension>(valores);
   const encabezadoResultado = useRef<HTMLHeadingElement>(null);
   const errorMotor = useRef<HTMLDivElement>(null);
 
@@ -259,24 +289,41 @@ export default function TuPension() {
   const incapacidad = valores.prestacion === 'incapacidad';
   const supervivencia = valores.prestacion === 'viudedad' || valores.prestacion === 'orfandad';
 
-  const calcular = (
-    aCalcular: FormularioTuPension = valores,
-    { silencioso = false, enfocar = !silencioso }: OpcionesCalculo = {},
-  ) => {
-    const r = calcularTuPension(aCalcular, {
-      fabricaMotor: crearMotorDelRepositorio,
-      leerReferencia: leerReferenciaDeRepositorio,
-      catalogo,
-    });
+  const resolver = useCallback(
+    (f: FormularioTuPension) =>
+      calcularTuPension(f, {
+        fabricaMotor: crearMotorDelRepositorio,
+        leerReferencia: leerReferenciaDeRepositorio,
+        catalogo,
+      }),
+    [catalogo],
+  );
+
+  const mostrar = useCallback((f: FormularioTuPension, r: RespuestaCalculo) => {
+    ultimoCalculado.current = f;
+    setRespuesta(r);
+    setAnterior(false);
+    setErroresVista({});
+    setErroresTramos([]);
+  }, []);
+
+  const verResultado = () => {
+    (encabezadoResultado.current ?? errorMotor.current)?.focus();
+  };
+
+  /** Botón «Calcular mi pensión»: enseña los errores o lleva al resultado completo. */
+  const calcular = (aCalcular: FormularioTuPension = valores) => {
+    const r = resolver(aCalcular);
+    ultimoIntento.current = aCalcular;
+    setAnuncio('');
     if (r.tipo === 'errores-formulario') {
       ultimoCalculado.current = undefined;
-      if (silencioso) {
-        setRespuesta(undefined);
-        return;
-      }
-      setRespuesta(r);
+      setRespuesta(undefined);
+      setAnterior(false);
       setErroresVista(r.errores);
       setErroresTramos(r.erroresTramos);
+      // Un error en un apartado plegado de la frase lo abre.
+      setApartado((a) => apartadoConErrores(r.errores, r.erroresTramos) ?? a);
       // El foco va al primer control con error, para el teclado y los lectores de pantalla. Si el error
       // no es de un control concreto, va al resumen de errores.
       requestAnimationFrame(() => {
@@ -288,16 +335,45 @@ export default function TuPension() {
       });
       return;
     }
-    ultimoCalculado.current = aCalcular;
-    setRespuesta(r);
-    setErroresVista({});
-    setErroresTramos([]);
-    if (enfocar) {
-      requestAnimationFrame(() => {
-        (encabezadoResultado.current ?? errorMotor.current)?.focus();
-      });
-    }
+    mostrar(aCalcular, r);
+    requestAnimationFrame(verResultado);
   };
+
+  /** Recalcula sin mover el foco ni enseñar errores: con datos incompletos deja el resultado anterior. */
+  const actualizar = useCallback(
+    (f: FormularioTuPension) => {
+      ultimoIntento.current = f;
+      const r = resolver(f);
+      if (r.tipo !== 'errores-formulario') {
+        mostrar(f, r);
+        setAnuncio(anuncioDe(r));
+        return;
+      }
+      setAnuncio('');
+      const previo = ultimoCalculado.current;
+      if (previo !== undefined && mismoCalculo(previo, f)) {
+        setAnterior(true);
+        return;
+      }
+      ultimoCalculado.current = undefined;
+      setRespuesta(undefined);
+      setAnterior(false);
+    },
+    [resolver, mostrar],
+  );
+
+  // El resultado cambia al tocar los datos. Un cambio de prestación, modalidad o régimen no espera.
+  useEffect(() => {
+    if (valores === ultimoIntento.current) return;
+    const previo = ultimoCalculado.current;
+    const espera = previo !== undefined && mismoCalculo(previo, valores) ? ESPERA_RECALCULO : 0;
+    const temporizador = window.setTimeout(() => {
+      actualizar(valores);
+    }, espera);
+    return () => {
+      window.clearTimeout(temporizador);
+    };
+  }, [valores, actualizar]);
 
   /** Aplica un enlace pegado en la misma pestaña (la página no se vuelve a montar). */
   const aplicarEnlace = useCallback(
@@ -309,8 +385,11 @@ export default function TuPension() {
       setErroresTramos([]);
       setMensajePersona(undefined);
       setPersonaCargada(e.personaCargada);
-      ultimoCalculado.current = e.ultimoCalculado;
+      ultimoIntento.current = e.valores;
+      ultimoCalculado.current = e.respuesta ? e.valores : undefined;
       setRespuesta(e.respuesta);
+      setAnterior(false);
+      setAnuncio('');
     },
     [personas, catalogo],
   );
@@ -331,36 +410,30 @@ export default function TuPension() {
     };
   }, [contextoEnlace, aplicarEnlace]);
 
-  /** Cambia de prestación: la carrera y los datos personales se conservan; el resultado y las lecturas, no. */
+  /** Cambia de prestación: la carrera y los datos personales se conservan; las lecturas, no. */
   const cambiarPrestacion = (id: IdPrestacion) => {
     if (id === valores.prestacion) return;
     setValores((v) => ({ ...v, prestacion: id, lecturas: {} }));
-    setRespuesta(undefined);
     setErroresVista({});
     setErroresTramos([]);
     setMensajePersona(undefined);
-    ultimoCalculado.current = undefined;
   };
 
-  /** Cambia la modalidad de jubilación: se conservan la carrera y los datos; el resultado, no. */
+  /** Cambia la modalidad de jubilación: se conservan la carrera y los datos. */
   const cambiarModalidad = (modalidad: ModalidadSimulada) => {
     if (modalidad === valores.modalidad) return;
     setValores((v) => conModalidad(v, modalidad));
-    setRespuesta(undefined);
     setErroresVista({});
     setMensajePersona(undefined);
-    ultimoCalculado.current = undefined;
   };
 
-  /** Cambia el régimen de la jubilación: se conservan la carrera y los datos; el resultado, no. */
+  /** Cambia el régimen de la jubilación: se conservan la carrera y los datos. */
   const cambiarRegimen = (regimen: Regimen) => {
     if (regimen === valores.regimen) return;
     setValores((v) => conRegimen(v, regimen));
-    setRespuesta(undefined);
     setErroresVista({});
     setErroresTramos([]);
     setMensajePersona(undefined);
-    ultimoCalculado.current = undefined;
   };
 
   /** Cambia datos de la parte de supervivencia y retira los errores de ese grupo. */
@@ -429,10 +502,21 @@ export default function TuPension() {
     calcular(nuevos);
   };
 
+  const elegirEjemplo = (ejemplo: EjemploParaEmpezar) => {
+    const nuevos = ejemplo.aplicar(defecto);
+    setValores(nuevos);
+    setPersonaCargada(undefined);
+    setMensajePersona(undefined);
+    setApartado(undefined);
+    actualizar(nuevos);
+  };
+
   const analisis = useMemo(
     () => (valores.tipoCarrera === 'tramos' ? analizarTramos(valores, catalogo) : undefined),
     [valores, catalogo],
   );
+
+  const linea = useMemo(() => lineaDeVida(valores, analisis), [valores, analisis]);
 
   const busquedaActual = useMemo(
     () => escribirEnlace(valores, personaCargada?.id),
@@ -444,6 +528,37 @@ export default function TuPension() {
     [valores],
   );
   const limitaciones = LIMITACIONES_MOTOR.filter((l) => l.motor === prestacion.motorLimitaciones);
+
+  const datosFormulario: FormularioProps = {
+    valores,
+    errores: erroresVista,
+    onCambio: (c) => {
+      setValores((v) => ({ ...v, ...c }));
+      // Al corregir un campo se retira su error.
+      setErroresVista((e) =>
+        Object.fromEntries(Object.entries(e).filter(([campo]) => !(campo in c))),
+      );
+    },
+    onCalcular: () => {
+      calcular();
+    },
+    fuenteBase: base.dato,
+    fuenteIpc: ipc.dato,
+    erroresTramos,
+    analisis,
+    onCambioTipoCarrera: cambiarTipoCarrera,
+    onCambioTramos: cambiarTramos,
+    catalogo: catalogoVisible,
+    personas,
+    personaCargada,
+    mensajePersona,
+    onCargarPersona: cargarPersonaEjemplo,
+    textos,
+    onCambioSv: cambiarSupervivencia,
+    avisoParejaHijos,
+    onCambioModalidad: cambiarModalidad,
+    onCambioRegimen: cambiarRegimen,
+  };
 
   return (
     <article className="contenedor pagina tp-pagina">
@@ -468,75 +583,85 @@ export default function TuPension() {
 
         <SelectorPrestacion valor={valores.prestacion} onCambio={cambiarPrestacion} />
 
-        <section className="seccion" aria-labelledby="tp-datos">
-          <h2 id="tp-datos">Tus datos y tu carrera</h2>
-          <Formulario
-            valores={valores}
-            errores={erroresVista}
-            onCambio={(c) => {
-              setValores((v) => ({ ...v, ...c }));
-              // Al corregir un campo se retira su error.
-              setErroresVista((e) =>
-                Object.fromEntries(Object.entries(e).filter(([campo]) => !(campo in c))),
-              );
-            }}
-            onCalcular={() => {
-              calcular();
-            }}
-            fuenteBase={base.dato}
-            fuenteIpc={ipc.dato}
-            erroresTramos={erroresTramos}
-            analisis={analisis}
-            onCambioTipoCarrera={cambiarTipoCarrera}
-            onCambioTramos={cambiarTramos}
-            catalogo={catalogoVisible}
-            personas={personas}
-            personaCargada={personaCargada}
-            mensajePersona={mensajePersona}
-            onCargarPersona={cargarPersonaEjemplo}
-            textos={textos}
-            onCambioSv={cambiarSupervivencia}
-            avisoParejaHijos={avisoParejaHijos}
-            onCambioModalidad={cambiarModalidad}
-            onCambioRegimen={cambiarRegimen}
+        <section className="seccion ancho-completo tp-mesa" aria-labelledby="tp-datos">
+          <div className="tp-mesa-datos">
+            <div className="tp-mesa-cabecera">
+              <h2 id="tp-datos">Tus datos y tu carrera</h2>
+              {supervivencia ? null : (
+                <button
+                  type="button"
+                  className="tp-boton-secundario"
+                  onClick={() => {
+                    setVista(vista === 'frase' ? 'formulario' : 'frase');
+                  }}
+                >
+                  {vista === 'frase' ? TEXTOS_FRASE.verFormulario : TEXTOS_FRASE.verFrase}
+                </button>
+              )}
+            </div>
+            {valores.prestacion === 'jubilacion' ? (
+              <Ejemplos ejemplos={ejemplos} onElegir={elegirEjemplo} />
+            ) : null}
+            {supervivencia || vista === 'formulario' ? (
+              <Formulario {...datosFormulario} />
+            ) : (
+              <Frase
+                {...datosFormulario}
+                apartado={apartado}
+                onApartado={setApartado}
+                baseInicial={valores.baseMensual === defecto.baseMensual}
+              />
+            )}
+            {linea ? <LineaDeVida linea={linea} esIncapacidad={incapacidad} /> : null}
+          </div>
+          <ResultadoALaVista
+            respuesta={respuesta}
+            anterior={anterior}
+            onVerCompleto={verResultado}
           />
+          <p className="visualmente-oculto" role="status">
+            {anuncio}
+          </p>
         </section>
 
-        <section className="seccion" aria-labelledby="tp-resultado-seccion">
-          <h2 id="tp-resultado-seccion" className="visualmente-oculto">
-            Resultado
-          </h2>
-          {respuesta === undefined || respuesta.tipo === 'errores-formulario' ? (
-            <p className="tp-sin-resultado">{TEXTOS.sinResultado}</p>
-          ) : respuesta.tipo === 'error-motor' ? (
-            <ErrorMotorVista error={respuesta.error} ref={errorMotor} />
-          ) : (
-            <Resultado
-              modelo={respuesta.modelo}
-              ipcUsado={respuesta.ipcUsado}
-              bases={respuesta.bases}
-              notaSinBases={
-                incapacidad
-                  ? TEXTOS_INCAPACIDAD_PROPIOS.sinGrafico
-                  : supervivencia
-                    ? TEXTOS_SUPERVIVENCIA.sinGrafico
-                    : undefined
-              }
-              modalidad={
-                respuesta.modalidad ? (
-                  <ResultadoModalidad modelo={respuesta.modalidad} />
-                ) : undefined
-              }
-              aviso={
-                <InterpretacionesAplicadas
-                  lecturas={respuesta.lecturas}
-                  {...(respuesta.modalidad ? { modalidad: respuesta.modalidad.modalidad } : {})}
-                />
-              }
-              ref={encabezadoResultado}
-            />
-          )}
-        </section>
+        {respuesta === undefined || respuesta.tipo === 'errores-formulario' ? null : (
+          <section className="seccion" aria-labelledby="tp-resultado-seccion">
+            <h2 id="tp-resultado-seccion" className="visualmente-oculto">
+              Resultado
+            </h2>
+            {anterior ? (
+              <p className="tp-resultado-anterior">{TEXTOS_FRASE.resultadoAnterior}</p>
+            ) : null}
+            {respuesta.tipo === 'error-motor' ? (
+              <ErrorMotorVista error={respuesta.error} ref={errorMotor} />
+            ) : (
+              <Resultado
+                modelo={respuesta.modelo}
+                ipcUsado={respuesta.ipcUsado}
+                bases={respuesta.bases}
+                notaSinBases={
+                  incapacidad
+                    ? TEXTOS_INCAPACIDAD_PROPIOS.sinGrafico
+                    : supervivencia
+                      ? TEXTOS_SUPERVIVENCIA.sinGrafico
+                      : undefined
+                }
+                modalidad={
+                  respuesta.modalidad ? (
+                    <ResultadoModalidad modelo={respuesta.modalidad} />
+                  ) : undefined
+                }
+                aviso={
+                  <InterpretacionesAplicadas
+                    lecturas={respuesta.lecturas}
+                    {...(respuesta.modalidad ? { modalidad: respuesta.modalidad.modalidad } : {})}
+                  />
+                }
+                ref={encabezadoResultado}
+              />
+            )}
+          </section>
+        )}
 
         <EnlaceCompartible
           enlace={enlaceCompleto(busquedaActual)}
