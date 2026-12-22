@@ -8,7 +8,8 @@ Rama `fase/ux6-calculadora`, un PR. Decisiones en `docs/DECISIONES.md` («Fase U
 1. **Frase (G2)** como vista inicial en jubilación e incapacidad, con «Ver como formulario» y vuelta.
    Viudedad y orfandad abren el formulario.
 2. **Apartados plegados (G3)**: meses sin cotizar, tramos, trabajo, opciones y qué es cada dato.
-3. **Ejemplos (G4)**: tres casos de oro de `/data/ejemplos/como-se-calcula.json`.
+3. **Ejemplos (G4)**: las carreras de tres casos de oro de `/data/ejemplos/como-se-calcula.json`,
+   calculadas con las opciones del simulador.
 4. **Resultado a la vista (G1, J5)**: al lado en ordenador, barra inferior en móvil, y cálculo automático.
 5. **Requisitos en barras (G5)** y **línea de vida (G6)**.
 6. **«Copiar enlace con mis datos» (G8)**, con aviso al copiar.

@@ -935,7 +935,7 @@
 }
 
 .tp-vista-boton:focus-visible {
-  outline-color: var(--color-ocre);
+  outline-color: var(--color-papel);
 }
 
 .tp-resultado-anterior {

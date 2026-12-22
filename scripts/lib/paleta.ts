@@ -134,12 +134,6 @@ export const PARES: readonly ParContraste[] = [
     donde: 'Cabecera de las páginas de «Cómo funciona»',
   },
   {
-    primerPlano: '--color-ocre',
-    fondo: '--color-vino',
-    uso: 'grafico',
-    donde: 'Anillo de foco en el resultado a la vista de «Calcula tu pensión»',
-  },
-  {
     primerPlano: '--color-cotizaciones',
     fondo: '--color-fondo-suave',
     uso: 'grafico',
