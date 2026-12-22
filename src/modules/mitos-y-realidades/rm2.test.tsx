@@ -112,15 +112,12 @@ describe('fase RM2: cálculos contra los datos', () => {
     const cot = ejecucion(anio, 'ingresos', '1. COTIZACIONES SOCIALES');
     const mei = ejecucion(anio, 'ingresos-cap1-cap4', 'MECANISMO DE EQUIDAD INTERGENERACIONAL');
     const cese = ejecucion(anio, 'ingresos-cap1-cap4', 'CESE ACTIVIDAD TRABAJADORES AUTÓNOMOS');
-    const atep = ejecucion(
-      anio,
-      'ingresos-cap1-cap4',
-      'ACCIDENTES TRABAJO ENFERMEDADES PROFESIONALES',
-    );
     const pensiones = ejecucion(anio, 'gastos-cap4', 'SUMA DE PENSIONES');
-    const conMinimos =
-      pensiones +
-      ejecucion(anio, 'gastos-cap4-no-contributivas', 'COMPL. A MÍNIMOS PENSIONES CONTRIBUTIVAS');
+    const minimos = ejecucion(
+      anio,
+      'gastos-cap4-no-contributivas',
+      'COMPL. A MÍNIMOS PENSIONES CONTRIBUTIVAS',
+    );
     const afiliados =
       serie('data/sistema/afiliacion-anual.json', 'media-anual-total-sistema').get(anio) ??
       Number.NaN;
@@ -129,24 +126,34 @@ describe('fase RM2: cálculos contra los datos', () => {
       Number.NaN;
     const ratio = (cotizaciones: number, gasto: number) =>
       gasto / (cotizaciones / afiliados) / pensionistas;
-    // Principal (RM2b): cotizaciones sin MEI ni cese frente a las pensiones sin complemento a mínimos.
-    expect(c.necesaria.necesaria).toBeCloseTo(ratio(cot - mei - cese, pensiones), 10);
+    // Principal (RA5b): cotizaciones sin MEI ni cese frente a todas las prestaciones que pagan
+    // (pensiones, incapacidad temporal y otras), sin cese, complemento a mínimos ni Clases Pasivas.
+    const ceseGasto = datosMitos().saldo.ceseGasto;
+    const prestaciones =
+      pensiones +
+      ejecucion(anio, 'gastos-cap4', 'SUMA DE SUBSIDIOS Y OTRAS PRESTACIONES') -
+      ceseGasto;
+    expect(c.gastoPrestaciones.total).toBeCloseTo(prestaciones, 6);
+    expect(c.necesaria.necesaria).toBeCloseTo(ratio(cot - mei - cese, prestaciones), 10);
     expect(c.cotizacionesConDerecho).toBeCloseTo(cot - mei - cese, 6);
-    // Variantes del desplegable (las de la fase RM2).
-    expect(c.necesariaTodas.necesaria).toBeCloseTo(ratio(cot, conMinimos), 10);
-    expect(c.necesariaRegimenes.necesaria).toBeCloseTo(
-      ratio(cot - atep - cese - mei, conMinimos),
+    // Variantes del desplegable: con el complemento a mínimos y, además, con el MEI y el cese.
+    expect(c.necesariaConMinimos.necesaria).toBeCloseTo(
+      ratio(cot - mei - cese, prestaciones + minimos),
       10,
     );
-    expect(c.actual).toBeCloseTo(
-      serie(
-        'data/sistema/relacion-afiliados-pensiones.json',
-        'afiliados-diciembre-por-pensionista',
-      ).get(anio) ?? Number.NaN,
+    expect(c.necesariaTodas.necesaria).toBeCloseTo(
+      ratio(cot, prestaciones + minimos + ceseGasto),
       10,
     );
-    // Variante «regímenes»: sin accidentes de trabajo, cese de actividad ni MEI, más afiliados.
-    expect(c.necesariaRegimenes.necesaria).toBeGreaterThan(c.necesariaTodas.necesaria);
+    // La ratio que hubo usa la misma media anual de afiliados: su cociente con la necesaria es la
+    // parte de las prestaciones que cubren las cotizaciones (la brecha sin Clases Pasivas).
+    expect(c.actual).toBeCloseTo(afiliados / pensionistas, 10);
+    expect(c.actual / c.necesaria.necesaria).toBeCloseTo((cot - mei - cese) / prestaciones, 10);
+    const br = datosMitos().saldo.brecha;
+    expect(c.gastoPrestaciones.total - c.cotizacionesConDerecho).toBeCloseTo(
+      br.brechaSeguridadSocial,
+      6,
+    );
   });
 
   it('brecha contributiva: Seguridad Social (ejecución) y Clases Pasivas (IGAE), contra los datos', () => {

@@ -25,6 +25,31 @@
   max-width: var(--ancho-texto);
 }
 
+/* Pausar y reanudar (fase RA5b): el mismo aspecto discreto que el botón «Fuentes». */
+.contador-pausa {
+  display: inline-flex;
+  align-items: center;
+  justify-self: start;
+  min-height: var(--objetivo-tactil);
+  padding: 0;
+  border: 0;
+  border-radius: var(--radio);
+  background: none;
+  font-family: var(--fuente-interfaz);
+  font-size: var(--texto-etiqueta);
+  line-height: var(--interlineado-etiqueta);
+  font-weight: var(--peso-semi);
+  color: var(--color-tinta-2);
+  text-decoration: underline;
+  text-decoration-thickness: var(--grosor-filete);
+  text-underline-offset: 0.18em;
+  cursor: pointer;
+}
+
+.contador-pausa:hover {
+  color: var(--color-acento);
+}
+
 .contador-partidas {
   display: grid;
   list-style: none;

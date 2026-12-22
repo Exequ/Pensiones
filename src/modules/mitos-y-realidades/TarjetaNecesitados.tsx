@@ -83,19 +83,19 @@ export function TarjetaNecesitados({ mito, indice, total }: TarjetaProps) {
             {mayoria ? 'En su mayor parte, sí.' : 'En su mayor parte, no.'} En {r.anio}, el{' '}
             {porcentaje(r.sujetasARentas.fraccion)} del gasto en pensiones (
             {millonesEuros(r.sujetasARentas.importe)}) va a las pensiones no contributivas y a los
-            complementos a mínimos, las dos partidas que exigen que las rentas de quien las cobra no
-            superen un límite. El {porcentaje(r.restoDelGasto.fraccion)} restante son pensiones
-            contributivas: las de la Seguridad Social ({porcentaje(contributivas.fraccion)}), que se
-            calculan con lo cotizado, y las de Clases Pasivas ({porcentaje(clasesPasivas.fraccion)}
-            ).
+            complementos a mínimos, las dos partidas principales que exigen rentas bajas. El{' '}
+            {porcentaje(r.restoDelGasto.fraccion)} restante son pensiones contributivas: las de la
+            Seguridad Social ({porcentaje(contributivas.fraccion)}), que se calculan con lo
+            cotizado, y las de Clases Pasivas ({porcentaje(clasesPasivas.fraccion)}
+            ). Las contributivas también redistribuyen en parte.
           </p>
           <p data-testid="mn-ejemplo">
-            Un ejemplo con el cálculo de la web (modelo {d.modelo}), con la parte de la cotización
-            imputable a la jubilación: quien cobra la pensión máxima tras una carrera completa
-            recibe a lo largo de su vida {euros(hombre.noCotizado)} (hombre) o{' '}
-            {euros(mujer.noCotizado)} (mujer) de dinero no cotizado, en valor actual al {descuento}{' '}
-            real. Una pensión no contributiva vale {euros(hombre.pncValorActual)} y{' '}
-            {euros(mujer.pncValorActual)}.
+            Un ejemplo con el cálculo de la web (modelo {d.modelo}): quien cobra la pensión máxima
+            tras una carrera completa recibe a lo largo de su vida {euros(hombre.noCotizado)}{' '}
+            (hombre) o {euros(mujer.noCotizado)} (mujer) de dinero no cotizado, en valor actual al{' '}
+            {descuento} real; la cifra depende de la parte de la cotización que se atribuye a la
+            jubilación, la única que se cuenta aquí. Una pensión no contributiva vale{' '}
+            {euros(hombre.pncValorActual)} y {euros(mujer.pncValorActual)}.
           </p>
           <p className="mito-enlace-destacado">
             <InternalLink pagina={RUTA_COBRADO} destino={APARTADOS.noCotizado.destino}>
@@ -103,9 +103,9 @@ export function TarjetaNecesitados({ mito, indice, total }: TarjetaProps) {
             </InternalLink>
           </p>
           <p data-testid="mn-redistribucion">
-            Tres piezas redistribuyen: las pensiones mínimas, que suben con un complemento las
-            pensiones bajas; las pensiones no contributivas, que no exigen haber cotizado; y el tope
-            de la pensión máxima, que limita la pensión de quien más cotiza.
+            Entre las piezas que redistribuyen están las pensiones mínimas, que suben con un
+            complemento las pensiones bajas; las pensiones no contributivas, que no exigen haber
+            cotizado; y el tope de la pensión máxima, que limita la pensión de quien más cotiza.
           </p>
         </>
       }
@@ -136,11 +136,12 @@ export function TarjetaNecesitados({ mito, indice, total }: TarjetaProps) {
       <ComoLeerlo>
         <p>
           Cada fila es lo que se pagó en pensiones de esa clase durante el año; la última suma las
-          cuatro. El complemento a mínimos y las pensiones no contributivas son las clases que
-          exigen rentas por debajo de un límite; las otras dos no lo exigen. El ejemplo de arriba
-          compara dos valores actuales a la fecha de jubilación, al {descuento} real, de una persona
-          tipo de {d.cohorte}: lo que cobra por encima de lo que cotizó, y el valor de una pensión
-          no contributiva sin haber cotizado nada.
+          cuatro. El complemento a mínimos y las pensiones no contributivas son las partidas
+          principales que exigen rentas por debajo de un límite; dentro de las contributivas también
+          lo piden algunas, como la viudedad con porcentaje aumentado y la de favor de familiares.
+          El ejemplo de arriba compara dos valores actuales a la fecha de jubilación, al {descuento}{' '}
+          real, de una persona tipo de {d.cohorte}: lo que cobra por encima de lo que cotizó, y el
+          valor de una pensión no contributiva sin haber cotizado nada.
         </p>
       </ComoLeerlo>
     </Afirmacion>

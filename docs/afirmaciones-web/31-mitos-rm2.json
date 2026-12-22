@@ -228,13 +228,12 @@
     },
     {
       "id": "web-mitos-rm2-cotizantes-necesaria",
-      "texto": "Para que las cotizaciones que dan derecho a pensión pagaran todo el gasto en pensiones contributivas, en 2025 harían falta 2,44 afiliados por pensionista, frente a los 2,31 que hay (cálculo de la web: pensiones contributivas de la Seguridad Social sin el complemento a mínimos, 182.514 millones de euros, entre la cotización anual media por afiliado sin MEI ni cese de actividad, 7.926 euros, y entre los 9.438.579 pensionistas de diciembre; las cotizaciones de accidentes de trabajo se cuentan porque el gasto incluye las pensiones derivadas de esas contingencias). Con todas las cotizaciones sociales y el gasto con el complemento a mínimos harían falta 2,48; con solo las cotizaciones de los regímenes (sin accidentes de trabajo, cese de actividad ni MEI) y el mismo gasto, 2,76.",
-      "ubicacion": "Página «Mitos y realidades»: afirmación 3 (cotizantes por pensionista), conclusión y desplegable «Cómo se calcula» (fases RM2 y RM2b)",
+      "texto": "Para que las cotizaciones que dan derecho a prestaciones pagaran todas las prestaciones contributivas de la Seguridad Social (pensiones, incapacidad temporal y otras, sin Clases Pasivas), en 2025 habrían hecho falta 2,76 afiliados por pensionista; hubo 2,29, con la media anual de afiliados (cálculo de la web: prestaciones, 206.310 millones de euros, entre la cotización anual media por afiliado sin MEI ni cese de actividad, 7.926 euros, y entre los 9.438.579 pensionistas de diciembre). Las cotizaciones cubren así el 83,1 % de ese gasto. Si pagaran además el complemento a mínimos harían falta 2,87; con todas las cotizaciones sociales frente a ese gasto con el complemento a mínimos y la prestación por cese de actividad, 2,79.",
+      "ubicacion": "Página «Mitos y realidades»: afirmación 3 (cotizantes por pensionista), conclusión y desplegable «Cómo se calcula» (fases RM2, RM2b y RA5b)",
       "datos": [
         "sistema/deficit-presupuestario-seguridad-social.json#obligaciones-no-financieras",
         "sistema/afiliacion-anual.json#media-anual-total-sistema",
         "sistema/pensionistas-pensiones-historico.json#pensionistas",
-        "sistema/relacion-afiliados-pensiones.json#afiliados-diciembre-por-pensionista",
         "normativa/trlgss-financiacion.json#naturaleza-no-contributiva-minimos"
       ],
       "fuentes": [
@@ -264,11 +263,11 @@
           "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2015-11724"
         }
       ],
-      "fetchedAt": "2026-12-11",
+      "fetchedAt": "2026-12-22",
       "estado": "verificada",
-      "revisionActuarial": "pendiente",
-      "preguntaActuarial": "La ratio necesaria principal usa las cotizaciones sociales del presupuesto sin MEI ni cese de actividad (con accidentes de trabajo) y el gasto en pensiones contributivas sin el complemento a mínimos; esas cotizaciones financian también la incapacidad temporal y otras prestaciones contributivas. ¿Es la referencia adecuada, o habría que usar solo la parte del tipo de contingencias comunes imputable a la jubilación y la incapacidad?",
-      "notas": "Cálculo de la web (src/engine/financiacion-calculos.ts, ratioNecesaria). Fase RM2b: la cifra principal pasa de 2,48 (todas las cotizaciones y gasto con complemento a mínimos) a 2,44; 2,48 y 2,76 quedan como variantes en el desplegable. La variante con la parte imputable a la jubilación de M7 no se usa: M7 da esa parte para personas tipo, no para el conjunto de los afiliados (docs/DECISIONES.md, fase RM2). Cotizaciones y gasto: filas de data/sistema/presupuesto-ss-ejecucion.csv (tabla sin identificadores de elemento); se referencia la serie de obligaciones no financieras de la misma fuente."
+      "revisionActuarial": "revisada",
+      "notas": "Cálculo de la web (src/engine/financiacion-calculos.ts, ratioNecesaria). Fase RA5b: el gasto pasa de solo pensiones (2,44) a todas las prestaciones que pagan esas cotizaciones: pensiones (182.514), incapacidad temporal (18.385) y resto sin cese de actividad (5.411 millones de euros); la ratio existente pasa de la de diciembre (2,31) a la media anual de afiliados (2,29), y 2,29 ÷ 2,76 = 171.480 ÷ 206.310. La variante de solo regímenes se retira: la ejecución no separa las pensiones derivadas de accidentes de trabajo y enfermedades profesionales y no permite poner las mismas prestaciones en los dos lados (docs/DECISIONES.md, fase RA5b). Cotizaciones y gasto: filas de data/sistema/presupuesto-ss-ejecucion.csv (tabla sin identificadores de elemento); se referencia la serie de obligaciones no financieras de la misma fuente.",
+      "respuestaActuarial": "Consulta del 22-12-2026, punto 6. Las mismas prestaciones en los dos lados y la misma media anual de afiliados en la ratio existente y en la necesaria"
     },
     {
       "id": "web-mitos-rm2-deficit-cotizaciones-gasto",

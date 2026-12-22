@@ -2119,10 +2119,66 @@ Criterio común con la fase RF1 (decisiones del usuario del 17 y del 21-12-2026)
   mismo cálculo del contador (cambia solo al elegir el otro periodo). Así quien usa lector de pantalla
   recibe la cifra sin que se le anuncie continuamente.
 - **Pausa del contador.** WCAG 2.2.2 pide un mecanismo para pausar o esconder lo que se actualiza solo.
-  No se añade un botón porque cambia lo visible de la portada; queda como decisión del autor.
+  No se añade un botón porque cambia lo visible de la portada; queda como decisión del autor. (Resuelto en
+  la fase RA5b: el autor lo pide y se añade.)
 - **Errores de grupos de opciones.** Un botón de opción no admite `aria-invalid`: las opciones leen el
   error con `aria-describedby` y llevan `data-no-valido`, que usa la página para mover el foco.
 - **Nombres de desplegables repetidos.** Solo los de los gráficos añaden el título al nombre accesible
   (empieza por el texto visible). Los «Más detalle» no se cambian.
 - **Zonas de toque de la portada.** Pasan de 24 a 44 px (regla del proyecto) con un pseudoelemento, sin
   cambiar maquetación ni contorno de foco.
+
+## Fase RA5b (22-12-2026): modelos M4 v1.1 y M5 v2.1, y textos de la respuesta actuarial
+
+Encargo de Sergio del 22-12-2026. Respuestas en `docs/consulta-modelos/RESPUESTA_2026-12-22.md` y
+`docs/consulta-actuarial/RESPUESTA_2026-12-22.md`. Donde el encargo y las respuestas difieren, manda el
+encargo: se mantienen el titular y la entradilla de la portada, «dinero no cotizado», «En promedio, sí» y
+«En su mayor parte, no».
+
+### Modelos
+
+- **Cuarta cifra de la portada: saldo contributivo.** El aumento es el de `saldo_contributivo_pct_pib`
+  (5,34 puntos) y no el de «cotizaciones menos pensiones» (5,20). El nivel de los dos años solo aparece en
+  «Hipótesis de la proyección», donde se dice que no se suma a la primera cifra, que incluye Clases Pasivas.
+- **Proyecciones.** El saldo contributivo es la primera medida en el gráfico y en la tabla de definiciones, y
+  se añade como columna en las tablas de escenarios y de sensibilidades. «Cotizaciones menos pensiones» solo
+  se dibuja en porcentaje del PIB, junto al balance del Ageing Report, que es para lo que queda.
+- **Saldo contributivo observado: 2020 a 2025.** Los ejercicios 2017 a 2019 no dan aparte el gasto en cese de
+  actividad, así que no se puede quitar de los dos lados. El de 2025 coincide con la fila observada de M4 y
+  con la parte de la Seguridad Social de la brecha contributiva (lo comprueba un test).
+- **LEEME propio de `m4_financiero.csv`.** M4 v1.1 se ejecutó después que M1 a M3: el LEEME general de
+  `data-raw/modelos-salidas` sigue valiendo para esas tres salidas y no se toca.
+- **Rutas del repositorio en la descripción de la fila observada.** El script de M4 las quita: la web muestra
+  ese texto y antes se quitaban a mano en el JSON.
+
+### Textos
+
+- **Ratio necesaria.** Gasto: pensiones, incapacidad temporal y resto de prestaciones contributivas, sin cese
+  de actividad, complemento a mínimos ni Clases Pasivas (206.310 millones de euros); cotizaciones: las que
+  las pagan (171.480). Resultado: 2,76 afiliados necesarios. La ratio que hubo usa la misma media anual de
+  afiliados (2,29) en vez de la de diciembre (2,31), que sigue en la primera frase de la tarjeta y en el
+  gráfico.
+- **Variantes de la ratio.** Quedan dos, con las prestaciones nuevas: si las mismas cotizaciones pagaran
+  además el complemento a mínimos (2,87) y con todas las cotizaciones frente a ese gasto más el cese de
+  actividad (2,79). **Se retira la de solo regímenes**: quita la cotización de accidentes de trabajo, pero la
+  ejecución no separa las pensiones derivadas de esas contingencias, así que no puede llevar las mismas
+  prestaciones en los dos lados.
+- **«En promedio, sí».** El promedio se apoya en Devesa et al. (2025), que usa 10.498 altas reales, con el
+  cociente de un solo descuento (1,44 al 2,24 %) y no con el de dos (1,61). M7 va después, como cálculo de
+  personas tipo. En el desplegable, el dato con complementos a mínimos pasa a ser también el de un solo
+  descuento (1,54), para que los dos se comparen. En «Cobrado frente a cotizado» siguen las dos versiones.
+- **La condición va en frase aparte** tras «En promedio, sí.», para no cambiar el veredicto.
+- **Rentas en las contributivas.** El desplegable nombra la viudedad con porcentaje aumentado y la pensión en
+  favor de familiares como prestaciones que también piden rentas bajas (Decreto 3158/1966, art. 31.2, y Orden
+  de 13/02/1967, art. 22.1; textos ya en `data/parametros/supervivencia-reglas.json`).
+- **STC 134/1987.** El antecedente 1 recoge la frase como argumento de la Magistratura de Trabajo núm. 18 de
+  Madrid (cuestión 545/1985). Se corrige el LEEME; la web no la cita, porque no es doctrina del Tribunal.
+- **Formato de la respuesta.** `respuestaActuarial` admite «Consulta del 22-12-2026, punto N».
+
+### Botón de pausa del contador
+
+- «Pausar el contador» y «Reanudar el contador», un botón nativo con el aspecto del de «Fuentes», entre la
+  entrada y las partidas. Congela el instante de las cifras y del gráfico; al reanudar salta al valor del
+  reloj sin animar. No se guarda: al recargar, el contador vuelve a estar en marcha.
+- Las pruebas con reloj fijo pasan del 15 al 28 de diciembre de 2026, porque el esquema rechaza datos
+  descargados después de la fecha del reloj y M4 es del día 22.

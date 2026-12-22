@@ -73,6 +73,7 @@ describe('tablaSensibilidades', () => {
       const gasto = columna(filas, 'gasto_pensiones_pct_pib', ultimo);
       const saldo = columna(filas, 'saldo_no_financiero_pct_pib', ultimo);
       expect(f.gasto).toBe(gasto);
+      expect(f.saldoContributivo).toBe(columna(filas, 'saldo_contributivo_pct_pib', ultimo));
       expect(f.saldo).toBe(saldo);
       expect(f.gastoDiferencia).toBeCloseTo(gasto - base.gasto, 12);
       expect(f.saldoDiferencia).toBeCloseTo(saldo - base.saldo, 12);
@@ -88,7 +89,7 @@ describe('tabla «Sensibilidades» del bloque financiero', () => {
   it('es una tabla con cabeceras y una fila por caso más la del base, en el orden del LEEME', () => {
     pintar();
     const tabla = tablaDe(ultimo);
-    expect(within(tabla).getAllByRole('columnheader')).toHaveLength(5);
+    expect(within(tabla).getAllByRole('columnheader')).toHaveLength(6);
     const filas = filasDe(tabla);
     expect(filas).toHaveLength(s.casos.length + 1);
     expect(celdas(filas[0]!)[0]).toMatch(/^Ninguna: es el caso base/);
@@ -117,8 +118,9 @@ describe('tabla «Sensibilidades» del bloque financiero', () => {
     const t = tablaSensibilidades(d, ultimo);
     const filas = filasDe(tablaDe(ultimo));
     t.filas.forEach((f, i) => {
-      const [, gasto, gastoDif, saldo, saldoDif] = celdas(filas[i]!);
+      const [, gasto, gastoDif, contributivo, saldo, saldoDif] = celdas(filas[i]!);
       expect(gasto).toBe(f2(f.gasto));
+      expect(contributivo).toBe(f2(f.saldoContributivo));
       expect(saldo).toBe(f2(f.saldo));
       expect(gastoDif).toBe(f.gastoDiferencia === null ? '—' : f2(f.gastoDiferencia));
       expect(saldoDif).toBe(f.saldoDiferencia === null ? '—' : f2(f.saldoDiferencia));
@@ -205,7 +207,8 @@ describe('selector de año', () => {
     const t = tablaSensibilidades(d, otro);
     t.filas.forEach((f, i) => {
       expect(celdas(filas[i]!)[1]).toBe(f2(f.gasto));
-      expect(celdas(filas[i]!)[3]).toBe(f2(f.saldo));
+      expect(celdas(filas[i]!)[3]).toBe(f2(f.saldoContributivo));
+      expect(celdas(filas[i]!)[4]).toBe(f2(f.saldo));
     });
     const avisos = [...container.querySelectorAll('[aria-live="polite"]')].map(
       (a) => a.textContent,

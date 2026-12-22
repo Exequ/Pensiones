@@ -45,12 +45,12 @@
           "url": "https://github.com/Exequ/Pensiones/blob/15651e83ec29111cffee572346a9c746ee1e57e0/modelos/m3/m3_pensiones.py"
         },
         {
-          "title": "M4 · Modelo financiero del sistema (v1): código del modelo en el repositorio y salidas de su ejecución",
+          "title": "M4 · Modelo financiero del sistema (v1.1): código del modelo en el repositorio y salidas de su ejecución",
           "publisher": "Elaboración propia: modelo de proyección",
-          "url": "https://github.com/Exequ/Pensiones/blob/15651e83ec29111cffee572346a9c746ee1e57e0/modelos/m4/m4_financiero.py"
+          "url": "https://github.com/Exequ/Pensiones/blob/53f1a3547569679b6cb5e88664f1766ead66289c/modelos/m4/m4_financiero.py"
         }
       ],
-      "fetchedAt": "2026-11-17",
+      "fetchedAt": "2026-12-22",
       "estado": "verificada",
       "revisionActuarial": "no-requiere",
       "notas": "Metadatos de los ficheros de data/proyecciones (campos naturaleza, escenario.legislacion, fetchedAt y confidence), comprobados por scripts/metodologia-fase.test.ts. No requiere revisión actuarial: describe el estado de los ficheros, no una regla de cálculo."
@@ -82,12 +82,12 @@
           "url": "https://github.com/Exequ/Pensiones/blob/15651e83ec29111cffee572346a9c746ee1e57e0/modelos/m3/m3_pensiones.py"
         },
         {
-          "title": "M4 · Modelo financiero del sistema (v1): código del modelo en el repositorio y salidas de su ejecución",
+          "title": "M4 · Modelo financiero del sistema (v1.1): código del modelo en el repositorio y salidas de su ejecución",
           "publisher": "Elaboración propia: modelo de proyección",
-          "url": "https://github.com/Exequ/Pensiones/blob/15651e83ec29111cffee572346a9c746ee1e57e0/modelos/m4/m4_financiero.py"
+          "url": "https://github.com/Exequ/Pensiones/blob/53f1a3547569679b6cb5e88664f1766ead66289c/modelos/m4/m4_financiero.py"
         }
       ],
-      "fetchedAt": "2026-11-17",
+      "fetchedAt": "2026-12-22",
       "estado": "pendiente",
       "revisionActuarial": "revisada",
       "notas": "Criterio de la cuarta revisión actuarial (punto 1), escrito en docs/DECISIONES.md («Criterio de confianza en tres conceptos»). M4 pasa de media a baja: su contraste con el Ageing Report 2024 no tiene una tolerancia escrita y usa salidas de M2 (docs/AUDITORIA_CONFIANZA.md).",

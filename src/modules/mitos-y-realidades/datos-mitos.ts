@@ -76,6 +76,7 @@ export type { CifraSuelta };
 import {
   AGEING,
   CONCEPTOS_COTIZACION,
+  CONCEPTOS_GASTO_BRECHA,
   ESADE,
   TRLGSS_FINANCIACION,
   CONTRASTE_MITOS,
@@ -216,6 +217,7 @@ export const datosMitos = memorizar(() => {
     datosReparto,
     datoFila,
     LUGAR_COTIZACIONES,
+    LUGAR_GASTOS,
   } = b;
   const fondoUltimo = filasFondo.find((f) => f.anio === ULTIMO_EJERCICIO);
   const datosRestoBrecha: readonly Dato[] = [...b.datosRestoBrecha, hucha.flujos.dato];
@@ -232,9 +234,11 @@ export const datosMitos = memorizar(() => {
   };
   const datosEsade: readonly Dato[] = Object.values(esadeCifras).map((c) => c.dato);
 
-  // 3 (bis). Fase RM2 y RM2b: afiliados por pensionista necesarios para que las cotizaciones cubran
-  // el gasto en pensiones contributivas. Principal (RM2b): cotizaciones que dan derecho a prestaciones
-  // (sin MEI ni cese de actividad) frente a las pensiones contributivas sin complemento a mínimos.
+  // 3 (bis). Fases RM2, RM2b y RA5b: afiliados por pensionista necesarios para que las cotizaciones
+  // cubran las prestaciones que pagan. Principal: cotizaciones que dan derecho a prestaciones (sin MEI ni
+  // cese de actividad) frente a todas las prestaciones contributivas de la Seguridad Social (pensiones,
+  // incapacidad temporal y otras, sin cese ni Clases Pasivas). La ratio existente y la necesaria usan la
+  // misma media anual de afiliados, así que su cociente es la parte del gasto que cubren las cotizaciones.
   const afiliadosMedios = cotizantes.afiliados.mediaAnualTotal.puntos;
   const pensionistas = cotizantes.pensionistas.puntos;
   const anioRatio = ultimoAnioComun(
@@ -242,25 +246,31 @@ export const datosMitos = memorizar(() => {
     gastoConComplemento,
     afiliadosMedios,
     pensionistas,
-    cotizantes.relacion.porPensionistaDiciembre.puntos,
   );
   if (anioRatio !== ULTIMO_EJERCICIO) {
     throw new Error('La ratio necesaria exige los datos del último ejercicio de la ejecución');
   }
-  const entradaRatio = (cotizacionesAnio: number, gastoAnio: readonly PuntoAnual[]) =>
+  const entradaRatio = (cotizacionesAnio: number, gasto: number) =>
     ratioNecesaria({
       anio: anioRatio,
       cotizaciones: cotizacionesAnio,
-      gasto: valorEn(gastoAnio, anioRatio) ?? Number.NaN,
+      gasto,
       afiliadosMedios: valorEn(afiliadosMedios, anioRatio) ?? Number.NaN,
       pensionistas: valorEn(pensionistas, anioRatio) ?? Number.NaN,
     });
   const cotizacionesRatio = valorEn(cotizacionesSociales, anioRatio) ?? Number.NaN;
-  const necesaria = entradaRatio(brecha.cotizacionesConDerecho, hucha.gastoEjecucion.puntos);
-  const necesariaTodas = entradaRatio(cotizacionesRatio, gastoConComplemento);
-  const necesariaRegimenes = entradaRatio(
-    cotizacionesRatio - atepUltimo - ceseUltimo - meiUltimo,
-    gastoConComplemento,
+  const gastoPrestaciones =
+    brecha.pensionesSeguridadSocial + brecha.incapacidadTemporal + brecha.restoPrestaciones;
+  const necesaria = entradaRatio(brecha.cotizacionesConDerecho, gastoPrestaciones);
+  // Variantes: con el complemento a mínimos en el gasto; y, además, con el MEI y el cese de actividad en
+  // las cotizaciones y la prestación por cese en el gasto.
+  const necesariaConMinimos = entradaRatio(
+    brecha.cotizacionesConDerecho,
+    gastoPrestaciones + complementoUltimo,
+  );
+  const necesariaTodas = entradaRatio(
+    cotizacionesRatio,
+    gastoPrestaciones + complementoUltimo + ceseGasto,
   );
 
   // 2. Financiación: cotizaciones y transferencias sobre los ingresos no financieros.
@@ -420,8 +430,17 @@ export const datosMitos = memorizar(() => {
       apoyoAgeing: cargarSerie(ageing, AGEING.apoyo),
       necesaria,
       necesariaTodas,
-      necesariaRegimenes,
-      actual: valorEn(cotizantes.relacion.porPensionistaDiciembre.puntos, anioRatio) ?? Number.NaN,
+      necesariaConMinimos,
+      /** Afiliados por pensionista del mismo año, con la media anual de afiliados. */
+      actual: necesaria.existente,
+      gastoPrestaciones: {
+        total: gastoPrestaciones,
+        pensiones: brecha.pensionesSeguridadSocial,
+        incapacidadTemporal: brecha.incapacidadTemporal,
+        resto: brecha.restoPrestaciones,
+        complementoMinimos: complementoUltimo,
+        ceseActividad: ceseGasto,
+      },
       cotizacionesTotales: cotizacionesRatio,
       cotizacionesConDerecho: brecha.cotizacionesConDerecho,
       cotizacionesExcluidas: { accidentes: atepUltimo, ceseActividad: ceseUltimo, mei: meiUltimo },
@@ -431,11 +450,13 @@ export const datosMitos = memorizar(() => {
         datoFila(CONCEPTOS_COTIZACION.ceseActividad, LUGAR_COTIZACIONES),
         datoFila(CONCEPTOS_COTIZACION.accidentes, LUGAR_COTIZACIONES),
         hucha.gastoEjecucion.dato,
+        datoFila(CONCEPTOS_GASTO_BRECHA.incapacidadTemporal, LUGAR_GASTOS),
+        datoFila(CONCEPTOS_GASTO_BRECHA.subsidiosYOtras, LUGAR_GASTOS),
+        ...CONCEPTOS_GASTO_BRECHA.ceseActividad.map((c) => datoFila(c, LUGAR_GASTOS)),
         hucha.complementoMinimos.dato,
         cifra(trlgssFinanciacion, TRLGSS_FINANCIACION.minimos).dato,
         cotizantes.afiliados.mediaAnualTotal.dato,
         cotizantes.pensionistas.dato,
-        cotizantes.relacion.porPensionistaDiciembre.dato,
       ] as readonly Dato[],
       dependenciaAgeing: cargarSerie(ageing, AGEING.dependenciaMayores),
     },

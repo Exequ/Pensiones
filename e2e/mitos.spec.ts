@@ -195,11 +195,11 @@ test.describe('página «Mitos y realidades»', () => {
     await page.keyboard.press('Enter');
     await expect(plegable).toHaveAttribute('open', '');
     await expect(plegable.locator('p').first()).toBeVisible();
-    // Fase RM2b: las dos delimitaciones anteriores, como variantes.
+    // Fases RM2b y RA5b: dos variantes de la delimitación.
     await expect(plegable.locator('li')).toHaveCount(2);
     await expect(
       page.locator('#menos-cotizantes-por-pensionista .mito-resumen > p').nth(1),
-    ).toContainText('cotizaciones que dan derecho a pensión');
+    ).toContainText('pagaran todas las prestaciones contributivas de la Seguridad Social');
     expect(await axe(page, '#menos-cotizantes-por-pensionista .mito-resumen')).toEqual([]);
   });
 

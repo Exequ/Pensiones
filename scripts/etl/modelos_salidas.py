@@ -384,6 +384,8 @@ def leer_leeme_escenarios():
 
     comunes = bloque('En los cinco, el resto de palancas', '\nLA FILA DE 2025')
     fila = bloque('LA FILA DE 2025', '\nEJECUCIÓN')
+    # La web muestra este texto: sin las rutas de los ficheros del repositorio que cita el LEEME.
+    fila = [re.sub(r'(; data/[^\s;)]+(?=\))| \(data/[^\s)]+\))', '', l) for l in fila]
     # La primera línea del bloque de 2025 es la advertencia general; las demás describen cada magnitud.
     return {
         **ejecucion, 'escenarios': escenarios,

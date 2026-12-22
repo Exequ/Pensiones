@@ -617,3 +617,10 @@ Además: las fichas de «Reformas» de las Leyes 26/1985, 24/1997 y 23/2013 y de
 - **Jubilaciones de autónomos anteriores a 2022**: el art. 318.d tenía otras remisiones; no se calculan.
 - **Bases mínimas propias** (venta ambulante, artistas, familiares colaboradores, socios de sociedades): no están en los datos; la web usa la más baja con carácter general.
 - **Base garantizada de la disposición transitoria cuarta del Real Decreto-ley 13/2022** (https://www.boe.es/buscar/doc.php?id=BOE-A-2022-12482): las cifras están en `data/parametros/reta-jubilacion-reglas.json`, pero el motor no la aplica porque depende de los rendimientos de cada año; la web pide escribir esa base.
+
+## Fase RA5b (2026-12-22): límites del saldo contributivo de M4
+
+- **Cuota de solidaridad** de los salarios por encima de la base máxima: ya está en la ley y sube hasta 2045, pero M4 no la proyecta porque falta la distribución de esos salarios. Con ella, el aumento de 5,34 puntos del PIB sería menor.
+- **Incapacidad temporal y demás prestaciones contributivas**: M4 las mantiene en el mismo porcentaje del PIB que en 2025. La incapacidad temporal pasó del 6,5 % de las cotizaciones en 2018 al 10,4 % en 2025 (`docs/modelos/M4_descripcion.md`); si sigue creciendo más que el PIB, el aumento sería mayor. Falta una proyección.
+- **Clases Pasivas**: M4 no las proyecta. El aumento no se suma a la brecha total de la portada, que sí las incluye.
+- **Pensiones derivadas de accidentes de trabajo y enfermedades profesionales**: la ejecución del presupuesto (https://www.seg-social.es/wps/portal/wss/internet/InformacionEconomicoFinanciera/393/394) no las separa. Sin ese dato no se puede calcular la ratio necesaria con solo las cotizaciones de los regímenes y las mismas prestaciones en los dos lados.

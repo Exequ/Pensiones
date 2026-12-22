@@ -98,6 +98,8 @@ describe('ratioNecesaria', () => {
     expect(r.cotizacionPorAfiliado).toBeCloseTo(8000, 9);
     expect(r.afiliadosNecesarios).toBeCloseTo(25_000_000, 3);
     expect(r.necesaria).toBeCloseTo(2.5, 12);
+    // La existente usa los mismos afiliados: su cociente con la necesaria es lo que cubren las cotizaciones.
+    expect(r.existente / r.necesaria).toBeCloseTo(160_000 / 200_000, 12);
   });
   it('rechaza denominadores nulos', () => {
     expect(() =>

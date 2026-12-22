@@ -45,16 +45,17 @@ export function EnlaceFinanciero({ origen }: { origen: Origen }) {
             <Link to={RUTA_PROYECCIONES} state={{ ancla: ANCLA_FINANCIERO }}>
               «Proyecciones»
             </Link>
-            , en su bloque «Sistema financiero», muestra tres medidas de saldo de un modelo propio y
-            el gasto en pensiones sobre el PIB: no son idénticas a las de esta página.
+            , en su bloque «Sistema financiero», muestra el saldo contributivo y otras medidas de un
+            modelo propio y el gasto en pensiones sobre el PIB: no son idénticas a las de esta
+            página.
           </p>
           <Collapsible titulo="Más detalle">
             <TextoDividido>
               Los saldos de esta página se calculan con las definiciones de sus fuentes (saldo
               presupuestario no financiero y necesidad de financiación en términos del sistema
-              europeo de cuentas). Las del modelo son cotizaciones menos pensiones, saldo sin
-              transferencias y saldo no financiero, y usan un PIB aproximado, distinto del del INE,
-              en la parte proyectada.
+              europeo de cuentas). Las del modelo son saldo contributivo, saldo sin transferencias,
+              saldo no financiero y cotizaciones menos pensiones, y usan un PIB aproximado, distinto
+              del del INE, en la parte proyectada.
             </TextoDividido>
           </Collapsible>
         </>

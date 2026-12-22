@@ -13,7 +13,7 @@ export const ESCENARIO_BASE_M4 = 'base';
 export const COLUMNAS_M4 = {
   escenario: 'escenario',
   anio: 'anio',
-  saldoCotizacionesPensionesPctPib: 'saldo_cot_pens_pct_pib',
+  saldoContributivoPctPib: 'saldo_contributivo_pct_pib',
 } as const;
 
 /** Citas de `data/normativa/constitucion-pensiones.json`. */

@@ -29,15 +29,15 @@ const OPCIONES_UNIDAD = [
 ] as const;
 
 /**
- * Definiciones de las tres medidas de saldo del modelo, tomadas de su descripción: «Saldo = ingresos −
- * gasto en pensiones − resto de gastos» (saldo no financiero), «cotizaciones − pensiones» y el saldo
- * sin transferencias (cotizaciones − pensiones − resto de gastos), que la descripción define.
+ * Definiciones de las cuatro medidas de saldo del modelo, tomadas de su descripción. La primera es el
+ * saldo contributivo, que compara lo mismo en los dos lados; «cotizaciones − pensiones» queda para el
+ * contraste con el Ageing Report.
  */
 const DEFINICIONES_SALDO = [
   {
-    medida: 'Cotizaciones menos pensiones',
+    medida: 'Saldo contributivo',
     definicion:
-      'Cotizaciones (incluido el MEI) menos el gasto en pensiones contributivas. La descripción del modelo la compara con el balance del sistema de pensiones del Ageing Report.',
+      'Cotizaciones que dan derecho a prestaciones menos todas las prestaciones contributivas que pagan: pensiones, incapacidad temporal, nacimiento y cuidado de menor y otras. Sin el MEI, que va al Fondo de Reserva, y sin el cese de actividad de los autónomos en ninguno de los dos lados. No incluye Clases Pasivas.',
   },
   {
     medida: 'Saldo sin transferencias',
@@ -49,9 +49,16 @@ const DEFINICIONES_SALDO = [
     definicion:
       'Ingresos (cotizaciones, transferencias del Estado y otros ingresos) menos el gasto en pensiones menos el resto de gastos: bajas por enfermedad, maternidad, complementos a mínimos, pensiones no contributivas, Ingreso Mínimo Vital, personal y otros.',
   },
+  {
+    medida: 'Cotizaciones menos pensiones',
+    definicion:
+      'Cotizaciones (incluido el MEI) menos el gasto en pensiones contributivas. Se usa para el contraste con el balance del sistema de pensiones del Ageing Report.',
+  },
 ] as const;
 
-/** Gráficos c y d: cotizaciones, MEI y gasto en pensiones; y las tres medidas de saldo. */
+const porcentajePib = (v: number): string => formatearPorcentaje(v / 100, { decimales: 2 });
+
+/** Gráficos c y d: cotizaciones, MEI y gasto en pensiones; y las medidas de saldo. */
 export function FinancieroSaldos({ d }: { d: DatosFinanciero }) {
   const [unidad, setUnidad] = useState<UnidadImporte>('euros');
   const enPib = unidad === 'pib';
@@ -70,7 +77,9 @@ export function FinancieroSaldos({ d }: { d: DatosFinanciero }) {
   };
 
   const ultimoAnio = ultimo?.anio;
-  const saldoFinal = valorEn(columnaM4(d, COL4.saldoNoFinancieroPctPib), ultimoAnio ?? 0);
+  const saldoFinal = valorEn(columnaM4(d, COL4.saldoContributivoPctPib), ultimoAnio ?? 0);
+  const { anio: anioObservado, valores: observados } = d.filaObservada;
+  const saldoObservado = observados[COL4.saldoContributivoPctPib];
   const filasSaldo = DEFINICIONES_SALDO.map((s) => ({ ...s }));
 
   return (
@@ -119,10 +128,11 @@ export function FinancieroSaldos({ d }: { d: DatosFinanciero }) {
         </p>
       )}
 
-      <h3 id="proy-fin-saldos">Saldos: tres medidas</h3>
+      <h3 id="proy-fin-saldos">Saldo contributivo y otras medidas</h3>
       <p>
-        El modelo ofrece tres medidas de saldo que se diferencian en qué ingresos y qué gastos
-        incluyen. Se muestran en euros o en porcentaje del PIB.
+        El saldo contributivo compara las cotizaciones que dan derecho a prestaciones con todas las
+        prestaciones contributivas de la Seguridad Social que pagan. Las otras medidas cambian qué
+        ingresos y qué gastos entran.
       </p>
       <div className="proy-controles">
         <SegmentedPills
@@ -140,8 +150,8 @@ export function FinancieroSaldos({ d }: { d: DatosFinanciero }) {
         )}
         descripcion={
           enPib
-            ? 'Tres medidas de saldo del modelo y su equivalente observado, divididas por el PIB: el del INE en lo observado y el aproximado del modelo en lo proyectado. Se añade el balance del sistema de pensiones del Ageing Report, que es una proyección publicada. Unidad: porcentaje del PIB.'
-            : 'Tres medidas de saldo del modelo y su equivalente calculado con la ejecución del presupuesto en lo observado. Unidad: miles de millones de euros corrientes.'
+            ? 'Saldo contributivo y otras tres medidas de saldo del modelo, con su equivalente observado, divididas por el PIB: el del INE en lo observado y el aproximado del modelo en lo proyectado. Se añade el balance del sistema de pensiones del Ageing Report, que es una proyección publicada. Unidad: porcentaje del PIB.'
+            : 'Saldo contributivo y otras dos medidas de saldo del modelo, con su equivalente calculado con la ejecución del presupuesto en lo observado. Unidad: miles de millones de euros corrientes.'
         }
         series={seriesSaldos(d, unidad)}
         unidadEje={enPib ? '% del PIB' : 'Miles de millones de euros'}
@@ -151,10 +161,16 @@ export function FinancieroSaldos({ d }: { d: DatosFinanciero }) {
         alto={500}
         fuentes={[
           d.m4.dato,
-          d.observado.saldoCotizacionesMenosPensiones.dato,
+          d.observado.saldoContributivo.dato,
           d.observado.saldoSinTransferencias.dato,
           d.observado.saldoNoFinanciero.dato,
-          ...(enPib ? [d.observado.pibIne.dato, d.ageing.saldoSistemaPensiones.dato] : []),
+          ...(enPib
+            ? [
+                d.observado.saldoCotizacionesMenosPensiones.dato,
+                d.observado.pibIne.dato,
+                d.ageing.saldoSistemaPensiones.dato,
+              ]
+            : []),
         ]}
         rotuloInicio={enPib ? 'Proyección (otro PIB) →' : 'Proyección →'}
         {...(enPib
@@ -166,45 +182,64 @@ export function FinancieroSaldos({ d }: { d: DatosFinanciero }) {
               },
             }
           : {})}
-        nota="Lo observado de las tres medidas se calcula con la ejecución del presupuesto de la Seguridad Social con las mismas definiciones que usa el modelo en su calibración (cotizaciones, gasto en pensiones y obligaciones no financieras). No son idénticas a las definiciones de saldo de la página «Financiación y déficit»."
+        nota="Lo observado se calcula con la ejecución del presupuesto de la Seguridad Social y las mismas definiciones que usa el modelo. El saldo contributivo observado empieza el primer año en el que la ejecución da aparte el gasto en cese de actividad. Las medidas no son idénticas a las definiciones de saldo de la página «Financiación y déficit»."
         comoLeerlo={
           <>
             <TextoDividido>
               Cada color es una medida de saldo; el valor negativo indica que los gastos incluidos
-              en esa medida superan a los ingresos incluidos. Las tres miden cosas distintas: añadir
-              o quitar conceptos cambia el resultado aunque los datos de partida sean los mismos.
+              en esa medida superan a los ingresos incluidos. Miden cosas distintas: añadir o quitar
+              conceptos cambia el resultado aunque los datos de partida sean los mismos.
             </TextoDividido>
             <TextoDividido>
-              No dice cuál es la medida correcta ni cómo se cubriría un saldo negativo: la
-              financiación se trata en el apartado del Fondo de Reserva. La del Ageing Report, en
-              porcentaje del PIB, es la que la descripción del modelo considera próxima a
+              Para saber si las cotizaciones pagan las prestaciones que financian se mira el saldo
+              contributivo. Cómo se cubre un saldo negativo se trata en el apartado del Fondo de
+              Reserva. El balance del Ageing Report, en porcentaje del PIB, se compara con
               «cotizaciones menos pensiones», con una definición de gasto y de PIB propias.
             </TextoDividido>
           </>
         }
       />
-      {saldoFinal === undefined || ultimoAnio === undefined ? null : (
+      {saldoFinal === undefined ||
+      saldoObservado === undefined ||
+      ultimoAnio === undefined ? null : (
         <p>
-          En {ultimoAnio}, el saldo no financiero del modelo es de {decimal2(saldoFinal)} % del PIB
-          aproximado del modelo (la cifra de cada año y medida está en la tabla del gráfico).
+          El saldo contributivo pasa de {porcentajePib(saldoObservado)} del PIB en {anioObservado} a{' '}
+          {porcentajePib(saldoFinal)} del PIB aproximado del modelo en {ultimoAnio}: la diferencia
+          entre las prestaciones contributivas y las cotizaciones que las pagan{' '}
+          {saldoFinal < saldoObservado ? 'aumenta' : 'disminuye'}{' '}
+          {decimal2(Math.abs(saldoObservado - saldoFinal))} puntos.
         </p>
       )}
       <DataTable
-        titulo="Definición de las tres medidas de saldo del modelo"
+        titulo="Definición de las cuatro medidas de saldo del modelo"
         columnas={[
           { clave: 'medida', titulo: 'Medida' },
           { clave: 'definicion', titulo: 'Qué incluye' },
         ]}
         filas={filasSaldo}
       />
-      <SourceLine datos={[d.m4.dato]} titulo="Definición de las tres medidas de saldo del modelo" />
+      <SourceLine
+        datos={[d.m4.dato]}
+        titulo="Definición de las cuatro medidas de saldo del modelo"
+      />
       <p>
-        Estas tres medidas no son idénticas a las que se muestran en la página{' '}
+        Estas medidas no son idénticas a las que se muestran en la página{' '}
         <Link to="/financiacion-y-deficit">«Financiación y déficit»</Link> (saldo presupuestario no
         financiero de la Seguridad Social y necesidad de financiación en términos del sistema
         europeo de cuentas), que se calculan con las definiciones de sus fuentes.
       </p>
       <Collapsible titulo="Más detalle">
+        <TextoDividido>
+          Dos supuestos mueven el saldo contributivo. La incapacidad temporal y las demás
+          prestaciones contributivas se mantienen en el mismo porcentaje del PIB que en el último
+          año observado: si crecen más, el saldo es peor. La cuota de solidaridad de los salarios
+          por encima de la base máxima, que ya está en la ley, no se proyecta porque falta la
+          distribución de esos salarios: con ella, el saldo es mejor.
+        </TextoDividido>
+        <p>
+          Clases Pasivas no se proyecta: el aumento del saldo contributivo se refiere solo a la
+          Seguridad Social.
+        </p>
         <p>
           El saldo no financiero del modelo se calibra con la ejecución presupuestaria del último
           año observado, pero se calcula con la estructura simplificada del modelo.

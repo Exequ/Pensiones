@@ -59,7 +59,8 @@ export function TarjetaCotizantes({ mito, indice, total }: TarjetaProps) {
   const dependencia = variacion(d.dependenciaAgeing.puntos);
   const nec = d.necesaria;
   const todas = d.necesariaTodas;
-  const regimenes = d.necesariaRegimenes;
+  const conMinimos = d.necesariaConMinimos;
+  const gasto = d.gastoPrestaciones;
   const exc = d.cotizacionesExcluidas;
 
   return (
@@ -81,19 +82,23 @@ export function TarjetaCotizantes({ mito, indice, total }: TarjetaProps) {
             {apoyo.hasta}.
           </p>
           <p>
-            Para que las cotizaciones que dan derecho a pensión pagaran todo el gasto en pensiones
-            contributivas, en {nec.anio} harían falta {decimal2(nec.necesaria)} afiliados por
-            pensionista, frente a los {decimal2(d.actual)} que hay (cálculo de la web).
+            Para que las cotizaciones que dan derecho a prestaciones pagaran todas las prestaciones
+            contributivas de la Seguridad Social (pensiones, incapacidad temporal y otras, sin
+            Clases Pasivas), en {nec.anio} habrían hecho falta {decimal2(nec.necesaria)} afiliados
+            por pensionista; hubo {decimal2(d.actual)}, con la media anual de afiliados (cálculo de
+            la web).
           </p>
           <Collapsible titulo="Cómo se calcula">
             <p>
-              Afiliados necesarios = gasto anual en pensiones contributivas ÷ cotización anual media
-              por afiliado. El gasto es el de las pensiones contributivas de la Seguridad Social sin
-              el complemento a mínimos, que se financia con aportaciones del Estado:{' '}
-              {millonesEuros(nec.afiliadosNecesarios * nec.cotizacionPorAfiliado * 1e-6)} en{' '}
-              {nec.anio} (obligaciones reconocidas). La cotización media sale de las cotizaciones
+              Afiliados necesarios = gasto anual en prestaciones contributivas ÷ cotización anual
+              media por afiliado; se supone que cada afiliado más cotizaría lo mismo que la media.
+              El gasto es de {millonesEuros(gasto.total)} en {nec.anio} (obligaciones reconocidas):{' '}
+              {millonesEuros(gasto.pensiones)} en pensiones,{' '}
+              {millonesEuros(gasto.incapacidadTemporal)} en incapacidad temporal y{' '}
+              {millonesEuros(gasto.resto)} en el resto. No incluye el complemento a mínimos, que se
+              financia con aportaciones del Estado. La cotización media sale de las cotizaciones
               sociales del presupuesto de la Seguridad Social (derechos reconocidos) sin las que no
-              dan derecho a pensión: las del MEI, que van al Fondo de Reserva (
+              dan derecho a esas prestaciones: las del MEI, que van al Fondo de Reserva (
               {millonesEuros(exc.mei)}), y las de cese de actividad de los autónomos, que financian
               esa prestación ({millonesEuros(exc.ceseActividad)}). Quedan{' '}
               {millonesEuros(d.cotizacionesConDerecho)}; entre la media anual de afiliados, son{' '}
@@ -102,24 +107,26 @@ export function TarjetaCotizantes({ mito, indice, total }: TarjetaProps) {
             </p>
             <p>
               Las de accidentes de trabajo y enfermedades profesionales (
-              {millonesEuros(exc.accidentes)}) se cuentan: el gasto incluye las pensiones de
-              incapacidad, viudedad y orfandad derivadas de esas contingencias. Con ese gasto harían
-              falta {entero(nec.afiliadosNecesarios)} afiliados; divididos entre los{' '}
+              {millonesEuros(exc.accidentes)}) se cuentan: el gasto incluye las prestaciones
+              derivadas de esas contingencias. Con ese gasto harían falta{' '}
+              {entero(nec.afiliadosNecesarios)} afiliados; divididos entre los{' '}
               {entero(nec.afiliadosNecesarios / nec.necesaria)} pensionistas de diciembre, salen{' '}
-              {decimal2(nec.necesaria)} por pensionista. La ratio actual usa los afiliados de
-              diciembre y los mismos pensionistas.
+              {decimal2(nec.necesaria)} por pensionista. La ratio que hubo, {decimal2(d.actual)},
+              divide la misma media anual de afiliados entre los mismos pensionistas; la de
+              diciembre es de {decimal2(serieDic.ultimo.valor)}. Las cotizaciones cubren así el{' '}
+              {formatearPorcentaje(d.actual / nec.necesaria, { decimales: 1 })} de ese gasto.
             </p>
-            <p>Con otras delimitaciones de las cotizaciones y del gasto:</p>
+            <p>Con otras delimitaciones:</p>
             <ul>
               <li>
-                Todas las cotizaciones sociales ({millonesEuros(d.cotizacionesTotales)}, MEI y cese
-                de actividad incluidos) frente al gasto con el complemento a mínimos:{' '}
-                {decimal2(todas.necesaria)} afiliados por pensionista.
+                Si las mismas cotizaciones pagaran además el complemento a mínimos (
+                {millonesEuros(gasto.complementoMinimos)}): {decimal2(conMinimos.necesaria)}{' '}
+                afiliados por pensionista.
               </li>
               <li>
-                Solo las cotizaciones de los regímenes, sin accidentes de trabajo, cese de actividad
-                ni MEI, frente al gasto con el complemento a mínimos:{' '}
-                {decimal2(regimenes.necesaria)}.
+                Todas las cotizaciones sociales ({millonesEuros(d.cotizacionesTotales)}, MEI y cese
+                de actividad incluidos) frente a ese gasto con el complemento a mínimos y la
+                prestación por cese de actividad: {decimal2(todas.necesaria)}.
               </li>
             </ul>
             <SourceLine datos={d.datosNecesaria} titulo="Afiliados necesarios por pensionista" />
@@ -251,16 +258,19 @@ export function TarjetaJubilados({ mito, indice, total }: TarjetaProps) {
       resumen={
         <>
           <p>
-            En promedio, sí. Según el cálculo de la web (modelo {d.modelo}), quien nació en{' '}
-            {d.cohorte} y se jubila en {d.anio} a los {edad} años con carrera completa cobrará, en
-            valor actual al {descuento} real, entre {decimal2(d.imputable.minimo)} y{' '}
-            {decimal2(d.imputable.maximo)} euros por cada euro que cotizó para la jubilación, según
-            su base y su sexo. Con las altas de jubilación de {d.devesa.anio}, {d.devesa.cita}{' '}
-            obtienen {decimal2(d.devesa.fdeaContributivo)} sin complementos a mínimos.
+            En promedio, sí. Contando solo la parte de la cotización que corresponde a la
+            jubilación, {d.devesa.cita} obtienen {decimal2(d.devesa.fdeaContributivo)} euros
+            cobrados por cada euro cotizado con {entero(d.devesa.altas)} altas de jubilación de{' '}
+            {d.devesa.anio}, sin complementos a mínimos y con el mismo descuento real para lo
+            cotizado y lo cobrado ({formatearPorcentaje(d.devesa.descuento, { maxDecimales: 2 })}).
+            Según el cálculo de la web (modelo {d.modelo}), quien nació en {d.cohorte} y se jubila
+            en {d.anio} a los {edad} años con carrera completa cobrará entre{' '}
+            {decimal2(d.imputable.minimo)} y {decimal2(d.imputable.maximo)}, en valor actual al{' '}
+            {descuento} real, según su base y su sexo.
           </p>
           <p>
-            Si se cuenta todo el tipo de contingencias comunes, y no solo la parte que paga la
-            jubilación, el cociente queda entre {decimal2(d.total.minimo)} y{' '}
+            Si se cuenta todo el tipo de contingencias comunes, que paga también otras prestaciones,
+            el cociente de la web queda entre {decimal2(d.total.minimo)} y{' '}
             {decimal2(d.total.maximo)}.
           </p>
           <p className="mito-enlace-destacado">
@@ -275,9 +285,11 @@ export function TarjetaJubilados({ mito, indice, total }: TarjetaProps) {
           El cociente de la web es el de personas tipo (base mínima, media y máxima de cada año, con
           la misma carrera), no el de cada jubilado; el del conjunto de las altas es el de{' '}
           {d.devesa.cita}, con la Muestra Continua de Vidas Laborales ({decimal2(d.devesa.fdea)} con
-          complementos a mínimos). La cifra cambia con el tipo de descuento, con la parte del tipo
-          de cotización que se impute a la jubilación y con las prestaciones que se cuenten
-          (viudedad, complemento a mínimos); «Cobrado frente a cotizado» muestra cada variante.
+          complementos a mínimos y el mismo descuento). Los autores también cuentan solo la parte de
+          la cotización que atribuyen a la jubilación. La cifra cambia con el tipo de descuento, con
+          la parte del tipo de cotización que se impute a la jubilación y con las prestaciones que
+          se cuenten (viudedad, complemento a mínimos); «Cobrado frente a cotizado» muestra cada
+          variante.
         </p>
       }
       detalle={
