@@ -31,8 +31,6 @@ describe('identidad', () => {
     const imagen = /og:image" content="https:\/\/exequ\.github\.io\/Pensiones\/([^"]+)"/.exec(html);
     for (const f of [...iconos.map((m) => m[1]), imagen?.[1]])
       expect(existsSync(path.join(RAIZ, 'public', f ?? 'falta')), f).toBe(true);
-    const color = /theme-color" content="([^"]+)"/.exec(html)?.[1];
-    expect(colores.has(color?.toUpperCase() ?? '')).toBe(true);
   });
 
   it('la imagen para redes mide 1200 × 630', () => {

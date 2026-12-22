@@ -2249,3 +2249,4 @@ encargo: se mantienen el titular y la entradilla de la portada, «dinero no coti
 - **Iconos (K5).** Solo de página y siempre junto a su nombre: menú, cabecera de página e índice de la portada, donde sustituyen al número.
 - **Imagen para redes (K4).** Una para toda la web, con símbolo, nombre y titular de la portada. La web usa rutas con `#`, que los lectores de tarjetas no distinguen: una imagen por página no serviría.
 - **Menú en móvil.** Al pasar de un grupo abierto a otro con el dedo, el primero se plegaba antes de soltar y la pulsación se perdía. Ahora se pliega al terminar la pulsación.
+- **Prueba de accesibilidad con apartados diferidos.** `e2e/accesibilidad-r17b.spec.ts` espera dos fotogramas en cada paso del recorrido. Sin esa espera, el observador podía saltarse un apartado al cambiar la altura de la página, y la prueba fallaba unas veces sí y otras no. No se quita ninguna comprobación.
