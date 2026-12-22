@@ -10,7 +10,10 @@
  *   de actividad (art. 322, párrafo 2.º, para jubilaciones desde su entrada en vigor).
  * - **Desde la edad ordinaria**: los autónomos en alta quedan exentos de cotizar (art. 311). La base de esos
  *   meses es el promedio de las del año natural anterior más la variación media del IPC de ese año, sin
- *   bajar de la mínima del tramo 1 de la tabla general (art. 320.2).
+ *   bajar de la mínima del tramo 1 de la tabla general (art. 320.2). No cuentan para el porcentaje ni para
+ *   el periodo mínimo (art. 322) y sí para la demora (lecturas `mesesExentosPorcentaje` y
+ *   `mesesExentosDemora`). Los dos años dentro de los últimos quince se miran hacia atrás desde el primer
+ *   mes exento (art. 205.1.b, párrafo 2.º).
  *
  * Todas las cifras salen de data/parametros/reta-*. El Régimen General no pasa por este módulo.
  */
@@ -177,6 +180,17 @@ export function procesarCarreraAutonomos(
     bases.set(m, base);
   });
   return { bases, primerMes: bruta.primerMes, mesesTopados, mesesElevados, mesesExentos: exentos };
+}
+
+/**
+ * Mes en que cesó la obligación de cotizar de quien se jubila en alta y exento (art. 205.1.b, párrafo 2.º,
+ * TRLGSS): el primer mes exento. `undefined` si el mes anterior al hecho causante no es un mes exento.
+ */
+export function mesFinObligacion(
+  mesesExentos: ReadonlySet<MesAbs>,
+  mesHechoCausante: MesAbs,
+): MesAbs | undefined {
+  return mesesExentos.has(mesHechoCausante - 1) ? Math.min(...mesesExentos) : undefined;
 }
 
 /** Lagunas de los autónomos: base cero, salvo los meses siguientes a un cese de actividad (art. 322). */

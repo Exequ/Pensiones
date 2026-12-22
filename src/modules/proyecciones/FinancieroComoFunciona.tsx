@@ -47,12 +47,12 @@ export function FinancieroComoFunciona({ d }: { d: DatosFinanciero }) {
         del MEI es un desglose de las cotizaciones, no un ingreso adicional. El saldo es la
         diferencia entre los ingresos y los gastos: gasto en pensiones y resto de gastos (bajas por
         enfermedad, maternidad, complementos a mínimos, pensiones no contributivas, Ingreso Mínimo
-        Vital, personal y otros). Se muestran cuatro medidas: saldo contributivo (cotizaciones que
-        dan derecho a prestaciones, sin el MEI ni el cese de actividad, menos todas las prestaciones
-        contributivas que pagan), saldo sin transferencias (cotizaciones menos gasto en pensiones
-        menos resto de gastos, es decir, sin las transferencias del Estado ni otros ingresos), saldo
-        no financiero (con todo) y cotizaciones menos pensiones, para el contraste con el Ageing
-        Report.
+        Vital, personal y otros). Se muestran cuatro medidas: saldo contributivo (cotizaciones sin
+        MEI ni cese de actividad menos todas las prestaciones contributivas que pagan; también
+        quedan fuera las prestaciones no contributivas, los complementos a mínimos y Clases
+        Pasivas), saldo sin transferencias (cotizaciones menos gasto en pensiones menos resto de
+        gastos, es decir, sin las transferencias del Estado ni otros ingresos), saldo no financiero
+        (con todo) y cotizaciones menos pensiones, para el contraste con el Ageing Report.
       </TextoDividido>
       <TextoDividido>
         El Fondo de Reserva se nutre del MEI (la dotación es una proporción constante del MEI).

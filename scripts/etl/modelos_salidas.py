@@ -214,7 +214,7 @@ FICHEROS = [
             '(consta en docs/PENDIENTE_DATOS.md). «saldo_sin_transferencias» es cotizaciones menos gasto en pensiones '
             'menos resto de gastos, es decir, sin las transferencias del Estado ni otros ingresos; «saldo_no_financiero» es ese saldo más '
             '«transferencias_y_otros» (se comprueba en el mismo test). «saldo_contributivo» compara el mismo perímetro en los dos lados: a las '
-            'cotizaciones que dan derecho a prestación les resta todo lo que pagan (pensiones y demás prestaciones contributivas), sin repartir la '
+            'cotizaciones sin MEI ni cese de actividad les resta todo lo que pagan (pensiones y demás prestaciones contributivas), sin repartir la '
             'cotización entre prestaciones. El Fondo de Reserva parte de un valor a precio de adquisición a fin del '
             'último año observado y crece con una rentabilidad nominal constante (la descripción da el valor), más la dotación y menos la '
             'disposición: no es valor de mercado. La fiabilidad asignada a esta salida es baja (criterio de la cuarta revisión actuarial): su '
@@ -243,9 +243,9 @@ FICHEROS = [
             ('saldo_no_financiero_pct_pib', 'numero', 'Saldo no financiero', PCT_PIB),
             ('fondo_pct_pib', 'numero', 'Valor del Fondo de Reserva a fin de año', PCT_PIB),
             ('afiliados_por_pension', 'numero', 'Afiliados (M2) por pensión (M3)', 'afiliados por pensión'),
-            ('cotizaciones_con_derecho', 'numero', 'Cotizaciones que dan derecho a prestación: las cotizaciones sin el Mecanismo de Equidad Intergeneracional (MEI) ni el cese de actividad de los autónomos', MEUR),
+            ('cotizaciones_con_derecho', 'numero', 'Cotizaciones sin MEI ni cese de actividad: las cotizaciones sin el Mecanismo de Equidad Intergeneracional (MEI) ni el cese de actividad de los autónomos', MEUR),
             ('otras_prestaciones_contributivas', 'numero', 'Demás prestaciones contributivas que pagan esas cotizaciones (incapacidad temporal, nacimiento y cuidado de menor, y otras), sin el cese de actividad; es una parte de «otros_gastos»', MEUR),
-            ('saldo_contributivo', 'numero', 'Saldo contributivo: cotizaciones con derecho a prestación menos pensiones contributivas menos las demás prestaciones contributivas; solo Seguridad Social, sin Clases Pasivas', MEUR),
+            ('saldo_contributivo', 'numero', 'Saldo contributivo: cotizaciones sin MEI ni cese de actividad menos pensiones contributivas menos las demás prestaciones contributivas; quedan fuera el MEI, el cese de actividad de los autónomos, las prestaciones no contributivas, los complementos a mínimos y Clases Pasivas', MEUR),
             ('saldo_contributivo_pct_pib', 'numero', 'Saldo contributivo', PCT_PIB),
         ],
     },
@@ -386,6 +386,18 @@ def leer_leeme_escenarios():
     fila = bloque('LA FILA DE 2025', '\nEJECUCIÓN')
     # La web muestra este texto: sin las rutas de los ficheros del repositorio que cita el LEEME.
     fila = [re.sub(r'(; data/[^\s;)]+(?=\))| \(data/[^\s)]+\))', '', l) for l in fila]
+    # Fase RA6: el LEEME (de solo lectura) llama «con derecho a prestación» a cotizaciones que incluyen cuotas
+    # sin prestación, como la de solidaridad. El texto de la web las nombra por lo que excluyen.
+    cambios = {
+        'cotizaciones con derecho a prestación (cotizaciones sin el MEI ni el cese de actividad de los autónomos)':
+            'cotizaciones sin MEI ni cese de actividad de los autónomos',
+        'de la misma ejecución del presupuesto. No incluye Clases Pasivas.':
+            'de la misma ejecución del presupuesto. También quedan fuera las prestaciones no contributivas, los complementos a mínimos y Clases Pasivas.',
+    }
+    for antes, despues in cambios.items():
+        if sum(antes in l for l in fila) != 1:
+            sys.exit(f'El LEEME de los escenarios ya no dice: «{antes}»')
+        fila = [l.replace(antes, despues) for l in fila]
     # La primera línea del bloque de 2025 es la advertencia general; las demás describen cada magnitud.
     return {
         **ejecucion, 'escenarios': escenarios,

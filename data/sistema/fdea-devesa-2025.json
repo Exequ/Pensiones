@@ -141,6 +141,23 @@
       "location": "Apartado 3.3 (p. 12 del documento; p. 13 del PDF)"
     },
     {
+      "id": "tipo-descuento-pensiones-tabla-4",
+      "value": 1.23,
+      "unit": "%",
+      "period": "2023",
+      "source": {
+        "title": "Una visión actuarial del sistema de pensiones de jubilación español (Estudios sobre la Economía Española 2025/20)",
+        "publisher": "Fedea (José Enrique Devesa Carpio, Inmaculada Domínguez Fabián, Borja Encinas Goenechea y Robert Meneu Gaya)",
+        "url": "https://documentos.fedea.net/pubs/eee/2025/eee2025-20.pdf",
+        "docId": "eee2025-20"
+      },
+      "fetchedAt": "2026-12-10",
+      "confidence": "alta",
+      "notes": "Tipo de interés real de las pensiones que la tabla 4 da para el FdEA de 1,72 y el contributivo de 1,61, con las cotizaciones al 2,24 %. El texto del apartado 3.3 dice 1,22 %.",
+      "quote": "Pensiones: 1,23%",
+      "location": "Tabla 4 (p. 13 del documento; p. 14 del PDF)"
+    },
+    {
       "id": "altas-jubilacion-2023-muestra",
       "value": 10498,
       "unit": "pensionistas",

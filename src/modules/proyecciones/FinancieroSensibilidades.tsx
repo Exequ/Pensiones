@@ -95,7 +95,7 @@ export function FinancieroSensibilidades({ d }: { d: DatosFinanciero }) {
             },
           ]}
           filas={filas}
-          pie="Gasto en pensiones: gasto en pensiones contributivas del modelo. Saldo contributivo: cotizaciones que dan derecho a prestaciones menos todas las prestaciones contributivas que pagan. Saldo no financiero: ingresos (cotizaciones, transferencias del Estado y otros ingresos) menos gasto en pensiones y menos el resto de gastos. Todos se expresan en porcentaje del PIB aproximado de cada caso (afiliados por salario nominal), que no es el PIB del INE ni una previsión macroeconómica. La diferencia es el valor del caso menos el del base, calculada con los valores sin redondear: en el gasto, un signo positivo es más gasto que en el base; en el saldo, un signo positivo es un saldo mayor, es decir, menos negativo."
+          pie="Gasto en pensiones: gasto en pensiones contributivas del modelo. Saldo contributivo: cotizaciones sin MEI ni cese de actividad menos todas las prestaciones contributivas que pagan; también quedan fuera las prestaciones no contributivas, los complementos a mínimos y Clases Pasivas. Saldo no financiero: ingresos (cotizaciones, transferencias del Estado y otros ingresos) menos gasto en pensiones y menos el resto de gastos. Todos se expresan en porcentaje del PIB aproximado de cada caso (afiliados por salario nominal), que no es el PIB del INE ni una previsión macroeconómica. La diferencia es el valor del caso menos el del base, calculada con los valores sin redondear: en el gasto, un signo positivo es más gasto que en el base; en el saldo, un signo positivo es un saldo mayor, es decir, menos negativo."
         />
       </div>
       <SourceLine

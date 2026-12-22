@@ -37,7 +37,7 @@ const DEFINICIONES_SALDO = [
   {
     medida: 'Saldo contributivo',
     definicion:
-      'Cotizaciones que dan derecho a prestaciones menos todas las prestaciones contributivas que pagan: pensiones, incapacidad temporal, nacimiento y cuidado de menor y otras. Sin el MEI, que va al Fondo de Reserva, y sin el cese de actividad de los autónomos en ninguno de los dos lados. No incluye Clases Pasivas.',
+      'Cotizaciones sin MEI ni cese de actividad menos todas las prestaciones contributivas que pagan: pensiones, incapacidad temporal, nacimiento y cuidado de menor y otras. Quedan fuera el MEI, que va al Fondo de Reserva; el cese de actividad de los autónomos, en los dos lados; las prestaciones no contributivas; los complementos a mínimos, y Clases Pasivas.',
   },
   {
     medida: 'Saldo sin transferencias',
@@ -130,7 +130,7 @@ export function FinancieroSaldos({ d }: { d: DatosFinanciero }) {
 
       <h3 id="proy-fin-saldos">Saldo contributivo y otras medidas</h3>
       <p>
-        El saldo contributivo compara las cotizaciones que dan derecho a prestaciones con todas las
+        El saldo contributivo compara las cotizaciones sin MEI ni cese de actividad con todas las
         prestaciones contributivas de la Seguridad Social que pagan. Las otras medidas cambian qué
         ingresos y qué gastos entran.
       </p>

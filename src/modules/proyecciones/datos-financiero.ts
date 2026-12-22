@@ -140,7 +140,7 @@ export interface DatosFinanciero {
     /** Solo existe desde que se creó el MEI. */
     readonly mei: SerieConDato;
     /**
-     * Cotizaciones que dan derecho a prestaciones menos todas las prestaciones contributivas. Solo los
+     * Cotizaciones sin MEI ni cese de actividad menos todas las prestaciones contributivas. Solo los
      * años en los que la ejecución da aparte el gasto en cese de actividad.
      */
     readonly saldoContributivo: SerieConDato;

@@ -131,8 +131,10 @@ describe('Autónomos: resultado', () => {
       '108,00\u00a0%',
     );
     const carrera = r.modelo.pasos.find((p) => p.id === 'carrera');
+    expect(carrera?.parrafos[0]).toContain('40 años');
     expect(carrera?.parrafos[1]).toContain('2 años en alta sin obligación de cotizar');
-    expect(carrera?.articulo).toContain('arts. 311 y 320.2 TRLGSS');
+    expect(carrera?.parrafos[1]).toContain('No cuentan para el porcentaje por años cotizados');
+    expect(carrera?.articulo).toContain('arts. 311, 320.2 y 322 TRLGSS');
     expect(r.modalidad?.efecto).toBeDefined();
   });
 
@@ -246,8 +248,12 @@ describe('Autónomos: enlace compartible', () => {
   });
 
   it('las lecturas propias de los autónomos solo van en su enlace', () => {
-    const lecturas = { 'jubilacion.mesesExentosAutonomos': 'solo-base-reguladora' };
-    expect(escribirEnlace({ ...CASO_18, lecturas })).toContain('mesesExentosAutonomos');
+    const lecturas = {
+      'jubilacion.mesesExentosPorcentaje': 'cotizados',
+      'jubilacion.mesesExentosDemora': 'no-cuentan',
+    };
+    expect(escribirEnlace({ ...CASO_18, lecturas })).toContain('mesesExentosPorcentaje');
+    expect(escribirEnlace({ ...CASO_18, lecturas })).toContain('mesesExentosDemora');
     expect(escribirEnlace({ ...CASO_18, regimen: 'general', lecturas })).not.toContain('lec=');
   });
 

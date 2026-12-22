@@ -228,15 +228,26 @@ const exenta: PeriodoCarrera[] = [
   { desde: '1984-01', hasta: '2022-12', baseMensual: 1000 },
   { desde: '2023-01', hasta: '2025-12', baseMensual: 2000 },
 ];
-// Con la alternativa no hay demora cotizada: la pensión que queda es la ordinaria.
-const exentosAutonomo = (l: Partial<LecturasAbiertas>, modalidad: 'demorada' | 'ordinaria') =>
-  por(exenta, '1959-01-01', '2026-01-01', modalidad, l, autonomo);
+const exentosAutonomo = (
+  carrera: PeriodoCarrera[],
+  nacimiento: string,
+  l: Partial<LecturasAbiertas>,
+) => por(carrera, nacimiento, '2026-01-01', 'demorada', l, autonomo);
 fila(
-  '(g) autónomos, meses exentos desde la edad ordinaria',
-  'dos años de demora en alta, 2026',
-  'solo cuentan para la base reguladora (sin demora)',
-  exentosAutonomo({}, 'demorada'),
-  exentosAutonomo({ mesesExentosAutonomos: 'solo-base-reguladora' }, 'ordinaria'),
+  '(g) autónomos, meses exentos en la demora',
+  '40 años cotizados y dos años de demora en alta, 2026',
+  'no cuentan para la demora (pensión ordinaria)',
+  exentosAutonomo(exenta, '1959-01-01', {}),
+  exentosAutonomo(exenta, '1959-01-01', { mesesExentosDemora: 'no-cuentan' }),
+  'pensionMensual',
+);
+const exentaCorta: PeriodoCarrera[] = [{ desde: '1994-01', hasta: '2025-12', baseMensual: 1500 }];
+fila(
+  '(g) autónomos, meses exentos en el porcentaje',
+  '32 años en alta, los dos últimos exentos, demora, 2026',
+  'cuentan como cotizados',
+  exentosAutonomo(exentaCorta, '1957-07-01', {}),
+  exentosAutonomo(exentaCorta, '1957-07-01', { mesesExentosPorcentaje: 'cotizados' }),
   'pensionMensual',
 );
 // (h) autónomo con un cese de actividad que terminó antes de que existiera la tabla general

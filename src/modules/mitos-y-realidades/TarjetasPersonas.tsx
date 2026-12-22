@@ -82,7 +82,7 @@ export function TarjetaCotizantes({ mito, indice, total }: TarjetaProps) {
             {apoyo.hasta}.
           </p>
           <p>
-            Para que las cotizaciones que dan derecho a prestaciones pagaran todas las prestaciones
+            Para que las cotizaciones sin MEI ni cese de actividad pagaran todas las prestaciones
             contributivas de la Seguridad Social (pensiones, incapacidad temporal y otras, sin
             Clases Pasivas), en {nec.anio} habrían hecho falta {decimal2(nec.necesaria)} afiliados
             por pensionista; hubo {decimal2(d.actual)}, con la media anual de afiliados (cálculo de
@@ -97,13 +97,13 @@ export function TarjetaCotizantes({ mito, indice, total }: TarjetaProps) {
               {millonesEuros(gasto.incapacidadTemporal)} en incapacidad temporal y{' '}
               {millonesEuros(gasto.resto)} en el resto. No incluye el complemento a mínimos, que se
               financia con aportaciones del Estado. La cotización media sale de las cotizaciones
-              sociales del presupuesto de la Seguridad Social (derechos reconocidos) sin las que no
-              dan derecho a esas prestaciones: las del MEI, que van al Fondo de Reserva (
-              {millonesEuros(exc.mei)}), y las de cese de actividad de los autónomos, que financian
-              esa prestación ({millonesEuros(exc.ceseActividad)}). Quedan{' '}
-              {millonesEuros(d.cotizacionesConDerecho)}; entre la media anual de afiliados, son{' '}
-              {euros(nec.cotizacionPorAfiliado)} por afiliado al año. Las de formación profesional,
-              desempleo y FOGASA no entran en el presupuesto de la Seguridad Social.
+              sociales del presupuesto de la Seguridad Social (derechos reconocidos) sin las del
+              MEI, que van al Fondo de Reserva ({millonesEuros(exc.mei)}), ni las de cese de
+              actividad de los autónomos, que financian esa prestación (
+              {millonesEuros(exc.ceseActividad)}). Quedan {millonesEuros(d.cotizacionesConDerecho)};
+              entre la media anual de afiliados, son {euros(nec.cotizacionPorAfiliado)} por afiliado
+              al año. Las de formación profesional, desempleo y FOGASA no entran en el presupuesto
+              de la Seguridad Social.
             </p>
             <p>
               Las de accidentes de trabajo y enfermedades profesionales (
@@ -285,11 +285,14 @@ export function TarjetaJubilados({ mito, indice, total }: TarjetaProps) {
           El cociente de la web es el de personas tipo (base mínima, media y máxima de cada año, con
           la misma carrera), no el de cada jubilado; el del conjunto de las altas es el de{' '}
           {d.devesa.cita}, con la Muestra Continua de Vidas Laborales ({decimal2(d.devesa.fdea)} con
-          complementos a mínimos y el mismo descuento). Los autores también cuentan solo la parte de
-          la cotización que atribuyen a la jubilación. La cifra cambia con el tipo de descuento, con
-          la parte del tipo de cotización que se impute a la jubilación y con las prestaciones que
-          se cuenten (viudedad, complemento a mínimos); «Cobrado frente a cotizado» muestra cada
-          variante.
+          complementos a mínimos y el mismo descuento). Sin complementos, los autores obtienen{' '}
+          {decimal2(d.devesa.dosDescuentos.fdeaContributivo)} si las pensiones se descuentan al{' '}
+          {formatearPorcentaje(d.devesa.dosDescuentos.pensiones, { decimales: 2 })} y las
+          cotizaciones al {formatearPorcentaje(d.devesa.descuento, { decimales: 2 })}. También
+          cuentan solo la parte de la cotización que atribuyen a la jubilación. La cifra cambia con
+          el tipo de descuento, con la parte del tipo de cotización que se impute a la jubilación y
+          con las prestaciones que se cuenten (viudedad, complemento a mínimos); «Cobrado frente a
+          cotizado» muestra cada variante.
         </p>
       }
       detalle={

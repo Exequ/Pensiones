@@ -611,8 +611,9 @@ Además: las fichas de «Reformas» de las Leyes 26/1985, 24/1997 y 23/2013 y de
 
 ## Fase RS4 (2026-12-22): autónomos en «Calcula tu pensión»
 
-- **Cómputo de los meses exentos desde la edad ordinaria** (arts. 311 y 320.2 TRLGSS, https://www.boe.es/buscar/act.php?id=BOE-A-2015-11724): no se ha localizado un criterio de la Seguridad Social ni una sentencia que diga si cuentan para el porcentaje y para la demora. La sentencia del Tribunal Supremo 998/2017 solo trata la base reguladora. Lectura provisional.
-- **Lagunas tras un cese de actividad anterior a 2023** (art. 322, párrafo 2.º): la «tabla general» que cita la norma no existía. Lectura provisional.
+- **Meses exentos desde la edad ordinaria en la demora** (arts. 210.2, 311 y 320.2 TRLGSS, https://www.boe.es/buscar/act.php?id=BOE-A-2015-11724): no se ha localizado un criterio de la Seguridad Social ni una sentencia que diga si cuentan para el complemento por demora. La sentencia del Tribunal Supremo 998/2017 solo trata la base reguladora. Lectura pendiente, con aviso junto al resultado (Fase RA6). Para el porcentaje y el periodo mínimo no cuentan (arts. 322 y 320.2; confianza media).
+- **Lagunas tras un cese de actividad anterior a 2023** (art. 322, párrafo 2.º): la «tabla general» que cita la norma no existía; se usa la base mínima del régimen (confianza media, Fase RA6).
+- **Lagunas tras un cese de actividad: solo un periodo** (art. 322): el motor solo rellena los seis meses que siguen al fin de la prestación por cese de actividad, aunque el art. 322 habla de cada periodo. Falta un criterio que diga si los periodos posteriores sin obligación de cotizar tienen también sus seis meses.
 - **Jubilación parcial de los autónomos** (art. 318.d y art. 215 TRLGSS): espera su desarrollo reglamentario; no se calcula.
 - **Jubilaciones de autónomos anteriores a 2022**: el art. 318.d tenía otras remisiones; no se calculan.
 - **Bases mínimas propias** (venta ambulante, artistas, familiares colaboradores, socios de sociedades): no están en los datos; la web usa la más baja con carácter general.

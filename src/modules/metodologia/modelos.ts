@@ -78,8 +78,8 @@ export const TEXTOS_MODELOS: Readonly<Record<string, TextoModelo>> = {
       'Cuánto costarían las pensiones contributivas, cuánto ingresaría el sistema, qué saldo quedaría y cuánto duraría el Fondo de Reserva, con la legislación actual congelada. Junta los tres modelos anteriores.',
     hipotesis: [
       'Gasto: pensiones de cada clase por pensión media por las pagas anuales, con un factor de calibración de cada clase que se mantiene constante.',
-      'Ingresos: cotizaciones (que incluyen el Mecanismo de Equidad Intergeneracional), transferencias del Estado y otros ingresos.',
-      'Saldo: se muestran cuatro medidas; la primera es el saldo contributivo, que compara las cotizaciones que dan derecho a prestaciones con todas las prestaciones contributivas que pagan. El Fondo de Reserva se nutre del Mecanismo de Equidad Intergeneracional y puede cubrir déficit con un límite legal anual.',
+      'Ingresos: cotizaciones (que incluyen el Mecanismo de Equidad Intergeneracional, MEI), transferencias del Estado y otros ingresos.',
+      'Saldo: se muestran cuatro medidas; la primera es el saldo contributivo, que compara las cotizaciones sin MEI ni cese de actividad con todas las prestaciones contributivas que pagan; también quedan fuera las prestaciones no contributivas, los complementos a mínimos y Clases Pasivas. El Fondo de Reserva se nutre del Mecanismo de Equidad Intergeneracional y puede cubrir déficit con un límite legal anual.',
       'Está calibrado con la ejecución presupuestaria del último año observado. Hay escenarios de crecimiento salarial y de precios, y sensibilidades que cambian una palanca cada vez.',
     ],
     fiabilidad:

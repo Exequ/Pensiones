@@ -17,6 +17,8 @@ export interface TextoValorLectura {
 
 export interface TextoLectura {
   readonly titulo: string;
+  /** Principio de la frase del aviso con la alternativa, si no es la general («Con «…», … sería»). */
+  readonly siNoSeAplica?: string;
   readonly valores: Readonly<Record<string, TextoValorLectura>>;
 }
 
@@ -223,18 +225,34 @@ export const TEXTOS_LECTURAS: Readonly<Record<string, TextoLectura>> = {
       },
     },
   },
-  'jubilacion.mesesExentosAutonomos': {
-    titulo: 'Meses de autónomo exentos de cotizar desde la edad ordinaria',
+  'jubilacion.mesesExentosPorcentaje': {
+    titulo: 'Meses de autónomo exentos de cotizar, en el porcentaje por años',
     valores: {
+      'no-cuentan': {
+        etiqueta: 'Solo dan base para la base reguladora',
+        queCambia:
+          'Los meses en alta desde la edad ordinaria, en los que no se cotiza por jubilación, tienen una base para la base reguladora, pero no suman para el porcentaje por años cotizados ni para el periodo mínimo de cotización.',
+      },
       cotizados: {
         etiqueta: 'Cuentan como cotizados',
         queCambia:
-          'Los meses en alta desde la edad ordinaria, en los que no se cotiza por jubilación, cuentan para el porcentaje de la pensión y para el complemento por demora, como en el Régimen General.',
+          'Los meses en alta desde la edad ordinaria suman también para el porcentaje por años cotizados y para el periodo mínimo, como en el Régimen General. Solo cambia el resultado de quien sigue en alta como autónomo después de esa edad.',
       },
-      'solo-base-reguladora': {
-        etiqueta: 'Solo dan base para la base reguladora',
+    },
+  },
+  'jubilacion.mesesExentosDemora': {
+    titulo: 'Meses de autónomo exentos de cotizar, en la demora',
+    siNoSeAplica: 'Si la Seguridad Social no cuenta estos meses para la demora, serían',
+    valores: {
+      cotizados: {
+        etiqueta: 'Cuentan para el complemento por demora',
         queCambia:
-          'Los meses en alta desde la edad ordinaria tienen una base para la base reguladora, pero no suman para el porcentaje ni para el complemento por demora. Solo cambia el resultado de quien sigue en alta como autónomo después de esa edad.',
+          'Los meses en alta desde la edad ordinaria, en los que no se cotiza por jubilación, cuentan como cotizados para el complemento por demora.',
+      },
+      'no-cuentan': {
+        etiqueta: 'No cuentan para el complemento por demora',
+        queCambia:
+          'Los meses en alta desde la edad ordinaria no suman para el complemento por demora: quien sigue en alta como autónomo después de esa edad cobra la pensión ordinaria, sin complemento.',
       },
     },
   },

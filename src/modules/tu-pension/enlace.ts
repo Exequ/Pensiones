@@ -142,7 +142,8 @@ const PARAMETROS = [
 
 /** Lecturas que solo cambian el cálculo de los autónomos: no se escriben con el Régimen General. */
 const LECTURAS_SOLO_AUTONOMOS: readonly string[] = [
-  'jubilacion.mesesExentosAutonomos',
+  'jubilacion.mesesExentosPorcentaje',
+  'jubilacion.mesesExentosDemora',
   'jubilacion.lagunasCeseSinTablaGeneral',
 ];
 

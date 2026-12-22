@@ -156,8 +156,9 @@ export default function MensajeCentral() {
           del Estado.
         </p>
         <p className="esencial-criterio">
-          Criterio: el sistema se paga con sus cotizaciones si las que dan derecho a prestaciones
-          alcanzan para el gasto en prestaciones contributivas del mismo año.
+          Criterio: el sistema se paga con sus cotizaciones si las cotizaciones sin el Mecanismo de
+          Equidad Intergeneracional (MEI) ni el cese de actividad alcanzan para el gasto en
+          prestaciones contributivas del mismo año.
         </p>
       </div>
 
@@ -201,9 +202,9 @@ export default function MensajeCentral() {
         </p>
         <p>
           La diferencia es la de la primera cifra sin Clases Pasivas, que {pr.modelo} no proyecta:
-          las cotizaciones que dan derecho a prestaciones, sin la del Mecanismo de Equidad
-          Intergeneracional (MEI) ni la de cese de actividad, menos las pensiones, la incapacidad
-          temporal y las demás prestaciones contributivas de la Seguridad Social. Pasa del{' '}
+          las cotizaciones sin MEI ni cese de actividad menos las pensiones, la incapacidad temporal
+          y las demás prestaciones contributivas de la Seguridad Social. También quedan fuera las
+          prestaciones no contributivas y los complementos a mínimos. Pasa del{' '}
           {pct2(-pr.saldoObservado)} del PIB en {pr.anioObservado} al {pct2(-pr.saldoFinal)} en{' '}
           {pr.anioFinal}. El aumento no se suma al {pct2(br.pib)} de la primera cifra, que incluye
           Clases Pasivas. En {pr.anioFinal} el PIB es el aproximado del modelo, no el del Instituto
