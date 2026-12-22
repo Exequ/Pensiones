@@ -183,7 +183,9 @@ describe('jubilación activa: resultado = motor', () => {
     const r = respuesta(activa);
     expect(r.lecturas.map((l) => l.id)).toContain('jubilacion.baseActiva');
     const lectura = r.lecturas.find((l) => l.id === 'jubilacion.baseActiva');
-    expect(lectura?.estado).toBe('pendiente');
+    // Fase RA5: provisional y sin aviso junto al resultado.
+    expect(lectura?.estado).toBe('provisional');
+    expect(lectura?.aviso).toBe(false);
     expect(lectura?.afectaAlResultado).toBe(true);
   });
 });

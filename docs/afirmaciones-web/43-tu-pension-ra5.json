@@ -1,0 +1,44 @@
+{
+  "claims": [
+    {
+      "id": "web-tu-pension-dt34-suelo",
+      "texto": "En la jubilación anticipada voluntaria con la pensión por encima de la máxima se aplican los cuadros de la disposición transitoria trigésima cuarta del texto refundido de la Ley General de la Seguridad Social sobre la pensión máxima del año, y el resultado no puede ser inferior al de las normas vigentes en 2021. El cálculo toma para ese suelo la pensión máxima de 2021 y la página muestra cuánto sería con la pensión máxima actualizada.",
+      "ubicacion": "Página «Calcula tu pensión», línea junto al resultado de la anticipada voluntaria (Fase RA5)",
+      "datos": [
+        "parametros/jubilacion-anticipada-reglas.json#salvaguarda-dt34-anio-normas",
+        "parametros/jubilacion-coeficientes-voluntaria-limite.json#2026-t1-24"
+      ],
+      "fuentes": [
+        {
+          "title": "Real Decreto Legislativo 8/2015, texto refundido de la Ley General de la Seguridad Social (texto consolidado, última actualización publicada el 21/10/2026)",
+          "publisher": "Boletín Oficial del Estado (BOE)",
+          "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2015-11724"
+        }
+      ],
+      "fetchedAt": "2026-12-22",
+      "estado": "verificada",
+      "notas": "La norma no dice con qué pensión máxima se calcula el suelo: es una lectura provisional (docs/DECISIONES_ACTUARIALES.md). Con la máxima actualizada el suelo gana en los 960 coeficientes y los cuadros no se aplicarían nunca (src/engine/jubilacion/salvaguarda-dt34.test.ts)."
+    },
+    {
+      "id": "web-tu-pension-pagas-extraordinarias",
+      "texto": "En la incapacidad permanente y en las pensiones de supervivencia, los días cotizados por pagas extraordinarias también cuentan para el periodo mínimo de cotización. El cálculo de la página no los suma y lo dice cuando falta periodo.",
+      "ubicacion": "Página «Calcula tu pensión», resultado de la incapacidad permanente, la viudedad y la orfandad cuando falta periodo cotizado (Fase RA5)",
+      "datos": [
+        "parametros/incapacidad-permanente-reglas.json#carencia-general-divisor",
+        "parametros/supervivencia-reglas.json#carencia-alta-dias"
+      ],
+      "fuentes": [
+        {
+          "title": "Real Decreto Legislativo 8/2015, texto refundido de la Ley General de la Seguridad Social (texto consolidado, última actualización publicada el 21/10/2026)",
+          "publisher": "Boletín Oficial del Estado (BOE)",
+          "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2015-11724"
+        }
+      ],
+      "fetchedAt": "2026-12-22",
+      "estado": "pendiente",
+      "revisionActuarial": "revisada",
+      "respuestaActuarial": "Respuesta del 22-12-2026, punto 2.1",
+      "notas": "El art. 205.1.b TRLGSS excluye las pagas extraordinarias solo en la jubilación; las reglas de la incapacidad y de la supervivencia no las excluyen. La jurisprudencia que lo confirma no se ha podido descargar (docs/PENDIENTE_DATOS.md), por lo que la afirmación queda pendiente y la página no cita ninguna sentencia."
+    }
+  ]
+}

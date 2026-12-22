@@ -68,12 +68,12 @@ describe('estructura de la página', () => {
       'Qué queda fuera del cálculo',
     ])
       expect(titulos, `${id}: ${t}`).toContain(t);
-    // Fase RV3: solo las interpretaciones pendientes, y el apartado no existe si no hay ninguna.
-    const pendientes = lecturasOfrecidas(id).filter((l) => l.estado === 'pendiente').length;
-    if (pendientes > 0) expect(titulos).toContain('Interpretaciones que influyen');
+    // Fase RA5: solo las interpretaciones con aviso, y el apartado no existe si no hay ninguna.
+    const conAviso = lecturasOfrecidas(id).filter((l) => l.aviso).length;
+    if (conAviso > 0) expect(titulos).toContain('Interpretaciones que influyen');
     else expect(titulos).not.toContain('Interpretaciones que influyen');
     expect(titulos).not.toContain('Lecturas que influyen');
-    // Fuente de los parámetros, ejemplos con tabla de pasos, interpretaciones pendientes y límites.
+    // Fuente de los parámetros, ejemplos con tabla de pasos, interpretaciones y límites.
     expect(s.querySelector('.como-parametros .linea-fuente'), `${id}: fuente`).not.toBeNull();
     expect(s.querySelectorAll('.como-ejemplo').length, `${id}: ejemplos`).toBe(
       ejemplosDe(id).length,
@@ -81,7 +81,7 @@ describe('estructura de la página', () => {
     expect(s.querySelectorAll('.como-ejemplo table').length).toBeGreaterThanOrEqual(
       3 * ejemplosDe(id).length,
     );
-    expect(s.querySelectorAll('.como-lectura').length, `${id}: lecturas`).toBe(pendientes);
+    expect(s.querySelectorAll('.como-lectura').length, `${id}: lecturas`).toBe(conAviso);
     for (const l of s.querySelectorAll('.como-lectura')) {
       expect(l.textContent).not.toMatch(/Estado|Decidida|Provisional|Pendiente/);
     }
@@ -148,11 +148,9 @@ describe('efecto de las lecturas', () => {
     const textos = [...container.querySelectorAll('#como-jubilacion .como-lectura')].map(
       (n) => n.textContent,
     );
-    expect(textos).toHaveLength(
-      lecturasOfrecidas('jubilacion').filter((l) => l.estado === 'pendiente').length,
-    );
-    // Cada interpretación pendiente indica su efecto medido en los ejemplos (los ejemplos son
-    // casos ordinarios: la salvaguarda y las de la parcial y la activa no los cambian).
+    expect(textos).toHaveLength(lecturasOfrecidas('jubilacion').filter((l) => l.aviso).length);
+    // Cada interpretación indica su efecto medido en los ejemplos (los ejemplos son casos
+    // ordinarios: la salvaguarda y la de la parcial no los cambian).
     for (const t of textos) {
       expect(t).toContain('Efecto en los ejemplos');
       expect(t).toMatch(/No cambia el resultado de ninguno de los ejemplos|sería|cambiaría/);

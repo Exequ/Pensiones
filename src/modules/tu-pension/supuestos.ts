@@ -1,7 +1,7 @@
 /**
  * Lecturas abiertas de cada prestación, con su valor elegido, su estado y el motivo del registro,
  * más su efecto en el cálculo concreto de la persona. Desde la fase RV3 el panel y el selector ya no
- * se ven: la interfaz solo usa las alternativas medidas de las lecturas pendientes que cambian el
+ * se ven: la interfaz solo usa las alternativas medidas de las lecturas con aviso que cambian el
  * importe (`InterpretacionesAplicadas`), y «Cómo se calcula» las describe. La elección sigue en el
  * formulario (viene de los enlaces antiguos). El efecto de
  * cada alternativa se mide volviendo a llamar al motor con una configuración que solo cambia esa
@@ -20,6 +20,7 @@ import {
 } from '../../engine/comparar-lecturas';
 import { type LecturaAbierta } from '../../engine/lecturas';
 import { ID_LECTURA_OPCION25, textoLecturaOpcion25 } from './texto-opcion25';
+import { ID_LECTURA_DT34, textoLecturaDT34 } from './texto-dt34';
 import { TEXTOS_LECTURAS, type TextoLectura } from './textos-lecturas';
 
 export type EstadoLecturaVista = LecturaAbierta['estado'];
@@ -57,6 +58,8 @@ export interface LecturaVista {
   /** `true` si el valor elegido difiere del de por defecto. */
   readonly cambiada: boolean;
   readonly estado: EstadoLecturaVista;
+  /** `true` si se avisa junto al resultado cuando la alternativa cambia el importe (fase RA5). */
+  readonly aviso: boolean;
   readonly etiquetaEstado: string;
   readonly explicacionEstado: string;
   readonly motivo: string | null;
@@ -76,11 +79,13 @@ export function lecturasDeJubilacion(): readonly LecturaAbierta[] {
 }
 
 /**
- * Textos de una lectura: los de `textos-lecturas.ts` (sin cifras) o, para la opción de la DT 4.ª.7,
- * los construidos con las cifras de /data (`texto-opcion25.ts`).
+ * Textos de una lectura: los de `textos-lecturas.ts` (sin cifras) o, para la opción de la DT 4.ª.7 y la
+ * DT 34.ª, los construidos con las cifras de /data (`texto-opcion25.ts` y `texto-dt34.ts`).
  */
 export function textosDeLectura(id: string): TextoLectura | undefined {
-  return id === ID_LECTURA_OPCION25 ? textoLecturaOpcion25() : TEXTOS_LECTURAS[id];
+  if (id === ID_LECTURA_OPCION25) return textoLecturaOpcion25();
+  if (id === ID_LECTURA_DT34) return textoLecturaDT34();
+  return TEXTOS_LECTURAS[id];
 }
 
 const etiquetaDe = (id: string, valor: string): string =>
@@ -207,6 +212,7 @@ export function filasDelPanel(
       })),
       cambiada: valorActual !== l.porDefecto,
       estado: l.estado,
+      aviso: l.aviso,
       etiquetaEstado: ETIQUETA_ESTADO[l.estado],
       explicacionEstado: EXPLICACION_ESTADO[l.estado],
       motivo: l.motivo,

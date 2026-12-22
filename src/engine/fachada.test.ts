@@ -195,11 +195,11 @@ describe('Salvaguarda de la DT 34.ª.1 (lectura jubilacion.salvaguardaDT34) por 
       ).jubilacion(entrada),
     ).pensionMensualTotal;
 
-  it('A: máxima solo con el IPC × (1 − 0,50 % × 4 trimestres); B: máxima × (1 − 3,20 %); sin configurar, A', () => {
+  it('A: máxima solo con el IPC × (1 − 0,50 % × 4 trimestres); B: máxima × (1 − 3,20 %); sin configurar, B', () => {
     // A = 3.175,04 × 1,028 × 1,027 × 1,02 × 0,98; B = 3.359,60 × 1,02115 × 0,968.
     expect(pension('A')).toBeCloseTo(3175.04 * 1.028 * 1.027 * 1.02 * 0.98, 4);
     expect(pension('B')).toBeCloseTo(3359.6 * 1.02115 * 0.968, 4);
-    expect(pension()).toBe(pension('A'));
+    expect(pension()).toBe(pension('B'));
   });
 
   it('con la pensión por debajo del límite A y B coinciden', () => {

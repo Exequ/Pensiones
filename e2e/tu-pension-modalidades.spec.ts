@@ -119,27 +119,41 @@ test.describe('Calcula tu pensión · jubilación anticipada y demorada', () => 
     await expect(page.locator('.tp-modalidad')).toHaveCount(0);
   });
 
-  test('salvaguarda de la DT 34.ª: las dos interpretaciones a la vista', async ({ page }) => {
-    await page.goto(
-      url(`/tu-pension?${COMUN.replace('base=2500', 'base=20000')}&mod=av&edad=64-0&min=0`),
-    );
+  test('DT 34.ª: el resultado aplica el suelo con la pensión máxima de entonces y una línea dice cuánto sería con la otra lectura', async ({
+    page,
+  }) => {
+    const enlace = `/tu-pension?${COMUN.replace('base=2500', 'base=20000')}&mod=av&edad=64-0&min=0`;
+    const importe = (texto: string) => /[\d.]+,\d{2}/.exec(texto)?.[0] ?? '';
+    await page.goto(url(enlace));
     await esperarPagina(page);
-    const dt = page.locator('.tp-dt34');
-    await expect(dt).toBeVisible();
-    await expect(dt).toContainText('Comparando con las normas anteriores');
-    await expect(dt).toContainText('Sin comparación adicional');
-    await expect(dt).not.toContainText('Lectura A');
-    const principalA = await page.locator('.tp-cifra-principal dd').innerText();
-    // Con la interpretación B elegida en un enlace antiguo la cabecera cambia y el bloque sigue mostrando las dos.
+    const linea = page.locator('.tp-interpretaciones p', { hasText: 'por encima de la máxima' });
+    await expect(linea).toHaveCount(1);
+    await expect(linea).toContainText('Se aplica «Suelo de las normas de 2021');
+    await expect(linea).toContainText('con la pensión máxima actualizada');
+    const porDefecto = importe(await page.locator('.tp-cifra-principal dd').innerText());
+    // Un enlace antiguo con la otra lectura da el importe que anunciaba la línea.
+    await page.goto(url(`${enlace}&lec=jubilacion.salvaguardaDT34:A`));
+    await esperarPagina(page);
+    const conA = importe(await page.locator('.tp-cifra-principal dd').innerText());
+    expect(conA).not.toBe('');
+    expect(conA).not.toBe(porDefecto);
+    await page.goto(url(enlace));
+    await esperarPagina(page);
+    await expect(linea).toContainText(conA);
+  });
+
+  test('incapacidad sin periodo suficiente: el resultado avisa de las pagas extraordinarias', async ({
+    page,
+  }) => {
     await page.goto(
       url(
-        `/tu-pension?${COMUN.replace('base=2500', 'base=20000')}&mod=av&edad=64-0&min=0&lec=jubilacion.salvaguardaDT34:B`,
+        '/tu-pension?v=1&p=inc&nac=1981-03&hc=2026-03&gr=tot&or=ec&sex=h&car=s&ini=2025-01&base=2000',
       ),
     );
     await esperarPagina(page);
-    await expect(page.locator('.tp-dt34')).toContainText('Sin comparación adicional');
-    const principalB = await page.locator('.tp-cifra-principal dd').innerText();
-    expect(principalB).not.toBe(principalA);
+    await expect(page.locator('.tp-aviso-periodo')).toContainText(
+      'pagas extraordinarias también cuentan',
+    );
   });
 
   test('el estado se guarda en la dirección y se recupera al recargar', async ({ page }) => {

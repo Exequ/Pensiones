@@ -42,6 +42,11 @@ export interface LecturaAbierta {
    * pendiente puede llevar motivo si hay una decisión que documentar.
    */
   readonly estado: EstadoLectura;
+  /**
+   * `true` si la interfaz avisa junto al resultado cuando la alternativa cambia el importe de la
+   * persona (fase RA5). No depende del estado: una lectura provisional puede llevar aviso o no.
+   */
+  readonly aviso: boolean;
   /** Motivo corto de la decisión, con la confianza actuarial; `null` si está pendiente sin decisión que documentar. */
   readonly motivo: string | null;
   /** Fecha (`AAAA-MM-DD`) del último cambio de estado. */
@@ -85,6 +90,7 @@ function lectura(
     descripcion,
     porDefecto: config.valor,
     estado: config.estado,
+    aviso: config.aviso === true,
     motivo: config.motivo === undefined ? null : confianzaEnPalabras(config.motivo),
     fechaEstado: config.fecha,
     alternativas,
@@ -179,7 +185,7 @@ export const LECTURAS_ABIERTAS: readonly LecturaAbierta[] = [
   lectura(
     'jubilacion',
     'salvaguardaDT34',
-    'Si en la jubilación anticipada voluntaria cuya pensión supera el límite se compara además el resultado con el de las normas anteriores a la última reforma de las pensiones (salvaguarda del apartado primero de la disposición transitoria trigésima cuarta), calculado con la pensión máxima actualizada solo con la revalorización general, o si no se compara.',
+    'En la jubilación anticipada voluntaria cuya pensión supera el límite, con qué pensión máxima se calcula el suelo de la disposición transitoria trigésima cuarta (la pensión que habría correspondido con las normas anteriores a la última reforma): con la del último año de esas normas, sin actualizar, o con la del año de la jubilación actualizada solo con la revalorización general.',
     ['A', 'B'],
     S_2A,
     '(a) DT 34.ª, salvaguarda',
@@ -316,7 +322,7 @@ export const LECTURAS_ABIERTAS: readonly LecturaAbierta[] = [
   lectura(
     'supervivencia',
     'carenciaFamiliaresAccidenteNoLaboral',
-    'Si el favor de familiares exige periodo previo cuando la muerte se debe a un accidente no laboral: lo exige la orden reglamentaria o queda exento como en la viudedad.',
+    'Si el favor de familiares exige periodo previo cuando la muerte se debe a un accidente no laboral: queda exento, como en la viudedad, o lo exige la orden reglamentaria anterior a la ley.',
     ['exigir', 'exenta'],
     S_2B2,
     '(d) familiares y accidente no laboral',

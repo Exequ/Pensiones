@@ -304,9 +304,9 @@ Cada lectura abierta es una opción del motor (por defecto, la que reflejan los 
 | (d) suelo del factor de actualización                     | 31 años a 2.000 €, noviembre de 2026                           | sin suelo (por defecto desde la Fase 2-E: suelo de uno) |     2177,12 |         2177,03 |   -0,00 % |
 | (d) fracción de la demora                                 | 1 año y 9 meses de demora                                      | desde el primer año                                     |     2983,16 |         3040,52 |    1,92 % |
 | (d) pensión máxima desde 2051                             | topado, 2055                                                   | incremento anual literal                                |     6279,06 |         7512,96 |   19,65 % |
-| (a) DT 34.ª, salvaguarda                                  | anticipada voluntaria topada, 12 meses, 2030                   | sin salvaguarda (B)                                     |     3555,82 |         3503,20 |   -1,48 % |
+| (a) DT 34.ª, salvaguarda                                  | anticipada voluntaria topada, 12 meses, 2030                   | suelo con la pensión máxima actualizada (A)             |     3503,20 |         3555,82 |    1,50 % |
 | (e) jubilación parcial, límite de la pensión máxima       | topada, sin relevo, reducción del 50 %, 2030                   | límite después de reducir                               |     1826,48 |         2127,88 |   16,50 % |
-| (e) jubilación parcial, pensión mínima                    | con relevo, 63 años, bases de 450 €, reducción del 50 %, 2030  | mínima de los mayores de 65 años                        |      474,05 |          506,69 |    6,88 % |
+| (e) jubilación parcial, pensión mínima                    | con relevo, 63 años, bases de 450 €, reducción del 50 %, 2030  | mínima de la edad (menores de 65 años)                  |      506,69 |          474,05 |   -6,44 % |
 | (f) jubilación activa, base con el complemento por demora | dos años de demora, 2031                                       | sin el complemento por demora                           |     1712,31 |         1585,47 |   -7,41 % |
 | (g) autónomos, meses exentos desde la edad ordinaria      | dos años de demora en alta, 2026                               | solo cuentan para la base reguladora (sin demora)       |     1294,45 |         1198,56 |   -7,41 % |
 | (h) autónomos, lagunas tras un cese de actividad          | cese terminado en marzo de 2014, nueve meses sin cotizar, 2026 | sin integrar                                            |     1619,31 |         1601,35 |   -1,11 % |
@@ -398,16 +398,16 @@ Rejilla de 3 años × 4 niveles de base × 4 situaciones de viudedad (sin viudo,
 
 Generado con `npx tsx scripts/lecturas-abiertas-supervivencia.ts` (sin complemento a mínimos, para ver el efecto sobre la pensión contributiva):
 
-| Lectura                                | Caso                                                          | Alternativa                               | Magnitud                  | Por defecto | Alternativa |     Variación |
-| -------------------------------------- | ------------------------------------------------------------- | ----------------------------------------- | ------------------------- | ----------: | ----------: | ------------: |
-| (a) ventana de la base reguladora      | base de 2.000 € con subida a 2.600 € en los dos últimos meses | Decreto 1646/1972 (incluye el mes previo) | viudedad €/mes            |      902,57 |      913,71 |        1,23 % |
-| (b) días cotizados para los 500 días   | 17 meses cotizados (octubre 2024 a febrero 2026)              | treinta por mes                           | días acreditados          |      516,00 |      510,00 |       -1,16 % |
-| (c) periodo previo de la orfandad      | 12 meses cotizados, en alta                                   | RD 1647/1997 (500 días)                   | orfandad €/mes            |      171,43 |        0,00 |     -100,00 % |
-| (d) familiares y accidente no laboral  | nieto; 13 meses cotizados                                     | exento                                    | favor de familiares €/mes |        0,00 |      617,14 | de 0 a 617,14 |
-| (e) comparación con la compensatoria   | excónyuge con compensatoria de 6.000 €/año                    | mensual (entre 12)                        | viudedad €/mes            |      428,57 |      500,00 |       16,67 % |
-| (f) reducción del 70 %                 | cargas familiares y 9.000 € de rentas propias                 | sin suelo del 52 %                        | viudedad €/mes            |      891,43 |      740,97 |      -16,88 % |
-| (g) incremento de familiares sin viudo | nieto, sin viudo ni huérfanos                                 | sin incremento                            | favor de familiares €/mes |     1234,29 |      342,86 |      -72,22 % |
-| (h) reducción por el límite conjunto   | viudedad 52 % y cuatro huérfanos                              | proporcional                              | viudedad €/mes            |      891,43 |      675,32 |      -24,24 % |
+| Lectura                                | Caso                                                          | Alternativa                               | Magnitud                  | Por defecto | Alternativa | Variación |
+| -------------------------------------- | ------------------------------------------------------------- | ----------------------------------------- | ------------------------- | ----------: | ----------: | --------: |
+| (a) ventana de la base reguladora      | base de 2.000 € con subida a 2.600 € en los dos últimos meses | Decreto 1646/1972 (incluye el mes previo) | viudedad €/mes            |      902,57 |      913,71 |    1,23 % |
+| (b) días cotizados para los 500 días   | 17 meses cotizados (octubre 2024 a febrero 2026)              | treinta por mes                           | días acreditados          |      516,00 |      510,00 |   -1,16 % |
+| (c) periodo previo de la orfandad      | 12 meses cotizados, en alta                                   | RD 1647/1997 (500 días)                   | orfandad €/mes            |      171,43 |        0,00 | -100,00 % |
+| (d) familiares y accidente no laboral  | nieto; 13 meses cotizados                                     | exigir quinientos días                    | favor de familiares €/mes |      617,14 |        0,00 | -100,00 % |
+| (e) comparación con la compensatoria   | excónyuge con compensatoria de 6.000 €/año                    | mensual (entre 12)                        | viudedad €/mes            |      428,57 |      500,00 |   16,67 % |
+| (f) reducción del 70 %                 | cargas familiares y 9.000 € de rentas propias                 | sin suelo del 52 %                        | viudedad €/mes            |      891,43 |      740,97 |  -16,88 % |
+| (g) incremento de familiares sin viudo | nieto, sin viudo ni huérfanos                                 | sin incremento                            | favor de familiares €/mes |     1234,29 |      342,86 |  -72,22 % |
+| (h) reducción por el límite conjunto   | viudedad 52 % y cuatro huérfanos                              | proporcional                              | viudedad €/mes            |      891,43 |      675,32 |  -24,24 % |
 
 Lectura de la tabla:
 
@@ -568,3 +568,15 @@ Medido con el motor (`scripts/lecturas-abiertas-incapacidad.ts` y `scripts/triag
 | caso de oro `total-anl-lagunas-*`: 18 meses de 2.000 € y 6 de laguna, base reguladora €/mes                                |                     1.285,71 |   1.581,69 |                +23,02 % |
 
 Los casos de oro `total-anl-lagunas-sin-integrar` y `total-anl-lagunas-integrar` (`casos-oro-incapacidad.test.ts`) fijan cada valor con la cuenta a mano. Los demás casos de oro no cambian. Estados de las lecturas: 17 decididas, 10 provisionales y 1 pendiente (`docs/DECISIONES_ACTUARIALES.md`).
+
+## Fase RA5: valores por defecto de tres lecturas
+
+Medido con el motor (`scripts/lecturas-abiertas.ts`, `scripts/lecturas-abiertas-supervivencia.ts`; escenario de IPC del 2 %). Las filas de esas tres lecturas en las tablas de este informe comparan ya con el valor nuevo.
+
+| Lectura                                              | Antes        | Ahora                   | Caso                                                          | Importe antes | Importe ahora |
+| ---------------------------------------------------- | ------------ | ----------------------- | ------------------------------------------------------------- | ------------: | ------------: |
+| `jubilacion.salvaguardaDT34`                         | `A`          | `B`                     | anticipada voluntaria topada, 12 meses de anticipo, 2030      |    3.555,82 € |    3.503,20 € |
+| `jubilacion.minimaParcial`                           | `segun-edad` | `siempre-mayores-de-65` | con relevo, 63 años, bases de 450 €, reducción del 50 %, 2030 |      474,05 € |      506,69 € |
+| `supervivencia.carenciaFamiliaresAccidenteNoLaboral` | `exigir`     | `exenta`                | nieto; 13 meses cotizados del causante, en alta               |             0 |      617,14 € |
+
+Suelo de la DT 34.ª con la lectura A: gana en 960 de los 960 coeficientes de 2024 a 2033 con un IPC del 0, 1, 2, 3 y 5 %; con la lectura B, en ninguno (`src/engine/jubilacion/salvaguarda-dt34.test.ts`).

@@ -7,9 +7,8 @@ import { esperarPagina, url, vigilar } from './utilidades.ts';
  * (escritorio, 1360 px, y móvil, 390 px). Las cifras esperadas son las de /data (las recalculan los
  * tests unitarios del motor); aquí se comprueba que la página las muestra.
  *
- * El rango de la salvaguarda de la DT 34.ª no tiene prueba aquí: el formulario de «Calcula tu pensión» solo
- * ofrece la jubilación ordinaria y el rango solo aparece en la anticipada voluntaria (se prueba con la
- * entrada del motor en src/modules/tu-pension/salvaguarda-dt34.test.ts; docs/DECISIONES.md).
+ * La DT 34.ª se prueba en e2e/tu-pension-modalidades.spec.ts y en
+ * src/modules/tu-pension/salvaguarda-dt34.test.ts.
  */
 
 async function sinDesborde(page: Page) {
@@ -46,7 +45,6 @@ test.describe('Ajustes actuariales 4', () => {
 
     await expect(page.getByRole('group', { name: /^Cómo se lee:/ })).toHaveCount(0);
     await expect(page.locator('main')).not.toContainText('periodo más largo');
-    // El resultado de la jubilación ordinaria no se da como rango de la DT 34.ª.
     await expect(page.locator('.tp-cifra-principal dd')).not.toContainText('lectura');
     await sinDesborde(page);
     expect(registro.errores, 'errores de consola').toEqual([]);

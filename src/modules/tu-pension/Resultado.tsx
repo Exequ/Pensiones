@@ -84,6 +84,7 @@ export const Resultado = forwardRef<HTMLHeadingElement, ResultadoProps>(function
         {TEXTOS.resultadoTitulo}
       </h2>
       <p className={`tp-estado tp-estado-${modelo.estado}`}>{modelo.textoEstado}</p>
+      {modelo.avisoPeriodo ? <p className="tp-aviso-periodo">{modelo.avisoPeriodo}</p> : null}
       <dl className="tp-cifras">
         {modelo.cifras.map((c, i) => (
           <div

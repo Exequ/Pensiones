@@ -68,8 +68,8 @@ describe('jubilación anticipada voluntaria (art. 208)', () => {
   });
   it('con pensión por encima del límite los coeficientes se aplican sobre el límite, de forma gradual (DT 34.ª)', () => {
     const alta = [continua('1988-01', '2029-12', 20000)];
-    // Lectura `salvaguardaDT34` = B (sin salvaguarda): el cálculo del párrafo 2.º del art. 210.3 con los
-    // cuadros de la DT 34.ª. Con la lectura A el resultado es el de los tests de más abajo.
+    // Lectura `salvaguardaDT34` = B (por defecto): los cuadros de la DT 34.ª sobre la pensión máxima del
+    // año; el suelo con la pensión máxima de 2021 queda por debajo. Con A, los tests de más abajo.
     const r = calc(alta, '1966-01-01', '2030-01-01', 'anticipada-voluntaria', {
       escenario: ESC,
       usarOpcion25Anos: false,

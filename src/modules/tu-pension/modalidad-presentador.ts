@@ -21,11 +21,9 @@ import {
   formatearNumero,
   formatearPorcentaje,
 } from '../../engine/formato';
-import type { DosLecturasDT34 } from '../../engine/jubilacion/salvaguarda-dt34';
 import type { Paso, Requisito } from '../../engine/jubilacion/tipos';
 import { traducirError } from './errores';
 import { nombreModalidad } from './modalidad';
-import { FRASE_DT34 } from './presentador';
 import { MESES } from './textos';
 import { TEXTOS_MODALIDAD } from './textos-modalidad';
 
@@ -104,10 +102,6 @@ export interface ModeloModalidad {
     readonly lectura?: string;
   };
   readonly tope?: string;
-  readonly dt34?: {
-    readonly frase: string;
-    readonly filas: readonly { readonly lectura: string; readonly pension: string }[];
-  };
   readonly curva?: {
     readonly filas: readonly FilaCurva[];
     readonly puntos: readonly PuntoGrafico[];
@@ -470,8 +464,6 @@ export interface ArgumentosModalidad {
   /** `undefined` si no se pidió (la entrada no es válida). */
   readonly comparativa: ResultadoComparativa | undefined;
   readonly tope: EfectoTope | undefined;
-  /** Solo en la anticipada voluntaria por encima de la máxima. */
-  readonly dosLecturasDT34: DosLecturasDT34 | undefined;
   /** Solo en la demora: las tres formas de cobrar el complemento y la elegida. */
   readonly opcionesDemora?: readonly ResultadoOpcionDemora[] | undefined;
   readonly opcionDemora?: OpcionDemora | undefined;
@@ -479,8 +471,7 @@ export interface ArgumentosModalidad {
 
 /** Modelo de vista del bloque de la modalidad (anticipada o demora) junto al resultado. */
 export function presentarModalidad(a: ArgumentosModalidad): ModeloModalidad {
-  const { modalidad, resultado, comparativa, tope, dosLecturasDT34, opcionesDemora, opcionDemora } =
-    a;
+  const { modalidad, resultado, comparativa, tope, opcionesDemora, opcionDemora } = a;
   const d = resultado.detalle;
   const sinDerecho = !d.cumpleRequisitos;
   let efecto: ModeloModalidad['efecto'];
@@ -496,20 +487,6 @@ export function presentarModalidad(a: ArgumentosModalidad): ModeloModalidad {
       ? traducirError(comparativa.error, 'jubilacion').mensaje
       : comparativa.mensaje;
   }
-  const dt34 =
-    dosLecturasDT34 !== undefined &&
-    Math.abs(dosLecturasDT34.lecturaA - dosLecturasDT34.lecturaB) >= 0.005
-      ? {
-          frase: FRASE_DT34,
-          filas: [
-            {
-              lectura: 'Comparando con las normas anteriores',
-              pension: eurosMes(dosLecturasDT34.lecturaA),
-            },
-            { lectura: 'Sin comparación adicional', pension: eurosMes(dosLecturasDT34.lecturaB) },
-          ],
-        }
-      : undefined;
   return {
     modalidad,
     titulo: TITULOS[modalidad],
@@ -525,7 +502,6 @@ export function presentarModalidad(a: ArgumentosModalidad): ModeloModalidad {
       : {
           tope: `El límite de la pensión máxima reduce la pensión inicial en ${eurosMes(tope.diferencia)}: sin el límite sería ${eurosMes(tope.sinLimite)} y con él, ${eurosMes(tope.conLimite)}.`,
         }),
-    ...(dt34 === undefined ? {} : { dt34 }),
     ...(curva === undefined ? {} : { curva }),
     ...(sinComparacion === undefined ? {} : { sinComparacion }),
     avisoEuros: 'Cada importe está en euros del año de su jubilación.',

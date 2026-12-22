@@ -191,7 +191,7 @@ export interface LecturasSupervivencia {
   readonly diasCotizados: 'naturales' | 'treinta-por-mes';
   /** Orfandad con causante en alta: sin periodo previo (art. 224.1) o 500 días (art. 9.1 RD 1647/1997). */
   readonly carenciaOrfandad: 'sin-carencia' | 'rd-1647-1997';
-  /** Familiares y accidente no laboral: 500 días (art. 22 Orden de 1967) o exento (art. 219.1). */
+  /** Familiares y accidente no laboral, causante en alta: exento (art. 165.4 TRLGSS) o 500 días (art. 22 Orden de 1967). */
   readonly carenciaFamiliaresAccidenteNoLaboral: 'exigir' | 'exenta';
   /** Comparación de la viudedad con la pensión compensatoria: importes anuales o mensuales. */
   readonly comparacionCompensatoria: 'anual' | 'mensual';

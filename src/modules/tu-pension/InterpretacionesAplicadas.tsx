@@ -4,7 +4,7 @@ import { interpretacionesQueCambian } from './interpretaciones-aplicadas';
 import type { LecturaVista } from './supuestos';
 
 /**
- * Líneas junto al resultado (fase RV3): para cada interpretación de la norma que sigue sin fijar y que
+ * Líneas junto al resultado (fase RV3): para cada interpretación de la norma que lleva aviso y que
  * cambia el importe de la persona, cuál se aplica y cuánto sería con la otra. Si ninguna cambia el
  * resultado, no se pinta nada. El selector de lecturas y los estados ya no se muestran.
  */

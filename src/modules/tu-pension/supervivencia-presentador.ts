@@ -13,14 +13,15 @@ import {
 } from '../../engine/formato';
 import type { Paso, Requisito } from '../../engine/jubilacion/tipos';
 import type { ResultadoPrestacion } from '../../engine/supervivencia/tipos';
-import type {
-  Cifra,
-  EstadoVista,
-  FilaReparto,
-  LeerReferencia,
-  ModeloResultado,
-  PasoVista,
-  RepartoVista,
+import {
+  separarAvisoPeriodo,
+  type Cifra,
+  type EstadoVista,
+  type FilaReparto,
+  type LeerReferencia,
+  type ModeloResultado,
+  type PasoVista,
+  type RepartoVista,
 } from './presentador';
 import type { ResultadoTuSupervivencia } from './supervivencia-ejecutor';
 import type { FormularioTuPension } from './tipos';
@@ -488,7 +489,7 @@ export function presentarSupervivencia(
       articulo: q.articulo,
     })),
     pasos: pasosVista,
-    avisos: r.avisos,
+    ...separarAvisoPeriodo(r.avisos),
     anioNormativa: String(r.anioNormativa),
     momentoNormativa: 'del fallecimiento',
     tituloRequisitos: `Requisitos de ${NOMBRE_PRESTACION[quien]}`,

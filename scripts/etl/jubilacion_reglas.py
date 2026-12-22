@@ -276,6 +276,9 @@ datos += [
     mk('salvaguarda-dt34-pension-no-inferior-2021', 2024, 1, 'indicador (1 = se aplica la regla citada)', TRLGSS, dt34,
        'de manera que la pensión reconocida no resulte en ningún caso inferior a la que habría correspondido con la aplicación de las normas vigentes en 2021',
        'DT 34.ª.1 TRLGSS', 'Fundamento de la lectura `jubilacion.salvaguardaDT34`; la norma no dice con qué pensión máxima se compara (lectura abierta).', 'media'),
+    mk('salvaguarda-dt34-anio-normas', 2024, 2021, 'año de las normas con las que se compara la pensión', TRLGSS, dt34,
+       'de manera que la pensión reconocida no resulte en ningún caso inferior a la que habría correspondido con la aplicación de las normas vigentes en 2021',
+       'DT 34.ª.1 TRLGSS', 'Con la lectura B, por defecto desde el 22-12-2026, la pensión con esas normas se calcula también con la pensión máxima de ese año (`pension-maxima`).'),
 ]
 fusionar('parametros', 'jubilacion-anticipada-reglas', datos,
          'Requisitos numéricos de las jubilaciones anticipadas y de la jubilación parcial (arts. 207, 208, 210.4 y 215 TRLGSS)',

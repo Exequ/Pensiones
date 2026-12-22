@@ -204,9 +204,18 @@ describe('vigencia parcial de 2004', () => {
   });
 
   it('los datos de 2004 de SMI e IPREM lo dicen en su nota', () => {
-    for (const f of ['smi-diario', 'smi-mensual']) {
-      const d = datosDe(f).find((x) => x.id === '2004') as { notes?: string } | undefined;
-      expect(d?.notes, f).toContain('490,80 euros/mes del 1 de julio al 31 de diciembre de 2004');
+    // Fase RA5: el valor del año es el vigente a 31 de diciembre; la nota da el del primer semestre.
+    for (const [f, valor, antes] of [
+      ['smi-mensual', 490.8, '460,50 euros/mes'],
+      ['smi-diario', 16.36, '15,35 euros/día'],
+    ] as const) {
+      const d = datosDe(f).find((x) => x.id === '2004') as
+        { value?: number; notes?: string; quote?: string } | undefined;
+      expect(d?.value, f).toBe(valor);
+      expect(t, f).toContain(d?.quote ?? '?');
+      expect(d?.notes, f).toContain('Valor vigente a 31 de diciembre');
+      expect(d?.notes, f).toContain(`Del 1 de enero al 30 de junio de 2004 rigieron ${antes}`);
+      expect(ubicacionDe(f, '2004', 'BOE-A-2004-12010'), f).toBe('Artículo 4.1.a)');
     }
     for (const f of ['iprem-diario', 'iprem-mensual', 'iprem-anual']) {
       const d = datosDe(f).find((x) => x.id === '2004') as { notes?: string } | undefined;

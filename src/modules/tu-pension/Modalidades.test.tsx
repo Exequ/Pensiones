@@ -9,7 +9,6 @@ import { escribirEnlace } from './enlace';
 import TuPension from './Pagina';
 import { FORMULARIO_BASE } from './pruebas';
 import { TEXTOS } from './textos';
-import { TEXTOS_MODALIDAD } from './textos-modalidad';
 import type { FormularioTuPension } from './tipos';
 
 const BASE: FormularioTuPension = {
@@ -134,14 +133,15 @@ describe('requisitos que no se cumplen', () => {
 });
 
 describe('salvaguarda de la disposición transitoria trigésima cuarta', () => {
-  it('con la pensión por encima del límite muestra las dos interpretaciones de la salvaguarda', async () => {
+  it('con la pensión por encima del límite, una cifra y la línea con la otra interpretación (fase RA5)', async () => {
     abrir({ ...voluntaria, baseMensual: '20000', aplicarMinimos: false });
     await screen.findByRole('heading', { name: 'Jubilación anticipada voluntaria' });
-    const dt = document.querySelector<HTMLElement>('.tp-modalidad .tp-dt34')!;
-    expect(within(dt).getByRole('heading', { name: TEXTOS_MODALIDAD.dt34Titulo })).toBeVisible();
-    expect(within(dt).getByText('Comparando con las normas anteriores')).toBeInTheDocument();
-    expect(within(dt).getByText('Sin comparación adicional')).toBeInTheDocument();
-    expect(dt.textContent).not.toMatch(/Lectura [AB]/);
-    expect(within(dt).getByText(/falta un criterio/)).toBeVisible();
+    const linea = document.querySelector<HTMLElement>('.tp-interpretaciones')!;
+    expect(linea).toBeVisible();
+    expect(linea.querySelectorAll('p')).toHaveLength(1);
+    expect(linea.textContent).toMatch(/Se aplica «Suelo de las normas de 2021 con la pensión/);
+    expect(linea.textContent).toMatch(/la pensión mensual sería/);
+    expect(linea.textContent).not.toMatch(/Lectura [AB]/);
+    expect(document.querySelector('.tp-cifra-principal')?.textContent).not.toMatch(/entre/);
   });
 });

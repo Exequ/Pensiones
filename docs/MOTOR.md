@@ -67,10 +67,10 @@ Una lectura abierta es una duda de interpretación que el motor no decide: es un
 | `jubilacion.actualizacionFactorMinimo`               | `suelo-1`                  | `sin-suelo`                    | provisional | `param-actualizacion-bases`                       |
 | `jubilacion.fraccionDemora`                          | `desde-segundo-anio`       | `desde-primer-anio`            | decidida    | `param-jubilacion-demora-reglas`                  |
 | `jubilacion.maximaDesde2051`                         | `incremento-acumulado`     | `incremento-anual-literal`     | decidida    | `param-pension-maxima-incremento-2051-2065`       |
-| `jubilacion.salvaguardaDT34`                         | `A`                        | `B`                            | pendiente   | `param-jubilacion-coeficientes-voluntaria-limite` |
-| `jubilacion.maximaEnParcial`                         | `antes-de-reducir`         | `despues-de-reducir`           | pendiente   | `param-jubilacion-anticipada-reglas`              |
-| `jubilacion.minimaParcial`                           | `segun-edad`               | `siempre-mayores-de-65`        | pendiente   | `param-jubilacion-anticipada-reglas`              |
-| `jubilacion.baseActiva`                              | `con-complemento-demora`   | `sin-complemento-demora`       | pendiente   | `param-jubilacion-compatibilidad-reglas`          |
+| `jubilacion.salvaguardaDT34`                         | `B`                        | `A`                            | provisional | `param-jubilacion-coeficientes-voluntaria-limite` |
+| `jubilacion.maximaEnParcial`                         | `antes-de-reducir`         | `despues-de-reducir`           | provisional | `param-jubilacion-anticipada-reglas`              |
+| `jubilacion.minimaParcial`                           | `siempre-mayores-de-65`    | `segun-edad`                   | decidida    | `param-jubilacion-anticipada-reglas`              |
+| `jubilacion.baseActiva`                              | `con-complemento-demora`   | `sin-complemento-demora`       | provisional | `param-jubilacion-compatibilidad-reglas`          |
 | `jubilacion.mesesExentosAutonomos`                   | `cotizados`                | `solo-base-reguladora`         | provisional | `param-reta-jubilacion-reglas`                    |
 | `jubilacion.lagunasCeseSinTablaGeneral`              | `minima-del-regimen`       | `sin-integrar`                 | provisional | `param-reta-jubilacion-reglas`                    |
 | `incapacidad.edadFiccion`                            | `carrera-proyectada`       | `edad-general`                 | decidida    | `param-incapacidad-permanente-reglas`             |
@@ -82,7 +82,7 @@ Una lectura abierta es una duda de interpretación que el motor no decide: es un
 | `supervivencia.ventanaBaseReguladora`                | `anterior-al-mes-previo`   | `decreto-1646-1972`            | decidida    | `param-supervivencia-reglas`                      |
 | `supervivencia.diasCotizados`                        | `naturales`                | `treinta-por-mes`              | provisional | `param-supervivencia-reglas`                      |
 | `supervivencia.carenciaOrfandad`                     | `sin-carencia`             | `rd-1647-1997`                 | decidida    | `param-supervivencia-reglas`                      |
-| `supervivencia.carenciaFamiliaresAccidenteNoLaboral` | `exigir`                   | `exenta`                       | provisional | `param-supervivencia-reglas`                      |
+| `supervivencia.carenciaFamiliaresAccidenteNoLaboral` | `exenta`                   | `exigir`                       | provisional | `param-supervivencia-reglas`                      |
 | `supervivencia.reduccionViudedad70`                  | `no-inferior-52`           | `sin-suelo`                    | decidida    | `param-supervivencia-reglas-cuantia`              |
 | `supervivencia.comparacionCompensatoria`             | `anual`                    | `mensual`                      | provisional | `param-supervivencia-reglas-cuantia`              |
 | `supervivencia.incrementoFamiliares`                 | `porcentaje-viudedad`      | `sin-incremento`               | decidida    | `param-supervivencia-reglas-cuantia`              |

@@ -1,12 +1,13 @@
 /**
  * Jubilación anticipada y demorada en «Calcula tu pensión» (Fase RS): la interfaz llama al motor con la
  * entrada correcta, todo importe del resultado es el del motor, los requisitos que no se cumplen se
- * dicen con su norma y la salvaguarda de la DT 34.ª se muestra con sus dos lecturas.
+ * dicen con su norma y la DT 34.ª da una cifra y la línea con la otra interpretación.
  */
 import { describe, expect, it } from 'vitest';
 import { compararModalidad } from '../../engine/comparar-modalidad';
 import { formatearEuros } from '../../engine/formato';
 import { calcularTuPension, type Dependencias } from './calcular';
+import { interpretacionesQueCambian } from './interpretaciones-aplicadas';
 import { entradaParaFecha, formularioAEntrada, validarFormulario } from './mapeador';
 import {
   aplicarEdad,
@@ -259,30 +260,31 @@ describe('requisitos que no se cumplen', () => {
   });
 });
 
-describe('salvaguarda de la DT 34.ª con sus dos interpretaciones', () => {
+describe('salvaguarda de la DT 34.ª: una cifra y la línea de aviso (fase RA5)', () => {
   const alta: FormularioTuPension = { ...voluntaria, baseMensual: '20000', aplicarMinimos: false };
+  const conA = { ...alta, lecturas: { 'jubilacion.salvaguardaDT34': 'A' } };
 
-  it('muestra las dos interpretaciones cuando cambian el resultado; la cabecera sigue la de por defecto', () => {
+  it('la cifra es la de la lectura por defecto (B) y la línea da la de la otra (A)', () => {
     const r = respuesta(alta);
-    const dt = r.modalidad?.dt34;
-    expect(dt).toBeDefined();
-    expect(dt?.filas.map((f) => f.lectura)[0]).toBe('Comparando con las normas anteriores');
-    expect(dt?.filas.map((f) => f.lectura)[1]).toBe('Sin comparación adicional');
-    expect(dt?.frase).toMatch(/falta un criterio/);
-    const motorA = respuesta(alta);
-    const mensual = motorA.modelo.cifras.find((c) => c.etiqueta.startsWith('Pensión mensual'));
-    expect(dt?.filas[0]?.pension).toContain(mensual?.valor ?? '??');
-  });
-
-  it('la interpretación B, elegida en un enlace antiguo, cambia la cabecera y es la que da el motor', () => {
-    const conB = { ...alta, lecturas: { 'jubilacion.salvaguardaDT34': 'B' } };
-    const r = respuesta(conB);
     const mensual = r.modelo.cifras.find((c) => c.etiqueta.startsWith('Pensión mensual'));
-    expect(mensual?.valor).toContain(euros(pensionDelMotor(conB)));
+    expect(mensual?.valor).toBe(euros(pensionDelMotor(alta)));
+    const filas = interpretacionesQueCambian(r.lecturas, 'anticipada-voluntaria');
+    expect(filas.map((f) => f.id)).toEqual(['jubilacion.salvaguardaDT34']);
+    expect(filas[0]?.otras[0]?.importe).toBeCloseTo(pensionDelMotor(conA), 6);
+    expect(pensionDelMotor(conA)).toBeGreaterThan(pensionDelMotor(alta));
   });
 
-  it('sin superar el límite no hay bloque de salvaguarda', () => {
-    expect(respuesta(voluntaria).modalidad?.dt34).toBeUndefined();
+  it('la interpretación A, elegida en un enlace, cambia la cabecera y es la que da el motor', () => {
+    const mensual = respuesta(conA).modelo.cifras.find((c) =>
+      c.etiqueta.startsWith('Pensión mensual'),
+    );
+    expect(mensual?.valor).toBe(euros(pensionDelMotor(conA)));
+  });
+
+  it('sin superar el límite no hay línea', () => {
+    expect(
+      interpretacionesQueCambian(respuesta(voluntaria).lecturas, 'anticipada-voluntaria'),
+    ).toEqual([]);
   });
 });
 

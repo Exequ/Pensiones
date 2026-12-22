@@ -72,20 +72,20 @@
     },
     {
       "id": "2004",
-      "value": 15.35,
+      "value": 16.36,
       "unit": "euros/día",
       "period": "2004",
       "source": {
-        "title": "Real Decreto 1793/2003, de 26 de diciembre, por el que se fija el salario mínimo interprofesional para 2004.",
+        "title": "Real Decreto-ley 3/2004, de 25 de junio, para la racionalización de la regulación del salario mínimo interprofesional y para el incremento de su cuantía.",
         "publisher": "Boletín Oficial del Estado (BOE)",
-        "url": "https://www.boe.es/buscar/doc.php?id=BOE-A-2003-23711",
-        "docId": "BOE-A-2003-23711"
+        "url": "https://www.boe.es/buscar/doc.php?id=BOE-A-2004-12010",
+        "docId": "BOE-A-2004-12010"
       },
-      "fetchedAt": "2026-11-11",
+      "fetchedAt": "2026-12-15",
       "confidence": "alta",
-      "quote": "queda fijado en 15,35 euros/día o 460,50 euros/mes",
-      "location": "Artículo 1",
-      "notes": "Rige del 1 de enero al 30 de junio de 2004: el Real Decreto-ley 3/2004 (BOE-A-2004-12010, art. 4, apartados 1 y 3) lo eleva a 16,36 euros/día y 490,80 euros/mes del 1 de julio al 31 de diciembre de 2004."
+      "quote": "queda fijado en 16,36 euros/día, 490,80 euros/mes",
+      "location": "Artículo 4.1.a)",
+      "notes": "Valor vigente a 31 de diciembre: rige del 1 de julio al 31 de diciembre de 2004 (Real Decreto-ley 3/2004, art. 4, apartados 1 y 3). Del 1 de enero al 30 de junio de 2004 rigieron 15,35 euros/día (Real Decreto 1793/2003, BOE-A-2003-23711, art. 1)."
     },
     {
       "id": "2005",

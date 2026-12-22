@@ -4,8 +4,7 @@ import { esperarPagina, url, vigilar, cargarBloqueFinanciero } from './utilidade
 
 /**
  * Motor: cambios de la revisión actuarial 3. Lo que ve la persona: la lectura nueva de la salvaguarda
- * de la DT 34.ª en el panel de «Calcula tu pensión» (pendiente, con sus dos opciones y sin efecto en una
- * jubilación ordinaria) y el rótulo corregido de la sensibilidad de las mujeres en «Proyecciones».
+ * de la DT 34.ª en «Calcula tu pensión» (sin selector y sin efecto en una jubilación ordinaria) y el rótulo corregido de la sensibilidad de las mujeres en «Proyecciones».
  */
 
 async function rellenar(page: Page) {

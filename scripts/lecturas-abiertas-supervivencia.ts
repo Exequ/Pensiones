@@ -96,7 +96,7 @@ fila(
 fila(
   '(d) familiares y accidente no laboral',
   'nieto; 13 meses cotizados',
-  'exento',
+  'exigir quinientos días',
   'favor de familiares €/mes',
   { ...ALTA, causa: 'accidente-no-laboral', carrera: [c('2025-02', '2026-02')] },
   {
@@ -109,7 +109,7 @@ fila(
       },
     ],
   },
-  { carenciaFamiliaresAccidenteNoLaboral: 'exenta' },
+  { carenciaFamiliaresAccidenteNoLaboral: 'exigir' },
   fam,
 );
 fila(

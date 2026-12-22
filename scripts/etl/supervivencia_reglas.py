@@ -159,7 +159,7 @@ datos += [
        'Será de aplicación a las prestaciones en favor de familiares lo establecido en el párrafo segundo del artículo 219.1.', 'art. 226.1, párr. 2.º, TRLGSS'),
     mk('familiares-carencia-alta-dias', 2002, 500, 'días de cotización', O1967, 'a22',
        'Será además preciso que el causante, que al fallecer se encontrase en activo o en situación asimilada al alta, hubiese cubierto un período de cotización de quinientos días dentro de los cinco años anteriores a la fecha del fallecimiento, salvo que la causa de éste sea un accidente de trabajo o enfermedad profesional, en cuyo caso no se exigirá este requisito.',
-       'art. 22.1 Orden de 13/02/1967', 'La Orden solo exime el accidente de trabajo y la enfermedad profesional; el art. 219.1 TRLGSS exime cualquier accidente en la viudedad (lectura abierta `carenciaFamiliaresAccidenteNoLaboral`).'),
+       'art. 22.1 Orden de 13/02/1967', 'La Orden solo exime el accidente de trabajo y la enfermedad profesional; el art. 165.4 TRLGSS no exige periodos previos en ningún accidente salvo disposición legal expresa, y por defecto se aplica la exención con el causante en alta o situación asimilada (lectura `carenciaFamiliaresAccidenteNoLaboral`).'),
 ]
 
 # ---------------------------------------------------------------------------------------------

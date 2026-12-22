@@ -62,9 +62,9 @@ export const LIMITACIONES: readonly { readonly regla: string; readonly motivo: s
   },
   {
     regla:
-      'Salvaguarda de la DT 34.ª.1 (no inferior a la pensión con las normas de 2021): solo con la interpretación que compara con las normas anteriores y de 2024 a 2033',
+      'Salvaguarda de la DT 34.ª.1 (no inferior a la pensión con las normas de 2021): solo de 2024 a 2033',
     motivo:
-      'La norma no dice con qué pensión máxima se compara: una interpretación usa la máxima actualizada solo con el art. 58.2 y la otra no aplica la comparación. No se calculan los hechos causantes de 2022 y 2023.',
+      'La norma no dice con qué pensión máxima se compara: el cálculo usa la de 2021, y la otra interpretación, la del año actualizada solo con el art. 58.2. No se calculan los hechos causantes de 2022 y 2023.',
   },
   {
     regla:

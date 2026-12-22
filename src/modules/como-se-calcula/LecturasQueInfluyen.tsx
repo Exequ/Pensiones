@@ -19,7 +19,7 @@ interface FilaLectura {
 }
 
 /**
- * Interpretaciones de la norma que condicionan el cálculo de la prestación y siguen sin fijar: qué
+ * Interpretaciones de la norma que condicionan el cálculo de la prestación y llevan aviso: qué
  * cambia cada alternativa y el efecto medido con el motor en los ejemplos de la sección. Las que
  * cambian algún ejemplo van primero. Sin estado ni motivo del registro (fase RV3).
  */

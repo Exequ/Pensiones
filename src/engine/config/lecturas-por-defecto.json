@@ -1,5 +1,5 @@
 {
-  "descripcion": "Valor por defecto de cada lectura abierta del motor. «pendiente»: sin decidir (docs/REVISION_PRIORIZADA.md; puede llevar motivo si hay una decisión que documentar); «provisional»: decidida con confianza actuarial baja o media, abierta a revisión; «decidida»: decisión firme. El motivo de las no pendientes se muestra en la interfaz. Todo se registra en docs/DECISIONES_ACTUARIALES.md. Cambiar una decisión es cambiar `valor` (y `estado`, `fecha` y `motivo`) de una entrada; los motores y el registro de lecturas (src/engine/lecturas.ts) leen este fichero.",
+  "descripcion": "Valor por defecto de cada lectura abierta del motor. «pendiente»: sin decidir (docs/REVISION_PRIORIZADA.md; puede llevar motivo si hay una decisión que documentar); «provisional»: decidida con confianza actuarial baja o media, abierta a revisión; «decidida»: decisión firme. «aviso»: la interfaz muestra una línea junto al resultado cuando la alternativa cambia el importe de la persona (fase RA5; antes dependía de «pendiente»). Todo se registra en docs/DECISIONES_ACTUARIALES.md. Cambiar una decisión es cambiar `valor` (y `estado`, `fecha` y `motivo`) de una entrada; los motores y el registro de lecturas (src/engine/lecturas.ts) leen este fichero.",
   "lecturas": [
     {
       "id": "jubilacion.baseMaxima",
@@ -37,6 +37,7 @@
       "id": "jubilacion.lagunasAnterioresAlPrimerAlta",
       "valor": "integrar",
       "estado": "provisional",
+      "aviso": true,
       "fecha": "2026-11-14",
       "motivo": "Confianza media. El art. 209.1.b integra los «meses sin obligación de cotizar» sin excluir los anteriores a la primera alta. Norma: art. 209.1.b TRLGSS («meses durante los cuales no hubiese existido obligación de cotizar», sin excluir los anteriores a la primera alta). Alternativa: ignorarlos.",
       "pregunta": "param-lagunas-integracion"
@@ -75,33 +76,36 @@
     },
     {
       "id": "jubilacion.salvaguardaDT34",
-      "valor": "A",
-      "estado": "pendiente",
-      "fecha": "2026-11-16",
+      "valor": "B",
+      "estado": "provisional",
+      "aviso": true,
+      "fecha": "2026-12-22",
+      "motivo": "Confianza media. La DT 34.ª.1 TRLGSS manda que la pensión no sea inferior «a la que habría correspondido con la aplicación de las normas vigentes en 2021», sin decir con qué pensión máxima se calcula. Por defecto se aplican los cuadros de la DT 34.ª.2 sobre la pensión máxima del año y el suelo se calcula con la pensión máxima de 2021. Con la pensión máxima actualizada, los cuadros no se aplicarían en ningún caso de quien la supera con holgura. Alternativa: calcular el suelo con la pensión máxima del año actualizada solo con la revalorización general.",
       "pregunta": "param-jubilacion-coeficientes-voluntaria-limite"
     },
     {
       "id": "jubilacion.maximaEnParcial",
       "valor": "antes-de-reducir",
-      "estado": "pendiente",
-      "fecha": "2026-12-15",
-      "motivo": "El art. 12.1 del RD 1131/2002 reduce con el porcentaje de jornada «el importe de pensión que le correspondería» calculada «de conformidad con las normas generales», lo que incluye el límite de la pensión máxima: por defecto el límite se aplica antes de reducir. La norma no dice expresamente si el límite recae sobre la pensión a jornada completa o sobre la pensión parcial ya reducida. Alternativa: aplicarlo después de reducir. Solo cambia el resultado si la pensión a jornada completa supera el límite.",
+      "estado": "provisional",
+      "aviso": true,
+      "fecha": "2026-12-22",
+      "motivo": "Confianza media. El art. 12.1 del RD 1131/2002 reduce con el porcentaje de jornada «el importe de pensión que le correspondería» calculada «de conformidad con las normas generales», lo que incluye el límite de la pensión máxima: el límite se aplica antes de reducir. La norma no dice expresamente si el límite recae sobre la pensión a jornada completa o sobre la pensión parcial ya reducida. Alternativa: aplicarlo después de reducir. Solo cambia el resultado si la pensión a jornada completa supera el límite.",
       "pregunta": "param-jubilacion-anticipada-reglas"
     },
     {
       "id": "jubilacion.minimaParcial",
-      "valor": "segun-edad",
-      "estado": "pendiente",
-      "fecha": "2026-12-15",
-      "motivo": "El art. 12.1 del RD 1131/2002 prorratea con el porcentaje de jornada «la pensión mínima vigente en cada momento para los jubilados mayores de sesenta y cinco años», y su texto consolidado conserva referencias anteriores a las reformas de la Ley General de la Seguridad Social. Por defecto se usa la mínima que corresponde a la edad de la persona, como en el resto de modalidades, que con relevo es la de menores de 65 años. Alternativa: usar siempre la de mayores de 65 años. Solo cambia el resultado con relevo, antes de los 65 años y con el complemento a mínimos.",
+      "valor": "siempre-mayores-de-65",
+      "estado": "decidida",
+      "fecha": "2026-12-22",
+      "motivo": "Confianza alta. El art. 12.1 del RD 1131/2002 toma siempre como referencia «la pensión mínima vigente en cada momento para los jubilados mayores de sesenta y cinco años», multiplicada por el porcentaje de reducción de jornada.",
       "pregunta": "param-jubilacion-anticipada-reglas"
     },
     {
       "id": "jubilacion.baseActiva",
       "valor": "con-complemento-demora",
-      "estado": "pendiente",
-      "fecha": "2026-12-15",
-      "motivo": "El art. 214.2 aplica el porcentaje de la escala al «importe resultante en el reconocimiento inicial en los términos establecidos en el artículo 210», incluido el complemento de la brecha de género y excluido el de mínimos. Como la jubilación activa exige al menos un año de demora, ese importe suele incluir el porcentaje adicional del complemento por demora (art. 210.2): por defecto se incluye. La norma no dice expresamente si el porcentaje adicional forma parte de ese importe. Alternativa: aplicar la escala a la pensión sin el complemento por demora. Solo cambia el resultado si hay demora cotizada tras la edad ordinaria.",
+      "estado": "provisional",
+      "fecha": "2026-12-22",
+      "motivo": "Confianza media. El art. 214.2 TRLGSS aplica el porcentaje de la escala al «importe resultante en el reconocimiento inicial en los términos establecidos en el artículo 210» y solo excluye el complemento por mínimos; el complemento por demora está en el art. 210.2. Alternativa: aplicar la escala a la pensión sin el complemento por demora. Solo cambia el resultado si hay demora cotizada tras la edad ordinaria.",
       "pregunta": "param-jubilacion-compatibilidad-reglas"
     },
     {
@@ -149,7 +153,7 @@
       "valor": "sin-integrar",
       "estado": "provisional",
       "fecha": "2026-11-16",
-      "motivo": "Confianza baja. El reglamento de 1985 deja la base reguladora de la total, la absoluta y la gran invalidez por accidente no laboral en alta en las normas anteriores a la Ley 26/1985 (art. 5.4, párrafo 2.º, del RD 1799/1985), y el art. 7.1 del Decreto 1646/1972 no menciona lagunas. El art. 5.5 del mismo reglamento integra las lagunas en otras pensiones, y esa lectura queda como alternativa. Normas: RD 1799/1985, art. 5.4, párrafo segundo, y Decreto 1646/1972, art. 7.1. Alternativa: integrar las lagunas por el art. 5.5 del RD 1799/1985.",
+      "motivo": "Confianza media. El reglamento de 1985 deja la base reguladora de la total, la absoluta y la gran invalidez por accidente no laboral en alta en las normas anteriores a la Ley 26/1985 (art. 5.4, párrafo 2.º, del RD 1799/1985), y el art. 7.1 del Decreto 1646/1972 no menciona lagunas. El art. 5.5 del mismo reglamento integra las lagunas en otras pensiones, y esa lectura queda como alternativa. Normas: RD 1799/1985, art. 5.4, párrafo segundo, y Decreto 1646/1972, art. 7.1. Alternativa: integrar las lagunas por el art. 5.5 del RD 1799/1985.",
       "pregunta": "param-incapacidad-permanente-reglas"
     },
     {
@@ -165,7 +169,7 @@
       "valor": "naturales",
       "estado": "provisional",
       "fecha": "2026-11-14",
-      "motivo": "Confianza baja. La vida laboral cuenta días de alta, es decir, días naturales. Norma: art. 195.2 TRLGSS (periodo mínimo en días). Alternativa: treinta días por mes.",
+      "motivo": "Confianza baja. La vida laboral cuenta días de alta, es decir, días naturales. También cuentan los días cotizados por pagas extraordinarias, que el cálculo no suma: si no se llega al periodo mínimo, un aviso lo dice. Norma: art. 195.2 TRLGSS (periodo mínimo en días). Alternativa: treinta días por mes.",
       "pregunta": "param-incapacidad-permanente-reglas-carencia"
     },
     {
@@ -181,7 +185,7 @@
       "valor": "naturales",
       "estado": "provisional",
       "fecha": "2026-11-14",
-      "motivo": "Confianza baja. La vida laboral cuenta días de alta, es decir, días naturales. Norma: art. 219.1 TRLGSS (periodo de cotización en días). Alternativa: treinta días por mes.",
+      "motivo": "Confianza baja. La vida laboral cuenta días de alta, es decir, días naturales. También cuentan los días cotizados por pagas extraordinarias, que el cálculo no suma: si no se llega al periodo mínimo, un aviso lo dice. Norma: art. 219.1 TRLGSS (periodo de cotización en días). Alternativa: treinta días por mes.",
       "pregunta": "param-supervivencia-reglas"
     },
     {
@@ -194,10 +198,10 @@
     },
     {
       "id": "supervivencia.carenciaFamiliaresAccidenteNoLaboral",
-      "valor": "exigir",
+      "valor": "exenta",
       "estado": "provisional",
-      "fecha": "2026-11-14",
-      "motivo": "Confianza baja. El art. 226.1 remite solo al art. 219.1, párr. 2.º; la Orden de 1967 solo exime el accidente de trabajo y la enfermedad profesional. Normas: art. 226.1 TRLGSS (remite al párrafo segundo del art. 219.1) y art. 22.1 de la Orden de 13/02/1967. Alternativa: exenta.",
+      "fecha": "2026-12-22",
+      "motivo": "Confianza media. El art. 165.4 TRLGSS no exige periodos previos de cotización «para el derecho a las prestaciones derivadas de accidente, sea o no de trabajo», salvo disposición legal expresa en contrario, y la Orden de 13/02/1967 es un reglamento anterior. Vale con el causante en alta o situación asimilada; sin alta se exige el periodo del art. 219.1, párrafo 2.º, al que remite el art. 226.1. Alternativa: exigir los quinientos días del art. 22.1 de la Orden.",
       "pregunta": "param-supervivencia-reglas"
     },
     {
@@ -213,7 +217,7 @@
       "valor": "anual",
       "estado": "provisional",
       "fecha": "2026-11-14",
-      "motivo": "Confianza baja. La viudedad de catorce pagas y la compensatoria de doce se comparan por lo cobrado al año; sin criterio publicado del INSS. Norma: art. 220.1 TRLGSS (la viudedad se disminuye hasta la cuantía de la compensatoria). Alternativa: comparación mensual.",
+      "motivo": "Confianza media. La viudedad de catorce pagas y la compensatoria de doce se comparan por lo cobrado al año. Norma: art. 220.1 TRLGSS (la viudedad se disminuye hasta la cuantía de la compensatoria), que no fija el periodo de la comparación. Alternativa: comparación mensual.",
       "pregunta": "param-supervivencia-reglas-cuantia"
     },
     {
@@ -229,7 +233,7 @@
       "valor": "orfandad",
       "estado": "provisional",
       "fecha": "2026-11-14",
-      "motivo": "Confianza baja. El art. 18 de la Orden de 1967 no dice qué se reduce; el art. 17 tampoco; apoyo solo en el art. 229.3. Normas: art. 229.3 TRLGSS y art. 18 de la Orden de 13/02/1967. Alternativa: reducción proporcional.",
+      "motivo": "Confianza media. El art. 18 de la Orden de 1967 no dice qué se reduce; reducir solo la orfandad es coherente con el art. 229.3, que reserva a la orfandad lo que queda hasta el límite. Normas: art. 229.3 TRLGSS y art. 18 de la Orden de 13/02/1967. Alternativa: reducción proporcional.",
       "pregunta": "param-supervivencia-reglas-limites"
     },
     {
@@ -261,7 +265,7 @@
       "valor": "con-complemento",
       "estado": "provisional",
       "fecha": "2026-11-14",
-      "motivo": "Confianza baja. El texto del art. 363.1.d apunta a sin complemento; el valor se apoya solo en la guía del IMSERSO. Apoyo: la guía del IMSERSO; el art. 363.1.d TRLGSS remite al art. 364.1, más cerca de la alternativa. Alternativa: sin complemento.",
+      "motivo": "Confianza media. El art. 363.2 TRLGSS forma el límite de la unidad económica con «la cuantía, en cómputo anual, de la pensión», sin decir si incluye el complemento por necesitar a otra persona. La guía del IMSERSO lo incluye al calcular ese límite. Alternativa: sin complemento.",
       "pregunta": "param-pnc-reglas"
     },
     {

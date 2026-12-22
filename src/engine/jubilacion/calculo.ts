@@ -716,25 +716,26 @@ export function calcularJubilacionConParametros(
         estado = 'maxima';
         // DT 34.ª.1: «la pensión reconocida no [ha de resultar] en ningún caso inferior a la que
         // habría correspondido con la aplicación de las normas vigentes en 2021» (art. 208.2 y
-        // art. 210.3, párrafo 2.º, en la redacción del RDLeg 8/2015). Lectura `salvaguardaDT34` = A:
-        // esa pensión se calcula con la máxima actualizada solo con el art. 58.2.
+        // art. 210.3, párrafo 2.º, en la redacción del RDLeg 8/2015). La lectura `salvaguardaDT34`
+        // decide con qué pensión máxima se calcula ese suelo: B (por defecto), la de 2021 sin
+        // actualizar; A, la del año actualizada solo con el art. 58.2.
         const gradual = rangoGradualDT34(params);
-        if (
-          ctx.lecturas.salvaguardaDT34 === 'A' &&
-          anio >= gradual.primero &&
-          anio <= gradual.ultimo
-        ) {
+        if (anio >= gradual.primero && anio <= gradual.ultimo) {
           const trimestres = Math.ceil(anticipo / 3);
           const tramo = tramoCotizacion(params.coeficientesVoluntaria, mesesCot);
           const idCoef = `salvaguarda-dt34-coeficiente-2021-t${tramo}`;
           const idTope = 'salvaguarda-dt34-tope-pct-trimestre-2021';
+          const idAnio = 'salvaguarda-dt34-anio-normas';
           const coef2021 = parametro(reglasAn, idCoef, FAN);
           const tope2021 = parametro(reglasAn, idTope, FAN);
-          const maximaIPC = ctx.pensionMaximaSoloIPC(anio);
+          const conMaximaDeSuAnio = ctx.lecturas.salvaguardaDT34 === 'B';
+          const maximaNormas2021 = conMaximaDeSuAnio
+            ? ctx.pensionMaxima(parametro(reglasAn, idAnio, FAN))
+            : ctx.pensionMaximaSoloIPC(anio);
           // Normas de 2021: coeficiente por trimestre sobre la pensión y tope reducido por trimestre.
           const pension2021 = Math.min(
             pensionSinCoeficiente * (1 - (coef2021 * trimestres) / 100),
-            maximaIPC.valor * (1 - (tope2021 * trimestres) / 100),
+            maximaNormas2021.valor * (1 - (tope2021 * trimestres) / 100),
           );
           if (pension2021 > pension) {
             paso(
@@ -746,10 +747,13 @@ export function calcularJubilacionConParametros(
                 ref(FAN, idCoef),
                 ref(FAN, idTope),
                 ref(FAN, 'salvaguarda-dt34-pension-no-inferior-2021'),
-                ...maximaIPC.refs,
+                ...(conMaximaDeSuAnio ? [ref(FAN, idAnio)] : []),
+                ...maximaNormas2021.refs,
               ],
               'DT 34.ª.1 TRLGSS',
-              `Lectura A: ${trimestres} trimestres o fracción; se compara con la pensión máxima actualizada solo con el art. 58.2, sin el incremento adicional de la DT 39.ª.`,
+              conMaximaDeSuAnio
+                ? `Lectura B: ${trimestres} trimestres o fracción; se compara con la pensión máxima de 2021, sin actualizar.`
+                : `Lectura A: ${trimestres} trimestres o fracción; se compara con la pensión máxima actualizada solo con el art. 58.2, sin el incremento adicional de la DT 39.ª.`,
             );
             pension = pension2021;
           }
