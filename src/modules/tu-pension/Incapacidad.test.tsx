@@ -1,9 +1,9 @@
-import { cleanup, render, screen, within } from '@testing-library/react';
+import { cleanup, screen, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 import { escribirEnlace } from './enlace';
-import TuPension from './Pagina';
 import { FORMULARIO_BASE, FORMULARIO_INCAPACIDAD } from './pruebas';
+import { abrirFormulario, copiarEnlace } from './pruebas-pagina';
 import { MESES, TEXTOS, TEXTOS_JUBILACION } from './textos';
 import { TEXTOS_INCAPACIDAD, TEXTOS_INCAPACIDAD_PROPIOS } from './textos-incapacidad';
 import { TEXTOS_LECTURAS } from './textos-lecturas';
@@ -79,7 +79,7 @@ describe('textos de la incapacidad', () => {
 
 describe('selector de prestación', () => {
   it('abre en jubilación ordinaria, con incapacidad, viudedad y orfandad disponibles; las que no se calculan no son opciones', () => {
-    render(<TuPension />);
+    abrirFormulario();
     const grupo = screen.getByRole('group', { name: 'Prestación' });
     expect(within(grupo).getByRole('radio', { name: 'Jubilación' })).toBeChecked();
     expect(within(grupo).getByRole('radio', { name: 'Incapacidad permanente' })).not.toBeChecked();
@@ -98,7 +98,7 @@ describe('selector de prestación', () => {
 
   it('se maneja con el teclado: flechas dentro del grupo', async () => {
     const usuario = userEvent.setup();
-    render(<TuPension />);
+    abrirFormulario();
     const jub = screen.getByRole('radio', { name: 'Jubilación' });
     jub.focus();
     await usuario.keyboard('{ArrowRight}');
@@ -108,7 +108,7 @@ describe('selector de prestación', () => {
 
   it('elegir incapacidad cambia el formulario y las limitaciones', async () => {
     const usuario = userEvent.setup();
-    render(<TuPension />);
+    abrirFormulario();
     await elegirIncapacidad(usuario);
     expect(screen.getByRole('group', { name: 'Grado de incapacidad' })).toBeInTheDocument();
     expect(screen.getByRole('group', { name: 'Origen de la incapacidad' })).toBeInTheDocument();
@@ -130,7 +130,7 @@ describe('selector de prestación', () => {
 
   it('los cuatro orígenes están activados (los profesionales piden la base reguladora)', async () => {
     const usuario = userEvent.setup();
-    render(<TuPension />);
+    abrirFormulario();
     await elegirIncapacidad(usuario);
     for (const origen of [
       'Enfermedad común',
@@ -144,7 +144,7 @@ describe('selector de prestación', () => {
 
   it('volver a la jubilación recupera su formulario sin perder los datos personales', async () => {
     const usuario = userEvent.setup();
-    render(<TuPension />);
+    abrirFormulario();
     await usuario.type(screen.getByLabelText('Año de nacimiento'), '1961');
     await elegirIncapacidad(usuario);
     expect(screen.getByLabelText('Año de nacimiento')).toHaveValue('1961');
@@ -157,7 +157,7 @@ describe('selector de prestación', () => {
 describe('formulario de incapacidad', () => {
   it('pide grado y origen antes de calcular y lleva el foco al primer error', async () => {
     const usuario = userEvent.setup();
-    render(<TuPension />);
+    abrirFormulario();
     await elegirIncapacidad(usuario);
     await usuario.click(screen.getByRole('button', { name: 'Calcular mi pensión' }));
     const alerta = screen.getByRole('alert');
@@ -168,7 +168,7 @@ describe('formulario de incapacidad', () => {
 
   it('calcula una incapacidad total por enfermedad común y explica el cálculo', async () => {
     const usuario = userEvent.setup();
-    render(<TuPension />);
+    abrirFormulario();
     await elegirIncapacidad(usuario);
     await rellenarIncapacidad(usuario);
     await usuario.click(screen.getByRole('button', { name: 'Calcular mi pensión' }));
@@ -192,7 +192,7 @@ describe('formulario de incapacidad', () => {
 
   it('el motor no calcula antes de su cobertura y se explica con un mensaje claro', async () => {
     const usuario = userEvent.setup();
-    render(<TuPension />);
+    abrirFormulario();
     await elegirIncapacidad(usuario);
     await rellenarIncapacidad(usuario);
     const anio = screen.getByLabelText('Año del hecho causante');
@@ -209,7 +209,7 @@ describe('incapacidad por accidente de trabajo y enfermedad profesional', () => 
 
   it('el campo de la base reguladora solo aparece con origen profesional, con su aviso', async () => {
     const usuario = userEvent.setup();
-    render(<TuPension />);
+    abrirFormulario();
     await elegirIncapacidad(usuario);
     expect(screen.queryByLabelText(new RegExp(ETIQUETA_BASE.replace(/[()€]/g, '.')))).toBeNull();
     for (const origen of ['Enfermedad común', 'Accidente no laboral'])
@@ -228,7 +228,7 @@ describe('incapacidad por accidente de trabajo y enfermedad profesional', () => 
 
   it('sin base reguladora no se calcula y el error está junto al campo', async () => {
     const usuario = userEvent.setup();
-    render(<TuPension />);
+    abrirFormulario();
     await elegirIncapacidad(usuario);
     await rellenarIncapacidad(usuario, 'Total', 'Accidente de trabajo');
     await usuario.click(screen.getByRole('button', { name: 'Calcular mi pensión' }));
@@ -242,7 +242,7 @@ describe('incapacidad por accidente de trabajo y enfermedad profesional', () => 
     '%s: con la base reguladora se calcula y el resultado dice que es la introducida',
     async (origen) => {
       const usuario = userEvent.setup();
-      render(<TuPension />);
+      abrirFormulario();
       await elegirIncapacidad(usuario);
       await rellenarIncapacidad(usuario, 'Total', origen);
       await usuario.type(screen.getByLabelText(ETIQUETA_BASE), '2500');
@@ -265,7 +265,7 @@ describe('incapacidad por accidente de trabajo y enfermedad profesional', () => 
       origen: 'accidente-trabajo',
       baseReguladora: '2500',
     })}`;
-    render(<TuPension />);
+    abrirFormulario();
     expect(screen.getByRole('radio', { name: 'Accidente de trabajo' })).toBeChecked();
     expect(screen.getByLabelText(ETIQUETA_BASE)).toHaveValue('2500');
     expect(
@@ -277,11 +277,12 @@ describe('incapacidad por accidente de trabajo y enfermedad profesional', () => 
 
 describe('enlaces', () => {
   it('un enlace de incapacidad abre la página en incapacidad y calcula', async () => {
+    const usuario = userEvent.setup();
     window.location.hash = `#/tu-pension${escribirEnlace({
       ...FORMULARIO_INCAPACIDAD,
       lecturas: { 'incapacidad.divisorPeriodoCorto': 'catorce-doceavos' },
     })}`;
-    render(<TuPension />);
+    abrirFormulario();
     expect(screen.getByRole('radio', { name: 'Incapacidad permanente' })).toBeChecked();
     expect(screen.getByRole('radio', { name: 'Total' })).toBeChecked();
     expect(screen.getByLabelText('Año del hecho causante')).toHaveValue('2026');
@@ -290,14 +291,14 @@ describe('enlaces', () => {
     ).toBeInTheDocument();
     // El enlace antiguo con lecturas se acepta y se conserva al compartir, sin control que lo cambie.
     expect(screen.queryByRole('radio', { name: /Proporción de catorce doceavos/ })).toBeNull();
-    expect(
-      screen.getByRole<HTMLTextAreaElement>('textbox', { name: 'Enlace a esta simulación' }).value,
-    ).toContain('lec=incapacidad.divisorPeriodoCorto:catorce-doceavos');
+    expect(await copiarEnlace(usuario)).toContain(
+      'lec=incapacidad.divisorPeriodoCorto:catorce-doceavos',
+    );
   });
 
   it('un enlace antiguo de jubilación (sin p=) sigue siendo una jubilación', async () => {
     window.location.hash = `#/tu-pension${escribirEnlace({ ...FORMULARIO_BASE, lecturas: {} })}`;
-    render(<TuPension />);
+    abrirFormulario();
     expect(screen.getByRole('radio', { name: 'Jubilación' })).toBeChecked();
     expect(screen.getByLabelText('Mes de jubilación')).toBeInTheDocument();
     expect(

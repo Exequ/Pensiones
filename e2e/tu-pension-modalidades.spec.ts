@@ -1,6 +1,6 @@
 import AxeBuilder from '@axe-core/playwright';
 import { expect, test, type Page } from '@playwright/test';
-import { esperarPagina, url, vigilar } from './utilidades.ts';
+import { copiarEnlace, esperarPagina, url, verComoFormulario, vigilar } from './utilidades.ts';
 
 /** Nacido en junio de 1964, cotizando desde enero de 1986 a 2.500 euros al mes. */
 const COMUN = 'v=1&nac=1964-06&sex=h&car=s&ini=1986-01&base=2500&ipc=2';
@@ -40,6 +40,7 @@ test.describe('Calcula tu pensión · jubilación anticipada y demorada', () => 
   }) => {
     await page.goto(url('/tu-pension'));
     await esperarPagina(page);
+    await verComoFormulario(page);
     const grupo = page.getByRole('group', { name: 'Modalidad' });
     await expect(grupo.getByRole('radio', { name: 'Ordinaria' })).toBeChecked();
     await expect(grupo.getByRole('radio')).toHaveCount(7);
@@ -61,6 +62,7 @@ test.describe('Calcula tu pensión · jubilación anticipada y demorada', () => 
       const registro = vigilar(page);
       await page.goto(url('/tu-pension'));
       await esperarPagina(page);
+      await verComoFormulario(page);
       await rellenarBase(page);
       await elegirModalidad(page, caso.nombre, caso.anios);
       if (caso.nombre === 'Anticipada involuntaria') {
@@ -100,6 +102,7 @@ test.describe('Calcula tu pensión · jubilación anticipada y demorada', () => 
   test('requisitos que no se cumplen: se dice cuál y por qué', async ({ page }) => {
     await page.goto(url('/tu-pension'));
     await esperarPagina(page);
+    await verComoFormulario(page);
     await rellenarBase(page);
     await elegirModalidad(page, 'Anticipada voluntaria', '60');
     await calcular(page);
@@ -112,6 +115,7 @@ test.describe('Calcula tu pensión · jubilación anticipada y demorada', () => 
   test('errores de la edad: se anuncian y no hay resultado', async ({ page }) => {
     await page.goto(url('/tu-pension'));
     await esperarPagina(page);
+    await verComoFormulario(page);
     await rellenarBase(page);
     await elegirModalidad(page, 'Demorada', '', '15');
     await calcular(page);
@@ -126,6 +130,7 @@ test.describe('Calcula tu pensión · jubilación anticipada y demorada', () => 
     const importe = (texto: string) => /[\d.]+,\d{2}/.exec(texto)?.[0] ?? '';
     await page.goto(url(enlace));
     await esperarPagina(page);
+    await verComoFormulario(page);
     const linea = page.locator('.tp-interpretaciones p', { hasText: 'por encima de la máxima' });
     await expect(linea).toHaveCount(1);
     await expect(linea).toContainText('Se aplica «Suelo de las normas de 2021');
@@ -134,11 +139,13 @@ test.describe('Calcula tu pensión · jubilación anticipada y demorada', () => 
     // Un enlace antiguo con la otra lectura da el importe que anunciaba la línea.
     await page.goto(url(`${enlace}&lec=jubilacion.salvaguardaDT34:A`));
     await esperarPagina(page);
+    await verComoFormulario(page);
     const conA = importe(await page.locator('.tp-cifra-principal dd').innerText());
     expect(conA).not.toBe('');
     expect(conA).not.toBe(porDefecto);
     await page.goto(url(enlace));
     await esperarPagina(page);
+    await verComoFormulario(page);
     await expect(linea).toContainText(conA);
   });
 
@@ -151,6 +158,7 @@ test.describe('Calcula tu pensión · jubilación anticipada y demorada', () => 
       ),
     );
     await esperarPagina(page);
+    await verComoFormulario(page);
     await expect(page.locator('.tp-aviso-periodo')).toContainText(
       'pagas extraordinarias también cuentan',
     );
@@ -159,18 +167,18 @@ test.describe('Calcula tu pensión · jubilación anticipada y demorada', () => 
   test('el estado se guarda en la dirección y se recupera al recargar', async ({ page }) => {
     await page.goto(url('/tu-pension'));
     await esperarPagina(page);
+    await verComoFormulario(page);
     await rellenarBase(page);
     await elegirModalidad(page, 'Anticipada voluntaria', '64', '6');
     await calcular(page);
     await expect(page.locator('.tp-modalidad')).toBeVisible();
-    const enlace = await page
-      .getByRole('textbox', { name: 'Enlace a esta simulación' })
-      .inputValue();
+    const enlace = await copiarEnlace(page);
     expect(enlace).toContain('mod=av');
     expect(enlace).toContain('edad=64-6');
     await page.goto(enlace);
     await page.reload();
     await esperarPagina(page);
+    await verComoFormulario(page);
     await expect(
       page.getByRole('radio', { name: 'Anticipada voluntaria', exact: true }),
     ).toBeChecked();
@@ -182,6 +190,7 @@ test.describe('Calcula tu pensión · jubilación anticipada y demorada', () => 
   test('los enlaces antiguos (sin modalidad) siguen funcionando', async ({ page }) => {
     await page.goto(url(`/tu-pension?${COMUN}&jub=2029-06`));
     await esperarPagina(page);
+    await verComoFormulario(page);
     await expect(page.getByRole('radio', { name: 'Ordinaria' })).toBeChecked();
     await expect(page.getByRole('heading', { name: 'Tu pensión estimada' })).toBeVisible();
     await expect(page.locator('.tp-modalidad')).toHaveCount(0);
@@ -201,6 +210,7 @@ test.describe('Calcula tu pensión · jubilación anticipada y demorada', () => 
     );
     await page.goto(caso('3300'));
     await esperarPagina(page);
+    await verComoFormulario(page);
     await expect(aviso).toBeVisible();
     await expect(page.locator('.tp-modalidad')).toContainText(/3\.053,88\s€/);
     await sinDesborde(page);
@@ -213,6 +223,7 @@ test.describe('Calcula tu pensión · jubilación anticipada y demorada', () => 
     await page.goto(caso('3000'));
     await page.reload();
     await esperarPagina(page);
+    await verComoFormulario(page);
     await expect(page.locator('.tp-modalidad')).toBeVisible();
     await expect(aviso).toHaveCount(0);
     expect(registro.errores, 'errores de consola').toEqual([]);
@@ -232,6 +243,7 @@ test.describe('Calcula tu pensión · jubilación anticipada y demorada', () => 
         const extra = mod === 'ai' ? '&dem=6&cese=1' : '';
         await page.goto(url(`/tu-pension?${COMUN}&mod=${mod}&edad=${edad}${extra}`));
         await esperarPagina(page);
+        await verComoFormulario(page);
         await expect(page.locator('.tp-modalidad')).toBeVisible();
         await sinDesborde(page);
         const r = await new AxeBuilder({ page })

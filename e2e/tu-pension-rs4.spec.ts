@@ -1,6 +1,6 @@
 import AxeBuilder from '@axe-core/playwright';
 import { expect, test, type Page } from '@playwright/test';
-import { esperarPagina, url, vigilar } from './utilidades.ts';
+import { copiarEnlace, esperarPagina, url, verComoFormulario, vigilar } from './utilidades.ts';
 
 /** Nacido en enero de 1961, autónomo desde enero de 1987 a 1.500 euros al mes. */
 const COMUN = 'v=1&nac=1961-01&sex=h&ini=1987-01&base=1500&ipc=2';
@@ -30,6 +30,7 @@ test.describe('Calcula tu pensión · autónomos (RS4)', () => {
     const registro = vigilar(page);
     await page.goto(url(`/tu-pension?${COMUN}&jub=2026-01&lag=8&ubi=m`));
     await esperarPagina(page);
+    await verComoFormulario(page);
     await expect(regimen(page, 'Régimen General')).toBeChecked();
     const pension = page.locator('.tp-cifras dd').first();
     const general = await pension.innerText();
@@ -42,7 +43,8 @@ test.describe('Calcula tu pensión · autónomos (RS4)', () => {
     for (const m of ['Anticipada involuntaria', 'Parcial', 'Activa', 'Flexible']) {
       await expect(page.getByRole('radio', { name: m, exact: true })).toHaveCount(0);
     }
-    await expect(page.getByText('Rellena el formulario y pulsa')).toBeVisible();
+    // Fase UX6: al cambiar de régimen, el resultado se actualiza sin pulsar nada.
+    await expect(pension).not.toHaveText(general);
     await calcular(page);
     await expect(pension).not.toHaveText(general);
     await expect(page.locator('#contenido, main').first()).toContainText('entran con base cero');
@@ -54,6 +56,7 @@ test.describe('Calcula tu pensión · autónomos (RS4)', () => {
   }) => {
     await page.goto(url(`/tu-pension?${COMUN}&reg=a&jub=2026-01&lag=8&ubi=f`));
     await esperarPagina(page);
+    await verComoFormulario(page);
     const pension = page.locator('.tp-cifras dd').first();
     const sin = await pension.innerText();
     const mes = page.getByLabel('Fin del cese de actividad: mes (opcional)');
@@ -63,9 +66,9 @@ test.describe('Calcula tu pensión · autónomos (RS4)', () => {
     await page.getByLabel('Fin del cese de actividad: año (opcional)').fill('2025');
     await calcular(page);
     await expect(pension).not.toHaveText(sin);
-    const enlace = page.getByRole('textbox', { name: 'Enlace a esta simulación' });
-    await expect(enlace).toHaveValue(/reg=a/);
-    await expect(enlace).toHaveValue(/fca=2025-04/);
+    const enlace = await copiarEnlace(page);
+    expect(enlace).toContain('reg=a');
+    expect(enlace).toContain('fca=2025-04');
   });
 
   test('la demorada de los autónomos dice cuánto sería sin contar los meses exentos (RA6)', async ({
@@ -78,6 +81,7 @@ test.describe('Calcula tu pensión · autónomos (RS4)', () => {
     const aviso = page.getByText('Si la Seguridad Social no cuenta estos meses para la demora');
     await page.goto(url(`/tu-pension?${caso}&reg=a&mod=dem`));
     await esperarPagina(page);
+    await verComoFormulario(page);
     await expect(aviso).toBeVisible();
     await expect(aviso).toContainText(/serían [\d.]+,\d{2}\s€ al mes\./);
     await sinDesborde(page);
@@ -95,6 +99,7 @@ test.describe('Calcula tu pensión · autónomos (RS4)', () => {
     ] as const) {
       await page.goto(url(`/tu-pension?${COMUN}&reg=a&${mod}`));
       await esperarPagina(page);
+      await verComoFormulario(page);
       const bloque = page.locator('.tp-modalidad');
       await expect(bloque.getByRole('heading', { name: titulo })).toBeVisible();
       await expect(
@@ -113,6 +118,7 @@ test.describe('Calcula tu pensión · autónomos (RS4)', () => {
       ]) {
         await page.goto(url(`/tu-pension?${COMUN}&reg=a&${extra}`));
         await esperarPagina(page);
+        await verComoFormulario(page);
         await expect(page.locator('.tp-cifras').first()).toBeVisible();
         await sinDesborde(page);
         const r = await new AxeBuilder({ page })

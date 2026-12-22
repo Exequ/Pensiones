@@ -5,6 +5,7 @@ import type { BasesPeriodoCalculo } from '../../engine/jubilacion/tipos';
 import { GraficoBases } from './GraficoBases';
 import type { ModeloResultado } from './presentador';
 import type { MensajeError } from './errores';
+import { RequisitosBarras } from './RequisitosBarras';
 import { TEXTOS } from './textos';
 
 export const ErrorMotorVista = forwardRef<HTMLDivElement, { error: MensajeError }>(
@@ -44,24 +45,7 @@ export const Resultado = forwardRef<HTMLHeadingElement, ResultadoProps>(function
   ref,
 ) {
   const plegar = modalidad !== undefined;
-  const requisitos = (
-    <DataTable
-      titulo="Requisitos: lo acreditado frente a lo exigido"
-      ocultarTitulo
-      columnas={[
-        { clave: 'requisito', titulo: 'Requisito' },
-        { clave: 'acreditado', titulo: 'Acreditado', tipo: 'texto' },
-        { clave: 'exigido', titulo: 'Exigido', tipo: 'texto' },
-        { clave: 'cumple', titulo: '¿Se cumple?' },
-      ]}
-      filas={modelo.requisitos.map((q) => ({
-        requisito: q.descripcion,
-        acreditado: q.acreditado,
-        exigido: q.exigido,
-        cumple: q.cumple ? 'Sí' : 'No',
-      }))}
-    />
-  );
+  const requisitos = <RequisitosBarras requisitos={modelo.requisitos} />;
   const pasos = (
     <>
       {bases === undefined && notaSinBases ? <p className="campo-ayuda">{notaSinBases}</p> : null}

@@ -1,6 +1,6 @@
 import AxeBuilder from '@axe-core/playwright';
 import { expect, test, type Page } from '@playwright/test';
-import { esperarPagina, url, vigilar } from './utilidades.ts';
+import { copiarEnlace, esperarPagina, url, verComoFormulario, vigilar } from './utilidades.ts';
 
 const ETIQUETAS_WCAG = ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa'];
 const pensionPrincipal = (page: Page) => page.locator('.tp-cifra-principal dd');
@@ -59,6 +59,7 @@ test.describe('Calcula tu pensión: viudedad', () => {
     const registro = vigilar(page);
     await page.goto(url('/tu-pension'));
     await esperarPagina(page);
+    await verComoFormulario(page);
     await viudedad(page);
     // 24 × 2.000 / 28 = 1.714,29; 52 % = 891,43.
     await expect(pensionPrincipal(page)).toHaveText('891,43 €');
@@ -87,6 +88,7 @@ test.describe('Calcula tu pensión: viudedad', () => {
   }) => {
     await page.goto(url('/tu-pension'));
     await esperarPagina(page);
+    await verComoFormulario(page);
     await page.getByRole('radio', { name: 'Viudedad', exact: true }).check();
     const vinculo = grupo(page, 'Vínculo con la persona fallecida');
     await vinculo.getByRole('radio', { name: 'Pareja de hecho', exact: true }).check();
@@ -108,6 +110,7 @@ test.describe('Calcula tu pensión: viudedad', () => {
   }) => {
     await page.goto(url('/tu-pension'));
     await esperarPagina(page);
+    await verComoFormulario(page);
     await page.getByRole('radio', { name: 'Viudedad', exact: true }).check();
     await rellenarCausante(page);
     await grupo(page, 'Vínculo con la persona fallecida')
@@ -128,11 +131,10 @@ test.describe('Calcula tu pensión: viudedad', () => {
     await expect(page.locator('.tp-intervienen')).toHaveCount(0);
     await expect(page.locator('.tp-comparacion')).toHaveCount(0);
     await expect(page.getByRole('group', { name: /^Cómo se lee:/ })).toHaveCount(0);
-    const enlace = await page
-      .getByRole('textbox', { name: 'Enlace a esta simulación' })
-      .inputValue();
+    const enlace = await copiarEnlace(page);
     await page.goto(`${enlace}&lec=supervivencia.comparacionCompensatoria:mensual`);
     await esperarPagina(page);
+    await verComoFormulario(page);
     await expect(pensionPrincipal(page)).toHaveText('500,00 €');
     await expect(page.getByText(/Se ha ignorado/)).toHaveCount(0);
   });
@@ -141,20 +143,19 @@ test.describe('Calcula tu pensión: viudedad', () => {
     page,
     context,
   }) => {
-    await context.grantPermissions(['clipboard-read', 'clipboard-write']);
     await page.goto(url('/tu-pension'));
     await esperarPagina(page);
+    await verComoFormulario(page);
     await viudedad(page);
     const pension = await pensionPrincipal(page).innerText();
-    await page.getByRole('button', { name: 'Copiar enlace' }).click();
-    await expect(page.getByText('Enlace copiado al portapapeles.')).toBeVisible();
-    const enlace = await page.evaluate(() => navigator.clipboard.readText());
+    const enlace = await copiarEnlace(page);
     expect(enlace).toContain('#/tu-pension?v=1&p=viu&hc=2026-03');
     expect(enlace).toContain('vin=con');
     const nueva = await context.newPage();
     const registro = vigilar(nueva);
     await nueva.goto(enlace);
     await esperarPagina(nueva);
+    await verComoFormulario(nueva);
     await expect(nueva.getByRole('radio', { name: 'Viudedad', exact: true })).toBeChecked();
     await expect(nueva.getByRole('heading', { name: 'Tu pensión estimada' })).toBeVisible();
     await expect(nueva.locator('.tp-cifra-principal dd')).toHaveText(pension);
@@ -167,6 +168,7 @@ test.describe('Calcula tu pensión: viudedad', () => {
   }) => {
     await page.goto(url('/tu-pension'));
     await esperarPagina(page);
+    await verComoFormulario(page);
     await page.getByRole('radio', { name: 'Viudedad', exact: true }).check();
     await rellenarCausante(page, '2018');
     await page.getByLabel('Año de inicio de la cotización').fill('2000');
@@ -188,6 +190,7 @@ test.describe('Calcula tu pensión: viudedad', () => {
   test('errores del formulario en español y sin resultado', async ({ page }) => {
     await page.goto(url('/tu-pension'));
     await esperarPagina(page);
+    await verComoFormulario(page);
     await page.getByRole('radio', { name: 'Viudedad', exact: true }).check();
     await page.getByRole('button', { name: 'Calcular mi pensión' }).click();
     const alerta = page.getByRole('alert').first();
@@ -204,6 +207,7 @@ test.describe('Calcula tu pensión: orfandad', () => {
     const registro = vigilar(page);
     await page.goto(url('/tu-pension'));
     await esperarPagina(page);
+    await verComoFormulario(page);
     await page.getByRole('radio', { name: 'Orfandad', exact: true }).check();
     await rellenarCausante(page);
     await page.getByLabel('Mes de nacimiento', { exact: true }).selectOption('1');
@@ -226,6 +230,7 @@ test.describe('Calcula tu pensión: orfandad', () => {
   }) => {
     await page.goto(url('/tu-pension'));
     await esperarPagina(page);
+    await verComoFormulario(page);
     await orfandadConFamilia(page);
     const reparto = page.locator('section.tp-subseccion', {
       has: page.getByRole('heading', {
@@ -245,13 +250,12 @@ test.describe('Calcula tu pensión: orfandad', () => {
     page,
     context,
   }) => {
-    await context.grantPermissions(['clipboard-read', 'clipboard-write']);
     await page.goto(url('/tu-pension'));
     await esperarPagina(page);
+    await verComoFormulario(page);
     await orfandadConFamilia(page);
     const pension = await pensionPrincipal(page).innerText();
-    await page.getByRole('button', { name: 'Copiar enlace' }).click();
-    const enlace = await page.evaluate(() => navigator.clipboard.readText());
+    const enlace = await copiarEnlace(page);
     expect(enlace).toContain('p=orf');
     expect(enlace).toContain('hv=1');
     expect(enlace).toContain('oh=2013-06:0');
@@ -259,6 +263,7 @@ test.describe('Calcula tu pensión: orfandad', () => {
     const registro = vigilar(nueva);
     await nueva.goto(enlace);
     await esperarPagina(nueva);
+    await verComoFormulario(nueva);
     await expect(nueva.getByRole('radio', { name: 'Orfandad', exact: true })).toBeChecked();
     await expect(nueva.locator('.tp-cifra-principal dd')).toHaveText(pension);
     await expect(
@@ -275,6 +280,7 @@ test.describe('Calcula tu pensión: accesibilidad y vista móvil de viudedad y o
   }) => {
     await page.goto(url('/tu-pension'));
     await esperarPagina(page);
+    await verComoFormulario(page);
     await viudedad(page);
     await grupo(page, '¿Tienes cargas familiares?').getByRole('radio', { name: 'Sí' }).check();
     await page.getByRole('button', { name: 'Añadir huérfano' }).click();
@@ -302,6 +308,7 @@ test.describe('Calcula tu pensión: accesibilidad y vista móvil de viudedad y o
   }) => {
     await page.goto(url('/tu-pension'));
     await esperarPagina(page);
+    await verComoFormulario(page);
     await orfandadConFamilia(page);
     await expect(
       page.getByRole('heading', { name: 'Reparto entre los beneficiarios del mismo causante' }),
@@ -317,6 +324,7 @@ test.describe('Calcula tu pensión: accesibilidad y vista móvil de viudedad y o
   }) => {
     await page.goto(url('/tu-pension'));
     await esperarPagina(page);
+    await verComoFormulario(page);
     await page.getByRole('radio', { name: 'Viudedad', exact: true }).check();
     await grupo(page, 'Vínculo con la persona fallecida')
       .getByRole('radio', { name: 'Pareja de hecho', exact: true })
@@ -333,6 +341,7 @@ test.describe('Calcula tu pensión: accesibilidad y vista móvil de viudedad y o
   test('axe sin violaciones: resultado de orfandad con reparto', async ({ page }) => {
     await page.goto(url('/tu-pension'));
     await esperarPagina(page);
+    await verComoFormulario(page);
     await orfandadConFamilia(page);
     const resultado = await new AxeBuilder({ page }).withTags(ETIQUETAS_WCAG).analyze();
     expect(resultado.violations.map((v) => `${v.id}: ${v.help}`)).toEqual([]);

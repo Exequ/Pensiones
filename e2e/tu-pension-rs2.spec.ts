@@ -1,6 +1,6 @@
 import AxeBuilder from '@axe-core/playwright';
 import { expect, test, type Page } from '@playwright/test';
-import { esperarPagina, url, vigilar } from './utilidades.ts';
+import { copiarEnlace, esperarPagina, url, verComoFormulario, vigilar } from './utilidades.ts';
 
 /** Nacido en junio de 1964, cotizando desde enero de 1986 a 2.500 euros al mes. */
 const COMUN = 'v=1&nac=1964-06&sex=h&car=s&ini=1986-01&base=2500&ipc=2';
@@ -40,6 +40,7 @@ test.describe('Calcula tu pensión · jubilación parcial y demora con pago úni
     const registro = vigilar(page);
     await page.goto(url('/tu-pension'));
     await esperarPagina(page);
+    await verComoFormulario(page);
     await rellenarBase(page);
     await page.getByRole('radio', { name: 'Parcial', exact: true }).check();
     await elegirEdad(page, '65');
@@ -63,6 +64,7 @@ test.describe('Calcula tu pensión · jubilación parcial y demora con pago úni
   }) => {
     await page.goto(url('/tu-pension'));
     await esperarPagina(page);
+    await verComoFormulario(page);
     await rellenarBase(page);
     await page.getByRole('radio', { name: 'Parcial', exact: true }).check();
     await expect(page.getByLabel('Antigüedad en la empresa (meses)')).toHaveCount(0);
@@ -85,6 +87,7 @@ test.describe('Calcula tu pensión · jubilación parcial y demora con pago úni
   }) => {
     await page.goto(url('/tu-pension'));
     await esperarPagina(page);
+    await verComoFormulario(page);
     await rellenarBase(page);
     await page.getByRole('radio', { name: 'Demorada', exact: true }).check();
     await elegirEdad(page, '68');
@@ -105,21 +108,19 @@ test.describe('Calcula tu pensión · jubilación parcial y demora con pago úni
   }) => {
     await page.goto(url(`/tu-pension?${COMUN}&mod=par&edad=65-0&red=40&rel=0`));
     await esperarPagina(page);
+    await verComoFormulario(page);
     await expect(page.getByRole('radio', { name: 'Parcial', exact: true })).toBeChecked();
     await expect(page.getByLabel('Reducción de la jornada de trabajo (%)')).toHaveValue('40');
     await expect(page.locator('.tp-modalidad')).toBeVisible();
-    const enlace = await page
-      .getByRole('textbox', { name: 'Enlace a esta simulación' })
-      .inputValue();
+    const enlace = await copiarEnlace(page);
     expect(enlace).toContain('mod=par');
     expect(enlace).toContain('red=40');
     await page.goto(url(`/tu-pension?${COMUN}&mod=dem&edad=68-0&dop=m`));
     await page.reload();
     await esperarPagina(page);
+    await verComoFormulario(page);
     await expect(page.getByRole('radio', { name: 'Combinada', exact: true })).toBeChecked();
-    const enlace2 = await page
-      .getByRole('textbox', { name: 'Enlace a esta simulación' })
-      .inputValue();
+    const enlace2 = await copiarEnlace(page);
     expect(enlace2).toContain('dop=m');
   });
 
@@ -138,6 +139,7 @@ test.describe('Calcula tu pensión · jubilación parcial y demora con pago úni
       ]) {
         await page.goto(url(`/tu-pension?${COMUN}&${extra}`));
         await esperarPagina(page);
+        await verComoFormulario(page);
         await expect(page.locator('.tp-modalidad')).toBeVisible();
         await sinDesborde(page);
         const r = await new AxeBuilder({ page })

@@ -1,6 +1,6 @@
 import AxeBuilder from '@axe-core/playwright';
 import { expect, test, type Page } from '@playwright/test';
-import { esperarPagina, url, vigilar } from './utilidades.ts';
+import { copiarEnlace, esperarPagina, url, verComoFormulario, vigilar } from './utilidades.ts';
 
 /** Nacido en junio de 1964, cotizando desde enero de 1986 a 2.500 euros al mes. */
 const COMUN = 'v=1&nac=1964-06&sex=h&car=s&ini=1986-01&base=2500&ipc=2';
@@ -40,6 +40,7 @@ test.describe('Calcula tu pensión · jubilación activa y flexible (RS3)', () =
     const registro = vigilar(page);
     await page.goto(url('/tu-pension'));
     await esperarPagina(page);
+    await verComoFormulario(page);
     await rellenarBase(page);
     await page.getByRole('radio', { name: 'Activa', exact: true }).check();
     await elegirEdad(page, '67');
@@ -68,6 +69,7 @@ test.describe('Calcula tu pensión · jubilación activa y flexible (RS3)', () =
   test('activa sin un año de demora: dice qué falla y la norma', async ({ page }) => {
     await page.goto(url('/tu-pension'));
     await esperarPagina(page);
+    await verComoFormulario(page);
     await rellenarBase(page);
     await page.getByRole('radio', { name: 'Activa', exact: true }).check();
     await elegirEdad(page, '65', '6');
@@ -83,6 +85,7 @@ test.describe('Calcula tu pensión · jubilación activa y flexible (RS3)', () =
     const registro = vigilar(page);
     await page.goto(url('/tu-pension'));
     await esperarPagina(page);
+    await verComoFormulario(page);
     await rellenarBase(page);
     await page.getByRole('radio', { name: 'Flexible', exact: true }).check();
     await elegirEdad(page, '65');
@@ -105,6 +108,7 @@ test.describe('Calcula tu pensión · jubilación activa y flexible (RS3)', () =
   }) => {
     await page.goto(url('/tu-pension'));
     await esperarPagina(page);
+    await verComoFormulario(page);
     await rellenarBase(page);
     await page.getByRole('radio', { name: 'Flexible', exact: true }).check();
     await elegirEdad(page, '65');
@@ -129,24 +133,22 @@ test.describe('Calcula tu pensión · jubilación activa y flexible (RS3)', () =
   test('el estado se guarda en la dirección y se recupera al recargar', async ({ page }) => {
     await page.goto(url(`/tu-pension?${COMUN}&mod=act&edad=67-0&mea=24&aut=0`));
     await esperarPagina(page);
+    await verComoFormulario(page);
     await expect(page.getByRole('radio', { name: 'Activa', exact: true })).toBeChecked();
     await expect(page.getByLabel('Meses ininterrumpidos ya en jubilación activa')).toHaveValue(
       '24',
     );
     await expect(page.locator('.tp-modalidad')).toBeVisible();
-    const enlace = await page
-      .getByRole('textbox', { name: 'Enlace a esta simulación' })
-      .inputValue();
+    const enlace = await copiarEnlace(page);
     expect(enlace).toContain('mod=act');
     expect(enlace).toContain('mea=24');
     await page.goto(url(`/tu-pension?${COMUN}&mod=flx&edad=65-0&fcp=0&jor=50&fmi=6`));
     await page.reload();
     await esperarPagina(page);
+    await verComoFormulario(page);
     await expect(page.getByRole('radio', { name: 'Flexible', exact: true })).toBeChecked();
     await expect(page.getByLabel('Jornada de la actividad por cuenta ajena (%)')).toHaveValue('50');
-    const enlace2 = await page
-      .getByRole('textbox', { name: 'Enlace a esta simulación' })
-      .inputValue();
+    const enlace2 = await copiarEnlace(page);
     expect(enlace2).toContain('mod=flx');
     expect(enlace2).toContain('jor=50');
     expect(enlace2).toContain('fmi=6');
@@ -169,6 +171,7 @@ test.describe('Calcula tu pensión · jubilación activa y flexible (RS3)', () =
       ]) {
         await page.goto(url(`/tu-pension?${COMUN}&${extra}`));
         await esperarPagina(page);
+        await verComoFormulario(page);
         await expect(page.locator('.tp-modalidad')).toBeVisible();
         await sinDesborde(page);
         const r = await new AxeBuilder({ page })

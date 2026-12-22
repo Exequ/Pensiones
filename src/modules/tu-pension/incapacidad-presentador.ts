@@ -13,6 +13,7 @@ import {
 } from '../../engine/formato';
 import type { Paso, Requisito } from '../../engine/jubilacion/tipos';
 import {
+  barraDeRequisito,
   separarAvisoPeriodo,
   type Cifra,
   type EstadoVista,
@@ -449,6 +450,7 @@ export function presentarIncapacidad(
       exigido: valorRequisito(q, q.exigido),
       cumple: q.cumple,
       articulo: q.articulo,
+      ...barraDeRequisito(q),
     })),
     pasos: pasosVista,
     ...separarAvisoPeriodo(r.avisos),

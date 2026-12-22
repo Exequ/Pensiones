@@ -1,10 +1,11 @@
-import { act, cleanup, render, screen, within } from '@testing-library/react';
+import { act, cleanup, screen, waitFor, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 import { escribirEnlace } from './enlace';
-import TuPension from './Pagina';
 import { FORMULARIO_BASE } from './pruebas';
+import { abrirFormulario, copiarEnlace } from './pruebas-pagina';
 import { TEXTOS } from './textos';
+import { TEXTOS_FRASE } from './textos-frase';
 
 async function rellenar(usuario: ReturnType<typeof userEvent.setup>) {
   await usuario.selectOptions(screen.getByLabelText('Mes de nacimiento'), '11');
@@ -32,7 +33,7 @@ afterEach(() => {
 describe('sin selector de lecturas (fase RV3)', () => {
   it('la página no ofrece ningún control de lecturas ni etiquetas de estado', async () => {
     const usuario = userEvent.setup();
-    render(<TuPension />);
+    abrirFormulario();
     await rellenar(usuario);
     await usuario.click(screen.getByRole('button', { name: 'Calcular mi pensión' }));
     await screen.findByRole('heading', { name: 'Tu pensión estimada' });
@@ -46,31 +47,33 @@ describe('sin selector de lecturas (fase RV3)', () => {
 });
 
 describe('enlace compartible', () => {
-  it('muestra un campo con el enlace, la frase de privacidad y el botón «Copiar enlace»', async () => {
+  it('el botón de compartir avisa de que el enlace lleva los datos, sin enseñar la dirección', async () => {
     const usuario = userEvent.setup();
-    render(<TuPension />);
+    abrirFormulario();
     await rellenar(usuario);
-    const campo = screen.getByLabelText<HTMLTextAreaElement>(TEXTOS.enlaceCampo);
-    expect(campo).toHaveAttribute('readonly');
-    expect(campo.value).toMatch(/#\/tu-pension\?v=1&nac=1961-11&jub=2026-11/);
-    expect(campo).toHaveAccessibleDescription(TEXTOS.enlacePrivacidad);
+    expect(screen.queryByLabelText(TEXTOS.enlaceCampo)).toBeNull();
+    const boton = screen.getByRole('button', { name: TEXTOS.enlaceCopiar });
+    expect(boton).toHaveTextContent(/con mis datos/);
+    expect(boton).toHaveAccessibleDescription(TEXTOS.enlacePrivacidad);
+    expect(screen.getByText(TEXTOS.enlacePrivacidad)).toBeVisible();
   });
 
-  it('«Copiar enlace» lo copia y lo confirma en una región aria-live', async () => {
+  it('el botón copia el enlace y lo confirma, con el aviso, en una región viva', async () => {
     const usuario = userEvent.setup();
-    render(<TuPension />);
+    abrirFormulario();
     await rellenar(usuario);
-    await usuario.click(screen.getByRole('button', { name: TEXTOS.enlaceCopiar }));
-    expect(await navigator.clipboard.readText()).toBe(
-      screen.getByLabelText<HTMLTextAreaElement>(TEXTOS.enlaceCampo).value,
-    );
-    const estado = await screen.findByText(TEXTOS.enlaceCopiado);
-    expect(estado.closest('[aria-live]')).toHaveAttribute('aria-live', 'polite');
+    expect(await copiarEnlace(usuario)).toMatch(/#\/tu-pension\?v=1&nac=1961-11&jub=2026-11/);
+    const estado = screen.getByText(TEXTOS.enlaceCopiado);
+    expect(estado).toHaveAttribute('role', 'status');
+    expect(estado).toHaveTextContent(/lleva los datos/i);
+    // Al cambiar los datos, el aviso de copia deja de valer.
+    await usuario.type(screen.getByLabelText('Año de nacimiento'), '{Backspace}2');
+    expect(screen.queryByText(TEXTOS.enlaceCopiado)).toBeNull();
   });
 
-  it('si el portapapeles falla, lo dice y deja el enlace seleccionado', async () => {
+  it('si el portapapeles falla, lo dice y enseña el enlace seleccionado', async () => {
     const usuario = userEvent.setup();
-    render(<TuPension />);
+    abrirFormulario();
     const original = Object.getOwnPropertyDescriptor(navigator.clipboard, 'writeText');
     Object.defineProperty(navigator.clipboard, 'writeText', {
       configurable: true,
@@ -78,12 +81,18 @@ describe('enlace compartible', () => {
     });
     await usuario.click(screen.getByRole('button', { name: TEXTOS.enlaceCopiar }));
     expect(await screen.findByText(TEXTOS.enlaceNoCopiado)).toBeInTheDocument();
+    const campo = screen.getByLabelText<HTMLTextAreaElement>(TEXTOS.enlaceCampo);
+    expect(campo).toHaveAttribute('readonly');
+    expect(campo.value).toMatch(/#\/tu-pension\?v=1/);
+    await waitFor(() => {
+      expect(campo).toHaveFocus();
+    });
     if (original) Object.defineProperty(navigator.clipboard, 'writeText', original);
   });
 
   it('al abrir un enlace válido, el formulario se rellena y se calcula', async () => {
     window.location.hash = `#/tu-pension${escribirEnlace({ ...FORMULARIO_BASE, lecturas: {} })}`;
-    render(<TuPension />);
+    abrirFormulario();
     expect(screen.getByLabelText('Año de nacimiento')).toHaveValue('1961');
     expect(screen.getByLabelText('Base mensual de cotización (euros)')).toHaveValue('2500');
     expect(await screen.findByRole('heading', { name: 'Tu pensión estimada' })).toBeInTheDocument();
@@ -92,19 +101,19 @@ describe('enlace compartible', () => {
   });
 
   it('un enlace antiguo con lecturas alternativas se acepta: se calcula con ellas y se conservan al compartir', async () => {
+    const usuario = userEvent.setup();
     const lecturas = { 'jubilacion.interpolacionIPC': 'escalon-anual' };
     window.location.hash = `#/tu-pension${escribirEnlace({ ...FORMULARIO_BASE, lecturas })}`;
-    render(<TuPension />);
+    abrirFormulario();
     await screen.findByRole('heading', { name: 'Tu pensión estimada' });
     expect(screen.queryByRole('group', { name: `Cómo se lee: ${INTERPOLACION}` })).toBeNull();
     expect(screen.queryByText(TEXTOS.enlaceAvisoTitulo)).toBeNull();
-    const campo = screen.getByLabelText<HTMLTextAreaElement>(TEXTOS.enlaceCampo);
-    expect(campo.value).toContain('lec=jubilacion.interpolacionIPC:escalon-anual');
+    expect(await copiarEnlace(usuario)).toContain('lec=jubilacion.interpolacionIPC:escalon-anual');
   });
 
   it('enlace inválido: la página carga con los valores por defecto y avisa de qué se ignoró', () => {
     window.location.hash = '#/tu-pension?v=1&nac=1961-13&lec=jubilacion.noExiste:x&base=abc';
-    render(<TuPension />);
+    abrirFormulario();
     const aviso = screen.getByRole('heading', { name: TEXTOS.enlaceAvisoTitulo }).closest('aside')!;
     expect(within(aviso).getAllByRole('listitem')).toHaveLength(3);
     expect(aviso).toHaveTextContent(/fecha de nacimiento/);
@@ -114,11 +123,11 @@ describe('enlace compartible', () => {
     expect(screen.getByLabelText('Año de nacimiento')).toHaveValue('');
     expect(screen.getByLabelText('Base mensual de cotización (euros)')).toHaveValue('2286,22');
     expect(screen.queryByRole('heading', { name: 'Tu pensión estimada' })).toBeNull();
-    expect(screen.getByText(TEXTOS.sinResultado)).toBeInTheDocument();
+    expect(screen.getByText(TEXTOS_FRASE.resultadoPendiente)).toBeInTheDocument();
   });
 
   it('pegar otro enlace en la misma pestaña lo aplica sin recargar', async () => {
-    render(<TuPension />);
+    abrirFormulario();
     expect(screen.getByLabelText('Año de nacimiento')).toHaveValue('');
     act(() => {
       window.location.hash = `#/tu-pension${escribirEnlace({ ...FORMULARIO_BASE, lecturas: {} })}`;
@@ -130,7 +139,7 @@ describe('enlace compartible', () => {
 
   it('versión desconocida: se ignora el enlace entero y se avisa', () => {
     window.location.hash = '#/tu-pension?v=9&nac=1961-11&jub=2026-11';
-    render(<TuPension />);
+    abrirFormulario();
     expect(screen.getByRole('heading', { name: TEXTOS.enlaceAvisoTitulo })).toBeInTheDocument();
     expect(screen.getByText(/versión del formato que esta página no conoce/)).toBeInTheDocument();
     expect(screen.getByLabelText('Año de nacimiento')).toHaveValue('');

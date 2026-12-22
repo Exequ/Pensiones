@@ -24,7 +24,7 @@
   border-bottom-color: var(--color-enlace-oscuro);
 }
 
-.frase-control select {
+.frase-control :is(select, input) {
   appearance: none;
   min-height: var(--objetivo-tactil);
   /* Objetivo táctil de 44 px sin alterar el interlineado: el exceso se compensa con márgenes negativos. */
@@ -42,12 +42,30 @@
   cursor: pointer;
 }
 
-.frase-control select:hover {
+.frase-control :is(select, input):hover {
   color: var(--color-enlace-oscuro);
 }
 
+/* El campo de texto no lleva indicador de desplegable. */
+.frase-control--texto input {
+  padding-right: 0.15em;
+  text-align: center;
+  cursor: text;
+}
+
+.frase-control input::placeholder {
+  color: var(--color-tinta-2);
+  font-weight: var(--peso-normal);
+  opacity: 1;
+}
+
+/* Un dato que corregir va recuadrado, además de su mensaje en el resumen de errores. */
+.frase-control:has([aria-invalid='true']) {
+  outline: var(--grosor-filete-cabecera) dashed var(--color-acento);
+}
+
 /* Indicador de desplegable: triángulo funcional dibujado con bordes. */
-.frase-control::after {
+.frase-control:not(.frase-control--texto)::after {
   content: '';
   position: absolute;
   right: 0.3em;

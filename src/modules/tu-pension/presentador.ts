@@ -33,6 +33,23 @@ export interface RequisitoVista {
   readonly exigido: string;
   readonly cumple: boolean;
   readonly articulo: string;
+  /** Lo acreditado y lo exigido en la misma unidad, para dibujarlos; ausente si no se pueden comparar. */
+  readonly barra?: BarraRequisito;
+}
+
+export interface BarraRequisito {
+  readonly valor: number;
+  readonly exigido: number;
+}
+
+/**
+ * Barra de un requisito: solo si es una cantidad y se cumple justo cuando lo acreditado llega a lo
+ * exigido. Quedan fuera los de sí o no y los que fijan un máximo («menor de…», «anticipación máxima»).
+ */
+export function barraDeRequisito(q: Requisito): Pick<RequisitoVista, 'barra'> {
+  const comparable =
+    q.unidad !== 'indicador' && q.exigido > 0 && q.valor >= 0 && q.cumple === q.valor >= q.exigido;
+  return comparable ? { barra: { valor: q.valor, exigido: q.exigido } } : {};
 }
 
 export interface PasoVista {
@@ -649,6 +666,7 @@ export function presentarResultado(
       exigido: valorRequisito(q, q.exigido),
       cumple: q.cumple,
       articulo: q.articulo,
+      ...barraDeRequisito(q),
     })),
     pasos: pasosVista,
     avisos: r.avisos,

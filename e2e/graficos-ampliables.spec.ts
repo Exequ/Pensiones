@@ -10,7 +10,7 @@
  */
 import AxeBuilder from '@axe-core/playwright';
 import { expect, test, type Locator, type Page } from '@playwright/test';
-import { comprobarFuente, esperarPagina, url, vigilar } from './utilidades.ts';
+import { comprobarFuente, esperarPagina, url, verComoFormulario, vigilar } from './utilidades.ts';
 
 interface CasoGrafico {
   readonly envoltorio: string;
@@ -24,6 +24,7 @@ interface CasoGrafico {
 }
 
 async function calcularPension(page: Page): Promise<void> {
+  await verComoFormulario(page);
   await page.getByLabel('Mes de nacimiento').selectOption('11');
   await page.getByLabel('Año de nacimiento').fill('1961');
   await page.getByRole('radio', { name: 'Hombre' }).check();

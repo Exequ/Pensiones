@@ -1,6 +1,6 @@
 import AxeBuilder from '@axe-core/playwright';
 import { expect, test, type Page } from '@playwright/test';
-import { esperarPagina, url, vigilar } from './utilidades.ts';
+import { copiarEnlace, esperarPagina, url, verComoFormulario, vigilar } from './utilidades.ts';
 
 async function rellenar(page: Page) {
   await page.getByLabel('Mes de nacimiento').selectOption('11');
@@ -28,6 +28,7 @@ test.describe('Calcula tu pensión: interpretaciones de la norma (fase RV3)', ()
     const registro = vigilar(page);
     await page.goto(url('/tu-pension'));
     await esperarPagina(page);
+    await verComoFormulario(page);
     await calcular(page);
     await expect(pensionPrincipal(page)).toHaveText('2.721,39 €');
     await expect(page.getByRole('heading', { name: 'Supuestos y lecturas' })).toHaveCount(0);
@@ -43,17 +44,18 @@ test.describe('Calcula tu pensión: interpretaciones de la norma (fase RV3)', ()
     const registro = vigilar(page);
     await page.goto(url('/tu-pension'));
     await esperarPagina(page);
+    await verComoFormulario(page);
     await calcular(page);
-    await page.getByRole('button', { name: 'Copiar enlace' }).click();
-    const enlace = await page.getByLabel('Enlace a esta simulación').inputValue();
+    const enlace = await copiarEnlace(page);
     expect(enlace).toContain('#/tu-pension?v=1&');
     expect(enlace).not.toContain('lec=');
     await page.goto(`${enlace}&lec=jubilacion.actualizacionFactorMinimo:sin-suelo`);
     await esperarPagina(page);
+    await verComoFormulario(page);
     await expect(page.getByRole('heading', { name: 'Tu pensión estimada' })).toBeVisible();
     await expect(page.getByText('Qué se ha ignorado del enlace')).toHaveCount(0);
-    await expect(page.getByLabel('Enlace a esta simulación')).toHaveValue(
-      /lec=jubilacion\.actualizacionFactorMinimo:sin-suelo/,
+    expect(await copiarEnlace(page)).toContain(
+      'lec=jubilacion.actualizacionFactorMinimo:sin-suelo',
     );
     await expect(page.getByRole('group', { name: /^Cómo se lee:/ })).toHaveCount(0);
     expect(registro.errores, 'errores de consola').toEqual([]);
@@ -62,6 +64,7 @@ test.describe('Calcula tu pensión: interpretaciones de la norma (fase RV3)', ()
   test('sin desbordes en escritorio y en móvil, y axe sin violaciones', async ({ page }) => {
     await page.goto(url('/tu-pension'));
     await esperarPagina(page);
+    await verComoFormulario(page);
     await calcular(page);
     for (const ancho of [1360, 390]) {
       await page.setViewportSize({ width: ancho, height: 900 });
@@ -69,7 +72,7 @@ test.describe('Calcula tu pensión: interpretaciones de la norma (fase RV3)', ()
         const salida: string[] = [];
         const raiz = document.documentElement;
         if (raiz.scrollWidth > raiz.clientWidth) salida.push('desborde horizontal del documento');
-        for (const el of document.querySelectorAll<HTMLElement>('.tp-boton, .tp-enlace textarea')) {
+        for (const el of document.querySelectorAll<HTMLElement>('.tp-boton')) {
           const caja = el.getBoundingClientRect();
           if (caja.height < 43.5) salida.push(`${el.className}: alto ${caja.height}`);
         }
@@ -94,22 +97,22 @@ test.describe('Calcula tu pensión: enlace compartible', () => {
     page,
     context,
   }) => {
-    await context.grantPermissions(['clipboard-read', 'clipboard-write']);
     await page.goto(url('/tu-pension'));
     await esperarPagina(page);
+    await verComoFormulario(page);
     await calcular(page);
     const pension = await pensionPrincipal(page).innerText();
 
-    await page.getByRole('button', { name: 'Copiar enlace' }).click();
-    await expect(page.getByText('Enlace copiado al portapapeles.')).toBeVisible();
-    const enlace = await page.evaluate(() => navigator.clipboard.readText());
+    const enlace = await copiarEnlace(page);
     expect(enlace).toContain('#/tu-pension?v=1&');
-    expect(await page.getByLabel('Enlace a esta simulación').inputValue()).toBe(enlace);
+    // La dirección no se enseña: solo si el navegador no deja copiarla.
+    await expect(page.getByLabel('Enlace a esta simulación')).toHaveCount(0);
 
     const nueva = await context.newPage();
     const registro = vigilar(nueva);
     await nueva.goto(enlace);
     await esperarPagina(nueva);
+    await verComoFormulario(nueva);
     await expect(nueva.getByRole('heading', { name: 'Tu pensión estimada' })).toBeVisible();
     await expect(nueva.getByLabel('Año de nacimiento')).toHaveValue('1961');
     await expect(nueva.getByLabel('Base mensual de cotización (euros)')).toHaveValue('2500');
@@ -123,9 +126,9 @@ test.describe('Calcula tu pensión: enlace compartible', () => {
     page,
     context,
   }) => {
-    await context.grantPermissions(['clipboard-read', 'clipboard-write']);
     await page.goto(url('/tu-pension'));
     await esperarPagina(page);
+    await verComoFormulario(page);
     await page.getByLabel('Mes de nacimiento').selectOption('11');
     await page.getByLabel('Año de nacimiento').fill('1961');
     await page.getByRole('radio', { name: 'Hombre' }).check();
@@ -137,12 +140,12 @@ test.describe('Calcula tu pensión: enlace compartible', () => {
       .click();
     await expect(page.getByRole('heading', { name: 'Tu pensión estimada' })).toBeVisible();
     const pension = await page.locator('.tp-resultado .tp-cifra').first().textContent();
-    await page.getByRole('button', { name: 'Copiar enlace' }).click();
-    const enlace = await page.evaluate(() => navigator.clipboard.readText());
+    const enlace = await copiarEnlace(page);
     expect(enlace).toMatch(/car=t&.*tr=/);
     const nueva = await context.newPage();
     await nueva.goto(enlace);
     await esperarPagina(nueva);
+    await verComoFormulario(nueva);
     await expect(nueva.getByRole('heading', { name: 'Tu pensión estimada' })).toBeVisible();
     await expect(nueva.locator('.tp-resultado .tp-cifra').first()).toHaveText(pension ?? '');
     await expect(nueva.getByLabel('Tramo 1, Base: referencia')).toHaveValue('maxima');
@@ -157,6 +160,7 @@ test.describe('Calcula tu pensión: enlace compartible', () => {
       url('/tu-pension?v=1&nac=1961-13&jub=2026-11&lec=jubilacion.noExiste:x&ipc=500'),
     );
     await esperarPagina(page);
+    await verComoFormulario(page);
     const aviso = page.locator('.tp-aviso-enlace');
     await expect(aviso).toBeVisible();
     await expect(aviso).toContainText('Qué se ha ignorado del enlace');
@@ -179,6 +183,7 @@ test.describe('Calcula tu pensión: enlace compartible', () => {
     ]) {
       await page.goto(url(ruta));
       await esperarPagina(page);
+      await verComoFormulario(page);
       await expect(
         page.getByRole('heading', { level: 1, name: 'Calcula tu pensión' }),
       ).toBeVisible();
@@ -191,6 +196,7 @@ test.describe('Calcula tu pensión: enlace compartible', () => {
   test('axe sin violaciones con el aviso de enlace inválido', async ({ page }) => {
     await page.goto(url('/tu-pension?v=1&nac=xx&lec=jubilacion.noExiste:x'));
     await esperarPagina(page);
+    await verComoFormulario(page);
     await expect(page.locator('.tp-aviso-enlace')).toBeVisible();
     const resultado = await new AxeBuilder({ page })
       .withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa'])

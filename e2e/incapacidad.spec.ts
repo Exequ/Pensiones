@@ -1,6 +1,13 @@
 import AxeBuilder from '@axe-core/playwright';
 import { expect, test, type Page } from '@playwright/test';
-import { abrirPlegables, esperarPagina, url, vigilar } from './utilidades.ts';
+import {
+  abrirPlegables,
+  copiarEnlace,
+  esperarPagina,
+  url,
+  verComoFormulario,
+  vigilar,
+} from './utilidades.ts';
 
 /** Total por enfermedad común: nacida en marzo de 1981, 26 años cotizados a 2.000 €, hecho causante en marzo de 2026. */
 async function rellenar(page: Page, grado = 'Total', origen = 'Enfermedad común') {
@@ -30,6 +37,7 @@ test.describe('Calcula tu pensión: incapacidad permanente', () => {
     const registro = vigilar(page);
     await page.goto(url('/tu-pension'));
     await esperarPagina(page);
+    await verComoFormulario(page);
     await calcular(page);
     await expect(page.getByText('Porcentaje aplicable según el grado')).toBeVisible();
     await expect(page.getByText('Periodo mínimo de cotización exigido')).toBeVisible();
@@ -58,6 +66,7 @@ test.describe('Calcula tu pensión: incapacidad permanente', () => {
   }) => {
     await page.goto(url('/tu-pension'));
     await esperarPagina(page);
+    await verComoFormulario(page);
     const g = page.getByRole('group', { name: 'Prestación' });
     await expect(g.getByRole('radio', { name: 'Jubilación', exact: true })).toBeChecked();
     await expect(g.getByRole('radio', { name: 'Viudedad' })).toBeEnabled();
@@ -73,6 +82,7 @@ test.describe('Calcula tu pensión: incapacidad permanente', () => {
   }) => {
     await page.goto(url('/tu-pension'));
     await esperarPagina(page);
+    await verComoFormulario(page);
     await rellenar(page, 'Total', 'Accidente no laboral');
     await page.getByLabel('Meses sin cotizar (lagunas)').fill('70');
     await page.getByRole('radio', { name: 'Justo antes del hecho causante' }).check();
@@ -91,20 +101,19 @@ test.describe('Calcula tu pensión: incapacidad permanente', () => {
     page,
     context,
   }) => {
-    await context.grantPermissions(['clipboard-read', 'clipboard-write']);
     await page.goto(url('/tu-pension'));
     await esperarPagina(page);
+    await verComoFormulario(page);
     await calcular(page, 'Absoluta');
     const pension = await pensionPrincipal(page).innerText();
-    await page.getByRole('button', { name: 'Copiar enlace' }).click();
-    await expect(page.getByText('Enlace copiado al portapapeles.')).toBeVisible();
-    const enlace = await page.evaluate(() => navigator.clipboard.readText());
+    const enlace = await copiarEnlace(page);
     expect(enlace).toContain('#/tu-pension?v=1&p=inc&');
     expect(enlace).toContain('gr=abs');
     const nueva = await context.newPage();
     const registro = vigilar(nueva);
     await nueva.goto(enlace);
     await esperarPagina(nueva);
+    await verComoFormulario(nueva);
     await expect(nueva.getByRole('radio', { name: 'Incapacidad permanente' })).toBeChecked();
     await expect(nueva.getByRole('radio', { name: 'Absoluta', exact: true })).toBeChecked();
     await expect(nueva.getByRole('heading', { name: 'Tu pensión estimada' })).toBeVisible();
@@ -120,6 +129,7 @@ test.describe('Calcula tu pensión: incapacidad permanente', () => {
       ),
     );
     await esperarPagina(page);
+    await verComoFormulario(page);
     await expect(page.getByRole('radio', { name: 'Jubilación', exact: true })).toBeChecked();
     await expect(page.getByRole('heading', { name: 'Tu pensión estimada' })).toBeVisible();
     await expect(pensionPrincipal(page)).toHaveText('2.721,39 €');
@@ -131,6 +141,7 @@ test.describe('Calcula tu pensión: incapacidad permanente', () => {
   }) => {
     await page.goto(url('/tu-pension'));
     await esperarPagina(page);
+    await verComoFormulario(page);
     await page.getByRole('radio', { name: 'Incapacidad permanente' }).check();
     await page.getByRole('button', { name: 'Calcular mi pensión' }).click();
     const alerta = page.getByRole('alert').first();
@@ -148,8 +159,11 @@ test.describe('Calcula tu pensión: incapacidad permanente', () => {
   test('la parcial muestra una cantidad a tanto alzado', async ({ page }) => {
     await page.goto(url('/tu-pension'));
     await esperarPagina(page);
+    await verComoFormulario(page);
     await calcular(page, 'Parcial');
-    await expect(page.getByText('Cantidad a tanto alzado (pago único)')).toBeVisible();
+    await expect(
+      page.getByRole('term').filter({ hasText: 'Cantidad a tanto alzado (pago único)' }),
+    ).toBeVisible();
     await expect(pensionPrincipal(page)).toHaveText(/€$/);
   });
 
@@ -158,6 +172,7 @@ test.describe('Calcula tu pensión: incapacidad permanente', () => {
   }) => {
     await page.goto(url('/tu-pension'));
     await esperarPagina(page);
+    await verComoFormulario(page);
     await calcular(page, 'Gran incapacidad', 'Accidente no laboral');
     const problemas = await page.evaluate(() => {
       const salida: string[] = [];
@@ -178,6 +193,7 @@ test.describe('Calcula tu pensión: incapacidad permanente', () => {
   test('axe sin violaciones: formulario y resultado', async ({ page }) => {
     await page.goto(url('/tu-pension'));
     await esperarPagina(page);
+    await verComoFormulario(page);
     await page.getByRole('radio', { name: 'Incapacidad permanente' }).check();
     const configuracion = ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa'];
     const sinFormulario = await new AxeBuilder({ page }).withTags(configuracion).analyze();
@@ -198,15 +214,14 @@ test.describe('Calcula tu pensión: incapacidad permanente', () => {
     const registro = vigilar(page);
     await page.goto(url('/tu-pension'));
     await esperarPagina(page);
+    await verComoFormulario(page);
     await rellenar(page, 'Total', 'Accidente no laboral');
     await page.getByLabel('Meses sin cotizar (lagunas)').fill('70');
     await page.getByRole('radio', { name: 'Justo antes del hecho causante' }).check();
     await page.getByRole('button', { name: 'Calcular mi pensión' }).click();
     await expect(page.getByRole('heading', { name: 'Tu pensión estimada' })).toBeVisible();
     const porDefecto = await pensionPrincipal(page).innerText();
-    const enlaceDefecto = await page
-      .getByRole('textbox', { name: 'Enlace a esta simulación' })
-      .inputValue();
+    const enlaceDefecto = await copiarEnlace(page);
     // El enlace solo guarda lo que difiere del valor por defecto.
     expect(enlaceDefecto).not.toContain('lec=');
     expect(enlaceDefecto).toContain('or=anl');
@@ -216,6 +231,7 @@ test.describe('Calcula tu pensión: incapacidad permanente', () => {
     const registroNueva = vigilar(nueva);
     await nueva.goto(`${enlaceDefecto}&lec=incapacidad.lagunasAccidenteNoLaboral:integrar`);
     await esperarPagina(nueva);
+    await verComoFormulario(nueva);
     await expect(nueva.getByRole('heading', { name: 'Tu pensión estimada' })).toBeVisible();
     await expect(nueva.locator('.tp-cifra-principal dd')).not.toHaveText(porDefecto);
     await expect(nueva.getByRole('group', { name: /^Cómo se lee:/ })).toHaveCount(0);
@@ -226,6 +242,7 @@ test.describe('Calcula tu pensión: incapacidad permanente', () => {
     const registroAntiguo = vigilar(antiguo);
     await antiguo.goto(`${enlaceDefecto}&lec=incapacidad.lagunasAccidenteNoLaboral:sin-integrar`);
     await esperarPagina(antiguo);
+    await verComoFormulario(antiguo);
     await expect(antiguo.getByRole('heading', { name: 'Tu pensión estimada' })).toBeVisible();
     await expect(antiguo.locator('.tp-cifra-principal dd')).toHaveText(porDefecto);
     await expect(antiguo.getByText(/Se ha ignorado/)).toHaveCount(0);
@@ -245,6 +262,7 @@ test.describe('Calcula tu pensión: incapacidad permanente', () => {
       const registro = vigilar(page);
       await page.goto(url('/tu-pension'));
       await esperarPagina(page);
+      await verComoFormulario(page);
       await rellenar(page, 'Total', 'Accidente de trabajo');
       await expect(base(page)).toBeVisible();
       await expect(page.getByText(/Esta web no calcula la base reguladora/)).toBeVisible();
@@ -262,15 +280,14 @@ test.describe('Calcula tu pensión: incapacidad permanente', () => {
       await expect(pensionPrincipal(page)).toHaveText('1.375,00 €');
       await expect(page.getByText('Base reguladora (la que has introducido)')).toBeVisible();
       await expect(page.getByText(/no la calcula: usa la que has introducido/)).toBeVisible();
-      const enlace = await page
-        .getByRole('textbox', { name: 'Enlace a esta simulación' })
-        .inputValue();
+      const enlace = await copiarEnlace(page);
       expect(enlace).toContain('or=at');
       expect(enlace).toContain('br=2500');
       const nueva = await context.newPage();
       const registroNueva = vigilar(nueva);
       await nueva.goto(enlace);
       await esperarPagina(nueva);
+      await verComoFormulario(nueva);
       await expect(
         nueva.getByRole('radio', { name: 'Accidente de trabajo', exact: true }),
       ).toBeChecked();
@@ -285,6 +302,7 @@ test.describe('Calcula tu pensión: incapacidad permanente', () => {
     test('enfermedad profesional absoluta y accidente de trabajo parcial', async ({ page }) => {
       await page.goto(url('/tu-pension'));
       await esperarPagina(page);
+      await verComoFormulario(page);
       await rellenar(page, 'Absoluta', 'Enfermedad profesional');
       await base(page).fill('2500');
       await page.getByRole('button', { name: 'Calcular mi pensión' }).click();
@@ -295,13 +313,16 @@ test.describe('Calcula tu pensión: incapacidad permanente', () => {
       ).toBeVisible();
       await page.getByRole('radio', { name: 'Accidente de trabajo', exact: true }).check();
       await page.getByRole('button', { name: 'Calcular mi pensión' }).click();
-      await expect(page.getByText('Cantidad a tanto alzado (pago único)')).toBeVisible();
+      await expect(
+        page.getByRole('term').filter({ hasText: 'Cantidad a tanto alzado (pago único)' }),
+      ).toBeVisible();
       await expect(pensionPrincipal(page)).toHaveText('60.000,00 €');
     });
 
     test('con origen común el campo no aparece', async ({ page }) => {
       await page.goto(url('/tu-pension'));
       await esperarPagina(page);
+      await verComoFormulario(page);
       await rellenar(page);
       await expect(base(page)).toHaveCount(0);
     });
@@ -310,6 +331,7 @@ test.describe('Calcula tu pensión: incapacidad permanente', () => {
   test('sin nota de «lecturas de jubilación» en incapacidad (fase RV3)', async ({ page }) => {
     await page.goto(url('/tu-pension'));
     await esperarPagina(page);
+    await verComoFormulario(page);
     await page.getByRole('radio', { name: 'Incapacidad permanente' }).check();
     await expect(page.getByText('Qué lecturas de jubilación se aplican aquí')).toHaveCount(0);
     await expect(page.locator('details.tp-jubilacion-aplicada')).toHaveCount(0);
@@ -323,6 +345,7 @@ test.describe('Calcula tu pensión: incapacidad permanente', () => {
   }) => {
     await page.goto(url('/tu-pension'));
     await esperarPagina(page);
+    await verComoFormulario(page);
     await rellenar(page, 'Total', 'Accidente de trabajo');
     await page.getByLabel('Base reguladora mensual (€)', { exact: true }).fill('2500');
     const configuracion = ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa'];

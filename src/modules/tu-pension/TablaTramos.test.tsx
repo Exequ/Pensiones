@@ -2,9 +2,9 @@ import { render, screen, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { useState } from 'react';
 import { describe, expect, it } from 'vitest';
-import TuPension from './Pagina';
 import { leerFuentes } from '../../test/fuentes';
 import { TablaTramos } from './TablaTramos';
+import { abrirFormulario } from './pruebas-pagina';
 import { tramoVacio, type ErrorTramo, type TramoFormulario } from './tramos';
 
 function Envoltorio({
@@ -117,7 +117,7 @@ async function rellenarTramo(
 describe('página con carrera por tramos', () => {
   it('construir tramos, ver el resumen vivo, el resultado y el gráfico con su tabla', async () => {
     const usuario = userEvent.setup();
-    render(<TuPension />);
+    abrirFormulario();
     await pasarATramos(usuario);
     // Sin carrera simple completa, parte de un tramo vacío.
     await rellenarTramo(usuario, 1, ['11', '1986'], ['12', '2005'], '1200');
@@ -145,7 +145,7 @@ describe('página con carrera por tramos', () => {
 
   it('un solape se anuncia con el mensaje y no hay resultado', async () => {
     const usuario = userEvent.setup();
-    render(<TuPension />);
+    abrirFormulario();
     await pasarATramos(usuario);
     await rellenarTramo(usuario, 1, ['1', '2000'], ['12', '2010'], '1500');
     await usuario.click(screen.getByRole('button', { name: 'Añadir tramo' }));
@@ -161,7 +161,7 @@ describe('página con carrera por tramos', () => {
 
   it('elegir una persona-ejemplo carga sus tramos, los deja editables y muestra el resultado', async () => {
     const usuario = userEvent.setup();
-    render(<TuPension />);
+    abrirFormulario();
     await usuario.selectOptions(screen.getByLabelText('Mes de nacimiento'), '11');
     await usuario.type(screen.getByLabelText('Año de nacimiento'), '1961');
     await usuario.click(screen.getByRole('radio', { name: 'Hombre' }));
@@ -183,7 +183,7 @@ describe('página con carrera por tramos', () => {
 
   it('una persona-ejemplo pide antes las fechas', async () => {
     const usuario = userEvent.setup();
-    render(<TuPension />);
+    abrirFormulario();
     await usuario.click(screen.getByRole('radio', { name: 'Carrera por tramos' }));
     await usuario.click(
       screen.getByRole('button', { name: /Cargar la persona «Carrera con base mínima»/ }),
@@ -193,7 +193,7 @@ describe('página con carrera por tramos', () => {
 
   it('la definición de la base media se muestra con su fuente, sin recomendar ninguna', async () => {
     const usuario = userEvent.setup();
-    render(<TuPension />);
+    abrirFormulario();
     await usuario.click(screen.getByRole('radio', { name: 'Carrera por tramos' }));
     const selector = screen.getByLabelText(/Definición de la «base media»/);
     expect((selector as HTMLSelectElement).options.length).toBe(4);

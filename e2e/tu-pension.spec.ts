@@ -1,6 +1,6 @@
 import AxeBuilder from '@axe-core/playwright';
 import { expect, test, type Page } from '@playwright/test';
-import { esperarPagina, url, vigilar } from './utilidades.ts';
+import { esperarPagina, url, verComoFormulario, vigilar } from './utilidades.ts';
 
 async function rellenar(page: Page, anioJubilacion = '2026') {
   await page.getByLabel('Mes de nacimiento').selectOption('11');
@@ -18,6 +18,7 @@ test.describe('Calcula tu pensión', () => {
     const registro = vigilar(page);
     await page.goto(url('/tu-pension'));
     await esperarPagina(page);
+    await verComoFormulario(page);
     await rellenar(page);
     await page.getByRole('button', { name: 'Calcular mi pensión' }).click();
     await expect(page.getByRole('heading', { name: 'Tu pensión estimada' })).toBeVisible();
@@ -37,6 +38,7 @@ test.describe('Calcula tu pensión', () => {
   test('el teclado basta para rellenar y calcular', async ({ page }) => {
     await page.goto(url('/tu-pension'));
     await esperarPagina(page);
+    await verComoFormulario(page);
     await page.getByLabel('Mes de nacimiento').focus();
     await page.keyboard.press('Tab');
     await expect(page.getByLabel('Año de nacimiento')).toBeFocused();
@@ -49,6 +51,7 @@ test.describe('Calcula tu pensión', () => {
   test('errores de entrada: se anuncian y no hay resultado', async ({ page }) => {
     await page.goto(url('/tu-pension'));
     await esperarPagina(page);
+    await verComoFormulario(page);
     await page.getByRole('button', { name: 'Calcular mi pensión' }).click();
     const alerta = page.getByRole('alert').first();
     await expect(alerta).toContainText('Hay datos que revisar');
@@ -59,6 +62,7 @@ test.describe('Calcula tu pensión', () => {
   test('error del motor: IPC supuesto ausente con jubilación lejana', async ({ page }) => {
     await page.goto(url('/tu-pension'));
     await esperarPagina(page);
+    await verComoFormulario(page);
     await rellenar(page, '2031');
     await page.getByLabel('IPC anual supuesto (%)').fill('');
     await page.getByRole('button', { name: 'Calcular mi pensión' }).click();
@@ -70,6 +74,7 @@ test.describe('Calcula tu pensión', () => {
   test('axe sin violaciones con el resultado a la vista', async ({ page }) => {
     await page.goto(url('/tu-pension'));
     await esperarPagina(page);
+    await verComoFormulario(page);
     await rellenar(page);
     await page.getByRole('button', { name: 'Calcular mi pensión' }).click();
     await expect(page.getByRole('heading', { name: 'Tu pensión estimada' })).toBeVisible();
@@ -86,6 +91,7 @@ test.describe('Calcula tu pensión', () => {
   test('axe sin violaciones con errores de formulario', async ({ page }) => {
     await page.goto(url('/tu-pension'));
     await esperarPagina(page);
+    await verComoFormulario(page);
     await page.getByRole('button', { name: 'Calcular mi pensión' }).click();
     await expect(page.getByRole('alert').first()).toBeVisible();
     const resultado = await new AxeBuilder({ page })
@@ -97,6 +103,7 @@ test.describe('Calcula tu pensión', () => {
   test('no desborda y los controles miden al menos 44 px', async ({ page }) => {
     await page.goto(url('/tu-pension'));
     await esperarPagina(page);
+    await verComoFormulario(page);
     await rellenar(page);
     await page.getByRole('button', { name: 'Calcular mi pensión' }).click();
     await expect(page.getByRole('heading', { name: 'Tu pensión estimada' })).toBeVisible();
@@ -144,6 +151,7 @@ test.describe('Calcula tu pensión: carrera por tramos', () => {
     const registro = vigilar(page);
     await page.goto(url('/tu-pension'));
     await esperarPagina(page);
+    await verComoFormulario(page);
     await datosBasicos(page);
     await page.getByRole('radio', { name: 'Carrera por tramos' }).check();
     await rellenarTramo(page, 1, ['11', '1986'], ['12', '2005'], '1200');
@@ -169,6 +177,7 @@ test.describe('Calcula tu pensión: carrera por tramos', () => {
   test('elegir una persona-ejemplo, ver el resultado y editar su carrera', async ({ page }) => {
     await page.goto(url('/tu-pension'));
     await esperarPagina(page);
+    await verComoFormulario(page);
     await datosBasicos(page);
     await page.getByRole('radio', { name: 'Carrera por tramos' }).check();
     await page
@@ -190,6 +199,7 @@ test.describe('Calcula tu pensión: carrera por tramos', () => {
   test('error de solape: se anuncia y no hay resultado', async ({ page }) => {
     await page.goto(url('/tu-pension'));
     await esperarPagina(page);
+    await verComoFormulario(page);
     await datosBasicos(page);
     await page.getByRole('radio', { name: 'Carrera por tramos' }).check();
     await rellenarTramo(page, 1, ['1', '2000'], ['12', '2010'], '1500');
@@ -206,6 +216,7 @@ test.describe('Calcula tu pensión: carrera por tramos', () => {
   test('quitar y duplicar tramos con el teclado', async ({ page }) => {
     await page.goto(url('/tu-pension'));
     await esperarPagina(page);
+    await verComoFormulario(page);
     await page.getByRole('radio', { name: 'Carrera por tramos' }).check();
     await rellenarTramo(page, 1, ['1', '2000'], ['12', '2005'], '1500');
     await page.getByRole('button', { name: 'Duplicar el tramo 1' }).focus();
@@ -221,6 +232,7 @@ test.describe('Calcula tu pensión: carrera por tramos', () => {
   }, info) => {
     await page.goto(url('/tu-pension'));
     await esperarPagina(page);
+    await verComoFormulario(page);
     await datosBasicos(page);
     await page.getByRole('radio', { name: 'Carrera por tramos' }).check();
     await page
@@ -258,6 +270,7 @@ test.describe('Calcula tu pensión: carrera por tramos', () => {
   }) => {
     await page.goto(url('/tu-pension'));
     await esperarPagina(page);
+    await verComoFormulario(page);
     await datosBasicos(page);
     await page.getByRole('radio', { name: 'Carrera por tramos' }).check();
     await page
@@ -277,6 +290,7 @@ test.describe('Calcula tu pensión: carrera por tramos', () => {
   test('axe sin violaciones con errores en los tramos', async ({ page }) => {
     await page.goto(url('/tu-pension'));
     await esperarPagina(page);
+    await verComoFormulario(page);
     await datosBasicos(page);
     await page.getByRole('radio', { name: 'Carrera por tramos' }).check();
     await rellenarTramo(page, 1, ['1', '2000'], ['12', '2010'], '1500');

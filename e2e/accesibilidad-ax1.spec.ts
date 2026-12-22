@@ -10,7 +10,13 @@
  * - Portada: zonas de toque de 44 px.
  */
 import { expect, test, type Page } from '@playwright/test';
-import { esperarPagina, RUTAS, url, abrirDesplegablesYTablas } from './utilidades.ts';
+import {
+  abrirDesplegablesYTablas,
+  esperarPagina,
+  RUTAS,
+  url,
+  verComoFormulario,
+} from './utilidades.ts';
 
 /**
  * Abre una ruta con todos sus apartados cargados. Sin `IntersectionObserver`, los bloques que se
@@ -259,6 +265,7 @@ test.describe('fase AX1: errores del formulario', () => {
   test('si falta el sexo, el foco va a su primera opción, que lee el error', async ({ page }) => {
     await page.goto(url('/tu-pension'));
     await esperarPagina(page);
+    await verComoFormulario(page);
     await page.getByLabel('Mes de nacimiento').selectOption('3');
     await page.getByLabel('Año de nacimiento').fill('1960');
     await page.getByLabel('Mes de jubilación').selectOption('6');
