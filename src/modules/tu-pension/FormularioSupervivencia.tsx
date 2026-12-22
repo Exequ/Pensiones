@@ -5,6 +5,7 @@
  */
 import { SegmentedPills } from '../../components/SegmentedPills';
 import { CampoTexto, ErrorGrupo, PreguntaSiNo, SelectorMes } from './Campos';
+import { idErrorGrupo } from './id-error-grupo';
 import {
   esVinculoDeCony,
   esVinculoDeEx,
@@ -72,6 +73,7 @@ export function CausanteSupervivencia({
       <p className="campo-ayuda">{textos.ayudaFecha}</p>
       <div className="tp-bloque">
         <SegmentedPills<OrigenIncapacidad | ''>
+          idError={idErrorGrupo('origen', errores.origen)}
           leyenda={T.causaLeyenda}
           opciones={ORIGENES.map((o) => ({ valor: o.valor, etiqueta: o.etiqueta }))}
           valor={valores.origen}
@@ -80,10 +82,11 @@ export function CausanteSupervivencia({
           }}
         />
         <p className="campo-ayuda">{T.causaAyuda}</p>
-        <ErrorGrupo error={errores.origen} />
+        <ErrorGrupo error={errores.origen} id={idErrorGrupo('origen', errores.origen)} />
       </div>
       <div className="tp-bloque">
         <SegmentedPills<SituacionCausanteFormulario | ''>
+          idError={idErrorGrupo('situacion', errores.situacion)}
           leyenda={T.situacionLeyenda}
           opciones={SITUACIONES.map((s) => ({ valor: s.valor, etiqueta: s.etiqueta }))}
           valor={sv.situacion}
@@ -93,7 +96,7 @@ export function CausanteSupervivencia({
         />
         <p className="campo-ayuda">{T.situacionAyuda}</p>
         <p className="campo-ayuda">{T.situacionAltaSinObligacion}</p>
-        <ErrorGrupo error={errores.situacion} />
+        <ErrorGrupo error={errores.situacion} id={idErrorGrupo('situacion', errores.situacion)} />
       </div>
       {profesional ? (
         <div className="tp-bloque">
@@ -187,6 +190,7 @@ export function DatosViudo({
       <p className="campo-ayuda">{intro}</p>
       <div className="tp-bloque">
         <SegmentedPills<VinculoViudedad | ''>
+          idError={idErrorGrupo('viudoVinculo', errores.viudoVinculo)}
           leyenda={T.vinculoLeyenda}
           opciones={VINCULOS.map((o) => ({ valor: o.valor, etiqueta: o.etiqueta }))}
           valor={v.vinculo}
@@ -195,7 +199,10 @@ export function DatosViudo({
           }}
         />
         <p className="campo-ayuda">{T.vinculoAyuda}</p>
-        <ErrorGrupo error={errores.viudoVinculo} />
+        <ErrorGrupo
+          error={errores.viudoVinculo}
+          id={idErrorGrupo('viudoVinculo', errores.viudoVinculo)}
+        />
       </div>
       <div className="tp-fila">
         <SelectorMes
@@ -217,6 +224,7 @@ export function DatosViudo({
       </div>
       <div className="tp-bloque">
         <SegmentedPills<Sexo | ''>
+          idError={idErrorGrupo('viudoSexo', errores.viudoSexo)}
           leyenda={`${T.sexoLeyenda} de la persona viuda`}
           opciones={[
             { valor: 'hombre', etiqueta: 'Hombre' },
@@ -228,7 +236,7 @@ export function DatosViudo({
           }}
         />
         <p className="campo-ayuda">{T.sexoAyuda}</p>
-        <ErrorGrupo error={errores.viudoSexo} />
+        <ErrorGrupo error={errores.viudoSexo} id={idErrorGrupo('viudoSexo', errores.viudoSexo)} />
       </div>
       <CampoTexto
         etiqueta={T.hijosEtiqueta}

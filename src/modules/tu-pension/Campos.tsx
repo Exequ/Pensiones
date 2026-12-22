@@ -1,4 +1,5 @@
 /** Campos de formulario compartidos por «Calcula tu pensión»: mes, texto, sí o no y error de grupo. */
+import { useId } from 'react';
 import { Field } from '../../components/Field';
 import { SegmentedPills } from '../../components/SegmentedPills';
 import { MESES } from './textos';
@@ -69,9 +70,9 @@ export function CampoTexto({
   );
 }
 
-export function ErrorGrupo({ error }: { error: string | undefined }) {
+export function ErrorGrupo({ error, id }: { error: string | undefined; id?: string | undefined }) {
   return error ? (
-    <p className="campo-error" aria-live="polite">
+    <p className="campo-error" aria-live="polite" id={id}>
       <span className="campo-error-prefijo">Error: </span>
       {error}
     </p>
@@ -92,9 +93,12 @@ export function PreguntaSiNo({
   onCambio: (valor: boolean) => void;
   error?: string | undefined;
 }) {
+  const id = useId();
+  const idError = error ? `${id}-error` : undefined;
   return (
     <div className="tp-bloque">
       <SegmentedPills
+        idError={idError}
         leyenda={leyenda}
         opciones={[
           { valor: 'si', etiqueta: 'Sí' },
@@ -106,7 +110,7 @@ export function PreguntaSiNo({
         }}
       />
       {ayuda ? <p className="campo-ayuda">{ayuda}</p> : null}
-      <ErrorGrupo error={error} />
+      <ErrorGrupo error={error} id={idError} />
     </div>
   );
 }

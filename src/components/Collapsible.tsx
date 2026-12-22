@@ -6,6 +6,11 @@ interface CollapsibleProps {
   /** Título corto del desplegable (el texto del `summary`, que es su nombre accesible). */
   readonly titulo: string;
   readonly children: ReactNode;
+  /**
+   * De qué es el desplegable, cuando en la página hay varios con el mismo título: el nombre accesible
+   * es «título: contexto» (empieza por el texto visible). No cambia lo que se ve.
+   */
+  readonly contexto?: string | undefined;
   /** `id` opcional del desplegable (para enlazarlo). */
   readonly id?: string;
   /** Clase adicional del contenedor. */
@@ -36,14 +41,19 @@ export function PlegableSiSuelto({
  * la búsqueda del navegador, los lectores de pantalla al abrirlo y las pruebas de voz). Un enlace a un
  * encabezado de dentro lo abre (`irAEncabezado` en `anclas.ts`). Sin animación ni transición.
  */
-export function Collapsible({ titulo, children, id, className }: CollapsibleProps) {
+export function Collapsible({ titulo, contexto, children, id, className }: CollapsibleProps) {
   return (
     <details
       className={className === undefined ? 'plegable' : `plegable ${className}`}
       data-plegable=""
       {...(id === undefined ? {} : { id })}
     >
-      <summary className="plegable-titulo">{titulo}</summary>
+      <summary
+        className="plegable-titulo"
+        {...(contexto === undefined ? {} : { 'aria-label': `${titulo}: ${contexto}` })}
+      >
+        {titulo}
+      </summary>
       <div className="plegable-contenido">
         <DentroDePlegable.Provider value>{children}</DentroDePlegable.Provider>
       </div>

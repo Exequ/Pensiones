@@ -2089,3 +2089,18 @@ Criterio común con la fase RF1 (decisiones del usuario del 17 y del 21-12-2026)
 - **Titulares de cifras.** En estas nueve páginas no hay tarjetas con una cifra grande y su frase debajo (son gráficos y tablas). Las cifras destacadas ya llevan el sujeto con el número: en «Calcula tu pensión» la etiqueta («Pensión mensual bruta (por paga)») va unida a su valor en el mismo bloque, y en «Tipos de pensión» cada porcentaje lleva «de la base reguladora». No se cambia nada en ellas. Las tarjetas de «Mitos», «Reformas», «Cobrado», «Proyecciones» y «Financiación» son de la fase RF1.
 - **Menos detalle fuera de pensiones.** En «Escala del gasto» y el contador, las divisiones y partidas que no son pensiones se describen con una frase («Gasto relacionado con la educación.») y no se enumeran subcategorías; las etiquetas de las diez divisiones de la tabla de «Escala del gasto» son los rótulos de la fuente (el propósito de la página) y se mantienen. No hay cambios en esta fase.
 - **No se cambió:** ninguna cifra, cálculo, enlace a fuente oficial ni estructura de página. Se mantiene sin tocar el texto protegido de la tarjeta 1 de «Mitos».
+
+## Fase AX1 (22-12-2026): lectores de pantalla y móvil
+
+- **Cifra del contador para lectores de pantalla.** La cifra que rueda sigue oculta (`aria-hidden`) y
+  sin `aria-live`. Se añade un texto que no se ve, «Al abrir la página: … €», calculado una vez con el
+  mismo cálculo del contador (cambia solo al elegir el otro periodo). Así quien usa lector de pantalla
+  recibe la cifra sin que se le anuncie continuamente.
+- **Pausa del contador.** WCAG 2.2.2 pide un mecanismo para pausar o esconder lo que se actualiza solo.
+  No se añade un botón porque cambia lo visible de la portada; queda como decisión del autor.
+- **Errores de grupos de opciones.** Un botón de opción no admite `aria-invalid`: las opciones leen el
+  error con `aria-describedby` y llevan `data-no-valido`, que usa la página para mover el foco.
+- **Nombres de desplegables repetidos.** Solo los de los gráficos añaden el título al nombre accesible
+  (empieza por el texto visible). Los «Más detalle» no se cambian.
+- **Zonas de toque de la portada.** Pasan de 24 a 44 px (regla del proyecto) con un pseudoelemento, sin
+  cambiar maquetación ni contorno de foco.

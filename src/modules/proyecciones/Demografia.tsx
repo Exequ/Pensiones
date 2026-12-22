@@ -242,7 +242,9 @@ export function Demografia() {
           : `En ${horizonte}, el modelo da ${entero(enHorizonte.a)} personas del grupo de mayores y el INE ${entero(enHorizonte.b)}: una diferencia de ${enHorizonte.relativa === null ? 'no calculable' : puntosAPorcentaje(enHorizonte.relativa * 100, 2)}. En ${ultimo.anio}, la diferencia es de ${ultimo.relativa === null ? 'no calculable' : puntosAPorcentaje(ultimo.relativa * 100, 2)}.`}
       </p>
       <details className="grafico-datos">
-        <summary>Ver la tabla de diferencias por año</summary>
+        <summary aria-label="Ver la tabla de diferencias por año: población">
+          Ver la tabla de diferencias por año
+        </summary>
         <DataTable
           titulo={`Diferencias por año entre la proyección del modelo ${MODELO.m1} y la del INE`}
           columnas={[

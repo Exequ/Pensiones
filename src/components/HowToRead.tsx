@@ -7,9 +7,16 @@ import './HowToRead.css';
  * (desplegable «Cómo leerlo», `Collapsible`): no es imprescindible en la primera lectura, pero sigue
  * en el DOM y se abre con el teclado.
  */
-export function HowToRead({ children }: { children: ReactNode }) {
+export function HowToRead({
+  contexto,
+  children,
+}: {
+  /** Título del gráfico al que acompaña (solo para el nombre accesible). */
+  contexto?: string;
+  children: ReactNode;
+}) {
   return (
-    <Collapsible titulo="Cómo leerlo" className="como-leerlo">
+    <Collapsible titulo="Cómo leerlo" className="como-leerlo" contexto={contexto}>
       <div className="como-leerlo-texto">{children}</div>
     </Collapsible>
   );

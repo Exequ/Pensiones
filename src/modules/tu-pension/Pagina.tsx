@@ -270,9 +270,14 @@ export default function TuPension() {
       setRespuesta(r);
       setErroresVista(r.errores);
       setErroresTramos(r.erroresTramos);
-      // El foco va al primer control con error, para el teclado y los lectores de pantalla.
+      // El foco va al primer control con error, para el teclado y los lectores de pantalla. Si el error
+      // no es de un control concreto, va al resumen de errores.
       requestAnimationFrame(() => {
-        document.querySelector<HTMLElement>('.tp-formulario [aria-invalid="true"]')?.focus();
+        (
+          document.querySelector<HTMLElement>(
+            '.tp-formulario :is([aria-invalid="true"], [data-no-valido])',
+          ) ?? document.querySelector<HTMLElement>('.tp-formulario .tp-resumen-errores')
+        )?.focus();
       });
       return;
     }

@@ -124,7 +124,7 @@ export function SeccionComplementos() {
         pie="El importe medio es el del complemento, no el de la pensión."
       />
       <SourceLine datos={d.dato} titulo={`${NOMBRE[complemento]}: por comunidad autónoma`} />
-      <details className="mito-fuentes">
+      <details className="mito-fuentes tipos-provincias">
         <summary>{`Ver las provincias de las comunidades con más de una (${entero(provincias.length)} filas)`}</summary>
         <DataTable
           titulo={`${NOMBRE[complemento]}: número de pensiones en vigor con el complemento por provincia`}

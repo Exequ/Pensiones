@@ -15,6 +15,12 @@ interface SegmentedPillsProps<T extends string | number> {
   valor: T;
   onCambio: (valor: T) => void;
   ocultarLeyenda?: boolean;
+  /**
+   * `id` del mensaje de error del grupo, si lo hay: cada opción lo lee como descripción y lleva la
+   * marca `data-no-valido`, para que el foco pueda ir a ella (un botón de opción no admite
+   * `aria-invalid`).
+   */
+  idError?: string | undefined;
 }
 
 /**
@@ -27,6 +33,7 @@ export function SegmentedPills<T extends string | number>({
   valor,
   onCambio,
   ocultarLeyenda = false,
+  idError,
 }: SegmentedPillsProps<T>) {
   const nombre = useId();
   return (
@@ -44,6 +51,8 @@ export function SegmentedPills<T extends string | number>({
               value={String(opcion.valor)}
               checked={opcion.valor === valor}
               disabled={opcion.deshabilitada === true}
+              aria-describedby={idError}
+              data-no-valido={idError === undefined ? undefined : ''}
               onChange={() => {
                 onCambio(opcion.valor);
               }}

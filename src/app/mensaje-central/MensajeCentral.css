@@ -73,9 +73,21 @@
 
 .esencial-enlace a {
   /* Objetivo táctil de al menos 24 px de alto sin mover la maquetación. */
+  position: relative;
   display: inline-block;
   padding-block: var(--espacio-1);
   margin-block: calc(-1 * var(--espacio-1));
+}
+
+/* Fase AX1: zona de toque de 44 px de alto. Es un pseudoelemento, así que ni la maquetación ni el
+   contorno de foco cambian. */
+.esencial-enlace a::after {
+  content: '';
+  position: absolute;
+  inset-inline: 0;
+  inset-block-start: calc(50% - var(--objetivo-tactil) / 2);
+  min-height: var(--objetivo-tactil);
+  height: 100%;
 }
 
 .esencial-conclusion {

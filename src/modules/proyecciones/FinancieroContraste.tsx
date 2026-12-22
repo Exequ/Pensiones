@@ -94,7 +94,9 @@ export function FinancieroContraste({ d }: { d: DatosFinanciero }) {
         </p>
       )}
       <details className="grafico-datos">
-        <summary>Ver la tabla de diferencias por año</summary>
+        <summary aria-label="Ver la tabla de diferencias por año: gasto en pensiones">
+          Ver la tabla de diferencias por año
+        </summary>
         <DataTable
           titulo="Diferencia entre el índice de gasto sobre el PIB del modelo y el del Ageing Report, con los niveles de cada serie"
           columnas={[

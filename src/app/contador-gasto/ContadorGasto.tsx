@@ -1,3 +1,4 @@
+import { useState } from 'react';
 import { useSearchParams } from 'react-router-dom';
 import { Collapsible } from '../../components/Collapsible';
 import { DataTable } from '../../components/DataTable';
@@ -29,7 +30,8 @@ export const PARAMETRO_PERIODO = 'p';
  * siempre las primeras y a la vista, también en móvil. Debajo, el gráfico del gasto acumulado del año.
  *
  * Accesibilidad: la cifra que cambia no la lee el lector de pantalla (`aria-hidden`, sin región
- * `aria-live`); al lado va el ritmo en texto estático. Se actualiza cada dos segundos con los dígitos
+ * `aria-live`); en su lugar lee la cifra que había al abrir la página, en un texto que no se ve y no
+ * cambia (fase AX1), y el ritmo. Se actualiza cada dos segundos con los dígitos
  * rodando (`Rodillo`); se detiene con la pestaña oculta (al volver salta al valor actual sin animar) y
  * con movimiento reducido cambia directo cada diez segundos (`useAhora`). Texto sin cifras escritas a mano.
  */
@@ -37,12 +39,15 @@ function FilaPartida({
   partida,
   periodo,
   ahora,
+  alAbrir,
   animar,
   primeraCofog,
 }: {
   readonly partida: Partida;
   readonly periodo: Periodo;
   readonly ahora: number;
+  /** Instante en que se abrió la página: el de la cifra que lee el lector de pantalla. */
+  readonly alAbrir: number;
   readonly animar: boolean;
   /** Es la primera fuente de la página con la sigla COFOG: lleva el nombre completo. */
   readonly primeraCofog: boolean;
@@ -64,6 +69,14 @@ function FilaPartida({
         texto={formatearEuros(Math.floor(acumulado))}
         animar={animar}
       />
+      <p className="visualmente-oculto contador-al-abrir">
+        Al abrir la página:{' '}
+        {formatearEuros(
+          Math.floor(
+            gastoDesdeInicioDePeriodo(periodo, partida.gastoAnualMillones, partida.anio, alAbrir),
+          ),
+        )}
+      </p>
       <p className="contador-ritmo">
         {formatearNumero(ritmo, { decimales: 0 })} euros por segundo, al ritmo de {partida.anio}
       </p>
@@ -76,6 +89,7 @@ function FilaPartida({
 
 export default function ContadorGasto() {
   const { ahora, animar } = useAhora();
+  const [alAbrir] = useState(() => Date.now());
   const [parametros, setParametros] = useSearchParams();
   const periodo = leerPeriodo(parametros.get(PARAMETRO_PERIODO));
   const elegir = (nuevo: Periodo): void => {
@@ -132,6 +146,7 @@ export default function ContadorGasto() {
             partida={p}
             periodo={periodo}
             ahora={ahora}
+            alAbrir={alAbrir}
             animar={animar}
             primeraCofog={p.id === idPrimeraCofog}
           />
