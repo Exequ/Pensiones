@@ -2278,7 +2278,7 @@ encargo: se mantienen el titular y la entradilla de la portada, «dinero no coti
 - **E2.** El control de lectura es un deslizador nativo sobre el gráfico: se recorre con las flechas y el lector de pantalla anuncia el año y sus valores sin región viva.
 - **E3.** Área entre ingresos y gastos para ver la diferencia, y figuras de personas para los afiliados por pensionista, con la cifra que ya usaba cada página. No se usan círculos: comparan peor que las barras. Las barras apiladas por año se quedan, porque una barra única perdería la evolución.
 - **E4.** Colores por concepto en `src/components/coloresConcepto.ts`. En las comparaciones entre países, España sigue en el color resaltado y el resto en gris.
-- **E5.** «65 años» en ejes y tablas de edades, y escalones donde la norma cambia de golpe.
+- **E5.** «65 años» en ejes y tablas de edades, y escalones donde la norma cambia de golpe. Los ejes de duraciones se marcan en años enteros o medios.
 - **E6.** Los principales a todo el ancho; cuatro parejas de gráficos pequeños (nacionalidad, efecto sustitución, demografía y ejecución). En pantallas anchas, el gráfico a todo el ancho pasa por delante del índice fijo; con el foco del teclado en el índice, va él delante.
 - **E7.** Notas solo en los gráficos del Fondo de Reserva, con momentos que el texto de la página ya explica.
 - **E8.** La fuente de un gráfico deja de ser un diálogo y se abre bajo la fila de botones. En tablas y textos sigue el diálogo.
