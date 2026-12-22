@@ -3,6 +3,7 @@
  * autores sobre un indicador de solvencia (la conclusión, atribuida, está en la tarjeta) y la serie de afiliados
  * por pensión de la página «Cotizantes y pensionistas» (se reutilizan sus datos).
  */
+import { titularRango } from '../../engine/titulares';
 import type { Columna } from '../../components/DataTable';
 import { extremos } from '../../engine/series-historicas';
 import { datosR14 } from '../cotizantes-y-pensionistas/r14/datos-r14';
@@ -61,8 +62,17 @@ export default function CuerpoSolvencia() {
 
       <GraficoSeries
         titulo="Afiliados por pensión, serie larga (Ministerio de Trabajo)"
+        titular={titularRango(ratio.cociente, decimal2, 'afiliados por pensión')}
+        tipos={['calculo']}
         descripcion="Cociente de afiliados a último día de diciembre entre pensiones en vigor a primero de enero siguiente. Es la serie de la página «Cotizantes y pensionistas». Unidad: afiliados por pensión."
-        series={[{ clave: 'cociente', etiqueta: 'Afiliados por pensión', puntos: ratio.cociente }]}
+        series={[
+          {
+            clave: 'cociente',
+            etiqueta: 'Afiliados por pensión',
+            color: 'tinta',
+            puntos: ratio.cociente,
+          },
+        ]}
         unidadEje="Afiliados por pensión"
         decimales={2}
         decimalesEje={1}

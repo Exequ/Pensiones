@@ -3,6 +3,7 @@
  * mezclar fuentes ni umbrales en el mismo gráfico. Cada uno lleva la definición del indicador del
  * módulo de definiciones, tomada de la propia fuente. Se carga de forma diferida.
  */
+import { recorrido, superaDesde } from '../../engine/titulares';
 import { Collapsible } from '../../components/Collapsible';
 import { DefinitionById } from '../../components/DefinitionById';
 import { extremos } from '../../engine/series-historicas';
@@ -24,26 +25,37 @@ export default function CuerpoPobreza() {
     <>
       <GraficoSeries
         titulo="Tasa de riesgo de pobreza por edad, en España y en la Unión Europea (Eurostat)"
+        titular={superaDesde(
+          'En España, la tasa de todas las edades',
+          'supera a la de los mayores',
+          eurostat.totalEspana.puntos,
+          eurostat.mayoresEspana.puntos,
+        )}
+        tipos={['observado']}
         descripcion="Porcentaje de las personas de cada edad por debajo del umbral de riesgo de pobreza. Unidad: porcentaje de la población de esa edad."
         series={[
           {
             clave: 'mayores-es',
             etiqueta: 'Mayores, España',
+            color: 'pensiones',
             puntos: eurostat.mayoresEspana.puntos,
           },
           {
             clave: 'total-es',
             etiqueta: 'Todas las edades, España',
+            color: 'tinta',
             puntos: eurostat.totalEspana.puntos,
           },
           {
             clave: 'mayores-ue',
             etiqueta: 'Mayores, Unión Europea',
+            color: 'pensiones-medio',
             puntos: eurostat.mayoresUnion.puntos,
           },
           {
             clave: 'total-ue',
             etiqueta: 'Todas las edades, Unión Europea',
+            color: 'neutro-medio',
             puntos: eurostat.totalUnion.puntos,
           },
         ]}
@@ -87,10 +99,22 @@ export default function CuerpoPobreza() {
 
       <GraficoSeries
         titulo="Tasa de riesgo de pobreza por edad en España (INE, Encuesta de Condiciones de Vida)"
+        titular={superaDesde(
+          'La tasa de todas las edades',
+          'supera a la de los mayores',
+          ine.total.puntos,
+          ine.mayores.puntos,
+        )}
+        tipos={['observado']}
         descripcion="Porcentaje de personas por debajo del umbral de riesgo de pobreza, sin alquiler imputado. Unidad: porcentaje de la población de esa edad."
         series={[
-          { clave: 'mayores', etiqueta: 'Mayores', puntos: ine.mayores.puntos },
-          { clave: 'total', etiqueta: 'Todas las edades', puntos: ine.total.puntos },
+          { clave: 'mayores', etiqueta: 'Mayores', color: 'pensiones', puntos: ine.mayores.puntos },
+          {
+            clave: 'total',
+            etiqueta: 'Todas las edades',
+            color: 'tinta',
+            puntos: ine.total.puntos,
+          },
         ]}
         unidadEje="Porcentaje de la población de esa edad"
         decimales={1}
@@ -126,11 +150,19 @@ export default function CuerpoPobreza() {
 
       <GraficoSeries
         titulo="Tasa de riesgo de pobreza de las personas mayores en España, con alquiler imputado (INE)"
+        titular={recorrido({
+          sujeto: 'La tasa de los mayores con alquiler imputado',
+          puntos: ine.mayoresConAlquiler.puntos,
+          valor: puntosAPorcentaje,
+          porcentaje: true,
+        })}
+        tipos={['observado']}
         descripcion="Porcentaje de personas mayores por debajo del umbral calculado con la renta que incluye el alquiler imputado. Unidad: porcentaje de la población de esa edad."
         series={[
           {
             clave: 'con-alquiler',
             etiqueta: 'Mayores, con alquiler imputado',
+            color: 'pensiones',
             puntos: ine.mayoresConAlquiler.puntos,
           },
         ]}

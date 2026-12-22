@@ -2,6 +2,7 @@
  * Tarjetas de las afirmaciones sobre sostenibilidad y natalidad. Toda cifra sale de /data a través de
  * `datos-mitos.ts`; los textos no llevan dígitos.
  */
+import { recorrido } from '../../engine/titulares';
 import type { Columna } from '../../components/DataTable';
 import { formatearNumero } from '../../engine/formato';
 import { extremos, maximo, variacion } from '../../engine/series-historicas';
@@ -51,7 +52,7 @@ export function TarjetaSostenibilidad({ mito, indice, total }: TarjetaProps) {
       unidad: d.fraccion.unidad,
     },
     {
-      elemento: `Media simple del gasto del Ageing Report entre ${periodoCriterio.desde} y ${periodoCriterio.hasta} (cálculo propio, sin el ajuste por medidas de ingresos)`,
+      elemento: `Media simple del gasto del Ageing Report entre ${periodoCriterio.desde} y ${periodoCriterio.hasta} (cálculo de la web, sin el ajuste por medidas de ingresos)`,
       valor: puntosAPorcentaje(d.mediaAgeing, 2),
       unidad: 'del PIB',
     },
@@ -90,10 +91,29 @@ export function TarjetaSostenibilidad({ mito, indice, total }: TarjetaProps) {
     >
       <GraficoSeries
         titulo="Gasto en pensiones públicas sobre el PIB: dos proyecciones publicadas"
+        titular={recorrido({
+          sujeto: 'El gasto en pensiones',
+          puntos: gasto.puntos,
+          valor: puntosAPorcentaje,
+          unidad: 'del PIB',
+          porcentaje: true,
+          cola: ', según la proyección de la Comisión Europea',
+        })}
+        tipos={['proyeccion']}
         descripcion="Escenario de referencia del Ageing Report de la Comisión Europea y proyección de la OCDE. Unidad: porcentaje del PIB."
         series={[
-          { clave: 'ageing', etiqueta: 'Ageing Report (gasto bruto)', puntos: gasto.puntos },
-          { clave: 'ocde', etiqueta: 'OCDE (gasto proyectado)', puntos: d.gastoOcde.puntos },
+          {
+            clave: 'ageing',
+            etiqueta: 'Ageing Report (gasto bruto)',
+            color: 'pensiones',
+            puntos: gasto.puntos,
+          },
+          {
+            clave: 'ocde',
+            etiqueta: 'OCDE (gasto proyectado)',
+            color: 'pensiones-medio',
+            puntos: d.gastoOcde.puntos,
+          },
         ]}
         unidadEje="Porcentaje del PIB"
         decimales={1}
@@ -118,11 +138,21 @@ export function TarjetaSostenibilidad({ mito, indice, total }: TarjetaProps) {
 
       <GraficoSeries
         titulo="Balance proyectado del sistema de pensiones"
+        titular={recorrido({
+          sujeto: 'El balance',
+          puntos: balance.puntos,
+          valor: (v) => puntosAPorcentaje(v, 2),
+          unidad: 'del PIB',
+          porcentaje: true,
+          cola: ', según la proyección de la Comisión Europea',
+        })}
+        tipos={['proyeccion']}
         descripcion="Cotizaciones menos gasto bruto en pensiones, escenario de referencia del Ageing Report. Unidad: porcentaje del PIB."
         series={[
           {
             clave: 'balance',
             etiqueta: 'Balance (cotizaciones menos gasto)',
+            color: 'tinta',
             puntos: balance.puntos,
           },
         ]}
@@ -213,12 +243,26 @@ export function TarjetaNatalidad({ mito, indice, total }: TarjetaProps) {
     >
       <GraficoSeries
         titulo="Indicador coyuntural de fecundidad: observado y proyectado"
+        titular={recorrido({
+          sujeto: 'La fecundidad observada',
+          puntos: d.icfObservado.puntos,
+          valor: decimal2,
+          unidad: 'hijos por mujer',
+        })}
+        tipos={['observado', 'proyeccion']}
         descripcion="Número medio de hijos por mujer; el tramo proyectado es una hipótesis del INE. Unidad: hijos por mujer."
         series={[
-          { clave: 'observado', etiqueta: 'Observado (INE)', puntos: d.icfObservado.puntos },
+          {
+            clave: 'observado',
+            etiqueta: 'Observado (INE)',
+            color: 'tinta',
+            puntos: d.icfObservado.puntos,
+          },
           {
             clave: 'proyectado',
             etiqueta: 'Hipótesis proyectada (INE)',
+            color: 'tinta',
+            proyectada: true,
             puntos: d.icfProyectado.puntos,
           },
         ]}
@@ -247,18 +291,38 @@ export function TarjetaNatalidad({ mito, indice, total }: TarjetaProps) {
 
       <GraficoSeries
         titulo="Tasas de dependencia proyectadas, con cuatro definiciones"
+        titular={recorrido({
+          sujeto: 'La tasa de dependencia',
+          puntos: d.dependenciaIne.puntos,
+          valor: decimal1,
+          unidad: 'por cada cien',
+          cola: ', según la proyección del INE',
+        })}
+        tipos={['proyeccion']}
         descripcion="Proyecciones del INE, de EUROPOP y del Ageing Report. Unidad: personas por cada cien, según la definición de cada serie."
         series={[
-          { clave: 'ine', etiqueta: 'INE (tasa de dependencia)', puntos: d.dependenciaIne.puntos },
-          { clave: 'europop', etiqueta: 'EUROPOP (mayores)', puntos: d.dependenciaEuropop.puntos },
+          {
+            clave: 'ine',
+            etiqueta: 'INE (tasa de dependencia)',
+            color: 'tinta',
+            puntos: d.dependenciaIne.puntos,
+          },
+          {
+            clave: 'europop',
+            etiqueta: 'EUROPOP (mayores)',
+            color: 'neutro-medio',
+            puntos: d.dependenciaEuropop.puntos,
+          },
           {
             clave: 'ageing',
             etiqueta: 'Ageing Report (mayores)',
+            color: 'apagado',
             puntos: d.dependenciaAgeing.puntos,
           },
           {
             clave: 'economica',
             etiqueta: 'Ageing Report (económica, mayores)',
+            color: 'deuda',
             puntos: d.dependenciaEconomicaAgeing.puntos,
           },
         ]}

@@ -315,6 +315,7 @@ export function titularIndices(
   a: { readonly nombre: string; readonly puntos: Puntos },
   b: { readonly nombre: string; readonly puntos: Puntos },
   valor: (v: number) => string,
+  { singular = false }: { readonly singular?: boolean } = {},
 ): Titular {
   const base = a.puntos[0];
   const fin = a.puntos.at(-1);
@@ -322,5 +323,5 @@ export function titularIndices(
   if (base === undefined || fin === undefined || otro === undefined) return undefined;
   const sentido = signo(fin.valor - base.valor);
   if (sentido === 0 || sentido !== signo(otro - base.valor)) return undefined;
-  return `En ${String(fin.anio)}, ${a.nombre} ${sentido > 0 ? 'suben' : 'bajan'} a ${valor(fin.valor)} y ${b.nombre}, a ${valor(otro)} (${String(base.anio)} = ${formatearNumero(base.valor)})`;
+  return `En ${String(fin.anio)}, ${a.nombre} ${sentido > 0 ? 'sube' : 'baja'}${singular ? '' : 'n'} a ${valor(fin.valor)} y ${b.nombre}, a ${valor(otro)} (${String(base.anio)} = ${formatearNumero(base.valor)})`;
 }

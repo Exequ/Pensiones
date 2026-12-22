@@ -158,11 +158,27 @@ export function TarjetaIpc({ mito, indice, total }: TarjetaProps) {
 
       <GraficoSeries
         titulo="Revalorización aplicada menos IPC, año a año"
+        titular={
+          debajo.length === 0
+            ? undefined
+            : `Desde ${String(r.anio)}, la revalorización queda por debajo del IPC medio en ${String(debajo.length)} de los ${String(comparables.length)} años`
+        }
+        tipos={['calculo']}
         descripcion="Diferencia en puntos porcentuales con el IPC medio anual y con el IPC de diciembre. Unidad: puntos porcentuales."
         tipo="barras-agrupadas"
         series={[
-          { clave: 'media', etiqueta: 'Menos IPC medio anual', puntos: d.diferenciaMedia },
-          { clave: 'diciembre', etiqueta: 'Menos IPC de diciembre', puntos: d.diferenciaDiciembre },
+          {
+            clave: 'media',
+            etiqueta: 'Menos IPC medio anual',
+            color: 'tinta',
+            puntos: d.diferenciaMedia,
+          },
+          {
+            clave: 'diciembre',
+            etiqueta: 'Menos IPC de diciembre',
+            color: 'neutro-medio',
+            puntos: d.diferenciaDiciembre,
+          },
         ]}
         unidadEje="Puntos porcentuales"
         decimales={2}
@@ -171,7 +187,7 @@ export function TarjetaIpc({ mito, indice, total }: TarjetaProps) {
         fuentes={[d.ipcMedia.datos[0], d.ipcDiciembre.datos[0]].flatMap((x) =>
           x === undefined ? [] : [x],
         )}
-        nota="Cálculo propio: porcentaje de revalorización menos variación del IPC, solo en los años con las dos cifras. Los años sin barra son años sin dato de revalorización o de IPC; no se rellenan. La fuente de la revalorización de cada año es la norma de ese año (se despliega bajo la tabla anterior)."
+        nota="Cálculo de la web: porcentaje de revalorización menos variación del IPC, solo en los años con las dos cifras. Los años sin barra son años sin dato de revalorización o de IPC; no se rellenan. La fuente de la revalorización de cada año es la norma de ese año (se despliega bajo la tabla anterior)."
         comoLeerlo={
           <>
             <p>

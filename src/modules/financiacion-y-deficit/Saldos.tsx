@@ -152,7 +152,7 @@ export function Saldos({ unidad }: { unidad: Unidad }) {
           saldoSec.millones.dato,
           ...fuentesPib,
         ]}
-        nota="Los dos saldos presupuestarios son diferencias calculadas a partir de la ejecución (dato derivado); el saldo SEC es el publicado por Eurostat. Son definiciones distintas, no estimaciones de la misma cifra."
+        nota="Los dos saldos presupuestarios son diferencias calculadas a partir de la ejecución (cálculo de la web); el saldo SEC es el publicado por Eurostat. Son definiciones distintas, no estimaciones de la misma cifra."
         comoLeerlo={
           <>
             <p>
@@ -234,7 +234,7 @@ export function Saldos({ unidad }: { unidad: Unidad }) {
       </p>
 
       <GraficoSeries
-        titulo="Saldo no financiero y saldo no financiero menos transferencias corrientes del Estado y OO. AA. (cálculo propio)"
+        titulo="Saldo no financiero y saldo no financiero menos transferencias corrientes del Estado y OO. AA. (cálculo de la web)"
         titular={titularSinTransferencias}
         tipos={['calculo']}
         descripcion={`Saldo no financiero de la ejecución y ese mismo saldo restando las transferencias corrientes del Estado y organismos autónomos. Unidad: ${u.descripcion}.`}
@@ -249,7 +249,7 @@ export function Saldos({ unidad }: { unidad: Unidad }) {
           {
             clave: 'sin',
             color: 'neutro-medio',
-            etiqueta: 'Saldo menos transferencias (cálculo propio)',
+            etiqueta: 'Saldo menos transferencias (cálculo de la web)',
             puntos: conv(sinTransferencias),
           },
         ]}
@@ -262,7 +262,7 @@ export function Saldos({ unidad }: { unidad: Unidad }) {
           presupuesto.transferenciasEstado.dato,
           ...fuentesPib,
         ]}
-        nota={`«Saldo menos transferencias (cálculo propio)» es: ${ROTULO_SALDO_SIN_TRANSFERENCIAS}. Diferencia de dos series publicadas. No equivale a ninguna definición publicada ni al saldo de un subconjunto de prestaciones.`}
+        nota={`«Saldo menos transferencias (cálculo de la web)» es: ${ROTULO_SALDO_SIN_TRANSFERENCIAS}. Diferencia de dos series publicadas. No equivale a ninguna definición publicada ni al saldo de un subconjunto de prestaciones.`}
         comoLeerlo={
           <>
             <p>

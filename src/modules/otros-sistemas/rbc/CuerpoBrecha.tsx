@@ -1,4 +1,6 @@
+import { titularPuestoEspana } from '../titulares-paises';
 import { useMemo } from 'react';
+import { puntosAPorcentaje } from '../../historico/formatos';
 import { Collapsible } from '../../../components/Collapsible';
 import { DataTable, type Columna } from '../../../components/DataTable';
 import { SourceLine } from '../../../components/SourceLine';
@@ -125,6 +127,13 @@ export default function CuerpoBrecha() {
       </p>
       <GraficoBarrasPaises
         titulo={TITULO_GRAFICO}
+        titular={titularPuestoEspana(
+          (v) => `Las cotizaciones pagan el ${v} de las prestaciones contributivas en España`,
+          d.filas.map((f) => ({ pais: f.pais, valor: f.cobertura * 100 })),
+          puntosAPorcentaje,
+          'el',
+        )}
+        tipos={['calculo']}
         descripcion="Cotizaciones entre gasto en prestaciones contributivas, en porcentaje. Cálculo de la web con las cuentas de cada país."
         unidadEje="% del gasto contributivo"
         decimales={1}

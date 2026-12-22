@@ -1,3 +1,7 @@
+import type { PuntoAnual } from '../../engine/series-historicas';
+import type { ColorSerie } from '../../components/coloresConcepto';
+import { formatearNumero } from '../../engine/formato';
+import { entreAnios, recorrido } from '../../engine/titulares';
 import { useState } from 'react';
 import { DataTable } from '../../components/DataTable';
 import { SegmentedPills } from '../../components/SegmentedPills';
@@ -52,21 +56,21 @@ export function Demografia() {
       observado: observadoDesde(observado),
       proyeccion: [],
       origen: 'modelo',
-      color: 4,
+      color: 'tinta',
     },
     {
       clave: 'modelo',
       etiqueta: `Modelo ${MODELO.m1}`,
       proyeccion: modelo,
       origen: 'modelo',
-      color: 0,
+      color: 'tinta',
     },
     {
       clave: 'ine',
       etiqueta: 'Proyección del INE',
       proyeccion: ine,
       origen: 'publicada',
-      color: 1,
+      color: 'neutro-medio',
     },
   ];
   const serieMayores = serieContraste(d.observado.poblacion.mayores.puntos, mayoresM1, mayoresIne);
@@ -98,12 +102,41 @@ export function Demografia() {
     { clave: COL.errMenores, etiqueta: descripcionDe(backtest, COL.errMenores) },
   ];
   const etiquetasCortas = ['Total', 'Mayores', 'En edad de trabajar', 'Menores'];
+  const coloresError: readonly ColorSerie[] = [
+    'tinta',
+    'pensiones',
+    'cotizaciones',
+    'neutro-medio',
+  ];
   const seriesError: SerieGrafico[] = columnasError.map((c, i) => ({
     clave: c.clave,
     etiqueta: etiquetasCortas[i] ?? c.etiqueta,
-    color: i,
+    color: coloresError[i] ?? 'tinta',
     puntos: puntosDeColumna(backtest.filas, c.clave),
   }));
+
+  const mayorError = Math.max(
+    ...seriesError.flatMap((s) => s.puntos.map((p) => Math.abs(p.valor))),
+  );
+  // Titulares hasta el horizonte de presentación: lo posterior es ilustrativo.
+  const hasta = horizonte ?? Infinity;
+  const enMillones = (v: number) => formatearNumero(v / MILLON, { decimales: 1 });
+  const cola = `, según la proyección del modelo ${MODELO.m1}`;
+  const titularMayores = (puntos: readonly PuntoAnual[], fin: string) =>
+    recorrido({
+      sujeto: 'La población de mayores',
+      puntos: entreAnios(puntos, 0, hasta),
+      valor: enMillones,
+      unidad: 'millones',
+      cola: fin,
+    });
+  const titularDependencia = (puntos: readonly PuntoAnual[], fin: string) =>
+    recorrido({
+      sujeto: 'La relación de dependencia',
+      puntos: entreAnios(puntos, 0, hasta),
+      valor: decimal2,
+      cola: fin,
+    });
 
   // Escenarios demográficos.
   const nombresEscenarios = valoresDe(escenarios.filas, 'escenario');
@@ -124,14 +157,14 @@ export function Demografia() {
         observado: aEscala(observadoDesde(observado)),
         proyeccion: [],
         origen: 'modelo',
-        color: 4,
+        color: 'tinta',
       },
       {
         clave: 'base',
         etiqueta: base,
         proyeccion: aEscala(delEscenario(base, columna)),
         origen: 'modelo',
-        color: 1,
+        color: 'neutro-medio',
       },
       ...(escenario === base
         ? []
@@ -141,7 +174,7 @@ export function Demografia() {
               etiqueta: escenario,
               proyeccion: aEscala(delEscenario(escenario, columna)),
               origen: 'modelo' as const,
-              color: 0,
+              color: 'tinta' as const,
             },
           ]),
     ];
@@ -187,6 +220,8 @@ export function Demografia() {
 
       <GraficoProyeccion
         titulo={`Población de mayores: observada, modelo ${MODELO.m1} y proyección del INE`}
+        titular={titularMayores(mayoresM1, cola)}
+        ancho="completo"
         descripcion={`${descripcionDe(contraste, COL.mayoresM1)}, a primero de enero. Unidad: millones de personas.`}
         series={serieMayores}
         unidadEje="Millones de personas"
@@ -213,6 +248,7 @@ export function Demografia() {
 
       <GraficoProyeccion
         titulo={`Relación de dependencia de mayores: observada, modelo ${MODELO.m1} y proyección del INE`}
+        titular={titularDependencia(depM1, cola)}
         descripcion={`${descripcionDe(contraste, COL.dependenciaM1)}. Unidad: ${unidadDep}.`}
         series={serieDep}
         unidadEje="Razón"
@@ -273,6 +309,8 @@ export function Demografia() {
       <h3 id="proy-backtest">Prueba hacia atrás: el modelo frente a lo observado</h3>
       <GraficoSeries
         titulo="Error del modelo frente a la población observada"
+        titular={`El mayor error del modelo es del ${puntosAPorcentaje(mayorError, 2)}`}
+        tipos={['calculo']}
         descripcion="Diferencia relativa entre la población calculada por el modelo, partiendo del primer año de la prueba con las tasas realmente observadas, y la población observada a primero de enero. Unidad: porcentaje."
         series={seriesError}
         unidadEje="Error (%)"
@@ -311,6 +349,7 @@ export function Demografia() {
       </div>
       <GraficoProyeccion
         titulo={`Población de mayores en el escenario «${escenario}»`}
+        titular={titularMayores(delEscenario(escenario, COL.mayores), `${cola} en este escenario`)}
         descripcion={`${descripcionDe(escenarios, COL.mayores)}, a primero de enero. Unidad: millones de personas. Años de referencia del modelo: ${aniosEscenarios.join(', ')}.`}
         series={seriesEscenario(COL.mayores)}
         unidadEje="Millones de personas"
@@ -335,6 +374,10 @@ export function Demografia() {
       />
       <GraficoProyeccion
         titulo={`Relación de dependencia de mayores en el escenario «${escenario}»`}
+        titular={titularDependencia(
+          delEscenario(escenario, COL.dependencia),
+          `${cola} en este escenario`,
+        )}
         descripcion={`${descripcionDe(escenarios, COL.dependencia)}. Unidad: ${unidadDe(escenarios, COL.dependencia)}.`}
         series={seriesEscenario(COL.dependencia)}
         unidadEje="Razón"

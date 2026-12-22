@@ -1,3 +1,6 @@
+import { formatearNumero } from '../../engine/formato';
+import { PeopleRatio } from '../../components/PeopleRatio';
+import { recorrido, titularIndices } from '../../engine/titulares';
 import { DataTable } from '../../components/DataTable';
 import { SourceLine } from '../../components/SourceLine';
 import { BASE_INDICE, diferenciasPorAnio, indiceDesdeBase } from '../../engine/proyecciones';
@@ -35,7 +38,7 @@ export function Cotizantes() {
       observado: d.observado.afiliadosDiciembre.puntos,
       proyeccion: afiliadosM2,
       origen: 'modelo',
-      color: 0,
+      color: 'cotizaciones',
     },
     {
       clave: 'cotizantes',
@@ -43,7 +46,7 @@ export function Cotizantes() {
       observado: d.observado.cotizantesRg.puntos,
       proyeccion: cotizantesM2,
       origen: 'modelo',
-      color: 1,
+      color: 'cotizaciones-medio',
     },
   ];
   const serieBase: SerieProyectada[] = [
@@ -53,7 +56,7 @@ export function Cotizantes() {
       observado: d.observado.baseTotalCorrientes.puntos,
       proyeccion: baseM2,
       origen: 'modelo',
-      color: 0,
+      color: 'cotizaciones',
     },
     {
       clave: 'reales',
@@ -61,7 +64,7 @@ export function Cotizantes() {
       observado: d.observado.baseTotalReales.puntos,
       proyeccion: baseRealM2,
       origen: 'modelo',
-      color: 1,
+      color: 'cotizaciones-medio',
     },
   ];
   const serieRelacion: SerieProyectada[] = [
@@ -71,7 +74,7 @@ export function Cotizantes() {
       observado: d.observado.relacionDiciembre.puntos,
       proyeccion: porPensionM2,
       origen: 'modelo',
-      color: 0,
+      color: 'tinta',
     },
   ];
 
@@ -88,14 +91,14 @@ export function Cotizantes() {
       etiqueta: `Modelo ${MODELO.m2}: afiliados por pensión`,
       proyeccion: indiceModelo,
       origen: 'modelo',
-      color: 0,
+      color: 'tinta',
     },
     {
       clave: 'ageing',
       etiqueta: 'Ageing Report: cotizantes por pensionista',
       proyeccion: indiceAgeing,
       origen: 'publicada',
-      color: 1,
+      color: 'neutro-medio',
     },
   ];
   const ultima = dif.at(-1);
@@ -136,6 +139,20 @@ export function Cotizantes() {
   const fuentesRelacion = [relacion.dato, d.observado.relacionDiciembre.dato];
   const fuentesContraste = [relacion.dato, d.ageing.apoyo.dato];
 
+  // Figuras de personas: el último año observado y el último proyectado del gráfico.
+  const ultimoObservado = d.observado.relacionDiciembre.puntos.at(-1);
+  const ultimoProyectado = porPensionM2.at(-1);
+  const figuras = [
+    ...(ultimoObservado === undefined
+      ? []
+      : [{ rotulo: `${String(ultimoObservado.anio)}, histórico`, valor: ultimoObservado.valor }]),
+    ...(ultimoProyectado === undefined
+      ? []
+      : [
+          { rotulo: `${String(ultimoProyectado.anio)}, proyección`, valor: ultimoProyectado.valor },
+        ]),
+  ];
+
   return (
     <section className="seccion prosa" aria-labelledby={APARTADOS.cotizantes.destino}>
       <h2 id={APARTADOS.cotizantes.destino} tabIndex={-1}>
@@ -150,13 +167,21 @@ export function Cotizantes() {
 
       <GraficoProyeccion
         titulo="Afiliados y cotizantes del Régimen General: observado y proyección"
+        titular={recorrido({
+          sujeto: 'Los afiliados',
+          plural: true,
+          puntos: afiliadosM2,
+          valor: (v) => formatearNumero(v / MILLON, { decimales: 1 }),
+          unidad: 'millones',
+          cola: `, según la proyección del modelo ${MODELO.m2}`,
+        })}
         descripcion="Afiliados de diciembre de todos los regímenes y cotizantes del Régimen General (media de los meses del año). Unidad: millones de personas."
         series={serieAfiliados}
         unidadEje="Millones de personas"
         divisorEje={MILLON}
         decimalesEje={1}
         fuentes={fuentesMagnitudes}
-        nota="Los cotizantes observados son un cálculo propio sobre la estadística de bases de cotización, solo en los años con los doce meses publicados."
+        nota="Los cotizantes observados son un cálculo de la web sobre la estadística de bases de cotización, solo en los años con los doce meses publicados."
         comoLeerlo={
           <>
             <TextoDividido>
@@ -176,6 +201,14 @@ export function Cotizantes() {
 
       <GraficoProyeccion
         titulo="Base de cotización total del Régimen General: euros corrientes y euros reales"
+        titular={recorrido({
+          sujeto: 'La base de cotización',
+          puntos: baseRealM2,
+          valor: (v) => formatearNumero(v / 1000, { decimales: 0 }),
+          unidad: `miles de millones de euros de ${String(anioBaseReal)}`,
+          cola: `, según la proyección del modelo ${MODELO.m2}`,
+        })}
+        pasadoCalculado
         descripcion={`Suma de las bases de cotización por contingencias comunes del Régimen General. Unidad: miles de millones de euros, corrientes y constantes del año ${anioBaseReal}.`}
         series={serieBase}
         unidadEje="Miles de millones de euros"
@@ -219,6 +252,16 @@ export function Cotizantes() {
       />
       <GraficoProyeccion
         titulo="Afiliados por pensión: histórico y proyección del modelo"
+        titular={recorrido({
+          sujeto: 'La relación',
+          puntos: porPensionM2,
+          valor: decimal2,
+          unidad: 'afiliados por pensión',
+          cola: `, según la proyección del modelo ${MODELO.m2}`,
+        })}
+        pasadoCalculado
+        ancho="completo"
+        apoyo={<PeopleRatio grupos={figuras} numerador="afiliados" denominador="pensión" />}
         descripcion="Afiliados de diciembre entre pensiones contributivas. El histórico usa las pensiones de primero de diciembre; el modelo, las de octubre. Unidad: afiliados por pensión."
         series={serieRelacion}
         unidadEje="Afiliados por pensión"
@@ -250,6 +293,11 @@ export function Cotizantes() {
       </TextoDividido>
       <GraficoProyeccion
         titulo={`Afiliados por pensión del modelo y cotizantes por pensionista del Ageing Report: índice, año de inicio = ${BASE_INDICE}`}
+        titular={titularIndices(
+          { nombre: 'los afiliados por pensión del modelo', puntos: indiceModelo },
+          { nombre: 'los cotizantes por pensionista del Ageing Report', puntos: indiceAgeing },
+          decimal1,
+        )}
         descripcion={`Cada serie dividida por su valor en ${anioInicio} y multiplicada por cien. Unidad: índice.`}
         series={serieContraste}
         unidadEje={`Índice (${anioInicio} = ${BASE_INDICE})`}

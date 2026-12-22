@@ -1,3 +1,5 @@
+import { puntosAPorcentaje } from '../historico/formatos';
+import { titularPuestoEspana } from './titulares-paises';
 import { Collapsible } from '../../components/Collapsible';
 import { useMemo, useState } from 'react';
 import { DataTable } from '../../components/DataTable';
@@ -47,21 +49,21 @@ const ETIQUETA_SUPUESTO: Readonly<Record<string, string>> = {
 /** Etiqueta de cada cociente propio de España: la pensión media y la definición de salario medio. */
 const ETIQUETA_COCIENTE: Readonly<Record<string, string>> = {
   'pension-altas-sobre-salario-eaes':
-    'Cálculo propio: pensión media de las altas iniciales de jubilación entre el salario medio de la Encuesta Anual de Estructura Salarial',
+    'Cálculo de la web: pensión media de las altas iniciales de jubilación entre el salario medio de la Encuesta Anual de Estructura Salarial',
   'pension-altas-sobre-salario-etcl-x12':
-    'Cálculo propio: pensión media de las altas iniciales de jubilación entre el salario medio de la Encuesta Trimestral de Coste Laboral',
+    'Cálculo de la web: pensión media de las altas iniciales de jubilación entre el salario medio de la Encuesta Trimestral de Coste Laboral',
   'pension-altas-sobre-salario-cn-puesto':
-    'Cálculo propio: pensión media de las altas iniciales de jubilación entre el salario medio de la Contabilidad Nacional (remuneración por asalariado)',
+    'Cálculo de la web: pensión media de las altas iniciales de jubilación entre el salario medio de la Contabilidad Nacional (remuneración por asalariado)',
   'pension-altas-sobre-salario-base-media-x12':
-    'Cálculo propio: pensión media de las altas iniciales de jubilación entre la base media de cotización del Régimen General',
+    'Cálculo de la web: pensión media de las altas iniciales de jubilación entre la base media de cotización del Régimen General',
   'pension-vigor-sobre-salario-eaes':
-    'Cálculo propio: pensión media de jubilación en vigor entre el salario medio de la Encuesta Anual de Estructura Salarial',
+    'Cálculo de la web: pensión media de jubilación en vigor entre el salario medio de la Encuesta Anual de Estructura Salarial',
   'pension-vigor-sobre-salario-etcl-x12':
-    'Cálculo propio: pensión media de jubilación en vigor entre el salario medio de la Encuesta Trimestral de Coste Laboral',
+    'Cálculo de la web: pensión media de jubilación en vigor entre el salario medio de la Encuesta Trimestral de Coste Laboral',
   'pension-vigor-sobre-salario-cn-puesto':
-    'Cálculo propio: pensión media de jubilación en vigor entre el salario medio de la Contabilidad Nacional (remuneración por asalariado)',
+    'Cálculo de la web: pensión media de jubilación en vigor entre el salario medio de la Contabilidad Nacional (remuneración por asalariado)',
   'pension-vigor-sobre-salario-base-media-x12':
-    'Cálculo propio: pensión media de jubilación en vigor entre la base media de cotización del Régimen General',
+    'Cálculo de la web: pensión media de jubilación en vigor entre la base media de cotización del Régimen General',
 };
 
 /** Tasa de reposición teórica de la OCDE: bruta y neta lado a lado, con sus supuestos a la vista. */
@@ -232,6 +234,13 @@ export function SeccionReposicion({ seleccion }: { readonly seleccion: ReadonlyS
       <div className="paneles-dos">
         <GraficoBarrasPaises
           titulo={`Tasa de reposición bruta teórica, ${textoNivel}, ${anio}`}
+          titular={titularPuestoEspana(
+            (v) => `La tasa de reposición bruta teórica de España es del ${v}`,
+            bruta,
+            puntosAPorcentaje,
+            'la',
+          )}
+          tipos={['proyeccion']}
           descripcion="Porcentaje de los ingresos brutos previos a la jubilación."
           unidadEje="% de los ingresos brutos"
           decimales={1}
@@ -259,6 +268,13 @@ export function SeccionReposicion({ seleccion }: { readonly seleccion: ReadonlyS
         />
         <GraficoBarrasPaises
           titulo={`Tasa de reposición neta teórica, ${textoNivel}, ${anio}`}
+          titular={titularPuestoEspana(
+            (v) => `La tasa de reposición neta teórica de España es del ${v}`,
+            neta,
+            puntosAPorcentaje,
+            'la',
+          )}
+          tipos={['proyeccion']}
           descripcion="Porcentaje de los ingresos netos previos a la jubilación."
           unidadEje="% de los ingresos netos"
           decimales={1}

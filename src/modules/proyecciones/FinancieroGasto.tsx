@@ -1,3 +1,5 @@
+import { formatearNumero } from '../../engine/formato';
+import { recorrido } from '../../engine/titulares';
 import { useState } from 'react';
 import { DataTable } from '../../components/DataTable';
 import { SegmentedPills } from '../../components/SegmentedPills';
@@ -95,6 +97,19 @@ export function FinancieroGasto({ d }: { d: DatosFinanciero }) {
           d,
           `Gasto en pensiones contributivas: ${enPib ? 'porcentaje del PIB' : 'euros corrientes'}, observado y proyección`,
         )}
+        titular={recorrido({
+          sujeto: 'El gasto en pensiones',
+          puntos: series[0]?.proyeccion ?? [],
+          valor: (v) =>
+            enPib
+              ? formatearPorcentaje(v / 100, { decimales: 1 })
+              : formatearNumero(v, { decimales: 0 }),
+          unidad: enPib ? 'del PIB' : 'miles de millones de euros',
+          porcentaje: enPib,
+          cola: `, según la proyección del modelo ${MODELO.m4}`,
+        })}
+        pasadoCalculado={enPib}
+        ancho="completo"
         descripcion={
           enPib
             ? 'Gasto anual en pensiones contributivas dividido por el PIB. Hasta el último año observado, el PIB es el corriente del INE; desde el primer año proyectado, el PIB aproximado del modelo. Unidad: porcentaje del PIB.'
@@ -191,6 +206,14 @@ export function FinancieroGasto({ d }: { d: DatosFinanciero }) {
           d,
           `Pensión media mensual: ${constantes ? `euros constantes de ${base}` : 'euros corrientes'}, observado y proyección`,
         )}
+        titular={recorrido({
+          sujeto: 'La pensión media',
+          puntos: mediaTotal,
+          valor: (v) => formatearNumero(v, { decimales: 0 }),
+          unidad: `euros ${constantes ? `de ${String(base)} ` : ''}al mes`,
+          cola: `, según la proyección del modelo ${MODELO.m4}`,
+        })}
+        pasadoCalculado={constantes}
         descripcion={
           constantes
             ? `Pensión media mensual de jubilación y de todas las clases, en euros constantes de ${base}. Lo observado se deflacta con el IPC medio anual del INE; lo proyectado, con el IPC supuesto del escenario (${ipc} anual). Unidad: euros al mes.`

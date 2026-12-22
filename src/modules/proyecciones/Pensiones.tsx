@@ -1,11 +1,14 @@
+import { colorDeClase } from '../../components/coloresConcepto';
+import { formatearNumero } from '../../engine/formato';
+import { recorrido, titularCuota, titularEdadYSexo, titularIndices } from '../../engine/titulares';
+import { GraficoPiramide } from '../historico/GraficoPiramide';
 import { useState } from 'react';
 import { DataTable } from '../../components/DataTable';
 import { SegmentedPills } from '../../components/SegmentedPills';
 import { SourceLine } from '../../components/SourceLine';
 import { BASE_INDICE, diferenciasPorAnio, indiceDesdeBase } from '../../engine/proyecciones';
 import { CLASES_PENSION } from '../../engine/sistema-historico';
-import { GraficoSeries, type SerieGrafico } from '../historico/GraficoSeries';
-import { entero, ETIQUETA_CLASE, etiquetaEdad, SEXOS, decimal1 } from '../historico/formatos';
+import { entero, ETIQUETA_CLASE, etiquetaEdad, decimal1 } from '../historico/formatos';
 import { ComoFunciona, ListaVariables, SelectorAnio } from './Comunes';
 import { datosProyecciones } from './datos-proyecciones';
 import { GraficoProyeccion } from './GraficoProyeccion';
@@ -30,28 +33,19 @@ export function Pensiones() {
   const [anio, setAnio] = useState<number>(anioInicio);
 
   const total = puntosDeColumna(resumen.filas, COL.total);
-  const porClase: SerieProyectada[] = CLASES_PENSION.map((c, i) => ({
+  const porClase: SerieProyectada[] = CLASES_PENSION.map((c) => ({
     clave: c,
     etiqueta: etiquetaClase(c),
     observado: d.observado.pensionesPorClase[c].puntos,
     proyeccion: puntosDeColumna(resumen.filas, c),
     origen: 'modelo',
-    color: i,
+    color: colorDeClase(c),
   }));
   const fuentesPensiones = [resumen.dato, d.observado.pensionesTotal.dato];
 
   // Reparto por grupo de edad y sexo.
   const reparto = pensionesPorEdadYSexo(pensiones.filas, clase, anio);
   const etiquetasEdad = reparto.grupos.map(etiquetaEdad);
-  const seriesEdad: SerieGrafico[] = SEXOS.map((s, i) => ({
-    clave: s.clave,
-    etiqueta: s.etiqueta,
-    color: i,
-    puntos: (s.clave === 'hombres' ? reparto.hombres : reparto.mujeres).map((valor, indice) => ({
-      anio: indice,
-      valor,
-    })),
-  }));
   const totalHombres = reparto.hombres.reduce((a, b) => a + b, 0);
   const totalMujeres = reparto.mujeres.reduce((a, b) => a + b, 0);
   const totalElegido = totalDeClase(pensiones.filas, clase, anio);
@@ -68,14 +62,14 @@ export function Pensiones() {
       etiqueta: `Modelo ${MODELO.m3}: pensiones`,
       proyeccion: indiceModelo,
       origen: 'modelo',
-      color: 0,
+      color: 'pensiones',
     },
     {
       clave: 'ageing',
       etiqueta: 'Ageing Report: pensionistas',
       proyeccion: indiceAgeing,
       origen: 'publicada',
-      color: 1,
+      color: 'neutro-medio',
     },
   ];
   const ultima = dif.at(-1);
@@ -93,6 +87,9 @@ export function Pensiones() {
     razonesPensionistas.every((r) => Math.abs(r - (razonesPensionistas[0] ?? 0)) < 1e-9);
   const fuentesContraste = [resumen.dato, d.ageing.pensionistas.dato];
 
+  const conCola = (t: string | undefined) =>
+    t === undefined ? undefined : `${t}, según la proyección del modelo ${MODELO.m3}`;
+
   return (
     <section className="seccion prosa" aria-labelledby={APARTADOS.pensiones.destino}>
       <h2 id={APARTADOS.pensiones.destino} tabIndex={-1}>
@@ -107,6 +104,15 @@ export function Pensiones() {
 
       <GraficoProyeccion
         titulo="Pensiones contributivas en vigor: total, observado y proyección"
+        titular={recorrido({
+          sujeto: 'Las pensiones contributivas',
+          plural: true,
+          puntos: total,
+          valor: (v) => formatearNumero(v / MILLON, { decimales: 1 }),
+          unidad: 'millones',
+          cola: `, según la proyección del modelo ${MODELO.m3}`,
+        })}
+        ancho="completo"
         descripcion="Número total de pensiones contributivas en vigor. El dato observado es el de principios de diciembre de cada año; la proyección del modelo corresponde a octubre. Unidad: millones de pensiones."
         series={[
           {
@@ -115,7 +121,7 @@ export function Pensiones() {
             observado: d.observado.pensionesTotal.puntos,
             proyeccion: total,
             origen: 'modelo',
-            color: 0,
+            color: 'pensiones',
           },
         ]}
         unidadEje="Millones de pensiones"
@@ -141,6 +147,14 @@ export function Pensiones() {
 
       <GraficoProyeccion
         titulo="Pensiones contributivas en vigor por clase, observado y proyección"
+        titular={conCola(
+          titularCuota(
+            puntosDeColumna(resumen.filas, 'jubilacion'),
+            porClase.map((s) => s.proyeccion),
+            'de las pensiones contributivas',
+            'son de jubilación',
+          ),
+        )}
         descripcion="Número de pensiones de cada clase. El dato observado es el de principios de diciembre; la proyección del modelo, el de octubre. Unidad: millones de pensiones."
         series={porClase}
         unidadEje="Millones de pensiones"
@@ -176,16 +190,24 @@ export function Pensiones() {
         />
         <SelectorAnio etiqueta="Año" anios={anios} valor={anio} onCambio={setAnio} />
       </div>
-      <GraficoSeries
+      <GraficoPiramide
         titulo={`Pensiones por grupo de edad y sexo (proyección de ${MODELO.m3}): ${etiquetaClase(clase).toLowerCase()}, ${anio}`}
+        titular={conCola(
+          titularEdadYSexo(
+            reparto.hombres,
+            reparto.mujeres,
+            reparto.grupos.map((g) => Number.parseInt(g, 10)),
+            (mayor, menor) => `hay más pensiones de ${mayor} que de ${menor} en ${String(anio)}`,
+          ),
+        )}
+        tipos={['proyeccion']}
         descripcion="Pensiones en octubre del año elegido, por grupo de edad quinquenal de la persona pensionista, en la proyección del modelo. Unidad: miles de pensiones."
-        series={seriesEdad}
-        etiquetasX={etiquetasEdad}
-        tituloX="Grupo de edad"
+        grupos={etiquetasEdad}
+        tituloGrupo="Grupo de edad"
+        hombres={{ valores: reparto.hombres, color: 'pensiones-medio' }}
+        mujeres={{ valores: reparto.mujeres, color: 'pensiones' }}
         unidadEje="Miles de pensiones"
         divisorEje={1000}
-        decimalesEje={1}
-        incluirCero
         fuentes={[pensiones.dato]}
         nota="Proyección de modelo propio: no es un dato observado ni una previsión. Todas las líneas de este gráfico son proyección: aquí el tipo de trazo solo distingue el sexo, porque no hay datos observados por edad en el año elegido. El año de partida coincide con la foto de partida, salvo las pensiones de edad desconocida."
         comoLeerlo={
@@ -215,6 +237,11 @@ export function Pensiones() {
       </TextoDividido>
       <GraficoProyeccion
         titulo={`Pensiones del modelo y pensionistas del Ageing Report: índice, año de inicio = ${BASE_INDICE}`}
+        titular={titularIndices(
+          { nombre: 'las pensiones del modelo', puntos: indiceModelo },
+          { nombre: 'los pensionistas del Ageing Report', puntos: indiceAgeing },
+          decimal1,
+        )}
         descripcion={`Cada serie dividida por su valor en ${anioInicio} y multiplicada por cien. Unidad: índice.`}
         series={serieContraste}
         unidadEje={`Índice (${anioInicio} = ${BASE_INDICE})`}

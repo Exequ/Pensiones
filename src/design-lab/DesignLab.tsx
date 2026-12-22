@@ -1,3 +1,4 @@
+import type { LecturaGrafico } from '../components/lecturaGrafico';
 import * as Plot from '@observablehq/plot';
 import { useState } from 'react';
 import { useTituloPagina } from '../app/useTituloPagina';
@@ -24,7 +25,7 @@ import { PageIcon } from '../components/PageIcon';
 import { RUTAS_NAVEGACION } from '../modules/navegacion';
 import { INTERPRETACIONES } from '../contenido/interpretaciones';
 import type { ResolverDato } from '../engine/interpretaciones';
-import { formatearPorcentaje } from '../engine/formato';
+import { formatearNumero, formatearPorcentaje } from '../engine/formato';
 import { MUESTRA, formulaFicticia, porcentajeFicticio } from './muestra';
 import './DesignLab.css';
 
@@ -64,6 +65,44 @@ const FILAS_SERIES = MUESTRA.series.map((s) => ({
   primero: s.valores[0] ?? null,
   ultimo: s.valores[s.valores.length - 1] ?? null,
 }));
+
+/** Lectura periodo a periodo del gráfico de líneas de muestra. */
+const LECTURA_LINEAS: LecturaGrafico = {
+  unidad: 'unidades ficticias',
+  posiciones: (MUESTRA.series[0]?.valores ?? []).map((_, i) => ({
+    rotulo: `Periodo ${String(i + 1)}`,
+    desde: i + 1,
+    valores: MUESTRA.series.flatMap((s, indice) => {
+      const valor = s.valores[i];
+      return valor === undefined
+        ? []
+        : [
+            {
+              etiqueta: s.serie,
+              texto: formatearNumero(valor, { maxDecimales: 1 }),
+              color: CATEGORICOS[indice] ?? token('tinta'),
+              valor,
+            },
+          ];
+    }),
+  })),
+};
+
+/** Lectura barra a barra del gráfico de porcentajes de muestra. */
+const LECTURA_BARRAS: LecturaGrafico = {
+  unidad: 'de la base reguladora',
+  posiciones: MUESTRA.porcentajePorAnios.map((t) => ({
+    rotulo: `${String(t.anios)} años`,
+    desde: `${String(t.anios)} años`,
+    valores: [
+      {
+        etiqueta: 'Porcentaje',
+        texto: formatearPorcentaje(t.porcentaje),
+        color: token('resaltado'),
+      },
+    ],
+  })),
+};
 
 const TOKENS_PALETA = [
   ['principal', 'Principal'],
@@ -208,6 +247,9 @@ export default function DesignLab() {
 
           <Chart
             titulo="Porcentaje de la base reguladora según los años cotizados"
+            titular={`Con ${String(anios)} años cotizados, el ${formatearPorcentaje(porcentaje)} de la base reguladora`}
+            tipos={['calculo']}
+            lectura={LECTURA_BARRAS}
             descripcion="Ejemplo ficticio. En porcentaje de la base reguladora."
             opciones={opcionesBarras}
             alto={260}
@@ -288,6 +330,8 @@ export default function DesignLab() {
             <h3 id="cat-lineas">Gráfico de líneas con etiquetas directas</h3>
             <Chart
               titulo="Cinco series ficticias con la paleta categórica"
+              tipos={['observado', 'proyeccion']}
+              lectura={LECTURA_LINEAS}
               descripcion="Cada serie se identifica con su etiqueta, sin leyenda aparte."
               opciones={opcionesLineas}
               tabla={{
@@ -333,6 +377,8 @@ export default function DesignLab() {
               </p>
               <Chart
                 titulo="Cinco series ficticias dentro de un detalle técnico"
+                tipos={['observado']}
+                lectura={LECTURA_LINEAS}
                 descripcion="Mismas series que el gráfico de líneas, dentro del bloque plegable."
                 opciones={opcionesLineas}
                 tabla={{
