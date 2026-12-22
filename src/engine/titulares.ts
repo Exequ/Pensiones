@@ -179,6 +179,17 @@ export function titularRango(
 }
 
 const ORDINALES = ['', '', 'segunda', 'tercera', 'cuarta', 'quinta', 'sexta', 'séptima', 'octava'];
+const ORDINALES_MASCULINOS = [
+  '',
+  '',
+  'segundo',
+  'tercer',
+  'cuarto',
+  'quinto',
+  'sexto',
+  'séptimo',
+  'octavo',
+];
 const CARDINALES = [
   '',
   '',
@@ -210,22 +221,25 @@ export function puestoEntre(
   todos: readonly number[],
   escribir: (v: number) => string,
   conjunto: string,
-  genero: 'la' | 'el' = 'la',
+  /** Nombre masculino de lo que se ordena; sin él, la frase va en femenino. */
+  sustantivo?: 'porcentaje',
 ): string | undefined {
   const n = todos.length;
   if (n < 3) return undefined;
   const texto = escribir(propio);
   if (todos.filter((v) => escribir(v) === texto).length > 1) return undefined;
   const puesto = todos.filter((v) => v > propio).length + 1;
-  const ordinal = (i: number) =>
-    genero === 'la' ? (ORDINALES[i] ?? '') : (ORDINALES[i] ?? '').replace(/a$/, 'o');
   const grupo = `de los ${enLetra(n)} ${conjunto}`;
-  if (puesto === 1) return `${genero} más ${genero === 'la' ? 'alta' : 'alto'} ${grupo}`;
-  if (puesto === n) return `${genero} más ${genero === 'la' ? 'baja' : 'bajo'} ${grupo}`;
+  const articulo = sustantivo === undefined ? 'la' : 'el';
+  const frase = (lugar: number, alto: boolean) => {
+    const adjetivo = sustantivo === undefined ? (alto ? 'alta' : 'baja') : alto ? 'alto' : 'bajo';
+    const ordinal = sustantivo === undefined ? ORDINALES[lugar] : ORDINALES_MASCULINOS[lugar];
+    return [articulo, lugar === 1 ? undefined : ordinal, sustantivo, 'más', adjetivo, grupo]
+      .filter((p) => p !== undefined)
+      .join(' ');
+  };
   const desdeAbajo = n - puesto + 1;
-  if (desdeAbajo < puesto)
-    return `${genero} ${ordinal(desdeAbajo)} más ${genero === 'la' ? 'baja' : 'bajo'} ${grupo}`;
-  return `${genero} ${ordinal(puesto)} más ${genero === 'la' ? 'alta' : 'alto'} ${grupo}`;
+  return desdeAbajo < puesto ? frase(desdeAbajo, false) : frase(puesto, true);
 }
 
 /** Edad (primer número del rótulo) desde la que una serie por grupos de edad supera a otra hasta el final. */

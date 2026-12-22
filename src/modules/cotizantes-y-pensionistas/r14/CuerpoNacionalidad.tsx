@@ -106,81 +106,83 @@ export default function CuerpoNacionalidad() {
 
   return (
     <>
-      <GraficoSeries
-        titulo="Afiliados medios anuales de nacionalidad española y resto de afiliados"
-        titular={titularNivel}
-        tipos={['observado', 'calculo']}
-        descripcion="Media de los doce meses de cada año de los afiliados medios en alta laboral, tabla de afiliados por país de nacionalidad de la Seguridad Social. El resto es el total menos los de nacionalidad española. Unidad: millones de afiliados."
-        series={[
-          {
-            clave: 'espanola',
-            color: 'cotizaciones',
-            etiqueta: 'Nacionalidad española',
-            puntos: serie((x) => x.espanola),
-          },
-          {
-            clave: 'resto',
-            etiqueta: 'Resto',
-            puntos: serie((x) => x.resto),
-            color: 'cotizaciones-medio',
-          },
-        ]}
-        unidadEje="Millones de afiliados"
-        divisorEje={1_000_000}
-        decimalesEje={0}
-        fuentes={fuentesNac}
-        nota={
-          <p>
-            Afiliados medios: situaciones de alta, no personas ni cotizantes efectivos. El resto
-            incluye otras nacionalidades, apátridas y afiliados cuya nacionalidad no consta (detalle
-            en «Fuentes»).
-          </p>
-        }
-        comoLeerlo={
-          primera && ultima ? (
+      <div className="paneles-graficos">
+        <GraficoSeries
+          titulo="Afiliados medios anuales de nacionalidad española y resto de afiliados"
+          titular={titularNivel}
+          tipos={['observado', 'calculo']}
+          descripcion="Media de los doce meses de cada año de los afiliados medios en alta laboral, tabla de afiliados por país de nacionalidad de la Seguridad Social. El resto es el total menos los de nacionalidad española. Unidad: millones de afiliados."
+          series={[
+            {
+              clave: 'espanola',
+              color: 'cotizaciones',
+              etiqueta: 'Nacionalidad española',
+              puntos: serie((x) => x.espanola),
+            },
+            {
+              clave: 'resto',
+              etiqueta: 'Resto',
+              puntos: serie((x) => x.resto),
+              color: 'cotizaciones-medio',
+            },
+          ]}
+          unidadEje="Millones de afiliados"
+          divisorEje={1_000_000}
+          decimalesEje={0}
+          fuentes={fuentesNac}
+          nota={
             <p>
-              Entre {primera.anio} y {ultima.anio}, los afiliados medios de nacionalidad española
-              pasan de {entero(primera.espanola)} a {entero(ultima.espanola)} y el resto, de{' '}
-              {entero(primera.resto)} a {entero(ultima.resto)}. La nacionalidad es la que consta en
-              la afiliación: quien adquiere la nacionalidad española pasa de un grupo al otro.
+              Afiliados medios: situaciones de alta, no personas ni cotizantes efectivos. El resto
+              incluye otras nacionalidades, apátridas y afiliados cuya nacionalidad no consta
+              (detalle en «Fuentes»).
             </p>
-          ) : (
-            <p>Sin datos.</p>
-          )
-        }
-      />
-      <GraficoSeries
-        titulo="Aportación de cada grupo a la variación anual de los afiliados medios"
-        titular={titularAportacion}
-        tipos={['calculo']}
-        descripcion="Variación de un año al siguiente de los afiliados medios de nacionalidad española y del resto; las dos suman la variación del total. Cálculo de la web. Unidad: miles de afiliados."
-        tipo="barras-agrupadas"
-        series={[
-          {
-            clave: 'espanola',
-            color: 'cotizaciones',
-            etiqueta: 'Nacionalidad española',
-            puntos: serie((x) => x.variacionEspanola),
-          },
-          {
-            clave: 'resto',
-            etiqueta: 'Resto',
-            puntos: serie((x) => x.variacionResto),
-            color: 'cotizaciones-medio',
-          },
-        ]}
-        unidadEje="Miles de afiliados"
-        divisorEje={1000}
-        fuentes={fuentesNac}
-        comoLeerlo={
-          <p>
-            Cada par de barras reparte la variación del total de afiliados medios de un año entre
-            los dos grupos. Es un reparto por nacionalidad; otros cortes (edad, sexo o régimen)
-            reparten la misma variación de otra manera y no se suman con este. La adquisición de la
-            nacionalidad pasa afiliados de un grupo a otro sin que cambie el total.
-          </p>
-        }
-      />
+          }
+          comoLeerlo={
+            primera && ultima ? (
+              <p>
+                Entre {primera.anio} y {ultima.anio}, los afiliados medios de nacionalidad española
+                pasan de {entero(primera.espanola)} a {entero(ultima.espanola)} y el resto, de{' '}
+                {entero(primera.resto)} a {entero(ultima.resto)}. La nacionalidad es la que consta
+                en la afiliación: quien adquiere la nacionalidad española pasa de un grupo al otro.
+              </p>
+            ) : (
+              <p>Sin datos.</p>
+            )
+          }
+        />
+        <GraficoSeries
+          titulo="Aportación de cada grupo a la variación anual de los afiliados medios"
+          titular={titularAportacion}
+          tipos={['calculo']}
+          descripcion="Variación de un año al siguiente de los afiliados medios de nacionalidad española y del resto; las dos suman la variación del total. Cálculo de la web. Unidad: miles de afiliados."
+          tipo="barras-agrupadas"
+          series={[
+            {
+              clave: 'espanola',
+              color: 'cotizaciones',
+              etiqueta: 'Nacionalidad española',
+              puntos: serie((x) => x.variacionEspanola),
+            },
+            {
+              clave: 'resto',
+              etiqueta: 'Resto',
+              puntos: serie((x) => x.variacionResto),
+              color: 'cotizaciones-medio',
+            },
+          ]}
+          unidadEje="Miles de afiliados"
+          divisorEje={1000}
+          fuentes={fuentesNac}
+          comoLeerlo={
+            <p>
+              Cada par de barras reparte la variación del total de afiliados medios de un año entre
+              los dos grupos. Es un reparto por nacionalidad; otros cortes (edad, sexo o régimen)
+              reparten la misma variación de otra manera y no se suman con este. La adquisición de
+              la nacionalidad pasa afiliados de un grupo a otro sin que cambie el total.
+            </p>
+          }
+        />
+      </div>
       <BloqueDefiniciones>
         <DefinitionById id="aportacion-por-nacionalidad" fuentes={fuentesDefinicionR14} />
       </BloqueDefiniciones>

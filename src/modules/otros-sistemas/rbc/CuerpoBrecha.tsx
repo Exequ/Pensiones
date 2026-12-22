@@ -131,7 +131,7 @@ export default function CuerpoBrecha() {
           (v) => `Las cotizaciones pagan el ${v} de las prestaciones contributivas en España`,
           d.filas.map((f) => ({ pais: f.pais, valor: f.cobertura * 100 })),
           puntosAPorcentaje,
-          'el',
+          'porcentaje',
         )}
         tipos={['calculo']}
         descripcion="Cotizaciones entre gasto en prestaciones contributivas, en porcentaje. Cálculo de la web con las cuentas de cada país."

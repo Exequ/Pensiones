@@ -238,7 +238,6 @@ export function SeccionReposicion({ seleccion }: { readonly seleccion: ReadonlyS
             (v) => `La tasa de reposición bruta teórica de España es del ${v}`,
             bruta,
             puntosAPorcentaje,
-            'la',
           )}
           tipos={['proyeccion']}
           descripcion="Porcentaje de los ingresos brutos previos a la jubilación."
@@ -272,7 +271,6 @@ export function SeccionReposicion({ seleccion }: { readonly seleccion: ReadonlyS
             (v) => `La tasa de reposición neta teórica de España es del ${v}`,
             neta,
             puntosAPorcentaje,
-            'la',
           )}
           tipos={['proyeccion']}
           descripcion="Porcentaje de los ingresos netos previos a la jubilación."

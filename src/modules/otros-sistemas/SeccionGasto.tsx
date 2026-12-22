@@ -124,7 +124,7 @@ export function SeccionGasto({ seleccion }: { readonly seleccion: ReadonlySet<st
             (v) => `España gasta en pensiones el ${v} del PIB en ${String(anio)}`,
             ocde,
             puntosAPorcentaje,
-            'el',
+            'porcentaje',
           )}
           descripcion="Porcentaje del PIB. Gasto público en pensiones de la OCDE."
           unidadEje="% del PIB"
@@ -156,7 +156,7 @@ export function SeccionGasto({ seleccion }: { readonly seleccion: ReadonlySet<st
             (v) => `España gasta en vejez y supervivencia el ${v} del PIB en ${String(anio)}`,
             eurostat,
             puntosAPorcentaje,
-            'el',
+            'porcentaje',
           )}
           descripcion="Porcentaje del PIB. Prestaciones de vejez y de supervivencia de la estadística europea de protección social (ESSPROS)."
           unidadEje="% del PIB"

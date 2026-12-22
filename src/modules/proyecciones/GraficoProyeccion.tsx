@@ -22,6 +22,8 @@ import {
 } from './grafico-proyeccion';
 import { TRAZO_ILUSTRATIVO, TRAZO_OBSERVADO, TRAZO_REGLA } from './grafico-trazos';
 
+/** Fracción del alto del trazado que ocupa el rótulo del periodo. */
+const ALTURA_ROTULO = 0.12;
 /** Ancho (px) que necesita el rótulo de lo anterior a la proyección para caber en su tramo. */
 const ANCHO_ROTULO_PASADO = 130;
 const CLAVE_EXTRA = 'definicion';
@@ -245,38 +247,39 @@ export function GraficoProyeccion({
             : []),
         ];
       });
+      // Los rótulos del periodo van abajo, salvo que los tape una línea y arriba haya sitio.
+      const cercaDelInicio = series
+        .flatMap(puntosDe)
+        .filter((p) => Math.abs(p.anio - (anioInicio ?? 0)) <= (anioFin - anioPrimero) / 6)
+        .map((p) => (p.valor - dominioY[0]) / (dominioY[1] - dominioY[0]));
+      const arriba =
+        margenDerecho !== null &&
+        Math.min(...cercaDelInicio) < ALTURA_ROTULO &&
+        Math.max(...cercaDelInicio) < 1 - ALTURA_ROTULO;
+      const rotuloPeriodo = (texto: string, lado: 'start' | 'end') =>
+        Plot.text([texto], {
+          x: anioInicio ?? 0,
+          frameAnchor: arriba ? 'top' : 'bottom',
+          textAnchor: lado,
+          dx: lado === 'start' ? 5 : -6,
+          dy: arriba ? 8 : -6,
+          fill: token('tinta'),
+          fontWeight: 600,
+          stroke: token('papel'),
+          strokeWidth: 3,
+          paintOrder: 'stroke',
+        });
       const marcaInicio =
         anioInicio === undefined
           ? []
+          : [Plot.ruleX([anioInicio], { stroke: token('apagado'), strokeDasharray: TRAZO_REGLA })];
+      const rotulosPeriodo =
+        anioInicio === undefined
+          ? []
           : [
-              Plot.ruleX([anioInicio], { stroke: token('apagado'), strokeDasharray: TRAZO_REGLA }),
-              Plot.text([rotuloInicio], {
-                x: anioInicio,
-                frameAnchor: 'bottom',
-                textAnchor: 'start',
-                dx: 5,
-                dy: -6,
-                fill: token('tinta'),
-                fontWeight: 600,
-                stroke: token('papel'),
-                strokeWidth: 3,
-                paintOrder: 'stroke',
-              }),
+              rotuloPeriodo(rotuloInicio, 'start'),
               ...(hayPasado && anchoPasado > ANCHO_ROTULO_PASADO
-                ? [
-                    Plot.text([ETIQUETA_TIPO[tipoPasado]], {
-                      x: anioInicio,
-                      frameAnchor: 'bottom',
-                      textAnchor: 'end',
-                      dx: -6,
-                      dy: -6,
-                      fill: token('tinta'),
-                      fontWeight: 600,
-                      stroke: token('papel'),
-                      strokeWidth: 3,
-                      paintOrder: 'stroke',
-                    }),
-                  ]
+                ? [rotuloPeriodo(ETIQUETA_TIPO[tipoPasado], 'end')]
                 : []),
             ];
       const marcaIlustrativo = hayIlustrativo
@@ -327,6 +330,7 @@ export function GraficoProyeccion({
           ...(incluirCero ? [Plot.ruleY([0], { stroke: token('tinta') })] : []),
           ...marcaInicio,
           ...lineas,
+          ...rotulosPeriodo,
           ...(horizonte === undefined || !hayIlustrativo
             ? series.map((s) => puntoFinal(puntosDe(s), s.color))
             : []),

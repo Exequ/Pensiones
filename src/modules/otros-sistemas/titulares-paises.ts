@@ -6,12 +6,12 @@ import type { PuntoPais, ValorPais } from '../../engine/comparativa-internaciona
 import { puestoEntre, recorrido, type Titular } from '../../engine/titulares';
 import { CODIGO_ESPANA, esAgregado } from './paises';
 
-/** «El gasto público en pensiones de España es del 12,3 % del PIB, el segundo más alto de los seis países». */
+/** «El gasto público en pensiones de España es del 12,3 % del PIB, el segundo porcentaje más alto de los seis países». */
 export function titularPuestoEspana(
   frase: (valor: string) => string,
   valores: readonly ValorPais[],
   escribir: (v: number) => string,
-  genero: 'la' | 'el',
+  sustantivo?: 'porcentaje',
 ): Titular {
   const paises = valores.flatMap((v) =>
     v.valor === null || esAgregado(v.pais) ? [] : [{ pais: v.pais, valor: v.valor }],
@@ -23,7 +23,7 @@ export function titularPuestoEspana(
     paises.map((v) => v.valor),
     escribir,
     'países',
-    genero,
+    sustantivo,
   );
   return puesto === undefined ? undefined : `${frase(escribir(espana))}, ${puesto}`;
 }

@@ -99,7 +99,7 @@ export function etiquetasAlLado(
     etiquetas.map((e) => e.y),
     lineas.map((l, i) => (l.length + (etiquetas[i]?.valor === '' ? 0 : 1)) * ALTO_LINEA_ETIQUETA),
     -12,
-    altoTrazado + 12,
+    altoTrazado + 2,
   );
   if (arriba === null) return null;
   const largo = Math.max(

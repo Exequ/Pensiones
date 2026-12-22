@@ -145,109 +145,111 @@ export function Ejecucion({ unidad }: { unidad: Unidad }) {
         }
       />
 
-      <GraficoSeries
-        titulo="De dónde proceden los ingresos no financieros"
-        titular={titularIngresos}
-        tipos={['observado', 'calculo']}
-        descripcion="Cotizaciones sociales, transferencias corrientes del Estado y organismos autónomos y resto (por diferencia), en derechos reconocidos netos. Unidad: miles de millones de euros."
-        tipo="barras-apiladas"
-        series={[
-          {
-            clave: 'cot',
-            color: 'cotizaciones',
-            etiqueta: 'Cotizaciones sociales',
-            puntos: ejecucion.cotizaciones.puntos,
-          },
-          {
-            clave: 'estado',
-            color: 'estado',
-            etiqueta: 'Transferencias corrientes del Estado y OO. AA.',
-            puntos: presupuesto.transferenciasEstado.puntos,
-          },
-          {
-            clave: 'resto',
-            etiqueta: 'Resto (por diferencia)',
-            puntos: resto,
-            color: 'neutro-medio',
-          },
-        ]}
-        unidadEje="Miles de millones de euros"
-        divisorEje={1000}
-        decimalesEje={0}
-        decimales={0}
-        fuentes={[
-          ejecucion.cotizaciones.dato,
-          presupuesto.transferenciasEstado.dato,
-          presupuesto.derechosNoFinancieros.dato,
-        ]}
-        nota="Importes en derechos reconocidos netos, no en caja. «Resto (por diferencia)» es un cálculo propio (dato derivado): ingresos no financieros menos cotizaciones menos transferencias corrientes del Estado y organismos autónomos; incluye las demás transferencias, tasas, ingresos patrimoniales y de capital."
-        comoLeerlo={
-          <>
-            <p>
-              Las cotizaciones sociales pasan {entero(vCot.valorDesde)} millones de euros en{' '}
-              {vCot.desde} a {entero(cotUltimo?.valor ?? 0)} en {vCot.hasta} (
-              {variacionRelativa(vCot.relativa ?? 0)}). Las transferencias corrientes del Estado
-              fueron de {millonesEuros(transfUltimo?.valor ?? 0)} en {transfUltimo?.anio ?? ''}.
-              {salto === null
-                ? ''
-                : ` La mayor variación entre dos años consecutivos de las transferencias es la de ${salto.desde} a ${salto.hasta}: de ${entero(salto.valorDesde)} a ${entero(salto.valorHasta)} millones de euros.`}
-            </p>
-            <p>
-              La gráfica muestra de dónde procede cada euro de ingreso reconocido, no por qué cambia
-              su composición. Un cambio en la composición puede deberse a cambios de criterio de
-              clasificación o de financiación entre años; el desglose de las transferencias por
-              finalidad no está disponible en los datos consultados.
-            </p>
-            <p>
-              «Transferencias corrientes del Estado y organismos autónomos» es la fila de ingresos
-              cuyo origen es el Estado o sus organismos autónomos, clasificada por origen y no por
-              finalidad. No equivale a «aportación del Estado»: el Tribunal de Cuentas cifra por
-              finalidad las transferencias corrientes (apoyo al equilibrio presupuestario y costes
-              que el Informe del Pacto de Toledo considera ajenos a la Seguridad Social) y cita
-              aparte las aportaciones de naturaleza no contributiva. Las dos cifras no coinciden y
-              con los datos consultados no se pueden conciliar una a una.
-            </p>
-          </>
-        }
-      />
+      <div className="paneles-graficos">
+        <GraficoSeries
+          titulo="De dónde proceden los ingresos no financieros"
+          titular={titularIngresos}
+          tipos={['observado', 'calculo']}
+          descripcion="Cotizaciones sociales, transferencias corrientes del Estado y organismos autónomos y resto (por diferencia), en derechos reconocidos netos. Unidad: miles de millones de euros."
+          tipo="barras-apiladas"
+          series={[
+            {
+              clave: 'cot',
+              color: 'cotizaciones',
+              etiqueta: 'Cotizaciones sociales',
+              puntos: ejecucion.cotizaciones.puntos,
+            },
+            {
+              clave: 'estado',
+              color: 'estado',
+              etiqueta: 'Transferencias corrientes del Estado y OO. AA.',
+              puntos: presupuesto.transferenciasEstado.puntos,
+            },
+            {
+              clave: 'resto',
+              etiqueta: 'Resto (por diferencia)',
+              puntos: resto,
+              color: 'neutro-medio',
+            },
+          ]}
+          unidadEje="Miles de millones de euros"
+          divisorEje={1000}
+          decimalesEje={0}
+          decimales={0}
+          fuentes={[
+            ejecucion.cotizaciones.dato,
+            presupuesto.transferenciasEstado.dato,
+            presupuesto.derechosNoFinancieros.dato,
+          ]}
+          nota="Importes en derechos reconocidos netos, no en caja. «Resto (por diferencia)» es un cálculo propio (dato derivado): ingresos no financieros menos cotizaciones menos transferencias corrientes del Estado y organismos autónomos; incluye las demás transferencias, tasas, ingresos patrimoniales y de capital."
+          comoLeerlo={
+            <>
+              <p>
+                Las cotizaciones sociales pasan {entero(vCot.valorDesde)} millones de euros en{' '}
+                {vCot.desde} a {entero(cotUltimo?.valor ?? 0)} en {vCot.hasta} (
+                {variacionRelativa(vCot.relativa ?? 0)}). Las transferencias corrientes del Estado
+                fueron de {millonesEuros(transfUltimo?.valor ?? 0)} en {transfUltimo?.anio ?? ''}.
+                {salto === null
+                  ? ''
+                  : ` La mayor variación entre dos años consecutivos de las transferencias es la de ${salto.desde} a ${salto.hasta}: de ${entero(salto.valorDesde)} a ${entero(salto.valorHasta)} millones de euros.`}
+              </p>
+              <p>
+                La gráfica muestra de dónde procede cada euro de ingreso reconocido, no por qué
+                cambia su composición. Un cambio en la composición puede deberse a cambios de
+                criterio de clasificación o de financiación entre años; el desglose de las
+                transferencias por finalidad no está disponible en los datos consultados.
+              </p>
+              <p>
+                «Transferencias corrientes del Estado y organismos autónomos» es la fila de ingresos
+                cuyo origen es el Estado o sus organismos autónomos, clasificada por origen y no por
+                finalidad. No equivale a «aportación del Estado»: el Tribunal de Cuentas cifra por
+                finalidad las transferencias corrientes (apoyo al equilibrio presupuestario y costes
+                que el Informe del Pacto de Toledo considera ajenos a la Seguridad Social) y cita
+                aparte las aportaciones de naturaleza no contributiva. Las dos cifras no coinciden y
+                con los datos consultados no se pueden conciliar una a una.
+              </p>
+            </>
+          }
+        />
 
-      <GraficoSeries
-        titulo="Gasto en pensiones contributivas por clase"
-        titular={titularCuota(
-          ejecucion.jubilacion.puntos,
-          claseSeries.map((s) => s.puntos),
-          'del gasto en pensiones contributivas',
-          'va a jubilación',
-        )}
-        tipos={['observado']}
-        descripcion="Obligaciones reconocidas por pensiones contributivas del Sistema, por clase. Unidad: miles de millones de euros."
-        tipo="barras-apiladas"
-        series={claseSeries}
-        unidadEje="Miles de millones de euros"
-        divisorEje={1000}
-        decimales={0}
-        fuentes={[filas.sumaPensiones, filas.complementoMinimos]}
-        nota="No se incluyen Clases Pasivas ni pensiones no contributivas. En la ejecución, el complemento a mínimos de las pensiones contributivas se anota en el capítulo de transferencias corrientes, en una fila propia del bloque de las pensiones no contributivas y los complementos a mínimos; no forma parte de la fila que suma las pensiones de las cinco clases y por eso no está en estas barras. El nombre de cada fila en la fuente está en «Fuentes»."
-        comoLeerlo={
-          <>
-            <p>
-              El gasto en pensiones contributivas pasa {entero(vPensiones.valorDesde)} millones de
-              euros en {vPensiones.desde} a {entero(vPensiones.valorHasta)} en {vPensiones.hasta} (
-              {variacionRelativa(vPensiones.relativa ?? 0)}). El complemento a mínimos, que la
-              ejecución anota en una fila propia, fue de{' '}
-              {millonesEuros(ultimoComplemento?.valor ?? 0)} en {ultimoComplemento?.anio ?? ''};
-              sumado a las pensiones, el total es de{' '}
-              {millonesEuros(conComplemento.at(-1)?.valor ?? 0)}.
-            </p>
-            <p>
-              Las obligaciones reconocidas son el gasto que la ejecución imputa al año, no los pagos
-              realizados, que la fuente publica aparte. El total depende de si se incluye o no el
-              complemento a mínimos: ambas versiones se usan después para medir el gasto como
-              porcentaje del PIB.
-            </p>
-          </>
-        }
-      />
+        <GraficoSeries
+          titulo="Gasto en pensiones contributivas por clase"
+          titular={titularCuota(
+            ejecucion.jubilacion.puntos,
+            claseSeries.map((s) => s.puntos),
+            'del gasto en pensiones contributivas',
+            'va a jubilación',
+          )}
+          tipos={['observado']}
+          descripcion="Obligaciones reconocidas por pensiones contributivas del Sistema, por clase. Unidad: miles de millones de euros."
+          tipo="barras-apiladas"
+          series={claseSeries}
+          unidadEje="Miles de millones de euros"
+          divisorEje={1000}
+          decimales={0}
+          fuentes={[filas.sumaPensiones, filas.complementoMinimos]}
+          nota="No se incluyen Clases Pasivas ni pensiones no contributivas. En la ejecución, el complemento a mínimos de las pensiones contributivas se anota en el capítulo de transferencias corrientes, en una fila propia del bloque de las pensiones no contributivas y los complementos a mínimos; no forma parte de la fila que suma las pensiones de las cinco clases y por eso no está en estas barras. El nombre de cada fila en la fuente está en «Fuentes»."
+          comoLeerlo={
+            <>
+              <p>
+                El gasto en pensiones contributivas pasa {entero(vPensiones.valorDesde)} millones de
+                euros en {vPensiones.desde} a {entero(vPensiones.valorHasta)} en {vPensiones.hasta}{' '}
+                ({variacionRelativa(vPensiones.relativa ?? 0)}). El complemento a mínimos, que la
+                ejecución anota en una fila propia, fue de{' '}
+                {millonesEuros(ultimoComplemento?.valor ?? 0)} en {ultimoComplemento?.anio ?? ''};
+                sumado a las pensiones, el total es de{' '}
+                {millonesEuros(conComplemento.at(-1)?.valor ?? 0)}.
+              </p>
+              <p>
+                Las obligaciones reconocidas son el gasto que la ejecución imputa al año, no los
+                pagos realizados, que la fuente publica aparte. El total depende de si se incluye o
+                no el complemento a mínimos: ambas versiones se usan después para medir el gasto
+                como porcentaje del PIB.
+              </p>
+            </>
+          }
+        />
+      </div>
     </section>
   );
 }

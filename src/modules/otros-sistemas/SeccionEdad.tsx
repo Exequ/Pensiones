@@ -1,3 +1,4 @@
+import { formatearNumero } from '../../engine/formato';
 import { decimal1 } from '../historico/formatos';
 import { titularEvolucionEspana, titularPuestoEspana } from './titulares-paises';
 import { useMemo, useState } from 'react';
@@ -87,10 +88,9 @@ export function SeccionEdad({ seleccion }: { readonly seleccion: ReadonlySet<str
         <GraficoBarrasPaises
           titulo={`Edad normal de jubilación actual con carrera completa, según la OCDE, ${anio}`}
           titular={titularPuestoEspana(
-            (v) => `La edad actual en España es de ${v}`,
+            (v) => `La edad normal de jubilación en España es de ${v}`,
             actual,
-            (v) => `${decimal1(v)} años`,
-            'la',
+            (v) => `${formatearNumero(v, { maxDecimales: 1 })} años`,
           )}
           descripcion="Años."
           unidadEje="años"
@@ -117,10 +117,9 @@ export function SeccionEdad({ seleccion }: { readonly seleccion: ReadonlySet<str
         <GraficoBarrasPaises
           titulo={`Edad de jubilación futura con carrera completa, según la OCDE, ${anio}`}
           titular={titularPuestoEspana(
-            (v) => `La edad futura en España es de ${v}`,
+            (v) => `La edad de jubilación futura en España es de ${v}`,
             futura,
-            (v) => `${decimal1(v)} años`,
-            'la',
+            (v) => `${formatearNumero(v, { maxDecimales: 1 })} años`,
           )}
           tipos={['proyeccion']}
           descripcion="Años."

@@ -309,7 +309,7 @@ export function Demografia() {
       <h3 id="proy-backtest">Prueba hacia atrás: el modelo frente a lo observado</h3>
       <GraficoSeries
         titulo="Error del modelo frente a la población observada"
-        titular={`El mayor error del modelo es del ${puntosAPorcentaje(mayorError, 2)}`}
+        titular={`El mayor error del modelo es del ${puntosAPorcentaje(mayorError, 2)}, entre ${String(seriesError[0]?.puntos[0]?.anio ?? '')} y ${String(seriesError[0]?.puntos.at(-1)?.anio ?? '')}`}
         tipos={['calculo']}
         descripcion="Diferencia relativa entre la población calculada por el modelo, partiendo del primer año de la prueba con las tasas realmente observadas, y la población observada a primero de enero. Unidad: porcentaje."
         series={seriesError}
@@ -347,57 +347,62 @@ export function Demografia() {
           onCambio={setEscenario}
         />
       </div>
-      <GraficoProyeccion
-        titulo={`Población de mayores en el escenario «${escenario}»`}
-        titular={titularMayores(delEscenario(escenario, COL.mayores), `${cola} en este escenario`)}
-        descripcion={`${descripcionDe(escenarios, COL.mayores)}, a primero de enero. Unidad: millones de personas. Años de referencia del modelo: ${aniosEscenarios.join(', ')}.`}
-        series={seriesEscenario(COL.mayores)}
-        unidadEje="Millones de personas"
-        divisorEje={MILLON}
-        decimalesEje={1}
-        fuentes={[escenarios.dato, d.observado.poblacion.mayores.dato]}
-        horizonte={horizonte}
-        puntos
-        nota="Solo hay valores en los años de referencia del modelo; la línea los une sin interpolar datos intermedios."
-        comoLeerlo={
-          <>
-            <p>
-              Compara el escenario elegido con el escenario base en los años de referencia. La
-              diferencia entre ambos es el efecto de cambiar una sola hipótesis.
-            </p>
-            <p>
-              No dice que el escenario sea más o menos probable: son variaciones de una hipótesis,
-              no pronósticos. Lo posterior al horizonte de presentación es ilustrativo.
-            </p>
-          </>
-        }
-      />
-      <GraficoProyeccion
-        titulo={`Relación de dependencia de mayores en el escenario «${escenario}»`}
-        titular={titularDependencia(
-          delEscenario(escenario, COL.dependencia),
-          `${cola} en este escenario`,
-        )}
-        descripcion={`${descripcionDe(escenarios, COL.dependencia)}. Unidad: ${unidadDe(escenarios, COL.dependencia)}.`}
-        series={seriesEscenario(COL.dependencia)}
-        unidadEje="Razón"
-        decimales={3}
-        decimalesEje={2}
-        fuentes={[escenarios.dato, d.observado.poblacion.dependencia.dato]}
-        horizonte={horizonte}
-        puntos
-        nota="La salida del modelo redondea esta razón a tres decimales."
-        comoLeerlo={
-          <>
-            <TextoDividido>
-              Muestra cómo cambia la razón entre mayores y personas en edad de trabajar al cambiar
-              la hipótesis elegida. Cada hipótesis actúa por un camino distinto y con distinto
-              retraso: la migración modifica antes el grupo en edad de trabajar que la fecundidad.
-            </TextoDividido>
-            <p>No dice cuántas personas trabajan ni cuántas cobran una pensión.</p>
-          </>
-        }
-      />
+      <div className="paneles-graficos">
+        <GraficoProyeccion
+          titulo={`Población de mayores en el escenario «${escenario}»`}
+          titular={titularMayores(
+            delEscenario(escenario, COL.mayores),
+            `${cola} en este escenario`,
+          )}
+          descripcion={`${descripcionDe(escenarios, COL.mayores)}, a primero de enero. Unidad: millones de personas. Años de referencia del modelo: ${aniosEscenarios.join(', ')}.`}
+          series={seriesEscenario(COL.mayores)}
+          unidadEje="Millones de personas"
+          divisorEje={MILLON}
+          decimalesEje={1}
+          fuentes={[escenarios.dato, d.observado.poblacion.mayores.dato]}
+          horizonte={horizonte}
+          puntos
+          nota="Solo hay valores en los años de referencia del modelo; la línea los une sin interpolar datos intermedios."
+          comoLeerlo={
+            <>
+              <p>
+                Compara el escenario elegido con el escenario base en los años de referencia. La
+                diferencia entre ambos es el efecto de cambiar una sola hipótesis.
+              </p>
+              <p>
+                No dice que el escenario sea más o menos probable: son variaciones de una hipótesis,
+                no pronósticos. Lo posterior al horizonte de presentación es ilustrativo.
+              </p>
+            </>
+          }
+        />
+        <GraficoProyeccion
+          titulo={`Relación de dependencia de mayores en el escenario «${escenario}»`}
+          titular={titularDependencia(
+            delEscenario(escenario, COL.dependencia),
+            `${cola} en este escenario`,
+          )}
+          descripcion={`${descripcionDe(escenarios, COL.dependencia)}. Unidad: ${unidadDe(escenarios, COL.dependencia)}.`}
+          series={seriesEscenario(COL.dependencia)}
+          unidadEje="Razón"
+          decimales={3}
+          decimalesEje={2}
+          fuentes={[escenarios.dato, d.observado.poblacion.dependencia.dato]}
+          horizonte={horizonte}
+          puntos
+          nota="La salida del modelo redondea esta razón a tres decimales."
+          comoLeerlo={
+            <>
+              <TextoDividido>
+                Muestra cómo cambia la razón entre mayores y personas en edad de trabajar al cambiar
+                la hipótesis elegida. Cada hipótesis actúa por un camino distinto y con distinto
+                retraso: la migración modifica antes el grupo en edad de trabajar que la fecundidad.
+              </TextoDividido>
+              <p>No dice cuántas personas trabajan ni cuántas cobran una pensión.</p>
+            </>
+          }
+        />
+      </div>
       <details className="grafico-datos">
         <summary>Ver el valor de cada escenario en los años disponibles</summary>
         <DataTable

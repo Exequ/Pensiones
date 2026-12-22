@@ -228,7 +228,7 @@ export function GraficoSeries({
         nombre: s.etiqueta,
         ultimo: sinValor
           ? ''
-          : `${leer(ultimo.valor)}${ultimo.anio === ultimoAnio ? '' : ` (${String(ultimo.anio)})`}`,
+          : `${leer(ultimo.valor)}${ultimo.anio === ultimoAnio && tipo !== 'barras-agrupadas' ? '' : ` (${String(ultimo.anio)})`}`,
         altura: acumulado + (ultimo?.valor ?? 0) / (tipo === 'barras-apiladas' ? 2 : 1),
         color: s.color,
         glifo: tipo === 'lineas' ? (GLIFOS_LINEA[i] ?? '━') : '■',
@@ -236,7 +236,7 @@ export function GraficoSeries({
     });
     return ({ ancho, alto: altoGrafico }: ContextoGrafico): Plot.PlotOptions => {
       const estrecho = ancho < 520;
-      const margenIzquierdo = estrecho ? 56 : 68;
+      const margenIzquierdo = estrecho && formatoValor === undefined ? 56 : 68;
       const {
         dominio: dominioY,
         margenDerecho: margenEtiquetas,
