@@ -84,6 +84,15 @@
       "pregunta": "param-jubilacion-coeficientes-voluntaria-limite"
     },
     {
+      "id": "jubilacion.cuadrosVoluntariaEnInvoluntaria",
+      "valor": "mas-favorable",
+      "estado": "provisional",
+      "aviso": true,
+      "fecha": "2026-12-22",
+      "motivo": "Confianza media. La DT 34.ª.2 y el art. 210.3, párrafo 2.º, TRLGSS solo prevén los cuadros para la anticipada voluntaria. El criterio de gestión 4/2024 del INSS los aplica también a la involuntaria cuando dan más pensión, con 35 años cotizados y de 1 a 24 meses de anticipación, para «no hacer de peor condición» a quien cesa sin quererlo. Es un criterio de la entidad gestora, escrito para 2024: la web lo aplica mientras duran los cuadros, hasta 2033. Alternativa: solo los coeficientes del art. 207.2 y el tope del art. 210.4.",
+      "pregunta": "param-jubilacion-coeficientes-voluntaria-limite"
+    },
+    {
       "id": "jubilacion.maximaEnParcial",
       "valor": "antes-de-reducir",
       "estado": "provisional",

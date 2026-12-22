@@ -193,6 +193,15 @@ export const LECTURAS_ABIERTAS: readonly LecturaAbierta[] = [
   ),
   lectura(
     'jubilacion',
+    'cuadrosVoluntariaEnInvoluntaria',
+    'En la jubilación anticipada por causa no imputable cuya pensión supera el límite, si los coeficientes de la voluntaria sobre la pensión máxima se aplican cuando dan más pensión, como hace la Seguridad Social, o si solo se aplica la regla de la ley para esta jubilación.',
+    ['mas-favorable', 'solo-art-207'],
+    S_2A,
+    '(a) DT 34.ª, cuadros en la involuntaria',
+    'param-jubilacion-coeficientes-voluntaria-limite',
+  ),
+  lectura(
+    'jubilacion',
     'maximaEnParcial',
     'En la jubilación parcial, si el límite de la pensión máxima se aplica a la pensión que correspondería a jornada completa y después se reduce con el porcentaje de reducción de jornada, o si se aplica a la pensión parcial ya reducida.',
     ['antes-de-reducir', 'despues-de-reducir'],

@@ -105,6 +105,14 @@ export interface LecturasAbiertas {
    */
   readonly salvaguardaDT34: 'A' | 'B';
   /**
+   * Jubilación anticipada involuntaria del Régimen General cuya pensión supera la máxima, con el mínimo
+   * de cotización y de anticipación del criterio de gestión de la entidad gestora, de 2024 a 2033:
+   * `mas-favorable` (por defecto) aplica los cuadros de la DT 34.ª.2 sobre la pensión máxima si dan más
+   * que los arts. 207.2 y 210.4; `solo-art-207`, siempre la regla de la ley. No rige en la voluntaria
+   * con subsidio por desempleo (art. 208.3) ni en los autónomos.
+   */
+  readonly cuadrosVoluntariaEnInvoluntaria: 'mas-favorable' | 'solo-art-207';
+  /**
    * Jubilación parcial (art. 215 TRLGSS y art. 12.1 del RD 1131/2002): el límite de la pensión máxima
    * se aplica a la pensión que correspondería a jornada completa y después se reduce por el porcentaje
    * de reducción de jornada (`antes-de-reducir`), o se aplica a la pensión parcial ya reducida

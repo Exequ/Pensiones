@@ -258,6 +258,38 @@
       "location": "DT 34.ª.1 TRLGSS"
     },
     {
+      "id": "involuntaria-cuadros-voluntaria-cotizacion-meses",
+      "value": 420,
+      "unit": "meses cotizados exigidos para aplicar a la involuntaria los cuadros de la DT 34.ª.2 si dan más pensión",
+      "period": "2024",
+      "source": {
+        "title": "Criterio de gestión 4/2024, de 4 de marzo de 2024, sobre la aplicación de la disposición transitoria trigésima cuarta del texto refundido de la Ley General de la Seguridad Social",
+        "publisher": "Instituto Nacional de la Seguridad Social (INSS)",
+        "url": "https://www.seg-social.es/descarga/100155"
+      },
+      "fetchedAt": "2026-12-22",
+      "confidence": "alta",
+      "notes": "Treinta y cinco años = 420 meses. Es un criterio de gestión, no una regla de la ley: la DT 34.ª.2 y el art. 210.3, párrafo 2.º, TRLGSS solo se refieren a la anticipada voluntaria. Fundamento de la lectura `jubilacion.cuadrosVoluntariaEnInvoluntaria`.",
+      "quote": "siempre que se acredite la carencia de 35 años y se anticipe la jubilación entre 1 y 24 meses",
+      "location": "punto 3, último párrafo"
+    },
+    {
+      "id": "involuntaria-cuadros-voluntaria-anticipo-maximo-meses",
+      "value": 24,
+      "unit": "meses de anticipación como máximo para aplicar a la involuntaria los cuadros de la DT 34.ª.2 si dan más pensión",
+      "period": "2024",
+      "source": {
+        "title": "Criterio de gestión 4/2024, de 4 de marzo de 2024, sobre la aplicación de la disposición transitoria trigésima cuarta del texto refundido de la Ley General de la Seguridad Social",
+        "publisher": "Instituto Nacional de la Seguridad Social (INSS)",
+        "url": "https://www.seg-social.es/descarga/100155"
+      },
+      "fetchedAt": "2026-12-22",
+      "confidence": "alta",
+      "notes": "Es un criterio de gestión, no una regla de la ley: la DT 34.ª.2 y el art. 210.3, párrafo 2.º, TRLGSS solo se refieren a la anticipada voluntaria. Fundamento de la lectura `jubilacion.cuadrosVoluntariaEnInvoluntaria`.",
+      "quote": "siempre que se acredite la carencia de 35 años y se anticipe la jubilación entre 1 y 24 meses",
+      "location": "punto 3, último párrafo"
+    },
+    {
       "id": "parcial-reduccion-jornada-minima-pct",
       "value": 25,
       "unit": "% mínimo de reducción de jornada",

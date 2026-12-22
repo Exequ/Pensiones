@@ -133,6 +133,8 @@ export const ESQUEMAS: readonly Esquema[] = [
           'coeficiente-reductor',
           'coeficiente-sobre-limite',
           'tope-trimestres',
+          'involuntaria-regla-ley',
+          'cuadros-voluntaria-en-involuntaria',
           'demora-tiempo',
           'demora-porcentaje-adicional',
         ],

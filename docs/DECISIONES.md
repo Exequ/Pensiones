@@ -2207,3 +2207,15 @@ encargo: se mantienen el titular y la entradilla de la portada, «dinero no coti
 - **«Cotizaciones sin MEI ni cese de actividad».** Sustituye a «con derecho a prestación» y «que dan derecho a prestaciones» en los textos. No cambian los nombres de columna (`cotizaciones_con_derecho`), ni las frases que hablan del MEI en sí («no genera derecho a prestaciones»). El texto que viene de `data-raw/` (solo lectura) se cambia en `scripts/etl/modelos_salidas.py`, que falla si el original deja de decirlo.
 - **`docs/modelos/M4_descripcion.md`.** La autorización es solo para el nombre: las exclusiones añadidas a la definición (no contributivas y complementos a mínimos) están en la web y en los datos, no en ese documento. Su apartado «Saldo» ya cuenta las dos partidas en «resto de gastos».
 - **Devesa et al., 1,61.** El tipo de las pensiones es el de la tabla 4 (1,23 %); el texto del apartado 3.3 dice 1,22 %. Se usa el de la tabla, que es la que da el 1,61, con dato y cita propios.
+
+## Fase RA7 (22-12-2026): cuadros de la DT 34.ª en la anticipada involuntaria
+
+- **Alcance.** `docs/consulta-actuarial/RESPUESTA_2026-12-22_DT34_INVOLUNTARIA.md`. Rama propia, `fase/ra7-dt34-involuntaria`.
+- **Una lectura más, no un cambio de regla.** La ley solo prevé los cuadros para la voluntaria. Va en el registro como `cuadrosVoluntariaEnInvoluntaria` (`mas-favorable`, provisional) con la regla de la ley como alternativa, para poder medir la diferencia y volver atrás.
+- **El criterio 4/2024 se cita.** Se ha descargado de la web de la Seguridad Social y leído (punto 3, último párrafo). Aparece en las fuentes del desglose. El aviso del resultado dice «la Seguridad Social», como pide el encargo. La resolución del 24-3-2026 no se ha podido descargar y no se cita.
+- **Años.** El criterio habla de 2024. Se aplica mientras duran los cuadros, de 2024 a 2033. En 2033 no cambia ningún importe, porque el cuadro de ese año no baja de los coeficientes del art. 207.2.
+- **Los 35 años y los 24 meses son datos** con fuente en el criterio, no números del código.
+- **El aviso es la frase del encargo y nada más.** Las demás lecturas dicen qué opción se aplica y cuánto sería con la otra; aquí esa cifra está en el desglose, que enseña las dos pensiones. Si se elige la otra lectura en un enlace, sale la línea habitual.
+- **Empate.** Si las dos cantidades son iguales se aplica la regla de la ley y no hay aviso.
+- **Subsidio por desempleo (art. 208.3).** No se aplica, por encargo. El criterio no lo nombra.
+- **Enlace.** La lectura solo se escribe en `lec=` si la modalidad es la involuntaria, para no pasar del límite de 3.000 caracteres.

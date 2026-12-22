@@ -68,7 +68,7 @@ describe('configuración única de las lecturas abiertas', () => {
     }
   });
 
-  it('todas las lecturas llevan motivo, expuesto por el registro, y el recuento por estado es el de la fase RA5', () => {
+  it('todas las lecturas llevan motivo, expuesto por el registro, y el recuento por estado es el de la fase RA7', () => {
     for (const l of LECTURAS_ABIERTAS) expect(l.motivo, l.id).toMatch(/\S/);
     const estados = LECTURAS_ABIERTAS.map((l) => l.estado);
     // Revisión actuarial del 14-11-2026 (Ajustes actuariales 1) y del 16-11-2026 (tanda 3: las lagunas del
@@ -78,16 +78,18 @@ describe('configuración única de las lecturas abiertas', () => {
     // Fase RA5 (22-12-2026): las cuatro pendientes se deciden (una) o pasan a provisionales (tres).
     // Fase RA6 (22-12-2026): la de los meses exentos de los autónomos se separa en dos, una provisional
     // (porcentaje y periodo mínimo) y otra pendiente (demora).
+    // Fase RA7 (22-12-2026): los cuadros de la voluntaria en la involuntaria, provisional.
     expect(estados.filter((e) => e === 'decidida')).toHaveLength(19);
-    expect(estados.filter((e) => e === 'provisional')).toHaveLength(15);
+    expect(estados.filter((e) => e === 'provisional')).toHaveLength(16);
     expect(estados.filter((e) => e === 'pendiente')).toHaveLength(1);
     expect(lecturaPorId('jubilacion.interpolacionIPC')?.estado).toBe('decidida');
     expect(lecturaPorId('incapacidad.lagunasAccidenteNoLaboral')?.estado).toBe('provisional');
   });
 
-  it('fase RA5 (22-12-2026): valores, estados y avisos de la respuesta actuarial', () => {
+  it('fases RA5 y RA7 (22-12-2026): valores, estados y avisos de la respuesta actuarial', () => {
     const esperado = [
       ['jubilacion.salvaguardaDT34', 'B', 'provisional', true],
+      ['jubilacion.cuadrosVoluntariaEnInvoluntaria', 'mas-favorable', 'provisional', true],
       ['jubilacion.maximaEnParcial', 'antes-de-reducir', 'provisional', true],
       ['jubilacion.minimaParcial', 'siempre-mayores-de-65', 'decidida', false],
       ['jubilacion.baseActiva', 'con-complemento-demora', 'provisional', false],
@@ -119,10 +121,11 @@ describe('configuración única de las lecturas abiertas', () => {
       expect([l?.porDefecto, l?.estado, l?.aviso], id).toEqual([valor, estado, aviso]);
       expect(entradaDeLectura(id).motivo, id).toMatch(new RegExp(`^Confianza ${confianza}\\.`));
     }
-    // El aviso junto al resultado es una marca propia, no depende del estado: solo estas cuatro.
+    // El aviso junto al resultado es una marca propia, no depende del estado: solo estas cinco.
     expect(LECTURAS_ABIERTAS.filter((l) => l.aviso).map((l) => l.id)).toEqual([
       'jubilacion.lagunasAnterioresAlPrimerAlta',
       'jubilacion.salvaguardaDT34',
+      'jubilacion.cuadrosVoluntariaEnInvoluntaria',
       'jubilacion.maximaEnParcial',
       'jubilacion.mesesExentosDemora',
     ]);
@@ -201,7 +204,7 @@ describe('configuración única de las lecturas abiertas', () => {
     expect([e.estado, e.valor, e.fecha]).toEqual(['decidida', 'sin-redondeo', '2026-11-19']);
     expect(e.motivo).toContain('art. 195.3');
     const provisionales = LECTURAS_ABIERTAS.filter((l) => l.estado === 'provisional');
-    expect(provisionales).toHaveLength(15);
+    expect(provisionales).toHaveLength(16);
     for (const l of provisionales) {
       expect(l.motivo, l.id).toContain('Alternativa:');
       // La alternativa citada existe en el registro (es la que no es por defecto).

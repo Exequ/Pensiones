@@ -324,7 +324,30 @@ function pasosDeModalidad(
   pagoUnico: number,
 ): PasoVista[] {
   if (modalidad === 'anticipada-involuntaria' || modalidad === 'anticipada-voluntaria') {
-    const coef = paso(pasos, 'coeficiente-reductor') ?? paso(pasos, 'coeficiente-sobre-limite');
+    const reglaLey = paso(pasos, 'involuntaria-regla-ley');
+    const conCuadros = paso(pasos, 'cuadros-voluntaria-en-involuntaria');
+    const coefLey = paso(pasos, 'coeficiente-reductor');
+    const coefCuadros = paso(pasos, 'coeficiente-sobre-limite');
+    if (
+      typeof reglaLey?.valor === 'number' &&
+      typeof conCuadros?.valor === 'number' &&
+      typeof coefLey?.valor === 'number' &&
+      typeof coefCuadros?.valor === 'number'
+    ) {
+      const pct = (v: number) => formatearPorcentaje(v / 100, { decimales: 2 });
+      return [
+        {
+          id: 'coeficiente',
+          titulo: 'Coeficiente reductor por anticipación',
+          parrafos: [
+            `${coefLey.detalle ?? ''} Con el coeficiente de la jubilación por causa no imputable, ${pct(coefLey.valor)}, la pensión sería ${eurosMes(reglaLey.valor)}.`.trim(),
+            `Con el de la voluntaria, ${pct(coefCuadros.valor)} sobre la pensión máxima, es ${eurosMes(conCuadros.valor)}. Se aplica la mayor.`,
+          ],
+          articulo: `arts. 207.2 y 210.4 TRLGSS; ${conCuadros.articulo}`,
+        },
+      ];
+    }
+    const coef = coefLey ?? coefCuadros;
     const salvaguarda = paso(pasos, 'salvaguarda-dt34');
     const tope = paso(pasos, 'tope-trimestres');
     const vistas: PasoVista[] = [];
@@ -512,7 +535,11 @@ function pasoLimites(
   const minimos = paso(pasos, 'complemento-minimos');
   const brecha = paso(pasos, 'complemento-brecha');
   const sobreLimite = paso(pasos, 'coeficiente-sobre-limite');
-  if (sobreLimite) {
+  if (paso(pasos, 'cuadros-voluntaria-en-involuntaria')) {
+    parrafos.push(
+      'La pensión calculada supera el límite máximo: el coeficiente reductor de la jubilación voluntaria se aplica sobre ese límite.',
+    );
+  } else if (sobreLimite) {
     parrafos.push(
       'La pensión calculada supera el límite máximo: en la jubilación anticipada voluntaria el coeficiente reductor se aplica sobre ese límite.',
     );

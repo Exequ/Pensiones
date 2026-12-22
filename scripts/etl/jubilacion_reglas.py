@@ -280,6 +280,29 @@ datos += [
        'de manera que la pensión reconocida no resulte en ningún caso inferior a la que habría correspondido con la aplicación de las normas vigentes en 2021',
        'DT 34.ª.1 TRLGSS', 'Con la lectura B, por defecto desde el 22-12-2026, la pensión con esas normas se calcula también con la pensión máxima de ese año (`pension-maxima`).'),
 ]
+# Fase RA7: los cuadros de la DT 34.ª.2 en la anticipada involuntaria (criterio de gestión 4/2024 del INSS, punto 3).
+# El texto está en data-raw/ra7/ (origen y huellas en su LEEME); la cita se comprueba contra él.
+CRITERIO_4_2024 = {'title': 'Criterio de gestión 4/2024, de 4 de marzo de 2024, sobre la aplicación de la disposición transitoria trigésima cuarta del texto refundido de la Ley General de la Seguridad Social',
+                   'publisher': 'Instituto Nacional de la Seguridad Social (INSS)', 'url': 'https://www.seg-social.es/descarga/100155'}
+with open(f'{REPO}/data-raw/ra7/inss-criterio-gestion-4-2024.txt', encoding='utf-8') as f:
+    TXT_CRITERIO = norm(f.read())
+
+
+def mk_criterio(id_, valor, unidad, notas):
+    cita = 'siempre que se acredite la carencia de 35 años y se anticipe la jubilación entre 1 y 24 meses'
+    if cita not in TXT_CRITERIO:
+        raise SystemExit(f'CITA NO ENCONTRADA ({id_}) en el criterio de gestión 4/2024')
+    return {'id': id_, 'value': valor, 'unit': unidad, 'period': '2024', 'source': CRITERIO_4_2024, 'fetchedAt': '2026-12-22',
+            'confidence': 'alta', 'notes': notas, 'quote': cita, 'location': 'punto 3, último párrafo'}
+
+
+NOTA_CRITERIO = 'Es un criterio de gestión, no una regla de la ley: la DT 34.ª.2 y el art. 210.3, párrafo 2.º, TRLGSS solo se refieren a la anticipada voluntaria. Fundamento de la lectura `jubilacion.cuadrosVoluntariaEnInvoluntaria`.'
+datos += [
+    mk_criterio('involuntaria-cuadros-voluntaria-cotizacion-meses', 420, 'meses cotizados exigidos para aplicar a la involuntaria los cuadros de la DT 34.ª.2 si dan más pensión',
+                'Treinta y cinco años = 420 meses. ' + NOTA_CRITERIO),
+    mk_criterio('involuntaria-cuadros-voluntaria-anticipo-maximo-meses', 24, 'meses de anticipación como máximo para aplicar a la involuntaria los cuadros de la DT 34.ª.2 si dan más pensión',
+                NOTA_CRITERIO),
+]
 fusionar('parametros', 'jubilacion-anticipada-reglas', datos,
          'Requisitos numéricos de las jubilaciones anticipadas y de la jubilación parcial (arts. 207, 208, 210.4 y 215 TRLGSS)',
          'Meses máximos de anticipación, cotización efectiva exigida, demanda de empleo, tope de pensión por trimestre y condiciones de la jubilación parcial (incluido el margen de reducción del primer año). Anticipadas: redacción de la Ley 21/2021 (desde 2022). Parcial: redacción vigente desde 01/04/2025.')

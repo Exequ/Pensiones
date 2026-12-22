@@ -21,7 +21,13 @@ function por(
   carrera: PeriodoCarrera[],
   nacimiento: string,
   fecha: string,
-  modalidad: 'ordinaria' | 'demorada' | 'anticipada-voluntaria' | 'parcial' | 'activa',
+  modalidad:
+    | 'ordinaria'
+    | 'demorada'
+    | 'anticipada-voluntaria'
+    | 'anticipada-involuntaria'
+    | 'parcial'
+    | 'activa',
   lecturas: Partial<LecturasAbiertas>,
   extra: OpcionesJubilacion = {},
 ): ResultadoJubilacion {
@@ -178,6 +184,20 @@ fila(
   'suelo con la pensión máxima actualizada (A)',
   th({}),
   th({ salvaguardaDT34: 'A' }),
+  'pensionMensual',
+);
+
+// (a) DT 34.ª.2 en la involuntaria (criterio de gestión 4/2024): 36 años y 8 meses cotizados y una
+// pensión algo mayor que la máxima. Con las bases topadas gana la regla de la ley y nada cambia.
+const algoMasDeLaMaxima = [{ desde: '1989-11', hasta: '2026-06', baseMensual: 3300 }];
+const involuntaria2026 = (l: Partial<LecturasAbiertas>) =>
+  por(algoMasDeLaMaxima, '1961-09-01', '2026-07-01', 'anticipada-involuntaria', l);
+fila(
+  '(a) DT 34.ª, cuadros en la involuntaria',
+  'bases de 3.300 €, 24 meses de anticipo, 2026',
+  'solo el art. 207.2 y el tope del art. 210.4',
+  involuntaria2026({}),
+  involuntaria2026({ cuadrosVoluntariaEnInvoluntaria: 'solo-art-207' }),
   'pensionMensual',
 );
 

@@ -24,6 +24,7 @@ describe('valores por defecto = lecturas ya reflejadas en /data', () => {
       fraccionDemora: 'desde-segundo-anio',
       maximaDesde2051: 'incremento-acumulado',
       salvaguardaDT34: 'B',
+      cuadrosVoluntariaEnInvoluntaria: 'mas-favorable',
       maximaEnParcial: 'antes-de-reducir',
       minimaParcial: 'siempre-mayores-de-65',
       baseActiva: 'con-complemento-demora',
