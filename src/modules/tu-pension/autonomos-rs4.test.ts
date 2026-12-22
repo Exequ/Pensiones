@@ -128,7 +128,7 @@ describe('Autónomos: resultado', () => {
     const r = modelo(f);
     // Dos años de demora, el ocho por ciento. (La cifra del caso, 1.039,90 €, la fija el test del motor.)
     expect(r.modelo.cifras.find((c) => c.etiqueta.startsWith('Porcentaje'))?.valor).toBe(
-      '108,00 %',
+      '108,00\u00a0%',
     );
     const carrera = r.modelo.pasos.find((p) => p.id === 'carrera');
     expect(carrera?.parrafos[1]).toContain('2 años en alta sin obligación de cotizar');

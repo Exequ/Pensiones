@@ -34,7 +34,7 @@ const TERMINOS: readonly { readonly termino: string; readonly texto: string }[] 
   {
     termino: 'Laguna',
     texto:
-      'Mes del periodo de cálculo en el que no había obligación de cotizar. La norma lo completa con una parte de la base mínima.',
+      'Mes del periodo de cálculo en el que no había obligación de cotizar. En el Régimen General, la norma lo completa con una parte de la base mínima.',
   },
   {
     termino: 'Pensión máxima',

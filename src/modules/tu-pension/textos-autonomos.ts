@@ -9,10 +9,11 @@ export const TEXTOS_AUTONOMOS = {
   regimenAyudaGeneral: 'Para quien ha cotizado toda su carrera por cuenta ajena.',
   regimenAyudaAutonomos:
     'Para quien ha cotizado toda su carrera en el Régimen Especial de Trabajadores Autónomos (RETA): los meses sin cotizar no se rellenan y no hay anticipada involuntaria.',
-  ceseMes: 'Último mes de la prestación por cese de actividad (opcional)',
-  ceseAnio: 'Año en que terminó esa prestación (opcional)',
+  ceseMes: 'Fin del cese de actividad: mes (opcional)',
+  ceseAnio: 'Fin del cese de actividad: año (opcional)',
   ceseAyuda:
-    'Solo si la cobraste: los seis meses siguientes sin cotizar entran con la base mínima.',
+    'Solo si cobraste la prestación por cese de actividad: los seis meses siguientes al último de cobro, si no cotizas, entran con la base mínima.',
+  ayudaSexo: 'El cálculo lo usa para el complemento por hijos.',
   ayudaBase:
     'Base mensual por la que cotizas, igual todos los meses; si sale de los límites del régimen, el cálculo la ajusta. El valor inicial es la base media del Régimen General: cámbialo por el tuyo.',
   referenciasIntro:

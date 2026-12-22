@@ -99,7 +99,7 @@ export const ESQUEMAS: readonly Esquema[] = [
         id: 'lagunas',
         titulo: 'Los meses sin cotizar se completan',
         texto: [
-          'Si en el periodo de cálculo hay meses sin obligación de cotizar (lagunas), no cuentan como cero: se completan con una parte de la base mínima de cotización de ese mes. Las primeras mensualidades se completan con un porcentaje mayor de la base mínima y las demás con uno menor. La norma prevé además una integración reforzada para determinadas situaciones.',
+          'En el Régimen General, si en el periodo de cálculo hay meses sin obligación de cotizar (lagunas), no cuentan como cero: se completan con una parte de la base mínima de cotización de ese mes. Las primeras mensualidades se completan con un porcentaje mayor de la base mínima y las demás con uno menor. La norma prevé además una integración reforzada para determinadas situaciones. En el régimen de autónomos esos meses entran con base cero, salvo los que siguen a la prestación por cese de actividad.',
         ],
         normas: [N.a209, N.dt41],
         pasosMotor: ['periodo-calculo'],

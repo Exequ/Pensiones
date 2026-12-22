@@ -56,11 +56,11 @@ test.describe('Calcula tu pensión · autónomos (RS4)', () => {
     await esperarPagina(page);
     const pension = page.locator('.tp-cifras dd').first();
     const sin = await pension.innerText();
-    const mes = page.getByLabel('Último mes de la prestación por cese de actividad (opcional)');
+    const mes = page.getByLabel('Fin del cese de actividad: mes (opcional)');
     await mes.selectOption('4');
     await calcular(page);
     await expect(page.getByRole('alert')).toContainText('cese de actividad');
-    await page.getByLabel('Año en que terminó esa prestación (opcional)').fill('2025');
+    await page.getByLabel('Fin del cese de actividad: año (opcional)').fill('2025');
     await calcular(page);
     await expect(pension).not.toHaveText(sin);
     const enlace = page.getByRole('textbox', { name: 'Enlace a esta simulación' });

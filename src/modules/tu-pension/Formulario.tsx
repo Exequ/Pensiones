@@ -175,7 +175,9 @@ export function Formulario({
                 onCambio({ sexo: v });
               }}
             />
-            <p className="campo-ayuda">{TEXTOS.ayudaSexo}</p>
+            <p className="campo-ayuda">
+              {autonomos ? TEXTOS_AUTONOMOS.ayudaSexo : TEXTOS.ayudaSexo}
+            </p>
             {errores.sexo ? (
               <p className="campo-error" aria-live="polite">
                 <span className="campo-error-prefijo">Error: </span>
