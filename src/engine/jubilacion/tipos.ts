@@ -16,6 +16,9 @@ export type Modalidad =
 
 export type Sexo = 'mujer' | 'hombre';
 
+/** Régimen en que se cotizó y que reconoce la pensión: Régimen General o autónomos (RETA). */
+export type Regimen = 'general' | 'autonomos';
+
 /**
  * Periodo de cotización. Los meses (`AAAA-MM`) son inclusivos. Se da una sola forma de base:
  * una base mensual constante, una base mensual por año o una base por mes. Los meses sin
@@ -122,6 +125,18 @@ export interface LecturasAbiertas {
    * del importe «resultante en el reconocimiento inicial en los términos establecidos en el artículo 210».
    */
   readonly baseActiva: 'con-complemento-demora' | 'sin-complemento-demora';
+  /**
+   * Autónomos (arts. 311 y 320.2 TRLGSS): los meses en alta exentos de cotizar desde la edad ordinaria
+   * cuentan como cotizados para el porcentaje, el periodo mínimo y el complemento por demora
+   * (`cotizados`), o solo dan base para la base reguladora (`solo-base-reguladora`).
+   */
+  readonly mesesExentosAutonomos: 'cotizados' | 'solo-base-reguladora';
+  /**
+   * Autónomos (art. 322, párrafo 2.º, TRLGSS): los meses sin cotizar tras un cese de actividad anteriores a
+   * la primera tabla general se integran con la base mínima del régimen de ese mes
+   * (`minima-del-regimen`) o no se integran (`sin-integrar`).
+   */
+  readonly lagunasCeseSinTablaGeneral: 'minima-del-regimen' | 'sin-integrar';
 }
 
 export const LECTURAS_POR_DEFECTO: LecturasAbiertas =
@@ -141,6 +156,13 @@ export interface Escenario {
 export type OpcionDemora = 'porcentaje' | 'tanto-alzado' | 'mixta';
 
 export interface OpcionesJubilacion {
+  /** Por defecto, `general`. Con `autonomos` se aplican las reglas propias del RETA (`autonomos.ts`). */
+  readonly regimen?: Regimen;
+  /**
+   * Autónomos: último mes (`AAAA-MM`) de cada prestación por cese de actividad ya extinguida. Los meses sin
+   * cotizar de los seis siguientes se integran (art. 322, párrafo 2.º, TRLGSS).
+   */
+  readonly finesCeseActividad?: readonly string[];
   readonly sexo?: Sexo;
   readonly escenario?: Escenario;
   readonly lecturas?: Partial<LecturasAbiertas>;

@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<response>
+  <status>
+    <code>200</code>
+    <text>ok</text>
+  </status>
+  <data>
+    <bloque id="a322" tipo="precepto" titulo="Artículo 322">
+      <version id_norma="BOE-A-2015-11724" fecha_publicacion="20151031" fecha_vigencia="20160102">
+        <p class="articulo">Artículo 322. Cuantía de la pensión de jubilación.</p>
+        <p class="parrafo">La cuantía de la pensión de jubilación en este régimen especial se determinará aplicando a la base reguladora el porcentaje procedente de acuerdo con la escala establecida para el Régimen General, en función exclusivamente de los años de cotización efectiva del beneficiario.</p>
+      </version>
+      <version id_norma="BOE-A-2023-6967" fecha_publicacion="20230317" fecha_vigencia="20260101">
+        <p class="articulo">Artículo 322. Cuantía de la pensión de jubilación.</p>
+        <p class="parrafo">La cuantía de la pensión de jubilación en este régimen especial se determinará aplicando a la base reguladora el porcentaje procedente de acuerdo con la escala establecida para el Régimen General, en función exclusivamente de los años de cotización efectiva del beneficiario.</p>
+        <p class="parrafo">En los supuestos en que en el período que haya de tomarse para el cálculo de la base reguladora aparecieran, con posterioridad a la extinción de la prestación económica por cese de actividad, períodos durante los cuales no hubiese existido obligación de cotizar, se integrarán las lagunas de cotización de los siguientes seis meses de cada uno de dichos períodos con la base mínima de la tabla general de este régimen especial.</p>
+        <blockquote caduca="20260101" class="soloTexto">
+          <p class="parrafo">Téngase en cuenta que esta actualización, establecida por el art. único.28 del Real Decreto-ley 2/2023, de 16 de marzo, <a class="refPost">Ref. BOE-A-2023-6967#au</a>, entra en vigor el 1 de enero de 2026, según establece su disposición final 10.</p>
+          <p class="cita_con_pleca">Redacción anterior:</p>
+          <p class="parrafo">"La cuantía de la pensión de jubilación en este régimen especial se determinará aplicando a la base reguladora el porcentaje procedente de acuerdo con la escala establecida para el Régimen General, en función exclusivamente de los años de cotización efectiva del beneficiario."</p>
+        </blockquote>
+        <blockquote>
+          <p class="nota_pie">Se modifica por el art. único.28 del Real Decreto-ley 2/2023, de 16 de marzo. <a class="refPost">Ref. BOE-A-2023-6967#au</a></p>
+          <p class="nota_pie_2">Esta modificación entra en vigor el 1 de enero de 2026, según establece la disposición final 10 del citado Real Decreto-ley. <a class="refPost">Ref. BOE-A-2023-6967#df-10</a></p>
+        </blockquote>
+      </version>
+    </bloque>
+  </data>
+</response>

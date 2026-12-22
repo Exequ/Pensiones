@@ -27,6 +27,8 @@ describe('valores por defecto = lecturas ya reflejadas en /data', () => {
       maximaEnParcial: 'antes-de-reducir',
       minimaParcial: 'segun-edad',
       baseActiva: 'con-complemento-demora',
+      mesesExentosAutonomos: 'cotizados',
+      lagunasCeseSinTablaGeneral: 'minima-del-regimen',
     });
   });
 

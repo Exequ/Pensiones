@@ -1,0 +1,257 @@
+{
+  "tipo": "datos",
+  "id": "reta-jubilacion-reglas",
+  "title": "Reglas propias de la jubilación de los autónomos (RETA)",
+  "description": "Exención de cotizar desde la edad de jubilación y bases de esos meses (arts. 311 y 320 TRLGSS), lagunas tras el cese de actividad (art. 322), artículos del Régimen General que se aplican o no (art. 318.d) y garantía transitoria de bases del RDL 13/2022. Periodo = año desde el que rige cada regla.",
+  "data": [
+    {
+      "id": "exencion-2016-edad-a-meses",
+      "value": 780,
+      "unit": "meses de edad (exención de cotizar antes de 2022, supuesto a)",
+      "period": "2016",
+      "source": {
+        "title": "Real Decreto Legislativo 8/2015, texto refundido de la Ley General de la Seguridad Social (texto consolidado, última actualización publicada el 21/10/2026)",
+        "publisher": "Boletín Oficial del Estado (BOE)",
+        "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2015-11724",
+        "docId": "BOE-A-2015-11724"
+      },
+      "fetchedAt": "2026-12-22",
+      "confidence": "alta",
+      "notes": "Conversión: 65 años = 780 meses.",
+      "quote": "a) Sesenta y cinco años de edad y treinta y ocho años y seis meses de cotización.",
+      "location": "art. 311.1.a) TRLGSS (redacción de 2-1-2016 a 31-12-2021)"
+    },
+    {
+      "id": "exencion-2016-cotizacion-a-meses",
+      "value": 462,
+      "unit": "meses cotizados (exención de cotizar antes de 2022, supuesto a)",
+      "period": "2016",
+      "source": {
+        "title": "Real Decreto Legislativo 8/2015, texto refundido de la Ley General de la Seguridad Social (texto consolidado, última actualización publicada el 21/10/2026)",
+        "publisher": "Boletín Oficial del Estado (BOE)",
+        "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2015-11724",
+        "docId": "BOE-A-2015-11724"
+      },
+      "fetchedAt": "2026-12-22",
+      "confidence": "alta",
+      "notes": "Conversión: 38 años y 6 meses = 462 meses.",
+      "quote": "a) Sesenta y cinco años de edad y treinta y ocho años y seis meses de cotización.",
+      "location": "art. 311.1.a) TRLGSS (redacción de 2-1-2016 a 31-12-2021)"
+    },
+    {
+      "id": "exencion-2016-edad-b-meses",
+      "value": 804,
+      "unit": "meses de edad (exención de cotizar antes de 2022, supuesto b)",
+      "period": "2016",
+      "source": {
+        "title": "Real Decreto Legislativo 8/2015, texto refundido de la Ley General de la Seguridad Social (texto consolidado, última actualización publicada el 21/10/2026)",
+        "publisher": "Boletín Oficial del Estado (BOE)",
+        "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2015-11724",
+        "docId": "BOE-A-2015-11724"
+      },
+      "fetchedAt": "2026-12-22",
+      "confidence": "alta",
+      "notes": "Conversión: 67 años = 804 meses.",
+      "quote": "b) Sesenta y siete años de edad y treinta y siete años de cotización.",
+      "location": "art. 311.1.b) TRLGSS (redacción de 2-1-2016 a 31-12-2021)"
+    },
+    {
+      "id": "exencion-2016-cotizacion-b-meses",
+      "value": 444,
+      "unit": "meses cotizados (exención de cotizar antes de 2022, supuesto b)",
+      "period": "2016",
+      "source": {
+        "title": "Real Decreto Legislativo 8/2015, texto refundido de la Ley General de la Seguridad Social (texto consolidado, última actualización publicada el 21/10/2026)",
+        "publisher": "Boletín Oficial del Estado (BOE)",
+        "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2015-11724",
+        "docId": "BOE-A-2015-11724"
+      },
+      "fetchedAt": "2026-12-22",
+      "confidence": "alta",
+      "notes": "Conversión: 37 años = 444 meses.",
+      "quote": "b) Sesenta y siete años de edad y treinta y siete años de cotización.",
+      "location": "art. 311.1.b) TRLGSS (redacción de 2-1-2016 a 31-12-2021)"
+    },
+    {
+      "id": "exencion-edad-ordinaria-desde-anio",
+      "value": 2022,
+      "unit": "año desde el que la exención de cotizar empieza con la edad ordinaria de jubilación de cada persona",
+      "period": "2022",
+      "source": {
+        "title": "Real Decreto Legislativo 8/2015, texto refundido de la Ley General de la Seguridad Social (texto consolidado, última actualización publicada el 21/10/2026)",
+        "publisher": "Boletín Oficial del Estado (BOE)",
+        "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2015-11724",
+        "docId": "BOE-A-2015-11724"
+      },
+      "fetchedAt": "2026-12-22",
+      "confidence": "alta",
+      "quote": "quedarán exentos de cotizar a la Seguridad Social, salvo, por incapacidad temporal y por contingencias profesionales, una vez hayan alcanzado la edad de acceso a la pensión de jubilación que en cada caso resulte de aplicación según lo establecido en el artículo 205.1.a)",
+      "location": "art. 311 TRLGSS (redacción de la Ley 21/2021, en vigor desde el 1-1-2022)"
+    },
+    {
+      "id": "lagunas-sin-integrar",
+      "value": 1,
+      "unit": "indicador (1 = los meses sin cotización no se rellenan con la base mínima)",
+      "period": "2022",
+      "source": {
+        "title": "Real Decreto Legislativo 8/2015, texto refundido de la Ley General de la Seguridad Social (texto consolidado, última actualización publicada el 21/10/2026)",
+        "publisher": "Boletín Oficial del Estado (BOE)",
+        "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2015-11724",
+        "docId": "BOE-A-2015-11724"
+      },
+      "fetchedAt": "2026-12-22",
+      "confidence": "alta",
+      "notes": "El artículo 209.1.b), la integración de lagunas del Régimen General, queda excluido.",
+      "quote": "209, excepto la letra b) del apartado 1",
+      "location": "art. 318.d) TRLGSS"
+    },
+    {
+      "id": "anticipada-involuntaria-aplicable",
+      "value": 0,
+      "unit": "indicador (0 = el artículo 207 no se aplica a este régimen)",
+      "period": "2022",
+      "source": {
+        "title": "Real Decreto Legislativo 8/2015, texto refundido de la Ley General de la Seguridad Social (texto consolidado, última actualización publicada el 21/10/2026)",
+        "publisher": "Boletín Oficial del Estado (BOE)",
+        "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2015-11724",
+        "docId": "BOE-A-2015-11724"
+      },
+      "fetchedAt": "2026-12-22",
+      "confidence": "alta",
+      "notes": "La lista de artículos aplicables incluye el 208 (anticipada voluntaria) y no el 207 (anticipada por causa no imputable).",
+      "quote": "En materia de jubilación, lo dispuesto en los artículos 205; 206 y 206 bis; 208; 209, excepto la letra b) del apartado 1; 210; 213, 214, 249 quater y la disposición transitoria trigésima cuarta",
+      "location": "art. 318.d) TRLGSS"
+    },
+    {
+      "id": "parcial-desarrollada",
+      "value": 0,
+      "unit": "indicador (0 = la jubilación parcial depende de un desarrollo reglamentario)",
+      "period": "2022",
+      "source": {
+        "title": "Real Decreto Legislativo 8/2015, texto refundido de la Ley General de la Seguridad Social (texto consolidado, última actualización publicada el 21/10/2026)",
+        "publisher": "Boletín Oficial del Estado (BOE)",
+        "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2015-11724",
+        "docId": "BOE-A-2015-11724"
+      },
+      "fetchedAt": "2026-12-22",
+      "confidence": "alta",
+      "quote": "Lo dispuesto en el artículo 215 será de aplicación en los términos y condiciones que se establezcan reglamentariamente.",
+      "location": "art. 318.d) TRLGSS"
+    },
+    {
+      "id": "bases-exentas-promedio-anio-anterior",
+      "value": 1,
+      "unit": "indicador (1 = la base de los meses exentos es el promedio de las del año natural anterior más la variación media del IPC de ese año)",
+      "period": "2023",
+      "source": {
+        "title": "Real Decreto Legislativo 8/2015, texto refundido de la Ley General de la Seguridad Social (texto consolidado, última actualización publicada el 21/10/2026)",
+        "publisher": "Boletín Oficial del Estado (BOE)",
+        "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2015-11724",
+        "docId": "BOE-A-2015-11724"
+      },
+      "fetchedAt": "2026-12-22",
+      "confidence": "alta",
+      "notes": "Antes de 2023 el suelo era la base mínima del régimen (redacción de 2-1-2016 a 31-12-2022).",
+      "quote": "las bases de cotización correspondientes a las mensualidades de cada ejercicio económico exentas de cotización serán equivalentes al resultado de incrementar, el promedio de las bases de cotización del año natural inmediatamente anterior en el porcentaje de variación media conocida del Índice de Precios de Consumo en el último año indicado, sin que las bases así calculadas puedan ser inferiores a la cuantía de la base mínima de cotización del tramo 1 de la tabla general de bases",
+      "location": "art. 320.2 TRLGSS"
+    },
+    {
+      "id": "garantia-rdl13-base",
+      "value": 960,
+      "unit": "euros/mes (base garantizada a efectos de pensión en 2023 y 2024 con ingresos en la tabla reducida)",
+      "period": "2023",
+      "source": {
+        "title": "Real Decreto-ley 13/2022, de 26 de julio, por el que se establece un nuevo sistema de cotización para los trabajadores por cuenta propia o autónomos y se mejora la protección por cese de actividad.",
+        "publisher": "Boletín Oficial del Estado (BOE)",
+        "url": "https://www.boe.es/buscar/doc.php?id=BOE-A-2022-12482",
+        "docId": "BOE-A-2022-12482"
+      },
+      "fetchedAt": "2026-12-22",
+      "confidence": "alta",
+      "notes": "Autónomos en alta a 31-12-2022 con ingresos de 2023 y 2024 dentro de los tramos de la tabla reducida.",
+      "quote": "se les aplicará durante seis meses en cada uno de estos ejercicios de una base mínima de cotización de 960 euros a efectos del cálculo de las pensiones del sistema",
+      "location": "Disposición transitoria cuarta"
+    },
+    {
+      "id": "garantia-rdl13-meses",
+      "value": 6,
+      "unit": "meses de cada año (2023 y 2024) con la base garantizada",
+      "period": "2023",
+      "source": {
+        "title": "Real Decreto-ley 13/2022, de 26 de julio, por el que se establece un nuevo sistema de cotización para los trabajadores por cuenta propia o autónomos y se mejora la protección por cese de actividad.",
+        "publisher": "Boletín Oficial del Estado (BOE)",
+        "url": "https://www.boe.es/buscar/doc.php?id=BOE-A-2022-12482",
+        "docId": "BOE-A-2022-12482"
+      },
+      "fetchedAt": "2026-12-22",
+      "confidence": "alta",
+      "quote": "se les aplicará durante seis meses en cada uno de estos ejercicios de una base mínima de cotización de 960 euros a efectos del cálculo de las pensiones del sistema",
+      "location": "Disposición transitoria cuarta"
+    },
+    {
+      "id": "integracion-reforzada-aplicable",
+      "value": 0,
+      "unit": "indicador (0 = la integración reforzada de la DT 41.ª no alcanza a este régimen)",
+      "period": "2026",
+      "source": {
+        "title": "Real Decreto Legislativo 8/2015, texto refundido de la Ley General de la Seguridad Social (texto consolidado, última actualización publicada el 21/10/2026)",
+        "publisher": "Boletín Oficial del Estado (BOE)",
+        "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2015-11724",
+        "docId": "BOE-A-2015-11724"
+      },
+      "fetchedAt": "2026-12-22",
+      "confidence": "alta",
+      "quote": "para el cálculo de la pensión de jubilación de las mujeres trabajadoras por cuenta ajena a las que sea de aplicación la integración de períodos sin obligación de cotizar",
+      "location": "DT 41.ª TRLGSS"
+    },
+    {
+      "id": "cese-lagunas-desde-anio",
+      "value": 2026,
+      "unit": "año de la jubilación desde el que se integran lagunas tras la prestación por cese de actividad",
+      "period": "2026",
+      "source": {
+        "title": "Real Decreto Legislativo 8/2015, texto refundido de la Ley General de la Seguridad Social (texto consolidado, última actualización publicada el 21/10/2026)",
+        "publisher": "Boletín Oficial del Estado (BOE)",
+        "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2015-11724",
+        "docId": "BOE-A-2015-11724"
+      },
+      "fetchedAt": "2026-12-22",
+      "confidence": "alta",
+      "quote": "con posterioridad a la extinción de la prestación económica por cese de actividad, períodos durante los cuales no hubiese existido obligación de cotizar",
+      "location": "art. 322, párrafo 2.º, TRLGSS (redacción del RDL 2/2023, en vigor desde el 1-1-2026)"
+    },
+    {
+      "id": "cese-lagunas-meses",
+      "value": 6,
+      "unit": "meses que se integran tras la extinción de la prestación por cese de actividad",
+      "period": "2026",
+      "source": {
+        "title": "Real Decreto Legislativo 8/2015, texto refundido de la Ley General de la Seguridad Social (texto consolidado, última actualización publicada el 21/10/2026)",
+        "publisher": "Boletín Oficial del Estado (BOE)",
+        "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2015-11724",
+        "docId": "BOE-A-2015-11724"
+      },
+      "fetchedAt": "2026-12-22",
+      "confidence": "alta",
+      "quote": "se integrarán las lagunas de cotización de los siguientes seis meses de cada uno de dichos períodos con la base mínima de la tabla general de este régimen especial",
+      "location": "art. 322, párrafo 2.º, TRLGSS"
+    },
+    {
+      "id": "cese-lagunas-pct",
+      "value": 100,
+      "unit": "% de la base mínima de la tabla general con que se integran",
+      "period": "2026",
+      "source": {
+        "title": "Real Decreto Legislativo 8/2015, texto refundido de la Ley General de la Seguridad Social (texto consolidado, última actualización publicada el 21/10/2026)",
+        "publisher": "Boletín Oficial del Estado (BOE)",
+        "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2015-11724",
+        "docId": "BOE-A-2015-11724"
+      },
+      "fetchedAt": "2026-12-22",
+      "confidence": "alta",
+      "notes": "La norma no aplica reducción: el 100 % de esa base.",
+      "quote": "con la base mínima de la tabla general de este régimen especial",
+      "location": "art. 322, párrafo 2.º, TRLGSS"
+    }
+  ]
+}

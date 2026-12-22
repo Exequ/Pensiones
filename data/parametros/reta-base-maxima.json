@@ -1,0 +1,637 @@
+{
+  "tipo": "datos",
+  "id": "reta-base-maxima",
+  "title": "Base máxima de cotización de los autónomos (RETA), 1992-2026",
+  "description": "Base máxima mensual del Régimen Especial de Trabajadores Autónomos desde el mes que indica cada identificador (AAAA-MM).",
+  "data": [
+    {
+      "id": "1992-01",
+      "value": 1931.77,
+      "unit": "euros/mes",
+      "period": "1992",
+      "source": {
+        "title": "Orden de 16 de enero de 1992 por la que se desarrollan las normas de cotización a la Seguridad Social, desempleo, fondo de garantía salarial y formación profesional, contenidas en la Ley 31/1991, de 30 de diciembre, de Presupuestos Generales del Estado para 1992.",
+        "publisher": "Boletín Oficial del Estado (BOE)",
+        "url": "https://www.boe.es/buscar/doc.php?id=BOE-A-1992-1212",
+        "docId": "BOE-A-1992-1212"
+      },
+      "fetchedAt": "2026-12-22",
+      "confidence": "alta",
+      "notes": "Rige desde 1992-01. Valor legal: 321.420 pesetas/mes, convertido a euros con 166,386 pesetas por euro.",
+      "quote": "Base máxima de cotización: 321.420 pesetas mensuales.",
+      "location": "Artículo 11"
+    },
+    {
+      "id": "1993-01",
+      "value": 2032.2,
+      "unit": "euros/mes",
+      "period": "1993",
+      "source": {
+        "title": "Orden de 18 de enero de 1993 por la que se desarrollan las normas de cotización a la Seguridad Social, Desempleo, Fondo de Garantía Salarial y Formación Profesional, contenidas en la Ley 39/1992, de 29 de diciembre, de Presupuestos Generales del Estado para 1993.",
+        "publisher": "Boletín Oficial del Estado (BOE)",
+        "url": "https://www.boe.es/buscar/doc.php?id=BOE-A-1993-1381",
+        "docId": "BOE-A-1993-1381"
+      },
+      "fetchedAt": "2026-12-22",
+      "confidence": "alta",
+      "notes": "Rige desde 1993-01. Valor legal: 338.130 pesetas/mes, convertido a euros con 166,386 pesetas por euro.",
+      "quote": "Base máxima de cotización: 338.130 pesetas mensuales.",
+      "location": "Artículo 11"
+    },
+    {
+      "id": "1994-01",
+      "value": 2103.24,
+      "unit": "euros/mes",
+      "period": "1994",
+      "source": {
+        "title": "Orden de 19 de enero de 1994 por la que se desarrollan las normas de cotización a la Seguridad Social, Desempleo, Fondo de Garantía Salarial y Formación Profesional, contenidas en la ley 21/1993, de 29 de diciembre, de Presupuestos Generales del Estado para 1994.",
+        "publisher": "Boletín Oficial del Estado (BOE)",
+        "url": "https://www.boe.es/buscar/doc.php?id=BOE-A-1994-1413",
+        "docId": "BOE-A-1994-1413"
+      },
+      "fetchedAt": "2026-12-22",
+      "confidence": "alta",
+      "notes": "Rige desde 1994-01. Valor legal: 349.950 pesetas/mes, convertido a euros con 166,386 pesetas por euro.",
+      "quote": "Base máxima de cotización: 349.950 pesetas mensuales.",
+      "location": "Artículo 11"
+    },
+    {
+      "id": "1995-01",
+      "value": 2176.81,
+      "unit": "euros/mes",
+      "period": "1995",
+      "source": {
+        "title": "Orden de 18 de enero de 1995 por la que se desarrollan las normas de cotización a la Seguridad Social, Desempleo, Fondo de Garantía Salarial y Formación Profesional, contenidas en la Ley 41/1994, de 30 de diciembre, de Presupuestos Generales del Estado para 1995.",
+        "publisher": "Boletín Oficial del Estado (BOE)",
+        "url": "https://www.boe.es/buscar/doc.php?id=BOE-A-1995-1739",
+        "docId": "BOE-A-1995-1739"
+      },
+      "fetchedAt": "2026-12-22",
+      "confidence": "alta",
+      "notes": "Rige desde 1995-01. Valor legal: 362.190 pesetas/mes, convertido a euros con 166,386 pesetas por euro.",
+      "quote": "Base máxima de cotización: 362.190 pesetas mensuales.",
+      "location": "Artículo 11"
+    },
+    {
+      "id": "1996-01",
+      "value": 2253.07,
+      "unit": "euros/mes",
+      "period": "1996",
+      "source": {
+        "title": "Orden de 11 de enero de 1996 sobre cotización a la Seguridad Social, desempleo, Fondo de Garantía Salarial y Formación Profesional para 1996.",
+        "publisher": "Boletín Oficial del Estado (BOE)",
+        "url": "https://www.boe.es/buscar/doc.php?id=BOE-A-1996-906",
+        "docId": "BOE-A-1996-906"
+      },
+      "fetchedAt": "2026-12-22",
+      "confidence": "alta",
+      "notes": "Rige desde 1996-01. Valor legal: 374.880 pesetas/mes, convertido a euros con 166,386 pesetas por euro.",
+      "quote": "Base máxima de cotización: 374.880 peseta mensuales.",
+      "location": "Artículo 5"
+    },
+    {
+      "id": "1997-01",
+      "value": 2311.67,
+      "unit": "euros/mes",
+      "period": "1997",
+      "source": {
+        "title": "Orden de 27 de enero de 1997 por la que se desarrollan las normas de cotización a la Seguridad Social, desempleo, Fondo de Garantía Salarial y Formación Profesional, contenidas en la Ley 12/1996, de 30 de diciembre, de Presupuestos Generales del Estado para 1997.",
+        "publisher": "Boletín Oficial del Estado (BOE)",
+        "url": "https://www.boe.es/buscar/doc.php?id=BOE-A-1997-1701",
+        "docId": "BOE-A-1997-1701"
+      },
+      "fetchedAt": "2026-12-22",
+      "confidence": "alta",
+      "notes": "Rige desde 1997-01. Valor legal: 384.630 pesetas/mes, convertido a euros con 166,386 pesetas por euro.",
+      "quote": "Base máxima de cotización: 384.630 pesetas mensuales.",
+      "location": "Artículo 11"
+    },
+    {
+      "id": "1998-01",
+      "value": 2360.17,
+      "unit": "euros/mes",
+      "period": "1998",
+      "source": {
+        "title": "Orden de 26 de enero de 1998 por la que se desarrollan las normas de cotización a la Seguridad Social, Desempleo, Fondo de Garantía Salarial y Formación Profesional, contenidas en la Ley 65/1997, de 30 de diciembre, de Presupuestos Generales del Estado para 1998.",
+        "publisher": "Boletín Oficial del Estado (BOE)",
+        "url": "https://www.boe.es/buscar/doc.php?id=BOE-A-1998-1806",
+        "docId": "BOE-A-1998-1806"
+      },
+      "fetchedAt": "2026-12-22",
+      "confidence": "alta",
+      "notes": "Rige desde 1998-01. Valor legal: 392.700 pesetas/mes, convertido a euros con 166,386 pesetas por euro.",
+      "quote": "Base máxima de cotización: 392.700 pesetas mensuales.",
+      "location": "Artículo 14"
+    },
+    {
+      "id": "1999-01",
+      "value": 2402.73,
+      "unit": "euros/mes",
+      "period": "1999",
+      "source": {
+        "title": "Orden de 15 de enero de 1999 por la que se desarrollan las normas de cotización a la Seguridad Social, Desempleo, Fondo de Garantía Salarial y Formación Profesional, contenidas en la Ley 49/1998, de 30 de diciembre, de Presupuestos Generales del Estado para 1999.",
+        "publisher": "Boletín Oficial del Estado (BOE)",
+        "url": "https://www.boe.es/buscar/doc.php?id=BOE-A-1999-1132",
+        "docId": "BOE-A-1999-1132"
+      },
+      "fetchedAt": "2026-12-22",
+      "confidence": "alta",
+      "notes": "Rige desde 1999-01. Valor legal: 399.780 pesetas/mes, convertido a euros con 166,386 pesetas por euro.",
+      "quote": "Base máxima de cotización: 399.780 pesetas mensuales.",
+      "location": "Artículo 14"
+    },
+    {
+      "id": "2000-01",
+      "value": 2450.87,
+      "unit": "euros/mes",
+      "period": "2000",
+      "source": {
+        "title": "Orden de 28 de enero de 2000 por la que se desarrollan las normas de cotización a la Seguridad Social, Desempleo, Fondo de Garantía Salarial y Formación Profesional, contenidas en la Ley 54/1999, de 29 de diciembre, de Presupuestos Generales del Estado para el año 2000.",
+        "publisher": "Boletín Oficial del Estado (BOE)",
+        "url": "https://www.boe.es/buscar/doc.php?id=BOE-A-2000-1799",
+        "docId": "BOE-A-2000-1799"
+      },
+      "fetchedAt": "2026-12-22",
+      "confidence": "alta",
+      "notes": "Rige desde 2000-01. Valor legal: 407.790 pesetas/mes, convertido a euros con 166,386 pesetas por euro.",
+      "quote": "Base máxima de cotización: 407.790 pesetas mensuales.",
+      "location": "Artículo 14"
+    },
+    {
+      "id": "2001-01",
+      "value": 2499.91,
+      "unit": "euros/mes",
+      "period": "2001",
+      "source": {
+        "title": "Orden de 29 de enero de 2001 por la que se desarrollan las normas de cotización a la Seguridad Social, Desempleo, Fondo de Garantía Salarial y Formación Profesional, contenidas en la Ley 13/2000, de 28 de diciembre, de Presupuestos Generales del Estado para el año 2001.",
+        "publisher": "Boletín Oficial del Estado (BOE)",
+        "url": "https://www.boe.es/buscar/doc.php?id=BOE-A-2001-2156",
+        "docId": "BOE-A-2001-2156"
+      },
+      "fetchedAt": "2026-12-22",
+      "confidence": "alta",
+      "notes": "Rige desde 2001-01. Valor legal: 415.950 pesetas/mes, convertido a euros con 166,386 pesetas por euro.",
+      "quote": "Base máxima de cotización: 415.950 pesetas mensuales.",
+      "location": "Artículo 14"
+    },
+    {
+      "id": "2002-01",
+      "value": 2574.9,
+      "unit": "euros/mes",
+      "period": "2002",
+      "source": {
+        "title": "Orden TAS/192/2002, de 31 de enero, por la que se desarrollan las normas de cotización a la Seguridad Social, Desempleo, Fondo de Garantía Salarial y Formación Profesional, contenidas en la Ley 23/2001, de 27 de diciembre, de Presupuestos Generales del Estado para el año 2002.",
+        "publisher": "Boletín Oficial del Estado (BOE)",
+        "url": "https://www.boe.es/buscar/doc.php?id=BOE-A-2002-2195",
+        "docId": "BOE-A-2002-2195"
+      },
+      "fetchedAt": "2026-12-22",
+      "confidence": "alta",
+      "notes": "Rige desde 2002-01.",
+      "quote": "Base máxima de cotización: 2.574,90 euros mensuales.",
+      "location": "Artículo 14"
+    },
+    {
+      "id": "2003-01",
+      "value": 2652.0,
+      "unit": "euros/mes",
+      "period": "2003",
+      "source": {
+        "title": "Orden TAS/118/2003, de 31 de enero, por la que se desarrollan las normas de cotización a la Seguridad Social, Desempleo, Fondo de Garantía Salarial y Formación Profesional, contenidas en la Ley 52/2002, de 30 de diciembre, de Presupuestos Generales del Estado para el año 2003.",
+        "publisher": "Boletín Oficial del Estado (BOE)",
+        "url": "https://www.boe.es/buscar/doc.php?id=BOE-A-2003-2099",
+        "docId": "BOE-A-2003-2099"
+      },
+      "fetchedAt": "2026-12-22",
+      "confidence": "alta",
+      "notes": "Rige desde 2003-01.",
+      "quote": "Base máxima de cotización: 2.652,00 euros mensuales.",
+      "location": "Artículo 14"
+    },
+    {
+      "id": "2004-01",
+      "value": 2731.5,
+      "unit": "euros/mes",
+      "period": "2004",
+      "source": {
+        "title": "Orden TAS/368/2004, de 12 de febrero, por la que se desarrollan las normas de cotización a la Seguridad Social, Desempleo, Fondo de Garantía Salarial y Formación Profesional, contenidas en la Ley 61/2003, de 30 de diciembre, de Presupuestos Generales del Estado para el año 2004.",
+        "publisher": "Boletín Oficial del Estado (BOE)",
+        "url": "https://www.boe.es/buscar/doc.php?id=BOE-A-2004-3062",
+        "docId": "BOE-A-2004-3062"
+      },
+      "fetchedAt": "2026-12-22",
+      "confidence": "alta",
+      "notes": "Rige desde 2004-01.",
+      "quote": "Base máxima de cotización: 2.731,50 euros mensuales.",
+      "location": "Artículo 14"
+    },
+    {
+      "id": "2005-01",
+      "value": 2813.4,
+      "unit": "euros/mes",
+      "period": "2005",
+      "source": {
+        "title": "Orden TAS/77/2005, de 18 de enero, por la que se desarrollan las normas de cotización a la Seguridad Social, Desempleo, Fondo de Garantía Salarial y Formación Profesional, contenidas en la Ley 2/2004, de 27 de diciembre, de Presupuestos Generales del Estado para el año 2005.",
+        "publisher": "Boletín Oficial del Estado (BOE)",
+        "url": "https://www.boe.es/buscar/doc.php?id=BOE-A-2005-1412",
+        "docId": "BOE-A-2005-1412"
+      },
+      "fetchedAt": "2026-12-22",
+      "confidence": "alta",
+      "notes": "Rige desde 2005-01.",
+      "quote": "Base máxima de cotización: 2.813,40 euros mensuales.",
+      "location": "Artículo 14"
+    },
+    {
+      "id": "2006-01",
+      "value": 2897.7,
+      "unit": "euros/mes",
+      "period": "2006",
+      "source": {
+        "title": "Orden TAS/29/2006, de 18 de enero, por la que se desarrollan las normas de cotización a la Seguridad Social, Desempleo, Fondo de Garantía Salarial y Formación Profesional, contenidas en la Ley 30/2005, de 29 de diciembre, de Presupuestos Generales del Estado para el año 2006.",
+        "publisher": "Boletín Oficial del Estado (BOE)",
+        "url": "https://www.boe.es/buscar/doc.php?id=BOE-A-2006-842",
+        "docId": "BOE-A-2006-842"
+      },
+      "fetchedAt": "2026-12-22",
+      "confidence": "alta",
+      "notes": "Rige desde 2006-01.",
+      "quote": "Base máxima de cotización 2.897,70 euros mensuales.",
+      "location": "Artículo 14"
+    },
+    {
+      "id": "2007-01",
+      "value": 2996.1,
+      "unit": "euros/mes",
+      "period": "2007",
+      "source": {
+        "title": "Orden TAS/31/2007, de 16 de enero, por la que se desarrollan las normas de cotización a la Seguridad Social, Desempleo, Fondo de Garantía Salarial y Formación Profesional, contenidas en la Ley 42/2006, de 28 de diciembre, de Presupuestos Generales del Estado para el año 2007.",
+        "publisher": "Boletín Oficial del Estado (BOE)",
+        "url": "https://www.boe.es/buscar/doc.php?id=BOE-A-2007-1113",
+        "docId": "BOE-A-2007-1113"
+      },
+      "fetchedAt": "2026-12-22",
+      "confidence": "alta",
+      "notes": "Rige desde 2007-01.",
+      "quote": "Base máxima de cotización: 2.996,10 euros mensuales.",
+      "location": "Artículo 15"
+    },
+    {
+      "id": "2008-01",
+      "value": 3074.1,
+      "unit": "euros/mes",
+      "period": "2008",
+      "source": {
+        "title": "Orden TAS/76/2008, de 22 de enero, por la que se desarrollan las normas de cotización a la Seguridad Social, Desempleo, Fondo de Garantía Salarial y Formación Profesional, contenidas en la Ley 51/2007, de 26 de diciembre, de Presupuestos Generales del Estado para el año 2008.",
+        "publisher": "Boletín Oficial del Estado (BOE)",
+        "url": "https://www.boe.es/buscar/doc.php?id=BOE-A-2008-1466",
+        "docId": "BOE-A-2008-1466"
+      },
+      "fetchedAt": "2026-12-22",
+      "confidence": "alta",
+      "notes": "Rige desde 2008-01.",
+      "quote": "Base máxima de cotización: 3.074,10 euros mensuales.",
+      "location": "Artículo 14"
+    },
+    {
+      "id": "2009-01",
+      "value": 3166.2,
+      "unit": "euros/mes",
+      "period": "2009",
+      "source": {
+        "title": "Orden TIN/41/2009, de 20 de enero, por la que se desarrollan las normas de cotización a la Seguridad Social, Desempleo, Fondo de Garantía Salarial y Formación Profesional, contenidas en la Ley 2/2008, de 23 de diciembre, de Presupuestos Generales del Estado para el año 2009.",
+        "publisher": "Boletín Oficial del Estado (BOE)",
+        "url": "https://www.boe.es/buscar/doc.php?id=BOE-A-2009-1169",
+        "docId": "BOE-A-2009-1169"
+      },
+      "fetchedAt": "2026-12-22",
+      "confidence": "alta",
+      "notes": "Rige desde 2009-01.",
+      "quote": "Base máxima de cotización: 3.166,20 euros mensuales.",
+      "location": "Artículo 14"
+    },
+    {
+      "id": "2010-01",
+      "value": 3198.0,
+      "unit": "euros/mes",
+      "period": "2010",
+      "source": {
+        "title": "Orden TIN/25/2010, de 12 de enero, por la que se desarrollan las normas de cotización a la Seguridad Social, Desempleo, Fondo de Garantía Salarial y Formación Profesional, contenidas en la Ley 26/2009, de 23 de diciembre, de Presupuestos Generales del Estado para el año 2010.",
+        "publisher": "Boletín Oficial del Estado (BOE)",
+        "url": "https://www.boe.es/buscar/doc.php?id=BOE-A-2010-729",
+        "docId": "BOE-A-2010-729"
+      },
+      "fetchedAt": "2026-12-22",
+      "confidence": "alta",
+      "notes": "Rige desde 2010-01.",
+      "quote": "Base máxima de cotización: 3.198,00 euros mensuales.",
+      "location": "Artículo 14"
+    },
+    {
+      "id": "2011-01",
+      "value": 3230.1,
+      "unit": "euros/mes",
+      "period": "2011",
+      "source": {
+        "title": "Orden TIN/41/2011, de 18 de enero, por la que se desarrollan las normas de cotización a la Seguridad Social, Desempleo, Fondo de Garantía Salarial y Formación Profesional, contenidas en la Ley 39/2010, de 22 de diciembre, de Presupuestos Generales del Estado para el año 2011.",
+        "publisher": "Boletín Oficial del Estado (BOE)",
+        "url": "https://www.boe.es/buscar/doc.php?id=BOE-A-2011-1009",
+        "docId": "BOE-A-2011-1009"
+      },
+      "fetchedAt": "2026-12-22",
+      "confidence": "alta",
+      "notes": "Rige desde 2011-01.",
+      "quote": "Base máxima de cotización: 3.230,10 euros mensuales.",
+      "location": "Artículo 14"
+    },
+    {
+      "id": "2012-01",
+      "value": 3262.5,
+      "unit": "euros/mes",
+      "period": "2012",
+      "source": {
+        "title": "Orden ESS/184/2012, de 2 de febrero, por la que se desarrollan las normas legales de cotización a la Seguridad Social, desempleo, protección por cese de actividad, Fondo de Garantía Salarial y formación profesional para el ejercicio 2012.",
+        "publisher": "Boletín Oficial del Estado (BOE)",
+        "url": "https://www.boe.es/buscar/doc.php?id=BOE-A-2012-1791",
+        "docId": "BOE-A-2012-1791"
+      },
+      "fetchedAt": "2026-12-22",
+      "confidence": "alta",
+      "notes": "Rige desde 2012-01.",
+      "quote": "Base máxima de cotización: 3.262,50 euros mensuales.",
+      "location": "Artículo 15"
+    },
+    {
+      "id": "2013-01",
+      "value": 3425.7,
+      "unit": "euros/mes",
+      "period": "2013",
+      "source": {
+        "title": "Orden ESS/56/2013, de 28 de enero, por la que se desarrollan las normas legales de cotización a la Seguridad Social, desempleo, protección por cese de actividad, Fondo de Garantía Salarial y formación profesional, contenidas en la Ley 17/2012, de 27 de diciembre, de Presupuestos Generales del Estado para el año 2013.",
+        "publisher": "Boletín Oficial del Estado (BOE)",
+        "url": "https://www.boe.es/buscar/doc.php?id=BOE-A-2013-835",
+        "docId": "BOE-A-2013-835"
+      },
+      "fetchedAt": "2026-12-22",
+      "confidence": "alta",
+      "notes": "Rige desde 2013-01.",
+      "quote": "Base máxima de cotización: 3.425,70 euros mensuales.",
+      "location": "Artículo 15"
+    },
+    {
+      "id": "2014-01",
+      "value": 3597.0,
+      "unit": "euros/mes",
+      "period": "2014",
+      "source": {
+        "title": "Orden ESS/106/2014, de 31 de enero, por la que se desarrollan las normas legales de cotización a la Seguridad Social, desempleo, protección por cese de actividad, Fondo de Garantía Salarial y formación profesional, contenidas en la Ley 22/2013, de 23 de diciembre, de Presupuestos Generales del Estado para el año 2014.",
+        "publisher": "Boletín Oficial del Estado (BOE)",
+        "url": "https://www.boe.es/buscar/doc.php?id=BOE-A-2014-1051",
+        "docId": "BOE-A-2014-1051"
+      },
+      "fetchedAt": "2026-12-22",
+      "confidence": "alta",
+      "notes": "Rige desde 2014-01.",
+      "quote": "Base máxima de cotización: 3.597,00 euros mensuales.",
+      "location": "Artículo 15"
+    },
+    {
+      "id": "2015-01",
+      "value": 3606.0,
+      "unit": "euros/mes",
+      "period": "2015",
+      "source": {
+        "title": "Orden ESS/86/2015, de 30 de enero, por la que se desarrollan las normas legales de cotización a la Seguridad Social, desempleo, protección por cese de actividad, Fondo de Garantía Salarial y formación profesional, contenidas en la Ley 36/2014, de 26 de diciembre, de Presupuestos Generales del Estado para el año 2015.",
+        "publisher": "Boletín Oficial del Estado (BOE)",
+        "url": "https://www.boe.es/buscar/doc.php?id=BOE-A-2015-847",
+        "docId": "BOE-A-2015-847"
+      },
+      "fetchedAt": "2026-12-22",
+      "confidence": "alta",
+      "notes": "Rige desde 2015-01.",
+      "quote": "Base máxima de cotización: 3.606,00 euros mensuales.",
+      "location": "Artículo 15"
+    },
+    {
+      "id": "2016-01",
+      "value": 3642.0,
+      "unit": "euros/mes",
+      "period": "2016",
+      "source": {
+        "title": "Orden ESS/70/2016, de 29 de enero, por la que se desarrollan las normas legales de cotización a la Seguridad Social, desempleo, protección por cese de actividad, Fondo de Garantía Salarial y formación profesional, contenidas en la Ley 48/2015, de 29 de octubre, de Presupuestos Generales del Estado para el año 2016.",
+        "publisher": "Boletín Oficial del Estado (BOE)",
+        "url": "https://www.boe.es/buscar/doc.php?id=BOE-A-2016-886",
+        "docId": "BOE-A-2016-886"
+      },
+      "fetchedAt": "2026-12-22",
+      "confidence": "alta",
+      "notes": "Rige desde 2016-01.",
+      "quote": "Base máxima de cotización: 3.642,00 euros mensuales.",
+      "location": "Artículo 15"
+    },
+    {
+      "id": "2017-01",
+      "value": 3751.2,
+      "unit": "euros/mes",
+      "period": "2017",
+      "source": {
+        "title": "Orden ESS/106/2017, de 9 de febrero, por la que se desarrollan las normas legales de cotización a la Seguridad Social, desempleo, protección por cese de actividad, Fondo de Garantía Salarial y formación profesional para el ejercicio 2017.",
+        "publisher": "Boletín Oficial del Estado (BOE)",
+        "url": "https://www.boe.es/buscar/doc.php?id=BOE-A-2017-1369",
+        "docId": "BOE-A-2017-1369"
+      },
+      "fetchedAt": "2026-12-22",
+      "confidence": "alta",
+      "notes": "Rige desde 2017-01.",
+      "quote": "Base máxima de cotización: 3.751,20 euros mensuales.",
+      "location": "Artículo 15"
+    },
+    {
+      "id": "2017-07",
+      "value": 3751.2,
+      "unit": "euros/mes",
+      "period": "2017",
+      "source": {
+        "title": "Ley 3/2017, de 27 de junio, de Presupuestos Generales del Estado para el año 2017.",
+        "publisher": "Boletín Oficial del Estado (BOE)",
+        "url": "https://www.boe.es/buscar/doc.php?id=BOE-A-2017-7387",
+        "docId": "BOE-A-2017-7387"
+      },
+      "fetchedAt": "2026-12-22",
+      "confidence": "alta",
+      "notes": "Rige desde 2017-07. La Ley 3/2017 la fija a partir del día primero del mes siguiente a su entrada en vigor (29-6-2017).",
+      "quote": "La base máxima de cotización será de 3.751,20 euros mensuales. La base mínima de cotización será de 919,80 euros mensuales.",
+      "location": "Artículo 106.Cinco.1"
+    },
+    {
+      "id": "2018-01",
+      "value": 3751.2,
+      "unit": "euros/mes",
+      "period": "2018",
+      "source": {
+        "title": "Orden ESS/55/2018, de 26 de enero, por la que se desarrollan las normas legales de cotización a la Seguridad Social, desempleo, protección por cese de actividad, Fondo de Garantía Salarial y formación profesional para el ejercicio 2018.",
+        "publisher": "Boletín Oficial del Estado (BOE)",
+        "url": "https://www.boe.es/buscar/doc.php?id=BOE-A-2018-1142",
+        "docId": "BOE-A-2018-1142"
+      },
+      "fetchedAt": "2026-12-22",
+      "confidence": "alta",
+      "notes": "Rige desde 2018-01.",
+      "quote": "Base máxima de cotización: 3.751,20 euros mensuales.",
+      "location": "Artículo 15"
+    },
+    {
+      "id": "2018-08",
+      "value": 3803.7,
+      "unit": "euros/mes",
+      "period": "2018",
+      "source": {
+        "title": "Ley 6/2018, de 3 de julio, de Presupuestos Generales del Estado para el año 2018.",
+        "publisher": "Boletín Oficial del Estado (BOE)",
+        "url": "https://www.boe.es/buscar/doc.php?id=BOE-A-2018-9268",
+        "docId": "BOE-A-2018-9268"
+      },
+      "fetchedAt": "2026-12-22",
+      "confidence": "alta",
+      "notes": "Rige desde 2018-08. La Ley 6/2018 la fija a partir del día primero del mes siguiente al de su entrada en vigor (5-7-2018).",
+      "quote": "La base máxima de cotización será de 3.803,70 euros mensuales. La base mínima de cotización será de 932,70 euros mensuales.",
+      "location": "Artículo 130.Cinco.1"
+    },
+    {
+      "id": "2019-01",
+      "value": 4070.1,
+      "unit": "euros/mes",
+      "period": "2019",
+      "source": {
+        "title": "Orden TMS/83/2019, de 31 de enero, por la que se desarrollan las normas legales de cotización a la Seguridad Social, desempleo, protección por cese de actividad, Fondo de Garantía Salarial y formación profesional para el ejercicio 2019.",
+        "publisher": "Boletín Oficial del Estado (BOE)",
+        "url": "https://www.boe.es/buscar/doc.php?id=BOE-A-2019-1366",
+        "docId": "BOE-A-2019-1366"
+      },
+      "fetchedAt": "2026-12-22",
+      "confidence": "alta",
+      "notes": "Rige desde 2019-01.",
+      "quote": "Base máxima de cotización: 4.070,10 euros mensuales.",
+      "location": "Artículo 15"
+    },
+    {
+      "id": "2020-01",
+      "value": 4070.1,
+      "unit": "euros/mes",
+      "period": "2020",
+      "source": {
+        "title": "Real Decreto-ley 28/2018, de 28 de diciembre, para la revalorización de las pensiones públicas y otras medidas urgentes en materia social, laboral y de empleo.",
+        "publisher": "Boletín Oficial del Estado (BOE)",
+        "url": "https://www.boe.es/buscar/doc.php?id=BOE-A-2018-17992",
+        "docId": "BOE-A-2018-17992"
+      },
+      "fetchedAt": "2026-12-22",
+      "confidence": "alta",
+      "notes": "Rige desde 2020-01. El Real Decreto-ley 18/2019 (artículo 7) mantuvo en 2020 las cuantías del Real Decreto-ley 28/2018.",
+      "quote": "de las bases máximas de cotización aplicables en cada uno de ellos, se establece en 4.070,10 euros mensuales",
+      "location": "Artículo 3"
+    },
+    {
+      "id": "2021-01",
+      "value": 4070.1,
+      "unit": "euros/mes",
+      "period": "2021",
+      "source": {
+        "title": "Ley 11/2020, de 30 de diciembre, de Presupuestos Generales del Estado para el año 2021.",
+        "publisher": "Boletín Oficial del Estado (BOE)",
+        "url": "https://www.boe.es/buscar/doc.php?id=BOE-A-2020-17339",
+        "docId": "BOE-A-2020-17339"
+      },
+      "fetchedAt": "2026-12-22",
+      "confidence": "alta",
+      "notes": "Rige desde 2021-01.",
+      "quote": "La base máxima de cotización será de 4.070,10 euros mensuales. La base mínima de cotización será de 944,40 euros mensuales.",
+      "location": "Artículo 119.Cinco.1"
+    },
+    {
+      "id": "2022-01",
+      "value": 4139.4,
+      "unit": "euros/mes",
+      "period": "2022",
+      "source": {
+        "title": "Orden PCM/244/2022, de 30 de marzo, por la que se desarrollan las normas legales de cotización a la Seguridad Social, desempleo, protección por cese de actividad, Fondo de Garantía Salarial y formación profesional para el ejercicio 2022.",
+        "publisher": "Boletín Oficial del Estado (BOE)",
+        "url": "https://www.boe.es/buscar/doc.php?id=BOE-A-2022-5063",
+        "docId": "BOE-A-2022-5063"
+      },
+      "fetchedAt": "2026-12-22",
+      "confidence": "alta",
+      "notes": "Rige desde 2022-01.",
+      "quote": "Base máxima de cotización: 4.139,40 euros mensuales.",
+      "location": "Artículo 16"
+    },
+    {
+      "id": "2023-01",
+      "value": 4495.5,
+      "unit": "euros/mes",
+      "period": "2023",
+      "source": {
+        "title": "Orden PCM/74/2023, de 30 de enero, por la que se desarrollan las normas legales de cotización a la Seguridad Social, desempleo, protección por cese de actividad, Fondo de Garantía Salarial y formación profesional para el ejercicio 2023.",
+        "publisher": "Boletín Oficial del Estado (BOE)",
+        "url": "https://www.boe.es/buscar/doc.php?id=BOE-A-2023-2472",
+        "docId": "BOE-A-2023-2472"
+      },
+      "fetchedAt": "2026-12-22",
+      "confidence": "alta",
+      "notes": "Rige desde 2023-01. Base máxima del último tramo de la tabla general, igual al tope máximo del Régimen General.",
+      "quote": "Tramo 12 | > 6.000 | 1.633,99 | 4.495,50",
+      "location": "Artículo 16"
+    },
+    {
+      "id": "2024-01",
+      "value": 4720.5,
+      "unit": "euros/mes",
+      "period": "2024",
+      "source": {
+        "title": "Orden PJC/51/2024, de 29 de enero, por la que se desarrollan las normas legales de cotización a la Seguridad Social, desempleo, protección por cese de actividad, Fondo de Garantía Salarial y formación profesional para el ejercicio 2024.",
+        "publisher": "Boletín Oficial del Estado (BOE)",
+        "url": "https://www.boe.es/buscar/doc.php?id=BOE-A-2024-1691",
+        "docId": "BOE-A-2024-1691"
+      },
+      "fetchedAt": "2026-12-22",
+      "confidence": "alta",
+      "notes": "Rige desde 2024-01. Base máxima del último tramo de la tabla general, igual al tope máximo del Régimen General.",
+      "quote": "Tramo 12. | >6.000 | 1.732,03 | 4.720,50",
+      "location": "Artículo 16"
+    },
+    {
+      "id": "2025-01",
+      "value": 4909.5,
+      "unit": "euros/mes",
+      "period": "2025",
+      "source": {
+        "title": "Orden PJC/178/2025, de 25 de febrero, por la que se desarrollan las normas legales de cotización a la Seguridad Social, desempleo, protección por cese de actividad, Fondo de Garantía Salarial y formación profesional para el ejercicio 2025.",
+        "publisher": "Boletín Oficial del Estado (BOE)",
+        "url": "https://www.boe.es/buscar/doc.php?id=BOE-A-2025-3780",
+        "docId": "BOE-A-2025-3780"
+      },
+      "fetchedAt": "2026-12-22",
+      "confidence": "alta",
+      "notes": "Rige desde 2025-01. Base máxima del último tramo de la tabla general, igual al tope máximo del Régimen General.",
+      "quote": "Tramo 12 | > 6.000 | 1.928,10 | 4.909,50",
+      "location": "Artículo 18"
+    },
+    {
+      "id": "2026-01",
+      "value": 5101.2,
+      "unit": "euros/mes",
+      "period": "2026",
+      "source": {
+        "title": "Orden PJC/297/2026, de 30 de marzo, por la que se desarrollan las normas legales de cotización a la Seguridad Social, desempleo, protección por cese de actividad, Fondo de Garantía Salarial y formación profesional para el ejercicio 2026.",
+        "publisher": "Boletín Oficial del Estado (BOE)",
+        "url": "https://www.boe.es/buscar/doc.php?id=BOE-A-2026-7296",
+        "docId": "BOE-A-2026-7296"
+      },
+      "fetchedAt": "2026-12-22",
+      "confidence": "alta",
+      "notes": "Rige desde 2026-01. Base máxima del último tramo de la tabla general, igual al tope máximo del Régimen General.",
+      "quote": "Tramo 12 | > 6.000 | 1.928,10 | 5.101,20",
+      "location": "Artículo 18"
+    }
+  ]
+}

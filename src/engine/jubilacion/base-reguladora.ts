@@ -11,8 +11,9 @@ import {
   type IntegracionLaguna,
   type MesVentana,
 } from '../comun/base-reguladora.ts';
-import type { Contexto } from './contexto.ts';
+import type { Contexto, ImporteConReferencia } from './contexto.ts';
 import { parametro, ref, valorEn, versionEn } from './parametros.ts';
+import type { MesAbs } from './tiempo.ts';
 
 export interface ReglaBR {
   readonly id: 'general' | 'opcion-25-anos';
@@ -86,29 +87,37 @@ export function reglaOpcion25(
   };
 }
 
+/** Integración de los meses sin cotizar propia de un régimen (sustituye a la del art. 209.1.b). */
+export interface LagunasPropias {
+  readonly integrar: IntegracionLaguna;
+  readonly baseMinima: (mes: MesAbs) => ImporteConReferencia;
+  readonly refs: readonly string[];
+}
+
 export function calcularBaseReguladora(
   ctx: Contexto,
   entrada: EntradaBR,
   regla: ReglaBR,
   anioHechoCausante: number,
+  lagunasPropias?: LagunasPropias,
 ): DetalleBR {
   const p = ctx.params;
   const vLag = versionEn(p.lagunas, regla.anioVersion, 'lagunas-integracion');
   const vAct = versionEn(p.actualizacion, regla.anioVersion, 'actualizacion-bases');
   const refs: string[] = [
     ...regla.refs,
-    ref('lagunas-integracion', `${vLag.desde}-tramo1-meses`),
+    ...(lagunasPropias?.refs ?? [ref('lagunas-integracion', `${vLag.desde}-tramo1-meses`)]),
     ref('actualizacion-bases', `${vAct.desde}-meses-nominales`),
   ];
   const general = integracionEnDosTramos(vLag.tramo1Meses, vLag.tramo1Pct, vLag.tramo2Pct, []);
   const LB = 'lagunas-integracion-brecha-genero';
   // Integración reforzada de la DT 41.ª (solo la regla general).
-  const integrarLaguna: IntegracionLaguna = (orden) => {
+  const integrarLaguna: IntegracionLaguna = (orden, mes) => {
     if (
       !regla.integracionReforzada ||
       orden < parametro(p.lagunasBrecha, '2026-tramo-a-desde-mes', LB)
     )
-      return general(orden);
+      return general(orden, mes);
     const aHasta = parametro(p.lagunasBrecha, '2026-tramo-a-hasta-mes', LB);
     const bDesde = parametro(p.lagunasBrecha, '2026-tramo-b-desde-mes', LB);
     const bHasta = parametro(p.lagunasBrecha, '2026-tramo-b-hasta-mes', LB);
@@ -124,7 +133,7 @@ export function calcularBaseReguladora(
         refs: [ref(LB, '2026-tramo-b-pct-base-minima')],
       };
     }
-    return general(orden);
+    return general(orden, mes);
   };
   const d = basesDeVentana(
     ctx,
@@ -135,7 +144,8 @@ export function calcularBaseReguladora(
       divisor: regla.divisor,
       mesesNominales: vAct.mesesNominales,
       mesIndiceReferencia: vAct.mesIndiceReferencia,
-      integrarLaguna,
+      integrarLaguna: lagunasPropias?.integrar ?? integrarLaguna,
+      ...(lagunasPropias ? { baseMinimaLaguna: lagunasPropias.baseMinima } : {}),
       refs,
     },
     anioHechoCausante,

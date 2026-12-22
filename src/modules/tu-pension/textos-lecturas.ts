@@ -223,6 +223,36 @@ export const TEXTOS_LECTURAS: Readonly<Record<string, TextoLectura>> = {
       },
     },
   },
+  'jubilacion.mesesExentosAutonomos': {
+    titulo: 'Meses de autónomo exentos de cotizar desde la edad ordinaria',
+    valores: {
+      cotizados: {
+        etiqueta: 'Cuentan como cotizados',
+        queCambia:
+          'Los meses en alta desde la edad ordinaria, en los que no se cotiza por jubilación, cuentan para el porcentaje de la pensión y para el complemento por demora, como en el Régimen General.',
+      },
+      'solo-base-reguladora': {
+        etiqueta: 'Solo dan base para la base reguladora',
+        queCambia:
+          'Los meses en alta desde la edad ordinaria tienen una base para la base reguladora, pero no suman para el porcentaje ni para el complemento por demora. Solo cambia el resultado de quien sigue en alta como autónomo después de esa edad.',
+      },
+    },
+  },
+  'jubilacion.lagunasCeseSinTablaGeneral': {
+    titulo: 'Meses sin cotizar tras un cese de actividad anterior a la tabla general',
+    valores: {
+      'minima-del-regimen': {
+        etiqueta: 'Con la base mínima de autónomos de ese mes',
+        queCambia:
+          'Los meses siguientes a la prestación por cese de actividad se rellenan con la base mínima de autónomos de cada mes, también antes de que existiera la tabla general.',
+      },
+      'sin-integrar': {
+        etiqueta: 'Sin rellenar',
+        queCambia:
+          'Los meses anteriores a la primera tabla general cuentan como cero. Solo cambia el resultado si hay un cese de actividad anterior con meses sin cotizar después.',
+      },
+    },
+  },
   // --- Incapacidad permanente (Fase 3-C1) ---
   'incapacidad.edadFiccion': {
     titulo: 'Edad ordinaria con la que se añaden los años que faltan hasta la jubilación',

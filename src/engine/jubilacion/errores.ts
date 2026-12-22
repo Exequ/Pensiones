@@ -84,7 +84,14 @@ export const LIMITACIONES: readonly { readonly regla: string; readonly motivo: s
   },
   {
     regla:
-      'Regímenes especiales y Régimen Especial de Trabajadores Autónomos (RETA); bases de cotización por contingencias distintas de las comunes',
-    motivo: 'El motor modela el Régimen General con una base de cotización por mes.',
+      'Autónomos (RETA): jubilación parcial, activa y flexible, carreras con meses en dos regímenes, jubilaciones anteriores a la redacción vigente de sus normas y bases mínimas inferiores de la venta ambulante, los artistas y otros colectivos',
+    motivo:
+      'El motor calcula la jubilación ordinaria, la anticipada voluntaria y la demorada de quien solo cotizó como autónomo. La parcial depende de un desarrollo reglamentario que no existe; el resto no se ha incorporado a los datos de la web.',
+  },
+  {
+    regla:
+      'Otros regímenes especiales; bases de cotización por contingencias distintas de las comunes',
+    motivo:
+      'El motor modela el Régimen General y el de autónomos con una base de cotización por mes.',
   },
 ];

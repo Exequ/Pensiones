@@ -1,0 +1,72 @@
+Ficheros añadidos en la fase RS4 (autónomos en «Calcula tu pensión», 2026-12-22). Solo ficheros nuevos; los existentes de data-raw/ no se tocan.
+Los usa scripts/etl/reta_reglas.py. Se leen con `python3 -I` (datos no confiables).
+
+BOE-A-2015-11724-bloque-a311.xml
+  Título: Real Decreto Legislativo 8/2015 (Ley General de la Seguridad Social), artículo 311, texto consolidado con sus versiones
+  URL: https://www.boe.es/datosabiertos/api/legislacion-consolidada/id/BOE-A-2015-11724/texto/bloque/a311
+  Descargado el 2026-12-22.
+  Uso: exención de cotizar desde la edad de jubilación (todas las versiones).
+  SHA-256: 82724caf7728edc7099f61a3afa4ca4aafcaccda0d1d503a84d7005d4433eacc
+
+BOE-A-2015-11724-bloque-a318.xml
+  Título: Real Decreto Legislativo 8/2015 (Ley General de la Seguridad Social), artículo 318, texto consolidado con sus versiones
+  URL: https://www.boe.es/datosabiertos/api/legislacion-consolidada/id/BOE-A-2015-11724/texto/bloque/a318
+  Descargado el 2026-12-22.
+  Uso: normas aplicables a la jubilación de los autónomos (letra d, todas las versiones).
+  SHA-256: ec4717dd4c5055096d9537ea4b541905da571932ca11f53bb3dc13b847856a40
+
+BOE-A-2015-11724-bloque-a320.xml
+  Título: Real Decreto Legislativo 8/2015 (Ley General de la Seguridad Social), artículo 320, texto consolidado con sus versiones
+  URL: https://www.boe.es/datosabiertos/api/legislacion-consolidada/id/BOE-A-2015-11724/texto/bloque/a320
+  Descargado el 2026-12-22.
+  Uso: base reguladora con cotización reducida y de los meses exentos (todas las versiones).
+  SHA-256: 72cddaacb82a58e3ec646734bb849fe8d0cce55bab81b591ffbc2c8f7a3f1acb
+
+BOE-A-2015-11724-bloque-a322.xml
+  Título: Real Decreto Legislativo 8/2015 (Ley General de la Seguridad Social), artículo 322, texto consolidado con sus versiones
+  URL: https://www.boe.es/datosabiertos/api/legislacion-consolidada/id/BOE-A-2015-11724/texto/bloque/a322
+  Descargado el 2026-12-22.
+  Uso: cuantía de la jubilación y lagunas tras el cese de actividad (todas las versiones).
+  SHA-256: 134f76e37089f1355da7ff203be77c704a22d25fdf57b9e958489c4b0e25b88a
+
+BOE-A-2021-20075.xml
+  Título: Orden PCM/1353/2021, de 2 de diciembre, por la que se desarrollan las normas legales de cotización a la Seguridad Social, desempleo, protección por cese de actividad, Fondo de Garantía Salarial y Formación Profesional para el ejercicio 2021.
+  URL: https://www.boe.es/diario_boe/xml.php?id=BOE-A-2021-20075
+  Descargado el 2026-12-22.
+  Uso: orden de cotización de 2021 desde septiembre (se guarda como contraste: mantiene las bases de los autónomos de la Ley 11/2020).
+  SHA-256: 2c7afe6a0c5fba86985e0fe1c911b05e23288d29c9a222d2eb3780eb01d295e5
+
+BOE-A-2022-12482.xml
+  Título: Real Decreto-ley 13/2022, de 26 de julio, por el que se establece un nuevo sistema de cotización para los trabajadores por cuenta propia o autónomos y se mejora la protección por cese de actividad.
+  URL: https://www.boe.es/diario_boe/xml.php?id=BOE-A-2022-12482
+  Descargado el 2026-12-22.
+  Uso: disposición transitoria cuarta (garantía de la base a efectos de pensión) y tablas 2023-2025.
+  SHA-256: 4e5cd6e751ec3a7f631901cdd8a74ecd6177179dc4971aeb6aed74e606fb07dc
+
+BOE-A-2023-2472.xml
+  Título: Orden PCM/74/2023, de 30 de enero, por la que se desarrollan las normas legales de cotización a la Seguridad Social, desempleo, protección por cese de actividad, Fondo de Garantía Salarial y formación profesional para el ejercicio 2023.
+  URL: https://www.boe.es/diario_boe/xml.php?id=BOE-A-2023-2472
+  Descargado el 2026-12-22.
+  Uso: tablas de bases de los autónomos de 2023.
+  SHA-256: a04f4fcc26821aaf94ab7b3c69916b93bf17b3e5ede611c8be758d9090bb4cda
+
+BOE-A-2024-1691.xml
+  Título: Orden PJC/51/2024, de 29 de enero, por la que se desarrollan las normas legales de cotización a la Seguridad Social, desempleo, protección por cese de actividad, Fondo de Garantía Salarial y formación profesional para el ejercicio 2024.
+  URL: https://www.boe.es/diario_boe/xml.php?id=BOE-A-2024-1691
+  Descargado el 2026-12-22.
+  Uso: tablas de bases de los autónomos de 2024.
+  SHA-256: f078f960cd1f313ecb4d673ed6731bdef2be4f76b400dc188e253599595d6276
+
+BOE-A-2025-3780.xml
+  Título: Orden PJC/178/2025, de 25 de febrero, por la que se desarrollan las normas legales de cotización a la Seguridad Social, desempleo, protección por cese de actividad, Fondo de Garantía Salarial y formación profesional para el ejercicio 2025.
+  URL: https://www.boe.es/diario_boe/xml.php?id=BOE-A-2025-3780
+  Descargado el 2026-12-22.
+  Uso: tablas de bases de los autónomos de 2025.
+  SHA-256: 161ec17ce640f1377f8f64fd4e222cca96ef1f5aacdccc71b55e9d406b0281b8
+
+BOE-A-2026-7296.xml
+  Título: Orden PJC/297/2026, de 30 de marzo, por la que se desarrollan las normas legales de cotización a la Seguridad Social, desempleo, protección por cese de actividad, Fondo de Garantía Salarial y formación profesional para el ejercicio 2026.
+  URL: https://www.boe.es/diario_boe/xml.php?id=BOE-A-2026-7296
+  Descargado el 2026-12-22.
+  Uso: tablas de bases de los autónomos de 2026.
+  SHA-256: ec4de765d771b2e9d6aaf87e9a77d7511dd33d3d8a08130f39d8172c219997cd
