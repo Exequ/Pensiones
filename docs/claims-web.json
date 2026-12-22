@@ -8380,6 +8380,31 @@
       "revisionActuarial": "revisada",
       "respuestaActuarial": "Consulta del 22-12-2026, punto 2. Apartado 2.1",
       "notas": "El art. 205.1.b TRLGSS excluye las pagas extraordinarias solo en la jubilación; las reglas de la incapacidad y de la supervivencia no las excluyen. La jurisprudencia que lo confirma no se ha podido descargar (docs/PENDIENTE_DATOS.md), por lo que la afirmación queda pendiente y la página no cita ninguna sentencia."
+    },
+    {
+      "id": "web-tu-pension-dt34-involuntaria",
+      "texto": "En la jubilación anticipada por causa no imputable, la Seguridad Social aplica los coeficientes de la jubilación voluntaria sobre la pensión máxima cuando dan una pensión mayor. Es un criterio suyo, no una regla de la ley.",
+      "ubicacion": "Página «Calcula tu pensión», línea junto al resultado de la anticipada por causa no imputable, y «Cómo se calcula», interpretaciones de la jubilación (Fase RA7)",
+      "datos": [
+        "parametros/jubilacion-anticipada-reglas.json#involuntaria-cuadros-voluntaria-cotizacion-meses",
+        "parametros/jubilacion-anticipada-reglas.json#involuntaria-cuadros-voluntaria-anticipo-maximo-meses",
+        "parametros/jubilacion-coeficientes-voluntaria-limite.json#2026-t1-24"
+      ],
+      "fuentes": [
+        {
+          "title": "Criterio de gestión 4/2024, de 4 de marzo de 2024, sobre la aplicación de la disposición transitoria trigésima cuarta del texto refundido de la Ley General de la Seguridad Social",
+          "publisher": "Instituto Nacional de la Seguridad Social (INSS)",
+          "url": "https://www.seg-social.es/descarga/100155"
+        },
+        {
+          "title": "Real Decreto Legislativo 8/2015, texto refundido de la Ley General de la Seguridad Social (texto consolidado, última actualización publicada el 21/10/2026)",
+          "publisher": "Boletín Oficial del Estado (BOE)",
+          "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2015-11724"
+        }
+      ],
+      "fetchedAt": "2026-12-22",
+      "estado": "verificada",
+      "notas": "Criterio de gestión 4/2024, punto 3, último párrafo: 35 años cotizados y de 1 a 24 meses de anticipación. La ley (DT 34.ª.2 y art. 210.3, párrafo 2.º, TRLGSS) solo prevé los cuadros para la voluntaria. Lectura provisional (docs/DECISIONES_ACTUARIALES.md)."
     }
   ]
 }

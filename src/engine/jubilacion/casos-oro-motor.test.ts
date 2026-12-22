@@ -671,3 +671,138 @@ describe('casos de oro 18 a 22 · autónomos (RETA), 2026', () => {
     );
   });
 });
+
+describe('caso de oro 23 · involuntaria por encima de la máxima con los cuadros de la DT 34.ª.2 (criterio de gestión 4/2024 del INSS)', () => {
+  // Hecho causante el 1-7-2026 con 440 meses cotizados (100 %; menos de 38 años y 6 meses): edad ordinaria de
+  // 66 años y 10 meses. La base constante, sin tope, da la pensión que se indica: 302 bases ÷ 352,33.
+  const HC = '2026-07-01';
+  const MAXIMA_2026 = 3359.6;
+  /** Fechas de nacimiento que dejan 6, 12, 22, 24 y 25 meses de anticipación. */
+  const NACIMIENTO = {
+    6: '1960-03-01',
+    12: '1960-09-01',
+    22: '1961-07-01',
+    24: '1961-09-01',
+    25: '1961-10-01',
+  } as const;
+  const involuntaria = (
+    meses: keyof typeof NACIMIENTO,
+    pension: number,
+    extra: Parameters<typeof calc>[4] = {},
+    modalidad: 'anticipada-involuntaria' | 'anticipada-voluntaria' = 'anticipada-involuntaria',
+    desde = '1989-11',
+  ) =>
+    calc([continua(desde, '2026-06', (pension * 352.33) / 302)], NACIMIENTO[meses], HC, modalidad, {
+      ...BASE,
+      topeBases: false,
+      ...extra,
+    });
+  const aplicados = (r: ReturnType<typeof calc>) =>
+    r.pasos.some((p) => p.id === 'cuadros-voluntaria-en-involuntaria');
+
+  // La pensión supera la máxima en una centésima de céntimo: es el límite inferior de la regla.
+  it.each([
+    [6, 3.75, 1.9, 3233.61, 3295.77],
+    [12, 5.5, 3.05, 3174.82, 3257.13],
+    [22, 13.75, 7.2, 2897.66, 3117.71],
+    [24, 15, 9.1, 2855.66, 3053.88],
+  ] as const)(
+    '%i meses: %d %% (art. 207.2) frente a %d %% sobre la máxima: de %d € a %d €',
+    (meses, coefLey, coefCuadro, antes, ahora) => {
+      const r = involuntaria(meses, MAXIMA_2026 + 0.0001);
+      expect(r.mesesCotizados).toBe(440);
+      expect(r.porcentaje).toBe(100);
+      expect(r.cumpleRequisitos).toBe(true);
+      expect(requisito(r, 'anticipacion').valor).toBe(meses);
+      expect(paso(r, 'coeficiente-reductor').valor).toBe(coefLey);
+      expect(paso(r, 'coeficiente-sobre-limite').valor).toBe(coefCuadro);
+      expect(r.pensionMensual).toBeCloseTo(MAXIMA_2026 * (1 - coefCuadro / 100), 6);
+      expect(Math.abs(r.pensionMensual - ahora)).toBeLessThan(0.0051);
+      expect(r.estado).toBe('maxima');
+      const ley = involuntaria(meses, MAXIMA_2026 + 0.0001, {
+        lecturas: { cuadrosVoluntariaEnInvoluntaria: 'solo-art-207' },
+      });
+      expect(ley.pensionMensual).toBeCloseTo((MAXIMA_2026 + 0.0001) * (1 - coefLey / 100), 6);
+      expect(Math.abs(ley.pensionMensual - antes)).toBeLessThan(0.0052);
+      expect(paso(r, 'involuntaria-regla-ley').valor).toBeCloseTo(ley.pensionMensual, 6);
+      expect(aplicados(ley)).toBe(false);
+    },
+  );
+
+  it('si la regla de la ley da más, no cambia nada: 4.000 € con 24 meses quedan en el tope del art. 210.4', () => {
+    // 4.000 × (1 − 15 %) = 3.400,00 > 3.359,60 × (1 − 0,50 % × 8) = 3.225,22 > 3.053,88.
+    const r = involuntaria(24, 4000);
+    expect(r.pensionMensual).toBeCloseTo(MAXIMA_2026 * 0.96, 6);
+    expect(r.pensionMensual).toBeCloseTo(3225.22, 2);
+    expect(aplicados(r)).toBe(false);
+    // 3.550 × 0,85 = 3.017,50 < 3.053,88: ganan los cuadros. 3.600 × 0,85 = 3.060,00: gana la ley.
+    expect(involuntaria(24, 3550).pensionMensual).toBeCloseTo(3053.88, 2);
+    expect(involuntaria(24, 3600).pensionMensual).toBeCloseTo(3060, 6);
+  });
+
+  it('no se aplica sin superar la máxima, con más de 24 meses o con menos de 35 años cotizados', () => {
+    const bajo = involuntaria(24, MAXIMA_2026 - 0.01);
+    expect(bajo.pensionMensual).toBeCloseTo((MAXIMA_2026 - 0.01) * 0.85, 6);
+    expect(aplicados(bajo)).toBe(false);
+    expect(aplicados(involuntaria(25, MAXIMA_2026 + 0.0001))).toBe(false);
+    // 420 meses (desde 7-1991) sí; 419 no. La base sube para que la pensión siga por encima de la máxima.
+    const conMeses = (desde: string) =>
+      involuntaria(24, 3500, {}, 'anticipada-involuntaria', desde);
+    expect(conMeses('1991-07').mesesCotizados).toBe(420);
+    expect(aplicados(conMeses('1991-07'))).toBe(true);
+    expect(conMeses('1991-08').mesesCotizados).toBe(419);
+    expect(conMeses('1991-08').pensionMensual).toBeGreaterThan(MAXIMA_2026 * 0.85);
+    expect(aplicados(conMeses('1991-08'))).toBe(false);
+    // Sin el límite de la pensión máxima tampoco hay cuadros.
+    expect(aplicados(involuntaria(24, 3500, { aplicarPensionMaxima: false }))).toBe(false);
+  });
+
+  it('no se aplica a la voluntaria con subsidio por desempleo (art. 208.3) ni a los autónomos', () => {
+    const subsidio = involuntaria(
+      24,
+      MAXIMA_2026 + 0.0001,
+      { mesesSubsidioDesempleo: 3 },
+      'anticipada-voluntaria',
+    );
+    expect(subsidio.pensionMensual).toBeCloseTo(2855.66, 2);
+    expect(aplicados(subsidio)).toBe(false);
+    const autonomo = involuntaria(24, MAXIMA_2026 + 0.0001, {
+      regimen: 'autonomos',
+      calcularAunqueNoCumpla: true,
+    });
+    expect(aplicados(autonomo)).toBe(false);
+  });
+
+  it.each([
+    [2023, false],
+    [2024, true],
+    [2032, true],
+    // En 2033 los cuadros son los del art. 208.2: ninguno mejora el del art. 207.2.
+    [2033, false],
+    [2034, false],
+  ] as const)('hecho causante de %i con 12 meses: ganan los cuadros = %s', (anio, esperado) => {
+    // Edad ordinaria de 65 años (504 meses cotizados y 12 por delante).
+    const maxima = contexto({ escenario: { ipc: 0.02 } }).pensionMaxima(anio).valor;
+    const conBase = (b: number) =>
+      calc(
+        [continua(`${anio - 42}-01`, `${anio - 1}-12`, b)],
+        `${anio - 64}-01-01`,
+        `${anio}-01-01`,
+        'anticipada-involuntaria',
+        { ...BASE, topeBases: false },
+      );
+    const u = conBase(1000);
+    const r = conBase((1000 * (maxima + 0.01)) / ((u.baseReguladora * u.porcentaje) / 100));
+    expect(requisito(r, 'anticipacion').valor).toBe(12);
+    expect(aplicados(r)).toBe(esperado);
+  });
+
+  it('los cuadros mejoran la regla de la ley en 730 de los 960 coeficientes y en ninguno de 2033', () => {
+    const gana = [...PARAMS.coeficientesVoluntariaLimite].filter(([id, pct]) => {
+      const ley = PARAMS.coeficientesInvoluntaria.coeficientes.get(id.slice(5));
+      return ley !== undefined && pct < ley;
+    });
+    expect(gana).toHaveLength(730);
+    expect(gana.some(([id]) => id.startsWith('2033'))).toBe(false);
+  });
+});

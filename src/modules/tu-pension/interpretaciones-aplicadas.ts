@@ -17,6 +17,8 @@ export interface InterpretacionAplicada {
   readonly titulo: string;
   /** Etiqueta de la interpretación que aplica el cálculo. */
   readonly aplicada: string;
+  /** Línea propia de la opción que se aplica (`aviso` de su texto); sustituye a la general. */
+  readonly aviso?: string;
   /** Lo que mide el importe («la pensión mensual»). */
   readonly importeNombre: string;
   /** Las otras interpretaciones que cambian el importe, con el importe que darían. */
@@ -32,11 +34,15 @@ export function interpretacionesQueCambian(
     .filter((l) => modalidad === 'parcial' || !SOLO_PARCIAL.includes(l.id))
     .filter((l) => modalidad === 'activa' || !SOLO_ACTIVA.includes(l.id))
     .filter((l) => l.alternativas.length > 0)
-    .map((l) => ({
-      id: l.id,
-      titulo: l.titulo,
-      aplicada: l.opciones.find((o) => o.valor === l.valorActual)?.etiqueta ?? l.valorActual,
-      importeNombre: l.importeNombre,
-      otras: l.alternativas.map((a) => ({ etiqueta: a.etiqueta, importe: a.importe })),
-    }));
+    .map((l) => {
+      const opcion = l.opciones.find((o) => o.valor === l.valorActual);
+      return {
+        id: l.id,
+        titulo: l.titulo,
+        aplicada: opcion?.etiqueta ?? l.valorActual,
+        ...(opcion?.aviso === undefined ? {} : { aviso: opcion.aviso }),
+        importeNombre: l.importeNombre,
+        otras: l.alternativas.map((a) => ({ etiqueta: a.etiqueta, importe: a.importe })),
+      };
+    });
 }

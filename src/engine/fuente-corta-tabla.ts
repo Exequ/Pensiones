@@ -222,6 +222,11 @@ export const NORMAS_CORTAS: readonly (readonly [RegExp, string])[] = [
 ];
 
 export const TITULOS_CORTOS: readonly ReglaTitulo[] = [
+  // Instituto Nacional de la Seguridad Social
+  [
+    /^Criterio de gestión 4\/2024\b/,
+    'Criterio de gestión 4/2024, coeficientes de la jubilación anticipada sobre la pensión máxima',
+  ],
   // Instituto Nacional de Estadística
   [
     /IPC290750\), aplicada al índice/,

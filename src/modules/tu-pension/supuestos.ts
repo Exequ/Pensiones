@@ -43,6 +43,8 @@ export interface OpcionLecturaVista {
   readonly valor: string;
   readonly etiqueta: string;
   readonly queCambia: string;
+  /** Línea propia junto al resultado cuando se aplica esta opción (`textos-lecturas.ts`). */
+  readonly aviso?: string;
   readonly esPorDefecto: boolean;
 }
 
@@ -208,6 +210,9 @@ export function filasDelPanel(
         valor,
         etiqueta: etiquetaDe(l.id, valor),
         queCambia: textos?.valores[valor]?.queCambia ?? '',
+        ...(textos?.valores[valor]?.aviso === undefined
+          ? {}
+          : { aviso: textos.valores[valor].aviso }),
         esPorDefecto: valor === l.porDefecto,
       })),
       cambiada: valorActual !== l.porDefecto,

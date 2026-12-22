@@ -97,20 +97,21 @@ El motor nunca inventa un dato de `/data`. Donde `/data` termina (IPC en 2025, b
 
 `LECTURAS_POR_DEFECTO` coincide con lo que ya reflejan los ficheros de `/data`. Cada una tiene un test que demuestra que cambiarla modifica el resultado en el sentido esperado (`lecturas-abiertas.test.ts`) y una fila en `docs/INFORME_VERIFICACION.md` con el efecto sobre un caso típico.
 
-| Opción                          | Por defecto            | Alternativa                    | Origen                                              |
-| ------------------------------- | ---------------------- | ------------------------------ | --------------------------------------------------- |
-| `baseMaxima`                    | `compuesto`            | `sobre-cifra-inicial`          | (a) DT 38.ª, «acumulativos»                         |
-| `pensionMaxima`                 | `compuesto`            | `incremento-creciente`         | (a) DT 39.ª, «acumulativos»                         |
-| `referenciaBaseMinimaLagunas`   | `mes-de-la-laguna`     | `hecho-causante`               | (b) art. 209.1.b desde 2026                         |
-| `opcion25EnUltimoDia2040`       | `incluida`             | `excluida`                     | (c) DT 4.ª.7                                        |
-| `lagunasAnterioresAlPrimerAlta` | `integrar`             | `ignorar`                      | (d) lagunas de la ventana previas a la primera alta |
-| `interpolacionIPC`              | `mensual-ine`          | `interpolada`, `escalon-anual` | (d) actualización de bases con el IPC mensual       |
-| `actualizacionFactorMinimo`     | `sin-suelo`            | `suelo-1`                      | (d) suelo del factor de actualización               |
-| `fraccionDemora`                | `desde-segundo-anio`   | `desde-primer-anio`            | (d) «a partir del segundo año completo»             |
-| `maximaDesde2051`               | `incremento-acumulado` | `incremento-anual-literal`     | (d) tabla de la DT 39.ª.4                           |
-| `salvaguardaDT34`               | `B`                    | `A`                            | (a) DT 34.ª.1, salvaguarda en la voluntaria topada  |
-| `mesesExentosAutonomos`         | `cotizados`            | `solo-base-reguladora`         | (g) arts. 311 y 320.2, autónomos                    |
-| `lagunasCeseSinTablaGeneral`    | `minima-del-regimen`   | `sin-integrar`                 | (h) art. 322, autónomos                             |
+| Opción                            | Por defecto            | Alternativa                    | Origen                                              |
+| --------------------------------- | ---------------------- | ------------------------------ | --------------------------------------------------- |
+| `baseMaxima`                      | `compuesto`            | `sobre-cifra-inicial`          | (a) DT 38.ª, «acumulativos»                         |
+| `pensionMaxima`                   | `compuesto`            | `incremento-creciente`         | (a) DT 39.ª, «acumulativos»                         |
+| `referenciaBaseMinimaLagunas`     | `mes-de-la-laguna`     | `hecho-causante`               | (b) art. 209.1.b desde 2026                         |
+| `opcion25EnUltimoDia2040`         | `incluida`             | `excluida`                     | (c) DT 4.ª.7                                        |
+| `lagunasAnterioresAlPrimerAlta`   | `integrar`             | `ignorar`                      | (d) lagunas de la ventana previas a la primera alta |
+| `interpolacionIPC`                | `mensual-ine`          | `interpolada`, `escalon-anual` | (d) actualización de bases con el IPC mensual       |
+| `actualizacionFactorMinimo`       | `sin-suelo`            | `suelo-1`                      | (d) suelo del factor de actualización               |
+| `fraccionDemora`                  | `desde-segundo-anio`   | `desde-primer-anio`            | (d) «a partir del segundo año completo»             |
+| `maximaDesde2051`                 | `incremento-acumulado` | `incremento-anual-literal`     | (d) tabla de la DT 39.ª.4                           |
+| `salvaguardaDT34`                 | `B`                    | `A`                            | (a) DT 34.ª.1, salvaguarda en la voluntaria topada  |
+| `cuadrosVoluntariaEnInvoluntaria` | `mas-favorable`        | `solo-art-207`                 | (a) DT 34.ª.2, cuadros en la involuntaria           |
+| `mesesExentosAutonomos`           | `cotizados`            | `solo-base-reguladora`         | (g) arts. 311 y 320.2, autónomos                    |
+| `lagunasCeseSinTablaGeneral`      | `minima-del-regimen`   | `sin-integrar`                 | (h) art. 322, autónomos                             |
 
 ## Autónomos (Fase RS4)
 
@@ -138,6 +139,16 @@ Añadida en la Revisión 3 del motor (respuesta A-41 de la revisión actuarial d
 - **Lectura A**: la segunda cantidad usa la pensión máxima del año actualizada solo con el art. 58.2 (`pensionMaximaSoloIPC`, sin el incremento adicional de la DT 39.ª).
 - **Por qué B por defecto**: con A el suelo gana en los 960 coeficientes de 2024 a 2033 (con un IPC del 0, 1, 2, 3 y 5 %), de modo que los cuadros de la DT 34.ª.2 no se aplicarían nunca (`src/engine/jubilacion/salvaguarda-dt34.test.ts`). Con B rigen los cuadros y la frase «en ningún caso inferior» queda como garantía. Confianza media (respuesta actuarial del 22-12-2026).
 - **Fuera de alcance**: hechos causantes de 2022 y 2023 (rige la redacción original del art. 210.3; `NoImplementada`) y desde 2034 (la DT 34.ª ya no rige).
+
+## Cuadros de la DT 34.ª.2 en la involuntaria (lectura `cuadrosVoluntariaEnInvoluntaria`)
+
+Añadida en la fase RA7. La ley solo prevé los cuadros para la voluntaria; el criterio de gestión 4/2024 del INSS (punto 3, en `data-raw/ra7/`) los aplica también a la involuntaria si dan más pensión.
+
+- **Condiciones**: Régimen General, modalidad `anticipada-involuntaria`, pensión sin reducir mayor que la máxima, 420 meses cotizados, de 1 a 24 meses de anticipación y hecho causante de 2024 a 2033. Los dos umbrales están en `data/parametros/jubilacion-anticipada-reglas.json` (`involuntaria-cuadros-voluntaria-*`).
+- **Resultado**: el mayor de (a) `pensión × (1 − coeficiente del art. 207.2)`, con el tope del art. 210.4, y (b) `pensión máxima × (1 − coeficiente del cuadro)`. Con empate rige (a).
+- **Pasos**: solo si gana (b) aparecen `involuntaria-regla-ley` (la cantidad de (a)), `coeficiente-sobre-limite` y `cuadros-voluntaria-en-involuntaria`. Si gana (a), el desglose es el de siempre.
+- **Efecto**: los cuadros son más bajos que el art. 207.2 en 730 de los 960 coeficientes y en ninguno de 2033. Solo cambia el importe si la pensión supera la máxima por poco (`docs/ESTADO_FASE_RA7.md`).
+- **Fuera**: autónomos (no tienen esta modalidad) y voluntaria cobrando el subsidio por desempleo (art. 208.3).
 
 ## Decisiones de modelado
 

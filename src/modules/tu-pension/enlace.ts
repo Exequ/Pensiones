@@ -146,6 +146,9 @@ const LECTURAS_SOLO_AUTONOMOS: readonly string[] = [
   'jubilacion.lagunasCeseSinTablaGeneral',
 ];
 
+/** Lectura que solo cambia la anticipada por causa no imputable: no se escribe en las demás. */
+const LECTURA_SOLO_INVOLUNTARIA = 'jubilacion.cuadrosVoluntariaEnInvoluntaria';
+
 /** Código de los autónomos en `reg`; el Régimen General no se escribe. */
 const CODIGO_AUTONOMOS = 'a';
 
@@ -368,7 +371,9 @@ export function escribirEnlace(formulario: FormularioTuPension, personaId?: stri
     poner('ipc', ipc);
   }
   const lecturas = Object.entries(normalizarEleccion(f.lecturas, f.prestacion)).filter(
-    ([id]) => regimenDe(f) === 'autonomos' || !LECTURAS_SOLO_AUTONOMOS.includes(id),
+    ([id]) =>
+      (regimenDe(f) === 'autonomos' || !LECTURAS_SOLO_AUTONOMOS.includes(id)) &&
+      (f.modalidad === 'anticipada-involuntaria' || id !== LECTURA_SOLO_INVOLUNTARIA),
   );
   if (lecturas.length > 0) {
     poner('lec', lecturas.map(([id, valor]) => `${id}${SEPARADOR_CAMPOS}${valor}`).join(','));

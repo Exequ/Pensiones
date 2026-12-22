@@ -22,6 +22,7 @@ import {
   formatearPorcentaje,
 } from '../../engine/formato';
 import type { Paso, Requisito } from '../../engine/jubilacion/tipos';
+import { definirSiglasEnOrden } from '../../engine/siglas';
 import { traducirError } from './errores';
 import { nombreModalidad } from './modalidad';
 import { MESES } from './textos';
@@ -348,7 +349,11 @@ function aplicado(
   if (anticipo !== undefined) {
     cifras.push({ etiqueta: 'Adelanto respecto de la edad ordinaria', valor: dur(anticipo) });
   }
-  const coef = pasoDe(pasos, 'coeficiente-reductor') ?? pasoDe(pasos, 'coeficiente-sobre-limite');
+  // Con los cuadros de la voluntaria en la involuntaria están los dos coeficientes: vale el del límite.
+  const conCuadros = pasoDe(pasos, 'cuadros-voluntaria-en-involuntaria') !== undefined;
+  const coef = conCuadros
+    ? pasoDe(pasos, 'coeficiente-sobre-limite')
+    : (pasoDe(pasos, 'coeficiente-reductor') ?? pasoDe(pasos, 'coeficiente-sobre-limite'));
   if (coef && typeof coef.valor === 'number') {
     cifras.push({
       etiqueta:
@@ -356,7 +361,18 @@ function aplicado(
           ? 'Coeficiente reductor sobre el límite de la pensión'
           : 'Coeficiente reductor',
       valor: pct(coef.valor),
-      detalle: `Base legal: ${coef.articulo}`,
+      // Es la primera mención del INSS en la página: con su nombre completo.
+      detalle: conCuadros
+        ? definirSiglasEnOrden([coef.articulo]).join('')
+        : `Base legal: ${coef.articulo}`,
+    });
+  }
+  const reglaLey = pasoDe(pasos, 'involuntaria-regla-ley');
+  if (reglaLey && typeof reglaLey.valor === 'number') {
+    cifras.push({
+      etiqueta: 'Pensión con el coeficiente de la jubilación por causa no imputable',
+      valor: eurosMes(reglaLey.valor),
+      detalle: `Base legal: ${reglaLey.articulo}`,
     });
   }
   const salvaguarda = pasoDe(pasos, 'salvaguarda-dt34');
@@ -367,7 +383,7 @@ function aplicado(
       detalle: `Base legal: ${salvaguarda.articulo}`,
     });
   }
-  const tope = pasoDe(pasos, 'tope-trimestres');
+  const tope = conCuadros ? undefined : pasoDe(pasos, 'tope-trimestres');
   if (tope && typeof tope.valor === 'number') {
     cifras.push({
       etiqueta: 'Tope de la pensión reducido por trimestre de adelanto',

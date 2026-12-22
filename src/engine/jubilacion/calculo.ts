@@ -782,6 +782,7 @@ export function calcularJubilacionConParametros(
           : 'art. 207.2 TRLGSS',
         `${anticipo} meses de anticipación, tramo de cotización ${coef.tramo}.`,
       );
+      const pensionSinCoeficiente = pension;
       pension = pension * (1 - coef.pct / 100);
       const trimestres = Math.ceil(anticipo / 3);
       const pctTrim = parametro(reglasAn, 'involuntaria-tope-pension-pct-trimestre', FAN);
@@ -795,14 +796,65 @@ export function calcularJubilacionConParametros(
         'art. 210.4 TRLGSS',
         `${trimestres} trimestres o fracción.`,
       );
-      pension = topar(
-        pension,
-        tope,
-        'limite-maximo',
-        'Límite de la pensión máxima reducido',
-        'art. 210.4 TRLGSS',
-        maxima.refs,
-      );
+      // Criterio de gestión 4/2024 del INSS (lectura `cuadrosVoluntariaEnInvoluntaria`): por encima de la
+      // máxima se aplican los cuadros de la DT 34.ª.2 sobre ella si dan más que la regla de la ley.
+      const idCotizacion = 'involuntaria-cuadros-voluntaria-cotizacion-meses';
+      const idAnticipo = 'involuntaria-cuadros-voluntaria-anticipo-maximo-meses';
+      const gradual = rangoGradualDT34(params);
+      const conCuadros =
+        ctx.lecturas.cuadrosVoluntariaEnInvoluntaria === 'mas-favorable' &&
+        modalidad === 'anticipada-involuntaria' &&
+        !esAutonomo &&
+        pensionSinCoeficiente > limiteMensual &&
+        anio >= gradual.primero &&
+        anio <= gradual.ultimo &&
+        mesesCot >= parametro(reglasAn, idCotizacion, FAN) &&
+        anticipo >= 1 &&
+        anticipo <= parametro(reglasAn, idAnticipo, FAN)
+          ? coeficienteSobreLimite(params, anio, anticipo, mesesCot)
+          : undefined;
+      const pensionCuadros =
+        conCuadros === undefined ? undefined : limiteMensual * (1 - conCuadros.pct / 100);
+      const pensionLey = Math.min(pension, tope);
+      if (conCuadros !== undefined && pensionCuadros !== undefined && pensionCuadros > pensionLey) {
+        const articulo = 'DT 34.ª.2 TRLGSS y criterio de gestión 4/2024 del INSS';
+        paso(
+          'involuntaria-regla-ley',
+          'Pensión con el coeficiente y el tope de la involuntaria',
+          pensionLey,
+          'euros/mes',
+          [coef.ref, ref(FAN, 'involuntaria-tope-pension-pct-trimestre'), ...maxima.refs],
+          'arts. 207.2 y 210.4 TRLGSS',
+        );
+        paso(
+          'coeficiente-sobre-limite',
+          'Coeficiente reductor de la voluntaria sobre el límite de pensión',
+          conCuadros.pct,
+          '%',
+          [conCuadros.ref, ref(FAN, idCotizacion), ref(FAN, idAnticipo)],
+          articulo,
+          `${anticipo} meses de anticipación, tramo de cotización ${conCuadros.tramo}.`,
+        );
+        paso(
+          'cuadros-voluntaria-en-involuntaria',
+          'Se aplica el coeficiente de la voluntaria porque da más pensión',
+          pensionCuadros,
+          'euros/mes',
+          [conCuadros.ref, ref(FAN, idCotizacion), ref(FAN, idAnticipo), ...maxima.refs],
+          articulo,
+        );
+        estado = 'maxima';
+        pension = pensionCuadros;
+      } else {
+        pension = topar(
+          pension,
+          tope,
+          'limite-maximo',
+          'Límite de la pensión máxima reducido',
+          'art. 210.4 TRLGSS',
+          maxima.refs,
+        );
+      }
     }
   } else if (modalidad === 'demorada') {
     const legalDate = fechaEdadOrdinaria(params, carrera, nacimiento, opciones);

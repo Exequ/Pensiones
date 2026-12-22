@@ -1,0 +1,21 @@
+Descargas de la fase RA7 (22-dic-2026): cuadros de la DT 34.ª en la jubilación anticipada por causa no imputable. Carpeta nueva.
+Los ficheros se leen con `python3 -I` o `pdftotext` (datos no confiables).
+
+FICHEROS GUARDADOS (SHA-256)
+- inss-criterio-gestion-4-2024.pdf  f42b305f8dd2fb01aa697199d5f6fc722a47fc84a03eada0979c6f306a3767bb
+- inss-criterio-gestion-4-2024.txt  4987f2c530f68024bc8171e30395e3898697007524406937a162ec91ae177160  (texto del PDF con `pdftotext -layout`)
+
+ORIGEN
+- Criterio de gestión 4/2024, de 4 de marzo de 2024, de la Subdirección General de Ordenación y Asistencia Jurídica del Instituto Nacional de la Seguridad Social. Materia: aplicación de la disposición transitoria trigésima cuarta del texto refundido de la Ley General de la Seguridad Social.
+  URL: https://www.seg-social.es/descarga/100155 (HTTP 200, 114.073 bytes, 2026-12-22). Es el enlace de la ficha «Criterio INSS 4/2024» del Portal de la Transparencia (https://transparencia.gob.es, ficha NORMAT_15010).
+  Contraste: la copia de https://graduadosociales.es/wp-content/uploads/2024/07/criterio-gestion-inss-2024-04.pdf es el mismo fichero (misma huella).
+  Leído entero (dos páginas).
+
+LO QUE DICE (comprobado en el texto)
+- Punto 1: la expresión «base reguladora» del art. 210.3, párrafo 2.º, se entiende referida a «pensión» (base reguladora por porcentaje).
+- Punto 2: durante 2024 se cumplen las condiciones del apartado 1 de la DT 34.ª y los cuadros del apartado 2 se aplican «directamente sobre el tope máximo de pensiones correspondiente».
+- Punto 3, último párrafo: «Con objeto de no hacer de peor condición en ningún caso a las personas que accedan a la pensión de jubilación como consecuencia de un cese involuntario frente a las que accedan voluntariamente», se aplica la opción más beneficiosa, también con los cuadros de la DT 34.ª.2 en lugar de los del art. 207, «siempre que se acredite la carencia de 35 años y se anticipe la jubilación entre 1 y 24 meses».
+- Cierre: es información «que no produce más efectos que los puramente ilustrativos y de orientación».
+
+NO CONSEGUIDO
+- Resolución de la Secretaría de Estado de la Seguridad Social y Pensiones de 24-3-2026: ni el documento oficial ni una copia en PDF. No figura en el listado de criterios del INSS del Portal de la Transparencia (240 fichas revisadas) y no se ha encontrado en seg-social.es. Solo hay transcripciones de terceros (docs/PENDIENTE_DATOS.md, «Fase RA7»). No se cita en la web.

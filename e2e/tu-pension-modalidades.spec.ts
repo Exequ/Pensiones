@@ -187,6 +187,38 @@ test.describe('Calcula tu pensión · jubilación anticipada y demorada', () => 
     await expect(page.locator('.tp-modalidad')).toHaveCount(0);
   });
 
+  test('involuntaria algo por encima de la máxima: aviso del criterio, importe y desglose (fase RA7)', async ({
+    page,
+  }) => {
+    const registro = vigilar(page);
+    const caso = (base: string) =>
+      url(
+        `/tu-pension?v=1&nac=1961-09&sex=h&car=s&ini=1989-11&base=${base}&ipc=2&mod=ai&edad=64-10&dem=6&cese=1`,
+      );
+    const aviso = page.getByText(
+      'La Seguridad Social aplica aquí los coeficientes de la jubilación voluntaria porque dan una pensión mayor. Es un criterio suyo, no una regla de la ley.',
+      { exact: true },
+    );
+    await page.goto(caso('3300'));
+    await esperarPagina(page);
+    await expect(aviso).toBeVisible();
+    await expect(page.locator('.tp-modalidad')).toContainText(/3\.053,88\s€/);
+    await sinDesborde(page);
+    const r = await new AxeBuilder({ page })
+      .withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa'])
+      .analyze();
+    expect(informe(r)).toEqual([]);
+
+    // Por debajo de la máxima rige la regla de la ley y no hay aviso.
+    await page.goto(caso('3000'));
+    await page.reload();
+    await esperarPagina(page);
+    await expect(page.locator('.tp-modalidad')).toBeVisible();
+    await expect(aviso).toHaveCount(0);
+    expect(registro.errores, 'errores de consola').toEqual([]);
+    expect(registro.externas, 'peticiones externas').toEqual([]);
+  });
+
   for (const ancho of [1360, 768, 390, 360]) {
     test(`axe y sin desbordes a ${String(ancho)} px, con el resultado de cada modalidad`, async ({
       page,

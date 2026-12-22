@@ -1,6 +1,6 @@
 # Casos de oro del motor de jubilación (construidos a mano)
 
-Fase 2-A. Seis casos (más los casos 7 a 17, añadidos después) con cuentas que se pueden repetir con una calculadora a partir del texto de la ley y de los datos de `/data` citados. Están en `src/engine/jubilacion/casos-oro-motor.test.ts`. Todos usan bases **constantes y sin actualizar** (para que la cuenta sea de cabeza) y el IPC del escenario (2 %) solo para los años sin dato (2027 en adelante). Se apaga la opción de 25 años salvo que se diga lo contrario. Las cifras de los casos son de **prueba, ficticias**: no son datos de ninguna persona.
+Fase 2-A. Seis casos (más los casos 7 a 23, añadidos después) con cuentas que se pueden repetir con una calculadora a partir del texto de la ley y de los datos de `/data` citados. Están en `src/engine/jubilacion/casos-oro-motor.test.ts`. Todos usan bases **constantes y sin actualizar** (para que la cuenta sea de cabeza) y el IPC del escenario (2 %) solo para los años sin dato (2027 en adelante). Se apaga la opción de 25 años salvo que se diga lo contrario. Las cifras de los casos son de **prueba, ficticias**: no son datos de ninguna persona.
 
 Datos de `/data` que usan (referencias `data/parametros/fichero.json#id`):
 
@@ -138,3 +138,16 @@ Se restan las dos menores (2 × 653,59 €) y se divide entre 352,33: **1.608,67
 **Caso 21 · demora con meses exentos (arts. 311, 320.2 y 210.2).** Nacida el 1-1-1959: 65 años el 1-1-2024 con 480 meses. Cotiza por 1.000 € hasta 2022 y por 2.000 € en 2023, y sigue en alta dos años. Base de 2024: `2.000 × 1,035 = 2.070 €` (variación media del IPC de 2023); de 2025: `2.070 × 1,028 = 2.127,96 €` (la de 2024). Suma: `11 × 2.127,96 + 12 × 2.070 + 12 × 2.000 + 267 × 1.000 = 339.247,56`; ÷ 352,33 = 962,87 €. Dos años de demora, 108 %: **1.039,90 €**. Con la lectura alternativa `mesesExentosAutonomos = solo-base-reguladora` (provisional) no hay demora y quedan **962,87 €**: 77,03 € menos por paga. Con 800 € de base en 2023, la de 2024 sube a los 950,98 € del tramo 1 de la tabla general.
 
 **Caso 22 · tras un cese de actividad (art. 322, párrafo 2.º).** Como el 18, con la prestación por cese acabada en marzo de 2024 y nueve meses sin cotizar: seis entran con 950,98 € y tres con cero. `(295 × 1.500 + 6 × 950,98) ÷ 352,33 = 1.272,12 €`; sin el cese, 1.255,92 €. Si la prestación acabó en marzo de 2014 no había tabla general: con la mínima del régimen (875,70 €), **1.270,84 €**; con la alternativa `lagunasCeseSinTablaGeneral = sin-integrar` (provisional), **1.255,92 €**: 14,91 € menos por paga.
+
+## 23 · Anticipada involuntaria con los cuadros de la voluntaria (Fase RA7)
+
+Caso añadido el 22-12-2026. **Los casos 1 a 22 no cambian.** Hecho causante el 1-7-2026, 440 meses cotizados desde noviembre de 1989 (36 años y 8 meses, primer tramo), opción de 25 años apagada y bases sin topar para que la pensión sea la máxima, `3.359,60 €`, más una fracción de céntimo. Solo cambia la fecha de nacimiento, y con ella los meses de anticipación. Coeficientes del art. 207.2 y del cuadro de 2026 de la DT 34.ª.2 en `/data`; máxima, 3.359,60 €.
+
+| Meses | Regla de la ley                       | Con el cuadro                        | Se aplica      |
+| ----: | ------------------------------------- | ------------------------------------ | -------------- |
+|     6 | `3.359,60 × (1 − 3,75 %) = 3.233,61`  | `3.359,60 × (1 − 1,9 %) = 3.295,77`  | **3.295,77 €** |
+|    12 | `3.359,60 × (1 − 5,5 %) = 3.174,82`   | `3.359,60 × (1 − 3,05 %) = 3.257,13` | **3.257,13 €** |
+|    22 | `3.359,60 × (1 − 13,75 %) = 2.897,66` | `3.359,60 × (1 − 7,2 %) = 3.117,71`  | **3.117,71 €** |
+|    24 | `3.359,60 × (1 − 15 %) = 2.855,66`    | `3.359,60 × (1 − 9,1 %) = 3.053,88`  | **3.053,88 €** |
+
+Con 25 meses, con 419 meses cotizados, con la pensión en la máxima o por debajo, en la voluntaria con el subsidio por desempleo, en 2023, en 2033 y en 2034 rige la regla de la ley. Con una pensión bastante mayor que la máxima también: es la mayor de las dos. Las cuentas se han repetido aparte en Python, sin el motor.

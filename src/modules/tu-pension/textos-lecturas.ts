@@ -13,6 +13,11 @@ export interface TextoValorLectura {
   readonly etiqueta: string;
   /** Qué cambia en el cálculo con esta opción. */
   readonly queCambia: string;
+  /**
+   * Línea que se muestra junto al resultado cuando se aplica esta opción y la otra cambiaría el
+   * importe. Sin ella, la línea dice qué opción se aplica y cuánto sería con la otra.
+   */
+  readonly aviso?: string;
 }
 
 export interface TextoLectura {
@@ -175,6 +180,23 @@ export const TEXTOS_LECTURAS: Readonly<Record<string, TextoLectura>> = {
         etiqueta: 'Suelo de las normas anteriores con la pensión máxima actualizada',
         queCambia:
           'Se aplican los mismos cuadros, pero el resultado no puede ser inferior al de las normas anteriores a la última reforma, calculado con la pensión máxima del año actualizada solo con la revalorización general.',
+      },
+    },
+  },
+  'jubilacion.cuadrosVoluntariaEnInvoluntaria': {
+    titulo: 'Jubilación anticipada por causa no imputable con la pensión por encima de la máxima',
+    valores: {
+      'mas-favorable': {
+        etiqueta: 'Los coeficientes de la voluntaria, si dan más pensión',
+        queCambia:
+          'Se calculan las dos pensiones y se aplica la mayor: con los coeficientes de la jubilación por causa no imputable, y con los de la voluntaria sobre la pensión máxima del año.',
+        aviso:
+          'La Seguridad Social aplica aquí los coeficientes de la jubilación voluntaria porque dan una pensión mayor. Es un criterio suyo, no una regla de la ley.',
+      },
+      'solo-art-207': {
+        etiqueta: 'Solo los coeficientes de la jubilación por causa no imputable',
+        queCambia:
+          'Se aplican siempre los coeficientes de la jubilación por causa no imputable y su límite, que son los que la ley prevé para ella.',
       },
     },
   },
