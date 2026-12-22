@@ -1,8 +1,7 @@
 import { Link } from 'react-router-dom';
 import { useTituloPagina } from '../app/useTituloPagina';
-import { Kicker } from './Kicker';
-import { Lead } from './Lead';
 import { MarginNote } from './MarginNote';
+import { PageHeader } from './PageHeader';
 import './UnderConstruction.css';
 
 interface UnderConstructionProps {
@@ -23,11 +22,7 @@ export function UnderConstruction({
   return (
     <article className="contenedor pagina">
       <div className="articulo">
-        <header className="pagina-cabecera">
-          <Kicker>{kicker}</Kicker>
-          <h1>{titulo}</h1>
-          <Lead>{resumen}</Lead>
-        </header>
+        <PageHeader antetitulo={kicker} titulo={titulo} entradilla={resumen} />
         <p className="estado-seccion">
           <span className="estado-seccion-etiqueta">Estado</span> En construcción
         </p>

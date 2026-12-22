@@ -1,12 +1,17 @@
 .fue-organismo {
   grid-column: 1;
-  margin-top: var(--espacio-7);
+  margin-top: var(--espacio-6);
   padding-top: var(--espacio-5);
-  border-top: var(--grosor-filete) solid var(--color-tinta);
+  border-top: var(--grosor-filete) solid var(--color-principal);
+}
+
+.fue-organismo h2 {
+  font-size: var(--texto-h3);
+  line-height: var(--interlineado-h3);
 }
 
 /* Fase R17b: el `<h2>` contiene el botón del desplegable (patrón de acordeón) y el número de fuentes
-   va al lado. Mismo aspecto que el `summary` anterior: nombre en la escala de `h2`, número de fuentes
+   va al lado. Mismo aspecto que el `summary` anterior: nombre en la escala de `h3` (es una lista larga), número de fuentes
    en etiqueta y el indicador al final; toda la fila es pulsable (el `::before` del botón la cubre). */
 .fue-cabecera {
   position: relative;
@@ -40,14 +45,14 @@
 }
 
 .fue-cabecera:hover .fue-resumen {
-  color: var(--color-acento);
+  color: var(--color-enlace);
 }
 
 .fue-cuenta {
   display: inline-flex;
   align-items: center;
   gap: var(--espacio-2);
-  font-family: var(--fuente-interfaz);
+  font-family: var(--fuente-texto);
   font-size: var(--texto-etiqueta);
   font-weight: var(--peso-semi);
   white-space: nowrap;
@@ -63,8 +68,8 @@
   height: 0.4em;
   margin-top: -0.2em;
   margin-inline: 0.1em;
-  border-right: var(--grosor-filete) solid var(--color-tinta);
-  border-bottom: var(--grosor-filete) solid var(--color-tinta);
+  border-right: var(--grosor-filete) solid var(--color-principal);
+  border-bottom: var(--grosor-filete) solid var(--color-principal);
   transform: rotate(45deg);
 }
 
@@ -74,7 +79,7 @@
 }
 
 .fue-organismo-meta {
-  font-family: var(--fuente-interfaz);
+  font-family: var(--fuente-texto);
   font-size: var(--texto-etiqueta);
   color: var(--color-apagado);
 }
@@ -98,7 +103,7 @@
 
 .fue-titulo {
   display: inline-block;
-  font-family: var(--fuente-lectura);
+  font-family: var(--fuente-titulares);
   font-size: var(--texto-cuerpo);
   line-height: var(--interlineado-cuerpo);
   overflow-wrap: anywhere;
@@ -106,7 +111,7 @@
 
 .fue-datos {
   margin: var(--espacio-2) 0 0;
-  font-family: var(--fuente-interfaz);
+  font-family: var(--fuente-texto);
   font-size: var(--texto-etiqueta);
   line-height: var(--interlineado-etiqueta);
   color: var(--color-tinta-2);

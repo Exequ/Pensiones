@@ -83,7 +83,7 @@ function grupoDe(titulo: string) {
   return grupo;
 }
 
-/** En móvil (< 960 px) abre el menú tras el botón «Menú», si está plegado. */
+/** En móvil y tableta (< 1200 px) abre el menú tras el botón «Menú», si está plegado. */
 export async function abrirMenuMovil(page: Page): Promise<void> {
   const boton = page.getByRole('button', { name: 'Menú' });
   if (await boton.isVisible()) {

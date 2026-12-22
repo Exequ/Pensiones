@@ -4,7 +4,7 @@
 .ref-graficos-seccion {
   margin-top: var(--espacio-7);
   padding-top: var(--espacio-5);
-  border-top: var(--grosor-filete) solid var(--color-tinta);
+  border-top: var(--grosor-filete) solid var(--color-principal);
 }
 
 .ref-definiciones {
@@ -25,11 +25,11 @@
   gap: var(--espacio-3);
   margin-top: var(--espacio-6);
   padding-top: var(--espacio-4);
-  border-top: var(--grosor-filete) solid var(--color-tinta);
+  border-top: var(--grosor-filete) solid var(--color-principal);
 }
 
 .ref-linea-titulo {
-  font-family: var(--fuente-interfaz);
+  font-family: var(--fuente-texto);
   font-size: var(--texto-etiqueta-s);
   font-weight: var(--peso-semi);
   letter-spacing: var(--tracking-kicker);
@@ -43,7 +43,7 @@
   padding: 0;
   margin: 0;
   list-style: none;
-  font-family: var(--fuente-interfaz);
+  font-family: var(--fuente-texto);
   font-size: var(--texto-etiqueta);
   line-height: var(--interlineado-etiqueta);
 }
@@ -67,17 +67,17 @@
   align-items: center;
   min-height: var(--objetivo-tactil);
   padding-block: var(--espacio-1);
-  color: var(--color-acento);
+  color: var(--color-enlace);
 }
 
 .ref-linea-lista a:hover {
-  color: var(--color-acento-oscuro);
+  color: var(--color-enlace-oscuro);
 }
 
 .ref-ficha {
   margin-top: var(--espacio-7);
   padding-top: var(--espacio-5);
-  border-top: var(--grosor-filete) solid var(--color-tinta);
+  border-top: var(--grosor-filete) solid var(--color-principal);
 }
 
 .ref-ficha > * {
@@ -91,11 +91,12 @@
 
 .ref-ficha h3 {
   margin-top: var(--espacio-6);
+  margin-bottom: var(--espacio-2);
 }
 
 .ref-ficha h4 {
   margin-top: var(--espacio-3);
-  font-family: var(--fuente-interfaz);
+  font-family: var(--fuente-texto);
   font-size: var(--texto-etiqueta);
   font-weight: var(--peso-semi);
   line-height: var(--interlineado-etiqueta);
@@ -112,7 +113,7 @@
 .ref-transiciones,
 .ref-enlaces,
 .ref-antes-despues {
-  font-family: var(--fuente-interfaz);
+  font-family: var(--fuente-texto);
   font-size: var(--texto-etiqueta);
   line-height: var(--interlineado-etiqueta);
   color: var(--color-tinta-2);
@@ -197,7 +198,7 @@
   padding: var(--espacio-2) var(--espacio-3);
   border-top: var(--grosor-filete) solid var(--color-filete);
   border-bottom: var(--grosor-filete) solid var(--color-filete);
-  font-family: var(--fuente-lectura);
+  font-family: var(--fuente-texto);
   font-size: var(--texto-etiqueta);
   line-height: var(--interlineado-etiqueta);
   color: var(--color-tinta);
@@ -217,7 +218,7 @@
 }
 
 .ref-lectura {
-  font-family: var(--fuente-interfaz);
+  font-family: var(--fuente-texto);
   font-size: var(--texto-etiqueta);
   line-height: var(--interlineado-etiqueta);
   color: var(--color-tinta-2);
@@ -228,7 +229,7 @@
   align-items: center;
   min-height: var(--objetivo-tactil);
   cursor: pointer;
-  color: var(--color-acento);
+  color: var(--color-enlace);
 }
 
 .ref-graficos {

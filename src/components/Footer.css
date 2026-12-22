@@ -1,46 +1,101 @@
 .pie {
-  border-top: var(--grosor-filete) solid var(--color-tinta);
   margin-top: var(--espacio-8);
+  background: var(--color-principal);
+  color: var(--color-papel);
+}
+
+.pie :focus-visible {
+  outline-color: var(--color-ocre);
 }
 
 .pie-interior {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: space-between;
-  align-items: center;
-  gap: var(--espacio-3) var(--espacio-6);
-  padding-block: var(--espacio-5) var(--espacio-7);
-  font-family: var(--fuente-interfaz);
-  font-size: var(--texto-etiqueta);
+  display: grid;
+  gap: var(--espacio-6);
+  padding-block: var(--espacio-7);
+  font-family: var(--fuente-texto);
+  font-size: var(--texto-menu);
   line-height: var(--interlineado-etiqueta);
 }
 
-.pie-enlaces {
+.pie-marca {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  list-style: none;
-  padding: 0;
+  gap: var(--espacio-4);
 }
 
-.pie-enlaces li + li::before {
-  content: '·';
-  color: var(--color-apagado);
-  padding-inline: var(--espacio-3);
+.pie-simbolo {
+  flex-shrink: 0;
+  width: 3.5rem;
+  height: 3.35rem;
+}
+
+.pie-nombre {
+  font-family: var(--fuente-titulares);
+  font-size: var(--texto-destacado);
+  font-weight: var(--peso-marca);
+}
+
+.pie-calcula {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--objetivo-tactil);
+  margin-left: auto;
+  padding-inline: var(--espacio-4);
+  background: var(--color-ocre);
+  color: var(--color-tinta);
+  font-weight: var(--peso-semi);
+  text-decoration: none;
+}
+
+.pie-calcula:hover {
+  background: var(--color-papel);
+  color: var(--color-principal);
+}
+
+.pie-columnas {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--espacio-5);
+}
+
+.pie-grupo {
+  margin-bottom: var(--espacio-2);
+  font-weight: var(--peso-fuerte);
+}
+
+.pie-enlaces {
+  list-style: none;
+  padding: 0;
 }
 
 .pie-enlaces a {
   display: inline-flex;
   align-items: center;
   min-height: var(--objetivo-tactil);
-  color: var(--color-tinta);
+  color: var(--color-papel);
 }
 
 .pie-enlaces a:hover {
-  color: var(--color-acento);
+  color: var(--color-papel);
+  text-decoration-thickness: var(--grosor-filete-definicion);
 }
 
-.pie-texto {
-  color: var(--color-apagado);
-  max-width: 48ch;
+.pie-aviso {
+  padding-top: var(--espacio-4);
+  border-top: var(--grosor-filete) solid var(--color-fondo-suave);
+  color: var(--color-fondo-suave);
+}
+
+@media (width < 960px) {
+  .pie-columnas {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (width < 480px) {
+  .pie-calcula {
+    justify-content: center;
+    width: 100%;
+  }
 }

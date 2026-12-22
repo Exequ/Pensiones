@@ -5,7 +5,6 @@ import { Chart, type ContextoGrafico } from '../components/Chart';
 import { TechnicalDetail } from '../components/TechnicalDetail';
 import { DataTable } from '../components/DataTable';
 import { Definition } from '../components/Definition';
-import { DevBanner } from '../components/DevBanner';
 import { CATEGORICOS, CATEGORICOS_TEXTO, token } from '../components/estiloGrafico';
 import {
   InteractiveSentence,
@@ -19,6 +18,10 @@ import { SegmentedPills } from '../components/SegmentedPills';
 import { Formula } from '../components/Formula';
 import { InterpretationBox } from '../components/InterpretationBox';
 import { SourceLine } from '../components/SourceLine';
+import { BrandSymbol } from '../components/BrandSymbol';
+import { PageHeader } from '../components/PageHeader';
+import { PageIcon } from '../components/PageIcon';
+import { RUTAS_NAVEGACION } from '../modules/navegacion';
 import { INTERPRETACIONES } from '../contenido/interpretaciones';
 import type { ResolverDato } from '../engine/interpretaciones';
 import { formatearPorcentaje } from '../engine/formato';
@@ -63,17 +66,23 @@ const FILAS_SERIES = MUESTRA.series.map((s) => ({
 }));
 
 const TOKENS_PALETA = [
+  ['principal', 'Principal'],
+  ['verde-azulado', 'Verde azulado'],
+  ['ocre', 'Ocre (relleno)'],
+  ['vino', 'Vino'],
+  ['fondo-suave', 'Fondo suave'],
   ['papel', 'Papel'],
   ['tinta', 'Tinta'],
   ['tinta-2', 'Tinta 2'],
   ['apagado', 'Apagado'],
   ['filete', 'Filete'],
   ['acento', 'Acento'],
-  ['acento-oscuro', 'Acento oscuro'],
-  ['cat-granate', 'Cat. 1 · granate'],
-  ['cat-azul', 'Cat. 2 · azul tinta'],
-  ['cat-ocre', 'Cat. 3 · ocre'],
-  ['cat-verde', 'Cat. 4 · verde'],
+  ['enlace', 'Enlace'],
+  ['enlace-oscuro', 'Enlace al pasar el ratón'],
+  ['cat-principal', 'Cat. 1 · principal'],
+  ['cat-ocre', 'Cat. 2 · ocre'],
+  ['cat-verde-azulado', 'Cat. 3 · verde azulado'],
+  ['cat-vino', 'Cat. 4 · vino'],
   ['cat-gris', 'Cat. 5 · gris'],
   ['sec-1', 'Secuencial 1'],
   ['sec-2', 'Secuencial 2'],
@@ -160,14 +169,11 @@ export default function DesignLab() {
       {/* Reproducción de la maqueta de referencia */}
       <article className="contenedor pagina">
         <div className="articulo">
-          <header className="pagina-cabecera">
-            <Kicker>Cómo se calcula · 1 de 9</Kicker>
-            <h1>¿De qué depende la cuantía de una pensión de jubilación?</h1>
-            <Lead>
-              Dos factores pesan más que ningún otro: lo que se ha cotizado y durante cuánto tiempo.
-              Este ejemplo, con cifras inventadas, muestra cómo se presentará el cálculo.
-            </Lead>
-          </header>
+          <PageHeader
+            antetitulo="Cómo se calcula · 1 de 9"
+            titulo="¿De qué depende la cuantía de una pensión de jubilación?"
+            entradilla="Dos factores pesan más que ningún otro: lo que se ha cotizado y durante cuánto tiempo. Este ejemplo, con cifras inventadas, muestra cómo se presentará el cálculo."
+          />
 
           <p>
             La cuantía inicial se obtiene aplicando un porcentaje a la base reguladora. Ese
@@ -267,11 +273,14 @@ export default function DesignLab() {
             <h3 id="cat-tipografia">Tipografía</h3>
             <div className="tipografia">
               <Kicker>Kicker · antetítulo</Kicker>
-              <p className="tipografia-h1">Titular h1 en Newsreader</p>
-              <p className="tipografia-h2">Subtítulo h2 en Newsreader</p>
-              <Lead>Entradilla en Newsreader, más grande que el texto corrido.</Lead>
-              <p>Texto de lectura en Newsreader, con cifras tabulares: 1.234,56 y 7.890,12.</p>
-              <p className="texto-interfaz">Etiqueta de interfaz en Public Sans.</p>
+              <p className="tipografia-h1">Titular h1 en Bitter</p>
+              <p className="tipografia-h2">Subtítulo h2 en Bitter</p>
+              <Lead>Entradilla en Atkinson Hyperlegible, más grande que el texto corrido.</Lead>
+              <p>
+                Texto de lectura en Atkinson Hyperlegible, con cifras tabulares: 1.234,56 y
+                7.890,12.
+              </p>
+              <p className="texto-interfaz">Etiqueta de interfaz en Atkinson Hyperlegible.</p>
             </div>
           </section>
 
@@ -367,9 +376,20 @@ export default function DesignLab() {
             ))}
           </section>
 
-          <section className="catalogo-bloque" aria-labelledby="cat-banner">
-            <h3 id="cat-banner">Franja de desarrollo</h3>
-            <DevBanner visible />
+          <section className="catalogo-bloque" aria-labelledby="cat-iconos">
+            <h3 id="cat-iconos">Símbolo e iconos</h3>
+            <ul className="paleta">
+              <li className="paleta-elemento">
+                <BrandSymbol className="laboratorio-icono" />
+                <span className="paleta-nombre">Símbolo de la web</span>
+              </li>
+              {RUTAS_NAVEGACION.map((e) => (
+                <li key={e.slug} className="paleta-elemento">
+                  <PageIcon pagina={e.slug} className="laboratorio-icono" />
+                  <span className="paleta-nombre">{e.titulo}</span>
+                </li>
+              ))}
+            </ul>
           </section>
         </div>
       </section>

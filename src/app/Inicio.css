@@ -2,16 +2,14 @@
   margin-bottom: var(--espacio-5);
 }
 
-/* Un único contador para todos los grupos: la numeración sigue de un grupo al siguiente. */
 .indice-grupos {
   display: grid;
   gap: var(--espacio-6);
-  counter-reset: indice;
 }
 
 .indice-grupo-titulo {
   padding-bottom: var(--espacio-2);
-  font-family: var(--fuente-interfaz);
+  font-family: var(--fuente-texto);
   font-size: var(--texto-etiqueta-s);
   font-weight: var(--peso-semi);
   letter-spacing: var(--tracking-kicker);
@@ -28,24 +26,19 @@
 }
 
 .indice-elemento {
-  counter-increment: indice;
   display: grid;
   align-content: start;
-  grid-template-columns: 2.5rem minmax(0, 1fr);
-  column-gap: var(--espacio-3);
+  grid-template-columns: 3rem minmax(0, 1fr);
+  column-gap: var(--espacio-4);
   row-gap: var(--espacio-2);
   padding-block: var(--espacio-5);
-  border-top: var(--grosor-filete) solid var(--color-tinta);
+  border-top: var(--grosor-filete) solid var(--color-principal);
 }
 
-.indice-elemento::before {
-  content: counter(indice, decimal-leading-zero);
+.indice-icono {
   grid-row: 1 / span 2;
-  font-family: var(--fuente-interfaz);
-  font-size: var(--texto-etiqueta-s);
-  font-weight: var(--peso-semi);
-  line-height: 2;
-  color: var(--color-acento);
+  width: 3rem;
+  height: 3rem;
 }
 
 .indice-seccion {
@@ -75,13 +68,13 @@
 }
 
 .indice-seccion a:hover {
-  color: var(--color-acento);
+  color: var(--color-enlace);
   text-decoration: underline;
 }
 
 .indice-resumen {
   font-size: var(--texto-etiqueta);
-  font-family: var(--fuente-interfaz);
+  font-family: var(--fuente-texto);
   line-height: 1.5;
   color: var(--color-tinta-2);
 }

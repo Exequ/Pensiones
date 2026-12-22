@@ -1,8 +1,6 @@
 import { useState } from 'react';
 import { useTituloPagina } from '../../app/useTituloPagina';
 import { Collapsible } from '../../components/Collapsible';
-import { Kicker } from '../../components/Kicker';
-import { Lead } from '../../components/Lead';
 import { ContenidoPagina } from '../historico/ContenidoPagina';
 import { DefinicionesSistemas } from './DefinicionSistemas';
 import '../historico/Historico.css';
@@ -24,6 +22,7 @@ import {
 } from './r10b/Secciones';
 import { APARTADOS, INDICE } from './apartados';
 import { OnThisPage } from '../../components/OnThisPage';
+import { PageHeader } from '../../components/PageHeader';
 import { SeccionBrecha } from './rbc/SeccionBrecha';
 
 const seccion = buscarSeccion('otros-sistemas');
@@ -40,11 +39,12 @@ export default function OtrosSistemas() {
   return (
     <article className="contenedor pagina">
       <div className="articulo">
-        <header className="pagina-cabecera">
-          <Kicker>{antetituloSeccion('otros-sistemas')}</Kicker>
-          <h1>{seccion.titulo}</h1>
-          <Lead>{seccion.resumen}</Lead>
-        </header>
+        <PageHeader
+          pagina="otros-sistemas"
+          antetitulo={antetituloSeccion('otros-sistemas')}
+          titulo={seccion.titulo}
+          entradilla={seccion.resumen}
+        />
         <OnThisPage entradas={INDICE} fijo={false} />
 
         <section

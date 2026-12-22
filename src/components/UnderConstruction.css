@@ -5,8 +5,8 @@
   gap: var(--espacio-3);
   min-height: var(--objetivo-tactil);
   padding-inline: var(--espacio-4);
-  border: var(--grosor-filete) solid var(--color-tinta);
-  font-family: var(--fuente-interfaz);
+  border: var(--grosor-filete) solid var(--color-principal);
+  font-family: var(--fuente-texto);
   font-size: var(--texto-etiqueta);
   font-weight: var(--peso-semi);
 }

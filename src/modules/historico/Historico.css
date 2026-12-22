@@ -25,7 +25,7 @@
 }
 
 .hist-literal {
-  font-family: var(--fuente-interfaz);
+  font-family: var(--fuente-texto);
   font-size: var(--texto-etiqueta);
   line-height: var(--interlineado-etiqueta);
   color: var(--color-tinta-2);
@@ -37,10 +37,10 @@
 }
 
 .hist-aviso {
-  border-top: var(--grosor-filete) solid var(--color-tinta);
-  border-bottom: var(--grosor-filete) solid var(--color-tinta);
+  border-top: var(--grosor-filete) solid var(--color-principal);
+  border-bottom: var(--grosor-filete) solid var(--color-principal);
   padding-block: var(--espacio-3);
-  font-family: var(--fuente-interfaz);
+  font-family: var(--fuente-texto);
   font-size: var(--texto-etiqueta);
   line-height: var(--interlineado-etiqueta);
   color: var(--color-tinta-2);

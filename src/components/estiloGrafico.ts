@@ -10,7 +10,7 @@ export function token(nombre: string): string {
   return `var(--color-${nombre})`;
 }
 
-/** Tinta de texto secundario (para etiquetas directas sobre fondo de papel). */
+/** Tinta de texto secundario (para etiquetas directas sobre fondo blanco). */
 export const TINTA_SECUNDARIA = token('tinta-2');
 
 /** Colores categóricos en el orden de uso recomendado. */
@@ -18,10 +18,10 @@ export const CATEGORICOS = [1, 2, 3, 4, 5].map((n) => token(`cat-${n}`));
 
 /** Variantes con contraste de texto (≥ 4,5:1) para etiquetas directas. */
 export const CATEGORICOS_TEXTO = [
-  token('cat-granate'),
-  token('cat-azul'),
+  token('cat-principal'),
   token('cat-ocre-texto'),
-  token('cat-verde'),
+  token('cat-verde-azulado'),
+  token('cat-vino'),
   token('cat-gris-texto'),
 ];
 
@@ -53,7 +53,7 @@ export function aplicarEstiloCasa(opciones: PlotOptions, ancho: number, alto: nu
       {
         background: 'transparent',
         color: token('tinta'),
-        fontFamily: 'var(--fuente-interfaz)',
+        fontFamily: 'var(--fuente-texto)',
         fontSize: '13px',
         fontVariantNumeric: 'lining-nums tabular-nums',
         overflow: 'visible',

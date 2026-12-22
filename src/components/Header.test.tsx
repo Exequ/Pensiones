@@ -1,14 +1,20 @@
 /**
  * Menú agrupado (fase R3): patrón de «disclosure» con los grupos de `GRUPOS_NAVEGACION`. Un solo
  * grupo abierto; se cierra con Esc (el foco vuelve a su botón), al elegir un enlace, al cambiar de
- * ruta, al pulsar fuera y cuando el foco sale del menú; el grupo de la página actual se marca.
+ * ruta, al pulsar fuera y cuando el foco sale del grupo; el grupo de la página actual se marca.
  */
 import { render, screen, within } from '@testing-library/react';
 import { useEffect } from 'react';
 import userEvent from '@testing-library/user-event';
 import { MemoryRouter, useLocation, useNavigate } from 'react-router-dom';
 import { describe, expect, it } from 'vitest';
-import { GRUPOS_NAVEGACION, PAGINAS_SOBRE_LA_WEB, RUTAS_NAVEGACION } from '../modules/navegacion';
+import {
+  ENLACE_DIRECTO,
+  GRUPOS_DESPLEGABLES,
+  GRUPOS_NAVEGACION,
+  PAGINAS_SOBRE_LA_WEB,
+  RUTAS_NAVEGACION,
+} from '../modules/navegacion';
 import { SECCIONES } from '../modules/secciones';
 import { Header } from './Header';
 
@@ -37,7 +43,6 @@ function pintar(ruta = '/') {
 }
 
 const nav = () => screen.getByRole('navigation', { name: 'Secciones' });
-const GRUPOS_DESPLEGABLES = GRUPOS_NAVEGACION.filter((g) => !g.directo);
 const boton = (titulo: string) => within(nav()).getByRole('button', { name: titulo });
 
 describe('menú agrupado', () => {
@@ -123,7 +128,7 @@ describe('menú agrupado', () => {
     expect(boton(g.titulo)).toHaveFocus();
   });
 
-  it('Tab recorre botones y enlaces en el orden natural, y el grupo se cierra cuando el foco sale del menú', async () => {
+  it('Tab recorre botones y enlaces en el orden natural, y el grupo se cierra cuando el foco sale del grupo', async () => {
     const usuario = userEvent.setup();
     pintar();
     const ultimo = GRUPOS_DESPLEGABLES.at(-1)!;
@@ -132,6 +137,9 @@ describe('menú agrupado', () => {
       await usuario.tab();
       expect(document.activeElement?.textContent).toBe(e.titulo);
     }
+    await usuario.tab();
+    expect(document.activeElement?.textContent).toBe(ENLACE_DIRECTO.titulo);
+    expect(boton(ultimo.titulo)).toHaveAttribute('aria-expanded', 'false');
     await usuario.tab();
     expect(screen.getByRole('button', { name: 'Después del menú' })).toHaveFocus();
     expect(boton(ultimo.titulo)).toHaveAttribute('aria-expanded', 'false');
@@ -184,6 +192,18 @@ describe('menú agrupado', () => {
         'page',
       );
       unmount();
+    }
+  });
+
+  it('cada enlace lleva la descripción de su página fuera de su nombre', async () => {
+    const usuario = userEvent.setup();
+    pintar();
+    for (const g of GRUPOS_DESPLEGABLES) {
+      await usuario.click(boton(g.titulo));
+      for (const e of g.enlaces)
+        expect(
+          within(nav()).getByRole('link', { name: e.titulo, description: e.resumenMenu }),
+        ).toBeVisible();
     }
   });
 

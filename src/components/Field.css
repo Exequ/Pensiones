@@ -6,14 +6,14 @@
 }
 
 .campo-etiqueta {
-  font-family: var(--fuente-interfaz);
+  font-family: var(--fuente-texto);
   font-size: var(--texto-etiqueta);
   font-weight: var(--peso-semi);
   color: var(--color-tinta);
 }
 
 .campo-ayuda {
-  font-family: var(--fuente-interfaz);
+  font-family: var(--fuente-texto);
   font-size: var(--texto-etiqueta-s);
   line-height: var(--interlineado-etiqueta);
   color: var(--color-tinta-2);
@@ -25,11 +25,11 @@
   width: 100%;
   min-height: var(--objetivo-tactil);
   padding: 0 var(--espacio-3);
-  border: var(--grosor-filete) solid var(--color-tinta);
+  border: var(--grosor-filete) solid var(--color-principal);
   border-radius: var(--radio);
   background: var(--color-papel);
   color: var(--color-tinta);
-  font-family: var(--fuente-interfaz);
+  font-family: var(--fuente-texto);
   font-size: var(--texto-etiqueta);
   font-variant-numeric: lining-nums tabular-nums;
 }
@@ -37,7 +37,7 @@
 .campo input:hover,
 .campo select:hover,
 .campo textarea:hover {
-  border-color: var(--color-acento-oscuro);
+  border-color: var(--color-enlace-oscuro);
 }
 
 .campo-con-error input,
@@ -49,7 +49,7 @@
 
 .campo-error {
   min-height: 0;
-  font-family: var(--fuente-interfaz);
+  font-family: var(--fuente-texto);
   font-size: var(--texto-etiqueta-s);
   line-height: var(--interlineado-etiqueta);
   color: var(--color-acento);

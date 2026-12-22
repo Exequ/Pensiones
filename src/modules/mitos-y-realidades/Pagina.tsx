@@ -1,6 +1,4 @@
 import { useTituloPagina } from '../../app/useTituloPagina';
-import { Kicker } from '../../components/Kicker';
-import { Lead } from '../../components/Lead';
 import { ContenidoPagina } from '../historico/ContenidoPagina';
 import '../historico/Historico.css';
 import { antetituloSeccion } from '../navegacion';
@@ -11,6 +9,7 @@ import './Mitos.css';
 import { OnThisPage } from '../../components/OnThisPage';
 import type { EntradaIndice } from '../../components/anclas';
 import { useAnclaPendiente } from '../../components/useAnclaPendiente';
+import { PageHeader } from '../../components/PageHeader';
 
 const seccion = buscarSeccion('mitos-y-realidades');
 
@@ -40,11 +39,12 @@ export default function MitosYRealidades() {
   return (
     <article className="contenedor pagina">
       <div className="articulo">
-        <header className="pagina-cabecera">
-          <Kicker>{antetituloSeccion('mitos-y-realidades')}</Kicker>
-          <h1>{seccion.titulo}</h1>
-          <Lead>{seccion.resumen}</Lead>
-        </header>
+        <PageHeader
+          pagina="mitos-y-realidades"
+          antetitulo={antetituloSeccion('mitos-y-realidades')}
+          titulo={seccion.titulo}
+          entradilla={seccion.resumen}
+        />
         <OnThisPage entradas={INDICE_AFIRMACIONES} titulo="Afirmaciones" />
 
         {mitos.map((mito, i) => {

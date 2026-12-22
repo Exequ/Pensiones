@@ -5,7 +5,7 @@
 /* Fase R17b: indicación de que la tabla se desplaza (solo cuando es más ancha que su sitio). */
 .tabla-datos-aviso {
   margin: 0 0 var(--espacio-2);
-  font-family: var(--fuente-interfaz);
+  font-family: var(--fuente-texto);
   font-size: var(--texto-etiqueta-s);
   line-height: var(--interlineado-etiqueta);
   color: var(--color-apagado);
@@ -14,7 +14,7 @@
 .tabla-datos table {
   width: 100%;
   border-collapse: collapse;
-  font-family: var(--fuente-interfaz);
+  font-family: var(--fuente-texto);
   font-size: var(--texto-etiqueta);
   line-height: var(--interlineado-etiqueta);
   font-variant-numeric: lining-nums tabular-nums;
@@ -24,7 +24,7 @@
   caption-side: top;
   text-align: left;
   padding-bottom: var(--espacio-3);
-  font-family: var(--fuente-interfaz);
+  font-family: var(--fuente-texto);
   font-size: var(--texto-etiqueta);
   font-weight: var(--peso-semi);
   color: var(--color-tinta);
@@ -52,7 +52,7 @@
   font-weight: var(--peso-semi);
   color: var(--color-tinta-2);
   vertical-align: bottom;
-  border-bottom: var(--grosor-filete-cabecera) solid var(--color-tinta);
+  border-bottom: var(--grosor-filete-cabecera) solid var(--color-principal);
 }
 
 .tabla-datos tbody th {
@@ -66,7 +66,7 @@
 
 .tabla-datos tbody tr:last-child th,
 .tabla-datos tbody tr:last-child td {
-  border-bottom-color: var(--color-tinta);
+  border-bottom-color: var(--color-principal);
 }
 
 .tabla-datos tr.destacada th,
@@ -77,7 +77,7 @@
 
 .tabla-datos-pie {
   margin-top: var(--espacio-2);
-  font-family: var(--fuente-interfaz);
+  font-family: var(--fuente-texto);
   font-size: var(--texto-etiqueta-s);
   color: var(--color-apagado);
 }

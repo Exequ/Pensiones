@@ -1,8 +1,6 @@
 import { useTituloPagina } from '../../app/useTituloPagina';
 import { DataTable } from '../../components/DataTable';
-import { Kicker } from '../../components/Kicker';
 import { useAnclaPendiente } from '../../components/useAnclaPendiente';
-import { Lead } from '../../components/Lead';
 import { SourceLine } from '../../components/SourceLine';
 import { Dato } from '../../engine/esquema-datos';
 import type { DatoRotulado } from '../../components/fuentes';
@@ -40,6 +38,7 @@ import { SeccionTransferencias } from './SeccionTransferencias';
 import { APARTADOS, INDICE } from './apartados';
 import { OnThisPage } from '../../components/OnThisPage';
 import { Collapsible } from '../../components/Collapsible';
+import { PageHeader } from '../../components/PageHeader';
 
 const seccion = buscarSeccion('hucha');
 
@@ -143,11 +142,12 @@ export default function Hucha() {
   return (
     <article className="contenedor pagina">
       <div className="articulo">
-        <header className="pagina-cabecera">
-          <Kicker>{antetituloSeccion('hucha')}</Kicker>
-          <h1>{seccion.titulo}</h1>
-          <Lead>{seccion.resumen}</Lead>
-        </header>
+        <PageHeader
+          pagina="hucha"
+          antetitulo={antetituloSeccion('hucha')}
+          titulo={seccion.titulo}
+          entradilla={seccion.resumen}
+        />
         <OnThisPage entradas={INDICE} />
 
         <section className="seccion prosa" aria-labelledby={APARTADOS.valor.destino}>

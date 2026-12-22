@@ -11,7 +11,7 @@
 }
 
 .mito-numero {
-  font-family: var(--fuente-interfaz);
+  font-family: var(--fuente-texto);
   font-size: var(--texto-etiqueta-s);
   font-weight: var(--peso-semi);
   letter-spacing: var(--tracking-kicker);
@@ -46,7 +46,7 @@
 .mito-datos {
   display: block;
   margin-top: var(--espacio-2);
-  font-family: var(--fuente-interfaz);
+  font-family: var(--fuente-texto);
   font-size: var(--texto-mini);
   line-height: var(--interlineado-etiqueta);
   color: var(--color-apagado);
@@ -67,13 +67,13 @@
   padding: 0;
   margin: var(--espacio-3) 0 0;
   list-style: none;
-  font-family: var(--fuente-interfaz);
+  font-family: var(--fuente-texto);
   font-size: var(--texto-etiqueta);
 }
 
 .mito-enlace-destacado {
   margin-top: var(--espacio-3);
-  font-family: var(--fuente-interfaz);
+  font-family: var(--fuente-texto);
   font-size: var(--texto-etiqueta);
   font-weight: var(--peso-semi);
 }
@@ -91,7 +91,7 @@ ul.mito-enlaces li + li {
 }
 
 .mito-fuentes {
-  font-family: var(--fuente-interfaz);
+  font-family: var(--fuente-texto);
   font-size: var(--texto-etiqueta);
   line-height: var(--interlineado-etiqueta);
 }
@@ -101,7 +101,7 @@ ul.mito-enlaces li + li {
   align-items: center;
   min-height: var(--objetivo-tactil);
   cursor: pointer;
-  color: var(--color-acento);
+  color: var(--color-enlace);
 }
 
 .mito-tabla {
@@ -113,7 +113,7 @@ ul.mito-enlaces li + li {
 
 .mito-revision {
   margin-top: var(--espacio-3);
-  font-family: var(--fuente-interfaz);
+  font-family: var(--fuente-texto);
   font-size: var(--texto-etiqueta);
   line-height: var(--interlineado-etiqueta);
 }
@@ -171,7 +171,7 @@ ul.mito-enlaces li + li {
 }
 
 .palabra-nota-boton:hover {
-  color: var(--color-acento);
+  color: var(--color-enlace);
 }
 
 .palabra-nota-caja {
@@ -183,10 +183,10 @@ ul.mito-enlaces li + li {
   display: block;
   margin-top: var(--espacio-2);
   padding: var(--espacio-3) var(--espacio-4);
-  border: var(--grosor-filete) solid var(--color-tinta);
+  border: var(--grosor-filete) solid var(--color-principal);
   background: var(--color-papel);
   color: var(--color-tinta);
-  font-family: var(--fuente-lectura);
+  font-family: var(--fuente-texto);
   font-size: var(--texto-cuerpo);
   line-height: var(--interlineado-cuerpo);
 }

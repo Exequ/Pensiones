@@ -173,13 +173,13 @@ test.describe('sistema de diseño en el navegador', () => {
     await page.goto(url('/'));
     await esperarPagina(page);
     const cargadas = await page.evaluate(() => ({
-      lectura: document.fonts.check('20px "Newsreader Variable"'),
-      interfaz: document.fonts.check('14px "Public Sans Variable"'),
+      titulares: document.fonts.check('20px "Bitter Variable"'),
+      texto: document.fonts.check('14px "Atkinson Hyperlegible Next Variable"'),
       h1: getComputedStyle(document.querySelector('h1')!).fontFamily,
     }));
-    expect(cargadas.lectura).toBe(true);
-    expect(cargadas.interfaz).toBe(true);
-    expect(cargadas.h1).toContain('Newsreader Variable');
+    expect(cargadas.titulares).toBe(true);
+    expect(cargadas.texto).toBe(true);
+    expect(cargadas.h1).toContain('Bitter Variable');
     expect(registro.externas).toEqual([]);
   });
 

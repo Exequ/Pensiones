@@ -5,14 +5,14 @@
  */
 .interpretacion {
   margin-top: var(--espacio-5);
-  border: var(--grosor-filete) solid var(--color-tinta);
+  border: var(--grosor-filete) solid var(--color-principal);
   padding: var(--espacio-4) var(--espacio-5) var(--espacio-3);
   max-width: var(--ancho-texto);
   overflow-wrap: anywhere;
 }
 
 .interpretacion-rotulo {
-  font-family: var(--fuente-interfaz);
+  font-family: var(--fuente-texto);
   font-size: var(--texto-etiqueta-s);
   font-weight: var(--peso-semi);
   line-height: var(--interlineado-etiqueta);
@@ -23,7 +23,7 @@
 
 .interpretacion-titulo {
   margin-top: var(--espacio-2);
-  font-size: var(--texto-h3);
+  font-size: var(--texto-destacado);
   font-weight: var(--peso-semi);
   line-height: var(--interlineado-h2);
 }
@@ -36,14 +36,14 @@
 .interpretacion-hipotesis,
 .interpretacion-primaria {
   margin-top: var(--espacio-3);
-  font-family: var(--fuente-interfaz);
+  font-family: var(--fuente-texto);
   font-size: var(--texto-etiqueta);
   line-height: var(--interlineado-etiqueta);
   color: var(--color-tinta-2);
 }
 
 .interpretacion-campo {
-  font-family: var(--fuente-interfaz);
+  font-family: var(--fuente-texto);
   font-size: var(--texto-etiqueta);
   font-weight: var(--peso-semi);
   color: var(--color-tinta);
@@ -57,7 +57,7 @@
 
 .interpretacion-criterios dl {
   margin-top: var(--espacio-2);
-  font-family: var(--fuente-interfaz);
+  font-family: var(--fuente-texto);
   font-size: var(--texto-etiqueta);
   line-height: var(--interlineado-etiqueta);
 }
@@ -73,7 +73,7 @@
 
 .interpretacion-grado {
   margin-top: var(--espacio-3);
-  font-family: var(--fuente-interfaz);
+  font-family: var(--fuente-texto);
   font-size: var(--texto-etiqueta);
   line-height: var(--interlineado-etiqueta);
 }

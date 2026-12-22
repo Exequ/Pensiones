@@ -4,7 +4,8 @@ import {
   PAGINAS_SOBRE_LA_WEB,
   RUTAS_NAVEGACION,
   grupoDeRuta,
-  grupoSobreLaWeb,
+  ENLACE_DIRECTO,
+  GRUPOS_DESPLEGABLES,
 } from './navegacion';
 import { SECCIONES } from './secciones';
 
@@ -57,7 +58,18 @@ describe('grupos del menú (única fuente de verdad)', () => {
     for (const t of textos) expect(t).not.toMatch(/\d/);
   });
 
-  it('el pie repite el grupo «Sobre la web»', () => {
-    expect(grupoSobreLaWeb().enlaces.map((e) => e.titulo)).toEqual(['Metodología', 'Fuentes']);
+  it('el enlace directo y los grupos con desplegable reúnen todas las rutas', () => {
+    expect(ENLACE_DIRECTO.ruta).toBe('/tu-pension');
+    expect([ENLACE_DIRECTO, ...GRUPOS_DESPLEGABLES.flatMap((g) => g.enlaces)]).toEqual(
+      RUTAS_NAVEGACION,
+    );
+  });
+
+  it('la descripción del menú es un fragmento literal del resumen de la página', () => {
+    for (const s of SECCIONES) {
+      const fragmento = s.resumenMenu.replace(/\.$/, '');
+      expect(s.resumen.toLowerCase(), s.slug).toContain(fragmento.toLowerCase());
+      expect(s.resumenMenu, s.slug).toMatch(/^[^\d]{20,110}\.$/);
+    }
   });
 });

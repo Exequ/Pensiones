@@ -29,8 +29,8 @@ type Fila = Record<string, string | number>;
 const MS_POR_MINUTO = 60_000;
 const COLOR_PENSIONES = token('cat-1');
 const COLOR_RESTO = token('cat-2');
-const TEXTO_PENSIONES = token('cat-granate');
-const TEXTO_RESTO = token('cat-azul');
+const TEXTO_PENSIONES = token('cat-principal');
+const TEXTO_RESTO = token('cat-ocre-texto');
 
 const formatoDia = new Intl.DateTimeFormat('es-ES', {
   timeZone: ZONA_HORARIA,

@@ -1,10 +1,9 @@
 import { useCallback, useMemo } from 'react';
 import { useSearchParams } from 'react-router-dom';
 import { useTituloPagina } from '../../app/useTituloPagina';
-import { Kicker } from '../../components/Kicker';
-import { Lead } from '../../components/Lead';
 import { OnThisPage } from '../../components/OnThisPage';
 import { useAnclaPendiente } from '../../components/useAnclaPendiente';
+import { PageHeader } from '../../components/PageHeader';
 import { ContenidoPagina } from '../historico/ContenidoPagina';
 import '../historico/Historico.css';
 import { antetituloSeccion } from '../navegacion';
@@ -45,11 +44,12 @@ export default function CobradoFrenteACotizado() {
   return (
     <article className="contenedor pagina">
       <div className="articulo">
-        <header className="pagina-cabecera">
-          <Kicker>{antetituloSeccion(SLUG)}</Kicker>
-          <h1>{seccion.titulo}</h1>
-          <Lead>{seccion.resumen}</Lead>
-        </header>
+        <PageHeader
+          pagina="cobrado-frente-a-cotizado"
+          antetitulo={antetituloSeccion(SLUG)}
+          titulo={seccion.titulo}
+          entradilla={seccion.resumen}
+        />
         <OnThisPage entradas={INDICE} />
         <Ejemplos d={d} />
         <Calculo d={d} estado={estado} cambiar={cambiar} />

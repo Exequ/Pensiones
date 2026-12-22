@@ -5,7 +5,7 @@
 }
 
 .cotizantes-r14 .sistemas-cargando {
-  font-family: var(--fuente-interfaz);
+  font-family: var(--fuente-texto);
   font-size: var(--texto-etiqueta);
   color: var(--color-apagado);
 }

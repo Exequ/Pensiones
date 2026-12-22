@@ -13,8 +13,8 @@
   display: grid;
   gap: var(--espacio-3);
   padding-top: var(--espacio-4);
-  border-top: var(--grosor-filete) solid var(--color-tinta);
-  font-family: var(--fuente-interfaz);
+  border-top: var(--grosor-filete) solid var(--color-principal);
+  font-family: var(--fuente-texto);
   font-size: var(--texto-etiqueta);
   line-height: var(--interlineado-etiqueta);
 }
@@ -35,10 +35,10 @@
   width: 100%;
   min-height: var(--objetivo-tactil);
   padding-inline: var(--espacio-4);
-  border: var(--grosor-filete) solid var(--color-tinta);
+  border: var(--grosor-filete) solid var(--color-principal);
   border-radius: var(--radio);
   background: var(--color-papel);
-  font-family: var(--fuente-interfaz);
+  font-family: var(--fuente-texto);
   font-size: var(--texto-etiqueta);
   font-weight: var(--peso-semi);
   text-align: left;
@@ -58,7 +58,7 @@
 
 .indice-pagina-boton:hover,
 .indice-pagina-boton[aria-expanded='true'] {
-  background: var(--color-tinta);
+  background: var(--color-principal);
   color: var(--color-papel);
 }
 
@@ -94,11 +94,11 @@
   align-items: center;
   min-height: var(--objetivo-tactil);
   padding-block: var(--espacio-1);
-  color: var(--color-acento);
+  color: var(--color-enlace);
 }
 
 .indice-pagina-enlace:hover {
-  color: var(--color-acento-oscuro);
+  color: var(--color-enlace-oscuro);
 }
 
 .indice-pagina-enlace[aria-current='location'] {

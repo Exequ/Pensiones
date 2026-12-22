@@ -8,6 +8,7 @@ import {
   evaluarSecuencial,
   evaluarSeparacion,
   leerTokensColor,
+  PARES,
 } from './lib/paleta.ts';
 
 describe('cálculo de contraste', () => {
@@ -18,7 +19,7 @@ describe('cálculo de contraste', () => {
   });
 
   it('la acromatopsia simulada conserva la luminancia', () => {
-    const gris = simularDaltonismo('#8C2F1B', 'acromatopsia');
+    const gris = simularDaltonismo('#8E3B54', 'acromatopsia');
     expect(gris.slice(1, 3)).toBe(gris.slice(3, 5));
   });
 });
@@ -28,8 +29,8 @@ describe('tokens reales del proyecto', async () => {
   const tokens = leerTokensColor(css);
 
   it('resuelve alias de var()', () => {
-    expect(tokens.get('--color-cat-1')).toBe(tokens.get('--color-cat-granate'));
-    expect(tokens.get('--color-papel')).toBe('#F6F1E7');
+    expect(tokens.get('--color-cat-1')).toBe(tokens.get('--color-cat-principal'));
+    expect(tokens.get('--color-papel')).toBe('#FFFFFF');
   });
 
   it('todos los pares usados cumplen AA', () => {
@@ -40,6 +41,11 @@ describe('tokens reales del proyecto', async () => {
   it('la paleta categórica es distinguible y la secuencial monótona', () => {
     expect(evaluarSeparacion(tokens).filter((r) => !r.cumple)).toEqual([]);
     expect(evaluarSecuencial(tokens)).toBe(true);
+  });
+
+  it('el ocre de la identidad no se usa como texto ni como marca sobre fondo claro', () => {
+    for (const p of PARES)
+      if (p.primerPlano === '--color-ocre') expect(p.fondo, p.donde).toBe('--color-principal');
   });
 
   it('detecta un par que no cumple', () => {

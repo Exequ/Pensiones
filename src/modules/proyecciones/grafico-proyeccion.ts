@@ -20,8 +20,8 @@ export interface SerieProyectada {
   readonly observado?: readonly PuntoAnual[];
   readonly proyeccion: readonly PuntoAnual[];
   readonly origen: OrigenProyeccion;
-  /** Color categórico (0-4) o «tinta» para lo observado sin serie propia. */
-  readonly color?: number | 'tinta';
+  /** Color categórico (0-4); sin él, el de la posición de la serie. */
+  readonly color?: number;
 }
 
 export const GLIFO_OBSERVADO = '━';

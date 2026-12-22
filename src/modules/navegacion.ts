@@ -9,7 +9,13 @@
 import { SECCIONES, type SlugSeccion } from './secciones.ts';
 
 /** Páginas generales que no son secciones de contenido y van en el menú. */
-export const PAGINAS_SOBRE_LA_WEB = [{ slug: 'fuentes', titulo: 'Fuentes' }] as const;
+export const PAGINAS_SOBRE_LA_WEB = [
+  {
+    slug: 'fuentes',
+    titulo: 'Fuentes',
+    resumenMenu: 'Documentos, estadísticas y normas de los que salen los datos de la web.',
+  },
+] as const;
 
 /**
  * «Registro de cambios» (fase RT): la ruta y su fichero de entradas siguen, pero la página no se
@@ -28,6 +34,8 @@ export interface EnlaceNavegacion {
   readonly ruta: string;
   /** Texto del enlace en el menú. */
   readonly titulo: string;
+  /** Descripción corta que acompaña al enlace en el menú desplegado. */
+  readonly resumenMenu: string;
 }
 
 export interface GrupoNavegacion {
@@ -67,12 +75,12 @@ const DEFINICION: readonly DefinicionGrupo[] = [
   { id: 'sobre-la-web', titulo: 'Sobre la web', slugs: ['metodologia', 'fuentes'] },
 ];
 
-/** Título de una ruta del menú: el corto de la sección o el de la página general. */
-function tituloDe(slug: SlugNavegable): string {
+/** Título y descripción de una ruta del menú: los de la sección o los de la página general. */
+function textosDe(slug: SlugNavegable): Pick<EnlaceNavegacion, 'titulo' | 'resumenMenu'> {
   const seccion = SECCIONES.find((s) => s.slug === slug);
-  if (seccion) return seccion.tituloNav;
+  if (seccion) return { titulo: seccion.tituloNav, resumenMenu: seccion.resumenMenu };
   const general = PAGINAS_SOBRE_LA_WEB.find((p) => p.slug === slug);
-  if (general) return general.titulo;
+  if (general) return { titulo: general.titulo, resumenMenu: general.resumenMenu };
   throw new Error(`Ruta del menú desconocida: ${slug}`);
 }
 
@@ -80,7 +88,7 @@ export const GRUPOS_NAVEGACION: readonly GrupoNavegacion[] = DEFINICION.map((g) 
   id: g.id,
   titulo: g.titulo,
   directo: g.directo === true,
-  enlaces: g.slugs.map((slug) => ({ slug, ruta: `/${slug}`, titulo: tituloDe(slug) })),
+  enlaces: g.slugs.map((slug) => ({ slug, ruta: `/${slug}`, ...textosDe(slug) })),
 }));
 
 /** Todas las rutas del menú, en el orden en que aparecen. */
@@ -100,9 +108,14 @@ export function antetituloSeccion(slug: SlugSeccion): string {
   return grupo.titulo;
 }
 
-/** Grupo «Sobre la web» (lo repite el pie de página). */
-export function grupoSobreLaWeb(): GrupoNavegacion {
-  const grupo = GRUPOS_NAVEGACION.find((g) => g.id === 'sobre-la-web');
-  if (!grupo) throw new Error('Falta el grupo «Sobre la web»');
-  return grupo;
-}
+/** Enlace directo del menú («Calcula tu pensión»): es el botón fijo de la cabecera y del pie. */
+export const ENLACE_DIRECTO: EnlaceNavegacion = (() => {
+  const enlace = GRUPOS_NAVEGACION.find((g) => g.directo)?.enlaces[0];
+  if (!enlace) throw new Error('Falta el enlace directo del menú');
+  return enlace;
+})();
+
+/** Grupos con desplegable, en su orden: los del menú y las columnas del pie. */
+export const GRUPOS_DESPLEGABLES: readonly GrupoNavegacion[] = GRUPOS_NAVEGACION.filter(
+  (g) => !g.directo,
+);

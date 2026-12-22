@@ -1,18 +1,22 @@
 import { useEffect, useId, useRef, useState } from 'react';
 import { Link, NavLink, useLocation } from 'react-router-dom';
-import { LEMA_SITIO, NOMBRE_SITIO } from '../config';
-import { GRUPOS_NAVEGACION, grupoDeRuta } from '../modules/navegacion';
-import { DevBanner } from './DevBanner';
+import { NOMBRE_SITIO } from '../config';
+import { ENLACE_DIRECTO, GRUPOS_DESPLEGABLES, grupoDeRuta } from '../modules/navegacion';
+import { BrandSymbol } from './BrandSymbol';
+import { PageIcon } from './PageIcon';
 import './Header.css';
 
 /**
- * Cabecera del sitio: franja de desarrollo, marca y navegación principal agrupada.
+ * Cabecera del sitio, en una sola banda: marca, navegación principal agrupada y el botón «Calcula tu
+ * pensión», siempre a la vista en escritorio.
  *
  * Patrón de «disclosure» (no `role="menu"`): cada grupo es un botón con `aria-expanded` y
  * `aria-controls` que muestra una lista de enlaces. Solo hay un grupo abierto a la vez; se cierra
  * con Esc (el foco vuelve a su botón), al elegir un enlace, al cambiar de ruta, al pulsar fuera del
- * menú y cuando el foco sale del menú. En móvil (< 960 px) todo va tras el botón «Menú» y los
- * grupos se despliegan en acordeón. Los grupos salen de `GRUPOS_NAVEGACION`.
+ * menú y cuando el foco sale del grupo. Cada enlace lleva el icono de su página y una descripción
+ * corta (`aria-describedby`: no forma parte del nombre del enlace). En pantallas estrechas
+ * (< 1200 px) todo va tras el botón «Menú» y los grupos se despliegan en acordeón. Los grupos salen
+ * de `GRUPOS_NAVEGACION`.
  */
 export function Header() {
   const [abierto, setAbierto] = useState(false);
@@ -53,31 +57,52 @@ export function Header() {
       if (destino instanceof Node && navegacion.current?.contains(destino)) return;
       setGrupoAbierto(null);
     };
-    // El foco sale del menú (Tab tras el último enlace): se cierra el grupo abierto.
+    // El foco sale del grupo abierto (Tab tras su último enlace): se cierra. Con el ratón o el dedo no
+    // se cierra aquí, sino al terminar la pulsación: en móvil, plegar el panel antes de soltar mueve lo
+    // que hay debajo y la pulsación se pierde.
+    let pulsando = false;
+    const alBajar = () => {
+      pulsando = true;
+    };
+    const alSoltar = () => {
+      pulsando = false;
+    };
     const alSalirElFoco = (evento: FocusEvent) => {
+      if (pulsando) return;
       const siguiente = evento.relatedTarget;
-      if (siguiente instanceof Node && !navegacion.current?.contains(siguiente)) {
+      const grupo = document.getElementById(
+        `${prefijo}-${grupoAbierto ?? ''}-boton`,
+      )?.parentElement;
+      if (siguiente instanceof Node && grupo && !grupo.contains(siguiente)) {
         setGrupoAbierto(null);
       }
     };
     const nav = navegacion.current;
     document.addEventListener('keydown', alPulsarTecla);
     document.addEventListener('click', alPulsarFuera);
+    document.addEventListener('mousedown', alBajar);
+    document.addEventListener('mouseup', alSoltar);
     nav?.addEventListener('focusout', alSalirElFoco);
     return () => {
       document.removeEventListener('keydown', alPulsarTecla);
       document.removeEventListener('click', alPulsarFuera);
+      document.removeEventListener('mousedown', alBajar);
+      document.removeEventListener('mouseup', alSoltar);
       nav?.removeEventListener('focusout', alSalirElFoco);
     };
   }, [abierto, grupoAbierto, prefijo]);
 
+  const cerrar = () => {
+    setAbierto(false);
+    setGrupoAbierto(null);
+  };
+
   return (
     <header className="cabecera">
-      <DevBanner />
       <div className="contenedor cabecera-barra">
         <Link to="/" className="cabecera-marca">
+          <BrandSymbol className="cabecera-simbolo" />
           <span className="cabecera-nombre">{NOMBRE_SITIO}</span>
-          <span className="cabecera-lema">{LEMA_SITIO}</span>
         </Link>
         <button
           ref={botonMenu}
@@ -92,79 +117,67 @@ export function Header() {
         >
           {abierto ? 'Cerrar' : 'Menú'}
         </button>
-      </div>
-      <nav
-        ref={navegacion}
-        id={idNavegacion}
-        className="navegacion"
-        aria-label="Secciones"
-        data-abierta={abierto ? 'si' : 'no'}
-      >
-        <ul className="contenedor navegacion-lista">
-          {GRUPOS_NAVEGACION.map((grupo) => {
-            const actual = grupo.id === grupoActual;
-            const [unico] = grupo.enlaces;
-            if (grupo.directo && unico) {
+        <nav
+          ref={navegacion}
+          id={idNavegacion}
+          className="navegacion"
+          aria-label="Secciones"
+          data-abierta={abierto ? 'si' : 'no'}
+        >
+          <ul className="navegacion-lista">
+            {GRUPOS_DESPLEGABLES.map((grupo) => {
+              const desplegado = grupoAbierto === grupo.id;
+              const idPanel = `${prefijo}-${grupo.id}-panel`;
               return (
                 <li
                   key={grupo.id}
                   className="navegacion-elemento"
-                  data-actual={actual ? 'si' : 'no'}
+                  data-actual={grupo.id === grupoActual ? 'si' : 'no'}
                 >
-                  <NavLink
-                    to={unico.ruta}
-                    className="navegacion-enlace"
+                  <button
+                    type="button"
+                    id={`${prefijo}-${grupo.id}-boton`}
+                    className="navegacion-boton-grupo"
+                    aria-expanded={desplegado}
+                    aria-controls={idPanel}
                     onClick={() => {
-                      setAbierto(false);
-                      setGrupoAbierto(null);
+                      setGrupoAbierto(desplegado ? null : grupo.id);
                     }}
                   >
-                    {unico.titulo}
-                  </NavLink>
+                    {grupo.titulo}
+                  </button>
+                  <ul id={idPanel} className="navegacion-panel" hidden={!desplegado}>
+                    {grupo.enlaces.map((enlace) => (
+                      <li key={enlace.slug} className="navegacion-pagina">
+                        <PageIcon pagina={enlace.slug} className="navegacion-icono" />
+                        <NavLink
+                          to={enlace.ruta}
+                          className="navegacion-enlace"
+                          aria-describedby={`${prefijo}-${enlace.slug}`}
+                          onClick={cerrar}
+                        >
+                          {enlace.titulo}
+                        </NavLink>
+                        <p id={`${prefijo}-${enlace.slug}`} className="navegacion-resumen">
+                          {enlace.resumenMenu}
+                        </p>
+                      </li>
+                    ))}
+                  </ul>
                 </li>
               );
-            }
-            const desplegado = grupoAbierto === grupo.id;
-            const idPanel = `${prefijo}-${grupo.id}-panel`;
-            return (
-              <li
-                key={grupo.id}
-                className="navegacion-elemento navegacion-grupo"
-                data-actual={actual ? 'si' : 'no'}
-              >
-                <button
-                  type="button"
-                  id={`${prefijo}-${grupo.id}-boton`}
-                  className="navegacion-boton-grupo"
-                  aria-expanded={desplegado}
-                  aria-controls={idPanel}
-                  onClick={() => {
-                    setGrupoAbierto(desplegado ? null : grupo.id);
-                  }}
-                >
-                  {grupo.titulo}
-                </button>
-                <ul id={idPanel} className="navegacion-panel" hidden={!desplegado}>
-                  {grupo.enlaces.map((enlace) => (
-                    <li key={enlace.slug}>
-                      <NavLink
-                        to={enlace.ruta}
-                        className="navegacion-enlace navegacion-enlace-panel"
-                        onClick={() => {
-                          setAbierto(false);
-                          setGrupoAbierto(null);
-                        }}
-                      >
-                        {enlace.titulo}
-                      </NavLink>
-                    </li>
-                  ))}
-                </ul>
-              </li>
-            );
-          })}
-        </ul>
-      </nav>
+            })}
+            <li
+              className="navegacion-elemento"
+              data-actual={grupoActual === 'tu-pension' ? 'si' : 'no'}
+            >
+              <NavLink to={ENLACE_DIRECTO.ruta} className="navegacion-calcula" onClick={cerrar}>
+                {ENLACE_DIRECTO.titulo}
+              </NavLink>
+            </li>
+          </ul>
+        </nav>
+      </div>
     </header>
   );
 }

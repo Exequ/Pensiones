@@ -1,10 +1,9 @@
 import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
 import { EVENTO_DESTINO, irAEncabezado } from '../../components/anclas';
-import { Kicker } from '../../components/Kicker';
-import { Lead } from '../../components/Lead';
 import { MarginNote } from '../../components/MarginNote';
 import { OnThisPage } from '../../components/OnThisPage';
+import { PageHeader } from '../../components/PageHeader';
 import type { CatalogoFuentes, OrganismoCatalogo } from '../../engine/catalogo-fuentes';
 import { formatearFechaIso, formatearNumero } from '../../engine/formato';
 import { PAGINAS_SOBRE_LA_WEB } from '../../modules/navegacion';
@@ -189,19 +188,20 @@ export function ContenidoFuentes({ datos }: { readonly datos: CatalogoFuentes })
   return (
     <article className="contenedor pagina fue-pagina">
       <div className="articulo">
-        <header className="pagina-cabecera">
-          <Kicker>Sobre la web</Kicker>
-          <h1>{FUENTES.titulo}</h1>
-          <Lead>
-            Documentos, estadísticas y normas de los que salen los datos de la web, por organismo.
-          </Lead>
-        </header>
-        <MarginNote>
-          <p>
-            {formatearNumero(datos.totalFuentes)} fuentes de{' '}
-            {formatearNumero(datos.organismos.length)} organismos.
-          </p>
-        </MarginNote>
+        <PageHeader
+          pagina="fuentes"
+          antetitulo="Sobre la web"
+          titulo={FUENTES.titulo}
+          entradilla="Documentos, estadísticas y normas de los que salen los datos de la web, por organismo."
+          nota={
+            <MarginNote>
+              <p>
+                {formatearNumero(datos.totalFuentes)} fuentes de{' '}
+                {formatearNumero(datos.organismos.length)} organismos.
+              </p>
+            </MarginNote>
+          }
+        />
         {datos.organismos.length === 0 ? (
           <p className="texto-interfaz" role="status">
             No hay fuentes registradas.

@@ -37,7 +37,7 @@ for (const r of evaluarSeparacion(tokens)) {
 
 const secuencialOk = evaluarSecuencial(tokens);
 if (!secuencialOk) fallos++;
-console.log(`\n${secuencialOk ? '✓' : '✗'} Escala secuencial monótona de papel a granate`);
+console.log(`\n${secuencialOk ? '✓' : '✗'} Escala secuencial monótona de claro a oscuro`);
 
 if (fallos > 0) {
   console.error(`\n${fallos} comprobación(es) de color no superadas.`);

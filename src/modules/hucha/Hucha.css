@@ -26,7 +26,7 @@
 .hucha-casillas {
   display: grid;
   gap: var(--espacio-1);
-  border: var(--grosor-filete) solid var(--color-tinta);
+  border: var(--grosor-filete) solid var(--color-principal);
   border-radius: var(--radio);
   padding: var(--espacio-3) var(--espacio-4);
   min-width: 0;
@@ -34,7 +34,7 @@
 
 .hucha-casillas legend {
   padding-inline: var(--espacio-2);
-  font-family: var(--fuente-interfaz);
+  font-family: var(--fuente-texto);
   font-size: var(--texto-etiqueta);
   font-weight: var(--peso-semi);
   color: var(--color-tinta);
@@ -45,7 +45,7 @@
   align-items: center;
   gap: var(--espacio-3);
   min-height: var(--objetivo-tactil);
-  font-family: var(--fuente-interfaz);
+  font-family: var(--fuente-texto);
   font-size: var(--texto-etiqueta);
   line-height: var(--interlineado-etiqueta);
   color: var(--color-tinta);
@@ -67,9 +67,9 @@
 }
 
 .hucha-definiciones dt {
-  font-family: var(--fuente-interfaz);
+  font-family: var(--fuente-texto);
   font-weight: var(--peso-semi);
-  border-top: var(--grosor-filete) solid var(--color-tinta);
+  border-top: var(--grosor-filete) solid var(--color-principal);
   padding-top: var(--espacio-2);
 }
 
@@ -81,7 +81,7 @@
 
 .hucha-pie,
 .hucha-pendiente {
-  font-family: var(--fuente-interfaz);
+  font-family: var(--fuente-texto);
   font-size: var(--texto-etiqueta);
   line-height: var(--interlineado-etiqueta);
   color: var(--color-tinta-2);

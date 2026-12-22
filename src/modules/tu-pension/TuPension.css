@@ -1,16 +1,17 @@
 /* Página «Calcula tu pensión»: solo tokens de src/styles/tokens.css. */
 
 .tp-aviso {
-  border-top: var(--grosor-filete) solid var(--color-tinta);
-  border-bottom: var(--grosor-filete) solid var(--color-tinta);
+  border-top: var(--grosor-filete) solid var(--color-principal);
+  border-bottom: var(--grosor-filete) solid var(--color-principal);
   padding-block: var(--espacio-3);
-  font-family: var(--fuente-interfaz);
+  font-family: var(--fuente-texto);
   font-size: var(--texto-etiqueta);
   line-height: var(--interlineado-etiqueta);
   color: var(--color-tinta-2);
 }
 
 .tp-formulario {
+  margin-top: var(--espacio-5);
   display: grid;
   gap: var(--espacio-6);
 }
@@ -22,7 +23,7 @@
   padding: var(--espacio-4) 0 0;
   min-width: 0;
   border: 0;
-  border-top: var(--grosor-filete-cabecera) solid var(--color-tinta);
+  border-top: var(--grosor-filete-cabecera) solid var(--color-principal);
 }
 
 .tp-grupo > legend {
@@ -52,7 +53,7 @@
 .tp-normativa,
 .tp-sin-resultado,
 .tp-articulo {
-  font-family: var(--fuente-interfaz);
+  font-family: var(--fuente-texto);
   font-size: var(--texto-etiqueta);
   line-height: var(--interlineado-etiqueta);
   color: var(--color-tinta-2);
@@ -67,7 +68,7 @@
 .tp-resumen-errores {
   border: var(--grosor-filete-cabecera) solid var(--color-acento);
   padding: var(--espacio-4);
-  font-family: var(--fuente-interfaz);
+  font-family: var(--fuente-texto);
   font-size: var(--texto-etiqueta);
   color: var(--color-tinta);
 }
@@ -85,25 +86,25 @@
   justify-self: start;
   min-height: var(--objetivo-tactil);
   padding: 0 var(--espacio-6);
-  border: var(--grosor-filete) solid var(--color-tinta);
+  border: var(--grosor-filete) solid var(--color-principal);
   border-radius: var(--radio);
-  background: var(--color-tinta);
+  background: var(--color-principal);
   color: var(--color-papel);
-  font-family: var(--fuente-interfaz);
+  font-family: var(--fuente-texto);
   font-size: var(--texto-etiqueta);
   font-weight: var(--peso-semi);
   cursor: pointer;
 }
 
 .tp-boton:hover {
-  background: var(--color-filete);
-  color: var(--color-tinta);
+  background: var(--color-ocre);
+  color: var(--color-principal);
 }
 
 .tp-error-motor {
   border: var(--grosor-filete-cabecera) solid var(--color-acento);
   padding: var(--espacio-4);
-  font-family: var(--fuente-interfaz);
+  font-family: var(--fuente-texto);
   font-size: var(--texto-etiqueta);
   color: var(--color-tinta);
 }
@@ -123,11 +124,11 @@
 }
 
 .tp-estado {
-  font-family: var(--fuente-interfaz);
+  font-family: var(--fuente-texto);
   font-size: var(--texto-etiqueta);
   font-weight: var(--peso-semi);
   border-left: 0;
-  border-top: var(--grosor-filete) solid var(--color-tinta);
+  border-top: var(--grosor-filete) solid var(--color-principal);
   padding-top: var(--espacio-2);
 }
 
@@ -139,12 +140,12 @@
 }
 
 .tp-cifra {
-  border-top: var(--grosor-filete) solid var(--color-tinta);
+  border-top: var(--grosor-filete) solid var(--color-principal);
   padding-top: var(--espacio-2);
 }
 
 .tp-cifra dt {
-  font-family: var(--fuente-interfaz);
+  font-family: var(--fuente-texto);
   font-size: var(--texto-etiqueta-s);
   font-weight: var(--peso-semi);
   color: var(--color-tinta-2);
@@ -152,7 +153,9 @@
 
 .tp-cifra dd {
   margin: 0;
-  font-size: var(--texto-h3);
+  font-family: var(--fuente-titulares);
+  font-size: var(--texto-destacado);
+  font-weight: var(--peso-semi);
   font-variant-numeric: lining-nums tabular-nums;
 }
 
@@ -170,7 +173,7 @@
 }
 
 .tp-cifra-detalle {
-  font-family: var(--fuente-interfaz);
+  font-family: var(--fuente-texto);
   font-size: var(--texto-etiqueta);
   color: var(--color-tinta-2);
 }
@@ -206,7 +209,7 @@
 .tp-limitaciones {
   padding-left: 1.25em;
   font-size: var(--texto-etiqueta);
-  font-family: var(--fuente-interfaz);
+  font-family: var(--fuente-texto);
   line-height: var(--interlineado-etiqueta);
 }
 
@@ -219,7 +222,7 @@
 .tp-etiqueta-estado {
   display: inline-block;
   padding: var(--espacio-1) var(--espacio-2);
-  border: var(--grosor-filete-cabecera) solid var(--color-tinta);
+  border: var(--grosor-filete-cabecera) solid var(--color-principal);
   font-weight: var(--peso-semi);
 }
 
@@ -229,11 +232,11 @@
   min-height: var(--objetivo-tactil);
   min-width: var(--objetivo-tactil);
   padding: 0 var(--espacio-4);
-  border: var(--grosor-filete) solid var(--color-tinta);
+  border: var(--grosor-filete) solid var(--color-principal);
   border-radius: var(--radio);
   background: var(--color-papel);
   color: var(--color-tinta);
-  font-family: var(--fuente-interfaz);
+  font-family: var(--fuente-texto);
   font-size: var(--texto-etiqueta);
   font-weight: var(--peso-semi);
   cursor: pointer;
@@ -253,13 +256,13 @@
 .tp-tramos {
   width: 100%;
   border-collapse: collapse;
-  font-family: var(--fuente-interfaz);
+  font-family: var(--fuente-texto);
   font-size: var(--texto-etiqueta);
 }
 
 .tp-tramos thead th {
   padding: var(--espacio-2);
-  border-bottom: var(--grosor-filete-cabecera) solid var(--color-tinta);
+  border-bottom: var(--grosor-filete-cabecera) solid var(--color-principal);
   text-align: left;
   font-weight: var(--peso-semi);
 }
@@ -267,7 +270,7 @@
 .tp-tramos tbody th,
 .tp-tramos tbody td {
   padding: var(--espacio-3) var(--espacio-2);
-  border-top: var(--grosor-filete) solid var(--color-tinta);
+  border-top: var(--grosor-filete) solid var(--color-principal);
   text-align: left;
   vertical-align: top;
 }
@@ -341,7 +344,7 @@
 
   .tp-tramos tr.tp-tramo {
     padding-top: var(--espacio-3);
-    border-top: var(--grosor-filete-cabecera) solid var(--color-tinta);
+    border-top: var(--grosor-filete-cabecera) solid var(--color-principal);
   }
 
   .tp-tramos tr.tp-tramo > th,
@@ -410,12 +413,12 @@
   gap: var(--espacio-4);
   align-items: start;
   padding: var(--espacio-3) 0;
-  border-top: var(--grosor-filete) solid var(--color-tinta);
+  border-top: var(--grosor-filete) solid var(--color-principal);
 }
 
 .tp-persona h4 {
   margin: 0;
-  font-family: var(--fuente-interfaz);
+  font-family: var(--fuente-texto);
   font-size: var(--texto-etiqueta);
   font-weight: var(--peso-semi);
 }
@@ -436,9 +439,9 @@
 }
 
 .tp-persona-cargada {
-  border: var(--grosor-filete-cabecera) solid var(--color-tinta);
+  border: var(--grosor-filete-cabecera) solid var(--color-principal);
   padding: var(--espacio-3);
-  font-family: var(--fuente-interfaz);
+  font-family: var(--fuente-texto);
   font-size: var(--texto-etiqueta);
   line-height: var(--interlineado-etiqueta);
 }
@@ -454,14 +457,14 @@
 .tp-huecos {
   margin: 0;
   padding-left: 1.25em;
-  font-family: var(--fuente-interfaz);
+  font-family: var(--fuente-texto);
   font-size: var(--texto-etiqueta);
   line-height: var(--interlineado-etiqueta);
 }
 
 .tp-avisos-limites h4 {
   margin: 0 0 var(--espacio-2);
-  font-family: var(--fuente-interfaz);
+  font-family: var(--fuente-texto);
   font-size: var(--texto-etiqueta);
   font-weight: var(--peso-semi);
 }
@@ -475,7 +478,7 @@
   display: inline-flex;
   align-items: center;
   min-height: var(--objetivo-tactil);
-  font-family: var(--fuente-interfaz);
+  font-family: var(--fuente-texto);
   font-size: var(--texto-etiqueta);
   font-weight: var(--peso-semi);
   cursor: pointer;
@@ -491,8 +494,8 @@
 .tp-jubilacion-aplicada {
   margin-top: var(--espacio-4);
   padding-top: var(--espacio-3);
-  border-top: var(--grosor-filete) solid var(--color-tinta);
-  font-family: var(--fuente-interfaz);
+  border-top: var(--grosor-filete) solid var(--color-principal);
+  font-family: var(--fuente-texto);
   font-size: var(--texto-etiqueta);
 }
 
@@ -535,7 +538,7 @@
 
 .tp-copia-estado {
   margin: 0;
-  font-family: var(--fuente-interfaz);
+  font-family: var(--fuente-texto);
   font-size: var(--texto-etiqueta);
   color: var(--color-tinta-2);
 }
@@ -546,15 +549,15 @@
   grid-template-columns: minmax(0, 1fr);
   gap: var(--espacio-3);
   padding: var(--espacio-4) 0;
-  border-top: var(--grosor-filete) solid var(--color-tinta);
-  border-bottom: var(--grosor-filete) solid var(--color-tinta);
-  font-family: var(--fuente-interfaz);
+  border-top: var(--grosor-filete) solid var(--color-principal);
+  border-bottom: var(--grosor-filete) solid var(--color-principal);
+  font-family: var(--fuente-texto);
   font-size: var(--texto-etiqueta);
   line-height: var(--interlineado-etiqueta);
 }
 
 .tp-intervienen h3 {
-  font-family: var(--fuente-lectura);
+  font-family: var(--fuente-titulares);
   font-size: var(--texto-cuerpo);
 }
 
@@ -574,7 +577,7 @@
 /* Fase 3-C2: formulario de viudedad y orfandad. */
 .tp-subtitulo-grupo {
   margin: 0;
-  font-family: var(--fuente-interfaz);
+  font-family: var(--fuente-texto);
   font-size: var(--texto-etiqueta);
   font-weight: var(--peso-semi);
 }
@@ -604,7 +607,7 @@
 
 .tp-incumplidos {
   border-top: var(--grosor-filete-cabecera) solid var(--color-acento);
-  border-bottom: var(--grosor-filete) solid var(--color-tinta);
+  border-bottom: var(--grosor-filete) solid var(--color-principal);
   color: var(--color-tinta);
 }
 
@@ -624,7 +627,7 @@
 .tp-tope,
 .tp-sin-comparacion,
 .tp-aviso-euros {
-  font-family: var(--fuente-interfaz);
+  font-family: var(--fuente-texto);
   font-size: var(--texto-etiqueta);
   line-height: var(--interlineado-etiqueta);
   color: var(--color-tinta-2);
@@ -632,7 +635,7 @@
 
 .tp-fecha-resultante {
   margin: 0;
-  font-family: var(--fuente-interfaz);
+  font-family: var(--fuente-texto);
   font-size: var(--texto-etiqueta);
   color: var(--color-tinta);
 }

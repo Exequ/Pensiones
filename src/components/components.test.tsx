@@ -3,26 +3,54 @@ import userEvent from '@testing-library/user-event';
 import { useState } from 'react';
 import { MemoryRouter } from 'react-router-dom';
 import { describe, expect, it } from 'vitest';
-import { TEXTO_BANNER_DESARROLLO } from '../config';
+import { TEXTO_AVISO_DESARROLLO } from '../config';
 import { DataTable } from './DataTable';
 import { Definition } from './Definition';
-import { DevBanner } from './DevBanner';
 import { Footer } from './Footer';
 import { Header } from './Header';
 import { InteractiveSentence, SentenceSelect, SentenceValue } from './InteractiveSentence';
 import { Kicker } from './Kicker';
 import { Lead } from './Lead';
 import { MarginNote } from './MarginNote';
+import { PageHeader } from './PageHeader';
+import { RUTAS_NAVEGACION } from '../modules/navegacion';
 import { SegmentedPills } from './SegmentedPills';
 
 const NBSP = ' ';
 
-describe('DevBanner', () => {
-  it('muestra el aviso de desarrollo y se puede ocultar', () => {
-    const { rerender } = render(<DevBanner visible />);
-    expect(screen.getByRole('note')).toHaveTextContent(TEXTO_BANNER_DESARROLLO);
-    rerender(<DevBanner visible={false} />);
-    expect(screen.queryByRole('note')).toBeNull();
+describe('Footer', () => {
+  it('lleva el aviso de proyecto en desarrollo y todas las páginas del menú', () => {
+    render(
+      <MemoryRouter>
+        <Footer />
+      </MemoryRouter>,
+    );
+    const pie = screen.getByRole('contentinfo');
+    expect(pie).toHaveTextContent(TEXTO_AVISO_DESARROLLO);
+    expect(pie).toHaveTextContent('No es una web oficial de ninguna administración pública.');
+    expect(
+      within(pie)
+        .getAllByRole('link')
+        .map((a) => a.getAttribute('href')),
+    ).toEqual(RUTAS_NAVEGACION.map((e) => e.ruta));
+  });
+});
+
+describe('PageHeader', () => {
+  it('pone el título, el antetítulo, la entradilla, la nota y el icono, que es decorativo', () => {
+    const { container } = render(
+      <PageHeader
+        pagina="reformas"
+        antetitulo="Cómo funciona"
+        titulo="Reformas"
+        entradilla="Entradilla"
+        nota={<MarginNote>Texto al margen</MarginNote>}
+      />,
+    );
+    expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent('Reformas');
+    for (const t of ['Cómo funciona', 'Entradilla', 'Texto al margen'])
+      expect(screen.getByText(t)).toBeInTheDocument();
+    expect(container.querySelector('svg')).toHaveAttribute('aria-hidden', 'true');
   });
 });
 
@@ -56,22 +84,6 @@ describe('Header', () => {
     );
     const destinos = screen.getAllByRole('link').map((a) => a.getAttribute('href'));
     expect(destinos.some((d) => d?.includes('diseno'))).toBe(false);
-  });
-});
-
-describe('Footer', () => {
-  it('enlaza Metodología y Fuentes (no el «Registro de cambios»)', () => {
-    render(
-      <MemoryRouter>
-        <Footer />
-      </MemoryRouter>,
-    );
-    const nav = screen.getByRole('navigation', { name: 'Sobre esta web' });
-    expect(
-      within(nav)
-        .getAllByRole('link')
-        .map((a) => a.textContent),
-    ).toEqual(['Metodología', 'Fuentes']);
   });
 });
 

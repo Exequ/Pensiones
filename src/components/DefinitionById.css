@@ -12,7 +12,7 @@
 
 .definicion-modulo-perimetro {
   margin-top: var(--espacio-3);
-  font-family: var(--fuente-interfaz);
+  font-family: var(--fuente-texto);
   font-size: var(--texto-etiqueta);
   color: var(--color-tinta-2);
 }

@@ -1,0 +1,105 @@
+/*
+ * La franja ocupa todo el ancho de la página sin salirse del contenedor: el fondo es un
+ * pseudoelemento medido con el ancho de `.principal` (contenedor de consultas, sin la barra de
+ * desplazamiento), así que no provoca desplazamiento horizontal.
+ */
+.pagina-cabecera {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  grid-template-columns: minmax(0, var(--ancho-texto)) var(--ancho-notas);
+  column-gap: var(--separacion-columnas);
+  row-gap: var(--espacio-5);
+  padding-block: var(--espacio-7);
+  margin-bottom: var(--espacio-5);
+}
+
+.articulo > .pagina-cabecera {
+  grid-column: 1 / -1;
+}
+
+.pagina-cabecera::before {
+  content: '';
+  position: absolute;
+  inset-block: 0;
+  left: calc(50% - 50cqw);
+  width: 100cqw;
+  z-index: -1;
+  background: var(--color-fondo-suave);
+}
+
+/* Un color por grupo del menú. Sobre los oscuros, texto blanco; sobre el ocre, texto oscuro. */
+.pagina-cabecera[data-grupo='tu-pension']::before {
+  background: var(--color-principal);
+}
+
+.pagina-cabecera[data-grupo='como-funciona']::before {
+  background: var(--color-verde-azulado);
+}
+
+.pagina-cabecera[data-grupo='sistema-por-dentro']::before {
+  background: var(--color-ocre);
+}
+
+.pagina-cabecera[data-grupo='comparar']::before {
+  background: var(--color-vino);
+}
+
+.pagina-cabecera[data-grupo='sistema-por-dentro'] :is(.kicker, .lead) {
+  color: var(--color-tinta);
+}
+
+.pagina-cabecera:is(
+    [data-grupo='tu-pension'],
+    [data-grupo='como-funciona'],
+    [data-grupo='comparar']
+  )
+  :is(h1, .kicker, .lead) {
+  color: var(--color-papel);
+}
+
+.pagina-cabecera-texto {
+  display: grid;
+  gap: var(--espacio-4);
+  align-content: start;
+}
+
+.pagina-cabecera-lado {
+  display: grid;
+  gap: var(--espacio-5);
+  align-content: space-between;
+}
+
+.pagina-cabecera-icono {
+  display: block;
+  justify-self: start;
+  width: 9rem;
+  height: 9rem;
+  padding: var(--espacio-5);
+  background: var(--color-papel);
+}
+
+.pagina-cabecera-dibujo {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+@media (width < 960px) {
+  .pagina-cabecera {
+    grid-template-columns: minmax(0, 1fr);
+    padding-block: var(--espacio-6);
+  }
+
+  /* El icono, encima del título; la nota, debajo de la entradilla. */
+  .pagina-cabecera-lado {
+    display: contents;
+  }
+
+  .pagina-cabecera-icono {
+    order: -1;
+    width: 4.5rem;
+    height: 4.5rem;
+    padding: var(--espacio-3);
+  }
+}

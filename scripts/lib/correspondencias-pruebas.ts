@@ -46,6 +46,7 @@ export const REGLAS: readonly Regla[] = [
     patron: /^(package(-lock)?\.json|index\.html|tsconfig.*\.json)$/,
     efecto: compartido('dependencias o configuración'),
   },
+  { patron: 'public/', efecto: compartido('iconos e imagen de la web') },
   { patron: 'src/styles/', efecto: compartido('estilos globales') },
   {
     patron: /^src\/app\/(Layout|PaginasAuxiliares)/,
