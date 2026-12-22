@@ -1,5 +1,5 @@
 """
-M5 v2 · Tasa de reposición bruta por cohortes (jubilación ordinaria, legislación vigente congelada).
+M5 v2.1 · Tasa de reposición bruta por cohortes (jubilación ordinaria, legislación vigente congelada).
 
 Corrige tres defectos de M5 v1 (m5_v1.py) que destapó el contraste con el motor TypeScript de la Fase 2-A
 (docs/CONTRASTE_M5.md). Todo lo demás (salario relativo, IPC constante, topes, mínima, opción de 25 años)
@@ -19,6 +19,13 @@ Correcciones de v2
      alcanzan los exigidos por la DT 7.ª (459 en 2026; 462 desde 2027). v1 comparaba los meses potenciales
      hasta los 65, sin descontar lagunas. Si no llega, se jubila a la edad ordinaria del año (66 años y 10
      meses en 2026; 67 desde 2027) y las lagunas se sitúan en los últimos meses de esa carrera más larga.
+
+Corrección de v2.1 (topes después de 2050; no cambia ninguna jubilación hasta 2050)
+  4. PENSIÓN MÁXIMA (DT 39.ª). Hasta 2050, IPC + 0,115 puntos cada año. De 2051 a 2065 se aplica la tabla de la DT 39.ª.4,
+     leída como incremento total acumulado (3,2 en 2051 ... 20,0 en 2065) sobre la máxima revalorizada solo con el IPC.
+     Los 26 incrementos de 2025 a 2050 suman 2,99 puntos, que enlazan con el 3,2 de 2051. Después de 2065, solo el IPC.
+     v1 y v2 seguían sumando 0,115 puntos sin fin.
+  5. BASE MÁXIMA (DT 38.ª). Los 1,2 puntos anuales acaban en 2050; después, solo el IPC. v1 y v2 los seguían sumando.
 
 Añadidos menores (no cambian los casos de oro de v1 salvo lo indicado)
   - Requisitos de acceso leídos de /data: carencia de 180 meses y 24 meses cotizados dentro de los 180 anteriores
@@ -61,6 +68,7 @@ class ParamsV2(ParamsV1):
     previo_min: int = 24                                  # meses cotizados exigidos en el periodo previo
     previo_ventana: int = 180                             # meses del periodo previo
     lagunas_brecha: dict = field(default_factory=dict)  # DT 41.ª (integración reforzada)
+    inc_max_2051: dict = field(default_factory=dict)    # DT 39.ª.4: año -> incremento acumulado (puntos)
 
     @classmethod
     def desde_repo(cls, dir_param) -> "ParamsV2":
@@ -72,6 +80,8 @@ class ParamsV2(ParamsV1):
             previo_min=int(previo["2013-meses-minimos"]),
             previo_ventana=int(previo["2013-ventana-meses"]),
             lagunas_brecha=_por_id(d, "lagunas-integracion-brecha-genero"),
+            # solo las filas de la tabla: el fichero trae además «2065-convergencia-total» (30), que no se aplica
+            inc_max_2051={int(k): float(v) for k, v in _por_id(d, "pension-maxima-incremento-2051-2065").items() if k.isdigit()},
         )
         return cls(**{f.name: getattr(v1, f.name) for f in fields(ParamsV1)}, **extra)
 
@@ -88,6 +98,32 @@ def _serie_anual(serie: dict, inc: dict | None, ipc: float, anio: int, hueco: st
     if hueco == "anterior":
         return serie[max(y for y in serie if y < anio)]
     raise ValueError(f"{nombre}: sin dato para {anio} (use hueco_base_minima='anterior')")
+
+
+def base_maxima_mensual(p: ParamsV2, ipc: float, anio: int) -> float:
+    """Base máxima (EUR/mes): serie de /data y, después, IPC más el incremento del año (DT 38.ª: 1,2 puntos hasta 2050; luego 0)."""
+    if anio <= max(p.base_max):
+        return _serie_anual(p.base_max, p.inc_base_max, ipc, anio, "anterior", "base-maxima-rg")
+    v = p.base_max[max(p.base_max)]
+    for y in range(max(p.base_max) + 1, anio + 1):
+        v *= 1 + ipc + p.inc_base_max.get(y, 0.0) / 100
+    return v
+
+
+def pension_maxima_mensual(p: ParamsV2, ipc: float, anio: int) -> float:
+    """Pensión máxima inicial (EUR/mes, 14 pagas) del año (DT 39.ª). Misma lectura que el motor de la web:
+    'compuesto' hasta 2050 e 'incremento-acumulado' de 2051 a 2065."""
+    ult = max(p.pension_max)
+    if anio <= ult:
+        return p.pension_max[max(anio, min(p.pension_max))]
+    v, previo = p.pension_max[ult], sum(p.inc_pension_max.values())  # previo: 26 x 0,115 = 2,99 puntos a fin de 2050
+    for y in range(ult + 1, anio + 1):
+        if y in p.inc_max_2051:
+            v *= (1 + ipc) * (1 + p.inc_max_2051[y] / 100) / (1 + previo / 100)
+            previo = p.inc_max_2051[y]
+        else:
+            v *= 1 + ipc + p.inc_pension_max.get(y, 0.0) / 100
+    return v
 
 
 def _version_lagunas(p: ParamsV2, anio: int) -> tuple[int, float, float]:
@@ -159,7 +195,7 @@ def simular(rel: float, g: float, edad_inicio: float, anio_jub: int, p: ParamsV2
         if suelo_base_minima:
             b = max(b, base_minima(k))
         if topes:
-            b = min(b, _serie_anual(p.base_max, p.inc_base_max, ipc, anio_de(k), "anterior", "base-maxima-rg"))
+            b = min(b, base_maxima_mensual(p, ipc, anio_de(k)))
         base_k[k] = b
 
     def factor(i):  # actualización por IPC; i = meses desde el inicio de la ventana (i = k - 1)
@@ -195,7 +231,7 @@ def simular(rel: float, g: float, edad_inicio: float, anio_jub: int, p: ParamsV2
     usa_25 = br_25 > br_gen
     pct = porcentaje(cot, _valor(p.base.escala, T)) if causa_derecho else 0.0
     pension = 14 * br_ok * pct / 100 if causa_derecho else 0.0
-    tope = 14 * _proyecta(p.pension_max, p.inc_pension_max, ipc, T) if topes else float("inf")
+    tope = 14 * pension_maxima_mensual(p, ipc, T) if topes else float("inf")
     min_anual = pension_minima_anual(p, T, tipo_minima, ipc) if (minima and causa_derecho) else 0.0
     pension_final = min(max(pension, min_anual), tope) if causa_derecho else 0.0
     if not causa_derecho:

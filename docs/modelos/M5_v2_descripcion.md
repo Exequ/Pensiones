@@ -1,4 +1,4 @@
-# M5 v2 · Tasa de reposición con topes, lagunas, edad por meses cotizados y requisitos
+# M5 v2.1 · Tasa de reposición con topes, lagunas, edad por meses cotizados y requisitos
 
 ## 1. Pregunta que responde
 ¿Qué pensión inicial cobra, y qué fracción de su salario representa, una persona que se jubila el 1 de enero del año T con la ley tal como está hoy? Es un cálculo («si la ley no cambia, esto sale»), no una previsión.
@@ -8,6 +8,11 @@
 - **Los meses sin cotizar anteriores a la primera alta se rellenan.** Si la ventana es más larga que la carrera, los meses de antes de empezar a trabajar se integran con la base mínima de cada mes: los 48 más cercanos a la jubilación al 100 % y el resto al 50 %. v1 los dejaba en cero y subestimaba la base reguladora de las carreras cortas.
 - **La edad se decide con los meses cotizados.** Se jubila a los 65 solo si los meses cotizados hasta esa edad (sin contar lagunas) llegan a 459 en 2026 y a 462 desde 2027 (38 años y 6 meses). Si no, se jubila a la edad ordinaria del año (66 años y 10 meses en 2026, 67 desde 2027). v1 miraba los meses «posibles» y no descontaba las lagunas.
 - **La base mensual no baja de la base mínima.** Un trabajador a jornada completa no puede cotizar por menos de la base mínima del año. En v1 un salario relativo bajo (en torno a 0,5) podía quedar por debajo de ese mínimo legal, y entonces las lagunas, rellenadas con la base mínima, subían la pensión. Ahora la base de cada mes es el mayor entre el salario y la base mínima de ese año.
+
+**Qué cambia en v2.1 (solo afecta a quien se jubila después de 2050 y toca un tope)**
+- **Pensión máxima después de 2050.** Hasta 2050 sube cada año el IPC más 0,115 puntos. De 2051 a 2065 la ley fija una tabla (3,2 puntos en 2051 y 20 en 2065), que se lee como incremento total acumulado, no como subida de cada año. Después de 2065, solo el IPC. Antes el modelo seguía sumando 0,115 puntos sin fin.
+- **Base máxima después de 2050.** La ley suma 1,2 puntos al año solo hasta 2050. Después, el modelo aplica solo el IPC; antes seguía sumándolos.
+- Efecto: la pensión máxima de 2055 sube un 1,9 % respecto a v2; la de 2060, un 6,8 %, y la de 2066, un 14,4 %. Las jubilaciones hasta 2050 no cambian.
 
 ## 3. Cómo funciona
 1. Se fija la edad de jubilación según los meses cotizados. Las lagunas, si las hay, son los últimos meses antes de jubilarse.
@@ -35,7 +40,7 @@
 | `rr_ultimo_salario` / `rr_salario_medio` | Pensión ÷ último salario y pensión ÷ salario medio de la economía (definición tipo OCDE). |
 
 ## 5. Datos de entrada (de `data/parametros`)
-Los de v1 (base máxima y mínima, pensión máxima y mínima, lagunas, opción de 25 años, edad ordinaria, carrera para los 65, periodo, divisor y escala) más `carencia-jubilacion`, `jubilacion-periodo-previo` y `lagunas-integracion-brecha-genero`. Nada está escrito a mano en el código.
+Los de v1 (base máxima y mínima, pensión máxima y mínima, lagunas, opción de 25 años, edad ordinaria, carrera para los 65, periodo, divisor y escala) más `pension-maxima-incremento-2051-2065` (v2.1), `carencia-jubilacion`, `jubilacion-periodo-previo` y `lagunas-integracion-brecha-genero`. Nada está escrito a mano en el código.
 
 ## 6. Qué se puede modificar
 `rel` (salario ÷ medio), `g` (crecimiento real), `ipc`, `edad_inicio`, año T, `lagunas_meses`, `salario_medio_ref`, `tipo_minima` y los interruptores `topes`, `minima` y `actualizar`. Nuevos en v2:
@@ -54,6 +59,7 @@ Los de v1 (base máxima y mínima, pensión máxima y mínima, lagunas, opción 
 - Entrada a los 22, T = 2045: con 156 meses de laguna sí causa derecho (24 meses cotizados en los 180 previos); con 157 no.
 - 84 meses de laguna: 40.131 €/año; con la integración reforzada, 40.530.
 - Salario relativo 0,4, T = 2030: pensión mínima, 14.187 €/año. Salario relativo 3, T = 2045: pensión máxima, 70.003 €/año, reposición 42,4 %.
+- Topes después de 2050 (v2.1): salario relativo 1,5, entrada a los 25, T = 2066: pensión máxima, 124.324 €/año (v2: 108.642), reposición 80,6 % (v2: 70,4 %).
 - Efecto del suelo de la base mínima: con salario relativo 0,5 la pensión sube un 1,7 % (2045) o un 1,8 % (2030) respecto a no aplicarlo; con 0,7 o más no cambia.
 
 ## 8. Resultados que pueden sorprender
@@ -70,8 +76,8 @@ Los de v1 (base máxima y mínima, pensión máxima y mínima, lagunas, opción 
 - IPC constante, revalorización igual al IPC. Mínimas y base mínima posteriores a 2026 crecen solo con el IPC. Sin test de ingresos del hogar. Sin jubilación anticipada ni demorada. Salario medio de referencia: EAES 2024 (INE).
 
 ## 10. Contraste
-- **Motor TypeScript de la Fase 2-A:** los 51 casos de oro coinciden con una diferencia relativa máxima del orden de 10⁻¹⁵ (con v1 la diferencia llegaba al 0,41 %). El motor se programó aparte, con las reglas del texto legal, así que el acuerdo es una comprobación independiente. Prueba que las dos implementaciones son coherentes entre sí, no que la lectura de la ley sea correcta.
-- **OCDE (carrera completa desde los 22, jubilación a los 65 en 2067, IPC 2 %):** con g = 1,25 % salen 81,6 % (mitad del salario medio y salario medio) y 47,1 % (doble); la OCDE publica 80,6 %, 80,4 % y 49,9 %. Con g = 0 % salen 96,1 % (medio) y con g = 2 %, 68,6 %. Los supuestos de la OCDE no se han podido leer, así que 1,25 % es una referencia y no un dato verificado.
+- **Motor TypeScript de la Fase 2-A:** los 51 casos de oro coinciden con una diferencia relativa máxima del orden de 10⁻¹⁵ (con v1 la diferencia llegaba al 0,41 %). El motor se programó aparte, con las reglas del texto legal, así que el acuerdo es una comprobación independiente. Con v2.1 coinciden también las pensiones topadas de 2066 (diferencia del orden de 10⁻¹⁵; con v2 el motor daba un 14,4 % más). Prueba que las dos implementaciones son coherentes entre sí, no que la lectura de la ley sea correcta.
+- **OCDE (carrera completa desde los 22, jubilación a los 65 en 2067, IPC 2 %):** con g = 1,25 % salen 81,6 % (mitad del salario medio y salario medio) y 53,8 % (doble; con v2, 47,1 %); la OCDE publica 80,6 %, 80,4 % y 49,9 %. Con g = 0 % salen 96,1 % (medio) y con g = 2 %, 74,4 % (con v2, 68,6 %, porque la pensión llegaba a la máxima). Los supuestos de la OCDE no se han podido leer, así que 1,25 % es una referencia y no un dato verificado.
 
 ## 11. Ejecución
-`cd m5` y `python -m pytest -q test_m5.py test_m5_v1.py test_m5_v2.py test_m6.py` (50 tests), luego `python m5_v2.py` (genera `m5_v2_resultados.csv`) y `python casos_oro_m5.py` (regenera `casos_oro_m5.json`).
+`cd m5` y `python -m pytest -q test_m5.py test_m5_v1.py test_m5_v2.py test_m6.py` (54 tests, uno omitido), luego `python m5_v2.py` (genera `m5_v2_resultados.csv`) y `python casos_oro_m5.py` (regenera `casos_oro_m5.json`).
