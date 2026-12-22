@@ -104,7 +104,7 @@ export function FinancieroGasto({ d }: { d: DatosFinanciero }) {
             enPib
               ? formatearPorcentaje(v / 100, { decimales: 1 })
               : formatearNumero(v, { decimales: 0 }),
-          unidad: enPib ? 'del PIB' : 'miles de millones de euros',
+          unidad: enPib ? 'del PIB' : 'miles de millones de euros corrientes',
           porcentaje: enPib,
           cola: `, según la proyección del modelo ${MODELO.m4}`,
         })}
@@ -210,7 +210,7 @@ export function FinancieroGasto({ d }: { d: DatosFinanciero }) {
           sujeto: 'La pensión media',
           puntos: mediaTotal,
           valor: (v) => formatearNumero(v, { decimales: 0 }),
-          unidad: `euros ${constantes ? `de ${String(base)} ` : ''}al mes`,
+          unidad: constantes ? `euros de ${String(base)} al mes` : 'euros corrientes al mes',
           cola: `, según la proyección del modelo ${MODELO.m4}`,
         })}
         pasadoCalculado={constantes}

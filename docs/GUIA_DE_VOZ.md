@@ -77,8 +77,8 @@ no se muestran en ningún texto visible, `aria-label`, `title` ni tooltip fuera 
 de fuente es el botón «Fuente» o «Fuentes», que abre un desplegable con el título (enlace), el organismo
 y, si el dato los lleva, el identificador del documento, el tipo de dato y la cita. En un gráfico es un
 botón de su fila, y se abre debajo. A la vista, junto al botón o sobre el título del gráfico, consta
-siempre qué es la cifra, con una de estas tres etiquetas (fase UX5): «Dato observado», «Cálculo de la
-web» o «Proyección». Ya no hay formas toleradas: la familia `registro` de
+siempre qué es la cifra, con una de estas etiquetas (fases UX5 y UX5b): «Dato observado», «Fijado por ley»
+(normas con valores para años futuros), «Cálculo de la web» o «Proyección». Ya no hay formas toleradas: la familia `registro` de
 `scripts/lib/voz.ts` prohíbe «descargado el AAAA-MM-DD», «versión descargada», «confianza:
 alta|media|baja», la confianza de un dato entre paréntesis o con «con confianza …», «fecha de
 descarga» y «nivel de confianza». La confianza de una lectura de interpretación («con confianza baja o
@@ -110,6 +110,8 @@ Encima del título técnico, cada gráfico dice en una frase el resultado que se
 - Voz directa, sin preguntas, adjetivos, causas ni opiniones, y sin punto final.
 - Se distingue lo observado de lo proyectado: «…, según la proyección del modelo M4».
 - Si el gráfico cambia con un selector, el titular cambia con él.
+- Si hay importes en euros de varios años o de años futuros, se dice si son «euros corrientes» o «euros
+  constantes» (de qué año).
 - Las cifras, los años y el verbo («sube», «baja») salen de los datos. Si no hay una conclusión clara, no
   hay titular y queda el título técnico.
 

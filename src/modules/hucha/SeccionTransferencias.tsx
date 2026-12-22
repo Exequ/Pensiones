@@ -204,7 +204,7 @@ export function SeccionTransferencias() {
           plural: true,
           puntos: puntosEjecucion,
           valor: entero,
-          unidad: 'millones de euros',
+          unidad: 'millones de euros corrientes',
           conIntermedio: false,
         })}
         tipos={['observado']}
@@ -315,7 +315,7 @@ export function SeccionTransferencias() {
         titular={
           anioInicio === ultimo.anio
             ? undefined
-            : `Las transferencias corrientes del Estado suman ${entero(acumuladaUltima)} millones de euros entre ${String(anioInicio)} y ${String(ultimo.anio)}`
+            : `Las transferencias corrientes del Estado suman ${entero(acumuladaUltima)} millones de euros corrientes entre ${String(anioInicio)} y ${String(ultimo.anio)}`
         }
         tipos={['calculo']}
         descripcion={`Suma de las transferencias anuales desde ${anioInicio} hasta cada año, ambos incluidos, con el tramo de origen de cada año. Unidad: miles de millones de euros.`}

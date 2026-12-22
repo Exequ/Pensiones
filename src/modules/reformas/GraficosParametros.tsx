@@ -52,7 +52,7 @@ export function GraficosParametros() {
           key={g.clave}
           titulo={TEXTOS[g.clave].titulo}
           titular={titularCalendario(TEXTOS[g.clave].sujeto, g.series[0]?.puntos ?? [])}
-          tipos={['observado']}
+          tipos={['ley']}
           escalones
           formatoValor={formatearDuracion}
           ticksY={marcasDelEje(g.series[0]?.puntos ?? [], TEXTOS[g.clave].marcas)}

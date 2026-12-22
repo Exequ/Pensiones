@@ -55,6 +55,7 @@ export function Ejemplos({ d }: { readonly d: DatosCobrado }) {
           d={d}
           e={hombre}
           maximo={maximo}
+          anioEuros={anioEuros}
           tipo={tipo}
           titulo={`Hombre, base media, nacido en ${f.cohorte}`}
           cambio={null}
@@ -63,6 +64,7 @@ export function Ejemplos({ d }: { readonly d: DatosCobrado }) {
           d={d}
           e={mujer}
           maximo={maximo}
+          anioEuros={anioEuros}
           tipo={tipo}
           titulo="Mujer, misma carrera"
           cambio="Lo cotizado es lo mismo; cambia la esperanza de vida y, con ella, el valor actual de las pensiones."
@@ -80,6 +82,7 @@ function TarjetaEjemplo({
   d,
   e,
   maximo,
+  anioEuros,
   tipo,
   titulo,
   cambio,
@@ -87,6 +90,7 @@ function TarjetaEjemplo({
   readonly d: DatosCobrado;
   readonly e: Ejemplo;
   readonly maximo: number;
+  readonly anioEuros: number;
   readonly tipo: string;
   readonly titulo: string;
   readonly cambio: string | null;
@@ -178,7 +182,7 @@ function TarjetaEjemplo({
     <div className="cc-ejemplo">
       <Chart
         titulo={titulo}
-        titular={`Se esperan cobrar ${euros(e.cobrado)} por ${euros(e.cotizado)} cotizados, en valor actual`}
+        titular={`Se esperan cobrar ${euros(e.cobrado)} por ${euros(e.cotizado)} cotizados, en valor actual y euros constantes de ${String(anioEuros)}`}
         tipos={['proyeccion']}
         lectura={lectura}
         descripcion={`Valores actuales en la fecha de jubilación con un interés real del ${tipo}; las pensiones, ponderadas por la probabilidad de seguir con vida cada año`}

@@ -26,7 +26,7 @@ export default function CuerpoPobreza() {
       <GraficoSeries
         titulo="Tasa de riesgo de pobreza por edad, en España y en la Unión Europea (Eurostat)"
         titular={superaDesde(
-          'En España, la tasa de todas las edades',
+          'En España, la tasa de riesgo de pobreza de todas las edades',
           'supera a la de los mayores',
           eurostat.totalEspana.puntos,
           eurostat.mayoresEspana.puntos,
@@ -100,7 +100,7 @@ export default function CuerpoPobreza() {
       <GraficoSeries
         titulo="Tasa de riesgo de pobreza por edad en España (INE, Encuesta de Condiciones de Vida)"
         titular={superaDesde(
-          'La tasa de todas las edades',
+          'La tasa de riesgo de pobreza de todas las edades',
           'supera a la de los mayores',
           ine.total.puntos,
           ine.mayores.puntos,

@@ -154,7 +154,7 @@ export function NoCotizado({ d }: { readonly d: DatosCobrado }) {
   const lectura = useMemo(() => ({ larga: lecturaDe(true), corta: lecturaDe(false) }), [tipo]);
   const titular =
     maxH.noCotizado > maxH.pncValorActual && maxM.noCotizado > maxM.pncValorActual
-      ? 'La pensión máxima recibe más dinero no cotizado que una pensión no contributiva, en hombres y en mujeres'
+      ? 'Quien cobra la pensión máxima recibe más dinero no cotizado que quien cobra una pensión no contributiva, tanto hombres como mujeres'
       : undefined;
 
   const columnasGrafico: readonly Columna<FilaTabla>[] = [

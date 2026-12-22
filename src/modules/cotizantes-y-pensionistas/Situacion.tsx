@@ -77,6 +77,7 @@ export function Situacion() {
     conDosSexos.map((x) => inicioDeGrupo(grupos[x.indice] ?? '')),
     (mayor, menor) =>
       `la pensión media de ${mayor === 'mujeres' ? 'las mujeres' : 'los hombres'} es mayor que la de ${menor === 'mujeres' ? 'las mujeres' : 'los hombres'}`,
+    { porGrupos: true },
   );
 
   const totalClase = (sexo: string) =>
