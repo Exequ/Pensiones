@@ -13,45 +13,25 @@ import { expect, test, type Page } from '@playwright/test';
 import { esperarPagina, RUTAS, url } from './utilidades.ts';
 
 /**
- * Recorre la página para que se carguen los apartados diferidos y vuelve arriba. Un bloque que carga
- * al acercarse puede quedar sin ver en un desplazamiento rápido y cargarse luego, en pleno recorrido
- * con el tabulador: por eso se va a cada bloque que siga vacío hasta que no quede ninguno.
+ * Abre una ruta con todos sus apartados cargados. Sin `IntersectionObserver`, los bloques que se
+ * cargan al acercarse se cargan enseguida: así ninguno aparece en pleno recorrido con el tabulador ni
+ * depende de la velocidad de la máquina.
  */
-async function cargarTodo(page: Page): Promise<void> {
-  for (let i = 0; i < 300; i += 1) {
-    const fin = await page.evaluate(() => {
-      window.scrollBy({ top: window.innerHeight, behavior: 'instant' });
-      return window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 2;
-    });
-    if (fin) break;
-  }
-  const vacios = page.locator('.mito-diferido:empty, .sistemas-diferida:empty');
-  await expect
-    .poll(
-      async () => {
-        const quedan = await vacios.count();
-        if (quedan > 0)
-          await vacios.first().evaluate((el) => {
-            el.scrollIntoView({ block: 'center', behavior: 'instant' });
-          });
-        return quedan;
-      },
-      { timeout: 30_000 },
-    )
-    .toBe(0);
-  await page.waitForLoadState('networkidle');
-  await expect(page.getByText(/^Cargando /)).toHaveCount(0);
-  await page.evaluate(() => {
-    window.scrollTo({ top: 0, behavior: 'instant' });
-  });
-}
-
 async function abrir(page: Page, ruta: string): Promise<void> {
+  await page.addInitScript(() => {
+    Reflect.deleteProperty(window, 'IntersectionObserver');
+  });
   // Sin desplazamiento suave: cada paso del tabulador se comprueba ya en su sitio.
   await page.emulateMedia({ reducedMotion: 'reduce' });
   await page.goto(url(ruta));
   await esperarPagina(page);
-  await cargarTodo(page);
+  await asentar(page);
+}
+
+/** Espera a que no quede nada por cargar. */
+async function asentar(page: Page): Promise<void> {
+  await page.waitForLoadState('networkidle');
+  await expect(page.getByText(/^Cargando /)).toHaveCount(0);
 }
 
 /** Saltos de nivel entre los encabezados que se ven (y número de encabezados de nivel 1). */
@@ -240,7 +220,7 @@ test.describe('fase AX1: lector de pantalla y teclado en todas las rutas', () =>
       await page.evaluate(() => {
         for (const d of document.querySelectorAll('details')) d.open = true;
       });
-      await cargarTodo(page);
+      await asentar(page);
       expect((await encabezados(page)).saltos).toEqual([]);
       expect(await sinNombre(page)).toEqual([]);
     });

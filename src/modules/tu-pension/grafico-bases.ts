@@ -8,13 +8,19 @@ import { TEXTOS } from './textos';
 import { mesAbsoluto, nombreDeMes } from './tramos';
 
 export type EstadoMes =
-  'se-suma' | 'se-descarta' | 'laguna-integrada' | 'laguna-descartada' | 'previo-al-alta';
+  | 'se-suma'
+  | 'se-descarta'
+  | 'laguna-integrada'
+  | 'laguna-descartada'
+  | 'sin-integrar'
+  | 'previo-al-alta';
 
 export const ETIQUETA_ESTADO: Record<EstadoMes, string> = {
   'se-suma': TEXTOS.graficoUsada,
   'se-descarta': TEXTOS.graficoDescartada,
   'laguna-integrada': TEXTOS.graficoLaguna,
   'laguna-descartada': TEXTOS.graficoLagunaDescartada,
+  'sin-integrar': TEXTOS.graficoSinIntegrar,
   'previo-al-alta': TEXTOS.graficoPrevioAlta,
 };
 
@@ -32,6 +38,7 @@ export interface FilaBases {
 
 function claveDeEstado(tipo: string, usado: boolean): EstadoMes {
   if (tipo === 'laguna-integrada') return usado ? 'laguna-integrada' : 'laguna-descartada';
+  if (tipo === 'laguna-sin-integrar') return 'sin-integrar';
   if (tipo === 'previo-al-alta-ignorado') return 'previo-al-alta';
   return usado ? 'se-suma' : 'se-descarta';
 }

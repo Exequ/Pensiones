@@ -1,7 +1,7 @@
 /** Tipos de la capa de entrada y presentación del simulador «Calcula tu pensión» (Fases 3-A a 3-C1). */
 import type { ModalidadSimulada } from '../../engine/comparar-modalidad.ts';
 import type { GradoIncapacidad, OrigenIncapacidad } from '../../engine/incapacidad/tipos.ts';
-import type { OpcionDemora } from '../../engine/jubilacion/tipos.ts';
+import type { OpcionDemora, Regimen } from '../../engine/jubilacion/tipos.ts';
 import type { FormularioSupervivencia } from './supervivencia-tipos.ts';
 import type { TramoFormulario } from './tramos.ts';
 
@@ -22,6 +22,17 @@ export type TipoCarrera = 'simple' | 'tramos';
 export interface FormularioTuPension {
   /** Prestación elegida (Fase 3-C1). Un formulario sin prestación es de jubilación. */
   readonly prestacion: IdPrestacion;
+  /**
+   * Jubilación (Fase RS4): régimen en el que se ha cotizado toda la carrera. `general` es el valor por
+   * defecto y no se escribe en el enlace. Con otra prestación se ignora.
+   */
+  readonly regimen: Regimen;
+  /**
+   * Autónomos: último mes en que se cobró la prestación por cese de actividad (texto; vacíos: no se cobró
+   * o no se indica). Solo se usa con el régimen de autónomos.
+   */
+  readonly ceseActividadMes: string;
+  readonly ceseActividadAnio: string;
   /**
    * Jubilación (Fase RS): modalidad. `ordinaria` es el valor por defecto y no se escribe en el enlace;
    * en las demás, la fecha de jubilación (`hechoCausante*`) se obtiene del nacimiento y de la edad

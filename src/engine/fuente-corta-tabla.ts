@@ -87,6 +87,10 @@ export const NORMAS_CORTAS: readonly (readonly [RegExp, string])[] = [
     'Real Decreto-ley 2/2023, ampliación de derechos de los pensionistas y nuevo marco de sostenibilidad del sistema',
   ],
   [
+    /^Real Decreto-ley 13\/2022\b/,
+    'Real Decreto-ley 13/2022, nuevo sistema de cotización de los autónomos',
+  ],
+  [
     /^Real Decreto-ley 8\/2023\b/,
     'Real Decreto-ley 8/2023, medidas frente a las consecuencias económicas y sociales de los conflictos en Ucrania y Oriente Próximo',
   ],

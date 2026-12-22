@@ -534,3 +534,140 @@ describe('caso de oro 17 · jubilación flexible por cuenta propia y vigencia de
     ).toThrow(NoImplementada);
   });
 });
+
+// Suma año a año de las bases dentro de sus límites (docs/CASOS_ORO_MOTOR.md, caso 19) entre 352,33.
+const BR_CASO_19 = 1608.67;
+
+describe('casos de oro 18 a 22 · autónomos (RETA), 2026', () => {
+  // Hecho causante el 1-1-2026: 302 mejores bases de 304 meses (8-2000 a 11-2025) entre 352,33.
+  const RETA = { ...BASE, regimen: 'autonomos' } as const;
+  const HC = '2026-01-01';
+
+  it('18 · los meses sin cotizar entran con base cero (art. 318.d TRLGSS)', () => {
+    // Nacido el 1-1-1961; 39 años a 1.500 € con ocho meses sin cotizar en 2015: 460 meses.
+    const carrera = [continua('1987-01', '2014-12', 1500), continua('2015-09', '2025-12', 1500)];
+    const r = calc(carrera, '1961-01-01', HC, 'ordinaria', RETA);
+    expect(r.cumpleRequisitos).toBe(true);
+    expect(r.mesesCotizados).toBe(460);
+    expect(r.porcentaje).toBe(100);
+    // 304 meses − 8 sin cotizar = 296 bases; las otras seis hasta 302 son ceros.
+    expect(r.baseReguladora).toBeCloseTo((296 * 1500) / 352.33, 6);
+    expect(r.pensionMensual).toBeCloseTo(1260.18, 2);
+    expect(r.basesPeriodo.meses.filter((m) => m.tipo === 'laguna-sin-integrar')).toHaveLength(8);
+    // La misma carrera en el Régimen General sí rellena esos meses.
+    const rg = calc(carrera, '1961-01-01', HC, 'ordinaria', BASE);
+    expect(rg.baseReguladora).toBeGreaterThan(r.baseReguladora);
+    // La integración reforzada de la DT 41.ª (trabajadoras por cuenta ajena) no se aplica.
+    const mujer = calc(carrera, '1961-01-01', HC, 'ordinaria', { ...RETA, sexo: 'mujer' });
+    expect(mujer.baseReguladora).toBe(r.baseReguladora);
+  });
+
+  it('19 · cada base queda entre la mínima y la máxima de autónomos de su mes', () => {
+    const r = calc(
+      [continua('1986-01', '2012-12', 6000), continua('2013-01', '2025-12', 600)],
+      '1961-01-01',
+      HC,
+      'ordinaria',
+      RETA,
+    );
+    const base = (mes: string) => r.basesPeriodo.meses.find((m) => m.mes === mes)?.baseNominal;
+    expect(base('2012-12')).toBe(3262.5);
+    expect(base('2013-01')).toBe(858.6);
+    expect(base('2017-06')).toBe(893.1);
+    expect(base('2017-07')).toBe(919.8);
+    expect(base('2018-07')).toBe(919.8);
+    expect(base('2018-08')).toBe(932.7);
+    expect(base('2023-01')).toBe(751.63);
+    expect(base('2025-11')).toBe(653.59);
+    expect(r.baseReguladora).toBeCloseTo(BR_CASO_19, 2);
+    expect(r.avisos.some((a) => a.includes('inferior a la mínima de autónomos'))).toBe(true);
+  });
+
+  it('20 · anticipada voluntaria con los mismos coeficientes; la involuntaria no existe', () => {
+    // Nacido el 1-1-1962: 64 años y 504 meses cotizados; 12 meses de anticipación, 5,00 %.
+    const carrera = [continua('1984-01', '2025-12', 2000)];
+    const v = calc(carrera, '1962-01-01', HC, 'anticipada-voluntaria', RETA);
+    expect(v.cumpleRequisitos).toBe(true);
+    expect(paso(v, 'coeficiente-reductor').valor).toBe(5);
+    expect(v.pensionMensual).toBeCloseTo(((302 * 2000) / 352.33) * 0.95, 6);
+    expect(v.pensionMensual).toBeCloseTo(1628.59, 2);
+    const i = calc(carrera, '1962-01-01', HC, 'anticipada-involuntaria', RETA);
+    expect(i.estado).toBe('no-causa-derecho');
+    expect(requisito(i, 'regimen-con-involuntaria').cumple).toBe(false);
+  });
+
+  describe('21 · demorada: los meses exentos toman la base del art. 320.2', () => {
+    // Nacido el 1-1-1959: 65 años el 1-1-2024 con 480 meses. Sigue en alta dos años (exento de cotizar).
+    const carrera = [
+      continua('1984-01', '2022-12', 1000),
+      continua('2023-01', '2023-12', 2000),
+      continua('2024-01', '2025-12', 3000),
+    ];
+    it('promedio del año anterior más la variación media del IPC, no la base escrita', () => {
+      const r = calc(carrera, '1959-01-01', HC, 'demorada', RETA);
+      const base = (mes: string) =>
+        r.basesPeriodo.meses.find((m) => m.mes === mes)?.baseNominal ?? NaN;
+      expect(base('2024-06')).toBeCloseTo(2000 * 1.035, 6);
+      expect(base('2025-06')).toBeCloseTo(2000 * 1.035 * 1.028, 6);
+      expect(paso(r, 'autonomos-meses-exentos').valor).toBe(24);
+      const suma = 11 * 2127.96 + 12 * 2070 + 12 * 2000 + 267 * 1000;
+      expect(r.baseReguladora).toBeCloseTo(suma / 352.33, 6);
+      expect(r.porcentaje).toBe(108);
+      expect(r.pensionMensual).toBeCloseTo(1039.9, 1);
+    });
+    it('con la lectura alternativa esos meses no dan complemento por demora', () => {
+      const lecturas = { mesesExentosAutonomos: 'solo-base-reguladora' } as const;
+      const d = calc(carrera, '1959-01-01', HC, 'demorada', { ...RETA, lecturas });
+      expect(d.estado).toBe('no-causa-derecho');
+      const o = calc(carrera, '1959-01-01', HC, 'ordinaria', { ...RETA, lecturas });
+      expect(o.cumpleRequisitos).toBe(true);
+      expect(o.mesesCotizados).toBe(480);
+      expect(o.pensionMensual).toBeCloseTo(962.87, 2);
+    });
+    it('la base no baja de la mínima del tramo 1 de la tabla general', () => {
+      const r = calc([continua('1984-01', '2025-12', 800)], '1959-01-01', HC, 'demorada', RETA);
+      const base = (mes: string) =>
+        r.basesPeriodo.meses.find((m) => m.mes === mes)?.baseNominal ?? NaN;
+      expect(base('2023-12')).toBe(800);
+      expect(base('2024-01')).toBe(950.98);
+      expect(base('2025-01')).toBeCloseTo(950.98 * 1.028, 6);
+    });
+  });
+
+  describe('22 · seis meses rellenos tras un cese de actividad (art. 322, párrafo 2.º)', () => {
+    const conHueco = (anio: number) => [
+      continua('1987-01', `${anio}-03`, 1500),
+      continua(`${anio + 1}-01`, '2025-12', 1500),
+    ];
+    it('prestación acabada en marzo de 2024 y nueve meses sin cotizar: seis al 100 % de 950,98 €', () => {
+      const r = calc(conHueco(2024), '1961-01-01', HC, 'ordinaria', {
+        ...RETA,
+        finesCeseActividad: ['2024-03'],
+      });
+      expect(r.mesesCotizados).toBe(459);
+      expect(r.baseReguladora).toBeCloseTo((295 * 1500 + 6 * 950.98) / 352.33, 6);
+      expect(r.pensionMensual).toBeCloseTo(1272.12, 2);
+      const sin = calc(conHueco(2024), '1961-01-01', HC, 'ordinaria', RETA);
+      expect(sin.pensionMensual).toBeCloseTo((295 * 1500) / 352.33, 6);
+    });
+    it('antes de 2023 no había tabla general: mínima del régimen, o cero con la alternativa', () => {
+      const opciones = { ...RETA, finesCeseActividad: ['2014-03'] };
+      const r = calc(conHueco(2014), '1961-01-01', HC, 'ordinaria', opciones);
+      expect(r.pensionMensual).toBeCloseTo((295 * 1500 + 6 * 875.7) / 352.33, 6);
+      const alt = calc(conHueco(2014), '1961-01-01', HC, 'ordinaria', {
+        ...opciones,
+        lecturas: { lagunasCeseSinTablaGeneral: 'sin-integrar' },
+      });
+      expect(alt.pensionMensual).toBeCloseTo((295 * 1500) / 352.33, 6);
+    });
+  });
+
+  it('fuera de alcance: parcial, activa, flexible y jubilaciones anteriores a 2022', () => {
+    const carrera = [continua('1984-01', '2025-12', 2000)];
+    for (const m of ['parcial', 'activa', 'flexible'] as const)
+      expect(() => calc(carrera, '1959-01-01', HC, m, RETA)).toThrow(NoImplementada);
+    expect(() => calc(carrera, '1955-01-01', '2021-06-01', 'ordinaria', RETA)).toThrow(
+      NoImplementada,
+    );
+  });
+});

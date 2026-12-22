@@ -1,6 +1,6 @@
 # Motor de la pensión de jubilación contributiva
 
-Fase 2-A. Librería pura en `src/engine/jubilacion/` (TypeScript estricto, sin React ni DOM) que calcula la pensión de jubilación contributiva del Régimen General con sus reglas legales y un desglose paso a paso. **No contiene ninguna cifra legal**: todo sale de `data/parametros` (véase `MOTOR_INVENTARIO.md`). Es la base del simulador «Tu pensión» (Fase 3); en esta fase no se ha tocado la interfaz.
+Fase 2-A. Librería pura en `src/engine/jubilacion/` (TypeScript estricto, sin React ni DOM) que calcula la pensión de jubilación contributiva del Régimen General (y, desde la Fase RS4, la de los autónomos) con sus reglas legales y un desglose paso a paso. **No contiene ninguna cifra legal**: todo sale de `data/parametros` (véase `MOTOR_INVENTARIO.md`). Es la base del simulador «Tu pensión» (Fase 3); en esta fase no se ha tocado la interfaz.
 
 ## Uso
 
@@ -34,6 +34,7 @@ Para scripts de Node, `calcularJubilacionConParametros(params, …)` recibe los 
 | `porcentajes.ts`     | `porcentajeEscala`, `mesesPara100`, `tramoCotizacion`, `coeficienteReductor`, `coeficienteSobreLimite`                                                                 | Art. 210.1, DT 9.ª; arts. 207.2 y 208.2; DT 34.ª                                          |
 | `demora.ts`          | `tiempoDemora`, `porcentajeAdicional`, `pagoUnicoPorAnio`, `repartoMixto`                                                                                              | Art. 210.2, Ley 21/2021, RD 371/2023                                                      |
 | `revalorizacion.ts`  | `serieRevalorizada`, `revalorizarPension`, `aEurosConstantesMotor`                                                                                                     | Art. 58.2; euros constantes con `src/engine/euros-constantes.ts`                          |
+| `autonomos.ts`       | `procesarCarreraAutonomos`, `lagunasAutonomos`, `baseMinimaAutonomos`, `baseMaximaAutonomos`                                                                           | Autónomos (`opciones.regimen = 'autonomos'`): arts. 311, 318.d, 320.2 y 322               |
 | `errores.ts`         | `NoImplementada`, `DatoNoDisponible`, `LIMITACIONES`                                                                                                                   | Lo que no se calcula                                                                      |
 
 ### `calcularJubilacion(carrera, nacimiento, fechaJubilacion, modalidad, opciones)`
@@ -108,6 +109,24 @@ El motor nunca inventa un dato de `/data`. Donde `/data` termina (IPC en 2025, b
 | `fraccionDemora`                | `desde-segundo-anio`   | `desde-primer-anio`            | (d) «a partir del segundo año completo»             |
 | `maximaDesde2051`               | `incremento-acumulado` | `incremento-anual-literal`     | (d) tabla de la DT 39.ª.4                           |
 | `salvaguardaDT34`               | `A`                    | `B`                            | (a) DT 34.ª.1, salvaguarda en la voluntaria topada  |
+| `mesesExentosAutonomos`         | `cotizados`            | `solo-base-reguladora`         | (g) arts. 311 y 320.2, autónomos                    |
+| `lagunasCeseSinTablaGeneral`    | `minima-del-regimen`   | `sin-integrar`                 | (h) art. 322, autónomos                             |
+
+## Autónomos (Fase RS4)
+
+Con `opciones.regimen = 'autonomos'` (por defecto, `general`, que no cambia) el art. 318.d TRLGSS remite a las mismas reglas de edad, carencia, ventana, divisor, porcentaje, anticipada voluntaria y demora. Las diferencias, con sus datos en `data/parametros/reta-*.json` (ETL `scripts/etl/reta_reglas.py`, textos en `data-raw/boe-rs4/`):
+
+| Regla                            | Régimen General                               | Autónomos                                                                                                                                       |
+| -------------------------------- | --------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------- |
+| Bases                            | Tope de la máxima; bajo la mínima no se tocan | Entre la mínima y la máxima del régimen de cada mes                                                                                             |
+| Meses sin cotizar                | Base mínima al 100 % y al 50 % (art. 209.1.b) | Base cero (el art. 318.d excluye el art. 209.1.b)                                                                                               |
+| Tras un cese de actividad        | No existe                                     | Seis meses con la base mínima de la tabla general (art. 322, párrafo 2.º, desde 2026)                                                           |
+| Integración reforzada (DT 41.ª)  | Trabajadoras por cuenta ajena                 | No se aplica                                                                                                                                    |
+| Desde la edad ordinaria, en alta | Base escrita                                  | Exentos (art. 311): promedio del año natural anterior más la variación media del IPC, con el suelo del tramo 1 de la tabla general (art. 320.2) |
+| Anticipada involuntaria          | Art. 207                                      | No existe (el art. 318.d no remite al art. 207)                                                                                                 |
+| Parcial, activa y flexible       | Se calculan                                   | `NoImplementada`                                                                                                                                |
+
+`opciones.finesCeseActividad` recibe el último mes de cada prestación por cese de actividad (`AAAA-MM`). Hechos causantes anteriores a 2022: `NoImplementada`.
 
 ## Salvaguarda de la DT 34.ª.1 (lectura `salvaguardaDT34`)
 

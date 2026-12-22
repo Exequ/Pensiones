@@ -28,6 +28,7 @@
  * | `br`      | Solo incapacidad por `at` o `ep`: base reguladora mensual, tal como se escribió (`2500`, `2286,22`). |
  * | `alt`, `trb` | Solo incapacidad: en alta y trabaja tras el reconocimiento (`1` o `0`). |
  * | `mod`     | Solo jubilación (Fase RS): modalidad, `ai` (anticipada por causa no imputable), `av` (anticipada voluntaria) o `dem` (demorada). Sin `mod`: ordinaria; el enlace de la ordinaria no cambia. |
+ * | `reg`, `fca` | Solo jubilación (Fase RS4): régimen, `a` (autónomos), y, solo con `reg=a`, último mes de la prestación por cese de actividad, `AAAA-MM`. Sin `reg`: Régimen General; su enlace no cambia. |
  * | `edad`    | Solo con `mod`: edad de jubilación, `años-meses` (`63-6`). Si el enlace trae `nac`, la fecha `jub` se obtiene de la edad. |
  * | `dem`, `cese` | Solo con `mod=ai`: meses como demandante de empleo (entero) y cese por causa tasada (`1` o `0`). |
  * | `dop`     | Solo con `mod=dem` (Fase RS2): forma de cobrar el complemento por demora, `p` (porcentaje adicional), `t` (tanto alzado) o `m` (combinada). Sin `dop`: porcentaje adicional. |
@@ -52,7 +53,15 @@ import {
   leerSupervivencia,
 } from './enlace-supervivencia.ts';
 import { esOrigenDisponible, esOrigenProfesional } from './incapacidad-mapeador.ts';
-import { aplicarEdad, CODIGO_MODALIDAD, edadPorFecha, leerEdad, usaEdad } from './modalidad.ts';
+import {
+  aplicarEdad,
+  CODIGO_MODALIDAD,
+  edadPorFecha,
+  leerEdad,
+  modalidadesDe,
+  regimenDe,
+  usaEdad,
+} from './modalidad.ts';
 import {
   enteroValido,
   fechaATexto,
@@ -111,6 +120,8 @@ const PARAMETROS = [
   'alt',
   'trb',
   'br',
+  'reg',
+  'fca',
   'mod',
   'edad',
   'dem',
@@ -129,6 +140,15 @@ const PARAMETROS = [
   ...CLAVES_SUPERVIVENCIA,
 ] as const;
 
+/** Lecturas que solo cambian el cálculo de los autónomos: no se escriben con el Régimen General. */
+const LECTURAS_SOLO_AUTONOMOS: readonly string[] = [
+  'jubilacion.mesesExentosAutonomos',
+  'jubilacion.lagunasCeseSinTablaGeneral',
+];
+
+/** Código de los autónomos en `reg`; el Régimen General no se escribe. */
+const CODIGO_AUTONOMOS = 'a';
+
 const CODIGO_DEMORA: Readonly<Record<OpcionDemora, string>> = {
   porcentaje: 'p',
   'tanto-alzado': 't',
@@ -140,6 +160,8 @@ const OPCION_DE_CODIGO_DEMORA = new Map<string, OpcionDemora>(
 
 /** Parámetros que solo existen en el enlace de la jubilación (Fase RS). */
 const SOLO_JUBILACION = [
+  'reg',
+  'fca',
   'mod',
   'edad',
   'dem',
@@ -252,6 +274,10 @@ export function escribirEnlace(formulario: FormularioTuPension, personaId?: stri
     incapacidad || supervivencia ? 'hc' : 'jub',
     fechaATexto(f.hechoCausanteMes, f.hechoCausanteAnio),
   );
+  if (regimenDe(f) === 'autonomos') {
+    poner('reg', CODIGO_AUTONOMOS);
+    poner('fca', fechaATexto(f.ceseActividadMes, f.ceseActividadAnio));
+  }
   if (usaEdad(formulario) && formulario.modalidad !== 'ordinaria') {
     poner('mod', CODIGO_MODALIDAD[formulario.modalidad]);
     const edad = leerEdad(formulario);
@@ -341,7 +367,9 @@ export function escribirEnlace(formulario: FormularioTuPension, personaId?: stri
   else if (numeroValido(ipc, LIMITES_ENLACE.ipcMinimo, LIMITES_ENLACE.ipcMaximo) !== undefined) {
     poner('ipc', ipc);
   }
-  const lecturas = Object.entries(normalizarEleccion(f.lecturas, f.prestacion));
+  const lecturas = Object.entries(normalizarEleccion(f.lecturas, f.prestacion)).filter(
+    ([id]) => regimenDe(f) === 'autonomos' || !LECTURAS_SOLO_AUTONOMOS.includes(id),
+  );
   if (lecturas.length > 0) {
     poner('lec', lecturas.map(([id, valor]) => `${id}${SEPARADOR_CAMPOS}${valor}`).join(','));
   }
@@ -535,11 +563,27 @@ export function leerEnlace(search: string, contexto: ContextoEnlace): ResultadoE
     cambios.inicioAnio = f.anio;
   });
   if (prestacion === 'jubilacion') {
+    const reg = dato('reg');
+    if (reg !== undefined) {
+      if (reg === CODIGO_AUTONOMOS) cambios.regimen = 'autonomos';
+      else ignorar('el régimen', 'el valor no es válido');
+    }
+    const regimen = cambios.regimen ?? 'general';
+    if (dato('fca') !== undefined && regimen !== 'autonomos') {
+      ignorar('el fin del cese de actividad', 'solo se usa con el régimen de autónomos');
+    } else {
+      fecha('fca', 'fin del cese de actividad', (f) => {
+        cambios.ceseActividadMes = f.mes;
+        cambios.ceseActividadAnio = f.anio;
+      });
+    }
     const codigo = dato('mod');
     if (codigo !== undefined) {
       const m = MODALIDAD_DE_CODIGO.get(codigo);
       if (m === undefined) ignorar('la modalidad de jubilación', 'el valor no es válido');
-      else cambios.modalidad = m;
+      else if (!modalidadesDe(regimen).some((o) => o.valor === m)) {
+        ignorar('la modalidad de jubilación', 'no se calcula en el régimen de autónomos');
+      } else cambios.modalidad = m;
     }
     const modalidad = cambios.modalidad ?? 'ordinaria';
     const edad = dato('edad');

@@ -16,8 +16,8 @@ import { normalizarEleccion } from '../../engine/comparar-lecturas.ts';
 import type { Carrera, OpcionesJubilacion } from '../../engine/jubilacion/tipos.ts';
 import type { Modalidad } from '../../engine/jubilacion/tipos.ts';
 import { leerEntero, leerNumero, numeroATexto } from './lectura.ts';
-import { aplicarEdad, leerEdad, usaEdad } from './modalidad.ts';
-import type { CatalogoReferencias } from './referencias.ts';
+import { aplicarEdad, leerEdad, regimenDe, usaEdad } from './modalidad.ts';
+import { catalogoDeRegimen, type CatalogoReferencias } from './referencias.ts';
 import type { ErroresFormulario, FormularioTuPension } from './tipos.ts';
 import {
   mesAbsoluto,
@@ -77,8 +77,8 @@ function leerMesAnio(
   mesTexto: string,
   anioTexto: string,
   errores: ErroresFormulario,
-  campoMes: 'nacimientoMes' | 'hechoCausanteMes' | 'inicioMes',
-  campoAnio: 'nacimientoAnio' | 'hechoCausanteAnio' | 'inicioAnio',
+  campoMes: 'nacimientoMes' | 'hechoCausanteMes' | 'inicioMes' | 'ceseActividadMes',
+  campoAnio: 'nacimientoAnio' | 'hechoCausanteAnio' | 'inicioAnio' | 'ceseActividadAnio',
   nombre: string,
 ): MesAnio | undefined {
   const mes = leerEntero(mesTexto);
@@ -187,6 +187,24 @@ export function validarFormulario(
       const meses = formulario.edadMeses.trim() === '' ? 0 : leerEntero(formulario.edadMeses);
       if (meses === undefined || meses < 0 || meses > 11) {
         errores.edadMeses = 'Escribe los meses cumplidos como un entero de cero a once.';
+      }
+    }
+  }
+  if (regimenDe(formulario) === 'autonomos') {
+    const mesCese = formulario.ceseActividadMes.trim();
+    const anioCese = formulario.ceseActividadAnio.trim();
+    if (mesCese !== '' || anioCese !== '') {
+      const fin = leerMesAnio(
+        mesCese,
+        anioCese,
+        errores,
+        'ceseActividadMes',
+        'ceseActividadAnio',
+        'en que terminó la prestación por cese de actividad',
+      );
+      if (fin && jub && absoluto(fin.anio, fin.mes) >= absoluto(jub.anio, jub.mes)) {
+        errores.ceseActividadAnio =
+          'La prestación por cese de actividad debe terminar antes de la jubilación.';
       }
     }
   }
@@ -378,7 +396,8 @@ export function analizarTramos(
   catalogo: CatalogoReferencias,
 ): ResultadoTramos {
   return procesarTramos(f.tramos, {
-    catalogo,
+    catalogo: catalogoDeRegimen(catalogo, regimenDe(f)),
+    regimen: regimenDe(f),
     definicionMedia: f.definicionMedia,
     ...fechasClave(f),
     ...(f.prestacion === 'jubilacion' ? {} : { anteriorA: 'al hecho causante' }),
@@ -437,6 +456,24 @@ function opcionesDeModalidad(
   return {
     ...(meses === undefined ? {} : { mesesDemandanteEmpleo: meses }),
     ...(f.ceseCausaTasada === '' ? {} : { ceseCausaTasada: f.ceseCausaTasada === 'si' }),
+  };
+}
+
+/**
+ * Opciones del motor propias de los autónomos (Fase RS4). Con el Régimen General no se envía ninguna: la
+ * entrada del motor es la de siempre.
+ */
+function opcionesDeRegimen(
+  f: FormularioTuPension,
+): Pick<OpcionesJubilacion, 'regimen' | 'finesCeseActividad'> {
+  if (regimenDe(f) !== 'autonomos') return {};
+  const mes = leerEntero(f.ceseActividadMes);
+  const anio = leerEntero(f.ceseActividadAnio);
+  return {
+    regimen: 'autonomos',
+    ...(mes === undefined || anio === undefined
+      ? {}
+      : { finesCeseActividad: [claveMes(anio, mes)] }),
   };
 }
 
@@ -501,6 +538,7 @@ export function formularioAEntrada(
     aplicarMinimos: f.aplicarMinimos,
     aplicarPensionMaxima: f.aplicarPensionMaxima,
     ...opcionesDeModalidad(f),
+    ...opcionesDeRegimen(f),
   };
   const ipc = leerNumero(f.ipcSupuesto);
   const lecturas = normalizarEleccion(f.lecturas);

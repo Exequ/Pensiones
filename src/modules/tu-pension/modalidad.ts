@@ -8,6 +8,7 @@
  * siempre la fecha que devuelve `aplicarEdad`.
  */
 import type { ModalidadSimulada } from '../../engine/comparar-modalidad.ts';
+import type { Regimen } from '../../engine/jubilacion/tipos.ts';
 import { leerEntero } from './lectura.ts';
 import type { FormularioTuPension } from './tipos.ts';
 
@@ -33,6 +34,23 @@ export const MODALIDADES: readonly {
   { valor: 'activa', etiqueta: 'Activa', nombre: 'la jubilación activa' },
   { valor: 'flexible', etiqueta: 'Flexible', nombre: 'la jubilación flexible' },
 ];
+
+/** Modalidades que se calculan para los autónomos (Fase RS4): las demás no existen o no están desarrolladas. */
+const MODALIDADES_AUTONOMOS: readonly ModalidadSimulada[] = [
+  'ordinaria',
+  'anticipada-voluntaria',
+  'demorada',
+];
+
+/** Modalidades que se ofrecen en cada régimen. */
+export const modalidadesDe = (regimen: Regimen): typeof MODALIDADES =>
+  regimen === 'autonomos'
+    ? MODALIDADES.filter((m) => MODALIDADES_AUTONOMOS.includes(m.valor))
+    : MODALIDADES;
+
+/** Régimen con el que se calcula: el de autónomos solo existe en la jubilación. */
+export const regimenDe = (f: Pick<FormularioTuPension, 'prestacion' | 'regimen'>): Regimen =>
+  f.prestacion === 'jubilacion' ? f.regimen : 'general';
 
 export const esModalidad = (v: string): v is ModalidadSimulada =>
   MODALIDADES.some((m) => m.valor === v);
@@ -142,4 +160,17 @@ export function conModalidad(
     siguiente = { ...siguiente, mesesDemandante: '', ceseCausaTasada: '' };
   }
   return siguiente;
+}
+
+/**
+ * Cambia de régimen conservando la carrera y los datos: si la modalidad elegida no se calcula en el nuevo
+ * régimen, se vuelve a la ordinaria; al dejar el de autónomos se vacía el cese de actividad.
+ */
+export function conRegimen(f: FormularioTuPension, regimen: Regimen): FormularioTuPension {
+  if (regimen === f.regimen) return f;
+  const ofrecida = modalidadesDe(regimen).some((m) => m.valor === f.modalidad);
+  const base = ofrecida ? f : conModalidad(f, 'ordinaria');
+  return regimen === 'autonomos'
+    ? { ...base, regimen }
+    : { ...base, regimen, ceseActividadMes: '', ceseActividadAnio: '' };
 }

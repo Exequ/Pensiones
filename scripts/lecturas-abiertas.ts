@@ -222,6 +222,42 @@ fila(
   'pensionMensual',
 );
 
+// (g) autónomo que sigue en alta dos años después de la edad ordinaria: meses exentos de cotizar
+const autonomo: OpcionesJubilacion = { regimen: 'autonomos' };
+const exenta: PeriodoCarrera[] = [
+  { desde: '1984-01', hasta: '2022-12', baseMensual: 1000 },
+  { desde: '2023-01', hasta: '2025-12', baseMensual: 2000 },
+];
+// Con la alternativa no hay demora cotizada: la pensión que queda es la ordinaria.
+const exentosAutonomo = (l: Partial<LecturasAbiertas>, modalidad: 'demorada' | 'ordinaria') =>
+  por(exenta, '1959-01-01', '2026-01-01', modalidad, l, autonomo);
+fila(
+  '(g) autónomos, meses exentos desde la edad ordinaria',
+  'dos años de demora en alta, 2026',
+  'solo cuentan para la base reguladora (sin demora)',
+  exentosAutonomo({}, 'demorada'),
+  exentosAutonomo({ mesesExentosAutonomos: 'solo-base-reguladora' }, 'ordinaria'),
+  'pensionMensual',
+);
+// (h) autónomo con un cese de actividad que terminó antes de que existiera la tabla general
+const trasCese: PeriodoCarrera[] = [
+  { desde: '1987-01', hasta: '2014-03', baseMensual: 1500 },
+  { desde: '2015-01', hasta: '2025-12', baseMensual: 1500 },
+];
+const ceseAutonomo = (l: Partial<LecturasAbiertas>) =>
+  por(trasCese, '1961-01-01', '2026-01-01', 'ordinaria', l, {
+    ...autonomo,
+    finesCeseActividad: ['2014-03'],
+  });
+fila(
+  '(h) autónomos, lagunas tras un cese de actividad',
+  'cese terminado en marzo de 2014, nueve meses sin cotizar, 2026',
+  'sin integrar',
+  ceseAutonomo({}),
+  ceseAutonomo({ lagunasCeseSinTablaGeneral: 'sin-integrar' }),
+  'pensionMensual',
+);
+
 console.log('| Lectura | Caso | Alternativa | Por defecto | Alternativa (€) | Variación |');
 console.log('| ------- | ---- | ----------- | ----------: | --------------: | --------: |');
 for (const x of filas) console.log(x);

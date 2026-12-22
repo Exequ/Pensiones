@@ -32,6 +32,7 @@ import { calcularConReceta, type Dependencias, type Receta, type RespuestaCalcul
 import { formularioAEntradaIncapacidad } from './incapacidad-mapeador';
 import { presentarIncapacidad } from './incapacidad-presentador';
 import { entradaParaFecha, formularioAEntrada } from './mapeador';
+import { regimenDe } from './modalidad';
 import { presentarModalidad, type ModalidadConModelo } from './modalidad-presentador';
 import { presentarResultado } from './presentador';
 import { ejecutarSupervivencia, type ResultadoTuSupervivencia } from './supervivencia-ejecutor';
@@ -73,6 +74,7 @@ const recetaJubilacion: Receta<EntradaJubilacion, ResultadoOk<'jubilacion'>> = {
       factorMinimo: lecturaPorDefecto('jubilacion.actualizacionFactorMinimo'),
       modalidad: f.modalidad,
       demoraOpcion: f.demoraOpcion,
+      regimen: regimenDe(f),
     }),
   bases: (r) => r.detalle.basesPeriodo,
 };
