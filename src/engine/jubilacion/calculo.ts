@@ -15,6 +15,7 @@
  */
 import {
   lagunasAutonomos,
+  mesFinObligacion,
   procesarCarreraAutonomos,
   refRegla,
   regla as reglaReta,
@@ -221,11 +222,13 @@ export function calcularJubilacionConParametros(
     : undefined;
   const carreraP = autonomos ?? procesarCarrera(carrera, ctx, topeBases);
   const bases = carreraP.bases;
-  // Meses que cuentan como cotizados: todos, salvo los exentos de los autónomos con la lectura alternativa.
-  const computables =
-    autonomos !== undefined && ctx.lecturas.mesesExentosAutonomos === 'solo-base-reguladora'
-      ? new Map([...bases].filter(([m]) => !autonomos.mesesExentos.has(m)))
-      : bases;
+  // Meses que cuentan como cotizados: todos, salvo los exentos de los autónomos, con una lectura para el
+  // porcentaje y el periodo mínimo (`mesesExentosPorcentaje`) y otra para la demora (`mesesExentosDemora`).
+  const sinExentos =
+    autonomos === undefined
+      ? bases
+      : new Map([...bases].filter(([m]) => !autonomos.mesesExentos.has(m)));
+  const computables = ctx.lecturas.mesesExentosPorcentaje === 'no-cuentan' ? sinExentos : bases;
   const mesesCot = mesesCotizadosAntesDe(computables, mesHC);
   const edadMeses = mesesCumplidos(nac, hc);
   paso(
@@ -260,16 +263,28 @@ export function calcularJubilacionConParametros(
           refRegla('exencion-edad-ordinaria-desde-anio'),
           refRegla('bases-exentas-promedio-anio-anterior'),
         ],
-        'arts. 311 y 320.2 TRLGSS',
-        'La base de cada mes es el promedio de las del año natural anterior más la variación media del IPC de ese año.',
+        'arts. 311, 320.2 y 322 TRLGSS',
+        `${
+          ctx.lecturas.mesesExentosPorcentaje === 'no-cuentan'
+            ? 'No cuentan para el porcentaje por años cotizados ni para el periodo mínimo. '
+            : ''
+        }La base de cada mes es el promedio de las del año natural anterior más la variación media del IPC de ese año.`,
       );
     }
   }
 
   // 2. Requisitos generales: carencia y periodo previo -----------------------------------------------------
   const carencia = valorEn(params.carencia, anio);
-  const previoDesde = mesHC - params.periodoPrevioVentana;
-  const mesesPrevio = mesesCotizadosEntre(computables, previoDesde, mesHC - 1);
+  // Art. 205.1.b, párrafo 2.º: el autónomo que se jubila en alta y exento de cotizar cuenta los años
+  // anteriores desde que cesó la obligación, no desde la jubilación.
+  const finObligacion =
+    autonomos === undefined ? undefined : mesFinObligacion(autonomos.mesesExentos, mesHC);
+  const previoHasta = finObligacion ?? mesHC;
+  const mesesPrevio = mesesCotizadosEntre(
+    computables,
+    previoHasta - params.periodoPrevioVentana,
+    previoHasta - 1,
+  );
   requisitos.push(
     req(
       'carencia',
@@ -289,8 +304,9 @@ export function calcularJubilacionConParametros(
       [
         ref('jubilacion-periodo-previo', '2013-meses-minimos'),
         ref('jubilacion-periodo-previo', '2013-ventana-meses'),
+        ...(finObligacion === undefined ? [] : [refRegla('periodo-previo-desde-fin-obligacion')]),
       ],
-      'art. 205.1.b) TRLGSS',
+      finObligacion === undefined ? 'art. 205.1.b) TRLGSS' : 'art. 205.1.b), párrafo 2.º, TRLGSS',
     ),
   );
 
@@ -810,13 +826,18 @@ export function calcularJubilacionConParametros(
       throw new RangeError('No se cumple la edad ordinaria con la carrera dada');
     const fl = parsearFecha(legalDate);
     const elapsed = Math.max(0, mesesCumplidos(fl, hc));
-    const cotizadosDemora = mesesCotizadosEntre(computables, mesAbsDe(fl), mesHC - 1);
-    const t = tiempoDemora(
-      params.reglasDemora,
-      Math.min(elapsed, cotizadosDemora),
-      ctx.lecturas.fraccionDemora,
-    );
-    const mesesALaEdad = mesesCotizadosAntesDe(bases, mesAbsDe(fl));
+    const demoraCon = (meses: ReadonlyMap<number, number>) =>
+      tiempoDemora(
+        params.reglasDemora,
+        Math.min(elapsed, mesesCotizadosEntre(meses, mesAbsDe(fl), mesHC - 1)),
+        ctx.lecturas.fraccionDemora,
+      );
+    const conExentos = demoraCon(bases);
+    const t = ctx.lecturas.mesesExentosDemora === 'cotizados' ? conExentos : demoraCon(sinExentos);
+    // Lectura `mesesExentosDemora` = `no-cuentan`: sin un año cotizado fuera de los meses exentos no hay
+    // complemento, y la pensión es la ordinaria.
+    const sinComplemento = t.aniosCompletos < 1 && conExentos.aniosCompletos >= 1;
+    const mesesALaEdad = mesesCotizadosAntesDe(computables, mesAbsDe(fl));
     requisitos.push(
       req(
         'carencia-a-la-edad-ordinaria',
@@ -827,16 +848,20 @@ export function calcularJubilacionConParametros(
         [carencia.ref],
         'art. 210.2 TRLGSS',
       ),
-      req(
-        'demora',
-        'Al menos un año completo cotizado tras la edad ordinaria',
-        t.aniosCompletos,
-        1,
-        'años completos',
-        [],
-        'art. 210.2.a) TRLGSS',
-      ),
     );
+    if (!sinComplemento) {
+      requisitos.push(
+        req(
+          'demora',
+          'Al menos un año completo cotizado tras la edad ordinaria',
+          t.aniosCompletos,
+          1,
+          'años completos',
+          [],
+          'art. 210.2.a) TRLGSS',
+        ),
+      );
+    }
     if (!requisitos.every((r) => r.cumple)) {
       return {
         ...baseVacia,
@@ -858,9 +883,23 @@ export function calcularJubilacionConParametros(
       'art. 210.2 TRLGSS',
       `${t.aniosCompletos} años completos${t.fraccionComputable ? ' y una fracción de más de 6 meses' : ''}.`,
     );
-    const opcion = opciones.demora?.opcion ?? 'porcentaje';
+    const pedida = opciones.demora?.opcion ?? 'porcentaje';
+    // Si al no contar los meses exentos faltan años para la combinada, se aplica la forma por defecto.
+    const opcion =
+      pedida === 'mixta' && t !== conExentos && !repartoMixto(params.reglasDemora, t.meses)
+        ? 'porcentaje'
+        : pedida;
     const pensionBase = (br * pct) / 100;
-    if (opcion === 'porcentaje') {
+    if (sinComplemento) {
+      pension = topar(
+        pensionBase,
+        limiteMensual,
+        'limite-maximo',
+        'Límite de la pensión máxima',
+        'art. 57 TRLGSS',
+        maxima.refs,
+      );
+    } else if (opcion === 'porcentaje') {
       const adicional = porcentajeAdicional(params.reglasDemora, t);
       paso(
         'demora-porcentaje-adicional',

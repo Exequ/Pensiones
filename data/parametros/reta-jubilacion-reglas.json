@@ -139,6 +139,23 @@
       "location": "art. 318.d) TRLGSS"
     },
     {
+      "id": "periodo-previo-desde-fin-obligacion",
+      "value": 1,
+      "unit": "indicador (1 = los dos años cotizados se buscan en los quince anteriores al fin de la obligación de cotizar, no a la jubilación)",
+      "period": "2022",
+      "source": {
+        "title": "Real Decreto Legislativo 8/2015, texto refundido de la Ley General de la Seguridad Social (texto consolidado, última actualización publicada el 21/10/2026)",
+        "publisher": "Boletín Oficial del Estado (BOE)",
+        "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2015-11724",
+        "docId": "BOE-A-2015-11724"
+      },
+      "fetchedAt": "2026-12-22",
+      "confidence": "alta",
+      "notes": "El artículo 318.d) aplica el artículo 205 a los autónomos, exentos de cotizar desde la edad ordinaria (artículo 311).",
+      "quote": "En los supuestos en que se acceda a la pensión de jubilación desde una situación de alta o asimilada a la de alta, sin obligación de cotizar, el período de dos años a que se refiere el párrafo anterior deberá estar comprendido dentro de los quince años inmediatamente anteriores a la fecha en que cesó la obligación de cotizar.",
+      "location": "art. 205.1.b), párrafo 2.º, TRLGSS"
+    },
+    {
       "id": "bases-exentas-promedio-anio-anterior",
       "value": 1,
       "unit": "indicador (1 = la base de los meses exentos es el promedio de las del año natural anterior más la variación media del IPC de ese año)",

@@ -27,7 +27,8 @@ describe('valores por defecto = lecturas ya reflejadas en /data', () => {
       maximaEnParcial: 'antes-de-reducir',
       minimaParcial: 'siempre-mayores-de-65',
       baseActiva: 'con-complemento-demora',
-      mesesExentosAutonomos: 'cotizados',
+      mesesExentosPorcentaje: 'no-cuentan',
+      mesesExentosDemora: 'cotizados',
       lagunasCeseSinTablaGeneral: 'minima-del-regimen',
     });
   });

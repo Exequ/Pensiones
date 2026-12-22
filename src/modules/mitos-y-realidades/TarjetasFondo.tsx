@@ -722,10 +722,10 @@ export function TarjetaSaldo({ mito, indice, total }: TarjetaProps) {
               ? 'Sí: las cotizaciones no alcanzan para pagar las prestaciones contributivas.'
               : 'No: las cotizaciones alcanzan para pagar las prestaciones contributivas.'}{' '}
             En {br.anio}, la brecha contributiva, el gasto en prestaciones contributivas menos las
-            cotizaciones que dan derecho a ellas, es de {millonesEuros(Math.abs(br.brecha))} al año,
-            el {formatearPorcentaje(Math.abs(br.brechaPib), { decimales: 2 })} del PIB (cálculo de
-            la web, con las pensiones de Clases Pasivas). Según EsadeEcPol, que la delimita de forma
-            parecida, es de {millonesEuros(numeroEsade(es.brechaMillones))}, el{' '}
+            cotizaciones sin MEI ni cese de actividad, es de {millonesEuros(Math.abs(br.brecha))} al
+            año, el {formatearPorcentaje(Math.abs(br.brechaPib), { decimales: 2 })} del PIB (cálculo
+            de la web, con las pensiones de Clases Pasivas). Según EsadeEcPol, que la delimita de
+            forma parecida, es de {millonesEuros(numeroEsade(es.brechaMillones))}, el{' '}
             {puntosAPorcentaje(numeroEsade(es.brechaPib), 2)} del PIB.
           </p>
           <p>
@@ -754,9 +754,9 @@ export function TarjetaSaldo({ mito, indice, total }: TarjetaProps) {
         <>
           <p>
             La brecha contributiva compara el gasto en prestaciones contributivas con las
-            cotizaciones que dan derecho a ellas, en millones de euros al año. Entra en el gasto:
-            las pensiones contributivas de la Seguridad Social sin el complemento a mínimos, las
-            pensiones de Clases Pasivas (programa de pensiones del presupuesto del Estado), la
+            cotizaciones sin MEI ni cese de actividad, en millones de euros al año. Entra en el
+            gasto: las pensiones contributivas de la Seguridad Social sin el complemento a mínimos,
+            las pensiones de Clases Pasivas (programa de pensiones del presupuesto del Estado), la
             incapacidad temporal y el resto de prestaciones contributivas de la Seguridad Social
             (nacimiento y cuidado de menor, riesgo durante el embarazo y la lactancia, recargos,
             entregas únicas y otras). Entra en los ingresos: las cotizaciones sociales de la

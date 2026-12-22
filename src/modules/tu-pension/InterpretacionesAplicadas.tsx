@@ -1,7 +1,21 @@
 import { formatearEuros } from '../../engine/formato';
 import type { ModalidadSimulada } from '../../engine/comparar-modalidad';
-import { interpretacionesQueCambian } from './interpretaciones-aplicadas';
+import {
+  interpretacionesQueCambian,
+  type InterpretacionAplicada,
+} from './interpretaciones-aplicadas';
 import type { LecturaVista } from './supuestos';
+
+const euros = (v: number): string => formatearEuros(v, { decimales: 2 });
+
+/** Lo que se cobraría por la demora aparte de la pensión, si cambia. */
+function demora(o: InterpretacionAplicada['otras'][number]): string {
+  const partes = [
+    ...(o.pagoUnico === undefined ? [] : [`un pago único de ${euros(o.pagoUnico)}`]),
+    ...(o.cantidadAnual === undefined ? [] : [`una cantidad anual de ${euros(o.cantidadAnual)}`]),
+  ];
+  return partes.length === 0 ? '' : `, con ${partes.join(' y ')}`;
+}
 
 /**
  * Líneas junto al resultado (fase RV3): para cada interpretación de la norma que lleva aviso y que
@@ -25,8 +39,9 @@ export function InterpretacionesAplicadas({
           {f.otras.map((o, i) => (
             <span key={o.etiqueta}>
               {i > 0 ? ' ' : ''}
-              Con «{o.etiqueta}», {f.importeNombre} sería{' '}
-              {formatearEuros(o.importe, { decimales: 2 })}.
+              {f.siNoSeAplica ?? `Con «${o.etiqueta}», ${f.importeNombre} sería`} {euros(o.importe)}
+              {f.siNoSeAplica === undefined ? '' : ' al mes'}
+              {demora(o)}.
             </span>
           ))}
         </p>

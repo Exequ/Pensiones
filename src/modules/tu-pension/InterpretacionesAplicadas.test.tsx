@@ -15,6 +15,7 @@ import { crearMotorDelRepositorio, leerReferenciaDeRepositorio } from './motor';
 import { FORMULARIO_BASE } from './pruebas';
 import { catalogoPorDefecto } from './referencias-datos';
 import type { FormularioTuPension } from './tipos';
+import { tramoVacio, type TramoFormulario } from './tramos';
 
 afterEach(cleanup);
 
@@ -22,6 +23,20 @@ const deps: Dependencias = {
   fabricaMotor: crearMotorDelRepositorio,
   leerReferencia: leerReferenciaDeRepositorio,
   catalogo: catalogoPorDefecto(),
+};
+
+const tramo = (desde: string, hasta: string, importe: string): TramoFormulario => {
+  const [desdeAnio = '', dm = ''] = desde.split('-');
+  const [hastaAnio = '', hm = ''] = hasta.split('-');
+  return {
+    ...tramoVacio(),
+    desdeMes: String(Number(dm)),
+    desdeAnio,
+    hastaMes: String(Number(hm)),
+    hastaAnio,
+    referencia: 'importe',
+    importe,
+  };
 };
 
 /** Nacido en junio de 1964, carrera simple desde 1986. */
@@ -126,5 +141,59 @@ describe('interpretaciones que cambian el importe (fases RV3 y RA5)', () => {
     expect(texto).toContain(plano(`Con «Ignorarlos», la pensión mensual sería ${euros(conOtra)}.`));
     expect(container.querySelector('input, select, button')).toBeNull();
     expect(texto).not.toMatch(/Estado|Pendiente|Provisional|Decidida/);
+  });
+
+  describe('meses exentos de los autónomos en la demora (fase RA6)', () => {
+    /** Caso de oro 21: 40 años cotizados y dos años en alta y exento, con el IPC constante. */
+    const CASO_21: FormularioTuPension = {
+      ...FORMULARIO_BASE,
+      regimen: 'autonomos',
+      nacimientoMes: '1',
+      nacimientoAnio: '1959',
+      hechoCausanteMes: '1',
+      hechoCausanteAnio: '2026',
+      modalidad: 'demorada',
+      edadAnios: '67',
+      edadMeses: '0',
+      tipoCarrera: 'tramos',
+      tramos: [tramo('1984-01', '2022-12', '1000'), tramo('2023-01', '2025-12', '2000')],
+    };
+    const texto = (f: FormularioTuPension) => {
+      const r = respuesta(f);
+      const { container } = render(
+        <InterpretacionesAplicadas lecturas={r.lecturas} modalidad="demorada" />,
+      );
+      return { r, texto: plano(container.textContent) };
+    };
+    const sinDemora = (f: FormularioTuPension) =>
+      pensionMensual({ ...f, lecturas: { 'jubilacion.mesesExentosDemora': 'no-cuentan' } });
+
+    it('dice cuánto sería si no cuentan para la demora', () => {
+      const { r, texto: t } = texto(CASO_21);
+      expect(interpretacionesQueCambian(r.lecturas, 'demorada').map((x) => x.id)).toEqual([
+        'jubilacion.mesesExentosDemora',
+      ]);
+      expect(sinDemora(CASO_21)).toBeCloseTo(pensionMensual(CASO_21) / 1.08, 6);
+      expect(t).toContain(
+        plano(
+          `Si la Seguridad Social no cuenta estos meses para la demora, serían ${euros(sinDemora(CASO_21))} al mes.`,
+        ),
+      );
+    });
+
+    it('con el pago único, que la pensión no cambia, avisa de que no se cobraría', () => {
+      const f: FormularioTuPension = { ...CASO_21, demoraOpcion: 'tanto-alzado' };
+      expect(sinDemora(f)).toBeCloseTo(pensionMensual(f), 6);
+      expect(texto(f).texto).toContain(
+        plano(`serían ${euros(sinDemora(f))} al mes, con un pago único de ${euros(0)}.`),
+      );
+    });
+
+    it('no sale en la ordinaria de los autónomos ni en el Régimen General', () => {
+      const ordinaria = respuesta({ ...CASO_21, modalidad: 'ordinaria' });
+      expect(interpretacionesQueCambian(ordinaria.lecturas, undefined)).toEqual([]);
+      const general = respuesta({ ...CASO_21, regimen: 'general' });
+      expect(interpretacionesQueCambian(general.lecturas, 'demorada')).toEqual([]);
+    });
   });
 });

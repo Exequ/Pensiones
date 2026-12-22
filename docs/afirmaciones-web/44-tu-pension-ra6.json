@@ -1,0 +1,57 @@
+{
+  "claims": [
+    {
+      "id": "web-tu-pension-autonomos-exentos-porcentaje",
+      "texto": "Los meses en alta sin obligación de cotizar desde la edad ordinaria no cuentan para el porcentaje por años cotizados ni para el periodo mínimo de los autónomos: el porcentaje depende solo de los años de cotización efectiva (art. 322 del texto refundido de la Ley General de la Seguridad Social) y la base que la ley da a esos meses es para la base reguladora (art. 320.2).",
+      "ubicacion": "Página «Calcula tu pensión», régimen de autónomos (Fase RA6)",
+      "datos": [
+        "parametros/reta-jubilacion-reglas.json#exencion-edad-ordinaria-desde-anio",
+        "parametros/reta-jubilacion-reglas.json#bases-exentas-promedio-anio-anterior"
+      ],
+      "fuentes": [
+        {
+          "title": "Real Decreto Legislativo 8/2015, texto refundido de la Ley General de la Seguridad Social (texto consolidado con todas las versiones de cada precepto, última actualización publicada el 21/10/2026)",
+          "publisher": "Boletín Oficial del Estado (BOE)",
+          "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2015-11724"
+        }
+      ],
+      "fetchedAt": "2026-12-22",
+      "estado": "verificada"
+    },
+    {
+      "id": "web-tu-pension-autonomos-exentos-demora",
+      "texto": "El cálculo de la web cuenta los meses en alta sin obligación de cotizar desde la edad ordinaria para el complemento por demora de los autónomos (art. 210.2 del texto refundido de la Ley General de la Seguridad Social) y dice junto al resultado cuánto sería si la Seguridad Social no los cuenta.",
+      "ubicacion": "Página «Calcula tu pensión», régimen de autónomos (Fase RA6)",
+      "datos": ["parametros/reta-jubilacion-reglas.json#exencion-edad-ordinaria-desde-anio"],
+      "fuentes": [
+        {
+          "title": "Real Decreto Legislativo 8/2015, texto refundido de la Ley General de la Seguridad Social (texto consolidado con todas las versiones de cada precepto, última actualización publicada el 21/10/2026)",
+          "publisher": "Boletín Oficial del Estado (BOE)",
+          "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2015-11724"
+        }
+      ],
+      "fetchedAt": "2026-12-22",
+      "estado": "pendiente",
+      "preguntaActuarial": "¿Los meses en alta exentos de cotizar desde la edad ordinaria (art. 311) cuentan para el complemento por demora de los autónomos (art. 210.2)? Falta un criterio oficial."
+    },
+    {
+      "id": "web-tu-pension-autonomos-dos-anios",
+      "texto": "Quien se jubila como autónomo en alta y sin obligación de cotizar cuenta los dos años cotizados que se exigen dentro de los últimos quince hacia atrás desde que cesó esa obligación (art. 205.1.b, párrafo segundo, del texto refundido de la Ley General de la Seguridad Social).",
+      "ubicacion": "Página «Calcula tu pensión», régimen de autónomos (Fase RA6)",
+      "datos": [
+        "parametros/reta-jubilacion-reglas.json#periodo-previo-desde-fin-obligacion",
+        "parametros/jubilacion-periodo-previo.json#2013-meses-minimos",
+        "parametros/jubilacion-periodo-previo.json#2013-ventana-meses"
+      ],
+      "fuentes": [
+        {
+          "title": "Real Decreto Legislativo 8/2015, texto refundido de la Ley General de la Seguridad Social (texto consolidado con todas las versiones de cada precepto, última actualización publicada el 21/10/2026)",
+          "publisher": "Boletín Oficial del Estado (BOE)",
+          "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2015-11724"
+        }
+      ],
+      "fetchedAt": "2026-12-22",
+      "estado": "verificada"
+    }
+  ]
+}

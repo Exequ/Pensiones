@@ -126,11 +126,17 @@ export interface LecturasAbiertas {
    */
   readonly baseActiva: 'con-complemento-demora' | 'sin-complemento-demora';
   /**
-   * Autónomos (arts. 311 y 320.2 TRLGSS): los meses en alta exentos de cotizar desde la edad ordinaria
-   * cuentan como cotizados para el porcentaje, el periodo mínimo y el complemento por demora
-   * (`cotizados`), o solo dan base para la base reguladora (`solo-base-reguladora`).
+   * Autónomos (arts. 322 y 320.2 TRLGSS): los meses en alta exentos de cotizar desde la edad ordinaria no
+   * cuentan para el porcentaje por años ni para el periodo mínimo de cotización (`no-cuentan`), o cuentan
+   * como cotizados (`cotizados`). En los dos casos dan base para la base reguladora.
    */
-  readonly mesesExentosAutonomos: 'cotizados' | 'solo-base-reguladora';
+  readonly mesesExentosPorcentaje: 'no-cuentan' | 'cotizados';
+  /**
+   * Autónomos (arts. 210.2, 311 y 318.d TRLGSS): esos mismos meses cuentan como cotizados para el
+   * complemento por demora (`cotizados`) o no (`no-cuentan`; sin otro año cotizado tras la edad ordinaria,
+   * la pensión es la ordinaria, sin complemento).
+   */
+  readonly mesesExentosDemora: 'cotizados' | 'no-cuentan';
   /**
    * Autónomos (art. 322, párrafo 2.º, TRLGSS): los meses sin cotizar tras un cese de actividad anteriores a
    * la primera tabla general se integran con la base mínima del régimen de ese mes

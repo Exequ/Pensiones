@@ -236,7 +236,7 @@ export interface EntradaBrecha {
 
 export interface BrechaContributiva {
   readonly anio: number;
-  /** Cotizaciones de la Seguridad Social que dan derecho a prestaciones (sin MEI ni cese). */
+  /** Cotizaciones de la Seguridad Social sin MEI ni cese de actividad. */
   readonly cotizacionesConDerecho: number;
   readonly cuotaDerechosPasivos: number;
   /** Ingresos contributivos: cotizaciones con derecho más la cuota de derechos pasivos. */

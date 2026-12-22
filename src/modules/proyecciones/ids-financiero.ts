@@ -126,7 +126,7 @@ export const MAGNITUDES_OBSERVADAS = [
   },
   {
     columna: 'cotizaciones_con_derecho',
-    rotulo: 'Cotizaciones que dan derecho a prestaciones (sin MEI ni cese de actividad)',
+    rotulo: 'Cotizaciones sin MEI ni cese de actividad',
     unidad: 'millones de euros',
     decimales: 0,
   },

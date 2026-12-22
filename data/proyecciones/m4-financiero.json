@@ -165,7 +165,7 @@
     },
     {
       "id": "cotizaciones_con_derecho",
-      "descripcion": "Cotizaciones que dan derecho a prestación: las cotizaciones sin el Mecanismo de Equidad Intergeneracional (MEI) ni el cese de actividad de los autónomos",
+      "descripcion": "Cotizaciones sin MEI ni cese de actividad: las cotizaciones sin el Mecanismo de Equidad Intergeneracional (MEI) ni el cese de actividad de los autónomos",
       "tipo": "numero",
       "unidad": "millones de euros"
     },
@@ -177,7 +177,7 @@
     },
     {
       "id": "saldo_contributivo",
-      "descripcion": "Saldo contributivo: cotizaciones con derecho a prestación menos pensiones contributivas menos las demás prestaciones contributivas; solo Seguridad Social, sin Clases Pasivas",
+      "descripcion": "Saldo contributivo: cotizaciones sin MEI ni cese de actividad menos pensiones contributivas menos las demás prestaciones contributivas; quedan fuera el MEI, el cese de actividad de los autónomos, las prestaciones no contributivas, los complementos a mínimos y Clases Pasivas",
       "tipo": "numero",
       "unidad": "millones de euros"
     },
@@ -408,5 +408,5 @@
       -7.402196555748825
     ]
   ],
-  "notes": "Importes en millones de euros corrientes (con inflación) salvo las pensiones medias (euros al mes). El PIB de M4 es un indicador aproximado (afiliados por salario nominal): no es una previsión macroeconómica ni coincide con el PIB del INE. Según la descripción de M4, las cotizaciones incluyen el MEI (en el presupuesto el MEI es una partida de las cotizaciones sociales): la columna «mei» es un desglose de «cotizaciones», no un ingreso adicional (se comprueba en scripts/proyecciones-5b2.test.ts). El gasto en pensiones es el número de pensiones de cada clase por la pensión media por catorce pagas y por un factor de calibración (devengo) de cada clase, que se obtiene con el cociente de 2025 y se mantiene constante. La descripción de M4 atribuye la diferencia a los complementos a mínimos, que el presupuesto contabiliza aparte: es una hipótesis de su autor, no verificada contra la metodología de la fuente (consta en docs/PENDIENTE_DATOS.md). «saldo_sin_transferencias» es cotizaciones menos gasto en pensiones menos resto de gastos, es decir, sin las transferencias del Estado ni otros ingresos; «saldo_no_financiero» es ese saldo más «transferencias_y_otros» (se comprueba en el mismo test). «saldo_contributivo» compara el mismo perímetro en los dos lados: a las cotizaciones que dan derecho a prestación les resta todo lo que pagan (pensiones y demás prestaciones contributivas), sin repartir la cotización entre prestaciones. El Fondo de Reserva parte de un valor a precio de adquisición a fin del último año observado y crece con una rentabilidad nominal constante (la descripción da el valor), más la dotación y menos la disposición: no es valor de mercado. La fiabilidad asignada a esta salida es baja (criterio de la cuarta revisión actuarial): su contraste con el Ageing Report 2024 no tiene una tolerancia escrita y M4 usa salidas de M2, de confianza baja."
+  "notes": "Importes en millones de euros corrientes (con inflación) salvo las pensiones medias (euros al mes). El PIB de M4 es un indicador aproximado (afiliados por salario nominal): no es una previsión macroeconómica ni coincide con el PIB del INE. Según la descripción de M4, las cotizaciones incluyen el MEI (en el presupuesto el MEI es una partida de las cotizaciones sociales): la columna «mei» es un desglose de «cotizaciones», no un ingreso adicional (se comprueba en scripts/proyecciones-5b2.test.ts). El gasto en pensiones es el número de pensiones de cada clase por la pensión media por catorce pagas y por un factor de calibración (devengo) de cada clase, que se obtiene con el cociente de 2025 y se mantiene constante. La descripción de M4 atribuye la diferencia a los complementos a mínimos, que el presupuesto contabiliza aparte: es una hipótesis de su autor, no verificada contra la metodología de la fuente (consta en docs/PENDIENTE_DATOS.md). «saldo_sin_transferencias» es cotizaciones menos gasto en pensiones menos resto de gastos, es decir, sin las transferencias del Estado ni otros ingresos; «saldo_no_financiero» es ese saldo más «transferencias_y_otros» (se comprueba en el mismo test). «saldo_contributivo» compara el mismo perímetro en los dos lados: a las cotizaciones sin MEI ni cese de actividad les resta todo lo que pagan (pensiones y demás prestaciones contributivas), sin repartir la cotización entre prestaciones. El Fondo de Reserva parte de un valor a precio de adquisición a fin del último año observado y crece con una rentabilidad nominal constante (la descripción da el valor), más la dotación y menos la disposición: no es valor de mercado. La fiabilidad asignada a esta salida es baja (criterio de la cuarta revisión actuarial): su contraste con el Ageing Report 2024 no tiene una tolerancia escrita y M4 usa salidas de M2, de confianza baja."
 }

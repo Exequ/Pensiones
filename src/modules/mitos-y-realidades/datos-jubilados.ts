@@ -53,6 +53,8 @@ export interface DatosJubilados {
     readonly fdea: number;
     /** Descuento real de las cotizaciones y de las pensiones en los dos cocientes (fracción). */
     readonly descuento: number;
+    /** El mismo FdEA contributivo con un descuento de las pensiones menor que el de las cotizaciones. */
+    readonly dosDescuentos: { readonly fdeaContributivo: number; readonly pensiones: number };
     /** Altas de jubilación de la muestra. */
     readonly altas: number;
     readonly anio: number;
@@ -116,6 +118,8 @@ export const datosJubilados = memorizar((): DatosJubilados => {
   const contributivo = datoDevesa('fdea-contributivo-altas-2023-mismo-tipo');
   const conMinimos = datoDevesa('fdea-altas-2023-mismo-tipo');
   const descuentoDevesa = datoDevesa('tipo-descuento-cotizaciones');
+  const contributivoDosTipos = datoDevesa('fdea-contributivo-altas-2023');
+  const descuentoPensiones = datoDevesa('tipo-descuento-pensiones-tabla-4');
   const altasDevesa = datoDevesa('altas-jubilacion-2023-muestra');
 
   return {
@@ -132,8 +136,19 @@ export const datosJubilados = memorizar((): DatosJubilados => {
       fdea: numero(conMinimos.value),
       anio: Number(contributivo.period),
       descuento: numero(descuentoDevesa.value) / 100,
+      dosDescuentos: {
+        fdeaContributivo: numero(contributivoDosTipos.value),
+        pensiones: numero(descuentoPensiones.value) / 100,
+      },
       altas: numero(altasDevesa.value),
-      datos: [contributivo, conMinimos, descuentoDevesa, altasDevesa],
+      datos: [
+        contributivo,
+        conMinimos,
+        descuentoDevesa,
+        altasDevesa,
+        contributivoDosTipos,
+        descuentoPensiones,
+      ],
     },
     datoM7: Dato.parse({
       value: resumen.filas.length,
