@@ -12,7 +12,11 @@
 import { expect, test, type Page } from '@playwright/test';
 import { esperarPagina, RUTAS, url } from './utilidades.ts';
 
-/** Recorre la página para que se carguen los apartados diferidos y vuelve arriba. */
+/**
+ * Recorre la página para que se carguen los apartados diferidos y vuelve arriba. Un bloque que carga
+ * al acercarse puede quedar sin ver en un desplazamiento rápido y cargarse luego, en pleno recorrido
+ * con el tabulador: por eso se va a cada bloque que siga vacío hasta que no quede ninguno.
+ */
 async function cargarTodo(page: Page): Promise<void> {
   for (let i = 0; i < 300; i += 1) {
     const fin = await page.evaluate(() => {
@@ -21,6 +25,20 @@ async function cargarTodo(page: Page): Promise<void> {
     });
     if (fin) break;
   }
+  const vacios = page.locator('.mito-diferido:empty, .sistemas-diferida:empty');
+  await expect
+    .poll(
+      async () => {
+        const quedan = await vacios.count();
+        if (quedan > 0)
+          await vacios.first().evaluate((el) => {
+            el.scrollIntoView({ block: 'center', behavior: 'instant' });
+          });
+        return quedan;
+      },
+      { timeout: 30_000 },
+    )
+    .toBe(0);
   await page.waitForLoadState('networkidle');
   await expect(page.getByText(/^Cargando /)).toHaveCount(0);
   await page.evaluate(() => {
