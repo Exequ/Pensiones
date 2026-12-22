@@ -31,8 +31,10 @@ test.describe('pestañas', () => {
     await abrir(page, CON_PESTANAS);
     for (const e of ESQUEMAS) {
       await pestana(page, e.titulo).click();
-      await expect(page.getByRole('tabpanel')).toHaveCount(1);
-      await expect(page.getByRole('heading', { level: 2, name: e.titulo })).toBeVisible();
+      await expect(page.locator('[role="tabpanel"]:not([hidden])')).toHaveCount(1);
+      await expect(
+        page.getByRole('heading', { level: 2, name: e.titulo, exact: true }),
+      ).toBeVisible();
     }
     expect(registro.errores, 'errores de consola').toEqual([]);
   });

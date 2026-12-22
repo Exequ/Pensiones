@@ -13,6 +13,7 @@
 
 .final-vecina {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   align-content: center;
   gap: var(--espacio-1);
   min-height: 6.5rem;
@@ -71,6 +72,7 @@
   font-size: var(--texto-destacado);
   font-weight: var(--peso-fuerte);
   line-height: var(--interlineado-h3);
+  overflow-wrap: break-word;
 }
 
 .final-tema {

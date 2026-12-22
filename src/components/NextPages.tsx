@@ -1,3 +1,4 @@
+import { Fragment } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { grupoDeRuta, type EnlaceNavegacion } from '../modules/navegacion';
 import { finalDePagina } from '../modules/relacionadas';
@@ -18,7 +19,19 @@ function Vecina({
       data-grupo={grupoDeRuta(enlace.ruta)?.id}
     >
       <span className="final-rotulo">{rotulo}</span>
-      <span className="final-nombre">{enlace.titulo}</span>
+      <span className="final-nombre">
+        {/* En móvil, un nombre con barra se parte por ella. */}
+        {enlace.titulo.split('/').map((trozo, i) => (
+          <Fragment key={trozo}>
+            {i === 0 ? null : (
+              <>
+                /<wbr />
+              </>
+            )}
+            {trozo}
+          </Fragment>
+        ))}
+      </span>
     </Link>
   );
 }
