@@ -68,7 +68,9 @@ describe('recuentos recalculados de forma independiente', () => {
   it('datos: ficheros por tipo y confianza de cada elemento, contados en el texto bruto', () => {
     const todos = readdirSync(path.join(RAIZ, 'data'), { recursive: true, encoding: 'utf8' })
       .map((f) => f.replaceAll('\\', '/'))
-      .filter((f) => !f.endsWith('README.md') && /\.[a-z]+$/.test(f));
+      .filter(
+        (f) => !f.startsWith('sin-publicar/') && !f.endsWith('README.md') && /\.[a-z]+$/.test(f),
+      );
     const json = todos.filter((f) => f.endsWith('.json'));
     expect(r.datos.json).toBe(json.length);
     expect(r.datos.csv).toBe(todos.filter((f) => f.endsWith('.csv')).length);

@@ -1,0 +1,2890 @@
+{
+  "tipo": "datos",
+  "id": "ine-renta-edad",
+  "title": "Renta por edad (INE, Encuesta de Condiciones de Vida)",
+  "description": "Datos sin publicar: ninguna página los usa (docs/DATOS_RENTA_POR_EDAD.md). Renta media por persona y por unidad de consumo por grupos de edad, con y sin alquiler imputado, España.",
+  "data": [
+    {
+      "id": "definicion-unidad-consumo",
+      "value": "Escala de la OCDE modificada: peso 1 el primer adulto, 0,5 los demás adultos y 0,3 los menores de 14 años.",
+      "unit": "texto",
+      "period": "2026",
+      "source": {
+        "title": "Encuesta de Condiciones de Vida: metodología (revisada en 2026)",
+        "publisher": "Instituto Nacional de Estadística (INE)",
+        "url": "https://www.ine.es/daco/daco42/condivi/ecv_metodo.pdf"
+      },
+      "fetchedAt": "2026-12-22",
+      "confidence": "alta",
+      "quote": "de la OCDE modificada, que concede un peso de 1 al primer adulto, un peso de 0,5 a los demás adultos y un peso de 0,3 a los menores de 14 años.",
+      "location": "Apartado 15.1, unidades de consumo",
+      "notes": "Descargado el 2026-12-22 de https://www.ine.es/daco/daco42/condivi/ecv_metodo.pdf (copia en data-raw/rt8/ine-ecv-metodologia.pdf, SHA-256 9274a5fc164474aa642d899f4a0ccbe495fa11244ab7b21b7b1161f516a34deb)."
+    },
+    {
+      "id": "definicion-umbral-pobreza",
+      "value": "Umbral: 60 % de la mediana de los ingresos por unidad de consumo de las personas, calculado con la renta del año anterior.",
+      "unit": "texto",
+      "period": "2026",
+      "source": {
+        "title": "Encuesta de Condiciones de Vida: metodología (revisada en 2026)",
+        "publisher": "Instituto Nacional de Estadística (INE)",
+        "url": "https://www.ine.es/daco/daco42/condivi/ecv_metodo.pdf"
+      },
+      "fetchedAt": "2026-12-22",
+      "confidence": "alta",
+      "quote": "este umbral se fija en el 60% de la mediana de los ingresos por unidad de consumo de las personas.",
+      "location": "Apartado 15.2, «Riesgo de pobreza»",
+      "notes": "Descargado el 2026-12-22 de https://www.ine.es/daco/daco42/condivi/ecv_metodo.pdf (copia en data-raw/rt8/ine-ecv-metodologia.pdf, SHA-256 9274a5fc164474aa642d899f4a0ccbe495fa11244ab7b21b7b1161f516a34deb)."
+    },
+    {
+      "id": "definicion-alquiler-imputado",
+      "value": "El alquiler imputado es el alquiler de mercado de una vivienda similar, menos el alquiler realmente pagado.",
+      "unit": "texto",
+      "period": "2026",
+      "source": {
+        "title": "Encuesta de Condiciones de Vida: metodología (revisada en 2026)",
+        "publisher": "Instituto Nacional de Estadística (INE)",
+        "url": "https://www.ine.es/daco/daco42/condivi/ecv_metodo.pdf"
+      },
+      "fetchedAt": "2026-12-22",
+      "confidence": "alta",
+      "quote": "El valor que se imputa es el equivalente al alquiler que se pagaría en el mercado por una vivienda similar a la ocupada, menos cualquier alquiler realmente abonado.",
+      "location": "Apartado 10.4, «Alquiler imputado»",
+      "notes": "Descargado el 2026-12-22 de https://www.ine.es/daco/daco42/condivi/ecv_metodo.pdf (copia en data-raw/rt8/ine-ecv-metodologia.pdf, SHA-256 9274a5fc164474aa642d899f4a0ccbe495fa11244ab7b21b7b1161f516a34deb)."
+    },
+    {
+      "id": "ruptura-2013-reconstruida",
+      "value": "La metodología de la renta cambió en 2013 y el INE reconstruyó las series desde 2008 con la nueva.",
+      "unit": "texto",
+      "period": "2026",
+      "source": {
+        "title": "Encuesta de Condiciones de Vida: metodología (revisada en 2026)",
+        "publisher": "Instituto Nacional de Estadística (INE)",
+        "url": "https://www.ine.es/daco/daco42/condivi/ecv_metodo.pdf"
+      },
+      "fetchedAt": "2026-12-22",
+      "confidence": "alta",
+      "quote": "Se han reconstruido los microdatos desde la encuesta de 2008 con la nueva metodología, garantizando la comparabilidad de los indicadores de renta con los datos de 2013.",
+      "location": "Apartado sobre la recogida de la renta (ficheros administrativos)",
+      "notes": "Descargado el 2026-12-22 de https://www.ine.es/daco/daco42/condivi/ecv_metodo.pdf (copia en data-raw/rt8/ine-ecv-metodologia.pdf, SHA-256 9274a5fc164474aa642d899f4a0ccbe495fa11244ab7b21b7b1161f516a34deb)."
+    }
+  ],
+  "series": [
+    {
+      "id": "renta-persona-total",
+      "title": "Renta neta media por persona; total; España",
+      "unit": "euros al año",
+      "source": {
+        "title": "Encuesta de Condiciones de Vida: renta por persona y unidad de consumo por edad y sexo (tabla 9942)",
+        "publisher": "Instituto Nacional de Estadística (INE)",
+        "url": "https://www.ine.es/jaxiT3/Tabla.htm?t=9942"
+      },
+      "fetchedAt": "2026-12-22",
+      "confidence": "alta",
+      "naturaleza": "observado",
+      "notes": "Renta media por unidad de consumo del hogar (escala OCDE modificada) asignada a cada persona; las cifras «con alquiler imputado» añaden el alquiler que se pagaría por la vivienda propia o cedida. Serie ECV3763 del INE: «Ambos sexos. Total. Total Nacional. Renta neta media por persona. Base 2013.». El año es el de la encuesta; la renta, la del año anterior. Descargado el 2026-12-22 de https://servicios.ine.es/wstempus/js/ES/DATOS_TABLA/9942?nult=40 (copia en data-raw/rt8/ine-ecv-9942.json, SHA-256 48c34db59896ad865332248cd44a53f2b881216c6af25c0bf7ee37b8bc96d68b).",
+      "points": [
+        {
+          "period": "2008",
+          "value": 10737.0
+        },
+        {
+          "period": "2009",
+          "value": 11318.0
+        },
+        {
+          "period": "2010",
+          "value": 11284.0
+        },
+        {
+          "period": "2011",
+          "value": 10858.0
+        },
+        {
+          "period": "2012",
+          "value": 10795.0
+        },
+        {
+          "period": "2013",
+          "value": 10531.0
+        },
+        {
+          "period": "2014",
+          "value": 10391.0
+        },
+        {
+          "period": "2015",
+          "value": 10419.0
+        },
+        {
+          "period": "2016",
+          "value": 10708.0
+        },
+        {
+          "period": "2017",
+          "value": 11074.0
+        },
+        {
+          "period": "2018",
+          "value": 11412.0
+        },
+        {
+          "period": "2019",
+          "value": 11680.0
+        },
+        {
+          "period": "2020",
+          "value": 12292.0
+        },
+        {
+          "period": "2021",
+          "value": 12269.0
+        },
+        {
+          "period": "2022",
+          "value": 13008.0
+        },
+        {
+          "period": "2023",
+          "value": 14082.0
+        },
+        {
+          "period": "2024",
+          "value": 14807.0
+        },
+        {
+          "period": "2025",
+          "value": 15620.0
+        }
+      ]
+    },
+    {
+      "id": "renta-uc-total",
+      "title": "Renta media por unidad de consumo; total; España",
+      "unit": "euros al año",
+      "source": {
+        "title": "Encuesta de Condiciones de Vida: renta por persona y unidad de consumo por edad y sexo (tabla 9942)",
+        "publisher": "Instituto Nacional de Estadística (INE)",
+        "url": "https://www.ine.es/jaxiT3/Tabla.htm?t=9942"
+      },
+      "fetchedAt": "2026-12-22",
+      "confidence": "alta",
+      "naturaleza": "observado",
+      "notes": "Renta media por unidad de consumo del hogar (escala OCDE modificada) asignada a cada persona; las cifras «con alquiler imputado» añaden el alquiler que se pagaría por la vivienda propia o cedida. Serie ECV3762 del INE: «Ambos sexos. Total. Total Nacional. Renta media por unidad de consumo. Base 2013.». El año es el de la encuesta; la renta, la del año anterior. Descargado el 2026-12-22 de https://servicios.ine.es/wstempus/js/ES/DATOS_TABLA/9942?nult=40 (copia en data-raw/rt8/ine-ecv-9942.json, SHA-256 48c34db59896ad865332248cd44a53f2b881216c6af25c0bf7ee37b8bc96d68b).",
+      "points": [
+        {
+          "period": "2008",
+          "value": 16190.0
+        },
+        {
+          "period": "2009",
+          "value": 17042.0
+        },
+        {
+          "period": "2010",
+          "value": 16922.0
+        },
+        {
+          "period": "2011",
+          "value": 16280.0
+        },
+        {
+          "period": "2012",
+          "value": 16119.0
+        },
+        {
+          "period": "2013",
+          "value": 15635.0
+        },
+        {
+          "period": "2014",
+          "value": 15405.0
+        },
+        {
+          "period": "2015",
+          "value": 15408.0
+        },
+        {
+          "period": "2016",
+          "value": 15842.0
+        },
+        {
+          "period": "2017",
+          "value": 16390.0
+        },
+        {
+          "period": "2018",
+          "value": 16937.0
+        },
+        {
+          "period": "2019",
+          "value": 17287.0
+        },
+        {
+          "period": "2020",
+          "value": 18116.0
+        },
+        {
+          "period": "2021",
+          "value": 18103.0
+        },
+        {
+          "period": "2022",
+          "value": 19160.0
+        },
+        {
+          "period": "2023",
+          "value": 20676.0
+        },
+        {
+          "period": "2024",
+          "value": 21759.0
+        },
+        {
+          "period": "2025",
+          "value": 22943.0
+        }
+      ]
+    },
+    {
+      "id": "renta-persona-alquiler-total",
+      "title": "Renta media por persona, con alquiler imputado; total; España",
+      "unit": "euros al año",
+      "source": {
+        "title": "Encuesta de Condiciones de Vida: renta por persona y unidad de consumo por edad y sexo (tabla 9942)",
+        "publisher": "Instituto Nacional de Estadística (INE)",
+        "url": "https://www.ine.es/jaxiT3/Tabla.htm?t=9942"
+      },
+      "fetchedAt": "2026-12-22",
+      "confidence": "alta",
+      "naturaleza": "observado",
+      "notes": "Renta media por unidad de consumo del hogar (escala OCDE modificada) asignada a cada persona; las cifras «con alquiler imputado» añaden el alquiler que se pagaría por la vivienda propia o cedida. Serie ECV3761 del INE: «Ambos sexos. Total. Total Nacional. Renta media por persona (con alquiler imputado). Base 2013.». El año es el de la encuesta; la renta, la del año anterior. Descargado el 2026-12-22 de https://servicios.ine.es/wstempus/js/ES/DATOS_TABLA/9942?nult=40 (copia en data-raw/rt8/ine-ecv-9942.json, SHA-256 48c34db59896ad865332248cd44a53f2b881216c6af25c0bf7ee37b8bc96d68b).",
+      "points": [
+        {
+          "period": "2008",
+          "value": 12237.0
+        },
+        {
+          "period": "2009",
+          "value": 12790.0
+        },
+        {
+          "period": "2010",
+          "value": 12933.0
+        },
+        {
+          "period": "2011",
+          "value": 12483.0
+        },
+        {
+          "period": "2012",
+          "value": 12327.0
+        },
+        {
+          "period": "2013",
+          "value": 11997.0
+        },
+        {
+          "period": "2014",
+          "value": 12021.0
+        },
+        {
+          "period": "2015",
+          "value": 11992.0
+        },
+        {
+          "period": "2016",
+          "value": 12347.0
+        },
+        {
+          "period": "2017",
+          "value": 12841.0
+        },
+        {
+          "period": "2018",
+          "value": 13223.0
+        },
+        {
+          "period": "2019",
+          "value": 13549.0
+        },
+        {
+          "period": "2020",
+          "value": 14212.0
+        },
+        {
+          "period": "2021",
+          "value": 14255.0
+        },
+        {
+          "period": "2022",
+          "value": 15086.0
+        },
+        {
+          "period": "2023",
+          "value": 16180.0
+        },
+        {
+          "period": "2024",
+          "value": 16917.0
+        },
+        {
+          "period": "2025",
+          "value": 17914.0
+        }
+      ]
+    },
+    {
+      "id": "renta-uc-alquiler-total",
+      "title": "Renta media por unidad de consumo, con alquiler imputado; total; España",
+      "unit": "euros al año",
+      "source": {
+        "title": "Encuesta de Condiciones de Vida: renta por persona y unidad de consumo por edad y sexo (tabla 9942)",
+        "publisher": "Instituto Nacional de Estadística (INE)",
+        "url": "https://www.ine.es/jaxiT3/Tabla.htm?t=9942"
+      },
+      "fetchedAt": "2026-12-22",
+      "confidence": "alta",
+      "naturaleza": "observado",
+      "notes": "Renta media por unidad de consumo del hogar (escala OCDE modificada) asignada a cada persona; las cifras «con alquiler imputado» añaden el alquiler que se pagaría por la vivienda propia o cedida. Serie ECV3760 del INE: «Ambos sexos. Total. Total Nacional. Renta media por unidad de consumo (con alquiler imputado). Base 2013.». El año es el de la encuesta; la renta, la del año anterior. Descargado el 2026-12-22 de https://servicios.ine.es/wstempus/js/ES/DATOS_TABLA/9942?nult=40 (copia en data-raw/rt8/ine-ecv-9942.json, SHA-256 48c34db59896ad865332248cd44a53f2b881216c6af25c0bf7ee37b8bc96d68b).",
+      "points": [
+        {
+          "period": "2008",
+          "value": 18322.0
+        },
+        {
+          "period": "2009",
+          "value": 19124.0
+        },
+        {
+          "period": "2010",
+          "value": 19252.0
+        },
+        {
+          "period": "2011",
+          "value": 18584.0
+        },
+        {
+          "period": "2012",
+          "value": 18268.0
+        },
+        {
+          "period": "2013",
+          "value": 17694.0
+        },
+        {
+          "period": "2014",
+          "value": 17684.0
+        },
+        {
+          "period": "2015",
+          "value": 17612.0
+        },
+        {
+          "period": "2016",
+          "value": 18137.0
+        },
+        {
+          "period": "2017",
+          "value": 18863.0
+        },
+        {
+          "period": "2018",
+          "value": 19479.0
+        },
+        {
+          "period": "2019",
+          "value": 19903.0
+        },
+        {
+          "period": "2020",
+          "value": 20800.0
+        },
+        {
+          "period": "2021",
+          "value": 20874.0
+        },
+        {
+          "period": "2022",
+          "value": 22054.0
+        },
+        {
+          "period": "2023",
+          "value": 23574.0
+        },
+        {
+          "period": "2024",
+          "value": 24666.0
+        },
+        {
+          "period": "2025",
+          "value": 26102.0
+        }
+      ]
+    },
+    {
+      "id": "renta-persona-menos16",
+      "title": "Renta neta media por persona; menores de 16 años; España",
+      "unit": "euros al año",
+      "source": {
+        "title": "Encuesta de Condiciones de Vida: renta por persona y unidad de consumo por edad y sexo (tabla 9942)",
+        "publisher": "Instituto Nacional de Estadística (INE)",
+        "url": "https://www.ine.es/jaxiT3/Tabla.htm?t=9942"
+      },
+      "fetchedAt": "2026-12-22",
+      "confidence": "alta",
+      "naturaleza": "observado",
+      "notes": "Renta media por unidad de consumo del hogar (escala OCDE modificada) asignada a cada persona; las cifras «con alquiler imputado» añaden el alquiler que se pagaría por la vivienda propia o cedida. Serie ECV3759 del INE: «Ambos sexos. Menores de 16 años. Total Nacional. Renta neta media por persona. Base 2013.». El año es el de la encuesta; la renta, la del año anterior. Descargado el 2026-12-22 de https://servicios.ine.es/wstempus/js/ES/DATOS_TABLA/9942?nult=40 (copia en data-raw/rt8/ine-ecv-9942.json, SHA-256 48c34db59896ad865332248cd44a53f2b881216c6af25c0bf7ee37b8bc96d68b).",
+      "points": [
+        {
+          "period": "2008",
+          "value": 8005.0
+        },
+        {
+          "period": "2009",
+          "value": 8444.0
+        },
+        {
+          "period": "2010",
+          "value": 8355.0
+        },
+        {
+          "period": "2011",
+          "value": 8259.0
+        },
+        {
+          "period": "2012",
+          "value": 8151.0
+        },
+        {
+          "period": "2013",
+          "value": 7741.0
+        },
+        {
+          "period": "2014",
+          "value": 7726.0
+        },
+        {
+          "period": "2015",
+          "value": 7841.0
+        },
+        {
+          "period": "2016",
+          "value": 8078.0
+        },
+        {
+          "period": "2017",
+          "value": 8354.0
+        },
+        {
+          "period": "2018",
+          "value": 8919.0
+        },
+        {
+          "period": "2019",
+          "value": 8899.0
+        },
+        {
+          "period": "2020",
+          "value": 9025.0
+        },
+        {
+          "period": "2021",
+          "value": 9036.0
+        },
+        {
+          "period": "2022",
+          "value": 9605.0
+        },
+        {
+          "period": "2023",
+          "value": 10129.0
+        },
+        {
+          "period": "2024",
+          "value": 10424.0
+        },
+        {
+          "period": "2025",
+          "value": 11131.0
+        }
+      ]
+    },
+    {
+      "id": "renta-uc-menos16",
+      "title": "Renta media por unidad de consumo; menores de 16 años; España",
+      "unit": "euros al año",
+      "source": {
+        "title": "Encuesta de Condiciones de Vida: renta por persona y unidad de consumo por edad y sexo (tabla 9942)",
+        "publisher": "Instituto Nacional de Estadística (INE)",
+        "url": "https://www.ine.es/jaxiT3/Tabla.htm?t=9942"
+      },
+      "fetchedAt": "2026-12-22",
+      "confidence": "alta",
+      "naturaleza": "observado",
+      "notes": "Renta media por unidad de consumo del hogar (escala OCDE modificada) asignada a cada persona; las cifras «con alquiler imputado» añaden el alquiler que se pagaría por la vivienda propia o cedida. Serie ECV3758 del INE: «Ambos sexos. Menores de 16 años. Total Nacional. Renta media por unidad de consumo. Base 2013.». El año es el de la encuesta; la renta, la del año anterior. Descargado el 2026-12-22 de https://servicios.ine.es/wstempus/js/ES/DATOS_TABLA/9942?nult=40 (copia en data-raw/rt8/ine-ecv-9942.json, SHA-256 48c34db59896ad865332248cd44a53f2b881216c6af25c0bf7ee37b8bc96d68b).",
+      "points": [
+        {
+          "period": "2008",
+          "value": 14476.0
+        },
+        {
+          "period": "2009",
+          "value": 15323.0
+        },
+        {
+          "period": "2010",
+          "value": 15120.0
+        },
+        {
+          "period": "2011",
+          "value": 14957.0
+        },
+        {
+          "period": "2012",
+          "value": 14806.0
+        },
+        {
+          "period": "2013",
+          "value": 13993.0
+        },
+        {
+          "period": "2014",
+          "value": 13970.0
+        },
+        {
+          "period": "2015",
+          "value": 14166.0
+        },
+        {
+          "period": "2016",
+          "value": 14635.0
+        },
+        {
+          "period": "2017",
+          "value": 15100.0
+        },
+        {
+          "period": "2018",
+          "value": 16142.0
+        },
+        {
+          "period": "2019",
+          "value": 16094.0
+        },
+        {
+          "period": "2020",
+          "value": 16340.0
+        },
+        {
+          "period": "2021",
+          "value": 16423.0
+        },
+        {
+          "period": "2022",
+          "value": 17489.0
+        },
+        {
+          "period": "2023",
+          "value": 18381.0
+        },
+        {
+          "period": "2024",
+          "value": 18975.0
+        },
+        {
+          "period": "2025",
+          "value": 20267.0
+        }
+      ]
+    },
+    {
+      "id": "renta-persona-alquiler-menos16",
+      "title": "Renta media por persona, con alquiler imputado; menores de 16 años; España",
+      "unit": "euros al año",
+      "source": {
+        "title": "Encuesta de Condiciones de Vida: renta por persona y unidad de consumo por edad y sexo (tabla 9942)",
+        "publisher": "Instituto Nacional de Estadística (INE)",
+        "url": "https://www.ine.es/jaxiT3/Tabla.htm?t=9942"
+      },
+      "fetchedAt": "2026-12-22",
+      "confidence": "alta",
+      "naturaleza": "observado",
+      "notes": "Renta media por unidad de consumo del hogar (escala OCDE modificada) asignada a cada persona; las cifras «con alquiler imputado» añaden el alquiler que se pagaría por la vivienda propia o cedida. Serie ECV3757 del INE: «Ambos sexos. Menores de 16 años. Total Nacional. Renta media por persona (con alquiler imputado). Base 2013.». El año es el de la encuesta; la renta, la del año anterior. Descargado el 2026-12-22 de https://servicios.ine.es/wstempus/js/ES/DATOS_TABLA/9942?nult=40 (copia en data-raw/rt8/ine-ecv-9942.json, SHA-256 48c34db59896ad865332248cd44a53f2b881216c6af25c0bf7ee37b8bc96d68b).",
+      "points": [
+        {
+          "period": "2008",
+          "value": 8871.0
+        },
+        {
+          "period": "2009",
+          "value": 9272.0
+        },
+        {
+          "period": "2010",
+          "value": 9318.0
+        },
+        {
+          "period": "2011",
+          "value": 9248.0
+        },
+        {
+          "period": "2012",
+          "value": 9019.0
+        },
+        {
+          "period": "2013",
+          "value": 8596.0
+        },
+        {
+          "period": "2014",
+          "value": 8649.0
+        },
+        {
+          "period": "2015",
+          "value": 8764.0
+        },
+        {
+          "period": "2016",
+          "value": 9042.0
+        },
+        {
+          "period": "2017",
+          "value": 9410.0
+        },
+        {
+          "period": "2018",
+          "value": 10039.0
+        },
+        {
+          "period": "2019",
+          "value": 10036.0
+        },
+        {
+          "period": "2020",
+          "value": 10175.0
+        },
+        {
+          "period": "2021",
+          "value": 10203.0
+        },
+        {
+          "period": "2022",
+          "value": 10830.0
+        },
+        {
+          "period": "2023",
+          "value": 11276.0
+        },
+        {
+          "period": "2024",
+          "value": 11513.0
+        },
+        {
+          "period": "2025",
+          "value": 12345.0
+        }
+      ]
+    },
+    {
+      "id": "renta-uc-alquiler-menos16",
+      "title": "Renta media por unidad de consumo, con alquiler imputado; menores de 16 años; España",
+      "unit": "euros al año",
+      "source": {
+        "title": "Encuesta de Condiciones de Vida: renta por persona y unidad de consumo por edad y sexo (tabla 9942)",
+        "publisher": "Instituto Nacional de Estadística (INE)",
+        "url": "https://www.ine.es/jaxiT3/Tabla.htm?t=9942"
+      },
+      "fetchedAt": "2026-12-22",
+      "confidence": "alta",
+      "naturaleza": "observado",
+      "notes": "Renta media por unidad de consumo del hogar (escala OCDE modificada) asignada a cada persona; las cifras «con alquiler imputado» añaden el alquiler que se pagaría por la vivienda propia o cedida. Serie ECV3756 del INE: «Ambos sexos. Menores de 16 años. Total Nacional. Renta media por unidad de consumo (con alquiler imputado). Base 2013.». El año es el de la encuesta; la renta, la del año anterior. Descargado el 2026-12-22 de https://servicios.ine.es/wstempus/js/ES/DATOS_TABLA/9942?nult=40 (copia en data-raw/rt8/ine-ecv-9942.json, SHA-256 48c34db59896ad865332248cd44a53f2b881216c6af25c0bf7ee37b8bc96d68b).",
+      "points": [
+        {
+          "period": "2008",
+          "value": 16030.0
+        },
+        {
+          "period": "2009",
+          "value": 16809.0
+        },
+        {
+          "period": "2010",
+          "value": 16851.0
+        },
+        {
+          "period": "2011",
+          "value": 16733.0
+        },
+        {
+          "period": "2012",
+          "value": 16367.0
+        },
+        {
+          "period": "2013",
+          "value": 15525.0
+        },
+        {
+          "period": "2014",
+          "value": 15620.0
+        },
+        {
+          "period": "2015",
+          "value": 15817.0
+        },
+        {
+          "period": "2016",
+          "value": 16363.0
+        },
+        {
+          "period": "2017",
+          "value": 16989.0
+        },
+        {
+          "period": "2018",
+          "value": 18147.0
+        },
+        {
+          "period": "2019",
+          "value": 18136.0
+        },
+        {
+          "period": "2020",
+          "value": 18409.0
+        },
+        {
+          "period": "2021",
+          "value": 18527.0
+        },
+        {
+          "period": "2022",
+          "value": 19701.0
+        },
+        {
+          "period": "2023",
+          "value": 20442.0
+        },
+        {
+          "period": "2024",
+          "value": 20933.0
+        },
+        {
+          "period": "2025",
+          "value": 22452.0
+        }
+      ]
+    },
+    {
+      "id": "renta-persona-e16-29",
+      "title": "Renta neta media por persona; de 16 a 29 años; España",
+      "unit": "euros al año",
+      "source": {
+        "title": "Encuesta de Condiciones de Vida: renta por persona y unidad de consumo por edad y sexo (tabla 9942)",
+        "publisher": "Instituto Nacional de Estadística (INE)",
+        "url": "https://www.ine.es/jaxiT3/Tabla.htm?t=9942"
+      },
+      "fetchedAt": "2026-12-22",
+      "confidence": "alta",
+      "naturaleza": "observado",
+      "notes": "Renta media por unidad de consumo del hogar (escala OCDE modificada) asignada a cada persona; las cifras «con alquiler imputado» añaden el alquiler que se pagaría por la vivienda propia o cedida. Serie ECV3751 del INE: «Ambos sexos. De 16 a 29 años. Total Nacional. Renta neta media por persona. Base 2013.». El año es el de la encuesta; la renta, la del año anterior. Descargado el 2026-12-22 de https://servicios.ine.es/wstempus/js/ES/DATOS_TABLA/9942?nult=40 (copia en data-raw/rt8/ine-ecv-9942.json, SHA-256 48c34db59896ad865332248cd44a53f2b881216c6af25c0bf7ee37b8bc96d68b).",
+      "points": [
+        {
+          "period": "2008",
+          "value": 10321.0
+        },
+        {
+          "period": "2009",
+          "value": 10797.0
+        },
+        {
+          "period": "2010",
+          "value": 10651.0
+        },
+        {
+          "period": "2011",
+          "value": 10032.0
+        },
+        {
+          "period": "2012",
+          "value": 9727.0
+        },
+        {
+          "period": "2013",
+          "value": 9438.0
+        },
+        {
+          "period": "2014",
+          "value": 9004.0
+        },
+        {
+          "period": "2015",
+          "value": 8935.0
+        },
+        {
+          "period": "2016",
+          "value": 9373.0
+        },
+        {
+          "period": "2017",
+          "value": 9815.0
+        },
+        {
+          "period": "2018",
+          "value": 10156.0
+        },
+        {
+          "period": "2019",
+          "value": 10345.0
+        },
+        {
+          "period": "2020",
+          "value": 11031.0
+        },
+        {
+          "period": "2021",
+          "value": 10903.0
+        },
+        {
+          "period": "2022",
+          "value": 11660.0
+        },
+        {
+          "period": "2023",
+          "value": 12822.0
+        },
+        {
+          "period": "2024",
+          "value": 13463.0
+        },
+        {
+          "period": "2025",
+          "value": 14075.0
+        }
+      ]
+    },
+    {
+      "id": "renta-uc-e16-29",
+      "title": "Renta media por unidad de consumo; de 16 a 29 años; España",
+      "unit": "euros al año",
+      "source": {
+        "title": "Encuesta de Condiciones de Vida: renta por persona y unidad de consumo por edad y sexo (tabla 9942)",
+        "publisher": "Instituto Nacional de Estadística (INE)",
+        "url": "https://www.ine.es/jaxiT3/Tabla.htm?t=9942"
+      },
+      "fetchedAt": "2026-12-22",
+      "confidence": "alta",
+      "naturaleza": "observado",
+      "notes": "Renta media por unidad de consumo del hogar (escala OCDE modificada) asignada a cada persona; las cifras «con alquiler imputado» añaden el alquiler que se pagaría por la vivienda propia o cedida. Serie ECV3750 del INE: «Ambos sexos. De 16 a 29 años. Total Nacional. Renta media por unidad de consumo. Base 2013.». El año es el de la encuesta; la renta, la del año anterior. Descargado el 2026-12-22 de https://servicios.ine.es/wstempus/js/ES/DATOS_TABLA/9942?nult=40 (copia en data-raw/rt8/ine-ecv-9942.json, SHA-256 48c34db59896ad865332248cd44a53f2b881216c6af25c0bf7ee37b8bc96d68b).",
+      "points": [
+        {
+          "period": "2008",
+          "value": 15918.0
+        },
+        {
+          "period": "2009",
+          "value": 16625.0
+        },
+        {
+          "period": "2010",
+          "value": 16306.0
+        },
+        {
+          "period": "2011",
+          "value": 15418.0
+        },
+        {
+          "period": "2012",
+          "value": 14896.0
+        },
+        {
+          "period": "2013",
+          "value": 14438.0
+        },
+        {
+          "period": "2014",
+          "value": 13829.0
+        },
+        {
+          "period": "2015",
+          "value": 13782.0
+        },
+        {
+          "period": "2016",
+          "value": 14413.0
+        },
+        {
+          "period": "2017",
+          "value": 15043.0
+        },
+        {
+          "period": "2018",
+          "value": 15514.0
+        },
+        {
+          "period": "2019",
+          "value": 15907.0
+        },
+        {
+          "period": "2020",
+          "value": 16967.0
+        },
+        {
+          "period": "2021",
+          "value": 16828.0
+        },
+        {
+          "period": "2022",
+          "value": 18019.0
+        },
+        {
+          "period": "2023",
+          "value": 19735.0
+        },
+        {
+          "period": "2024",
+          "value": 20853.0
+        },
+        {
+          "period": "2025",
+          "value": 21779.0
+        }
+      ]
+    },
+    {
+      "id": "renta-persona-alquiler-e16-29",
+      "title": "Renta media por persona, con alquiler imputado; de 16 a 29 años; España",
+      "unit": "euros al año",
+      "source": {
+        "title": "Encuesta de Condiciones de Vida: renta por persona y unidad de consumo por edad y sexo (tabla 9942)",
+        "publisher": "Instituto Nacional de Estadística (INE)",
+        "url": "https://www.ine.es/jaxiT3/Tabla.htm?t=9942"
+      },
+      "fetchedAt": "2026-12-22",
+      "confidence": "alta",
+      "naturaleza": "observado",
+      "notes": "Renta media por unidad de consumo del hogar (escala OCDE modificada) asignada a cada persona; las cifras «con alquiler imputado» añaden el alquiler que se pagaría por la vivienda propia o cedida. Serie ECV3749 del INE: «Ambos sexos. De 16 a 29 años. Total Nacional. Renta media por persona (con alquiler imputado). Base 2013.». El año es el de la encuesta; la renta, la del año anterior. Descargado el 2026-12-22 de https://servicios.ine.es/wstempus/js/ES/DATOS_TABLA/9942?nult=40 (copia en data-raw/rt8/ine-ecv-9942.json, SHA-256 48c34db59896ad865332248cd44a53f2b881216c6af25c0bf7ee37b8bc96d68b).",
+      "points": [
+        {
+          "period": "2008",
+          "value": 11390.0
+        },
+        {
+          "period": "2009",
+          "value": 11873.0
+        },
+        {
+          "period": "2010",
+          "value": 11878.0
+        },
+        {
+          "period": "2011",
+          "value": 11256.0
+        },
+        {
+          "period": "2012",
+          "value": 10843.0
+        },
+        {
+          "period": "2013",
+          "value": 10512.0
+        },
+        {
+          "period": "2014",
+          "value": 10159.0
+        },
+        {
+          "period": "2015",
+          "value": 10091.0
+        },
+        {
+          "period": "2016",
+          "value": 10583.0
+        },
+        {
+          "period": "2017",
+          "value": 11129.0
+        },
+        {
+          "period": "2018",
+          "value": 11487.0
+        },
+        {
+          "period": "2019",
+          "value": 11666.0
+        },
+        {
+          "period": "2020",
+          "value": 12435.0
+        },
+        {
+          "period": "2021",
+          "value": 12353.0
+        },
+        {
+          "period": "2022",
+          "value": 13156.0
+        },
+        {
+          "period": "2023",
+          "value": 14328.0
+        },
+        {
+          "period": "2024",
+          "value": 14922.0
+        },
+        {
+          "period": "2025",
+          "value": 15633.0
+        }
+      ]
+    },
+    {
+      "id": "renta-uc-alquiler-e16-29",
+      "title": "Renta media por unidad de consumo, con alquiler imputado; de 16 a 29 años; España",
+      "unit": "euros al año",
+      "source": {
+        "title": "Encuesta de Condiciones de Vida: renta por persona y unidad de consumo por edad y sexo (tabla 9942)",
+        "publisher": "Instituto Nacional de Estadística (INE)",
+        "url": "https://www.ine.es/jaxiT3/Tabla.htm?t=9942"
+      },
+      "fetchedAt": "2026-12-22",
+      "confidence": "alta",
+      "naturaleza": "observado",
+      "notes": "Renta media por unidad de consumo del hogar (escala OCDE modificada) asignada a cada persona; las cifras «con alquiler imputado» añaden el alquiler que se pagaría por la vivienda propia o cedida. Serie ECV3748 del INE: «Ambos sexos. De 16 a 29 años. Total Nacional. Renta media por unidad de consumo (con alquiler imputado). Base 2013.». El año es el de la encuesta; la renta, la del año anterior. Descargado el 2026-12-22 de https://servicios.ine.es/wstempus/js/ES/DATOS_TABLA/9942?nult=40 (copia en data-raw/rt8/ine-ecv-9942.json, SHA-256 48c34db59896ad865332248cd44a53f2b881216c6af25c0bf7ee37b8bc96d68b).",
+      "points": [
+        {
+          "period": "2008",
+          "value": 17548.0
+        },
+        {
+          "period": "2009",
+          "value": 18248.0
+        },
+        {
+          "period": "2010",
+          "value": 18140.0
+        },
+        {
+          "period": "2011",
+          "value": 17246.0
+        },
+        {
+          "period": "2012",
+          "value": 16561.0
+        },
+        {
+          "period": "2013",
+          "value": 16051.0
+        },
+        {
+          "period": "2014",
+          "value": 15584.0
+        },
+        {
+          "period": "2015",
+          "value": 15545.0
+        },
+        {
+          "period": "2016",
+          "value": 16256.0
+        },
+        {
+          "period": "2017",
+          "value": 17023.0
+        },
+        {
+          "period": "2018",
+          "value": 17519.0
+        },
+        {
+          "period": "2019",
+          "value": 17897.0
+        },
+        {
+          "period": "2020",
+          "value": 19090.0
+        },
+        {
+          "period": "2021",
+          "value": 19020.0
+        },
+        {
+          "period": "2022",
+          "value": 20294.0
+        },
+        {
+          "period": "2023",
+          "value": 22006.0
+        },
+        {
+          "period": "2024",
+          "value": 23070.0
+        },
+        {
+          "period": "2025",
+          "value": 24145.0
+        }
+      ]
+    },
+    {
+      "id": "renta-persona-e30-44",
+      "title": "Renta neta media por persona; de 30 a 44 años; España",
+      "unit": "euros al año",
+      "source": {
+        "title": "Encuesta de Condiciones de Vida: renta por persona y unidad de consumo por edad y sexo (tabla 9942)",
+        "publisher": "Instituto Nacional de Estadística (INE)",
+        "url": "https://www.ine.es/jaxiT3/Tabla.htm?t=9942"
+      },
+      "fetchedAt": "2026-12-22",
+      "confidence": "alta",
+      "naturaleza": "observado",
+      "notes": "Renta media por unidad de consumo del hogar (escala OCDE modificada) asignada a cada persona; las cifras «con alquiler imputado» añaden el alquiler que se pagaría por la vivienda propia o cedida. Serie ECV3747 del INE: «Ambos sexos. De 30 a 44 años. Total Nacional. Renta neta media por persona. Base 2013.». El año es el de la encuesta; la renta, la del año anterior. Descargado el 2026-12-22 de https://servicios.ine.es/wstempus/js/ES/DATOS_TABLA/9942?nult=40 (copia en data-raw/rt8/ine-ecv-9942.json, SHA-256 48c34db59896ad865332248cd44a53f2b881216c6af25c0bf7ee37b8bc96d68b).",
+      "points": [
+        {
+          "period": "2008",
+          "value": 11024.0
+        },
+        {
+          "period": "2009",
+          "value": 11687.0
+        },
+        {
+          "period": "2010",
+          "value": 11480.0
+        },
+        {
+          "period": "2011",
+          "value": 11106.0
+        },
+        {
+          "period": "2012",
+          "value": 10912.0
+        },
+        {
+          "period": "2013",
+          "value": 10543.0
+        },
+        {
+          "period": "2014",
+          "value": 10348.0
+        },
+        {
+          "period": "2015",
+          "value": 10353.0
+        },
+        {
+          "period": "2016",
+          "value": 10536.0
+        },
+        {
+          "period": "2017",
+          "value": 11040.0
+        },
+        {
+          "period": "2018",
+          "value": 11397.0
+        },
+        {
+          "period": "2019",
+          "value": 11422.0
+        },
+        {
+          "period": "2020",
+          "value": 12053.0
+        },
+        {
+          "period": "2021",
+          "value": 12012.0
+        },
+        {
+          "period": "2022",
+          "value": 12974.0
+        },
+        {
+          "period": "2023",
+          "value": 14078.0
+        },
+        {
+          "period": "2024",
+          "value": 14907.0
+        },
+        {
+          "period": "2025",
+          "value": 15730.0
+        }
+      ]
+    },
+    {
+      "id": "renta-uc-e30-44",
+      "title": "Renta media por unidad de consumo; de 30 a 44 años; España",
+      "unit": "euros al año",
+      "source": {
+        "title": "Encuesta de Condiciones de Vida: renta por persona y unidad de consumo por edad y sexo (tabla 9942)",
+        "publisher": "Instituto Nacional de Estadística (INE)",
+        "url": "https://www.ine.es/jaxiT3/Tabla.htm?t=9942"
+      },
+      "fetchedAt": "2026-12-22",
+      "confidence": "alta",
+      "naturaleza": "observado",
+      "notes": "Renta media por unidad de consumo del hogar (escala OCDE modificada) asignada a cada persona; las cifras «con alquiler imputado» añaden el alquiler que se pagaría por la vivienda propia o cedida. Serie ECV3746 del INE: «Ambos sexos. De 30 a 44 años. Total Nacional. Renta media por unidad de consumo. Base 2013.». El año es el de la encuesta; la renta, la del año anterior. Descargado el 2026-12-22 de https://servicios.ine.es/wstempus/js/ES/DATOS_TABLA/9942?nult=40 (copia en data-raw/rt8/ine-ecv-9942.json, SHA-256 48c34db59896ad865332248cd44a53f2b881216c6af25c0bf7ee37b8bc96d68b).",
+      "points": [
+        {
+          "period": "2008",
+          "value": 16673.0
+        },
+        {
+          "period": "2009",
+          "value": 17690.0
+        },
+        {
+          "period": "2010",
+          "value": 17352.0
+        },
+        {
+          "period": "2011",
+          "value": 16795.0
+        },
+        {
+          "period": "2012",
+          "value": 16468.0
+        },
+        {
+          "period": "2013",
+          "value": 15873.0
+        },
+        {
+          "period": "2014",
+          "value": 15641.0
+        },
+        {
+          "period": "2015",
+          "value": 15534.0
+        },
+        {
+          "period": "2016",
+          "value": 15886.0
+        },
+        {
+          "period": "2017",
+          "value": 16697.0
+        },
+        {
+          "period": "2018",
+          "value": 17334.0
+        },
+        {
+          "period": "2019",
+          "value": 17268.0
+        },
+        {
+          "period": "2020",
+          "value": 18080.0
+        },
+        {
+          "period": "2021",
+          "value": 17994.0
+        },
+        {
+          "period": "2022",
+          "value": 19343.0
+        },
+        {
+          "period": "2023",
+          "value": 20876.0
+        },
+        {
+          "period": "2024",
+          "value": 21913.0
+        },
+        {
+          "period": "2025",
+          "value": 23157.0
+        }
+      ]
+    },
+    {
+      "id": "renta-persona-alquiler-e30-44",
+      "title": "Renta media por persona, con alquiler imputado; de 30 a 44 años; España",
+      "unit": "euros al año",
+      "source": {
+        "title": "Encuesta de Condiciones de Vida: renta por persona y unidad de consumo por edad y sexo (tabla 9942)",
+        "publisher": "Instituto Nacional de Estadística (INE)",
+        "url": "https://www.ine.es/jaxiT3/Tabla.htm?t=9942"
+      },
+      "fetchedAt": "2026-12-22",
+      "confidence": "alta",
+      "naturaleza": "observado",
+      "notes": "Renta media por unidad de consumo del hogar (escala OCDE modificada) asignada a cada persona; las cifras «con alquiler imputado» añaden el alquiler que se pagaría por la vivienda propia o cedida. Serie ECV3745 del INE: «Ambos sexos. De 30 a 44 años. Total Nacional. Renta media por persona (con alquiler imputado). Base 2013.». El año es el de la encuesta; la renta, la del año anterior. Descargado el 2026-12-22 de https://servicios.ine.es/wstempus/js/ES/DATOS_TABLA/9942?nult=40 (copia en data-raw/rt8/ine-ecv-9942.json, SHA-256 48c34db59896ad865332248cd44a53f2b881216c6af25c0bf7ee37b8bc96d68b).",
+      "points": [
+        {
+          "period": "2008",
+          "value": 12250.0
+        },
+        {
+          "period": "2009",
+          "value": 12866.0
+        },
+        {
+          "period": "2010",
+          "value": 12888.0
+        },
+        {
+          "period": "2011",
+          "value": 12498.0
+        },
+        {
+          "period": "2012",
+          "value": 12178.0
+        },
+        {
+          "period": "2013",
+          "value": 11747.0
+        },
+        {
+          "period": "2014",
+          "value": 11644.0
+        },
+        {
+          "period": "2015",
+          "value": 11663.0
+        },
+        {
+          "period": "2016",
+          "value": 11873.0
+        },
+        {
+          "period": "2017",
+          "value": 12507.0
+        },
+        {
+          "period": "2018",
+          "value": 12890.0
+        },
+        {
+          "period": "2019",
+          "value": 12985.0
+        },
+        {
+          "period": "2020",
+          "value": 13702.0
+        },
+        {
+          "period": "2021",
+          "value": 13691.0
+        },
+        {
+          "period": "2022",
+          "value": 14732.0
+        },
+        {
+          "period": "2023",
+          "value": 15782.0
+        },
+        {
+          "period": "2024",
+          "value": 16576.0
+        },
+        {
+          "period": "2025",
+          "value": 17537.0
+        }
+      ]
+    },
+    {
+      "id": "renta-uc-alquiler-e30-44",
+      "title": "Renta media por unidad de consumo, con alquiler imputado; de 30 a 44 años; España",
+      "unit": "euros al año",
+      "source": {
+        "title": "Encuesta de Condiciones de Vida: renta por persona y unidad de consumo por edad y sexo (tabla 9942)",
+        "publisher": "Instituto Nacional de Estadística (INE)",
+        "url": "https://www.ine.es/jaxiT3/Tabla.htm?t=9942"
+      },
+      "fetchedAt": "2026-12-22",
+      "confidence": "alta",
+      "naturaleza": "observado",
+      "notes": "Renta media por unidad de consumo del hogar (escala OCDE modificada) asignada a cada persona; las cifras «con alquiler imputado» añaden el alquiler que se pagaría por la vivienda propia o cedida. Serie ECV3744 del INE: «Ambos sexos. De 30 a 44 años. Total Nacional. Renta media por unidad de consumo (con alquiler imputado). Base 2013.». El año es el de la encuesta; la renta, la del año anterior. Descargado el 2026-12-22 de https://servicios.ine.es/wstempus/js/ES/DATOS_TABLA/9942?nult=40 (copia en data-raw/rt8/ine-ecv-9942.json, SHA-256 48c34db59896ad865332248cd44a53f2b881216c6af25c0bf7ee37b8bc96d68b).",
+      "points": [
+        {
+          "period": "2008",
+          "value": 18493.0
+        },
+        {
+          "period": "2009",
+          "value": 19431.0
+        },
+        {
+          "period": "2010",
+          "value": 19407.0
+        },
+        {
+          "period": "2011",
+          "value": 18838.0
+        },
+        {
+          "period": "2012",
+          "value": 18298.0
+        },
+        {
+          "period": "2013",
+          "value": 17630.0
+        },
+        {
+          "period": "2014",
+          "value": 17537.0
+        },
+        {
+          "period": "2015",
+          "value": 17435.0
+        },
+        {
+          "period": "2016",
+          "value": 17838.0
+        },
+        {
+          "period": "2017",
+          "value": 18831.0
+        },
+        {
+          "period": "2018",
+          "value": 19533.0
+        },
+        {
+          "period": "2019",
+          "value": 19550.0
+        },
+        {
+          "period": "2020",
+          "value": 20462.0
+        },
+        {
+          "period": "2021",
+          "value": 20416.0
+        },
+        {
+          "period": "2022",
+          "value": 21873.0
+        },
+        {
+          "period": "2023",
+          "value": 23300.0
+        },
+        {
+          "period": "2024",
+          "value": 24278.0
+        },
+        {
+          "period": "2025",
+          "value": 25724.0
+        }
+      ]
+    },
+    {
+      "id": "renta-persona-e45-64",
+      "title": "Renta neta media por persona; de 45 a 64 años; España",
+      "unit": "euros al año",
+      "source": {
+        "title": "Encuesta de Condiciones de Vida: renta por persona y unidad de consumo por edad y sexo (tabla 9942)",
+        "publisher": "Instituto Nacional de Estadística (INE)",
+        "url": "https://www.ine.es/jaxiT3/Tabla.htm?t=9942"
+      },
+      "fetchedAt": "2026-12-22",
+      "confidence": "alta",
+      "naturaleza": "observado",
+      "notes": "Renta media por unidad de consumo del hogar (escala OCDE modificada) asignada a cada persona; las cifras «con alquiler imputado» añaden el alquiler que se pagaría por la vivienda propia o cedida. Serie ECV3743 del INE: «Ambos sexos. De 45 a 64 años. Total Nacional. Renta neta media por persona. Base 2013.». El año es el de la encuesta; la renta, la del año anterior. Descargado el 2026-12-22 de https://servicios.ine.es/wstempus/js/ES/DATOS_TABLA/9942?nult=40 (copia en data-raw/rt8/ine-ecv-9942.json, SHA-256 48c34db59896ad865332248cd44a53f2b881216c6af25c0bf7ee37b8bc96d68b).",
+      "points": [
+        {
+          "period": "2008",
+          "value": 12413.0
+        },
+        {
+          "period": "2009",
+          "value": 12906.0
+        },
+        {
+          "period": "2010",
+          "value": 13047.0
+        },
+        {
+          "period": "2011",
+          "value": 12374.0
+        },
+        {
+          "period": "2012",
+          "value": 12270.0
+        },
+        {
+          "period": "2013",
+          "value": 11921.0
+        },
+        {
+          "period": "2014",
+          "value": 11626.0
+        },
+        {
+          "period": "2015",
+          "value": 11591.0
+        },
+        {
+          "period": "2016",
+          "value": 11931.0
+        },
+        {
+          "period": "2017",
+          "value": 12311.0
+        },
+        {
+          "period": "2018",
+          "value": 12550.0
+        },
+        {
+          "period": "2019",
+          "value": 12988.0
+        },
+        {
+          "period": "2020",
+          "value": 13626.0
+        },
+        {
+          "period": "2021",
+          "value": 13373.0
+        },
+        {
+          "period": "2022",
+          "value": 14225.0
+        },
+        {
+          "period": "2023",
+          "value": 15251.0
+        },
+        {
+          "period": "2024",
+          "value": 15876.0
+        },
+        {
+          "period": "2025",
+          "value": 16652.0
+        }
+      ]
+    },
+    {
+      "id": "renta-uc-e45-64",
+      "title": "Renta media por unidad de consumo; de 45 a 64 años; España",
+      "unit": "euros al año",
+      "source": {
+        "title": "Encuesta de Condiciones de Vida: renta por persona y unidad de consumo por edad y sexo (tabla 9942)",
+        "publisher": "Instituto Nacional de Estadística (INE)",
+        "url": "https://www.ine.es/jaxiT3/Tabla.htm?t=9942"
+      },
+      "fetchedAt": "2026-12-22",
+      "confidence": "alta",
+      "naturaleza": "observado",
+      "notes": "Renta media por unidad de consumo del hogar (escala OCDE modificada) asignada a cada persona; las cifras «con alquiler imputado» añaden el alquiler que se pagaría por la vivienda propia o cedida. Serie ECV3742 del INE: «Ambos sexos. De 45 a 64 años. Total Nacional. Renta media por unidad de consumo. Base 2013.». El año es el de la encuesta; la renta, la del año anterior. Descargado el 2026-12-22 de https://servicios.ine.es/wstempus/js/ES/DATOS_TABLA/9942?nult=40 (copia en data-raw/rt8/ine-ecv-9942.json, SHA-256 48c34db59896ad865332248cd44a53f2b881216c6af25c0bf7ee37b8bc96d68b).",
+      "points": [
+        {
+          "period": "2008",
+          "value": 18186.0
+        },
+        {
+          "period": "2009",
+          "value": 18847.0
+        },
+        {
+          "period": "2010",
+          "value": 18934.0
+        },
+        {
+          "period": "2011",
+          "value": 17943.0
+        },
+        {
+          "period": "2012",
+          "value": 17699.0
+        },
+        {
+          "period": "2013",
+          "value": 17133.0
+        },
+        {
+          "period": "2014",
+          "value": 16659.0
+        },
+        {
+          "period": "2015",
+          "value": 16623.0
+        },
+        {
+          "period": "2016",
+          "value": 17090.0
+        },
+        {
+          "period": "2017",
+          "value": 17659.0
+        },
+        {
+          "period": "2018",
+          "value": 18040.0
+        },
+        {
+          "period": "2019",
+          "value": 18668.0
+        },
+        {
+          "period": "2020",
+          "value": 19522.0
+        },
+        {
+          "period": "2021",
+          "value": 19272.0
+        },
+        {
+          "period": "2022",
+          "value": 20502.0
+        },
+        {
+          "period": "2023",
+          "value": 21943.0
+        },
+        {
+          "period": "2024",
+          "value": 22947.0
+        },
+        {
+          "period": "2025",
+          "value": 24029.0
+        }
+      ]
+    },
+    {
+      "id": "renta-persona-alquiler-e45-64",
+      "title": "Renta media por persona, con alquiler imputado; de 45 a 64 años; España",
+      "unit": "euros al año",
+      "source": {
+        "title": "Encuesta de Condiciones de Vida: renta por persona y unidad de consumo por edad y sexo (tabla 9942)",
+        "publisher": "Instituto Nacional de Estadística (INE)",
+        "url": "https://www.ine.es/jaxiT3/Tabla.htm?t=9942"
+      },
+      "fetchedAt": "2026-12-22",
+      "confidence": "alta",
+      "naturaleza": "observado",
+      "notes": "Renta media por unidad de consumo del hogar (escala OCDE modificada) asignada a cada persona; las cifras «con alquiler imputado» añaden el alquiler que se pagaría por la vivienda propia o cedida. Serie ECV3741 del INE: «Ambos sexos. De 45 a 64 años. Total Nacional. Renta media por persona (con alquiler imputado). Base 2013.». El año es el de la encuesta; la renta, la del año anterior. Descargado el 2026-12-22 de https://servicios.ine.es/wstempus/js/ES/DATOS_TABLA/9942?nult=40 (copia en data-raw/rt8/ine-ecv-9942.json, SHA-256 48c34db59896ad865332248cd44a53f2b881216c6af25c0bf7ee37b8bc96d68b).",
+      "points": [
+        {
+          "period": "2008",
+          "value": 14171.0
+        },
+        {
+          "period": "2009",
+          "value": 14644.0
+        },
+        {
+          "period": "2010",
+          "value": 14938.0
+        },
+        {
+          "period": "2011",
+          "value": 14228.0
+        },
+        {
+          "period": "2012",
+          "value": 14028.0
+        },
+        {
+          "period": "2013",
+          "value": 13610.0
+        },
+        {
+          "period": "2014",
+          "value": 13459.0
+        },
+        {
+          "period": "2015",
+          "value": 13327.0
+        },
+        {
+          "period": "2016",
+          "value": 13752.0
+        },
+        {
+          "period": "2017",
+          "value": 14244.0
+        },
+        {
+          "period": "2018",
+          "value": 14547.0
+        },
+        {
+          "period": "2019",
+          "value": 15006.0
+        },
+        {
+          "period": "2020",
+          "value": 15727.0
+        },
+        {
+          "period": "2021",
+          "value": 15522.0
+        },
+        {
+          "period": "2022",
+          "value": 16439.0
+        },
+        {
+          "period": "2023",
+          "value": 17475.0
+        },
+        {
+          "period": "2024",
+          "value": 18105.0
+        },
+        {
+          "period": "2025",
+          "value": 19054.0
+        }
+      ]
+    },
+    {
+      "id": "renta-uc-alquiler-e45-64",
+      "title": "Renta media por unidad de consumo, con alquiler imputado; de 45 a 64 años; España",
+      "unit": "euros al año",
+      "source": {
+        "title": "Encuesta de Condiciones de Vida: renta por persona y unidad de consumo por edad y sexo (tabla 9942)",
+        "publisher": "Instituto Nacional de Estadística (INE)",
+        "url": "https://www.ine.es/jaxiT3/Tabla.htm?t=9942"
+      },
+      "fetchedAt": "2026-12-22",
+      "confidence": "alta",
+      "naturaleza": "observado",
+      "notes": "Renta media por unidad de consumo del hogar (escala OCDE modificada) asignada a cada persona; las cifras «con alquiler imputado» añaden el alquiler que se pagaría por la vivienda propia o cedida. Serie ECV3740 del INE: «Ambos sexos. De 45 a 64 años. Total Nacional. Renta media por unidad de consumo (con alquiler imputado). Base 2013.». El año es el de la encuesta; la renta, la del año anterior. Descargado el 2026-12-22 de https://servicios.ine.es/wstempus/js/ES/DATOS_TABLA/9942?nult=40 (copia en data-raw/rt8/ine-ecv-9942.json, SHA-256 48c34db59896ad865332248cd44a53f2b881216c6af25c0bf7ee37b8bc96d68b).",
+      "points": [
+        {
+          "period": "2008",
+          "value": 20643.0
+        },
+        {
+          "period": "2009",
+          "value": 21260.0
+        },
+        {
+          "period": "2010",
+          "value": 21547.0
+        },
+        {
+          "period": "2011",
+          "value": 20510.0
+        },
+        {
+          "period": "2012",
+          "value": 20120.0
+        },
+        {
+          "period": "2013",
+          "value": 19455.0
+        },
+        {
+          "period": "2014",
+          "value": 19168.0
+        },
+        {
+          "period": "2015",
+          "value": 19009.0
+        },
+        {
+          "period": "2016",
+          "value": 19585.0
+        },
+        {
+          "period": "2017",
+          "value": 20319.0
+        },
+        {
+          "period": "2018",
+          "value": 20791.0
+        },
+        {
+          "period": "2019",
+          "value": 21446.0
+        },
+        {
+          "period": "2020",
+          "value": 22399.0
+        },
+        {
+          "period": "2021",
+          "value": 22224.0
+        },
+        {
+          "period": "2022",
+          "value": 23548.0
+        },
+        {
+          "period": "2023",
+          "value": 24991.0
+        },
+        {
+          "period": "2024",
+          "value": 25997.0
+        },
+        {
+          "period": "2025",
+          "value": 27312.0
+        }
+      ]
+    },
+    {
+      "id": "renta-persona-ge65",
+      "title": "Renta neta media por persona; 65 y más años; España",
+      "unit": "euros al año",
+      "source": {
+        "title": "Encuesta de Condiciones de Vida: renta por persona y unidad de consumo por edad y sexo (tabla 9942)",
+        "publisher": "Instituto Nacional de Estadística (INE)",
+        "url": "https://www.ine.es/jaxiT3/Tabla.htm?t=9942"
+      },
+      "fetchedAt": "2026-12-22",
+      "confidence": "alta",
+      "naturaleza": "observado",
+      "notes": "Renta media por unidad de consumo del hogar (escala OCDE modificada) asignada a cada persona; las cifras «con alquiler imputado» añaden el alquiler que se pagaría por la vivienda propia o cedida. Serie ECV3755 del INE: «Ambos sexos. 65 y más años. Total Nacional. Renta neta media por persona. Base 2013.». El año es el de la encuesta; la renta, la del año anterior. Descargado el 2026-12-22 de https://servicios.ine.es/wstempus/js/ES/DATOS_TABLA/9942?nult=40 (copia en data-raw/rt8/ine-ecv-9942.json, SHA-256 48c34db59896ad865332248cd44a53f2b881216c6af25c0bf7ee37b8bc96d68b).",
+      "points": [
+        {
+          "period": "2008",
+          "value": 10893.0
+        },
+        {
+          "period": "2009",
+          "value": 11685.0
+        },
+        {
+          "period": "2010",
+          "value": 11783.0
+        },
+        {
+          "period": "2011",
+          "value": 11463.0
+        },
+        {
+          "period": "2012",
+          "value": 11867.0
+        },
+        {
+          "period": "2013",
+          "value": 11960.0
+        },
+        {
+          "period": "2014",
+          "value": 12183.0
+        },
+        {
+          "period": "2015",
+          "value": 12206.0
+        },
+        {
+          "period": "2016",
+          "value": 12416.0
+        },
+        {
+          "period": "2017",
+          "value": 12528.0
+        },
+        {
+          "period": "2018",
+          "value": 12758.0
+        },
+        {
+          "period": "2019",
+          "value": 13315.0
+        },
+        {
+          "period": "2020",
+          "value": 14132.0
+        },
+        {
+          "period": "2021",
+          "value": 14426.0
+        },
+        {
+          "period": "2022",
+          "value": 14762.0
+        },
+        {
+          "period": "2023",
+          "value": 16185.0
+        },
+        {
+          "period": "2024",
+          "value": 17208.0
+        },
+        {
+          "period": "2025",
+          "value": 18181.0
+        }
+      ]
+    },
+    {
+      "id": "renta-uc-ge65",
+      "title": "Renta media por unidad de consumo; 65 y más años; España",
+      "unit": "euros al año",
+      "source": {
+        "title": "Encuesta de Condiciones de Vida: renta por persona y unidad de consumo por edad y sexo (tabla 9942)",
+        "publisher": "Instituto Nacional de Estadística (INE)",
+        "url": "https://www.ine.es/jaxiT3/Tabla.htm?t=9942"
+      },
+      "fetchedAt": "2026-12-22",
+      "confidence": "alta",
+      "naturaleza": "observado",
+      "notes": "Renta media por unidad de consumo del hogar (escala OCDE modificada) asignada a cada persona; las cifras «con alquiler imputado» añaden el alquiler que se pagaría por la vivienda propia o cedida. Serie ECV3754 del INE: «Ambos sexos. 65 y más años. Total Nacional. Renta media por unidad de consumo. Base 2013.». El año es el de la encuesta; la renta, la del año anterior. Descargado el 2026-12-22 de https://servicios.ine.es/wstempus/js/ES/DATOS_TABLA/9942?nult=40 (copia en data-raw/rt8/ine-ecv-9942.json, SHA-256 48c34db59896ad865332248cd44a53f2b881216c6af25c0bf7ee37b8bc96d68b).",
+      "points": [
+        {
+          "period": "2008",
+          "value": 14387.0
+        },
+        {
+          "period": "2009",
+          "value": 15390.0
+        },
+        {
+          "period": "2010",
+          "value": 15566.0
+        },
+        {
+          "period": "2011",
+          "value": 15053.0
+        },
+        {
+          "period": "2012",
+          "value": 15549.0
+        },
+        {
+          "period": "2013",
+          "value": 15574.0
+        },
+        {
+          "period": "2014",
+          "value": 15809.0
+        },
+        {
+          "period": "2015",
+          "value": 15774.0
+        },
+        {
+          "period": "2016",
+          "value": 16041.0
+        },
+        {
+          "period": "2017",
+          "value": 16197.0
+        },
+        {
+          "period": "2018",
+          "value": 16516.0
+        },
+        {
+          "period": "2019",
+          "value": 17233.0
+        },
+        {
+          "period": "2020",
+          "value": 18304.0
+        },
+        {
+          "period": "2021",
+          "value": 18685.0
+        },
+        {
+          "period": "2022",
+          "value": 19009.0
+        },
+        {
+          "period": "2023",
+          "value": 20938.0
+        },
+        {
+          "period": "2024",
+          "value": 22464.0
+        },
+        {
+          "period": "2025",
+          "value": 23806.0
+        }
+      ]
+    },
+    {
+      "id": "renta-persona-alquiler-ge65",
+      "title": "Renta media por persona, con alquiler imputado; 65 y más años; España",
+      "unit": "euros al año",
+      "source": {
+        "title": "Encuesta de Condiciones de Vida: renta por persona y unidad de consumo por edad y sexo (tabla 9942)",
+        "publisher": "Instituto Nacional de Estadística (INE)",
+        "url": "https://www.ine.es/jaxiT3/Tabla.htm?t=9942"
+      },
+      "fetchedAt": "2026-12-22",
+      "confidence": "alta",
+      "naturaleza": "observado",
+      "notes": "Renta media por unidad de consumo del hogar (escala OCDE modificada) asignada a cada persona; las cifras «con alquiler imputado» añaden el alquiler que se pagaría por la vivienda propia o cedida. Serie ECV3753 del INE: «Ambos sexos. 65 y más años. Total Nacional. Renta media por persona (con alquiler imputado). Base 2013.». El año es el de la encuesta; la renta, la del año anterior. Descargado el 2026-12-22 de https://servicios.ine.es/wstempus/js/ES/DATOS_TABLA/9942?nult=40 (copia en data-raw/rt8/ine-ecv-9942.json, SHA-256 48c34db59896ad865332248cd44a53f2b881216c6af25c0bf7ee37b8bc96d68b).",
+      "points": [
+        {
+          "period": "2008",
+          "value": 13546.0
+        },
+        {
+          "period": "2009",
+          "value": 14280.0
+        },
+        {
+          "period": "2010",
+          "value": 14539.0
+        },
+        {
+          "period": "2011",
+          "value": 14098.0
+        },
+        {
+          "period": "2012",
+          "value": 14470.0
+        },
+        {
+          "period": "2013",
+          "value": 14378.0
+        },
+        {
+          "period": "2014",
+          "value": 15012.0
+        },
+        {
+          "period": "2015",
+          "value": 14798.0
+        },
+        {
+          "period": "2016",
+          "value": 15098.0
+        },
+        {
+          "period": "2017",
+          "value": 15370.0
+        },
+        {
+          "period": "2018",
+          "value": 15619.0
+        },
+        {
+          "period": "2019",
+          "value": 16339.0
+        },
+        {
+          "period": "2020",
+          "value": 17099.0
+        },
+        {
+          "period": "2021",
+          "value": 17544.0
+        },
+        {
+          "period": "2022",
+          "value": 18046.0
+        },
+        {
+          "period": "2023",
+          "value": 19639.0
+        },
+        {
+          "period": "2024",
+          "value": 20782.0
+        },
+        {
+          "period": "2025",
+          "value": 22062.0
+        }
+      ]
+    },
+    {
+      "id": "renta-uc-alquiler-ge65",
+      "title": "Renta media por unidad de consumo, con alquiler imputado; 65 y más años; España",
+      "unit": "euros al año",
+      "source": {
+        "title": "Encuesta de Condiciones de Vida: renta por persona y unidad de consumo por edad y sexo (tabla 9942)",
+        "publisher": "Instituto Nacional de Estadística (INE)",
+        "url": "https://www.ine.es/jaxiT3/Tabla.htm?t=9942"
+      },
+      "fetchedAt": "2026-12-22",
+      "confidence": "alta",
+      "naturaleza": "observado",
+      "notes": "Renta media por unidad de consumo del hogar (escala OCDE modificada) asignada a cada persona; las cifras «con alquiler imputado» añaden el alquiler que se pagaría por la vivienda propia o cedida. Serie ECV3752 del INE: «Ambos sexos. 65 y más años. Total Nacional. Renta media por unidad de consumo (con alquiler imputado). Base 2013.». El año es el de la encuesta; la renta, la del año anterior. Descargado el 2026-12-22 de https://servicios.ine.es/wstempus/js/ES/DATOS_TABLA/9942?nult=40 (copia en data-raw/rt8/ine-ecv-9942.json, SHA-256 48c34db59896ad865332248cd44a53f2b881216c6af25c0bf7ee37b8bc96d68b).",
+      "points": [
+        {
+          "period": "2008",
+          "value": 17657.0
+        },
+        {
+          "period": "2009",
+          "value": 18591.0
+        },
+        {
+          "period": "2010",
+          "value": 18980.0
+        },
+        {
+          "period": "2011",
+          "value": 18325.0
+        },
+        {
+          "period": "2012",
+          "value": 18764.0
+        },
+        {
+          "period": "2013",
+          "value": 18556.0
+        },
+        {
+          "period": "2014",
+          "value": 19278.0
+        },
+        {
+          "period": "2015",
+          "value": 18952.0
+        },
+        {
+          "period": "2016",
+          "value": 19322.0
+        },
+        {
+          "period": "2017",
+          "value": 19677.0
+        },
+        {
+          "period": "2018",
+          "value": 20012.0
+        },
+        {
+          "period": "2019",
+          "value": 20941.0
+        },
+        {
+          "period": "2020",
+          "value": 21961.0
+        },
+        {
+          "period": "2021",
+          "value": 22518.0
+        },
+        {
+          "period": "2022",
+          "value": 23023.0
+        },
+        {
+          "period": "2023",
+          "value": 25178.0
+        },
+        {
+          "period": "2024",
+          "value": 26871.0
+        },
+        {
+          "period": "2025",
+          "value": 28591.0
+        }
+      ]
+    },
+    {
+      "id": "renta-persona-menos18",
+      "title": "Renta neta media por persona; menos de 18 años; España",
+      "unit": "euros al año",
+      "source": {
+        "title": "Encuesta de Condiciones de Vida: renta por persona y unidad de consumo por edad y sexo (tabla 9942)",
+        "publisher": "Instituto Nacional de Estadística (INE)",
+        "url": "https://www.ine.es/jaxiT3/Tabla.htm?t=9942"
+      },
+      "fetchedAt": "2026-12-22",
+      "confidence": "alta",
+      "naturaleza": "observado",
+      "notes": "Renta media por unidad de consumo del hogar (escala OCDE modificada) asignada a cada persona; las cifras «con alquiler imputado» añaden el alquiler que se pagaría por la vivienda propia o cedida. Serie ECV5518 del INE: «Ambos sexos. Menos de 18 años. Total Nacional. Renta neta media por persona. Base 2013.». El año es el de la encuesta; la renta, la del año anterior. Descargado el 2026-12-22 de https://servicios.ine.es/wstempus/js/ES/DATOS_TABLA/9942?nult=40 (copia en data-raw/rt8/ine-ecv-9942.json, SHA-256 48c34db59896ad865332248cd44a53f2b881216c6af25c0bf7ee37b8bc96d68b).",
+      "points": [
+        {
+          "period": "2008",
+          "value": 8024.0
+        },
+        {
+          "period": "2009",
+          "value": 8468.0
+        },
+        {
+          "period": "2010",
+          "value": 8354.0
+        },
+        {
+          "period": "2011",
+          "value": 8259.0
+        },
+        {
+          "period": "2012",
+          "value": 8155.0
+        },
+        {
+          "period": "2013",
+          "value": 7710.0
+        },
+        {
+          "period": "2014",
+          "value": 7702.0
+        },
+        {
+          "period": "2015",
+          "value": 7824.0
+        },
+        {
+          "period": "2016",
+          "value": 8153.0
+        },
+        {
+          "period": "2017",
+          "value": 8479.0
+        },
+        {
+          "period": "2018",
+          "value": 8909.0
+        },
+        {
+          "period": "2019",
+          "value": 8944.0
+        },
+        {
+          "period": "2020",
+          "value": 9110.0
+        },
+        {
+          "period": "2021",
+          "value": 9120.0
+        },
+        {
+          "period": "2022",
+          "value": 9666.0
+        },
+        {
+          "period": "2023",
+          "value": 10258.0
+        },
+        {
+          "period": "2024",
+          "value": 10507.0
+        },
+        {
+          "period": "2025",
+          "value": 11220.0
+        }
+      ]
+    },
+    {
+      "id": "renta-uc-menos18",
+      "title": "Renta media por unidad de consumo; menos de 18 años; España",
+      "unit": "euros al año",
+      "source": {
+        "title": "Encuesta de Condiciones de Vida: renta por persona y unidad de consumo por edad y sexo (tabla 9942)",
+        "publisher": "Instituto Nacional de Estadística (INE)",
+        "url": "https://www.ine.es/jaxiT3/Tabla.htm?t=9942"
+      },
+      "fetchedAt": "2026-12-22",
+      "confidence": "alta",
+      "naturaleza": "observado",
+      "notes": "Renta media por unidad de consumo del hogar (escala OCDE modificada) asignada a cada persona; las cifras «con alquiler imputado» añaden el alquiler que se pagaría por la vivienda propia o cedida. Serie ECV5517 del INE: «Ambos sexos. Menos de 18 años. Total Nacional. Renta media por unidad de consumo. Base 2013.». El año es el de la encuesta; la renta, la del año anterior. Descargado el 2026-12-22 de https://servicios.ine.es/wstempus/js/ES/DATOS_TABLA/9942?nult=40 (copia en data-raw/rt8/ine-ecv-9942.json, SHA-256 48c34db59896ad865332248cd44a53f2b881216c6af25c0bf7ee37b8bc96d68b).",
+      "points": [
+        {
+          "period": "2008",
+          "value": 14358.0
+        },
+        {
+          "period": "2009",
+          "value": 15200.0
+        },
+        {
+          "period": "2010",
+          "value": 14959.0
+        },
+        {
+          "period": "2011",
+          "value": 14807.0
+        },
+        {
+          "period": "2012",
+          "value": 14647.0
+        },
+        {
+          "period": "2013",
+          "value": 13798.0
+        },
+        {
+          "period": "2014",
+          "value": 13791.0
+        },
+        {
+          "period": "2015",
+          "value": 13991.0
+        },
+        {
+          "period": "2016",
+          "value": 14572.0
+        },
+        {
+          "period": "2017",
+          "value": 15112.0
+        },
+        {
+          "period": "2018",
+          "value": 15948.0
+        },
+        {
+          "period": "2019",
+          "value": 15997.0
+        },
+        {
+          "period": "2020",
+          "value": 16299.0
+        },
+        {
+          "period": "2021",
+          "value": 16356.0
+        },
+        {
+          "period": "2022",
+          "value": 17350.0
+        },
+        {
+          "period": "2023",
+          "value": 18362.0
+        },
+        {
+          "period": "2024",
+          "value": 18876.0
+        },
+        {
+          "period": "2025",
+          "value": 20149.0
+        }
+      ]
+    },
+    {
+      "id": "renta-persona-alquiler-menos18",
+      "title": "Renta media por persona, con alquiler imputado; menos de 18 años; España",
+      "unit": "euros al año",
+      "source": {
+        "title": "Encuesta de Condiciones de Vida: renta por persona y unidad de consumo por edad y sexo (tabla 9942)",
+        "publisher": "Instituto Nacional de Estadística (INE)",
+        "url": "https://www.ine.es/jaxiT3/Tabla.htm?t=9942"
+      },
+      "fetchedAt": "2026-12-22",
+      "confidence": "alta",
+      "naturaleza": "observado",
+      "notes": "Renta media por unidad de consumo del hogar (escala OCDE modificada) asignada a cada persona; las cifras «con alquiler imputado» añaden el alquiler que se pagaría por la vivienda propia o cedida. Serie ECV5516 del INE: «Ambos sexos. Menos de 18 años. Total Nacional. Renta media por persona (con alquiler imputado). Base 2013.». El año es el de la encuesta; la renta, la del año anterior. Descargado el 2026-12-22 de https://servicios.ine.es/wstempus/js/ES/DATOS_TABLA/9942?nult=40 (copia en data-raw/rt8/ine-ecv-9942.json, SHA-256 48c34db59896ad865332248cd44a53f2b881216c6af25c0bf7ee37b8bc96d68b).",
+      "points": [
+        {
+          "period": "2008",
+          "value": 8899.0
+        },
+        {
+          "period": "2009",
+          "value": 9307.0
+        },
+        {
+          "period": "2010",
+          "value": 9327.0
+        },
+        {
+          "period": "2011",
+          "value": 9258.0
+        },
+        {
+          "period": "2012",
+          "value": 9034.0
+        },
+        {
+          "period": "2013",
+          "value": 8581.0
+        },
+        {
+          "period": "2014",
+          "value": 8641.0
+        },
+        {
+          "period": "2015",
+          "value": 8763.0
+        },
+        {
+          "period": "2016",
+          "value": 9134.0
+        },
+        {
+          "period": "2017",
+          "value": 9552.0
+        },
+        {
+          "period": "2018",
+          "value": 10037.0
+        },
+        {
+          "period": "2019",
+          "value": 10092.0
+        },
+        {
+          "period": "2020",
+          "value": 10284.0
+        },
+        {
+          "period": "2021",
+          "value": 10304.0
+        },
+        {
+          "period": "2022",
+          "value": 10909.0
+        },
+        {
+          "period": "2023",
+          "value": 11432.0
+        },
+        {
+          "period": "2024",
+          "value": 11614.0
+        },
+        {
+          "period": "2025",
+          "value": 12447.0
+        }
+      ]
+    },
+    {
+      "id": "renta-uc-alquiler-menos18",
+      "title": "Renta media por unidad de consumo, con alquiler imputado; menos de 18 años; España",
+      "unit": "euros al año",
+      "source": {
+        "title": "Encuesta de Condiciones de Vida: renta por persona y unidad de consumo por edad y sexo (tabla 9942)",
+        "publisher": "Instituto Nacional de Estadística (INE)",
+        "url": "https://www.ine.es/jaxiT3/Tabla.htm?t=9942"
+      },
+      "fetchedAt": "2026-12-22",
+      "confidence": "alta",
+      "naturaleza": "observado",
+      "notes": "Renta media por unidad de consumo del hogar (escala OCDE modificada) asignada a cada persona; las cifras «con alquiler imputado» añaden el alquiler que se pagaría por la vivienda propia o cedida. Serie ECV5515 del INE: «Ambos sexos. Menos de 18 años. Total Nacional. Renta media por unidad de consumo (con alquiler imputado). Base 2013.». El año es el de la encuesta; la renta, la del año anterior. Descargado el 2026-12-22 de https://servicios.ine.es/wstempus/js/ES/DATOS_TABLA/9942?nult=40 (copia en data-raw/rt8/ine-ecv-9942.json, SHA-256 48c34db59896ad865332248cd44a53f2b881216c6af25c0bf7ee37b8bc96d68b).",
+      "points": [
+        {
+          "period": "2008",
+          "value": 15911.0
+        },
+        {
+          "period": "2009",
+          "value": 16690.0
+        },
+        {
+          "period": "2010",
+          "value": 16687.0
+        },
+        {
+          "period": "2011",
+          "value": 16580.0
+        },
+        {
+          "period": "2012",
+          "value": 16209.0
+        },
+        {
+          "period": "2013",
+          "value": 15339.0
+        },
+        {
+          "period": "2014",
+          "value": 15451.0
+        },
+        {
+          "period": "2015",
+          "value": 15652.0
+        },
+        {
+          "period": "2016",
+          "value": 16308.0
+        },
+        {
+          "period": "2017",
+          "value": 17006.0
+        },
+        {
+          "period": "2018",
+          "value": 17945.0
+        },
+        {
+          "period": "2019",
+          "value": 18033.0
+        },
+        {
+          "period": "2020",
+          "value": 18384.0
+        },
+        {
+          "period": "2021",
+          "value": 18458.0
+        },
+        {
+          "period": "2022",
+          "value": 19561.0
+        },
+        {
+          "period": "2023",
+          "value": 20441.0
+        },
+        {
+          "period": "2024",
+          "value": 20840.0
+        },
+        {
+          "period": "2025",
+          "value": 22328.0
+        }
+      ]
+    },
+    {
+      "id": "renta-persona-e18-64",
+      "title": "Renta neta media por persona; de 18 a 64 años; España",
+      "unit": "euros al año",
+      "source": {
+        "title": "Encuesta de Condiciones de Vida: renta por persona y unidad de consumo por edad y sexo (tabla 9942)",
+        "publisher": "Instituto Nacional de Estadística (INE)",
+        "url": "https://www.ine.es/jaxiT3/Tabla.htm?t=9942"
+      },
+      "fetchedAt": "2026-12-22",
+      "confidence": "alta",
+      "naturaleza": "observado",
+      "notes": "Renta media por unidad de consumo del hogar (escala OCDE modificada) asignada a cada persona; las cifras «con alquiler imputado» añaden el alquiler que se pagaría por la vivienda propia o cedida. Serie ECV5514 del INE: «Ambos sexos. De 18 a 64 años. Total Nacional. Renta neta media por persona. Base 2013.». El año es el de la encuesta; la renta, la del año anterior. Descargado el 2026-12-22 de https://servicios.ine.es/wstempus/js/ES/DATOS_TABLA/9942?nult=40 (copia en data-raw/rt8/ine-ecv-9942.json, SHA-256 48c34db59896ad865332248cd44a53f2b881216c6af25c0bf7ee37b8bc96d68b).",
+      "points": [
+        {
+          "period": "2008",
+          "value": 11428.0
+        },
+        {
+          "period": "2009",
+          "value": 12002.0
+        },
+        {
+          "period": "2010",
+          "value": 11964.0
+        },
+        {
+          "period": "2011",
+          "value": 11415.0
+        },
+        {
+          "period": "2012",
+          "value": 11252.0
+        },
+        {
+          "period": "2013",
+          "value": 10942.0
+        },
+        {
+          "period": "2014",
+          "value": 10660.0
+        },
+        {
+          "period": "2015",
+          "value": 10650.0
+        },
+        {
+          "period": "2016",
+          "value": 10948.0
+        },
+        {
+          "period": "2017",
+          "value": 11390.0
+        },
+        {
+          "period": "2018",
+          "value": 11727.0
+        },
+        {
+          "period": "2019",
+          "value": 11961.0
+        },
+        {
+          "period": "2020",
+          "value": 12624.0
+        },
+        {
+          "period": "2021",
+          "value": 12487.0
+        },
+        {
+          "period": "2022",
+          "value": 13377.0
+        },
+        {
+          "period": "2023",
+          "value": 14448.0
+        },
+        {
+          "period": "2024",
+          "value": 15161.0
+        },
+        {
+          "period": "2025",
+          "value": 15905.0
+        }
+      ]
+    },
+    {
+      "id": "renta-uc-e18-64",
+      "title": "Renta media por unidad de consumo; de 18 a 64 años; España",
+      "unit": "euros al año",
+      "source": {
+        "title": "Encuesta de Condiciones de Vida: renta por persona y unidad de consumo por edad y sexo (tabla 9942)",
+        "publisher": "Instituto Nacional de Estadística (INE)",
+        "url": "https://www.ine.es/jaxiT3/Tabla.htm?t=9942"
+      },
+      "fetchedAt": "2026-12-22",
+      "confidence": "alta",
+      "naturaleza": "observado",
+      "notes": "Renta media por unidad de consumo del hogar (escala OCDE modificada) asignada a cada persona; las cifras «con alquiler imputado» añaden el alquiler que se pagaría por la vivienda propia o cedida. Serie ECV5513 del INE: «Ambos sexos. De 18 a 64 años. Total Nacional. Renta media por unidad de consumo. Base 2013.». El año es el de la encuesta; la renta, la del año anterior. Descargado el 2026-12-22 de https://servicios.ine.es/wstempus/js/ES/DATOS_TABLA/9942?nult=40 (copia en data-raw/rt8/ine-ecv-9942.json, SHA-256 48c34db59896ad865332248cd44a53f2b881216c6af25c0bf7ee37b8bc96d68b).",
+      "points": [
+        {
+          "period": "2008",
+          "value": 17120.0
+        },
+        {
+          "period": "2009",
+          "value": 17949.0
+        },
+        {
+          "period": "2010",
+          "value": 17802.0
+        },
+        {
+          "period": "2011",
+          "value": 16997.0
+        },
+        {
+          "period": "2012",
+          "value": 16678.0
+        },
+        {
+          "period": "2013",
+          "value": 16167.0
+        },
+        {
+          "period": "2014",
+          "value": 15752.0
+        },
+        {
+          "period": "2015",
+          "value": 15706.0
+        },
+        {
+          "period": "2016",
+          "value": 16149.0
+        },
+        {
+          "period": "2017",
+          "value": 16814.0
+        },
+        {
+          "period": "2018",
+          "value": 17344.0
+        },
+        {
+          "period": "2019",
+          "value": 17666.0
+        },
+        {
+          "period": "2020",
+          "value": 18565.0
+        },
+        {
+          "period": "2021",
+          "value": 18411.0
+        },
+        {
+          "period": "2022",
+          "value": 19703.0
+        },
+        {
+          "period": "2023",
+          "value": 21214.0
+        },
+        {
+          "period": "2024",
+          "value": 22286.0
+        },
+        {
+          "period": "2025",
+          "value": 23372.0
+        }
+      ]
+    },
+    {
+      "id": "renta-persona-alquiler-e18-64",
+      "title": "Renta media por persona, con alquiler imputado; de 18 a 64 años; España",
+      "unit": "euros al año",
+      "source": {
+        "title": "Encuesta de Condiciones de Vida: renta por persona y unidad de consumo por edad y sexo (tabla 9942)",
+        "publisher": "Instituto Nacional de Estadística (INE)",
+        "url": "https://www.ine.es/jaxiT3/Tabla.htm?t=9942"
+      },
+      "fetchedAt": "2026-12-22",
+      "confidence": "alta",
+      "naturaleza": "observado",
+      "notes": "Renta media por unidad de consumo del hogar (escala OCDE modificada) asignada a cada persona; las cifras «con alquiler imputado» añaden el alquiler que se pagaría por la vivienda propia o cedida. Serie ECV5512 del INE: «Ambos sexos. De 18 a 64 años. Total Nacional. Renta media por persona (con alquiler imputado). Base 2013.». El año es el de la encuesta; la renta, la del año anterior. Descargado el 2026-12-22 de https://servicios.ine.es/wstempus/js/ES/DATOS_TABLA/9942?nult=40 (copia en data-raw/rt8/ine-ecv-9942.json, SHA-256 48c34db59896ad865332248cd44a53f2b881216c6af25c0bf7ee37b8bc96d68b).",
+      "points": [
+        {
+          "period": "2008",
+          "value": 12815.0
+        },
+        {
+          "period": "2009",
+          "value": 13370.0
+        },
+        {
+          "period": "2010",
+          "value": 13522.0
+        },
+        {
+          "period": "2011",
+          "value": 12955.0
+        },
+        {
+          "period": "2012",
+          "value": 12687.0
+        },
+        {
+          "period": "2013",
+          "value": 12321.0
+        },
+        {
+          "period": "2014",
+          "value": 12155.0
+        },
+        {
+          "period": "2015",
+          "value": 12115.0
+        },
+        {
+          "period": "2016",
+          "value": 12475.0
+        },
+        {
+          "period": "2017",
+          "value": 13041.0
+        },
+        {
+          "period": "2018",
+          "value": 13422.0
+        },
+        {
+          "period": "2019",
+          "value": 13689.0
+        },
+        {
+          "period": "2020",
+          "value": 14436.0
+        },
+        {
+          "period": "2021",
+          "value": 14350.0
+        },
+        {
+          "period": "2022",
+          "value": 15308.0
+        },
+        {
+          "period": "2023",
+          "value": 16368.0
+        },
+        {
+          "period": "2024",
+          "value": 17065.0
+        },
+        {
+          "period": "2025",
+          "value": 17956.0
+        }
+      ]
+    },
+    {
+      "id": "renta-uc-alquiler-e18-64",
+      "title": "Renta media por unidad de consumo, con alquiler imputado; de 18 a 64 años; España",
+      "unit": "euros al año",
+      "source": {
+        "title": "Encuesta de Condiciones de Vida: renta por persona y unidad de consumo por edad y sexo (tabla 9942)",
+        "publisher": "Instituto Nacional de Estadística (INE)",
+        "url": "https://www.ine.es/jaxiT3/Tabla.htm?t=9942"
+      },
+      "fetchedAt": "2026-12-22",
+      "confidence": "alta",
+      "naturaleza": "observado",
+      "notes": "Renta media por unidad de consumo del hogar (escala OCDE modificada) asignada a cada persona; las cifras «con alquiler imputado» añaden el alquiler que se pagaría por la vivienda propia o cedida. Serie ECV5511 del INE: «Ambos sexos. De 18 a 64 años. Total Nacional. Renta media por unidad de consumo (con alquiler imputado). Base 2013.». El año es el de la encuesta; la renta, la del año anterior. Descargado el 2026-12-22 de https://servicios.ine.es/wstempus/js/ES/DATOS_TABLA/9942?nult=40 (copia en data-raw/rt8/ine-ecv-9942.json, SHA-256 48c34db59896ad865332248cd44a53f2b881216c6af25c0bf7ee37b8bc96d68b).",
+      "points": [
+        {
+          "period": "2008",
+          "value": 19131.0
+        },
+        {
+          "period": "2009",
+          "value": 19916.0
+        },
+        {
+          "period": "2010",
+          "value": 20025.0
+        },
+        {
+          "period": "2011",
+          "value": 19199.0
+        },
+        {
+          "period": "2012",
+          "value": 18712.0
+        },
+        {
+          "period": "2013",
+          "value": 18125.0
+        },
+        {
+          "period": "2014",
+          "value": 17877.0
+        },
+        {
+          "period": "2015",
+          "value": 17789.0
+        },
+        {
+          "period": "2016",
+          "value": 18319.0
+        },
+        {
+          "period": "2017",
+          "value": 19156.0
+        },
+        {
+          "period": "2018",
+          "value": 19759.0
+        },
+        {
+          "period": "2019",
+          "value": 20120.0
+        },
+        {
+          "period": "2020",
+          "value": 21124.0
+        },
+        {
+          "period": "2021",
+          "value": 21044.0
+        },
+        {
+          "period": "2022",
+          "value": 22435.0
+        },
+        {
+          "period": "2023",
+          "value": 23911.0
+        },
+        {
+          "period": "2024",
+          "value": 24959.0
+        },
+        {
+          "period": "2025",
+          "value": 26251.0
+        }
+      ]
+    }
+  ]
+}
