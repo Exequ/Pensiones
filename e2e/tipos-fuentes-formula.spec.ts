@@ -101,12 +101,12 @@ test.describe('«Tipos de pensión»: citas en «Fuentes» y fórmula', () => {
   test('la ampliación de los gráficos sigue funcionando', async ({ page }) => {
     await page.goto(url('/financiacion-y-deficit'));
     await esperarPagina(page);
-    const ampliar = page.getByRole('button', { name: /^Ampliar gráfico:/ }).first();
+    const ampliar = page.getByRole('button', { name: /^Ampliar: / }).first();
     await ampliar.scrollIntoViewIfNeeded();
     await ampliar.click();
     const dialogo = page.getByRole('dialog').first();
     await expect(dialogo).toBeVisible();
-    await expect(dialogo.locator('svg').first()).toBeVisible();
+    await expect(dialogo.locator('.grafico-lienzo svg[role="img"]')).toBeVisible();
     await paginaSinDesborde(page);
     await dialogo.getByRole('button', { name: 'Cerrar' }).click();
     await expect(dialogo).toBeHidden();

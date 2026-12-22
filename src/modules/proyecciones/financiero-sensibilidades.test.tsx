@@ -146,7 +146,7 @@ describe('tabla «Sensibilidades» del bloque financiero', () => {
     const bloque = tabla.closest('.tabla-datos')!;
     const fuente = bloque.closest('.proy-sensibilidades')!.nextElementSibling!;
     expect(fuente).toHaveClass('linea-fuente');
-    expect(fuente.textContent).toMatch(/naturaleza: proyección de modelo/);
+    expect(fuente.textContent).toMatch(/Proyección/);
     // La fecha de descarga de los datos no se muestra junto a la fuente.
     const abierta = textoDeFuentes(fuente.parentElement, ':scope > .linea-fuente');
     expect(abierta).toMatch(/Elaboración propia, modelo financiero del sistema \(M4\)/);

@@ -52,3 +52,25 @@
 .proy-financiero-reserva {
   min-height: 100vh;
 }
+
+/* Tablas largas plegadas bajo un gráfico o un texto (con su propio nombre en el botón). */
+.grafico-datos summary {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--objetivo-tactil);
+  font-family: var(--fuente-texto);
+  font-size: var(--texto-etiqueta-s);
+  color: var(--color-tinta-2);
+  text-decoration: underline;
+  text-decoration-thickness: var(--grosor-filete);
+  text-underline-offset: 0.18em;
+  cursor: pointer;
+}
+
+.grafico-datos summary:hover {
+  color: var(--color-enlace);
+}
+
+.grafico-datos[open] summary {
+  margin-bottom: var(--espacio-3);
+}

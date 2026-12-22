@@ -1,6 +1,12 @@
 import AxeBuilder from '@axe-core/playwright';
 import { expect, test, type Page } from '@playwright/test';
-import { esperarPagina, url, vigilar, cargarBloqueFinanciero } from './utilidades.ts';
+import {
+  esperarPagina,
+  url,
+  vigilar,
+  cargarBloqueFinanciero,
+  abrirDesplegablesYTablas,
+} from './utilidades.ts';
 
 const RUTA = '/proyecciones';
 const ENCABEZADO = /^Sistema financiero/;
@@ -37,9 +43,7 @@ test.describe('sensibilidades de M4 en «Proyecciones»', () => {
     const contenedor = tabla(page).locator(
       'xpath=ancestor::div[contains(@class,"proy-sensibilidades")][1]',
     );
-    await expect(contenedor.locator('xpath=following-sibling::*[1]')).toContainText(
-      'naturaleza: proyección de modelo',
-    );
+    await expect(contenedor.locator('xpath=following-sibling::*[1]')).toContainText('Proyección');
     const comoLeerlo = bloque(page).locator('.como-leerlo', {
       hasText: 'Cada fila cambia solo una palanca',
     });
@@ -75,9 +79,7 @@ test.describe('sensibilidades de M4 en «Proyecciones»', () => {
   test('no desborda horizontalmente con la tabla y los plegables abiertos', async ({ page }) => {
     await abrirBloque(page);
     await page.waitForLoadState('networkidle');
-    await page.evaluate(() => {
-      for (const d of document.querySelectorAll('details')) d.open = true;
-    });
+    await abrirDesplegablesYTablas(page);
     await tabla(page).scrollIntoViewIfNeeded();
     const medidas = await page.evaluate(() => {
       const raiz = document.documentElement;
@@ -107,9 +109,7 @@ test.describe('sensibilidades de M4 en «Proyecciones»', () => {
     await abrirBloque(page);
     const opciones = await selector(page).locator('option').allTextContents();
     await selector(page).selectOption(opciones[0]!);
-    await page.evaluate(() => {
-      for (const d of document.querySelectorAll('details')) d.open = true;
-    });
+    await abrirDesplegablesYTablas(page);
     const resultado = await new AxeBuilder({ page })
       .withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa'])
       .analyze();

@@ -1,3 +1,6 @@
+import { formatearNumero } from '../../engine/formato';
+import { decimal1 } from '../historico/formatos';
+import { titularEvolucionEspana, titularPuestoEspana } from './titulares-paises';
 import { useMemo, useState } from 'react';
 import { DataTable } from '../../components/DataTable';
 import { SegmentedPills } from '../../components/SegmentedPills';
@@ -84,6 +87,11 @@ export function SeccionEdad({ seleccion }: { readonly seleccion: ReadonlySet<str
       <div className="paneles-dos">
         <GraficoBarrasPaises
           titulo={`Edad normal de jubilación actual con carrera completa, según la OCDE, ${anio}`}
+          titular={titularPuestoEspana(
+            (v) => `La edad normal de jubilación en España es de ${v}`,
+            actual,
+            (v) => `${formatearNumero(v, { maxDecimales: 1 })} años`,
+          )}
           descripcion="Años."
           unidadEje="años"
           decimales={1}
@@ -108,6 +116,12 @@ export function SeccionEdad({ seleccion }: { readonly seleccion: ReadonlySet<str
         />
         <GraficoBarrasPaises
           titulo={`Edad de jubilación futura con carrera completa, según la OCDE, ${anio}`}
+          titular={titularPuestoEspana(
+            (v) => `La edad de jubilación futura en España es de ${v}`,
+            futura,
+            (v) => `${formatearNumero(v, { maxDecimales: 1 })} años`,
+          )}
+          tipos={['proyeccion']}
           descripcion="Años."
           unidadEje="años"
           decimales={1}
@@ -133,6 +147,7 @@ export function SeccionEdad({ seleccion }: { readonly seleccion: ReadonlySet<str
 
       <GraficoLineasPaises
         titulo="Edad efectiva de salida del mercado laboral, según la OCDE"
+        titular={titularEvolucionEspana('la edad efectiva de salida', salida, decimal1, 'años')}
         descripcion="Años."
         unidadEje="años"
         decimales={1}

@@ -88,9 +88,13 @@ function textosVisibles(raiz: HTMLElement): string {
   return partes.join('\n');
 }
 
-/** ¿Está el nodo dentro de un desplegable (`<details>`), fuera de su `<summary>`? */
+/**
+ * ¿Está el nodo dentro de un desplegable (`<details>`), fuera de su `<summary>`, o en el panel cerrado
+ * de un gráfico (tabla, «Cómo leerlo»)?
+ */
 function plegado(nodo: Node): boolean {
   for (let el = nodo.parentElement; el; el = el.parentElement) {
+    if (el.classList.contains('grafico-panel') && el.hidden) return true;
     if (el.tagName !== 'DETAILS') continue;
     const resumen = [...el.children].find((h) => h.tagName === 'SUMMARY');
     if (!resumen?.contains(nodo)) return true;

@@ -8,6 +8,7 @@
  *  - el porcentaje del PIB observado usa el PIB del INE y el proyectado el PIB aproximado del modelo: son
  *    definiciones distintas y la interfaz lo avisa; aquí solo se mantienen separadas.
  */
+import type { ColorSerie } from '../../components/coloresConcepto';
 import {
   aEurosConstantesConIpcSupuesto,
   diferenciasConBase,
@@ -89,7 +90,7 @@ export function seriesGasto(d: DatosFinanciero, unidad: UnidadImporte): SeriePro
       observado: v.observado,
       proyeccion: v.proyeccion,
       origen: 'modelo',
-      color: 0,
+      color: 'pensiones',
     },
   ];
 }
@@ -150,7 +151,7 @@ export function seriesPensionMedia(d: DatosFinanciero, unidad: UnidadPension): S
       observado: convertirObservado(d.observado.pensionMediaTotal.puntos),
       proyeccion: convertirProyeccion(columnaM4(d, COL4.pensionMediaTotal)),
       origen: 'modelo',
-      color: 0,
+      color: 'pensiones',
     },
     {
       clave: 'jubilacion',
@@ -158,7 +159,7 @@ export function seriesPensionMedia(d: DatosFinanciero, unidad: UnidadPension): S
       observado: convertirObservado(d.observado.pensionMediaJubilacion.puntos),
       proyeccion: convertirProyeccion(columnaM4(d, COL4.pensionMediaJubilacion)),
       origen: 'modelo',
-      color: 1,
+      color: 'pensiones-medio',
     },
   ];
 }
@@ -183,7 +184,7 @@ export function seriesIngresosYGasto(d: DatosFinanciero): SerieProyectada[] {
       observado: aMilMillones(d.observado.cotizaciones.puntos),
       proyeccion: aMilMillones(columnaM4(d, COL4.cotizaciones)),
       origen: 'modelo',
-      color: 1,
+      color: 'cotizaciones',
     },
     {
       clave: 'gasto',
@@ -191,7 +192,7 @@ export function seriesIngresosYGasto(d: DatosFinanciero): SerieProyectada[] {
       observado: aMilMillones(d.observado.gastoPensiones.puntos),
       proyeccion: aMilMillones(columnaM4(d, COL4.gasto)),
       origen: 'modelo',
-      color: 0,
+      color: 'pensiones',
     },
     {
       clave: 'mei',
@@ -199,7 +200,7 @@ export function seriesIngresosYGasto(d: DatosFinanciero): SerieProyectada[] {
       observado: aMilMillones(d.observado.mei.puntos),
       proyeccion: aMilMillones(columnaM4(d, COL4.mei)),
       origen: 'modelo',
-      color: 2,
+      color: 'cotizaciones-medio',
     },
   ];
 }
@@ -217,27 +218,33 @@ export function seriesSaldos(d: DatosFinanciero, unidad: UnidadImporte): SeriePr
   const pib = columnaM4(d, COL4.pib);
   const pibIne = d.observado.pibIne.puntos;
   const sinTransferencias = columnaM4(d, COL4.saldoSinTransferencias);
-  const medidas = [
+  const medidas: readonly {
+    clave: string;
+    etiqueta: string;
+    observado: readonly PuntoAnual[];
+    proyeccion: PuntoAnual[];
+    color: ColorSerie;
+  }[] = [
     {
       clave: 'contributivo',
       etiqueta: 'Saldo contributivo',
       observado: d.observado.saldoContributivo.puntos,
       proyeccion: columnaM4(d, COL4.saldoContributivo),
-      color: 0,
+      color: 'tinta',
     },
     {
       clave: 'sinTransferencias',
       etiqueta: 'Saldo sin transferencias',
       observado: d.observado.saldoSinTransferencias.puntos,
       proyeccion: sinTransferencias,
-      color: 2,
+      color: 'estado',
     },
     {
       clave: 'noFinanciero',
       etiqueta: 'Saldo no financiero',
       observado: d.observado.saldoNoFinanciero.puntos,
       proyeccion: columnaM4(d, COL4.saldoNoFinanciero),
-      color: 1,
+      color: 'apagado',
     },
     ...(unidad === 'pib'
       ? [
@@ -246,7 +253,7 @@ export function seriesSaldos(d: DatosFinanciero, unidad: UnidadImporte): SeriePr
             etiqueta: 'Cotizaciones menos pensiones',
             observado: d.observado.saldoCotizacionesMenosPensiones.puntos,
             proyeccion: columnaM4(d, COL4.saldoCotizacionesPensiones),
-            color: 4,
+            color: 'cotizaciones' as const,
           },
         ]
       : []),
@@ -272,7 +279,7 @@ export function seriesSaldos(d: DatosFinanciero, unidad: UnidadImporte): SeriePr
         (p) => p.anio >= d.anioInicio && p.anio <= ultimoAnio,
       ),
       origen: 'publicada',
-      color: 3,
+      color: 'neutro-medio',
     });
   }
   return series;
@@ -290,7 +297,7 @@ export function seriesFondoValor(d: DatosFinanciero): SerieProyectada[] {
       observado: aMilMillones(d.observado.fondoValor.puntos),
       proyeccion: aMilMillones(columnaM4(d, COL4.fondo)),
       origen: 'modelo',
-      color: 0,
+      color: 'fondo-reserva',
     },
   ];
 }
@@ -308,7 +315,7 @@ export function seriesFondoFlujos(d: DatosFinanciero): SerieProyectada[] {
       observado: aMilMillones(d.observado.fondoDotacionesMei.puntos),
       proyeccion: aMilMillones(columnaM4(d, COL4.dotacion)),
       origen: 'modelo',
-      color: 1,
+      color: 'cotizaciones',
     },
     {
       clave: 'disposiciones',
@@ -316,14 +323,14 @@ export function seriesFondoFlujos(d: DatosFinanciero): SerieProyectada[] {
       observado: aMilMillones(d.observado.fondoDisposiciones.puntos),
       proyeccion: aMilMillones(columnaM4(d, COL4.disposicion)),
       origen: 'modelo',
-      color: 0,
+      color: 'fondo-reserva',
     },
     {
       clave: 'limite',
       etiqueta: 'Límite legal de disposición',
       proyeccion: aMilMillones(limiteEnEuros(d)),
       origen: 'modelo',
-      color: 2,
+      color: 'neutro-medio',
     },
   ];
 }
@@ -335,14 +342,14 @@ export function seriesFinanciacionAdicional(d: DatosFinanciero): SerieProyectada
       etiqueta: 'Disposición del Fondo',
       proyeccion: aMilMillones(columnaM4(d, COL4.disposicion)),
       origen: 'modelo',
-      color: 0,
+      color: 'fondo-reserva',
     },
     {
       clave: 'adicional',
       etiqueta: 'Financiación adicional',
       proyeccion: aMilMillones(columnaM4(d, COL4.financiacionAdicional)),
       origen: 'modelo',
-      color: 3,
+      color: 'tinta',
     },
   ];
 }

@@ -1,3 +1,5 @@
+import type { HitoGrafico } from '../historico/marcas-grafico';
+import { desdeElMaximo, recorrido } from '../../engine/titulares';
 import { useTituloPagina } from '../../app/useTituloPagina';
 import { DataTable } from '../../components/DataTable';
 import { useAnclaPendiente } from '../../components/useAnclaPendiente';
@@ -23,7 +25,13 @@ import { datosHucha } from '../historico/datos-hucha';
 import { ContenidoPagina } from '../historico/ContenidoPagina';
 import { EnlaceFinanciero } from '../proyecciones/EnlaceFinanciero';
 import { GraficoSeries } from '../historico/GraficoSeries';
-import { decimal1, decimal2, millonesEuros, puntosAPorcentaje } from '../historico/formatos';
+import {
+  decimal1,
+  decimal2,
+  entero,
+  millonesEuros,
+  puntosAPorcentaje,
+} from '../historico/formatos';
 import '../historico/Historico.css';
 import { antetituloSeccion } from '../navegacion';
 import { buscarSeccion } from '../secciones';
@@ -97,11 +105,42 @@ export default function Hucha() {
   const ultimoB = mesesB.at(-1);
   const maxB = maximo(mesesB);
 
+  const titularValor = recorrido({
+    sujeto: 'El Fondo de Reserva',
+    puntos: desdeElMaximo(valor),
+    valor: entero,
+    unidad: 'millones de euros',
+  });
+  const aniosConDisposicion = disposiciones.filter((p) => p.valor < 0).map((p) => p.anio);
+  const [primeraDisposicion, ultimaDisposicion] = [
+    aniosConDisposicion[0],
+    aniosConDisposicion.at(-1),
+  ];
+  const titularFlujos =
+    primeraDisposicion === undefined ||
+    ultimaDisposicion === undefined ||
+    ultimaDisposicion >= ultimo.anio ||
+    aniosConDisposicion.length !== ultimaDisposicion - primeraDisposicion + 1
+      ? undefined
+      : `Hay disposiciones del Fondo todos los años entre ${String(primeraDisposicion)} y ${String(ultimaDisposicion)}, y ninguna después`;
+
   const limite = d.limiteDesembolso.puntos;
   const { primero: primerLimite, ultimo: ultimoLimite } = extremos(limite);
 
   const dotacion = componentesDotacion(d.flujos.filas.map((f) => f.acumuladas));
   const primerAnioLimite = primerLimite.anio;
+  // Los dos momentos que explica el texto de la sección: el máximo y el inicio del MEI.
+  const hitos: HitoGrafico[] = [
+    { anio: pico.anio, texto: `máximo, ${String(pico.anio)}`, serie: 'valor', forma: 'punto' },
+    ...[
+      {
+        anio: dotacion.primerAnioMei,
+        texto: `desde ${String(dotacion.primerAnioMei)}, cotización del MEI`,
+        serie: 'valor',
+        forma: 'linea' as const,
+      },
+    ],
+  ];
   const disposicionesAntes = dotacion.aniosConDisposicion.filter((a) => a < primerAnioLimite);
   const tramoDeAnios = ([desde, hasta]: readonly [number, number]) =>
     desde === hasta ? `en ${desde}` : `entre ${desde} y ${hasta}`;
@@ -165,8 +204,20 @@ export default function Hucha() {
           </Collapsible>
           <GraficoSeries
             titulo="Valor del Fondo de Reserva al cierre de cada año"
+            titular={titularValor}
+            tipos={['observado']}
+            ancho="completo"
+            hitos={hitos}
             descripcion="Valor a precio de adquisición al cierre de cada año. Unidad: miles de millones de euros."
-            series={[{ clave: 'valor', etiqueta: 'Valor del Fondo', puntos: valor }]}
+            series={[
+              {
+                clave: 'valor',
+                etiqueta: 'Valor del Fondo',
+                puntos: valor,
+                color: 'fondo-reserva',
+                area: true,
+              },
+            ]}
             unidadEje="Miles de millones de euros"
             divisorEje={1000}
             incluirCero
@@ -196,19 +247,36 @@ export default function Hucha() {
 
           <GraficoSeries
             titulo="Dotaciones y disposiciones anuales"
+            titular={titularFlujos}
+            tipos={['calculo']}
             descripcion="Variación anual de las dotaciones acumuladas y de las disposiciones acumuladas (negativas). Unidad: miles de millones de euros."
             tipo="barras-agrupadas"
             series={[
-              { clave: 'dot', etiqueta: 'Dotaciones', puntos: dotaciones },
-              { clave: 'mei', etiqueta: 'De ellas, con cargo al MEI', puntos: dotacionesMei },
-              { clave: 'disp', etiqueta: 'Disposiciones', puntos: disposiciones },
+              {
+                clave: 'dot',
+                etiqueta: 'Dotaciones',
+                puntos: dotaciones,
+                color: 'fondo-reserva',
+              },
+              {
+                clave: 'mei',
+                etiqueta: 'De ellas, con cargo al MEI',
+                puntos: dotacionesMei,
+                color: 'cotizaciones',
+              },
+              {
+                clave: 'disp',
+                etiqueta: 'Disposiciones',
+                puntos: disposiciones,
+                color: 'neutro-medio',
+              },
             ]}
             unidadEje="Miles de millones de euros"
             divisorEje={1000}
             decimalesEje={0}
             alto={360}
             fuentes={d.flujos.dato}
-            nota="Datos derivados: cada cifra anual es la diferencia entre dos años consecutivos de los acumulados publicados. Los rendimientos no se muestran: no tienen cifra anual en la fuente."
+            nota="Cálculo de la web: cada cifra anual es la diferencia entre dos años consecutivos de los acumulados publicados. Los rendimientos no se muestran: no tienen cifra anual en la fuente."
             comoLeerlo={
               <>
                 <p>
@@ -250,24 +318,31 @@ export default function Hucha() {
           </p>
           <GraficoSeries
             titulo="Meses de gasto en pensiones que equivale el valor del Fondo"
+            titular={
+              ultimoA === undefined
+                ? undefined
+                : `El Fondo de Reserva equivale a ${decimal2(ultimoA.valor)} meses de gasto en pensiones en ${String(ultimoA.anio)}`
+            }
+            tipos={['calculo']}
             descripcion="Valor del Fondo al cierre del año dividido entre el gasto anual en pensiones contributivas y multiplicado por doce. Unidad: meses de gasto."
             series={[
               {
                 clave: 'liquidacion',
                 etiqueta: etiquetaTramo('Referencia, liquidación', mesesLiquidacion),
                 puntos: mesesLiquidacion,
-                color: 0,
+                color: 'fondo-reserva',
               },
               {
                 clave: 'ejecucion',
                 etiqueta: etiquetaTramo('Referencia, ejecución', mesesA),
                 puntos: mesesA,
-                color: 0,
+                color: 'fondo-reserva',
               },
               {
                 clave: 'aprox',
                 etiqueta: 'Contraste: catorce pagas',
                 puntos: mesesB,
+                color: 'neutro-medio',
               },
             ]}
             rupturas={[
@@ -288,7 +363,7 @@ export default function Hucha() {
               d.numeroPorClase.jubilacion.dato,
               d.pensionMediaPorClase.jubilacion.dato,
             ]}
-            nota={`Cálculos propios, con la fórmula de «${definicionPorId('fondo-en-meses-de-gasto').termino}». La referencia tiene dos tramos con la misma definición pero distinto documento de origen: las liquidaciones del presupuesto y la ejecución del presupuesto; no se han podido contrastar entre sí porque no comparten ningún ejercicio. En las liquidaciones, el complemento a mínimos está incluido en las cinco clases de pensión hasta ${d.liquidacion.primerAnioComplementoAparte - 1} y figura aparte desde ${d.liquidacion.primerAnioComplementoAparte}, de modo que desde ese año se suma (la reclasificación se comprueba con la cifra de ${d.liquidacion.primerAnioComplementoAparte - 1} que reaparece en el PDF siguiente; que las clases incluyan el complemento en los ejercicios anteriores es una deducción, porque los PDF no reclasifican esos años, y no consta en una nota de la fuente). Contraste: el mismo cociente con un gasto aproximado, que suma por clase de pensión el número de pensiones por la pensión media mensual y por el número de pagas anuales; no incluye atrasos ni efectos de calendario y no coincide con la referencia. El Fondo está a precio de adquisición.`}
+            nota={`Cálculos de la web, con la fórmula de «${definicionPorId('fondo-en-meses-de-gasto').termino}». La referencia tiene dos tramos con la misma definición pero distinto documento de origen: las liquidaciones del presupuesto y la ejecución del presupuesto; no se han podido contrastar entre sí porque no comparten ningún ejercicio. En las liquidaciones, el complemento a mínimos está incluido en las cinco clases de pensión hasta ${d.liquidacion.primerAnioComplementoAparte - 1} y figura aparte desde ${d.liquidacion.primerAnioComplementoAparte}, de modo que desde ese año se suma (la reclasificación se comprueba con la cifra de ${d.liquidacion.primerAnioComplementoAparte - 1} que reaparece en el PDF siguiente; que las clases incluyan el complemento en los ejercicios anteriores es una deducción, porque los PDF no reclasifican esos años, y no consta en una nota de la fuente). Contraste: el mismo cociente con un gasto aproximado, que suma por clase de pensión el número de pensiones por la pensión media mensual y por el número de pagas anuales; no incluye atrasos ni efectos de calendario y no coincide con la referencia. El Fondo está a precio de adquisición.`}
             comoLeerlo={
               <>
                 <p>
@@ -339,9 +414,24 @@ export default function Hucha() {
           <DefinicionHucha id="fondo-de-reserva-limite-de-desembolso" />
           <GraficoSeries
             titulo="Límite máximo del desembolso anual del Fondo"
+            titular={recorrido({
+              sujeto: 'El límite de desembolso',
+              puntos: limite,
+              valor: (v) => puntosAPorcentaje(v, 2),
+              unidad: 'del PIB',
+              porcentaje: true,
+            })}
+            tipos={['observado']}
             descripcion="Límite del desembolso de cada año como porcentaje del PIB de ese año. Unidad: porcentaje del PIB."
             tipo="barras-apiladas"
-            series={[{ clave: 'limite', etiqueta: 'Límite máximo del desembolso', puntos: limite }]}
+            series={[
+              {
+                clave: 'limite',
+                etiqueta: 'Límite máximo del desembolso',
+                puntos: limite,
+                color: 'fondo-reserva',
+              },
+            ]}
             unidadEje="% del PIB"
             decimales={2}
             decimalesEje={2}

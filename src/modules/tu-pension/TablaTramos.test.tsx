@@ -140,7 +140,7 @@ describe('página con carrera por tramos', () => {
     ).toBeInTheDocument();
     const figura = screen.getByRole('figure');
     expect(within(figura).getByRole('img')).toBeInTheDocument();
-    expect(within(figura).getByRole('table')).toBeInTheDocument();
+    expect(within(figura).getByRole('table', { hidden: true })).toBeInTheDocument();
   });
 
   it('un solape se anuncia con el mensaje y no hay resultado', async () => {

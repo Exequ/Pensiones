@@ -89,7 +89,7 @@ describe('resultado de la anticipada voluntaria', () => {
     expect(
       within(bloque).getByRole('heading', { name: 'Frente a la jubilación ordinaria' }),
     ).toBeInTheDocument();
-    expect(within(bloque).getAllByRole('table').length).toBeGreaterThan(1);
+    expect(within(bloque).getAllByRole('table', { hidden: true }).length).toBeGreaterThan(1);
     expect(within(bloque).getByText(/euros del año de su jubilación/)).toBeVisible();
     expect(
       within(bloque).getByRole('heading', { name: 'Pensión según la edad de jubilación' }),

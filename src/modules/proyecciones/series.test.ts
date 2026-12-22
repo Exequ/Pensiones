@@ -5,7 +5,6 @@ import {
   anioInicioDe,
   anioPrimeroDe,
   filasDeTabla,
-  leyendaDeTipos,
   type SerieProyectada,
 } from './grafico-proyeccion';
 import { COL } from './ids-datos';
@@ -81,12 +80,14 @@ describe('maquetación del gráfico de observado y proyección', () => {
         { anio: 2051, valor: 4 },
       ],
       origen: 'modelo',
+      color: 'tinta',
     },
     {
       clave: 'b',
       etiqueta: 'B',
       proyeccion: [{ anio: 2026, valor: 30 }],
       origen: 'publicada',
+      color: 'neutro-medio',
     },
   ];
 
@@ -95,15 +96,17 @@ describe('maquetación del gráfico de observado y proyección', () => {
     expect(anioPrimeroDe(series)).toBe(2024);
     expect(anioFinDe(series)).toBe(2051);
     expect(
-      anioInicioDe([{ clave: 'x', etiqueta: 'X', proyeccion: [], origen: 'modelo' }]),
+      anioInicioDe([
+        { clave: 'x', etiqueta: 'X', proyeccion: [], origen: 'modelo', color: 'tinta' },
+      ]),
     ).toBeUndefined();
   });
 
   it('las filas de la tabla rotulan lo observado, lo proyectado y lo ilustrativo', () => {
     const filas = filasDeTabla(series, 2026, 2050);
     expect(filas.map((f) => [f['anio'], f['tipo']])).toEqual([
-      ['2024', 'Observado'],
-      ['2025', 'Observado'],
+      ['2024', 'Dato observado'],
+      ['2025', 'Dato observado'],
       ['2026', 'Proyección'],
       ['2051', 'Proyección (ilustrativa)'],
     ]);
@@ -114,18 +117,10 @@ describe('maquetación del gráfico de observado y proyección', () => {
     expect(filasDeTabla(series, 2026, undefined).at(-1)?.['tipo']).toBe('Proyección');
   });
 
-  it('la leyenda solo incluye los tipos de línea presentes, con glifos distintos', () => {
-    const l = leyendaDeTipos(series, true);
-    expect(l.map((x) => x.texto)).toEqual([
-      'Observado',
-      'Proyección del modelo',
-      'Proyección publicada',
-      'Ilustrativo',
-    ]);
-    expect(new Set(l.map((x) => x.glifo)).size).toBe(4);
-    expect(leyendaDeTipos([series[1]!], false).map((x) => x.texto)).toEqual([
-      'Proyección publicada',
-    ]);
+  it('si lo anterior a la proyección es un cálculo de la web, la tabla lo dice', () => {
+    const filas = filasDeTabla(series, 2026, 2050, 'Cálculo de la web');
+    expect(filas[0]?.['tipo']).toBe('Cálculo de la web');
+    expect(filas[2]?.['tipo']).toBe('Proyección');
   });
 });
 

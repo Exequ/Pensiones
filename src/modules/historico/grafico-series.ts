@@ -2,9 +2,12 @@
  * Cálculos de maquetación de `GraficoSeries` (sin React): marcas del eje de años y tramo del eje
  * vertical con hueco para las etiquetas directas.
  */
+import { partirEnLineas } from '../../engine/etiquetas-lineas';
 
 /** Trazos distintos por serie (guiones SVG): la lectura no depende solo del color. */
 export const TRAZOS = ['none', '7 3', '2 3', '9 3 2 3', '1 4'] as const;
+/** Trazo de una serie proyectada: discontinuo, el mismo en toda la web. */
+export const TRAZO_PROYECTADO = '7 3';
 /** Trazo de la regla vertical de las anotaciones. */
 export const TRAZO_ANOTACION = '2 3';
 /** Glifos de la etiqueta directa de cada línea, con el mismo trazo. */
@@ -15,28 +18,6 @@ export const GLIFOS_LINEA = ['━', '╍', '┅', '╌', '┈'] as const;
  * margen: medido en Chromium, unos 6,3 px; se usa algo más para que la estimación no se quede corta.
  */
 export const ANCHO_CARACTER_ETIQUETA = 6.8;
-
-/**
- * Parte una etiqueta directa en líneas de como mucho `maxCaracteres` caracteres, por palabras (fase
- * R17b: a 360 px algunas etiquetas se salían del gráfico). Una palabra más larga que el máximo va
- * sola en su línea. Con un máximo menor que uno, devuelve la etiqueta entera.
- */
-export function partirEtiqueta(texto: string, maxCaracteres: number): string[] {
-  const palabras = texto.split(/\s+/).filter((p) => p !== '');
-  if (maxCaracteres < 1 || palabras.length === 0) return [texto];
-  const lineas: string[] = [];
-  let actual = '';
-  for (const palabra of palabras) {
-    if (actual === '') actual = palabra;
-    else if (actual.length + 1 + palabra.length <= maxCaracteres) actual += ` ${palabra}`;
-    else {
-      lineas.push(actual);
-      actual = palabra;
-    }
-  }
-  lineas.push(actual);
-  return lineas;
-}
 
 /**
  * Fase R17b: lado y líneas de la etiqueta de una regla vertical (ruptura de serie). Va a la izquierda
@@ -53,19 +34,67 @@ export function colocarEtiquetaRegla(
   if (texto.length <= caben(espacioDerechaPx)) return { lado: 'derecha', lineas: [texto] };
   const lado = espacioIzquierdaPx >= espacioDerechaPx ? 'izquierda' : 'derecha';
   const px = lado === 'izquierda' ? espacioIzquierdaPx : espacioDerechaPx;
-  return { lado, lineas: partirEtiqueta(texto, caben(px)) };
+  return { lado, lineas: partirEnLineas(texto, caben(px)) };
 }
 
-/** Años enteros para el eje, con un paso que no supere `maximoMarcas` marcas; incluye el último año. */
-export function ticksAnuales(primero: number, ultimo: number, maximoMarcas: number): number[] {
+/** Ancho (px) que necesita la marca de un año para no tocar a la siguiente. */
+const ANCHO_MARCA_ANIO = 38;
+
+/**
+ * Años enteros para el eje, con un paso que no supere `maximoMarcas` marcas; incluye el último año.
+ * Con el ancho del trazado (px), el último año se omite si su marca tocara a la anterior.
+ */
+export function ticksAnuales(
+  primero: number,
+  ultimo: number,
+  maximoMarcas: number,
+  anchoPx = Infinity,
+): number[] {
   if (ultimo <= primero) return [primero];
   const paso = Math.max(1, Math.ceil((ultimo - primero) / Math.max(1, maximoMarcas - 1)));
   const marcas: number[] = [];
   for (let a = primero; a <= ultimo; a += paso) marcas.push(a);
   const ultimaMarca = marcas.at(-1) ?? primero;
   // El último año solo se añade si queda separado de la última marca (evita etiquetas pegadas).
-  if (ultimaMarca !== ultimo && ultimo - ultimaMarca >= paso / 2) marcas.push(ultimo);
+  const hueco = ((ultimo - ultimaMarca) / (ultimo - primero)) * anchoPx;
+  if (ultimaMarca !== ultimo && ultimo - ultimaMarca >= paso / 2 && hueco >= ANCHO_MARCA_ANIO)
+    marcas.push(ultimo);
   return marcas;
+}
+
+/** Meses de una duración escrita: «1 año y 6 meses» → 18; `null` si el texto no es una duración. */
+function mesesDe(texto: string): number | null {
+  const m = /^(?:(\d+) años?)?(?: y )?(?:(\d+) mes(?:es)?)?$/.exec(texto);
+  if (m === null || (m[1] === undefined && m[2] === undefined)) return null;
+  return Number(m[1] ?? 0) * 12 + Number(m[2] ?? 0);
+}
+
+/** Pasos (en meses) de un eje de duraciones, del más fino al más amplio. */
+const PASOS_MESES = [6, 12, 24, 60, 120];
+const ANCHO_CARACTER_EJE = 7.2;
+const SEPARACION_MARCAS = 12;
+
+/**
+ * Posiciones con marca en un eje de textos. Si son duraciones, en años enteros o medios, más la primera
+ * y la última; si no, cada tantas como quepan. Ninguna etiqueta toca a la siguiente.
+ */
+export function marcasDeTextos(etiquetas: readonly string[], anchoPx: number, maximo: number) {
+  const ultima = etiquetas.length - 1;
+  const meses = etiquetas.map(mesesDe);
+  if (ultima < 1 || meses.includes(null)) return ticksAnuales(0, ultima, maximo, anchoPx);
+  const medio = (i: number) => ((etiquetas[i]?.length ?? 0) * ANCHO_CARACTER_EJE) / 2;
+  const caben = (a: number, b: number) =>
+    ((b - a) / ultima) * anchoPx >= medio(a) + medio(b) + SEPARACION_MARCAS;
+  for (const paso of PASOS_MESES) {
+    const marcas = etiquetas.flatMap((_, i) => ((meses[i] ?? 0) % paso === 0 ? [i] : []));
+    if (!marcas.every((m, i) => i === 0 || caben(marcas[i - 1] ?? 0, m))) continue;
+    return [
+      0,
+      ...marcas.filter((m) => m > 0 && m < ultima && caben(0, m) && caben(m, ultima)),
+      ultima,
+    ];
+  }
+  return [0, ultima];
 }
 
 /** Fracción del rango que se añade bajo el valor más bajo cuando es negativo. */

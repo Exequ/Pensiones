@@ -1,6 +1,13 @@
 import AxeBuilder from '@axe-core/playwright';
 import { expect, test, type Page } from '@playwright/test';
-import { comprobarFuente, esperarPagina, url, vigilar } from './utilidades.ts';
+import {
+  comprobarFuente,
+  comprobarFilaDeBotones,
+  esperarPagina,
+  url,
+  vigilar,
+  abrirDesplegablesYTablas,
+} from './utilidades.ts';
 
 /** Lleva a la vista cada apartado de carga diferida y espera a que aparezca su contenido. */
 async function cargarDiferidos(page: Page): Promise<void> {
@@ -43,14 +50,10 @@ for (const { ruta, titulo, graficos } of PAGINAS) {
       for (const figura of await figuras.all()) {
         await expect(figura.locator('figcaption')).not.toBeEmpty();
         await expect(figura.locator('svg[role="img"]')).toHaveCount(1);
-        // La tabla de datos está dentro de un <details>: existe y se puede abrir.
-        await expect(figura.locator('table')).toHaveCount(1);
+        // La tabla de datos está en un panel cerrado: existe y se puede abrir.
+        await comprobarFilaDeBotones(figura);
         await comprobarFuente(figura);
       }
-      // Cada gráfico lleva su «Cómo leerlo» justo después; las tablas sueltas pueden llevar el suyo aparte.
-      await expect(page.locator('figure.grafico + .como-leerlo')).toHaveCount(
-        await figuras.count(),
-      );
 
       expect(registro.errores, 'errores de consola').toEqual([]);
       expect(registro.externas, 'peticiones a dominios externos').toEqual([]);
@@ -62,7 +65,7 @@ for (const { ruta, titulo, graficos } of PAGINAS) {
       await page.goto(url(ruta));
       await esperarPagina(page);
       const primera = page.locator('figure.grafico').first();
-      await primera.locator('summary').click();
+      await primera.getByRole('button', { name: /^Tabla: / }).click();
       const tabla = primera.locator('table');
       await expect(tabla).toBeVisible();
       expect(await tabla.locator('th[scope="col"]').count()).toBeGreaterThan(1);
@@ -86,9 +89,7 @@ for (const { ruta, titulo, graficos } of PAGINAS) {
     test('cumple WCAG 2.1 AA (axe) con las tablas de datos abiertas', async ({ page }) => {
       await page.goto(url(ruta));
       await esperarPagina(page);
-      await page.evaluate(() => {
-        for (const d of document.querySelectorAll('details')) d.open = true;
-      });
+      await abrirDesplegablesYTablas(page);
       const resultado = await new AxeBuilder({ page })
         .withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa'])
         .analyze();

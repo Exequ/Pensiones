@@ -2,7 +2,8 @@
  * Gráficos ampliables y nombres de las fuentes en todas las rutas (fase R4), con la aplicación
  * completa:
  * - cada gráfico dibujado (todo SVG de Observable Plot con `role="img"`) está en una figura con su
- *   botón «Ampliar gráfico: título»: así no se olvida ningún envoltorio que dibuje por su cuenta;
+ *   botón «Ampliar: título»: así no se olvida ningún envoltorio que dibuje por su cuenta;
+ * - la fila de botones es la misma en todos: Tabla, Cómo leerlo (o Notas), Fuente y Ampliar;
  * - al ampliar cada gráfico, el diálogo lleva el gráfico redibujado, la tabla de datos, la fuente y,
  *   si la figura lo tiene, su «Cómo leerlo», y el DOM no tiene ningún `id` repetido;
  * - ningún botón «Fuente(s)» se anuncia igual que otro de la misma página.
@@ -69,7 +70,7 @@ const nombreFuente = (b: Element): string => b.getAttribute('aria-label') ?? b.t
 
 describe('gráficos ampliables y fuentes con nombre único en todas las rutas', () => {
   for (const ruta of RUTAS) {
-    it(`${ruta}: cada gráfico tiene su botón «+», se amplía completo y las fuentes no se repiten de nombre`, async () => {
+    it(`${ruta}: cada gráfico tiene su fila de botones, se amplía completo y las fuentes no se repiten de nombre`, async () => {
       const container = await pintarRuta(ruta);
       expect(idsRepetidos(), 'ids repetidos con todo cerrado').toEqual([]);
 
@@ -81,8 +82,14 @@ describe('gráficos ampliables y fuentes con nombre único en todas las rutas', 
         const figura = svg.closest('figure.grafico');
         const titulo = svg.getAttribute('aria-label') ?? '';
         expect(figura, `figura del gráfico «${titulo}»`).not.toBeNull();
-        const boton = figura?.querySelector(':scope > .grafico-ampliar');
-        expect(boton?.getAttribute('aria-label'), titulo).toBe(`Ampliar gráfico: ${titulo}`);
+        const boton = figura?.querySelector(':scope > .grafico-pie .grafico-ampliar');
+        expect(boton?.getAttribute('aria-label'), titulo).toBe(`Ampliar: ${titulo}`);
+        const rotulos = [...(figura?.querySelectorAll('.grafico-boton') ?? [])].map(
+          (b) => b.textContent,
+        );
+        expect(rotulos.join(' | '), titulo).toMatch(
+          /^Tabla( \| (Cómo leerlo|Notas))?( \| Fuentes?)? \| Ampliar$/,
+        );
       }
 
       // Cada gráfico se amplía con su tabla, su fuente y su «Cómo leerlo», sin ids repetidos.
@@ -97,21 +104,25 @@ describe('gráficos ampliables y fuentes con nombre único en todas las rutas', 
         expect(dialogo!.querySelector('.grafico-dialogo-titulo')?.textContent, titulo).toBe(titulo);
         expect(dialogo!.querySelector('svg[role="img"]'), `${titulo}: gráfico`).not.toBeNull();
         expect(dialogo!.querySelector('table caption'), `${titulo}: tabla`).not.toBeNull();
-        const conFuente = figura.querySelector('.linea-fuente') !== null;
-        expect(dialogo!.querySelector('.linea-fuente') !== null, `${titulo}: fuente`).toBe(
+        const conFuente = figura.querySelector('.grafico-boton--fuente') !== null;
+        expect(dialogo!.querySelector('.grafico-boton--fuente') !== null, `${titulo}: fuente`).toBe(
           conFuente,
         );
-        const comoLeerlo = figura.nextElementSibling?.classList.contains('como-leerlo') ?? false;
-        expect(dialogo!.querySelector('.como-leerlo') !== null, `${titulo}: cómo leerlo`).toBe(
-          comoLeerlo,
-        );
+        const comoLeerlo =
+          figura.querySelector('.grafico-boton--lectura')?.textContent === 'Cómo leerlo';
+        expect(
+          dialogo!.querySelector('.grafico-boton--lectura') !== null,
+          `${titulo}: cómo leerlo`,
+        ).toBe(comoLeerlo);
         expect(idsRepetidos(), `${titulo}: ids repetidos con el gráfico ampliado`).toEqual([]);
         fireEvent.click(dialogo!.querySelector<HTMLButtonElement>('.grafico-dialogo-cerrar')!);
         expect(container.querySelector('dialog.grafico-dialogo'), titulo).toBeNull();
       }
 
       // Ningún botón «Fuente(s)» se anuncia igual que otro de la misma página.
-      const nombres = [...container.querySelectorAll('.linea-fuente-boton')].map(nombreFuente);
+      const nombres = [
+        ...container.querySelectorAll('.linea-fuente-boton, .grafico-boton--fuente'),
+      ].map(nombreFuente);
       const repetidos = [...new Set(nombres.filter((n, i) => nombres.indexOf(n) !== i))];
       expect(repetidos, 'nombres de «Fuentes» repetidos').toEqual([]);
       // Y todos llevan el título de lo que acompañan.

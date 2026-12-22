@@ -272,6 +272,72 @@ export const PARES: readonly ParContraste[] = [
     uso: 'grafico',
     donde: 'Resaltado frente al resto',
   },
+  {
+    primerPlano: '--color-cotizaciones-oscuro',
+    fondo: '--color-papel',
+    uso: 'grafico',
+    donde: 'Gráficos: cotizaciones, tono oscuro',
+  },
+  {
+    primerPlano: '--color-cotizaciones-medio',
+    fondo: '--color-papel',
+    uso: 'grafico',
+    donde: 'Gráficos: cotizaciones, tono medio',
+  },
+  {
+    primerPlano: '--color-pensiones-oscuro',
+    fondo: '--color-papel',
+    uso: 'grafico',
+    donde: 'Gráficos: pensiones, tono oscuro',
+  },
+  {
+    primerPlano: '--color-pensiones-medio',
+    fondo: '--color-papel',
+    uso: 'grafico',
+    donde: 'Gráficos: pensiones, tono medio',
+  },
+  {
+    primerPlano: '--color-estado-oscuro',
+    fondo: '--color-papel',
+    uso: 'grafico',
+    donde: 'Gráficos: Estado, tono oscuro',
+  },
+  {
+    primerPlano: '--color-neutro-medio',
+    fondo: '--color-papel',
+    uso: 'grafico',
+    donde: 'Gráficos: series de apoyo',
+  },
+  {
+    primerPlano: '--color-cotizaciones',
+    fondo: '--color-papel',
+    uso: 'texto',
+    donde: 'Rótulos de cotizaciones y afiliados',
+  },
+  {
+    primerPlano: '--color-cotizaciones-oscuro',
+    fondo: '--color-papel',
+    uso: 'texto',
+    donde: 'Rótulos de cotizaciones, tono oscuro',
+  },
+  {
+    primerPlano: '--color-pensiones',
+    fondo: '--color-papel',
+    uso: 'texto',
+    donde: 'Rótulos de pensiones y pensionistas',
+  },
+  {
+    primerPlano: '--color-pensiones-oscuro',
+    fondo: '--color-papel',
+    uso: 'texto',
+    donde: 'Rótulos de pensiones, tono oscuro',
+  },
+  {
+    primerPlano: '--color-fondo-reserva',
+    fondo: '--color-papel',
+    uso: 'texto',
+    donde: 'Rótulos del Fondo de Reserva',
+  },
 ];
 
 /** Colores categóricos que deben distinguirse entre sí. */

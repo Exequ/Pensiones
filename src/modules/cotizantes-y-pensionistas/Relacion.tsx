@@ -1,3 +1,5 @@
+import { PeopleRatio } from '../../components/PeopleRatio';
+import { recorrido } from '../../engine/titulares';
 import { DataTable } from '../../components/DataTable';
 import { Definition } from '../../components/Definition';
 import { MarginNote } from '../../components/MarginNote';
@@ -42,6 +44,13 @@ export function Relacion() {
   const pA = ultimoPension(relacion.porPensionUltimoDia);
   const sD = ultimoPension(relacion.porPensionistaDiciembre);
   const sM = ultimoPension(relacion.porPensionistaMediaAnual);
+
+  // Figuras de personas: el primer año y el último de la misma serie que dibuja el gráfico.
+  const serieFiguras = extremos(relacion.porPensionistaDiciembre.puntos);
+  const extremosPersona = [serieFiguras.primero, serieFiguras.ultimo].map((p) => ({
+    rotulo: String(p.anio),
+    valor: p.valor,
+  }));
 
   return (
     <section className="seccion prosa" aria-labelledby={APARTADOS.relacion.destino}>
@@ -134,20 +143,30 @@ export function Relacion() {
 
       <GraficoSeries
         titulo="Afiliados por cada pensión contributiva"
+        titular={recorrido({
+          sujeto: 'La relación',
+          puntos: relacion.porPensionDiciembre.puntos,
+          valor: decimal2,
+          unidad: 'afiliados por pensión',
+        })}
+        tipos={['calculo']}
         descripcion="Tres definiciones. Unidad: afiliados por pensión."
         series={[
           {
             clave: 'dic',
+            color: 'tinta',
             etiqueta: 'Afiliados de diciembre',
             puntos: relacion.porPensionDiciembre.puntos,
           },
           {
             clave: 'media',
+            color: 'neutro-medio',
             etiqueta: 'Afiliados medios del año',
             puntos: relacion.porPensionMediaAnual.puntos,
           },
           {
             clave: 'alt',
+            color: 'apagado',
             etiqueta: 'Último día de diciembre y primer día de enero',
             puntos: relacion.porPensionUltimoDia.puntos,
           },
@@ -161,7 +180,7 @@ export function Relacion() {
           relacion.porPensionMediaAnual.dato,
           relacion.porPensionUltimoDia.dato,
         ]}
-        nota="Datos derivados (cociente de dos series publicadas)."
+        nota="Cálculo de la web (cociente de dos series publicadas)."
         comoLeerlo={
           <>
             <p>
@@ -182,20 +201,33 @@ export function Relacion() {
 
       <GraficoSeries
         titulo="Afiliados por cada pensionista"
+        titular={recorrido({
+          sujeto: 'La relación',
+          puntos: relacion.porPensionistaDiciembre.puntos,
+          valor: decimal2,
+          unidad: 'afiliados por pensionista',
+        })}
+        tipos={['calculo']}
+        apoyo={
+          <PeopleRatio grupos={extremosPersona} numerador="afiliados" denominador="pensionista" />
+        }
         descripcion="Dos definiciones y un punto de la tercera. Unidad: afiliados por pensionista (persona)."
         series={[
           {
             clave: 'dic',
+            color: 'tinta',
             etiqueta: 'Afiliados de diciembre',
             puntos: relacion.porPensionistaDiciembre.puntos,
           },
           {
             clave: 'media',
+            color: 'neutro-medio',
             etiqueta: 'Afiliados medios del año',
             puntos: relacion.porPensionistaMediaAnual.puntos,
           },
           {
             clave: 'alt',
+            color: 'apagado',
             etiqueta: 'Último día de diciembre y primer día de enero',
             puntos: relacion.porPensionistaUltimoDia.puntos,
           },
@@ -209,7 +241,7 @@ export function Relacion() {
           relacion.porPensionistaMediaAnual.dato,
           relacion.porPensionistaUltimoDia.dato,
         ]}
-        nota="Datos derivados (cociente de dos series publicadas). La tercera definición solo tiene un año."
+        nota="Cálculo de la web (cociente de dos series publicadas). La tercera definición solo tiene un año."
         comoLeerlo={
           <>
             <p>

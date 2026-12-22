@@ -2,6 +2,8 @@
  * Tarjetas de las afirmaciones sobre la hucha, la financiación y el saldo del sistema. Toda cifra
  * sale de /data a través de `datos-mitos.ts`; los textos no llevan dígitos.
  */
+import { desdeElMaximo, recorrido, signoComunUltimoAnio } from '../../engine/titulares';
+import type { HitoGrafico } from '../historico/marcas-grafico';
 import type { Columna } from '../../components/DataTable';
 import {
   escalar,
@@ -54,6 +56,21 @@ export function TarjetaHucha({ mito, indice, total }: TarjetaProps) {
   const tr = d.transferencias;
   const p = d.prestamos;
   const primerSinRetirada = d.aniosSinDisposiciones[0];
+  // Los dos momentos que explica el resumen de la tarjeta: el máximo y la llegada del MEI.
+  const hitos: HitoGrafico[] = [
+    {
+      anio: d.maximo.anio,
+      texto: `máximo, ${String(d.maximo.anio)}`,
+      serie: 'valor',
+      forma: 'punto',
+    },
+    {
+      anio: mei.desde,
+      texto: `desde ${String(mei.desde)}, cotización del MEI`,
+      serie: 'valor',
+      forma: 'linea',
+    },
+  ];
   const filasMei: FilaTexto[] = mei.anios.map((a) => ({
     anio: String(a.anio),
     dotaciones: a.dotaciones,
@@ -174,8 +191,24 @@ export function TarjetaHucha({ mito, indice, total }: TarjetaProps) {
     >
       <GraficoSeries
         titulo="Valor del Fondo de Reserva al cierre de cada año"
+        titular={recorrido({
+          sujeto: 'El Fondo de Reserva',
+          puntos: desdeElMaximo(valor),
+          valor: entero,
+          unidad: 'millones de euros',
+        })}
+        tipos={['observado']}
+        hitos={hitos}
         descripcion="Valor a precio de adquisición. Unidad: miles de millones de euros."
-        series={[{ clave: 'valor', etiqueta: 'Valor del Fondo', puntos: valor }]}
+        series={[
+          {
+            clave: 'valor',
+            etiqueta: 'Valor del Fondo',
+            puntos: valor,
+            color: 'fondo-reserva',
+            area: true,
+          },
+        ]}
         unidadEje="Miles de millones de euros"
         divisorEje={1000}
         incluirCero
@@ -194,14 +227,27 @@ export function TarjetaHucha({ mito, indice, total }: TarjetaProps) {
 
       <GraficoSeries
         titulo="Importe retirado del Fondo de Reserva en cada año"
+        titular={
+          mayorRetirada.valor < 0
+            ? `La mayor retirada del Fondo es de ${entero(-mayorRetirada.valor)} millones de euros, en ${String(mayorRetirada.anio)}`
+            : undefined
+        }
+        tipos={['calculo']}
         descripcion="Disposiciones anuales, derivadas de la diferencia entre acumulados. Unidad: miles de millones de euros."
         tipo="barras-agrupadas"
-        series={[{ clave: 'retirada', etiqueta: 'Importe retirado', puntos: retiradas }]}
+        series={[
+          {
+            clave: 'retirada',
+            etiqueta: 'Importe retirado',
+            color: 'fondo-reserva',
+            puntos: retiradas,
+          },
+        ]}
         unidadEje="Miles de millones de euros"
         divisorEje={1000}
         decimalesEje={0}
         fuentes={d.disposiciones.dato}
-        nota="Dato derivado: cada cifra anual es la diferencia entre dos años consecutivos de las disposiciones acumuladas publicadas. Los años sin barra son años sin retirada."
+        nota="Cálculo de la web: cada cifra anual es la diferencia entre dos años consecutivos de las disposiciones acumuladas publicadas. Los años sin barra son años sin retirada."
         comoLeerlo={
           <p>
             La mayor retirada anual de la serie es de {millonesEuros(-mayorRetirada.valor)} en{' '}
@@ -225,22 +271,39 @@ export function TarjetaHucha({ mito, indice, total }: TarjetaProps) {
 
       <GraficoSeries
         titulo="Meses de gasto en pensiones contributivas que equivale el valor del Fondo"
+        titular={
+          ultimoMesesEjecucion === undefined
+            ? undefined
+            : `El Fondo de Reserva equivale a ${decimal2(ultimoMesesEjecucion.valor)} meses de gasto en pensiones en ${String(ultimoMesesEjecucion.anio)}`
+        }
+        tipos={['calculo']}
         descripcion="Valor del Fondo entre la doceava parte del gasto anual. Unidad: meses de gasto."
         series={[
           {
             clave: 'liquidacion',
             etiqueta: 'Referencia (liquidaciones)',
+            color: 'fondo-reserva',
             puntos: d.mesesLiquidacion,
           },
-          { clave: 'ejecucion', etiqueta: 'Referencia (ejecución)', puntos: d.mesesEjecucion },
-          { clave: 'catorce', etiqueta: 'Contraste (catorce pagas)', puntos: d.mesesCatorcePagas },
+          {
+            clave: 'ejecucion',
+            etiqueta: 'Referencia (ejecución)',
+            color: 'fondo-reserva',
+            puntos: d.mesesEjecucion,
+          },
+          {
+            clave: 'catorce',
+            etiqueta: 'Contraste (catorce pagas)',
+            color: 'neutro-medio',
+            puntos: d.mesesCatorcePagas,
+          },
         ]}
         unidadEje="Meses de gasto"
         decimales={2}
         decimalesEje={1}
         incluirCero
         fuentes={d.datosMeses}
-        nota="Cálculo propio, el mismo que en la página «La hucha». Liquidaciones y ejecución son dos documentos de origen y no se unen en una sola línea."
+        nota="Cálculo de la web, el mismo que en la página «La hucha». Liquidaciones y ejecución son dos documentos de origen y no se unen en una sola línea."
         comoLeerlo={
           <>
             <p>
@@ -270,16 +333,20 @@ export function TarjetaHucha({ mito, indice, total }: TarjetaProps) {
       {d.mesesTransferencias.ultimo === undefined ? null : (
         <GraficoSeries
           titulo="Valor del Fondo de Reserva, en meses de transferencias del Estado"
+          titular={`El Fondo de Reserva equivale a ${decimal2(d.mesesTransferencias.ultimo.valor)} meses de transferencias del Estado en ${String(d.mesesTransferencias.ultimo.anio)}`}
+          tipos={['calculo']}
           descripcion="Valor del Fondo al cierre del año dividido entre las transferencias corrientes del Estado del mismo año. Unidad: meses de transferencias."
           series={[
             {
               clave: 'liquidacion',
               etiqueta: d.mesesTransferencias.etiquetaLiquidacion,
+              color: 'fondo-reserva' as const,
               puntos: d.mesesTransferencias.liquidacion,
             },
             {
               clave: 'ejecucion',
               etiqueta: d.mesesTransferencias.etiquetaEjecucion,
+              color: 'fondo-reserva' as const,
               puntos: d.mesesTransferencias.ejecucion,
             },
           ].filter((serie) => serie.puntos.length > 0)}
@@ -288,7 +355,7 @@ export function TarjetaHucha({ mito, indice, total }: TarjetaProps) {
           decimales={2}
           decimalesEje={1}
           fuentes={d.mesesTransferencias.datos}
-          nota="Cálculo propio, el mismo que en la página «La hucha». Las transferencias son las corrientes del Estado y organismos autónomos de la liquidación del presupuesto (hasta el último año de ese tramo) y de la ejecución (desde el año de la ruptura de serie); las dos series no se unen en una sola línea."
+          nota="Cálculo de la web, el mismo que en la página «La hucha». Las transferencias son las corrientes del Estado y organismos autónomos de la liquidación del presupuesto (hasta el último año de ese tramo) y de la ejecución (desde el año de la ruptura de serie); las dos series no se unen en una sola línea."
           comoLeerlo={
             <p>
               En {d.mesesTransferencias.ultimo.anio}, el valor del Fondo equivale a{' '}
@@ -404,17 +471,27 @@ export function TarjetaImpuestos({ mito, indice, total }: TarjetaProps) {
     >
       <GraficoSeries
         titulo="Cotizaciones sociales y transferencias corrientes del Estado"
+        titular={recorrido({
+          sujeto: 'Las transferencias del Estado',
+          plural: true,
+          puntos: d.transferencias.puntos,
+          valor: entero,
+          unidad: 'millones de euros',
+        })}
+        tipos={['observado']}
         descripcion="Derechos reconocidos en el presupuesto del Sistema de la Seguridad Social. Unidad: miles de millones de euros."
         tipo="barras-agrupadas"
         series={[
           {
             clave: 'cotizaciones',
             etiqueta: 'Cotizaciones sociales',
+            color: 'cotizaciones',
             puntos: d.cotizaciones.puntos,
           },
           {
             clave: 'transferencias',
             etiqueta: 'Transferencias corrientes del Estado',
+            color: 'estado',
             puntos: d.transferencias.puntos,
           },
         ]}
@@ -444,7 +521,7 @@ export function TarjetaImpuestos({ mito, indice, total }: TarjetaProps) {
         columnas={columnasPeso}
         filas={filasPeso}
         fuentes={[d.cotizaciones.dato, d.transferencias.dato, d.derechos.dato]}
-        pie="Cálculo propio: cada ingreso dividido por los derechos reconocidos por operaciones no financieras del mismo año. Solo se muestran los años en que están las tres series."
+        pie="Cálculo de la web: cada ingreso dividido por los derechos reconocidos por operaciones no financieras del mismo año. Solo se muestran los años en que están las tres series."
       />
       <ComoLeerlo>
         <p>
@@ -463,9 +540,22 @@ export function TarjetaImpuestos({ mito, indice, total }: TarjetaProps) {
 
       <GraficoSeries
         titulo="Deuda de la Seguridad Social, a fin de año"
+        titular={recorrido({
+          sujeto: 'La deuda de la Seguridad Social',
+          puntos: d.deuda.puntos,
+          valor: entero,
+          unidad: 'millones de euros',
+        })}
+        tipos={['observado']}
         descripcion="Deuda del subsector Seguridad Social según el procedimiento de déficit excesivo. Unidad: miles de millones de euros."
         series={[
-          { clave: 'deuda', etiqueta: 'Deuda de la Seguridad Social', puntos: d.deuda.puntos },
+          {
+            clave: 'deuda',
+            etiqueta: 'Deuda de la Seguridad Social',
+            puntos: d.deuda.puntos,
+            color: 'deuda',
+            area: true,
+          },
         ]}
         unidadEje="Miles de millones de euros"
         divisorEje={1000}
@@ -503,6 +593,12 @@ export function TarjetaSaldo({ mito, indice, total }: TarjetaProps) {
   const [mNoFin, mTotal, mSec] = d.medidas;
   const ultimoAnio = d.noFinanciero.puntos.at(-1)?.anio ?? 0;
   const enUltimo = (puntos: readonly PuntoAnual[]) => valorEn(puntos, ultimoAnio);
+
+  const signoComun = signoComunUltimoAnio([
+    d.noFinanciero.puntos,
+    d.total.puntos,
+    mSec?.puntos ?? [],
+  ]);
 
   const anios = d.noFinanciero.puntos.map((p) => p.anio);
   const filasDiferencias: FilaTexto[] = anios.map((anio) => {
@@ -838,11 +934,32 @@ export function TarjetaSaldo({ mito, indice, total }: TarjetaProps) {
 
       <GraficoSeries
         titulo="Tres medidas del saldo del sistema de la Seguridad Social"
+        titular={
+          signoComun === undefined
+            ? undefined
+            : `El saldo de ${String(signoComun.anio)} es ${signoComun.signo} con las tres medidas`
+        }
+        tipos={['observado', 'calculo']}
         descripcion="Saldo anual por definición. Unidad: millones de euros."
         series={[
-          { clave: 'nofin', etiqueta: mNoFin?.etiqueta ?? '', puntos: d.noFinanciero.puntos },
-          { clave: 'total', etiqueta: mTotal?.etiqueta ?? '', puntos: d.total.puntos },
-          { clave: 'sec', etiqueta: mSec?.etiqueta ?? '', puntos: mSec?.puntos ?? [] },
+          {
+            clave: 'nofin',
+            etiqueta: mNoFin?.etiqueta ?? '',
+            color: 'tinta',
+            puntos: d.noFinanciero.puntos,
+          },
+          {
+            clave: 'total',
+            etiqueta: mTotal?.etiqueta ?? '',
+            color: 'neutro-medio',
+            puntos: d.total.puntos,
+          },
+          {
+            clave: 'sec',
+            etiqueta: mSec?.etiqueta ?? '',
+            color: 'apagado',
+            puntos: mSec?.puntos ?? [],
+          },
         ]}
         unidadEje="Millones de euros"
         decimalesEje={0}
@@ -866,7 +983,7 @@ export function TarjetaSaldo({ mito, indice, total }: TarjetaProps) {
         columnas={columnasDiferencias}
         filas={filasDiferencias}
         fuentes={[d.noFinanciero.dato, d.total.dato, d.sec.dato]}
-        pie="Cálculo propio: resta, año a año, de dos de las medidas anteriores. No es una conciliación: cada diferencia mezcla el criterio de caja o devengo, el perímetro y el tratamiento de los préstamos."
+        pie="Cálculo de la web: resta, año a año, de dos de las medidas anteriores. No es una conciliación: cada diferencia mezcla el criterio de caja o devengo, el perímetro y el tratamiento de los préstamos."
       />
       <ComoLeerlo>
         <p>

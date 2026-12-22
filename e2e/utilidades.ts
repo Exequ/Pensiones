@@ -54,22 +54,26 @@ export async function esperarPagina(page: Page): Promise<void> {
 }
 
 /**
- * Abre la primera línea de fuente de un contenedor con un clic normal, comprueba que el desplegable
- * enseña título con enlace y organismo, que no enseña fecha de descarga ni confianza, y lo cierra con
- * «Cerrar» (el foco debe volver al botón).
+ * Abre la primera fuente de un contenedor con un clic normal, comprueba que enseña título con enlace y
+ * que no enseña fecha de descarga ni confianza, y la cierra. En un gráfico es un panel de su fila de
+ * botones; en una tabla o un texto, un desplegable que se cierra con «Cerrar» y devuelve el foco.
  */
 export async function comprobarFuente(contenedor: Locator): Promise<void> {
-  const linea = contenedor.locator('.linea-fuente').first();
+  const linea = contenedor.locator('.linea-fuente, .grafico-pie').first();
   const boton = linea.getByRole('button', { name: /^Fuentes?\b/ });
+  const enGrafico = (await boton.getAttribute('aria-haspopup')) === null;
   await boton.scrollIntoViewIfNeeded();
   await boton.click();
-  const dialogo = linea.getByRole('dialog');
-  await expect(dialogo).toBeVisible();
-  await expect(dialogo.getByRole('link').first()).toBeVisible();
-  await expect(dialogo).not.toContainText('Identificador del documento');
-  await expect(dialogo).not.toContainText(/descargad|confianza/i);
-  await dialogo.getByRole('button', { name: 'Cerrar' }).click();
-  await expect(dialogo).toHaveCount(0);
+  const fuentes = enGrafico ? linea.locator('.grafico-panel--fuente') : linea.getByRole('dialog');
+  await expect(fuentes).toBeVisible();
+  await expect(boton).toHaveAttribute('aria-expanded', 'true');
+  await expect(fuentes.getByRole('link').first()).toBeVisible();
+  await expect(fuentes).not.toContainText('Identificador del documento');
+  await expect(fuentes).not.toContainText(/descargad|confianza/i);
+  if (enGrafico) await boton.click();
+  else await fuentes.getByRole('button', { name: 'Cerrar' }).click();
+  await expect(fuentes).toBeHidden();
+  await expect(boton).toHaveAttribute('aria-expanded', 'false');
   await expect(boton).toBeFocused();
 }
 
@@ -184,4 +188,26 @@ export async function cargarBloqueFinanciero(page: Page): Promise<void> {
   await expect(page.getByText('Cargando el bloque financiero…')).toHaveCount(0, {
     timeout: 30_000,
   });
+}
+
+/**
+ * Abre todos los desplegables y la tabla de datos de cada gráfico, para revisar la página con todo a
+ * la vista.
+ */
+export async function abrirDesplegablesYTablas(page: Page): Promise<void> {
+  await page.evaluate(() => {
+    for (const d of document.querySelectorAll('details')) d.open = true;
+    for (const b of document.querySelectorAll<HTMLElement>(
+      'figure.grafico .grafico-boton--tabla[aria-expanded="false"]',
+    ))
+      b.click();
+  });
+}
+
+/** Comprueba la fila de botones de un gráfico: tabla, «Cómo leerlo», fuente y «Ampliar». */
+export async function comprobarFilaDeBotones(figura: Locator): Promise<void> {
+  for (const nombre of [/^Tabla: /, /^Cómo leerlo: /, /^Fuentes?: /, /^Ampliar: /])
+    await expect(figura.getByRole('button', { name: nombre })).toHaveCount(1);
+  await expect(figura.locator('.grafico-panel--tabla table')).toHaveCount(1);
+  await expect(figura.locator('.etiquetas-tipo')).toBeVisible();
 }

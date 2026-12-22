@@ -1,3 +1,5 @@
+import { MODELO } from './ids-datos';
+import { recorrido } from '../../engine/titulares';
 import { Link } from 'react-router-dom';
 import { DataTable } from '../../components/DataTable';
 import { Collapsible } from '../../components/Collapsible';
@@ -92,6 +94,14 @@ export function FinancieroFondo({ d }: { d: DatosFinanciero }) {
           d,
           'Valor del Fondo de Reserva a fin de año: observado y proyección',
         )}
+        titular={recorrido({
+          sujeto: 'El Fondo de Reserva',
+          puntos: valor,
+          valor: (v) => formatearNumero(v / MIL, { decimales: 1 }),
+          unidad: 'miles de millones de euros',
+          cola: `, según la proyección del modelo ${MODELO.m4}`,
+        })}
+        ancho="completo"
         descripcion="Valor del Fondo a fin de cada año. El histórico está a precio de adquisición; la proyección es el valor que calcula el modelo. Unidad: miles de millones de euros corrientes."
         series={seriesFondoValor(d)}
         unidadEje="Miles de millones de euros"
@@ -131,6 +141,12 @@ export function FinancieroFondo({ d }: { d: DatosFinanciero }) {
           d,
           'Dotaciones y disposiciones del Fondo de Reserva y límite legal de disposición: observado y proyección',
         )}
+        titular={
+          primerAnioDisposicion === undefined
+            ? undefined
+            : `El Fondo vuelve a tener disposiciones en ${String(primerAnioDisposicion)}, según la proyección del modelo ${MODELO.m4}`
+        }
+        pasadoCalculado
         descripcion="Dotaciones anuales al Fondo procedentes del MEI, disposiciones anuales (en valor absoluto) y límite legal de disposición expresado en euros: el porcentaje del PIB que fija la norma por el PIB aproximado del modelo. Unidad: miles de millones de euros corrientes."
         series={seriesFondoFlujos(d)}
         unidadEje="Miles de millones de euros"
@@ -206,6 +222,11 @@ export function FinancieroFondo({ d }: { d: DatosFinanciero }) {
           d,
           'Disposición del Fondo de Reserva y financiación adicional: proyección',
         )}
+        titular={
+          ultimaAdicional === undefined || ultimaAdicional <= 0
+            ? undefined
+            : `La financiación adicional es de ${formatearNumero(ultimaAdicional / MIL, { decimales: 1 })} miles de millones de euros en ${String(ultimoAnioAdicional)}, según la proyección del modelo ${MODELO.m4}`
+        }
         descripcion="Disposición anual del Fondo para cubrir déficit y financiación adicional, que es lo que el Fondo no cubre. Solo hay proyección: no existe un histórico con esta definición. Unidad: miles de millones de euros corrientes."
         series={seriesFinanciacionAdicional(d)}
         unidadEje="Miles de millones de euros"

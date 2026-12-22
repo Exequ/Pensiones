@@ -54,13 +54,13 @@ describe('SourceLine cerrada', () => {
       <SourceLine datos={[{ ...DATO, naturaleza: 'proyeccion-de-modelo' }]} />,
     );
     expect(container).toHaveTextContent('Fuente');
-    expect(container).toHaveTextContent('naturaleza: proyección de modelo propio');
+    expect(container).toHaveTextContent('Proyección');
     expect(container.textContent).not.toMatch(FECHA_O_CONFIANZA);
   });
 
-  it('sin naturaleza en el dato no muestra «naturaleza»', () => {
+  it('sin naturaleza en el dato no muestra ninguna etiqueta', () => {
     const { container } = render(<SourceLine datos={DATO} />);
-    expect(container.textContent).not.toMatch(/naturaleza/);
+    expect(container.querySelector('.etiqueta-tipo')).toBeNull();
   });
 
   it('con varias naturalezas las muestra todas, sin repetir', () => {
@@ -73,9 +73,7 @@ describe('SourceLine cerrada', () => {
         ]}
       />,
     );
-    expect(container).toHaveTextContent(
-      'naturaleza: observado; proyección publicada por la fuente',
-    );
+    expect(container).toHaveTextContent('Dato observado, Proyección');
   });
 
   it('con título, el nombre accesible es único y contiene la palabra visible', () => {
@@ -135,8 +133,8 @@ describe('SourceLine abierta', () => {
   it('muestra la naturaleza del dato dentro del desplegable', async () => {
     render(<SourceLine datos={[{ ...DATO, naturaleza: 'proyeccion-de-modelo' }]} />);
     await userEvent.click(screen.getByRole('button', { name: 'Fuente' }));
-    expect(screen.getByRole('dialog')).toHaveTextContent('Naturaleza');
-    expect(screen.getByRole('dialog')).toHaveTextContent('proyección de modelo propio');
+    expect(screen.getByRole('dialog')).toHaveTextContent('Tipo de dato');
+    expect(screen.getByRole('dialog')).toHaveTextContent('Proyección de un modelo de la web');
   });
 
   it('no muestra la cita ni la ubicación, aunque el dato las lleve (el detalle queda en /data)', async () => {

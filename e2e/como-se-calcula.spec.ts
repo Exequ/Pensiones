@@ -5,7 +5,14 @@ import {
   ID_MODALIDADES,
 } from '../src/modules/como-se-calcula/anclas-modalidades.ts';
 import { ESQUEMAS } from '../src/modules/como-se-calcula/esquemas.ts';
-import { abrirIndice, esperarPagina, url, vigilar } from './utilidades.ts';
+import {
+  abrirIndice,
+  esperarPagina,
+  url,
+  vigilar,
+  abrirDesplegablesYTablas,
+  comprobarFilaDeBotones,
+} from './utilidades.ts';
 
 /**
  * Fase «Cómo se calcula»: la página carga sin errores, se recorre con el teclado, no desborda en
@@ -24,9 +31,7 @@ async function abrirPagina(page: Page): Promise<void> {
 }
 
 async function abrirTodo(page: Page): Promise<void> {
-  await page.evaluate(() => {
-    for (const d of document.querySelectorAll('details')) d.open = true;
-  });
+  await abrirDesplegablesYTablas(page);
 }
 
 async function axe(page: Page, incluir?: string): Promise<string[]> {
@@ -136,10 +141,8 @@ test.describe('página «Cómo se calcula»', () => {
     for (let i = 0; i < (await figuras.count()); i++) {
       const f = figuras.nth(i);
       await expect(f.locator('figcaption')).toBeVisible();
-      await expect(f.locator('details.grafico-datos table')).toHaveCount(1);
-      await expect(f.locator('.linea-fuente')).toBeVisible();
+      await comprobarFilaDeBotones(f);
     }
-    await expect(page.locator('#como-jubilacion .como-leerlo').first()).toBeVisible();
   });
 
   test('axe de la página completa, sin infracciones de WCAG AA', async ({ page }) => {

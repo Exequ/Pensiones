@@ -27,6 +27,8 @@ export function GraficosJubilacion() {
       <GraficoSeries
         titulo="Porcentaje de la base reguladora según los meses cotizados"
         descripcion="Porcentaje de la base reguladora que se aplica, por meses cotizados, en cada versión de la escala."
+        titular={escala.titular}
+        tipos={['calculo']}
         series={escala.series}
         etiquetasX={escala.etiquetasX}
         tituloX="Cotización"
@@ -54,6 +56,8 @@ export function GraficosJubilacion() {
       <GraficoSeries
         titulo="Coeficientes reductores de la jubilación anticipada voluntaria"
         descripcion="Reducción de la pensión, en porcentaje, según los meses de anticipación y el tiempo cotizado."
+        titular={voluntaria.titular}
+        tipos={['calculo']}
         series={voluntaria.series}
         etiquetasX={voluntaria.etiquetasX}
         tituloX="Anticipación"
@@ -84,6 +88,8 @@ export function GraficosJubilacion() {
       <GraficoSeries
         titulo="Coeficientes reductores de la jubilación anticipada por causa no imputable a la persona trabajadora"
         descripcion="Reducción de la pensión, en porcentaje, según los meses de anticipación y el tiempo cotizado."
+        titular={involuntaria.titular}
+        tipos={['calculo']}
         series={involuntaria.series}
         etiquetasX={involuntaria.etiquetasX}
         tituloX="Anticipación"
@@ -111,6 +117,9 @@ export function GraficosJubilacion() {
       <GraficoSeries
         titulo="Porcentaje adicional de la jubilación demorada"
         descripcion="Porcentaje adicional de la pensión, según el tiempo cotizado después de la edad ordinaria."
+        titular={demora.titular}
+        tipos={['calculo']}
+        escalones
         series={demora.series}
         etiquetasX={demora.etiquetasX}
         tituloX="Demora"

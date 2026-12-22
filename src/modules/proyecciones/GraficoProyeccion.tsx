@@ -1,30 +1,43 @@
 import * as Plot from '@observablehq/plot';
 import { useMemo, type ReactNode } from 'react';
-import { Chart } from '../../components/Chart';
+import { Chart, type ContextoGrafico } from '../../components/Chart';
+import { colorTrazo } from '../../components/coloresConcepto';
 import type { Columna } from '../../components/DataTable';
-import { CATEGORICOS, CATEGORICOS_TEXTO, token } from '../../components/estiloGrafico';
+import { token } from '../../components/estiloGrafico';
+import type { LecturaGrafico } from '../../components/lecturaGrafico';
+import { ETIQUETA_TIPO, type TipoDato } from '../../components/tiposDato';
 import type { Dato } from '../../engine/esquema-datos';
 import { formatearNumero } from '../../engine/formato';
 import { partirIlustrativo } from '../../engine/proyecciones';
-import { ticksAnuales, tramoDelEje } from '../historico/grafico-series';
+import { ticksAnuales } from '../historico/grafico-series';
+import { enUnidadDelEje, puntoFinal, rotularSeries } from '../historico/marcas-grafico';
 import {
   anioFinDe,
   anioInicioDe,
   anioPrimeroDe,
   filasDeTabla,
-  leyendaDeTipos,
-  TIPO_OBSERVADO,
   TRAZOS_PROYECCION,
   type FilaProyeccion,
   type SerieProyectada,
 } from './grafico-proyeccion';
 import { TRAZO_ILUSTRATIVO, TRAZO_OBSERVADO, TRAZO_REGLA } from './grafico-trazos';
 
-const ALTO_ETIQUETA = 18;
+/** Fracción del alto del trazado que ocupa el rótulo del periodo. */
+const ALTURA_ROTULO = 0.12;
+/** Ancho (px) que necesita el rótulo de lo anterior a la proyección para caber en su tramo. */
+const ANCHO_ROTULO_PASADO: Readonly<Record<TipoDato, number>> = {
+  observado: 104,
+  calculo: 122,
+  proyeccion: 104,
+};
 const CLAVE_EXTRA = 'definicion';
 
 interface GraficoProyeccionProps {
   titulo: string;
+  /** Resultado del gráfico en pocas palabras, calculado con sus datos (`undefined` si no lo hay). */
+  titular?: string | undefined;
+  /** Lo anterior a la proyección es un cálculo de la web con datos observados, no un dato publicado. */
+  pasadoCalculado?: boolean;
   /** Qué mide y en qué unidad. */
   descripcion: string;
   series: readonly SerieProyectada[];
@@ -50,22 +63,22 @@ interface GraficoProyeccionProps {
    * proyectado (p. ej., la definición de una magnitud que cambia entre los dos tramos).
    */
   columnaExtra?: { titulo: string; observado: string; proyeccion: string };
+  /** Ancho en la página: el de la columna de texto o el de todo el contenedor. */
+  ancho?: 'columna' | 'completo';
+  /** Dibujo de apoyo sobre el gráfico (la fila de personas). */
+  apoyo?: ReactNode;
 }
-
-const colorDe = (s: SerieProyectada, i: number, texto: boolean): string => {
-  const indice = s.color ?? i;
-  return (texto ? CATEGORICOS_TEXTO : CATEGORICOS)[indice] ?? token('tinta');
-};
 
 /**
  * Gráfico de series anuales con lo observado y la proyección en la misma figura, claramente
  * diferenciados: línea continua para lo observado; trazo discontinuo, regla vertical y rótulo
  * «Proyección» desde el año de inicio; trazo punteado y rótulo «ilustrativo» después del horizonte.
- * Etiquetas directas, tabla de datos equivalente (con la naturaleza del dato de cada año), línea de
- * fuente (con la naturaleza de cada fuente) y «Cómo leerlo».
+ * Cada serie lleva su nombre y su último valor al lado; la tabla dice qué es la cifra de cada año.
  */
 export function GraficoProyeccion({
   titulo,
+  titular,
+  pasadoCalculado = false,
   descripcion,
   series,
   unidadEje,
@@ -81,27 +94,30 @@ export function GraficoProyeccion({
   alto = 400,
   rotuloInicio = 'Proyección →',
   columnaExtra,
+  ancho: anchoBloque = 'columna',
+  apoyo,
 }: GraficoProyeccionProps) {
   const anioInicio = anioInicioDe(series);
   const anioFin = anioFinDe(series);
   const anioPrimero = anioPrimeroDe(series);
   const hayIlustrativo = horizonte !== undefined && anioFin > horizonte;
-  const leyenda = useMemo(() => leyendaDeTipos(series, hayIlustrativo), [series, hayIlustrativo]);
+  const hayPasado = series.some((s) => (s.observado?.length ?? 0) > 0);
+  const tipoPasado: TipoDato = pasadoCalculado ? 'calculo' : 'observado';
 
   const filas = useMemo(() => {
-    const base = filasDeTabla(series, anioInicio, horizonte);
+    const base = filasDeTabla(series, anioInicio, horizonte, ETIQUETA_TIPO[tipoPasado]);
     if (columnaExtra === undefined) return base;
     return base.map((f) => ({
       ...f,
       [CLAVE_EXTRA]:
-        f['tipo'] === TIPO_OBSERVADO ? columnaExtra.observado : columnaExtra.proyeccion,
+        f['tipo'] === ETIQUETA_TIPO[tipoPasado] ? columnaExtra.observado : columnaExtra.proyeccion,
     }));
-  }, [series, anioInicio, horizonte, columnaExtra]);
+  }, [series, anioInicio, horizonte, columnaExtra, tipoPasado]);
   const tituloExtra = columnaExtra?.titulo;
   const columnas = useMemo<Columna<FilaProyeccion>[]>(
     () => [
       { clave: 'anio', titulo: 'Año' },
-      { clave: 'tipo', titulo: 'Naturaleza del dato' },
+      { clave: 'tipo', titulo: 'Tipo de dato' },
       ...(tituloExtra === undefined ? [] : [{ clave: CLAVE_EXTRA, titulo: tituloExtra }]),
       ...series.map((s) => ({
         clave: s.clave,
@@ -113,41 +129,76 @@ export function GraficoProyeccion({
     [series, decimales, tituloExtra],
   );
 
+  const lectura = useMemo<LecturaGrafico>(() => {
+    const anios = [
+      ...new Set(
+        series.flatMap((s) => [...(s.observado ?? []), ...s.proyeccion].map((p) => p.anio)),
+      ),
+    ].sort((a, b) => a - b);
+    return {
+      unidad: unidadEje,
+      posiciones: anios.map((anio) => {
+        const proyectado = anioInicio !== undefined && anio >= anioInicio;
+        return {
+          rotulo: `${String(anio)} · ${ETIQUETA_TIPO[proyectado ? 'proyeccion' : tipoPasado]}`,
+          desde: anio,
+          valores: series.flatMap((s) => {
+            const punto = [...(s.observado ?? []), ...s.proyeccion].find((p) => p.anio === anio);
+            return punto === undefined
+              ? []
+              : [
+                  {
+                    etiqueta: s.etiqueta,
+                    texto: enUnidadDelEje(punto.valor, divisorEje, decimales),
+                    color: colorTrazo(s.color),
+                    valor: punto.valor,
+                  },
+                ];
+          }),
+        };
+      }),
+    };
+  }, [series, unidadEje, divisorEje, decimales, anioInicio, tipoPasado]);
+
   const opciones = useMemo(() => {
-    const valores = series.map((s) =>
-      [...(s.observado ?? []), ...s.proyeccion].map((p) => p.valor),
-    );
-    const filasEtiqueta = series.length + leyenda.length;
-    return ({ ancho }: { ancho: number }): Plot.PlotOptions => {
+    const puntosDe = (s: SerieProyectada) => [...(s.observado ?? []), ...s.proyeccion];
+    const valores = series.map((s) => puntosDe(s).map((p) => p.valor));
+    const rotulos = series.map((s) => {
+      const ultimo = puntosDe(s).at(-1);
+      return {
+        nombre: s.etiqueta,
+        ultimo:
+          ultimo === undefined
+            ? ''
+            : `${enUnidadDelEje(ultimo.valor, divisorEje, decimales)}${ultimo.anio === anioFin ? '' : ` (${String(ultimo.anio)})`}`,
+        altura: ultimo?.valor ?? 0,
+        color: s.color,
+        glifo: '■',
+      };
+    });
+    return ({ ancho, alto: altoGrafico }: ContextoGrafico): Plot.PlotOptions => {
       const estrecho = ancho < 520;
-      const dominioY = tramoDelEje({
-        series: valores,
-        apilado: false,
+      const margenIzquierdo = estrecho ? 56 : 68;
+      const {
+        dominio: dominioY,
+        margenDerecho,
+        marcas: etiquetasSerie,
+      } = rotularSeries({
+        rotulos,
+        valores,
         incluirCero,
-        alturaReservadaPx: 10 + ALTO_ETIQUETA * filasEtiqueta,
-        alturaTotalPx: alto - 64,
+        ancho,
+        alto: altoGrafico,
+        margenIzquierdo,
       });
-      const etiquetasSerie = series.map((s, i) =>
-        Plot.text([`■ ${s.etiqueta}`], {
-          frameAnchor: 'top-left',
-          dx: 6,
-          dy: 4 + i * ALTO_ETIQUETA,
-          fill: colorDe(s, i, true),
-          fontWeight: 600,
-          textAnchor: 'start',
-        }),
-      );
-      const etiquetasTipo = leyenda.map((l, j) =>
-        Plot.text([`${l.glifo} ${l.texto}`], {
-          frameAnchor: 'top-left',
-          dx: 6,
-          dy: 4 + (series.length + j) * ALTO_ETIQUETA,
-          fill: token('apagado'),
-          textAnchor: 'start',
-        }),
-      );
-      const lineas = series.flatMap((s, i) => {
-        const color = colorDe(s, i, false);
+      const margenDer = margenDerecho ?? 24;
+      const anchoPasado =
+        anioInicio === undefined
+          ? 0
+          : ((anioInicio - anioPrimero) / Math.max(1, anioFin - anioPrimero)) *
+            (ancho - margenIzquierdo - margenDer);
+      const lineas = series.flatMap((s) => {
+        const color = colorTrazo(s.color);
         const tramos = partirIlustrativo(s.proyeccion, horizonte);
         const observado = s.observado ?? [];
         return [
@@ -157,7 +208,7 @@ export function GraficoProyeccion({
                   x: 'anio',
                   y: 'valor',
                   stroke: color,
-                  strokeWidth: 2,
+                  strokeWidth: 2.5,
                   strokeDasharray: TRAZO_OBSERVADO,
                 }),
               ]
@@ -170,7 +221,7 @@ export function GraficoProyeccion({
                   x: 'anio',
                   y: 'valor',
                   stroke: color,
-                  strokeWidth: 2,
+                  strokeWidth: 2.5,
                   strokeDasharray: TRAZOS_PROYECCION[s.origen],
                 }),
               ]
@@ -181,7 +232,7 @@ export function GraficoProyeccion({
                   x: 'anio',
                   y: 'valor',
                   stroke: color,
-                  strokeWidth: 2,
+                  strokeWidth: 2.5,
                   strokeOpacity: 0.75,
                   strokeDasharray: TRAZO_ILUSTRATIVO,
                 }),
@@ -200,23 +251,40 @@ export function GraficoProyeccion({
             : []),
         ];
       });
+      // Los rótulos del periodo van abajo, salvo que los tape una línea y arriba haya sitio.
+      const cercaDelInicio = series
+        .flatMap(puntosDe)
+        .filter((p) => Math.abs(p.anio - (anioInicio ?? 0)) <= (anioFin - anioPrimero) / 6)
+        .map((p) => (p.valor - dominioY[0]) / (dominioY[1] - dominioY[0]));
+      const arriba =
+        margenDerecho !== null &&
+        Math.min(...cercaDelInicio) < ALTURA_ROTULO &&
+        Math.max(...cercaDelInicio) < 1 - ALTURA_ROTULO;
+      const rotuloPeriodo = (texto: string, lado: 'start' | 'end') =>
+        Plot.text([texto], {
+          x: anioInicio ?? 0,
+          frameAnchor: arriba ? 'top' : 'bottom',
+          textAnchor: lado,
+          dx: lado === 'start' ? 5 : -6,
+          dy: arriba ? 8 : -6,
+          fill: token('tinta'),
+          fontWeight: 600,
+          stroke: token('papel'),
+          strokeWidth: 3,
+          paintOrder: 'stroke',
+        });
       const marcaInicio =
         anioInicio === undefined
           ? []
+          : [Plot.ruleX([anioInicio], { stroke: token('apagado'), strokeDasharray: TRAZO_REGLA })];
+      const rotulosPeriodo =
+        anioInicio === undefined
+          ? []
           : [
-              Plot.ruleX([anioInicio], { stroke: token('apagado'), strokeDasharray: TRAZO_REGLA }),
-              Plot.text([rotuloInicio], {
-                x: anioInicio,
-                frameAnchor: 'bottom',
-                textAnchor: 'start',
-                dx: 5,
-                dy: -6,
-                fill: token('tinta'),
-                fontWeight: 600,
-                stroke: token('papel'),
-                strokeWidth: 3,
-                paintOrder: 'stroke',
-              }),
+              rotuloPeriodo(rotuloInicio, 'start'),
+              ...(hayPasado && anchoPasado > ANCHO_ROTULO_PASADO[tipoPasado]
+                ? [rotuloPeriodo(ETIQUETA_TIPO[tipoPasado], 'end')]
+                : []),
             ];
       const marcaIlustrativo = hayIlustrativo
         ? [
@@ -242,8 +310,8 @@ export function GraficoProyeccion({
           ]
         : [];
       return {
-        marginLeft: estrecho ? 56 : 68,
-        marginRight: 24,
+        marginLeft: margenIzquierdo,
+        marginRight: margenDer,
         y: {
           label: unidadEje,
           domain: dominioY,
@@ -256,7 +324,12 @@ export function GraficoProyeccion({
           type: 'linear',
           label: null,
           domain: [anioPrimero, anioFin],
-          ticks: ticksAnuales(anioPrimero, anioFin, estrecho ? 4 : 8),
+          ticks: ticksAnuales(
+            anioPrimero,
+            anioFin,
+            estrecho ? 4 : 8,
+            ancho - margenIzquierdo - margenDer,
+          ),
           tickFormat: (d: number) => String(d),
           line: true,
         },
@@ -266,32 +339,44 @@ export function GraficoProyeccion({
           ...(incluirCero ? [Plot.ruleY([0], { stroke: token('tinta') })] : []),
           ...marcaInicio,
           ...lineas,
+          ...rotulosPeriodo,
+          ...(horizonte === undefined || !hayIlustrativo
+            ? series.map((s) => puntoFinal(puntosDe(s), s.color))
+            : []),
           ...etiquetasSerie,
-          ...etiquetasTipo,
         ],
       };
     };
   }, [
     series,
-    leyenda,
     horizonte,
     hayIlustrativo,
     anioInicio,
     anioFin,
     anioPrimero,
     incluirCero,
-    alto,
     unidadEje,
     divisorEje,
+    decimales,
     decimalesEje,
     puntos,
     rotuloInicio,
+    hayPasado,
+    tipoPasado,
   ]);
 
   return (
-    <div className="bloque-grafico">
+    <div
+      className={
+        anchoBloque === 'completo' ? 'bloque-grafico bloque-grafico--completo' : 'bloque-grafico'
+      }
+    >
       <Chart
         titulo={titulo}
+        titular={titular}
+        tipos={hayPasado ? [tipoPasado, 'proyeccion'] : ['proyeccion']}
+        lectura={lectura}
+        apoyo={apoyo}
         descripcion={descripcion}
         alto={alto}
         opciones={opciones}

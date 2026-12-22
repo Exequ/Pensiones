@@ -2,7 +2,13 @@ import AxeBuilder from '@axe-core/playwright';
 import { expect, test, type Page } from '@playwright/test';
 import { readFileSync } from 'node:fs';
 import path from 'node:path';
-import { abrirIndice, esperarPagina, url, vigilar } from './utilidades.ts';
+import {
+  abrirIndice,
+  esperarPagina,
+  url,
+  vigilar,
+  abrirDesplegablesYTablas,
+} from './utilidades.ts';
 
 /**
  * Fase «Mitos y realidades»: la página carga sin errores, se recorre con el teclado, no desborda en
@@ -27,9 +33,7 @@ async function abrirPagina(page: Page): Promise<void> {
 }
 
 async function abrirTablas(page: Page): Promise<void> {
-  await page.evaluate(() => {
-    for (const d of document.querySelectorAll('details')) d.open = true;
-  });
+  await abrirDesplegablesYTablas(page);
 }
 
 async function axe(page: Page, incluir?: string): Promise<string[]> {

@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { colocarEtiquetaRegla, partirEtiqueta, ticksAnuales, tramoDelEje } from './grafico-series';
+import { colocarEtiquetaRegla, marcasDeTextos, ticksAnuales, tramoDelEje } from './grafico-series';
 
 describe('ticksAnuales', () => {
   it('años enteros con paso uniforme y sin pasar del máximo de marcas', () => {
@@ -15,6 +15,11 @@ describe('ticksAnuales', () => {
     expect(ticksAnuales(2000, 2010, 4)).toEqual([2000, 2004, 2008, 2010]);
     // paso 3 desde 2000 hasta 2013: 2012 y 2013 distan 1 < 1,5 → no se añade.
     expect(ticksAnuales(2000, 2013, 6)).toEqual([2000, 2003, 2006, 2009, 2012]);
+  });
+
+  it('con el ancho del trazado, omite el último año si tocaría a la marca anterior', () => {
+    expect(ticksAnuales(2012, 2025, 8, 260)).toEqual([2012, 2014, 2016, 2018, 2020, 2022, 2024]);
+    expect(ticksAnuales(2012, 2025, 8, 900).at(-1)).toBe(2025);
   });
 
   it('un único año', () => {
@@ -64,29 +69,6 @@ describe('tramoDelEje', () => {
   });
 });
 
-describe('partirEtiqueta', () => {
-  it('deja entera una etiqueta que cabe', () => {
-    expect(partirEtiqueta('■ Cotizaciones sociales', 40)).toEqual(['■ Cotizaciones sociales']);
-  });
-  it('parte por palabras sin pasar del máximo y sin perder texto', () => {
-    const texto = '■ Transferencias corrientes del Estado y OO. AA.';
-    const lineas = partirEtiqueta(texto, 20);
-    expect(lineas.length).toBeGreaterThan(1);
-    for (const l of lineas) expect(l.length).toBeLessThanOrEqual(20);
-    expect(lineas.join(' ')).toBe(texto);
-  });
-  it('una palabra más larga que el máximo va sola en su línea', () => {
-    expect(partirEtiqueta('a supercalifragilístico b', 5)).toEqual([
-      'a',
-      'supercalifragilístico',
-      'b',
-    ]);
-  });
-  it('con un máximo menor que uno devuelve la etiqueta entera', () => {
-    expect(partirEtiqueta('x y', 0)).toEqual(['x y']);
-  });
-});
-
 describe('colocarEtiquetaRegla (fase R17b)', () => {
   const texto = 'Cambio en el recuento de orfandad';
   it('a la izquierda de la regla si cabe en una línea', () => {
@@ -100,5 +82,47 @@ describe('colocarEtiquetaRegla (fase R17b)', () => {
     expect(r.lado).toBe('izquierda');
     expect(r.lineas.join(' ')).toBe(texto);
     for (const l of r.lineas) expect(l.length).toBeLessThanOrEqual(Math.floor(150 / 6.8));
+  });
+});
+
+describe('marcasDeTextos', () => {
+  const duracion = (m: number) => {
+    const [a, r] = [Math.floor(m / 12), m % 12];
+    const anios = `${String(a)} ${a === 1 ? 'año' : 'años'}`;
+    const meses = `${String(r)} ${r === 1 ? 'mes' : 'meses'}`;
+    return a === 0 ? meses : r === 0 ? anios : `${anios} y ${meses}`;
+  };
+  const eje = (desde: number, hasta: number) =>
+    Array.from({ length: hasta - desde + 1 }, (_, i) => duracion(desde + i));
+
+  it('pone las duraciones en años enteros o medios, con la primera y la última', () => {
+    const e = eje(1, 48);
+    expect(marcasDeTextos(e, 640, 8).map((i) => e[i])).toEqual([
+      '1 mes',
+      '1 año',
+      '2 años',
+      '3 años',
+      '4 años',
+    ]);
+    const corto = eje(1, 24);
+    expect(marcasDeTextos(corto, 640, 8).map((i) => corto[i])).toEqual([
+      '1 mes',
+      '6 meses',
+      '1 año',
+      '1 año y 6 meses',
+      '2 años',
+    ]);
+  });
+
+  it('con poco sitio quita marcas, no la primera ni la última', () => {
+    const e = eje(1, 48);
+    const marcas = marcasDeTextos(e, 150, 4);
+    expect(marcas[0]).toBe(0);
+    expect(marcas.at(-1)).toBe(47);
+    expect(marcas.length).toBeLessThan(5);
+  });
+
+  it('con textos que no son duraciones, reparte las posiciones', () => {
+    expect(marcasDeTextos(['0 a 4', '5 a 9', '10 a 14'], 600, 8)).toEqual([0, 1, 2]);
   });
 });

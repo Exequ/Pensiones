@@ -2,11 +2,13 @@ import AxeBuilder from '@axe-core/playwright';
 import { expect, test, type Page } from '@playwright/test';
 import {
   comprobarFuente,
+  comprobarFilaDeBotones,
   esperarPagina,
   irPorMenu,
   url,
   vigilar,
   cargarBloqueFinanciero,
+  abrirDesplegablesYTablas,
 } from './utilidades.ts';
 
 const RUTA = '/proyecciones';
@@ -15,8 +17,11 @@ const RUTA = '/proyecciones';
 async function trazos(page: Page, parte: string): Promise<string> {
   const figura = page.locator('figure.grafico', { hasText: parte }).first();
   return figura
-    .locator('svg path')
-    .evaluateAll((nodos) => nodos.map((n) => n.getAttribute('d') ?? '').join('|'));
+    .locator('.grafico-lienzo svg[role="img"]')
+    .locator('path, rect')
+    .evaluateAll((nodos) =>
+      nodos.map((n) => n.getAttribute('d') ?? n.getAttribute('width') ?? '').join('|'),
+    );
 }
 
 test.describe('página «Proyecciones»', () => {
@@ -36,12 +41,10 @@ test.describe('página «Proyecciones»', () => {
     for (const figura of await figuras.all()) {
       await expect(figura.locator('figcaption')).not.toBeEmpty();
       await expect(figura.locator('svg[role="img"]')).toHaveCount(1);
-      await expect(figura.locator('table')).toHaveCount(1);
+      await comprobarFilaDeBotones(figura);
       await comprobarFuente(figura);
-      await expect(figura.locator('.linea-fuente')).toContainText('naturaleza:');
+      await expect(figura.locator('.etiquetas-tipo')).toContainText(/Proyección|Cálculo de la web/);
     }
-    // Cada gráfico tiene su «Cómo leerlo» justo después; el bloque financiero añade dos más (escenarios y calibración).
-    await expect(page.locator('figure.grafico + .como-leerlo')).toHaveCount(await figuras.count());
     await expect(page.locator('details.proy-funciona')).toHaveCount(4);
     expect(registro.errores, 'errores de consola').toEqual([]);
     expect(registro.externas, 'peticiones a dominios externos').toEqual([]);
@@ -63,17 +66,20 @@ test.describe('página «Proyecciones»', () => {
     const figura = page.locator('figure.grafico', {
       hasText: 'Pensiones contributivas en vigor: total',
     });
-    await expect(figura.locator('svg')).toContainText('Proyección →');
-    await expect(figura.locator('svg')).toContainText('Observado');
-    await expect(figura.locator('.linea-fuente')).toContainText('proyección de modelo propio');
-    await figura.locator('summary').click();
-    await expect(figura.locator('tbody tr', { hasText: 'Observado' }).first()).toBeVisible();
+    const lienzo = figura.locator('.grafico-lienzo svg[role="img"]');
+    await expect(lienzo).toContainText('Proyección →');
+    await expect(lienzo).toContainText('Dato observado');
+    await expect(figura.locator('.etiquetas-tipo')).toContainText('Proyección');
+    await figura.getByRole('button', { name: /^Tabla: / }).click();
+    await expect(figura.locator('tbody tr', { hasText: 'Dato observado' }).first()).toBeVisible();
     await expect(figura.locator('tbody tr', { hasText: 'Proyección' }).first()).toBeVisible();
     // Lo posterior al horizonte de la demografía se rotula «ilustrativo».
     const demografia = page.locator('figure.grafico', {
       hasText: 'Población de mayores: observada',
     });
-    await expect(demografia.locator('svg')).toContainText('ilustrativo');
+    await expect(demografia.locator('.grafico-lienzo svg[role="img"]')).toContainText(
+      'ilustrativo',
+    );
   });
 
   test('el selector de escenarios demográficos cambia las curvas', async ({ page }) => {
@@ -180,9 +186,7 @@ test.describe('página «Proyecciones»', () => {
       .getByRole('group', { name: 'Clase de pensión' })
       .getByRole('radio', { name: 'Jubilación' })
       .check();
-    await page.evaluate(() => {
-      for (const d of document.querySelectorAll('details')) d.open = true;
-    });
+    await abrirDesplegablesYTablas(page);
     const resultado = await new AxeBuilder({ page })
       .withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa'])
       .analyze();

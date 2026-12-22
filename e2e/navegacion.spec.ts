@@ -232,7 +232,7 @@ test.describe('detalle técnico plegable (laboratorio de diseño)', () => {
     await expect(figura.locator('figcaption')).toHaveCount(1);
     await expect(figura.locator('svg[role="img"]')).toHaveCount(1);
     await expect(figura.locator('table')).toHaveCount(1);
-    await expect(figura.locator('.linea-fuente')).toHaveCount(1);
+    await expect(figura.locator('.grafico-boton--fuente')).toHaveCount(1);
     await expect(figura).toContainText('Datos ficticios.');
     const caja = await boton.boundingBox();
     expect(caja?.height ?? 0).toBeGreaterThanOrEqual(44);

@@ -1,3 +1,5 @@
+import type { PuntoAnual } from '../../engine/series-historicas';
+import { enLetra, rachaFinal, restarSeries } from '../../engine/titulares';
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { DataTable } from '../../components/DataTable';
@@ -82,6 +84,25 @@ export function FinancieroSaldos({ d }: { d: DatosFinanciero }) {
   const saldoObservado = observados[COL4.saldoContributivoPctPib];
   const filasSaldo = DEFINICIONES_SALDO.map((s) => ({ ...s }));
 
+  // El gasto frente a las cotizaciones, en lo observado y en lo proyectado.
+  const siempreMayor = (gasto: readonly PuntoAnual[], ingreso: readonly PuntoAnual[]) =>
+    rachaFinal(restarSeries(gasto, ingreso), (p) => p.valor > 0);
+  const observado = siempreMayor(
+    d.observado.gastoPensiones.puntos,
+    d.observado.cotizaciones.puntos,
+  );
+  const proyectado = siempreMayor(columnaM4(d, COL4.gasto), cotizaciones);
+  const titularIngresos =
+    proyectado?.siempre !== true
+      ? undefined
+      : observado?.siempre === true
+        ? `El gasto en pensiones supera a las cotizaciones todos los años desde ${String(observado.desde)} y, según el modelo ${MODELO.m4}, hasta ${String(proyectado.hasta)}`
+        : `El gasto en pensiones supera a las cotizaciones todos los años entre ${String(proyectado.desde)} y ${String(proyectado.hasta)}, según la proyección del modelo ${MODELO.m4}`;
+  const saldosModelo = seriesSaldos(d, unidad).filter((s) => s.origen === 'modelo');
+  const titularSaldos = saldosModelo.every((s) => (s.proyeccion.at(-1)?.valor ?? 0) < 0)
+    ? `Los ${enLetra(saldosModelo.length)} saldos son negativos en ${String(ultimoAnio ?? '')}, según la proyección del modelo ${MODELO.m4}`
+    : undefined;
+
   return (
     <>
       <h3 id="proy-fin-ingresos">Cotizaciones, MEI y gasto en pensiones</h3>
@@ -96,6 +117,8 @@ export function FinancieroSaldos({ d }: { d: DatosFinanciero }) {
           d,
           'Cotizaciones, MEI y gasto en pensiones contributivas: euros corrientes, observado y proyección',
         )}
+        titular={titularIngresos}
+        ancho="completo"
         descripcion="Cotizaciones sociales (que incluyen el MEI), cotización del MEI y gasto en pensiones contributivas. El MEI solo existe desde su creación, por eso su histórico es más corto. Unidad: miles de millones de euros."
         series={seriesIngresosYGasto(d)}
         unidadEje="Miles de millones de euros"
@@ -148,6 +171,8 @@ export function FinancieroSaldos({ d }: { d: DatosFinanciero }) {
           d,
           `Saldos del sistema: ${enPib ? 'porcentaje del PIB' : 'euros corrientes'}, observado y proyección`,
         )}
+        titular={titularSaldos}
+        pasadoCalculado
         descripcion={
           enPib
             ? 'Saldo contributivo y otras tres medidas de saldo del modelo, con su equivalente observado, divididas por el PIB: el del INE en lo observado y el aproximado del modelo en lo proyectado. Se añade el balance del sistema de pensiones del Ageing Report, que es una proyección publicada. Unidad: porcentaje del PIB.'

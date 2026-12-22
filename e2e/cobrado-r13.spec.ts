@@ -133,7 +133,7 @@ test.describe('«Cobrado frente a cotizado» (R13)', () => {
       await comprobarEtiquetas(ejemplos.locator('svg[class^="plot-"]'));
       // Vista ampliada del primer ejemplo.
       await ejemplos
-        .getByRole('button', { name: /^Ampliar gráfico/ })
+        .getByRole('button', { name: /^Ampliar: / })
         .first()
         .click();
       const dialogo = page.getByRole('dialog');

@@ -116,8 +116,8 @@ describe('estructura de la página', () => {
       expect(f.closest('#como-jubilacion')).not.toBeNull();
       expect(f.querySelector('figcaption')).not.toBeNull();
       expect(f.querySelector('table')).not.toBeNull();
-      expect(f.querySelector('.linea-fuente')).not.toBeNull();
-      expect(f.closest('.bloque-grafico')?.querySelector('.como-leerlo')).not.toBeNull();
+      expect(f.querySelector('.grafico-boton--fuente')).not.toBeNull();
+      expect(f.querySelector('.grafico-panel--lectura')).not.toBeNull();
     }
   });
 

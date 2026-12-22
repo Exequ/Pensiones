@@ -1,3 +1,4 @@
+import { rachaFinal, signoComunUltimoAnio } from '../../engine/titulares';
 import { DataTable } from '../../components/DataTable';
 import { MarginNote } from '../../components/MarginNote';
 import { ComoLeerlo } from '../historico/ComoLeerlo';
@@ -9,7 +10,8 @@ import {
   type PuntoAnual,
 } from '../../engine/series-historicas';
 import { GraficoSeries } from '../historico/GraficoSeries';
-import { millonesEuros } from '../historico/formatos';
+import { formatearNumero } from '../../engine/formato';
+import { millonesEuros, puntosAPorcentaje } from '../historico/formatos';
 import {
   datosFinanciacion,
   ID_ESTIMACION_GASTOS_IMPROPIOS,
@@ -37,6 +39,29 @@ export function Saldos({ unidad }: { unidad: Unidad }) {
     presupuesto.saldoNoFinanciero.puntos,
     presupuesto.transferenciasEstado.puntos,
   );
+
+  const signoComun = signoComunUltimoAnio([
+    presupuesto.saldoNoFinanciero.puntos,
+    presupuesto.saldoTotal.puntos,
+    secEnRango,
+  ]);
+  const titularDefiniciones =
+    signoComun === undefined
+      ? undefined
+      : `El saldo de ${String(signoComun.anio)} es ${signoComun.signo} con las tres definiciones`;
+  const rachaSec = rachaFinal(saldoSec.millones.puntos, (p) => p.valor < 0);
+  const titularSec =
+    rachaSec === undefined || rachaSec.desde === rachaSec.hasta
+      ? undefined
+      : `Los fondos de la Seguridad Social necesitan financiación todos los años desde ${String(rachaSec.desde)}`;
+  const conY = conv(presupuesto.saldoNoFinanciero.puntos).at(-1);
+  const sinY = conv(sinTransferencias).at(-1);
+  const enUnidad = (v: number) =>
+    aPib ? puntosAPorcentaje(v, u.decimales) : formatearNumero(v, { decimales: 0 });
+  const titularSinTransferencias =
+    conY === undefined || sinY === undefined || conY.valor >= 0 || sinY.valor >= conY.valor
+      ? undefined
+      : `Sin las transferencias corrientes del Estado, el saldo de ${String(conY.anio)} baja de ${enUnidad(conY.valor)} a ${enUnidad(sinY.valor)} ${aPib ? 'del PIB' : 'millones de euros'}`;
 
   const ultimoNoFin = presupuesto.saldoNoFinanciero.puntos.at(-1);
   const ultimoTotal = presupuesto.saldoTotal.puntos.at(-1);
@@ -93,19 +118,28 @@ export function Saldos({ unidad }: { unidad: Unidad }) {
 
       <GraficoSeries
         titulo="Saldo según tres definiciones"
+        titular={titularDefiniciones}
+        tipos={['observado', 'calculo']}
         descripcion={`Saldo presupuestario no financiero, saldo presupuestario total y capacidad o necesidad de financiación de los fondos de la Seguridad Social (SEC). Unidad: ${u.descripcion}.`}
         series={[
           {
             clave: 'nofin',
+            color: 'tinta',
             etiqueta: 'Presupuesto: no financiero',
             puntos: conv(presupuesto.saldoNoFinanciero.puntos),
           },
           {
             clave: 'total',
+            color: 'neutro-medio',
             etiqueta: 'Presupuesto: total',
             puntos: conv(presupuesto.saldoTotal.puntos),
           },
-          { clave: 'sec', etiqueta: 'Contabilidad nacional (SEC)', puntos: conv(secEnRango) },
+          {
+            clave: 'sec',
+            etiqueta: 'Contabilidad nacional (SEC)',
+            puntos: conv(secEnRango),
+            color: 'apagado',
+          },
         ]}
         unidadEje={u.eje}
         divisorEje={u.divisor}
@@ -118,7 +152,7 @@ export function Saldos({ unidad }: { unidad: Unidad }) {
           saldoSec.millones.dato,
           ...fuentesPib,
         ]}
-        nota="Los dos saldos presupuestarios son diferencias calculadas a partir de la ejecución (dato derivado); el saldo SEC es el publicado por Eurostat. Son definiciones distintas, no estimaciones de la misma cifra."
+        nota="Los dos saldos presupuestarios son diferencias calculadas a partir de la ejecución (cálculo de la web); el saldo SEC es el publicado por Eurostat. Son definiciones distintas, no estimaciones de la misma cifra."
         comoLeerlo={
           <>
             <p>
@@ -148,10 +182,18 @@ export function Saldos({ unidad }: { unidad: Unidad }) {
 
       <GraficoSeries
         titulo="Capacidad o necesidad de financiación de los fondos de la Seguridad Social (SEC)"
+        titular={titularSec}
+        tipos={['observado']}
+        rupturas={
+          anioSanidad === undefined
+            ? []
+            : [{ anio: Number(anioSanidad), etiqueta: 'La sanidad sale del subsector' }]
+        }
         descripcion={`Serie larga de Eurostat. Unidad: ${aPib ? 'porcentaje del PIB' : 'millones de euros (el eje, en miles de millones)'}.`}
         series={[
           {
             clave: 'sec',
+            color: 'tinta',
             etiqueta: 'Capacidad (+) o necesidad (−) de financiación',
             puntos: aPib ? saldoSec.porcentajePib.puntos : saldoSec.millones.puntos,
           },
@@ -192,18 +234,22 @@ export function Saldos({ unidad }: { unidad: Unidad }) {
       </p>
 
       <GraficoSeries
-        titulo="Saldo no financiero y saldo no financiero menos transferencias corrientes del Estado y OO. AA. (cálculo propio)"
+        titulo="Saldo no financiero y saldo no financiero menos transferencias corrientes del Estado y OO. AA. (cálculo de la web)"
+        titular={titularSinTransferencias}
+        tipos={['calculo']}
         descripcion={`Saldo no financiero de la ejecución y ese mismo saldo restando las transferencias corrientes del Estado y organismos autónomos. Unidad: ${u.descripcion}.`}
         tipo="barras-agrupadas"
         series={[
           {
             clave: 'con',
+            color: 'tinta',
             etiqueta: 'Saldo no financiero',
             puntos: conv(presupuesto.saldoNoFinanciero.puntos),
           },
           {
             clave: 'sin',
-            etiqueta: 'Saldo menos transferencias (cálculo propio)',
+            color: 'neutro-medio',
+            etiqueta: 'Saldo menos transferencias (cálculo de la web)',
             puntos: conv(sinTransferencias),
           },
         ]}
@@ -216,7 +262,7 @@ export function Saldos({ unidad }: { unidad: Unidad }) {
           presupuesto.transferenciasEstado.dato,
           ...fuentesPib,
         ]}
-        nota={`«Saldo menos transferencias (cálculo propio)» es: ${ROTULO_SALDO_SIN_TRANSFERENCIAS}. Diferencia de dos series publicadas. No equivale a ninguna definición publicada ni al saldo de un subconjunto de prestaciones.`}
+        nota={`«Saldo menos transferencias (cálculo de la web)» es: ${ROTULO_SALDO_SIN_TRANSFERENCIAS}. Diferencia de dos series publicadas. No equivale a ninguna definición publicada ni al saldo de un subconjunto de prestaciones.`}
         comoLeerlo={
           <>
             <p>

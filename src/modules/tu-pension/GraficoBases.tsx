@@ -1,3 +1,5 @@
+import type { LecturaGrafico } from '../../components/lecturaGrafico';
+import { formatearEuros, formatearNumero } from '../../engine/formato';
 import * as Plot from '@observablehq/plot';
 import { useMemo } from 'react';
 import { Chart } from '../../components/Chart';
@@ -64,7 +66,7 @@ export function GraficoBases({ bases }: GraficoBasesProps) {
         Plot.lineY(filas, {
           x: 'fecha',
           y: 'baseNominal',
-          stroke: token('cat-principal'),
+          stroke: token('cotizaciones'),
           strokeWidth: 1.5,
         }),
         Plot.dot(filas, {
@@ -80,7 +82,7 @@ export function GraficoBases({ bases }: GraficoBasesProps) {
           frameAnchor: 'top-left',
           dx: 4,
           dy: 4,
-          fill: token('cat-principal'),
+          fill: token('cotizaciones'),
           fontWeight: 600,
           textAnchor: 'start',
         }),
@@ -101,11 +103,51 @@ export function GraficoBases({ bases }: GraficoBasesProps) {
     });
   }, [filas, presentes]);
 
+  const lectura = useMemo<LecturaGrafico>(
+    () => ({
+      unidad: 'Euros al mes',
+      posiciones: [...filas]
+        .sort((a, b) => a.fecha.getTime() - b.fecha.getTime())
+        .map((f) => ({
+          rotulo: `${f.mes}: ${f.estado.toLowerCase()}`,
+          desde: f.fecha.getTime(),
+          valores: [
+            {
+              etiqueta: 'Base nominal',
+              texto: formatearEuros(f.baseNominal, { decimales: 2 }),
+              color: token('cotizaciones'),
+              valor: f.baseNominal,
+            },
+            {
+              etiqueta: 'Base actualizada',
+              texto: formatearEuros(f.baseActualizada, { decimales: 2 }),
+              color: ESTILO[f.clave].color,
+              valor: f.baseActualizada,
+            },
+          ],
+        })),
+    }),
+    [filas],
+  );
+  // Los meses que entran en la suma, sobre los del periodo de cálculo.
+  const sumados = filas.filter(
+    (f) => f.clave === 'se-suma' || f.clave === 'laguna-integrada',
+  ).length;
+  const titular =
+    sumados === 0
+      ? undefined
+      : sumados === filas.length
+        ? `La base reguladora suma los ${formatearNumero(filas.length)} meses del periodo de cálculo`
+        : `La base reguladora suma ${formatearNumero(sumados)} de los ${formatearNumero(filas.length)} meses del periodo de cálculo`;
+
   const hayPrevio = presentes.includes('previo-al-alta');
   const haySinIntegrar = presentes.includes('sin-integrar');
   return (
     <Chart
       titulo={TEXTOS.graficoTitulo}
+      titular={titular}
+      tipos={['calculo']}
+      lectura={lectura}
       descripcion={`${TEXTOS.graficoComoLeer}${haySinIntegrar ? ` ${TEXTOS.graficoComoLeerSinIntegrar}` : ''}${hayPrevio ? ` ${TEXTOS.graficoComoLeerPrevio}` : ''}`}
       alto={360}
       opciones={opciones}

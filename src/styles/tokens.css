@@ -52,6 +52,30 @@
   --color-cat-ocre-texto: #7a5716;
   --color-cat-gris-texto: #66604f;
 
+  /*
+   * Color · un concepto, un color (fase UX5): cotizaciones y afiliados, en verde azulado; pensiones y
+   * pensionistas, en vino; el Estado, en ocre; el Fondo de Reserva, en el principal; la deuda con el
+   * Estado, en gris cálido. Los tonos separan partes del mismo concepto (clases, regímenes, sexos) y
+   * los claros son solo relleno. Lo demás va en tinta y grises. Reparto en
+   * src/components/coloresConcepto.ts.
+   */
+  --color-cotizaciones: var(--color-cat-verde-azulado);
+  --color-cotizaciones-oscuro: #124542;
+  --color-cotizaciones-medio: #5c9a95;
+  --color-cotizaciones-claro: #bcd9d6;
+  --color-pensiones: var(--color-cat-vino);
+  --color-pensiones-oscuro: #5a2335;
+  --color-pensiones-medio: #bb7288;
+  --color-pensiones-claro: #e3c4cd;
+  --color-estado: var(--color-cat-ocre);
+  --color-estado-oscuro: var(--color-cat-ocre-texto);
+  --color-estado-claro: var(--color-ocre-claro);
+  --color-fondo-reserva: var(--color-cat-principal);
+  --color-fondo-reserva-claro: #cdd7e4;
+  --color-deuda: var(--color-cat-gris);
+  --color-deuda-claro: #dedad2;
+  --color-neutro-medio: #7b8794;
+
   /* Color · secuencial del fondo suave al principal (interpolación en CIELAB). */
   --color-sec-1: #cfd6df;
   --color-sec-2: #a2acbe;

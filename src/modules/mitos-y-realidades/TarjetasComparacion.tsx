@@ -2,6 +2,8 @@
  * Tarjetas de las afirmaciones que comparan magnitudes con umbrales, con el salario o con otros
  * países. Toda cifra sale de /data a través de `datos-mitos.ts`; los textos no llevan dígitos.
  */
+import type { ColorSerie } from '../../components/coloresConcepto';
+import { recorrido } from '../../engine/titulares';
 import { lazy } from 'react';
 import type { Columna } from '../../components/DataTable';
 import { formatearNumero } from '../../engine/formato';
@@ -24,6 +26,14 @@ interface TarjetaProps {
 type FilaTexto = Record<string, string | number | null>;
 
 const CuerpoPobreza = lazy(() => import('./CuerpoPobreza'));
+
+/** La pensión media con cada salario: cuatro tonos del color de las pensiones y de los grises. */
+const COLORES_SALARIO: readonly ColorSerie[] = [
+  'pensiones',
+  'pensiones-medio',
+  'neutro-medio',
+  'pensiones-oscuro',
+];
 
 const rotuloDe = (id: string): string =>
   ROTULO_SALARIO.find((r) => id.endsWith(r.sufijo))?.rotulo ?? id;
@@ -60,14 +70,28 @@ export function TarjetaPobreza({ mito, indice, total }: TarjetaProps) {
     >
       <GraficoSeries
         titulo="Dos indicadores de riesgo de pobreza de las personas mayores"
+        titular={recorrido({
+          sujeto: 'La pobreza o exclusión social de los mayores',
+          puntos: d.arope.puntos,
+          valor: puntosAPorcentaje,
+          porcentaje: true,
+          cola: ', según Eurostat',
+        })}
+        tipos={['observado']}
         descripcion="Pobreza o exclusión social (Eurostat) y pobreza de renta (OCDE). Unidad: porcentaje de la población de esa edad."
         series={[
           {
             clave: 'arope',
             etiqueta: 'Pobreza o exclusión social (Eurostat)',
+            color: 'pensiones',
             puntos: d.arope.puntos,
           },
-          { clave: 'oaip', etiqueta: 'Pobreza de renta (OCDE)', puntos: d.oaip.puntos },
+          {
+            clave: 'oaip',
+            etiqueta: 'Pobreza de renta (OCDE)',
+            color: 'pensiones-medio',
+            puntos: d.oaip.puntos,
+          },
         ]}
         unidadEje="Porcentaje de la población de esa edad"
         decimales={1}
@@ -96,14 +120,27 @@ export function TarjetaPobreza({ mito, indice, total }: TarjetaProps) {
 
       <GraficoSeries
         titulo="Pensión mínima de jubilación y pensión no contributiva, en euros al año"
+        titular={recorrido({
+          sujeto: 'La pensión mínima de jubilación',
+          puntos: d.minimaJubilacion.puntos,
+          valor: entero,
+          unidad: 'euros al año',
+        })}
+        tipos={['observado']}
         descripcion="Cuantía mínima anual de la jubilación del titular de sesenta y cinco años sin cónyuge a cargo y cuantía de la pensión no contributiva. Unidad: euros al año."
         series={[
           {
             clave: 'minima',
             etiqueta: 'Pensión mínima de jubilación',
+            color: 'pensiones',
             puntos: d.minimaJubilacion.puntos,
           },
-          { clave: 'pnc', etiqueta: 'Pensión no contributiva', puntos: d.pnc.puntos },
+          {
+            clave: 'pnc',
+            etiqueta: 'Pensión no contributiva',
+            color: 'pensiones-medio',
+            puntos: d.pnc.puntos,
+          },
         ]}
         unidadEje="Euros al año"
         decimales={2}
@@ -236,9 +273,16 @@ export function TarjetaReposicion({ mito, indice, total }: TarjetaProps) {
 
       <GraficoSeries
         titulo="Pensión media de jubilación en vigor sobre el salario medio, con cuatro salarios"
+        titular={
+          rangoVigor === undefined
+            ? undefined
+            : `La pensión media equivale a entre el ${puntosAPorcentaje(rangoVigor.minimo.valor)} y el ${puntosAPorcentaje(rangoVigor.maximo.valor)} del salario medio en ${String(rangoVigor.anio)}`
+        }
+        tipos={['calculo']}
         descripcion="Pensión media en catorce pagas dividida por cada salario medio anual. Unidad: porcentaje."
-        series={d.enVigor.map((s) => ({
+        series={d.enVigor.map((s, i) => ({
           clave: s.id,
+          color: COLORES_SALARIO[i] ?? 'tinta',
           etiqueta: rotuloDe(s.id),
           puntos: s.puntos,
         }))}
@@ -248,7 +292,7 @@ export function TarjetaReposicion({ mito, indice, total }: TarjetaProps) {
         incluirCero
         alto={400}
         fuentes={d.enVigor.map((s) => s.dato)}
-        nota="Datos derivados: no es una tasa de reposición, porque compara medias de colectivos. Los cuatro denominadores miden salarios distintos (con o sin cotizaciones del empleador, por trabajador o por puesto) y por eso los cocientes difieren."
+        nota="Cálculo de la web: no es una tasa de reposición, porque compara medias de colectivos. Los cuatro denominadores miden salarios distintos (con o sin cotizaciones del empleador, por trabajador o por puesto) y por eso los cocientes difieren."
         comoLeerlo={
           <>
             <p>
@@ -270,7 +314,7 @@ export function TarjetaReposicion({ mito, indice, total }: TarjetaProps) {
         columnas={columnasAltas}
         filas={filasAltas}
         fuentes={d.altas.map((s) => s.dato)}
-        pie="Porcentaje. Datos derivados, no publicados por la fuente. Compara colectivos, no una carrera."
+        pie="Porcentaje. Cálculo de la web, no publicado por la fuente. Compara colectivos, no una carrera."
       />
     </Afirmacion>
   );
@@ -319,18 +363,39 @@ export function TarjetaGasto({ mito, indice, total }: TarjetaProps) {
     >
       <GraficoSeries
         titulo="Gasto en pensiones sobre el PIB con cuatro definiciones"
+        titular={recorrido({
+          sujeto: 'El gasto en vejez y supervivencia de España',
+          puntos: d.espana.puntos,
+          valor: puntosAPorcentaje,
+          unidad: 'del PIB',
+          porcentaje: true,
+          cola: ', según Eurostat',
+        })}
+        tipos={['observado', 'calculo']}
         descripcion="España y Unión Europea en Eurostat, España en la OCDE y pensiones contributivas del Sistema. Unidad: porcentaje del PIB."
         series={[
           {
             clave: 'eurostat',
             etiqueta: 'Eurostat, España (vejez y supervivencia)',
+            color: 'pensiones',
             puntos: d.espana.puntos,
           },
-          { clave: 'union', etiqueta: 'Eurostat, Unión Europea', puntos: d.union.puntos },
-          { clave: 'ocde', etiqueta: 'OCDE, España (gasto público)', puntos: d.ocde.puntos },
+          {
+            clave: 'union',
+            etiqueta: 'Eurostat, Unión Europea',
+            color: 'neutro-medio',
+            puntos: d.union.puntos,
+          },
+          {
+            clave: 'ocde',
+            etiqueta: 'OCDE, España (gasto público)',
+            color: 'pensiones-medio',
+            puntos: d.ocde.puntos,
+          },
           {
             clave: 'propio',
             etiqueta: 'Pensiones contributivas del Sistema',
+            color: 'pensiones-oscuro',
             puntos: d.contributivas.puntos,
           },
         ]}

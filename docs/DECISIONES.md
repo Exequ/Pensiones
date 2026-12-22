@@ -2266,3 +2266,20 @@ encargo: se mantienen el titular y la entradilla de la portada, «dinero no coti
 - **Dibujos.** Personas adultas de proporciones reales, sin rasgos, con ropa y objetos de trabajo. Los tonos de piel salen del ocre de la paleta; se añade `--color-ocre-suave` para el más claro. Son decorativos y van con `aria-hidden`.
 - **`PageHeader`** admite `accion` y `dibujo`, que solo usa la portada.
 - **Franja ocre.** `--color-ocre-claro` (`#F7EBD2`): título en principal a 9,72:1 y texto en tinta a 12,15:1.
+
+## Fase UX5 (22-12-2026): gráficos (fase 3 del plan de `docs/propuestas-interfaz/`)
+
+- **Alcance.** E1 a E9, D2 (solo gráficos) y D4, en todos los gráficos. «Descargar» (E10) queda fuera. Los datos, los cálculos, los nombres de páginas, secciones y menú y los textos de las páginas no cambian; solo se unifican los rótulos que decían qué es cada cifra.
+- **D2, titulares.** Los escriben las funciones de `src/engine/titulares.ts` con los mismos datos del gráfico. Si la frase no se cumple, devuelven `undefined` y queda el título técnico. «Sube» y «baja» exigen un cambio del 2 % como mínimo. Los titulares de una proyección hablan solo del tramo proyectado y llegan al horizonte de la página, no al tramo ilustrativo.
+- **D2, prueba.** `src/app/titulares-rutas.test.tsx` recorre las rutas y sus selectores y comprueba que cada cifra y cada año del titular está en la tabla del gráfico. Cuando la cifra se calcula con varias de la tabla (un peso, un aumento, un recuento), la prueba repite la cuenta. Los gráficos sin titular están en una lista cerrada con su motivo.
+- **D4, etiquetas.** «Dato observado», «Cálculo de la web» y «Proyección». La naturaleza de `/data` no cambia: `derivado` se muestra como «Cálculo de la web», y las proyecciones publicadas y las de modelo, como «Proyección». El panel de fuentes sigue diciendo si la proyección la publica la fuente o es de un modelo de la web. «Cálculo propio» y «dato derivado» pasan a «cálculo de la web» en los rótulos; la definición del saldo que lleva «(cálculo propio)» en su nombre no se toca, porque es un dato.
+- **D4, casos dudosos.** Los parámetros legales van como dato observado, y las reglas ya aprobadas para años futuros se dicen en la nota. Los gráficos que dibujan una fórmula de la norma, como cálculo de la web. Los del modelo M7, como proyección.
+- **E1.** Nombre y último valor al final de cada línea. En pantallas estrechas no caben al lado: van en una lista con su color, encima del gráfico.
+- **E2.** El control de lectura es un deslizador nativo sobre el gráfico: se recorre con las flechas y el lector de pantalla anuncia el año y sus valores sin región viva.
+- **E3.** Área entre ingresos y gastos para ver la diferencia, y figuras de personas para los afiliados por pensionista, con la cifra que ya usaba cada página. No se usan círculos: comparan peor que las barras. Las barras apiladas por año se quedan, porque una barra única perdería la evolución.
+- **E4.** Colores por concepto en `src/components/coloresConcepto.ts`. En las comparaciones entre países, España sigue en el color resaltado y el resto en gris.
+- **E5.** «65 años» en ejes y tablas de edades, y escalones donde la norma cambia de golpe. Los ejes de duraciones se marcan en años enteros o medios.
+- **E6.** Los principales a todo el ancho; cuatro parejas de gráficos pequeños (nacionalidad, efecto sustitución, demografía y ejecución). En pantallas anchas, el gráfico a todo el ancho pasa por delante del índice fijo; con el foco del teclado en el índice, va él delante.
+- **E7.** Notas solo en los gráficos del Fondo de Reserva, con momentos que el texto de la página ya explica.
+- **E8.** La fuente de un gráfico deja de ser un diálogo y se abre bajo la fila de botones. En tablas y textos sigue el diálogo.
+- **E9.** Pirámide para los gráficos por edad y sexo.

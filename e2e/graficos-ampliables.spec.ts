@@ -2,15 +2,15 @@
  * Fase R4: gráficos ampliables. En cinco gráficos de envoltorios distintos (GraficoSeries en
  * Financiación y déficit, GraficoPosicion en La hucha, GraficoProyeccion en Proyecciones,
  * GraficoBarrasPaises en Otros sistemas y GraficoBases en Tu pensión), en escritorio (1360 px) y en
- * móvil (390 px): el botón «+» abre el gráfico ampliado con el ratón y con el teclado, el gráfico
+ * móvil (390 px): el botón «Ampliar» abre el gráfico ampliado con el ratón y con el teclado, el gráfico
  * grande es más ancho que el normal, no hay desbordes de la página ni del diálogo, el foco no sale
- * del diálogo y vuelve al «+» al cerrar. Una pasada de axe con el diálogo abierto, la comprobación
+ * del diálogo y vuelve al botón al cerrar. Una pasada de axe con el diálogo abierto, la comprobación
  * de sombras y radios del botón y del diálogo, y el «·» del índice fijo. Sin clic forzado ni plazos
  * ajustados. Todas las comprobaciones de la fase van en este fichero, para no repetir recorridos.
  */
 import AxeBuilder from '@axe-core/playwright';
 import { expect, test, type Locator, type Page } from '@playwright/test';
-import { esperarPagina, url, vigilar } from './utilidades.ts';
+import { comprobarFuente, esperarPagina, url, vigilar } from './utilidades.ts';
 
 interface CasoGrafico {
   readonly envoltorio: string;
@@ -79,7 +79,7 @@ async function abrirRuta(page: Page, caso: CasoGrafico): Promise<Locator> {
     .filter({ has: page.locator('.grafico-titulo', { hasText: caso.titulo }) })
     .first();
   await figura.scrollIntoViewIfNeeded();
-  await expect(figura.locator('.grafico-lienzo svg')).toBeVisible();
+  await expect(figura.locator('.grafico-lienzo svg[role="img"]')).toBeVisible();
   return figura;
 }
 
@@ -137,26 +137,20 @@ for (const caso of CASOS) {
       const registro = vigilar(page);
       const figura = await abrirRuta(page, caso);
       const titulo = (await figura.locator('.grafico-titulo').textContent()) ?? '';
-      const boton = figura.getByRole('button', { name: `Ampliar gráfico: ${titulo}` });
+      const boton = figura.getByRole('button', { name: `Ampliar: ${titulo}` });
       await expect(boton).toBeVisible();
-      await expect(boton).toHaveText('+');
+      await expect(boton).toHaveText('Ampliar');
       await expect(boton).toHaveAttribute('aria-haspopup', 'dialog');
       const cajaBoton = await boton.boundingBox();
       expect(cajaBoton?.width).toBeGreaterThanOrEqual(44);
       expect(cajaBoton?.height).toBeGreaterThanOrEqual(44);
-      // En la esquina superior derecha de la figura.
-      const cajaFigura = await figura.boundingBox();
-      expect(Math.abs((cajaBoton?.y ?? 0) - (cajaFigura?.y ?? 0))).toBeLessThanOrEqual(1);
-      expect(
-        Math.abs(
-          (cajaBoton?.x ?? 0) +
-            (cajaBoton?.width ?? 0) -
-            (cajaFigura?.x ?? 0) -
-            (cajaFigura?.width ?? 0),
-        ),
-      ).toBeLessThanOrEqual(1);
+      // En la fila de botones, debajo del gráfico.
+      const cajaLienzo = await figura.locator('.grafico-lienzo').boundingBox();
+      expect(cajaBoton?.y ?? 0).toBeGreaterThan(
+        (cajaLienzo?.y ?? 0) + (cajaLienzo?.height ?? 0) - 1,
+      );
       await sinSombrasNiRadios(boton);
-      const anchoNormal = await anchoSvg(figura.locator('.grafico-lienzo svg'));
+      const anchoNormal = await anchoSvg(figura.locator('.grafico-lienzo svg[role="img"]'));
 
       await boton.click();
       const dialogo = page.getByRole('dialog', { name: titulo });
@@ -166,7 +160,7 @@ for (const caso of CASOS) {
       await expect(boton).toHaveAttribute('aria-expanded', 'true');
 
       // El gráfico se redibuja al ancho del diálogo: más ancho que el normal.
-      const svgGrande = dialogo.locator('.grafico-lienzo--ampliado svg');
+      const svgGrande = dialogo.locator('.grafico-lienzo--ampliado svg[role="img"]');
       await expect(svgGrande).toBeVisible();
       const anchoGrande = await anchoSvg(svgGrande);
       expect(anchoGrande, 'ancho del gráfico ampliado').toBeGreaterThan(anchoNormal);
@@ -179,14 +173,14 @@ for (const caso of CASOS) {
         (await figura.locator('table caption').textContent()) ?? '',
       );
       // La misma línea de fuente que la figura normal (GraficoBases no lleva).
-      const fuentesNormales = await figura.locator('.linea-fuente-boton').count();
-      await expect(dialogo.locator('.linea-fuente-boton')).toHaveCount(fuentesNormales);
+      const fuentesNormales = await figura.locator('.grafico-boton--fuente').count();
+      await expect(dialogo.locator('.grafico-boton--fuente')).toHaveCount(fuentesNormales);
       if (fuentesNormales > 0) {
-        await expect(dialogo.locator('.linea-fuente-boton')).toHaveAccessibleName(
-          (await figura.locator('.linea-fuente-boton').getAttribute('aria-label')) ?? '',
+        await expect(dialogo.locator('.grafico-boton--fuente')).toHaveAccessibleName(
+          (await figura.locator('.grafico-boton--fuente').getAttribute('aria-label')) ?? '',
         );
       }
-      await expect(dialogo.locator('.como-leerlo')).toHaveCount(caso.comoLeerlo ? 1 : 0);
+      await expect(dialogo.locator('.grafico-boton--lectura')).toHaveCount(caso.comoLeerlo ? 1 : 0);
 
       // Tamaño: casi toda la ventana en escritorio; pantalla completa en móvil.
       const cajaDialogo = await dialogo.boundingBox();
@@ -232,7 +226,7 @@ for (const caso of CASOS) {
       await expect(dialogo.getByRole('button', { name: 'Cerrar' })).toBeFocused();
       // El foco recorre los controles del diálogo y no sale de él, hacia delante y hacia atrás.
       const controles = await dialogo
-        .locator('button, a[href], summary, [tabindex]:not([tabindex="-1"])')
+        .locator('button, a[href], summary, input, [tabindex]:not([tabindex="-1"])')
         .count();
       for (let i = 0; i < controles + 2; i += 1) {
         await page.keyboard.press('Tab');
@@ -267,22 +261,18 @@ test.describe('gráfico ampliado: accesibilidad y fuentes dentro', () => {
     expect(resultado.violations.map((v) => `${v.id}: ${v.help}`)).toEqual([]);
   });
 
-  test('la fuente se abre encima del gráfico ampliado y Esc cierra solo la fuente', async ({
+  test('la fuente se abre dentro del gráfico ampliado, en lugar de la tabla, y Esc lo cierra', async ({
     page,
   }) => {
     const figura = await abrirRuta(page, CASOS[1]!);
     await figura.locator('.grafico-ampliar').click();
     const dialogo = page.locator('dialog.grafico-dialogo');
-    const fuente = dialogo.locator('.linea-fuente-boton');
-    await fuente.scrollIntoViewIfNeeded();
+    await expect(dialogo.locator('.grafico-panel--tabla')).toBeVisible();
+    await comprobarFuente(dialogo);
+    const fuente = dialogo.locator('.grafico-boton--fuente');
     await fuente.click();
-    const desplegable = page.locator('dialog.fuentes-dialogo');
-    await expect(desplegable).toBeVisible();
-    await expect(desplegable.getByRole('button', { name: 'Cerrar' })).toBeFocused();
-    await page.keyboard.press('Escape');
-    await expect(desplegable).toHaveCount(0);
-    await expect(dialogo).toBeVisible();
-    await expect(fuente).toBeFocused();
+    await expect(dialogo.locator('.grafico-panel--fuente')).toBeVisible();
+    await expect(dialogo.locator('.grafico-panel--tabla')).toBeHidden();
     await page.keyboard.press('Escape');
     await expect(page.getByRole('dialog')).toHaveCount(0);
     await expect(figura.locator('.grafico-ampliar')).toBeFocused();

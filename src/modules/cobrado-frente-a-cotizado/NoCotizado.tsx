@@ -1,3 +1,4 @@
+import type { LecturaGrafico } from '../../components/lecturaGrafico';
 import * as Plot from '@observablehq/plot';
 import { useMemo } from 'react';
 import { Chart } from '../../components/Chart';
@@ -94,12 +95,12 @@ export function NoCotizado({ d }: { readonly d: DatosCobrado }) {
         {
           caso: larga ? `Pensión no contributiva, ${sexo}` : `No contributiva, ${sexo}`,
           valor: referencia.pncValorActual,
-          relleno: token('cat-5'),
+          relleno: token('estado'),
         },
         ...PERSONAS.map((p) => ({
           caso: `${nombrePersona(p, larga)}, ${sexo}`,
           valor: fila(p, s, 'imputable').noCotizado,
-          relleno: token('cat-2'),
+          relleno: token('pensiones'),
         })),
       ];
     });
@@ -136,6 +137,25 @@ export function NoCotizado({ d }: { readonly d: DatosCobrado }) {
     // eslint-disable-next-line react-hooks/exhaustive-deps
     [tipo, n.filas],
   );
+
+  const lecturaDe = (larga: boolean): LecturaGrafico => ({
+    eje: 'y',
+    unidad: `Valor actual a la jubilación, al ${tipo} real`,
+    posiciones: barrasDe(larga)
+      .reverse()
+      .map((b) => ({
+        rotulo: b.caso,
+        desde: b.caso,
+        valores: [{ etiqueta: 'Dinero no cotizado', texto: euros(b.valor), color: b.relleno }],
+      })),
+  });
+  // Los datos no cambian durante la vida del componente.
+  // eslint-disable-next-line react-hooks/exhaustive-deps
+  const lectura = useMemo(() => ({ larga: lecturaDe(true), corta: lecturaDe(false) }), [tipo]);
+  const titular =
+    maxH.noCotizado > maxH.pncValorActual && maxM.noCotizado > maxM.pncValorActual
+      ? 'La pensión máxima recibe más dinero no cotizado que una pensión no contributiva, en hombres y en mujeres'
+      : undefined;
 
   const columnasGrafico: readonly Columna<FilaTabla>[] = [
     { clave: 'persona', titulo: 'Persona tipo' },
@@ -220,6 +240,9 @@ export function NoCotizado({ d }: { readonly d: DatosCobrado }) {
       </p>
       <Chart
         titulo="Dinero no cotizado que se cobra a lo largo de la vida: personas tipo y pensión no contributiva"
+        titular={titular}
+        tipos={['proyeccion']}
+        lectura={(ancho) => (ancho >= ANCHO_ETIQUETA_LARGA ? lectura.larga : lectura.corta)}
         descripcion={`Valor actual a la jubilación al ${tipo} real; parte de la cotización imputable a la jubilación, mortalidad del INE de la generación, sin viudedad ni complemento a mínimos`}
         alto={440}
         opciones={opciones}

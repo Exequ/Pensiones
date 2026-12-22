@@ -48,14 +48,14 @@ test.describe('«Otros sistemas»: definiciones, «Fuentes» y fórmulas', () =>
       await figura.first().scrollIntoViewIfNeeded();
       const boton = figura.first().getByRole('button', { name: /^Fuentes?:/ });
       await boton.click();
-      const dialogo = page.getByRole('dialog');
-      await expect(dialogo).toBeVisible();
-      await expect(dialogo).not.toContainText(literal);
-      await expect(dialogo).not.toContainText('Se refiere a');
-      await expect(dialogo).not.toContainText('Ubicación en el documento');
+      const panel = figura.first().locator('.grafico-panel--fuente');
+      await expect(panel).toBeVisible();
+      await expect(panel).not.toContainText(literal);
+      await expect(panel).not.toContainText('Se refiere a');
+      await expect(panel).not.toContainText('Ubicación en el documento');
       await paginaSinDesborde(page);
-      await dialogo.getByRole('button', { name: 'Cerrar' }).click();
-      await expect(dialogo).toBeHidden();
+      await boton.click();
+      await expect(panel).toBeHidden();
       await expect(boton).toBeFocused();
     }
     expect(registro.errores, 'errores de consola').toEqual([]);

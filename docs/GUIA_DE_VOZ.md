@@ -75,8 +75,10 @@ Con y sin tilde, en singular y en plural:
 **Fecha de descarga y confianza** (fase R2): se registran en los datos (`fetchedAt`, `confidence`), pero
 no se muestran en ningún texto visible, `aria-label`, `title` ni tooltip fuera de «Metodología». La línea
 de fuente es el botón «Fuente» o «Fuentes», que abre un desplegable con el título (enlace), el organismo
-y, si el dato los lleva, el identificador del documento, la naturaleza y la cita. Junto al botón consta
-siempre la naturaleza del dato cuando la tiene. Ya no hay formas toleradas: la familia `registro` de
+y, si el dato los lleva, el identificador del documento, el tipo de dato y la cita. En un gráfico es un
+botón de su fila, y se abre debajo. A la vista, junto al botón o sobre el título del gráfico, consta
+siempre qué es la cifra, con una de estas tres etiquetas (fase UX5): «Dato observado», «Cálculo de la
+web» o «Proyección». Ya no hay formas toleradas: la familia `registro` de
 `scripts/lib/voz.ts` prohíbe «descargado el AAAA-MM-DD», «versión descargada», «confianza:
 alta|media|baja», la confianza de un dato entre paréntesis o con «con confianza …», «fecha de
 descarga» y «nivel de confianza». La confianza de una lectura de interpretación («con confianza baja o
@@ -98,6 +100,18 @@ reproducirlo», el repositorio, las rutas y los comandos. Ninguna otra.
 | «la revisión actuarial ha cerrado la lectura»    | «la duda de interpretación está cerrada»                                       |
 | «el dato no está descargado»                     | «la fuente no precisa…», «no hay dato publicado para…»                         |
 | nombre de un fichero del proyecto                | «según [organismo], …»                                                         |
+
+## Titulares de los gráficos (fase UX5)
+
+Encima del título técnico, cada gráfico dice en una frase el resultado que se ve.
+
+- Solo lo que muestran los datos del gráfico, con su periodo: «El gasto en pensiones sube de A en un año
+  a B en otro».
+- Voz directa, sin preguntas, adjetivos, causas ni opiniones, y sin punto final.
+- Se distingue lo observado de lo proyectado: «…, según la proyección del modelo M4».
+- Si el gráfico cambia con un selector, el titular cambia con él.
+- Las cifras, los años y el verbo («sube», «baja») salen de los datos. Si no hay una conclusión clara, no
+  hay titular y queda el título técnico.
 
 ## Nombres de la navegación (fase R3)
 

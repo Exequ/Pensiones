@@ -1,3 +1,4 @@
+import { recorrido } from '../../engine/titulares';
 import { useState } from 'react';
 import { DataTable } from '../../components/DataTable';
 import { SourceLine } from '../../components/SourceLine';
@@ -8,7 +9,7 @@ import { acumuladaDesde } from '../../engine/transferencias';
 import { datosHucha } from '../historico/datos-hucha';
 import { ComoLeerlo } from '../historico/ComoLeerlo';
 import { GraficoSeries } from '../historico/GraficoSeries';
-import { millonesEuros } from '../historico/formatos';
+import { entero, millonesEuros } from '../historico/formatos';
 import { DefinicionHucha } from './DefinicionHucha';
 import { datosFilasHucha } from './fuentes-hucha';
 import { ID, ID23 } from './ids-datos';
@@ -198,11 +199,30 @@ export function SeccionTransferencias() {
 
       <GraficoSeries
         titulo="Transferencias corrientes del Estado y organismos autónomos a la Seguridad Social, por año"
+        titular={recorrido({
+          sujeto: 'Las transferencias corrientes del Estado',
+          plural: true,
+          puntos: puntosEjecucion,
+          valor: entero,
+          unidad: 'millones de euros',
+          conIntermedio: false,
+        })}
+        tipos={['observado']}
         descripcion="Derechos reconocidos netos de cada año, en dos tramos según el documento de origen (liquidación y ejecución). Unidad: miles de millones de euros."
         tipo="barras-apiladas"
         series={[
-          { clave: 'liquidacion', etiqueta: etiquetaLiquidacion, puntos: puntosLiquidacion },
-          { clave: 'ejecucion', etiqueta: etiquetaEjecucion, puntos: puntosEjecucion },
+          {
+            clave: 'liquidacion',
+            etiqueta: etiquetaLiquidacion,
+            puntos: puntosLiquidacion,
+            color: 'estado-oscuro',
+          },
+          {
+            clave: 'ejecucion',
+            etiqueta: etiquetaEjecucion,
+            puntos: puntosEjecucion,
+            color: 'estado',
+          },
         ]}
         unidadEje="Miles de millones de euros"
         divisorEje={1000}
@@ -248,9 +268,16 @@ export function SeccionTransferencias() {
 
       <GraficoSeries
         titulo="Transferencias corrientes del Estado y organismos autónomos, por trimestre"
+        tipos={['calculo']}
+        tipo="barras-apiladas"
         descripcion="Flujo de cada trimestre: acumulado del año a su cierre menos el acumulado del trimestre anterior. Unidad: miles de millones de euros."
         series={[
-          { clave: 'trimestre', etiqueta: 'Transferencias del trimestre', puntos: puntosTrimestre },
+          {
+            clave: 'trimestre',
+            etiqueta: 'Transferencias del trimestre',
+            puntos: puntosTrimestre,
+            color: 'estado',
+          },
         ]}
         etiquetasX={etiquetasTrimestre}
         tituloX="Trimestre"
@@ -260,7 +287,7 @@ export function SeccionTransferencias() {
         decimalesEje={0}
         incluirCero
         fuentes={t.datoTrimestral}
-        nota="Dato derivado: diferencia entre acumulados de la ejecución del presupuesto. El primer trimestre de cada año es su propio acumulado. Los acumulados de los trimestres anteriores a un año completo proceden de la columna comparativa del fichero del año siguiente."
+        nota="Cálculo de la web: diferencia entre acumulados de la ejecución del presupuesto. El primer trimestre de cada año es su propio acumulado. Los acumulados de los trimestres anteriores a un año completo proceden de la columna comparativa del fichero del año siguiente."
         comoLeerlo={
           <>
             <p>
@@ -285,16 +312,24 @@ export function SeccionTransferencias() {
       />
       <GraficoSeries
         titulo={`Transferencias acumuladas desde ${anioInicio}`}
+        titular={
+          anioInicio === ultimo.anio
+            ? undefined
+            : `Las transferencias corrientes del Estado suman ${entero(acumuladaUltima)} millones de euros entre ${String(anioInicio)} y ${String(ultimo.anio)}`
+        }
+        tipos={['calculo']}
         descripcion={`Suma de las transferencias anuales desde ${anioInicio} hasta cada año, ambos incluidos, con el tramo de origen de cada año. Unidad: miles de millones de euros.`}
         tipo="barras-apiladas"
         series={[
           {
             clave: 'acumulada-liquidacion',
+            color: 'estado-oscuro' as const,
             etiqueta: 'Acumuladas, años de la liquidación',
             puntos: acumuladaPorTramo.get('liquidacion') ?? [],
           },
           {
             clave: 'acumulada-ejecucion',
+            color: 'estado' as const,
             etiqueta: 'Acumuladas, años de la ejecución',
             puntos: acumuladaPorTramo.get('ejecucion') ?? [],
           },
@@ -305,7 +340,7 @@ export function SeccionTransferencias() {
         decimalesEje={0}
         incluirCero
         fuentes={[filasFuente.transferenciasLiquidacion, filasFuente.transferenciasEjecucion]}
-        nota={`Dato derivado: suma de las transferencias anuales del gráfico anterior. Año de inicio por defecto: ${primero.anio}, el primero con datos. Ruptura de serie: si el año de inicio es anterior a ${anioRuptura}, la suma incorpora importes de dos documentos distintos (liquidación y ejecución); el color indica el documento del que procede el último año sumado.`}
+        nota={`Cálculo de la web: suma de las transferencias anuales del gráfico anterior. Año de inicio por defecto: ${primero.anio}, el primero con datos. Ruptura de serie: si el año de inicio es anterior a ${anioRuptura}, la suma incorpora importes de dos documentos distintos (liquidación y ejecución); el color indica el documento del que procede el último año sumado.`}
         comoLeerlo={
           <>
             <p>

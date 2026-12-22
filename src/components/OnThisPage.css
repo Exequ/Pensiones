@@ -131,6 +131,15 @@
     pointer-events: auto;
   }
 
+  /* Los gráficos a todo el ancho pasan por delante del índice; con el foco dentro, va él delante. */
+  .articulo > .indice-pagina-marco--fijo:focus-within {
+    z-index: 2;
+  }
+
+  .indice-pagina-marco--fijo:focus-within .indice-pagina {
+    background: var(--color-papel);
+  }
+
   /* En la columna estrecha, el número a la izquierda y el resumen bajo el título. */
   .indice-pagina-marco--fijo .indice-pagina-elemento {
     display: grid;

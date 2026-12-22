@@ -1,3 +1,6 @@
+import { colorDeClase, type ColorSerie } from '../../components/coloresConcepto';
+import { formatearNumero } from '../../engine/formato';
+import { recorrido, titularCuota, variacionEnTexto } from '../../engine/titulares';
 import { useMemo, useState } from 'react';
 import { SegmentedPills } from '../../components/SegmentedPills';
 import { mayorDiferenciaEntreIndices, serieAEurosConstantes } from '../../engine/euros-constantes';
@@ -34,26 +37,51 @@ export function Evolucion() {
   const [deflactor, setDeflactor] = useState<Deflactor>('diciembre');
 
   const afiliados: SerieGrafico[] = [
-    { clave: 'total', etiqueta: 'Total del sistema', puntos: d.afiliados.diciembreTotal.puntos },
-    { clave: 'general', etiqueta: 'Régimen general', puntos: d.afiliados.diciembreGeneral.puntos },
-    { clave: 'autonomos', etiqueta: 'Autónomos', puntos: d.afiliados.diciembreAutonomos.puntos },
+    {
+      clave: 'total',
+      etiqueta: 'Total del sistema',
+      puntos: d.afiliados.diciembreTotal.puntos,
+      color: 'cotizaciones',
+    },
+    {
+      clave: 'general',
+      etiqueta: 'Régimen general',
+      puntos: d.afiliados.diciembreGeneral.puntos,
+      color: 'cotizaciones-medio',
+    },
+    {
+      clave: 'autonomos',
+      etiqueta: 'Autónomos',
+      puntos: d.afiliados.diciembreAutonomos.puntos,
+      color: 'cotizaciones-oscuro',
+    },
   ];
   const totalAfiliados = d.afiliados.diciembreTotal.puntos;
   const vAfiliados = variacion(totalAfiliados);
   const caida = mayorCaida(totalAfiliados);
 
   const pensionesPensionistas: SerieGrafico[] = [
-    { clave: 'pensiones', etiqueta: 'Pensiones contributivas', puntos: d.pensiones.puntos },
-    { clave: 'pensionistas', etiqueta: 'Pensionistas (personas)', puntos: d.pensionistas.puntos },
+    {
+      clave: 'pensiones',
+      etiqueta: 'Pensiones contributivas',
+      puntos: d.pensiones.puntos,
+      color: 'pensiones',
+    },
+    {
+      clave: 'pensionistas',
+      etiqueta: 'Pensionistas (personas)',
+      puntos: d.pensionistas.puntos,
+      color: 'pensiones-medio',
+    },
   ];
   const vPensiones = variacion(d.pensiones.puntos);
   const vPensionistas = variacion(d.pensionistas.puntos);
 
-  const clases: SerieGrafico[] = CLASES_PENSION.map((c, i) => ({
+  const clases: SerieGrafico[] = CLASES_PENSION.map((c) => ({
     clave: c,
     etiqueta: ETIQUETA_CLASE[c] ?? c,
     puntos: d.numeroPorClase[c].puntos,
-    color: i,
+    color: colorDeClase(c),
   }));
   const vJubilacion = variacion(d.numeroPorClase.jubilacion.puntos);
   const vViudedad = variacion(d.numeroPorClase.viudedad.puntos);
@@ -66,18 +94,27 @@ export function Evolucion() {
     return {
       base,
       series: [
-        ['afiliados', 'Afiliados de diciembre', totalAfiliados],
-        ['pensiones', 'Pensiones', d.pensiones.puntos],
-        ['pensionistas', 'Pensionistas', d.pensionistas.puntos],
-      ].map(([clave, etiqueta, puntos]) => ({
+        ['afiliados', 'Afiliados de diciembre', totalAfiliados, 'cotizaciones'],
+        ['pensiones', 'Pensiones', d.pensiones.puntos, 'pensiones'],
+        ['pensionistas', 'Pensionistas', d.pensionistas.puntos, 'pensiones-medio'],
+      ].map(([clave, etiqueta, puntos, color]) => ({
         clave: clave as string,
         etiqueta: etiqueta as string,
+        color: color as ColorSerie,
         puntos: indiceBase100(recortar(puntos as PuntoAnual[], base, hasta), base),
       })),
     };
   }, [d, totalAfiliados]);
   const finIndice = (clave: string) =>
     indice.series.find((s) => s.clave === clave)?.puntos.at(-1)?.valor ?? 0;
+
+  const enMillones = (v: number) => formatearNumero(v / 1_000_000, { decimales: 1 });
+  const puntosIndice = (clave: string) =>
+    indice.series.find((s) => s.clave === clave)?.puntos ?? [];
+  const titularIndice =
+    finIndice('pensiones') > finIndice('afiliados') && finIndice('afiliados') > 100
+      ? `Desde ${String(indice.base)}, las pensiones aumentan un ${variacionEnTexto(puntosIndice('pensiones'))} y los afiliados, un ${variacionEnTexto(puntosIndice('afiliados'))}`
+      : undefined;
 
   // Deflactor de los euros constantes. La pensión media es un valor a 1 de diciembre, por lo que el
   // IPC de diciembre es el de referencia; el IPC medio anual queda como variante.
@@ -91,12 +128,12 @@ export function Evolucion() {
       anioBaseIpc,
       indices,
     ).map((p) => ({ anio: p.anio, valor: p.importe }));
-  const mediaPorClase: SerieGrafico[] = CLASES_PENSION.map((c, i) => {
+  const mediaPorClase: SerieGrafico[] = CLASES_PENSION.map((c) => {
     const nominal = d.pensionMediaPorClase[c].puntos;
     return {
       clave: c,
       etiqueta: ETIQUETA_CLASE[c] ?? c,
-      color: i,
+      color: colorDeClase(c),
       puntos: precios === 'corrientes' ? nominal : aConstantes(nominal),
     };
   });
@@ -141,6 +178,15 @@ export function Evolucion() {
 
         <GraficoSeries
           titulo="Afiliados en alta en diciembre, por régimen"
+          titular={recorrido({
+            sujeto: 'Los afiliados en alta',
+            plural: true,
+            puntos: totalAfiliados,
+            valor: enMillones,
+            unidad: 'millones',
+          })}
+          tipos={['observado']}
+          ancho="completo"
           descripcion="Afiliados medios del mes de diciembre. Unidad: millones de personas afiliadas."
           series={afiliados}
           unidadEje="Millones de afiliados"
@@ -173,6 +219,14 @@ export function Evolucion() {
 
         <GraficoSeries
           titulo="Pensiones contributivas y pensionistas, a diciembre"
+          titular={recorrido({
+            sujeto: 'Las pensiones contributivas',
+            plural: true,
+            puntos: d.pensiones.puntos,
+            valor: enMillones,
+            unidad: 'millones',
+          })}
+          tipos={['observado']}
           descripcion="Número de pensiones contributivas en vigor y de personas que perciben al menos una. Unidad: millones."
           series={pensionesPensionistas}
           unidadEje="Millones"
@@ -200,6 +254,13 @@ export function Evolucion() {
 
         <GraficoSeries
           titulo="Pensiones contributivas en vigor por clase, a principios de diciembre"
+          titular={titularCuota(
+            d.numeroPorClase.jubilacion.puntos,
+            clases.map((c) => c.puntos),
+            'de las pensiones contributivas',
+            'son de jubilación',
+          )}
+          tipos={['observado']}
           descripcion="Número de pensiones por clase (ambos sexos). Unidad: millones de pensiones."
           series={clases}
           unidadEje="Millones de pensiones"
@@ -227,13 +288,15 @@ export function Evolucion() {
 
         <GraficoSeries
           titulo={`Crecimiento comparado, con el año ${indice.base} como base`}
+          titular={titularIndice}
+          tipos={['calculo']}
           descripcion={`Índice: valor de cada año dividido por el valor de ${indice.base} y multiplicado por cien. Sin unidad.`}
           series={indice.series}
           unidadEje="Índice"
           incluirCero={false}
           decimales={1}
           fuentes={[d.afiliados.diciembreTotal.dato, d.pensiones.dato, d.pensionistas.dato]}
-          nota={`Cálculo propio (índice base cien en ${indice.base}) a partir de las series de las gráficas anteriores; dato derivado.`}
+          nota={`Cálculo de la web (índice base cien en ${indice.base}) a partir de las series de las gráficas anteriores.`}
           comoLeerlo={
             <>
               <p>
@@ -297,6 +360,14 @@ export function Evolucion() {
               ? 'Pensión media mensual por clase, en euros corrientes'
               : `Pensión media mensual por clase, en euros constantes de ${etiquetaBase}`
           }
+          titular={recorrido({
+            sujeto: 'La pensión media de jubilación',
+            puntos: mediaPorClase.find((s) => s.clave === 'jubilacion')?.puntos ?? [],
+            valor: entero,
+            unidad: 'euros al mes',
+            cola: precios === 'corrientes' ? '' : `, en euros de ${etiquetaBase}`,
+          })}
+          tipos={precios === 'corrientes' ? ['observado'] : ['calculo']}
           descripcion="Pensión media de las pensiones contributivas en vigor a principios de diciembre. Unidad: euros al mes."
           series={mediaPorClase}
           unidadEje="Euros al mes"
@@ -309,7 +380,7 @@ export function Evolucion() {
           ]}
           nota={
             precios === 'constantes'
-              ? `Euros constantes: importe × ${etiquetaDeflactor} del año base ÷ ${etiquetaDeflactor} del año del importe (cálculo propio, dato derivado). El IPC de diciembre sale de la serie mensual del INE; no se usa el deflactor del consumo de los hogares.`
+              ? `Euros constantes: importe × ${etiquetaDeflactor} del año base ÷ ${etiquetaDeflactor} del año del importe (cálculo de la web). El IPC de diciembre sale de la serie mensual del INE; no se usa el deflactor del consumo de los hogares.`
               : undefined
           }
           comoLeerlo={

@@ -1,6 +1,12 @@
 import AxeBuilder from '@axe-core/playwright';
 import { expect, test, type Page } from '@playwright/test';
-import { comprobarFuente, esperarPagina, url, vigilar } from './utilidades.ts';
+import {
+  comprobarFuente,
+  esperarPagina,
+  url,
+  vigilar,
+  abrirDesplegablesYTablas,
+} from './utilidades.ts';
 
 /**
  * Fase 5-A4: las tres páginas que cambian con los cuatro PDF nuevos: «Tipos de pensión»
@@ -19,9 +25,7 @@ async function abrir(page: Page, ruta: string): Promise<void> {
 }
 
 async function abrirTablas(page: Page): Promise<void> {
-  await page.evaluate(() => {
-    for (const d of document.querySelectorAll('details')) d.open = true;
-  });
+  await abrirDesplegablesYTablas(page);
 }
 
 async function axe(page: Page, incluir: string): Promise<string[]> {
@@ -49,7 +53,7 @@ test.describe('«Tipos de pensión»: complementos por brecha de género y por m
     await abrir(page, '/tipos-de-pension');
     const s = page.locator(COMPLEMENTOS);
     await expect(s.getByRole('heading', { level: 2 })).toBeVisible();
-    await expect(s.locator('.linea-fuente').first()).toContainText(/naturaleza: observado/);
+    await expect(s.locator('.linea-fuente').first()).toContainText(/Dato observado/);
     await comprobarFuente(s);
     await expect(s.locator('.como-leerlo')).toContainText(/No miden la brecha de género/);
     expect(await s.locator('table').count()).toBeGreaterThanOrEqual(6);

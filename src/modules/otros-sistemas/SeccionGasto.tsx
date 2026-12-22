@@ -1,3 +1,5 @@
+import { puntosAPorcentaje } from '../historico/formatos';
+import { titularEvolucionEspana, titularPuestoEspana } from './titulares-paises';
 import { useMemo, useState } from 'react';
 import { Collapsible } from '../../components/Collapsible';
 import { DataTable } from '../../components/DataTable';
@@ -118,6 +120,12 @@ export function SeccionGasto({ seleccion }: { readonly seleccion: ReadonlySet<st
       <div className="paneles-dos">
         <GraficoBarrasPaises
           titulo={`Gasto público en pensiones sobre el PIB, según la OCDE, ${anio}`}
+          titular={titularPuestoEspana(
+            (v) => `España gasta en pensiones el ${v} del PIB en ${String(anio)}`,
+            ocde,
+            puntosAPorcentaje,
+            'porcentaje',
+          )}
           descripcion="Porcentaje del PIB. Gasto público en pensiones de la OCDE."
           unidadEje="% del PIB"
           decimales={1}
@@ -144,6 +152,12 @@ export function SeccionGasto({ seleccion }: { readonly seleccion: ReadonlySet<st
         />
         <GraficoBarrasPaises
           titulo={`Gasto en prestaciones de vejez y supervivencia sobre el PIB, según Eurostat, ${anio}`}
+          titular={titularPuestoEspana(
+            (v) => `España gasta en vejez y supervivencia el ${v} del PIB en ${String(anio)}`,
+            eurostat,
+            puntosAPorcentaje,
+            'porcentaje',
+          )}
           descripcion="Porcentaje del PIB. Prestaciones de vejez y de supervivencia de la estadística europea de protección social (ESSPROS)."
           unidadEje="% del PIB"
           decimales={1}
@@ -179,7 +193,8 @@ export function SeccionGasto({ seleccion }: { readonly seleccion: ReadonlySet<st
       <h3 id="gasto-espana">España según cada delimitación</h3>
       <p>
         Para el año elegido, el gasto sobre el PIB de España no es una única cifra: depende de qué
-        se cuente. La tercera fila es un cálculo propio con los datos de «Financiación y déficit».
+        se cuente. La tercera fila es un cálculo de la web con los datos de «Financiación y
+        déficit».
       </p>
       <div className="sistemas-tabla">
         <DataTable
@@ -193,7 +208,7 @@ export function SeccionGasto({ seleccion }: { readonly seleccion: ReadonlySet<st
             { medida: 'Eurostat: prestaciones de vejez y de supervivencia', valor: espanaEurostat },
             {
               medida:
-                'Cálculo propio: pensiones contributivas del Sistema, sin complemento a mínimos',
+                'Cálculo de la web: pensiones contributivas del Sistema, sin complemento a mínimos',
               valor: espanaPropio,
             },
           ]}
@@ -216,6 +231,13 @@ export function SeccionGasto({ seleccion }: { readonly seleccion: ReadonlySet<st
       <div className="paneles-dos">
         <GraficoLineasPaises
           titulo="Evolución del gasto público en pensiones sobre el PIB, según la OCDE"
+          titular={titularEvolucionEspana(
+            'el gasto público en pensiones',
+            seriesOcde,
+            puntosAPorcentaje,
+            'del PIB',
+            true,
+          )}
           descripcion="Porcentaje del PIB, años con dato."
           unidadEje="% del PIB"
           decimales={1}
@@ -231,6 +253,13 @@ export function SeccionGasto({ seleccion }: { readonly seleccion: ReadonlySet<st
         />
         <GraficoLineasPaises
           titulo="Evolución del gasto en prestaciones de vejez y supervivencia sobre el PIB, según Eurostat"
+          titular={titularEvolucionEspana(
+            'el gasto en vejez y supervivencia',
+            seriesEurostat,
+            puntosAPorcentaje,
+            'del PIB',
+            true,
+          )}
           descripcion="Porcentaje del PIB, un dato por año."
           unidadEje="% del PIB"
           decimales={1}

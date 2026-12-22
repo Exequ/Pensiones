@@ -2,7 +2,14 @@ import AxeBuilder from '@axe-core/playwright';
 import { expect, test, type Page } from '@playwright/test';
 import { readFileSync } from 'node:fs';
 import path from 'node:path';
-import { abrirPlegables, esperarPagina, url, vigilar } from './utilidades.ts';
+import {
+  abrirPlegables,
+  esperarPagina,
+  url,
+  vigilar,
+  abrirDesplegablesYTablas,
+  comprobarFilaDeBotones,
+} from './utilidades.ts';
 
 /**
  * Fase «Reformas»: la página carga sin errores, se recorre con el teclado, no desborda en móvil con
@@ -25,9 +32,7 @@ async function abrirPagina(page: Page): Promise<void> {
 }
 
 async function abrirTodo(page: Page): Promise<void> {
-  await page.evaluate(() => {
-    for (const d of document.querySelectorAll('details')) d.open = true;
-  });
+  await abrirDesplegablesYTablas(page);
 }
 
 async function axe(page: Page, incluir?: string): Promise<string[]> {
@@ -118,10 +123,8 @@ test.describe('página «Reformas»', () => {
     for (let i = 0; i < 3; i++) {
       const f = figuras.nth(i);
       await expect(f.locator('figcaption')).toBeVisible();
-      await expect(f.locator('details.grafico-datos table')).toHaveCount(1);
-      await expect(f.locator('.linea-fuente')).toBeVisible();
+      await comprobarFilaDeBotones(f);
     }
-    await expect(page.locator('.ref-graficos .como-leerlo').first()).toBeVisible();
   });
 
   test('las tablas de cada ficha se abren con «Cómo leerlo» y tienen fuente', async ({ page }) => {

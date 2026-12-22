@@ -1,6 +1,12 @@
 import AxeBuilder from '@axe-core/playwright';
 import { expect, test, type Page } from '@playwright/test';
-import { esperarPagina, url, vigilar, cargarBloqueFinanciero } from './utilidades.ts';
+import {
+  esperarPagina,
+  url,
+  vigilar,
+  cargarBloqueFinanciero,
+  abrirDesplegablesYTablas,
+} from './utilidades.ts';
 
 const RUTA = '/proyecciones';
 const ENCABEZADO = /^Sistema financiero/;
@@ -10,8 +16,11 @@ const GRUPO = 'Escenario de M4';
 async function trazos(page: Page, parte: string): Promise<string> {
   const figura = page.locator('figure.grafico', { hasText: parte }).first();
   return figura
-    .locator('svg path')
-    .evaluateAll((nodos) => nodos.map((n) => n.getAttribute('d') ?? '').join('|'));
+    .locator('.grafico-lienzo svg[role="img"]')
+    .locator('path, rect')
+    .evaluateAll((nodos) =>
+      nodos.map((n) => n.getAttribute('d') ?? n.getAttribute('width') ?? '').join('|'),
+    );
 }
 
 async function abrirBloque(page: Page): Promise<void> {
@@ -122,9 +131,7 @@ test.describe('escenarios de sensibilidad de M4 en «Proyecciones»', () => {
       .getByRole('radio', { name: /^g 1 %, IPC 3 %/ })
       .check();
     await page.waitForLoadState('networkidle');
-    await page.evaluate(() => {
-      for (const d of document.querySelectorAll('details')) d.open = true;
-    });
+    await abrirDesplegablesYTablas(page);
     const medidas = await page.evaluate(() => {
       const raiz = document.documentElement;
       const fuera = [...document.querySelectorAll('figure.grafico svg')].filter(
@@ -156,9 +163,7 @@ test.describe('escenarios de sensibilidad de M4 en «Proyecciones»', () => {
     await selector(page)
       .getByRole('radio', { name: /^g 0 %/ })
       .check();
-    await page.evaluate(() => {
-      for (const d of document.querySelectorAll('details')) d.open = true;
-    });
+    await abrirDesplegablesYTablas(page);
     const resultado = await new AxeBuilder({ page })
       .withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa'])
       .analyze();

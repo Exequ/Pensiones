@@ -1,21 +1,33 @@
 import * as Plot from '@observablehq/plot';
 import { useMemo, type ReactNode } from 'react';
-import { Chart } from '../../components/Chart';
+import { Chart, type ContextoGrafico } from '../../components/Chart';
+import { colorArea, colorTrazo, type ColorSerie } from '../../components/coloresConcepto';
 import type { Columna } from '../../components/DataTable';
-import { CATEGORICOS, CATEGORICOS_TEXTO, token } from '../../components/estiloGrafico';
+import { token } from '../../components/estiloGrafico';
+import type { LecturaGrafico } from '../../components/lecturaGrafico';
+import type { TipoDato } from '../../components/tiposDato';
 import type { Dato } from '../../engine/esquema-datos';
 import { formatearNumero } from '../../engine/formato';
 import type { PuntoAnual } from '../../engine/series-historicas';
 import {
-  ANCHO_CARACTER_ETIQUETA,
   GLIFOS_LINEA,
   colocarEtiquetaRegla,
-  partirEtiqueta,
   TRAZO_ANOTACION,
+  TRAZO_PROYECTADO,
   TRAZOS,
+  ANCHO_CARACTER_ETIQUETA,
+  marcasDeTextos,
   ticksAnuales,
-  tramoDelEje,
 } from './grafico-series';
+import {
+  enUnidadDelEje,
+  marcasDeHitos,
+  MARGEN_INFERIOR,
+  MARGEN_SUPERIOR,
+  puntoFinal,
+  rotularSeries,
+  type HitoGrafico,
+} from './marcas-grafico';
 
 export interface SerieGrafico {
   /** Clave estable (columna de la tabla de datos). */
@@ -23,8 +35,12 @@ export interface SerieGrafico {
   /** Etiqueta directa del gráfico y cabecera de la tabla. */
   readonly etiqueta: string;
   readonly puntos: readonly PuntoAnual[];
-  /** Color categórico (índice 0-4); por defecto, el orden de la serie. */
-  readonly color?: number;
+  /** Color del concepto, el mismo en toda la web (`coloresConcepto.ts`). */
+  readonly color: ColorSerie;
+  /** Rellena el área entre la línea y el cero con el tono claro del color. */
+  readonly area?: boolean;
+  /** La serie es una proyección: trazo discontinuo. */
+  readonly proyectada?: boolean;
 }
 
 /** Hecho que se señala sobre una serie anual de líneas: una letra en el eje y una regla vertical. */
@@ -49,9 +65,18 @@ const ALTO_ETIQUETA = 18;
 /** Tamaño (px) del texto de los gráficos (`estiloGrafico`) y separación de la etiqueta del eje. */
 const TAMANO_ETIQUETA = 13;
 const DESPLAZAMIENTO_ETIQUETA = 6;
+/** Posición de una barra agrupada en el eje: su año y el puesto de su serie en el grupo. */
+const posicionDeBarra = (anio: number, puesto: number): string =>
+  `${String(anio)}|${String(puesto)}`;
+/** Espacio (px) que necesita encima el rótulo de un hito que marca un máximo. */
+const RESERVA_HITO = 26;
 
-interface GraficoSeriesProps {
+export interface GraficoSeriesProps {
   titulo: string;
+  /** Resultado del gráfico en pocas palabras, calculado con sus datos (`undefined` si no lo hay). */
+  titular?: string | undefined;
+  /** Qué son las cifras: dato observado, cálculo de la web o proyección. */
+  tipos: readonly TipoDato[];
   /** Qué mide y en qué unidad. */
   descripcion: string;
   series: readonly SerieGrafico[];
@@ -74,7 +99,7 @@ interface GraficoSeriesProps {
   incluirCero?: boolean;
   /**
    * Eje horizontal categórico (p. ej., grupos de edad): los puntos usan como `anio` la posición en
-   * esta lista. Solo para líneas.
+   * esta lista. Para líneas y barras apiladas.
    */
   etiquetasX?: readonly string[];
   /** Cabecera de la primera columna de la tabla (por defecto, «Año»). */
@@ -83,17 +108,33 @@ interface GraficoSeriesProps {
   anotaciones?: readonly AnotacionGrafico[];
   /** Rupturas de serie por cambio de fuente; solo para líneas con eje de años. */
   rupturas?: readonly RupturaGrafico[];
+  /** Momentos que explica el texto de la página; solo para líneas con eje de años. */
+  hitos?: readonly HitoGrafico[];
+  /** Líneas en escalones: el valor cambia de golpe cada año (edades y periodos legales). */
+  escalones?: boolean;
+  /** Claves de dos series: sombrea la diferencia entre ellas. */
+  diferenciaEntre?: readonly [string, string];
+  /** Texto de un valor del eje, si no es un número con su unidad (p. ej., «65 años»). */
+  formatoValor?: ((valor: number) => string) | undefined;
+  /** Marcas del eje vertical, si no bastan las automáticas. */
+  ticksY?: readonly number[] | undefined;
+  /** Ancho en la página: el de la columna de texto o el de todo el contenedor. */
+  ancho?: 'columna' | 'completo';
+  /** Dibujo de apoyo sobre el gráfico (la fila de personas). */
+  apoyo?: ReactNode;
 }
 
 type FilaTabla = Record<string, string | number | null>;
 
 /**
- * Gráfico de series anuales con el estilo de la casa: líneas o barras, etiquetas directas en el
- * propio gráfico (con trazo o forma distinta, no solo color), tabla de datos equivalente, línea de
- * fuente y el texto «Cómo leerlo».
+ * Gráfico de series anuales con el estilo de la casa: líneas o barras, cada serie con su nombre y su
+ * último valor al lado (en una lista, con trazo distinto, en pantallas estrechas), lectura punto a
+ * punto, tabla de datos equivalente, fuente y «Cómo leerlo».
  */
 export function GraficoSeries({
   titulo,
+  titular,
+  tipos,
   descripcion,
   series,
   tipo = 'lineas',
@@ -110,22 +151,32 @@ export function GraficoSeries({
   tituloX = 'Año',
   anotaciones,
   rupturas,
+  hitos,
+  escalones = false,
+  diferenciaEntre,
+  formatoValor,
+  ticksY,
+  ancho: anchoBloque = 'columna',
+  apoyo,
 }: GraficoSeriesProps) {
   const cero = incluirCero ?? tipo !== 'lineas';
 
+  const anios = useMemo(
+    () => [...new Set(series.flatMap((s) => s.puntos.map((p) => p.anio)))].sort((a, b) => a - b),
+    [series],
+  );
   const filas = useMemo(() => {
-    const anios = [...new Set(series.flatMap((s) => s.puntos.map((p) => p.anio)))].sort(
-      (a, b) => a - b,
-    );
     const porSerie = series.map((s) => new Map(s.puntos.map((p) => [p.anio, p.valor])));
     return anios.map((anio): FilaTabla => {
       const fila: FilaTabla = { anio: etiquetasX?.[anio] ?? String(anio) };
       series.forEach((s, i) => {
-        fila[s.clave] = porSerie[i]?.get(anio) ?? null;
+        const valor = porSerie[i]?.get(anio);
+        fila[s.clave] =
+          valor === undefined ? null : formatoValor === undefined ? valor : formatoValor(valor);
       });
       return fila;
     });
-  }, [series, etiquetasX]);
+  }, [series, etiquetasX, anios, formatoValor]);
 
   const columnas = useMemo<Columna<FilaTabla>[]>(
     () => [
@@ -133,52 +184,81 @@ export function GraficoSeries({
       ...series.map((s) => ({
         clave: s.clave,
         titulo: s.etiqueta,
-        tipo: 'numero' as const,
-        decimales: decimales,
+        ...(formatoValor === undefined ? { tipo: 'numero' as const, decimales } : {}),
       })),
     ],
-    [series, decimales, tituloX],
+    [series, decimales, tituloX, formatoValor],
   );
 
+  const lectura = useMemo<LecturaGrafico>(() => {
+    const leer = formatoValor ?? ((v: number) => enUnidadDelEje(v, divisorEje, decimales));
+    return {
+      unidad: unidadEje,
+      posiciones: anios.map((anio) => ({
+        rotulo: etiquetasX?.[anio] ?? String(anio),
+        desde: tipo === 'barras-agrupadas' ? posicionDeBarra(anio, 0) : anio,
+        ...(tipo === 'barras-agrupadas' ? { hasta: posicionDeBarra(anio, series.length - 1) } : {}),
+        valores: series.flatMap((s) => {
+          const punto = s.puntos.find((p) => p.anio === anio);
+          return punto === undefined
+            ? []
+            : [
+                {
+                  etiqueta: s.etiqueta,
+                  texto: leer(punto.valor),
+                  color: colorTrazo(s.color),
+                  ...(tipo === 'lineas' ? { valor: punto.valor } : {}),
+                },
+              ];
+        }),
+      })),
+    };
+  }, [anios, series, tipo, etiquetasX, unidadEje, divisorEje, decimales, formatoValor]);
+
   const opciones = useMemo(() => {
-    const anios = series.flatMap((s) => s.puntos.map((p) => p.anio));
-    return ({ ancho }: { ancho: number }): Plot.PlotOptions => {
+    const leer = formatoValor ?? ((v: number) => enUnidadDelEje(v, divisorEje, decimales));
+    const ultimoAnio = anios.at(-1) ?? 0;
+    const conArea = series.some((s) => s.area === true);
+    // Último valor junto al nombre: solo con eje de años. Si la serie acaba antes, con su año.
+    const rotulos = series.map((s, i) => {
+      const ultimo = s.puntos.at(-1);
+      const sinValor = ultimo === undefined || (etiquetasX !== undefined && tipo === 'lineas');
+      const posicion = etiquetasX?.[ultimo?.anio ?? 0] ?? String(ultimo?.anio);
+      const acumulado =
+        tipo === 'barras-apiladas'
+          ? series
+              .slice(0, i)
+              .reduce((n, o) => n + (o.puntos.find((p) => p.anio === ultimoAnio)?.valor ?? 0), 0)
+          : 0;
+      return {
+        nombre: s.etiqueta,
+        ultimo: sinValor
+          ? ''
+          : `${leer(ultimo.valor)}${ultimo.anio === ultimoAnio && tipo !== 'barras-agrupadas' && etiquetasX === undefined ? '' : ` (${posicion})`}`,
+        altura: acumulado + (ultimo?.valor ?? 0) / (tipo === 'barras-apiladas' ? 2 : 1),
+        color: s.color,
+        glifo: tipo === 'lineas' ? (GLIFOS_LINEA[i] ?? '━') : '■',
+      };
+    });
+    return ({ ancho, alto: altoGrafico }: ContextoGrafico): Plot.PlotOptions => {
       const estrecho = ancho < 520;
-      const margenIzquierdo = estrecho ? 56 : 68;
-      // Fase R17b: cada etiqueta directa cabe en el ancho del gráfico; si no, ocupa varias líneas.
-      const maxCaracteres = Math.floor(
-        (ancho - margenIzquierdo - DESPLAZAMIENTO_ETIQUETA - 4) / ANCHO_CARACTER_ETIQUETA,
-      );
-      const lineasEtiqueta = series.map((s, i) => {
-        const glifo = tipo === 'lineas' ? (GLIFOS_LINEA[i] ?? '━') : '■';
-        return partirEtiqueta(`${glifo} ${s.etiqueta}`, maxCaracteres);
-      });
-      const totalLineas = lineasEtiqueta.reduce((n, l) => n + l.length, 0);
-      const dominioY = tramoDelEje({
-        series: series.map((s) => s.puntos.map((p) => p.valor)),
+      const margenIzquierdo = estrecho && formatoValor === undefined ? 56 : 68;
+      const {
+        dominio: dominioY,
+        margenDerecho: margenEtiquetas,
+        marcas: etiquetas,
+      } = rotularSeries({
+        rotulos,
+        valores: series.map((s) => s.puntos.map((p) => p.valor)),
         apilado: tipo === 'barras-apiladas',
-        incluirCero: cero,
-        alturaReservadaPx: 10 + ALTO_ETIQUETA * totalLineas,
-        alturaTotalPx: alto - 64,
+        incluirCero: cero || conArea,
+        ancho,
+        alto: altoGrafico,
+        margenIzquierdo,
+        reservaArriba: (hitos ?? []).some((h) => h.forma === 'punto') ? RESERVA_HITO : 0,
+        alLado: tipo !== 'barras-agrupadas',
       });
-      let lineasAntes = 0;
-      const etiquetas = series.map((s, i) => {
-        const color = CATEGORICOS_TEXTO[s.color ?? i] ?? token('tinta');
-        const lineas = lineasEtiqueta[i] ?? [s.etiqueta];
-        const marca = Plot.text([lineas.join('\n')], {
-          frameAnchor: 'top-left',
-          dx: DESPLAZAMIENTO_ETIQUETA,
-          dy: 4 + lineasAntes * ALTO_ETIQUETA,
-          fill: color,
-          fontWeight: 600,
-          textAnchor: 'start',
-          lineAnchor: 'top',
-          lineHeight: ALTO_ETIQUETA / TAMANO_ETIQUETA,
-        });
-        lineasAntes += lineas.length;
-        return marca;
-      });
-      const margenDerecho = etiquetasX ? 40 : 24;
+      const margenDerecho = margenEtiquetas ?? (etiquetasX ? 40 : 24);
       const base: Plot.PlotOptions = {
         marginLeft: margenIzquierdo,
         marginRight: margenDerecho,
@@ -186,26 +266,78 @@ export function GraficoSeries({
           label: unidadEje,
           domain: dominioY,
           grid: true,
-          ticks: 5,
-          tickFormat: (d: number) =>
-            formatearNumero(d / divisorEje, { maxDecimales: decimalesEje }),
+          ticks: ticksY === undefined ? 5 : [...ticksY],
+          tickFormat:
+            formatoValor ??
+            ((d: number) => formatearNumero(d / divisorEje, { maxDecimales: decimalesEje })),
         },
         color: { type: 'identity' },
       };
       if (tipo === 'lineas') {
         const minimo = Math.min(...anios);
         const maximo = Math.max(...anios);
+        const curva = escalones ? 'step-after' : 'linear';
+        // Con las etiquetas al lado basta el color; en la lista de arriba, cada serie lleva su trazo.
+        const trazo = (s: SerieGrafico, i: number) =>
+          s.proyectada === true
+            ? TRAZO_PROYECTADO
+            : margenEtiquetas === null
+              ? (TRAZOS[i] ?? 'none')
+              : 'none';
+        const valorDe = (clave: string, anio: number) =>
+          series.find((s) => s.clave === clave)?.puntos.find((p) => p.anio === anio)?.valor;
+        const diferencia =
+          diferenciaEntre === undefined
+            ? []
+            : anios.flatMap((anio) => {
+                const a = valorDe(diferenciaEntre[0], anio);
+                const b = valorDe(diferenciaEntre[1], anio);
+                return a === undefined || b === undefined ? [] : [{ anio, a, b }];
+              });
         return {
           ...base,
           x: {
             type: 'linear',
             label: null,
             domain: [minimo, maximo],
-            ticks: ticksAnuales(minimo, maximo, estrecho ? 4 : 8),
+            ticks: etiquetasX
+              ? marcasDeTextos(
+                  etiquetasX,
+                  ancho - margenIzquierdo - margenDerecho,
+                  estrecho ? 4 : 8,
+                )
+              : ticksAnuales(
+                  minimo,
+                  maximo,
+                  estrecho ? 4 : 8,
+                  ancho - margenIzquierdo - margenDerecho,
+                ),
             tickFormat: (d: number) => etiquetasX?.[d] ?? String(d),
             line: true,
           },
           marks: [
+            ...series
+              .filter((s) => s.area === true)
+              .map((s) =>
+                Plot.areaY(s.puntos, {
+                  x: 'anio',
+                  y1: 0,
+                  y2: 'valor',
+                  fill: colorArea(s.color),
+                  curve: curva,
+                }),
+              ),
+            ...(diferencia.length > 1
+              ? [
+                  Plot.areaY(diferencia, {
+                    x: 'anio',
+                    y1: 'a',
+                    y2: 'b',
+                    fill: token('filete'),
+                    fillOpacity: 0.6,
+                  }),
+                ]
+              : []),
             ...(cero || (dominioY[0] < 0 && dominioY[1] > 0)
               ? [Plot.ruleY([0], { stroke: token('tinta') })]
               : []),
@@ -214,17 +346,19 @@ export function GraficoSeries({
                 ? Plot.line(s.puntos, {
                     x: 'anio',
                     y: 'valor',
-                    stroke: CATEGORICOS[s.color ?? i] ?? token('tinta'),
-                    strokeWidth: 2,
-                    strokeDasharray: TRAZOS[i] ?? 'none',
+                    stroke: colorTrazo(s.color),
+                    strokeWidth: 2.5,
+                    strokeDasharray: trazo(s, i),
+                    curve: curva,
                   })
                 : Plot.dot(s.puntos, {
                     x: 'anio',
                     y: 'valor',
-                    stroke: CATEGORICOS[s.color ?? i] ?? token('tinta'),
+                    stroke: colorTrazo(s.color),
                     r: 4,
                   }),
             ),
+            ...(etiquetasX === undefined ? series.map((s) => puntoFinal(s.puntos, s.color)) : []),
             ...(anotaciones === undefined || anotaciones.length === 0
               ? []
               : [
@@ -255,49 +389,83 @@ export function GraficoSeries({
                     const anchoTrazado = ancho - margenIzquierdo - margenDerecho;
                     const fraccion =
                       maximo > minimo ? (r.anio - 0.5 - minimo) / (maximo - minimo) : 0.5;
+                    const margenLibre = margenEtiquetas === null ? margenDerecho : 0;
                     const { lado, lineas } = colocarEtiquetaRegla(
                       r.etiqueta,
                       fraccion * anchoTrazado - DESPLAZAMIENTO_ETIQUETA - 2,
-                      (1 - fraccion) * anchoTrazado + margenDerecho - DESPLAZAMIENTO_ETIQUETA - 2,
+                      (1 - fraccion) * anchoTrazado + margenLibre - DESPLAZAMIENTO_ETIQUETA - 2,
                     );
+                    // Va abajo, salvo que tape una línea y arriba haya sitio.
+                    const largo =
+                      (Math.max(...lineas.map((l) => l.length)) * ANCHO_CARACTER_ETIQUETA +
+                        DESPLAZAMIENTO_ETIQUETA) /
+                      Math.max(1, anchoTrazado);
+                    const alturaRotulo =
+                      (lineas.length * ALTO_ETIQUETA + 10) /
+                      (altoGrafico - MARGEN_SUPERIOR - MARGEN_INFERIOR);
+                    const alturas = series
+                      .flatMap((s) => s.puntos)
+                      .filter((p) => {
+                        const d =
+                          ((p.anio - r.anio + 0.5) / Math.max(1, maximo - minimo)) *
+                          (lado === 'izquierda' ? -1 : 1);
+                        return d > -0.02 && d < largo + 0.02;
+                      })
+                      .map((p) => (p.valor - dominioY[0]) / (dominioY[1] - dominioY[0]));
+                    const arriba =
+                      margenEtiquetas !== null &&
+                      Math.min(...alturas) < alturaRotulo &&
+                      Math.max(...alturas) < 1 - alturaRotulo;
                     return Plot.text([{ x: r.anio - 0.5, texto: lineas.join('\n') }], {
                       x: 'x',
                       text: 'texto',
-                      frameAnchor: 'bottom',
-                      dy: -6,
+                      frameAnchor: arriba ? 'top' : 'bottom',
+                      dy: arriba ? 6 : -6,
                       dx: lado === 'izquierda' ? -DESPLAZAMIENTO_ETIQUETA : DESPLAZAMIENTO_ETIQUETA,
                       textAnchor: lado === 'izquierda' ? 'end' : 'start',
-                      lineAnchor: 'bottom',
+                      lineAnchor: arriba ? 'top' : 'bottom',
                       lineHeight: ALTO_ETIQUETA / TAMANO_ETIQUETA,
                       fill: token('acento'),
                       fontWeight: 600,
+                      stroke: token('papel'),
+                      strokeWidth: 3,
+                      paintOrder: 'stroke',
                     });
                   }),
                 ]),
+            ...marcasDeHitos(hitos ?? [], valorDe, dominioY, [minimo, maximo], ancho),
             ...etiquetas,
           ],
         };
       }
       // Barras: x ordinal por año; apiladas (una barra por año) o agrupadas (una por serie).
-      const largos = series.flatMap((s, i) =>
+      const largos = series.flatMap((s) =>
         s.puntos.map((p) => ({
           anio: p.anio,
           valor: p.valor,
           clave: s.etiqueta,
-          color: CATEGORICOS[s.color ?? i] ?? token('tinta'),
+          color: colorTrazo(s.color),
         })),
       );
-      const aniosBarras = [...new Set(largos.map((l) => l.anio))].sort((a, b) => a - b);
       // Con muchas barras, el año se abrevia («’33») para que las etiquetas no se pisen.
-      const hueco = ancho / Math.max(1, aniosBarras.length);
-      const formatoAnio = (a: number) => (hueco < 48 ? `’${String(a).slice(2)}` : String(a));
+      const anchoTrazado = ancho - margenIzquierdo - margenDerecho;
+      const hueco = anchoTrazado / Math.max(1, anios.length);
+      const formatoAnio = (a: number) =>
+        etiquetasX?.[a] ?? (hueco < 40 ? `’${String(a).slice(2)}` : String(a));
       if (tipo === 'barras-apiladas') {
+        const paso = etiquetasX ? Math.ceil(76 / hueco) : hueco < 22 ? 2 : 1;
         return {
           ...base,
-          x: { type: 'band', label: null, tickFormat: formatoAnio, line: true },
+          x: {
+            type: 'band',
+            label: null,
+            ticks: anios.filter((_, i) => i % paso === 0),
+            tickFormat: formatoAnio,
+            line: true,
+          },
           marks: [
-            Plot.ruleY([0], { stroke: token('tinta') }),
             Plot.barY(largos, { x: 'anio', y: 'valor', fill: 'color' }),
+            Plot.ruleY([0], { stroke: token('tinta') }),
             ...etiquetas,
           ],
         };
@@ -307,19 +475,19 @@ export function GraficoSeries({
       // repiten en cada grupo.
       const n = series.length;
       const central = Math.floor(n / 2);
-      const posiciones = aniosBarras.flatMap((anio, i) => [
-        ...series.map((_, j) => `${anio}|${j}`),
-        ...(i < aniosBarras.length - 1 ? [`${anio}|hueco`] : []),
+      const posiciones = anios.flatMap((anio, i) => [
+        ...series.map((_, j) => posicionDeBarra(anio, j)),
+        ...(i < anios.length - 1 ? [`${String(anio)}|hueco`] : []),
       ]);
       // Si los grupos quedan muy juntos, solo se etiqueta un año de cada dos.
-      const salto = hueco / (n + 1) < 9 ? 2 : 1;
-      const centrales = aniosBarras
+      const salto = hueco < 24 ? 2 : 1;
+      const centrales = anios
         .filter((_, i) => i % salto === 0)
-        .map((anio) => `${anio}|${central}`);
+        .map((anio) => posicionDeBarra(anio, central));
       const indiceSerie = new Map(series.map((s, j) => [s.etiqueta, j]));
       const barras = largos.map((l) => ({
         ...l,
-        posicion: `${l.anio}|${indiceSerie.get(l.clave) ?? 0}`,
+        posicion: posicionDeBarra(l.anio, indiceSerie.get(l.clave) ?? 0),
       }));
       return {
         ...base,
@@ -334,36 +502,50 @@ export function GraficoSeries({
           line: true,
         },
         marks: [
-          Plot.ruleY([0], { stroke: token('tinta') }),
           Plot.barY(barras, { x: 'posicion', y: 'valor', fill: 'color' }),
+          Plot.ruleY([0], { stroke: token('tinta') }),
           ...etiquetas,
         ],
       };
     };
   }, [
     series,
+    anios,
     tipo,
     cero,
-    alto,
     unidadEje,
     divisorEje,
+    decimales,
     decimalesEje,
     etiquetasX,
     anotaciones,
     rupturas,
+    hitos,
+    escalones,
+    diferenciaEntre,
+    formatoValor,
+    ticksY,
   ]);
 
   return (
-    <div className="bloque-grafico">
+    <div
+      className={
+        anchoBloque === 'completo' ? 'bloque-grafico bloque-grafico--completo' : 'bloque-grafico'
+      }
+    >
       <Chart
         titulo={titulo}
+        titular={titular}
+        tipos={tipos}
         descripcion={descripcion}
         alto={alto}
         opciones={opciones}
+        lectura={lectura}
         tabla={{ titulo, columnas, filas }}
         fuentes={fuentes}
         {...(nota === undefined ? {} : { nota })}
         comoLeerlo={comoLeerlo}
+        apoyo={apoyo}
       />
     </div>
   );

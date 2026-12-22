@@ -4,6 +4,8 @@
  * sale de un modelo, con trazo discontinuo y el rótulo «Proyección»; lo posterior al horizonte de
  * presentación, con trazo punteado y el rótulo «ilustrativo».
  */
+import type { ColorSerie } from '../../components/coloresConcepto';
+import { ETIQUETA_TIPO } from '../../components/tiposDato';
 import { esIlustrativo } from '../../engine/proyecciones';
 import type { PuntoAnual } from '../../engine/series-historicas';
 import { TRAZO_MODELO, TRAZO_PUBLICADA } from './grafico-trazos';
@@ -20,14 +22,9 @@ export interface SerieProyectada {
   readonly observado?: readonly PuntoAnual[];
   readonly proyeccion: readonly PuntoAnual[];
   readonly origen: OrigenProyeccion;
-  /** Color categórico (0-4); sin él, el de la posición de la serie. */
-  readonly color?: number;
+  /** Color del concepto, el mismo en toda la web (`coloresConcepto.ts`). */
+  readonly color: ColorSerie;
 }
-
-export const GLIFO_OBSERVADO = '━';
-export const GLIFO_MODELO = '╍';
-export const GLIFO_PUBLICADA = '┅';
-export const GLIFO_ILUSTRATIVO = '┈';
 
 export const TRAZOS_PROYECCION: Readonly<Record<OrigenProyeccion, string>> = {
   modelo: TRAZO_MODELO,
@@ -54,28 +51,9 @@ export function anioFinDe(series: readonly SerieProyectada[]): number {
   );
 }
 
-/** Rótulos de la leyenda de tipos de línea que hay en el gráfico, en orden fijo. */
-export function leyendaDeTipos(
-  series: readonly SerieProyectada[],
-  hayIlustrativo: boolean,
-): { readonly glifo: string; readonly texto: string }[] {
-  const lineas: { glifo: string; texto: string }[] = [];
-  if (series.some((s) => (s.observado?.length ?? 0) > 0)) {
-    lineas.push({ glifo: GLIFO_OBSERVADO, texto: 'Observado' });
-  }
-  if (series.some((s) => s.origen === 'modelo' && s.proyeccion.length > 0)) {
-    lineas.push({ glifo: GLIFO_MODELO, texto: 'Proyección del modelo' });
-  }
-  if (series.some((s) => s.origen === 'publicada' && s.proyeccion.length > 0)) {
-    lineas.push({ glifo: GLIFO_PUBLICADA, texto: 'Proyección publicada' });
-  }
-  if (hayIlustrativo) lineas.push({ glifo: GLIFO_ILUSTRATIVO, texto: 'Ilustrativo' });
-  return lineas;
-}
-
-export const TIPO_OBSERVADO = 'Observado';
-export const TIPO_PROYECCION = 'Proyección';
-export const TIPO_ILUSTRATIVO = 'Proyección (ilustrativa)';
+export const TIPO_OBSERVADO = ETIQUETA_TIPO.observado;
+export const TIPO_PROYECCION = ETIQUETA_TIPO.proyeccion;
+export const TIPO_ILUSTRATIVO = `${ETIQUETA_TIPO.proyeccion} (ilustrativa)`;
 
 export type FilaProyeccion = Record<string, string | number | null>;
 
@@ -87,6 +65,8 @@ export function filasDeTabla(
   series: readonly SerieProyectada[],
   anioInicio: number | undefined,
   horizonte: number | undefined,
+  /** Qué es lo anterior a la proyección: un dato observado o un cálculo de la web. */
+  tipoPasado: string = TIPO_OBSERVADO,
 ): FilaProyeccion[] {
   const anios = [
     ...new Set(series.flatMap((s) => [...(s.observado ?? []), ...s.proyeccion].map((p) => p.anio))),
@@ -99,7 +79,7 @@ export function filasDeTabla(
     const fila: FilaProyeccion = {
       anio: String(anio),
       tipo: !proyectado
-        ? TIPO_OBSERVADO
+        ? tipoPasado
         : esIlustrativo(anio, horizonte)
           ? TIPO_ILUSTRATIVO
           : TIPO_PROYECCION,

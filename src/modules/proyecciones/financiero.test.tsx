@@ -93,10 +93,11 @@ describe('bloque «Sistema financiero (M4)»', () => {
       expect(figura.querySelector('svg[role="img"]')?.getAttribute('aria-label')).toBe(titulo);
       const tabla = figura.querySelector('table');
       expect(tabla, `tabla de «${titulo}»`).not.toBeNull();
-      expect(tabla?.querySelector('thead')?.textContent).toMatch(/Naturaleza del dato/);
+      expect(tabla?.querySelector('thead')?.textContent).toMatch(/Tipo de dato/);
       expect(tabla?.querySelectorAll('tbody tr').length).toBeGreaterThan(0);
       const fuente = expectFuente(figura, `fuente de «${titulo}»`);
-      expect(fuente).toMatch(/naturaleza: proyección (de modelo propio|publicada por la fuente)/);
+      expect(fuente).toMatch(/Proyección (de un modelo de la web|publicada por la fuente)/);
+      expect(figura.querySelector('.etiquetas-tipo')?.textContent).toMatch(/Proyección/);
       expect(figura.querySelector('.grafico-nota')?.textContent).toMatch(
         /no es un dato observado ni una previsión/,
       );
@@ -112,8 +113,8 @@ describe('bloque «Sistema financiero (M4)»', () => {
     const anios = filas.map((f) => f.anio);
     expect(new Set(anios).size).toBe(anios.length);
     for (const f of filas)
-      expect(f.celdas[0]).toBe(f.anio < d.anioInicio ? 'Observado' : 'Proyección');
-    expect(filas.some((f) => f.celdas[0] === 'Observado')).toBe(true);
+      expect(f.celdas[0]).toBe(f.anio < d.anioInicio ? 'Dato observado' : 'Proyección');
+    expect(filas.some((f) => f.celdas[0] === 'Dato observado')).toBe(true);
     expect(filas.some((f) => f.celdas[0] === 'Proyección')).toBe(true);
   });
 
@@ -132,7 +133,9 @@ describe('bloque «Sistema financiero (M4)»', () => {
     const despues = figuraDe(container, 'Gasto en pensiones contributivas: porcentaje del PIB');
     expect(filasDeTabla(despues).at(-1)?.celdas.at(-1)).not.toBe(ultimaEuros);
     // El gráfico rotula el cambio y la tabla dice qué PIB se usa en cada fila.
-    expect(despues.querySelector('svg')?.textContent).toMatch(/Proyección \(otro PIB\) →/);
+    expect(despues.querySelector('svg[role="img"]')?.textContent).toMatch(
+      /Proyección \(otro PIB\) →/,
+    );
     const filas = filasDeTabla(despues);
     expect(filas.find((f) => f.anio === d.anioInicio - 1)?.celdas[1]).toMatch(/INE/);
     expect(filas.find((f) => f.anio === d.anioInicio)?.celdas[1]).toMatch(/aproximado/);
@@ -198,7 +201,7 @@ describe('bloque «Sistema financiero (M4)»', () => {
     const enPib = [...pib.querySelectorAll('thead th')].map((c) => c.textContent);
     expect(enPib).toContain('Cotizaciones menos pensiones');
     expect(enPib).toContain('Ageing Report: balance de pensiones');
-    expect(textoDeFuentes(pib)).toMatch(/proyección publicada por la fuente/);
+    expect(textoDeFuentes(pib)).toMatch(/Proyección publicada por la fuente/);
     expect(container.textContent.match(/Cambio de definición del PIB/g)).toHaveLength(2);
   });
 
@@ -239,7 +242,7 @@ describe('bloque «Sistema financiero (M4)»', () => {
     const filas = filasDeTabla(figura);
     expect(filas).toHaveLength(25);
     expect(filas[0]?.celdas.slice(1)).toEqual(['100,0', '100,0']);
-    expect(textoDeFuentes(figura)).toMatch(/Ageing Report/);
+    expect(textoDeFuentes(figura)).toMatch(/Informe sobre el envejecimiento/);
     expect(container.textContent).toMatch(/modelo menos Ageing Report/);
     expect(container.textContent).toMatch(/Los niveles no son comparables/);
     expect(container.textContent).toMatch(/candidatos no verificados/);

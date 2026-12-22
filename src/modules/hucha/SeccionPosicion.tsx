@@ -1,3 +1,4 @@
+import { rachaFinal, recorrido } from '../../engine/titulares';
 import { useId, useMemo, useState } from 'react';
 import { DataTable } from '../../components/DataTable';
 import { SourceLine } from '../../components/SourceLine';
@@ -14,7 +15,7 @@ import {
 } from '../../engine/transferencias';
 import { datosHucha, type DatoCargado, type DatosHucha } from '../historico/datos-hucha';
 import { GraficoSeries, type AnotacionGrafico } from '../historico/GraficoSeries';
-import { millonesEuros } from '../historico/formatos';
+import { entero, millonesEuros } from '../historico/formatos';
 import { COMPONENTE, componenteGrafico } from './componentes';
 import { DefinicionHucha } from './DefinicionHucha';
 import { GraficoPosicion, type FilaGrafico } from './GraficoPosicion';
@@ -157,6 +158,14 @@ export function SeccionPosicion() {
     [filasNeta],
   );
   const ultimaNeta = filasNeta.at(-1);
+  const rachaDeuda = rachaFinal(
+    filasNeta.map((f) => ({ anio: f.anio, valor: f.neta })),
+    (p) => p.valor < 0,
+  );
+  const titularNeta =
+    rachaDeuda === undefined || rachaDeuda.desde === rachaDeuda.hasta
+      ? undefined
+      : `La deuda supera al Fondo de Reserva todos los años desde ${String(rachaDeuda.desde)}`;
 
   // Lectura 2: apoyo financiero del Estado = deuda + transferencias acumuladas desde el inicio.
   const filasApoyo = useMemo(
@@ -270,6 +279,7 @@ export function SeccionPosicion() {
       <div className="bloque-grafico">
         <GraficoPosicion
           titulo="Fondo menos deuda: valor del Fondo de Reserva menos deuda con el Estado, a fin de cada año"
+          titular={titularNeta}
           descripcion="Barras: el Fondo (activo) y la deuda (pasivo) al cierre de cada año. Línea: Fondo menos deuda; por debajo de cero, la deuda supera al Fondo. Unidad: miles de millones de euros."
           componentes={PARTIDAS_NETA.map((c) => componenteGrafico(c, anioInicio))}
           activos={PARTIDAS_NETA}
@@ -315,6 +325,11 @@ export function SeccionPosicion() {
       <div className="bloque-grafico">
         <GraficoPosicion
           titulo={`Apoyo financiero del Estado: deuda más transferencias acumuladas desde ${anioInicio}`}
+          titular={
+            ultimoApoyo === undefined
+              ? undefined
+              : `En ${String(ultimoApoyo.anio)}, la deuda es de ${entero(ultimoApoyo.deuda)} millones de euros y las transferencias acumuladas desde ${String(anioInicio)}, de ${entero(ultimoApoyo.transferencias)}`
+          }
           descripcion="Barras: la deuda con el Estado (saldo a fin de año) y las transferencias acumuladas desde el año de inicio, por separado. Línea: su suma. Unidad: miles de millones de euros."
           componentes={PARTIDAS_APOYO.map((c) => componenteGrafico(c, anioInicio))}
           activos={PARTIDAS_APOYO}
@@ -463,12 +478,21 @@ export function SeccionPosicion() {
       </Collapsible>
       <GraficoSeries
         titulo="Deuda PDE de las Administraciones de Seguridad Social, saldo a fin de año"
+        titular={recorrido({
+          sujeto: 'La deuda de la Seguridad Social',
+          puntos: d.deuda.finAno.puntos,
+          valor: entero,
+          unidad: 'millones de euros',
+        })}
+        tipos={['observado']}
         descripcion="Saldo al cierre de cada año de la deuda según el Protocolo de Déficit Excesivo. Las letras remiten a la tabla de anotaciones. Unidad: miles de millones de euros."
         series={[
           {
             clave: 'deuda',
             etiqueta: 'Deuda PDE de la Seguridad Social',
             puntos: d.deuda.finAno.puntos,
+            color: 'deuda',
+            area: true,
           },
         ]}
         unidadEje="Miles de millones de euros"

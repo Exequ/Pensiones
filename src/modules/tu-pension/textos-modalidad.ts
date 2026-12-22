@@ -27,7 +27,7 @@ export const TEXTOS_MODALIDAD = {
   graficoTitulo: 'Pensión mensual inicial según la edad de jubilación',
   graficoDescripcion:
     'Cada punto es una jubilación calculada con tu carrera: la ordinaria a su edad y las de la modalidad elegida.',
-  graficoEjeX: 'Edad de jubilación (años)',
+  graficoEjeX: 'Edad de jubilación',
   graficoEjeY: 'Euros al mes',
   graficoEtiquetaElegida: 'Elegida',
   graficoEtiquetaOrdinaria: 'Ordinaria',

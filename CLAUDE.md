@@ -95,6 +95,12 @@ colores ni composiciones que recuerden a un partido.
   luminosidad y con daltonismo: en un gráfico usa siempre los `cat-`. Para **texto** en color de
   categoría usa `--color-cat-ocre-texto` y `--color-cat-gris-texto`.
 - Secuencial: `--color-sec-1` … `--color-sec-5` (del fondo suave al principal).
+- **Un color por concepto** (fase UX5, `src/components/coloresConcepto.ts`), el mismo en todos los
+  gráficos: cotizaciones y afiliados, verde azulado (`--color-cotizaciones`); pensiones, gasto y
+  pensionistas, vino (`--color-pensiones`); aportaciones del Estado, ocre (`--color-estado`); Fondo de
+  Reserva, principal (`--color-fondo-reserva`); deuda con el Estado, gris cálido (`--color-deuda`). Las
+  partes de un concepto (clases, regímenes, sexos) usan sus tonos `-oscuro` y `-medio`; lo demás, tinta,
+  apagado y `neutro-medio`. Las áreas, los tonos `-claro`.
 - Resaltado: **un único** elemento en `--color-resaltado` (vino); el resto en `--color-resto`
   (filete).
 - Franja de cabecera: el color del grupo del menú (`PageHeader`): «Calcula tu pensión» en principal,
@@ -129,7 +135,7 @@ fotos. Las demás páginas llevan su icono.
 **Prohibido**: sombras, degradados, glassmorphism/desenfoques, radios > 2 px (usa
 `var(--radio)` = 0), tarjetas con borde izquierdo de color, hero centrado gigante con eslogan,
 iconos decorativos (los únicos iconos son los de página, `PageIcon`, siempre junto al nombre de su
-página; los únicos dibujos, los de la portada), emojis, animaciones y transiciones, estilos en línea (`style=`), colores o fuentes fuera de
+página; los únicos dibujos, los de la portada, además de las figuras de `PeopleRatio`), emojis, animaciones y transiciones, estilos en línea (`style=`), colores o fuentes fuera de
 los tokens, recursos de dominios externos. Prohibidas también las librerías Tailwind, shadcn/ui,
 Material, Chakra, Radix, Recharts o cualquier librería de componentes con estilo propio (ESLint
 bloquea sus importaciones). Respeta `prefers-reduced-motion`.
@@ -144,10 +150,34 @@ desarrollo va en el pie; bandera `MOSTRAR_AVISO_DESARROLLO` en `src/config.ts`),
 con título, entradilla e icono; toda página la usa), `PageIcon`, `BrandSymbol`, `Kicker`, `Lead`,
 `InteractiveSentence` + `SentenceSelect` + `SentenceValue`, `SegmentedPills`, `Chart`
 (Observable Plot con estilo de la casa: ejes en tinta de 1 px, rejilla tenue o ninguna,
-etiquetas directas en vez de leyendas, colores con `token()`), `SourceLine` (recibe `Dato`s y
-genera «Fuente: título (organismo) · descargado el AAAA-MM-DD · confianza: alta»),
+etiquetas directas en vez de leyendas, colores con `token()`; ver «Gráficos»), `DataTypeTags` (las
+tres etiquetas de qué es cada cifra), `PeopleRatio` (afiliados por pensionista, en figuras),
+`SourceLine` (recibe `Dato`s y genera el botón «Fuente» o «Fuentes»),
 `Definition`, `DataTable`, `MarginNote`, `UnderConstruction`, `Collapsible`. D3 solo si
 un gráfico concreto lo exige, y siempre dentro de `Chart`.
+
+**Gráficos** (fase UX5). Todo gráfico pasa por `Chart`, que pone siempre lo mismo y en el mismo orden:
+
+- **Etiquetas de tipo de dato** (`tipos`): «Dato observado», «Cálculo de la web» y «Proyección», las
+  mismas tres en toda la web, también en tablas y cifras (`src/components/tiposDato.ts`). No se escriben
+  otras («cálculo propio», «dato derivado», «observado»…). Un gráfico con observado y proyección lleva
+  las dos y separa los tramos en el dibujo.
+- **Titular** (`titular`), con el resultado, y debajo el título técnico (`titulo`). Sale de una función de
+  `src/engine/titulares.ts` con los mismos datos del gráfico: ninguna cifra ni verbo a mano. Si la frase
+  deja de cumplirse o no hay una conclusión clara, la función devuelve `undefined` y queda el título.
+  Tono sobrio, con periodo, sin preguntas, adjetivos ni opiniones; si hay proyección, se dice («según la
+  proyección del modelo M4»). Con selectores, el titular cambia con la opción.
+  `src/app/titulares-rutas.test.tsx` comprueba que cada cifra está en la tabla del gráfico, con cualquier
+  opción, y tiene la lista de los gráficos sin titular con su motivo.
+- **Nombre y último valor** al final de cada serie (`etiquetasAlLado`), sin leyenda aparte.
+- **Lectura punto a punto** (`lectura`, `ChartReader`): ratón, dedo y flechas; el lector de pantalla
+  anuncia el año y sus valores.
+- **Fila de botones** Tabla | Cómo leerlo | Fuente | Ampliar, que abre una cosa cada vez.
+- **Notas sobre el dibujo** (`hitos`): solo momentos que el texto de la página ya explica.
+- Las edades se escriben «65 años»; los valores que cambian de golpe (edades, tipos), en escalones.
+- Un gráfico principal ocupa todo el ancho; los pequeños van de dos en dos (`.paneles-graficos`).
+- Las figuras de `PeopleRatio` son un gráfico, no un dibujo: van donde la página da esa relación, con la
+  cifra de la propia página.
 
 **Texto mínimo y lectura fácil** (fase RT, `docs/INVENTARIO_RT_textos.md`):
 
@@ -160,7 +190,8 @@ un gráfico concreto lo exige, y siempre dentro de `Chart`.
   etiqueta «pendiente de revisión», el título y la fuente corta (`SourceLine`).
 - Desplegables: `Collapsible` (un `<details>` nativo, cerrado por defecto, con el aspecto del botón
   «Fuentes»; el contenido sigue en el DOM y `irAEncabezado` abre el desplegable que contiene el
-  destino de un enlace). Títulos fijos: «Cómo leerlo» (lo pinta `HowToRead`, y por tanto `Chart`),
+  destino de un enlace). Títulos fijos: «Cómo leerlo» (`HowToRead` en tablas y textos; en los gráficos,
+  el botón de su fila),
   «Definiciones y límites» (uno por tarjeta de «Mitos y realidades»: qué se mide,
   definiciones, límites de los datos, qué falta), «Definiciones» (`BloqueDefiniciones`),
   «Definición: término» (toda `Definition` o `DefinitionById` suelta se pliega sola; dentro de un

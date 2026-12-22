@@ -46,6 +46,9 @@ export function SeccionPrestamos() {
   const pasivosEjecucion = d.transferencias.pasivosFinancieros.puntos;
   const { primero: primerPrestamo, ultimo: ultimoPrestamo } = extremos(prestamos);
   const mayorPrestamo = maximo(prestamos);
+  const prestamosTodosLosAnios =
+    prestamos.length === ultimoPrestamo.anio - primerPrestamo.anio + 1 &&
+    prestamos.every((p) => p.valor > 0);
   const pasivosConImporteLiquidacion = pasivosLiquidacion.filter((p) => p.valor > 0);
   const anioDeclaracion = anioDeId(ID23.saldoDeuda);
   // La ubicación («Anexo 10») consta en «Fuentes»; en el cuerpo se nombra por su contenido.
@@ -173,21 +176,30 @@ export function SeccionPrestamos() {
       </Collapsible>
       <GraficoSeries
         titulo="Préstamos concedidos por el Estado y pasivos financieros de ingresos, por año"
+        titular={
+          prestamosTodosLosAnios
+            ? `El Estado concede préstamos a la Seguridad Social todos los años entre ${String(primerPrestamo.anio)} y ${String(ultimoPrestamo.anio)}`
+            : undefined
+        }
+        tipos={['observado', 'calculo']}
         descripcion={`Préstamos por año de registro como pasivo financiero (${anexo} del Tribunal de Cuentas, año deducido del plazo de cancelación) y pasivos financieros de ingresos de la liquidación y de la ejecución. Unidad: miles de millones de euros.`}
         tipo="barras-agrupadas"
         series={[
           {
             clave: 'prestamos',
+            color: 'deuda',
             etiqueta: etiquetaTramo('Préstamos, Tribunal', prestamos),
             puntos: prestamos,
           },
           {
             clave: 'pasivos-liquidacion',
+            color: 'neutro-medio',
             etiqueta: etiquetaTramo('Pasivos, liquidación', pasivosLiquidacion),
             puntos: pasivosLiquidacion,
           },
           {
             clave: 'pasivos-ejecucion',
+            color: 'tinta',
             etiqueta: etiquetaTramo('Pasivos, ejecución', pasivosEjecucion),
             puntos: pasivosEjecucion,
           },

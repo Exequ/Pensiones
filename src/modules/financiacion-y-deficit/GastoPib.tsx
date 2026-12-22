@@ -44,14 +44,32 @@ export function GastoPib() {
       : [
           {
             clave: 'propio-mm',
+            color: 'pensiones' as const,
             etiqueta: 'Contributivas con complemento (referencia)',
             puntos: propioConComplemento,
           },
         ]),
     ...(variante === 'con'
       ? []
-      : [{ clave: 'propio', etiqueta: 'Contributivas sin complemento', puntos: propio }]),
+      : [
+          {
+            clave: 'propio',
+            etiqueta: 'Contributivas sin complemento',
+            puntos: propio,
+            color: 'pensiones-oscuro' as const,
+          },
+        ]),
   ];
+
+  // Rango de las medidas que se ven, en el último año que tienen todas.
+  const visibles = [...seriesPropias.map((s) => s.puntos), vejez, vejezMasSupervivencia, ocde].map(
+    en,
+  );
+  const [menor, mayor] = [Math.min(...visibles), Math.max(...visibles)];
+  const titular =
+    anioComun === undefined || mayor - menor < 1
+      ? undefined
+      : `Según la medida, el gasto en pensiones de ${String(anioComun)} va del ${puntosAPorcentaje(menor)} al ${puntosAPorcentaje(mayor)} del PIB`;
 
   return (
     <section className="seccion prosa" aria-labelledby={APARTADOS.gastoPib.destino}>
@@ -95,16 +113,29 @@ export function GastoPib() {
       </div>
       <GraficoSeries
         titulo="Gasto en pensiones sobre el PIB según varias medidas"
+        titular={titular}
+        tipos={['observado', 'calculo']}
         descripcion="Gasto en pensiones dividido entre el PIB corriente, por definición. Unidad: porcentaje del PIB."
         series={[
           ...seriesPropias,
-          { clave: 'vejez', etiqueta: 'ESSPROS (Eurostat): vejez', puntos: vejez },
+          {
+            clave: 'vejez',
+            etiqueta: 'ESSPROS (Eurostat): vejez',
+            puntos: vejez,
+            color: 'neutro-medio',
+          },
           {
             clave: 'vejez-sup',
+            color: 'tinta',
             etiqueta: 'ESSPROS (Eurostat): vejez y supervivientes',
             puntos: vejezMasSupervivencia,
           },
-          { clave: 'ocde', etiqueta: 'OCDE: gasto público en pensiones', puntos: ocde },
+          {
+            clave: 'ocde',
+            etiqueta: 'OCDE: gasto público en pensiones',
+            puntos: ocde,
+            color: 'apagado',
+          },
         ]}
         unidadEje="% del PIB"
         incluirCero

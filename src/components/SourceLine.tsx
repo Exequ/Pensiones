@@ -1,6 +1,7 @@
 import { useId, useRef } from 'react';
 import type { Dato } from '../engine/esquema-datos';
-import { ETIQUETA_NATURALEZA, etiquetasNaturaleza, fuentesUnicas } from './fuentes';
+import { DataTypeTags } from './DataTypeTags';
+import { ETIQUETA_NATURALEZA, fuentesUnicas, tiposDeFuentes } from './fuentes';
 import type { DatoRotulado, ReferenciaFuente } from './fuentes';
 import { crearGrupoDialogos, useDialogoModal, useDialogoUnico } from './dialogoModal';
 import './SourceLine.css';
@@ -24,8 +25,9 @@ const GRUPO_FUENTES = crearGrupoDialogos();
  * (fase RF1, `src/engine/fuente-corta.ts`), como enlace a la fuente oficial, y la naturaleza si el
  * dato la declara. Si la fuente es una norma, los artículos que respaldan el dato. El título completo,
  * la cita literal y el resto de la ubicación siguen en `/data`. Si el dato declara
- * su naturaleza, se muestra siempre junto al botón, sin abrir nada: una proyección de modelo nunca
- * debe leerse como un dato observado.
+ * su naturaleza, su etiqueta («Dato observado», «Cálculo de la web» o «Proyección», fase UX5) se
+ * muestra siempre junto al botón, sin abrir nada: una proyección nunca debe leerse como un dato
+ * observado. Los gráficos no usan esta línea: la fuente es uno de sus botones (`Chart`).
  *
  * La fecha de descarga y la confianza siguen en los datos (`fetchedAt`, `confidence`) y se validan
  * con `npm run validate:data`, pero la interfaz no las muestra, ni siquiera a los lectores de pantalla.
@@ -38,7 +40,6 @@ export function SourceLine({ datos, titulo }: SourceLineProps) {
 
   if (fuentes.length === 0) return null;
   const etiquetaBoton = fuentes.length === 1 ? 'Fuente' : 'Fuentes';
-  const naturalezas = etiquetasNaturaleza(fuentes);
   return (
     <div className="linea-fuente">
       <button
@@ -52,9 +53,7 @@ export function SourceLine({ datos, titulo }: SourceLineProps) {
       >
         {etiquetaBoton}
       </button>
-      {naturalezas.length > 0 ? (
-        <span className="linea-fuente-naturaleza">naturaleza: {naturalezas.join('; ')}</span>
-      ) : null}
+      <DataTypeTags tipos={tiposDeFuentes(fuentes)} />
       {abierto ? (
         <DialogoFuentes
           fuentes={fuentes}
@@ -64,6 +63,39 @@ export function SourceLine({ datos, titulo }: SourceLineProps) {
         />
       ) : null}
     </div>
+  );
+}
+
+/** Una línea por fuente: el nombre corto, como enlace, y los artículos si es una norma. */
+export function ListaFuentes({ fuentes }: { readonly fuentes: readonly ReferenciaFuente[] }) {
+  return (
+    <ul className="fuentes-lista">
+      {fuentes.map((fuente) => (
+        <li key={fuente.clave} className="fuentes-dialogo-fuente">
+          <a className="fuentes-dialogo-enlace" href={fuente.url}>
+            {fuente.texto}
+          </a>
+          {fuente.naturaleza || fuente.articulos.length > 0 ? (
+            <dl className="fuentes-dialogo-datos">
+              {fuente.naturaleza ? (
+                <div>
+                  <dt>Tipo de dato</dt>
+                  <dd>{ETIQUETA_NATURALEZA[fuente.naturaleza]}</dd>
+                </div>
+              ) : null}
+              {fuente.articulos.length > 0 ? (
+                <div>
+                  <dt>{fuente.articulos.length === 1 ? 'Artículo' : 'Artículos'}</dt>
+                  {fuente.articulos.map((a) => (
+                    <dd key={a}>{a}</dd>
+                  ))}
+                </div>
+              ) : null}
+            </dl>
+          ) : null}
+        </li>
+      ))}
+    </ul>
   );
 }
 
@@ -99,33 +131,7 @@ function DialogoFuentes({
             Cerrar
           </button>
         </div>
-        <ul className="fuentes-dialogo-lista">
-          {fuentes.map((fuente) => (
-            <li key={fuente.clave} className="fuentes-dialogo-fuente">
-              <a className="fuentes-dialogo-enlace" href={fuente.url}>
-                {fuente.texto}
-              </a>
-              {fuente.naturaleza || fuente.articulos.length > 0 ? (
-                <dl className="fuentes-dialogo-datos">
-                  {fuente.naturaleza ? (
-                    <div>
-                      <dt>Naturaleza</dt>
-                      <dd>{ETIQUETA_NATURALEZA[fuente.naturaleza]}</dd>
-                    </div>
-                  ) : null}
-                  {fuente.articulos.length > 0 ? (
-                    <div>
-                      <dt>{fuente.articulos.length === 1 ? 'Artículo' : 'Artículos'}</dt>
-                      {fuente.articulos.map((a) => (
-                        <dd key={a}>{a}</dd>
-                      ))}
-                    </div>
-                  ) : null}
-                </dl>
-              ) : null}
-            </li>
-          ))}
-        </ul>
+        <ListaFuentes fuentes={fuentes} />
       </div>
     </dialog>
   );

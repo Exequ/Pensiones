@@ -1,3 +1,4 @@
+import { titularIndices } from '../../engine/titulares';
 import { DataTable } from '../../components/DataTable';
 import { SourceLine } from '../../components/SourceLine';
 import { BASE_INDICE } from '../../engine/proyecciones';
@@ -18,14 +19,14 @@ export function FinancieroContraste({ d }: { d: DatosFinanciero }) {
       etiqueta: `Modelo ${MODELO.m4}: gasto`,
       proyeccion: c.indiceM4,
       origen: 'modelo',
-      color: 0,
+      color: 'pensiones',
     },
     {
       clave: 'ageing',
       etiqueta: 'Ageing Report: gasto',
       proyeccion: c.indiceAgeing,
       origen: 'publicada',
-      color: 1,
+      color: 'neutro-medio',
     },
   ];
   const nivelM4 = new Map(c.nivelM4.map((p) => [p.anio, p.valor]));
@@ -63,6 +64,12 @@ export function FinancieroContraste({ d }: { d: DatosFinanciero }) {
         titulo={tituloConEscenario(
           d,
           `Gasto en pensiones sobre el PIB: ${MODELO.m4} y Ageing Report, índice ${c.anioBase} = ${BASE_INDICE}`,
+        )}
+        titular={titularIndices(
+          { nombre: 'el índice del gasto del modelo', puntos: c.indiceM4 },
+          { nombre: 'el del Ageing Report', puntos: c.indiceAgeing },
+          decimal1,
+          { singular: true },
         )}
         descripcion={`Gasto en pensiones en porcentaje del PIB de cada serie, dividido por su valor en ${c.anioBase} y multiplicado por cien. Unidad: índice.`}
         series={series}

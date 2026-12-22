@@ -2,6 +2,9 @@
  * Tarjetas de las afirmaciones sobre cotizantes, cotizaciones y edad de jubilación. Toda cifra sale
  * de /data a través de `datos-mitos.ts`; los textos no llevan dígitos.
  */
+import { PeopleRatio } from '../../components/PeopleRatio';
+import { formatearNumero } from '../../engine/formato';
+import { recorrido } from '../../engine/titulares';
 import type { Columna } from '../../components/DataTable';
 import { Link } from 'react-router-dom';
 import { formatearDuracion, formatearPorcentaje } from '../../engine/formato';
@@ -41,12 +44,19 @@ export function TarjetaCotizantes({ mito, indice, total }: TarjetaProps) {
     {
       clave: 'diciembre',
       etiqueta: 'Por pensionista (diciembre)',
+      color: 'tinta',
       serie: d.porPensionistaDiciembre,
     },
-    { clave: 'mediaAnual', etiqueta: 'Por pensión (media anual)', serie: d.porPensionMediaAnual },
+    {
+      clave: 'mediaAnual',
+      etiqueta: 'Por pensión (media anual)',
+      color: 'neutro-medio',
+      serie: d.porPensionMediaAnual,
+    },
     {
       clave: 'alternativa',
       etiqueta: 'Por pensión (alternativa uno)',
+      color: 'apagado',
       serie: d.porPensionUltimoDia,
     },
   ] as const;
@@ -143,10 +153,28 @@ export function TarjetaCotizantes({ mito, indice, total }: TarjetaProps) {
     >
       <GraficoSeries
         titulo="Afiliados por pensionista o por pensión, con tres definiciones"
+        titular={recorrido({
+          sujeto: 'La relación',
+          puntos: d.porPensionistaDiciembre.puntos,
+          valor: decimal2,
+          unidad: 'afiliados por pensionista',
+        })}
+        tipos={['calculo']}
+        apoyo={
+          <PeopleRatio
+            grupos={[serieDic.primero, serieDic.ultimo].map((p) => ({
+              rotulo: String(p.anio),
+              valor: p.valor,
+            }))}
+            numerador="afiliados"
+            denominador="pensionista"
+          />
+        }
         descripcion="Cocientes calculados con las series de la Seguridad Social. Unidad: afiliados por pensionista o por pensión."
         series={medidas.map((m) => ({
           clave: m.clave,
           etiqueta: m.etiqueta,
+          color: m.color,
           puntos: m.serie.puntos,
         }))}
         unidadEje="Afiliados por pensionista o por pensión"
@@ -155,7 +183,7 @@ export function TarjetaCotizantes({ mito, indice, total }: TarjetaProps) {
         incluirCero
         alto={360}
         fuentes={medidas.map((m) => m.serie.dato)}
-        nota="Datos derivados: la Seguridad Social no publica estas razones. El numerador cuenta afiliados (relaciones laborales en alta, con pluriempleo); el denominador, pensionistas (personas) o pensiones (una persona puede cobrar varias)."
+        nota="Cálculo de la web: la Seguridad Social no publica estas razones. El numerador cuenta afiliados (relaciones laborales en alta, con pluriempleo); el denominador, pensionistas (personas) o pensiones (una persona puede cobrar varias)."
         comoLeerlo={
           <>
             <p>
@@ -179,16 +207,26 @@ export function TarjetaCotizantes({ mito, indice, total }: TarjetaProps) {
 
       <GraficoSeries
         titulo="Dos medidas proyectadas por el Ageing Report de la Comisión Europea"
+        titular={recorrido({
+          sujeto: 'Los cotizantes por cada cien pensionistas',
+          plural: true,
+          puntos: d.apoyoAgeing.puntos,
+          valor: decimal1,
+          cola: ', según la proyección de la Comisión Europea',
+        })}
+        tipos={['proyeccion']}
         descripcion="Escenario de referencia, proyección publicada por la fuente. Unidad: personas por cada cien."
         series={[
           {
             clave: 'apoyo',
             etiqueta: 'Cotizantes por cada cien pensionistas',
+            color: 'tinta',
             puntos: d.apoyoAgeing.puntos,
           },
           {
             clave: 'dependencia',
             etiqueta: 'Mayores por cada cien en edad de trabajar',
+            color: 'neutro-medio',
             puntos: d.dependenciaAgeing.puntos,
           },
         ]}
@@ -389,12 +427,39 @@ export function TarjetaEdad({ mito, indice, total }: TarjetaProps) {
     >
       <GraficoSeries
         titulo="Cuatro medidas de la edad de jubilación"
+        titular={
+          legalAnioAltas === undefined || ultimaAlta.valor >= legalAnioAltas
+            ? undefined
+            : `La edad media de las altas es de ${decimal1(ultimaAlta.valor)} años en ${String(ultimaAlta.anio)}, por debajo de la edad ordinaria legal (${decimal1(legalAnioAltas)})`
+        }
+        tipos={['observado']}
+        formatoValor={(v) => `${formatearNumero(v, { maxDecimales: 1 })} años`}
         descripcion="Edad legal ordinaria, edad media de las altas y edad efectiva de salida del mercado laboral (OCDE). Unidad: años."
         series={[
-          { clave: 'legal', etiqueta: 'Edad ordinaria legal', puntos: d.legal.puntos },
-          { clave: 'altas', etiqueta: 'Edad media de las altas de jubilación', puntos: altas },
-          { clave: 'salidaH', etiqueta: 'Salida efectiva, hombres (OCDE)', puntos: salidaH },
-          { clave: 'salidaM', etiqueta: 'Salida efectiva, mujeres (OCDE)', puntos: salidaM },
+          {
+            clave: 'legal',
+            etiqueta: 'Edad ordinaria legal',
+            color: 'tinta',
+            puntos: d.legal.puntos,
+          },
+          {
+            clave: 'altas',
+            etiqueta: 'Edad media de las altas de jubilación',
+            color: 'pensiones',
+            puntos: altas,
+          },
+          {
+            clave: 'salidaH',
+            etiqueta: 'Salida efectiva, hombres (OCDE)',
+            color: 'neutro-medio',
+            puntos: salidaH,
+          },
+          {
+            clave: 'salidaM',
+            etiqueta: 'Salida efectiva, mujeres (OCDE)',
+            color: 'apagado',
+            puntos: salidaM,
+          },
         ]}
         unidadEje="Años"
         decimales={1}

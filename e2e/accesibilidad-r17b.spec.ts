@@ -13,7 +13,13 @@
  */
 import AxeBuilder from '@axe-core/playwright';
 import { expect, test, type Page } from '@playwright/test';
-import { abrirPlegables, esperarPagina, url, vigilar } from './utilidades.ts';
+import {
+  abrirPlegables,
+  esperarPagina,
+  url,
+  vigilar,
+  abrirDesplegablesYTablas,
+} from './utilidades.ts';
 import { SECCIONES } from '../src/modules/secciones.ts';
 
 const RUTAS_R17B = ['/', ...SECCIONES.map((s) => `/${s.slug}`), '/fuentes'] as const;
@@ -42,14 +48,10 @@ async function recorrer(page: Page): Promise<void> {
 /** Abre todos los desplegables, también los que aparecen al cargar lo diferido. */
 async function abrirTodo(page: Page): Promise<void> {
   await abrirPlegables(page);
-  await page.evaluate(() => {
-    for (const d of document.querySelectorAll('details')) d.open = true;
-  });
+  await abrirDesplegablesYTablas(page);
   await recorrer(page);
   await abrirPlegables(page);
-  await page.evaluate(() => {
-    for (const d of document.querySelectorAll('details')) d.open = true;
-  });
+  await abrirDesplegablesYTablas(page);
 }
 
 async function infraccionesAxe(page: Page): Promise<string[]> {

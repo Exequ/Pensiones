@@ -1,3 +1,4 @@
+import { superaDesde } from '../../engine/titulares';
 import { useState } from 'react';
 import { DataTable } from '../../components/DataTable';
 import { SegmentedPills } from '../../components/SegmentedPills';
@@ -41,6 +42,16 @@ export function AltasBajas() {
   const edadMedia = d.edadMediaAltas.puntos.map((p) => ({ anio: String(p.anio), edad: p.valor }));
   const etiquetaClase = (ETIQUETA_CLASE[clase] ?? clase).toLowerCase();
 
+  const deClase =
+    clase === 'total'
+      ? ''
+      : clase === 'favor-familiares'
+        ? ` ${etiquetaClase}`
+        : ` de ${etiquetaClase}`;
+  const titular =
+    superaDesde(`Las altas${deClase}`, 'superan a las bajas', altas, bajas) ??
+    superaDesde(`Las bajas${deClase}`, 'superan a las altas', bajas, altas);
+
   return (
     <section className="seccion prosa" aria-labelledby={APARTADOS.altasBajas.destino}>
       <h2 id={APARTADOS.altasBajas.destino} tabIndex={-1}>
@@ -61,11 +72,18 @@ export function AltasBajas() {
       </div>
       <GraficoSeries
         titulo={`Altas iniciales y bajas definitivas: ${etiquetaClase}`}
+        titular={titular}
+        tipos={['observado']}
         descripcion="Pensiones contributivas dadas de alta y de baja en cada año, ambos sexos. Unidad: miles de pensiones."
         tipo="barras-agrupadas"
         series={[
-          { clave: 'altas', etiqueta: 'Altas iniciales', puntos: altas },
-          { clave: 'bajas', etiqueta: 'Bajas definitivas', puntos: bajas },
+          { clave: 'altas', etiqueta: 'Altas iniciales', puntos: altas, color: 'pensiones' },
+          {
+            clave: 'bajas',
+            etiqueta: 'Bajas definitivas',
+            puntos: bajas,
+            color: 'pensiones-medio',
+          },
         ]}
         unidadEje="Miles de pensiones"
         divisorEje={1000}

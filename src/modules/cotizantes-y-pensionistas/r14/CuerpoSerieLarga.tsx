@@ -1,3 +1,4 @@
+import { titularPasan, titularRango } from '../../../engine/titulares';
 import { DefinitionById } from '../../../components/DefinitionById';
 import { formatearNumero } from '../../../engine/formato';
 import { GraficoSeries } from '../../historico/GraficoSeries';
@@ -30,8 +31,18 @@ export default function CuerpoSerieLarga() {
     <>
       <GraficoSeries
         titulo="Afiliados a último día de diciembre por pensión en vigor el primer día de enero siguiente"
-        descripcion="Cálculo propio con las Principales Series del Ministerio de Trabajo: afiliados de diciembre de cada año entre las pensiones contributivas en vigor en enero del año siguiente. Unidad: afiliados por pensión."
-        series={[{ clave: 'cociente', etiqueta: 'Afiliados por pensión', puntos: ratio.cociente }]}
+        titular={titularRango(ratio.cociente, decimal2, 'afiliados por pensión')}
+        tipos={['calculo']}
+        ancho="completo"
+        descripcion="Cálculo de la web con las Principales Series del Ministerio de Trabajo: afiliados de diciembre de cada año entre las pensiones contributivas en vigor en enero del año siguiente. Unidad: afiliados por pensión."
+        series={[
+          {
+            clave: 'cociente',
+            etiqueta: 'Afiliados por pensión',
+            puntos: ratio.cociente,
+            color: 'tinta',
+          },
+        ]}
         unidadEje="Afiliados por pensión"
         decimales={2}
         decimalesEje={1}
@@ -41,10 +52,10 @@ export default function CuerpoSerieLarga() {
           : { rupturas: [{ anio: anioOrfandad, etiqueta: 'Cambio en el recuento de orfandad' }] })}
         nota={
           <p>
-            Dato derivado. Las dos series son de la misma fuente y con la misma definición en todos
-            los años (con el valor de la Seguridad Social donde difiere el de las Principales
-            Series); la regla vertical señala el cambio en la forma de contar las pensiones de
-            orfandad y en favor de familiares que describe la nota de la fuente (cita en «Fuentes»).
+            Las dos series son de la misma fuente y con la misma definición en todos los años (con
+            el valor de la Seguridad Social donde difiere el de las Principales Series); la regla
+            vertical señala el cambio en la forma de contar las pensiones de orfandad y en favor de
+            familiares que describe la nota de la fuente (cita en «Fuentes»).
           </p>
         }
         comoLeerlo={
@@ -68,10 +79,27 @@ export default function CuerpoSerieLarga() {
       />
       <GraficoSeries
         titulo="Afiliados a último día de diciembre y pensiones en vigor en enero"
+        titular={titularPasan(
+          { nombre: 'los afiliados', puntos: ratio.afiliados.puntos },
+          { nombre: 'las pensiones', puntos: ratio.pensiones.puntos },
+          (v) => formatearNumero(v / 1_000_000, { decimales: 1 }),
+          'millones',
+        )}
+        tipos={['observado']}
         descripcion="Las dos series del cociente, tal como las publican las Principales Series del Ministerio de Trabajo. Unidad: millones."
         series={[
-          { clave: 'afiliados', etiqueta: 'Afiliados (diciembre)', puntos: ratio.afiliados.puntos },
-          { clave: 'pensiones', etiqueta: 'Pensiones (enero)', puntos: ratio.pensiones.puntos },
+          {
+            clave: 'afiliados',
+            etiqueta: 'Afiliados (diciembre)',
+            puntos: ratio.afiliados.puntos,
+            color: 'cotizaciones',
+          },
+          {
+            clave: 'pensiones',
+            etiqueta: 'Pensiones (enero)',
+            puntos: ratio.pensiones.puntos,
+            color: 'pensiones',
+          },
         ]}
         unidadEje="Millones"
         divisorEje={1_000_000}
