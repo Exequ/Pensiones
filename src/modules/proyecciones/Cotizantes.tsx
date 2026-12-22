@@ -277,7 +277,9 @@ export function Cotizantes() {
           : `En ${ultima.anio}, el índice del modelo es ${decimal1(ultima.a)} y el del Ageing Report ${decimal1(ultima.b)}: una diferencia de ${decimal2(ultima.diferencia)} puntos de índice (modelo menos Ageing Report).`}
       </p>
       <details className="grafico-datos">
-        <summary>Ver la tabla de diferencias por año</summary>
+        <summary aria-label="Ver la tabla de diferencias por año: cotizantes por pensionista">
+          Ver la tabla de diferencias por año
+        </summary>
         <DataTable
           titulo="Diferencia entre el índice de afiliados por pensión del modelo y el de cotizantes por pensionista del Ageing Report"
           columnas={[

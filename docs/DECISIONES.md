@@ -2111,3 +2111,18 @@ Criterio común con la fase RF1 (decisiones del usuario del 17 y del 21-12-2026)
 - **Variación media del IPC negativa.** Se aplica tal cual: el art. 320.2 manda aplicar el «porcentaje de variación media conocida del Índice de Precios de Consumo» sin excluir las negativas. El suelo del tramo 1 se mantiene.
 - **Dos lecturas provisionales** (`mesesExentosAutonomos` y `lagunasCeseSinTablaGeneral`), con su alternativa y su efecto en `docs/ESTADO_FASE_RS4.md`. No se muestran junto al resultado (solo las pendientes lo hacen, fase RV3).
 - **Enlace.** `reg=a` y `fca=AAAA-MM`. Las dos lecturas propias de los autónomos solo se escriben con `reg=a`, para que el enlace del Régimen General no crezca.
+
+## Fase AX1 (22-12-2026): lectores de pantalla y móvil
+
+- **Cifra del contador para lectores de pantalla.** La cifra que rueda sigue oculta (`aria-hidden`) y
+  sin `aria-live`. Se añade un texto que no se ve, «Al abrir la página: … €», calculado una vez con el
+  mismo cálculo del contador (cambia solo al elegir el otro periodo). Así quien usa lector de pantalla
+  recibe la cifra sin que se le anuncie continuamente.
+- **Pausa del contador.** WCAG 2.2.2 pide un mecanismo para pausar o esconder lo que se actualiza solo.
+  No se añade un botón porque cambia lo visible de la portada; queda como decisión del autor.
+- **Errores de grupos de opciones.** Un botón de opción no admite `aria-invalid`: las opciones leen el
+  error con `aria-describedby` y llevan `data-no-valido`, que usa la página para mover el foco.
+- **Nombres de desplegables repetidos.** Solo los de los gráficos añaden el título al nombre accesible
+  (empieza por el texto visible). Los «Más detalle» no se cambian.
+- **Zonas de toque de la portada.** Pasan de 24 a 44 px (regla del proyecto) con un pseudoelemento, sin
+  cambiar maquetación ni contorno de foco.

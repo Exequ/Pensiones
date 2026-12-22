@@ -178,19 +178,21 @@ export function Chart<F extends Record<string, ValorCelda>>({
         </button>
         <LienzoGrafico titulo={titulo} opciones={opciones} alto={alto} />
         <details className="grafico-datos">
-          <summary>Ver los datos del gráfico en una tabla</summary>
+          <summary aria-label={`Ver los datos del gráfico en una tabla: ${titulo}`}>
+            Ver los datos del gráfico en una tabla
+          </summary>
           {tablaDatos}
         </details>
         {notaVisible ? <p className="grafico-nota">{notaVisible}</p> : null}
         {fuentes ? <SourceLine datos={fuentes} titulo={titulo} /> : null}
       </figure>
       {comoLeerlo ? (
-        <HowToRead>
+        <HowToRead contexto={titulo}>
           {restoNota}
           {comoLeerlo}
         </HowToRead>
       ) : restoNota ? (
-        <Collapsible titulo="Notas sobre los datos" className="grafico-notas">
+        <Collapsible titulo="Notas sobre los datos" contexto={titulo} className="grafico-notas">
           {restoNota}
         </Collapsible>
       ) : null}
@@ -208,7 +210,7 @@ export function Chart<F extends Record<string, ValorCelda>>({
           {tablaDatos}
           {nota ? <p className="grafico-nota">{nota}</p> : null}
           {fuentes ? <SourceLine datos={fuentes} titulo={titulo} /> : null}
-          {comoLeerlo ? <HowToRead>{comoLeerlo}</HowToRead> : null}
+          {comoLeerlo ? <HowToRead contexto={titulo}>{comoLeerlo}</HowToRead> : null}
         </DialogoGrafico>
       ) : null}
     </>

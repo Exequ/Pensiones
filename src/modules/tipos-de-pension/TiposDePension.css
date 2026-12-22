@@ -55,3 +55,9 @@
 .tipos-resumen {
   margin-top: var(--espacio-5);
 }
+
+/* Fase AX1: el desplegable de provincias mide al menos 44 px de alto al tacto. */
+.tipos-provincias > summary {
+  min-height: var(--objetivo-tactil);
+  padding-block: var(--espacio-2);
+}

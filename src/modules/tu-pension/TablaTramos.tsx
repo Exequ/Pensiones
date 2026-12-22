@@ -34,6 +34,13 @@ const CAMPO_MARCADO: Record<CampoTramo, CampoTramo> = {
   tramo: 'desdeAnio',
 };
 
+/** `id` de la celda de errores de un tramo. */
+const idErrores = (tramoId: string): string => `${tramoId}-errores`;
+
+/** El control no válido toma como descripción los errores de su tramo. */
+const descripcionError = (invalido: boolean, tramoId: string): string | undefined =>
+  invalido ? idErrores(tramoId) : undefined;
+
 /**
  * Tabla editable de tramos de cotización: añadir, duplicar y quitar fila, todo con teclado (controles
  * nativos, con etiqueta). En pantallas estrechas cada fila se apila como una tarjeta (CSS). Los
@@ -122,6 +129,7 @@ export function TablaTramos({ tramos, errores, onCambio }: TablaTramosProps) {
                           id={`${t.id}-dm`}
                           value={t.desdeMes}
                           aria-invalid={invalido('desdeMes')}
+                          aria-describedby={descripcionError(invalido('desdeMes'), t.id)}
                           onChange={(e) => {
                             cambiar(t.id, { desdeMes: e.target.value });
                           }}
@@ -145,6 +153,7 @@ export function TablaTramos({ tramos, errores, onCambio }: TablaTramosProps) {
                           autoComplete="off"
                           value={t.desdeAnio}
                           aria-invalid={invalido('desdeAnio')}
+                          aria-describedby={descripcionError(invalido('desdeAnio'), t.id)}
                           onChange={(e) => {
                             cambiar(t.id, { desdeAnio: e.target.value });
                           }}
@@ -162,6 +171,7 @@ export function TablaTramos({ tramos, errores, onCambio }: TablaTramosProps) {
                           id={`${t.id}-hm`}
                           value={t.hastaMes}
                           aria-invalid={invalido('hastaMes')}
+                          aria-describedby={descripcionError(invalido('hastaMes'), t.id)}
                           onChange={(e) => {
                             cambiar(t.id, { hastaMes: e.target.value });
                           }}
@@ -185,6 +195,7 @@ export function TablaTramos({ tramos, errores, onCambio }: TablaTramosProps) {
                           autoComplete="off"
                           value={t.hastaAnio}
                           aria-invalid={invalido('hastaAnio')}
+                          aria-describedby={descripcionError(invalido('hastaAnio'), t.id)}
                           onChange={(e) => {
                             cambiar(t.id, { hastaAnio: e.target.value });
                           }}
@@ -202,6 +213,7 @@ export function TablaTramos({ tramos, errores, onCambio }: TablaTramosProps) {
                           id={`${t.id}-ref`}
                           value={t.referencia}
                           aria-invalid={invalido('referencia')}
+                          aria-describedby={descripcionError(invalido('referencia'), t.id)}
                           onChange={(e) => {
                             cambiar(t.id, { referencia: e.target.value as ReferenciaTramo });
                           }}
@@ -228,6 +240,7 @@ export function TablaTramos({ tramos, errores, onCambio }: TablaTramosProps) {
                             autoComplete="off"
                             value={t.importe}
                             aria-invalid={invalido('importe')}
+                            aria-describedby={descripcionError(invalido('importe'), t.id)}
                             onChange={(e) => {
                               cambiar(t.id, { importe: e.target.value });
                             }}
@@ -262,7 +275,12 @@ export function TablaTramos({ tramos, errores, onCambio }: TablaTramosProps) {
                   </td>
                 </tr>
                 <tr className="tp-tramo-errores-fila">
-                  <td colSpan={5} className="tp-tramo-errores" aria-live="polite">
+                  <td
+                    colSpan={5}
+                    className="tp-tramo-errores"
+                    aria-live="polite"
+                    id={idErrores(t.id)}
+                  >
                     {delTramo.length > 0 ? (
                       <ul>
                         {delTramo.map((e) => (

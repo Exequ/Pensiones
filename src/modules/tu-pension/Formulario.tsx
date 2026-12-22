@@ -10,7 +10,8 @@ import { ResumenTramos } from './ResumenTramos';
 import { TablaTramos } from './TablaTramos';
 import type { GradoIncapacidad, OrigenIncapacidad } from '../../engine/incapacidad/tipos';
 import { esOrigenProfesional, GRADOS, ORIGENES } from './incapacidad-mapeador';
-import { CampoTexto, PreguntaSiNo, SelectorMes } from './Campos';
+import { CampoTexto, ErrorGrupo, PreguntaSiNo, SelectorMes } from './Campos';
+import { idErrorGrupo } from './id-error-grupo';
 import {
   CausanteSupervivencia,
   DatosHuerfano,
@@ -121,7 +122,7 @@ export function Formulario({
       aria-label="Datos para calcular tu pensión"
     >
       {hayErrores ? (
-        <div className="tp-resumen-errores" role="alert">
+        <div className="tp-resumen-errores" role="alert" tabIndex={-1}>
           <p>{TEXTOS.erroresResumen}</p>
           <ul>
             {Object.entries(errores).map(([campo, mensaje]) => (
@@ -165,6 +166,7 @@ export function Formulario({
           </div>
           <div className="tp-bloque">
             <SegmentedPills<Sexo | ''>
+              idError={idErrorGrupo('sexo', errores.sexo)}
               leyenda="Sexo"
               opciones={[
                 { valor: 'hombre', etiqueta: 'Hombre' },
@@ -178,12 +180,7 @@ export function Formulario({
             <p className="campo-ayuda">
               {autonomos ? TEXTOS_AUTONOMOS.ayudaSexo : TEXTOS.ayudaSexo}
             </p>
-            {errores.sexo ? (
-              <p className="campo-error" aria-live="polite">
-                <span className="campo-error-prefijo">Error: </span>
-                {errores.sexo}
-              </p>
-            ) : null}
+            <ErrorGrupo error={errores.sexo} id={idErrorGrupo('sexo', errores.sexo)} />
           </div>
           {valores.sexo === 'mujer' ? (
             <CampoTexto
@@ -438,6 +435,7 @@ export function Formulario({
           <p className="campo-ayuda">{TEXTOS_INCAPACIDAD_PROPIOS.introIncapacidad}</p>
           <div className="tp-bloque">
             <SegmentedPills<GradoIncapacidad | ''>
+              idError={idErrorGrupo('grado', errores.grado)}
               leyenda={TEXTOS_INCAPACIDAD_PROPIOS.gradoLeyenda}
               opciones={GRADOS.map((g) => ({ valor: g.valor, etiqueta: g.etiqueta }))}
               valor={valores.grado}
@@ -449,15 +447,11 @@ export function Formulario({
               {GRADOS.find((g) => g.valor === valores.grado)?.descripcion ??
                 'Elige un grado para ver qué significa.'}
             </p>
-            {errores.grado ? (
-              <p className="campo-error" aria-live="polite">
-                <span className="campo-error-prefijo">Error: </span>
-                {errores.grado}
-              </p>
-            ) : null}
+            <ErrorGrupo error={errores.grado} id={idErrorGrupo('grado', errores.grado)} />
           </div>
           <div className="tp-bloque">
             <SegmentedPills<OrigenIncapacidad | ''>
+              idError={idErrorGrupo('origen', errores.origen)}
               leyenda={TEXTOS_INCAPACIDAD_PROPIOS.origenLeyenda}
               opciones={ORIGENES.map((o) => ({
                 valor: o.valor,
@@ -470,12 +464,7 @@ export function Formulario({
               }}
             />
             <p className="campo-ayuda">{TEXTOS_INCAPACIDAD_PROPIOS.origenAyuda}</p>
-            {errores.origen ? (
-              <p className="campo-error" aria-live="polite">
-                <span className="campo-error-prefijo">Error: </span>
-                {errores.origen}
-              </p>
-            ) : null}
+            <ErrorGrupo error={errores.origen} id={idErrorGrupo('origen', errores.origen)} />
           </div>
           {valores.origen !== '' && esOrigenProfesional(valores.origen) ? (
             <div className="tp-bloque">
@@ -498,6 +487,7 @@ export function Formulario({
           ) : null}
           <div className="tp-bloque">
             <SegmentedPills
+              idError={idErrorGrupo('enAlta', errores.enAlta)}
               leyenda={TEXTOS_INCAPACIDAD_PROPIOS.enAltaLeyenda}
               opciones={[
                 { valor: 'si', etiqueta: TEXTOS_INCAPACIDAD_PROPIOS.enAltaSi },
@@ -509,12 +499,7 @@ export function Formulario({
               }}
             />
             <p className="campo-ayuda">{TEXTOS_INCAPACIDAD_PROPIOS.enAltaAyuda}</p>
-            {errores.enAlta ? (
-              <p className="campo-error" aria-live="polite">
-                <span className="campo-error-prefijo">Error: </span>
-                {errores.enAlta}
-              </p>
-            ) : null}
+            <ErrorGrupo error={errores.enAlta} id={idErrorGrupo('enAlta', errores.enAlta)} />
           </div>
           <div className="tp-bloque">
             <SegmentedPills

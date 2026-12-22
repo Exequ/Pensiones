@@ -55,11 +55,23 @@
 .indice-seccion a {
   /* Fase R17b: objetivo táctil de al menos 24 px de alto sin mover la maquetación (el relleno se
      compensa con un margen negativo). */
+  position: relative;
   display: inline-block;
   padding-block: var(--espacio-1);
   margin-block: calc(-1 * var(--espacio-1));
   color: var(--color-tinta);
   text-decoration: none;
+}
+
+/* Fase AX1: zona de toque de 44 px de alto. Es un pseudoelemento, así que ni la maquetación ni el
+   contorno de foco cambian. */
+.indice-seccion a::after {
+  content: '';
+  position: absolute;
+  inset-inline: 0;
+  inset-block-start: calc(50% - var(--objetivo-tactil) / 2);
+  min-height: var(--objetivo-tactil);
+  height: 100%;
 }
 
 .indice-seccion a:hover {
