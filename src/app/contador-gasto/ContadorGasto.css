@@ -3,8 +3,8 @@
 .contador {
   display: grid;
   gap: var(--espacio-4);
-  margin-top: var(--espacio-6);
-  padding-top: var(--espacio-5);
+  margin-top: var(--espacio-parte);
+  padding-top: var(--espacio-6);
   border-top: var(--grosor-filete-cabecera) solid var(--color-principal);
 }
 
@@ -23,6 +23,14 @@
   font-size: var(--texto-cuerpo);
   line-height: var(--interlineado-cuerpo);
   max-width: var(--ancho-texto);
+}
+
+/* Periodo y pausa, en la misma línea si caben. */
+.contador-mandos {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--espacio-2) var(--espacio-5);
 }
 
 /* Pausar y reanudar (fase RA5b): el mismo aspecto discreto que el botón «Fuentes». */
@@ -50,35 +58,53 @@
   color: var(--color-enlace);
 }
 
+/* Una barra por partida: nombre, barra y cifra. En pantallas estrechas, nombre y cifra van sobre la
+   barra, para que la cifra se lea siempre entera. */
 .contador-partidas {
   display: grid;
+  gap: var(--espacio-5);
   list-style: none;
   padding: 0;
-  margin-top: var(--espacio-2);
+  margin-top: var(--espacio-3);
 }
 
 .contador-partida {
   display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  align-content: start;
-  gap: var(--espacio-1);
-  padding-block: var(--espacio-4);
-  border-top: var(--grosor-filete) solid var(--color-principal);
+  grid-template:
+    'nombre cifra'
+    'barra barra'
+    'ritmo ritmo' / minmax(0, 1fr) auto;
+  align-items: baseline;
+  gap: var(--espacio-1) var(--espacio-3);
 }
 
 .contador-nombre {
-  font-size: var(--texto-destacado);
+  grid-area: nombre;
+  font-size: var(--texto-cuerpo);
   font-weight: var(--peso-semi);
 }
 
 .contador-cifra {
+  grid-area: cifra;
   font-family: var(--fuente-titulares);
-  font-size: var(--texto-cifra);
+  font-size: var(--texto-destacado);
   font-weight: var(--peso-h2);
   line-height: var(--interlineado-h2);
   font-variant-numeric: tabular-nums;
   color: var(--color-principal);
-  overflow-wrap: anywhere;
+  white-space: nowrap;
+}
+
+.contador-barra {
+  grid-area: barra;
+  display: block;
+  width: 100%;
+  height: var(--espacio-6);
+  fill: var(--color-resto);
+}
+
+.contador-partida[data-partida='pensiones'] .contador-barra {
+  fill: var(--color-resaltado);
 }
 
 /* Cifra tipo cuentakilómetros (fase RCG2): cada dígito es una tira 0-9 dentro de una ventana de una
@@ -138,6 +164,7 @@
 }
 
 .contador-ritmo {
+  grid-area: ritmo;
   font-family: var(--fuente-texto);
   font-size: var(--texto-etiqueta);
   line-height: var(--interlineado-etiqueta);
@@ -159,27 +186,30 @@
   margin-top: var(--espacio-3);
 }
 
-/* En pantallas anchas: nombre a la izquierda, cifra y ritmo a la derecha, sin saltos de altura. */
 @media (width >= 720px) {
   .contador-partida {
-    grid-template-columns: minmax(10rem, 14rem) minmax(0, 1fr);
-    column-gap: var(--espacio-5);
-    align-items: baseline;
+    grid-template:
+      'nombre barra cifra'
+      '. ritmo ritmo' / 8rem minmax(0, 1fr) 17rem;
+    align-items: center;
+    column-gap: var(--espacio-4);
   }
 
   .contador-nombre {
-    grid-column: 1;
-    grid-row: 1 / span 3;
+    font-size: var(--texto-destacado);
   }
 
-  .contador-cifra,
-  .contador-ritmo,
-  .contador-partida .linea-fuente {
-    grid-column: 2;
+  .contador-cifra {
+    font-size: var(--texto-cifra);
+    text-align: right;
+  }
+
+  .contador-barra {
+    height: var(--espacio-7);
   }
 }
 
-/* Fuente corta de cada partida y del gráfico (fase RCG3): organismo y conjunto de datos, con enlace. */
+/* Fuentes del contador (fase RCG3): organismo y conjunto de datos en forma corta, con enlace. */
 .contador-fuente {
   font-family: var(--fuente-texto);
   font-size: var(--texto-etiqueta-s);

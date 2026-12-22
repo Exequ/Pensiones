@@ -14,7 +14,9 @@ export interface Seccion {
   readonly tituloNav: string;
   /** Descripción corta del menú: un fragmento literal de `resumen` (lo comprueba un test). */
   readonly resumenMenu: string;
-  /** Resumen de una frase para el índice y la entradilla. */
+  /** Frase del índice de la portada: diez palabras como máximo, sin cifras (lo comprueba un test). */
+  readonly fraseIndice: string;
+  /** Resumen de una frase para la entradilla. */
   readonly resumen: string;
   /** Qué cubre la sección y qué queda fuera o pendiente (se muestra al final de cada página). */
   readonly previsto: readonly string[];
@@ -25,6 +27,7 @@ export const SECCIONES = [
     slug: 'tu-pension',
     titulo: 'Calcula tu pensión',
     tituloNav: 'Calcula tu pensión',
+    fraseIndice: 'Estima tu pensión con el cálculo explicado paso a paso.',
     resumenMenu: 'Un simulador orientativo para estimar una pensión.',
     resumen:
       'Un simulador orientativo para estimar una pensión de jubilación ordinaria o de incapacidad permanente a partir de tu trayectoria, con el cálculo explicado paso a paso y los supuestos a la vista.',
@@ -41,6 +44,7 @@ export const SECCIONES = [
     slug: 'tipos-de-pension',
     titulo: 'Tipos de pensión',
     tituloNav: 'Tipos de pensión',
+    fraseIndice: 'Qué prestaciones existen y quién puede cobrarlas.',
     resumenMenu: 'Qué prestaciones existen, quién puede cobrarlas.',
     resumen:
       'Qué prestaciones existen, quién puede cobrarlas, qué requisitos exige cada una, cuáles son sus cuantías mínimas y máximas vigentes y cuántas pensiones hay de cada tipo, tanto en la modalidad contributiva como en la no contributiva.',
@@ -57,6 +61,7 @@ export const SECCIONES = [
     slug: 'como-se-calcula',
     titulo: 'Cómo se calcula',
     tituloNav: 'Cómo se calcula',
+    fraseIndice: 'Cómo se obtiene la cuantía, paso a paso.',
     resumenMenu: 'Cómo se obtiene la cuantía: qué entra, qué reglas se aplican y en qué orden.',
     resumen:
       'Prestación a prestación (jubilación, incapacidad permanente, viudedad y orfandad), cómo se obtiene la cuantía: qué entra, qué reglas se aplican y en qué orden, con qué parámetros y con qué lecturas dudosas, con ejemplos que calcula el motor de la web.',
@@ -73,6 +78,7 @@ export const SECCIONES = [
     slug: 'reformas',
     titulo: 'Reformas',
     tituloNav: 'Reformas',
+    fraseIndice: 'Qué cambió cada norma y cuándo.',
     resumenMenu:
       'Cronología de las normas que han modificado los parámetros de las pensiones contributivas.',
     resumen:
@@ -90,6 +96,7 @@ export const SECCIONES = [
     slug: 'cobrado-frente-a-cotizado',
     titulo: 'Cobrado frente a cotizado',
     tituloNav: 'Cobrado frente a cotizado',
+    fraseIndice: 'Cuánto se espera cobrar por lo que se ha cotizado.',
     resumenMenu: 'Cuánto se espera cobrar de pensión por lo que se ha cotizado.',
     resumen:
       'Cuánto se espera cobrar de pensión por lo que se ha cotizado, en tres personas tipo calculadas con un modelo propio.',
@@ -107,6 +114,7 @@ export const SECCIONES = [
     slug: 'financiacion-y-deficit',
     titulo: 'Financiación y déficit',
     tituloNav: 'Financiación y déficit',
+    fraseIndice: 'De dónde sale el dinero de las pensiones.',
     resumenMenu: 'De dónde sale el dinero de las pensiones.',
     resumen:
       'De dónde sale el dinero de las pensiones, cuánto aportan las cotizaciones y el Estado, y qué se entiende por déficit según la definición que se use, con las cifras publicadas y su evolución.',
@@ -124,6 +132,7 @@ export const SECCIONES = [
     slug: 'hucha',
     titulo: 'La «hucha» de las pensiones',
     tituloNav: 'La «hucha»',
+    fraseIndice: 'Cómo se ha dotado y usado el Fondo de Reserva.',
     resumenMenu:
       'El Fondo de Reserva de la Seguridad Social: para qué se creó, cómo se ha dotado y cómo se ha usado.',
     resumen:
@@ -146,6 +155,7 @@ export const SECCIONES = [
     slug: 'cotizantes-y-pensionistas',
     titulo: 'Cotizantes y pensionistas',
     tituloNav: 'Cotizantes/pensionistas',
+    fraseIndice: 'La relación entre quienes cotizan y quienes cobran.',
     resumenMenu: 'La relación entre quienes cotizan y quienes cobran una pensión.',
     resumen:
       'La relación entre quienes cotizan y quienes cobran una pensión, cómo se mide y qué cambia según el numerador y el denominador elegidos, con la evolución histórica y la situación actual.',
@@ -166,6 +176,7 @@ export const SECCIONES = [
     slug: 'proyecciones',
     titulo: 'Proyecciones',
     tituloNav: 'Proyecciones',
+    fraseIndice: 'Cómo evolucionaría el sistema si la ley no cambia.',
     resumenMenu: 'Qué resulta de cuatro modelos propios, con la legislación actual congelada.',
     resumen:
       'Qué resulta de cuatro modelos propios, con la legislación actual congelada y supuestos explícitos: población, pensiones en vigor, cotizantes y bases de cotización y sistema financiero (gasto, saldos y Fondo de Reserva), junto a lo observado y a otras proyecciones publicadas. No son predicciones ni pronósticos oficiales.',
@@ -182,6 +193,7 @@ export const SECCIONES = [
     slug: 'otros-sistemas',
     titulo: 'Otros sistemas',
     tituloNav: 'Otros sistemas',
+    fraseIndice: 'Cómo se organizan las pensiones en otros países.',
     resumenMenu: 'Cómo se organizan y qué miden las pensiones en otros países.',
     resumen:
       'Cómo se organizan y qué miden las pensiones en otros países, con datos de la Organización para la Cooperación y el Desarrollo Económicos (OCDE), Eurostat y la Comisión Europea y las definiciones de cada medida.',
@@ -197,6 +209,7 @@ export const SECCIONES = [
     slug: 'mitos-y-realidades',
     titulo: 'Mitos y realidades',
     tituloNav: 'Mitos y realidades',
+    fraseIndice: 'Afirmaciones que circulan y lo que dicen los datos.',
     resumenMenu: 'Afirmaciones que circulan sobre las pensiones.',
     resumen:
       'Afirmaciones que circulan sobre las pensiones, tal como se formulan, con lo que dicen de ellas los datos y los cálculos de la web.',
@@ -213,6 +226,7 @@ export const SECCIONES = [
     slug: 'escala-del-gasto',
     titulo: 'Escala del gasto en pensiones',
     tituloNav: 'Escala del gasto',
+    fraseIndice: 'Convierte un gasto anual en tiempo de gasto en pensiones.',
     resumenMenu:
       'Convierte un gasto anual en el tiempo de gasto en pensiones contributivas del mismo año.',
     resumen:
@@ -231,6 +245,7 @@ export const SECCIONES = [
     slug: 'metodologia',
     titulo: 'Metodología',
     tituloNav: 'Metodología',
+    fraseIndice: 'De dónde salen los datos y cómo se comprueban.',
     resumenMenu: 'De dónde salen los datos, cómo se comprueban.',
     resumen:
       'Cómo se hace esta web: de dónde salen los datos, cómo se comprueban, qué significan la confianza y la revisión de los datos, qué modelos de proyección hay y qué límites tienen, y cómo reproducir el trabajo.',

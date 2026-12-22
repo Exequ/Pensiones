@@ -3,8 +3,10 @@ import { Link } from 'react-router-dom';
 import { MarginNote } from '../components/MarginNote';
 import { PageHeader } from '../components/PageHeader';
 import { PageIcon } from '../components/PageIcon';
-import { GRUPOS_NAVEGACION } from '../modules/navegacion';
+import { ENLACE_DIRECTO, GRUPOS_NAVEGACION } from '../modules/navegacion';
 import { SECCIONES } from '../modules/secciones';
+import { GrupoDePersonas } from './portada/Personas';
+import { PorDondeEmpezar } from './portada/PorDondeEmpezar';
 import { useTituloPagina } from './useTituloPagina';
 import './Inicio.css';
 
@@ -15,7 +17,7 @@ import './Inicio.css';
 const MensajeCentral = lazy(() => import('./mensaje-central/MensajeCentral'));
 
 /**
- * Contador de gasto público (fase RCG): va antes de «Lo esencial». Reúne los datos de la brecha
+ * Contador de gasto público (fase RCG): va tras «¿Por dónde empezar?». Reúne los datos de la brecha
  * contributiva y de la COFOG, así que se descarga aparte de la portada.
  */
 const ContadorGasto = lazy(() => import('./contador-gasto/ContadorGasto'));
@@ -32,7 +34,10 @@ const GRUPOS_INDICE = GRUPOS_NAVEGACION.map((grupo) => ({
   }),
 })).filter((g) => g.secciones.length > 0);
 
-/** Portada: presentación e índice de secciones, agrupado como el menú. */
+/**
+ * Portada (orden de la fase UX4): apertura con dibujo y botón, «Lo esencial», «¿Por dónde empezar?»,
+ * contador de gasto e índice de secciones, agrupado como el menú.
+ */
 export function Inicio() {
   useTituloPagina();
   return (
@@ -42,23 +47,19 @@ export function Inicio() {
           antetitulo="Guía con datos"
           titulo="El sistema de pensiones español, explicado con datos"
           entradilla="Qué pensiones existen, cómo se calcula cada una, cómo se financia el sistema y qué dicen las estadísticas oficiales sobre su evolución. Cada cifra enlaza a su fuente e indica cuándo se consultó."
+          accion={
+            <Link to={ENLACE_DIRECTO.ruta} className="portada-boton">
+              {ENLACE_DIRECTO.titulo}
+            </Link>
+          }
           nota={
             <MarginNote etiqueta="Sobre esta web">
               <p>Algunas secciones y datos pueden cambiar hasta la versión definitiva.</p>
             </MarginNote>
           }
+          dibujo={<GrupoDePersonas className="portada-dibujo" />}
         />
       </div>
-
-      <Suspense
-        fallback={
-          <p className="contador-cargando texto-interfaz" role="status">
-            Cargando el contador de gasto…
-          </p>
-        }
-      >
-        <ContadorGasto />
-      </Suspense>
 
       <Suspense
         fallback={
@@ -70,6 +71,18 @@ export function Inicio() {
         <MensajeCentral />
       </Suspense>
 
+      <PorDondeEmpezar />
+
+      <Suspense
+        fallback={
+          <p className="contador-cargando texto-interfaz" role="status">
+            Cargando el contador de gasto…
+          </p>
+        }
+      >
+        <ContadorGasto />
+      </Suspense>
+
       <section className="seccion" aria-labelledby="titulo-indice">
         <h2 id="titulo-indice" className="indice-titulo">
           Índice
@@ -78,7 +91,7 @@ export function Inicio() {
           {GRUPOS_INDICE.map(({ grupo, secciones }) => {
             const idGrupo = `indice-grupo-${grupo.id}`;
             return (
-              <div key={grupo.id} className="indice-grupo">
+              <div key={grupo.id} className="indice-grupo" data-grupo={grupo.id}>
                 {grupo.directo ? null : (
                   <p id={idGrupo} className="indice-grupo-titulo">
                     {grupo.titulo}
@@ -91,7 +104,7 @@ export function Inicio() {
                       <h3 className="indice-seccion">
                         <Link to={`/${seccion.slug}`}>{seccion.titulo}</Link>
                       </h3>
-                      <p className="indice-resumen">{seccion.resumen}</p>
+                      <p className="indice-resumen">{seccion.fraseIndice}</p>
                     </li>
                   ))}
                 </ol>

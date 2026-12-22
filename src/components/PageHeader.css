@@ -28,7 +28,8 @@
   background: var(--color-fondo-suave);
 }
 
-/* Un color por grupo del menú. Sobre los oscuros, texto blanco; sobre el ocre, texto oscuro. */
+/* Un color por grupo del menú. Sobre los oscuros, texto blanco; sobre el ocre claro, el título va en el
+   color principal y el texto, en tinta. */
 .pagina-cabecera[data-grupo='tu-pension']::before {
   background: var(--color-principal);
 }
@@ -38,7 +39,7 @@
 }
 
 .pagina-cabecera[data-grupo='sistema-por-dentro']::before {
-  background: var(--color-ocre);
+  background: var(--color-ocre-claro);
 }
 
 .pagina-cabecera[data-grupo='comparar']::before {
@@ -85,6 +86,22 @@
   height: 100%;
 }
 
+/* Portada: texto a la izquierda y dibujo a la derecha, apoyado en el suelo (el borde de la franja). */
+.pagina-cabecera[data-dibujo] {
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+  column-gap: var(--espacio-6);
+  padding-bottom: 0;
+}
+
+.pagina-cabecera[data-dibujo]::before {
+  border-bottom: var(--espacio-3) solid var(--color-principal);
+}
+
+.pagina-cabecera[data-dibujo] .pagina-cabecera-texto {
+  align-content: center;
+  padding-bottom: var(--espacio-7);
+}
+
 @media (width < 960px) {
   .pagina-cabecera {
     grid-template-columns: minmax(0, 1fr);
@@ -101,5 +118,10 @@
     width: 4.5rem;
     height: 4.5rem;
     padding: var(--espacio-3);
+  }
+
+  .pagina-cabecera[data-dibujo] {
+    grid-template-columns: minmax(0, 1fr);
+    padding-bottom: 0;
   }
 }

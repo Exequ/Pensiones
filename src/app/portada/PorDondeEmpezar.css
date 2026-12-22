@@ -1,0 +1,50 @@
+/* «¿Por dónde empezar?» (fase UX4): solo tokens de src/styles/tokens.css. */
+
+.puertas {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--espacio-6) var(--espacio-5);
+  list-style: none;
+  padding: 0;
+  margin-top: var(--espacio-5);
+}
+
+.puerta {
+  display: grid;
+  align-content: start;
+  gap: var(--espacio-3);
+}
+
+.puerta-dibujo {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.puerta-enlaces {
+  list-style: none;
+  padding: 0;
+}
+
+.puerta-enlaces a {
+  font-weight: var(--peso-semi);
+}
+
+@media (width < 720px) {
+  .puertas {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--espacio-5);
+  }
+
+  /* El dibujo, recortado a la izquierda; el título y los enlaces, a la derecha. */
+  .puerta {
+    grid-template-columns: 7rem minmax(0, 1fr);
+    column-gap: var(--espacio-4);
+    row-gap: var(--espacio-1);
+  }
+
+  .puerta-dibujo {
+    grid-row: 1 / span 2;
+    height: 9.5rem;
+  }
+}

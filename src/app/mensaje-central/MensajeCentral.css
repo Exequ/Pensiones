@@ -2,14 +2,30 @@
 
 .esencial {
   display: grid;
-  gap: var(--espacio-4);
-  margin-top: var(--espacio-6);
-  padding-top: var(--espacio-5);
-  border-top: var(--grosor-filete-cabecera) solid var(--color-principal);
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: var(--espacio-7);
+  row-gap: var(--espacio-5);
+  margin-top: var(--espacio-7);
 }
 
 .esencial > * {
+  grid-column: 1 / -1;
   min-width: 0;
+}
+
+.esencial > .esencial-cabeza {
+  grid-column: 1;
+}
+
+.esencial > .esencial-entradas {
+  grid-column: 2;
+}
+
+.esencial-cabeza,
+.esencial-entradas {
+  display: grid;
+  gap: var(--espacio-4);
+  align-content: start;
 }
 
 .esencial-titulo {
@@ -17,20 +33,18 @@
   font-weight: var(--peso-h2);
   line-height: var(--interlineado-h2);
   letter-spacing: var(--tracking-h2);
-  max-width: var(--ancho-texto);
 }
 
 .esencial-entrada {
-  font-size: var(--texto-lead);
+  font-size: var(--texto-destacado);
   line-height: var(--interlineado-lead);
   color: var(--color-tinta);
-  max-width: var(--ancho-texto);
 }
 
+/* Cuatro bloques de color, sin separación entre ellos, con el número en grande. */
 .esencial-cifras {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  column-gap: var(--separacion-columnas);
   list-style: none;
   padding: 0;
   margin-top: var(--espacio-4);
@@ -39,24 +53,58 @@
 .esencial-cifra {
   display: grid;
   align-content: start;
-  gap: var(--espacio-2);
-  padding-block: var(--espacio-4) var(--espacio-5);
-  border-top: var(--grosor-filete) solid var(--color-principal);
+  gap: var(--espacio-3);
+  padding: var(--espacio-6);
+  background: var(--color-principal);
+  color: var(--color-papel);
+}
+
+.esencial-cifra:nth-child(2) {
+  background: var(--color-ocre);
+  color: var(--color-tinta);
+}
+
+.esencial-cifra:nth-child(3) {
+  background: var(--color-verde-azulado);
+}
+
+.esencial-cifra:nth-child(4) {
+  background: var(--color-vino);
 }
 
 .esencial-titular {
-  max-width: var(--ancho-texto);
-  font-family: var(--fuente-titulares);
-  font-size: var(--texto-cifra);
-  font-weight: var(--peso-h2);
-  line-height: var(--interlineado-h2);
-  font-variant-numeric: tabular-nums;
-  color: var(--color-principal);
+  font-size: var(--texto-destacado);
+  line-height: var(--interlineado-h3);
+  color: inherit;
+}
+
+.esencial-numero {
+  display: block;
+  margin-bottom: var(--espacio-2);
+  font-size: var(--texto-cifra-grande);
+  font-weight: var(--peso-marca);
+  line-height: 1;
+  letter-spacing: var(--tracking-h1);
+  font-variant-numeric: lining-nums tabular-nums;
 }
 
 .esencial-texto {
   font-size: var(--texto-cuerpo);
   line-height: var(--interlineado-cuerpo);
+}
+
+/* Enlace y botón «Fuentes» sobre color: heredan el del bloque (el diálogo de fuentes tiene el suyo). */
+.esencial-cifra :is(.esencial-enlace a, .linea-fuente, .linea-fuente-boton) {
+  color: inherit;
+}
+
+.esencial-cifra :is(.esencial-enlace a, .linea-fuente-boton):hover {
+  color: inherit;
+  text-decoration-thickness: var(--grosor-filete-cabecera);
+}
+
+.esencial-cifra :is(.esencial-enlace a, .linea-fuente-boton):focus-visible {
+  outline-color: currentcolor;
 }
 
 .esencial-criterio {
@@ -93,8 +141,7 @@
 .esencial-conclusion {
   display: grid;
   gap: var(--espacio-3);
-  padding-top: var(--espacio-4);
-  border-top: var(--grosor-filete) solid var(--color-principal);
+  margin-top: var(--espacio-4);
   max-width: var(--ancho-texto);
   font-size: var(--texto-cuerpo);
   line-height: var(--interlineado-cuerpo);
@@ -118,8 +165,22 @@
   padding-left: 1.25em;
 }
 
+@media (width < 960px) {
+  .esencial {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .esencial > :is(.esencial-cabeza, .esencial-entradas) {
+    grid-column: 1;
+  }
+}
+
 @media (width < 720px) {
   .esencial-cifras {
     grid-template-columns: minmax(0, 1fr);
+  }
+
+  .esencial-cifra {
+    padding: var(--espacio-5);
   }
 }

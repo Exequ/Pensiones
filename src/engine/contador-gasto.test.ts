@@ -10,6 +10,7 @@ import {
   inicioDeAnio,
   inicioDelAnioEnCurso,
   instantesDelAnio,
+  largosDeBarra,
   leerPeriodo,
   segundosDesdeInicioDeAnio,
   eurosPorSegundo,
@@ -266,5 +267,29 @@ describe('gasto acumulado del año para el gráfico (fase RCG3)', () => {
 
   it('convierte euros en miles de millones de euros', () => {
     expect(enMilesDeMillones(218_157_370_000)).toBeCloseTo(218.15737, 9);
+  });
+});
+
+describe('largo de las barras (fase UX4)', () => {
+  it('es el tanto por ciento de la partida mayor, en el mismo orden', () => {
+    expect(largosDeBarra([200, 50, 100])).toEqual([100, 25, 50]);
+  });
+
+  it('es la misma proporción que la de lo acumulado en cualquier instante', () => {
+    const a = { gastoAnualMillones: 218_157.37, anioDato: 2025 };
+    const b = { gastoAnualMillones: 102_942, anioDato: 2024 };
+    const ahora = t('2026-05-03T09:00:00Z');
+    const [, largo] = largosDeBarra(
+      [a, b].map((p) => eurosPorSegundo(p.gastoAnualMillones, p.anioDato)),
+    );
+    const acumulado = [a, b].map((p) =>
+      gastoDesdeInicioDeAnio(p.gastoAnualMillones, p.anioDato, ahora),
+    );
+    expect(largo).toBeCloseTo((acumulado[1]! / acumulado[0]!) * 100, 9);
+  });
+
+  it('rechaza una lista sin ningún ritmo positivo o con uno negativo', () => {
+    expect(() => largosDeBarra([0, 0])).toThrow(RangeError);
+    expect(() => largosDeBarra([1, -1])).toThrow(RangeError);
   });
 });

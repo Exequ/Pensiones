@@ -14,13 +14,15 @@ import {
 } from '../../engine/contador-gasto';
 import { formatearNumero } from '../../engine/formato';
 import type { Partida } from './datos-contador';
-import { FuentesCortas } from './FuentesCortas';
+import { enumerar } from './enumerar';
+import { NotaFuentes } from './NotaFuentes';
 
 /**
  * Gráfico anual del contador (fase RCG3): gasto acumulado, lineal al ritmo del contador, de Pensiones y
  * del resto de partidas (suma de las demás), de enero a diciembre del año en curso. No depende del
  * periodo elegido en el contador. Marca el punto de «hoy» y rotula los valores a final de año. Todos
- * los valores salen del mismo cálculo que el contador (`gastoAcumuladoEnAnio`).
+ * los valores salen del mismo cálculo que el contador (`gastoAcumuladoEnAnio`). Va plegado bajo las barras
+ * (fase UX4).
  */
 
 type Fila = Record<string, string | number>;
@@ -281,33 +283,10 @@ export function GraficoAcumulado({
     };
   }, [calculo, anio]);
 
-  const anios = (p: Partida): string => `${String(p.anio)}${p.provisional ? ', provisional' : ''}`;
-  const porNombre = (id: Partida['id']) => partidas.find((p) => p.id === id);
-  const pensionesPartida = porNombre('pensiones');
-  const primeraCofog = partidas.find((p) => p.id !== 'pensiones');
-
-  const nota = (
-    <>
-      Fuente:{' '}
-      {pensionesPartida === undefined ? null : (
-        <>
-          Pensiones ({anios(pensionesPartida)}),{' '}
-          <FuentesCortas fuentes={pensionesPartida.fuentes} />.{' '}
-        </>
-      )}
-      {primeraCofog === undefined ? null : (
-        <>
-          {nombresResto.join(', ').replace(/, ([^,]*)$/, ' y $1')} ({anios(primeraCofog)}),{' '}
-          <FuentesCortas fuentes={primeraCofog.fuentes} />.
-        </>
-      )}
-    </>
-  );
-
   return (
     <Chart
       titulo={`Gasto acumulado a lo largo de ${String(anio)}: Pensiones y resto`}
-      descripcion={`Gasto acumulado de enero a diciembre al ritmo del contador, en miles de millones de euros. «Resto» suma ${nombresResto.join(', ').replace(/, ([^,]*)$/, ' y $1')}.`}
+      descripcion={`Gasto acumulado de enero a diciembre al ritmo del contador, en miles de millones de euros. «Resto» suma ${enumerar(nombresResto)}.`}
       alto={340}
       opciones={opciones}
       tabla={{
@@ -316,7 +295,7 @@ export function GraficoAcumulado({
         filas,
         ...(filaHoy >= 0 ? { filaDestacada: filaHoy } : {}),
       }}
-      nota={nota}
+      nota={<NotaFuentes partidas={partidas} />}
     />
   );
 }

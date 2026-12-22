@@ -72,4 +72,11 @@ describe('grupos del menú (única fuente de verdad)', () => {
       expect(s.resumenMenu, s.slug).toMatch(/^[^\d]{20,110}\.$/);
     }
   });
+
+  it('la frase del índice de la portada tiene diez palabras como máximo y ninguna cifra (fase UX4)', () => {
+    for (const s of SECCIONES) {
+      expect(s.fraseIndice.split(/\s+/).length, s.slug).toBeLessThanOrEqual(10);
+      expect(s.fraseIndice, s.slug).toMatch(/^[^\d]{20,}\.$/);
+    }
+  });
 });

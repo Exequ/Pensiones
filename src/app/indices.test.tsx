@@ -82,9 +82,9 @@ describe('índice «En esta página» en cada ruta', () => {
       expect(principal.querySelector('.indice-pagina')).toBeNull();
       if (ruta !== '/tu-pension') {
         const h2 = [...principal.querySelectorAll('h2')].filter((h) => !fueraDelIndice(h));
-        // La portada tiene tres bloques con su h2 (contador de gasto, «Lo esencial» e índice de
-        // secciones) y no es un artículo con índice de página.
-        expect(h2.length).toBeLessThanOrEqual(ruta === '/' ? 3 : 2);
+        // La portada tiene cuatro bloques con su h2 («Lo esencial», «¿Por dónde empezar?», contador de
+        // gasto e índice de secciones) y no es un artículo con índice de página.
+        expect(h2.length).toBeLessThanOrEqual(ruta === '/' ? 4 : 2);
       }
     }, 60000);
   }
