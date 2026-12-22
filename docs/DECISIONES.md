@@ -2090,6 +2090,14 @@ Criterio común con la fase RF1 (decisiones del usuario del 17 y del 21-12-2026)
 - **Menos detalle fuera de pensiones.** En «Escala del gasto» y el contador, las divisiones y partidas que no son pensiones se describen con una frase («Gasto relacionado con la educación.») y no se enumeran subcategorías; las etiquetas de las diez divisiones de la tabla de «Escala del gasto» son los rótulos de la fuente (el propósito de la página) y se mantienen. No hay cambios en esta fase.
 - **No se cambió:** ninguna cifra, cálculo, enlace a fuente oficial ni estructura de página. Se mantiene sin tocar el texto protegido de la tarjeta 1 de «Mitos».
 
+## Fase RT8 (22-12-2026): datos de renta y pobreza por edad, sin publicar
+
+- **Carpeta `data/sin-publicar/`.** Los datos están en `data/` (como pide la tarea), pero la tarea prohíbe cambiar páginas y «Fuentes» y los recuentos de «Metodología» se generan de todo `data/`. Se excluye `data/sin-publicar/` del catálogo (`catalogo-fuentes.ts`) y de los recuentos (`entradas-metodologia.ts`). `npm run validate:data` sí lo valida.
+- **`docs/FUENTES.md`.** Lo genera `fuentes_claims.py` y la página «Metodología» cuenta sus filas; las fuentes nuevas no se añaden hasta que se publiquen. Constan en `data-raw/rt8/LEEME.txt`, en cada serie y en `docs/DATOS_RENTA_POR_EDAD.md`.
+- **Grupo 18-34.** Ni Eurostat ni el INE publican ese grupo en las series usadas: se descargan los grupos disponibles y no se estima.
+- **Fuente corta.** Se añaden reglas en `fuente-corta-tabla.ts` para las fuentes nuevas (la prueba de fuentes visibles recorre todo `data/`).
+- **Gráficos de borrador** en SVG (`docs/rt8/`), generados sin librerías.
+
 ## Fase AX1 (22-12-2026): lectores de pantalla y móvil
 
 - **Cifra del contador para lectores de pantalla.** La cifra que rueda sigue oculta (`aria-hidden`) y

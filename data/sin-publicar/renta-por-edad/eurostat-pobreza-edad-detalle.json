@@ -1,0 +1,3668 @@
+{
+  "tipo": "datos",
+  "id": "eurostat-pobreza-edad-detalle",
+  "title": "Riesgo de pobreza por grupos de edad (Eurostat, EU-SILC)",
+  "description": "Datos sin publicar: ninguna página los usa (docs/DATOS_RENTA_POR_EDAD.md). Tasa de riesgo de pobreza por grupos de edad, con umbral anual, tras gastos de vivienda y con umbral anclado, España y UE-27.",
+  "data": [
+    {
+      "id": "definicion-riesgo-pobreza",
+      "value": "Umbral: 60 % de la mediana nacional de la renta disponible equivalente tras transferencias sociales.",
+      "unit": "texto",
+      "period": "2026",
+      "source": {
+        "title": "Statistics Explained, glosario: At-risk-of-poverty rate",
+        "publisher": "Eurostat",
+        "url": "https://ec.europa.eu/eurostat/statistics-explained/index.php?title=Glossary:At-risk-of-poverty_rate"
+      },
+      "fetchedAt": "2026-12-22",
+      "confidence": "alta",
+      "quote": "which is set at 60 % of the national median equivalised disposable income after social transfers.",
+      "location": "Primer párrafo",
+      "notes": "Descargado el 2026-12-22 de https://ec.europa.eu/eurostat/statistics-explained/index.php?title=Glossary:At-risk-of-poverty_rate (copia en data-raw/rt8/eurostat-glosario-riesgo-pobreza.html, SHA-256 26be589fe3f49756e835174bf96e0cea3ff8c12de35d7e56f2470843c6e8a7d1)."
+    }
+  ],
+  "series": [
+    {
+      "id": "pobreza-60-mediana-total-es",
+      "title": "Riesgo de pobreza (umbral 60 % de la mediana); todas las edades; España",
+      "unit": "% de la población de esa edad",
+      "source": {
+        "title": "At-risk-of-poverty rate by poverty threshold, age and sex (ilc_li02)",
+        "publisher": "Eurostat",
+        "url": "https://ec.europa.eu/eurostat/databrowser/view/ilc_li02/default/table?lang=en"
+      },
+      "fetchedAt": "2026-12-22",
+      "confidence": "alta",
+      "naturaleza": "observado",
+      "notes": "Umbral: 60 % de la mediana nacional de la renta disponible equivalente del mismo año (dataset ilc_li02, filtro «Below 60%», «Median equivalised income»). El umbral cambia cada año y es propio de cada país; no incluye alquiler imputado. La renta es la del año anterior a la encuesta. Descargado el 2026-12-22 de https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/ilc_li02?format=JSON&lang=EN&geo=ES&geo=EU27_2020&sex=T&unit=PC&statinfo=MED_EI&rskpovth=B_60&age=TOTAL&age=Y_LT18&age=Y16-29&age=Y18-24&age=Y25-49&age=Y50-64&age=Y18-64&age=Y_GE65&age=Y65-74&age=Y_GE75 (copia en data-raw/rt8/eurostat-ilc_li02.json, SHA-256 5c3d48ab36810e15cb70f862839604bdb6e033abe70d9384efc96cdd5e01c432).",
+      "points": [
+        {
+          "period": "1995",
+          "value": 19.0
+        },
+        {
+          "period": "1996",
+          "value": 18.0
+        },
+        {
+          "period": "1997",
+          "value": 20.0
+        },
+        {
+          "period": "1998",
+          "value": 18.0
+        },
+        {
+          "period": "1999",
+          "value": 19.0
+        },
+        {
+          "period": "2000",
+          "value": 18.0
+        },
+        {
+          "period": "2001",
+          "value": 19.0
+        },
+        {
+          "period": "2002",
+          "value": 19.0,
+          "notes": "Ruptura de la serie en este año (marca «b» de Eurostat)."
+        },
+        {
+          "period": "2004",
+          "value": 20.1,
+          "notes": "Ruptura de la serie en este año (marca «b» de Eurostat)."
+        },
+        {
+          "period": "2005",
+          "value": 20.1
+        },
+        {
+          "period": "2006",
+          "value": 20.3
+        },
+        {
+          "period": "2007",
+          "value": 19.7
+        },
+        {
+          "period": "2008",
+          "value": 19.8
+        },
+        {
+          "period": "2009",
+          "value": 20.4
+        },
+        {
+          "period": "2010",
+          "value": 20.7
+        },
+        {
+          "period": "2011",
+          "value": 20.6
+        },
+        {
+          "period": "2012",
+          "value": 20.8
+        },
+        {
+          "period": "2013",
+          "value": 20.4
+        },
+        {
+          "period": "2014",
+          "value": 22.2
+        },
+        {
+          "period": "2015",
+          "value": 22.1
+        },
+        {
+          "period": "2016",
+          "value": 22.3
+        },
+        {
+          "period": "2017",
+          "value": 21.6
+        },
+        {
+          "period": "2018",
+          "value": 21.5
+        },
+        {
+          "period": "2019",
+          "value": 20.7
+        },
+        {
+          "period": "2020",
+          "value": 21.0
+        },
+        {
+          "period": "2021",
+          "value": 21.7
+        },
+        {
+          "period": "2022",
+          "value": 20.4
+        },
+        {
+          "period": "2023",
+          "value": 20.2
+        },
+        {
+          "period": "2024",
+          "value": 19.7
+        },
+        {
+          "period": "2025",
+          "value": 19.5
+        }
+      ]
+    },
+    {
+      "id": "pobreza-60-mediana-total-ue27",
+      "title": "Riesgo de pobreza (umbral 60 % de la mediana); todas las edades; Unión Europea (27 países)",
+      "unit": "% de la población de esa edad",
+      "source": {
+        "title": "At-risk-of-poverty rate by poverty threshold, age and sex (ilc_li02)",
+        "publisher": "Eurostat",
+        "url": "https://ec.europa.eu/eurostat/databrowser/view/ilc_li02/default/table?lang=en"
+      },
+      "fetchedAt": "2026-12-22",
+      "confidence": "alta",
+      "naturaleza": "observado",
+      "notes": "Umbral: 60 % de la mediana nacional de la renta disponible equivalente del mismo año (dataset ilc_li02, filtro «Below 60%», «Median equivalised income»). El umbral cambia cada año y es propio de cada país; no incluye alquiler imputado. La renta es la del año anterior a la encuesta. Descargado el 2026-12-22 de https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/ilc_li02?format=JSON&lang=EN&geo=ES&geo=EU27_2020&sex=T&unit=PC&statinfo=MED_EI&rskpovth=B_60&age=TOTAL&age=Y_LT18&age=Y16-29&age=Y18-24&age=Y25-49&age=Y50-64&age=Y18-64&age=Y_GE65&age=Y65-74&age=Y_GE75 (copia en data-raw/rt8/eurostat-ilc_li02.json, SHA-256 5c3d48ab36810e15cb70f862839604bdb6e033abe70d9384efc96cdd5e01c432).",
+      "points": [
+        {
+          "period": "2013",
+          "value": 16.8
+        },
+        {
+          "period": "2014",
+          "value": 17.3
+        },
+        {
+          "period": "2015",
+          "value": 17.4
+        },
+        {
+          "period": "2016",
+          "value": 17.5
+        },
+        {
+          "period": "2017",
+          "value": 16.9
+        },
+        {
+          "period": "2018",
+          "value": 16.8
+        },
+        {
+          "period": "2019",
+          "value": 16.5
+        },
+        {
+          "period": "2020",
+          "value": 16.7
+        },
+        {
+          "period": "2021",
+          "value": 16.8
+        },
+        {
+          "period": "2022",
+          "value": 16.5
+        },
+        {
+          "period": "2023",
+          "value": 16.2
+        },
+        {
+          "period": "2024",
+          "value": 16.2
+        },
+        {
+          "period": "2025",
+          "value": 16.3
+        }
+      ]
+    },
+    {
+      "id": "pobreza-60-mediana-menos18-es",
+      "title": "Riesgo de pobreza (umbral 60 % de la mediana); menos de 18 años; España",
+      "unit": "% de la población de esa edad",
+      "source": {
+        "title": "At-risk-of-poverty rate by poverty threshold, age and sex (ilc_li02)",
+        "publisher": "Eurostat",
+        "url": "https://ec.europa.eu/eurostat/databrowser/view/ilc_li02/default/table?lang=en"
+      },
+      "fetchedAt": "2026-12-22",
+      "confidence": "alta",
+      "naturaleza": "observado",
+      "notes": "Umbral: 60 % de la mediana nacional de la renta disponible equivalente del mismo año (dataset ilc_li02, filtro «Below 60%», «Median equivalised income»). El umbral cambia cada año y es propio de cada país; no incluye alquiler imputado. La renta es la del año anterior a la encuesta. Descargado el 2026-12-22 de https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/ilc_li02?format=JSON&lang=EN&geo=ES&geo=EU27_2020&sex=T&unit=PC&statinfo=MED_EI&rskpovth=B_60&age=TOTAL&age=Y_LT18&age=Y16-29&age=Y18-24&age=Y25-49&age=Y50-64&age=Y18-64&age=Y_GE65&age=Y65-74&age=Y_GE75 (copia en data-raw/rt8/eurostat-ilc_li02.json, SHA-256 5c3d48ab36810e15cb70f862839604bdb6e033abe70d9384efc96cdd5e01c432).",
+      "points": [
+        {
+          "period": "2004",
+          "value": 25.3,
+          "notes": "Ruptura de la serie en este año (marca «b» de Eurostat)."
+        },
+        {
+          "period": "2005",
+          "value": 26.0
+        },
+        {
+          "period": "2006",
+          "value": 27.1
+        },
+        {
+          "period": "2007",
+          "value": 26.2
+        },
+        {
+          "period": "2008",
+          "value": 27.3
+        },
+        {
+          "period": "2009",
+          "value": 29.0
+        },
+        {
+          "period": "2010",
+          "value": 29.3
+        },
+        {
+          "period": "2011",
+          "value": 27.5
+        },
+        {
+          "period": "2012",
+          "value": 27.9
+        },
+        {
+          "period": "2013",
+          "value": 27.5
+        },
+        {
+          "period": "2014",
+          "value": 30.5
+        },
+        {
+          "period": "2015",
+          "value": 29.6
+        },
+        {
+          "period": "2016",
+          "value": 29.7
+        },
+        {
+          "period": "2017",
+          "value": 28.3
+        },
+        {
+          "period": "2018",
+          "value": 26.8
+        },
+        {
+          "period": "2019",
+          "value": 27.4
+        },
+        {
+          "period": "2020",
+          "value": 27.4
+        },
+        {
+          "period": "2021",
+          "value": 28.9
+        },
+        {
+          "period": "2022",
+          "value": 27.8
+        },
+        {
+          "period": "2023",
+          "value": 28.9
+        },
+        {
+          "period": "2024",
+          "value": 29.2
+        },
+        {
+          "period": "2025",
+          "value": 28.4
+        }
+      ]
+    },
+    {
+      "id": "pobreza-60-mediana-menos18-ue27",
+      "title": "Riesgo de pobreza (umbral 60 % de la mediana); menos de 18 años; Unión Europea (27 países)",
+      "unit": "% de la población de esa edad",
+      "source": {
+        "title": "At-risk-of-poverty rate by poverty threshold, age and sex (ilc_li02)",
+        "publisher": "Eurostat",
+        "url": "https://ec.europa.eu/eurostat/databrowser/view/ilc_li02/default/table?lang=en"
+      },
+      "fetchedAt": "2026-12-22",
+      "confidence": "alta",
+      "naturaleza": "observado",
+      "notes": "Umbral: 60 % de la mediana nacional de la renta disponible equivalente del mismo año (dataset ilc_li02, filtro «Below 60%», «Median equivalised income»). El umbral cambia cada año y es propio de cada país; no incluye alquiler imputado. La renta es la del año anterior a la encuesta. Descargado el 2026-12-22 de https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/ilc_li02?format=JSON&lang=EN&geo=ES&geo=EU27_2020&sex=T&unit=PC&statinfo=MED_EI&rskpovth=B_60&age=TOTAL&age=Y_LT18&age=Y16-29&age=Y18-24&age=Y25-49&age=Y50-64&age=Y18-64&age=Y_GE65&age=Y65-74&age=Y_GE75 (copia en data-raw/rt8/eurostat-ilc_li02.json, SHA-256 5c3d48ab36810e15cb70f862839604bdb6e033abe70d9384efc96cdd5e01c432).",
+      "points": [
+        {
+          "period": "2013",
+          "value": 20.7
+        },
+        {
+          "period": "2014",
+          "value": 21.4
+        },
+        {
+          "period": "2015",
+          "value": 21.4
+        },
+        {
+          "period": "2016",
+          "value": 21.4
+        },
+        {
+          "period": "2017",
+          "value": 20.0
+        },
+        {
+          "period": "2018",
+          "value": 19.6
+        },
+        {
+          "period": "2019",
+          "value": 18.7
+        },
+        {
+          "period": "2020",
+          "value": 19.4
+        },
+        {
+          "period": "2021",
+          "value": 19.6
+        },
+        {
+          "period": "2022",
+          "value": 19.4
+        },
+        {
+          "period": "2023",
+          "value": 19.5
+        },
+        {
+          "period": "2024",
+          "value": 19.3
+        },
+        {
+          "period": "2025",
+          "value": 19.6
+        }
+      ]
+    },
+    {
+      "id": "pobreza-60-mediana-e16-29-es",
+      "title": "Riesgo de pobreza (umbral 60 % de la mediana); de 16 a 29 años; España",
+      "unit": "% de la población de esa edad",
+      "source": {
+        "title": "At-risk-of-poverty rate by poverty threshold, age and sex (ilc_li02)",
+        "publisher": "Eurostat",
+        "url": "https://ec.europa.eu/eurostat/databrowser/view/ilc_li02/default/table?lang=en"
+      },
+      "fetchedAt": "2026-12-22",
+      "confidence": "alta",
+      "naturaleza": "observado",
+      "notes": "Umbral: 60 % de la mediana nacional de la renta disponible equivalente del mismo año (dataset ilc_li02, filtro «Below 60%», «Median equivalised income»). El umbral cambia cada año y es propio de cada país; no incluye alquiler imputado. La renta es la del año anterior a la encuesta. Descargado el 2026-12-22 de https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/ilc_li02?format=JSON&lang=EN&geo=ES&geo=EU27_2020&sex=T&unit=PC&statinfo=MED_EI&rskpovth=B_60&age=TOTAL&age=Y_LT18&age=Y16-29&age=Y18-24&age=Y25-49&age=Y50-64&age=Y18-64&age=Y_GE65&age=Y65-74&age=Y_GE75 (copia en data-raw/rt8/eurostat-ilc_li02.json, SHA-256 5c3d48ab36810e15cb70f862839604bdb6e033abe70d9384efc96cdd5e01c432).",
+      "points": [
+        {
+          "period": "2004",
+          "value": 15.7,
+          "notes": "Ruptura de la serie en este año (marca «b» de Eurostat)."
+        },
+        {
+          "period": "2005",
+          "value": 16.7
+        },
+        {
+          "period": "2006",
+          "value": 16.6
+        },
+        {
+          "period": "2007",
+          "value": 17.9
+        },
+        {
+          "period": "2008",
+          "value": 18.1
+        },
+        {
+          "period": "2009",
+          "value": 18.3
+        },
+        {
+          "period": "2010",
+          "value": 21.4
+        },
+        {
+          "period": "2011",
+          "value": 22.3
+        },
+        {
+          "period": "2012",
+          "value": 25.3
+        },
+        {
+          "period": "2013",
+          "value": 24.2
+        },
+        {
+          "period": "2014",
+          "value": 27.6
+        },
+        {
+          "period": "2015",
+          "value": 29.2
+        },
+        {
+          "period": "2016",
+          "value": 29.6
+        },
+        {
+          "period": "2017",
+          "value": 28.5
+        },
+        {
+          "period": "2018",
+          "value": 28.3
+        },
+        {
+          "period": "2019",
+          "value": 26.5
+        },
+        {
+          "period": "2020",
+          "value": 22.7
+        },
+        {
+          "period": "2021",
+          "value": 24.6
+        },
+        {
+          "period": "2022",
+          "value": 22.3
+        },
+        {
+          "period": "2023",
+          "value": 21.4
+        },
+        {
+          "period": "2024",
+          "value": 20.7
+        },
+        {
+          "period": "2025",
+          "value": 20.9
+        }
+      ]
+    },
+    {
+      "id": "pobreza-60-mediana-e16-29-ue27",
+      "title": "Riesgo de pobreza (umbral 60 % de la mediana); de 16 a 29 años; Unión Europea (27 países)",
+      "unit": "% de la población de esa edad",
+      "source": {
+        "title": "At-risk-of-poverty rate by poverty threshold, age and sex (ilc_li02)",
+        "publisher": "Eurostat",
+        "url": "https://ec.europa.eu/eurostat/databrowser/view/ilc_li02/default/table?lang=en"
+      },
+      "fetchedAt": "2026-12-22",
+      "confidence": "alta",
+      "naturaleza": "observado",
+      "notes": "Umbral: 60 % de la mediana nacional de la renta disponible equivalente del mismo año (dataset ilc_li02, filtro «Below 60%», «Median equivalised income»). El umbral cambia cada año y es propio de cada país; no incluye alquiler imputado. La renta es la del año anterior a la encuesta. Descargado el 2026-12-22 de https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/ilc_li02?format=JSON&lang=EN&geo=ES&geo=EU27_2020&sex=T&unit=PC&statinfo=MED_EI&rskpovth=B_60&age=TOTAL&age=Y_LT18&age=Y16-29&age=Y18-24&age=Y25-49&age=Y50-64&age=Y18-64&age=Y_GE65&age=Y65-74&age=Y_GE75 (copia en data-raw/rt8/eurostat-ilc_li02.json, SHA-256 5c3d48ab36810e15cb70f862839604bdb6e033abe70d9384efc96cdd5e01c432).",
+      "points": [
+        {
+          "period": "2013",
+          "value": 20.6
+        },
+        {
+          "period": "2014",
+          "value": 21.7
+        },
+        {
+          "period": "2015",
+          "value": 21.6
+        },
+        {
+          "period": "2016",
+          "value": 22.0
+        },
+        {
+          "period": "2017",
+          "value": 21.0
+        },
+        {
+          "period": "2018",
+          "value": 20.5
+        },
+        {
+          "period": "2019",
+          "value": 20.1
+        },
+        {
+          "period": "2020",
+          "value": 20.4
+        },
+        {
+          "period": "2021",
+          "value": 20.1
+        },
+        {
+          "period": "2022",
+          "value": 19.2
+        },
+        {
+          "period": "2023",
+          "value": 18.9
+        },
+        {
+          "period": "2024",
+          "value": 19.1
+        },
+        {
+          "period": "2025",
+          "value": 19.3
+        }
+      ]
+    },
+    {
+      "id": "pobreza-60-mediana-e18-24-es",
+      "title": "Riesgo de pobreza (umbral 60 % de la mediana); de 18 a 24 años; España",
+      "unit": "% de la población de esa edad",
+      "source": {
+        "title": "At-risk-of-poverty rate by poverty threshold, age and sex (ilc_li02)",
+        "publisher": "Eurostat",
+        "url": "https://ec.europa.eu/eurostat/databrowser/view/ilc_li02/default/table?lang=en"
+      },
+      "fetchedAt": "2026-12-22",
+      "confidence": "alta",
+      "naturaleza": "observado",
+      "notes": "Umbral: 60 % de la mediana nacional de la renta disponible equivalente del mismo año (dataset ilc_li02, filtro «Below 60%», «Median equivalised income»). El umbral cambia cada año y es propio de cada país; no incluye alquiler imputado. La renta es la del año anterior a la encuesta. Descargado el 2026-12-22 de https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/ilc_li02?format=JSON&lang=EN&geo=ES&geo=EU27_2020&sex=T&unit=PC&statinfo=MED_EI&rskpovth=B_60&age=TOTAL&age=Y_LT18&age=Y16-29&age=Y18-24&age=Y25-49&age=Y50-64&age=Y18-64&age=Y_GE65&age=Y65-74&age=Y_GE75 (copia en data-raw/rt8/eurostat-ilc_li02.json, SHA-256 5c3d48ab36810e15cb70f862839604bdb6e033abe70d9384efc96cdd5e01c432).",
+      "points": [
+        {
+          "period": "2004",
+          "value": 17.4,
+          "notes": "Ruptura de la serie en este año (marca «b» de Eurostat)."
+        },
+        {
+          "period": "2005",
+          "value": 17.0
+        },
+        {
+          "period": "2006",
+          "value": 17.3
+        },
+        {
+          "period": "2007",
+          "value": 17.3
+        },
+        {
+          "period": "2008",
+          "value": 19.1
+        },
+        {
+          "period": "2009",
+          "value": 19.1
+        },
+        {
+          "period": "2010",
+          "value": 22.0
+        },
+        {
+          "period": "2011",
+          "value": 23.0
+        },
+        {
+          "period": "2012",
+          "value": 28.4
+        },
+        {
+          "period": "2013",
+          "value": 28.2
+        },
+        {
+          "period": "2014",
+          "value": 30.0
+        },
+        {
+          "period": "2015",
+          "value": 32.5
+        },
+        {
+          "period": "2016",
+          "value": 31.3
+        },
+        {
+          "period": "2017",
+          "value": 28.2
+        },
+        {
+          "period": "2018",
+          "value": 30.0
+        },
+        {
+          "period": "2019",
+          "value": 27.5
+        },
+        {
+          "period": "2020",
+          "value": 26.1
+        },
+        {
+          "period": "2021",
+          "value": 24.6
+        },
+        {
+          "period": "2022",
+          "value": 23.2
+        },
+        {
+          "period": "2023",
+          "value": 22.7
+        },
+        {
+          "period": "2024",
+          "value": 21.6
+        },
+        {
+          "period": "2025",
+          "value": 21.9
+        }
+      ]
+    },
+    {
+      "id": "pobreza-60-mediana-e18-24-ue27",
+      "title": "Riesgo de pobreza (umbral 60 % de la mediana); de 18 a 24 años; Unión Europea (27 países)",
+      "unit": "% de la población de esa edad",
+      "source": {
+        "title": "At-risk-of-poverty rate by poverty threshold, age and sex (ilc_li02)",
+        "publisher": "Eurostat",
+        "url": "https://ec.europa.eu/eurostat/databrowser/view/ilc_li02/default/table?lang=en"
+      },
+      "fetchedAt": "2026-12-22",
+      "confidence": "alta",
+      "naturaleza": "observado",
+      "notes": "Umbral: 60 % de la mediana nacional de la renta disponible equivalente del mismo año (dataset ilc_li02, filtro «Below 60%», «Median equivalised income»). El umbral cambia cada año y es propio de cada país; no incluye alquiler imputado. La renta es la del año anterior a la encuesta. Descargado el 2026-12-22 de https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/ilc_li02?format=JSON&lang=EN&geo=ES&geo=EU27_2020&sex=T&unit=PC&statinfo=MED_EI&rskpovth=B_60&age=TOTAL&age=Y_LT18&age=Y16-29&age=Y18-24&age=Y25-49&age=Y50-64&age=Y18-64&age=Y_GE65&age=Y65-74&age=Y_GE75 (copia en data-raw/rt8/eurostat-ilc_li02.json, SHA-256 5c3d48ab36810e15cb70f862839604bdb6e033abe70d9384efc96cdd5e01c432).",
+      "points": [
+        {
+          "period": "2013",
+          "value": 22.7
+        },
+        {
+          "period": "2014",
+          "value": 23.8
+        },
+        {
+          "period": "2015",
+          "value": 23.6
+        },
+        {
+          "period": "2016",
+          "value": 24.0
+        },
+        {
+          "period": "2017",
+          "value": 23.0
+        },
+        {
+          "period": "2018",
+          "value": 22.7
+        },
+        {
+          "period": "2019",
+          "value": 22.5
+        },
+        {
+          "period": "2020",
+          "value": 23.5
+        },
+        {
+          "period": "2021",
+          "value": 22.4
+        },
+        {
+          "period": "2022",
+          "value": 21.8
+        },
+        {
+          "period": "2023",
+          "value": 21.4
+        },
+        {
+          "period": "2024",
+          "value": 21.4
+        },
+        {
+          "period": "2025",
+          "value": 21.8
+        }
+      ]
+    },
+    {
+      "id": "pobreza-60-mediana-e25-49-es",
+      "title": "Riesgo de pobreza (umbral 60 % de la mediana); de 25 a 49 años; España",
+      "unit": "% de la población de esa edad",
+      "source": {
+        "title": "At-risk-of-poverty rate by poverty threshold, age and sex (ilc_li02)",
+        "publisher": "Eurostat",
+        "url": "https://ec.europa.eu/eurostat/databrowser/view/ilc_li02/default/table?lang=en"
+      },
+      "fetchedAt": "2026-12-22",
+      "confidence": "alta",
+      "naturaleza": "observado",
+      "notes": "Umbral: 60 % de la mediana nacional de la renta disponible equivalente del mismo año (dataset ilc_li02, filtro «Below 60%», «Median equivalised income»). El umbral cambia cada año y es propio de cada país; no incluye alquiler imputado. La renta es la del año anterior a la encuesta. Descargado el 2026-12-22 de https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/ilc_li02?format=JSON&lang=EN&geo=ES&geo=EU27_2020&sex=T&unit=PC&statinfo=MED_EI&rskpovth=B_60&age=TOTAL&age=Y_LT18&age=Y16-29&age=Y18-24&age=Y25-49&age=Y50-64&age=Y18-64&age=Y_GE65&age=Y65-74&age=Y_GE75 (copia en data-raw/rt8/eurostat-ilc_li02.json, SHA-256 5c3d48ab36810e15cb70f862839604bdb6e033abe70d9384efc96cdd5e01c432).",
+      "points": [
+        {
+          "period": "1995",
+          "value": 17.0
+        },
+        {
+          "period": "1996",
+          "value": 16.0
+        },
+        {
+          "period": "1997",
+          "value": 19.0
+        },
+        {
+          "period": "1998",
+          "value": 17.0
+        },
+        {
+          "period": "1999",
+          "value": 17.0
+        },
+        {
+          "period": "2000",
+          "value": 14.0
+        },
+        {
+          "period": "2001",
+          "value": 15.0
+        },
+        {
+          "period": "2002",
+          "value": 15.0,
+          "notes": "Ruptura de la serie en este año (marca «b» de Eurostat)."
+        },
+        {
+          "period": "2004",
+          "value": 15.7,
+          "notes": "Ruptura de la serie en este año (marca «b» de Eurostat)."
+        },
+        {
+          "period": "2005",
+          "value": 16.1
+        },
+        {
+          "period": "2006",
+          "value": 16.0
+        },
+        {
+          "period": "2007",
+          "value": 16.3
+        },
+        {
+          "period": "2008",
+          "value": 16.9
+        },
+        {
+          "period": "2009",
+          "value": 17.5
+        },
+        {
+          "period": "2010",
+          "value": 18.8
+        },
+        {
+          "period": "2011",
+          "value": 19.6
+        },
+        {
+          "period": "2012",
+          "value": 20.7
+        },
+        {
+          "period": "2013",
+          "value": 20.5
+        },
+        {
+          "period": "2014",
+          "value": 23.2
+        },
+        {
+          "period": "2015",
+          "value": 22.8
+        },
+        {
+          "period": "2016",
+          "value": 22.9
+        },
+        {
+          "period": "2017",
+          "value": 21.6
+        },
+        {
+          "period": "2018",
+          "value": 21.2
+        },
+        {
+          "period": "2019",
+          "value": 20.3
+        },
+        {
+          "period": "2020",
+          "value": 18.9
+        },
+        {
+          "period": "2021",
+          "value": 21.4
+        },
+        {
+          "period": "2022",
+          "value": 19.1
+        },
+        {
+          "period": "2023",
+          "value": 18.3
+        },
+        {
+          "period": "2024",
+          "value": 18.8
+        },
+        {
+          "period": "2025",
+          "value": 18.3
+        }
+      ]
+    },
+    {
+      "id": "pobreza-60-mediana-e25-49-ue27",
+      "title": "Riesgo de pobreza (umbral 60 % de la mediana); de 25 a 49 años; Unión Europea (27 países)",
+      "unit": "% de la población de esa edad",
+      "source": {
+        "title": "At-risk-of-poverty rate by poverty threshold, age and sex (ilc_li02)",
+        "publisher": "Eurostat",
+        "url": "https://ec.europa.eu/eurostat/databrowser/view/ilc_li02/default/table?lang=en"
+      },
+      "fetchedAt": "2026-12-22",
+      "confidence": "alta",
+      "naturaleza": "observado",
+      "notes": "Umbral: 60 % de la mediana nacional de la renta disponible equivalente del mismo año (dataset ilc_li02, filtro «Below 60%», «Median equivalised income»). El umbral cambia cada año y es propio de cada país; no incluye alquiler imputado. La renta es la del año anterior a la encuesta. Descargado el 2026-12-22 de https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/ilc_li02?format=JSON&lang=EN&geo=ES&geo=EU27_2020&sex=T&unit=PC&statinfo=MED_EI&rskpovth=B_60&age=TOTAL&age=Y_LT18&age=Y16-29&age=Y18-24&age=Y25-49&age=Y50-64&age=Y18-64&age=Y_GE65&age=Y65-74&age=Y_GE75 (copia en data-raw/rt8/eurostat-ilc_li02.json, SHA-256 5c3d48ab36810e15cb70f862839604bdb6e033abe70d9384efc96cdd5e01c432).",
+      "points": [
+        {
+          "period": "2013",
+          "value": 16.1
+        },
+        {
+          "period": "2014",
+          "value": 16.8
+        },
+        {
+          "period": "2015",
+          "value": 16.6
+        },
+        {
+          "period": "2016",
+          "value": 16.6
+        },
+        {
+          "period": "2017",
+          "value": 15.8
+        },
+        {
+          "period": "2018",
+          "value": 15.5
+        },
+        {
+          "period": "2019",
+          "value": 14.8
+        },
+        {
+          "period": "2020",
+          "value": 14.7
+        },
+        {
+          "period": "2021",
+          "value": 14.9
+        },
+        {
+          "period": "2022",
+          "value": 14.5
+        },
+        {
+          "period": "2023",
+          "value": 14.1
+        },
+        {
+          "period": "2024",
+          "value": 14.1
+        },
+        {
+          "period": "2025",
+          "value": 14.2
+        }
+      ]
+    },
+    {
+      "id": "pobreza-60-mediana-e50-64-es",
+      "title": "Riesgo de pobreza (umbral 60 % de la mediana); de 50 a 64 años; España",
+      "unit": "% de la población de esa edad",
+      "source": {
+        "title": "At-risk-of-poverty rate by poverty threshold, age and sex (ilc_li02)",
+        "publisher": "Eurostat",
+        "url": "https://ec.europa.eu/eurostat/databrowser/view/ilc_li02/default/table?lang=en"
+      },
+      "fetchedAt": "2026-12-22",
+      "confidence": "alta",
+      "naturaleza": "observado",
+      "notes": "Umbral: 60 % de la mediana nacional de la renta disponible equivalente del mismo año (dataset ilc_li02, filtro «Below 60%», «Median equivalised income»). El umbral cambia cada año y es propio de cada país; no incluye alquiler imputado. La renta es la del año anterior a la encuesta. Descargado el 2026-12-22 de https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/ilc_li02?format=JSON&lang=EN&geo=ES&geo=EU27_2020&sex=T&unit=PC&statinfo=MED_EI&rskpovth=B_60&age=TOTAL&age=Y_LT18&age=Y16-29&age=Y18-24&age=Y25-49&age=Y50-64&age=Y18-64&age=Y_GE65&age=Y65-74&age=Y_GE75 (copia en data-raw/rt8/eurostat-ilc_li02.json, SHA-256 5c3d48ab36810e15cb70f862839604bdb6e033abe70d9384efc96cdd5e01c432).",
+      "points": [
+        {
+          "period": "1995",
+          "value": 18.0
+        },
+        {
+          "period": "1996",
+          "value": 17.0
+        },
+        {
+          "period": "1997",
+          "value": 18.0
+        },
+        {
+          "period": "1998",
+          "value": 16.0
+        },
+        {
+          "period": "1999",
+          "value": 17.0
+        },
+        {
+          "period": "2000",
+          "value": 17.0
+        },
+        {
+          "period": "2001",
+          "value": 17.0
+        },
+        {
+          "period": "2002",
+          "value": 17.0,
+          "notes": "Ruptura de la serie en este año (marca «b» de Eurostat)."
+        },
+        {
+          "period": "2004",
+          "value": 16.7,
+          "notes": "Ruptura de la serie en este año (marca «b» de Eurostat)."
+        },
+        {
+          "period": "2005",
+          "value": 16.9
+        },
+        {
+          "period": "2006",
+          "value": 16.6
+        },
+        {
+          "period": "2007",
+          "value": 16.3
+        },
+        {
+          "period": "2008",
+          "value": 14.2
+        },
+        {
+          "period": "2009",
+          "value": 15.4
+        },
+        {
+          "period": "2010",
+          "value": 14.7
+        },
+        {
+          "period": "2011",
+          "value": 15.8
+        },
+        {
+          "period": "2012",
+          "value": 16.7
+        },
+        {
+          "period": "2013",
+          "value": 17.3
+        },
+        {
+          "period": "2014",
+          "value": 19.6
+        },
+        {
+          "period": "2015",
+          "value": 19.3
+        },
+        {
+          "period": "2016",
+          "value": 20.2
+        },
+        {
+          "period": "2017",
+          "value": 19.7
+        },
+        {
+          "period": "2018",
+          "value": 20.2
+        },
+        {
+          "period": "2019",
+          "value": 18.9
+        },
+        {
+          "period": "2020",
+          "value": 19.2
+        },
+        {
+          "period": "2021",
+          "value": 19.0
+        },
+        {
+          "period": "2022",
+          "value": 17.4
+        },
+        {
+          "period": "2023",
+          "value": 17.3
+        },
+        {
+          "period": "2024",
+          "value": 15.7
+        },
+        {
+          "period": "2025",
+          "value": 16.8
+        }
+      ]
+    },
+    {
+      "id": "pobreza-60-mediana-e50-64-ue27",
+      "title": "Riesgo de pobreza (umbral 60 % de la mediana); de 50 a 64 años; Unión Europea (27 países)",
+      "unit": "% de la población de esa edad",
+      "source": {
+        "title": "At-risk-of-poverty rate by poverty threshold, age and sex (ilc_li02)",
+        "publisher": "Eurostat",
+        "url": "https://ec.europa.eu/eurostat/databrowser/view/ilc_li02/default/table?lang=en"
+      },
+      "fetchedAt": "2026-12-22",
+      "confidence": "alta",
+      "naturaleza": "observado",
+      "notes": "Umbral: 60 % de la mediana nacional de la renta disponible equivalente del mismo año (dataset ilc_li02, filtro «Below 60%», «Median equivalised income»). El umbral cambia cada año y es propio de cada país; no incluye alquiler imputado. La renta es la del año anterior a la encuesta. Descargado el 2026-12-22 de https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/ilc_li02?format=JSON&lang=EN&geo=ES&geo=EU27_2020&sex=T&unit=PC&statinfo=MED_EI&rskpovth=B_60&age=TOTAL&age=Y_LT18&age=Y16-29&age=Y18-24&age=Y25-49&age=Y50-64&age=Y18-64&age=Y_GE65&age=Y65-74&age=Y_GE75 (copia en data-raw/rt8/eurostat-ilc_li02.json, SHA-256 5c3d48ab36810e15cb70f862839604bdb6e033abe70d9384efc96cdd5e01c432).",
+      "points": [
+        {
+          "period": "2013",
+          "value": 15.4
+        },
+        {
+          "period": "2014",
+          "value": 15.7
+        },
+        {
+          "period": "2015",
+          "value": 16.2
+        },
+        {
+          "period": "2016",
+          "value": 16.1
+        },
+        {
+          "period": "2017",
+          "value": 15.9
+        },
+        {
+          "period": "2018",
+          "value": 15.7
+        },
+        {
+          "period": "2019",
+          "value": 15.8
+        },
+        {
+          "period": "2020",
+          "value": 14.9
+        },
+        {
+          "period": "2021",
+          "value": 15.3
+        },
+        {
+          "period": "2022",
+          "value": 14.5
+        },
+        {
+          "period": "2023",
+          "value": 14.1
+        },
+        {
+          "period": "2024",
+          "value": 14.5
+        },
+        {
+          "period": "2025",
+          "value": 14.8
+        }
+      ]
+    },
+    {
+      "id": "pobreza-60-mediana-e18-64-es",
+      "title": "Riesgo de pobreza (umbral 60 % de la mediana); de 18 a 64 años; España",
+      "unit": "% de la población de esa edad",
+      "source": {
+        "title": "At-risk-of-poverty rate by poverty threshold, age and sex (ilc_li02)",
+        "publisher": "Eurostat",
+        "url": "https://ec.europa.eu/eurostat/databrowser/view/ilc_li02/default/table?lang=en"
+      },
+      "fetchedAt": "2026-12-22",
+      "confidence": "alta",
+      "naturaleza": "observado",
+      "notes": "Umbral: 60 % de la mediana nacional de la renta disponible equivalente del mismo año (dataset ilc_li02, filtro «Below 60%», «Median equivalised income»). El umbral cambia cada año y es propio de cada país; no incluye alquiler imputado. La renta es la del año anterior a la encuesta. Descargado el 2026-12-22 de https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/ilc_li02?format=JSON&lang=EN&geo=ES&geo=EU27_2020&sex=T&unit=PC&statinfo=MED_EI&rskpovth=B_60&age=TOTAL&age=Y_LT18&age=Y16-29&age=Y18-24&age=Y25-49&age=Y50-64&age=Y18-64&age=Y_GE65&age=Y65-74&age=Y_GE75 (copia en data-raw/rt8/eurostat-ilc_li02.json, SHA-256 5c3d48ab36810e15cb70f862839604bdb6e033abe70d9384efc96cdd5e01c432).",
+      "points": [
+        {
+          "period": "2004",
+          "value": 16.2,
+          "notes": "Ruptura de la serie en este año (marca «b» de Eurostat)."
+        },
+        {
+          "period": "2005",
+          "value": 16.4
+        },
+        {
+          "period": "2006",
+          "value": 16.3
+        },
+        {
+          "period": "2007",
+          "value": 16.4
+        },
+        {
+          "period": "2008",
+          "value": 16.5
+        },
+        {
+          "period": "2009",
+          "value": 17.2
+        },
+        {
+          "period": "2010",
+          "value": 18.1
+        },
+        {
+          "period": "2011",
+          "value": 19.0
+        },
+        {
+          "period": "2012",
+          "value": 20.4
+        },
+        {
+          "period": "2013",
+          "value": 20.4
+        },
+        {
+          "period": "2014",
+          "value": 22.9
+        },
+        {
+          "period": "2015",
+          "value": 22.8
+        },
+        {
+          "period": "2016",
+          "value": 22.9
+        },
+        {
+          "period": "2017",
+          "value": 21.7
+        },
+        {
+          "period": "2018",
+          "value": 21.8
+        },
+        {
+          "period": "2019",
+          "value": 20.6
+        },
+        {
+          "period": "2020",
+          "value": 19.8
+        },
+        {
+          "period": "2021",
+          "value": 20.9
+        },
+        {
+          "period": "2022",
+          "value": 19.0
+        },
+        {
+          "period": "2023",
+          "value": 18.5
+        },
+        {
+          "period": "2024",
+          "value": 18.1
+        },
+        {
+          "period": "2025",
+          "value": 18.2
+        }
+      ]
+    },
+    {
+      "id": "pobreza-60-mediana-e18-64-ue27",
+      "title": "Riesgo de pobreza (umbral 60 % de la mediana); de 18 a 64 años; Unión Europea (27 países)",
+      "unit": "% de la población de esa edad",
+      "source": {
+        "title": "At-risk-of-poverty rate by poverty threshold, age and sex (ilc_li02)",
+        "publisher": "Eurostat",
+        "url": "https://ec.europa.eu/eurostat/databrowser/view/ilc_li02/default/table?lang=en"
+      },
+      "fetchedAt": "2026-12-22",
+      "confidence": "alta",
+      "naturaleza": "observado",
+      "notes": "Umbral: 60 % de la mediana nacional de la renta disponible equivalente del mismo año (dataset ilc_li02, filtro «Below 60%», «Median equivalised income»). El umbral cambia cada año y es propio de cada país; no incluye alquiler imputado. La renta es la del año anterior a la encuesta. Descargado el 2026-12-22 de https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/ilc_li02?format=JSON&lang=EN&geo=ES&geo=EU27_2020&sex=T&unit=PC&statinfo=MED_EI&rskpovth=B_60&age=TOTAL&age=Y_LT18&age=Y16-29&age=Y18-24&age=Y25-49&age=Y50-64&age=Y18-64&age=Y_GE65&age=Y65-74&age=Y_GE75 (copia en data-raw/rt8/eurostat-ilc_li02.json, SHA-256 5c3d48ab36810e15cb70f862839604bdb6e033abe70d9384efc96cdd5e01c432).",
+      "points": [
+        {
+          "period": "2013",
+          "value": 16.7
+        },
+        {
+          "period": "2014",
+          "value": 17.3
+        },
+        {
+          "period": "2015",
+          "value": 17.4
+        },
+        {
+          "period": "2016",
+          "value": 17.3
+        },
+        {
+          "period": "2017",
+          "value": 16.7
+        },
+        {
+          "period": "2018",
+          "value": 16.5
+        },
+        {
+          "period": "2019",
+          "value": 16.1
+        },
+        {
+          "period": "2020",
+          "value": 15.8
+        },
+        {
+          "period": "2021",
+          "value": 16.0
+        },
+        {
+          "period": "2022",
+          "value": 15.4
+        },
+        {
+          "period": "2023",
+          "value": 15.0
+        },
+        {
+          "period": "2024",
+          "value": 15.1
+        },
+        {
+          "period": "2025",
+          "value": 15.4
+        }
+      ]
+    },
+    {
+      "id": "pobreza-60-mediana-ge65-es",
+      "title": "Riesgo de pobreza (umbral 60 % de la mediana); 65 años o más; España",
+      "unit": "% de la población de esa edad",
+      "source": {
+        "title": "At-risk-of-poverty rate by poverty threshold, age and sex (ilc_li02)",
+        "publisher": "Eurostat",
+        "url": "https://ec.europa.eu/eurostat/databrowser/view/ilc_li02/default/table?lang=en"
+      },
+      "fetchedAt": "2026-12-22",
+      "confidence": "alta",
+      "naturaleza": "observado",
+      "notes": "Umbral: 60 % de la mediana nacional de la renta disponible equivalente del mismo año (dataset ilc_li02, filtro «Below 60%», «Median equivalised income»). El umbral cambia cada año y es propio de cada país; no incluye alquiler imputado. La renta es la del año anterior a la encuesta. Descargado el 2026-12-22 de https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/ilc_li02?format=JSON&lang=EN&geo=ES&geo=EU27_2020&sex=T&unit=PC&statinfo=MED_EI&rskpovth=B_60&age=TOTAL&age=Y_LT18&age=Y16-29&age=Y18-24&age=Y25-49&age=Y50-64&age=Y18-64&age=Y_GE65&age=Y65-74&age=Y_GE75 (copia en data-raw/rt8/eurostat-ilc_li02.json, SHA-256 5c3d48ab36810e15cb70f862839604bdb6e033abe70d9384efc96cdd5e01c432).",
+      "points": [
+        {
+          "period": "1995",
+          "value": 16.0
+        },
+        {
+          "period": "1996",
+          "value": 14.0
+        },
+        {
+          "period": "1997",
+          "value": 16.0
+        },
+        {
+          "period": "1998",
+          "value": 15.0
+        },
+        {
+          "period": "1999",
+          "value": 16.0
+        },
+        {
+          "period": "2000",
+          "value": 19.0
+        },
+        {
+          "period": "2001",
+          "value": 22.0
+        },
+        {
+          "period": "2002",
+          "value": 28.0,
+          "notes": "Ruptura de la serie en este año (marca «b» de Eurostat)."
+        },
+        {
+          "period": "2004",
+          "value": 29.8,
+          "notes": "Ruptura de la serie en este año (marca «b» de Eurostat)."
+        },
+        {
+          "period": "2005",
+          "value": 28.8
+        },
+        {
+          "period": "2006",
+          "value": 29.3
+        },
+        {
+          "period": "2007",
+          "value": 26.1
+        },
+        {
+          "period": "2008",
+          "value": 25.5
+        },
+        {
+          "period": "2009",
+          "value": 23.8
+        },
+        {
+          "period": "2010",
+          "value": 21.8
+        },
+        {
+          "period": "2011",
+          "value": 19.8
+        },
+        {
+          "period": "2012",
+          "value": 14.8
+        },
+        {
+          "period": "2013",
+          "value": 12.7
+        },
+        {
+          "period": "2014",
+          "value": 11.4
+        },
+        {
+          "period": "2015",
+          "value": 12.3
+        },
+        {
+          "period": "2016",
+          "value": 13.0
+        },
+        {
+          "period": "2017",
+          "value": 14.8
+        },
+        {
+          "period": "2018",
+          "value": 15.6
+        },
+        {
+          "period": "2019",
+          "value": 14.5
+        },
+        {
+          "period": "2020",
+          "value": 18.8
+        },
+        {
+          "period": "2021",
+          "value": 17.5
+        },
+        {
+          "period": "2022",
+          "value": 18.7
+        },
+        {
+          "period": "2023",
+          "value": 18.3
+        },
+        {
+          "period": "2024",
+          "value": 16.9
+        },
+        {
+          "period": "2025",
+          "value": 16.4
+        }
+      ]
+    },
+    {
+      "id": "pobreza-60-mediana-ge65-ue27",
+      "title": "Riesgo de pobreza (umbral 60 % de la mediana); 65 años o más; Unión Europea (27 países)",
+      "unit": "% de la población de esa edad",
+      "source": {
+        "title": "At-risk-of-poverty rate by poverty threshold, age and sex (ilc_li02)",
+        "publisher": "Eurostat",
+        "url": "https://ec.europa.eu/eurostat/databrowser/view/ilc_li02/default/table?lang=en"
+      },
+      "fetchedAt": "2026-12-22",
+      "confidence": "alta",
+      "naturaleza": "observado",
+      "notes": "Umbral: 60 % de la mediana nacional de la renta disponible equivalente del mismo año (dataset ilc_li02, filtro «Below 60%», «Median equivalised income»). El umbral cambia cada año y es propio de cada país; no incluye alquiler imputado. La renta es la del año anterior a la encuesta. Descargado el 2026-12-22 de https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/ilc_li02?format=JSON&lang=EN&geo=ES&geo=EU27_2020&sex=T&unit=PC&statinfo=MED_EI&rskpovth=B_60&age=TOTAL&age=Y_LT18&age=Y16-29&age=Y18-24&age=Y25-49&age=Y50-64&age=Y18-64&age=Y_GE65&age=Y65-74&age=Y_GE75 (copia en data-raw/rt8/eurostat-ilc_li02.json, SHA-256 5c3d48ab36810e15cb70f862839604bdb6e033abe70d9384efc96cdd5e01c432).",
+      "points": [
+        {
+          "period": "2013",
+          "value": 13.3
+        },
+        {
+          "period": "2014",
+          "value": 13.2
+        },
+        {
+          "period": "2015",
+          "value": 13.7
+        },
+        {
+          "period": "2016",
+          "value": 14.3
+        },
+        {
+          "period": "2017",
+          "value": 14.7
+        },
+        {
+          "period": "2018",
+          "value": 15.5
+        },
+        {
+          "period": "2019",
+          "value": 16.0
+        },
+        {
+          "period": "2020",
+          "value": 17.0
+        },
+        {
+          "period": "2021",
+          "value": 16.7
+        },
+        {
+          "period": "2022",
+          "value": 17.3
+        },
+        {
+          "period": "2023",
+          "value": 16.6
+        },
+        {
+          "period": "2024",
+          "value": 16.6
+        },
+        {
+          "period": "2025",
+          "value": 16.3
+        }
+      ]
+    },
+    {
+      "id": "pobreza-60-mediana-e65-74-es",
+      "title": "Riesgo de pobreza (umbral 60 % de la mediana); de 65 a 74 años; España",
+      "unit": "% de la población de esa edad",
+      "source": {
+        "title": "At-risk-of-poverty rate by poverty threshold, age and sex (ilc_li02)",
+        "publisher": "Eurostat",
+        "url": "https://ec.europa.eu/eurostat/databrowser/view/ilc_li02/default/table?lang=en"
+      },
+      "fetchedAt": "2026-12-22",
+      "confidence": "alta",
+      "naturaleza": "observado",
+      "notes": "Umbral: 60 % de la mediana nacional de la renta disponible equivalente del mismo año (dataset ilc_li02, filtro «Below 60%», «Median equivalised income»). El umbral cambia cada año y es propio de cada país; no incluye alquiler imputado. La renta es la del año anterior a la encuesta. Descargado el 2026-12-22 de https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/ilc_li02?format=JSON&lang=EN&geo=ES&geo=EU27_2020&sex=T&unit=PC&statinfo=MED_EI&rskpovth=B_60&age=TOTAL&age=Y_LT18&age=Y16-29&age=Y18-24&age=Y25-49&age=Y50-64&age=Y18-64&age=Y_GE65&age=Y65-74&age=Y_GE75 (copia en data-raw/rt8/eurostat-ilc_li02.json, SHA-256 5c3d48ab36810e15cb70f862839604bdb6e033abe70d9384efc96cdd5e01c432).",
+      "points": [
+        {
+          "period": "1995",
+          "value": 15.0
+        },
+        {
+          "period": "1996",
+          "value": 15.0
+        },
+        {
+          "period": "1997",
+          "value": 16.0
+        },
+        {
+          "period": "1998",
+          "value": 15.0
+        },
+        {
+          "period": "1999",
+          "value": 16.0
+        },
+        {
+          "period": "2000",
+          "value": 18.0
+        },
+        {
+          "period": "2001",
+          "value": 20.0
+        },
+        {
+          "period": "2004",
+          "value": 26.6,
+          "notes": "Ruptura de la serie en este año (marca «b» de Eurostat)."
+        },
+        {
+          "period": "2005",
+          "value": 26.0
+        },
+        {
+          "period": "2006",
+          "value": 26.6
+        },
+        {
+          "period": "2007",
+          "value": 23.1
+        },
+        {
+          "period": "2008",
+          "value": 22.0
+        },
+        {
+          "period": "2009",
+          "value": 20.8
+        },
+        {
+          "period": "2010",
+          "value": 18.7
+        },
+        {
+          "period": "2011",
+          "value": 17.1
+        },
+        {
+          "period": "2012",
+          "value": 13.6
+        },
+        {
+          "period": "2013",
+          "value": 12.1
+        },
+        {
+          "period": "2014",
+          "value": 10.4
+        },
+        {
+          "period": "2015",
+          "value": 11.9
+        },
+        {
+          "period": "2016",
+          "value": 11.4
+        },
+        {
+          "period": "2017",
+          "value": 13.9
+        },
+        {
+          "period": "2018",
+          "value": 13.9
+        },
+        {
+          "period": "2019",
+          "value": 12.6
+        },
+        {
+          "period": "2020",
+          "value": 15.6
+        },
+        {
+          "period": "2021",
+          "value": 14.7
+        },
+        {
+          "period": "2022",
+          "value": 16.2
+        },
+        {
+          "period": "2023",
+          "value": 15.5
+        },
+        {
+          "period": "2024",
+          "value": 14.1
+        },
+        {
+          "period": "2025",
+          "value": 13.5
+        }
+      ]
+    },
+    {
+      "id": "pobreza-60-mediana-e65-74-ue27",
+      "title": "Riesgo de pobreza (umbral 60 % de la mediana); de 65 a 74 años; Unión Europea (27 países)",
+      "unit": "% de la población de esa edad",
+      "source": {
+        "title": "At-risk-of-poverty rate by poverty threshold, age and sex (ilc_li02)",
+        "publisher": "Eurostat",
+        "url": "https://ec.europa.eu/eurostat/databrowser/view/ilc_li02/default/table?lang=en"
+      },
+      "fetchedAt": "2026-12-22",
+      "confidence": "alta",
+      "naturaleza": "observado",
+      "notes": "Umbral: 60 % de la mediana nacional de la renta disponible equivalente del mismo año (dataset ilc_li02, filtro «Below 60%», «Median equivalised income»). El umbral cambia cada año y es propio de cada país; no incluye alquiler imputado. La renta es la del año anterior a la encuesta. Descargado el 2026-12-22 de https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/ilc_li02?format=JSON&lang=EN&geo=ES&geo=EU27_2020&sex=T&unit=PC&statinfo=MED_EI&rskpovth=B_60&age=TOTAL&age=Y_LT18&age=Y16-29&age=Y18-24&age=Y25-49&age=Y50-64&age=Y18-64&age=Y_GE65&age=Y65-74&age=Y_GE75 (copia en data-raw/rt8/eurostat-ilc_li02.json, SHA-256 5c3d48ab36810e15cb70f862839604bdb6e033abe70d9384efc96cdd5e01c432).",
+      "points": [
+        {
+          "period": "2013",
+          "value": 12.7
+        },
+        {
+          "period": "2014",
+          "value": 12.3
+        },
+        {
+          "period": "2015",
+          "value": 12.8
+        },
+        {
+          "period": "2016",
+          "value": 13.2
+        },
+        {
+          "period": "2017",
+          "value": 13.6
+        },
+        {
+          "period": "2018",
+          "value": 14.6
+        },
+        {
+          "period": "2019",
+          "value": 15.0
+        },
+        {
+          "period": "2020",
+          "value": 15.9
+        },
+        {
+          "period": "2021",
+          "value": 15.5
+        },
+        {
+          "period": "2022",
+          "value": 16.1
+        },
+        {
+          "period": "2023",
+          "value": 15.5
+        },
+        {
+          "period": "2024",
+          "value": 15.6
+        },
+        {
+          "period": "2025",
+          "value": 15.6
+        }
+      ]
+    },
+    {
+      "id": "pobreza-60-mediana-ge75-es",
+      "title": "Riesgo de pobreza (umbral 60 % de la mediana); 75 años o más; España",
+      "unit": "% de la población de esa edad",
+      "source": {
+        "title": "At-risk-of-poverty rate by poverty threshold, age and sex (ilc_li02)",
+        "publisher": "Eurostat",
+        "url": "https://ec.europa.eu/eurostat/databrowser/view/ilc_li02/default/table?lang=en"
+      },
+      "fetchedAt": "2026-12-22",
+      "confidence": "alta",
+      "naturaleza": "observado",
+      "notes": "Umbral: 60 % de la mediana nacional de la renta disponible equivalente del mismo año (dataset ilc_li02, filtro «Below 60%», «Median equivalised income»). El umbral cambia cada año y es propio de cada país; no incluye alquiler imputado. La renta es la del año anterior a la encuesta. Descargado el 2026-12-22 de https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/ilc_li02?format=JSON&lang=EN&geo=ES&geo=EU27_2020&sex=T&unit=PC&statinfo=MED_EI&rskpovth=B_60&age=TOTAL&age=Y_LT18&age=Y16-29&age=Y18-24&age=Y25-49&age=Y50-64&age=Y18-64&age=Y_GE65&age=Y65-74&age=Y_GE75 (copia en data-raw/rt8/eurostat-ilc_li02.json, SHA-256 5c3d48ab36810e15cb70f862839604bdb6e033abe70d9384efc96cdd5e01c432).",
+      "points": [
+        {
+          "period": "1995",
+          "value": 16.0
+        },
+        {
+          "period": "1996",
+          "value": 12.0
+        },
+        {
+          "period": "1997",
+          "value": 16.0
+        },
+        {
+          "period": "1998",
+          "value": 14.0
+        },
+        {
+          "period": "1999",
+          "value": 17.0
+        },
+        {
+          "period": "2000",
+          "value": 19.0
+        },
+        {
+          "period": "2001",
+          "value": 25.0
+        },
+        {
+          "period": "2004",
+          "value": 33.7,
+          "notes": "Ruptura de la serie en este año (marca «b» de Eurostat)."
+        },
+        {
+          "period": "2005",
+          "value": 32.1
+        },
+        {
+          "period": "2006",
+          "value": 32.3
+        },
+        {
+          "period": "2007",
+          "value": 29.3
+        },
+        {
+          "period": "2008",
+          "value": 29.1
+        },
+        {
+          "period": "2009",
+          "value": 26.9
+        },
+        {
+          "period": "2010",
+          "value": 24.9
+        },
+        {
+          "period": "2011",
+          "value": 22.6
+        },
+        {
+          "period": "2012",
+          "value": 15.9
+        },
+        {
+          "period": "2013",
+          "value": 13.3
+        },
+        {
+          "period": "2014",
+          "value": 12.5
+        },
+        {
+          "period": "2015",
+          "value": 12.7
+        },
+        {
+          "period": "2016",
+          "value": 14.7
+        },
+        {
+          "period": "2017",
+          "value": 15.8
+        },
+        {
+          "period": "2018",
+          "value": 17.5
+        },
+        {
+          "period": "2019",
+          "value": 16.4
+        },
+        {
+          "period": "2020",
+          "value": 22.2
+        },
+        {
+          "period": "2021",
+          "value": 20.5
+        },
+        {
+          "period": "2022",
+          "value": 21.4
+        },
+        {
+          "period": "2023",
+          "value": 21.3
+        },
+        {
+          "period": "2024",
+          "value": 19.9
+        },
+        {
+          "period": "2025",
+          "value": 19.4
+        }
+      ]
+    },
+    {
+      "id": "pobreza-60-mediana-ge75-ue27",
+      "title": "Riesgo de pobreza (umbral 60 % de la mediana); 75 años o más; Unión Europea (27 países)",
+      "unit": "% de la población de esa edad",
+      "source": {
+        "title": "At-risk-of-poverty rate by poverty threshold, age and sex (ilc_li02)",
+        "publisher": "Eurostat",
+        "url": "https://ec.europa.eu/eurostat/databrowser/view/ilc_li02/default/table?lang=en"
+      },
+      "fetchedAt": "2026-12-22",
+      "confidence": "alta",
+      "naturaleza": "observado",
+      "notes": "Umbral: 60 % de la mediana nacional de la renta disponible equivalente del mismo año (dataset ilc_li02, filtro «Below 60%», «Median equivalised income»). El umbral cambia cada año y es propio de cada país; no incluye alquiler imputado. La renta es la del año anterior a la encuesta. Descargado el 2026-12-22 de https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/ilc_li02?format=JSON&lang=EN&geo=ES&geo=EU27_2020&sex=T&unit=PC&statinfo=MED_EI&rskpovth=B_60&age=TOTAL&age=Y_LT18&age=Y16-29&age=Y18-24&age=Y25-49&age=Y50-64&age=Y18-64&age=Y_GE65&age=Y65-74&age=Y_GE75 (copia en data-raw/rt8/eurostat-ilc_li02.json, SHA-256 5c3d48ab36810e15cb70f862839604bdb6e033abe70d9384efc96cdd5e01c432).",
+      "points": [
+        {
+          "period": "2013",
+          "value": 14.0
+        },
+        {
+          "period": "2014",
+          "value": 14.1
+        },
+        {
+          "period": "2015",
+          "value": 14.8
+        },
+        {
+          "period": "2016",
+          "value": 15.4
+        },
+        {
+          "period": "2017",
+          "value": 16.0
+        },
+        {
+          "period": "2018",
+          "value": 16.5
+        },
+        {
+          "period": "2019",
+          "value": 17.1
+        },
+        {
+          "period": "2020",
+          "value": 18.4
+        },
+        {
+          "period": "2021",
+          "value": 18.1
+        },
+        {
+          "period": "2022",
+          "value": 18.8
+        },
+        {
+          "period": "2023",
+          "value": 17.9
+        },
+        {
+          "period": "2024",
+          "value": 17.8
+        },
+        {
+          "period": "2025",
+          "value": 17.1
+        }
+      ]
+    },
+    {
+      "id": "pobreza-tras-vivienda-total-es",
+      "title": "Riesgo de pobreza tras restar los gastos de vivienda; todas las edades; España",
+      "unit": "% de la población de esa edad",
+      "source": {
+        "title": "At-risk-of-poverty rate after deducting housing costs by age and sex (ilc_li45)",
+        "publisher": "Eurostat",
+        "url": "https://ec.europa.eu/eurostat/databrowser/view/ilc_li45/default/table?lang=en"
+      },
+      "fetchedAt": "2026-12-22",
+      "confidence": "alta",
+      "naturaleza": "observado",
+      "notes": "Umbral y renta según el nombre del dataset: riesgo de pobreza después de restar los gastos de vivienda de la renta. Los metadatos descargados no describen el cálculo del umbral: comprobarlo antes de publicar. Descargado el 2026-12-22 de https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/ilc_li45?format=JSON&lang=EN&geo=ES&geo=EU27_2020&sex=T&unit=PC&age=TOTAL&age=Y_LT18&age=Y18-64&age=Y_GE65 (copia en data-raw/rt8/eurostat-ilc_li45.json, SHA-256 0b677c1a5b94fecaa61fd6e9d4acdf184e4e5e38d8bb7ffe03d2a710de3a68d0).",
+      "points": [
+        {
+          "period": "2004",
+          "value": 27.5
+        },
+        {
+          "period": "2005",
+          "value": 27.4
+        },
+        {
+          "period": "2006",
+          "value": 29.9
+        },
+        {
+          "period": "2007",
+          "value": 30.4
+        },
+        {
+          "period": "2008",
+          "value": 29.5,
+          "notes": "Ruptura de la serie en este año (marca «b» de Eurostat)."
+        },
+        {
+          "period": "2009",
+          "value": 30.3
+        },
+        {
+          "period": "2010",
+          "value": 29.9
+        },
+        {
+          "period": "2011",
+          "value": 31.1
+        },
+        {
+          "period": "2012",
+          "value": 32.0
+        },
+        {
+          "period": "2013",
+          "value": 31.6
+        },
+        {
+          "period": "2014",
+          "value": 32.5
+        },
+        {
+          "period": "2015",
+          "value": 31.9
+        },
+        {
+          "period": "2016",
+          "value": 32.2
+        },
+        {
+          "period": "2017",
+          "value": 31.2
+        },
+        {
+          "period": "2018",
+          "value": 30.9
+        },
+        {
+          "period": "2019",
+          "value": 30.3
+        },
+        {
+          "period": "2020",
+          "value": 29.9
+        },
+        {
+          "period": "2021",
+          "value": 30.6
+        },
+        {
+          "period": "2022",
+          "value": 29.5
+        },
+        {
+          "period": "2023",
+          "value": 29.6
+        },
+        {
+          "period": "2024",
+          "value": 29.1
+        },
+        {
+          "period": "2025",
+          "value": 28.7
+        }
+      ]
+    },
+    {
+      "id": "pobreza-tras-vivienda-total-ue27",
+      "title": "Riesgo de pobreza tras restar los gastos de vivienda; todas las edades; Unión Europea (27 países)",
+      "unit": "% de la población de esa edad",
+      "source": {
+        "title": "At-risk-of-poverty rate after deducting housing costs by age and sex (ilc_li45)",
+        "publisher": "Eurostat",
+        "url": "https://ec.europa.eu/eurostat/databrowser/view/ilc_li45/default/table?lang=en"
+      },
+      "fetchedAt": "2026-12-22",
+      "confidence": "alta",
+      "naturaleza": "observado",
+      "notes": "Umbral y renta según el nombre del dataset: riesgo de pobreza después de restar los gastos de vivienda de la renta. Los metadatos descargados no describen el cálculo del umbral: comprobarlo antes de publicar. Descargado el 2026-12-22 de https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/ilc_li45?format=JSON&lang=EN&geo=ES&geo=EU27_2020&sex=T&unit=PC&age=TOTAL&age=Y_LT18&age=Y18-64&age=Y_GE65 (copia en data-raw/rt8/eurostat-ilc_li45.json, SHA-256 0b677c1a5b94fecaa61fd6e9d4acdf184e4e5e38d8bb7ffe03d2a710de3a68d0).",
+      "points": [
+        {
+          "period": "2010",
+          "value": 31.3,
+          "notes": "Valor estimado (marca «e» de Eurostat)."
+        },
+        {
+          "period": "2011",
+          "value": 31.7,
+          "notes": "Valor estimado (marca «e» de Eurostat)."
+        },
+        {
+          "period": "2012",
+          "value": 32.1,
+          "notes": "Valor estimado (marca «e» de Eurostat)."
+        },
+        {
+          "period": "2013",
+          "value": 32.3,
+          "notes": "Valor estimado (marca «e» de Eurostat)."
+        },
+        {
+          "period": "2014",
+          "value": 32.3,
+          "notes": "Valor estimado (marca «e» de Eurostat)."
+        },
+        {
+          "period": "2015",
+          "value": 32.2,
+          "notes": "Valor estimado (marca «e» de Eurostat)."
+        },
+        {
+          "period": "2016",
+          "value": 32.0,
+          "notes": "Valor estimado (marca «e» de Eurostat)."
+        },
+        {
+          "period": "2017",
+          "value": 31.1,
+          "notes": "Valor estimado (marca «e» de Eurostat)."
+        },
+        {
+          "period": "2018",
+          "value": 30.6,
+          "notes": "Valor estimado (marca «e» de Eurostat)."
+        },
+        {
+          "period": "2019",
+          "value": 30.4
+        },
+        {
+          "period": "2020",
+          "value": 29.1
+        },
+        {
+          "period": "2021",
+          "value": 30.1
+        },
+        {
+          "period": "2022",
+          "value": 29.9
+        },
+        {
+          "period": "2023",
+          "value": 30.0
+        },
+        {
+          "period": "2024",
+          "value": 29.6
+        },
+        {
+          "period": "2025",
+          "value": 29.4
+        }
+      ]
+    },
+    {
+      "id": "pobreza-tras-vivienda-menos18-es",
+      "title": "Riesgo de pobreza tras restar los gastos de vivienda; menos de 18 años; España",
+      "unit": "% de la población de esa edad",
+      "source": {
+        "title": "At-risk-of-poverty rate after deducting housing costs by age and sex (ilc_li45)",
+        "publisher": "Eurostat",
+        "url": "https://ec.europa.eu/eurostat/databrowser/view/ilc_li45/default/table?lang=en"
+      },
+      "fetchedAt": "2026-12-22",
+      "confidence": "alta",
+      "naturaleza": "observado",
+      "notes": "Umbral y renta según el nombre del dataset: riesgo de pobreza después de restar los gastos de vivienda de la renta. Los metadatos descargados no describen el cálculo del umbral: comprobarlo antes de publicar. Descargado el 2026-12-22 de https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/ilc_li45?format=JSON&lang=EN&geo=ES&geo=EU27_2020&sex=T&unit=PC&age=TOTAL&age=Y_LT18&age=Y18-64&age=Y_GE65 (copia en data-raw/rt8/eurostat-ilc_li45.json, SHA-256 0b677c1a5b94fecaa61fd6e9d4acdf184e4e5e38d8bb7ffe03d2a710de3a68d0).",
+      "points": [
+        {
+          "period": "2004",
+          "value": 34.2
+        },
+        {
+          "period": "2005",
+          "value": 34.4
+        },
+        {
+          "period": "2006",
+          "value": 38.1
+        },
+        {
+          "period": "2007",
+          "value": 37.8
+        },
+        {
+          "period": "2008",
+          "value": 39.5,
+          "notes": "Ruptura de la serie en este año (marca «b» de Eurostat)."
+        },
+        {
+          "period": "2009",
+          "value": 41.2
+        },
+        {
+          "period": "2010",
+          "value": 39.8
+        },
+        {
+          "period": "2011",
+          "value": 39.9
+        },
+        {
+          "period": "2012",
+          "value": 40.5
+        },
+        {
+          "period": "2013",
+          "value": 40.5
+        },
+        {
+          "period": "2014",
+          "value": 41.3
+        },
+        {
+          "period": "2015",
+          "value": 39.6
+        },
+        {
+          "period": "2016",
+          "value": 39.4
+        },
+        {
+          "period": "2017",
+          "value": 37.9
+        },
+        {
+          "period": "2018",
+          "value": 35.6
+        },
+        {
+          "period": "2019",
+          "value": 36.7
+        },
+        {
+          "period": "2020",
+          "value": 37.7
+        },
+        {
+          "period": "2021",
+          "value": 38.6
+        },
+        {
+          "period": "2022",
+          "value": 37.3
+        },
+        {
+          "period": "2023",
+          "value": 38.6
+        },
+        {
+          "period": "2024",
+          "value": 40.4
+        },
+        {
+          "period": "2025",
+          "value": 39.0
+        }
+      ]
+    },
+    {
+      "id": "pobreza-tras-vivienda-menos18-ue27",
+      "title": "Riesgo de pobreza tras restar los gastos de vivienda; menos de 18 años; Unión Europea (27 países)",
+      "unit": "% de la población de esa edad",
+      "source": {
+        "title": "At-risk-of-poverty rate after deducting housing costs by age and sex (ilc_li45)",
+        "publisher": "Eurostat",
+        "url": "https://ec.europa.eu/eurostat/databrowser/view/ilc_li45/default/table?lang=en"
+      },
+      "fetchedAt": "2026-12-22",
+      "confidence": "alta",
+      "naturaleza": "observado",
+      "notes": "Umbral y renta según el nombre del dataset: riesgo de pobreza después de restar los gastos de vivienda de la renta. Los metadatos descargados no describen el cálculo del umbral: comprobarlo antes de publicar. Descargado el 2026-12-22 de https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/ilc_li45?format=JSON&lang=EN&geo=ES&geo=EU27_2020&sex=T&unit=PC&age=TOTAL&age=Y_LT18&age=Y18-64&age=Y_GE65 (copia en data-raw/rt8/eurostat-ilc_li45.json, SHA-256 0b677c1a5b94fecaa61fd6e9d4acdf184e4e5e38d8bb7ffe03d2a710de3a68d0).",
+      "points": [
+        {
+          "period": "2010",
+          "value": 37.1,
+          "notes": "Valor estimado (marca «e» de Eurostat)."
+        },
+        {
+          "period": "2011",
+          "value": 37.0,
+          "notes": "Valor estimado (marca «e» de Eurostat)."
+        },
+        {
+          "period": "2012",
+          "value": 37.1,
+          "notes": "Valor estimado (marca «e» de Eurostat)."
+        },
+        {
+          "period": "2013",
+          "value": 37.1,
+          "notes": "Valor estimado (marca «e» de Eurostat)."
+        },
+        {
+          "period": "2014",
+          "value": 37.4,
+          "notes": "Valor estimado (marca «e» de Eurostat)."
+        },
+        {
+          "period": "2015",
+          "value": 36.6,
+          "notes": "Valor estimado (marca «e» de Eurostat)."
+        },
+        {
+          "period": "2016",
+          "value": 36.3,
+          "notes": "Valor estimado (marca «e» de Eurostat)."
+        },
+        {
+          "period": "2017",
+          "value": 34.5,
+          "notes": "Valor estimado (marca «e» de Eurostat)."
+        },
+        {
+          "period": "2018",
+          "value": 33.7,
+          "notes": "Valor estimado (marca «e» de Eurostat)."
+        },
+        {
+          "period": "2019",
+          "value": 33.2
+        },
+        {
+          "period": "2020",
+          "value": 32.4
+        },
+        {
+          "period": "2021",
+          "value": 33.3
+        },
+        {
+          "period": "2022",
+          "value": 32.8
+        },
+        {
+          "period": "2023",
+          "value": 33.6
+        },
+        {
+          "period": "2024",
+          "value": 33.6
+        },
+        {
+          "period": "2025",
+          "value": 33.2
+        }
+      ]
+    },
+    {
+      "id": "pobreza-tras-vivienda-e18-64-es",
+      "title": "Riesgo de pobreza tras restar los gastos de vivienda; de 18 a 64 años; España",
+      "unit": "% de la población de esa edad",
+      "source": {
+        "title": "At-risk-of-poverty rate after deducting housing costs by age and sex (ilc_li45)",
+        "publisher": "Eurostat",
+        "url": "https://ec.europa.eu/eurostat/databrowser/view/ilc_li45/default/table?lang=en"
+      },
+      "fetchedAt": "2026-12-22",
+      "confidence": "alta",
+      "naturaleza": "observado",
+      "notes": "Umbral y renta según el nombre del dataset: riesgo de pobreza después de restar los gastos de vivienda de la renta. Los metadatos descargados no describen el cálculo del umbral: comprobarlo antes de publicar. Descargado el 2026-12-22 de https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/ilc_li45?format=JSON&lang=EN&geo=ES&geo=EU27_2020&sex=T&unit=PC&age=TOTAL&age=Y_LT18&age=Y18-64&age=Y_GE65 (copia en data-raw/rt8/eurostat-ilc_li45.json, SHA-256 0b677c1a5b94fecaa61fd6e9d4acdf184e4e5e38d8bb7ffe03d2a710de3a68d0).",
+      "points": [
+        {
+          "period": "2004",
+          "value": 22.9
+        },
+        {
+          "period": "2005",
+          "value": 22.9
+        },
+        {
+          "period": "2006",
+          "value": 24.6
+        },
+        {
+          "period": "2007",
+          "value": 26.4
+        },
+        {
+          "period": "2008",
+          "value": 25.9,
+          "notes": "Ruptura de la serie en este año (marca «b» de Eurostat)."
+        },
+        {
+          "period": "2009",
+          "value": 27.0
+        },
+        {
+          "period": "2010",
+          "value": 27.1
+        },
+        {
+          "period": "2011",
+          "value": 29.0
+        },
+        {
+          "period": "2012",
+          "value": 30.9
+        },
+        {
+          "period": "2013",
+          "value": 30.9
+        },
+        {
+          "period": "2014",
+          "value": 32.8
+        },
+        {
+          "period": "2015",
+          "value": 32.1
+        },
+        {
+          "period": "2016",
+          "value": 32.3
+        },
+        {
+          "period": "2017",
+          "value": 30.5
+        },
+        {
+          "period": "2018",
+          "value": 30.2
+        },
+        {
+          "period": "2019",
+          "value": 29.5
+        },
+        {
+          "period": "2020",
+          "value": 28.7
+        },
+        {
+          "period": "2021",
+          "value": 29.6
+        },
+        {
+          "period": "2022",
+          "value": 27.9
+        },
+        {
+          "period": "2023",
+          "value": 28.1
+        },
+        {
+          "period": "2024",
+          "value": 27.6
+        },
+        {
+          "period": "2025",
+          "value": 27.6
+        }
+      ]
+    },
+    {
+      "id": "pobreza-tras-vivienda-e18-64-ue27",
+      "title": "Riesgo de pobreza tras restar los gastos de vivienda; de 18 a 64 años; Unión Europea (27 países)",
+      "unit": "% de la población de esa edad",
+      "source": {
+        "title": "At-risk-of-poverty rate after deducting housing costs by age and sex (ilc_li45)",
+        "publisher": "Eurostat",
+        "url": "https://ec.europa.eu/eurostat/databrowser/view/ilc_li45/default/table?lang=en"
+      },
+      "fetchedAt": "2026-12-22",
+      "confidence": "alta",
+      "naturaleza": "observado",
+      "notes": "Umbral y renta según el nombre del dataset: riesgo de pobreza después de restar los gastos de vivienda de la renta. Los metadatos descargados no describen el cálculo del umbral: comprobarlo antes de publicar. Descargado el 2026-12-22 de https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/ilc_li45?format=JSON&lang=EN&geo=ES&geo=EU27_2020&sex=T&unit=PC&age=TOTAL&age=Y_LT18&age=Y18-64&age=Y_GE65 (copia en data-raw/rt8/eurostat-ilc_li45.json, SHA-256 0b677c1a5b94fecaa61fd6e9d4acdf184e4e5e38d8bb7ffe03d2a710de3a68d0).",
+      "points": [
+        {
+          "period": "2010",
+          "value": 28.6,
+          "notes": "Valor estimado (marca «e» de Eurostat)."
+        },
+        {
+          "period": "2011",
+          "value": 29.4,
+          "notes": "Valor estimado (marca «e» de Eurostat)."
+        },
+        {
+          "period": "2012",
+          "value": 30.1,
+          "notes": "Valor estimado (marca «e» de Eurostat)."
+        },
+        {
+          "period": "2013",
+          "value": 30.6,
+          "notes": "Valor estimado (marca «e» de Eurostat)."
+        },
+        {
+          "period": "2014",
+          "value": 30.7,
+          "notes": "Valor estimado (marca «e» de Eurostat)."
+        },
+        {
+          "period": "2015",
+          "value": 30.6,
+          "notes": "Valor estimado (marca «e» de Eurostat)."
+        },
+        {
+          "period": "2016",
+          "value": 30.2,
+          "notes": "Valor estimado (marca «e» de Eurostat)."
+        },
+        {
+          "period": "2017",
+          "value": 29.2,
+          "notes": "Valor estimado (marca «e» de Eurostat)."
+        },
+        {
+          "period": "2018",
+          "value": 28.6,
+          "notes": "Valor estimado (marca «e» de Eurostat)."
+        },
+        {
+          "period": "2019",
+          "value": 28.1
+        },
+        {
+          "period": "2020",
+          "value": 26.7
+        },
+        {
+          "period": "2021",
+          "value": 27.7
+        },
+        {
+          "period": "2022",
+          "value": 27.3
+        },
+        {
+          "period": "2023",
+          "value": 27.2
+        },
+        {
+          "period": "2024",
+          "value": 26.9
+        },
+        {
+          "period": "2025",
+          "value": 26.7
+        }
+      ]
+    },
+    {
+      "id": "pobreza-tras-vivienda-ge65-es",
+      "title": "Riesgo de pobreza tras restar los gastos de vivienda; 65 años o más; España",
+      "unit": "% de la población de esa edad",
+      "source": {
+        "title": "At-risk-of-poverty rate after deducting housing costs by age and sex (ilc_li45)",
+        "publisher": "Eurostat",
+        "url": "https://ec.europa.eu/eurostat/databrowser/view/ilc_li45/default/table?lang=en"
+      },
+      "fetchedAt": "2026-12-22",
+      "confidence": "alta",
+      "naturaleza": "observado",
+      "notes": "Umbral y renta según el nombre del dataset: riesgo de pobreza después de restar los gastos de vivienda de la renta. Los metadatos descargados no describen el cálculo del umbral: comprobarlo antes de publicar. Descargado el 2026-12-22 de https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/ilc_li45?format=JSON&lang=EN&geo=ES&geo=EU27_2020&sex=T&unit=PC&age=TOTAL&age=Y_LT18&age=Y18-64&age=Y_GE65 (copia en data-raw/rt8/eurostat-ilc_li45.json, SHA-256 0b677c1a5b94fecaa61fd6e9d4acdf184e4e5e38d8bb7ffe03d2a710de3a68d0).",
+      "points": [
+        {
+          "period": "2004",
+          "value": 38.0
+        },
+        {
+          "period": "2005",
+          "value": 38.0
+        },
+        {
+          "period": "2006",
+          "value": 42.1
+        },
+        {
+          "period": "2007",
+          "value": 38.3
+        },
+        {
+          "period": "2008",
+          "value": 33.4,
+          "notes": "Ruptura de la serie en este año (marca «b» de Eurostat)."
+        },
+        {
+          "period": "2009",
+          "value": 31.7
+        },
+        {
+          "period": "2010",
+          "value": 30.3
+        },
+        {
+          "period": "2011",
+          "value": 30.2
+        },
+        {
+          "period": "2012",
+          "value": 26.9
+        },
+        {
+          "period": "2013",
+          "value": 24.9
+        },
+        {
+          "period": "2014",
+          "value": 22.7
+        },
+        {
+          "period": "2015",
+          "value": 23.9
+        },
+        {
+          "period": "2016",
+          "value": 25.0
+        },
+        {
+          "period": "2017",
+          "value": 27.0
+        },
+        {
+          "period": "2018",
+          "value": 28.7
+        },
+        {
+          "period": "2019",
+          "value": 27.1
+        },
+        {
+          "period": "2020",
+          "value": 26.8
+        },
+        {
+          "period": "2021",
+          "value": 26.7
+        },
+        {
+          "period": "2022",
+          "value": 27.5
+        },
+        {
+          "period": "2023",
+          "value": 26.8
+        },
+        {
+          "period": "2024",
+          "value": 24.7
+        },
+        {
+          "period": "2025",
+          "value": 24.1
+        }
+      ]
+    },
+    {
+      "id": "pobreza-tras-vivienda-ge65-ue27",
+      "title": "Riesgo de pobreza tras restar los gastos de vivienda; 65 años o más; Unión Europea (27 países)",
+      "unit": "% de la población de esa edad",
+      "source": {
+        "title": "At-risk-of-poverty rate after deducting housing costs by age and sex (ilc_li45)",
+        "publisher": "Eurostat",
+        "url": "https://ec.europa.eu/eurostat/databrowser/view/ilc_li45/default/table?lang=en"
+      },
+      "fetchedAt": "2026-12-22",
+      "confidence": "alta",
+      "naturaleza": "observado",
+      "notes": "Umbral y renta según el nombre del dataset: riesgo de pobreza después de restar los gastos de vivienda de la renta. Los metadatos descargados no describen el cálculo del umbral: comprobarlo antes de publicar. Descargado el 2026-12-22 de https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/ilc_li45?format=JSON&lang=EN&geo=ES&geo=EU27_2020&sex=T&unit=PC&age=TOTAL&age=Y_LT18&age=Y18-64&age=Y_GE65 (copia en data-raw/rt8/eurostat-ilc_li45.json, SHA-256 0b677c1a5b94fecaa61fd6e9d4acdf184e4e5e38d8bb7ffe03d2a710de3a68d0).",
+      "points": [
+        {
+          "period": "2010",
+          "value": 35.1,
+          "notes": "Valor estimado (marca «e» de Eurostat)."
+        },
+        {
+          "period": "2011",
+          "value": 34.3,
+          "notes": "Valor estimado (marca «e» de Eurostat)."
+        },
+        {
+          "period": "2012",
+          "value": 34.0,
+          "notes": "Valor estimado (marca «e» de Eurostat)."
+        },
+        {
+          "period": "2013",
+          "value": 33.4,
+          "notes": "Valor estimado (marca «e» de Eurostat)."
+        },
+        {
+          "period": "2014",
+          "value": 32.4,
+          "notes": "Valor estimado (marca «e» de Eurostat)."
+        },
+        {
+          "period": "2015",
+          "value": 33.2,
+          "notes": "Valor estimado (marca «e» de Eurostat)."
+        },
+        {
+          "period": "2016",
+          "value": 33.6,
+          "notes": "Valor estimado (marca «e» de Eurostat)."
+        },
+        {
+          "period": "2017",
+          "value": 33.6,
+          "notes": "Valor estimado (marca «e» de Eurostat)."
+        },
+        {
+          "period": "2018",
+          "value": 34.2,
+          "notes": "Valor estimado (marca «e» de Eurostat)."
+        },
+        {
+          "period": "2019",
+          "value": 34.7
+        },
+        {
+          "period": "2020",
+          "value": 33.1
+        },
+        {
+          "period": "2021",
+          "value": 34.8
+        },
+        {
+          "period": "2022",
+          "value": 34.9
+        },
+        {
+          "period": "2023",
+          "value": 34.9
+        },
+        {
+          "period": "2024",
+          "value": 34.0
+        },
+        {
+          "period": "2025",
+          "value": 33.6
+        }
+      ]
+    },
+    {
+      "id": "pobreza-anclada-2008-total-es",
+      "title": "Riesgo de pobreza con umbral anclado en 2008; todas las edades; España",
+      "unit": "% de la población de esa edad",
+      "source": {
+        "title": "At-risk-of-poverty rate anchored at a fixed moment in time (2008) by age and sex (ilc_li22b)",
+        "publisher": "Eurostat",
+        "url": "https://ec.europa.eu/eurostat/databrowser/view/ilc_li22b/default/table?lang=en"
+      },
+      "fetchedAt": "2026-12-22",
+      "confidence": "alta",
+      "naturaleza": "observado",
+      "notes": "Umbral: el 60 % de la mediana de 2008, fijado en ese año (nombre del dataset y filtros «Below 60%», «Median equivalised income»); se compara con la renta de cada año. Descargado el 2026-12-22 de https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/ilc_li22b?format=JSON&lang=EN&geo=ES&geo=EU27_2020&sex=T&age=TOTAL&age=Y_LT18&age=Y18-64&age=Y_GE65 (copia en data-raw/rt8/eurostat-ilc_li22b.json, SHA-256 1e5fccebf77689b0f72115f247c6b52180943b64dd3cb3f2c68f17a56c1b19f0).",
+      "points": [
+        {
+          "period": "2008",
+          "value": 19.8,
+          "notes": "Ruptura de la serie en este año (marca «b» de Eurostat)."
+        },
+        {
+          "period": "2009",
+          "value": 19.7
+        },
+        {
+          "period": "2010",
+          "value": 20.6
+        },
+        {
+          "period": "2011",
+          "value": 23.7
+        },
+        {
+          "period": "2012",
+          "value": 25.9
+        },
+        {
+          "period": "2013",
+          "value": 28.1
+        },
+        {
+          "period": "2014",
+          "value": 30.9
+        },
+        {
+          "period": "2015",
+          "value": 29.9
+        },
+        {
+          "period": "2016",
+          "value": 29.2
+        },
+        {
+          "period": "2017",
+          "value": 26.5
+        },
+        {
+          "period": "2018",
+          "value": 25.5
+        },
+        {
+          "period": "2019",
+          "value": 24.9
+        },
+        {
+          "period": "2020",
+          "value": 21.8
+        },
+        {
+          "period": "2021",
+          "value": 22.8
+        },
+        {
+          "period": "2022",
+          "value": 20.5
+        },
+        {
+          "period": "2023",
+          "value": 20.1
+        },
+        {
+          "period": "2024",
+          "value": 18.7
+        },
+        {
+          "period": "2025",
+          "value": 17.5
+        }
+      ]
+    },
+    {
+      "id": "pobreza-anclada-2008-total-ue27",
+      "title": "Riesgo de pobreza con umbral anclado en 2008; todas las edades; Unión Europea (27 países)",
+      "unit": "% de la población de esa edad",
+      "source": {
+        "title": "At-risk-of-poverty rate anchored at a fixed moment in time (2008) by age and sex (ilc_li22b)",
+        "publisher": "Eurostat",
+        "url": "https://ec.europa.eu/eurostat/databrowser/view/ilc_li22b/default/table?lang=en"
+      },
+      "fetchedAt": "2026-12-22",
+      "confidence": "alta",
+      "naturaleza": "observado",
+      "notes": "Umbral: el 60 % de la mediana de 2008, fijado en ese año (nombre del dataset y filtros «Below 60%», «Median equivalised income»); se compara con la renta de cada año. Descargado el 2026-12-22 de https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/ilc_li22b?format=JSON&lang=EN&geo=ES&geo=EU27_2020&sex=T&age=TOTAL&age=Y_LT18&age=Y18-64&age=Y_GE65 (copia en data-raw/rt8/eurostat-ilc_li22b.json, SHA-256 1e5fccebf77689b0f72115f247c6b52180943b64dd3cb3f2c68f17a56c1b19f0).",
+      "points": [
+        {
+          "period": "2015",
+          "value": 18.5
+        },
+        {
+          "period": "2016",
+          "value": 17.5
+        },
+        {
+          "period": "2017",
+          "value": 15.8
+        },
+        {
+          "period": "2018",
+          "value": 15.1
+        },
+        {
+          "period": "2019",
+          "value": 14.1
+        },
+        {
+          "period": "2020",
+          "value": 12.9
+        },
+        {
+          "period": "2021",
+          "value": 13.0
+        },
+        {
+          "period": "2022",
+          "value": 12.5
+        },
+        {
+          "period": "2023",
+          "value": 12.8
+        },
+        {
+          "period": "2024",
+          "value": 12.8
+        },
+        {
+          "period": "2025",
+          "value": 11.8
+        }
+      ]
+    },
+    {
+      "id": "pobreza-anclada-2008-menos18-es",
+      "title": "Riesgo de pobreza con umbral anclado en 2008; menos de 18 años; España",
+      "unit": "% de la población de esa edad",
+      "source": {
+        "title": "At-risk-of-poverty rate anchored at a fixed moment in time (2008) by age and sex (ilc_li22b)",
+        "publisher": "Eurostat",
+        "url": "https://ec.europa.eu/eurostat/databrowser/view/ilc_li22b/default/table?lang=en"
+      },
+      "fetchedAt": "2026-12-22",
+      "confidence": "alta",
+      "naturaleza": "observado",
+      "notes": "Umbral: el 60 % de la mediana de 2008, fijado en ese año (nombre del dataset y filtros «Below 60%», «Median equivalised income»); se compara con la renta de cada año. Descargado el 2026-12-22 de https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/ilc_li22b?format=JSON&lang=EN&geo=ES&geo=EU27_2020&sex=T&age=TOTAL&age=Y_LT18&age=Y18-64&age=Y_GE65 (copia en data-raw/rt8/eurostat-ilc_li22b.json, SHA-256 1e5fccebf77689b0f72115f247c6b52180943b64dd3cb3f2c68f17a56c1b19f0).",
+      "points": [
+        {
+          "period": "2008",
+          "value": 27.3,
+          "notes": "Ruptura de la serie en este año (marca «b» de Eurostat)."
+        },
+        {
+          "period": "2009",
+          "value": 28.2
+        },
+        {
+          "period": "2010",
+          "value": 29.2
+        },
+        {
+          "period": "2011",
+          "value": 31.3
+        },
+        {
+          "period": "2012",
+          "value": 33.1
+        },
+        {
+          "period": "2013",
+          "value": 35.8
+        },
+        {
+          "period": "2014",
+          "value": 39.3
+        },
+        {
+          "period": "2015",
+          "value": 37.6
+        },
+        {
+          "period": "2016",
+          "value": 36.1
+        },
+        {
+          "period": "2017",
+          "value": 33.0
+        },
+        {
+          "period": "2018",
+          "value": 30.3
+        },
+        {
+          "period": "2019",
+          "value": 31.5
+        },
+        {
+          "period": "2020",
+          "value": 28.2
+        },
+        {
+          "period": "2021",
+          "value": 30.1
+        },
+        {
+          "period": "2022",
+          "value": 27.9
+        },
+        {
+          "period": "2023",
+          "value": 28.7
+        },
+        {
+          "period": "2024",
+          "value": 27.9
+        },
+        {
+          "period": "2025",
+          "value": 26.0
+        }
+      ]
+    },
+    {
+      "id": "pobreza-anclada-2008-menos18-ue27",
+      "title": "Riesgo de pobreza con umbral anclado en 2008; menos de 18 años; Unión Europea (27 países)",
+      "unit": "% de la población de esa edad",
+      "source": {
+        "title": "At-risk-of-poverty rate anchored at a fixed moment in time (2008) by age and sex (ilc_li22b)",
+        "publisher": "Eurostat",
+        "url": "https://ec.europa.eu/eurostat/databrowser/view/ilc_li22b/default/table?lang=en"
+      },
+      "fetchedAt": "2026-12-22",
+      "confidence": "alta",
+      "naturaleza": "observado",
+      "notes": "Umbral: el 60 % de la mediana de 2008, fijado en ese año (nombre del dataset y filtros «Below 60%», «Median equivalised income»); se compara con la renta de cada año. Descargado el 2026-12-22 de https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/ilc_li22b?format=JSON&lang=EN&geo=ES&geo=EU27_2020&sex=T&age=TOTAL&age=Y_LT18&age=Y18-64&age=Y_GE65 (copia en data-raw/rt8/eurostat-ilc_li22b.json, SHA-256 1e5fccebf77689b0f72115f247c6b52180943b64dd3cb3f2c68f17a56c1b19f0).",
+      "points": [
+        {
+          "period": "2015",
+          "value": 22.2
+        },
+        {
+          "period": "2016",
+          "value": 21.1
+        },
+        {
+          "period": "2017",
+          "value": 18.7
+        },
+        {
+          "period": "2018",
+          "value": 17.7
+        },
+        {
+          "period": "2019",
+          "value": 16.0
+        },
+        {
+          "period": "2020",
+          "value": 15.6
+        },
+        {
+          "period": "2021",
+          "value": 15.6
+        },
+        {
+          "period": "2022",
+          "value": 15.0
+        },
+        {
+          "period": "2023",
+          "value": 15.6
+        },
+        {
+          "period": "2024",
+          "value": 15.5
+        },
+        {
+          "period": "2025",
+          "value": 14.4
+        }
+      ]
+    },
+    {
+      "id": "pobreza-anclada-2008-e18-64-es",
+      "title": "Riesgo de pobreza con umbral anclado en 2008; de 18 a 64 años; España",
+      "unit": "% de la población de esa edad",
+      "source": {
+        "title": "At-risk-of-poverty rate anchored at a fixed moment in time (2008) by age and sex (ilc_li22b)",
+        "publisher": "Eurostat",
+        "url": "https://ec.europa.eu/eurostat/databrowser/view/ilc_li22b/default/table?lang=en"
+      },
+      "fetchedAt": "2026-12-22",
+      "confidence": "alta",
+      "naturaleza": "observado",
+      "notes": "Umbral: el 60 % de la mediana de 2008, fijado en ese año (nombre del dataset y filtros «Below 60%», «Median equivalised income»); se compara con la renta de cada año. Descargado el 2026-12-22 de https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/ilc_li22b?format=JSON&lang=EN&geo=ES&geo=EU27_2020&sex=T&age=TOTAL&age=Y_LT18&age=Y18-64&age=Y_GE65 (copia en data-raw/rt8/eurostat-ilc_li22b.json, SHA-256 1e5fccebf77689b0f72115f247c6b52180943b64dd3cb3f2c68f17a56c1b19f0).",
+      "points": [
+        {
+          "period": "2008",
+          "value": 16.5,
+          "notes": "Ruptura de la serie en este año (marca «b» de Eurostat)."
+        },
+        {
+          "period": "2009",
+          "value": 16.5
+        },
+        {
+          "period": "2010",
+          "value": 18.0
+        },
+        {
+          "period": "2011",
+          "value": 21.5
+        },
+        {
+          "period": "2012",
+          "value": 24.7
+        },
+        {
+          "period": "2013",
+          "value": 27.3
+        },
+        {
+          "period": "2014",
+          "value": 30.5
+        },
+        {
+          "period": "2015",
+          "value": 29.5
+        },
+        {
+          "period": "2016",
+          "value": 29.0
+        },
+        {
+          "period": "2017",
+          "value": 25.9
+        },
+        {
+          "period": "2018",
+          "value": 24.9
+        },
+        {
+          "period": "2019",
+          "value": 23.8
+        },
+        {
+          "period": "2020",
+          "value": 20.6
+        },
+        {
+          "period": "2021",
+          "value": 21.9
+        },
+        {
+          "period": "2022",
+          "value": 19.0
+        },
+        {
+          "period": "2023",
+          "value": 18.3
+        },
+        {
+          "period": "2024",
+          "value": 17.2
+        },
+        {
+          "period": "2025",
+          "value": 16.4
+        }
+      ]
+    },
+    {
+      "id": "pobreza-anclada-2008-e18-64-ue27",
+      "title": "Riesgo de pobreza con umbral anclado en 2008; de 18 a 64 años; Unión Europea (27 países)",
+      "unit": "% de la población de esa edad",
+      "source": {
+        "title": "At-risk-of-poverty rate anchored at a fixed moment in time (2008) by age and sex (ilc_li22b)",
+        "publisher": "Eurostat",
+        "url": "https://ec.europa.eu/eurostat/databrowser/view/ilc_li22b/default/table?lang=en"
+      },
+      "fetchedAt": "2026-12-22",
+      "confidence": "alta",
+      "naturaleza": "observado",
+      "notes": "Umbral: el 60 % de la mediana de 2008, fijado en ese año (nombre del dataset y filtros «Below 60%», «Median equivalised income»); se compara con la renta de cada año. Descargado el 2026-12-22 de https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/ilc_li22b?format=JSON&lang=EN&geo=ES&geo=EU27_2020&sex=T&age=TOTAL&age=Y_LT18&age=Y18-64&age=Y_GE65 (copia en data-raw/rt8/eurostat-ilc_li22b.json, SHA-256 1e5fccebf77689b0f72115f247c6b52180943b64dd3cb3f2c68f17a56c1b19f0).",
+      "points": [
+        {
+          "period": "2015",
+          "value": 18.3
+        },
+        {
+          "period": "2016",
+          "value": 17.3
+        },
+        {
+          "period": "2017",
+          "value": 15.7
+        },
+        {
+          "period": "2018",
+          "value": 14.9
+        },
+        {
+          "period": "2019",
+          "value": 14.1
+        },
+        {
+          "period": "2020",
+          "value": 12.6
+        },
+        {
+          "period": "2021",
+          "value": 12.8
+        },
+        {
+          "period": "2022",
+          "value": 12.0
+        },
+        {
+          "period": "2023",
+          "value": 12.2
+        },
+        {
+          "period": "2024",
+          "value": 12.3
+        },
+        {
+          "period": "2025",
+          "value": 11.5
+        }
+      ]
+    },
+    {
+      "id": "pobreza-anclada-2008-ge65-es",
+      "title": "Riesgo de pobreza con umbral anclado en 2008; 65 años o más; España",
+      "unit": "% de la población de esa edad",
+      "source": {
+        "title": "At-risk-of-poverty rate anchored at a fixed moment in time (2008) by age and sex (ilc_li22b)",
+        "publisher": "Eurostat",
+        "url": "https://ec.europa.eu/eurostat/databrowser/view/ilc_li22b/default/table?lang=en"
+      },
+      "fetchedAt": "2026-12-22",
+      "confidence": "alta",
+      "naturaleza": "observado",
+      "notes": "Umbral: el 60 % de la mediana de 2008, fijado en ese año (nombre del dataset y filtros «Below 60%», «Median equivalised income»); se compara con la renta de cada año. Descargado el 2026-12-22 de https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/ilc_li22b?format=JSON&lang=EN&geo=ES&geo=EU27_2020&sex=T&age=TOTAL&age=Y_LT18&age=Y18-64&age=Y_GE65 (copia en data-raw/rt8/eurostat-ilc_li22b.json, SHA-256 1e5fccebf77689b0f72115f247c6b52180943b64dd3cb3f2c68f17a56c1b19f0).",
+      "points": [
+        {
+          "period": "2008",
+          "value": 25.5,
+          "notes": "Ruptura de la serie en este año (marca «b» de Eurostat)."
+        },
+        {
+          "period": "2009",
+          "value": 23.2
+        },
+        {
+          "period": "2010",
+          "value": 21.4
+        },
+        {
+          "period": "2011",
+          "value": 23.9
+        },
+        {
+          "period": "2012",
+          "value": 22.8
+        },
+        {
+          "period": "2013",
+          "value": 23.0
+        },
+        {
+          "period": "2014",
+          "value": 23.6
+        },
+        {
+          "period": "2015",
+          "value": 23.5
+        },
+        {
+          "period": "2016",
+          "value": 22.9
+        },
+        {
+          "period": "2017",
+          "value": 22.3
+        },
+        {
+          "period": "2018",
+          "value": 23.4
+        },
+        {
+          "period": "2019",
+          "value": 22.0
+        },
+        {
+          "period": "2020",
+          "value": 19.6
+        },
+        {
+          "period": "2021",
+          "value": 19.2
+        },
+        {
+          "period": "2022",
+          "value": 18.7
+        },
+        {
+          "period": "2023",
+          "value": 18.2
+        },
+        {
+          "period": "2024",
+          "value": 15.9
+        },
+        {
+          "period": "2025",
+          "value": 14.2
+        }
+      ]
+    },
+    {
+      "id": "pobreza-anclada-2008-ge65-ue27",
+      "title": "Riesgo de pobreza con umbral anclado en 2008; 65 años o más; Unión Europea (27 países)",
+      "unit": "% de la población de esa edad",
+      "source": {
+        "title": "At-risk-of-poverty rate anchored at a fixed moment in time (2008) by age and sex (ilc_li22b)",
+        "publisher": "Eurostat",
+        "url": "https://ec.europa.eu/eurostat/databrowser/view/ilc_li22b/default/table?lang=en"
+      },
+      "fetchedAt": "2026-12-22",
+      "confidence": "alta",
+      "naturaleza": "observado",
+      "notes": "Umbral: el 60 % de la mediana de 2008, fijado en ese año (nombre del dataset y filtros «Below 60%», «Median equivalised income»); se compara con la renta de cada año. Descargado el 2026-12-22 de https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/ilc_li22b?format=JSON&lang=EN&geo=ES&geo=EU27_2020&sex=T&age=TOTAL&age=Y_LT18&age=Y18-64&age=Y_GE65 (copia en data-raw/rt8/eurostat-ilc_li22b.json, SHA-256 1e5fccebf77689b0f72115f247c6b52180943b64dd3cb3f2c68f17a56c1b19f0).",
+      "points": [
+        {
+          "period": "2015",
+          "value": 15.3
+        },
+        {
+          "period": "2016",
+          "value": 14.4
+        },
+        {
+          "period": "2017",
+          "value": 13.2
+        },
+        {
+          "period": "2018",
+          "value": 13.0
+        },
+        {
+          "period": "2019",
+          "value": 12.6
+        },
+        {
+          "period": "2020",
+          "value": 11.3
+        },
+        {
+          "period": "2021",
+          "value": 11.4
+        },
+        {
+          "period": "2022",
+          "value": 11.5
+        },
+        {
+          "period": "2023",
+          "value": 12.1
+        },
+        {
+          "period": "2024",
+          "value": 12.1
+        },
+        {
+          "period": "2025",
+          "value": 10.7
+        }
+      ]
+    },
+    {
+      "id": "pobreza-anclada-2019-total-es",
+      "title": "Riesgo de pobreza con umbral anclado en 2019; todas las edades; España",
+      "unit": "% de la población de esa edad",
+      "source": {
+        "title": "At-risk-of-poverty rate anchored at a fixed moment in time (2019) by age and sex (ilc_li22)",
+        "publisher": "Eurostat",
+        "url": "https://ec.europa.eu/eurostat/databrowser/view/ilc_li22/default/table?lang=en"
+      },
+      "fetchedAt": "2026-12-22",
+      "confidence": "alta",
+      "naturaleza": "observado",
+      "notes": "Umbral: el 60 % de la mediana de 2019, fijado en ese año (nombre del dataset y filtros «Below 60%», «Median equivalised income»); se compara con la renta de cada año. Descargado el 2026-12-22 de https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/ilc_li22?format=JSON&lang=EN&geo=ES&geo=EU27_2020&sex=T&age=TOTAL&age=Y_LT18&age=Y18-64&age=Y_GE65 (copia en data-raw/rt8/eurostat-ilc_li22.json, SHA-256 ac8a253c09a0ee1348804862baa0c1f7b89490b20123088cd2e03ff6e341ba8a).",
+      "points": [
+        {
+          "period": "2019",
+          "value": 20.7
+        },
+        {
+          "period": "2020",
+          "value": 18.5
+        },
+        {
+          "period": "2021",
+          "value": 19.3
+        },
+        {
+          "period": "2022",
+          "value": 17.1
+        },
+        {
+          "period": "2023",
+          "value": 16.5
+        },
+        {
+          "period": "2024",
+          "value": 15.5
+        },
+        {
+          "period": "2025",
+          "value": 14.2
+        }
+      ]
+    },
+    {
+      "id": "pobreza-anclada-2019-total-ue27",
+      "title": "Riesgo de pobreza con umbral anclado en 2019; todas las edades; Unión Europea (27 países)",
+      "unit": "% de la población de esa edad",
+      "source": {
+        "title": "At-risk-of-poverty rate anchored at a fixed moment in time (2019) by age and sex (ilc_li22)",
+        "publisher": "Eurostat",
+        "url": "https://ec.europa.eu/eurostat/databrowser/view/ilc_li22/default/table?lang=en"
+      },
+      "fetchedAt": "2026-12-22",
+      "confidence": "alta",
+      "naturaleza": "observado",
+      "notes": "Umbral: el 60 % de la mediana de 2019, fijado en ese año (nombre del dataset y filtros «Below 60%», «Median equivalised income»); se compara con la renta de cada año. Descargado el 2026-12-22 de https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/ilc_li22?format=JSON&lang=EN&geo=ES&geo=EU27_2020&sex=T&age=TOTAL&age=Y_LT18&age=Y18-64&age=Y_GE65 (copia en data-raw/rt8/eurostat-ilc_li22.json, SHA-256 ac8a253c09a0ee1348804862baa0c1f7b89490b20123088cd2e03ff6e341ba8a).",
+      "points": [
+        {
+          "period": "2019",
+          "value": 16.5
+        },
+        {
+          "period": "2020",
+          "value": 14.9
+        },
+        {
+          "period": "2021",
+          "value": 14.6
+        },
+        {
+          "period": "2022",
+          "value": 13.8
+        },
+        {
+          "period": "2023",
+          "value": 14.3
+        },
+        {
+          "period": "2024",
+          "value": 14.1
+        },
+        {
+          "period": "2025",
+          "value": 12.9
+        }
+      ]
+    },
+    {
+      "id": "pobreza-anclada-2019-menos18-es",
+      "title": "Riesgo de pobreza con umbral anclado en 2019; menos de 18 años; España",
+      "unit": "% de la población de esa edad",
+      "source": {
+        "title": "At-risk-of-poverty rate anchored at a fixed moment in time (2019) by age and sex (ilc_li22)",
+        "publisher": "Eurostat",
+        "url": "https://ec.europa.eu/eurostat/databrowser/view/ilc_li22/default/table?lang=en"
+      },
+      "fetchedAt": "2026-12-22",
+      "confidence": "alta",
+      "naturaleza": "observado",
+      "notes": "Umbral: el 60 % de la mediana de 2019, fijado en ese año (nombre del dataset y filtros «Below 60%», «Median equivalised income»); se compara con la renta de cada año. Descargado el 2026-12-22 de https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/ilc_li22?format=JSON&lang=EN&geo=ES&geo=EU27_2020&sex=T&age=TOTAL&age=Y_LT18&age=Y18-64&age=Y_GE65 (copia en data-raw/rt8/eurostat-ilc_li22.json, SHA-256 ac8a253c09a0ee1348804862baa0c1f7b89490b20123088cd2e03ff6e341ba8a).",
+      "points": [
+        {
+          "period": "2019",
+          "value": 27.4
+        },
+        {
+          "period": "2020",
+          "value": 24.9
+        },
+        {
+          "period": "2021",
+          "value": 26.0
+        },
+        {
+          "period": "2022",
+          "value": 24.3
+        },
+        {
+          "period": "2023",
+          "value": 24.6
+        },
+        {
+          "period": "2024",
+          "value": 23.9
+        },
+        {
+          "period": "2025",
+          "value": 21.5
+        }
+      ]
+    },
+    {
+      "id": "pobreza-anclada-2019-menos18-ue27",
+      "title": "Riesgo de pobreza con umbral anclado en 2019; menos de 18 años; Unión Europea (27 países)",
+      "unit": "% de la población de esa edad",
+      "source": {
+        "title": "At-risk-of-poverty rate anchored at a fixed moment in time (2019) by age and sex (ilc_li22)",
+        "publisher": "Eurostat",
+        "url": "https://ec.europa.eu/eurostat/databrowser/view/ilc_li22/default/table?lang=en"
+      },
+      "fetchedAt": "2026-12-22",
+      "confidence": "alta",
+      "naturaleza": "observado",
+      "notes": "Umbral: el 60 % de la mediana de 2019, fijado en ese año (nombre del dataset y filtros «Below 60%», «Median equivalised income»); se compara con la renta de cada año. Descargado el 2026-12-22 de https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/ilc_li22?format=JSON&lang=EN&geo=ES&geo=EU27_2020&sex=T&age=TOTAL&age=Y_LT18&age=Y18-64&age=Y_GE65 (copia en data-raw/rt8/eurostat-ilc_li22.json, SHA-256 ac8a253c09a0ee1348804862baa0c1f7b89490b20123088cd2e03ff6e341ba8a).",
+      "points": [
+        {
+          "period": "2019",
+          "value": 18.7
+        },
+        {
+          "period": "2020",
+          "value": 17.7
+        },
+        {
+          "period": "2021",
+          "value": 17.2
+        },
+        {
+          "period": "2022",
+          "value": 16.6
+        },
+        {
+          "period": "2023",
+          "value": 17.6
+        },
+        {
+          "period": "2024",
+          "value": 17.1
+        },
+        {
+          "period": "2025",
+          "value": 15.7
+        }
+      ]
+    },
+    {
+      "id": "pobreza-anclada-2019-e18-64-es",
+      "title": "Riesgo de pobreza con umbral anclado en 2019; de 18 a 64 años; España",
+      "unit": "% de la población de esa edad",
+      "source": {
+        "title": "At-risk-of-poverty rate anchored at a fixed moment in time (2019) by age and sex (ilc_li22)",
+        "publisher": "Eurostat",
+        "url": "https://ec.europa.eu/eurostat/databrowser/view/ilc_li22/default/table?lang=en"
+      },
+      "fetchedAt": "2026-12-22",
+      "confidence": "alta",
+      "naturaleza": "observado",
+      "notes": "Umbral: el 60 % de la mediana de 2019, fijado en ese año (nombre del dataset y filtros «Below 60%», «Median equivalised income»); se compara con la renta de cada año. Descargado el 2026-12-22 de https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/ilc_li22?format=JSON&lang=EN&geo=ES&geo=EU27_2020&sex=T&age=TOTAL&age=Y_LT18&age=Y18-64&age=Y_GE65 (copia en data-raw/rt8/eurostat-ilc_li22.json, SHA-256 ac8a253c09a0ee1348804862baa0c1f7b89490b20123088cd2e03ff6e341ba8a).",
+      "points": [
+        {
+          "period": "2019",
+          "value": 20.6
+        },
+        {
+          "period": "2020",
+          "value": 17.9
+        },
+        {
+          "period": "2021",
+          "value": 19.0
+        },
+        {
+          "period": "2022",
+          "value": 16.2
+        },
+        {
+          "period": "2023",
+          "value": 15.1
+        },
+        {
+          "period": "2024",
+          "value": 14.5
+        },
+        {
+          "period": "2025",
+          "value": 13.5
+        }
+      ]
+    },
+    {
+      "id": "pobreza-anclada-2019-e18-64-ue27",
+      "title": "Riesgo de pobreza con umbral anclado en 2019; de 18 a 64 años; Unión Europea (27 países)",
+      "unit": "% de la población de esa edad",
+      "source": {
+        "title": "At-risk-of-poverty rate anchored at a fixed moment in time (2019) by age and sex (ilc_li22)",
+        "publisher": "Eurostat",
+        "url": "https://ec.europa.eu/eurostat/databrowser/view/ilc_li22/default/table?lang=en"
+      },
+      "fetchedAt": "2026-12-22",
+      "confidence": "alta",
+      "naturaleza": "observado",
+      "notes": "Umbral: el 60 % de la mediana de 2019, fijado en ese año (nombre del dataset y filtros «Below 60%», «Median equivalised income»); se compara con la renta de cada año. Descargado el 2026-12-22 de https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/ilc_li22?format=JSON&lang=EN&geo=ES&geo=EU27_2020&sex=T&age=TOTAL&age=Y_LT18&age=Y18-64&age=Y_GE65 (copia en data-raw/rt8/eurostat-ilc_li22.json, SHA-256 ac8a253c09a0ee1348804862baa0c1f7b89490b20123088cd2e03ff6e341ba8a).",
+      "points": [
+        {
+          "period": "2019",
+          "value": 16.1
+        },
+        {
+          "period": "2020",
+          "value": 14.3
+        },
+        {
+          "period": "2021",
+          "value": 14.1
+        },
+        {
+          "period": "2022",
+          "value": 13.1
+        },
+        {
+          "period": "2023",
+          "value": 13.4
+        },
+        {
+          "period": "2024",
+          "value": 13.3
+        },
+        {
+          "period": "2025",
+          "value": 12.4
+        }
+      ]
+    },
+    {
+      "id": "pobreza-anclada-2019-ge65-es",
+      "title": "Riesgo de pobreza con umbral anclado en 2019; 65 años o más; España",
+      "unit": "% de la población de esa edad",
+      "source": {
+        "title": "At-risk-of-poverty rate anchored at a fixed moment in time (2019) by age and sex (ilc_li22)",
+        "publisher": "Eurostat",
+        "url": "https://ec.europa.eu/eurostat/databrowser/view/ilc_li22/default/table?lang=en"
+      },
+      "fetchedAt": "2026-12-22",
+      "confidence": "alta",
+      "naturaleza": "observado",
+      "notes": "Umbral: el 60 % de la mediana de 2019, fijado en ese año (nombre del dataset y filtros «Below 60%», «Median equivalised income»); se compara con la renta de cada año. Descargado el 2026-12-22 de https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/ilc_li22?format=JSON&lang=EN&geo=ES&geo=EU27_2020&sex=T&age=TOTAL&age=Y_LT18&age=Y18-64&age=Y_GE65 (copia en data-raw/rt8/eurostat-ilc_li22.json, SHA-256 ac8a253c09a0ee1348804862baa0c1f7b89490b20123088cd2e03ff6e341ba8a).",
+      "points": [
+        {
+          "period": "2019",
+          "value": 14.5
+        },
+        {
+          "period": "2020",
+          "value": 14.7
+        },
+        {
+          "period": "2021",
+          "value": 14.0
+        },
+        {
+          "period": "2022",
+          "value": 13.9
+        },
+        {
+          "period": "2023",
+          "value": 13.8
+        },
+        {
+          "period": "2024",
+          "value": 11.7
+        },
+        {
+          "period": "2025",
+          "value": 10.7
+        }
+      ]
+    },
+    {
+      "id": "pobreza-anclada-2019-ge65-ue27",
+      "title": "Riesgo de pobreza con umbral anclado en 2019; 65 años o más; Unión Europea (27 países)",
+      "unit": "% de la población de esa edad",
+      "source": {
+        "title": "At-risk-of-poverty rate anchored at a fixed moment in time (2019) by age and sex (ilc_li22)",
+        "publisher": "Eurostat",
+        "url": "https://ec.europa.eu/eurostat/databrowser/view/ilc_li22/default/table?lang=en"
+      },
+      "fetchedAt": "2026-12-22",
+      "confidence": "alta",
+      "naturaleza": "observado",
+      "notes": "Umbral: el 60 % de la mediana de 2019, fijado en ese año (nombre del dataset y filtros «Below 60%», «Median equivalised income»); se compara con la renta de cada año. Descargado el 2026-12-22 de https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/ilc_li22?format=JSON&lang=EN&geo=ES&geo=EU27_2020&sex=T&age=TOTAL&age=Y_LT18&age=Y18-64&age=Y_GE65 (copia en data-raw/rt8/eurostat-ilc_li22.json, SHA-256 ac8a253c09a0ee1348804862baa0c1f7b89490b20123088cd2e03ff6e341ba8a).",
+      "points": [
+        {
+          "period": "2019",
+          "value": 16.0
+        },
+        {
+          "period": "2020",
+          "value": 14.3
+        },
+        {
+          "period": "2021",
+          "value": 13.8
+        },
+        {
+          "period": "2022",
+          "value": 13.6
+        },
+        {
+          "period": "2023",
+          "value": 14.1
+        },
+        {
+          "period": "2024",
+          "value": 13.8
+        },
+        {
+          "period": "2025",
+          "value": 11.9
+        }
+      ]
+    }
+  ]
+}
