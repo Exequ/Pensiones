@@ -53,10 +53,7 @@ function respuesta(f: FormularioTuPension) {
 function linea(f: FormularioTuPension): string {
   const r = respuesta(f);
   const { container } = render(
-    <InterpretacionesAplicadas
-      lecturas={r.lecturas}
-      {...(f.modalidad ? { modalidad: f.modalidad } : {})}
-    />,
+    <InterpretacionesAplicadas lecturas={r.lecturas} modalidad={f.modalidad} />,
   );
   return container.textContent;
 }
