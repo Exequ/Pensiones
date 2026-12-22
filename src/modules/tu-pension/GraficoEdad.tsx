@@ -1,11 +1,33 @@
 import type { LecturaGrafico } from '../../components/lecturaGrafico';
-import { formatearEuros } from '../../engine/formato';
+import { formatearDuracion, formatearEuros } from '../../engine/formato';
 import * as Plot from '@observablehq/plot';
 import { useMemo } from 'react';
 import { Chart } from '../../components/Chart';
 import { token } from '../../components/estiloGrafico';
 import type { FilaCurva, PuntoGrafico } from './modalidad-presentador';
 import { TEXTOS_MODALIDAD } from './textos-modalidad';
+
+/** Pasos del eje de edades (años) y ancho (px) de su marca más larga: «64 años y 6 meses», «64 años». */
+const PASOS_EDAD = [
+  { paso: 0.5, anchoMarca: 128 },
+  { paso: 1, anchoMarca: 64 },
+  { paso: 2, anchoMarca: 64 },
+  { paso: 5, anchoMarca: 64 },
+];
+
+/** Edades del eje, a medios años, años o más, sin pasar de las que caben. */
+function marcasDeEdad(desde: number, hasta: number, anchoPx: number): number[] {
+  for (const { paso, anchoMarca } of PASOS_EDAD) {
+    const primera = Math.ceil(desde / paso) * paso;
+    const cuantas = Math.floor((hasta - primera) / paso) + 1;
+    if (
+      cuantas > 0 &&
+      (cuantas === 1 || (paso * anchoPx) / Math.max(paso, hasta - desde) >= anchoMarca)
+    )
+      return Array.from({ length: cuantas }, (_, i) => primera + i * paso);
+  }
+  return [desde];
+}
 
 interface GraficoEdadProps {
   puntos: readonly PuntoGrafico[];
@@ -25,13 +47,16 @@ export function GraficoEdad({ puntos, filas }: GraficoEdadProps) {
     const dominio: [number, number] = [Math.max(0, minimo - holgura), maximo + holgura];
     const elegido = puntos.filter((p) => p.elegido);
     const ordinaria = puntos.filter((p) => p.ordinaria && !p.elegido);
+    const edades = puntos.map((p) => p.anios);
+    const [desde, hasta] = [Math.min(...edades), Math.max(...edades)];
     return ({ ancho }: { ancho: number }): Plot.PlotOptions => ({
       marginLeft: ancho < 480 ? 56 : 68,
-      marginRight: 24,
+      marginRight: 40,
       x: {
         label: TEXTOS_MODALIDAD.graficoEjeX,
-        tickFormat: (d: number) => String(Math.round(d)),
-        ticks: ancho < 520 ? 5 : 8,
+        // «64 años» o «64 años y 6 meses»: una marca por medio año si caben; si no, por años enteros.
+        tickFormat: (d: number) => formatearDuracion(Math.round(d * 12)),
+        ticks: marcasDeEdad(desde, hasta, ancho - 108),
         line: true,
       },
       y: { label: TEXTOS_MODALIDAD.graficoEjeY, domain: dominio, grid: true, ticks: 5, nice: true },

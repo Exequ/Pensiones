@@ -25,7 +25,11 @@ import { TRAZO_ILUSTRATIVO, TRAZO_OBSERVADO, TRAZO_REGLA } from './grafico-trazo
 /** Fracción del alto del trazado que ocupa el rótulo del periodo. */
 const ALTURA_ROTULO = 0.12;
 /** Ancho (px) que necesita el rótulo de lo anterior a la proyección para caber en su tramo. */
-const ANCHO_ROTULO_PASADO = 130;
+const ANCHO_ROTULO_PASADO: Readonly<Record<TipoDato, number>> = {
+  observado: 104,
+  calculo: 122,
+  proyeccion: 104,
+};
 const CLAVE_EXTRA = 'definicion';
 
 interface GraficoProyeccionProps {
@@ -278,7 +282,7 @@ export function GraficoProyeccion({
           ? []
           : [
               rotuloPeriodo(rotuloInicio, 'start'),
-              ...(hayPasado && anchoPasado > ANCHO_ROTULO_PASADO
+              ...(hayPasado && anchoPasado > ANCHO_ROTULO_PASADO[tipoPasado]
                 ? [rotuloPeriodo(ETIQUETA_TIPO[tipoPasado], 'end')]
                 : []),
             ];

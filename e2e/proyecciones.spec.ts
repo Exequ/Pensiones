@@ -17,8 +17,11 @@ const RUTA = '/proyecciones';
 async function trazos(page: Page, parte: string): Promise<string> {
   const figura = page.locator('figure.grafico', { hasText: parte }).first();
   return figura
-    .locator('svg path')
-    .evaluateAll((nodos) => nodos.map((n) => n.getAttribute('d') ?? '').join('|'));
+    .locator('.grafico-lienzo svg[role="img"]')
+    .locator('path, rect')
+    .evaluateAll((nodos) =>
+      nodos.map((n) => n.getAttribute('d') ?? n.getAttribute('width') ?? '').join('|'),
+    );
 }
 
 test.describe('página «Proyecciones»', () => {

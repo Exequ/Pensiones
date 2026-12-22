@@ -108,7 +108,7 @@ export function etiquetasAlLado(
     ...etiquetas.map((e) => e.valor.length),
   );
   return {
-    margen: Math.ceil(largo * ANCHO_CARACTER) + SEPARACION_ETIQUETA + 4,
+    margen: Math.ceil(largo * ANCHO_CARACTER) + SEPARACION_ETIQUETA + 12,
     etiquetas: etiquetas.map((e, i) => ({
       lineas: lineas[i] ?? [e.nombre],
       valor: e.valor,

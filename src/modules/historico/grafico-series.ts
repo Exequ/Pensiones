@@ -62,6 +62,41 @@ export function ticksAnuales(
   return marcas;
 }
 
+/** Meses de una duración escrita: «1 año y 6 meses» → 18; `null` si el texto no es una duración. */
+function mesesDe(texto: string): number | null {
+  const m = /^(?:(\d+) años?)?(?: y )?(?:(\d+) mes(?:es)?)?$/.exec(texto);
+  if (m === null || (m[1] === undefined && m[2] === undefined)) return null;
+  return Number(m[1] ?? 0) * 12 + Number(m[2] ?? 0);
+}
+
+/** Pasos (en meses) de un eje de duraciones, del más fino al más amplio. */
+const PASOS_MESES = [6, 12, 24, 60, 120];
+const ANCHO_CARACTER_EJE = 7.2;
+const SEPARACION_MARCAS = 12;
+
+/**
+ * Posiciones con marca en un eje de textos. Si son duraciones, en años enteros o medios, más la primera
+ * y la última; si no, cada tantas como quepan. Ninguna etiqueta toca a la siguiente.
+ */
+export function marcasDeTextos(etiquetas: readonly string[], anchoPx: number, maximo: number) {
+  const ultima = etiquetas.length - 1;
+  const meses = etiquetas.map(mesesDe);
+  if (ultima < 1 || meses.includes(null)) return ticksAnuales(0, ultima, maximo, anchoPx);
+  const medio = (i: number) => ((etiquetas[i]?.length ?? 0) * ANCHO_CARACTER_EJE) / 2;
+  const caben = (a: number, b: number) =>
+    ((b - a) / ultima) * anchoPx >= medio(a) + medio(b) + SEPARACION_MARCAS;
+  for (const paso of PASOS_MESES) {
+    const marcas = etiquetas.flatMap((_, i) => ((meses[i] ?? 0) % paso === 0 ? [i] : []));
+    if (!marcas.every((m, i) => i === 0 || caben(marcas[i - 1] ?? 0, m))) continue;
+    return [
+      0,
+      ...marcas.filter((m) => m > 0 && m < ultima && caben(0, m) && caben(m, ultima)),
+      ultima,
+    ];
+  }
+  return [0, ultima];
+}
+
 /** Fracción del rango que se añade bajo el valor más bajo cuando es negativo. */
 const MARGEN_INFERIOR = 0.04;
 

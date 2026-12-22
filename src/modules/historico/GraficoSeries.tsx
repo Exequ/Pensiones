@@ -15,11 +15,15 @@ import {
   TRAZO_ANOTACION,
   TRAZO_PROYECTADO,
   TRAZOS,
+  ANCHO_CARACTER_ETIQUETA,
+  marcasDeTextos,
   ticksAnuales,
 } from './grafico-series';
 import {
   enUnidadDelEje,
   marcasDeHitos,
+  MARGEN_INFERIOR,
+  MARGEN_SUPERIOR,
   puntoFinal,
   rotularSeries,
   type HitoGrafico,
@@ -218,7 +222,8 @@ export function GraficoSeries({
     // Último valor junto al nombre: solo con eje de años. Si la serie acaba antes, con su año.
     const rotulos = series.map((s, i) => {
       const ultimo = s.puntos.at(-1);
-      const sinValor = ultimo === undefined || etiquetasX !== undefined;
+      const sinValor = ultimo === undefined || (etiquetasX !== undefined && tipo === 'lineas');
+      const posicion = etiquetasX?.[ultimo?.anio ?? 0] ?? String(ultimo?.anio);
       const acumulado =
         tipo === 'barras-apiladas'
           ? series
@@ -229,7 +234,7 @@ export function GraficoSeries({
         nombre: s.etiqueta,
         ultimo: sinValor
           ? ''
-          : `${leer(ultimo.valor)}${ultimo.anio === ultimoAnio && tipo !== 'barras-agrupadas' ? '' : ` (${String(ultimo.anio)})`}`,
+          : `${leer(ultimo.valor)}${ultimo.anio === ultimoAnio && tipo !== 'barras-agrupadas' && etiquetasX === undefined ? '' : ` (${posicion})`}`,
         altura: acumulado + (ultimo?.valor ?? 0) / (tipo === 'barras-apiladas' ? 2 : 1),
         color: s.color,
         glifo: tipo === 'lineas' ? (GLIFOS_LINEA[i] ?? '━') : '■',
@@ -295,12 +300,18 @@ export function GraficoSeries({
             type: 'linear',
             label: null,
             domain: [minimo, maximo],
-            ticks: ticksAnuales(
-              minimo,
-              maximo,
-              estrecho ? 4 : 8,
-              ancho - margenIzquierdo - margenDerecho,
-            ),
+            ticks: etiquetasX
+              ? marcasDeTextos(
+                  etiquetasX,
+                  ancho - margenIzquierdo - margenDerecho,
+                  estrecho ? 4 : 8,
+                )
+              : ticksAnuales(
+                  minimo,
+                  maximo,
+                  estrecho ? 4 : 8,
+                  ancho - margenIzquierdo - margenDerecho,
+                ),
             tickFormat: (d: number) => etiquetasX?.[d] ?? String(d),
             line: true,
           },
@@ -384,14 +395,35 @@ export function GraficoSeries({
                       fraccion * anchoTrazado - DESPLAZAMIENTO_ETIQUETA - 2,
                       (1 - fraccion) * anchoTrazado + margenLibre - DESPLAZAMIENTO_ETIQUETA - 2,
                     );
+                    // Va abajo, salvo que tape una línea y arriba haya sitio.
+                    const largo =
+                      (Math.max(...lineas.map((l) => l.length)) * ANCHO_CARACTER_ETIQUETA +
+                        DESPLAZAMIENTO_ETIQUETA) /
+                      Math.max(1, anchoTrazado);
+                    const alturaRotulo =
+                      (lineas.length * ALTO_ETIQUETA + 10) /
+                      (altoGrafico - MARGEN_SUPERIOR - MARGEN_INFERIOR);
+                    const alturas = series
+                      .flatMap((s) => s.puntos)
+                      .filter((p) => {
+                        const d =
+                          ((p.anio - r.anio + 0.5) / Math.max(1, maximo - minimo)) *
+                          (lado === 'izquierda' ? -1 : 1);
+                        return d > -0.02 && d < largo + 0.02;
+                      })
+                      .map((p) => (p.valor - dominioY[0]) / (dominioY[1] - dominioY[0]));
+                    const arriba =
+                      margenEtiquetas !== null &&
+                      Math.min(...alturas) < alturaRotulo &&
+                      Math.max(...alturas) < 1 - alturaRotulo;
                     return Plot.text([{ x: r.anio - 0.5, texto: lineas.join('\n') }], {
                       x: 'x',
                       text: 'texto',
-                      frameAnchor: 'bottom',
-                      dy: -6,
+                      frameAnchor: arriba ? 'top' : 'bottom',
+                      dy: arriba ? 6 : -6,
                       dx: lado === 'izquierda' ? -DESPLAZAMIENTO_ETIQUETA : DESPLAZAMIENTO_ETIQUETA,
                       textAnchor: lado === 'izquierda' ? 'end' : 'start',
-                      lineAnchor: 'bottom',
+                      lineAnchor: arriba ? 'top' : 'bottom',
                       lineHeight: ALTO_ETIQUETA / TAMANO_ETIQUETA,
                       fill: token('acento'),
                       fontWeight: 600,
