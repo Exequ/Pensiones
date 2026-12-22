@@ -152,14 +152,16 @@ export interface RatioNecesaria {
   readonly afiliadosNecesarios: number;
   /** Afiliados necesarios por pensionista. */
   readonly necesaria: number;
+  /** Afiliados por pensionista del año, con la misma media anual de afiliados. */
+  readonly existente: number;
 }
 
 /**
- * Afiliados por pensionista que harían falta para que las cotizaciones cubrieran el gasto en
- * pensiones contributivas, con la cotización anual media por afiliado del año:
- * afiliados necesarios = gasto / (cotizaciones / afiliados medios); ratio = afiliados necesarios /
- * pensionistas. Las cotizaciones y el gasto, en millones de euros; afiliados y pensionistas, en
- * personas (o altas).
+ * Afiliados por pensionista que harían falta para que las cotizaciones cubrieran el gasto, con la
+ * cotización anual media por afiliado del año: afiliados necesarios = gasto / (cotizaciones /
+ * afiliados medios); ratio = afiliados necesarios / pensionistas. El gasto debe incluir las mismas
+ * prestaciones que pagan esas cotizaciones: así, existente / necesaria = cotizaciones / gasto. Las
+ * cotizaciones y el gasto, en millones de euros; afiliados y pensionistas, en personas (o altas).
  */
 export function ratioNecesaria(entrada: {
   readonly anio: number;
@@ -179,6 +181,7 @@ export function ratioNecesaria(entrada: {
     cotizacionPorAfiliado,
     afiliadosNecesarios,
     necesaria: afiliadosNecesarios / pensionistas,
+    existente: afiliadosMedios / pensionistas,
   };
 }
 

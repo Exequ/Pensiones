@@ -358,6 +358,10 @@ describe('quién recibe más dinero no cotizado (fase RN)', () => {
     expect(frase).toContain(euros0(fila('C', 'hombres', 'imputable').pncValorActual));
     expect(frase).toContain(euros0(fila('C', 'mujeres', 'imputable').pncValorActual));
     expect(frase).not.toMatch(/en promedio/i);
+    // La misma frase que da los importes dice de qué dependen (fase RA5b).
+    expect(frase.split(/\.\s(?=[A-ZÉ])/)[0]).toMatch(
+      /dinero no cotizado .*depende de la parte de la cotización que se atribuye a la jubilación/,
+    );
     const porEuro = screen.getByTestId('cc-nc-por-euro').textContent;
     expect(porEuro).toContain(
       formatearNumero(fila('C', 'hombres', 'imputable').cobradoPorEuroCotizado, { decimales: 2 }),

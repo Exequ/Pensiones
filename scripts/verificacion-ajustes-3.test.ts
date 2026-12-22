@@ -133,16 +133,12 @@ describe('tabla de aplicación (docs/revision-actuarial/aplicacion-tanda3.json)'
       // Fase R13: ejemplos de M7 (confianza baja) y referencia del contraste con el tema 9.
       'web-cobrado-contraste-tema9',
       'web-cobrado-ejemplos-base-media',
-      // Fase RM2: afiliados por pensionista necesarios para que las cotizaciones paguen el gasto.
-      'web-mitos-rm2-cotizantes-necesaria',
       // Fase RS2: lecturas de la jubilación parcial (límite de la pensión máxima y mínima prorrateada).
       'param-jubilacion-anticipada-reglas',
       // Fase RS3: lectura de la base de la jubilación activa.
       'param-jubilacion-compatibilidad-reglas',
       // Fase RS4: dos lecturas provisionales de la jubilación de los autónomos.
       'param-reta-jubilacion-reglas',
-      // Fase RN: tarjeta de Mitos sobre las pensiones y los más necesitados (confianza de M7 baja).
-      'mito-pensiones-ayudan-a-los-mas-necesitados',
     ];
     // Cuarta tanda: salen de la lista las que cerró (docs/revision-actuarial/aplicacion-tanda4.json).
     expect(pendientes.map((c) => c.id).sort()).toEqual(

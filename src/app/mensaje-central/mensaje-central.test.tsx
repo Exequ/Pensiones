@@ -75,7 +75,7 @@ describe('bloque «Lo esencial» de la portada (fase RM)', () => {
       `${decimal2(d.cobrado.rango.minimo)} a ${decimal2(d.cobrado.rango.maximo)} euros cobrados por cada euro cotizado`,
     );
     expect(texto(2)).toMatch(
-      /^para la jubilación de quien se jubila en \d{4} con carrera completa/,
+      /^contando solo la parte de la cotización que corresponde a la jubilación, para quien se jubila en \d{4} con carrera completa/,
     );
     // El año 2011 se explica en la frase de debajo, no en el titular.
     expect(titular(1)?.textContent).not.toContain(String(d.reformas.desde));
@@ -112,10 +112,10 @@ describe('bloque «Lo esencial» de la portada (fase RM)', () => {
       `${x} puntos del PIB más en ${String(pr.anioFinal)} que en ${String(pr.anioObservado)}`,
     );
     expect(cuarta?.querySelector('.esencial-texto')?.textContent).toMatch(
-      /^es lo que la proyección de la web, con la ley actual, añade a la diferencia entre cotizaciones y pensiones de la Seguridad Social/,
+      /^es lo que la proyección de la web, con la ley actual, añade a la diferencia entre las prestaciones contributivas de la Seguridad Social y las cotizaciones que las pagan, sin Clases Pasivas/,
     );
     expect(seccion.querySelector('.esencial-conclusion')?.textContent).toContain(
-      `Según la proyección de la web, la diferencia entre cotizaciones y pensiones de la Seguridad Social aumenta ${x} puntos del PIB hasta ${String(pr.anioFinal)}.`,
+      `Según la proyección de la web, la diferencia entre las prestaciones contributivas de la Seguridad Social y las cotizaciones que las pagan, sin Clases Pasivas, aumenta ${x} puntos del PIB hasta ${String(pr.anioFinal)}.`,
     );
     // El nivel de M4 de ninguno de los dos años aparece fuera del desplegable.
     const visible = [
@@ -132,9 +132,10 @@ describe('bloque «Lo esencial» de la portada (fase RM)', () => {
     const seccion = await bloque();
     const texto = seccion.querySelector('details')?.textContent ?? '';
     const hipotesis = texto.slice(texto.indexOf('Hipótesis de la proyección'));
-    expect(hipotesis).toContain('Se muestra el aumento de la diferencia y no su nivel');
+    expect(hipotesis).toContain('La diferencia es la de la primera cifra sin Clases Pasivas');
+    expect(hipotesis).toContain('El aumento no se suma');
     expect(hipotesis).toContain('Clases Pasivas');
-    expect(hipotesis).toContain('PIB aproximado');
+    expect(hipotesis).toContain('el PIB es el aproximado del modelo');
   }, 60000);
 
   it('las cifras son las de las páginas de las que salen', () => {
@@ -152,21 +153,26 @@ describe('bloque «Lo esencial» de la portada (fase RM)', () => {
     const ultima = base.at(-1);
     expect(d.proyeccion.anioFinal).toBe(ultima?.[cols.indexOf('anio')]);
     expect(d.proyeccion.saldoFinal * 100).toBeCloseTo(
-      Number(ultima?.[cols.indexOf('saldo_cot_pens_pct_pib')]),
+      Number(ultima?.[cols.indexOf('saldo_contributivo_pct_pib')]),
       12,
     );
     expect(d.proyeccion.anioObservado).toBe(m4.filaObservada?.anio);
     expect(d.proyeccion.saldoObservado * 100).toBeCloseTo(
-      m4.filaObservada?.valores['saldo_cot_pens_pct_pib'] ?? Number.NaN,
+      m4.filaObservada?.valores['saldo_contributivo_pct_pib'] ?? Number.NaN,
       12,
+    );
+    // El nivel observado es la parte de la Seguridad Social de la primera cifra (sin Clases Pasivas).
+    expect(-d.proyeccion.saldoObservado).toBeCloseTo(
+      (br.brechaPib * br.brechaSeguridadSocial) / br.brecha,
+      6,
     );
     // Con la ley actual, las cotizaciones no alcanzan y la diferencia crece en la proyección.
     expect(d.brecha.cobertura).toBeLessThan(1);
     expect(-d.proyeccion.saldoFinal).toBeGreaterThan(-d.proyeccion.saldoObservado);
     // El aumento es la diferencia entre los dos saldos de la salida de M4, en puntos del PIB.
     expect(d.proyeccion.aumento).toBeCloseTo(
-      -Number(ultima?.[cols.indexOf('saldo_cot_pens_pct_pib')]) -
-        -(m4.filaObservada?.valores['saldo_cot_pens_pct_pib'] ?? Number.NaN),
+      -Number(ultima?.[cols.indexOf('saldo_contributivo_pct_pib')]) -
+        -(m4.filaObservada?.valores['saldo_contributivo_pct_pib'] ?? Number.NaN),
       9,
     );
     expect(d.proyeccion.aumento).toBe(

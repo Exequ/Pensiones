@@ -161,7 +161,7 @@ export const SECCIONES = [
       'Pensiones contributivas en vigor por clase, edad y sexo, con el histórico en la misma figura y el contraste con el Ageing Report (disponible).',
       'Afiliados, cotizantes del Régimen General, bases de cotización y afiliados por pensión, con el histórico y el contraste con el Ageing Report (disponible).',
       'Cómo funciona cada modelo, qué supone y qué se puede cambiar en su código (disponible).',
-      'Sistema financiero: gasto en pensiones contributivas y pensión media, cotizaciones y MEI, tres medidas de saldo, Fondo de Reserva y financiación adicional, y contraste con el gasto sobre el PIB del Ageing Report (disponible).',
+      'Sistema financiero: gasto en pensiones contributivas y pensión media, cotizaciones y MEI, saldo contributivo y otras medidas de saldo, Fondo de Reserva y financiación adicional, y contraste con el gasto sobre el PIB del Ageing Report (disponible).',
       'Un solo escenario económico (el de referencia): los escenarios alternativos solo existen para la demografía.',
     ],
   },

@@ -36,9 +36,10 @@ const m2 = cargar('data/proyecciones/m2-cotizantes.json');
 const m2Relacion = cargar('data/proyecciones/m2-relacion-pensiones.json');
 const m3 = cargar('data/proyecciones/m3-resumen.json');
 
-const leeme = leer('data-raw/modelos-salidas/LEEME.txt');
-const fechaLeeme = /el (\d{4}-\d{2}-\d{2})/.exec(leeme)![1]!;
-const commitLeeme = /commit que modifica modelos\/: ([0-9a-f]{7,40})/.exec(leeme)![1]!;
+// M4 v1.1 se ejecutó después que M1 a M3: su salida base tiene LEEME propio.
+const leeme = leer('data-raw/modelos-salidas/m4/LEEME_m4_financiero.txt');
+const fechaLeeme = /Fecha: (\d{4}-\d{2}-\d{2})/.exec(leeme)![1]!;
+const commitLeeme = /commit ([0-9a-f]{40})/.exec(leeme)![1]!;
 
 /** Filas de un CSV con campos entre comillas (los conceptos de la ejecución llevan comas). */
 function filasCsv(texto: string): Record<string, string>[] {
@@ -161,6 +162,27 @@ describe('coherencias internas de M4 (las declara la descripción o son aritmét
         9,
       );
     });
+  });
+
+  it('saldo contributivo = cotizaciones con derecho − pensiones − otras prestaciones contributivas', () => {
+    for (const r of f4) {
+      expect(num(r, 'saldo_contributivo')).toBeCloseTo(
+        num(r, 'cotizaciones_con_derecho') -
+          num(r, 'gasto_pensiones') -
+          num(r, 'otras_prestaciones_contributivas'),
+        6,
+      );
+      expect(num(r, 'saldo_contributivo_pct_pib')).toBeCloseTo(
+        (100 * num(r, 'saldo_contributivo')) / num(r, 'pib_proxy'),
+        9,
+      );
+      // Sin el MEI ni el cese de actividad, las cotizaciones con derecho son menos que las totales; las
+      // otras prestaciones contributivas son una parte del resto de gastos.
+      expect(num(r, 'cotizaciones_con_derecho')).toBeLessThan(
+        num(r, 'cotizaciones') - num(r, 'mei'),
+      );
+      expect(num(r, 'otras_prestaciones_contributivas')).toBeLessThan(num(r, 'otros_gastos'));
+    }
   });
 
   it('los saldos son aritmética entre columnas: cotizaciones menos pensiones, sin transferencias y no financiero', () => {
@@ -352,6 +374,15 @@ describe('la salida reproduce los resultados que recoge la descripción de M4 (r
       expect(Math.round(num(r, 'gasto_pensiones') / 1000)).toBe(euros);
     },
   );
+
+  it.each([
+    [2026, -2.3],
+    [2035, -4.1],
+    [2040, -5.5],
+    [2050, -7.4],
+  ])('%i: saldo contributivo en %% del PIB', (anio, saldo) => {
+    expect(r1(num(fila(anio), 'saldo_contributivo_pct_pib'))).toBe(saldo);
+  });
 
   it('pensión media de todas las clases en el primer y el último año; pensiones un 49 % más hasta el último año', () => {
     expect(Math.round(num(fila(2026), 'pension_media_total'))).toBe(1376);

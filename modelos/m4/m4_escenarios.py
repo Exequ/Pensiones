@@ -47,6 +47,7 @@ def fila_2025(d: DatosM4) -> dict:
     saldo_cp = cot - gasto
     saldo_st = cot - gasto - otros_g
     saldo = saldo_st + otros_i
+    saldo_contrib = d.cot_con_derecho_2025 - gasto - d.otras_prest_contrib_2025
     fondo = d.fondo_2025
     return {"anio": ANIO_REF, "pensiones_oct": n_tot, "pension_media_jub": d.pm_2025["jubilacion"],
             "pension_media_total": masa / n_tot, "gasto_pensiones": gasto, "cotizaciones": cot, "mei": d.mei_2025,
@@ -56,7 +57,10 @@ def fila_2025(d: DatosM4) -> dict:
             "fondo_reserva": fondo, "financiacion_adicional": np.nan, "pib_proxy": pib,
             "gasto_pensiones_pct_pib": 100 * gasto / pib, "saldo_cot_pens_pct_pib": 100 * saldo_cp / pib,
             "saldo_no_financiero_pct_pib": 100 * saldo / pib, "fondo_pct_pib": 100 * fondo / pib,
-            "afiliados_por_pension": afiliados / n_tot}
+            "afiliados_por_pension": afiliados / n_tot,
+            "cotizaciones_con_derecho": d.cot_con_derecho_2025,
+            "otras_prestaciones_contributivas": d.otras_prest_contrib_2025,
+            "saldo_contributivo": saldo_contrib, "saldo_contributivo_pct_pib": 100 * saldo_contrib / pib}
 
 
 def generar(d: DatosM4 | None = None) -> pd.DataFrame:

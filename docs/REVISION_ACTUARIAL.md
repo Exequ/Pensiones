@@ -2,7 +2,7 @@
 
 Lista de las afirmaciones de `docs/claims.json` que requieren criterio actuarial (no son la transcripción literal de una norma o de una cifra publicada): reglas de cálculo de la pensión de jubilación, reglas de evolución futura, reglas de incapacidad permanente y de muerte y supervivencia, definiciones y las definiciones de salario medio. Para cada una: el identificador del claim, qué se afirma y una pregunta concreta sobre qué debe comprobar el actuario y con qué dato o fórmula. Generado por `scripts/etl/fuentes_claims.py` (diccionario `REVISION`); la pregunta también está en el campo `preguntaActuarial` de `docs/claims.json`.
 
-**Revisadas (120)**: afirmaciones de `docs/claims-web.json` que llevan `revisionActuarial: "revisada"` (la revisión actuarial del 14-11-2026 está incorporada; el criterio está en `notas`); no figuran en las listas siguientes. **Resto de afirmaciones (262)**: no llevan `revisionActuarial` y heredan `revisionActuarialPorDefecto: "no-requiere"` — no requieren revisión actuarial (transcripción literal de una norma o de una cifra publicada, contrastada con su fuente). Para cambiar el estado de una afirmación basta con añadirle `revisionActuarial` (`revisada`, `rechazada` o `pendiente` con `preguntaActuarial`); `npm run validate:data` exige la pregunta en las pendientes.
+**Revisadas (122)**: afirmaciones de `docs/claims-web.json` que llevan `revisionActuarial: "revisada"` (la revisión actuarial del 14-11-2026 está incorporada; el criterio está en `notas`); no figuran en las listas siguientes. **Resto de afirmaciones (262)**: no llevan `revisionActuarial` y heredan `revisionActuarialPorDefecto: "no-requiere"` — no requieren revisión actuarial (transcripción literal de una norma o de una cifra publicada, contrastada con su fuente). Para cambiar el estado de una afirmación basta con añadirle `revisionActuarial` (`revisada`, `rechazada` o `pendiente` con `preguntaActuarial`); `npm run validate:data` exige la pregunta en las pendientes.
 
 Para marcar una revisión: poner `revisionActuarial: "revisada"` (o `"rechazada"`) en la afirmación de `docs/claims.json` y anotar el criterio en `notas`.
 
@@ -104,17 +104,9 @@ Para marcar una revisión: poner `revisionActuarial: "revisada"` (o `"rechazada"
 
 **Datos**: sistema/garvey-balance-actuarial.json#ratio-cotizantes-pensionistas-2018, sistema/garvey-balance-actuarial.json#indicador-solvencia-2018
 
-### 11. `mito-pensiones-ayudan-a-los-mas-necesitados`
-
-**Afirmación**: Afirmación circulante: «Las pensiones sirven para ayudar a los más necesitados.» El catálogo muestra los datos y las definiciones que la condicionan; no emite veredicto.
-
-**Qué debe comprobar el actuario**: Comprobar que repartir el gasto en pensiones entre las clases que exigen rentas bajas (pensión no contributiva y complemento a mínimos) y las que dependen de lo cotizado responde a la afirmación, y si las pensiones mínimas y el tope de la pensión máxima deben contarse como piezas redistributivas del dinero no cotizado de M7.
-
-**Datos**: sistema/clases-pasivas-estado.json#pensiones-clases-pasivas-2025, parametros/pnc-importe-anual.json#2026, parametros/pnc-reglas.json#reduccion-por-limite-acumulacion
-
 ## Mortalidad en edades altas y supuestos de la OCDE
 
-### 12. `demografia-triangulacion-mortalidad-ine-tablas-recalculo-censo-2021`
+### 11. `demografia-triangulacion-mortalidad-ine-tablas-recalculo-censo-2021`
 
 **Afirmación**: Con el censo de 2021 se calcularon en 2023 nuevas series intercensales (2012-2020) y en noviembre de 2023 se publicaron las tablas de mortalidad sobre la nueva base poblacional.
 
@@ -122,7 +114,7 @@ Para marcar una revisión: poner `revisionActuarial: "revisada"` (o `"rechazada"
 
 **Datos**: demografia/triangulacion-mortalidad.json#ine-tablas-recalculo-censo-2021
 
-### 13. `internacional-ocde-supuestos-reposicion-ocde-pag-2025-politica-fiscal-constante`
+### 12. `internacional-ocde-supuestos-reposicion-ocde-pag-2025-politica-fiscal-constante`
 
 **Afirmación**: Impuestos y cotizaciones de la tasa neta: se supone que no cambian en el futuro; los parámetros de «valor» (mínimos exentos, topes de cotización) se ajustan cada año con el salario medio y los de «tipo» (escala del IRPF, tipos de cotización) no varían.
 

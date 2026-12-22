@@ -216,5 +216,6 @@ export const datosBrecha = memorizar(() => {
     datosRestoBrecha,
     datoFila,
     LUGAR_COTIZACIONES,
+    LUGAR_GASTOS,
   };
 });

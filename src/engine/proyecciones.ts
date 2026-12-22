@@ -239,8 +239,8 @@ export interface ResultadoDeCaso {
   readonly saldo: number;
 }
 
-/** Resultado de un caso y su diferencia con el caso base (caso menos base, en puntos de PIB). */
-export interface ResultadoConDiferencia extends ResultadoDeCaso {
+/** Diferencia de un caso con el caso base (caso menos base, en puntos de PIB). */
+export interface DiferenciaConBase {
   readonly gastoDiferencia: number;
   readonly saldoDiferencia: number;
 }
@@ -251,10 +251,10 @@ export interface ResultadoConDiferencia extends ResultadoDeCaso {
  * es más gasto que en el base; una positiva del saldo es un saldo mayor (menos negativo) que el del base.
  * El resultado de cada caso es independiente: no se combinan entre sí.
  */
-export function diferenciasConBase(
+export function diferenciasConBase<T extends ResultadoDeCaso>(
   base: Pick<ResultadoDeCaso, 'gasto' | 'saldo'>,
-  casos: readonly ResultadoDeCaso[],
-): ResultadoConDiferencia[] {
+  casos: readonly T[],
+): (T & DiferenciaConBase)[] {
   return casos.map((c) => ({
     ...c,
     gastoDiferencia: c.gasto - base.gasto,

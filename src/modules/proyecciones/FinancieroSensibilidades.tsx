@@ -27,6 +27,7 @@ export function FinancieroSensibilidades({ d }: { d: DatosFinanciero }) {
     cambia: f.parametro ?? `Ninguna: es el caso base (${etiquetaBase})`,
     gasto: f.gasto,
     gastoDif: f.gastoDiferencia,
+    saldoContributivo: f.saldoContributivo,
     saldo: f.saldo,
     saldoDif: f.saldoDiferencia,
   }));
@@ -38,8 +39,8 @@ export function FinancieroSensibilidades({ d }: { d: DatosFinanciero }) {
         Además de los escenarios de crecimiento de los salarios y de IPC, el modelo {MODELO.m4} se
         ha calculado en {s.casos.length} casos que cambian cada uno una sola palanca respecto al
         escenario base; la palanca y su valor figuran en la tabla. La tabla muestra, para el año
-        elegido, el gasto en pensiones y el saldo no financiero de cada caso y su diferencia con el
-        caso base. Es una proyección de modelo propio, no una previsión.
+        elegido, el gasto en pensiones, el saldo contributivo y el saldo no financiero de cada caso,
+        y su diferencia con el caso base. Es una proyección de modelo propio, no una previsión.
       </TextoDividido>
       <div className="proy-controles">
         <SelectorAnio
@@ -75,6 +76,12 @@ export function FinancieroSensibilidades({ d }: { d: DatosFinanciero }) {
               decimales: 2,
             },
             {
+              clave: 'saldoContributivo',
+              titulo: 'Saldo contributivo (% del PIB aproximado)',
+              tipo: 'numero',
+              decimales: 2,
+            },
+            {
               clave: 'saldo',
               titulo: 'Saldo no financiero (% del PIB aproximado)',
               tipo: 'numero',
@@ -88,7 +95,7 @@ export function FinancieroSensibilidades({ d }: { d: DatosFinanciero }) {
             },
           ]}
           filas={filas}
-          pie="Gasto en pensiones: gasto en pensiones contributivas del modelo. Saldo no financiero: ingresos (cotizaciones, transferencias del Estado y otros ingresos) menos gasto en pensiones y menos el resto de gastos. Los dos se expresan en porcentaje del PIB aproximado de cada caso (afiliados por salario nominal), que no es el PIB del INE ni una previsión macroeconómica. La diferencia es el valor del caso menos el del base, calculada con los valores sin redondear: en el gasto, un signo positivo es más gasto que en el base; en el saldo, un signo positivo es un saldo mayor, es decir, menos negativo."
+          pie="Gasto en pensiones: gasto en pensiones contributivas del modelo. Saldo contributivo: cotizaciones que dan derecho a prestaciones menos todas las prestaciones contributivas que pagan. Saldo no financiero: ingresos (cotizaciones, transferencias del Estado y otros ingresos) menos gasto en pensiones y menos el resto de gastos. Todos se expresan en porcentaje del PIB aproximado de cada caso (afiliados por salario nominal), que no es el PIB del INE ni una previsión macroeconómica. La diferencia es el valor del caso menos el del base, calculada con los valores sin redondear: en el gasto, un signo positivo es más gasto que en el base; en el saldo, un signo positivo es un saldo mayor, es decir, menos negativo."
         />
       </div>
       <SourceLine

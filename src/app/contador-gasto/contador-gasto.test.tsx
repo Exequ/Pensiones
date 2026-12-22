@@ -32,7 +32,7 @@ import {
   codigoLegible,
 } from './datos-contador';
 
-const AHORA = Date.parse('2026-12-15T14:15:00Z');
+const AHORA = Date.parse('2026-12-28T14:15:00Z');
 
 beforeEach(() => {
   vi.useFakeTimers({ toFake: ['Date'], now: AHORA });
@@ -331,7 +331,7 @@ describe('gráfico anual del contador (fase RCG3)', () => {
       formatearNumero(enMilesDeMillones(gastoAcumuladoEnAnio(resto, 2026, fin)), { decimales: 1 }),
     );
     const hoy = filas.find((f) => f[0]?.startsWith('Hoy'))!;
-    expect(hoy[0]).toBe('Hoy, 15 de diciembre');
+    expect(hoy[0]).toBe('Hoy, 28 de diciembre');
     expect(hoy[1]).toBe(
       formatearNumero(enMilesDeMillones(gastoAcumuladoEnAnio(pensiones, 2026, AHORA)), {
         decimales: 1,
@@ -354,6 +354,17 @@ describe('ritmo de actualización y animación (fase RCG2)', () => {
     expect(intervaloActualizacion(false)).toBe(INTERVALO_NORMAL_MS);
     expect(intervaloActualizacion(true)).toBe(INTERVALO_REDUCIDO_MS);
   });
+
+  it('un botón nativo pausa y reanuda el contador; es el único botón nuevo y no cambia el resto (fase RA5b)', async () => {
+    const seccion = await bloque();
+    const boton = seccion.querySelector<HTMLButtonElement>('button.contador-pausa')!;
+    expect(boton.type).toBe('button');
+    expect(boton.textContent).toBe('Pausar el contador');
+    fireEvent.click(boton);
+    expect(boton.textContent).toBe('Reanudar el contador');
+    fireEvent.click(boton);
+    expect(boton.textContent).toBe('Pausar el contador');
+  }, 60000);
 
   it('cada cifra son dígitos en tiras 0-9 con separadores fijos, sin animación al pintar', async () => {
     const seccion = await bloque();

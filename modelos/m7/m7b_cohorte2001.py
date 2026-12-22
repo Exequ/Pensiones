@@ -347,9 +347,8 @@ def escribir_leeme(ctx: m.Contexto, res: pd.DataFrame, rs: pd.DataFrame, conc: p
         f"CONCORDANCIA CON M5 v2 (misma carrera, jubilación en {p.anio_jub}; m7b_concordancia_m5.csv): sin topes (salario relativo "
         f"{', '.join(f'{r:g}' for r in sin_tope.rel)}), diferencia relativa máxima de la pensión {sin_tope.diferencia_relativa.abs().max():.1e} y de la "
         f"tasa de reposición {(sin_tope.rr_ultimo_salario_motor / sin_tope.rr_ultimo_salario_m5 - 1).abs().max():.1e}. Con la pensión máxima "
-        f"(salario relativo {', '.join(f'{r:g}' for r in maxima.rel)}) el motor da {maxima.diferencia_relativa.iloc[0]:.1%} más que M5 v2: M5 v2 sigue "
-        "sumando 0,115 puntos al IPC tras 2050 y no aplica la tabla de la DT 39.ª.4; el motor sí (y, en la base máxima, deja de sumar 1,2 puntos "
-        "tras 2050, como la DT 38.ª). M7b usa la lectura del motor.",
+        f"(salario relativo {', '.join(f'{r:g}' for r in maxima.rel)}), {maxima.diferencia_relativa.abs().max():.1e}. Los dos aplican la tabla "
+        "de la DT 39.ª.4 (2051-2065, incremento acumulado) y dejan de sumar 1,2 puntos a la base máxima después de 2050 (DT 38.ª).",
         "",
         "SALIDAS: m7b_resultados.csv (576 filas: cohorte × persona × sexo × mortalidad × viudedad × tipo × complemento × MEI), m7b_resumen.csv "
         "(12 filas), m7b_sensibilidad_g.csv, m7b_concordancia_m5.csv, m7b_carrera_2001.csv, m7b_parametros_futuros.json, "

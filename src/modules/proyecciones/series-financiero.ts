@@ -208,17 +208,22 @@ export function seriesIngresosYGasto(d: DatosFinanciero): SerieProyectada[] {
 // d) Saldos
 // ---------------------------------------------------------------------------
 
+/**
+ * Saldos del modelo. El primero es el saldo contributivo (cotizaciones que dan derecho a prestaciones
+ * menos todas las prestaciones contributivas que pagan). «Cotizaciones menos pensiones» solo se dibuja
+ * en porcentaje del PIB, donde se contrasta con el balance de pensiones del Ageing Report.
+ */
 export function seriesSaldos(d: DatosFinanciero, unidad: UnidadImporte): SerieProyectada[] {
   const pib = columnaM4(d, COL4.pib);
   const pibIne = d.observado.pibIne.puntos;
   const sinTransferencias = columnaM4(d, COL4.saldoSinTransferencias);
   const medidas = [
     {
-      clave: 'cotizacionesPensiones',
-      etiqueta: 'Cotizaciones menos pensiones',
-      observado: d.observado.saldoCotizacionesMenosPensiones.puntos,
-      proyeccion: columnaM4(d, COL4.saldoCotizacionesPensiones),
-      color: 1,
+      clave: 'contributivo',
+      etiqueta: 'Saldo contributivo',
+      observado: d.observado.saldoContributivo.puntos,
+      proyeccion: columnaM4(d, COL4.saldoContributivo),
+      color: 0,
     },
     {
       clave: 'sinTransferencias',
@@ -232,8 +237,19 @@ export function seriesSaldos(d: DatosFinanciero, unidad: UnidadImporte): SeriePr
       etiqueta: 'Saldo no financiero',
       observado: d.observado.saldoNoFinanciero.puntos,
       proyeccion: columnaM4(d, COL4.saldoNoFinanciero),
-      color: 0,
+      color: 1,
     },
+    ...(unidad === 'pib'
+      ? [
+          {
+            clave: 'cotizacionesPensiones',
+            etiqueta: 'Cotizaciones menos pensiones',
+            observado: d.observado.saldoCotizacionesMenosPensiones.puntos,
+            proyeccion: columnaM4(d, COL4.saldoCotizacionesPensiones),
+            color: 4,
+          },
+        ]
+      : []),
   ];
   const series: SerieProyectada[] = medidas.map((m) => {
     const v = enUnidad(unidad, m.observado, m.proyeccion, pib, pibIne);
@@ -484,6 +500,9 @@ export type FilaComparacionEscenario = {
   readonly gastoPib: number | null;
   /** Diferencia con el escenario base, puntos de PIB. */
   readonly gastoDiferencia: number | null;
+  /** Saldo contributivo, % del PIB aproximado del modelo. */
+  readonly saldoContributivoPib: number | null;
+  /** Saldo no financiero, % del PIB aproximado del modelo. */
   readonly saldoPib: number | null;
   readonly saldoDiferencia: number | null;
   /** Valor del Fondo a fin de año, miles de millones de euros corrientes. */
@@ -523,6 +542,7 @@ export function comparacionEscenarios(d: DatosFinanciero): ComparacionEscenarios
       escenario: e.etiqueta,
       gastoPib: gasto ?? null,
       gastoDiferencia: gasto === undefined || gastoBase === undefined ? null : gasto - gastoBase,
+      saldoContributivoPib: de(e.id, COL4.saldoContributivoPctPib) ?? null,
       saldoPib: saldo ?? null,
       saldoDiferencia: saldo === undefined || saldoBase === undefined ? null : saldo - saldoBase,
       fondo: fondo === undefined ? null : fondo / MILLONES_A_MIL_MILLONES,
@@ -584,6 +604,8 @@ export interface FilaSensibilidad {
   readonly gasto: number;
   /** Diferencia con el caso base, puntos de PIB; `null` en el caso base. */
   readonly gastoDiferencia: number | null;
+  /** Saldo contributivo, % del PIB aproximado del modelo. */
+  readonly saldoContributivo: number;
   /** Saldo no financiero, % del PIB aproximado del modelo. */
   readonly saldo: number;
   readonly saldoDiferencia: number | null;
@@ -610,6 +632,7 @@ export function tablaSensibilidades(d: DatosFinanciero, anio: number): TablaSens
   const resultado = (id: string, filas: readonly FilaModelo[]) => ({
     id,
     gasto: valor(filas, COL4.gastoPctPib, id),
+    saldoContributivo: valor(filas, COL4.saldoContributivoPctPib, id),
     saldo: valor(filas, COL4.saldoNoFinancieroPctPib, id),
   });
   const base = resultado(ESCENARIO_BASE, d.filasPorEscenario[ESCENARIO_BASE] ?? []);
@@ -625,6 +648,7 @@ export function tablaSensibilidades(d: DatosFinanciero, anio: number): TablaSens
         parametro: null,
         gasto: base.gasto,
         gastoDiferencia: null,
+        saldoContributivo: base.saldoContributivo,
         saldo: base.saldo,
         saldoDiferencia: null,
       },
@@ -633,6 +657,7 @@ export function tablaSensibilidades(d: DatosFinanciero, anio: number): TablaSens
         parametro: rotuloPalanca(d.sensibilidades.casos[i]?.parametro ?? null),
         gasto: c.gasto,
         gastoDiferencia: c.gastoDiferencia,
+        saldoContributivo: c.saldoContributivo,
         saldo: c.saldo,
         saldoDiferencia: c.saldoDiferencia,
       })),

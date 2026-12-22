@@ -44,6 +44,7 @@ import {
   COL4,
   COMPLEMENTOS_MINIMOS,
   ESCENARIO_BASE,
+  SALDO_CONTRIBUTIVO,
   SERIE,
 } from './ids-financiero';
 import { puntosDeColumna } from './series';
@@ -138,6 +139,11 @@ export interface DatosFinanciero {
     readonly cotizaciones: SerieConDato;
     /** Solo existe desde que se creó el MEI. */
     readonly mei: SerieConDato;
+    /**
+     * Cotizaciones que dan derecho a prestaciones menos todas las prestaciones contributivas. Solo los
+     * años en los que la ejecución da aparte el gasto en cese de actividad.
+     */
+    readonly saldoContributivo: SerieConDato;
     readonly saldoCotizacionesMenosPensiones: SerieConDato;
     readonly saldoSinTransferencias: SerieConDato;
     readonly saldoNoFinanciero: SerieConDato;
@@ -285,6 +291,34 @@ const datosBase = memorizar((): DatosFinanciero => {
 
   const cotizaciones = ejecucion.cotizaciones;
   const gasto = ejecucion.sumaPensiones;
+  // Saldo contributivo observado, con las partidas de la fila observada de M4. Los primeros ejercicios no
+  // dan aparte el gasto en cese de actividad: no se puede quitar de los dos lados y no se calculan.
+  const S = SALDO_CONTRIBUTIVO;
+  const contributivoPuntos: PuntoAnual[] = [];
+  for (let anio = PRIMER_EJERCICIO; anio <= ULTIMO_EJERCICIO; anio++) {
+    const cese = filasEjecucion.filter(
+      (f) =>
+        f.periodo === `${anio}-T4` &&
+        f.tabla === S.tablaGastos &&
+        f.columna === 'principal' &&
+        f.concepto.includes(S.ceseGasto),
+    );
+    if (cese.length === 0) continue;
+    const importe = (tabla: TablaEjecucion, concepto: string): number => {
+      const v = serieEjecucion(filasEjecucion, { tabla, concepto, desde: anio, hasta: anio })[0];
+      if (v === undefined) throw new Error(`Falta «${concepto}» en ${anio}`);
+      return v.valor;
+    };
+    const cotizado = valorEn(cotizaciones.puntos, anio);
+    const pensiones = valorEn(gasto.puntos, anio);
+    if (cotizado === undefined || pensiones === undefined) continue;
+    const conDerecho =
+      cotizado - (valorEn(meiPuntos, anio) ?? 0) - importe(S.tablaIngresos, S.ceseCotizacion);
+    const otras =
+      importe(S.tablaGastos, S.otrasPrestaciones) -
+      cese.reduce((a, f) => a + (f.reconocido ?? 0), 0);
+    contributivoPuntos.push({ anio, valor: conDerecho - pensiones - otras });
+  }
   const notaEjecucion =
     'Ejecución del presupuesto de la Seguridad Social, obligaciones y derechos reconocidos a fin de ejercicio, millones de euros corrientes.';
 
@@ -387,6 +421,11 @@ const datosBase = memorizar((): DatosFinanciero => {
         puntos: meiPuntos,
         dato: { ...conNaturaleza(datoEjecucion, 'observado'), notes: notaEjecucion },
       },
+      saldoContributivo: derivada(
+        contributivoPuntos,
+        datoEjecucion,
+        `Cotizaciones sociales sin el MEI ni la de cese de actividad, menos suma de pensiones contributivas y menos subsidios y otras prestaciones sin el gasto en cese de actividad. ${notaEjecucion}`,
+      ),
       saldoCotizacionesMenosPensiones: derivada(
         diferencia(cotizaciones.puntos, gasto.puntos),
         datoEjecucion,

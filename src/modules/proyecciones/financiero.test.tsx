@@ -66,7 +66,7 @@ describe('bloque «Sistema financiero (M4)»', () => {
       /^Gasto en pensiones contributivas$/,
       /^Pensión media$/,
       /^Cotizaciones, MEI y gasto en pensiones$/,
-      /^Saldos: tres medidas$/,
+      /^Saldo contributivo y otras medidas$/,
       /^Fondo de Reserva$/,
       /^Contraste con el Ageing Report/,
       /^Posibles causas de la diferencia \(no verificadas\)$/,
@@ -165,23 +165,27 @@ describe('bloque «Sistema financiero (M4)»', () => {
     expect(proyectado(constantes)).not.toEqual(antes);
   });
 
-  it('saldos: tres medidas, la definición de cada una y el enlace a «Financiación y déficit»', async () => {
+  it('saldos: el contributivo primero, la definición de cada medida y el enlace a «Financiación y déficit»', async () => {
     const usuario = userEvent.setup();
     const { container } = pintar();
     const euros = figuraDe(container, 'Saldos del sistema: euros corrientes');
     const cabeceras = [...euros.querySelectorAll('thead th')].map((c) => c.textContent);
-    for (const medida of [
-      'Cotizaciones menos pensiones',
+    expect(cabeceras.slice(-3)).toEqual([
+      'Saldo contributivo',
       'Saldo sin transferencias',
       'Saldo no financiero',
-    ]) {
-      expect(cabeceras).toContain(medida);
-    }
+    ]);
+    // «Cotizaciones menos pensiones» queda para el contraste con el Ageing Report, en % del PIB.
+    expect(cabeceras).not.toContain('Cotizaciones menos pensiones');
     expect(cabeceras).not.toContain('Ageing Report: balance de pensiones');
-    const definiciones = [...container.querySelectorAll('table')].find((t) =>
-      t.querySelector('caption')?.textContent.includes('Definición de las tres medidas'),
+    expect(container.textContent).toMatch(
+      /El saldo contributivo pasa de -\d,\d{2}\s%\sdel PIB en \d{4} a -\d,\d{2}\s%\sdel PIB aproximado/,
     );
-    expect(definiciones?.querySelectorAll('tbody tr')).toHaveLength(3);
+    const definiciones = [...container.querySelectorAll('table')].find((t) =>
+      t.querySelector('caption')?.textContent.includes('Definición de las cuatro medidas'),
+    );
+    expect(definiciones?.querySelectorAll('tbody tr')).toHaveLength(4);
+    expect(definiciones?.querySelector('tbody tr')?.textContent).toMatch(/^Saldo contributivo/);
     expect(definiciones?.textContent).toMatch(/Ingreso Mínimo Vital/);
     const enlace = screen.getByRole('link', { name: /Financiación y déficit/ });
     expect(enlace).toHaveAttribute('href', '/financiacion-y-deficit');
@@ -191,9 +195,9 @@ describe('bloque «Sistema financiero (M4)»', () => {
     const grupo = screen.getByRole('group', { name: 'Unidad de los saldos' });
     await usuario.click(within(grupo).getByRole('radio', { name: 'Porcentaje del PIB' }));
     const pib = figuraDe(container, 'Saldos del sistema: porcentaje del PIB');
-    expect([...pib.querySelectorAll('thead th')].map((c) => c.textContent)).toContain(
-      'Ageing Report: balance de pensiones',
-    );
+    const enPib = [...pib.querySelectorAll('thead th')].map((c) => c.textContent);
+    expect(enPib).toContain('Cotizaciones menos pensiones');
+    expect(enPib).toContain('Ageing Report: balance de pensiones');
     expect(textoDeFuentes(pib)).toMatch(/proyección publicada por la fuente/);
     expect(container.textContent.match(/Cambio de definición del PIB/g)).toHaveLength(2);
   });

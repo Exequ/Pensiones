@@ -43,6 +43,7 @@ export function FinancieroEscenarios({ d, escenario, onCambio }: Props) {
     escenario: f.escenario,
     gasto: f.gastoPib,
     gastoDif: f.gastoDiferencia,
+    saldoContributivo: f.saldoContributivoPib,
     saldo: f.saldoPib,
     saldoDif: f.saldoDiferencia,
     fondo: f.fondo,
@@ -113,6 +114,12 @@ export function FinancieroEscenarios({ d, escenario, onCambio }: Props) {
           {
             clave: 'gastoDif',
             titulo: 'Diferencia con el base (puntos de PIB)',
+            tipo: 'numero',
+            decimales: 2,
+          },
+          {
+            clave: 'saldoContributivo',
+            titulo: 'Saldo contributivo (% del PIB aproximado)',
             tipo: 'numero',
             decimales: 2,
           },

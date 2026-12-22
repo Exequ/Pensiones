@@ -1911,8 +1911,8 @@
       ],
       "fetchedAt": "2026-11-11",
       "estado": "pendiente",
-      "revisionActuarial": "pendiente",
-      "preguntaActuarial": "Comprobar que repartir el gasto en pensiones entre las clases que exigen rentas bajas (pensión no contributiva y complemento a mínimos) y las que dependen de lo cotizado responde a la afirmación, y si las pensiones mínimas y el tope de la pensión máxima deben contarse como piezas redistributivas del dinero no cotizado de M7."
+      "revisionActuarial": "revisada",
+      "respuestaActuarial": "Consulta del 22-12-2026, punto 4"
     },
     {
       "id": "norma-ley-26-1985",
@@ -5401,7 +5401,7 @@
     },
     {
       "id": "web-fin-saldos-observados",
-      "texto": "Los equivalentes observados de las tres medidas de saldo se calculan con la ejecución del presupuesto de la Seguridad Social: cotizaciones menos suma de pensiones; cotizaciones menos obligaciones no financieras; y derechos menos obligaciones no financieras (saldo presupuestario no financiero).",
+      "texto": "Los equivalentes observados de las cuatro medidas de saldo se calculan con la ejecución del presupuesto de la Seguridad Social: saldo contributivo (cotizaciones sin el MEI ni la de cese de actividad, menos pensiones contributivas y menos subsidios y otras prestaciones sin el gasto en cese de actividad), desde 2020, el primer año en el que la ejecución da aparte ese gasto; cotizaciones menos obligaciones no financieras; derechos menos obligaciones no financieras (saldo presupuestario no financiero); y cotizaciones menos suma de pensiones, para el contraste con el Ageing Report.",
       "ubicacion": "Página «Proyecciones»: bloque «Sistema financiero» (Fase 5-B2)",
       "datos": [
         "sistema/deficit-presupuestario-seguridad-social.json#obligaciones-no-financieras",
@@ -5415,9 +5415,26 @@
           "url": "https://www.seg-social.es/wps/portal/wss/internet/InformacionEconomicoFinanciera/393/394"
         }
       ],
-      "fetchedAt": "2026-11-14",
+      "fetchedAt": "2026-12-22",
       "estado": "verificada",
-      "notas": "Cálculo propio con datos observados (naturaleza «derivado» en la interfaz); las definiciones son las que usa la descripción de M4 en su calibración con la ejecución del último año observado."
+      "notas": "Cálculo propio con datos observados (naturaleza «derivado» en la interfaz); las definiciones son las que usa la descripción de M4 en su calibración con la ejecución del último año observado. Fase RA5b: el saldo contributivo de 2025 (−34.831 millones de euros) coincide con la fila observada de M4 y con la parte de la Seguridad Social de la brecha contributiva (src/modules/proyecciones/series-financiero.test.ts)."
+    },
+    {
+      "id": "web-fin-saldo-contributivo",
+      "texto": "El saldo contributivo pasa de −2,06 % del PIB en 2025 a −7,40 % del PIB aproximado del modelo en 2050 (escenario base de M4): la diferencia entre las prestaciones contributivas y las cotizaciones que las pagan aumenta 5,34 puntos. La incapacidad temporal y las demás prestaciones contributivas se mantienen en el mismo porcentaje del PIB que en el último año observado, la cuota de solidaridad no se proyecta y Clases Pasivas queda fuera.",
+      "ubicacion": "Página «Proyecciones»: bloque «Sistema financiero», «Saldo contributivo y otras medidas» (fase RA5b)",
+      "datos": ["proyecciones/m4-escenarios.json#m4-escenarios"],
+      "fuentes": [
+        {
+          "title": "M4 · Modelo financiero del sistema (v1.1): código del modelo y salidas de su ejecución",
+          "publisher": "Elaboración propia: modelo de proyección",
+          "url": "https://github.com/Exequ/Pensiones/blob/53f1a3547569679b6cb5e88664f1766ead66289c/modelos/m4/m4_escenarios.py"
+        }
+      ],
+      "fetchedAt": "2026-12-22",
+      "estado": "verificada",
+      "revisionActuarial": "no-requiere",
+      "notas": "Columnas saldo_contributivo_pct_pib de la fila observada y del último año del escenario base. Definición y límites en docs/modelos/M4_descripcion.md (v1.1); los límites están también en docs/PENDIENTE_DATOS.md."
     },
     {
       "id": "web-fin-pension-media-observada",
@@ -6161,12 +6178,12 @@
       "datos": ["sistema/fondo-reserva-series.json#valor-fin-ano"],
       "fuentes": [
         {
-          "title": "M4 · Modelo financiero del sistema (v1): código del modelo en el repositorio y salidas de su ejecución",
+          "title": "M4 · Modelo financiero del sistema (v1.1): código del modelo en el repositorio y salidas de su ejecución",
           "publisher": "Elaboración propia: modelo de proyección",
-          "url": "https://github.com/Exequ/Pensiones/blob/2c4e79bf71ea31fe2fbd997a9024a27cc5131d32/modelos/m4/m4_sensibilidades.py"
+          "url": "https://github.com/Exequ/Pensiones/blob/53f1a3547569679b6cb5e88664f1766ead66289c/modelos/m4/m4_sensibilidades.py"
         }
       ],
-      "fetchedAt": "2026-11-16",
+      "fetchedAt": "2026-12-22",
       "estado": "verificada",
       "notas": "Verificado con scripts/verificacion-m4-sensibilidades.ts (docs/DISCREPANCIAS.md, «Ajustes de M4, sensibilidades»): el gasto y el saldo de 2050 de los diez casos, recalculados desde los importes y el PIB aproximado del CSV, coinciden con los del LEEME (dos decimales) y con los de la sección 7 de la descripción (un decimal) salvo redondeo; las columnas «_pct_pib» son importe entre PIB por cien. El texto no afirma nada sobre el efecto de combinar palancas ni sobre otros escenarios base: no se han calculado."
     },
@@ -6177,12 +6194,12 @@
       "datos": ["sistema/fondo-reserva-series.json#valor-fin-ano"],
       "fuentes": [
         {
-          "title": "M4 · Modelo financiero del sistema (v1): código del modelo en el repositorio y salidas de su ejecución",
+          "title": "M4 · Modelo financiero del sistema (v1.1): código del modelo en el repositorio y salidas de su ejecución",
           "publisher": "Elaboración propia: modelo de proyección",
-          "url": "https://github.com/Exequ/Pensiones/blob/2c4e79bf71ea31fe2fbd997a9024a27cc5131d32/modelos/m4/m4_sensibilidades.py"
+          "url": "https://github.com/Exequ/Pensiones/blob/53f1a3547569679b6cb5e88664f1766ead66289c/modelos/m4/m4_sensibilidades.py"
         }
       ],
-      "fetchedAt": "2026-11-16",
+      "fetchedAt": "2026-12-22",
       "estado": "verificada",
       "notas": "Procedencia: LEEME de las sensibilidades (data-raw/modelos-salidas/m4/LEEME_m4_sensibilidades.txt), data/proyecciones/m4-sensibilidades.json y scripts/verificacion-m4-sensibilidades.ts. El CSV no trae filas del base: el base se toma de m4_escenarios.csv, que reproduce m4_financiero.csv (ejecución local del autor del 2026-11-14); la fila de 2025 es igual en los diez casos y en el base; el caso de +1 punto de cotización reproduce el gasto del base en todos los años y las cotizaciones de 2026. Pendiente: reproducción local por el autor (docs/PENDIENTE_DATOS.md)."
     },
@@ -6645,11 +6662,14 @@
     },
     {
       "id": "web-mitos-rv-jubilados-conclusion",
-      "texto": "En promedio, sí. Según el cálculo de la web (modelo M7), quien nació en 1961 y se jubila en 2026 a los 65 años con carrera completa cobrará, en valor actual al 2 % real, entre 1,32 y 1,81 euros por cada euro que cotizó para la jubilación (tipo imputable), según su base y su sexo, y entre 0,82 y 1,12 si se cuenta todo el tipo de contingencias comunes. Con las altas de jubilación de 2023, Devesa et al. (2025) obtienen 1,61 sin complementos a mínimos.",
+      "texto": "En promedio, sí. Contando solo la parte de la cotización que corresponde a la jubilación, Devesa et al. (2025) obtienen 1,44 euros cobrados por cada euro cotizado con 10.498 altas de jubilación de 2023, sin complementos a mínimos y con el mismo descuento real para lo cotizado y lo cobrado (2,24 %); con complementos a mínimos y el mismo descuento, 1,54. Según el cálculo de la web (modelo M7), quien nació en 1961 y se jubila en 2026 a los 65 años con carrera completa cobrará entre 1,32 y 1,81, en valor actual al 2 % real, según su base y su sexo, y entre 0,82 y 1,12 si se cuenta todo el tipo de contingencias comunes.",
       "ubicacion": "Página «Mitos y realidades»: afirmación 4 (lo cotizado frente a lo cobrado), conclusión de la tarjeta (fase RV)",
       "datos": [
         "proyecciones/m7-resumen.json#m7-resumen",
-        "sistema/fdea-devesa-2025.json#fdea-contributivo-altas-2023"
+        "sistema/fdea-devesa-2025.json#fdea-contributivo-altas-2023-mismo-tipo",
+        "sistema/fdea-devesa-2025.json#fdea-altas-2023-mismo-tipo",
+        "sistema/fdea-devesa-2025.json#tipo-descuento-cotizaciones",
+        "sistema/fdea-devesa-2025.json#altas-jubilacion-2023-muestra"
       ],
       "fuentes": [
         {
@@ -6664,10 +6684,10 @@
           "docId": "eee2025-20"
         }
       ],
-      "fetchedAt": "2026-12-10",
+      "fetchedAt": "2026-12-22",
       "estado": "verificada",
       "revisionActuarial": "no-requiere",
-      "notas": "Cifras de data/proyecciones/m7-resumen.json (columnas mwr_jub_2_imputable y mwr_jub_2_total, sin viudedad, mortalidad INE de la generación, sin complemento a mínimos; mínimo y máximo de las seis filas) y de data/sistema/fdea-devesa-2025.json (fdea-contributivo-altas-2023). Sustituye al marco sin cifras de la fase R11. La cuestión actuarial de las cifras de M7 (confianza baja) está agrupada en la pregunta pendiente de web-cobrado-ejemplos-base-media, para no abrir otra sobre el mismo modelo."
+      "notas": "Cifras de data/proyecciones/m7-resumen.json (columnas mwr_jub_2_imputable y mwr_jub_2_total, sin viudedad, mortalidad INE de la generación, sin complemento a mínimos; mínimo y máximo de las seis filas) y de data/sistema/fdea-devesa-2025.json (fdea-contributivo-altas-2023-mismo-tipo). Sustituye al marco sin cifras de la fase R11. La cuestión actuarial de las cifras de M7 (confianza baja) está agrupada en la pregunta pendiente de web-cobrado-ejemplos-base-media, para no abrir otra sobre el mismo modelo. Fase RA5b (respuesta actuarial del 22-12-2026, punto 5): el promedio se apoya en Devesa et al. (2025), que usa altas reales, y no en las personas tipo de M7; se toma el cociente con un solo descuento, comparable con el de la web. Los autores también cuentan solo la parte de la cotización que imputan a la jubilación (comprobado en la publicación, descargada el 2026-12-22)."
     },
     {
       "id": "web-mitos-saldo",
@@ -7740,12 +7760,12 @@
           "url": "https://github.com/Exequ/Pensiones/blob/15651e83ec29111cffee572346a9c746ee1e57e0/modelos/m3/m3_pensiones.py"
         },
         {
-          "title": "M4 · Modelo financiero del sistema (v1): código del modelo en el repositorio y salidas de su ejecución",
+          "title": "M4 · Modelo financiero del sistema (v1.1): código del modelo en el repositorio y salidas de su ejecución",
           "publisher": "Elaboración propia: modelo de proyección",
-          "url": "https://github.com/Exequ/Pensiones/blob/15651e83ec29111cffee572346a9c746ee1e57e0/modelos/m4/m4_financiero.py"
+          "url": "https://github.com/Exequ/Pensiones/blob/53f1a3547569679b6cb5e88664f1766ead66289c/modelos/m4/m4_financiero.py"
         }
       ],
-      "fetchedAt": "2026-11-17",
+      "fetchedAt": "2026-12-22",
       "estado": "verificada",
       "revisionActuarial": "no-requiere",
       "notas": "Metadatos de los ficheros de data/proyecciones (campos naturaleza, escenario.legislacion, fetchedAt y confidence), comprobados por scripts/metodologia-fase.test.ts. No requiere revisión actuarial: describe el estado de los ficheros, no una regla de cálculo."
@@ -7777,12 +7797,12 @@
           "url": "https://github.com/Exequ/Pensiones/blob/15651e83ec29111cffee572346a9c746ee1e57e0/modelos/m3/m3_pensiones.py"
         },
         {
-          "title": "M4 · Modelo financiero del sistema (v1): código del modelo en el repositorio y salidas de su ejecución",
+          "title": "M4 · Modelo financiero del sistema (v1.1): código del modelo en el repositorio y salidas de su ejecución",
           "publisher": "Elaboración propia: modelo de proyección",
-          "url": "https://github.com/Exequ/Pensiones/blob/15651e83ec29111cffee572346a9c746ee1e57e0/modelos/m4/m4_financiero.py"
+          "url": "https://github.com/Exequ/Pensiones/blob/53f1a3547569679b6cb5e88664f1766ead66289c/modelos/m4/m4_financiero.py"
         }
       ],
-      "fetchedAt": "2026-11-17",
+      "fetchedAt": "2026-12-22",
       "estado": "pendiente",
       "revisionActuarial": "revisada",
       "notas": "Criterio de la cuarta revisión actuarial (punto 1), escrito en docs/DECISIONES.md («Criterio de confianza en tres conceptos»). M4 pasa de media a baja: su contraste con el Ageing Report 2024 no tiene una tolerancia escrita y usa salidas de M2 (docs/AUDITORIA_CONFIANZA.md).",
@@ -10814,13 +10834,12 @@
     },
     {
       "id": "web-mitos-rm2-cotizantes-necesaria",
-      "texto": "Para que las cotizaciones que dan derecho a pensión pagaran todo el gasto en pensiones contributivas, en 2025 harían falta 2,44 afiliados por pensionista, frente a los 2,31 que hay (cálculo de la web: pensiones contributivas de la Seguridad Social sin el complemento a mínimos, 182.514 millones de euros, entre la cotización anual media por afiliado sin MEI ni cese de actividad, 7.926 euros, y entre los 9.438.579 pensionistas de diciembre; las cotizaciones de accidentes de trabajo se cuentan porque el gasto incluye las pensiones derivadas de esas contingencias). Con todas las cotizaciones sociales y el gasto con el complemento a mínimos harían falta 2,48; con solo las cotizaciones de los regímenes (sin accidentes de trabajo, cese de actividad ni MEI) y el mismo gasto, 2,76.",
-      "ubicacion": "Página «Mitos y realidades»: afirmación 3 (cotizantes por pensionista), conclusión y desplegable «Cómo se calcula» (fases RM2 y RM2b)",
+      "texto": "Para que las cotizaciones que dan derecho a prestaciones pagaran todas las prestaciones contributivas de la Seguridad Social (pensiones, incapacidad temporal y otras, sin Clases Pasivas), en 2025 habrían hecho falta 2,76 afiliados por pensionista; hubo 2,29, con la media anual de afiliados (cálculo de la web: prestaciones, 206.310 millones de euros, entre la cotización anual media por afiliado sin MEI ni cese de actividad, 7.926 euros, y entre los 9.438.579 pensionistas de diciembre). Las cotizaciones cubren así el 83,1 % de ese gasto. Si pagaran además el complemento a mínimos harían falta 2,87; con todas las cotizaciones sociales frente a ese gasto con el complemento a mínimos y la prestación por cese de actividad, 2,79.",
+      "ubicacion": "Página «Mitos y realidades»: afirmación 3 (cotizantes por pensionista), conclusión y desplegable «Cómo se calcula» (fases RM2, RM2b y RA5b)",
       "datos": [
         "sistema/deficit-presupuestario-seguridad-social.json#obligaciones-no-financieras",
         "sistema/afiliacion-anual.json#media-anual-total-sistema",
         "sistema/pensionistas-pensiones-historico.json#pensionistas",
-        "sistema/relacion-afiliados-pensiones.json#afiliados-diciembre-por-pensionista",
         "normativa/trlgss-financiacion.json#naturaleza-no-contributiva-minimos"
       ],
       "fuentes": [
@@ -10850,11 +10869,11 @@
           "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2015-11724"
         }
       ],
-      "fetchedAt": "2026-12-11",
+      "fetchedAt": "2026-12-22",
       "estado": "verificada",
-      "revisionActuarial": "pendiente",
-      "preguntaActuarial": "La ratio necesaria principal usa las cotizaciones sociales del presupuesto sin MEI ni cese de actividad (con accidentes de trabajo) y el gasto en pensiones contributivas sin el complemento a mínimos; esas cotizaciones financian también la incapacidad temporal y otras prestaciones contributivas. ¿Es la referencia adecuada, o habría que usar solo la parte del tipo de contingencias comunes imputable a la jubilación y la incapacidad?",
-      "notas": "Cálculo de la web (src/engine/financiacion-calculos.ts, ratioNecesaria). Fase RM2b: la cifra principal pasa de 2,48 (todas las cotizaciones y gasto con complemento a mínimos) a 2,44; 2,48 y 2,76 quedan como variantes en el desplegable. La variante con la parte imputable a la jubilación de M7 no se usa: M7 da esa parte para personas tipo, no para el conjunto de los afiliados (docs/DECISIONES.md, fase RM2). Cotizaciones y gasto: filas de data/sistema/presupuesto-ss-ejecucion.csv (tabla sin identificadores de elemento); se referencia la serie de obligaciones no financieras de la misma fuente."
+      "revisionActuarial": "revisada",
+      "notas": "Cálculo de la web (src/engine/financiacion-calculos.ts, ratioNecesaria). Fase RA5b: el gasto pasa de solo pensiones (2,44) a todas las prestaciones que pagan esas cotizaciones: pensiones (182.514), incapacidad temporal (18.385) y resto sin cese de actividad (5.411 millones de euros); la ratio existente pasa de la de diciembre (2,31) a la media anual de afiliados (2,29), y 2,29 ÷ 2,76 = 171.480 ÷ 206.310. La variante de solo regímenes se retira: la ejecución no separa las pensiones derivadas de accidentes de trabajo y enfermedades profesionales y no permite poner las mismas prestaciones en los dos lados (docs/DECISIONES.md, fase RA5b). Cotizaciones y gasto: filas de data/sistema/presupuesto-ss-ejecucion.csv (tabla sin identificadores de elemento); se referencia la serie de obligaciones no financieras de la misma fuente.",
+      "respuestaActuarial": "Consulta del 22-12-2026, punto 6. Las mismas prestaciones en los dos lados y la misma media anual de afiliados en la ratio existente y en la necesaria"
     },
     {
       "id": "web-mitos-rm2-deficit-cotizaciones-gasto",
@@ -11342,7 +11361,7 @@
     },
     {
       "id": "web-portada-rm-cobrado",
-      "texto": "1,32 a 1,81 euros cobrará por cada euro cotizado para la jubilación quien se jubila en 2026 con carrera completa, según su base y su sexo (cálculo de la web, modelo M7, valor actual al 2 % real). La diferencia la pagan las cotizaciones y las aportaciones del Estado de cada año.",
+      "texto": "1,32 a 1,81 euros cobrados por cada euro cotizado, contando solo la parte de la cotización que corresponde a la jubilación, para quien se jubila en 2026 con carrera completa, según su base y su sexo (cálculo de la web, modelo M7, valor actual al 2 % real). La diferencia la pagan las cotizaciones y las aportaciones del Estado de cada año.",
       "ubicacion": "Portada: bloque «Lo esencial» (fase RM): tercera cifra",
       "datos": ["proyecciones/m7-resumen.json#m7-resumen"],
       "fuentes": [
@@ -11355,28 +11374,28 @@
       "fetchedAt": "2026-12-15",
       "estado": "verificada",
       "revisionActuarial": "no-requiere",
-      "notas": "Mismo rango que la tarjeta de los jubilados de «Mitos y realidades» (web-mitos-rv-jubilados-conclusion): columna mwr_jub_2_imputable de m7-resumen, sin viudedad, mortalidad INE de la generación, sin complemento a mínimos, cohorte de 1961; mínimo 1,325 (persona C, hombre) y máximo 1,807 (persona A, mujer), con dos decimales. La confianza baja de M7 se explica en «Cobrado frente a cotizado»."
+      "notas": "Mismo rango que la tarjeta de los jubilados de «Mitos y realidades» (web-mitos-rv-jubilados-conclusion): columna mwr_jub_2_imputable de m7-resumen, sin viudedad, mortalidad INE de la generación, sin complemento a mínimos, cohorte de 1961; mínimo 1,325 (persona C, hombre) y máximo 1,807 (persona A, mujer), con dos decimales. La confianza baja de M7 se explica en «Cobrado frente a cotizado». Fase RA5b: la condición «contando solo la parte de la cotización que corresponde a la jubilación» va junto al número (respuesta actuarial del 22-12-2026, punto 5)."
     },
     {
       "id": "web-portada-rm-proyeccion",
-      "texto": "5,20 puntos del PIB más en 2050 que en 2025: lo que la proyección de la web, con la ley actual, añade a la diferencia entre cotizaciones y pensiones de la Seguridad Social (cálculo de la web, modelo M4). Se muestra el aumento y no el nivel de cada año porque el perímetro de M4 no es el de la primera cifra: M4 compara las cotizaciones sociales totales de la Seguridad Social, con el MEI, con el gasto en pensiones de la Seguridad Social, sin Clases Pasivas, y en 2050 divide por el PIB aproximado del modelo. Escenario base: salarios reales que crecen un 1 % al año y precios un 2 %.",
+      "texto": "5,34 puntos del PIB más en 2050 que en 2025: lo que la proyección de la web, con la ley actual, añade a la diferencia entre las prestaciones contributivas de la Seguridad Social y las cotizaciones que las pagan, sin Clases Pasivas (cálculo de la web, modelo M4). La diferencia es la de la primera cifra sin Clases Pasivas, que M4 no proyecta: las cotizaciones que dan derecho a prestaciones, sin la del MEI ni la de cese de actividad, menos las pensiones, la incapacidad temporal y las demás prestaciones contributivas de la Seguridad Social. Pasa del 2,06 % del PIB en 2025 al 7,40 % en 2050 (con el PIB aproximado del modelo). Escenario base: salarios reales que crecen un 1 % al año y precios un 2 %.",
       "ubicacion": "Portada: bloque «Lo esencial» (fases RM y RM3): cuarta cifra y desplegable «Por qué lo decimos» (Hipótesis de la proyección)",
       "datos": ["proyecciones/m4-escenarios.json#m4-escenarios"],
       "fuentes": [
         {
-          "title": "M4 · Modelo financiero del sistema (v1): código del modelo y salidas de su ejecución",
+          "title": "M4 · Modelo financiero del sistema (v1.1): código del modelo y salidas de su ejecución",
           "publisher": "Elaboración propia: modelo de proyección",
-          "url": "https://github.com/Exequ/Pensiones/blob/b0b7c31d8443bceb34ff5e4761f0697df8c19de2/modelos/m4/m4_escenarios.py"
+          "url": "https://github.com/Exequ/Pensiones/blob/53f1a3547569679b6cb5e88664f1766ead66289c/modelos/m4/m4_escenarios.py"
         }
       ],
-      "fetchedAt": "2026-12-15",
+      "fetchedAt": "2026-12-22",
       "estado": "verificada",
       "revisionActuarial": "no-requiere",
-      "notas": "Fase RM3: aumento = (−saldo_cot_pens_pct_pib de 2050 del escenario base de m4-escenarios) − (−saldo_cot_pens_pct_pib de la fila observada de 2025) = 5,534 − 0,338 = 5,196 puntos del PIB, redondeado a 5,20; se calcula en src/engine/mensaje-central.ts (aumentoDeLaDiferencia). El bloque ya no muestra el nivel de 2025 ni el de 2050: el de 2025 (0,34 % del PIB) es un cálculo de M4 con cotizaciones sociales totales frente a gasto en pensiones, y no es comparable con la brecha contributiva de la primera cifra (3,40 % del PIB). Perímetro de M4 comprobado en modelos/m4/m4_financiero.py (DatosM4: «1. COTIZACIONES SOCIALES» y «SUMA DE PENSIONES» de la ejecución del presupuesto de la Seguridad Social); consulta abierta al chat de modelos en docs/PENDIENTE_DATOS.md."
+      "notas": "Fase RA5b: aumento = saldo_contributivo_pct_pib de la fila observada de 2025 (−2,061) − el de 2050 del escenario base de m4-escenarios (−7,402) = 5,341 puntos del PIB, redondeado a 5,34; se calcula en src/engine/mensaje-central.ts (aumentoDeLaDiferencia). M4 v1.1 calcula este saldo con las partidas de la brecha contributiva de la primera cifra; sin Clases Pasivas, el nivel de 2025 es su parte de la Seguridad Social (34.831 de 57.506 millones de euros). Sustituye a los 5,20 puntos de la fase RM3, que comparaban las cotizaciones totales con el gasto en pensiones (saldo_cot_pens_pct_pib). Límites: la incapacidad temporal y el resto de prestaciones se mantienen en el mismo porcentaje del PIB y la cuota de solidaridad no se proyecta (docs/PENDIENTE_DATOS.md). Consulta resuelta en docs/consulta-modelos/RESPUESTA_2026-12-22.md."
     },
     {
       "id": "web-portada-rm-conclusion",
-      "texto": "Conclusión de la web: con la ley actual, el sistema no se paga con sus cotizaciones: en 2025 cubren el 75,0 % del gasto contributivo. Según la proyección de la web, la diferencia entre cotizaciones y pensiones de la Seguridad Social aumenta 5,20 puntos del PIB hasta 2050. Cubrirla exige más cotizaciones u otros ingresos, menos gasto en prestaciones o más dinero del Estado. Criterio: el sistema se paga con sus cotizaciones si las que dan derecho a prestaciones alcanzan para el gasto en prestaciones contributivas del mismo año.",
+      "texto": "Conclusión de la web: con la ley actual, el sistema no se paga con sus cotizaciones: en 2025 cubren el 75,0 % del gasto contributivo. Según la proyección de la web, la diferencia entre las prestaciones contributivas de la Seguridad Social y las cotizaciones que las pagan, sin Clases Pasivas, aumenta 5,34 puntos del PIB hasta 2050. Cubrirla exige más cotizaciones u otros ingresos, menos gasto en prestaciones o más dinero del Estado. Criterio: el sistema se paga con sus cotizaciones si las que dan derecho a prestaciones alcanzan para el gasto en prestaciones contributivas del mismo año.",
       "ubicacion": "Portada: bloque «Lo esencial» (fase RM): conclusión",
       "datos": [
         "sistema/clases-pasivas-estado.json#pensiones-clases-pasivas-2025",
@@ -11395,15 +11414,15 @@
           "url": "https://www.ine.es/dyngs/INEbase/operacion.htm?c=Estadistica_C&cid=1254736177057&menu=resultados&idp=1254735576581"
         },
         {
-          "title": "M4 · Modelo financiero del sistema (v1): código del modelo y salidas de su ejecución",
+          "title": "M4 · Modelo financiero del sistema (v1.1): código del modelo y salidas de su ejecución",
           "publisher": "Elaboración propia: modelo de proyección",
-          "url": "https://github.com/Exequ/Pensiones/blob/b0b7c31d8443bceb34ff5e4761f0697df8c19de2/modelos/m4/m4_escenarios.py"
+          "url": "https://github.com/Exequ/Pensiones/blob/53f1a3547569679b6cb5e88664f1766ead66289c/modelos/m4/m4_escenarios.py"
         }
       ],
-      "fetchedAt": "2026-12-15",
+      "fetchedAt": "2026-12-22",
       "estado": "verificada",
       "revisionActuarial": "no-requiere",
-      "notas": "Conclusión propia del bloque, con su criterio escrito al lado (decisión del usuario del 14-12-2026). La última frase es aritmética: con gasto mayor que cotizaciones, la diferencia solo se cierra con más ingresos, menos gasto o aportaciones del Estado; no propone ninguna medida concreta. Fase RM3: la segunda frase de la proyección da solo el aumento (5,20 puntos del PIB hasta 2050), como la cuarta cifra, para no mezclar el perímetro de M4 con el de la brecha contributiva."
+      "notas": "Conclusión propia del bloque, con su criterio escrito al lado (decisión del usuario del 14-12-2026). La última frase es aritmética: con gasto mayor que cotizaciones, la diferencia solo se cierra con más ingresos, menos gasto o aportaciones del Estado; no propone ninguna medida concreta. La segunda frase da el aumento del saldo contributivo de M4 (5,34 puntos del PIB hasta 2050), como la cuarta cifra (fases RM3 y RA5b)."
     },
     {
       "id": "web-mitos-rm-resto-brecha",
@@ -12278,7 +12297,7 @@
     },
     {
       "id": "web-cobrado-nocotizado-comparacion",
-      "texto": "Según el cálculo de la web (modelo M7), con la parte de la cotización imputable a la jubilación, quien cobra la pensión máxima tras una carrera completa recibe a lo largo de su vida 198.212 € si es hombre y 315.334 € si es mujer de dinero no cotizado (lo que cobra por encima de lo cotizado), en valor actual al 2 % real: más que los 151.285 € y 173.206 € de una pensión no contributiva, que no exige haber cotizado.",
+      "texto": "Según el cálculo de la web (modelo M7), quien cobra la pensión máxima tras una carrera completa recibe a lo largo de su vida 198.212 € si es hombre y 315.334 € si es mujer de dinero no cotizado (lo que cobra por encima de lo cotizado), en valor actual al 2 % real; la cifra depende de la parte de la cotización que se atribuye a la jubilación, la única que se cuenta aquí. Es más que los 151.285 € y 173.206 € de una pensión no contributiva, que no exige haber cotizado.",
       "ubicacion": "Página «Cobrado frente a cotizado»: «¿Quién recibe más dinero no cotizado?», frase de apertura (fase RN)",
       "datos": [
         "proyecciones/m7-no-cotizado.json#m7-no-cotizado",
@@ -12298,7 +12317,7 @@
       ],
       "fetchedAt": "2026-12-15",
       "estado": "verificada",
-      "notas": "Cifras de data/proyecciones/m7-no-cotizado.json (filas de la persona C, tipo imputable, descuento del 2 %: columnas no_cotizado y pnc_valor_actual), que reproduce modelos/m7/m7_no_cotizado.csv (pruebas scripts/proyecciones-m7.test.ts y modelos/m7/test_m7_no_cotizado.py). Importe no cotizado = valor actual de las pensiones menos valor actual de lo cotizado a la jubilación (vp_jub − vc_jub de m7_resultados.csv). La pensión no contributiva es el importe íntegro de 2026 (8.803,20 euros al año) por el mismo factor de renta vitalicia y la misma mortalidad de la generación; la comprobación previa del encargo daba 151.282 y 173.204 euros (diferencia menor de 5 euros por el redondeo del factor de renta). La persona C cobra la pensión máxima (estado_motor = maxima). La cuestión actuarial de las cifras de M7 (confianza baja) está agrupada en la pregunta pendiente de web-cobrado-ejemplos-base-media, para no abrir otra sobre el mismo modelo.",
+      "notas": "Cifras de data/proyecciones/m7-no-cotizado.json (filas de la persona C, tipo imputable, descuento del 2 %: columnas no_cotizado y pnc_valor_actual), que reproduce modelos/m7/m7_no_cotizado.csv (pruebas scripts/proyecciones-m7.test.ts y modelos/m7/test_m7_no_cotizado.py). Importe no cotizado = valor actual de las pensiones menos valor actual de lo cotizado a la jubilación (vp_jub − vc_jub de m7_resultados.csv). La pensión no contributiva es el importe íntegro de 2026 (8.803,20 euros al año) por el mismo factor de renta vitalicia y la misma mortalidad de la generación; la comprobación previa del encargo daba 151.282 y 173.204 euros (diferencia menor de 5 euros por el redondeo del factor de renta). La persona C cobra la pensión máxima (estado_motor = maxima). La cuestión actuarial de las cifras de M7 (confianza baja) está agrupada en la pregunta pendiente de web-cobrado-ejemplos-base-media, para no abrir otra sobre el mismo modelo. Fase RA5b: la frase dice de qué depende la cifra (respuesta actuarial del 22-12-2026, punto 4).",
       "revisionActuarial": "no-requiere"
     },
     {
@@ -12363,13 +12382,15 @@
     },
     {
       "id": "web-mitos-rn-reparto-gasto-pensiones",
-      "texto": "En su mayor parte, no. En 2025, el 5,6 % del gasto en pensiones (12.260 millones de euros) va a las pensiones no contributivas y a los complementos a mínimos, las dos partidas que exigen que las rentas de quien las cobra no superen un límite. El 94,4 % restante son pensiones contributivas: las de la Seguridad Social (83,7 %), que se calculan con lo cotizado, y las de Clases Pasivas (10,7 %).",
+      "texto": "En su mayor parte, no. En 2025, el 5,6 % del gasto en pensiones (12.260 millones de euros) va a las pensiones no contributivas y a los complementos a mínimos, las dos partidas principales que exigen rentas bajas. El 94,4 % restante son pensiones contributivas: las de la Seguridad Social (83,7 %), que se calculan con lo cotizado, y las de Clases Pasivas (10,7 %). Las contributivas también redistribuyen en parte. Dentro de ellas, algunas piden también rentas por debajo de un límite, como la viudedad con porcentaje aumentado y la de favor de familiares.",
       "ubicacion": "Página «Mitos y realidades»: afirmación 14 (necesitados), conclusión y tabla «Gasto en pensiones por clase, 2025» (fase RN)",
       "datos": [
         "sistema/clases-pasivas-estado.json#pensiones-clases-pasivas-2025",
         "normativa/trlgss-financiacion.json#naturaleza-no-contributiva-minimos",
         "parametros/pnc-reglas.json#reduccion-por-limite-acumulacion",
-        "parametros/limite-ingresos-complementos-minimos.json#2026"
+        "parametros/limite-ingresos-complementos-minimos.json#2026",
+        "parametros/supervivencia-reglas.json#viudedad-cargas-limite-rendimientos",
+        "parametros/supervivencia-reglas.json#familiares-medios-subsistencia-smi-pct"
       ],
       "fuentes": [
         {
@@ -12385,12 +12406,12 @@
       ],
       "fetchedAt": "2026-12-15",
       "estado": "verificada",
-      "notas": "Cálculo de la web (src/engine/financiacion-calculos.ts, repartoGastoPensiones) con las filas de la ejecución de la Seguridad Social a diciembre de 2025: «SUMA DE PENSIONES» (182.514 millones, sin el complemento a mínimos), «COMPL. A MÍNIMOS PENSIONES CONTRIBUTIVAS» (8.707) y «PENSIONES NO CONTRIBUTIVAS» (3.553: la fila «SUMA DE PENSIONES NO CONTR. Y COMPL. A MÍNIMOS DE PENSIONES CONTR.» menos el complemento), y la ejecución del Estado para Clases Pasivas (23.384). Total 218.157 millones; no se suman transferencias del Estado (son financiación) ni incapacidad temporal ni otras prestaciones. Exigen rentas por debajo de un límite la pensión no contributiva (pnc-reglas) y el complemento a mínimos (límite de ingresos).",
+      "notas": "Cálculo de la web (src/engine/financiacion-calculos.ts, repartoGastoPensiones) con las filas de la ejecución de la Seguridad Social a diciembre de 2025: «SUMA DE PENSIONES» (182.514 millones, sin el complemento a mínimos), «COMPL. A MÍNIMOS PENSIONES CONTRIBUTIVAS» (8.707) y «PENSIONES NO CONTRIBUTIVAS» (3.553: la fila «SUMA DE PENSIONES NO CONTR. Y COMPL. A MÍNIMOS DE PENSIONES CONTR.» menos el complemento), y la ejecución del Estado para Clases Pasivas (23.384). Total 218.157 millones; no se suman transferencias del Estado (son financiación) ni incapacidad temporal ni otras prestaciones. Exigen rentas por debajo de un límite la pensión no contributiva (pnc-reglas) y el complemento a mínimos (límite de ingresos). Fase RA5b (respuesta actuarial del 22-12-2026, punto 4): «las dos partidas principales», porque la viudedad del 70 % (art. 31.2 del Decreto 3158/1966) y la de favor de familiares (art. 22.1 de la Orden de 13/02/1967) también exigen rentas por debajo de un límite (data/parametros/supervivencia-reglas.json).",
       "revisionActuarial": "no-requiere"
     },
     {
       "id": "web-mitos-rn-ejemplo-no-cotizado",
-      "texto": "Un ejemplo con el cálculo de la web (modelo M7), con la parte de la cotización imputable a la jubilación: quien cobra la pensión máxima tras una carrera completa recibe a lo largo de su vida 198.212 € (hombre) o 315.334 € (mujer) de dinero no cotizado, en valor actual al 2 % real. Una pensión no contributiva vale 151.285 € y 173.206 €.",
+      "texto": "Un ejemplo con el cálculo de la web (modelo M7): quien cobra la pensión máxima tras una carrera completa recibe a lo largo de su vida 198.212 € (hombre) o 315.334 € (mujer) de dinero no cotizado, en valor actual al 2 % real; la cifra depende de la parte de la cotización que se atribuye a la jubilación, la única que se cuenta aquí. Una pensión no contributiva vale 151.285 € y 173.206 €.",
       "ubicacion": "Página «Mitos y realidades»: afirmación 14 (necesitados), conclusión (fase RN)",
       "datos": [
         "proyecciones/m7-no-cotizado.json#m7-no-cotizado",
@@ -12410,12 +12431,12 @@
       ],
       "fetchedAt": "2026-12-15",
       "estado": "verificada",
-      "notas": "Las mismas cifras que web-cobrado-nocotizado-comparacion (data/proyecciones/m7-no-cotizado.json); la tarjeta enlaza la sección de «Cobrado frente a cotizado». La cuestión actuarial de las cifras de M7 (confianza baja) está agrupada en la pregunta pendiente de web-cobrado-ejemplos-base-media, para no abrir otra sobre el mismo modelo.",
+      "notas": "Las mismas cifras que web-cobrado-nocotizado-comparacion (data/proyecciones/m7-no-cotizado.json); la tarjeta enlaza la sección de «Cobrado frente a cotizado». La cuestión actuarial de las cifras de M7 (confianza baja) está agrupada en la pregunta pendiente de web-cobrado-ejemplos-base-media, para no abrir otra sobre el mismo modelo. Fase RA5b: la frase dice de qué depende la cifra (respuesta actuarial del 22-12-2026, punto 4).",
       "revisionActuarial": "no-requiere"
     },
     {
       "id": "web-mitos-rn-piezas-redistributivas",
-      "texto": "Tres piezas redistribuyen: las pensiones mínimas, que suben con un complemento las pensiones bajas; las pensiones no contributivas, que no exigen haber cotizado; y el tope de la pensión máxima, que limita la pensión de quien más cotiza.",
+      "texto": "Entre las piezas que redistribuyen están las pensiones mínimas, que suben con un complemento las pensiones bajas; las pensiones no contributivas, que no exigen haber cotizado; y el tope de la pensión máxima, que limita la pensión de quien más cotiza.",
       "ubicacion": "Página «Mitos y realidades»: afirmación 14 (necesitados), conclusión (fase RN)",
       "datos": [
         "parametros/pension-minima-jubilacion.json#2026-jub65-unipersonal",
@@ -12431,7 +12452,7 @@
       ],
       "fetchedAt": "2026-12-15",
       "estado": "verificada",
-      "notas": "Reglas vigentes: el complemento a mínimos eleva las pensiones contributivas hasta la cuantía mínima (data/parametros/pension-minima-jubilacion.json), la pensión no contributiva no exige haber cotizado (data/parametros/pnc-reglas.json) y la pensión máxima limita la pensión inicial (data/parametros/pension-maxima.json).",
+      "notas": "Reglas vigentes: el complemento a mínimos eleva las pensiones contributivas hasta la cuantía mínima (data/parametros/pension-minima-jubilacion.json), la pensión no contributiva no exige haber cotizado (data/parametros/pnc-reglas.json) y la pensión máxima limita la pensión inicial (data/parametros/pension-maxima.json). Fase RA5b: la lista no es cerrada; también redistribuyen la escala por años cotizados, la integración de lagunas y el complemento para la reducción de la brecha de género (respuesta actuarial del 22-12-2026, punto 4).",
       "revisionActuarial": "no-requiere"
     },
     {

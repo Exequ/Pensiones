@@ -356,6 +356,10 @@ for _f in APLICACION_T4:
     else:
         assert _f['id'] in REVISION, _f['id']
         REVISION[_f['id']] = _f['preguntaReducida']
+# Consulta del 22-12-2026 (docs/consulta-actuarial/RESPUESTA_2026-12-22.md): afirmaciones del catálogo que cierra.
+REVISADAS_C22 = {'mito-pensiones-ayudan-a-los-mas-necesitados': 'Consulta del 22-12-2026, punto 4'}
+for _id in REVISADAS_C22:
+    REVISION.pop(_id, None)
 # Afirmaciones de los textos de la web (Fase 3-A): docs/claims-web.json, generado desde docs/afirmaciones-web/ (fase R15)
 _ruta_web = f'{REPO}/docs/claims-web.json'
 # Revisión actuarial declarada en claims-web.json (revisada, rechazada, pendiente o no-requiere): se respeta.
@@ -378,6 +382,10 @@ for c in claims:
     elif c['id'] in REVISADAS_T4:
         c['revisionActuarial'] = 'revisada'
         c['respuestaActuarial'] = REVISADAS_T4[c['id']]
+        c.pop('preguntaActuarial', None)
+    elif c['id'] in REVISADAS_C22:
+        c['revisionActuarial'] = 'revisada'
+        c['respuestaActuarial'] = REVISADAS_C22[c['id']]
         c.pop('preguntaActuarial', None)
     elif c['id'] in REVISION_WEB:
         c['revisionActuarial'] = REVISION_WEB[c['id']]   # la declarada a mano en claims-web.json

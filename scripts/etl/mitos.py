@@ -164,6 +164,9 @@ def aplica_revision():
             m['revisionActuarial'] = 'revisada'
             m['respuestaActuarial'] = f['respuestaActuarial']
     por = {m['id']: m for m in MITOS}
+    # Consulta del 22-12-2026 (docs/consulta-actuarial/RESPUESTA_2026-12-22.md, punto 4; fase RA5b)
+    por['pensiones-ayudan-a-los-mas-necesitados']['revisionActuarial'] = 'revisada'
+    por['pensiones-ayudan-a-los-mas-necesitados']['respuestaActuarial'] = 'Consulta del 22-12-2026, punto 4'
     # n.º 20: qué es un afiliado (consta en data/sistema/afiliacion-anual: «afiliados medios en alta»)
     por['menos-cotizantes-por-pensionista']['definiciones'].append({
         'nombre': 'Qué es un afiliado',

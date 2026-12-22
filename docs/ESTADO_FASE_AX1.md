@@ -34,6 +34,7 @@ Pruebas nuevas: `e2e/accesibilidad-ax1.spec.ts`.
 - **Botón para pausar el contador.** La pauta WCAG 2.2.2 (nivel A) pide poder pausar o esconder lo
   que se actualiza solo durante más de cinco segundos. Hoy solo se frena con la preferencia de
   movimiento reducido. Haría falta un botón visible junto al contador («Pausar»). No se ha añadido.
+  **Resuelto en la fase RA5b (22-12-2026)**: el contador lleva el botón.
 
 ## Lo que queda como está
 

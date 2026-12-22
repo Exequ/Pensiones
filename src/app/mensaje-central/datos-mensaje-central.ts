@@ -61,15 +61,16 @@ export interface DatosMensajeCentral {
   };
   readonly proyeccion: {
     readonly modelo: string;
-    /** Último año observado y su saldo de cotizaciones menos pensiones (fracción del PIB del INE). */
+    /** Último año observado y su saldo contributivo (fracción del PIB del INE). */
     readonly anioObservado: number;
     readonly saldoObservado: number;
     /** Último año de la proyección y su saldo (fracción del PIB aproximado del modelo). */
     readonly anioFinal: number;
     readonly saldoFinal: number;
     /**
-     * Aumento de la diferencia entre cotizaciones y pensiones entre el año observado y el último de la
-     * proyección, en puntos del PIB (fase RM3). Es la única cifra de M4 que se ve en el bloque.
+     * Aumento de la diferencia entre las prestaciones contributivas de la Seguridad Social y las
+     * cotizaciones que las pagan (saldo contributivo de M4) entre el año observado y el último de la
+     * proyección, en puntos del PIB (fases RM3 y RA5b). Es la única cifra de M4 visible en el bloque.
      */
     readonly aumento: number;
     /** Crecimiento real de los salarios y de los precios del escenario base (fracciones). */
@@ -129,13 +130,13 @@ export const datosMensajeCentral = memorizar((): DatosMensajeCentral => {
   };
   const iEscenario = indice(COLUMNAS_M4.escenario);
   const iAnio = indice(COLUMNAS_M4.anio);
-  const iSaldo = indice(COLUMNAS_M4.saldoCotizacionesPensionesPctPib);
+  const iSaldo = indice(COLUMNAS_M4.saldoContributivoPctPib);
   const filasBase = m4.filas.filter((f) => f[iEscenario] === ESCENARIO_BASE_M4);
   const ultima = filasBase.reduce<(string | number)[] | undefined>(
     (acc, f) => (acc === undefined || Number(f[iAnio]) > Number(acc[iAnio]) ? f : acc),
     undefined,
   );
-  const saldoObservado = observada.valores[COLUMNAS_M4.saldoCotizacionesPensionesPctPib];
+  const saldoObservado = observada.valores[COLUMNAS_M4.saldoContributivoPctPib];
   if (ultima === undefined || saldoObservado === undefined) {
     throw new Error('Faltan filas del escenario base de M4 o el saldo observado');
   }
@@ -147,7 +148,7 @@ export const datosMensajeCentral = memorizar((): DatosMensajeCentral => {
     fetchedAt: m4.fetchedAt,
     confidence: m4.confidence,
     naturaleza: m4.naturaleza,
-    notes: `Salida del modelo ${m4.modelo.id.toUpperCase()}, ejecutada el ${m4.origen.ejecutadoEl}; escenario: ${m4.escenario.literal}. Columna «${COLUMNAS_M4.saldoCotizacionesPensionesPctPib}»; el año observado es la fila «filaObservada» del mismo fichero.`,
+    notes: `Salida del modelo ${m4.modelo.id.toUpperCase()}, ejecutada el ${m4.origen.ejecutadoEl}; escenario: ${m4.escenario.literal}. Columna «${COLUMNAS_M4.saldoContributivoPctPib}»; el año observado es la fila «filaObservada» del mismo fichero.`,
   });
 
   // Citas de la Constitución y de la STC 134/1987.

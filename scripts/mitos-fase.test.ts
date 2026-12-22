@@ -318,9 +318,11 @@ describe('claims de la página en docs/claims-web.json', () => {
           expect(m.afirmacionesPorRevisar, c.id).toContain(c.id);
           continue;
         }
-        // Las afirmaciones que cerró la consulta consolidada del 9-12-2026 (Fase RA2) llevan su propia
-        // respuesta, distinta de la del catálogo.
-        if (c.respuestaActuarial?.startsWith('Consulta del 9-12-2026, n.º ') === true) {
+        // Las afirmaciones que cerraron la consulta consolidada del 9-12-2026 (Fase RA2) y la del
+        // 22-12-2026 (Fase RA5b) llevan su propia respuesta, distinta de la del catálogo.
+        if (
+          /^Consulta del (?:9-12-2026, n\.º|22-12-2026, punto) /.test(c.respuestaActuarial ?? '')
+        ) {
           expect(c.revisionActuarial, c.id).toBe('revisada');
           continue;
         }

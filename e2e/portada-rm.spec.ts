@@ -86,7 +86,7 @@ test.describe('portada: bloque «Lo esencial» (fase RM)', () => {
     await expect(bloque.locator('.esencial-conclusion')).toBeVisible();
     await expect(bloque.locator('.esencial-conclusion')).toContainText('Conclusión de la web');
     await expect(bloque.locator('.esencial-conclusion')).toContainText(
-      /la diferencia entre cotizaciones y pensiones de la Seguridad Social aumenta \d+,\d{2} puntos del PIB hasta \d{4}/,
+      /las cotizaciones que las pagan, sin Clases Pasivas, aumenta \d+,\d{2} puntos del PIB hasta \d{4}/,
     );
     await comprobarFuente(cifras.first());
     expect(registro.errores, 'errores de consola').toEqual([]);

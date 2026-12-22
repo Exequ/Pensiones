@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { tasaReal } from '../../engine/proyecciones';
+import { datosBrecha } from '../mitos-y-realidades/datos-brecha';
 import { valorEn } from '../../engine/series-historicas';
 import { datosFinanciero } from './datos-financiero';
 import { COL4 } from './ids-financiero';
@@ -169,20 +170,34 @@ describe('c) y d) ingresos, gasto y saldos', () => {
     }
   });
 
-  it('las tres medidas en euros y en porcentaje del PIB; el Ageing Report solo en porcentaje', () => {
+  it('el saldo contributivo es la primera medida; cotizaciones menos pensiones y el Ageing Report, solo en porcentaje', () => {
     const euros = seriesSaldos(d, 'euros');
     expect(euros.map((x) => x.clave)).toEqual([
-      'cotizacionesPensiones',
+      'contributivo',
       'sinTransferencias',
       'noFinanciero',
     ]);
+    expect(valorEn(euros[0]!.proyeccion, 2050)).toBeCloseTo(
+      valorEn(columnaM4(d, COL4.saldoContributivo), 2050)! / MIL,
+      9,
+    );
     expect(valorEn(euros[2]!.proyeccion, 2035)).toBeCloseTo(
       valorEn(columnaM4(d, COL4.saldoNoFinanciero), 2035)! / MIL,
       9,
     );
     const pib = seriesSaldos(d, 'pib');
-    expect(pib.map((x) => x.clave)).toContain('ageing');
+    expect(pib.map((x) => x.clave)).toEqual([
+      'contributivo',
+      'sinTransferencias',
+      'noFinanciero',
+      'cotizacionesPensiones',
+      'ageing',
+    ]);
     expect(valorEn(pib[0]!.proyeccion, 2035)).toBeCloseTo(
+      valorEn(columnaM4(d, COL4.saldoContributivoPctPib), 2035)!,
+      9,
+    );
+    expect(valorEn(pib[3]!.proyeccion, 2035)).toBeCloseTo(
       valorEn(columnaM4(d, COL4.saldoCotizacionesPensionesPctPib), 2035)!,
       9,
     );
@@ -199,6 +214,16 @@ describe('c) y d) ingresos, gasto y saldos', () => {
     expect(ageing.proyeccion.at(-1)?.anio).toBe(columnaM4(d, COL4.pib).at(-1)?.anio);
     expect(Math.max(...anios(d.ageing.saldoSistemaPensiones.puntos))).toBeGreaterThan(2050);
     expect(ageing.observado).toBeUndefined();
+  });
+
+  it('saldo contributivo observado: el de la fila observada de M4 y la brecha de la Seguridad Social', () => {
+    const puntos = d.observado.saldoContributivo.puntos;
+    const ultimo = puntos.at(-1)!;
+    expect(ultimo.anio).toBe(d.filaObservada.anio);
+    expect(ultimo.valor).toBeCloseTo(d.filaObservada.valores['saldo_contributivo']!, 1);
+    expect(ultimo.valor).toBeCloseTo(-datosBrecha().brecha.brechaSeguridadSocial, 6);
+    // Solo los ejercicios que dan aparte el gasto en cese de actividad.
+    expect(anios(puntos)).toEqual([2020, 2021, 2022, 2023, 2024, 2025]);
   });
 
   it('lo observado de las medidas se calcula con la ejecución: cotizaciones menos pensiones en 2025', () => {
