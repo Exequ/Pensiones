@@ -581,8 +581,9 @@
       "faltan": [
         "Reparto del gasto en pensiones contributivas por nivel de renta del hogar de quien las cobra."
       ],
-      "revisionActuarial": "pendiente",
+      "revisionActuarial": "revisada",
       "preguntaActuarial": "Comprobar que repartir el gasto en pensiones entre las clases que exigen rentas bajas (pensión no contributiva y complemento a mínimos) y las que dependen de lo cotizado responde a la afirmación, y si las pensiones mínimas y el tope de la pensión máxima deben contarse como piezas redistributivas del dinero no cotizado de M7.",
+      "respuestaActuarial": "Consulta del 22-12-2026, punto 4",
       "afirmacionesPorRevisar": []
     }
   ]
