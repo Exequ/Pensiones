@@ -94,7 +94,7 @@
 }
 
 /* Enlace y botón «Fuentes» sobre color: heredan el del bloque (el diálogo de fuentes tiene el suyo). */
-.esencial-cifra :is(.esencial-enlace a, .linea-fuente, .linea-fuente-boton) {
+.esencial-cifra :is(.esencial-enlace a, .linea-fuente, .linea-fuente-boton, .etiquetas-tipo) {
   color: inherit;
 }
 

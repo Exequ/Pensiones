@@ -10,7 +10,7 @@
  * - Portada: zonas de toque de 44 px.
  */
 import { expect, test, type Page } from '@playwright/test';
-import { esperarPagina, RUTAS, url } from './utilidades.ts';
+import { esperarPagina, RUTAS, url, abrirDesplegablesYTablas } from './utilidades.ts';
 
 /**
  * Abre una ruta con todos sus apartados cargados. Sin `IntersectionObserver`, los bloques que se
@@ -80,7 +80,7 @@ async function sinNombre(page: Page): Promise<string[]> {
     .map((n) => `${String(n.role?.value)} #${String(n.backendDOMNodeId)}`);
 }
 
-/** Gráficos sin tabla o sin nombre, y desplegables de gráficos cuyo nombre se repite. */
+/** Gráficos sin tabla o sin nombre, y controles de gráficos cuyo nombre se repite. */
 async function graficos(page: Page): Promise<string[]> {
   return page.evaluate(() => {
     const salida: string[] = [];
@@ -89,18 +89,18 @@ async function graficos(page: Page): Promise<string[]> {
       const svg = figura.querySelector('.grafico-lienzo svg');
       if (svg?.getAttribute('role') !== 'img' || !svg.getAttribute('aria-label'))
         salida.push(`gráfico sin nombre: ${titulo}`);
-      if (!figura.querySelector('.grafico-datos table th[scope]'))
+      if (!figura.querySelector('.grafico-panel--tabla table th[scope]'))
         salida.push(`gráfico sin tabla: ${titulo}`);
     }
     const nombres = new Map<string, number>();
-    for (const s of document.querySelectorAll('.grafico-datos > summary')) {
+    for (const s of document.querySelectorAll('.grafico-boton, .grafico-recorrido')) {
       const nombre = s.getAttribute('aria-label') ?? s.textContent.trim();
       if (!nombre.startsWith(s.textContent.trim()))
         salida.push(`el nombre no empieza por el texto visible: ${nombre}`);
       nombres.set(nombre, (nombres.get(nombre) ?? 0) + 1);
     }
     for (const [nombre, veces] of nombres)
-      if (veces > 1) salida.push(`${String(veces)} desplegables con el nombre «${nombre}»`);
+      if (veces > 1) salida.push(`${String(veces)} controles de gráfico con el nombre «${nombre}»`);
     return salida;
   });
 }
@@ -217,9 +217,7 @@ test.describe('fase AX1: lector de pantalla y teclado en todas las rutas', () =>
       await comprobarDialogo(page, '.linea-fuente-boton');
       await comprobarDialogo(page, '.grafico-ampliar');
       // Con todo desplegado, los encabezados y los nombres siguen bien.
-      await page.evaluate(() => {
-        for (const d of document.querySelectorAll('details')) d.open = true;
-      });
+      await abrirDesplegablesYTablas(page);
       await asentar(page);
       expect((await encabezados(page)).saltos).toEqual([]);
       expect(await sinNombre(page)).toEqual([]);

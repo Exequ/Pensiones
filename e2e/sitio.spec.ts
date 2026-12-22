@@ -1,6 +1,14 @@
 import AxeBuilder from '@axe-core/playwright';
 import { expect, test } from '@playwright/test';
-import { esperarPagina, irPorMenu, RUTAS, tokensColor, url, vigilar } from './utilidades.ts';
+import {
+  esperarPagina,
+  irPorMenu,
+  RUTAS,
+  tokensColor,
+  url,
+  vigilar,
+  abrirDesplegablesYTablas,
+} from './utilidades.ts';
 
 test.describe('todas las rutas', () => {
   for (const ruta of RUTAS) {
@@ -93,9 +101,7 @@ test.describe('sistema de diseño en el navegador', () => {
       await page.goto(url(ruta));
       await esperarPagina(page);
       // Abre las tablas de los gráficos para auditarlas también.
-      await page.evaluate(() => {
-        for (const d of document.querySelectorAll('details')) d.open = true;
-      });
+      await abrirDesplegablesYTablas(page);
       const problemas = await page.evaluate((tokens) => {
         const muestra = document.createElement('span');
         document.body.append(muestra);
@@ -201,7 +207,7 @@ test.describe('laboratorio de diseño', () => {
   test('el selector de años cambia la frase y resalta una única barra', async ({ page }) => {
     await page.goto(url('/diseno'));
     await esperarPagina(page);
-    const barras = page.locator('.grafico').first().locator('svg rect');
+    const barras = page.locator('.grafico').first().locator('.grafico-lienzo svg[role="img"] rect');
     await expect(barras).toHaveCount(4);
 
     await page.getByRole('radio', { name: '30' }).check();
@@ -233,7 +239,7 @@ test.describe('laboratorio de diseño', () => {
     for (const figura of await figuras.all()) {
       await expect(figura.locator('figcaption')).toHaveCount(1);
       await expect(figura.locator('svg[role="img"][aria-label]')).toHaveCount(1);
-      await figura.getByText('Ver los datos del gráfico en una tabla').click();
+      await figura.getByRole('button', { name: /^Tabla: / }).click();
       await expect(figura.locator('table th[scope="col"]').first()).toBeVisible();
     }
   });

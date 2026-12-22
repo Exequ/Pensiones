@@ -17,6 +17,11 @@ describe('ticksAnuales', () => {
     expect(ticksAnuales(2000, 2013, 6)).toEqual([2000, 2003, 2006, 2009, 2012]);
   });
 
+  it('con el ancho del trazado, omite el último año si tocaría a la marca anterior', () => {
+    expect(ticksAnuales(2012, 2025, 8, 260)).toEqual([2012, 2014, 2016, 2018, 2020, 2022, 2024]);
+    expect(ticksAnuales(2012, 2025, 8, 900).at(-1)).toBe(2025);
+  });
+
   it('un único año', () => {
     expect(ticksAnuales(2025, 2025, 5)).toEqual([2025]);
   });

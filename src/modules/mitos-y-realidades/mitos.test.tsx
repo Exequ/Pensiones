@@ -63,10 +63,13 @@ describe('página «Mitos y realidades»', () => {
       // Las tarjetas cuyo cuerpo es diferido (fase R11) se comprueban aparte, con su cuerpo.
       if (!CON_CUERPO_DIFERIDO.includes(mito.id)) {
         expect(
-          t.querySelectorAll('.como-leerlo').length,
+          t.querySelectorAll('.como-leerlo, .grafico-panel--lectura').length,
           `«Cómo leerlo» de ${mito.id}`,
         ).toBeGreaterThan(0);
-        expect(t.querySelector('.linea-fuente'), `fuente de ${mito.id}`).not.toBeNull();
+        expect(
+          t.querySelector('.linea-fuente, .grafico-boton--fuente'),
+          `fuente de ${mito.id}`,
+        ).not.toBeNull();
       }
       expect(t.textContent).toContain('Qué se puede medir');
       expect(t.textContent).toContain('Definiciones alternativas');
@@ -86,7 +89,7 @@ describe('página «Mitos y realidades»', () => {
       expect(svg, titulo).not.toBeNull();
       expect(svg?.getAttribute('aria-label')).toBe(titulo);
       expect(f.querySelectorAll('tbody tr').length, titulo).toBeGreaterThan(0);
-      expect(f.querySelector('.linea-fuente'), titulo).not.toBeNull();
+      expect(f.querySelector('.grafico-boton--fuente'), titulo).not.toBeNull();
     }
   });
 

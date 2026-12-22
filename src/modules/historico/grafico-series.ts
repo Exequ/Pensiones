@@ -37,15 +37,28 @@ export function colocarEtiquetaRegla(
   return { lado, lineas: partirEnLineas(texto, caben(px)) };
 }
 
-/** Años enteros para el eje, con un paso que no supere `maximoMarcas` marcas; incluye el último año. */
-export function ticksAnuales(primero: number, ultimo: number, maximoMarcas: number): number[] {
+/** Ancho (px) que necesita la marca de un año para no tocar a la siguiente. */
+const ANCHO_MARCA_ANIO = 38;
+
+/**
+ * Años enteros para el eje, con un paso que no supere `maximoMarcas` marcas; incluye el último año.
+ * Con el ancho del trazado (px), el último año se omite si su marca tocara a la anterior.
+ */
+export function ticksAnuales(
+  primero: number,
+  ultimo: number,
+  maximoMarcas: number,
+  anchoPx = Infinity,
+): number[] {
   if (ultimo <= primero) return [primero];
   const paso = Math.max(1, Math.ceil((ultimo - primero) / Math.max(1, maximoMarcas - 1)));
   const marcas: number[] = [];
   for (let a = primero; a <= ultimo; a += paso) marcas.push(a);
   const ultimaMarca = marcas.at(-1) ?? primero;
   // El último año solo se añade si queda separado de la última marca (evita etiquetas pegadas).
-  if (ultimaMarca !== ultimo && ultimo - ultimaMarca >= paso / 2) marcas.push(ultimo);
+  const hueco = ((ultimo - ultimaMarca) / (ultimo - primero)) * anchoPx;
+  if (ultimaMarca !== ultimo && ultimo - ultimaMarca >= paso / 2 && hueco >= ANCHO_MARCA_ANIO)
+    marcas.push(ultimo);
   return marcas;
 }
 

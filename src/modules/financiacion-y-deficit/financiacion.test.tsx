@@ -72,7 +72,7 @@ describe('«Financiación y déficit»: saldos', () => {
     expect(ROTULO_SALDO_SIN_TRANSFERENCIAS).not.toMatch(/ajustad|contributiv/i);
     const f = figura(
       container,
-      'menos transferencias corrientes del Estado y OO. AA. (cálculo propio)',
+      'menos transferencias corrientes del Estado y OO. AA. (cálculo de la web)',
     );
     expect(f.querySelector('.grafico-titulo')?.textContent).not.toMatch(/ajustad|contributiv/i);
     expect(cabeceras(f).join(' ')).not.toMatch(/ajustad|contributiv/i);

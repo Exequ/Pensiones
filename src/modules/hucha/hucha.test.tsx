@@ -82,7 +82,7 @@ describe('página «Hucha»: secciones de transferencias', () => {
       const f = figura(container, titulo);
       expect(f.querySelector('table'), titulo).not.toBeNull();
       expectFuente(f, titulo);
-      expect(f.closest('.bloque-grafico')?.querySelector('.como-leerlo'), titulo).not.toBeNull();
+      expect(f.querySelector('.grafico-panel--lectura'), titulo).not.toBeNull();
     }
   });
 
@@ -143,7 +143,9 @@ describe('página «Hucha»: secciones de transferencias', () => {
     await usuario.click(screen.getByRole('checkbox', { name: /Fondo de Reserva/ }));
     await usuario.click(screen.getByRole('checkbox', { name: /Transferencias acumuladas/ }));
     expect(resultado()).toBe('—');
-    expect(grafico().querySelector('svg')?.textContent).toMatch(/Ningún componente seleccionado/);
+    expect(grafico().querySelector('svg[role="img"]')?.textContent).toMatch(
+      /Ningún componente seleccionado/,
+    );
   });
 
   it('«Fondo menos deuda»: la tabla lleva Fondo, deuda y su diferencia con el signo', () => {
@@ -300,8 +302,8 @@ describe('página «Hucha» (Fase 5-A3): series ampliadas con ruptura de serie r
       const celdas = [...fila.querySelectorAll('td')].map((c) => c.textContent);
       expect(celdas.filter((c) => c === '—').length).toBe(1);
     }
-    expect(f.querySelector('svg')?.textContent).toMatch(/Liquidación/);
-    expect(f.querySelector('svg')?.textContent).toMatch(/Ejecución/);
+    expect(f.querySelector('svg[role="img"]')?.textContent).toMatch(/Liquidación/);
+    expect(f.querySelector('svg[role="img"]')?.textContent).toMatch(/Ejecución/);
     expect(f.closest('.bloque-grafico')?.textContent).toMatch(/Ruptura de serie/);
     expect(container.querySelector('#transferencias')?.closest('section')?.textContent).toMatch(
       /no comparten ningún ejercicio/,
@@ -359,7 +361,7 @@ describe('página «Hucha» (Fase 5-A3): series ampliadas con ruptura de serie r
   it('los meses de gasto muestran la referencia en dos tramos con una ruptura rotulada en el gráfico', () => {
     const { container } = pintar();
     const f = figura(container, titulos.mesesGasto);
-    expect(f.querySelector('svg')?.textContent).toMatch(/Ruptura de serie/);
+    expect(f.querySelector('svg[role="img"]')?.textContent).toMatch(/Ruptura de serie/);
     const bloque = f.closest('.bloque-grafico')?.textContent ?? '';
     expect(bloque).toMatch(/dos tramos con la misma definición/);
     const d = datosHucha();
@@ -384,7 +386,7 @@ describe('página «Hucha» (Fase 5-A3): series ampliadas con ruptura de serie r
     );
     expect(filas[0]?.at(-1)).toMatch(/^Liquidación/);
     expect(filas.at(-1)?.at(-1)).toMatch(/^Ejecución/);
-    expect(f.querySelector('svg')?.textContent).toMatch(/Ruptura de serie/);
+    expect(f.querySelector('svg[role="img"]')?.textContent).toMatch(/Ruptura de serie/);
     expect(f.closest('.bloque-grafico')?.textContent).toMatch(/cruzan la ruptura de serie/);
     // Con el año de inicio posterior a la ruptura desaparece la regla del gráfico.
     const usuario = userEvent.setup();
@@ -393,7 +395,7 @@ describe('página «Hucha» (Fase 5-A3): series ampliadas con ruptura de serie r
       String(d.transferencias.delEstado.puntos[0]?.anio),
     );
     const despues = figura(container, 'Apoyo financiero del Estado: deuda más transferencias');
-    expect(despues.querySelector('svg')?.textContent).not.toMatch(/Ruptura de serie/);
+    expect(despues.querySelector('svg[role="img"]')?.textContent).not.toMatch(/Ruptura de serie/);
   });
 });
 
@@ -428,7 +430,7 @@ describe('página «Hucha» (Fase 5-A3): finalidad, préstamos y Fondo según el
     const f = figura(container, 'Préstamos concedidos por el Estado y pasivos financieros');
     expect(f.querySelector('table')).not.toBeNull();
     expectFuente(f);
-    expect(f.closest('.bloque-grafico')?.querySelector('.como-leerlo')).not.toBeNull();
+    expect(f.querySelector('.grafico-panel--lectura')).not.toBeNull();
     const cabecera = f.querySelector('thead')?.textContent ?? '';
     expect(cabecera).toMatch(/Préstamos, Tribunal \(\d{4}-\d{4}\)/);
     expect(cabecera).toMatch(/Pasivos, liquidación \(\d{4}-\d{4}\)/);

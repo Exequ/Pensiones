@@ -340,10 +340,10 @@ test.describe('portada: contador de gasto público (fases RCG y RCG3)', () => {
     await expect(figura.locator('figcaption')).toContainText('miles de millones de euros');
     await expect(figura.locator('svg[role="img"]')).toBeVisible();
     // Dos líneas (Pensiones y Resto) con etiquetas directas, sin leyenda aparte.
-    await expect(figura.locator('svg')).toContainText('Pensiones');
-    await expect(figura.locator('svg')).toContainText('Resto');
-    await expect(figura.locator('svg')).toContainText('Hoy');
-    await figura.locator('details.grafico-datos summary').click();
+    await expect(figura.locator('.grafico-lienzo svg[role="img"]')).toContainText('Pensiones');
+    await expect(figura.locator('.grafico-lienzo svg[role="img"]')).toContainText('Resto');
+    await expect(figura.locator('.grafico-lienzo svg[role="img"]')).toContainText('Hoy');
+    await figura.getByRole('button', { name: /^Tabla: / }).click();
     const tabla = figura.locator('table');
     await expect(tabla).toBeVisible();
     await expect(tabla.locator('thead th').first()).toHaveText('Fecha');
@@ -425,7 +425,10 @@ test.describe('portada: contador de gasto público (fases RCG y RCG3)', () => {
       expect(await axe(page, 'section.contador')).toEqual([]);
       await abrirPlegables(page);
       // También con la tabla del gráfico abierta.
-      await page.locator('section.contador details.grafico-datos summary').click();
+      await page
+        .locator('section.contador')
+        .getByRole('button', { name: /^Tabla: / })
+        .click();
       await sinDesborde(page);
       expect(await axe(page, 'section.contador')).toEqual([]);
     });

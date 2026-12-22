@@ -61,6 +61,9 @@ const ALTO_ETIQUETA = 18;
 /** Tamaño (px) del texto de los gráficos (`estiloGrafico`) y separación de la etiqueta del eje. */
 const TAMANO_ETIQUETA = 13;
 const DESPLAZAMIENTO_ETIQUETA = 6;
+/** Posición de una barra agrupada en el eje: su año y el puesto de su serie en el grupo. */
+const posicionDeBarra = (anio: number, puesto: number): string =>
+  `${String(anio)}|${String(puesto)}`;
 /** Espacio (px) que necesita encima el rótulo de un hito que marca un máximo. */
 const RESERVA_HITO = 26;
 
@@ -189,10 +192,8 @@ export function GraficoSeries({
       unidad: unidadEje,
       posiciones: anios.map((anio) => ({
         rotulo: etiquetasX?.[anio] ?? String(anio),
-        desde: tipo === 'barras-agrupadas' ? `${String(anio)}|0` : anio,
-        ...(tipo === 'barras-agrupadas'
-          ? { hasta: `${String(anio)}|${String(series.length - 1)}` }
-          : {}),
+        desde: tipo === 'barras-agrupadas' ? posicionDeBarra(anio, 0) : anio,
+        ...(tipo === 'barras-agrupadas' ? { hasta: posicionDeBarra(anio, series.length - 1) } : {}),
         valores: series.flatMap((s) => {
           const punto = s.puntos.find((p) => p.anio === anio);
           return punto === undefined
@@ -294,7 +295,12 @@ export function GraficoSeries({
             type: 'linear',
             label: null,
             domain: [minimo, maximo],
-            ticks: ticksAnuales(minimo, maximo, estrecho ? 4 : 8),
+            ticks: ticksAnuales(
+              minimo,
+              maximo,
+              estrecho ? 4 : 8,
+              ancho - margenIzquierdo - margenDerecho,
+            ),
             tickFormat: (d: number) => etiquetasX?.[d] ?? String(d),
             line: true,
           },
@@ -438,18 +444,18 @@ export function GraficoSeries({
       const n = series.length;
       const central = Math.floor(n / 2);
       const posiciones = anios.flatMap((anio, i) => [
-        ...series.map((_, j) => `${String(anio)}|${String(j)}`),
+        ...series.map((_, j) => posicionDeBarra(anio, j)),
         ...(i < anios.length - 1 ? [`${String(anio)}|hueco`] : []),
       ]);
       // Si los grupos quedan muy juntos, solo se etiqueta un año de cada dos.
       const salto = hueco < 24 ? 2 : 1;
       const centrales = anios
         .filter((_, i) => i % salto === 0)
-        .map((anio) => `${String(anio)}|${String(central)}`);
+        .map((anio) => posicionDeBarra(anio, central));
       const indiceSerie = new Map(series.map((s, j) => [s.etiqueta, j]));
       const barras = largos.map((l) => ({
         ...l,
-        posicion: `${String(l.anio)}|${String(indiceSerie.get(l.clave) ?? 0)}`,
+        posicion: posicionDeBarra(l.anio, indiceSerie.get(l.clave) ?? 0),
       }));
       return {
         ...base,

@@ -407,7 +407,7 @@ describe('«Tipos de pensión»: complementos por brecha de género y por matern
       /Complementos por hijos/,
     );
     const linea = s.querySelector('.linea-fuente');
-    expect(linea?.textContent).toMatch(/naturaleza: observado/);
+    expect(linea?.textContent).toMatch(/Dato observado/);
     const fuente = textoDeFuentes(s);
     expect(fuente).toMatch(/Instituto Nacional de la Seguridad Social|Seguridad Social/);
     expect(fuente).not.toMatch(/descargad|2026-11-16|confianza/i);

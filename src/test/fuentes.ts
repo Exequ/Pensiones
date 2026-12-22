@@ -2,21 +2,39 @@ import { expect } from 'vitest';
 import { fireEvent } from '@testing-library/react';
 import { fuenteVisibleEn } from '../../scripts/lib/fuentes-visibles';
 
+/** Líneas de fuente de un texto o una tabla y fila de botones de un gráfico (fase UX5). */
+export const SELECTOR_FUENTES =
+  '.linea-fuente, .grafico-pie:has(> .grafico-botones > .grafico-boton--fuente)';
+
+const botonFuente = (linea: Element | null) =>
+  linea?.querySelector<HTMLButtonElement>('.linea-fuente-boton, .grafico-boton--fuente') ?? null;
+
+/** Parte de la línea que habla de la fuente: en un gráfico, solo su botón y su panel abierto. */
+const zonaFuente = (linea: Element): string =>
+  linea.classList.contains('grafico-pie')
+    ? `${botonFuente(linea)?.textContent ?? ''} ${linea.querySelector('.grafico-panel--fuente')?.textContent ?? ''}`
+    : linea.textContent;
+
 /**
- * Abre el desplegable de una línea de fuente (`.linea-fuente`) con un clic normal. Mientras está
- * abierto, `linea.textContent` incluye el contenido del desplegable (título, organismo, cita…).
+ * Abre las fuentes de una línea de fuente (`.linea-fuente`) o de la fila de botones de un gráfico
+ * (`.grafico-pie`) con un clic normal. Mientras están abiertas, su contenido está en `linea`.
  */
 export function abrirFuente(linea: Element | null, nombre = 'línea de fuente'): HTMLElement {
   if (!linea) throw new Error(`No hay ${nombre}`);
-  const boton = linea.querySelector<HTMLButtonElement>('.linea-fuente-boton');
+  const boton = botonFuente(linea);
   if (!boton) throw new Error(`La ${nombre} no tiene botón «Fuente(s)»`);
-  fireEvent.click(boton);
+  if (boton.getAttribute('aria-expanded') !== 'true') fireEvent.click(boton);
   return linea as HTMLElement;
 }
 
-/** Cierra el desplegable de una línea de fuente, si está abierto. */
+/** Cierra las fuentes de una línea o de un gráfico, si están abiertas. */
 export function cerrarFuente(linea: Element | null): void {
-  linea?.querySelector<HTMLButtonElement>('.fuentes-dialogo-cerrar')?.click();
+  const cerrar = linea?.querySelector<HTMLButtonElement>('.fuentes-dialogo-cerrar');
+  if (cerrar) cerrar.click();
+  else if (linea?.classList.contains('grafico-pie')) {
+    const boton = botonFuente(linea);
+    if (boton?.getAttribute('aria-expanded') === 'true') fireEvent.click(boton);
+  }
 }
 
 /** Lo que muestra una o varias líneas de fuente al abrirlas una a una. */
@@ -35,7 +53,10 @@ export interface FuentesLeidas {
  * Abre el desplegable de cada línea de fuente de un contenedor, lo lee y lo cierra (un clic normal,
  * sin forzar nada).
  */
-export function leerFuentes(contenedor: Element | null, selector = '.linea-fuente'): FuentesLeidas {
+export function leerFuentes(
+  contenedor: Element | null,
+  selector = SELECTOR_FUENTES,
+): FuentesLeidas {
   const textos: string[] = [];
   const enlaces: string[] = [];
   const nombres: string[] = [];
@@ -43,8 +64,8 @@ export function leerFuentes(contenedor: Element | null, selector = '.linea-fuent
   for (const linea of contenedor?.querySelectorAll(selector) ?? []) {
     abrirFuente(linea);
     lineas += 1;
-    textos.push(linea.textContent);
-    for (const a of linea.querySelectorAll('dialog a[href]')) {
+    textos.push(zonaFuente(linea));
+    for (const a of linea.querySelectorAll('dialog a[href], .grafico-panel--fuente a[href]')) {
       enlaces.push(a.getAttribute('href') ?? '');
       nombres.push(a.textContent.replace(/\s+/g, ' ').trim());
     }
@@ -54,7 +75,7 @@ export function leerFuentes(contenedor: Element | null, selector = '.linea-fuent
 }
 
 /** Texto de las fuentes de un contenedor (véase `leerFuentes`). */
-export function textoDeFuentes(contenedor: Element | null, selector = '.linea-fuente'): string {
+export function textoDeFuentes(contenedor: Element | null, selector = SELECTOR_FUENTES): string {
   return leerFuentes(contenedor, selector).texto;
 }
 

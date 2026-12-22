@@ -1,6 +1,12 @@
 import AxeBuilder from '@axe-core/playwright';
 import { expect, test, type Page } from '@playwright/test';
-import { esperarPagina, url, vigilar, abrirPlegables } from './utilidades.ts';
+import {
+  esperarPagina,
+  url,
+  vigilar,
+  abrirPlegables,
+  abrirDesplegablesYTablas,
+} from './utilidades.ts';
 
 /** Ajustes actuariales 2: rotulado, avisos, deflactor y lecturas de la Hucha en las tres páginas. */
 
@@ -11,14 +17,12 @@ const figura = (page: Page, titulo: string) =>
 
 async function primeraCeldaNumerica(page: Page, titulo: string): Promise<string> {
   const f = figura(page, titulo);
-  await f.locator('summary').click();
+  await f.getByRole('button', { name: /^Tabla: / }).click();
   return (await f.locator('tbody tr').first().locator('td').first().textContent()) ?? '';
 }
 
 async function axe(page: Page): Promise<string[]> {
-  await page.evaluate(() => {
-    for (const d of document.querySelectorAll('details')) d.open = true;
-  });
+  await abrirDesplegablesYTablas(page);
   const resultado = await new AxeBuilder({ page })
     .withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa'])
     .analyze();
@@ -113,7 +117,7 @@ test.describe('Ajustes actuariales 2: las tres páginas', () => {
     await expect(
       page
         .getByText(
-          'Saldo no financiero menos transferencias corrientes del Estado y OO. AA. (cálculo propio)',
+          'Saldo no financiero menos transferencias corrientes del Estado y OO. AA. (cálculo de la web)',
         )
         .first(),
     ).toBeVisible();
@@ -129,7 +133,9 @@ test.describe('Ajustes actuariales 2: las tres páginas', () => {
     await esperarPagina(page);
     const titulo = 'Gasto en pensiones sobre el PIB según varias medidas';
     const cabecera = figura(page, titulo).locator('thead');
-    await figura(page, titulo).locator('summary').click();
+    await figura(page, titulo)
+      .getByRole('button', { name: /^Tabla: / })
+      .click();
     await expect(cabecera).toContainText('Contributivas con complemento (referencia)');
     await expect(cabecera).not.toContainText('Contributivas sin complemento');
     await expect(cabecera).toContainText('ESSPROS (Eurostat): vejez');

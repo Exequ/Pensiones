@@ -87,6 +87,7 @@
 }
 
 .grafico-lienzo .grafico-marca {
+  fill: currentcolor;
   position: absolute;
   inset: 0;
   overflow: visible;
@@ -152,6 +153,7 @@
 }
 
 .grafico-aviso .grafico-aviso-muestra {
+  fill: currentcolor;
   width: 0.625rem;
   height: 0.625rem;
 }

@@ -15,7 +15,7 @@ function Muestra({ tipo }: { readonly tipo: TipoDato }) {
         strokeWidth={tipo === 'calculo' ? 3 : 1}
       />
       {tipo === 'proyeccion' ? (
-        <path d="M1 6 6 1M1 11 11 1M6 11l5-5" stroke="currentColor" strokeWidth="1.5" />
+        <path d="M1 6 6 1M1 11 11 1M6 11l5-5" fill="none" stroke="currentColor" strokeWidth="1.5" />
       ) : null}
     </svg>
   );

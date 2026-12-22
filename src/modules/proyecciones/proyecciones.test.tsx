@@ -70,7 +70,9 @@ describe('página «Proyecciones»', () => {
       expectFuente(figura, `fuente de «${titulo}»`);
       // Siempre se ve de qué naturaleza es cada fuente, sin abrir el desplegable: nunca una
       // proyección sin rotular.
-      expect(figura.querySelector('.linea-fuente')?.textContent).toMatch(/naturaleza: /);
+      expect(figura.querySelector('.etiquetas-tipo')?.textContent).toMatch(
+        /Proyección|Cálculo de la web/,
+      );
       // La prueba hacia atrás compara el modelo con datos ya observados: no es una proyección.
       if (!titulo.startsWith('Error del modelo')) {
         expect(figura.querySelector('.grafico-nota')?.textContent).toMatch(
@@ -84,16 +86,14 @@ describe('página «Proyecciones»', () => {
     }
   });
 
-  it('las fuentes de las salidas de los modelos se rotulan «proyección de modelo propio»', () => {
+  it('las fuentes de las salidas de los modelos se rotulan «proyección de un modelo de la web»', () => {
     const { container } = pintar();
-    const linea = figuraDe(container, 'Pensiones contributivas en vigor: total').querySelector(
-      '.linea-fuente',
-    );
-    // La naturaleza se ve sin abrir «Fuentes»; el organismo, al abrir.
-    expect(linea?.textContent).toMatch(/naturaleza: proyección de modelo propio/);
-    const fuente = textoDeFuentes(linea?.parentElement ?? null);
+    const figura = figuraDe(container, 'Pensiones contributivas en vigor: total');
+    // Qué es cada cifra se ve sin abrir «Fuentes»; el organismo, al abrir.
+    expect(figura.querySelector('.etiquetas-tipo')?.textContent).toMatch(/Proyección/);
+    const fuente = textoDeFuentes(figura);
     expect(fuente).toMatch(/Elaboración propia, modelo de pensiones contributivas en vigor \(M3\)/);
-    expect(fuente).toMatch(/Naturaleza[\s\S]*proyección de modelo propio/);
+    expect(fuente).toMatch(/Tipo de dato[\s\S]*Proyección de un modelo de la web/);
     // Y el dato observado de la misma figura no se presenta como proyección.
     expect(fuente).toMatch(/Seguridad Social/);
   });
@@ -109,9 +109,9 @@ describe('página «Proyecciones»', () => {
     }));
     const inicio = Math.min(...datosProyecciones().m3.resumen.filas.map((f) => Number(f['anio'])));
     for (const c of celdas) {
-      expect(c.tipo).toBe(c.anio < inicio ? 'Observado' : 'Proyección');
+      expect(c.tipo).toBe(c.anio < inicio ? 'Dato observado' : 'Proyección');
     }
-    expect(celdas.some((c) => c.tipo === 'Observado')).toBe(true);
+    expect(celdas.some((c) => c.tipo === 'Dato observado')).toBe(true);
     expect(celdas.some((c) => c.tipo === 'Proyección')).toBe(true);
   });
 
@@ -122,8 +122,8 @@ describe('página «Proyecciones»', () => {
       (f) => f.querySelectorAll('td')[0]?.textContent,
     );
     expect(tipos).toContain('Proyección (ilustrativa)');
-    expect(figura.querySelector('svg')?.textContent).toMatch(/ilustrativo/);
-    expect(figura.querySelector('svg')?.textContent).toMatch(/Proyección →/);
+    expect(figura.querySelector('svg[role="img"]')?.textContent).toMatch(/ilustrativo/);
+    expect(figura.querySelector('svg[role="img"]')?.textContent).toMatch(/Proyección →/);
     const horizonte = datosProyecciones().m1.contraste.archivo.modelo.horizontePresentacion;
     expect(screen.getByText(new RegExp(`llega hasta ${horizonte}`))).toBeInTheDocument();
   });
@@ -151,7 +151,7 @@ describe('página «Proyecciones»', () => {
     await usuario.click(within(grupo).getByRole('radio', { name: 'sin migración' }));
     const despues = figuraDe(container, 'Población de mayores en el escenario');
     expect(despues.querySelector('.grafico-titulo')?.textContent).toContain('sin migración');
-    expect(despues.querySelector('svg')?.textContent).toContain('sin migración');
+    expect(despues.querySelector('svg[role="img"]')?.textContent).toContain('sin migración');
     expect(despues.querySelectorAll('thead th').length).toBeGreaterThan(columnasAntes);
     expect([...despues.querySelectorAll('tbody tr')].at(-1)?.textContent).not.toBe(valorBase);
   });
@@ -225,11 +225,9 @@ describe('página «Proyecciones»', () => {
       // El primer año vale cien en las dos series.
       const primera = [...(filas[0]?.querySelectorAll('td') ?? [])].map((c) => c.textContent);
       expect(primera.slice(1)).toEqual(['100,0', '100,0']);
-      expect(textoDeFuentes(figura)).toMatch(/Ageing Report/);
-      // Con varias naturalezas, todas se ven junto al botón: «naturaleza: a; b».
-      expect(figura.querySelector('.linea-fuente')?.textContent).toMatch(
-        /naturaleza: .*proyección publicada por la fuente/,
-      );
+      expect(textoDeFuentes(figura)).toMatch(/Informe sobre el envejecimiento/);
+      expect(figura.querySelector('.etiquetas-tipo')?.textContent).toMatch(/Proyección/);
+      expect(textoDeFuentes(figura)).toMatch(/Proyección publicada por la fuente/);
     }
     expect(container.textContent).toMatch(/modelo menos Ageing Report/);
   });

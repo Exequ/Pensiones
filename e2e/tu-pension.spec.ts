@@ -158,8 +158,8 @@ test.describe('Calcula tu pensión: carrera por tramos', () => {
     await expect(page.locator('.tp-cifra-principal dd')).toBeVisible();
     const figura = page.locator('figure.grafico');
     await expect(figura).toBeVisible();
-    await expect(figura.locator('svg').first()).toBeVisible();
-    await figura.getByText('Ver los datos del gráfico en una tabla').click();
+    await expect(figura.locator('.grafico-lienzo svg[role="img"]')).toBeVisible();
+    await figura.getByRole('button', { name: /^Tabla: / }).click();
     await expect(figura.getByRole('table')).toBeVisible();
     await expect(figura.getByRole('table').getByRole('row').nth(1)).toBeVisible();
     expect(registro.errores, 'errores de consola').toEqual([]);
@@ -238,7 +238,7 @@ test.describe('Calcula tu pensión: carrera por tramos', () => {
         if (caja.height < 43.5) salida.push(`${el.tagName}.${el.className}: alto ${caja.height}`);
         if (caja.width < 43.5) salida.push(`${el.tagName}.${el.className}: ancho ${caja.width}`);
       }
-      const svg = document.querySelector<SVGElement>('figure.grafico svg');
+      const svg = document.querySelector<SVGElement>('.grafico-lienzo svg[role="img"]');
       if (svg && svg.getBoundingClientRect().right > raiz.clientWidth + 1) {
         salida.push('el gráfico se sale de la pantalla');
       }

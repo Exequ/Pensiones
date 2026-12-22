@@ -7,7 +7,8 @@
   list-style: none;
 }
 
-.relacion-personas li,
+.relacion-personas li + li,
+.prosa .relacion-personas li + li,
 .relacion-personas p {
   margin: 0;
 }
@@ -15,6 +16,7 @@
 .relacion-personas svg {
   display: block;
   margin: 6px 0;
+  fill: currentcolor;
 }
 
 .relacion-personas-rotulo {

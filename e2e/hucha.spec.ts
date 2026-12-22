@@ -1,6 +1,12 @@
 import AxeBuilder from '@axe-core/playwright';
 import { expect, test } from '@playwright/test';
-import { abrirPlegables, esperarPagina, url, vigilar } from './utilidades.ts';
+import {
+  abrirPlegables,
+  esperarPagina,
+  url,
+  vigilar,
+  abrirDesplegablesYTablas,
+} from './utilidades.ts';
 
 /** Fase 5-A2: la página «Hucha» frente a las transferencias del Estado. */
 
@@ -15,7 +21,7 @@ async function activarSumaConjunta(page: import('@playwright/test').Page): Promi
 
 /** Trazo de la línea de suma: el `path` más largo del gráfico (las barras son `rect`, los ejes `line`). */
 async function datosDeLaLinea(page: import('@playwright/test').Page): Promise<string> {
-  return page.locator(`${GRAFICO_POSICION} svg`).evaluate((svg) => {
+  return page.locator(`${GRAFICO_POSICION} svg[role="img"]`).evaluate((svg) => {
     const trazos = [...svg.querySelectorAll('path')].map((p) => p.getAttribute('d') ?? '');
     return trazos.sort((a, b) => b.length - a.length)[0] ?? '';
   });
@@ -83,7 +89,7 @@ test.describe('página «Hucha»: transferencias', () => {
 
     await page.getByRole('checkbox', { name: /Transferencias acumuladas/ }).uncheck();
     await page.getByRole('checkbox', { name: /Fondo de Reserva/ }).uncheck();
-    await expect(page.locator(`${GRAFICO_POSICION} svg`)).toContainText(
+    await expect(page.locator(`${GRAFICO_POSICION} svg[role="img"]`)).toContainText(
       'Ningún componente seleccionado',
     );
   });
@@ -129,9 +135,7 @@ test.describe('página «Hucha»: transferencias', () => {
     await esperarPagina(page);
     await activarSumaConjunta(page);
     await page.getByRole('checkbox', { name: /Fondo de Reserva/ }).uncheck();
-    await page.evaluate(() => {
-      for (const d of document.querySelectorAll('details')) d.open = true;
-    });
+    await abrirDesplegablesYTablas(page);
     const resultado = await new AxeBuilder({ page })
       .withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa'])
       .analyze();
@@ -153,9 +157,7 @@ const TITULO_PRESTAMOS =
 
 /** Abre las tablas de datos alternativas (elementos `details`) para medirlas y revisarlas. */
 async function abrirTablasHucha(page: import('@playwright/test').Page): Promise<void> {
-  await page.evaluate(() => {
-    for (const d of document.querySelectorAll('details')) d.open = true;
-  });
+  await abrirDesplegablesYTablas(page);
 }
 
 test.describe('página «Hucha»: liquidaciones, ruptura de serie y Tribunal de Cuentas', () => {
@@ -170,10 +172,16 @@ test.describe('página «Hucha»: liquidaciones, ruptura de serie y Tribunal de 
       page.getByRole('heading', { level: 2, name: /Préstamos del Estado y Fondo de Reserva/ }),
     ).toBeVisible();
     // Gráfico de barras: dos tramos con etiquetas directas.
-    await expect(page.locator(`${TITULO_TRANSFERENCIAS} svg`)).toContainText('Liquidación');
-    await expect(page.locator(`${TITULO_TRANSFERENCIAS} svg`)).toContainText('Ejecución');
+    await expect(page.locator(`${TITULO_TRANSFERENCIAS} svg[role="img"]`)).toContainText(
+      'Liquidación',
+    );
+    await expect(page.locator(`${TITULO_TRANSFERENCIAS} svg[role="img"]`)).toContainText(
+      'Ejecución',
+    );
     // Gráfico de líneas: regla vertical rotulada.
-    await expect(page.locator(`${TITULO_MESES_GASTO} svg`)).toContainText('Ruptura de serie');
+    await expect(page.locator(`${TITULO_MESES_GASTO} svg[role="img"]`)).toContainText(
+      'Ruptura de serie',
+    );
     // Tabla accesible con una columna por tramo.
     await abrirTablasHucha(page);
     await expect(page.locator(`${TITULO_TRANSFERENCIAS} thead`)).toContainText('Liquidación (');
@@ -198,6 +206,9 @@ test.describe('página «Hucha»: liquidaciones, ruptura de serie y Tribunal de 
     // Fase RT: el aviso corto de ruptura sigue en la nota del gráfico; el detalle, en «Cómo leerlo».
     await expect(page.getByText(/Ruptura de serie: si el año de inicio/).first()).toBeVisible();
     await abrirPlegables(page);
+    await page
+      .getByRole('button', { name: /^Cómo leerlo: Transferencias acumuladas desde/ })
+      .click();
     await expect(page.getByText(/cruza la ruptura de serie/).first()).toBeVisible();
     await selector.selectOption(opciones.at(-1) ?? '');
     await expect(

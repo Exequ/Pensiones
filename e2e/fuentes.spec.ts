@@ -216,7 +216,7 @@ test.describe('contenido del desplegable', () => {
     }
   });
 
-  test('«Proyecciones»: la naturaleza se ve sin abrir y el desplegable la repite', async ({
+  test('«Proyecciones»: el tipo de dato se ve sin abrir y el desplegable lo repite', async ({
     page,
   }) => {
     await page.goto(url('/proyecciones'));
@@ -224,18 +224,18 @@ test.describe('contenido del desplegable', () => {
     const figura = page.locator('figure.grafico', {
       hasText: 'Pensiones contributivas en vigor: total',
     });
-    const linea = figura.locator('.linea-fuente');
-    await expect(linea).toContainText('naturaleza: proyección de modelo propio');
-    await linea.getByRole('button', { name: /^Fuentes?\b/ }).click();
-    await expect(linea.getByRole('dialog')).toContainText('Naturaleza');
-    await expect(linea.getByRole('dialog')).toContainText('proyección de modelo propio');
+    await expect(figura.locator('.etiquetas-tipo')).toContainText('Proyección');
+    await figura.getByRole('button', { name: /^Fuentes?\b/ }).click();
+    const panel = figura.locator('.grafico-panel--fuente');
+    await expect(panel).toContainText('Tipo de dato');
+    await expect(panel).toContainText('Proyección de un modelo de la web');
   });
 
   test('el nombre accesible del botón es único en un gráfico y su tabla', async ({ page }) => {
     await page.goto(url('/financiacion-y-deficit'));
     await esperarPagina(page);
     const nombres = await page
-      .locator('figure.grafico .linea-fuente-boton')
+      .locator('figure.grafico .grafico-boton--fuente')
       .evaluateAll((bs) => bs.map((b) => b.getAttribute('aria-label')));
     expect(nombres.length).toBeGreaterThan(3);
     expect(nombres.every((n) => n !== null && /^Fuentes?: /.test(n))).toBe(true);

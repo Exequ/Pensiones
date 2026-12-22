@@ -320,7 +320,12 @@ export function GraficoProyeccion({
           type: 'linear',
           label: null,
           domain: [anioPrimero, anioFin],
-          ticks: ticksAnuales(anioPrimero, anioFin, estrecho ? 4 : 8),
+          ticks: ticksAnuales(
+            anioPrimero,
+            anioFin,
+            estrecho ? 4 : 8,
+            ancho - margenIzquierdo - margenDer,
+          ),
           tickFormat: (d: number) => String(d),
           line: true,
         },

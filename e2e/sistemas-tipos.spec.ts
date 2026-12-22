@@ -1,6 +1,12 @@
 import AxeBuilder from '@axe-core/playwright';
 import { expect, test, type Page } from '@playwright/test';
-import { comprobarFuente, esperarPagina, url, vigilar } from './utilidades.ts';
+import {
+  comprobarFuente,
+  esperarPagina,
+  url,
+  vigilar,
+  abrirDesplegablesYTablas,
+} from './utilidades.ts';
 
 /** Fase 5-C: páginas «Otros sistemas» y «Tipos de pensión». */
 
@@ -9,9 +15,7 @@ const BARRAS_REPOSICION_BRUTA =
   'figure.grafico:has(.grafico-titulo:text("Tasa de reposición bruta teórica"))';
 
 async function abrirTablas(page: Page): Promise<void> {
-  await page.evaluate(() => {
-    for (const d of document.querySelectorAll('details')) d.open = true;
-  });
+  await abrirDesplegablesYTablas(page);
 }
 
 async function filasDeTabla(page: Page, selector: string): Promise<number> {
@@ -64,26 +68,37 @@ test.describe('página «Otros sistemas»', () => {
     await page.waitForLoadState('networkidle');
     const antes = await filasDeTabla(page, BARRAS_REPOSICION_BRUTA);
     expect(antes).toBeGreaterThan(1);
-    await expect(page.locator(`${BARRAS_REPOSICION_BRUTA} svg`)).not.toContainText('Polonia');
+    await expect(page.locator(`${BARRAS_REPOSICION_BRUTA} svg[role="img"]`)).not.toContainText(
+      'Polonia',
+    );
 
     await page.getByRole('checkbox', { name: 'Polonia' }).check();
-    await expect(page.locator(`${BARRAS_REPOSICION_BRUTA} svg`)).toContainText('Polonia', {
-      timeout: TIEMPO,
-    });
+    await expect(page.locator(`${BARRAS_REPOSICION_BRUTA} svg[role="img"]`)).toContainText(
+      'Polonia',
+      {
+        timeout: TIEMPO,
+      },
+    );
     expect(await filasDeTabla(page, BARRAS_REPOSICION_BRUTA)).toBe(antes + 1);
     await expect(page.getByRole('heading', { level: 3, name: 'Polonia' })).toBeVisible();
 
     await page.getByRole('button', { name: 'Solo España' }).click();
-    await expect(page.locator(`${BARRAS_REPOSICION_BRUTA} svg`)).not.toContainText('Polonia', {
-      timeout: TIEMPO,
-    });
+    await expect(page.locator(`${BARRAS_REPOSICION_BRUTA} svg[role="img"]`)).not.toContainText(
+      'Polonia',
+      {
+        timeout: TIEMPO,
+      },
+    );
     expect(await filasDeTabla(page, BARRAS_REPOSICION_BRUTA)).toBe(1);
     await expect(page.getByRole('checkbox', { name: 'España' })).toBeDisabled();
 
     await page.getByRole('button', { name: 'Elegir todos' }).click();
-    await expect(page.locator(`${BARRAS_REPOSICION_BRUTA} svg`)).toContainText('Media OCDE', {
-      timeout: TIEMPO,
-    });
+    await expect(page.locator(`${BARRAS_REPOSICION_BRUTA} svg[role="img"]`)).toContainText(
+      'Media OCDE',
+      {
+        timeout: TIEMPO,
+      },
+    );
   });
 
   test('el año, el sexo y el nivel de salario cambian los gráficos', async ({ page }) => {

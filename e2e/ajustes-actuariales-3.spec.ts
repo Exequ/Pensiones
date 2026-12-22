@@ -1,6 +1,12 @@
 import AxeBuilder from '@axe-core/playwright';
 import { expect, test, type Page } from '@playwright/test';
-import { esperarPagina, url, vigilar, cargarBloqueFinanciero } from './utilidades.ts';
+import {
+  esperarPagina,
+  url,
+  vigilar,
+  cargarBloqueFinanciero,
+  abrirDesplegablesYTablas,
+} from './utilidades.ts';
 
 /**
  * Ajustes actuariales 3 (tercera tanda de la revisión actuarial): textos de las páginas tocadas.
@@ -17,9 +23,7 @@ const PAGINAS = [
 ] as const;
 
 async function axe(page: Page): Promise<string[]> {
-  await page.evaluate(() => {
-    for (const d of document.querySelectorAll('details')) d.open = true;
-  });
+  await abrirDesplegablesYTablas(page);
   const resultado = await new AxeBuilder({ page })
     .withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa'])
     .analyze();

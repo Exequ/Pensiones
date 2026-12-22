@@ -3,11 +3,13 @@ import { expect, test, type Page } from '@playwright/test';
 import {
   abrirPlegables,
   comprobarFuente,
+  comprobarFilaDeBotones,
   esperarPagina,
   url,
   vigilar,
   cargarBloqueFinanciero,
   abrirIndice,
+  abrirDesplegablesYTablas,
 } from './utilidades.ts';
 
 const RUTA = '/proyecciones';
@@ -44,18 +46,19 @@ test.describe('bloque «Sistema financiero (M4)» de «Proyecciones»', () => {
     for (const figura of await figuras.all()) {
       await expect(figura.locator('figcaption')).not.toBeEmpty();
       await expect(figura.locator('svg[role="img"]')).toHaveCount(1);
-      await expect(figura.locator('table')).toHaveCount(1);
+      await comprobarFilaDeBotones(figura);
       await comprobarFuente(figura);
-      await expect(figura.locator('.linea-fuente')).toContainText('naturaleza:');
+      await expect(figura.locator('.etiquetas-tipo')).toContainText('Proyección');
       await expect(figura.locator('.grafico-nota')).toContainText(
         'no es un dato observado ni una previsión',
       );
     }
-    await expect(seccion.locator('figure.grafico + .como-leerlo')).toHaveCount(8);
     await expect(seccion.locator('details.proy-funciona')).toHaveCount(1);
     await expect(seccion).toContainText('Cambio de definición del PIB');
     await expect(seccion).toContainText('no verificadas');
-    await expect(seccion.locator('svg').first()).toContainText('Proyección');
+    await expect(seccion.locator('.grafico-lienzo svg[role="img"]').first()).toContainText(
+      'Proyección',
+    );
     expect(registro.errores, 'errores de consola').toEqual([]);
     expect(registro.externas, 'peticiones a dominios externos').toEqual([]);
   });
@@ -111,8 +114,10 @@ test.describe('bloque «Sistema financiero (M4)» de «Proyecciones»', () => {
     expect(await trazos(page, 'Gasto en pensiones contributivas: porcentaje del PIB')).not.toBe(
       antes,
     );
-    await expect(figura.locator('svg')).toContainText('Proyección (otro PIB) →');
-    await figura.locator('summary').click();
+    await expect(figura.locator('.grafico-lienzo svg[role="img"]')).toContainText(
+      'Proyección (otro PIB) →',
+    );
+    await figura.getByRole('button', { name: /^Tabla: / }).click();
     await expect(figura.locator('thead')).toContainText('PIB utilizado');
     await expect(figura.locator('tbody')).toContainText('PIB corriente del INE');
     await expect(figura.locator('tbody')).toContainText('PIB aproximado');
@@ -148,7 +153,7 @@ test.describe('bloque «Sistema financiero (M4)» de «Proyecciones»', () => {
       hasText: 'Saldos del sistema: porcentaje del PIB',
     });
     await expect(figura).toBeVisible();
-    await expect(figura.locator('svg')).toContainText('Ageing Report');
+    await expect(figura.locator('.grafico-lienzo svg[role="img"]')).toContainText('Ageing Report');
     expect(await trazos(page, 'Saldos del sistema: porcentaje del PIB')).not.toBe(antes);
     await expect(bloque(page).getByText('Cambio de definición del PIB')).toHaveCount(2);
   });
@@ -158,7 +163,7 @@ test.describe('bloque «Sistema financiero (M4)» de «Proyecciones»', () => {
   }) => {
     await abrirBloque(page);
     const figura = page.locator('figure.grafico', { hasText: 'Gasto en pensiones sobre el PIB' });
-    await figura.locator('summary').click();
+    await figura.getByRole('button', { name: /^Tabla: / }).click();
     const primera = figura.locator('tbody tr').first();
     await expect(primera.locator('td').nth(1)).toHaveText('100,0');
     await expect(primera.locator('td').nth(2)).toHaveText('100,0');
@@ -216,9 +221,7 @@ test.describe('bloque «Sistema financiero (M4)» de «Proyecciones»', () => {
   }) => {
     await abrirBloque(page);
     await page.waitForLoadState('networkidle');
-    await page.evaluate(() => {
-      for (const d of document.querySelectorAll('details')) d.open = true;
-    });
+    await abrirDesplegablesYTablas(page);
     const medidas = await page.evaluate(() => {
       const raiz = document.documentElement;
       const fuera = [...document.querySelectorAll('figure.grafico svg')].filter(
@@ -262,9 +265,7 @@ test.describe('bloque «Sistema financiero (M4)» de «Proyecciones»', () => {
       .getByRole('group', { name: 'Unidad de los saldos' })
       .getByRole('radio', { name: 'Porcentaje del PIB' })
       .check();
-    await page.evaluate(() => {
-      for (const d of document.querySelectorAll('details')) d.open = true;
-    });
+    await abrirDesplegablesYTablas(page);
     const resultado = await new AxeBuilder({ page })
       .withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa'])
       .analyze();
