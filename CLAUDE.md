@@ -78,6 +78,8 @@ colores ni composiciones que recuerden a un partido.
 | `--color-principal`     | `#1F3A5F` | Titulares, botones, barras oscuras, filetes fuertes             |
 | `--color-verde-azulado` | `#1F6F6B` | Enlaces (`--color-enlace`), franjas                             |
 | `--color-ocre`          | `#D6A144` | **Solo relleno**, con texto oscuro encima; nunca texto en claro |
+| `--color-ocre-claro`    | `#F7EBD2` | Franja de «El sistema por dentro», con el título en principal   |
+| `--color-ocre-suave`    | `#EBCB95` | Solo en los dibujos de personas de la portada                   |
 | `--color-vino`          | `#8E3B54` | Acento (`--color-acento`): kicker, foco, errores, resaltado     |
 | `--color-fondo-suave`   | `#E8EEF2` | Fondos de apoyo                                                 |
 | `--color-papel`         | `#FFFFFF` | Fondo de página y texto sobre barras oscuras                    |
@@ -96,7 +98,7 @@ colores ni composiciones que recuerden a un partido.
 - Resaltado: **un único** elemento en `--color-resaltado` (vino); el resto en `--color-resto`
   (filete).
 - Franja de cabecera: el color del grupo del menú (`PageHeader`): «Calcula tu pensión» en principal,
-  «Cómo funciona» en verde azulado, «El sistema por dentro» en ocre con texto oscuro, «Comparar y
+  «Cómo funciona» en verde azulado, «El sistema por dentro» en ocre muy claro con el título en principal, «Comparar y
   contrastar» en vino; la portada y «Sobre la web», en fondo suave.
 - Si añades un par de colores nuevo, añádelo a `PARES` en `scripts/lib/paleta.ts`.
 
@@ -118,10 +120,16 @@ una sola banda: marca, grupos del menú con panel a todo el ancho (icono y descr
 página) y el botón fijo «Calcula tu pensión»; por debajo de 1200 px, todo tras el botón «Menú».
 Separaciones generosas; filetes de 1 px entre partes. Responsive de 360 a 1440 px.
 
+**Portada** (fase UX4): apertura con dibujo y botón, «Lo esencial» (cuatro bloques de color con el número
+en grande), «¿Por dónde empezar?» (tres puertas), contador en barras e índice con icono y frase corta
+(`fraseIndice` en `secciones.ts`: diez palabras como máximo). Los **dibujos de personas**
+(`src/app/portada/Personas.tsx`) son propios, sin rasgos, con los tokens y solo van en la portada; nada de
+fotos. Las demás páginas llevan su icono.
+
 **Prohibido**: sombras, degradados, glassmorphism/desenfoques, radios > 2 px (usa
 `var(--radio)` = 0), tarjetas con borde izquierdo de color, hero centrado gigante con eslogan,
 iconos decorativos (los únicos iconos son los de página, `PageIcon`, siempre junto al nombre de su
-página), emojis, animaciones y transiciones, estilos en línea (`style=`), colores o fuentes fuera de
+página; los únicos dibujos, los de la portada), emojis, animaciones y transiciones, estilos en línea (`style=`), colores o fuentes fuera de
 los tokens, recursos de dominios externos. Prohibidas también las librerías Tailwind, shadcn/ui,
 Material, Chakra, Radix, Recharts o cualquier librería de componentes con estilo propio (ESLint
 bloquea sus importaciones). Respeta `prefers-reduced-motion`.

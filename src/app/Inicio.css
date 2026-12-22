@@ -1,26 +1,75 @@
+/* Apertura */
+.portada-boton {
+  display: inline-flex;
+  align-items: center;
+  justify-self: start;
+  min-height: var(--objetivo-tactil);
+  padding: var(--espacio-3) var(--espacio-5);
+  border: var(--grosor-filete-cabecera) solid var(--color-principal);
+  background: var(--color-principal);
+  color: var(--color-papel);
+  font-size: var(--texto-destacado);
+  font-weight: var(--peso-semi);
+  line-height: var(--interlineado-h2);
+  text-decoration: none;
+}
+
+.portada-boton:hover {
+  background: var(--color-ocre);
+  color: var(--color-principal);
+}
+
+.portada-dibujo {
+  position: relative;
+  display: block;
+  align-self: end;
+  width: 100%;
+  height: auto;
+  /* Los pies, sobre el suelo de la franja. */
+  margin-bottom: var(--espacio-3);
+}
+
+/* Índice */
 .indice-titulo {
   margin-bottom: var(--espacio-5);
 }
 
+/* Un grupo por columna, con el color de la franja de sus páginas. «Calcula tu pensión» y «Sobre la web»,
+   que solo tienen una página en el índice, ocupan una fila entera. */
 .indice-grupos {
   display: grid;
-  gap: var(--espacio-6);
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--espacio-6) var(--espacio-5);
+}
+
+.indice-grupo:is([data-grupo='tu-pension'], [data-grupo='sobre-la-web']) {
+  grid-column: 1 / -1;
 }
 
 .indice-grupo-titulo {
-  padding-bottom: var(--espacio-2);
-  font-family: var(--fuente-texto);
-  font-size: var(--texto-etiqueta-s);
-  font-weight: var(--peso-semi);
-  letter-spacing: var(--tracking-kicker);
-  text-transform: uppercase;
-  color: var(--color-acento);
+  padding: var(--espacio-3) var(--espacio-4);
+  background: var(--color-fondo-suave);
+  color: var(--color-principal);
+  font-size: var(--texto-destacado);
+  font-weight: var(--peso-fuerte);
+  line-height: var(--interlineado-h2);
+}
+
+.indice-grupo[data-grupo='como-funciona'] .indice-grupo-titulo {
+  background: var(--color-verde-azulado);
+  color: var(--color-papel);
+}
+
+.indice-grupo[data-grupo='sistema-por-dentro'] .indice-grupo-titulo {
+  background: var(--color-ocre-claro);
+}
+
+.indice-grupo[data-grupo='comparar'] .indice-grupo-titulo {
+  background: var(--color-vino);
+  color: var(--color-papel);
 }
 
 .indice {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  column-gap: var(--separacion-columnas);
   list-style: none;
   padding: 0;
 }
@@ -28,21 +77,24 @@
 .indice-elemento {
   display: grid;
   align-content: start;
-  grid-template-columns: 3rem minmax(0, 1fr);
+  grid-template-columns: 2.5rem minmax(0, 1fr);
   column-gap: var(--espacio-4);
-  row-gap: var(--espacio-2);
-  padding-block: var(--espacio-5);
-  border-top: var(--grosor-filete) solid var(--color-principal);
+  row-gap: var(--espacio-1);
+  padding-block: var(--espacio-4);
+}
+
+.indice-elemento + .indice-elemento {
+  border-top: var(--grosor-filete) solid var(--color-filete);
 }
 
 .indice-icono {
   grid-row: 1 / span 2;
-  width: 3rem;
-  height: 3rem;
+  width: 2.5rem;
+  height: 2.5rem;
 }
 
 .indice-seccion {
-  font-size: var(--texto-h3);
+  font-size: var(--texto-destacado);
 }
 
 .indice-seccion a {
@@ -73,14 +125,13 @@
 }
 
 .indice-resumen {
-  font-size: var(--texto-etiqueta);
-  font-family: var(--fuente-texto);
-  line-height: 1.5;
+  font-size: var(--texto-menu);
+  line-height: var(--interlineado-etiqueta);
   color: var(--color-tinta-2);
 }
 
-@media (width < 720px) {
-  .indice {
+@media (width < 960px) {
+  .indice-grupos {
     grid-template-columns: minmax(0, 1fr);
   }
 }

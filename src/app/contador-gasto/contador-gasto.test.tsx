@@ -1,6 +1,6 @@
 /**
- * Contador de gasto público de la portada (fase RCG). Prueba propia del bloque: está antes de «Lo
- * esencial», muestra siempre Pensiones, Sanidad y Educación (sin desplegar), cada cifra sale del cálculo
+ * Contador de gasto público de la portada (fase RCG). Prueba propia del bloque: va tras «Lo esencial» y
+ * «¿Por dónde empezar?» y antes del índice (fase UX4), cada partida es una barra con su cifra, muestra siempre Pensiones, Sanidad y Educación (sin desplegar), cada cifra sale del cálculo
  * del motor con los datos de /data, la cifra que cambia no la lee el lector de pantalla y no hay región
  * `aria-live`, el desplegable de definiciones está cerrado, y el texto no valora ni relativiza ni lleva
  * cifras escritas a mano.
@@ -21,6 +21,7 @@ import {
   gastoDesdeInicioDeAnio,
   gastoDesdeInicioDeMes,
   inicioDeAnio,
+  largosDeBarra,
 } from '../../engine/contador-gasto';
 import { formatearEuros, formatearNumero } from '../../engine/formato';
 import { esperarDiferidos } from '../../test/diferidos';
@@ -125,13 +126,15 @@ describe('datos del contador (fase RCG, RCG3)', () => {
 });
 
 describe('contador de gasto de la portada (fase RCG, RCG3)', () => {
-  it('está antes de «Lo esencial» y del índice, con Pensiones, Sanidad y Educación a la vista', async () => {
+  it('va tras «Lo esencial» y «¿Por dónde empezar?» y antes del índice, con Pensiones, Sanidad y Educación a la vista', async () => {
     const seccion = await bloque();
-    const esencial = seccion.ownerDocument.querySelector('section.esencial');
-    expect(esencial).not.toBeNull();
-    expect(
-      seccion.compareDocumentPosition(esencial!) & Node.DOCUMENT_POSITION_FOLLOWING,
-    ).toBeTruthy();
+    const titulos = [...seccion.ownerDocument.querySelectorAll('main h2')].map((h) => h.id);
+    expect(titulos).toEqual([
+      'esencial-titulo',
+      'titulo-puertas',
+      'contador-titulo',
+      'titulo-indice',
+    ]);
     expect(seccion.closest('details')).toBeNull();
     const filas = [...seccion.querySelectorAll<HTMLElement>('li.contador-partida')];
     expect(filas.map((f) => f.querySelector('h3')?.textContent)).toEqual(NOMBRES);
@@ -161,7 +164,6 @@ describe('contador de gasto de la portada (fase RCG, RCG3)', () => {
       expect(fila.querySelector('.contador-ritmo')?.textContent).toBe(
         `${formatearNumero(eurosPorSegundo(p.gastoAnualMillones, p.anio), { decimales: 0 })} euros por segundo, al ritmo de ${String(p.anio)}`,
       );
-      expect(fila.querySelector('.contador-fuente'), p.id).not.toBeNull();
     }
     expect(seccion.querySelector('[aria-live], [role="status"], [role="alert"]')).toBeNull();
   }, 60000);
@@ -204,22 +206,31 @@ describe('contador de gasto de la portada (fase RCG, RCG3)', () => {
     expect(seccion.querySelector('h2')?.textContent).toBe('Gasto público desde el 1 de enero');
   }, 60000);
 
-  it('las fuentes visibles son el organismo y el conjunto de datos en forma corta, sin rótulos ni identificadores', async () => {
+  it('cada partida lleva una barra proporcional a la mayor, sin texto para el lector de pantalla (fase UX4)', async () => {
     const seccion = await bloque();
-    const fuentes = [
-      ...seccion.querySelectorAll<HTMLElement>('li.contador-partida .contador-fuente'),
-    ].map((f) => f.textContent);
-    expect(fuentes[0]).toBe(
-      'Fuente: Seguridad Social e Intervención General de la Administración del Estado (IGAE)',
+    const { partidas } = datosContador();
+    const largos = largosDeBarra(
+      partidas.map((p) => eurosPorSegundo(p.gastoAnualMillones, p.anio)),
     );
-    expect(fuentes[1]).toBe(
-      'Fuente: Eurostat, gasto de las Administraciones Públicas por función, según la Clasificación de las Funciones de las Administraciones Públicas (COFOG)',
-    );
-    for (const f of fuentes.slice(2)) {
-      expect(f).toBe(
-        'Fuente: Eurostat, gasto de las Administraciones Públicas por función (COFOG)',
-      );
+    expect(largos[0]).toBe(100);
+    const barras = [...seccion.querySelectorAll('li.contador-partida svg.contador-barra')];
+    expect(barras).toHaveLength(partidas.length);
+    for (const [i, barra] of barras.entries()) {
+      expect(barra.getAttribute('aria-hidden')).toBe('true');
+      expect(barra.querySelector('rect')?.getAttribute('width')).toBe(`${largos[i]!.toFixed(2)}%`);
     }
+  }, 60000);
+
+  it('las fuentes visibles son el organismo y el conjunto de datos en forma corta, una vez, con el año de cada dato', async () => {
+    const seccion = await bloque();
+    const fuentes = [...seccion.querySelectorAll<HTMLElement>(':scope > .contador-fuente')];
+    expect(fuentes.map((f) => f.textContent)).toEqual([
+      'Fuente: Pensiones (2025), Seguridad Social e Intervención General de la Administración del Estado (IGAE). Sanidad, Educación, Transporte y Defensa (2024, provisional), Eurostat, gasto de las Administraciones Públicas por función, según la Clasificación de las Funciones de las Administraciones Públicas (COFOG).',
+    ]);
+    // Las cuatro partidas que comparten la línea salen de la misma fuente y del mismo año.
+    const resto = datosContador().partidas.slice(1);
+    expect(new Set(resto.map((p) => p.fuentes.map((f) => f.url).join(' '))).size).toBe(1);
+    expect(new Set(resto.map((p) => `${String(p.anio)} ${String(p.provisional)}`)).size).toBe(1);
     const texto = seccion.textContent;
     expect(texto).not.toMatch(/gov_10a_exp|cofog99|Rótulo del código|GF0\d|Statistics Explained/);
     expect(seccion.querySelector('.linea-fuente-boton')).toBeNull();
@@ -291,6 +302,10 @@ describe('gráfico anual del contador (fase RCG3)', () => {
     const seccion = await bloque();
     const figura = seccion.querySelector('figure.grafico')!;
     expect(figura).not.toBeNull();
+    // Queda a un clic: dentro de un desplegable cerrado (fase UX4).
+    const plegable = figura.closest('details')!;
+    expect(plegable.open).toBe(false);
+    expect(plegable.querySelector('summary')?.textContent).toBe('Ver el gráfico del año');
     expect(figura.querySelector('figcaption')?.textContent).toContain(
       'Gasto acumulado a lo largo de 2026: Pensiones y resto',
     );

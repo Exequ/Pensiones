@@ -51,7 +51,8 @@ function CitaCorta({ cita }: { readonly cita: Cita }) {
  * reparto, ninguna norma garantiza una pensión con una relación determinada con lo cotizado y, con la
  * ley actual, las cotizaciones no alcanzan y la diferencia crece en la proyección de la web. Cuatro
  * cifras de /data, cada una con su enlace y su fuente, una conclusión con su criterio y el desplegable
- * «Por qué lo decimos». Texto sin cifras escritas a mano.
+ * «Por qué lo decimos». Texto sin cifras escritas a mano. Fase UX4: cada cifra es un bloque de color con
+ * el número en grande; las frases son las mismas.
  */
 export default function MensajeCentral() {
   const d = datosMensajeCentral();
@@ -65,25 +66,31 @@ export default function MensajeCentral() {
 
   return (
     <section className="esencial" aria-labelledby="esencial-titulo">
-      <Kicker>Lo esencial</Kicker>
-      <h2 id="esencial-titulo" className="esencial-titulo">
-        Tu pensión futura no está garantizada por lo que cotizas
-      </h2>
-      <p className="esencial-entrada">
-        El sistema es de reparto: las cotizaciones de cada año pagan las pensiones de ese año, y lo
-        que cotizas no se guarda en una cuenta a tu nombre.
-      </p>
-      <p className="esencial-entrada">
-        Ninguna norma garantiza que tu pensión guarde una relación determinada con lo que cotizaste:
-        la Constitución encarga pensiones suficientes y actualizadas, y la fórmula la fija la ley,
-        que ha cambiado varias veces.
-      </p>
+      <div className="esencial-cabeza">
+        <Kicker>Lo esencial</Kicker>
+        <h2 id="esencial-titulo" className="esencial-titulo">
+          Tu pensión futura no está garantizada por lo que cotizas
+        </h2>
+      </div>
+      <div className="esencial-entradas">
+        <p className="esencial-entrada">
+          El sistema es de reparto: las cotizaciones de cada año pagan las pensiones de ese año, y
+          lo que cotizas no se guarda en una cuenta a tu nombre.
+        </p>
+        <p className="esencial-entrada">
+          Ninguna norma garantiza que tu pensión guarde una relación determinada con lo que
+          cotizaste: la Constitución encarga pensiones suficientes y actualizadas, y la fórmula la
+          fija la ley, que ha cambiado varias veces.
+        </p>
+      </div>
 
       <ul className="esencial-cifras">
         <li className="esencial-cifra">
           <h3 className="esencial-titular">
-            {formatearPorcentaje(br.cobertura, { decimales: 1 })} del gasto en prestaciones
-            contributivas de {br.anio}
+            <span className="esencial-numero">
+              {formatearPorcentaje(br.cobertura, { decimales: 1 })}
+            </span>{' '}
+            del gasto en prestaciones contributivas de {br.anio}
           </h3>
           <p className="esencial-texto">
             lo pagan las cotizaciones.{' '}
@@ -100,7 +107,9 @@ export default function MensajeCentral() {
         </li>
 
         <li className="esencial-cifra">
-          <h3 className="esencial-titular">{entero(rf.numero)} leyes y decretos-leyes</h3>
+          <h3 className="esencial-titular">
+            <span className="esencial-numero">{entero(rf.numero)}</span> leyes y decretos-leyes
+          </h3>
           <p className="esencial-texto">
             han cambiado la fórmula de la pensión de jubilación o la revalorización de las pensiones
             desde la reforma de {rf.desde} ({rf.nombreInicio}).
@@ -113,8 +122,10 @@ export default function MensajeCentral() {
 
         <li className="esencial-cifra">
           <h3 className="esencial-titular">
-            {decimal2(cc.rango.minimo)} a {decimal2(cc.rango.maximo)} euros cobrados por cada euro
-            cotizado
+            <span className="esencial-numero">
+              {decimal2(cc.rango.minimo)} a {decimal2(cc.rango.maximo)}
+            </span>{' '}
+            euros cobrados por cada euro cotizado
           </h3>
           <p className="esencial-texto">
             contando solo la parte de la cotización que corresponde a la jubilación, para quien se
@@ -130,8 +141,8 @@ export default function MensajeCentral() {
 
         <li className="esencial-cifra">
           <h3 className="esencial-titular">
-            {aumento} puntos del PIB {crece ? 'más' : 'menos'} en {pr.anioFinal} que en{' '}
-            {pr.anioObservado}
+            <span className="esencial-numero">{aumento}</span> puntos del PIB{' '}
+            {crece ? 'más' : 'menos'} en {pr.anioFinal} que en {pr.anioObservado}
           </h3>
           <p className="esencial-texto">
             es lo que la proyección de la web, con la ley actual, {crece ? 'añade a' : 'quita de'}{' '}

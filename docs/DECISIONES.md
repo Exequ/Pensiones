@@ -2251,3 +2251,18 @@ encargo: se mantienen el titular y la entradilla de la portada, «dinero no coti
 - **Menú en móvil.** Al pasar de un grupo abierto a otro con el dedo, el primero se plegaba antes de soltar y la pulsación se perdía. Ahora se pliega al terminar la pulsación.
 - **Prueba de accesibilidad con apartados diferidos.** `e2e/accesibilidad-r17b.spec.ts` espera dos fotogramas en cada paso del recorrido. Sin esa espera, el observador podía saltarse un apartado al cambiar la altura de la página, y la prueba fallaba unas veces sí y otras no. No se quita ninguna comprobación.
 - **Prueba de la pausa del contador.** `e2e/contador-rcg.spec.ts` leía la cifra justo al cambiar el rótulo del botón, pero la cifra se pinta entre 8 y 60 ms después (también en la web anterior; medido con el procesador normal y ralentizado). Ahora espera a que salte. El reloj de la prueba está parado, así que sigue comprobando el salto.
+
+## Fase UX4 (22-12-2026): portada (fase 2 del plan de `docs/propuestas-interfaz/`)
+
+- **Alcance.** C1 a C6 y K6, con la identidad de la fase UX3. Sin cambios en datos ni cálculos. De las maquetas no se copian cifras ni textos que la web no tuviera (tampoco el bloque de personas afiliadas por pensionista).
+- **Lo esencial.** Las frases no cambian. El número de cada titular va en un `span` más grande dentro del mismo `h3`, así que el titular se sigue leyendo entero. Un color de la identidad por bloque: principal, ocre, verde azulado y vino.
+- **Cifra del contador, al lado de la barra y no dentro.** Dentro solo cabía la de Pensiones y en móvil ninguna. En ordenador, las cifras van en columna, alineadas a la derecha; en móvil, sobre la barra. Se comprueba que se leen enteras y en una línea a 390, 360 y 320 px.
+- **Largo de las barras.** Proporcional al ritmo de cada partida (`largosDeBarra`). Todas cuentan desde el mismo instante, así que es la misma proporción que la de lo acumulado y no cambia al avanzar ni al cambiar de periodo. Es un SVG con el ancho en tanto por ciento, sin estilos en línea. Pensiones va en el color resaltado y el resto en el de «resto».
+- **Las barras no son un `Chart`.** Son la propia lista del contador, con cada valor escrito al lado; la tabla de los datos anuales sigue en «Definiciones y límites».
+- **Fuentes del contador, una vez.** Cuatro de las cinco partidas repetían la misma línea. Ahora hay una línea bajo las barras con el año de cada dato, la misma que ya llevaba el gráfico. Una prueba vigila que esas cuatro partidas sigan teniendo la misma fuente y el mismo año.
+- **Puertas.** Los enlaces usan el nombre de cada página en el menú. Escriben «Estima», no «Calcula», porque el resultado de la calculadora es orientativo.
+- **Frases del índice.** Campo `fraseIndice` en `src/modules/secciones.ts`, con lo que ya decía la entradilla de cada página. Un test limita a diez palabras y prohíbe cifras. Las descripciones del menú no cambian.
+- **Color de los grupos del índice.** El de la franja de sus páginas.
+- **Dibujos.** Personas adultas de proporciones reales, sin rasgos, con ropa y objetos de trabajo. Los tonos de piel salen del ocre de la paleta; se añade `--color-ocre-suave` para el más claro. Son decorativos y van con `aria-hidden`.
+- **`PageHeader`** admite `accion` y `dibujo`, que solo usa la portada.
+- **Franja ocre.** `--color-ocre-claro` (`#F7EBD2`): título en principal a 9,72:1 y texto en tinta a 12,15:1.

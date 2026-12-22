@@ -3,11 +3,12 @@ import { expect, test, type Page } from '@playwright/test';
 import { abrirPlegables, esperarPagina, url, vigilar } from './utilidades.ts';
 
 /**
- * Fases RCG y RCG3: contador de gasto público de la portada. Va antes de «Lo esencial» con cinco
+ * Fases RCG, RCG3 y UX4: contador de gasto público de la portada. Va tras «¿Por dónde empezar?» con cinco
  * partidas; Pensiones, Sanidad y Educación se ven siempre, también en móvil y sin desplegar; la cifra
  * crece con el reloj de la página (reloj falso de Playwright), se detiene con la pestaña oculta, se
  * actualiza cada diez segundos con movimiento reducido y vuelve a cero al empezar el año (o el mes). El
- * periodo («p=anio», por defecto, o «p=mes») va en la dirección. El gráfico anual tiene su tabla. No hay
+ * periodo («p=anio», por defecto, o «p=mes») va en la dirección. El gráfico anual está plegado y tiene su
+ * tabla. En móvil, las cifras se leen enteras. No hay
  * desbordes ni infracciones de axe a 1360, 768, 390 y 360 px. Las cifras no se escriben aquí: las
  * comprueban las pruebas de unidad.
  */
@@ -69,7 +70,7 @@ const IDS = ['pensiones', 'sanidad', 'educacion', 'transporte', 'defensa'];
 const NOMBRES = ['Pensiones', 'Sanidad', 'Educación', 'Transporte', 'Defensa'];
 
 test.describe('portada: contador de gasto público (fases RCG y RCG3)', () => {
-  test('va antes de «Lo esencial» y del índice, y muestra cinco partidas con su ritmo y su fuente', async ({
+  test('va tras «Lo esencial» y las puertas y antes del índice, con cinco barras, su ritmo y sus fuentes', async ({
     page,
   }) => {
     const registro = vigilar(page);
@@ -80,14 +81,20 @@ test.describe('portada: contador de gasto público (fases RCG y RCG3)', () => {
     ).toBeVisible();
     expect(await bloque.evaluate((e) => e.closest('details') === null)).toBe(true);
     const orden = await bloque.evaluate((e) => {
-      const esencial = document.querySelector('section.esencial');
-      const indice = document.querySelector('#titulo-indice');
-      const antes = (otro: Element | null): boolean =>
-        otro !== null &&
-        Boolean(e.compareDocumentPosition(otro) & Node.DOCUMENT_POSITION_FOLLOWING);
-      return { esencial: antes(esencial), indice: antes(indice) };
+      const despuesDe = (selector: string): boolean => {
+        const otro = document.querySelector(selector);
+        return (
+          otro !== null &&
+          Boolean(otro.compareDocumentPosition(e) & Node.DOCUMENT_POSITION_FOLLOWING)
+        );
+      };
+      return {
+        esencial: despuesDe('section.esencial'),
+        puertas: despuesDe('#titulo-puertas'),
+        indice: despuesDe('#titulo-indice'),
+      };
     });
-    expect(orden).toEqual({ esencial: true, indice: true });
+    expect(orden).toEqual({ esencial: true, puertas: true, indice: false });
     const filas = bloque.locator('li.contador-partida');
     await expect(filas).toHaveCount(5);
     expect(await filas.locator('h3').allTextContents()).toEqual(NOMBRES);
@@ -98,9 +105,12 @@ test.describe('portada: contador de gasto público (fases RCG y RCG3)', () => {
       await expect(fila.locator('.contador-ritmo')).toHaveText(
         /^[\d.]+ euros por segundo, al ritmo de \d{4}$/,
       );
-      await expect(fila.locator('.contador-fuente')).toContainText(/^Fuente: \S/);
-      await expect(fila.locator('.contador-fuente a')).not.toHaveCount(0);
+      await expect(fila.locator('.contador-barra rect')).toHaveAttribute('width', /^[\d.]+%$/);
     }
+    const fuentes = bloque.locator('> .contador-fuente');
+    await expect(fuentes).toHaveCount(1);
+    await expect(fuentes).toContainText(/^Fuente: Pensiones \(\d{4}\)/);
+    await expect(fuentes.locator('a')).toHaveCount(3);
     // Ni I+D ni los intereses de la deuda.
     await expect(bloque).not.toContainText('I+D');
     await expect(bloque).not.toContainText('Intereses de la deuda');
@@ -318,11 +328,13 @@ test.describe('portada: contador de gasto público (fases RCG y RCG3)', () => {
     await expect.poll(() => page.url()).toContain('p=anio');
   });
 
-  test('el gráfico anual existe, con su descripción, su tabla y sus fuentes, y no depende del periodo', async ({
+  test('el gráfico anual está a un clic, con su descripción, su tabla y sus fuentes, y no depende del periodo', async ({
     page,
   }) => {
     await abrirPortada(page);
     const figura = page.locator('section.contador figure.grafico');
+    await expect(figura).toBeHidden();
+    await page.locator('section.contador summary', { hasText: 'Ver el gráfico del año' }).click();
     await expect(figura).toBeVisible();
     await expect(figura.locator('figcaption')).toContainText('Gasto acumulado a lo largo de 2026');
     await expect(figura.locator('figcaption')).toContainText('miles de millones de euros');
@@ -376,6 +388,33 @@ test.describe('portada: contador de gasto público (fases RCG y RCG3)', () => {
     await expect(plegable).toContainText('Organización del Tratado del Atlántico Norte (OTAN)');
     await expect(plegable).not.toContainText('I+D');
   });
+
+  for (const ancho of [390, 360, 320]) {
+    test(`las cifras más largas se leen enteras y en una línea a ${ancho} px`, async ({ page }) => {
+      await page.setViewportSize({ width: ancho, height: 900 });
+      await abrirPortada(page, Date.parse('2026-12-31T21:00:00Z'));
+      const problemas = await page.locator('section.contador').evaluate((bloque) => {
+        const caja = bloque.getBoundingClientRect();
+        return [...bloque.querySelectorAll('.contador-partida')].flatMap((fila) => {
+          const cifra = fila.querySelector('.contador-cifra')!;
+          const partes = [...cifra.children].map((p) => p.getBoundingClientRect());
+          const nombre = fila.querySelector('.contador-nombre')!;
+          const rango = document.createRange();
+          rango.selectNodeContents(nombre);
+          const finNombre = rango.getBoundingClientRect().right;
+          const texto = cifra.getAttribute('data-valor') ?? '';
+          const salida: string[] = [];
+          if (partes.length !== texto.length) salida.push(`${texto}: faltan caracteres`);
+          if (new Set(partes.map((p) => Math.round(p.top))).size !== 1)
+            salida.push(`${texto}: en varias líneas`);
+          if (partes.some((p) => p.width < 2 || p.right > caja.right + 1 || p.left < finNombre))
+            salida.push(`${texto}: cortada o pisada`);
+          return salida;
+        });
+      });
+      expect(problemas).toEqual([]);
+    });
+  }
 
   for (const ancho of [1360, 768, 390, 360]) {
     test(`axe sin infracciones y sin desborde a ${ancho} px`, async ({ page }) => {

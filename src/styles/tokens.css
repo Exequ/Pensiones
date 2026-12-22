@@ -15,6 +15,10 @@
   /* Solo como relleno, con texto oscuro encima: sobre fondo claro no llega a 3:1. */
   --color-ocre: #d6a144;
   --color-vino: #8e3b54;
+  /* Tono muy claro del ocre: fondo de apoyo (franja de «El sistema por dentro») y dibujos. */
+  --color-ocre-claro: #f7ebd2;
+  /* Ocre rebajado con blanco: solo en los dibujos de personas de la portada. */
+  --color-ocre-suave: #ebcb95;
   --color-fondo-suave: #e8eef2;
 
   /* Color · base */
@@ -75,6 +79,8 @@
   --interlineado-h3: 1.25;
   /* Cifras de la portada y de los ejemplos; títulos de gráfico y de bloques pequeños. */
   --texto-cifra: clamp(1.5rem, 1.35rem + 0.6vw, 1.75rem);
+  /* Número de los bloques de color de «Lo esencial». */
+  --texto-cifra-grande: clamp(2.5rem, 1.75rem + 3.1vw, 4.25rem);
   --texto-destacado: clamp(1.1875rem, 1.12rem + 0.3vw, 1.3125rem);
   --texto-lead: clamp(1.1875rem, 1.1rem + 0.4vw, 1.375rem);
   --interlineado-lead: 1.5;

@@ -262,3 +262,16 @@ export function etiquetaSelectorPeriodo(periodo: Periodo, instante: number): str
   );
   return `Desde el ${dia} del mes`;
 }
+
+/**
+ * Largo de cada barra del contador (fase UX4), en tanto por ciento de la barra de la partida mayor. Todas
+ * las partidas cuentan desde el mismo instante, así que lo acumulado guarda siempre la misma proporción
+ * que los ritmos: el largo no cambia mientras el contador avanza ni al cambiar de periodo.
+ */
+export function largosDeBarra(ritmos: readonly number[]): number[] {
+  const mayor = Math.max(...ritmos);
+  if (!(mayor > 0) || ritmos.some((r) => r < 0)) {
+    throw new RangeError('Los ritmos de las barras deben ser positivos');
+  }
+  return ritmos.map((r) => (r / mayor) * 100);
+}

@@ -143,13 +143,31 @@ export const PARES: readonly ParContraste[] = [
     primerPlano: '--color-tinta',
     fondo: '--color-ocre',
     uso: 'texto',
-    donde: 'Texto en la cabecera ocre, botón del pie',
+    donde: 'Bloque ocre de «Lo esencial», botón del pie',
   },
   {
     primerPlano: '--color-principal',
     fondo: '--color-ocre',
     uso: 'texto',
-    donde: 'Título en las páginas de «El sistema por dentro»; botón al pasar el ratón',
+    donde: 'Botones al pasar el ratón',
+  },
+  {
+    primerPlano: '--color-principal',
+    fondo: '--color-ocre-claro',
+    uso: 'texto',
+    donde: 'Título en las páginas de «El sistema por dentro» y su grupo del índice',
+  },
+  {
+    primerPlano: '--color-tinta',
+    fondo: '--color-ocre-claro',
+    uso: 'texto',
+    donde: 'Kicker y entradilla en las páginas de «El sistema por dentro»',
+  },
+  {
+    primerPlano: '--color-acento',
+    fondo: '--color-ocre-claro',
+    uso: 'grafico',
+    donde: 'Anillo de foco en la cabecera ocre claro',
   },
   {
     primerPlano: '--color-tinta',

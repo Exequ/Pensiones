@@ -9,6 +9,7 @@ import {
   etiquetaInicioDePeriodo,
   etiquetaSelectorPeriodo,
   gastoDesdeInicioDePeriodo,
+  largosDeBarra,
   leerPeriodo,
   type Periodo,
 } from '../../engine/contador-gasto';
@@ -16,6 +17,7 @@ import { formatearEuros, formatearNumero } from '../../engine/formato';
 import { datosContador, type Partida } from './datos-contador';
 import { FuentesCortas } from './FuentesCortas';
 import { GraficoAcumulado } from './GraficoAcumulado';
+import { NotaFuentes } from './NotaFuentes';
 import { Rodillo } from './Rodillo';
 import { useAhora } from './useAhora';
 import './ContadorGasto.css';
@@ -27,7 +29,8 @@ export const PARAMETRO_PERIODO = 'p';
  * Contador de gasto público de la portada (fase RCG, idea del usuario): lo gastado desde las 00:00 del
  * 1 de enero del año en curso o del día 1 del mes en curso (hora de Madrid, a elegir; fase RCG3) en
  * cinco partidas, al ritmo del último año con dato de cada una. Pensiones, Sanidad y Educación van
- * siempre las primeras y a la vista, también en móvil. Debajo, el gráfico del gasto acumulado del año.
+ * siempre las primeras y a la vista, también en móvil. Cada partida es una barra, proporcional a la mayor,
+ * con su cifra (fase UX4); las fuentes van juntas debajo y el gráfico del gasto acumulado del año, plegado.
  *
  * Accesibilidad: la cifra que cambia no la lee el lector de pantalla (`aria-hidden`, sin región
  * `aria-live`); en su lugar lee la cifra que había al abrir la página, en un texto que no se ve y no
@@ -42,7 +45,7 @@ function FilaPartida({
   ahora,
   alAbrir,
   animar,
-  primeraCofog,
+  largo,
 }: {
   readonly partida: Partida;
   readonly periodo: Periodo;
@@ -50,8 +53,8 @@ function FilaPartida({
   /** Instante en que se abrió la página: el de la cifra que lee el lector de pantalla. */
   readonly alAbrir: number;
   readonly animar: boolean;
-  /** Es la primera fuente de la página con la sigla COFOG: lleva el nombre completo. */
-  readonly primeraCofog: boolean;
+  /** Largo de la barra, en tanto por ciento de la mayor. */
+  readonly largo: number;
 }) {
   const ritmo = eurosPorSegundo(partida.gastoAnualMillones, partida.anio);
   const acumulado = gastoDesdeInicioDePeriodo(
@@ -78,11 +81,11 @@ function FilaPartida({
           ),
         )}
       </p>
+      <svg className="contador-barra" aria-hidden="true" focusable="false">
+        <rect width={`${largo.toFixed(2)}%`} />
+      </svg>
       <p className="contador-ritmo">
         {formatearNumero(ritmo, { decimales: 0 })} euros por segundo, al ritmo de {partida.anio}
-      </p>
-      <p className="contador-fuente">
-        Fuente: <FuentesCortas fuentes={partida.fuentes} primera={primeraCofog} />
       </p>
     </li>
   );
@@ -116,9 +119,9 @@ export default function ContadorGasto() {
   }));
   const mismoAnioOtan = d.otan.anio === defensa.anio;
   const inicio = etiquetaInicioDePeriodo(periodo, ahora);
-  const idPrimeraCofog = d.partidas.find((p) =>
-    p.fuentes.some((f) => f.textoPrimeraVez !== undefined),
-  )?.id;
+  const largos = largosDeBarra(
+    d.partidas.map((p) => eurosPorSegundo(p.gastoAnualMillones, p.anio)),
+  );
 
   return (
     <section className="contador" aria-labelledby="contador-titulo">
@@ -126,33 +129,35 @@ export default function ContadorGasto() {
       <h2 id="contador-titulo" className="contador-titulo">
         Gasto público desde el {inicio}
       </h2>
-      <SegmentedPills<Periodo>
-        leyenda="Periodo del contador"
-        ocultarLeyenda
-        opciones={(['anio', 'mes'] as const).map((valor) => ({
-          valor,
-          etiqueta: etiquetaSelectorPeriodo(valor, ahora),
-        }))}
-        valor={periodo}
-        onCambio={elegir}
-      />
       <p className="contador-entrada">
         Lo gastado desde la medianoche del {inicio}, hora de Madrid, al ritmo del último año con
         dato de cada partida.
       </p>
 
-      <button
-        type="button"
-        className="contador-pausa"
-        onClick={() => {
-          setPausado((p) => !p);
-        }}
-      >
-        {pausado ? 'Reanudar el contador' : 'Pausar el contador'}
-      </button>
+      <div className="contador-mandos">
+        <SegmentedPills<Periodo>
+          leyenda="Periodo del contador"
+          ocultarLeyenda
+          opciones={(['anio', 'mes'] as const).map((valor) => ({
+            valor,
+            etiqueta: etiquetaSelectorPeriodo(valor, ahora),
+          }))}
+          valor={periodo}
+          onCambio={elegir}
+        />
+        <button
+          type="button"
+          className="contador-pausa"
+          onClick={() => {
+            setPausado((p) => !p);
+          }}
+        >
+          {pausado ? 'Reanudar el contador' : 'Pausar el contador'}
+        </button>
+      </div>
 
       <ul className="contador-partidas">
-        {d.partidas.map((p) => (
+        {d.partidas.map((p, i) => (
           <FilaPartida
             key={p.id}
             partida={p}
@@ -160,12 +165,18 @@ export default function ContadorGasto() {
             ahora={ahora}
             alAbrir={alAbrir}
             animar={animar}
-            primeraCofog={p.id === idPrimeraCofog}
+            largo={largos[i] ?? 0}
           />
         ))}
       </ul>
 
-      <GraficoAcumulado partidas={d.partidas} ahora={ahora} />
+      <p className="contador-fuente">
+        <NotaFuentes partidas={d.partidas} primera />
+      </p>
+
+      <Collapsible titulo="Ver el gráfico del año" className="contador-grafico">
+        <GraficoAcumulado partidas={d.partidas} ahora={ahora} />
+      </Collapsible>
 
       <Collapsible titulo="Definiciones y límites" className="contador-desplegable">
         <h3>Cómo se calcula</h3>
