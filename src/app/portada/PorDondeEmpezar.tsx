@@ -42,7 +42,7 @@ export function PorDondeEmpezar() {
       <ul className="puertas">
         {PUERTAS.map((puerta) => (
           <li key={puerta.id} className="puerta">
-            <PersonaDePuerta puerta={puerta.id} className="puerta-dibujo" />
+            <PersonaDePuerta puerta={puerta.id} />
             <h3 className="puerta-titulo">{puerta.titulo}</h3>
             <ul className="puerta-enlaces">
               {puerta.paginas.map(enlaceDe).map((e) => (

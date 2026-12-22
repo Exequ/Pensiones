@@ -18,7 +18,16 @@
 .puerta-dibujo {
   display: block;
   width: 100%;
-  height: auto;
+  aspect-ratio: 340 / 190;
+  background: var(--color-principal);
+}
+
+.puerta-dibujo[data-puerta='entender'] {
+  background: var(--color-ocre);
+}
+
+.puerta-dibujo[data-puerta='comprobar'] {
+  background: var(--color-vino);
 }
 
 .puerta-enlaces {
@@ -36,7 +45,7 @@
     gap: var(--espacio-5);
   }
 
-  /* El dibujo, recortado a la izquierda; el título y los enlaces, a la derecha. */
+  /* El dibujo, a la izquierda; el título y los enlaces, a la derecha. */
   .puerta {
     grid-template-columns: 7rem minmax(0, 1fr);
     column-gap: var(--espacio-4);
@@ -45,6 +54,7 @@
 
   .puerta-dibujo {
     grid-row: 1 / span 2;
+    aspect-ratio: auto;
     height: 9.5rem;
   }
 }

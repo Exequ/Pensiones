@@ -274,35 +274,31 @@ export function GrupoDePersonas({ className }: { readonly className: string }) {
   );
 }
 
-const PUERTAS = {
-  calcular: { fondo: PRINCIPAL, persona: <Estudiante /> },
-  entender: { fondo: OCRE, persona: <Sanitaria /> },
-  comprobar: { fondo: VINO, persona: <Jubilada /> },
+const PERSONAS_DE_PUERTA = {
+  calcular: <Estudiante />,
+  entender: <Sanitaria />,
+  comprobar: <Jubilada />,
 } as const;
 
-export type IdPuerta = keyof typeof PUERTAS;
+export type IdPuerta = keyof typeof PERSONAS_DE_PUERTA;
 
-/** Una persona de cintura para arriba, para cada puerta de «¿Por dónde empezar?». */
-export function PersonaDePuerta({
-  puerta,
-  className,
-}: {
-  readonly puerta: IdPuerta;
-  readonly className: string;
-}) {
-  const { fondo, persona } = PUERTAS[puerta];
+/**
+ * Una persona de cintura para arriba bajo un arco, para cada puerta de «¿Por dónde empezar?». El color
+ * del fondo lo pone la hoja de estilos, para que llene el hueco sea cual sea su forma.
+ */
+export function PersonaDePuerta({ puerta }: { readonly puerta: IdPuerta }) {
   return (
     <svg
-      className={className}
-      viewBox="0 0 340 190"
-      preserveAspectRatio="xMidYMax slice"
+      className="puerta-dibujo"
+      data-puerta={puerta}
+      viewBox="0 0 170 190"
+      preserveAspectRatio="xMidYMax meet"
       fill="none"
       aria-hidden="true"
       focusable="false"
     >
-      <path d="M0 0h340v190H0z" fill={fondo} />
-      <path d="M85 190v-85a85 85 0 0 1 170 0v85z" fill={PAPEL} />
-      <g transform="translate(107 32) scale(1.05)">{persona}</g>
+      <path d="M0 191v-86a85 85 0 0 1 170 0v86z" fill={PAPEL} />
+      <g transform="translate(22 32) scale(1.05)">{PERSONAS_DE_PUERTA[puerta]}</g>
     </svg>
   );
 }

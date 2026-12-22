@@ -65,6 +65,7 @@ export const REGLAS: readonly Regla[] = [
 
   // --- Páginas propias.
   { patron: 'src/app/Inicio', efecto: rutas('/') },
+  { patron: 'src/app/portada/', efecto: rutas('/') },
   { patron: 'src/app/mensaje-central/', efecto: rutas('/', '/mitos-y-realidades') },
   { patron: 'src/app/contador-gasto/', efecto: rutas('/') },
   { patron: 'src/app/fuentes/', efecto: rutas('/fuentes') },
