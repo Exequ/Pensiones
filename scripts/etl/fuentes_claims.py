@@ -356,6 +356,10 @@ for _f in APLICACION_T4:
     else:
         assert _f['id'] in REVISION, _f['id']
         REVISION[_f['id']] = _f['preguntaReducida']
+# Consulta del 22-12-2026 (docs/consulta-actuarial/RESPUESTA_2026-12-22.md): afirmaciones del catálogo que cierra.
+REVISADAS_C22 = {'mito-pensiones-ayudan-a-los-mas-necesitados': 'Consulta del 22-12-2026, punto 4'}
+for _id in REVISADAS_C22:
+    REVISION.pop(_id, None)
 # Fase RA5: preguntas que quedan tras la respuesta actuarial del 22-12-2026
 # (docs/consulta-actuarial/RESPUESTA_2026-12-22.md). Sustituyen a las de las tandas 3 y 4.
 REVISION['param-jubilacion-coeficientes-voluntaria-limite'] = 'DT 34.ª.1 TRLGSS, suelo de las normas de 2021 en la jubilación anticipada voluntaria por encima de la pensión máxima. Por defecto se calcula con la pensión máxima de 2021 (lectura B): con la máxima actualizada (lectura A) el suelo gana en los 960 coeficientes de 2024 a 2033 y los cuadros de la DT 34.ª.2 no se aplicarían nunca. Falta descargar el criterio publicado de la entidad gestora que lo confirme y comprobar si los cuadros se aplican también a la anticipada por causa no imputable (art. 207), que el motor no contempla.'
@@ -386,6 +390,10 @@ for c in claims:
     elif c['id'] in REVISADAS_T4:
         c['revisionActuarial'] = 'revisada'
         c['respuestaActuarial'] = REVISADAS_T4[c['id']]
+        c.pop('preguntaActuarial', None)
+    elif c['id'] in REVISADAS_C22:
+        c['revisionActuarial'] = 'revisada'
+        c['respuestaActuarial'] = REVISADAS_C22[c['id']]
         c.pop('preguntaActuarial', None)
     elif c['id'] in REVISION_WEB:
         c['revisionActuarial'] = REVISION_WEB[c['id']]   # la declarada a mano en claims-web.json

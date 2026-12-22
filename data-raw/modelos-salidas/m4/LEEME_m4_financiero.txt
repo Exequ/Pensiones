@@ -1,0 +1,13 @@
+M4 · Modelo financiero, escenario base (m4_financiero.csv)
+
+QUÉ ES
+Salida de M4 v1.1 en el escenario base, una fila por año de 2026 a 2050. Son resultados de un modelo propio, no datos de una fuente oficial ni una previsión. Las columnas están definidas en docs/modelos/M4_descripcion.md.
+Este LEEME sustituye, solo para m4_financiero.csv, lo que dice ../LEEME.txt (ejecución de 2026-11-14 con M4 v1). Las salidas de M1, M2 y M3 son las de aquella ejecución y no cambian.
+Escenario: g = 1 %, IPC = 2 %, legislación congelada (valores por defecto de cada script).
+
+EJECUCIÓN
+Fecha: 2026-12-22. Ejecutado por Claude en su entorno de trabajo (no en local), con Python 3.13, pandas 3.0.5 y numpy 2.5.3.
+Versión del modelo: M4 v1.1 (saldo contributivo). Código de la ejecución: commit 53f1a3547569679b6cb5e88664f1766ead66289c (rama datos/modelos-v21).
+Qué cambia respecto a la ejecución anterior (2026-11-14): se añaden al final cuatro columnas (cotizaciones_con_derecho, otras_prestaciones_contributivas, saldo_contributivo y saldo_contributivo_pct_pib). Las columnas anteriores no cambian (diferencia relativa máxima del orden de 1e-16).
+Tests: los 29 de modelos/m4 pasan.
+Para reproducirlo: cd modelos/m4 && python m4_financiero.py

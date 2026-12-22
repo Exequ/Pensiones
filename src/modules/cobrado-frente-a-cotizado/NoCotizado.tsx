@@ -208,15 +208,15 @@ export function NoCotizado({ d }: { readonly d: DatosCobrado }) {
         {APARTADOS.noCotizado.titulo}
       </h2>
       <p data-testid="cc-nc-frase">
-        Según el cálculo de la web (modelo M7), con la parte de la cotización imputable a la
-        jubilación, quien cobra la pensión máxima tras una carrera completa recibe a lo largo de su
-        vida{' '}
+        Según el cálculo de la web (modelo M7), quien cobra la pensión máxima tras una carrera
+        completa recibe a lo largo de su vida{' '}
         <strong>
           {euros(maxH.noCotizado)} si es hombre y {euros(maxM.noCotizado)} si es mujer
         </strong>{' '}
         de dinero no cotizado (lo que cobra por encima de lo cotizado), en valor actual al {tipo}{' '}
-        real: más que los {euros(maxH.pncValorActual)} y {euros(maxM.pncValorActual)} de una pensión
-        no contributiva, que no exige haber cotizado.
+        real; la cifra depende de la parte de la cotización que se atribuye a la jubilación, la
+        única que se cuenta aquí. Es más que los {euros(maxH.pncValorActual)} y{' '}
+        {euros(maxM.pncValorActual)} de una pensión no contributiva, que no exige haber cotizado.
       </p>
       <Chart
         titulo="Dinero no cotizado que se cobra a lo largo de la vida: personas tipo y pensión no contributiva"

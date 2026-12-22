@@ -144,11 +144,14 @@
     },
     {
       "id": "web-mitos-rv-jubilados-conclusion",
-      "texto": "En promedio, sí. Según el cálculo de la web (modelo M7), quien nació en 1961 y se jubila en 2026 a los 65 años con carrera completa cobrará, en valor actual al 2 % real, entre 1,32 y 1,81 euros por cada euro que cotizó para la jubilación (tipo imputable), según su base y su sexo, y entre 0,82 y 1,12 si se cuenta todo el tipo de contingencias comunes. Con las altas de jubilación de 2023, Devesa et al. (2025) obtienen 1,61 sin complementos a mínimos.",
+      "texto": "En promedio, sí. Contando solo la parte de la cotización que corresponde a la jubilación, Devesa et al. (2025) obtienen 1,44 euros cobrados por cada euro cotizado con 10.498 altas de jubilación de 2023, sin complementos a mínimos y con el mismo descuento real para lo cotizado y lo cobrado (2,24 %); con complementos a mínimos y el mismo descuento, 1,54. Según el cálculo de la web (modelo M7), quien nació en 1961 y se jubila en 2026 a los 65 años con carrera completa cobrará entre 1,32 y 1,81, en valor actual al 2 % real, según su base y su sexo, y entre 0,82 y 1,12 si se cuenta todo el tipo de contingencias comunes.",
       "ubicacion": "Página «Mitos y realidades»: afirmación 4 (lo cotizado frente a lo cobrado), conclusión de la tarjeta (fase RV)",
       "datos": [
         "proyecciones/m7-resumen.json#m7-resumen",
-        "sistema/fdea-devesa-2025.json#fdea-contributivo-altas-2023"
+        "sistema/fdea-devesa-2025.json#fdea-contributivo-altas-2023-mismo-tipo",
+        "sistema/fdea-devesa-2025.json#fdea-altas-2023-mismo-tipo",
+        "sistema/fdea-devesa-2025.json#tipo-descuento-cotizaciones",
+        "sistema/fdea-devesa-2025.json#altas-jubilacion-2023-muestra"
       ],
       "fuentes": [
         {
@@ -163,10 +166,10 @@
           "docId": "eee2025-20"
         }
       ],
-      "fetchedAt": "2026-12-10",
+      "fetchedAt": "2026-12-22",
       "estado": "verificada",
       "revisionActuarial": "no-requiere",
-      "notas": "Cifras de data/proyecciones/m7-resumen.json (columnas mwr_jub_2_imputable y mwr_jub_2_total, sin viudedad, mortalidad INE de la generación, sin complemento a mínimos; mínimo y máximo de las seis filas) y de data/sistema/fdea-devesa-2025.json (fdea-contributivo-altas-2023). Sustituye al marco sin cifras de la fase R11. La cuestión actuarial de las cifras de M7 (confianza baja) está agrupada en la pregunta pendiente de web-cobrado-ejemplos-base-media, para no abrir otra sobre el mismo modelo."
+      "notas": "Cifras de data/proyecciones/m7-resumen.json (columnas mwr_jub_2_imputable y mwr_jub_2_total, sin viudedad, mortalidad INE de la generación, sin complemento a mínimos; mínimo y máximo de las seis filas) y de data/sistema/fdea-devesa-2025.json (fdea-contributivo-altas-2023-mismo-tipo). Sustituye al marco sin cifras de la fase R11. La cuestión actuarial de las cifras de M7 (confianza baja) está agrupada en la pregunta pendiente de web-cobrado-ejemplos-base-media, para no abrir otra sobre el mismo modelo. Fase RA5b (respuesta actuarial del 22-12-2026, punto 5): el promedio se apoya en Devesa et al. (2025), que usa altas reales, y no en las personas tipo de M7; se toma el cociente con un solo descuento, comparable con el de la web. Los autores también cuentan solo la parte de la cotización que imputan a la jubilación (comprobado en la publicación, descargada el 2026-12-22)."
     },
     {
       "id": "web-mitos-saldo",

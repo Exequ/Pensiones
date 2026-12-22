@@ -63,10 +63,11 @@ export default function Financiero({
       <TextoDividido>
         El modelo {MODELO.m4} junta la población ({MODELO.m1}), los cotizantes y las bases de
         cotización ({MODELO.m2}) y las pensiones en vigor ({MODELO.m3}) para calcular el gasto en
-        pensiones contributivas, las cotizaciones, el MEI, tres medidas de saldo, el Fondo de
-        Reserva y la financiación adicional. El escenario de referencia es el de los demás modelos
-        (crecimiento real de los salarios del {g} e IPC del {ipc}, con la legislación congelada); el
-        selector de más abajo permite ver otros cuatro escenarios de sensibilidad.
+        pensiones contributivas, las cotizaciones, el MEI, el saldo contributivo y otras medidas de
+        saldo, el Fondo de Reserva y la financiación adicional. El escenario de referencia es el de
+        los demás modelos (crecimiento real de los salarios del {g} e IPC del {ipc}, con la
+        legislación congelada); el selector de más abajo permite ver otros cuatro escenarios de
+        sensibilidad.
       </TextoDividido>
       <TextoDividido>
         Los importes están en euros corrientes (con inflación). Donde existe, se muestra el

@@ -47,10 +47,14 @@ export interface DatosJubilados {
   readonly devesa: {
     /** Cita corta de la publicación («Devesa et al. (2025)»), del título del fichero. */
     readonly cita: string;
-    /** FdEA de las altas de 2023 sin complementos a mínimos (pensión contributiva). */
+    /** FdEA contributivo de las altas de 2023 (sin complementos a mínimos), con un solo descuento. */
     readonly fdeaContributivo: number;
-    /** FdEA de las altas de 2023 con complementos a mínimos. */
+    /** FdEA de las altas de 2023 con complementos a mínimos, con un solo descuento. */
     readonly fdea: number;
+    /** Descuento real de las cotizaciones y de las pensiones en los dos cocientes (fracción). */
+    readonly descuento: number;
+    /** Altas de jubilación de la muestra. */
+    readonly altas: number;
     readonly anio: number;
     readonly datos: readonly DatoTipo[];
   };
@@ -109,8 +113,10 @@ export const datosJubilados = memorizar((): DatosJubilados => {
   const citaTitulo = /\(([^()]+ et al\.), (\d{4})\)/.exec(devesa.title);
   if (!citaTitulo?.[1] || !citaTitulo[2])
     throw new Error('El título de Devesa et al. no lleva la cita «(Autor et al., año)»');
-  const contributivo = datoDevesa('fdea-contributivo-altas-2023');
-  const conMinimos = datoDevesa('fdea-altas-2023');
+  const contributivo = datoDevesa('fdea-contributivo-altas-2023-mismo-tipo');
+  const conMinimos = datoDevesa('fdea-altas-2023-mismo-tipo');
+  const descuentoDevesa = datoDevesa('tipo-descuento-cotizaciones');
+  const altasDevesa = datoDevesa('altas-jubilacion-2023-muestra');
 
   return {
     modelo: resumen.modelo.id.toUpperCase(),
@@ -125,7 +131,9 @@ export const datosJubilados = memorizar((): DatosJubilados => {
       fdeaContributivo: numero(contributivo.value),
       fdea: numero(conMinimos.value),
       anio: Number(contributivo.period),
-      datos: [contributivo, conMinimos],
+      descuento: numero(descuentoDevesa.value) / 100,
+      altas: numero(altasDevesa.value),
+      datos: [contributivo, conMinimos, descuentoDevesa, altasDevesa],
     },
     datoM7: Dato.parse({
       value: resumen.filas.length,

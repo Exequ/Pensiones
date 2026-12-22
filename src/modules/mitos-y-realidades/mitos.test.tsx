@@ -11,7 +11,7 @@ import { buscarSeccion } from '../secciones';
 import { definicionPorId } from '../../contenido/definiciones';
 import { catalogo, datosMitos } from './datos-mitos';
 import { datosJubilados } from './datos-jubilados';
-import { formatearNumero } from '../../engine/formato';
+import { formatearNumero, formatearPorcentaje } from '../../engine/formato';
 import CuerpoPobreza from './CuerpoPobreza';
 import CuerpoSolvencia from './CuerpoSolvencia';
 import MitosYRealidades from './Pagina';
@@ -245,7 +245,12 @@ describe('cálculos que muestra la página', () => {
     expect(resumen).toMatch(/^En promedio, sí\./);
     for (const v of [d.imputable.minimo, d.imputable.maximo, d.total.minimo, d.total.maximo])
       expect(resumen).toContain(dos(v));
-    expect(resumen).toContain(dos(d.devesa.fdeaContributivo));
+    // El promedio es el de Devesa et al., con un solo descuento, y la condición va en la respuesta.
+    expect(resumen).toContain(
+      `Contando solo la parte de la cotización que corresponde a la jubilación, ${d.devesa.cita} obtienen ${dos(d.devesa.fdeaContributivo)} euros cobrados por cada euro cotizado`,
+    );
+    expect(resumen).toContain(formatearPorcentaje(d.devesa.descuento, { maxDecimales: 2 }));
+    expect(d.devesa.fdeaContributivo).toBeGreaterThan(1);
     expect(resumen).not.toMatch(/del conjunto de los jubilados|no se puede comparar/);
     // Todas las personas tipo cobran más de lo que cotizaron para la jubilación.
     expect(d.imputable.minimo).toBeGreaterThan(1);

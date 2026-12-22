@@ -117,12 +117,12 @@
       "datos": ["sistema/fondo-reserva-series.json#valor-fin-ano"],
       "fuentes": [
         {
-          "title": "M4 · Modelo financiero del sistema (v1): código del modelo en el repositorio y salidas de su ejecución",
+          "title": "M4 · Modelo financiero del sistema (v1.1): código del modelo en el repositorio y salidas de su ejecución",
           "publisher": "Elaboración propia: modelo de proyección",
-          "url": "https://github.com/Exequ/Pensiones/blob/2c4e79bf71ea31fe2fbd997a9024a27cc5131d32/modelos/m4/m4_sensibilidades.py"
+          "url": "https://github.com/Exequ/Pensiones/blob/53f1a3547569679b6cb5e88664f1766ead66289c/modelos/m4/m4_sensibilidades.py"
         }
       ],
-      "fetchedAt": "2026-11-16",
+      "fetchedAt": "2026-12-22",
       "estado": "verificada",
       "notas": "Verificado con scripts/verificacion-m4-sensibilidades.ts (docs/DISCREPANCIAS.md, «Ajustes de M4, sensibilidades»): el gasto y el saldo de 2050 de los diez casos, recalculados desde los importes y el PIB aproximado del CSV, coinciden con los del LEEME (dos decimales) y con los de la sección 7 de la descripción (un decimal) salvo redondeo; las columnas «_pct_pib» son importe entre PIB por cien. El texto no afirma nada sobre el efecto de combinar palancas ni sobre otros escenarios base: no se han calculado."
     },
@@ -133,12 +133,12 @@
       "datos": ["sistema/fondo-reserva-series.json#valor-fin-ano"],
       "fuentes": [
         {
-          "title": "M4 · Modelo financiero del sistema (v1): código del modelo en el repositorio y salidas de su ejecución",
+          "title": "M4 · Modelo financiero del sistema (v1.1): código del modelo en el repositorio y salidas de su ejecución",
           "publisher": "Elaboración propia: modelo de proyección",
-          "url": "https://github.com/Exequ/Pensiones/blob/2c4e79bf71ea31fe2fbd997a9024a27cc5131d32/modelos/m4/m4_sensibilidades.py"
+          "url": "https://github.com/Exequ/Pensiones/blob/53f1a3547569679b6cb5e88664f1766ead66289c/modelos/m4/m4_sensibilidades.py"
         }
       ],
-      "fetchedAt": "2026-11-16",
+      "fetchedAt": "2026-12-22",
       "estado": "verificada",
       "notas": "Procedencia: LEEME de las sensibilidades (data-raw/modelos-salidas/m4/LEEME_m4_sensibilidades.txt), data/proyecciones/m4-sensibilidades.json y scripts/verificacion-m4-sensibilidades.ts. El CSV no trae filas del base: el base se toma de m4_escenarios.csv, que reproduce m4_financiero.csv (ejecución local del autor del 2026-11-14); la fila de 2025 es igual en los diez casos y en el base; el caso de +1 punto de cotización reproduce el gasto del base en todos los años y las cotizaciones de 2026. Pendiente: reproducción local por el autor (docs/PENDIENTE_DATOS.md)."
     },

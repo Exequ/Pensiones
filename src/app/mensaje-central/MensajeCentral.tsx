@@ -117,9 +117,10 @@ export default function MensajeCentral() {
             cotizado
           </h3>
           <p className="esencial-texto">
-            para la jubilación de quien se jubila en {cc.anio} con carrera completa, según su base y
-            su sexo (cálculo de la web, modelo {cc.modelo}, valor actual al {descuento} real). La
-            diferencia la pagan las cotizaciones y las aportaciones del Estado de cada año.
+            contando solo la parte de la cotización que corresponde a la jubilación, para quien se
+            jubila en {cc.anio} con carrera completa, según su base y su sexo (cálculo de la web,
+            modelo {cc.modelo}, valor actual al {descuento} real). La diferencia la pagan las
+            cotizaciones y las aportaciones del Estado de cada año.
           </p>
           <p className="esencial-enlace">
             <Link to="/cobrado-frente-a-cotizado">El cálculo, en «Cobrado frente a cotizado»</Link>
@@ -134,8 +135,8 @@ export default function MensajeCentral() {
           </h3>
           <p className="esencial-texto">
             es lo que la proyección de la web, con la ley actual, {crece ? 'añade a' : 'quita de'}{' '}
-            la diferencia entre cotizaciones y pensiones de la Seguridad Social (cálculo de la web,
-            modelo {pr.modelo}).
+            la diferencia entre las prestaciones contributivas de la Seguridad Social y las
+            cotizaciones que las pagan, sin Clases Pasivas (cálculo de la web, modelo {pr.modelo}).
           </p>
           <p className="esencial-enlace">
             <Link to="/proyecciones">La proyección, en «Proyecciones»</Link>
@@ -150,7 +151,7 @@ export default function MensajeCentral() {
           {faltan
             ? `con la ley actual, el sistema no se paga con sus cotizaciones: en ${String(br.anio)} cubren el ${formatearPorcentaje(br.cobertura, { decimales: 1 })} del gasto contributivo.`
             : `en ${String(br.anio)}, las cotizaciones cubren el gasto contributivo.`}{' '}
-          {`Según la proyección de la web, la diferencia entre cotizaciones y pensiones de la Seguridad Social ${crece ? 'aumenta' : 'disminuye'} ${aumento} puntos del PIB hasta ${String(pr.anioFinal)}.`}{' '}
+          {`Según la proyección de la web, la diferencia entre las prestaciones contributivas de la Seguridad Social y las cotizaciones que las pagan, sin Clases Pasivas, ${crece ? 'aumenta' : 'disminuye'} ${aumento} puntos del PIB hasta ${String(pr.anioFinal)}.`}{' '}
           Cubrirla exige más cotizaciones u otros ingresos, menos gasto en prestaciones o más dinero
           del Estado.
         </p>
@@ -199,15 +200,20 @@ export default function MensajeCentral() {
           {formatearPorcentaje(pr.ipc, { maxDecimales: 2 })}; es una proyección, no una previsión.
         </p>
         <p>
-          Se muestra el aumento de la diferencia y no su nivel en cada año porque el perímetro de{' '}
-          {pr.modelo} no es el de la primera cifra. {pr.modelo} compara las cotizaciones sociales
-          totales de la Seguridad Social, con el Mecanismo de Equidad Intergeneracional (MEI), con
-          el gasto en pensiones de la Seguridad Social, sin Clases Pasivas; la primera cifra compara
-          las cotizaciones que dan derecho a prestaciones, sin el MEI, con el gasto en pensiones y
-          en otras prestaciones contributivas, con Clases Pasivas. Además, en {pr.anioFinal}{' '}
-          {pr.modelo} divide por el PIB aproximado del modelo, no por el del Instituto Nacional de
-          Estadística (INE). Por eso el bloque muestra lo que la proyección añade a la diferencia de{' '}
-          {pr.anioObservado} y no los niveles.
+          La diferencia es la de la primera cifra sin Clases Pasivas, que {pr.modelo} no proyecta:
+          las cotizaciones que dan derecho a prestaciones, sin la del Mecanismo de Equidad
+          Intergeneracional (MEI) ni la de cese de actividad, menos las pensiones, la incapacidad
+          temporal y las demás prestaciones contributivas de la Seguridad Social. Pasa del{' '}
+          {pct2(-pr.saldoObservado)} del PIB en {pr.anioObservado} al {pct2(-pr.saldoFinal)} en{' '}
+          {pr.anioFinal}. El aumento no se suma al {pct2(br.pib)} de la primera cifra, que incluye
+          Clases Pasivas. En {pr.anioFinal} el PIB es el aproximado del modelo, no el del Instituto
+          Nacional de Estadística (INE).
+        </p>
+        <p>
+          Dos supuestos mueven el resultado. La incapacidad temporal y las demás prestaciones se
+          mantienen en el mismo porcentaje del PIB: si crecen más, el aumento es mayor. La cuota de
+          solidaridad de los salarios por encima de la base máxima no se proyecta: con ella, el
+          aumento es menor.
         </p>
         <SourceLine
           datos={[

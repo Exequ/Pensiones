@@ -13,8 +13,11 @@ import { abrirPlegables, esperarPagina, url, vigilar } from './utilidades.ts';
  */
 
 const ETIQUETAS = ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa'];
-/** Las 15:15 de Madrid del 15 de diciembre de 2026 (CET, UTC+1). */
-const T0 = Date.parse('2026-12-15T14:15:00Z');
+/**
+ * Las 15:15 de Madrid del 28 de diciembre de 2026 (CET, UTC+1). Posterior a la descarga de todos los datos
+ * de la portada: el esquema rechaza una fecha de descarga futura.
+ */
+const T0 = Date.parse('2026-12-28T14:15:00Z');
 const OBLIGATORIAS = ['Pensiones', 'Sanidad', 'Educación'];
 
 async function abrirPortada(
@@ -194,6 +197,32 @@ test.describe('portada: contador de gasto público (fases RCG y RCG3)', () => {
     expect(await page.evaluate(() => document.getAnimations().length)).toBe(0);
     const b = await cifra(page, 'pensiones');
     expect(b - a).toBeGreaterThanOrEqual(2 * (await ritmo(page, 'pensiones')) - 10);
+  });
+
+  test('el botón pausa el contador, también al volver a la pestaña, y al reanudar salta al reloj (fase RA5b)', async ({
+    page,
+  }) => {
+    await abrirPortada(page);
+    const pausar = page.getByRole('button', { name: 'Pausar el contador' });
+    expect((await pausar.boundingBox())?.height ?? 0).toBeGreaterThanOrEqual(44);
+    await pausar.focus();
+    await page.keyboard.press('Enter');
+    const reanudar = page.getByRole('button', { name: 'Reanudar el contador' });
+    await expect(reanudar).toBeFocused();
+    const antes = await cifra(page, 'pensiones');
+    await page.clock.runFor(20_000);
+    expect(await cifra(page, 'pensiones')).toBe(antes);
+    await page.evaluate(() => {
+      document.dispatchEvent(new Event('visibilitychange'));
+    });
+    await page.clock.runFor(4_000);
+    expect(await cifra(page, 'pensiones')).toBe(antes);
+    await reanudar.click();
+    await expect(page.getByRole('button', { name: 'Pausar el contador' })).toBeVisible();
+    const despues = await cifra(page, 'pensiones');
+    expect(despues - antes).toBeGreaterThan(20 * (await ritmo(page, 'pensiones')));
+    await page.clock.runFor(2_000);
+    expect(await cifra(page, 'pensiones')).toBeGreaterThan(despues);
   });
 
   test('con movimiento reducido se actualiza cada diez segundos', async ({ page }) => {

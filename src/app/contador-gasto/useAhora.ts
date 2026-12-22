@@ -22,9 +22,11 @@ export function intervaloActualizacion(reducido: boolean): number {
  * diez si la persona prefiere movimiento reducido. Se detiene mientras la pestaña no es visible y, al
  * volver, recalcula el instante al momento (el valor sale del reloj, no de sumar ticks, así que no se
  * desfasa). `animar` es verdadero solo en las actualizaciones del intervalo con movimiento normal: el
- * primer pintado, el regreso a la pestaña y el movimiento reducido cambian la cifra directamente.
+ * primer pintado, el regreso a la pestaña y el movimiento reducido cambian la cifra directamente. Con
+ * `pausado` el instante se queda fijo (también al volver a la pestaña) y corta cualquier giro en curso;
+ * al reanudar salta al valor del reloj, sin animar.
  */
-export function useAhora(): { readonly ahora: number; readonly animar: boolean } {
+export function useAhora(pausado = false): { readonly ahora: number; readonly animar: boolean } {
   const [ahora, setAhora] = useState(() => Date.now());
   const [animar, setAnimar] = useState(false);
   const [reducido, setReducido] = useState(prefiereMovimientoReducido);
@@ -42,6 +44,7 @@ export function useAhora(): { readonly ahora: number; readonly animar: boolean }
   }, []);
 
   useEffect(() => {
+    if (pausado) return undefined;
     const intervalo = intervaloActualizacion(reducido);
     let temporizador: number | undefined;
     const parar = (): void => {
@@ -67,7 +70,7 @@ export function useAhora(): { readonly ahora: number; readonly animar: boolean }
       parar();
       document.removeEventListener('visibilitychange', alCambiarVisibilidad);
     };
-  }, [reducido]);
+  }, [reducido, pausado]);
 
-  return { ahora, animar };
+  return { ahora, animar: animar && !pausado };
 }

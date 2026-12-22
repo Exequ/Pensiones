@@ -2,7 +2,9 @@
 from pathlib import Path
 import pytest
 import m5_v1
-from m5_v2 import ParamsV2, simular, edad_jubilacion, _version_lagunas
+from m5_v1 import _proyecta
+from m5_v2 import (ParamsV2, simular, edad_jubilacion, _version_lagunas, base_maxima_mensual,
+                   pension_maxima_mensual)
 
 RUTA = (next(p for p in (Path(__file__).resolve().parent.parent / "Pensiones" / "data",
                          Path(__file__).resolve().parents[2] / "data") if p.exists()) / "parametros")
@@ -219,3 +221,31 @@ def test_sin_lagunas_ni_ventana_corta_v2_solo_difiere_del_orden_de_un_mes():
             a = simular(1.0, g, 22, T, P)["pension_final"]
             b = m5_v1.simular(1.0, g, 22, T, P1)["pension_final"]
             assert 0.994 < a / b <= 1.0 + 1e-12
+
+
+# ---------- Topes después de 2050 (v2.1) ------------------------------------------------------------------------
+def test_pension_maxima_no_cambia_hasta_2050():
+    for T in (2026, 2027, 2035, 2050):
+        assert pension_maxima_mensual(P, 0.02, T) == pytest.approx(_proyecta(P.pension_max, P.inc_pension_max, 0.02, T), rel=1e-14)
+        assert base_maxima_mensual(P, 0.02, T) == pytest.approx(_proyecta(P.base_max, P.inc_base_max, 0.02, T), rel=1e-14)
+
+
+def test_pension_maxima_2051_2065_tabla_acumulada():
+    # Sin IPC, la máxima de cada año es la de 2050 x (1 + tabla) / (1 + 2,99 %): el incremento es el total, no se encadena.
+    m50 = pension_maxima_mensual(P, 0.0, 2050)
+    for T, c in ((2051, 3.2), (2058, 8.5), (2065, 20.0)):
+        assert pension_maxima_mensual(P, 0.0, T) / m50 == pytest.approx((1 + c / 100) / 1.0299, rel=1e-12)
+    assert pension_maxima_mensual(P, 0.0, 2070) == pytest.approx(pension_maxima_mensual(P, 0.0, 2065), rel=1e-12)
+    assert P.inc_max_2051[2065] == 20.0 and len(P.inc_max_2051) == 15      # el 30 de «convergencia total» no entra
+
+
+def test_base_maxima_solo_ipc_despues_de_2050():
+    assert base_maxima_mensual(P, 0.02, 2065) / base_maxima_mensual(P, 0.02, 2050) == pytest.approx(1.02 ** 15, rel=1e-12)
+
+
+def test_topada_en_2066_como_el_motor():
+    # Motor de la web (modelos/m7/m7b_concordancia_m5.csv): 124.323,590661 EUR/año; base reguladora 11.818,713041 con rel 3.
+    a, b = (simular(rel, 0.01, 25, 2066, P, minima=False) for rel in (1.5, 3.0))
+    assert a["estado"] == b["estado"] == "maxima"
+    assert a["pension_final"] == pytest.approx(124323.590661, rel=1e-10)
+    assert b["base_reguladora_mensual"] == pytest.approx(11818.713041, rel=1e-10)

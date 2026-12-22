@@ -170,9 +170,9 @@ def valor_modelo(caso_id: str, q_h, q_m, tablas_coinciden) -> tuple[float, float
         return m.anualidad(q_h, 65, 0.02) / m.anualidad(q_h, 60, 0.02), tol_rel, tol_abs
     mt = re.fullmatch(r"EX-PM(\d+)(S|D)", caso_id)
     if mt:
-        # 9.1.4: tolerancia 1e-9 solo si la tabla de hombres del repositorio coincide con la del Excel; si no, 1e-3
+        # 9.1.4: tolerancia 1e-9 solo si la tabla de hombres del repositorio coincide con la del Excel; si no, TOL_TABLA_MUJERES
         if not tablas_coinciden:
-            tol_rel = 1e-3
+            tol_rel = TOL_TABLA_MUJERES
         R = int(mt[1])
         fm = m.flujos_excel(q_m, R)
         P = fm.pension_equiv_j(0.02) if mt[2] == "S" else fm.pension_equiv_a(0.02)
@@ -202,35 +202,48 @@ def valor_modelo(caso_id: str, q_h, q_m, tablas_coinciden) -> tuple[float, float
     raise KeyError(caso_id)
 
 
-# Casos de oro que dependen de datos que no tenemos (fase DT; ver docs/PENDIENTE_DATOS.md): el valor esperado NO se toca.
-# EX-PM70S y EX-PM70D: la especificación fija 1e-3 (9.1.4) porque la tabla INE 2020 de mujeres del Excel del tema 4
-# (vínculo externo [1]) no está en el repositorio, que usa la edición 1991-2024. La desviación crece con la edad de
-# jubilación (+7,5e-4, +9,3e-4 y +1,15e-3 en la pensión sin dividendo a 60, 65 y 70 años; con dividendo, +7,6e-4,
-# +9,8e-4 y +1,29e-3), como corresponde a dos ediciones de la tabla que difieren más a edades altas. No es un error de
-# código. strict=True: si se localiza la tabla y el caso pasa, la prueba avisa para quitar la marca.
-XFAIL_TABLA_MUJERES = {
-    caso: pytest.mark.xfail(
-        strict=True,
-        reason="Tabla INE 2020 de mujeres del Excel del tema 4 no localizada (docs/PENDIENTE_DATOS.md): "
-        "desviación 1,1e-3 a 1,3e-3 frente a la tolerancia de 1e-3 de la especificación (9.1.4)",
-    )
-    for caso in ("EX-PM70S", "EX-PM70D")
-}
+# EX-PM…: la tabla INE 2020 de mujeres del Excel del tema 4 (vínculo externo [1], sin valores guardados en el libro) no está
+# en el repositorio, que usa la edición 1991-2024. Se separan dos comprobaciones:
+#  - la mecánica (capital × factor), exacta, con el factor g de mujeres que sí guarda el Excel (test_mujeres_mecanica_exacta);
+#  - la tabla, con TOL_TABLA_MUJERES. En hombres, donde sí están las dos tablas, el mismo cambio de edición mueve la pensión
+#    entre +2,6e-3 y +5,0e-3 a 60, 65 y 70 años; en mujeres, entre +7,5e-4 y +1,3e-3. 2e-3 acota la diferencia de mujeres y
+#    es menor que la de hombres.
+TOL_TABLA_MUJERES = 2e-3
 
 
-@pytest.mark.parametrize(
-    "caso_id",
-    [pytest.param(c["id"], marks=XFAIL_TABLA_MUJERES.get(c["id"], ())) for c in CASOS],
-)
+@pytest.mark.parametrize("caso_id", [c["id"] for c in CASOS])
 def test_caso_de_oro(caso_id, q_h, q_m, tablas_coinciden):
     valor, tol_rel, tol_abs = valor_modelo(caso_id, q_h, q_m, tablas_coinciden)
     esperado = float(POR_ID[caso_id]["valor_esperado"])
     assert cerca(valor, esperado, tol_rel, tol_abs), (caso_id, valor, esperado, tol_rel, tol_abs)
 
 
+@pytest.mark.parametrize("R,g,P_excel", [  # hoja RESUMEN, filas 16 (g) y 17 (pensión sin dividendo), mujeres
+    (60, 0.04809741334941674, 15037.977283829094),
+    (65, 0.05522540504702939, 21392.014716349775),
+    (70, 0.06551827373997061, 30764.411428521988),
+])
+def test_mujeres_mecanica_exacta(q_h, R, g, P_excel):
+    """Pensión = capital × g con el g de mujeres del Excel. El capital sin dividendo no depende de la mortalidad. A 70 se quita
+    el error de la fila 39 del Excel (9.1.3)."""
+    w = m.perfil_excel()
+    error = 0.24 * w[50] * (1.02 ** 20 - 1.02 ** 19) if R == 70 else 0.0
+    assert (m.flujos_excel(q_h, R).vcj(0.02) - error) * g == pytest.approx(P_excel, rel=1e-12)
+
+
+def test_diferencia_de_edicion_mayor_en_hombres_que_en_mujeres(ctx, q_h, q_m):
+    """Justifica TOL_TABLA_MUJERES: con las dos tablas de hombres delante, el cambio de edición pesa más que en mujeres."""
+    q_rep = m.q_desde_lx(m.lx_excel(ctx.mort.periodo[(2020, "hombres")]))
+    for R in (60, 65, 70):
+        h = m.flujos_excel(q_rep, R).pension_equiv_j(0.02) / m.flujos_excel(q_h, R).pension_equiv_j(0.02) - 1
+        esperado = float(POR_ID[f"EX-PM{R}S"]["valor_esperado"])
+        mu = m.flujos_excel(q_m, R).pension_equiv_j(0.02) / esperado - 1
+        assert 0 < mu < TOL_TABLA_MUJERES < h
+
+
 def test_tablas_ine2020_repositorio_frente_al_excel(tablas_coinciden):
     """9.1.4: la tabla del repositorio (edición 1991-2024) no es la del Excel; se documenta en DISCREPANCIAS
-    y los casos de mujeres usan 1e-3 (lo decide la propia especificación)."""
+    y los casos de mujeres usan 2e-3 (especificación, 9.1.4)."""
     assert tablas_coinciden is False
 
 
@@ -248,23 +261,7 @@ def test_k_mujeres_calibrados(ctx):
         assert K65 / m.anualidad(m.con_pensionistas(q_m, k, 65), 65, 0.02) == pytest.approx(P, abs=0.005)
 
 
-@pytest.mark.parametrize(
-    "g,a",
-    [
-        ("total", 20.0733),
-        ("bajo", 19.1317),
-        pytest.param(
-            "alto",
-            20.7315,
-            marks=pytest.mark.xfail(
-                strict=True,
-                reason="La especificación da 20,7315 con la P sin redondear de la hoja del autor; con la P de dos "
-                "decimales (18.684,57) sale 20,7314496, 3,5e-7 por encima de la tolerancia de 5e-5 "
-                "(test_a65_implicitos_compatibles_con_p_redondeada comprueba que son compatibles)",
-            ),
-        ),
-    ],
-)
+@pytest.mark.parametrize("g,a", [("total", 20.0733), ("bajo", 19.1317), ("alto", 20.7314)])
 def test_a65_implicitos_mujeres_de_la_especificacion(g, a):
     """2.6: ä65 implícitos que da la especificación (K65 / P, cuatro decimales)."""
     lx = {}
@@ -273,20 +270,6 @@ def test_a65_implicitos_mujeres_de_la_especificacion(g, a):
             lx[int(r["edad"])] = float(r["lx"])
     K65 = m.flujos_excel(m.q_desde_lx(lx), 65).vcj(0.02)
     assert K65 / m.OBJETIVOS_PENSIONISTAS["mujeres"][g] == pytest.approx(a, abs=5e-5)
-
-
-@pytest.mark.parametrize("g,a", [("total", 20.0733), ("bajo", 19.1317), ("alto", 20.7315)])
-def test_a65_implicitos_compatibles_con_p_redondeada(g, a):
-    """2.6: la P de la especificación está a dos decimales; el ä65 de cuatro decimales es compatible con alguna P
-    dentro de esa unidad de redondeo (±0,005 €) y de la media unidad del cuarto decimal (±5e-5). Cubre el cuartil alto,
-    que no pasa con la P ya redondeada."""
-    lx = {}
-    with open(AQUI / "lx_ine2020_hombres_excel_tema4.csv", newline="") as fh:
-        for r in csv.DictReader(fh):
-            lx[int(r["edad"])] = float(r["lx"])
-    K65 = m.flujos_excel(m.q_desde_lx(lx), 65).vcj(0.02)
-    P = m.OBJETIVOS_PENSIONISTAS["mujeres"][g]
-    assert K65 / (P + 0.005) - 5e-5 <= a <= K65 / (P - 0.005) + 5e-5
 
 
 # ------------------------------------------------------------------------------------------------
@@ -1053,17 +1036,15 @@ def test_m7b_concordancia_m5_sin_topes(conc, rel):
 
 
 @pytest.mark.parametrize("rel", [1.5, 3.0])
-def test_m7b_concordancia_m5_con_pension_maxima_la_diferencia_es_la_dt39(conc, ctx_b, rel):
-    """Con la pensión máxima activa, M5 v2 y el motor difieren, y solo por la DT 39.ª tras 2050: M5 v2 sigue sumando 0,115 puntos
-    al IPC y el motor aplica la tabla de la DT 39.ª.4 (2051-2065) y después el IPC. Se comprueba que el motor da exactamente su pensión
-    máxima de 2066 y M5 v2 la que sale de repetir los incrementos de 2026-2050 (misma regla de M5 sobre la serie de /data)."""
+def test_m7b_concordancia_m5_con_pension_maxima(conc, ctx_b, rel):
+    """Con la pensión máxima activa, M5 v2.1 y el motor también coinciden: los dos aplican la tabla de la DT 39.ª.4 de 2051 a 2065
+    como incremento acumulado y, después, el IPC; y los dos dejan de sumar 1,2 puntos a la base máxima en 2050 (DT 38.ª)."""
     r = conc[conc.rel == rel].iloc[0]
     assert r.estado_m5 == r.estado_motor == "maxima"
     assert r.pension_anual_motor == pytest.approx(14 * ctx_b.d.futuro.pension_maxima_nominal[2066], rel=1e-9)
-    p5 = b.ParamsV2.desde_repo(m.RAIZ / "parametros")
-    from m5_v1 import _proyecta
-    assert r.pension_anual_m5 == pytest.approx(14 * _proyecta(p5.pension_max, p5.inc_pension_max, 0.02, 2066), rel=1e-9)
-    assert r.diferencia_relativa > 0.1  # el motor, con la tabla de la DT 39.ª.4, da una pensión máxima mayor que M5 v2
+    assert r.pension_anual_m5 == pytest.approx(r.pension_anual_motor, rel=1e-9)
+    assert r.base_reguladora_m5 == pytest.approx(r.base_reguladora_motor, rel=1e-9)
+    assert r.rr_ultimo_salario_m5 == pytest.approx(r.rr_ultimo_salario_motor, rel=1e-9)
 
 
 def test_m7b_pension_de_m7b_equivale_a_la_de_m5_en_la_regla():

@@ -1,5 +1,5 @@
 """
-M4 v1 · Modelo financiero del sistema: gasto en pensiones, ingresos, saldo y Fondo de Reserva.
+M4 v1.1 · Modelo financiero del sistema: gasto en pensiones, ingresos, saldo y Fondo de Reserva.
 
 Une los modelos anteriores:
   M1 población  ->  M3 número de pensiones por clase  ->  gasto = pensiones × pensión media × 14 pagas
@@ -15,6 +15,11 @@ Calibración con 2025 (ejecución presupuestaria de la Seguridad Social, obligac
   - cotizaciones totales 2025 (176.794 M€) escaladas con la masa de bases de M2; el MEI, aparte, con su tipo legal;
   - resto de gastos (IT, maternidad, no contributivas, IMV, personal...) y otros ingresos (transferencias del Estado...)
     de 2025, que crecen con el PIB proxy (palanca).
+Saldo contributivo (v1.1): compara ingresos y gastos del mismo perímetro, solo de la Seguridad Social (sin Clases Pasivas):
+  cotizaciones con derecho a prestación (todas menos el MEI, que va al Fondo, y el cese de actividad de los autónomos)
+  menos pensiones contributivas menos las demás prestaciones contributivas (incapacidad temporal, nacimiento y cuidado...).
+  No se reparte la cotización entre prestaciones: ninguna norma fija ese reparto. En su lugar se suma al gasto lo que esas
+  cotizaciones también pagan. «saldo_cotizaciones_menos_pensiones» se conserva, pero mezcla perímetros.
 No hay ningún dato de memoria: todo sale de data/ del repositorio.
 
 Limitaciones (v0): legislación actual congelada; sin RETA por separado; sin ciclo económico; PIB proxy = afiliados × salario
@@ -36,6 +41,8 @@ from m3_pensiones import FotoPensiones, proyectar_pensiones, resumen_pensiones, 
 
 RAIZ = (next(p for p in (Path(__file__).resolve().parent.parent / "Pensiones" / "data", Path(__file__).resolve().parents[2] / "data") if p.exists()))
 PAGAS = 14
+COT_CESE = "CESE ACTIVIDAD TRABAJADORES AUTÓNOMOS"
+GASTO_CESE = ("PRESTACIÓN + CUOTAS CESE ACTIVIDAD (*)", "PRESTACIÓN + CUOTAS CESE ACTIVIDAD DERIVADO DANA 2024")
 CONCEPTO_GASTO = {"jubilacion": "JUBILACIÓN", "viudedad": "VIUDEDAD", "incapacidad": "INCAPACIDAD PERMANENTE",
                   "orfandad": "ORFANDAD", "favor-familiares": "A FAVOR DE FAMILIARES"}
 
@@ -57,6 +64,10 @@ class DatosM4:
         self.ingreso_total_nofin_2025 = ob("ingresos", "SUMA DE OPERACIONES NO FINANCIERAS")
         self.cotizaciones_2025 = ob("ingresos", "1. COTIZACIONES SOCIALES")
         self.mei_2025 = ob("ingresos-cap1-cap4", "MECANISMO DE EQUIDAD INTERGENERACIONAL")
+        # Perímetro del saldo contributivo: el cese de actividad sale de los dos lados (su cotización paga su prestación)
+        self.cot_con_derecho_2025 = self.cotizaciones_2025 - self.mei_2025 - ob("ingresos-cap1-cap4", COT_CESE)
+        self.otras_prest_contrib_2025 = (ob("gastos-cap4", "SUMA DE SUBSIDIOS Y OTRAS PRESTACIONES")
+                                         - sum(ob("gastos-cap4", c) for c in GASTO_CESE))
         self.compl_minimos_2025 = ob("gastos-cap4-no-contributivas", "COMPL. A MÍNIMOS PENSIONES CONTRIBUTIVAS")
         v = pd.read_csv(r / "sistema" / "pensiones-vigor-regimen-clase-sexo.csv")
         v = v[(v.anio == ANIO_REF) & (v.sexo == "ambos") & (v.regimen == "total-sistema") & v.clase.isin(CLASES)].set_index("clase")
@@ -165,6 +176,9 @@ def proyectar_finanzas(d: DatosM4 | None = None, anio_fin=2050, *, g=0.01, ipc=0
         tp = (d.ingreso_total_nofin_2025 - d.cotizaciones_2025) / d.pib_2025 if transf_pct_pib is None else transf_pct_pib / 100
         otros_i = tp * pib
         saldo_cot_pens = cot - gasto_pens
+        cot_derecho = d.cot_con_derecho_2025 * idx_base + extra
+        otras_prest = d.otras_prest_contrib_2025 * crec_g  # parte de otros_g: crece igual que él
+        saldo_contrib = cot_derecho - gasto_pens - otras_prest
         saldo_sin_transf = cot - gasto_pens - otros_g
         saldo = saldo_sin_transf + otros_i
         dotacion = mei * d.dotacion_mei_2025 / d.mei_2025
@@ -184,7 +198,9 @@ def proyectar_finanzas(d: DatosM4 | None = None, anio_fin=2050, *, g=0.01, ipc=0
                       "saldo_cot_pens_pct_pib": 100 * saldo_cot_pens / pib,
                       "saldo_no_financiero_pct_pib": 100 * saldo / pib,
                       "fondo_pct_pib": 100 * fondo / pib,
-                      "afiliados_por_pension": m2.afiliados_dic[t] / n.loc[t].sum()})
+                      "afiliados_por_pension": m2.afiliados_dic[t] / n.loc[t].sum(),
+                      "cotizaciones_con_derecho": cot_derecho, "otras_prestaciones_contributivas": otras_prest,
+                      "saldo_contributivo": saldo_contrib, "saldo_contributivo_pct_pib": 100 * saldo_contrib / pib})
     return pd.DataFrame(filas).set_index("anio")
 
 
@@ -201,7 +217,7 @@ if __name__ == "__main__":
     d = DatosM4()
     df = proyectar_finanzas(d)
     cols = ["pensiones_oct", "pension_media_total", "gasto_pensiones", "cotizaciones", "gasto_pensiones_pct_pib",
-            "saldo_cot_pens_pct_pib", "saldo_no_financiero_pct_pib", "fondo_reserva", "financiacion_adicional"]
+            "saldo_contributivo_pct_pib", "saldo_cot_pens_pct_pib", "saldo_no_financiero_pct_pib", "fondo_reserva", "financiacion_adicional"]
     print("MODELO FINANCIERO (g = 1 %, IPC = 2 %, legislación congelada)")
     print(df.loc[[2026, 2030, 2035, 2040, 2045, 2050], cols].round(2).to_string())
     print("\nCONTRASTE gasto en pensiones / PIB (índice 2026 = 100) con el Ageing Report 2024")

@@ -61,3 +61,23 @@ def test_altas_topadas_reducen_el_gasto(d, base):
     t = proyectar_finanzas(d, frac_altas_topadas=0.2)
     assert t.gasto_pensiones[2050] < base.gasto_pensiones[2050]
     assert t.gasto_pensiones[2030] == pytest.approx(base.gasto_pensiones[2030], rel=0.01)
+
+# ---------- Saldo contributivo (v1.1): mismo perímetro en los dos lados ----------
+def test_saldo_contributivo_2025_es_la_brecha_de_la_seguridad_social(d):
+    """57.506 M€ de brecha de la web menos los 22.675 M€ de Clases Pasivas (23.383,81 - 708,572) = 34.830,5 M€."""
+    from m4_escenarios import fila_2025
+    f = fila_2025(d)
+    assert f["saldo_contributivo"] == pytest.approx(-34830.5, abs=1)
+    assert f["saldo_contributivo_pct_pib"] == pytest.approx(-2.061, abs=0.001)
+
+def test_saldo_contributivo_identidades(d, base):
+    r = base.loc[2040]
+    assert r.saldo_contributivo == pytest.approx(r.cotizaciones_con_derecho - r.gasto_pensiones - r.otras_prestaciones_contributivas)
+    # frente a cotizaciones menos pensiones: salen MEI y cese de actividad, y se restan las demás prestaciones
+    cese = (d.cotizaciones_2025 - d.mei_2025 - d.cot_con_derecho_2025) * (r.cotizaciones - r.mei) / (d.cotizaciones_2025 - d.mei_2025)
+    assert r.saldo_contributivo == pytest.approx(r.saldo_cotizaciones_menos_pensiones - r.mei - cese - r.otras_prestaciones_contributivas)
+    assert (base.otras_prestaciones_contributivas < base.otros_gastos).all()
+
+def test_cotizacion_extra_entra_en_el_saldo_contributivo(d, base):
+    x = proyectar_finanzas(d, cotizacion_extra_pp=1.0)
+    assert x.saldo_contributivo[2040] - base.saldo_contributivo[2040] == pytest.approx(x.cotizaciones[2040] - base.cotizaciones[2040])

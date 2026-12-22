@@ -166,7 +166,10 @@ describe('tablas de los escenarios', () => {
     c.filas.forEach((f, i) => {
       const celdas = within(filas[i]!).getAllByRole('cell');
       expect(celdas[0]!.textContent).toBe(formatearNumero(f.gastoPib!, { decimales: 2 }));
-      expect(celdas[4]!.textContent).toBe(formatearNumero(f.fondo!, { decimales: 1 }));
+      expect(celdas[2]!.textContent).toBe(
+        formatearNumero(f.saldoContributivoPib!, { decimales: 2 }),
+      );
+      expect(celdas[5]!.textContent).toBe(formatearNumero(f.fondo!, { decimales: 1 }));
     });
     const cabeceras = within(tabla)
       .getAllByRole('columnheader')

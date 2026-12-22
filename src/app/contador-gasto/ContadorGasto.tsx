@@ -33,7 +33,8 @@ export const PARAMETRO_PERIODO = 'p';
  * `aria-live`); en su lugar lee la cifra que había al abrir la página, en un texto que no se ve y no
  * cambia (fase AX1), y el ritmo. Se actualiza cada dos segundos con los dígitos
  * rodando (`Rodillo`); se detiene con la pestaña oculta (al volver salta al valor actual sin animar) y
- * con movimiento reducido cambia directo cada diez segundos (`useAhora`). Texto sin cifras escritas a mano.
+ * con movimiento reducido cambia directo cada diez segundos (`useAhora`). Un botón lo pausa y lo reanuda
+ * (fase RA5b; WCAG 2.2.2, «Poner en pausa, detener, ocultar»). Texto sin cifras escritas a mano.
  */
 function FilaPartida({
   partida,
@@ -88,7 +89,8 @@ function FilaPartida({
 }
 
 export default function ContadorGasto() {
-  const { ahora, animar } = useAhora();
+  const [pausado, setPausado] = useState(false);
+  const { ahora, animar } = useAhora(pausado);
   const [alAbrir] = useState(() => Date.now());
   const [parametros, setParametros] = useSearchParams();
   const periodo = leerPeriodo(parametros.get(PARAMETRO_PERIODO));
@@ -138,6 +140,16 @@ export default function ContadorGasto() {
         Lo gastado desde la medianoche del {inicio}, hora de Madrid, al ritmo del último año con
         dato de cada partida.
       </p>
+
+      <button
+        type="button"
+        className="contador-pausa"
+        onClick={() => {
+          setPausado((p) => !p);
+        }}
+      >
+        {pausado ? 'Reanudar el contador' : 'Pausar el contador'}
+      </button>
 
       <ul className="contador-partidas">
         {d.partidas.map((p) => (

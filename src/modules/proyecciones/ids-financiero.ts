@@ -15,6 +15,7 @@ export const COL4 = {
   mei: 'mei',
   otrosGastos: 'otros_gastos',
   transferencias: 'transferencias_y_otros',
+  saldoContributivo: 'saldo_contributivo',
   saldoCotizacionesPensiones: 'saldo_cotizaciones_menos_pensiones',
   saldoSinTransferencias: 'saldo_sin_transferencias',
   saldoNoFinanciero: 'saldo_no_financiero',
@@ -24,6 +25,7 @@ export const COL4 = {
   financiacionAdicional: 'financiacion_adicional',
   pib: 'pib_proxy',
   gastoPctPib: 'gasto_pensiones_pct_pib',
+  saldoContributivoPctPib: 'saldo_contributivo_pct_pib',
   saldoCotizacionesPensionesPctPib: 'saldo_cot_pens_pct_pib',
   saldoNoFinancieroPctPib: 'saldo_no_financiero_pct_pib',
   fondoPctPib: 'fondo_pct_pib',
@@ -70,6 +72,19 @@ export const COMPLEMENTOS_MINIMOS = {
   concepto: 'COMPL. A MÍNIMOS PENSIONES CONTRIBUTIVAS',
 } as const;
 
+/**
+ * Conceptos de la ejecución del presupuesto con los que se calcula el saldo contributivo observado
+ * (las mismas partidas que la fila observada de M4). El gasto en cese de actividad cambia de rótulo
+ * según el año: se suman todas las filas del capítulo de gastos cuyo concepto contiene `ceseGasto`.
+ */
+export const SALDO_CONTRIBUTIVO = {
+  tablaIngresos: 'ingresos-cap1-cap4',
+  ceseCotizacion: 'CESE ACTIVIDAD TRABAJADORES AUTÓNOMOS',
+  tablaGastos: 'gastos-cap4',
+  otrasPrestaciones: 'SUMA DE SUBSIDIOS Y OTRAS PRESTACIONES',
+  ceseGasto: 'CESE ACTIVIDAD',
+} as const;
+
 /** Magnitudes de la fila observada que se muestran en la tabla del punto de partida (columna, rótulo, unidad y decimales). */
 export const MAGNITUDES_OBSERVADAS = [
   {
@@ -106,6 +121,24 @@ export const MAGNITUDES_OBSERVADAS = [
   {
     columna: 'transferencias_y_otros',
     rotulo: 'Transferencias del Estado y otros ingresos',
+    unidad: 'millones de euros',
+    decimales: 0,
+  },
+  {
+    columna: 'cotizaciones_con_derecho',
+    rotulo: 'Cotizaciones que dan derecho a prestaciones (sin MEI ni cese de actividad)',
+    unidad: 'millones de euros',
+    decimales: 0,
+  },
+  {
+    columna: 'otras_prestaciones_contributivas',
+    rotulo: 'Otras prestaciones contributivas (parte del resto de gastos)',
+    unidad: 'millones de euros',
+    decimales: 0,
+  },
+  {
+    columna: 'saldo_contributivo',
+    rotulo: 'Saldo contributivo',
     unidad: 'millones de euros',
     decimales: 0,
   },
@@ -154,6 +187,12 @@ export const MAGNITUDES_OBSERVADAS = [
   {
     columna: 'gasto_pensiones_pct_pib',
     rotulo: 'Gasto en pensiones contributivas',
+    unidad: '% del PIB',
+    decimales: 2,
+  },
+  {
+    columna: 'saldo_contributivo_pct_pib',
+    rotulo: 'Saldo contributivo',
     unidad: '% del PIB',
     decimales: 2,
   },

@@ -112,7 +112,7 @@ Observa qué pasa con esas pensiones del Excel, que están diseñadas para ser a
 
 Con la pensión de 65 años sin dividendo, el cociente a la jubilación vale 1,84 con el 0 %, 1,36 con el 1 %, 1 con el 2 % y 0,73 con el 3 %: el mismo caso puede parecer muy favorable o desfavorable según el tipo de descuento.
 
-**Comprobación con M5 (tasa de reposición)** para la generación de 2001, con la misma carrera y jubilación en 2066: cuando la pensión no está topada, la pensión y la tasa de reposición de los dos modelos coinciden (diferencia de unas milbillonésimas). Cuando la pensión está topada por la máxima, el simulador da un 14,4 % más que M5, porque M5 sigue subiendo la pensión máxima 0,115 puntos por encima de la inflación después de 2050 y no aplica la tabla de la DT 39.ª.4. M7b usa la lectura del simulador; la diferencia está pendiente de revisar en M5.
+**Comprobación con M5 (tasa de reposición)** para la generación de 2001, con la misma carrera y jubilación en 2066: la pensión y la tasa de reposición de los dos modelos coinciden, también cuando la pensión está topada por la máxima (diferencia de unas milbillonésimas). Los dos aplican la tabla de la ley que sube la pensión máxima de 2051 a 2065.
 
 **Personas tipo**: los valores de las tablas del apartado 3. Los resultados de 1961 son los mismos con y sin la parte de 2001. Pruebas fáciles: cambiar de hombre a mujer (sube la TIR), activar la viudedad con el tipo total (sube el cociente) o pasar del tipo imputable al total (baja todo).
 

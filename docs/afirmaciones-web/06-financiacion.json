@@ -51,7 +51,7 @@
     },
     {
       "id": "web-fin-saldos-observados",
-      "texto": "Los equivalentes observados de las tres medidas de saldo se calculan con la ejecución del presupuesto de la Seguridad Social: cotizaciones menos suma de pensiones; cotizaciones menos obligaciones no financieras; y derechos menos obligaciones no financieras (saldo presupuestario no financiero).",
+      "texto": "Los equivalentes observados de las cuatro medidas de saldo se calculan con la ejecución del presupuesto de la Seguridad Social: saldo contributivo (cotizaciones sin el MEI ni la de cese de actividad, menos pensiones contributivas y menos subsidios y otras prestaciones sin el gasto en cese de actividad), desde 2020, el primer año en el que la ejecución da aparte ese gasto; cotizaciones menos obligaciones no financieras; derechos menos obligaciones no financieras (saldo presupuestario no financiero); y cotizaciones menos suma de pensiones, para el contraste con el Ageing Report.",
       "ubicacion": "Página «Proyecciones»: bloque «Sistema financiero» (Fase 5-B2)",
       "datos": [
         "sistema/deficit-presupuestario-seguridad-social.json#obligaciones-no-financieras",
@@ -65,9 +65,26 @@
           "url": "https://www.seg-social.es/wps/portal/wss/internet/InformacionEconomicoFinanciera/393/394"
         }
       ],
-      "fetchedAt": "2026-11-14",
+      "fetchedAt": "2026-12-22",
       "estado": "verificada",
-      "notas": "Cálculo propio con datos observados (naturaleza «derivado» en la interfaz); las definiciones son las que usa la descripción de M4 en su calibración con la ejecución del último año observado."
+      "notas": "Cálculo propio con datos observados (naturaleza «derivado» en la interfaz); las definiciones son las que usa la descripción de M4 en su calibración con la ejecución del último año observado. Fase RA5b: el saldo contributivo de 2025 (−34.831 millones de euros) coincide con la fila observada de M4 y con la parte de la Seguridad Social de la brecha contributiva (src/modules/proyecciones/series-financiero.test.ts)."
+    },
+    {
+      "id": "web-fin-saldo-contributivo",
+      "texto": "El saldo contributivo pasa de −2,06 % del PIB en 2025 a −7,40 % del PIB aproximado del modelo en 2050 (escenario base de M4): la diferencia entre las prestaciones contributivas y las cotizaciones que las pagan aumenta 5,34 puntos. La incapacidad temporal y las demás prestaciones contributivas se mantienen en el mismo porcentaje del PIB que en el último año observado, la cuota de solidaridad no se proyecta y Clases Pasivas queda fuera.",
+      "ubicacion": "Página «Proyecciones»: bloque «Sistema financiero», «Saldo contributivo y otras medidas» (fase RA5b)",
+      "datos": ["proyecciones/m4-escenarios.json#m4-escenarios"],
+      "fuentes": [
+        {
+          "title": "M4 · Modelo financiero del sistema (v1.1): código del modelo y salidas de su ejecución",
+          "publisher": "Elaboración propia: modelo de proyección",
+          "url": "https://github.com/Exequ/Pensiones/blob/53f1a3547569679b6cb5e88664f1766ead66289c/modelos/m4/m4_escenarios.py"
+        }
+      ],
+      "fetchedAt": "2026-12-22",
+      "estado": "verificada",
+      "revisionActuarial": "no-requiere",
+      "notas": "Columnas saldo_contributivo_pct_pib de la fila observada y del último año del escenario base. Definición y límites en docs/modelos/M4_descripcion.md (v1.1); los límites están también en docs/PENDIENTE_DATOS.md."
     },
     {
       "id": "web-fin-pension-media-observada",

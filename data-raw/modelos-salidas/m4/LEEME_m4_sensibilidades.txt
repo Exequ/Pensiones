@@ -25,6 +25,9 @@ RESULTADOS EN 2050 (gasto en pensiones y saldo no financiero, % del PIB aproxima
 base 16,13 y −5,62 (en m4_financiero.csv) | g1_5 15,15 y −4,64 | g1_8 14,61 y −4,10 | reval_menos_0_5 15,19 y −4,68 | cotizacion_mas_1 16,13 y −5,26 | altas_topadas_20 15,90 y −5,39 | sin_enlace_m5 16,18 y −5,67 | sin_migracion 21,39 y −10,92 | fecundidad_mas_20 16,00 y −5,52 | mujeres_convergen 15,48 y −5,16 | empleo_55_64_mas_10 15,83 y −5,32
 
 EJECUCIÓN
-Fecha: 2026-11-16. Ejecutado por Claude en su entorno de trabajo (no en local), con Python 3.13, pandas 3.0.5 y numpy 2.5.3. Código de modelos/ del repositorio en main (commit 029ee06; el último commit que modifica modelos/ antes de esta ejecución es b0b7c31). Ficheros nuevos: modelos/m4/m4_sensibilidades.py, modelos/m4/test_m4_sensibilidades.py y modelos/m4/comparar_csv.py; el commit que los añade es el que figura en Git. No hay ningún elemento aleatorio: el resultado es determinista.
-Tests: los 26 de modelos/m4 pasan.
+Fecha: 2026-12-22. Ejecutado por Claude en su entorno de trabajo (no en local), con Python 3.13, pandas 3.0.5 y numpy 2.5.3.
+Versión del modelo: M4 v1.1 (saldo contributivo). Código de la ejecución: commit 53f1a3547569679b6cb5e88664f1766ead66289c (rama datos/modelos-v21).
+Qué cambia respecto a la ejecución anterior (2026-11-16): se añaden al final cuatro columnas (cotizaciones_con_derecho, otras_prestaciones_contributivas, saldo_contributivo y saldo_contributivo_pct_pib). Las columnas anteriores no cambian (diferencia relativa máxima del orden de 1e-16).
+Reproducción: el 2026-12-22 se volvió a ejecutar con ese código y el CSV sale igual byte a byte.
+Tests: los 29 de modelos/m4 pasan.
 Para reproducirlo: cd modelos/m4 && python m4_sensibilidades.py <carpeta> y, para compararlo con el publicado, python comparar_csv.py <carpeta>/m4_sensibilidades.csv ../../data-raw/modelos-salidas/m4/m4_sensibilidades.csv

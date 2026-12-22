@@ -231,7 +231,7 @@ test.describe('fase AX1: contador de gasto', () => {
   test('lo que lee un lector de pantalla no cambia mientras el contador avanza', async ({
     page,
   }) => {
-    const hora = Date.parse('2026-12-15T14:15:00Z');
+    const hora = Date.parse('2026-12-28T14:15:00Z');
     await page.clock.install({ time: hora });
     await page.goto(url('/'));
     await esperarPagina(page);
