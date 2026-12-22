@@ -209,7 +209,7 @@ export function seriesIngresosYGasto(d: DatosFinanciero): SerieProyectada[] {
 // ---------------------------------------------------------------------------
 
 /**
- * Saldos del modelo. El primero es el saldo contributivo (cotizaciones que dan derecho a prestaciones
+ * Saldos del modelo. El primero es el saldo contributivo (cotizaciones sin MEI ni cese de actividad
  * menos todas las prestaciones contributivas que pagan). «Cotizaciones menos pensiones» solo se dibuja
  * en porcentaje del PIB, donde se contrasta con el balance de pensiones del Ageing Report.
  */

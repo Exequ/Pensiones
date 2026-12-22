@@ -22,7 +22,15 @@ export interface InterpretacionAplicada {
   /** Lo que mide el importe («la pensión mensual»). */
   readonly importeNombre: string;
   /** Las otras interpretaciones que cambian el importe, con el importe que darían. */
-  readonly otras: readonly { readonly etiqueta: string; readonly importe: number }[];
+  readonly otras: readonly {
+    readonly etiqueta: string;
+    readonly importe: number;
+    /** Pago único y cantidad anual por demora con esa interpretación, solo si cambian. */
+    readonly pagoUnico?: number;
+    readonly cantidadAnual?: number;
+  }[];
+  /** Frase propia con la otra interpretación, si la lectura la tiene. */
+  readonly siNoSeAplica?: string;
 }
 
 export function interpretacionesQueCambian(
@@ -42,7 +50,8 @@ export function interpretacionesQueCambian(
         aplicada: opcion?.etiqueta ?? l.valorActual,
         ...(opcion?.aviso === undefined ? {} : { aviso: opcion.aviso }),
         importeNombre: l.importeNombre,
-        otras: l.alternativas.map((a) => ({ etiqueta: a.etiqueta, importe: a.importe })),
+        otras: l.alternativas.map(({ valor: _valor, ...a }) => a),
+        ...(l.siNoSeAplica === undefined ? {} : { siNoSeAplica: l.siNoSeAplica }),
       };
     });
 }

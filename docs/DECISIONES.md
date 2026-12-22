@@ -2196,6 +2196,18 @@ encargo: se mantienen el titular y la entradilla de la portada, «dinero no coti
 - **Sentencias y criterios.** El buscador del CENDOJ responde 403 desde el entorno de trabajo y el criterio de la DT 34.ª no se ha podido descargar. No se cita ninguno en la web ni en los motivos del registro.
 - **Confianza.** «Media-alta» se anota como «media»: el registro usa alta, media y baja.
 
+## Fase RA6 (22-12-2026): segunda respuesta actuarial
+
+- **Alcance.** `docs/consulta-actuarial/RESPUESTA_2026-12-22_SEGUNDA.md`: autónomos y nombre de las cotizaciones del saldo contributivo.
+- **Dos lecturas en lugar de una.** `mesesExentosPorcentaje` (porcentaje y periodo mínimo) y `mesesExentosDemora` (complemento). La antigua desaparece del motor; un enlace que la lleve se abre con las lecturas por defecto.
+- **La edad ordinaria no cambia.** La fecha en que se alcanza se sigue fijando con los meses en alta hasta ese día, todos con obligación de cotizar: la exención empieza en ella y no la retrasa.
+- **Sin demora queda la pensión ordinaria.** Con `mesesExentosDemora = no-cuentan`, si faltan años cotizados el resultado es la pensión sin complemento, no «sin derecho»: quien pide la demorada ya ha cumplido la edad ordinaria. Así el aviso del caso 21 da 962,87 €.
+- **El aviso con pago único.** Si se cobra la demora de una vez, la pensión mensual no cambia con la alternativa pero el pago único se pierde. El aviso compara también el pago único y la cantidad anual y los dice cuando cambian.
+- **Los dos años dentro de los últimos quince.** Antes se contaban desde la jubilación para todos. Ahora, para el autónomo que se jubila en alta y exento, desde el primer mes exento (art. 205.1.b, párrafo 2.º). El Régimen General no cambia: sus meses exentos se computan como cotizados (art. 152.4).
+- **«Cotizaciones sin MEI ni cese de actividad».** Sustituye a «con derecho a prestación» y «que dan derecho a prestaciones» en los textos. No cambian los nombres de columna (`cotizaciones_con_derecho`), ni las frases que hablan del MEI en sí («no genera derecho a prestaciones»). El texto que viene de `data-raw/` (solo lectura) se cambia en `scripts/etl/modelos_salidas.py`, que falla si el original deja de decirlo.
+- **`docs/modelos/M4_descripcion.md`.** La autorización es solo para el nombre: las exclusiones añadidas a la definición (no contributivas y complementos a mínimos) están en la web y en los datos, no en ese documento. Su apartado «Saldo» ya cuenta las dos partidas en «resto de gastos».
+- **Devesa et al., 1,61.** El tipo de las pensiones es el de la tabla 4 (1,23 %); el texto del apartado 3.3 dice 1,22 %. Se usa el de la tabla, que es la que da el 1,61, con dato y cita propios.
+
 ## Fase RA7 (22-12-2026): cuadros de la DT 34.ª en la anticipada involuntaria
 
 - **Alcance.** `docs/consulta-actuarial/RESPUESTA_2026-12-22_DT34_INVOLUNTARIA.md`. Rama propia, `fase/ra7-dt34-involuntaria`.

@@ -97,35 +97,39 @@ El motor nunca inventa un dato de `/data`. Donde `/data` termina (IPC en 2025, b
 
 `LECTURAS_POR_DEFECTO` coincide con lo que ya reflejan los ficheros de `/data`. Cada una tiene un test que demuestra que cambiarla modifica el resultado en el sentido esperado (`lecturas-abiertas.test.ts`) y una fila en `docs/INFORME_VERIFICACION.md` con el efecto sobre un caso típico.
 
-| Opción                            | Por defecto            | Alternativa                    | Origen                                              |
-| --------------------------------- | ---------------------- | ------------------------------ | --------------------------------------------------- |
-| `baseMaxima`                      | `compuesto`            | `sobre-cifra-inicial`          | (a) DT 38.ª, «acumulativos»                         |
-| `pensionMaxima`                   | `compuesto`            | `incremento-creciente`         | (a) DT 39.ª, «acumulativos»                         |
-| `referenciaBaseMinimaLagunas`     | `mes-de-la-laguna`     | `hecho-causante`               | (b) art. 209.1.b desde 2026                         |
-| `opcion25EnUltimoDia2040`         | `incluida`             | `excluida`                     | (c) DT 4.ª.7                                        |
-| `lagunasAnterioresAlPrimerAlta`   | `integrar`             | `ignorar`                      | (d) lagunas de la ventana previas a la primera alta |
-| `interpolacionIPC`                | `mensual-ine`          | `interpolada`, `escalon-anual` | (d) actualización de bases con el IPC mensual       |
-| `actualizacionFactorMinimo`       | `sin-suelo`            | `suelo-1`                      | (d) suelo del factor de actualización               |
-| `fraccionDemora`                  | `desde-segundo-anio`   | `desde-primer-anio`            | (d) «a partir del segundo año completo»             |
-| `maximaDesde2051`                 | `incremento-acumulado` | `incremento-anual-literal`     | (d) tabla de la DT 39.ª.4                           |
-| `salvaguardaDT34`                 | `B`                    | `A`                            | (a) DT 34.ª.1, salvaguarda en la voluntaria topada  |
-| `cuadrosVoluntariaEnInvoluntaria` | `mas-favorable`        | `solo-art-207`                 | (a) DT 34.ª.2, cuadros en la involuntaria           |
-| `mesesExentosAutonomos`           | `cotizados`            | `solo-base-reguladora`         | (g) arts. 311 y 320.2, autónomos                    |
-| `lagunasCeseSinTablaGeneral`      | `minima-del-regimen`   | `sin-integrar`                 | (h) art. 322, autónomos                             |
+| Opción                            | Por defecto            | Alternativa                    | Origen                                                        |
+| --------------------------------- | ---------------------- | ------------------------------ | ------------------------------------------------------------- |
+| `baseMaxima`                      | `compuesto`            | `sobre-cifra-inicial`          | (a) DT 38.ª, «acumulativos»                                   |
+| `pensionMaxima`                   | `compuesto`            | `incremento-creciente`         | (a) DT 39.ª, «acumulativos»                                   |
+| `referenciaBaseMinimaLagunas`     | `mes-de-la-laguna`     | `hecho-causante`               | (b) art. 209.1.b desde 2026                                   |
+| `opcion25EnUltimoDia2040`         | `incluida`             | `excluida`                     | (c) DT 4.ª.7                                                  |
+| `lagunasAnterioresAlPrimerAlta`   | `integrar`             | `ignorar`                      | (d) lagunas de la ventana previas a la primera alta           |
+| `interpolacionIPC`                | `mensual-ine`          | `interpolada`, `escalon-anual` | (d) actualización de bases con el IPC mensual                 |
+| `actualizacionFactorMinimo`       | `sin-suelo`            | `suelo-1`                      | (d) suelo del factor de actualización                         |
+| `fraccionDemora`                  | `desde-segundo-anio`   | `desde-primer-anio`            | (d) «a partir del segundo año completo»                       |
+| `maximaDesde2051`                 | `incremento-acumulado` | `incremento-anual-literal`     | (d) tabla de la DT 39.ª.4                                     |
+| `salvaguardaDT34`                 | `B`                    | `A`                            | (a) DT 34.ª.1, salvaguarda en la voluntaria topada            |
+| `cuadrosVoluntariaEnInvoluntaria` | `mas-favorable`        | `solo-art-207`                 | (a) DT 34.ª.2, cuadros en la involuntaria                     |
+| `mesesExentosPorcentaje`          | `no-cuentan`           | `cotizados`                    | (g) arts. 322 y 320.2, autónomos: porcentaje y periodo mínimo |
+| `mesesExentosDemora`              | `cotizados`            | `no-cuentan`                   | (g) arts. 210.2 y 311, autónomos: complemento por demora      |
+| `lagunasCeseSinTablaGeneral`      | `minima-del-regimen`   | `sin-integrar`                 | (h) art. 322, autónomos                                       |
 
 ## Autónomos (Fase RS4)
 
 Con `opciones.regimen = 'autonomos'` (por defecto, `general`, que no cambia) el art. 318.d TRLGSS remite a las mismas reglas de edad, carencia, ventana, divisor, porcentaje, anticipada voluntaria y demora. Las diferencias, con sus datos en `data/parametros/reta-*.json` (ETL `scripts/etl/reta_reglas.py`, textos en `data-raw/boe-rs4/`):
 
-| Regla                            | Régimen General                               | Autónomos                                                                                                                                       |
-| -------------------------------- | --------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------- |
-| Bases                            | Tope de la máxima; bajo la mínima no se tocan | Entre la mínima y la máxima del régimen de cada mes                                                                                             |
-| Meses sin cotizar                | Base mínima al 100 % y al 50 % (art. 209.1.b) | Base cero (el art. 318.d excluye el art. 209.1.b)                                                                                               |
-| Tras un cese de actividad        | No existe                                     | Seis meses con la base mínima de la tabla general (art. 322, párrafo 2.º, desde 2026)                                                           |
-| Integración reforzada (DT 41.ª)  | Trabajadoras por cuenta ajena                 | No se aplica                                                                                                                                    |
-| Desde la edad ordinaria, en alta | Base escrita                                  | Exentos (art. 311): promedio del año natural anterior más la variación media del IPC, con el suelo del tramo 1 de la tabla general (art. 320.2) |
-| Anticipada involuntaria          | Art. 207                                      | No existe (el art. 318.d no remite al art. 207)                                                                                                 |
-| Parcial, activa y flexible       | Se calculan                                   | `NoImplementada`                                                                                                                                |
+| Regla                                        | Régimen General                               | Autónomos                                                                                                                                       |
+| -------------------------------------------- | --------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------- |
+| Bases                                        | Tope de la máxima; bajo la mínima no se tocan | Entre la mínima y la máxima del régimen de cada mes                                                                                             |
+| Meses sin cotizar                            | Base mínima al 100 % y al 50 % (art. 209.1.b) | Base cero (el art. 318.d excluye el art. 209.1.b)                                                                                               |
+| Tras un cese de actividad                    | No existe                                     | Seis meses con la base mínima de la tabla general (art. 322, párrafo 2.º, desde 2026)                                                           |
+| Integración reforzada (DT 41.ª)              | Trabajadoras por cuenta ajena                 | No se aplica                                                                                                                                    |
+| Desde la edad ordinaria, en alta             | Base escrita                                  | Exentos (art. 311): promedio del año natural anterior más la variación media del IPC, con el suelo del tramo 1 de la tabla general (art. 320.2) |
+| Esos meses en el porcentaje y en los 15 años | Cuentan (art. 152.4)                          | No cuentan (arts. 322 y 320.2; lectura `mesesExentosPorcentaje`, Fase RA6)                                                                      |
+| Esos meses en la demora                      | Cuentan (art. 152.4)                          | Cuentan, con aviso (lectura `mesesExentosDemora`, Fase RA6). Con `no-cuentan` queda la pensión ordinaria, sin complemento                       |
+| Dos años dentro de los últimos 15            | Desde el hecho causante (art. 205.1.b)        | Si se jubila en alta y exento, desde que cesó la obligación de cotizar (art. 205.1.b, párrafo 2.º; `mesFinObligacion`, Fase RA6)                |
+| Anticipada involuntaria                      | Art. 207                                      | No existe (el art. 318.d no remite al art. 207)                                                                                                 |
+| Parcial, activa y flexible                   | Se calculan                                   | `NoImplementada`                                                                                                                                |
 
 `opciones.finesCeseActividad` recibe el último mes de cada prestación por cese de actividad (`AAAA-MM`). Hechos causantes anteriores a 2022: `NoImplementada`.
 

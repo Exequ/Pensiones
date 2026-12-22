@@ -76,10 +76,12 @@ describe('configuración única de las lecturas abiertas', () => {
     // Cuarta tanda (19-11-2026): el redondeo de la edad de la carencia pasa de provisional a decidida.
     // Fase RS4 (22-12-2026): dos lecturas de los autónomos, provisionales.
     // Fase RA5 (22-12-2026): las cuatro pendientes se deciden (una) o pasan a provisionales (tres).
+    // Fase RA6 (22-12-2026): la de los meses exentos de los autónomos se separa en dos, una provisional
+    // (porcentaje y periodo mínimo) y otra pendiente (demora).
     // Fase RA7 (22-12-2026): los cuadros de la voluntaria en la involuntaria, provisional.
     expect(estados.filter((e) => e === 'decidida')).toHaveLength(19);
     expect(estados.filter((e) => e === 'provisional')).toHaveLength(16);
-    expect(estados.filter((e) => e === 'pendiente')).toHaveLength(0);
+    expect(estados.filter((e) => e === 'pendiente')).toHaveLength(1);
     expect(lecturaPorId('jubilacion.interpolacionIPC')?.estado).toBe('decidida');
     expect(lecturaPorId('incapacidad.lagunasAccidenteNoLaboral')?.estado).toBe('provisional');
   });
@@ -102,12 +104,30 @@ describe('configuración única de las lecturas abiertas', () => {
         '2026-12-22',
       ]);
     }
-    // El aviso junto al resultado es una marca propia, no depende del estado: solo estas cuatro.
+    // Fase RA6: las de los autónomos.
+    const ra6 = [
+      ['jubilacion.mesesExentosPorcentaje', 'no-cuentan', 'provisional', false, 'media'],
+      ['jubilacion.mesesExentosDemora', 'cotizados', 'pendiente', true, 'baja'],
+      [
+        'jubilacion.lagunasCeseSinTablaGeneral',
+        'minima-del-regimen',
+        'provisional',
+        false,
+        'media',
+      ],
+    ] as const;
+    for (const [id, valor, estado, aviso, confianza] of ra6) {
+      const l = lecturaPorId(id);
+      expect([l?.porDefecto, l?.estado, l?.aviso], id).toEqual([valor, estado, aviso]);
+      expect(entradaDeLectura(id).motivo, id).toMatch(new RegExp(`^Confianza ${confianza}\\.`));
+    }
+    // El aviso junto al resultado es una marca propia, no depende del estado: solo estas cinco.
     expect(LECTURAS_ABIERTAS.filter((l) => l.aviso).map((l) => l.id)).toEqual([
       'jubilacion.lagunasAnterioresAlPrimerAlta',
       'jubilacion.salvaguardaDT34',
       'jubilacion.cuadrosVoluntariaEnInvoluntaria',
       'jubilacion.maximaEnParcial',
+      'jubilacion.mesesExentosDemora',
     ]);
     // El límite de rentas de la no contributiva con tercera persona se apoya en el art. 363.2.
     const pnc = lecturaPorId('no-contributivas.limiteConTerceraPersona')?.motivo ?? '';

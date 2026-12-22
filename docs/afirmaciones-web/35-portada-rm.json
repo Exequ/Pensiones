@@ -160,7 +160,7 @@
     },
     {
       "id": "web-portada-rm-proyeccion",
-      "texto": "5,34 puntos del PIB más en 2050 que en 2025: lo que la proyección de la web, con la ley actual, añade a la diferencia entre las prestaciones contributivas de la Seguridad Social y las cotizaciones que las pagan, sin Clases Pasivas (cálculo de la web, modelo M4). La diferencia es la de la primera cifra sin Clases Pasivas, que M4 no proyecta: las cotizaciones que dan derecho a prestaciones, sin la del MEI ni la de cese de actividad, menos las pensiones, la incapacidad temporal y las demás prestaciones contributivas de la Seguridad Social. Pasa del 2,06 % del PIB en 2025 al 7,40 % en 2050 (con el PIB aproximado del modelo). Escenario base: salarios reales que crecen un 1 % al año y precios un 2 %.",
+      "texto": "5,34 puntos del PIB más en 2050 que en 2025: lo que la proyección de la web, con la ley actual, añade a la diferencia entre las prestaciones contributivas de la Seguridad Social y las cotizaciones que las pagan, sin Clases Pasivas (cálculo de la web, modelo M4). La diferencia es la de la primera cifra sin Clases Pasivas, que M4 no proyecta: las cotizaciones sin MEI ni cese de actividad menos las pensiones, la incapacidad temporal y las demás prestaciones contributivas de la Seguridad Social. También quedan fuera las prestaciones no contributivas y los complementos a mínimos. Pasa del 2,06 % del PIB en 2025 al 7,40 % en 2050 (con el PIB aproximado del modelo). Escenario base: salarios reales que crecen un 1 % al año y precios un 2 %.",
       "ubicacion": "Portada: bloque «Lo esencial» (fases RM y RM3): cuarta cifra y desplegable «Por qué lo decimos» (Hipótesis de la proyección)",
       "datos": ["proyecciones/m4-escenarios.json#m4-escenarios"],
       "fuentes": [
@@ -177,7 +177,7 @@
     },
     {
       "id": "web-portada-rm-conclusion",
-      "texto": "Conclusión de la web: con la ley actual, el sistema no se paga con sus cotizaciones: en 2025 cubren el 75,0 % del gasto contributivo. Según la proyección de la web, la diferencia entre las prestaciones contributivas de la Seguridad Social y las cotizaciones que las pagan, sin Clases Pasivas, aumenta 5,34 puntos del PIB hasta 2050. Cubrirla exige más cotizaciones u otros ingresos, menos gasto en prestaciones o más dinero del Estado. Criterio: el sistema se paga con sus cotizaciones si las que dan derecho a prestaciones alcanzan para el gasto en prestaciones contributivas del mismo año.",
+      "texto": "Conclusión de la web: con la ley actual, el sistema no se paga con sus cotizaciones: en 2025 cubren el 75,0 % del gasto contributivo. Según la proyección de la web, la diferencia entre las prestaciones contributivas de la Seguridad Social y las cotizaciones que las pagan, sin Clases Pasivas, aumenta 5,34 puntos del PIB hasta 2050. Cubrirla exige más cotizaciones u otros ingresos, menos gasto en prestaciones o más dinero del Estado. Criterio: el sistema se paga con sus cotizaciones si las cotizaciones sin el Mecanismo de Equidad Intergeneracional (MEI) ni el cese de actividad alcanzan para el gasto en prestaciones contributivas del mismo año.",
       "ubicacion": "Portada: bloque «Lo esencial» (fase RM): conclusión",
       "datos": [
         "sistema/clases-pasivas-estado.json#pensiones-clases-pasivas-2025",

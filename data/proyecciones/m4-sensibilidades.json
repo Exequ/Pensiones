@@ -172,7 +172,7 @@
     },
     {
       "id": "cotizaciones_con_derecho",
-      "descripcion": "Cotizaciones que dan derecho a prestación: las cotizaciones sin el Mecanismo de Equidad Intergeneracional (MEI) ni el cese de actividad de los autónomos",
+      "descripcion": "Cotizaciones sin MEI ni cese de actividad: las cotizaciones sin el Mecanismo de Equidad Intergeneracional (MEI) ni el cese de actividad de los autónomos",
       "tipo": "numero",
       "unidad": "millones de euros"
     },
@@ -184,7 +184,7 @@
     },
     {
       "id": "saldo_contributivo",
-      "descripcion": "Saldo contributivo: cotizaciones con derecho a prestación menos pensiones contributivas menos las demás prestaciones contributivas; solo Seguridad Social, sin Clases Pasivas",
+      "descripcion": "Saldo contributivo: cotizaciones sin MEI ni cese de actividad menos pensiones contributivas menos las demás prestaciones contributivas; quedan fuera el MEI, el cese de actividad de los autónomos, las prestaciones no contributivas, los complementos a mínimos y Clases Pasivas",
       "tipo": "numero",
       "unidad": "millones de euros"
     },

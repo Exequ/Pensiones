@@ -72,7 +72,8 @@ Una lectura abierta es una duda de interpretación que el motor no decide: es un
 | `jubilacion.maximaEnParcial`                         | `antes-de-reducir`         | `despues-de-reducir`           | provisional | `param-jubilacion-anticipada-reglas`              |
 | `jubilacion.minimaParcial`                           | `siempre-mayores-de-65`    | `segun-edad`                   | decidida    | `param-jubilacion-anticipada-reglas`              |
 | `jubilacion.baseActiva`                              | `con-complemento-demora`   | `sin-complemento-demora`       | provisional | `param-jubilacion-compatibilidad-reglas`          |
-| `jubilacion.mesesExentosAutonomos`                   | `cotizados`                | `solo-base-reguladora`         | provisional | `param-reta-jubilacion-reglas`                    |
+| `jubilacion.mesesExentosPorcentaje`                  | `no-cuentan`               | `cotizados`                    | provisional | `param-reta-jubilacion-reglas`                    |
+| `jubilacion.mesesExentosDemora`                      | `cotizados`                | `no-cuentan`                   | pendiente   | `param-reta-jubilacion-reglas`                    |
 | `jubilacion.lagunasCeseSinTablaGeneral`              | `minima-del-regimen`       | `sin-integrar`                 | provisional | `param-reta-jubilacion-reglas`                    |
 | `incapacidad.edadFiccion`                            | `carrera-proyectada`       | `edad-general`                 | decidida    | `param-incapacidad-permanente-reglas`             |
 | `incapacidad.computoFiccion`                         | `meses`                    | `anios-completos`              | provisional | `param-incapacidad-permanente-reglas`             |

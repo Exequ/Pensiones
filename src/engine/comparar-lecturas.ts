@@ -63,6 +63,9 @@ export interface ResultadoComparable {
     readonly baseReguladora: number;
     /** Solo la incapacidad permanente parcial: su importe es un pago único, no una pensión. */
     readonly cantidadTantoAlzado?: number;
+    /** Solo la jubilación demorada: lo que se cobra aparte de la pensión mensual. */
+    readonly pagoUnicoDemora?: number;
+    readonly cantidadAnualDemora?: number;
   };
 }
 

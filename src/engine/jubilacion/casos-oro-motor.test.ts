@@ -615,14 +615,71 @@ describe('casos de oro 18 a 22 · autónomos (RETA), 2026', () => {
       expect(r.porcentaje).toBe(108);
       expect(r.pensionMensual).toBeCloseTo(1039.9, 1);
     });
-    it('con la lectura alternativa esos meses no dan complemento por demora', () => {
-      const lecturas = { mesesExentosAutonomos: 'solo-base-reguladora' } as const;
-      const d = calc(carrera, '1959-01-01', HC, 'demorada', { ...RETA, lecturas });
-      expect(d.estado).toBe('no-causa-derecho');
-      const o = calc(carrera, '1959-01-01', HC, 'ordinaria', { ...RETA, lecturas });
-      expect(o.cumpleRequisitos).toBe(true);
-      expect(o.mesesCotizados).toBe(480);
+    it('no cuentan para el porcentaje ni para el periodo mínimo, y sí para la demora', () => {
+      const r = calc(carrera, '1959-01-01', HC, 'demorada', RETA);
+      expect(r.mesesCotizados).toBe(480);
+      expect(requisito(r, 'carencia').valor).toBe(480);
+      expect(paso(r, 'demora-tiempo').valor).toBe(24);
+      expect(paso(r, 'demora-porcentaje-adicional').valor).toBe(8);
+      expect(paso(r, 'autonomos-meses-exentos').detalle).toContain('No cuentan para el porcentaje');
+    });
+    it('si no cuentan para la demora, queda la pensión ordinaria: 962,87 €', () => {
+      const lecturas = { mesesExentosDemora: 'no-cuentan' } as const;
+      for (const opcion of ['porcentaje', 'tanto-alzado'] as const) {
+        const d = calc(carrera, '1959-01-01', HC, 'demorada', {
+          ...RETA,
+          lecturas,
+          demora: { opcion },
+        });
+        expect(d.cumpleRequisitos).toBe(true);
+        expect(d.porcentaje).toBe(100);
+        expect(d.pensionMensual).toBeCloseTo(962.87, 2);
+        expect([d.pagoUnicoDemora, d.cantidadAnualDemora]).toEqual([0, 0]);
+      }
+      const o = calc(carrera, '1959-01-01', HC, 'ordinaria', RETA);
       expect(o.pensionMensual).toBeCloseTo(962.87, 2);
+      // La combinada (desde el 28-8-2026) tampoco deja complemento.
+      const m = calc(carrera, '1959-01-01', '2026-09-01', 'demorada', {
+        ...RETA,
+        lecturas,
+        escenario: { ipc: 0 },
+        demora: { opcion: 'mixta' },
+      });
+      expect([m.cumpleRequisitos, m.porcentaje, m.pagoUnicoDemora]).toEqual([true, 100, 0]);
+    });
+    it('con menos de un año de demora no hay complemento con ninguna de las dos lecturas', () => {
+      for (const mesesExentosDemora of ['cotizados', 'no-cuentan'] as const) {
+        const d = calc(carrera, '1959-01-01', '2024-10-01', 'demorada', {
+          ...RETA,
+          lecturas: { mesesExentosDemora },
+        });
+        expect(d.estado).toBe('no-causa-derecho');
+        expect(requisito(d, 'demora').cumple).toBe(false);
+      }
+    });
+    it('treinta años cotizados y dos exentos: el porcentaje es el de treinta años', () => {
+      // 65 años y 38 años y medio no se cumplen: edad ordinaria de 66 años y 2 meses en marzo de 2024.
+      const corta = [continua('1994-03', '2026-02', 1500)];
+      const con = (l: 'no-cuentan' | 'cotizados') =>
+        calc(corta, '1958-01-01', '2026-03-01', 'demorada', {
+          ...RETA,
+          lecturas: { mesesExentosPorcentaje: l },
+        });
+      const r = con('no-cuentan');
+      const exentos = paso(r, 'autonomos-meses-exentos').valor as number;
+      expect(r.mesesCotizados).toBe(32 * 12 - exentos);
+      // Escala de 2023 a 2026 (DT 9.ª TRLGSS): 49 meses al 0,21 % y los siguientes al 0,19 %.
+      const pct = 50 + 49 * 0.21 + (r.mesesCotizados - 180 - 49) * 0.19;
+      expect(paso(r, 'porcentaje').valor).toBeCloseTo(pct, 6);
+      expect(con('cotizados').mesesCotizados).toBe(32 * 12);
+      expect(con('cotizados').baseReguladora).toBe(r.baseReguladora);
+      expect(r.pensionMensual).toBeLessThan(con('cotizados').pensionMensual);
+    });
+    it('el periodo mínimo de quince años no se completa con meses exentos', () => {
+      const r = calc([continua('2010-01', '2025-12', 1500)], '1957-07-01', HC, 'ordinaria', RETA);
+      expect(r.mesesCotizados).toBeLessThan(180);
+      expect(requisito(r, 'carencia').cumple).toBe(false);
+      expect(r.estado).toBe('no-causa-derecho');
     });
     it('la base no baja de la mínima del tramo 1 de la tabla general', () => {
       const r = calc([continua('1984-01', '2025-12', 800)], '1959-01-01', HC, 'demorada', RETA);
@@ -631,6 +688,54 @@ describe('casos de oro 18 a 22 · autónomos (RETA), 2026', () => {
       expect(base('2023-12')).toBe(800);
       expect(base('2024-01')).toBe(950.98);
       expect(base('2025-01')).toBeCloseTo(950.98 * 1.028, 6);
+    });
+  });
+
+  describe('dos años dentro de los quince anteriores al fin de la obligación (art. 205.1.b, párrafo 2.º)', () => {
+    // Nacido el 1-1-1955: con más de 37 años y medio cotizados, edad ordinaria el 1-1-2020 (65 años).
+    // Cotiza hasta 2008 y todo 2018 y 2019; después sigue en alta y exento.
+    const previos = continua('1974-01', '2008-12', 1500);
+    const ultimos = continua('2018-01', '2035-12', 1500);
+    const opciones = { ...RETA, escenario: { ipc: 0.02 } };
+    it('la ventana acaba en el primer mes exento, no en la jubilación', () => {
+      // Jubilación en 2034: los quince años anteriores solo tienen 2019 cotizado (12 meses).
+      const r = calc([previos, ultimos], '1955-01-01', '2034-01-01', 'demorada', opciones);
+      const q = requisito(r, 'periodo-previo');
+      expect(paso(r, 'autonomos-meses-exentos').valor).toBeGreaterThan(12 * 11);
+      expect(q.valor).toBeGreaterThanOrEqual(24);
+      expect(q.cumple).toBe(true);
+      expect(q.articulo).toContain('párrafo 2.º');
+      expect(q.parametros).toContain(
+        'parametros/reta-jubilacion-reglas.json#periodo-previo-desde-fin-obligacion',
+      );
+      expect(r.cumpleRequisitos).toBe(true);
+    });
+    it('sin dos años cotizados antes de la exención no se cumple, por muchos meses exentos que haya', () => {
+      const r = calc(
+        [previos, continua('2024-01', '2035-12', 1500)],
+        '1955-01-01',
+        '2034-01-01',
+        'ordinaria',
+        opciones,
+      );
+      expect(requisito(r, 'periodo-previo').cumple).toBe(false);
+    });
+    it('quien no se jubila en alta y exento conserva la ventana anterior a la jubilación', () => {
+      const r = calc(
+        [previos, continua('2018-01', '2030-12', 1500)],
+        '1955-01-01',
+        '2034-01-01',
+        'ordinaria',
+        opciones,
+      );
+      expect(requisito(r, 'periodo-previo').articulo).toBe('art. 205.1.b) TRLGSS');
+    });
+    it('el Régimen General no cambia: sus meses exentos cuentan como cotizados (art. 152.4)', () => {
+      const r = calc([previos, ultimos], '1955-01-01', '2034-01-01', 'demorada', {
+        escenario: { ipc: 0.02 },
+      });
+      expect(requisito(r, 'periodo-previo').articulo).toBe('art. 205.1.b) TRLGSS');
+      expect(requisito(r, 'periodo-previo').valor).toBe(180);
     });
   });
 

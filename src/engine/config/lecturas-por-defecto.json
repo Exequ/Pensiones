@@ -118,11 +118,20 @@
       "pregunta": "param-jubilacion-compatibilidad-reglas"
     },
     {
-      "id": "jubilacion.mesesExentosAutonomos",
-      "valor": "cotizados",
+      "id": "jubilacion.mesesExentosPorcentaje",
+      "valor": "no-cuentan",
       "estado": "provisional",
       "fecha": "2026-12-22",
-      "motivo": "Confianza media. Los arts. 311 y 320.2 TRLGSS eximen de cotizar a los autónomos en alta desde la edad ordinaria y dan base a esos meses, pero no dicen si cuentan como cotizados. En el Régimen General lo dice el art. 152.4 («serán computados como cotizados»), y para los autónomos no hay una regla igual. Por defecto cuentan, porque la demora del art. 210.2 se aplica a este régimen (art. 318.d) y sin ellos nadie que siga en alta podría cumplirla. Alternativa: que solo den base para la base reguladora, porque el art. 322 habla de «años de cotización efectiva».",
+      "motivo": "Confianza media. El art. 322 TRLGSS fija el porcentaje «en función exclusivamente de los años de cotización efectiva del beneficiario», y el art. 320.2 da base a los meses exentos solo «a efectos de determinar la base reguladora». En el Régimen General esos meses cuentan porque lo dice el art. 152.4 («serán computados como cotizados»); para los autónomos no hay una regla igual. Alternativa: que cuenten como cotizados para el porcentaje y para el periodo mínimo.",
+      "pregunta": "param-reta-jubilacion-reglas"
+    },
+    {
+      "id": "jubilacion.mesesExentosDemora",
+      "valor": "cotizados",
+      "estado": "pendiente",
+      "aviso": true,
+      "fecha": "2026-12-22",
+      "motivo": "Confianza baja. El art. 210.2 TRLGSS, que el art. 318.d aplica a los autónomos, da el complemento «por cada año completo cotizado» tras la edad ordinaria, y desde esa edad el art. 311 los exime de cotizar: si estos meses no contaran, quien sigue en alta no tendría complemento. Ninguna norma lo dice de forma expresa. Alternativa: que no cuenten para la demora, con lo que la pensión sería la ordinaria, sin complemento.",
       "pregunta": "param-reta-jubilacion-reglas"
     },
     {
@@ -130,7 +139,7 @@
       "valor": "minima-del-regimen",
       "estado": "provisional",
       "fecha": "2026-12-22",
-      "motivo": "Confianza baja. El art. 322 TRLGSS rellena los seis meses siguientes a un cese de actividad con «la base mínima de la tabla general», que solo existe desde 2023. Para los meses anteriores se usa la base mínima del régimen de ese mes. Alternativa: no rellenar los meses anteriores a la primera tabla general.",
+      "motivo": "Confianza media. El art. 322 TRLGSS rellena los seis meses siguientes a un cese de actividad con «la base mínima de la tabla general», que solo existe desde 2023. Para los meses anteriores se usa la base mínima del régimen de ese mes. Alternativa: no rellenar los meses anteriores a la primera tabla general.",
       "pregunta": "param-reta-jubilacion-reglas"
     },
     {

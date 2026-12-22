@@ -215,5 +215,5 @@ La página calcula ahora cuatro prestaciones: jubilación ordinaria, incapacidad
 - **Límites de los tramos** (`catalogoDeRegimen`): la base mínima y la máxima son las de autónomos, con los cambios a mitad de 2017 y de 2018 (`escalones`). El aviso de una base inferior a la mínima dice que el cálculo la eleva.
 - **Cese de actividad**: un mes y un año opcionales; `finesCeseActividad` del motor. Solo se admite una prestación.
 - **Resultado**: las lagunas se explican con base cero, el gráfico las marca con un triángulo y los meses exentos aparecen en «Tiempo cotizado».
-- **Enlace**: `reg=a` y `fca`. El del Régimen General es idéntico al de antes, y las dos lecturas propias de los autónomos solo se escriben con `reg=a`.
+- **Enlace**: `reg=a` y `fca`. El del Régimen General es idéntico al de antes, y las tres lecturas propias de los autónomos (dos hasta la Fase RA6) solo se escriben con `reg=a`. Un enlace antiguo con `mesesExentosAutonomos` se abre con las lecturas por defecto y su aviso.
 - **Pruebas**: `autonomos-rs4.test.ts` y `e2e/tu-pension-rs4.spec.ts`.

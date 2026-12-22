@@ -51,6 +51,8 @@ export interface OpcionLecturaVista {
 export interface LecturaVista {
   readonly id: string;
   readonly titulo: string;
+  /** Frase propia del aviso con la alternativa (`TextoLectura.siNoSeAplica`), si la tiene. */
+  readonly siNoSeAplica?: string;
   readonly descripcion: string;
   /** Valor elegido (el del registro si la persona no ha cambiado nada). */
   readonly valorActual: string;
@@ -103,13 +105,31 @@ export interface AlternativaMedida {
   readonly etiqueta: string;
   /** Importe con esa alternativa (el que mide `importe`), en euros. */
   readonly importe: number;
+  /** Pago único por demora con esa alternativa, solo si cambia. */
+  readonly pagoUnico?: number;
+  /** Cantidad anual por demora con esa alternativa, solo si cambia. */
+  readonly cantidadAnual?: number;
+}
+
+/** Lo que se cobra por la demora aparte de la pensión y cambia con una alternativa. */
+function demoraQueCambia(
+  antes: ResultadoComparable['detalle'],
+  despues: ResultadoComparable['detalle'],
+): Pick<AlternativaMedida, 'pagoUnico' | 'cantidadAnual'> {
+  const cambio = (a = 0, d = 0): number | undefined => (Math.abs(d - a) >= IGUAL ? d : undefined);
+  const pagoUnico = cambio(antes.pagoUnicoDemora, despues.pagoUnicoDemora);
+  const cantidadAnual = cambio(antes.cantidadAnualDemora, despues.cantidadAnualDemora);
+  return {
+    ...(pagoUnico === undefined ? {} : { pagoUnico }),
+    ...(cantidadAnual === undefined ? {} : { cantidadAnual }),
+  };
 }
 
 /** Efecto de una lectura: el texto, si cambia el resultado y las alternativas que cambian el importe. */
 export interface EfectoLectura {
   readonly texto: string;
   readonly afecta: boolean;
-  /** Alternativas que cambian el importe principal (no incluye las que solo cambian la base). */
+  /** Alternativas que cambian lo que se cobra (no incluye las que solo cambian la base). */
   readonly alternativas: readonly AlternativaMedida[];
   /** «la pensión mensual», «la cantidad a tanto alzado»: lo que mide el importe de las alternativas. */
   readonly importeNombre: string;
@@ -150,12 +170,14 @@ export function efectoPorLectura<E = EntradaJubilacion>(
         }
         const dPension = importePrincipal(r.detalle) - importePrincipal(base.detalle);
         const dBase = r.detalle.baseReguladora - base.detalle.baseReguladora;
-        if (Math.abs(dPension) >= IGUAL) {
+        const demora = demoraQueCambia(base.detalle, r.detalle);
+        if (Math.abs(dPension) >= IGUAL || Object.keys(demora).length > 0) {
           afecta = true;
           alternativas.push({
             valor: alternativa,
             etiqueta: nombre,
             importe: importePrincipal(r.detalle),
+            ...demora,
           });
           partes.push(
             `con «${nombre}» ${importe} sería ${eurosSinSigno(importePrincipal(r.detalle))} (${euros(dPension)})`,
@@ -203,6 +225,9 @@ export function filasDelPanel(
     return {
       id: l.id,
       titulo: textos?.titulo ?? l.descripcion,
+      ...(textos?.siNoSeAplica === undefined || valorActual !== l.porDefecto
+        ? {}
+        : { siNoSeAplica: textos.siNoSeAplica }),
       descripcion: l.descripcion,
       valorActual,
       valorPorDefecto: l.porDefecto,
