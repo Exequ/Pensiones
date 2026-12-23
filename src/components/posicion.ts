@@ -19,6 +19,9 @@ const PLAZO_ASENTAR = 3000;
 /** Lo que hace el lector para moverse por su cuenta: desde ese momento no se toca la página. */
 const GESTOS = ['wheel', 'touchstart', 'pointerdown', 'keydown', 'click'] as const;
 
+/** Referencias que se guardan. */
+const MAX_REFERENCIAS = 8;
+
 /** Elementos que sirven de referencia: los que empiezan una línea de contenido. */
 const REFERENCIAS =
   'h1, h2, h3, h4, h5, p, li, dt, dd, tr, figure, figcaption, summary, legend, button';
@@ -30,12 +33,18 @@ interface Huella {
   readonly texto: string;
 }
 
+interface Referencia extends Huella {
+  readonly arriba: number;
+}
+
 interface Posicion {
   readonly hash: string;
   readonly y: number;
-  /** Elemento más próximo al borde de arriba y a qué altura de la ventana estaba. */
-  readonly referencia: Huella | null;
-  readonly arriba: number;
+  /**
+   * Lo que se veía, de arriba abajo, y a qué altura de la ventana estaba cada cosa. Son varias porque al
+   * refrescar puede haber a la vista un aviso de carga, que ya no estará.
+   */
+  readonly referencias: readonly Referencia[];
   /** Desplegables, acordeones y paneles de gráfico abiertos. */
   readonly abiertos: readonly Huella[];
   /** El lector había pulsado «Abrir todos los desplegables». */
@@ -75,21 +84,17 @@ const estaAbierto = (e: Element): boolean =>
 export function leerPosicion(): Posicion | null {
   const raiz = principal();
   if (raiz === null) return null;
-  let referencia: Element | null = null;
-  let arriba = 0;
-  for (const e of raiz.querySelectorAll(REFERENCIAS)) {
-    const caja = e.getBoundingClientRect();
-    if (caja.height === 0 || e.closest('.indice-barra') !== null || !seVe(e)) continue;
-    if (referencia === null || Math.abs(caja.top) < Math.abs(arriba)) {
-      referencia = e;
-      arriba = caja.top;
-    }
-  }
+  // Primero lo que empieza dentro de la ventana; después, lo que queda más cerca por encima.
+  const cercania = (arriba: number) => (arriba >= 0 ? arriba : window.innerHeight - arriba);
+  const referencias = [...raiz.querySelectorAll(REFERENCIAS)]
+    .map((e) => ({ e, caja: e.getBoundingClientRect() }))
+    .filter(({ e, caja }) => caja.height > 0 && e.closest('.indice-barra') === null && seVe(e))
+    .sort((a, b) => cercania(a.caja.top) - cercania(b.caja.top))
+    .slice(0, MAX_REFERENCIAS);
   return {
     hash: window.location.hash,
     y: window.scrollY,
-    referencia: referencia === null ? null : huellaDe(referencia, raiz),
-    arriba,
+    referencias: referencias.map(({ e, caja }) => ({ ...huellaDe(e, raiz), arriba: caja.top })),
     abiertos: plegables(raiz)
       .filter(estaAbierto)
       .map((e) => huellaDe(e, raiz)),
@@ -140,6 +145,8 @@ function reponer(p: Posicion, terminar: () => void): () => void {
   let porAbrir = p.abiertos;
   let todos = p.todos;
   let repuestaEn: number | null = null;
+  /** Referencia con la que se ha colocado la página: si llega una mejor, se usa esa. */
+  let usada = p.referencias.length;
   let anterior: { y: number; alto: number } | null = null;
 
   const mover = (y: number) => {
@@ -156,9 +163,15 @@ function reponer(p: Posicion, terminar: () => void): () => void {
         todos = false;
       }
       porAbrir = abrir(porAbrir, raiz);
-      const destino = p.referencia === null ? null : elementoDe(p.referencia, raiz);
-      if (destino !== null && seVe(destino)) {
-        const falta = destino.getBoundingClientRect().top - p.arriba;
+      const encontrada = p.referencias
+        .map((h, i) => ({ i, arriba: h.arriba, e: elementoDe(h, raiz) }))
+        .find(({ e }) => e !== null && seVe(e));
+      if (encontrada?.e) {
+        if (encontrada.i < usada) {
+          usada = encontrada.i;
+          repuestaEn = null;
+        }
+        const falta = encontrada.e.getBoundingClientRect().top - encontrada.arriba;
         const alto = document.documentElement.scrollHeight;
         // La página se ha movido sin cambiar de alto: es el lector (la barra de desplazamiento).
         if (anterior !== null && anterior.alto === alto && anterior.y !== window.scrollY) {

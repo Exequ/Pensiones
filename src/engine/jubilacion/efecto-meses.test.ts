@@ -1,7 +1,13 @@
 import { describe, expect, it } from 'vitest';
 import { LECTURAS_ABIERTAS } from '../lecturas.ts';
 import { porcentajeAdicional, tiempoDemora } from './demora.ts';
-import { efectoMesesJubilacion, mesesMaximosCuadro } from './efecto-meses.ts';
+import {
+  cambioPorMeses,
+  efectoMesesJubilacion,
+  mesesAlrededor,
+  mesesDeModalidad,
+  mesesMaximosCuadro,
+} from './efecto-meses.ts';
 import { coeficienteReductor, versionEscala } from './porcentajes.ts';
 import { PARAMS, calc, continua, paso } from './pruebas.ts';
 import type { Modalidad } from './tipos.ts';
@@ -167,5 +173,31 @@ describe('la tabla y el cálculo completo del motor no discrepan', () => {
     expect(paso(r, 'demora-porcentaje-adicional').valor).toBe(fila.demoraPuntos);
     // Con el 100 % de la escala, la pensión sube lo mismo que los puntos adicionales.
     expect(r.porcentaje).toBeCloseTo(efecto.maximoEscalaPct + fila.demoraPuntos, 9);
+  });
+});
+
+describe('el control «unos meses»: lo mismo que la tabla completa', () => {
+  it('da el cambio de cada modalidad, tramo y mes', () => {
+    for (const f of efecto.filas) {
+      for (const [i, v] of f.voluntaria.entries())
+        expect(cambioPorMeses(efecto, 'voluntaria', i, f.meses)).toBe(v);
+      for (const [i, v] of f.involuntaria.entries())
+        expect(cambioPorMeses(efecto, 'involuntaria', i, f.meses)).toBe(v);
+      expect(cambioPorMeses(efecto, 'demora', 0, f.meses)).toBe(f.demoraCambio);
+    }
+    expect(cambioPorMeses(efecto, 'demora', 0, 0)).toBeNull();
+  });
+
+  it('todos los meses que ofrece cada modalidad tienen valor', () => {
+    for (const modalidad of ['voluntaria', 'involuntaria', 'demora'] as const)
+      for (let m = 1; m <= mesesDeModalidad(efecto, modalidad); m++)
+        expect(cambioPorMeses(efecto, modalidad, 0, m), `${modalidad} ${String(m)}`).not.toBeNull();
+  });
+
+  it('los meses vecinos no se salen y son siempre los mismos', () => {
+    expect(mesesAlrededor(12, 24)).toEqual([10, 11, 12, 13, 14]);
+    expect(mesesAlrededor(1, 24)).toEqual([1, 2, 3, 4, 5]);
+    expect(mesesAlrededor(24, 24)).toEqual([20, 21, 22, 23, 24]);
+    expect(mesesAlrededor(2, 3)).toEqual([1, 2, 3]);
   });
 });

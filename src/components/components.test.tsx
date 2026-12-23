@@ -1,9 +1,10 @@
-import { render, screen, within } from '@testing-library/react';
+import { fireEvent, render, screen, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { useState } from 'react';
 import { MemoryRouter } from 'react-router-dom';
 import { describe, expect, it } from 'vitest';
 import { TEXTO_AVISO_DESARROLLO } from '../config';
+import { RowComparison } from './RowComparison';
 import { DataTable } from './DataTable';
 import { Definition } from './Definition';
 import { Footer } from './Footer';
@@ -224,5 +225,66 @@ describe('DataTable', () => {
       if (ancho) Object.defineProperty(HTMLElement.prototype, 'scrollWidth', ancho);
       if (visible) Object.defineProperty(HTMLElement.prototype, 'clientWidth', visible);
     }
+  });
+
+  it('DataTable que no cabe en un sitio estrecho: una ficha por fila, y sigue siendo una tabla', () => {
+    const ancho = Object.getOwnPropertyDescriptor(HTMLElement.prototype, 'scrollWidth');
+    const visible = Object.getOwnPropertyDescriptor(HTMLElement.prototype, 'clientWidth');
+    Object.defineProperty(HTMLElement.prototype, 'scrollWidth', {
+      configurable: true,
+      get: () => 900,
+    });
+    Object.defineProperty(HTMLElement.prototype, 'clientWidth', {
+      configurable: true,
+      get: () => 300,
+    });
+    const props = {
+      titulo: 'Casos',
+      columnas: [
+        { clave: 'a' as const, titulo: 'Caso' },
+        { clave: 'b' as const, titulo: 'Importe', tipo: 'numero' as const },
+      ],
+      filas: [{ a: 'A', b: 3 }],
+    };
+    try {
+      const { rerender } = render(<DataTable {...props} />);
+      const tabla = screen.getByRole('table', { name: 'Casos' });
+      expect(tabla.parentElement).toHaveClass('tabla-datos-desplazable--fichas');
+      expect(screen.queryByRole('region')).toBeNull();
+      const celda = within(tabla).getByRole('cell', { name: '3' });
+      expect(celda).toHaveAttribute('data-rotulo', 'Importe');
+      expect(within(tabla).getAllByRole('columnheader')).toHaveLength(2);
+      // La tabla de un gráfico, casi siempre larga, se desplaza de lado.
+      rerender(<DataTable {...props} deGrafico />);
+      expect(screen.getByRole('region', { name: 'Casos' })).toBeInTheDocument();
+    } finally {
+      if (ancho) Object.defineProperty(HTMLElement.prototype, 'scrollWidth', ancho);
+      if (visible) Object.defineProperty(HTMLElement.prototype, 'clientWidth', visible);
+    }
+  });
+
+  it('RowComparison: al elegir una fila se ve su texto en cada columna; la tabla completa, plegada', () => {
+    render(
+      <RowComparison
+        titulo="Qué incluye cada medida"
+        columnas={[
+          { clave: 'que', titulo: 'Qué se mira' },
+          { clave: 'uno', titulo: 'Fuente uno' },
+          { clave: 'dos', titulo: 'Fuente dos' },
+        ]}
+        filas={[
+          { que: 'Vejez', uno: 'Sí la incluye', dos: 'No la incluye' },
+          { que: 'Viudedad', uno: 'Aparte', dos: 'Junto a la vejez' },
+        ]}
+        pie={null}
+      />,
+    );
+    const lista = document.querySelector('.comparativa-filas');
+    expect(lista).toHaveTextContent('Fuente unoSí la incluyeFuente dosNo la incluye');
+    fireEvent.change(screen.getByRole('combobox', { name: 'Qué se mira' }), {
+      target: { value: '1' },
+    });
+    expect(lista).toHaveTextContent('Fuente unoAparteFuente dosJunto a la vejez');
+    expect(document.querySelectorAll('details:not([open]) tbody tr')).toHaveLength(2);
   });
 });

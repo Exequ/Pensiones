@@ -8,7 +8,7 @@ import { GraficoProyeccion } from '../proyecciones/GraficoProyeccion';
 import type { SerieProyectada } from '../proyecciones/grafico-proyeccion';
 import { ANCLA_SALDOS, RUTA_PROYECCIONES } from '../proyecciones/ids-financiero';
 import { APARTADOS } from './apartados';
-import { fondoProyectado } from './datos-fondo-proyectado';
+import { fondoProyectado } from './datos-proyectado';
 
 const REFERENCIA = {
   etiqueta: `Un año de gasto: ${String(MESES_DEL_ANIO)} meses`,

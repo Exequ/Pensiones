@@ -26,7 +26,7 @@ const RUTAS: Readonly<Record<string, number>> = {
   '/como-se-calcula': 4,
   '/cobrado-frente-a-cotizado': 5,
   '/financiacion-y-deficit': 7,
-  '/hucha': 12,
+  '/hucha': 13,
   '/cotizantes-y-pensionistas': 17,
   '/proyecciones': 21,
   '/otros-sistemas': 10,

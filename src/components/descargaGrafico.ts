@@ -18,7 +18,7 @@ const SEPARACION = 14;
 const LARGO_NOMBRE = 80;
 
 const estilos = () => getComputedStyle(document.documentElement);
-const color = (nombre: string): string =>
+const tinteDe = (nombre: string): string =>
   estilos().getPropertyValue(`--color-${nombre}`).trim() || 'currentColor';
 const familia = (nombre: 'titulares' | 'texto'): string =>
   estilos().getPropertyValue(`--fuente-${nombre}`).trim();
@@ -236,14 +236,14 @@ export async function dibujarImagen(g: ImagenDeGrafico): Promise<HTMLCanvasEleme
   lienzo.width = ANCHO * ESCALA;
   lienzo.height = Math.round(alto) * ESCALA;
   ctx.scale(ESCALA, ESCALA);
-  ctx.fillStyle = color('papel');
+  ctx.fillStyle = tinteDe('papel');
   ctx.fillRect(0, 0, ANCHO, alto);
   ctx.textBaseline = 'top';
   let y = MARGEN;
   const escribir = (lista: typeof arriba) => {
     for (const p of lista) {
       ctx.font = p.fuente;
-      ctx.fillStyle = color(p.color);
+      ctx.fillStyle = tinteDe(p.color);
       for (const linea of p.lineas) {
         ctx.fillText(linea, MARGEN, y);
         y += p.alto;

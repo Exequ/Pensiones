@@ -123,8 +123,25 @@ sobre fondo oscuro, la versión ocre, blanco y filete. El icono de pestaña es l
 **Maquetación**: contenedor máx. 1232 px con margen lateral de 64 px (24 px en móvil); columna de
 texto máx. 760 px; notas al margen de 280 px a la derecha (en línea en móvil, < 960 px). Cabecera en
 una sola banda: marca, grupos del menú con panel a todo el ancho (icono y descripción de cada
-página) y el botón fijo «Calcula tu pensión»; por debajo de 1200 px, todo tras el botón «Menú».
-Separaciones generosas; filetes de 1 px entre partes. Responsive de 360 a 1440 px.
+página), la lupa del buscador y el botón fijo «Calcula tu pensión»; por debajo de 1200 px, todo tras el
+botón «Menú», menos la lupa. Separaciones generosas; filetes de 1 px entre partes. Responsive de 360 a
+1920 px.
+
+**Todo el ancho** (fase UX10): en ordenador, gráficos, tablas, fichas, botones y desplegables llegan al borde
+derecho del contenedor; solo los párrafos y las listas de texto se quedan en el ancho de lectura (760 px).
+No pongas `max-width` a un bloque que no sea de texto. Lo comprueba `e2e/interfaz-ux10.spec.ts`.
+
+**En el móvil** (fase UX10), la franja de `PageHeader` muestra icono y título en una fila, la frase corta
+(`fraseIndice`) y «Qué hay en esta página», que abre la entradilla. Una tabla que no cabe pasa a una ficha por
+fila (`DataTable` lo hace solo; las tablas de los gráficos se desplazan de lado, con la primera columna fija).
+
+**Buscador** (fase UX10): sin servicios externos, con un índice generado de páginas, apartados, gráficos,
+tarjetas y definiciones (`src/contenido/buscador/indice.json`, se descarga al abrirlo). Si cambia un título,
+`src/app/buscador-indice.test.tsx` falla: se rehace con
+`npx vitest run src/app/buscador-indice.test.tsx -u`.
+
+**Al refrescar** (fase UX10, `src/components/posicion.ts`) la página vuelve al mismo punto, con la pestaña y los
+desplegables abiertos. No afecta a la navegación ni a los enlaces a apartados.
 
 **Páginas largas** (fase UX7; cómo aplicarlo, en `docs/ESTADO_FASE_UX7.md`): bajo la cabecera, el índice en
 línea (`OnThisPage`), que al bajar deja una barra fija (arriba en ordenador, abajo en móvil), con el botón
@@ -142,10 +159,16 @@ fotos. Las demás páginas llevan su icono.
 **Prohibido**: sombras, degradados, glassmorphism/desenfoques, radios > 2 px (usa
 `var(--radio)` = 0), tarjetas con borde izquierdo de color, hero centrado gigante con eslogan,
 iconos decorativos (los únicos iconos son los de página, `PageIcon`, siempre junto al nombre de su
-página; los únicos dibujos, los de la portada, además de las figuras de `PeopleRatio`), emojis, animaciones y transiciones, estilos en línea (`style=`), colores o fuentes fuera de
-los tokens, recursos de dominios externos. Prohibidas también las librerías Tailwind, shadcn/ui,
+página, y la lupa del buscador; los únicos dibujos, los de la portada, además de las figuras de
+`PeopleRatio` y la «hucha» de su página), emojis, animaciones y transiciones salvo las de abajo, estilos en
+línea (`style=`), colores o fuentes fuera de los tokens, recursos de dominios externos. Prohibidas también las librerías Tailwind, shadcn/ui,
 Material, Chakra, Radix, Recharts o cualquier librería de componentes con estilo propio (ESLint
-bloquea sus importaciones). Respeta `prefers-reduced-motion`.
+bloquea sus importaciones).
+
+**Animaciones** (fase UX10): solo las que ayudan a leer un dato, con la API de animaciones web, nunca con CSS.
+Son tres: la línea de un gráfico, que se dibuja la primera vez que se ve (`dibujarLinea.ts`: 0,7 s, una vez,
+ya con sus ejes y rótulos); el nivel de la «hucha» (0,4 s) y los rodillos del contador de la portada. Cortas, sin
+bucles y sin retrasar la lectura. Con `prefers-reduced-motion`, ninguna se mueve: el dato aparece entero.
 
 **Accesibilidad**: foco visible de 3 px en acento (en ocre sobre barras oscuras); objetivos táctiles
 ≥ 44 px; contraste AA; HTML semántico (`button`, `a`, `label`, `table` con `th scope`); las tablas
@@ -160,8 +183,10 @@ con título, entradilla e icono; toda página la usa), `PageIcon`, `BrandSymbol`
 etiquetas directas en vez de leyendas, colores con `token()`; ver «Gráficos»), `DataTypeTags` (las
 etiquetas de qué es cada cifra), `PeopleRatio` (afiliados por pensionista, en figuras),
 `SourceLine` (recibe `Dato`s y genera el botón «Fuente» o «Fuentes»),
-`Definition`, `DataTable`, `MarginNote`, `UnderConstruction`, `Collapsible`, `OnThisPage`, `Tabs`, `OpenAll`,
-`NextPages`. D3 solo si
+`Definition`, `DataTable` (con `barras`, una barra junto a cada cifra comparable), `RowComparison` (una
+comparativa con mucho texto: se elige la fila y la tabla queda plegada), `FigureList` (cifras de un párrafo,
+en lista), `MarginNote`, `UnderConstruction`, `Collapsible`, `CollapsibleSection` (un apartado entero, plegado
+con su encabezado), `OnThisPage`, `Tabs`, `OpenAll`, `NextPages`, `SearchBox`. D3 solo si
 un gráfico concreto lo exige, y siempre dentro de `Chart`.
 
 **Gráficos** (fase UX5). Todo gráfico pasa por `Chart`, que pone siempre lo mismo y en el mismo orden:
@@ -185,7 +210,9 @@ un gráfico concreto lo exige, y siempre dentro de `Chart`.
   `e2e/rotulos-graficos.spec.ts` a 390 y 360 px, en todas las rutas y con todas las opciones.
 - **Lectura punto a punto** (`lectura`, `ChartReader`): ratón, dedo y flechas; el lector de pantalla
   anuncia el año y sus valores.
-- **Fila de botones** Tabla | Cómo leerlo | Fuente | Ampliar, que abre una cosa cada vez.
+- **Fila de botones** Tabla | Cómo leerlo | Fuente | Descargar | Ampliar, que abre una cosa cada vez.
+- **Descargar** (`descargaGrafico.ts`): imagen (PNG con titular, título, etiqueta de tipo de dato, fuente y
+  dirección de la web, sin los datos de la calculadora) y datos (CSV de la tabla), hechos en el navegador.
 - **Notas sobre el dibujo** (`hitos`): solo momentos que el texto de la página ya explica.
 - Las edades se escriben «65 años»; los valores que cambian de golpe (edades, tipos), en escalones.
 - Un gráfico principal ocupa todo el ancho; los pequeños van de dos en dos (`.paneles-graficos`).

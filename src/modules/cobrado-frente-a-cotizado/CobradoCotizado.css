@@ -8,6 +8,7 @@
 }
 
 .cc-ejemplo-frase {
+  margin-top: var(--espacio-3);
   font-family: var(--fuente-texto);
 }
 

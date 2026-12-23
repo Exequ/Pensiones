@@ -65,6 +65,11 @@
   white-space: nowrap;
 }
 
+/* Una cabecera larga se parte en líneas: las cifras son cortas y así la tabla cabe. */
+.tabla-datos thead .num {
+  white-space: normal;
+}
+
 .tabla-datos tbody tr:last-child th,
 .tabla-datos tbody tr:last-child td {
   border-bottom-color: var(--color-principal);
@@ -135,6 +140,7 @@
 .tabla-datos-desplazable--fichas td::before {
   content: attr(data-rotulo);
   display: block;
+  white-space: normal;
   font-size: var(--texto-etiqueta-s);
   font-weight: var(--peso-semi);
   color: var(--color-apagado);
@@ -164,4 +170,11 @@
   font-family: var(--fuente-texto);
   font-size: var(--texto-etiqueta-s);
   color: var(--color-apagado);
+}
+
+/* Con sitio de sobra, el nombre de la fila no se parte palabra a palabra. */
+@media (width >= 960px) {
+  .tabla-datos tbody th[scope='row']:not(.num) {
+    min-width: 9rem;
+  }
 }

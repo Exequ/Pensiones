@@ -225,6 +225,7 @@
 
 .sistemas-ficha > div {
   display: grid;
+  align-content: start;
   gap: var(--espacio-2);
 }
 
@@ -241,6 +242,9 @@
 }
 
 .sistemas-diferida {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  row-gap: var(--espacio-5);
   min-height: var(--espacio-4);
 }
 
@@ -267,9 +271,12 @@
   min-width: 0;
 }
 
+.sistemas-brecha > * + * {
+  margin-top: var(--espacio-4);
+}
+
 .sistemas-brecha > h3 {
   margin-top: var(--espacio-6);
-  margin-bottom: var(--espacio-2);
 }
 
 /* En ordenador, las características y las fichas van en dos columnas (fase UX10). */

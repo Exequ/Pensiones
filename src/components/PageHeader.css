@@ -187,6 +187,7 @@
   }
 
   .cabecera-frase button {
+    display: block;
     min-height: var(--objetivo-tactil);
     padding: 0;
     border: 0;

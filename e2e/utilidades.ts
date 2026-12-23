@@ -2,7 +2,7 @@ import { readFileSync } from 'node:fs';
 import path from 'node:path';
 import { expect, type Locator, type Page } from '@playwright/test';
 import { GRUPOS_NAVEGACION } from '../src/modules/navegacion.ts';
-import { ANCLA_FINANCIERO } from '../src/modules/proyecciones/ids-financiero.ts';
+import { ANCLA_FINANCIERO, ANCLA_SALDOS } from '../src/modules/proyecciones/ids-financiero.ts';
 import { SECCIONES } from '../src/modules/secciones.ts';
 
 /** Todas las rutas de la web (HashRouter: van tras «#»). */
@@ -184,12 +184,15 @@ export async function abrirPlegables(page: Page): Promise<void> {
 }
 
 /**
- * Fase R17b: el bloque del modelo financiero de «Proyecciones» se descarga cuando hace falta. Abre su
- * pestaña, si está en una, lleva su encabezado (que está siempre) a la pantalla y espera a que el bloque
+ * Fase R17b: el bloque del modelo financiero de «Proyecciones» se descarga cuando hace falta. Abre la
+ * pestaña «Gasto» o «Saldos y Fondo», lleva su encabezado (que está siempre) a la pantalla y espera a que el bloque
  * haya sustituido a su reserva.
  */
-export async function cargarBloqueFinanciero(page: Page): Promise<void> {
-  const titulo = page.locator(`#${ANCLA_FINANCIERO}`);
+export async function cargarBloqueFinanciero(
+  page: Page,
+  parte: 'gasto' | 'saldos' = 'gasto',
+): Promise<void> {
+  const titulo = page.locator(`#${parte === 'gasto' ? ANCLA_FINANCIERO : ANCLA_SALDOS}`);
   await expect(titulo).toBeAttached();
   const panel = page.locator('[role="tabpanel"]', { has: titulo });
   if ((await panel.count()) > 0)
@@ -215,7 +218,7 @@ export async function abrirDesplegablesYTablas(page: Page): Promise<void> {
     ))
       b.click();
   });
-  // Al abrirse, cada tabla mide si desborda y, si es así, admite el foco (`useDesbordaHorizontal`): en
+  // Al abrirse, cada tabla mide si desborda y, si es así, admite el foco (`useAnchoDeTabla`): en
   // una página larga tarda unos fotogramas.
   await expect
     .poll(() =>
@@ -229,7 +232,15 @@ export async function abrirDesplegablesYTablas(page: Page): Promise<void> {
     .toBe(0);
 }
 
-/** Comprueba la fila de botones de un gráfico: tabla, «Cómo leerlo», fuente y «Ampliar». */
+/** Abre los apartados plegados de «Hucha» (préstamos, transferencias, contraste…; fase UX10). */
+export async function abrirApartados(page: Page): Promise<void> {
+  await page.evaluate(() => {
+    for (const d of document.querySelectorAll<HTMLDetailsElement>('details.plegable-apartado'))
+      d.open = true;
+  });
+}
+
+/** Comprueba la fila de botones de un gráfico: tabla, «Cómo leerlo», fuente, «Descargar» y «Ampliar». */
 export async function comprobarFilaDeBotones(figura: Locator): Promise<void> {
   for (const nombre of [/^Tabla: /, /^Cómo leerlo: /, /^Fuentes?: /, /^Descargar: /, /^Ampliar: /])
     await expect(figura.getByRole('button', { name: nombre })).toHaveCount(1);

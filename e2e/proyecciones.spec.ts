@@ -50,7 +50,7 @@ test.describe('página «Proyecciones»', () => {
 
     await expect(page.getByRole('heading', { level: 1 })).toHaveText('Proyecciones');
     await expect(page.getByText('En construcción')).toHaveCount(0);
-    // Los de «Gasto y saldos» los comprueba `proyecciones-financiero.spec.ts`.
+    // Los de «Gasto» y «Saldos y Fondo» los comprueba `proyecciones-financiero.spec.ts`.
     let total = 0;
     for (const valor of ['poblacion', 'pensiones', 'cotizantes'] as const) {
       await abrirPestana(page, valor);
@@ -90,7 +90,8 @@ test.describe('página «Proyecciones»', () => {
       'Población de mayores',
       'Pensiones',
       'Cotizantes',
-      'Gasto y saldos',
+      'Gasto',
+      'Saldos y Fondo',
     ]);
     for (const valor of VALORES_PESTANAS) {
       await abrirPestana(page, valor);
@@ -101,11 +102,12 @@ test.describe('página «Proyecciones»', () => {
       await expect(panel).toHaveCount(1);
       await expect(panel.getByRole('heading', { level: 2 })).toHaveText(APARTADO_DE[valor].titulo);
       // El nombre del modelo lleva al desplegable que lo explica.
-      if (valor === 'gasto') await cargarBloqueFinanciero(page);
+      if (valor === 'gasto' || valor === 'saldos') await cargarBloqueFinanciero(page, valor);
       const modelo = panel.locator('.proy-modelo');
       await expect(modelo).toContainText(MODELO_DE[valor].corto);
       await modelo.getByRole('link').click();
-      const plegable = panel.locator('details.proy-funciona');
+      // El de «Saldos y Fondo» es el mismo que el de «Gasto», y está allí.
+      const plegable = page.locator('[role="tabpanel"]:not([hidden]) details.proy-funciona');
       await expect(plegable).toHaveAttribute('open', '');
       await expect(plegable.locator('summary').first()).toBeInViewport();
       await expect(plegable).toContainText(`Qué es ${MODELO_DE[valor].corto}`);
@@ -118,7 +120,7 @@ test.describe('página «Proyecciones»', () => {
       await page.goto('about:blank');
       await page.goto(url(`${RUTA}?pestana=${valor}`));
       await esperarPagina(page);
-      if (valor === 'gasto') await cargarBloqueFinanciero(page);
+      if (valor === 'gasto' || valor === 'saldos') await cargarBloqueFinanciero(page, valor);
       for (const entrada of INDICE_DE[valor]) {
         await page.evaluate(() => {
           window.scrollTo(0, 0);
@@ -237,8 +239,8 @@ test.describe('página «Proyecciones»', () => {
     await page.goto(url(RUTA));
     await esperarPagina(page);
     for (const valor of VALORES_PESTANAS) {
-      // «Gasto y saldos» se carga al abrirla: se espera a que esté para medir también sus controles.
-      if (valor === 'gasto') await cargarBloqueFinanciero(page);
+      // «Gasto» y «Saldos y Fondo» se cargan al abrirlas: se espera a que esté para medir también sus controles.
+      if (valor === 'gasto' || valor === 'saldos') await cargarBloqueFinanciero(page, valor);
       else await abrirPestana(page, valor);
       const medidos = await page.evaluate(() =>
         [
@@ -268,7 +270,7 @@ test.describe('página «Proyecciones»', () => {
       .getByRole('group', { name: 'Escenario demográfico' })
       .getByRole('radio', { name: 'migración -50 %' })
       .check();
-    // «Gasto y saldos» la recorre `proyecciones-financiero.spec.ts`.
+    // «Gasto» y «Saldos y Fondo» las recorre `proyecciones-financiero.spec.ts`.
     for (const valor of ['poblacion', 'pensiones', 'cotizantes'] as const) {
       await abrirPestana(page, valor);
       if (valor === 'pensiones')
