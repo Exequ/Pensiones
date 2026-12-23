@@ -2324,3 +2324,15 @@ encargo: se mantienen el titular y la entradilla de la portada, «dinero no coti
 - **Rótulos en móvil.** Cada rótulo va abajo si no pasa una línea; si no, arriba; si tampoco, en una franja reservada entre los nombres de las series y el trazado. Vale para todos los anchos. De paso se corrigen las marcas del eje que se salían en los gráficos cuyos datos empiezan después de la primera categoría.
 - **Prueba de foco (`accesibilidad-ax1`).** Una tabla más alta que la ventana no cabe entera y el navegador la centra: la prueba mira la parte que queda bajo la barra. Los demás controles deben verse enteros desde arriba, como antes.
 - **Enlaces a un apartado.** Tras el desplazamiento, la página se recoloca cada vez que cambia de alto durante tres segundos, y deja de hacerlo si el lector se mueve. Antes se recolocaba una sola vez y, si los gráficos de encima llegaban después, el título se quedaba fuera de la pantalla (también pasaba antes de esta fase).
+
+## Fase UX8b «Reformas: línea del tiempo» (2026-12-23)
+
+Propuesta H2 de `docs/propuestas-interfaz/LEEME.md`. Rama `fase/ux8b-reformas`. No cambian datos, textos de las fichas ni tono.
+
+- **Una ficha cada vez.** La línea del tiempo tiene un punto por norma y debajo se ve la elegida. Al entrar, la primera (orden cronológico, sin elegir ninguna por importancia). Las 22 fichas siguen en la página como paneles de pestaña (`TabPanel`): las encuentran la búsqueda del navegador y los enlaces, y se imprimen. En navegadores sin `hidden="until-found"` se ven todas, como en las demás páginas con pestañas.
+- **El eje es tiempo.** Una columna por año entre la primera y la última norma; los años sin norma ocupan el hueco. Las normas del mismo año cuelgan una de otra. Por debajo de 960 px el eje sigue en varias líneas y sin los años vacíos, para que cada punto mida 44 px. Sin estilos en línea ni números en el CSS.
+- **Teclado y lector de pantalla.** Patrón «tabs»: una sola parada del tabulador, flechas, Inicio y Fin, y cada punto se llama con la norma y su fecha de aprobación.
+- **Se conserva la relación por nombre** en un desplegable («Las normas en una lista»), porque un punto no dice cómo se llama la norma hasta elegirlo. Cada ficha termina con «Norma anterior» y «Norma siguiente».
+- **Orden de la ficha.** «Qué cambia» (con su desplegable) y después «La norma».
+- **Enlaces.** La norma elegida va en la dirección (`?norma=<id>`). Los enlaces antiguos escritos como ancla (`#ref-…`), que con `HashRouter` se leían como una ruta inexistente, abren ahora «Reformas» en su norma (`EnlaceAntiguo`, en la ruta comodín de `App.tsx`).
+- **Pruebas compartidas.** La prueba de desplegables anidados de `e2e/accesibilidad-r17b.spec.ts` abre una norma concreta, porque ya no están todas a la vista.

@@ -202,12 +202,14 @@ test.describe('teclado y lectores de pantalla en los desplegables (fase R17b)', 
   test('desplegables anidados de «Reformas»: el tabulador entra en orden y cada uno se abre y cierra por separado', async ({
     page,
   }) => {
-    await page.goto(url('/reformas'));
+    // Se ve una ficha cada vez (fase UX8b): se abre una con tablas dentro de su desplegable.
+    await page.goto(url('/reformas?norma=ley-27-2011'));
     await esperarPagina(page);
-    // El primer desplegable que contiene otro desplegable.
+    // El primer desplegable a la vista que contiene otro desplegable.
     const externo = page
       .locator('details[data-plegable]')
       .filter({ has: page.locator('details') })
+      .filter({ visible: true })
       .first();
     const resumenExterno = externo.locator(':scope > summary');
     await resumenExterno.scrollIntoViewIfNeeded();
