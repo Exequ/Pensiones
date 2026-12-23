@@ -1,21 +1,28 @@
 /**
- * Fase RT (3.ª tanda): «Fuentes» agrupa el catálogo en un desplegable cerrado por organismo. Cada
- * ancla (el índice «Organismos» y el enlace compartible `?organismo=`) abre su desplegable y lleva
- * hasta él; los títulos no desbordan a 360 px; axe sin infracciones con uno abierto. Fase R17b: el
- * desplegable es un acordeón (`<h2>` con un botón `aria-expanded` que controla el panel), que se abre
- * y se cierra con Intro y Espacio.
+ * «Fuentes» (fase UX9c, propuesta H7): una tabla corta de organismos; cada fila abre su lista en el
+ * sitio y un campo de texto la filtra. El enlace compartible `?organismo=` abre su organismo y lleva
+ * hasta él. El botón de cada fila se maneja con Intro y Espacio; nada desborda a 360 px; axe sin
+ * infracciones con un organismo abierto.
  */
 import AxeBuilder from '@axe-core/playwright';
-import { expect, test } from '@playwright/test';
-import { abrirIndice, esperarPagina, url, vigilar } from './utilidades.ts';
+import { expect, test, type Page } from '@playwright/test';
+import { esperarPagina, url, vigilar } from './utilidades.ts';
 
-test('«Fuentes»: un desplegable por organismo, cerrado, con nombre y número de fuentes', async ({
+const axe = async (page: Page) =>
+  (
+    await new AxeBuilder({ page })
+      .include('main')
+      .withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa'])
+      .analyze()
+  ).violations.map((v) => v.id);
+
+test('«Fuentes»: una fila por organismo, cerrada, con nombre y número de fuentes', async ({
   page,
 }) => {
   const registro = vigilar(page);
   await page.goto(url('/fuentes'));
   await esperarPagina(page);
-  const botones = page.locator('h2[id^="org-"] > button.fue-resumen');
+  const botones = page.locator('.fue-tabla th[id^="org-"] > button.fue-resumen');
   expect(await botones.count()).toBeGreaterThan(3);
   expect(await page.locator('.fue-resumen[aria-expanded="true"]').count()).toBe(0);
   const primero = botones.first();
@@ -23,10 +30,6 @@ test('«Fuentes»: un desplegable por organismo, cerrado, con nombre y número d
   await expect(cuenta).toHaveText(/^\d+ fuentes?$/);
   const panel = page.locator(`#${(await primero.getAttribute('aria-controls')) ?? ''}`);
   await expect(panel.locator('a.fue-titulo').first()).toBeHidden();
-  // Nombre accesible y estado: un botón dentro del encabezado de nivel 2.
-  await expect(
-    page.getByRole('heading', { level: 2 }).getByRole('button', { expanded: false }).first(),
-  ).toBeVisible();
   // Teclado: Tab llega al botón, Intro abre, Espacio cierra; el foco se ve.
   await primero.focus();
   await expect(primero).toBeFocused();
@@ -45,25 +48,27 @@ test('«Fuentes»: un desplegable por organismo, cerrado, con nombre y número d
   expect(registro.externas).toEqual([]);
 });
 
-test('«Fuentes»: el índice de organismos abre el desplegable y lleva hasta él', async ({
-  page,
-}) => {
+test('«Fuentes»: el filtro por texto deja a la vista lo que coincide', async ({ page }) => {
   await page.goto(url('/fuentes'));
   await esperarPagina(page);
-  const enlaces = (await abrirIndice(page, 'Organismos')).getByRole('link');
-  const n = await enlaces.count();
-  expect(n).toBeGreaterThan(3);
-  for (const i of [n > 5 ? 5 : 1, n - 2]) {
-    // La lista de la barra se cierra al elegir un organismo (fase UX7).
-    await abrirIndice(page, 'Organismos');
-    const enlace = enlaces.nth(i);
-    const destino = (await enlace.getAttribute('href')) ?? '';
-    await enlace.click();
-    const encabezado = page.locator('h2[id^="org-"]').nth(i);
-    await expect(encabezado).toBeInViewport();
-    await expect(encabezado.locator('button')).toHaveAttribute('aria-expanded', 'true');
-    expect(destino).not.toBe('');
-  }
+  const total = await page.locator('a.fue-titulo').count();
+  const organismos = await page.locator('tbody.fue-organismo').count();
+  const campo = page.getByRole('searchbox', { name: /Filtrar/ });
+  await campo.fill('eurostat');
+  await expect(page.locator('tbody.fue-organismo:visible').first()).toBeVisible();
+  expect(await page.locator('tbody.fue-organismo:visible').count()).toBeLessThan(organismos);
+  await expect(page.getByRole('status')).toHaveText(/^Se muestran? \d/);
+  await campo.fill('mortalidad');
+  await expect(page.locator('#org-ine button')).toHaveAttribute('aria-expanded', 'true');
+  await expect(page.locator('#org-ine-fuentes a.fue-titulo:visible').first()).toBeVisible();
+  expect(await axe(page)).toEqual([]);
+  await campo.fill('zzzz');
+  await expect(page.getByRole('status')).toHaveText('Ninguna fuente coincide con «zzzz».');
+  await expect(page.locator('tbody.fue-organismo:visible')).toHaveCount(0);
+  await campo.fill('');
+  await expect(page.locator('tbody.fue-organismo:visible')).toHaveCount(organismos);
+  await expect(page.locator('a.fue-titulo')).toHaveCount(total);
+  await expect(page.locator('.fue-resumen[aria-expanded="true"]')).toHaveCount(0);
 });
 
 test('«Fuentes»: el enlace compartible abre solo el organismo pedido', async ({ page }) => {
@@ -75,23 +80,24 @@ test('«Fuentes»: el enlace compartible abre solo el organismo pedido', async (
   await expect(ine).toBeFocused();
   await expect(page.locator('.fue-resumen[aria-expanded="true"]')).toHaveCount(1);
   await expect(page.locator('#org-ine-fuentes a.fue-titulo').first()).toBeVisible();
-  const axe = await new AxeBuilder({ page })
-    .include('main')
-    .withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa'])
-    .analyze();
-  expect(axe.violations.map((v) => v.id)).toEqual([]);
+  expect(await axe(page)).toEqual([]);
 });
 
-test('«Fuentes»: a 360 px los títulos de los desplegables no desbordan', async ({ page }) => {
+test('«Fuentes»: a 360 px no desborda, ni cerrada ni con todo abierto', async ({ page }) => {
   await page.setViewportSize({ width: 360, height: 800 });
   await page.goto(url('/fuentes'));
   await esperarPagina(page);
-  const r = await page.evaluate(() => ({
-    ancho: document.documentElement.scrollWidth,
-    resumenes: [...document.querySelectorAll<HTMLElement>('.fue-resumen')].filter(
-      (s) => s.scrollWidth > s.clientWidth + 1 || s.getBoundingClientRect().right > innerWidth + 1,
-    ).length,
-  }));
+  const desborde = () =>
+    page.evaluate(() => ({
+      ancho: document.documentElement.scrollWidth,
+      fuera: [...document.querySelectorAll<HTMLElement>('.fue-resumen, .fue-fuente a')].filter(
+        (s) => s.getBoundingClientRect().right > innerWidth + 1,
+      ).length,
+    }));
+  expect((await desborde()).ancho).toBeLessThanOrEqual(360);
+  await page.getByRole('button', { name: 'Abrir todos los desplegables' }).click();
+  await expect(page.locator('.fue-resumen[aria-expanded="false"]')).toHaveCount(0);
+  const r = await desborde();
   expect(r.ancho).toBeLessThanOrEqual(360);
-  expect(r.resumenes).toBe(0);
+  expect(r.fuera).toBe(0);
 });
