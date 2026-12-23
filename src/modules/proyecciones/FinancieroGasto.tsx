@@ -9,6 +9,7 @@ import { valorEn } from '../../engine/series-historicas';
 import { decimal1 } from '../historico/formatos';
 import type { DatosFinanciero } from './datos-financiero';
 import { GraficoProyeccion } from './GraficoProyeccion';
+import { PARTES_FINANCIERO } from './apartados';
 import { MODELO } from './ids-datos';
 import { COL4 } from './ids-financiero';
 import {
@@ -79,7 +80,9 @@ export function FinancieroGasto({ d }: { d: DatosFinanciero }) {
 
   return (
     <>
-      <h3 id="proy-fin-gasto">Gasto en pensiones contributivas</h3>
+      <h3 id={PARTES_FINANCIERO.gasto.destino} tabIndex={-1}>
+        {PARTES_FINANCIERO.gasto.titulo}
+      </h3>
       <TextoDividido titulo="De dónde sale el histórico" tipo="metodo">
         El modelo calcula el gasto como el número de pensiones de cada clase por la pensión media,
         por catorce pagas y por un factor de calibración de cada clase (se calcula más abajo). El
@@ -189,7 +192,9 @@ export function FinancieroGasto({ d }: { d: DatosFinanciero }) {
         />
       </details>
 
-      <h3 id="proy-fin-pension">Pensión media</h3>
+      <h3 id={PARTES_FINANCIERO.pension.destino} tabIndex={-1}>
+        {PARTES_FINANCIERO.pension.titulo}
+      </h3>
       <TextoDividido titulo="Euros constantes y corrientes" tipo="explicacion">
         El modelo revaloriza todas las pensiones con el IPC y hace que las altas entren con una
         pensión algo mayor que las bajas; el resultado es la pensión media de jubilación y la de

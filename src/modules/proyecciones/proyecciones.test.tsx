@@ -32,9 +32,9 @@ describe('página «Proyecciones»', () => {
     const seccion = buscarSeccion('proyecciones');
     expect(screen.getByRole('heading', { level: 1, name: seccion.titulo })).toBeInTheDocument();
     expect(screen.getByRole('heading', { name: /Qué es una proyección/ })).toBeInTheDocument();
-    expect(screen.getByRole('heading', { name: /^Demografía/ })).toBeInTheDocument();
-    expect(screen.getByRole('heading', { name: /^Pensiones en vigor/ })).toBeInTheDocument();
-    expect(screen.getByRole('heading', { name: /^Cotizantes y bases/ })).toBeInTheDocument();
+    expect(screen.getByRole('heading', { name: /^Población de mayores$/ })).toBeInTheDocument();
+    expect(screen.getByRole('heading', { name: /^Pensiones$/, hidden: true })).toBeInTheDocument();
+    expect(screen.getByRole('heading', { name: /^Cotizantes$/, hidden: true })).toBeInTheDocument();
   });
 
   it('la introducción dice qué no es una proyección y muestra el escenario leído de los metadatos', () => {
@@ -159,7 +159,7 @@ describe('página «Proyecciones»', () => {
   it('M3: los selectores de clase y año cambian el reparto por edad y sexo', async () => {
     const usuario = userEvent.setup();
     const { container } = pintar();
-    const grupo = screen.getByRole('group', { name: 'Clase de pensión' });
+    const grupo = screen.getByRole('group', { name: 'Clase de pensión', hidden: true });
     const tabla = () =>
       figuraDe(container, 'Pensiones por grupo de edad y sexo').querySelector('table')!;
     const suma = () =>
@@ -167,16 +167,16 @@ describe('página «Proyecciones»', () => {
         .map((f) => f.querySelectorAll('td')[0]?.textContent)
         .join('|');
     const inicial = suma();
-    await usuario.click(within(grupo).getByRole('radio', { name: 'Viudedad' }));
+    await usuario.click(within(grupo).getByRole('radio', { name: 'Viudedad', hidden: true }));
     const viudedad = suma();
     expect(viudedad).not.toBe(inicial);
     expect(
       figuraDe(container, 'Pensiones por grupo de edad y sexo').querySelector('.grafico-titulo')
         ?.textContent,
     ).toMatch(/viudedad/);
-    const selectorAnio = screen.getByRole('combobox', { name: 'Año' });
+    const selectorAnio = screen.getByRole('combobox', { name: 'Año', hidden: true });
     const anios = within(selectorAnio)
-      .getAllByRole('option')
+      .getAllByRole('option', { hidden: true })
       .map((o) => o.textContent);
     expect(anios.length).toBe(25);
     await usuario.selectOptions(selectorAnio, anios.at(-1) ?? '');
@@ -187,7 +187,7 @@ describe('página «Proyecciones»', () => {
     ).toContain(anios.at(-1));
   });
 
-  it('cada bloque lleva un apartado plegable «Cómo funciona este modelo», cerrado al empezar', async () => {
+  it('cada bloque lleva un plegable «Cómo funciona el modelo…», cerrado al empezar', async () => {
     const usuario = userEvent.setup();
     const { container } = pintar();
     // Los tres bloques de M1, M2 y M3. El de M4 (bloque financiero, con su propio plegable, que
@@ -199,7 +199,10 @@ describe('página «Proyecciones»', () => {
     expect(plegables).toHaveLength(3);
     for (const p of plegables) {
       expect(p.hasAttribute('open')).toBe(false);
-      expect(p.querySelector('summary')?.textContent).toBe('Cómo funciona este modelo');
+      expect(p.querySelector('summary')?.textContent).toMatch(
+        /^Cómo funciona el modelo .+ \(M\d\)$/,
+      );
+      expect(p.textContent).toMatch(/Qué es M\d/);
       const texto = p.textContent;
       expect(texto).toMatch(/Qué hace/);
       expect(texto).toMatch(/Datos de entrada/);

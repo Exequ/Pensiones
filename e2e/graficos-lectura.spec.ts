@@ -10,7 +10,11 @@ const CASOS = [
   { tipo: 'líneas', ruta: '/financiacion-y-deficit', titulo: /^Ingresos y gastos no financieros/ },
   { tipo: 'barras', ruta: '/financiacion-y-deficit', titulo: /^De dónde proceden los ingresos/ },
   { tipo: 'países', ruta: '/otros-sistemas', titulo: /^Gasto público en pensiones sobre el PIB/ },
-  { tipo: 'proyección', ruta: '/proyecciones', titulo: /^Pensiones contributivas en vigor: total/ },
+  {
+    tipo: 'proyección',
+    ruta: '/proyecciones?pestana=pensiones',
+    titulo: /^Pensiones contributivas en vigor: total/,
+  },
   { tipo: 'pirámide', ruta: '/cotizantes-y-pensionistas', titulo: /edad y sexo/ },
 ] as const;
 

@@ -15,13 +15,13 @@ import { SourceLine } from '../../components/SourceLine';
 import { BASE_INDICE, diferenciasPorAnio, indiceDesdeBase } from '../../engine/proyecciones';
 import { CLASES_PENSION } from '../../engine/sistema-historico';
 import { entero, ETIQUETA_CLASE, etiquetaEdad, decimal1 } from '../historico/formatos';
-import { ComoFunciona, ListaVariables, SelectorAnio } from './Comunes';
+import { ComoFunciona, ListaVariables, NombreDelModelo, SelectorAnio } from './Comunes';
 import { datosProyecciones } from './datos-proyecciones';
 import { GraficoProyeccion } from './GraficoProyeccion';
 import type { SerieProyectada } from './grafico-proyeccion';
 import { COL, MODELO } from './ids-datos';
 import { aniosDe, pensionesPorEdadYSexo, puntosDeColumna, totalDeClase } from './series';
-import { APARTADOS } from './apartados';
+import { APARTADOS, PARTES } from './apartados';
 import { TextoDividido } from '../../components/TextoDividido';
 
 const OPCIONES_CLASE = ['total', ...CLASES_PENSION] as const;
@@ -101,6 +101,7 @@ export function Pensiones() {
       <h2 id={APARTADOS.pensiones.destino} tabIndex={-1}>
         {APARTADOS.pensiones.titulo}
       </h2>
+      <NombreDelModelo pestana="pensiones" />
       <TextoDividido titulo="Qué cuenta y qué no cuenta" tipo="limites">
         El modelo {MODELO.m3} cuenta cuántas pensiones contributivas habrá cada año si la proporción
         de personas de cada edad y sexo que cobra cada clase de pensión se mantiene como en la foto
@@ -186,7 +187,9 @@ export function Pensiones() {
         }
       />
 
-      <h3 id="proy-reparto">Reparto por grupo de edad y sexo</h3>
+      <h3 id={PARTES.reparto.destino} tabIndex={-1}>
+        {PARTES.reparto.titulo}
+      </h3>
       <div className="proy-controles">
         <SegmentedPills
           leyenda="Clase de pensión"
@@ -232,7 +235,9 @@ export function Pensiones() {
         }
       />
 
-      <h3 id="proy-pensiones-ageing">Contraste con el Ageing Report de la Comisión Europea</h3>
+      <h3 id={PARTES.pensionesAgeing.destino} tabIndex={-1}>
+        {PARTES.pensionesAgeing.titulo}
+      </h3>
       <TextoDividido titulo="Por qué coinciden los dos índices" tipo="metodo">
         La Comisión Europea publica una proyección de los pensionistas de España. Se compara con las
         pensiones del modelo en índice, con el año de inicio igual a {BASE_INDICE}, porque las dos
@@ -297,7 +302,7 @@ export function Pensiones() {
         />
       </details>
 
-      <ComoFunciona>
+      <ComoFunciona pestana="pensiones">
         <p>
           <strong>Qué hace.</strong> Parte de la foto real de pensiones en vigor de la Seguridad
           Social: cuántas pensiones de cada clase cobran los hombres y las mujeres de cada grupo de

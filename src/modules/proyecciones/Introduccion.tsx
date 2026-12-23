@@ -37,7 +37,7 @@ export function Introduccion() {
     { parametro: 'Versión del código de los modelos', valor: esc.commit.slice(0, 7) },
   ];
   return (
-    <section className="seccion prosa" aria-labelledby={APARTADOS.queEs.destino}>
+    <section className="seccion prosa proy-intro" aria-labelledby={APARTADOS.queEs.destino}>
       <h2 id={APARTADOS.queEs.destino} tabIndex={-1}>
         {APARTADOS.queEs.titulo}
       </h2>
@@ -53,28 +53,34 @@ export function Introduccion() {
         Cambiar un supuesto cambia el resultado: por eso cada gráfico indica qué supone, qué mide y
         qué no dice, y cada modelo tiene un apartado que explica cómo funciona.
       </TextoDividido>
-      <h3 id="proy-escenario">Escenario de referencia</h3>
-      <p>
-        Todos los modelos se ejecutaron con el mismo escenario. Salvo la demografía, de la que se
-        muestran varios escenarios, solo se presenta este.
-      </p>
-      <DataTable
-        titulo="Escenario de referencia de las salidas de los modelos"
-        columnas={[
-          { clave: 'parametro', titulo: 'Supuesto o dato' },
-          { clave: 'valor', titulo: 'Valor' },
-        ]}
-        filas={filas}
-      />
-      <ul className="hist-estado-lista">
-        {fichas.map((f) => (
-          <li key={f.modelo}>
-            <strong>{f.modelo}:</strong> {f.aplicacion}
-          </li>
-        ))}
-      </ul>
-      <h3 id="proy-distinguir">Cómo distinguir lo observado de lo proyectado</h3>
+      <Collapsible titulo="Supuestos y versión de los modelos" tipo="metodo">
+        <h3 id="proy-escenario">Escenario de referencia</h3>
+        <p>
+          Todos los modelos se ejecutaron con el mismo escenario. Salvo la demografía, de la que se
+          muestran varios escenarios, solo se presenta este.
+        </p>
+        <DataTable
+          titulo="Escenario de referencia de las salidas de los modelos"
+          columnas={[
+            { clave: 'parametro', titulo: 'Supuesto o dato' },
+            { clave: 'valor', titulo: 'Valor' },
+          ]}
+          filas={filas}
+        />
+        <ul className="hist-estado-lista">
+          {fichas.map((f) => (
+            <li key={f.modelo}>
+              <strong>{f.modelo}:</strong> {f.aplicacion}
+            </li>
+          ))}
+        </ul>
+        <SourceLine
+          datos={[d.m1.contraste.dato, d.m2.cotizantes.dato, d.m3.resumen.dato]}
+          titulo="Escenario de referencia de las salidas de los modelos"
+        />
+      </Collapsible>
       <Collapsible titulo="Líneas, reglas y tramos del gráfico" tipo="explicacion">
+        <h3 id="proy-distinguir">Cómo distinguir lo observado de lo proyectado</h3>
         <ul className="hist-estado-lista">
           <li>Los datos observados se dibujan con línea continua.</li>
           <li>
@@ -92,10 +98,6 @@ export function Introduccion() {
           </li>
         </ul>
       </Collapsible>
-      <SourceLine
-        datos={[d.m1.contraste.dato, d.m2.cotizantes.dato, d.m3.resumen.dato]}
-        titulo="Escenario de referencia de las salidas de los modelos"
-      />
     </section>
   );
 }

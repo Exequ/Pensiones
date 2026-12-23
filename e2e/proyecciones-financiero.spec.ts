@@ -1,5 +1,6 @@
 import AxeBuilder from '@axe-core/playwright';
 import { expect, test, type Page } from '@playwright/test';
+import { APARTADOS, PARTES, PARTES_FINANCIERO } from '../src/modules/proyecciones/apartados.ts';
 import {
   abrirPlegables,
   comprobarFuente,
@@ -9,11 +10,12 @@ import {
   vigilar,
   cargarBloqueFinanciero,
   abrirIndice,
+  barraIndice,
   abrirDesplegablesYTablas,
 } from './utilidades.ts';
 
-const RUTA = '/proyecciones';
-const ENCABEZADO = /^Sistema financiero/;
+const RUTA = '/proyecciones?pestana=gasto';
+const ENCABEZADO = /^Gasto y saldos$/;
 
 /** Cadena `d` del trazado de las líneas del gráfico cuyo título contiene el texto (cambia con los datos). */
 async function trazos(page: Page, parte: string): Promise<string> {
@@ -36,7 +38,7 @@ async function abrirBloque(page: Page): Promise<void> {
 const bloque = (page: Page) =>
   page.locator('section', { has: page.getByRole('heading', { name: ENCABEZADO }) });
 
-test.describe('bloque «Sistema financiero (M4)» de «Proyecciones»', () => {
+test.describe('pestaña «Gasto y saldos» (M4) de «Proyecciones»', () => {
   test('aparece con sus gráficos, tablas, fuentes y notas, sin errores de consola ni peticiones externas', async ({
     page,
   }) => {
@@ -75,28 +77,65 @@ test.describe('bloque «Sistema financiero (M4)» de «Proyecciones»', () => {
     await esperarPagina(page);
     await page.waitForLoadState('networkidle');
     expect(trozos, 'el trozo del bloque no debe cargarse en otras páginas').toEqual([]);
-    await page.goto(url(RUTA));
+    await page.goto(url('/proyecciones'));
     await esperarPagina(page);
     await page.waitForLoadState('networkidle');
-    // Fase R17b: al abrir la página el bloque no se descarga; su encabezado ya está (índice y lectores
-    // de pantalla) y el bloque llega al acercarse a él.
-    await expect(page.getByRole('heading', { name: ENCABEZADO })).toHaveCount(1);
-    expect(trozos, 'el trozo del bloque se descarga al acercarse a él').toEqual([]);
+    // Fase UX8d: al abrir la página se ve otra pestaña y el bloque no se descarga, aunque se recorra
+    // entera; sus encabezados ya están y el bloque llega al abrir la suya.
+    await page.evaluate(() => {
+      window.scrollTo(0, document.body.scrollHeight);
+    });
+    await page.waitForLoadState('networkidle');
+    for (const p of [APARTADOS.financiero, ...Object.values(PARTES_FINANCIERO)])
+      await expect(page.locator(`#${p.destino}`)).toHaveText(p.titulo);
+    expect(trozos, 'el trozo del bloque se descarga al abrir su pestaña').toEqual([]);
     await cargarBloqueFinanciero(page);
     expect(trozos.length).toBeGreaterThan(0);
   });
 
-  test('la entrada del índice carga el bloque y deja el foco en su encabezado', async ({
+  test('desde otra pestaña, el índice abre la suya, carga el bloque y deja el foco en su encabezado', async ({
     page,
   }) => {
-    await page.goto(url(RUTA));
+    await page.goto(url('/proyecciones'));
     await esperarPagina(page);
-    const indice = await abrirIndice(page);
-    await indice.getByRole('link', { name: ENCABEZADO }).click();
+    await page.locator(`#${PARTES.escenarios.destino}`).scrollIntoViewIfNeeded();
+    const barra = barraIndice(page);
+    await barra.getByRole('button', { name: 'Índice', exact: true }).click();
+    await barra.getByRole('link', { name: ENCABEZADO }).click();
+    await expect(page.getByRole('tab', { name: ENCABEZADO })).toHaveAttribute(
+      'aria-selected',
+      'true',
+    );
     const titulo = page.getByRole('heading', { name: ENCABEZADO });
     await expect(page.getByText('Cargando el bloque financiero…')).toHaveCount(0, {
       timeout: 30_000,
     });
+    await expect(bloque(page).locator('figure.grafico').first()).toBeAttached();
+    await expect(titulo).toBeFocused();
+    await expect(titulo).toBeInViewport();
+  });
+
+  test('un apartado pedido antes de que llegue el bloque se queda con el foco y a la vista', async ({
+    page,
+  }) => {
+    // El trozo del bloque espera a que se haya pulsado el índice.
+    let soltar = () => {};
+    const pulsado = new Promise<void>((listo) => {
+      soltar = listo;
+    });
+    await page.route(/\/assets\/Financiero-[^/]+\.js$/, async (peticion) => {
+      await pulsado;
+      await peticion.continue();
+    });
+    await page.goto(url(RUTA));
+    await esperarPagina(page);
+    await expect(page.getByText('Cargando el bloque financiero…')).toBeVisible();
+    const indice = await abrirIndice(page);
+    await indice.getByRole('link', { name: PARTES_FINANCIERO.saldos.titulo }).click();
+    const titulo = page.locator(`#${PARTES_FINANCIERO.saldos.destino}`);
+    await expect(titulo).toBeFocused();
+    soltar();
+    await expect(page.getByText('Cargando el bloque financiero…')).toHaveCount(0);
     await expect(bloque(page).locator('figure.grafico').first()).toBeAttached();
     await expect(titulo).toBeFocused();
     await expect(titulo).toBeInViewport();
@@ -178,7 +217,7 @@ test.describe('bloque «Sistema financiero (M4)» de «Proyecciones»', () => {
     await expect(bloque(page)).toContainText('no demuestra que sean su causa');
   });
 
-  test('«Cómo funciona este modelo» se despliega con teclado', async ({ page }) => {
+  test('«Cómo funciona el modelo…» se despliega con teclado', async ({ page }) => {
     await abrirBloque(page);
     const plegable = bloque(page).locator('details.proy-funciona');
     await expect(plegable).not.toHaveAttribute('open', '');
@@ -193,13 +232,15 @@ test.describe('bloque «Sistema financiero (M4)» de «Proyecciones»', () => {
     { ruta: '/hucha', nombre: 'Hucha' },
     { ruta: '/financiacion-y-deficit', nombre: 'Financiación y déficit' },
   ]) {
-    test(`el enlace desde «${origen.nombre}» lleva al bloque financiero`, async ({ page }) => {
+    test(`el enlace desde «${origen.nombre}» lleva a la pestaña «Gasto y saldos»`, async ({
+      page,
+    }) => {
       await page.goto(url(origen.ruta));
       await esperarPagina(page);
       const enlace = page.getByRole('link', { name: '«Proyecciones»' });
       await enlace.scrollIntoViewIfNeeded();
       await enlace.click();
-      await expect(page).toHaveURL(/#\/proyecciones$/);
+      await expect(page).toHaveURL(/#\/proyecciones\?pestana=gasto$/);
       const titulo = page.getByRole('heading', { name: ENCABEZADO });
       await expect(titulo).toBeVisible();
       await expect(titulo).toBeInViewport();
