@@ -1,0 +1,38 @@
+Fase MT2: datos de las tarjetas 8, 11 y 13 de «Mitos y realidades». Descargado el 2026-12-23 (scripts/etl/mt2_actuarial.py y scripts/etl/r11_garvey.py).
+
+eurostat-ilc_di03.json
+  URL: https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/ilc_di03?format=JSON&lang=EN&geo=ES&sex=T&unit=EUR&statinfo=MED_EI&age=TOTAL&age=Y_LT18&age=Y18-64&age=Y_GE65&age=Y_LT65&age=Y65-74&age=Y_GE75
+  SHA-256: b2cdd4172fe722d8304d56d2b6ed4aa7a30ef578825a6d892db139bff6591ff1
+
+eurostat-ilc_li02.json
+  URL: https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/ilc_li02?format=JSON&lang=EN&geo=ES&sex=T&unit=PC&statinfo=MED_EI&rskpovth=B_40&rskpovth=B_50&rskpovth=B_60&rskpovth=B_70&age=TOTAL&age=Y_LT18&age=Y18-64&age=Y_GE65&age=Y65-74&age=Y_GE75
+  SHA-256: e7dcc518c3982d40dfaa017569bdf4430d55008c1dec53b6e779d36229ae5163
+
+eurostat-ilc_li45.json
+  URL: https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/ilc_li45?format=JSON&lang=EN&geo=ES&sex=T&unit=PC&age=TOTAL&age=Y_LT18&age=Y18-64&age=Y_GE65
+  SHA-256: 1843782706b4b7173285f2bd2276fe8f171bb6027dbbc78227e0556fdc58ffb1
+
+ine-ecv-escalas.csv
+  Agregado propio de los microdatos de la Encuesta de Condiciones de Vida de 2025: por escala de equivalencia y grupo de edad, personas de la
+  muestra, suma de sus pesos (RB050), suma de los de quienes quedan por debajo del 50 y del 60 % de la mediana, y mediana de la renta.
+  No contiene registros individuales.
+  SHA-256: 881750e5391fc6e1d9a07d3a8797b1fe6004c3a4d5975fe365ccc0036cfa3181
+  Se obtiene con «python3 -I scripts/etl/mt2_actuarial.py extraer datos_2025.zip». El ZIP no se guarda aquí por su tamaño (76,1 MB):
+    https://www.ine.es/ftp/microdatos/ecv/ecv_b2013/datos_2025.zip
+      SHA-256: bf4f2751ac247957f6edcf02cfd85a3931785b0932b1291e8972a33ad490f617
+  Contraste: con la escala OCDE modificada da las tasas de Eurostat (ilc_li02) con los umbrales del 50 y del 60 %, a una décima como mucho.
+
+icae-wp-2105-garvey-et-al.pdf
+  Garvey, Pérez-Salamero González, Ventura-Marco y Vidal-Meliá, documento de trabajo del ICAE n.º 2105 (marzo de 2021).
+  URL: https://docta.ucm.es/bitstreams/a4f92ad2-a4ed-4fb3-b1d0-37e7d7db2ff3/download
+  SHA-256: e771287eaaaddfbc63878a31a89637535a84f3454d3695482d4e150709e72783
+
+ideas-garvey-2023.html
+  Ficha y resumen del artículo de los mismos autores en Public Money & Management 43(8), 783-792 (2023), en IDEAS/RePEc.
+  URL: https://ideas.repec.org/a/taf/pubmmg/v43y2023i8p783-792.html
+  SHA-256: af12369db16912392c344b02a29b84bd99109954ec61faabb68264f4d7f1e96e
+
+../boe/BOE-A-2018-9268.xml
+  Ley 6/2018, de 3 de julio, de Presupuestos Generales del Estado para el año 2018 (disposición adicional 51.ª).
+  URL: https://www.boe.es/diario_boe/xml.php?id=BOE-A-2018-9268
+  SHA-256: a08ff9c652ad0b1a95e407f2b03b5dc49a953170432ab1df6c8aaf3b982239e3

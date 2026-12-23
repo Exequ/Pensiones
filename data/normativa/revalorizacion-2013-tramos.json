@@ -1,0 +1,42 @@
+{
+  "tipo": "datos",
+  "id": "revalorizacion-2013-tramos",
+  "title": "Revalorización de 2013 según la cuantía de la pensión",
+  "description": "En 2013 el incremento general fue del 1 % (parametros/revalorizacion-general.json) y el de las pensiones más bajas, del 2 %. Generado por scripts/etl/mt2_actuarial.py.",
+  "data": [
+    {
+      "id": "incremento-hasta-umbral-2013",
+      "value": 2,
+      "unit": "%",
+      "period": "2013",
+      "source": {
+        "title": "Real Decreto-ley 29/2012, de 28 de diciembre, de mejora de gestión y protección social en el Sistema Especial para Empleados de Hogar y otras medidas de carácter económico y social.",
+        "publisher": "Boletín Oficial del Estado (BOE)",
+        "url": "https://www.boe.es/buscar/doc.php?id=BOE-A-2012-15764",
+        "docId": "BOE-A-2012-15764"
+      },
+      "fetchedAt": "2026-12-23",
+      "confidence": "alta",
+      "notes": "Incremento de las pensiones de hasta 1.000 euros al mes. Entre 1.000,01 y 1.009,90 euros, el necesario para llegar a 1.020 euros. Texto en data-raw/boe/BOE-A-2012-15764.txt (SHA-256 dc674450c31e0e7aaf5578cde348b99a55bb11655b4499ae4159be0e955e58f9).",
+      "quote": "las pensiones cuya cuantía no exceda de 1.000 euros mensuales o 14.000 euros en cómputo anual, se incrementarán en un dos por ciento",
+      "location": "Artículo 5.1, párrafo segundo"
+    },
+    {
+      "id": "umbral-mensual-2013",
+      "value": 1000,
+      "unit": "euros al mes",
+      "period": "2013",
+      "source": {
+        "title": "Real Decreto-ley 29/2012, de 28 de diciembre, de mejora de gestión y protección social en el Sistema Especial para Empleados de Hogar y otras medidas de carácter económico y social.",
+        "publisher": "Boletín Oficial del Estado (BOE)",
+        "url": "https://www.boe.es/buscar/doc.php?id=BOE-A-2012-15764",
+        "docId": "BOE-A-2012-15764"
+      },
+      "fetchedAt": "2026-12-23",
+      "confidence": "alta",
+      "notes": "Cuantía hasta la que se aplica el incremento mayor. Texto en data-raw/boe/BOE-A-2012-15764.txt (SHA-256 dc674450c31e0e7aaf5578cde348b99a55bb11655b4499ae4159be0e955e58f9).",
+      "quote": "las pensiones cuya cuantía no exceda de 1.000 euros mensuales o 14.000 euros en cómputo anual",
+      "location": "Artículo 5.1, párrafo segundo"
+    }
+  ]
+}

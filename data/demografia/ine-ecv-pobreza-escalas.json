@@ -1,0 +1,1646 @@
+{
+  "tipo": "datos",
+  "id": "ine-ecv-pobreza-escalas",
+  "title": "Riesgo de pobreza y renta mediana por edad con tres escalas de equivalencia, 2025",
+  "description": "Tasa de riesgo de pobreza (umbrales del 50 y el 60 % de la mediana) y renta mediana respecto a la del conjunto, por grupos de edad, con la escala OCDE modificada, la raíz cuadrada del tamaño del hogar y la renta por persona. Cálculo de la web con los microdatos de la Encuesta de Condiciones de Vida del INE. Generado por scripts/etl/mt2_actuarial.py.",
+  "series": [
+    {
+      "id": "riesgo-pobreza-ocde-modificada-50-total",
+      "title": "Tasa de riesgo de pobreza, escala OCDE modificada, umbral del 50 % de la mediana, todas las edades, España",
+      "unit": "% de la población de esa edad",
+      "source": {
+        "title": "Encuesta de Condiciones de Vida: microdatos de 2025",
+        "publisher": "Instituto Nacional de Estadística (INE)",
+        "url": "https://www.ine.es/dyngs/INEbase/es/operacion.htm?c=Estadistica_C&cid=1254736176807&menu=resultados&secc=1254736195153&idp=1254735976608"
+      },
+      "fetchedAt": "2026-12-23",
+      "confidence": "media",
+      "naturaleza": "derivado",
+      "notes": "Cálculo de la web con los microdatos de la ECV de 2025. Renta disponible total del hogar del año anterior (HY020) entre el divisor de la escala; umbral y mediana, sobre la distribución de personas con esa misma escala; pesos RB050; edad a 31 de diciembre de 2024 (RB081). Con la escala OCDE modificada (HX240) da las tasas que publican el INE y Eurostat. Fichero: https://www.ine.es/ftp/microdatos/ecv/ecv_b2013/datos_2025.zip, descargado el 2026-12-23; huella en data-raw/mt2/LEEME.txt y agregado en data-raw/mt2/ine-ecv-escalas.csv.",
+      "points": [
+        {
+          "period": "2025",
+          "value": 12.61,
+          "notes": "Muestra: 71398 personas de esa edad."
+        }
+      ]
+    },
+    {
+      "id": "riesgo-pobreza-ocde-modificada-60-total",
+      "title": "Tasa de riesgo de pobreza, escala OCDE modificada, umbral del 60 % de la mediana, todas las edades, España",
+      "unit": "% de la población de esa edad",
+      "source": {
+        "title": "Encuesta de Condiciones de Vida: microdatos de 2025",
+        "publisher": "Instituto Nacional de Estadística (INE)",
+        "url": "https://www.ine.es/dyngs/INEbase/es/operacion.htm?c=Estadistica_C&cid=1254736176807&menu=resultados&secc=1254736195153&idp=1254735976608"
+      },
+      "fetchedAt": "2026-12-23",
+      "confidence": "media",
+      "naturaleza": "derivado",
+      "notes": "Cálculo de la web con los microdatos de la ECV de 2025. Renta disponible total del hogar del año anterior (HY020) entre el divisor de la escala; umbral y mediana, sobre la distribución de personas con esa misma escala; pesos RB050; edad a 31 de diciembre de 2024 (RB081). Con la escala OCDE modificada (HX240) da las tasas que publican el INE y Eurostat. Fichero: https://www.ine.es/ftp/microdatos/ecv/ecv_b2013/datos_2025.zip, descargado el 2026-12-23; huella en data-raw/mt2/LEEME.txt y agregado en data-raw/mt2/ine-ecv-escalas.csv.",
+      "points": [
+        {
+          "period": "2025",
+          "value": 19.47,
+          "notes": "Muestra: 71398 personas de esa edad."
+        }
+      ]
+    },
+    {
+      "id": "riesgo-pobreza-ocde-modificada-50-menos18",
+      "title": "Tasa de riesgo de pobreza, escala OCDE modificada, umbral del 50 % de la mediana, menores de 18 años, España",
+      "unit": "% de la población de esa edad",
+      "source": {
+        "title": "Encuesta de Condiciones de Vida: microdatos de 2025",
+        "publisher": "Instituto Nacional de Estadística (INE)",
+        "url": "https://www.ine.es/dyngs/INEbase/es/operacion.htm?c=Estadistica_C&cid=1254736176807&menu=resultados&secc=1254736195153&idp=1254735976608"
+      },
+      "fetchedAt": "2026-12-23",
+      "confidence": "media",
+      "naturaleza": "derivado",
+      "notes": "Cálculo de la web con los microdatos de la ECV de 2025. Renta disponible total del hogar del año anterior (HY020) entre el divisor de la escala; umbral y mediana, sobre la distribución de personas con esa misma escala; pesos RB050; edad a 31 de diciembre de 2024 (RB081). Con la escala OCDE modificada (HX240) da las tasas que publican el INE y Eurostat. Fichero: https://www.ine.es/ftp/microdatos/ecv/ecv_b2013/datos_2025.zip, descargado el 2026-12-23; huella en data-raw/mt2/LEEME.txt y agregado en data-raw/mt2/ine-ecv-escalas.csv.",
+      "points": [
+        {
+          "period": "2025",
+          "value": 18.89,
+          "notes": "Muestra: 12311 personas de esa edad."
+        }
+      ]
+    },
+    {
+      "id": "riesgo-pobreza-ocde-modificada-60-menos18",
+      "title": "Tasa de riesgo de pobreza, escala OCDE modificada, umbral del 60 % de la mediana, menores de 18 años, España",
+      "unit": "% de la población de esa edad",
+      "source": {
+        "title": "Encuesta de Condiciones de Vida: microdatos de 2025",
+        "publisher": "Instituto Nacional de Estadística (INE)",
+        "url": "https://www.ine.es/dyngs/INEbase/es/operacion.htm?c=Estadistica_C&cid=1254736176807&menu=resultados&secc=1254736195153&idp=1254735976608"
+      },
+      "fetchedAt": "2026-12-23",
+      "confidence": "media",
+      "naturaleza": "derivado",
+      "notes": "Cálculo de la web con los microdatos de la ECV de 2025. Renta disponible total del hogar del año anterior (HY020) entre el divisor de la escala; umbral y mediana, sobre la distribución de personas con esa misma escala; pesos RB050; edad a 31 de diciembre de 2024 (RB081). Con la escala OCDE modificada (HX240) da las tasas que publican el INE y Eurostat. Fichero: https://www.ine.es/ftp/microdatos/ecv/ecv_b2013/datos_2025.zip, descargado el 2026-12-23; huella en data-raw/mt2/LEEME.txt y agregado en data-raw/mt2/ine-ecv-escalas.csv.",
+      "points": [
+        {
+          "period": "2025",
+          "value": 28.43,
+          "notes": "Muestra: 12311 personas de esa edad."
+        }
+      ]
+    },
+    {
+      "id": "mediana-relativa-ocde-modificada-menos18",
+      "title": "Renta mediana respecto a la del conjunto, escala OCDE modificada, menores de 18 años, España",
+      "unit": "% de la renta mediana del conjunto",
+      "source": {
+        "title": "Encuesta de Condiciones de Vida: microdatos de 2025",
+        "publisher": "Instituto Nacional de Estadística (INE)",
+        "url": "https://www.ine.es/dyngs/INEbase/es/operacion.htm?c=Estadistica_C&cid=1254736176807&menu=resultados&secc=1254736195153&idp=1254735976608"
+      },
+      "fetchedAt": "2026-12-23",
+      "confidence": "media",
+      "naturaleza": "derivado",
+      "notes": "Cálculo de la web con los microdatos de la ECV de 2025. Renta disponible total del hogar del año anterior (HY020) entre el divisor de la escala; umbral y mediana, sobre la distribución de personas con esa misma escala; pesos RB050; edad a 31 de diciembre de 2024 (RB081). Con la escala OCDE modificada (HX240) da las tasas que publican el INE y Eurostat. Fichero: https://www.ine.es/ftp/microdatos/ecv/ecv_b2013/datos_2025.zip, descargado el 2026-12-23; huella en data-raw/mt2/LEEME.txt y agregado en data-raw/mt2/ine-ecv-escalas.csv.",
+      "points": [
+        {
+          "period": "2025",
+          "value": 85.4,
+          "notes": "Muestra: 12311 personas de esa edad."
+        }
+      ]
+    },
+    {
+      "id": "riesgo-pobreza-ocde-modificada-50-menos16",
+      "title": "Tasa de riesgo de pobreza, escala OCDE modificada, umbral del 50 % de la mediana, menores de 16 años, España",
+      "unit": "% de la población de esa edad",
+      "source": {
+        "title": "Encuesta de Condiciones de Vida: microdatos de 2025",
+        "publisher": "Instituto Nacional de Estadística (INE)",
+        "url": "https://www.ine.es/dyngs/INEbase/es/operacion.htm?c=Estadistica_C&cid=1254736176807&menu=resultados&secc=1254736195153&idp=1254735976608"
+      },
+      "fetchedAt": "2026-12-23",
+      "confidence": "media",
+      "naturaleza": "derivado",
+      "notes": "Cálculo de la web con los microdatos de la ECV de 2025. Renta disponible total del hogar del año anterior (HY020) entre el divisor de la escala; umbral y mediana, sobre la distribución de personas con esa misma escala; pesos RB050; edad a 31 de diciembre de 2024 (RB081). Con la escala OCDE modificada (HX240) da las tasas que publican el INE y Eurostat. Fichero: https://www.ine.es/ftp/microdatos/ecv/ecv_b2013/datos_2025.zip, descargado el 2026-12-23; huella en data-raw/mt2/LEEME.txt y agregado en data-raw/mt2/ine-ecv-escalas.csv.",
+      "points": [
+        {
+          "period": "2025",
+          "value": 19.09,
+          "notes": "Muestra: 10573 personas de esa edad."
+        }
+      ]
+    },
+    {
+      "id": "riesgo-pobreza-ocde-modificada-60-menos16",
+      "title": "Tasa de riesgo de pobreza, escala OCDE modificada, umbral del 60 % de la mediana, menores de 16 años, España",
+      "unit": "% de la población de esa edad",
+      "source": {
+        "title": "Encuesta de Condiciones de Vida: microdatos de 2025",
+        "publisher": "Instituto Nacional de Estadística (INE)",
+        "url": "https://www.ine.es/dyngs/INEbase/es/operacion.htm?c=Estadistica_C&cid=1254736176807&menu=resultados&secc=1254736195153&idp=1254735976608"
+      },
+      "fetchedAt": "2026-12-23",
+      "confidence": "media",
+      "naturaleza": "derivado",
+      "notes": "Cálculo de la web con los microdatos de la ECV de 2025. Renta disponible total del hogar del año anterior (HY020) entre el divisor de la escala; umbral y mediana, sobre la distribución de personas con esa misma escala; pesos RB050; edad a 31 de diciembre de 2024 (RB081). Con la escala OCDE modificada (HX240) da las tasas que publican el INE y Eurostat. Fichero: https://www.ine.es/ftp/microdatos/ecv/ecv_b2013/datos_2025.zip, descargado el 2026-12-23; huella en data-raw/mt2/LEEME.txt y agregado en data-raw/mt2/ine-ecv-escalas.csv.",
+      "points": [
+        {
+          "period": "2025",
+          "value": 28.46,
+          "notes": "Muestra: 10573 personas de esa edad."
+        }
+      ]
+    },
+    {
+      "id": "mediana-relativa-ocde-modificada-menos16",
+      "title": "Renta mediana respecto a la del conjunto, escala OCDE modificada, menores de 16 años, España",
+      "unit": "% de la renta mediana del conjunto",
+      "source": {
+        "title": "Encuesta de Condiciones de Vida: microdatos de 2025",
+        "publisher": "Instituto Nacional de Estadística (INE)",
+        "url": "https://www.ine.es/dyngs/INEbase/es/operacion.htm?c=Estadistica_C&cid=1254736176807&menu=resultados&secc=1254736195153&idp=1254735976608"
+      },
+      "fetchedAt": "2026-12-23",
+      "confidence": "media",
+      "naturaleza": "derivado",
+      "notes": "Cálculo de la web con los microdatos de la ECV de 2025. Renta disponible total del hogar del año anterior (HY020) entre el divisor de la escala; umbral y mediana, sobre la distribución de personas con esa misma escala; pesos RB050; edad a 31 de diciembre de 2024 (RB081). Con la escala OCDE modificada (HX240) da las tasas que publican el INE y Eurostat. Fichero: https://www.ine.es/ftp/microdatos/ecv/ecv_b2013/datos_2025.zip, descargado el 2026-12-23; huella en data-raw/mt2/LEEME.txt y agregado en data-raw/mt2/ine-ecv-escalas.csv.",
+      "points": [
+        {
+          "period": "2025",
+          "value": 86.22,
+          "notes": "Muestra: 10573 personas de esa edad."
+        }
+      ]
+    },
+    {
+      "id": "riesgo-pobreza-ocde-modificada-50-e16-29",
+      "title": "Tasa de riesgo de pobreza, escala OCDE modificada, umbral del 50 % de la mediana, de 16 a 29 años, España",
+      "unit": "% de la población de esa edad",
+      "source": {
+        "title": "Encuesta de Condiciones de Vida: microdatos de 2025",
+        "publisher": "Instituto Nacional de Estadística (INE)",
+        "url": "https://www.ine.es/dyngs/INEbase/es/operacion.htm?c=Estadistica_C&cid=1254736176807&menu=resultados&secc=1254736195153&idp=1254735976608"
+      },
+      "fetchedAt": "2026-12-23",
+      "confidence": "media",
+      "naturaleza": "derivado",
+      "notes": "Cálculo de la web con los microdatos de la ECV de 2025. Renta disponible total del hogar del año anterior (HY020) entre el divisor de la escala; umbral y mediana, sobre la distribución de personas con esa misma escala; pesos RB050; edad a 31 de diciembre de 2024 (RB081). Con la escala OCDE modificada (HX240) da las tasas que publican el INE y Eurostat. Fichero: https://www.ine.es/ftp/microdatos/ecv/ecv_b2013/datos_2025.zip, descargado el 2026-12-23; huella en data-raw/mt2/LEEME.txt y agregado en data-raw/mt2/ine-ecv-escalas.csv.",
+      "points": [
+        {
+          "period": "2025",
+          "value": 13.32,
+          "notes": "Muestra: 9885 personas de esa edad."
+        }
+      ]
+    },
+    {
+      "id": "riesgo-pobreza-ocde-modificada-60-e16-29",
+      "title": "Tasa de riesgo de pobreza, escala OCDE modificada, umbral del 60 % de la mediana, de 16 a 29 años, España",
+      "unit": "% de la población de esa edad",
+      "source": {
+        "title": "Encuesta de Condiciones de Vida: microdatos de 2025",
+        "publisher": "Instituto Nacional de Estadística (INE)",
+        "url": "https://www.ine.es/dyngs/INEbase/es/operacion.htm?c=Estadistica_C&cid=1254736176807&menu=resultados&secc=1254736195153&idp=1254735976608"
+      },
+      "fetchedAt": "2026-12-23",
+      "confidence": "media",
+      "naturaleza": "derivado",
+      "notes": "Cálculo de la web con los microdatos de la ECV de 2025. Renta disponible total del hogar del año anterior (HY020) entre el divisor de la escala; umbral y mediana, sobre la distribución de personas con esa misma escala; pesos RB050; edad a 31 de diciembre de 2024 (RB081). Con la escala OCDE modificada (HX240) da las tasas que publican el INE y Eurostat. Fichero: https://www.ine.es/ftp/microdatos/ecv/ecv_b2013/datos_2025.zip, descargado el 2026-12-23; huella en data-raw/mt2/LEEME.txt y agregado en data-raw/mt2/ine-ecv-escalas.csv.",
+      "points": [
+        {
+          "period": "2025",
+          "value": 20.86,
+          "notes": "Muestra: 9885 personas de esa edad."
+        }
+      ]
+    },
+    {
+      "id": "mediana-relativa-ocde-modificada-e16-29",
+      "title": "Renta mediana respecto a la del conjunto, escala OCDE modificada, de 16 a 29 años, España",
+      "unit": "% de la renta mediana del conjunto",
+      "source": {
+        "title": "Encuesta de Condiciones de Vida: microdatos de 2025",
+        "publisher": "Instituto Nacional de Estadística (INE)",
+        "url": "https://www.ine.es/dyngs/INEbase/es/operacion.htm?c=Estadistica_C&cid=1254736176807&menu=resultados&secc=1254736195153&idp=1254735976608"
+      },
+      "fetchedAt": "2026-12-23",
+      "confidence": "media",
+      "naturaleza": "derivado",
+      "notes": "Cálculo de la web con los microdatos de la ECV de 2025. Renta disponible total del hogar del año anterior (HY020) entre el divisor de la escala; umbral y mediana, sobre la distribución de personas con esa misma escala; pesos RB050; edad a 31 de diciembre de 2024 (RB081). Con la escala OCDE modificada (HX240) da las tasas que publican el INE y Eurostat. Fichero: https://www.ine.es/ftp/microdatos/ecv/ecv_b2013/datos_2025.zip, descargado el 2026-12-23; huella en data-raw/mt2/LEEME.txt y agregado en data-raw/mt2/ine-ecv-escalas.csv.",
+      "points": [
+        {
+          "period": "2025",
+          "value": 95.55,
+          "notes": "Muestra: 9885 personas de esa edad."
+        }
+      ]
+    },
+    {
+      "id": "riesgo-pobreza-ocde-modificada-50-e30-44",
+      "title": "Tasa de riesgo de pobreza, escala OCDE modificada, umbral del 50 % de la mediana, de 30 a 44 años, España",
+      "unit": "% de la población de esa edad",
+      "source": {
+        "title": "Encuesta de Condiciones de Vida: microdatos de 2025",
+        "publisher": "Instituto Nacional de Estadística (INE)",
+        "url": "https://www.ine.es/dyngs/INEbase/es/operacion.htm?c=Estadistica_C&cid=1254736176807&menu=resultados&secc=1254736195153&idp=1254735976608"
+      },
+      "fetchedAt": "2026-12-23",
+      "confidence": "media",
+      "naturaleza": "derivado",
+      "notes": "Cálculo de la web con los microdatos de la ECV de 2025. Renta disponible total del hogar del año anterior (HY020) entre el divisor de la escala; umbral y mediana, sobre la distribución de personas con esa misma escala; pesos RB050; edad a 31 de diciembre de 2024 (RB081). Con la escala OCDE modificada (HX240) da las tasas que publican el INE y Eurostat. Fichero: https://www.ine.es/ftp/microdatos/ecv/ecv_b2013/datos_2025.zip, descargado el 2026-12-23; huella en data-raw/mt2/LEEME.txt y agregado en data-raw/mt2/ine-ecv-escalas.csv.",
+      "points": [
+        {
+          "period": "2025",
+          "value": 11.9,
+          "notes": "Muestra: 11895 personas de esa edad."
+        }
+      ]
+    },
+    {
+      "id": "riesgo-pobreza-ocde-modificada-60-e30-44",
+      "title": "Tasa de riesgo de pobreza, escala OCDE modificada, umbral del 60 % de la mediana, de 30 a 44 años, España",
+      "unit": "% de la población de esa edad",
+      "source": {
+        "title": "Encuesta de Condiciones de Vida: microdatos de 2025",
+        "publisher": "Instituto Nacional de Estadística (INE)",
+        "url": "https://www.ine.es/dyngs/INEbase/es/operacion.htm?c=Estadistica_C&cid=1254736176807&menu=resultados&secc=1254736195153&idp=1254735976608"
+      },
+      "fetchedAt": "2026-12-23",
+      "confidence": "media",
+      "naturaleza": "derivado",
+      "notes": "Cálculo de la web con los microdatos de la ECV de 2025. Renta disponible total del hogar del año anterior (HY020) entre el divisor de la escala; umbral y mediana, sobre la distribución de personas con esa misma escala; pesos RB050; edad a 31 de diciembre de 2024 (RB081). Con la escala OCDE modificada (HX240) da las tasas que publican el INE y Eurostat. Fichero: https://www.ine.es/ftp/microdatos/ecv/ecv_b2013/datos_2025.zip, descargado el 2026-12-23; huella en data-raw/mt2/LEEME.txt y agregado en data-raw/mt2/ine-ecv-escalas.csv.",
+      "points": [
+        {
+          "period": "2025",
+          "value": 18.61,
+          "notes": "Muestra: 11895 personas de esa edad."
+        }
+      ]
+    },
+    {
+      "id": "mediana-relativa-ocde-modificada-e30-44",
+      "title": "Renta mediana respecto a la del conjunto, escala OCDE modificada, de 30 a 44 años, España",
+      "unit": "% de la renta mediana del conjunto",
+      "source": {
+        "title": "Encuesta de Condiciones de Vida: microdatos de 2025",
+        "publisher": "Instituto Nacional de Estadística (INE)",
+        "url": "https://www.ine.es/dyngs/INEbase/es/operacion.htm?c=Estadistica_C&cid=1254736176807&menu=resultados&secc=1254736195153&idp=1254735976608"
+      },
+      "fetchedAt": "2026-12-23",
+      "confidence": "media",
+      "naturaleza": "derivado",
+      "notes": "Cálculo de la web con los microdatos de la ECV de 2025. Renta disponible total del hogar del año anterior (HY020) entre el divisor de la escala; umbral y mediana, sobre la distribución de personas con esa misma escala; pesos RB050; edad a 31 de diciembre de 2024 (RB081). Con la escala OCDE modificada (HX240) da las tasas que publican el INE y Eurostat. Fichero: https://www.ine.es/ftp/microdatos/ecv/ecv_b2013/datos_2025.zip, descargado el 2026-12-23; huella en data-raw/mt2/LEEME.txt y agregado en data-raw/mt2/ine-ecv-escalas.csv.",
+      "points": [
+        {
+          "period": "2025",
+          "value": 101.56,
+          "notes": "Muestra: 11895 personas de esa edad."
+        }
+      ]
+    },
+    {
+      "id": "riesgo-pobreza-ocde-modificada-50-e45-64",
+      "title": "Tasa de riesgo de pobreza, escala OCDE modificada, umbral del 50 % de la mediana, de 45 a 64 años, España",
+      "unit": "% de la población de esa edad",
+      "source": {
+        "title": "Encuesta de Condiciones de Vida: microdatos de 2025",
+        "publisher": "Instituto Nacional de Estadística (INE)",
+        "url": "https://www.ine.es/dyngs/INEbase/es/operacion.htm?c=Estadistica_C&cid=1254736176807&menu=resultados&secc=1254736195153&idp=1254735976608"
+      },
+      "fetchedAt": "2026-12-23",
+      "confidence": "media",
+      "naturaleza": "derivado",
+      "notes": "Cálculo de la web con los microdatos de la ECV de 2025. Renta disponible total del hogar del año anterior (HY020) entre el divisor de la escala; umbral y mediana, sobre la distribución de personas con esa misma escala; pesos RB050; edad a 31 de diciembre de 2024 (RB081). Con la escala OCDE modificada (HX240) da las tasas que publican el INE y Eurostat. Fichero: https://www.ine.es/ftp/microdatos/ecv/ecv_b2013/datos_2025.zip, descargado el 2026-12-23; huella en data-raw/mt2/LEEME.txt y agregado en data-raw/mt2/ine-ecv-escalas.csv.",
+      "points": [
+        {
+          "period": "2025",
+          "value": 11.85,
+          "notes": "Muestra: 24107 personas de esa edad."
+        }
+      ]
+    },
+    {
+      "id": "riesgo-pobreza-ocde-modificada-60-e45-64",
+      "title": "Tasa de riesgo de pobreza, escala OCDE modificada, umbral del 60 % de la mediana, de 45 a 64 años, España",
+      "unit": "% de la población de esa edad",
+      "source": {
+        "title": "Encuesta de Condiciones de Vida: microdatos de 2025",
+        "publisher": "Instituto Nacional de Estadística (INE)",
+        "url": "https://www.ine.es/dyngs/INEbase/es/operacion.htm?c=Estadistica_C&cid=1254736176807&menu=resultados&secc=1254736195153&idp=1254735976608"
+      },
+      "fetchedAt": "2026-12-23",
+      "confidence": "media",
+      "naturaleza": "derivado",
+      "notes": "Cálculo de la web con los microdatos de la ECV de 2025. Renta disponible total del hogar del año anterior (HY020) entre el divisor de la escala; umbral y mediana, sobre la distribución de personas con esa misma escala; pesos RB050; edad a 31 de diciembre de 2024 (RB081). Con la escala OCDE modificada (HX240) da las tasas que publican el INE y Eurostat. Fichero: https://www.ine.es/ftp/microdatos/ecv/ecv_b2013/datos_2025.zip, descargado el 2026-12-23; huella en data-raw/mt2/LEEME.txt y agregado en data-raw/mt2/ine-ecv-escalas.csv.",
+      "points": [
+        {
+          "period": "2025",
+          "value": 17.29,
+          "notes": "Muestra: 24107 personas de esa edad."
+        }
+      ]
+    },
+    {
+      "id": "mediana-relativa-ocde-modificada-e45-64",
+      "title": "Renta mediana respecto a la del conjunto, escala OCDE modificada, de 45 a 64 años, España",
+      "unit": "% de la renta mediana del conjunto",
+      "source": {
+        "title": "Encuesta de Condiciones de Vida: microdatos de 2025",
+        "publisher": "Instituto Nacional de Estadística (INE)",
+        "url": "https://www.ine.es/dyngs/INEbase/es/operacion.htm?c=Estadistica_C&cid=1254736176807&menu=resultados&secc=1254736195153&idp=1254735976608"
+      },
+      "fetchedAt": "2026-12-23",
+      "confidence": "media",
+      "naturaleza": "derivado",
+      "notes": "Cálculo de la web con los microdatos de la ECV de 2025. Renta disponible total del hogar del año anterior (HY020) entre el divisor de la escala; umbral y mediana, sobre la distribución de personas con esa misma escala; pesos RB050; edad a 31 de diciembre de 2024 (RB081). Con la escala OCDE modificada (HX240) da las tasas que publican el INE y Eurostat. Fichero: https://www.ine.es/ftp/microdatos/ecv/ecv_b2013/datos_2025.zip, descargado el 2026-12-23; huella en data-raw/mt2/LEEME.txt y agregado en data-raw/mt2/ine-ecv-escalas.csv.",
+      "points": [
+        {
+          "period": "2025",
+          "value": 104.85,
+          "notes": "Muestra: 24107 personas de esa edad."
+        }
+      ]
+    },
+    {
+      "id": "riesgo-pobreza-ocde-modificada-50-ge65",
+      "title": "Tasa de riesgo de pobreza, escala OCDE modificada, umbral del 50 % de la mediana, 65 y más años, España",
+      "unit": "% de la población de esa edad",
+      "source": {
+        "title": "Encuesta de Condiciones de Vida: microdatos de 2025",
+        "publisher": "Instituto Nacional de Estadística (INE)",
+        "url": "https://www.ine.es/dyngs/INEbase/es/operacion.htm?c=Estadistica_C&cid=1254736176807&menu=resultados&secc=1254736195153&idp=1254735976608"
+      },
+      "fetchedAt": "2026-12-23",
+      "confidence": "media",
+      "naturaleza": "derivado",
+      "notes": "Cálculo de la web con los microdatos de la ECV de 2025. Renta disponible total del hogar del año anterior (HY020) entre el divisor de la escala; umbral y mediana, sobre la distribución de personas con esa misma escala; pesos RB050; edad a 31 de diciembre de 2024 (RB081). Con la escala OCDE modificada (HX240) da las tasas que publican el INE y Eurostat. Fichero: https://www.ine.es/ftp/microdatos/ecv/ecv_b2013/datos_2025.zip, descargado el 2026-12-23; huella en data-raw/mt2/LEEME.txt y agregado en data-raw/mt2/ine-ecv-escalas.csv.",
+      "points": [
+        {
+          "period": "2025",
+          "value": 9.46,
+          "notes": "Muestra: 14938 personas de esa edad."
+        }
+      ]
+    },
+    {
+      "id": "riesgo-pobreza-ocde-modificada-60-ge65",
+      "title": "Tasa de riesgo de pobreza, escala OCDE modificada, umbral del 60 % de la mediana, 65 y más años, España",
+      "unit": "% de la población de esa edad",
+      "source": {
+        "title": "Encuesta de Condiciones de Vida: microdatos de 2025",
+        "publisher": "Instituto Nacional de Estadística (INE)",
+        "url": "https://www.ine.es/dyngs/INEbase/es/operacion.htm?c=Estadistica_C&cid=1254736176807&menu=resultados&secc=1254736195153&idp=1254735976608"
+      },
+      "fetchedAt": "2026-12-23",
+      "confidence": "media",
+      "naturaleza": "derivado",
+      "notes": "Cálculo de la web con los microdatos de la ECV de 2025. Renta disponible total del hogar del año anterior (HY020) entre el divisor de la escala; umbral y mediana, sobre la distribución de personas con esa misma escala; pesos RB050; edad a 31 de diciembre de 2024 (RB081). Con la escala OCDE modificada (HX240) da las tasas que publican el INE y Eurostat. Fichero: https://www.ine.es/ftp/microdatos/ecv/ecv_b2013/datos_2025.zip, descargado el 2026-12-23; huella en data-raw/mt2/LEEME.txt y agregado en data-raw/mt2/ine-ecv-escalas.csv.",
+      "points": [
+        {
+          "period": "2025",
+          "value": 16.39,
+          "notes": "Muestra: 14938 personas de esa edad."
+        }
+      ]
+    },
+    {
+      "id": "mediana-relativa-ocde-modificada-ge65",
+      "title": "Renta mediana respecto a la del conjunto, escala OCDE modificada, 65 y más años, España",
+      "unit": "% de la renta mediana del conjunto",
+      "source": {
+        "title": "Encuesta de Condiciones de Vida: microdatos de 2025",
+        "publisher": "Instituto Nacional de Estadística (INE)",
+        "url": "https://www.ine.es/dyngs/INEbase/es/operacion.htm?c=Estadistica_C&cid=1254736176807&menu=resultados&secc=1254736195153&idp=1254735976608"
+      },
+      "fetchedAt": "2026-12-23",
+      "confidence": "media",
+      "naturaleza": "derivado",
+      "notes": "Cálculo de la web con los microdatos de la ECV de 2025. Renta disponible total del hogar del año anterior (HY020) entre el divisor de la escala; umbral y mediana, sobre la distribución de personas con esa misma escala; pesos RB050; edad a 31 de diciembre de 2024 (RB081). Con la escala OCDE modificada (HX240) da las tasas que publican el INE y Eurostat. Fichero: https://www.ine.es/ftp/microdatos/ecv/ecv_b2013/datos_2025.zip, descargado el 2026-12-23; huella en data-raw/mt2/LEEME.txt y agregado en data-raw/mt2/ine-ecv-escalas.csv.",
+      "points": [
+        {
+          "period": "2025",
+          "value": 105.11,
+          "notes": "Muestra: 14938 personas de esa edad."
+        }
+      ]
+    },
+    {
+      "id": "riesgo-pobreza-ocde-modificada-50-e65-74",
+      "title": "Tasa de riesgo de pobreza, escala OCDE modificada, umbral del 50 % de la mediana, de 65 a 74 años, España",
+      "unit": "% de la población de esa edad",
+      "source": {
+        "title": "Encuesta de Condiciones de Vida: microdatos de 2025",
+        "publisher": "Instituto Nacional de Estadística (INE)",
+        "url": "https://www.ine.es/dyngs/INEbase/es/operacion.htm?c=Estadistica_C&cid=1254736176807&menu=resultados&secc=1254736195153&idp=1254735976608"
+      },
+      "fetchedAt": "2026-12-23",
+      "confidence": "media",
+      "naturaleza": "derivado",
+      "notes": "Cálculo de la web con los microdatos de la ECV de 2025. Renta disponible total del hogar del año anterior (HY020) entre el divisor de la escala; umbral y mediana, sobre la distribución de personas con esa misma escala; pesos RB050; edad a 31 de diciembre de 2024 (RB081). Con la escala OCDE modificada (HX240) da las tasas que publican el INE y Eurostat. Fichero: https://www.ine.es/ftp/microdatos/ecv/ecv_b2013/datos_2025.zip, descargado el 2026-12-23; huella en data-raw/mt2/LEEME.txt y agregado en data-raw/mt2/ine-ecv-escalas.csv.",
+      "points": [
+        {
+          "period": "2025",
+          "value": 8.93,
+          "notes": "Muestra: 8338 personas de esa edad."
+        }
+      ]
+    },
+    {
+      "id": "riesgo-pobreza-ocde-modificada-60-e65-74",
+      "title": "Tasa de riesgo de pobreza, escala OCDE modificada, umbral del 60 % de la mediana, de 65 a 74 años, España",
+      "unit": "% de la población de esa edad",
+      "source": {
+        "title": "Encuesta de Condiciones de Vida: microdatos de 2025",
+        "publisher": "Instituto Nacional de Estadística (INE)",
+        "url": "https://www.ine.es/dyngs/INEbase/es/operacion.htm?c=Estadistica_C&cid=1254736176807&menu=resultados&secc=1254736195153&idp=1254735976608"
+      },
+      "fetchedAt": "2026-12-23",
+      "confidence": "media",
+      "naturaleza": "derivado",
+      "notes": "Cálculo de la web con los microdatos de la ECV de 2025. Renta disponible total del hogar del año anterior (HY020) entre el divisor de la escala; umbral y mediana, sobre la distribución de personas con esa misma escala; pesos RB050; edad a 31 de diciembre de 2024 (RB081). Con la escala OCDE modificada (HX240) da las tasas que publican el INE y Eurostat. Fichero: https://www.ine.es/ftp/microdatos/ecv/ecv_b2013/datos_2025.zip, descargado el 2026-12-23; huella en data-raw/mt2/LEEME.txt y agregado en data-raw/mt2/ine-ecv-escalas.csv.",
+      "points": [
+        {
+          "period": "2025",
+          "value": 13.49,
+          "notes": "Muestra: 8338 personas de esa edad."
+        }
+      ]
+    },
+    {
+      "id": "mediana-relativa-ocde-modificada-e65-74",
+      "title": "Renta mediana respecto a la del conjunto, escala OCDE modificada, de 65 a 74 años, España",
+      "unit": "% de la renta mediana del conjunto",
+      "source": {
+        "title": "Encuesta de Condiciones de Vida: microdatos de 2025",
+        "publisher": "Instituto Nacional de Estadística (INE)",
+        "url": "https://www.ine.es/dyngs/INEbase/es/operacion.htm?c=Estadistica_C&cid=1254736176807&menu=resultados&secc=1254736195153&idp=1254735976608"
+      },
+      "fetchedAt": "2026-12-23",
+      "confidence": "media",
+      "naturaleza": "derivado",
+      "notes": "Cálculo de la web con los microdatos de la ECV de 2025. Renta disponible total del hogar del año anterior (HY020) entre el divisor de la escala; umbral y mediana, sobre la distribución de personas con esa misma escala; pesos RB050; edad a 31 de diciembre de 2024 (RB081). Con la escala OCDE modificada (HX240) da las tasas que publican el INE y Eurostat. Fichero: https://www.ine.es/ftp/microdatos/ecv/ecv_b2013/datos_2025.zip, descargado el 2026-12-23; huella en data-raw/mt2/LEEME.txt y agregado en data-raw/mt2/ine-ecv-escalas.csv.",
+      "points": [
+        {
+          "period": "2025",
+          "value": 114.41,
+          "notes": "Muestra: 8338 personas de esa edad."
+        }
+      ]
+    },
+    {
+      "id": "riesgo-pobreza-ocde-modificada-50-ge75",
+      "title": "Tasa de riesgo de pobreza, escala OCDE modificada, umbral del 50 % de la mediana, 75 y más años, España",
+      "unit": "% de la población de esa edad",
+      "source": {
+        "title": "Encuesta de Condiciones de Vida: microdatos de 2025",
+        "publisher": "Instituto Nacional de Estadística (INE)",
+        "url": "https://www.ine.es/dyngs/INEbase/es/operacion.htm?c=Estadistica_C&cid=1254736176807&menu=resultados&secc=1254736195153&idp=1254735976608"
+      },
+      "fetchedAt": "2026-12-23",
+      "confidence": "media",
+      "naturaleza": "derivado",
+      "notes": "Cálculo de la web con los microdatos de la ECV de 2025. Renta disponible total del hogar del año anterior (HY020) entre el divisor de la escala; umbral y mediana, sobre la distribución de personas con esa misma escala; pesos RB050; edad a 31 de diciembre de 2024 (RB081). Con la escala OCDE modificada (HX240) da las tasas que publican el INE y Eurostat. Fichero: https://www.ine.es/ftp/microdatos/ecv/ecv_b2013/datos_2025.zip, descargado el 2026-12-23; huella en data-raw/mt2/LEEME.txt y agregado en data-raw/mt2/ine-ecv-escalas.csv.",
+      "points": [
+        {
+          "period": "2025",
+          "value": 10.01,
+          "notes": "Muestra: 6600 personas de esa edad."
+        }
+      ]
+    },
+    {
+      "id": "riesgo-pobreza-ocde-modificada-60-ge75",
+      "title": "Tasa de riesgo de pobreza, escala OCDE modificada, umbral del 60 % de la mediana, 75 y más años, España",
+      "unit": "% de la población de esa edad",
+      "source": {
+        "title": "Encuesta de Condiciones de Vida: microdatos de 2025",
+        "publisher": "Instituto Nacional de Estadística (INE)",
+        "url": "https://www.ine.es/dyngs/INEbase/es/operacion.htm?c=Estadistica_C&cid=1254736176807&menu=resultados&secc=1254736195153&idp=1254735976608"
+      },
+      "fetchedAt": "2026-12-23",
+      "confidence": "media",
+      "naturaleza": "derivado",
+      "notes": "Cálculo de la web con los microdatos de la ECV de 2025. Renta disponible total del hogar del año anterior (HY020) entre el divisor de la escala; umbral y mediana, sobre la distribución de personas con esa misma escala; pesos RB050; edad a 31 de diciembre de 2024 (RB081). Con la escala OCDE modificada (HX240) da las tasas que publican el INE y Eurostat. Fichero: https://www.ine.es/ftp/microdatos/ecv/ecv_b2013/datos_2025.zip, descargado el 2026-12-23; huella en data-raw/mt2/LEEME.txt y agregado en data-raw/mt2/ine-ecv-escalas.csv.",
+      "points": [
+        {
+          "period": "2025",
+          "value": 19.4,
+          "notes": "Muestra: 6600 personas de esa edad."
+        }
+      ]
+    },
+    {
+      "id": "mediana-relativa-ocde-modificada-ge75",
+      "title": "Renta mediana respecto a la del conjunto, escala OCDE modificada, 75 y más años, España",
+      "unit": "% de la renta mediana del conjunto",
+      "source": {
+        "title": "Encuesta de Condiciones de Vida: microdatos de 2025",
+        "publisher": "Instituto Nacional de Estadística (INE)",
+        "url": "https://www.ine.es/dyngs/INEbase/es/operacion.htm?c=Estadistica_C&cid=1254736176807&menu=resultados&secc=1254736195153&idp=1254735976608"
+      },
+      "fetchedAt": "2026-12-23",
+      "confidence": "media",
+      "naturaleza": "derivado",
+      "notes": "Cálculo de la web con los microdatos de la ECV de 2025. Renta disponible total del hogar del año anterior (HY020) entre el divisor de la escala; umbral y mediana, sobre la distribución de personas con esa misma escala; pesos RB050; edad a 31 de diciembre de 2024 (RB081). Con la escala OCDE modificada (HX240) da las tasas que publican el INE y Eurostat. Fichero: https://www.ine.es/ftp/microdatos/ecv/ecv_b2013/datos_2025.zip, descargado el 2026-12-23; huella en data-raw/mt2/LEEME.txt y agregado en data-raw/mt2/ine-ecv-escalas.csv.",
+      "points": [
+        {
+          "period": "2025",
+          "value": 95.65,
+          "notes": "Muestra: 6600 personas de esa edad."
+        }
+      ]
+    },
+    {
+      "id": "riesgo-pobreza-raiz-50-total",
+      "title": "Tasa de riesgo de pobreza, raíz cuadrada del tamaño del hogar, umbral del 50 % de la mediana, todas las edades, España",
+      "unit": "% de la población de esa edad",
+      "source": {
+        "title": "Encuesta de Condiciones de Vida: microdatos de 2025",
+        "publisher": "Instituto Nacional de Estadística (INE)",
+        "url": "https://www.ine.es/dyngs/INEbase/es/operacion.htm?c=Estadistica_C&cid=1254736176807&menu=resultados&secc=1254736195153&idp=1254735976608"
+      },
+      "fetchedAt": "2026-12-23",
+      "confidence": "media",
+      "naturaleza": "derivado",
+      "notes": "Cálculo de la web con los microdatos de la ECV de 2025. Renta disponible total del hogar del año anterior (HY020) entre el divisor de la escala; umbral y mediana, sobre la distribución de personas con esa misma escala; pesos RB050; edad a 31 de diciembre de 2024 (RB081). Con la escala OCDE modificada (HX240) da las tasas que publican el INE y Eurostat. Fichero: https://www.ine.es/ftp/microdatos/ecv/ecv_b2013/datos_2025.zip, descargado el 2026-12-23; huella en data-raw/mt2/LEEME.txt y agregado en data-raw/mt2/ine-ecv-escalas.csv.",
+      "points": [
+        {
+          "period": "2025",
+          "value": 13.45,
+          "notes": "Muestra: 71398 personas de esa edad."
+        }
+      ]
+    },
+    {
+      "id": "riesgo-pobreza-raiz-60-total",
+      "title": "Tasa de riesgo de pobreza, raíz cuadrada del tamaño del hogar, umbral del 60 % de la mediana, todas las edades, España",
+      "unit": "% de la población de esa edad",
+      "source": {
+        "title": "Encuesta de Condiciones de Vida: microdatos de 2025",
+        "publisher": "Instituto Nacional de Estadística (INE)",
+        "url": "https://www.ine.es/dyngs/INEbase/es/operacion.htm?c=Estadistica_C&cid=1254736176807&menu=resultados&secc=1254736195153&idp=1254735976608"
+      },
+      "fetchedAt": "2026-12-23",
+      "confidence": "media",
+      "naturaleza": "derivado",
+      "notes": "Cálculo de la web con los microdatos de la ECV de 2025. Renta disponible total del hogar del año anterior (HY020) entre el divisor de la escala; umbral y mediana, sobre la distribución de personas con esa misma escala; pesos RB050; edad a 31 de diciembre de 2024 (RB081). Con la escala OCDE modificada (HX240) da las tasas que publican el INE y Eurostat. Fichero: https://www.ine.es/ftp/microdatos/ecv/ecv_b2013/datos_2025.zip, descargado el 2026-12-23; huella en data-raw/mt2/LEEME.txt y agregado en data-raw/mt2/ine-ecv-escalas.csv.",
+      "points": [
+        {
+          "period": "2025",
+          "value": 19.79,
+          "notes": "Muestra: 71398 personas de esa edad."
+        }
+      ]
+    },
+    {
+      "id": "riesgo-pobreza-raiz-50-menos18",
+      "title": "Tasa de riesgo de pobreza, raíz cuadrada del tamaño del hogar, umbral del 50 % de la mediana, menores de 18 años, España",
+      "unit": "% de la población de esa edad",
+      "source": {
+        "title": "Encuesta de Condiciones de Vida: microdatos de 2025",
+        "publisher": "Instituto Nacional de Estadística (INE)",
+        "url": "https://www.ine.es/dyngs/INEbase/es/operacion.htm?c=Estadistica_C&cid=1254736176807&menu=resultados&secc=1254736195153&idp=1254735976608"
+      },
+      "fetchedAt": "2026-12-23",
+      "confidence": "media",
+      "naturaleza": "derivado",
+      "notes": "Cálculo de la web con los microdatos de la ECV de 2025. Renta disponible total del hogar del año anterior (HY020) entre el divisor de la escala; umbral y mediana, sobre la distribución de personas con esa misma escala; pesos RB050; edad a 31 de diciembre de 2024 (RB081). Con la escala OCDE modificada (HX240) da las tasas que publican el INE y Eurostat. Fichero: https://www.ine.es/ftp/microdatos/ecv/ecv_b2013/datos_2025.zip, descargado el 2026-12-23; huella en data-raw/mt2/LEEME.txt y agregado en data-raw/mt2/ine-ecv-escalas.csv.",
+      "points": [
+        {
+          "period": "2025",
+          "value": 19.49,
+          "notes": "Muestra: 12311 personas de esa edad."
+        }
+      ]
+    },
+    {
+      "id": "riesgo-pobreza-raiz-60-menos18",
+      "title": "Tasa de riesgo de pobreza, raíz cuadrada del tamaño del hogar, umbral del 60 % de la mediana, menores de 18 años, España",
+      "unit": "% de la población de esa edad",
+      "source": {
+        "title": "Encuesta de Condiciones de Vida: microdatos de 2025",
+        "publisher": "Instituto Nacional de Estadística (INE)",
+        "url": "https://www.ine.es/dyngs/INEbase/es/operacion.htm?c=Estadistica_C&cid=1254736176807&menu=resultados&secc=1254736195153&idp=1254735976608"
+      },
+      "fetchedAt": "2026-12-23",
+      "confidence": "media",
+      "naturaleza": "derivado",
+      "notes": "Cálculo de la web con los microdatos de la ECV de 2025. Renta disponible total del hogar del año anterior (HY020) entre el divisor de la escala; umbral y mediana, sobre la distribución de personas con esa misma escala; pesos RB050; edad a 31 de diciembre de 2024 (RB081). Con la escala OCDE modificada (HX240) da las tasas que publican el INE y Eurostat. Fichero: https://www.ine.es/ftp/microdatos/ecv/ecv_b2013/datos_2025.zip, descargado el 2026-12-23; huella en data-raw/mt2/LEEME.txt y agregado en data-raw/mt2/ine-ecv-escalas.csv.",
+      "points": [
+        {
+          "period": "2025",
+          "value": 27.92,
+          "notes": "Muestra: 12311 personas de esa edad."
+        }
+      ]
+    },
+    {
+      "id": "mediana-relativa-raiz-menos18",
+      "title": "Renta mediana respecto a la del conjunto, raíz cuadrada del tamaño del hogar, menores de 18 años, España",
+      "unit": "% de la renta mediana del conjunto",
+      "source": {
+        "title": "Encuesta de Condiciones de Vida: microdatos de 2025",
+        "publisher": "Instituto Nacional de Estadística (INE)",
+        "url": "https://www.ine.es/dyngs/INEbase/es/operacion.htm?c=Estadistica_C&cid=1254736176807&menu=resultados&secc=1254736195153&idp=1254735976608"
+      },
+      "fetchedAt": "2026-12-23",
+      "confidence": "media",
+      "naturaleza": "derivado",
+      "notes": "Cálculo de la web con los microdatos de la ECV de 2025. Renta disponible total del hogar del año anterior (HY020) entre el divisor de la escala; umbral y mediana, sobre la distribución de personas con esa misma escala; pesos RB050; edad a 31 de diciembre de 2024 (RB081). Con la escala OCDE modificada (HX240) da las tasas que publican el INE y Eurostat. Fichero: https://www.ine.es/ftp/microdatos/ecv/ecv_b2013/datos_2025.zip, descargado el 2026-12-23; huella en data-raw/mt2/LEEME.txt y agregado en data-raw/mt2/ine-ecv-escalas.csv.",
+      "points": [
+        {
+          "period": "2025",
+          "value": 84.94,
+          "notes": "Muestra: 12311 personas de esa edad."
+        }
+      ]
+    },
+    {
+      "id": "riesgo-pobreza-raiz-50-menos16",
+      "title": "Tasa de riesgo de pobreza, raíz cuadrada del tamaño del hogar, umbral del 50 % de la mediana, menores de 16 años, España",
+      "unit": "% de la población de esa edad",
+      "source": {
+        "title": "Encuesta de Condiciones de Vida: microdatos de 2025",
+        "publisher": "Instituto Nacional de Estadística (INE)",
+        "url": "https://www.ine.es/dyngs/INEbase/es/operacion.htm?c=Estadistica_C&cid=1254736176807&menu=resultados&secc=1254736195153&idp=1254735976608"
+      },
+      "fetchedAt": "2026-12-23",
+      "confidence": "media",
+      "naturaleza": "derivado",
+      "notes": "Cálculo de la web con los microdatos de la ECV de 2025. Renta disponible total del hogar del año anterior (HY020) entre el divisor de la escala; umbral y mediana, sobre la distribución de personas con esa misma escala; pesos RB050; edad a 31 de diciembre de 2024 (RB081). Con la escala OCDE modificada (HX240) da las tasas que publican el INE y Eurostat. Fichero: https://www.ine.es/ftp/microdatos/ecv/ecv_b2013/datos_2025.zip, descargado el 2026-12-23; huella en data-raw/mt2/LEEME.txt y agregado en data-raw/mt2/ine-ecv-escalas.csv.",
+      "points": [
+        {
+          "period": "2025",
+          "value": 20.1,
+          "notes": "Muestra: 10573 personas de esa edad."
+        }
+      ]
+    },
+    {
+      "id": "riesgo-pobreza-raiz-60-menos16",
+      "title": "Tasa de riesgo de pobreza, raíz cuadrada del tamaño del hogar, umbral del 60 % de la mediana, menores de 16 años, España",
+      "unit": "% de la población de esa edad",
+      "source": {
+        "title": "Encuesta de Condiciones de Vida: microdatos de 2025",
+        "publisher": "Instituto Nacional de Estadística (INE)",
+        "url": "https://www.ine.es/dyngs/INEbase/es/operacion.htm?c=Estadistica_C&cid=1254736176807&menu=resultados&secc=1254736195153&idp=1254735976608"
+      },
+      "fetchedAt": "2026-12-23",
+      "confidence": "media",
+      "naturaleza": "derivado",
+      "notes": "Cálculo de la web con los microdatos de la ECV de 2025. Renta disponible total del hogar del año anterior (HY020) entre el divisor de la escala; umbral y mediana, sobre la distribución de personas con esa misma escala; pesos RB050; edad a 31 de diciembre de 2024 (RB081). Con la escala OCDE modificada (HX240) da las tasas que publican el INE y Eurostat. Fichero: https://www.ine.es/ftp/microdatos/ecv/ecv_b2013/datos_2025.zip, descargado el 2026-12-23; huella en data-raw/mt2/LEEME.txt y agregado en data-raw/mt2/ine-ecv-escalas.csv.",
+      "points": [
+        {
+          "period": "2025",
+          "value": 28.75,
+          "notes": "Muestra: 10573 personas de esa edad."
+        }
+      ]
+    },
+    {
+      "id": "mediana-relativa-raiz-menos16",
+      "title": "Renta mediana respecto a la del conjunto, raíz cuadrada del tamaño del hogar, menores de 16 años, España",
+      "unit": "% de la renta mediana del conjunto",
+      "source": {
+        "title": "Encuesta de Condiciones de Vida: microdatos de 2025",
+        "publisher": "Instituto Nacional de Estadística (INE)",
+        "url": "https://www.ine.es/dyngs/INEbase/es/operacion.htm?c=Estadistica_C&cid=1254736176807&menu=resultados&secc=1254736195153&idp=1254735976608"
+      },
+      "fetchedAt": "2026-12-23",
+      "confidence": "media",
+      "naturaleza": "derivado",
+      "notes": "Cálculo de la web con los microdatos de la ECV de 2025. Renta disponible total del hogar del año anterior (HY020) entre el divisor de la escala; umbral y mediana, sobre la distribución de personas con esa misma escala; pesos RB050; edad a 31 de diciembre de 2024 (RB081). Con la escala OCDE modificada (HX240) da las tasas que publican el INE y Eurostat. Fichero: https://www.ine.es/ftp/microdatos/ecv/ecv_b2013/datos_2025.zip, descargado el 2026-12-23; huella en data-raw/mt2/LEEME.txt y agregado en data-raw/mt2/ine-ecv-escalas.csv.",
+      "points": [
+        {
+          "period": "2025",
+          "value": 84.21,
+          "notes": "Muestra: 10573 personas de esa edad."
+        }
+      ]
+    },
+    {
+      "id": "riesgo-pobreza-raiz-50-e16-29",
+      "title": "Tasa de riesgo de pobreza, raíz cuadrada del tamaño del hogar, umbral del 50 % de la mediana, de 16 a 29 años, España",
+      "unit": "% de la población de esa edad",
+      "source": {
+        "title": "Encuesta de Condiciones de Vida: microdatos de 2025",
+        "publisher": "Instituto Nacional de Estadística (INE)",
+        "url": "https://www.ine.es/dyngs/INEbase/es/operacion.htm?c=Estadistica_C&cid=1254736176807&menu=resultados&secc=1254736195153&idp=1254735976608"
+      },
+      "fetchedAt": "2026-12-23",
+      "confidence": "media",
+      "naturaleza": "derivado",
+      "notes": "Cálculo de la web con los microdatos de la ECV de 2025. Renta disponible total del hogar del año anterior (HY020) entre el divisor de la escala; umbral y mediana, sobre la distribución de personas con esa misma escala; pesos RB050; edad a 31 de diciembre de 2024 (RB081). Con la escala OCDE modificada (HX240) da las tasas que publican el INE y Eurostat. Fichero: https://www.ine.es/ftp/microdatos/ecv/ecv_b2013/datos_2025.zip, descargado el 2026-12-23; huella en data-raw/mt2/LEEME.txt y agregado en data-raw/mt2/ine-ecv-escalas.csv.",
+      "points": [
+        {
+          "period": "2025",
+          "value": 12.01,
+          "notes": "Muestra: 9885 personas de esa edad."
+        }
+      ]
+    },
+    {
+      "id": "riesgo-pobreza-raiz-60-e16-29",
+      "title": "Tasa de riesgo de pobreza, raíz cuadrada del tamaño del hogar, umbral del 60 % de la mediana, de 16 a 29 años, España",
+      "unit": "% de la población de esa edad",
+      "source": {
+        "title": "Encuesta de Condiciones de Vida: microdatos de 2025",
+        "publisher": "Instituto Nacional de Estadística (INE)",
+        "url": "https://www.ine.es/dyngs/INEbase/es/operacion.htm?c=Estadistica_C&cid=1254736176807&menu=resultados&secc=1254736195153&idp=1254735976608"
+      },
+      "fetchedAt": "2026-12-23",
+      "confidence": "media",
+      "naturaleza": "derivado",
+      "notes": "Cálculo de la web con los microdatos de la ECV de 2025. Renta disponible total del hogar del año anterior (HY020) entre el divisor de la escala; umbral y mediana, sobre la distribución de personas con esa misma escala; pesos RB050; edad a 31 de diciembre de 2024 (RB081). Con la escala OCDE modificada (HX240) da las tasas que publican el INE y Eurostat. Fichero: https://www.ine.es/ftp/microdatos/ecv/ecv_b2013/datos_2025.zip, descargado el 2026-12-23; huella en data-raw/mt2/LEEME.txt y agregado en data-raw/mt2/ine-ecv-escalas.csv.",
+      "points": [
+        {
+          "period": "2025",
+          "value": 17.79,
+          "notes": "Muestra: 9885 personas de esa edad."
+        }
+      ]
+    },
+    {
+      "id": "mediana-relativa-raiz-e16-29",
+      "title": "Renta mediana respecto a la del conjunto, raíz cuadrada del tamaño del hogar, de 16 a 29 años, España",
+      "unit": "% de la renta mediana del conjunto",
+      "source": {
+        "title": "Encuesta de Condiciones de Vida: microdatos de 2025",
+        "publisher": "Instituto Nacional de Estadística (INE)",
+        "url": "https://www.ine.es/dyngs/INEbase/es/operacion.htm?c=Estadistica_C&cid=1254736176807&menu=resultados&secc=1254736195153&idp=1254735976608"
+      },
+      "fetchedAt": "2026-12-23",
+      "confidence": "media",
+      "naturaleza": "derivado",
+      "notes": "Cálculo de la web con los microdatos de la ECV de 2025. Renta disponible total del hogar del año anterior (HY020) entre el divisor de la escala; umbral y mediana, sobre la distribución de personas con esa misma escala; pesos RB050; edad a 31 de diciembre de 2024 (RB081). Con la escala OCDE modificada (HX240) da las tasas que publican el INE y Eurostat. Fichero: https://www.ine.es/ftp/microdatos/ecv/ecv_b2013/datos_2025.zip, descargado el 2026-12-23; huella en data-raw/mt2/LEEME.txt y agregado en data-raw/mt2/ine-ecv-escalas.csv.",
+      "points": [
+        {
+          "period": "2025",
+          "value": 102.09,
+          "notes": "Muestra: 9885 personas de esa edad."
+        }
+      ]
+    },
+    {
+      "id": "riesgo-pobreza-raiz-50-e30-44",
+      "title": "Tasa de riesgo de pobreza, raíz cuadrada del tamaño del hogar, umbral del 50 % de la mediana, de 30 a 44 años, España",
+      "unit": "% de la población de esa edad",
+      "source": {
+        "title": "Encuesta de Condiciones de Vida: microdatos de 2025",
+        "publisher": "Instituto Nacional de Estadística (INE)",
+        "url": "https://www.ine.es/dyngs/INEbase/es/operacion.htm?c=Estadistica_C&cid=1254736176807&menu=resultados&secc=1254736195153&idp=1254735976608"
+      },
+      "fetchedAt": "2026-12-23",
+      "confidence": "media",
+      "naturaleza": "derivado",
+      "notes": "Cálculo de la web con los microdatos de la ECV de 2025. Renta disponible total del hogar del año anterior (HY020) entre el divisor de la escala; umbral y mediana, sobre la distribución de personas con esa misma escala; pesos RB050; edad a 31 de diciembre de 2024 (RB081). Con la escala OCDE modificada (HX240) da las tasas que publican el INE y Eurostat. Fichero: https://www.ine.es/ftp/microdatos/ecv/ecv_b2013/datos_2025.zip, descargado el 2026-12-23; huella en data-raw/mt2/LEEME.txt y agregado en data-raw/mt2/ine-ecv-escalas.csv.",
+      "points": [
+        {
+          "period": "2025",
+          "value": 13.23,
+          "notes": "Muestra: 11895 personas de esa edad."
+        }
+      ]
+    },
+    {
+      "id": "riesgo-pobreza-raiz-60-e30-44",
+      "title": "Tasa de riesgo de pobreza, raíz cuadrada del tamaño del hogar, umbral del 60 % de la mediana, de 30 a 44 años, España",
+      "unit": "% de la población de esa edad",
+      "source": {
+        "title": "Encuesta de Condiciones de Vida: microdatos de 2025",
+        "publisher": "Instituto Nacional de Estadística (INE)",
+        "url": "https://www.ine.es/dyngs/INEbase/es/operacion.htm?c=Estadistica_C&cid=1254736176807&menu=resultados&secc=1254736195153&idp=1254735976608"
+      },
+      "fetchedAt": "2026-12-23",
+      "confidence": "media",
+      "naturaleza": "derivado",
+      "notes": "Cálculo de la web con los microdatos de la ECV de 2025. Renta disponible total del hogar del año anterior (HY020) entre el divisor de la escala; umbral y mediana, sobre la distribución de personas con esa misma escala; pesos RB050; edad a 31 de diciembre de 2024 (RB081). Con la escala OCDE modificada (HX240) da las tasas que publican el INE y Eurostat. Fichero: https://www.ine.es/ftp/microdatos/ecv/ecv_b2013/datos_2025.zip, descargado el 2026-12-23; huella en data-raw/mt2/LEEME.txt y agregado en data-raw/mt2/ine-ecv-escalas.csv.",
+      "points": [
+        {
+          "period": "2025",
+          "value": 19.45,
+          "notes": "Muestra: 11895 personas de esa edad."
+        }
+      ]
+    },
+    {
+      "id": "mediana-relativa-raiz-e30-44",
+      "title": "Renta mediana respecto a la del conjunto, raíz cuadrada del tamaño del hogar, de 30 a 44 años, España",
+      "unit": "% de la renta mediana del conjunto",
+      "source": {
+        "title": "Encuesta de Condiciones de Vida: microdatos de 2025",
+        "publisher": "Instituto Nacional de Estadística (INE)",
+        "url": "https://www.ine.es/dyngs/INEbase/es/operacion.htm?c=Estadistica_C&cid=1254736176807&menu=resultados&secc=1254736195153&idp=1254735976608"
+      },
+      "fetchedAt": "2026-12-23",
+      "confidence": "media",
+      "naturaleza": "derivado",
+      "notes": "Cálculo de la web con los microdatos de la ECV de 2025. Renta disponible total del hogar del año anterior (HY020) entre el divisor de la escala; umbral y mediana, sobre la distribución de personas con esa misma escala; pesos RB050; edad a 31 de diciembre de 2024 (RB081). Con la escala OCDE modificada (HX240) da las tasas que publican el INE y Eurostat. Fichero: https://www.ine.es/ftp/microdatos/ecv/ecv_b2013/datos_2025.zip, descargado el 2026-12-23; huella en data-raw/mt2/LEEME.txt y agregado en data-raw/mt2/ine-ecv-escalas.csv.",
+      "points": [
+        {
+          "period": "2025",
+          "value": 99.56,
+          "notes": "Muestra: 11895 personas de esa edad."
+        }
+      ]
+    },
+    {
+      "id": "riesgo-pobreza-raiz-50-e45-64",
+      "title": "Tasa de riesgo de pobreza, raíz cuadrada del tamaño del hogar, umbral del 50 % de la mediana, de 45 a 64 años, España",
+      "unit": "% de la población de esa edad",
+      "source": {
+        "title": "Encuesta de Condiciones de Vida: microdatos de 2025",
+        "publisher": "Instituto Nacional de Estadística (INE)",
+        "url": "https://www.ine.es/dyngs/INEbase/es/operacion.htm?c=Estadistica_C&cid=1254736176807&menu=resultados&secc=1254736195153&idp=1254735976608"
+      },
+      "fetchedAt": "2026-12-23",
+      "confidence": "media",
+      "naturaleza": "derivado",
+      "notes": "Cálculo de la web con los microdatos de la ECV de 2025. Renta disponible total del hogar del año anterior (HY020) entre el divisor de la escala; umbral y mediana, sobre la distribución de personas con esa misma escala; pesos RB050; edad a 31 de diciembre de 2024 (RB081). Con la escala OCDE modificada (HX240) da las tasas que publican el INE y Eurostat. Fichero: https://www.ine.es/ftp/microdatos/ecv/ecv_b2013/datos_2025.zip, descargado el 2026-12-23; huella en data-raw/mt2/LEEME.txt y agregado en data-raw/mt2/ine-ecv-escalas.csv.",
+      "points": [
+        {
+          "period": "2025",
+          "value": 12.03,
+          "notes": "Muestra: 24107 personas de esa edad."
+        }
+      ]
+    },
+    {
+      "id": "riesgo-pobreza-raiz-60-e45-64",
+      "title": "Tasa de riesgo de pobreza, raíz cuadrada del tamaño del hogar, umbral del 60 % de la mediana, de 45 a 64 años, España",
+      "unit": "% de la población de esa edad",
+      "source": {
+        "title": "Encuesta de Condiciones de Vida: microdatos de 2025",
+        "publisher": "Instituto Nacional de Estadística (INE)",
+        "url": "https://www.ine.es/dyngs/INEbase/es/operacion.htm?c=Estadistica_C&cid=1254736176807&menu=resultados&secc=1254736195153&idp=1254735976608"
+      },
+      "fetchedAt": "2026-12-23",
+      "confidence": "media",
+      "naturaleza": "derivado",
+      "notes": "Cálculo de la web con los microdatos de la ECV de 2025. Renta disponible total del hogar del año anterior (HY020) entre el divisor de la escala; umbral y mediana, sobre la distribución de personas con esa misma escala; pesos RB050; edad a 31 de diciembre de 2024 (RB081). Con la escala OCDE modificada (HX240) da las tasas que publican el INE y Eurostat. Fichero: https://www.ine.es/ftp/microdatos/ecv/ecv_b2013/datos_2025.zip, descargado el 2026-12-23; huella en data-raw/mt2/LEEME.txt y agregado en data-raw/mt2/ine-ecv-escalas.csv.",
+      "points": [
+        {
+          "period": "2025",
+          "value": 17.43,
+          "notes": "Muestra: 24107 personas de esa edad."
+        }
+      ]
+    },
+    {
+      "id": "mediana-relativa-raiz-e45-64",
+      "title": "Renta mediana respecto a la del conjunto, raíz cuadrada del tamaño del hogar, de 45 a 64 años, España",
+      "unit": "% de la renta mediana del conjunto",
+      "source": {
+        "title": "Encuesta de Condiciones de Vida: microdatos de 2025",
+        "publisher": "Instituto Nacional de Estadística (INE)",
+        "url": "https://www.ine.es/dyngs/INEbase/es/operacion.htm?c=Estadistica_C&cid=1254736176807&menu=resultados&secc=1254736195153&idp=1254735976608"
+      },
+      "fetchedAt": "2026-12-23",
+      "confidence": "media",
+      "naturaleza": "derivado",
+      "notes": "Cálculo de la web con los microdatos de la ECV de 2025. Renta disponible total del hogar del año anterior (HY020) entre el divisor de la escala; umbral y mediana, sobre la distribución de personas con esa misma escala; pesos RB050; edad a 31 de diciembre de 2024 (RB081). Con la escala OCDE modificada (HX240) da las tasas que publican el INE y Eurostat. Fichero: https://www.ine.es/ftp/microdatos/ecv/ecv_b2013/datos_2025.zip, descargado el 2026-12-23; huella en data-raw/mt2/LEEME.txt y agregado en data-raw/mt2/ine-ecv-escalas.csv.",
+      "points": [
+        {
+          "period": "2025",
+          "value": 105.46,
+          "notes": "Muestra: 24107 personas de esa edad."
+        }
+      ]
+    },
+    {
+      "id": "riesgo-pobreza-raiz-50-ge65",
+      "title": "Tasa de riesgo de pobreza, raíz cuadrada del tamaño del hogar, umbral del 50 % de la mediana, 65 y más años, España",
+      "unit": "% de la población de esa edad",
+      "source": {
+        "title": "Encuesta de Condiciones de Vida: microdatos de 2025",
+        "publisher": "Instituto Nacional de Estadística (INE)",
+        "url": "https://www.ine.es/dyngs/INEbase/es/operacion.htm?c=Estadistica_C&cid=1254736176807&menu=resultados&secc=1254736195153&idp=1254735976608"
+      },
+      "fetchedAt": "2026-12-23",
+      "confidence": "media",
+      "naturaleza": "derivado",
+      "notes": "Cálculo de la web con los microdatos de la ECV de 2025. Renta disponible total del hogar del año anterior (HY020) entre el divisor de la escala; umbral y mediana, sobre la distribución de personas con esa misma escala; pesos RB050; edad a 31 de diciembre de 2024 (RB081). Con la escala OCDE modificada (HX240) da las tasas que publican el INE y Eurostat. Fichero: https://www.ine.es/ftp/microdatos/ecv/ecv_b2013/datos_2025.zip, descargado el 2026-12-23; huella en data-raw/mt2/LEEME.txt y agregado en data-raw/mt2/ine-ecv-escalas.csv.",
+      "points": [
+        {
+          "period": "2025",
+          "value": 12.31,
+          "notes": "Muestra: 14938 personas de esa edad."
+        }
+      ]
+    },
+    {
+      "id": "riesgo-pobreza-raiz-60-ge65",
+      "title": "Tasa de riesgo de pobreza, raíz cuadrada del tamaño del hogar, umbral del 60 % de la mediana, 65 y más años, España",
+      "unit": "% de la población de esa edad",
+      "source": {
+        "title": "Encuesta de Condiciones de Vida: microdatos de 2025",
+        "publisher": "Instituto Nacional de Estadística (INE)",
+        "url": "https://www.ine.es/dyngs/INEbase/es/operacion.htm?c=Estadistica_C&cid=1254736176807&menu=resultados&secc=1254736195153&idp=1254735976608"
+      },
+      "fetchedAt": "2026-12-23",
+      "confidence": "media",
+      "naturaleza": "derivado",
+      "notes": "Cálculo de la web con los microdatos de la ECV de 2025. Renta disponible total del hogar del año anterior (HY020) entre el divisor de la escala; umbral y mediana, sobre la distribución de personas con esa misma escala; pesos RB050; edad a 31 de diciembre de 2024 (RB081). Con la escala OCDE modificada (HX240) da las tasas que publican el INE y Eurostat. Fichero: https://www.ine.es/ftp/microdatos/ecv/ecv_b2013/datos_2025.zip, descargado el 2026-12-23; huella en data-raw/mt2/LEEME.txt y agregado en data-raw/mt2/ine-ecv-escalas.csv.",
+      "points": [
+        {
+          "period": "2025",
+          "value": 19.02,
+          "notes": "Muestra: 14938 personas de esa edad."
+        }
+      ]
+    },
+    {
+      "id": "mediana-relativa-raiz-ge65",
+      "title": "Renta mediana respecto a la del conjunto, raíz cuadrada del tamaño del hogar, 65 y más años, España",
+      "unit": "% de la renta mediana del conjunto",
+      "source": {
+        "title": "Encuesta de Condiciones de Vida: microdatos de 2025",
+        "publisher": "Instituto Nacional de Estadística (INE)",
+        "url": "https://www.ine.es/dyngs/INEbase/es/operacion.htm?c=Estadistica_C&cid=1254736176807&menu=resultados&secc=1254736195153&idp=1254735976608"
+      },
+      "fetchedAt": "2026-12-23",
+      "confidence": "media",
+      "naturaleza": "derivado",
+      "notes": "Cálculo de la web con los microdatos de la ECV de 2025. Renta disponible total del hogar del año anterior (HY020) entre el divisor de la escala; umbral y mediana, sobre la distribución de personas con esa misma escala; pesos RB050; edad a 31 de diciembre de 2024 (RB081). Con la escala OCDE modificada (HX240) da las tasas que publican el INE y Eurostat. Fichero: https://www.ine.es/ftp/microdatos/ecv/ecv_b2013/datos_2025.zip, descargado el 2026-12-23; huella en data-raw/mt2/LEEME.txt y agregado en data-raw/mt2/ine-ecv-escalas.csv.",
+      "points": [
+        {
+          "period": "2025",
+          "value": 101.97,
+          "notes": "Muestra: 14938 personas de esa edad."
+        }
+      ]
+    },
+    {
+      "id": "riesgo-pobreza-raiz-50-e65-74",
+      "title": "Tasa de riesgo de pobreza, raíz cuadrada del tamaño del hogar, umbral del 50 % de la mediana, de 65 a 74 años, España",
+      "unit": "% de la población de esa edad",
+      "source": {
+        "title": "Encuesta de Condiciones de Vida: microdatos de 2025",
+        "publisher": "Instituto Nacional de Estadística (INE)",
+        "url": "https://www.ine.es/dyngs/INEbase/es/operacion.htm?c=Estadistica_C&cid=1254736176807&menu=resultados&secc=1254736195153&idp=1254735976608"
+      },
+      "fetchedAt": "2026-12-23",
+      "confidence": "media",
+      "naturaleza": "derivado",
+      "notes": "Cálculo de la web con los microdatos de la ECV de 2025. Renta disponible total del hogar del año anterior (HY020) entre el divisor de la escala; umbral y mediana, sobre la distribución de personas con esa misma escala; pesos RB050; edad a 31 de diciembre de 2024 (RB081). Con la escala OCDE modificada (HX240) da las tasas que publican el INE y Eurostat. Fichero: https://www.ine.es/ftp/microdatos/ecv/ecv_b2013/datos_2025.zip, descargado el 2026-12-23; huella en data-raw/mt2/LEEME.txt y agregado en data-raw/mt2/ine-ecv-escalas.csv.",
+      "points": [
+        {
+          "period": "2025",
+          "value": 10.54,
+          "notes": "Muestra: 8338 personas de esa edad."
+        }
+      ]
+    },
+    {
+      "id": "riesgo-pobreza-raiz-60-e65-74",
+      "title": "Tasa de riesgo de pobreza, raíz cuadrada del tamaño del hogar, umbral del 60 % de la mediana, de 65 a 74 años, España",
+      "unit": "% de la población de esa edad",
+      "source": {
+        "title": "Encuesta de Condiciones de Vida: microdatos de 2025",
+        "publisher": "Instituto Nacional de Estadística (INE)",
+        "url": "https://www.ine.es/dyngs/INEbase/es/operacion.htm?c=Estadistica_C&cid=1254736176807&menu=resultados&secc=1254736195153&idp=1254735976608"
+      },
+      "fetchedAt": "2026-12-23",
+      "confidence": "media",
+      "naturaleza": "derivado",
+      "notes": "Cálculo de la web con los microdatos de la ECV de 2025. Renta disponible total del hogar del año anterior (HY020) entre el divisor de la escala; umbral y mediana, sobre la distribución de personas con esa misma escala; pesos RB050; edad a 31 de diciembre de 2024 (RB081). Con la escala OCDE modificada (HX240) da las tasas que publican el INE y Eurostat. Fichero: https://www.ine.es/ftp/microdatos/ecv/ecv_b2013/datos_2025.zip, descargado el 2026-12-23; huella en data-raw/mt2/LEEME.txt y agregado en data-raw/mt2/ine-ecv-escalas.csv.",
+      "points": [
+        {
+          "period": "2025",
+          "value": 15.27,
+          "notes": "Muestra: 8338 personas de esa edad."
+        }
+      ]
+    },
+    {
+      "id": "mediana-relativa-raiz-e65-74",
+      "title": "Renta mediana respecto a la del conjunto, raíz cuadrada del tamaño del hogar, de 65 a 74 años, España",
+      "unit": "% de la renta mediana del conjunto",
+      "source": {
+        "title": "Encuesta de Condiciones de Vida: microdatos de 2025",
+        "publisher": "Instituto Nacional de Estadística (INE)",
+        "url": "https://www.ine.es/dyngs/INEbase/es/operacion.htm?c=Estadistica_C&cid=1254736176807&menu=resultados&secc=1254736195153&idp=1254735976608"
+      },
+      "fetchedAt": "2026-12-23",
+      "confidence": "media",
+      "naturaleza": "derivado",
+      "notes": "Cálculo de la web con los microdatos de la ECV de 2025. Renta disponible total del hogar del año anterior (HY020) entre el divisor de la escala; umbral y mediana, sobre la distribución de personas con esa misma escala; pesos RB050; edad a 31 de diciembre de 2024 (RB081). Con la escala OCDE modificada (HX240) da las tasas que publican el INE y Eurostat. Fichero: https://www.ine.es/ftp/microdatos/ecv/ecv_b2013/datos_2025.zip, descargado el 2026-12-23; huella en data-raw/mt2/LEEME.txt y agregado en data-raw/mt2/ine-ecv-escalas.csv.",
+      "points": [
+        {
+          "period": "2025",
+          "value": 109.79,
+          "notes": "Muestra: 8338 personas de esa edad."
+        }
+      ]
+    },
+    {
+      "id": "riesgo-pobreza-raiz-50-ge75",
+      "title": "Tasa de riesgo de pobreza, raíz cuadrada del tamaño del hogar, umbral del 50 % de la mediana, 75 y más años, España",
+      "unit": "% de la población de esa edad",
+      "source": {
+        "title": "Encuesta de Condiciones de Vida: microdatos de 2025",
+        "publisher": "Instituto Nacional de Estadística (INE)",
+        "url": "https://www.ine.es/dyngs/INEbase/es/operacion.htm?c=Estadistica_C&cid=1254736176807&menu=resultados&secc=1254736195153&idp=1254735976608"
+      },
+      "fetchedAt": "2026-12-23",
+      "confidence": "media",
+      "naturaleza": "derivado",
+      "notes": "Cálculo de la web con los microdatos de la ECV de 2025. Renta disponible total del hogar del año anterior (HY020) entre el divisor de la escala; umbral y mediana, sobre la distribución de personas con esa misma escala; pesos RB050; edad a 31 de diciembre de 2024 (RB081). Con la escala OCDE modificada (HX240) da las tasas que publican el INE y Eurostat. Fichero: https://www.ine.es/ftp/microdatos/ecv/ecv_b2013/datos_2025.zip, descargado el 2026-12-23; huella en data-raw/mt2/LEEME.txt y agregado en data-raw/mt2/ine-ecv-escalas.csv.",
+      "points": [
+        {
+          "period": "2025",
+          "value": 14.15,
+          "notes": "Muestra: 6600 personas de esa edad."
+        }
+      ]
+    },
+    {
+      "id": "riesgo-pobreza-raiz-60-ge75",
+      "title": "Tasa de riesgo de pobreza, raíz cuadrada del tamaño del hogar, umbral del 60 % de la mediana, 75 y más años, España",
+      "unit": "% de la población de esa edad",
+      "source": {
+        "title": "Encuesta de Condiciones de Vida: microdatos de 2025",
+        "publisher": "Instituto Nacional de Estadística (INE)",
+        "url": "https://www.ine.es/dyngs/INEbase/es/operacion.htm?c=Estadistica_C&cid=1254736176807&menu=resultados&secc=1254736195153&idp=1254735976608"
+      },
+      "fetchedAt": "2026-12-23",
+      "confidence": "media",
+      "naturaleza": "derivado",
+      "notes": "Cálculo de la web con los microdatos de la ECV de 2025. Renta disponible total del hogar del año anterior (HY020) entre el divisor de la escala; umbral y mediana, sobre la distribución de personas con esa misma escala; pesos RB050; edad a 31 de diciembre de 2024 (RB081). Con la escala OCDE modificada (HX240) da las tasas que publican el INE y Eurostat. Fichero: https://www.ine.es/ftp/microdatos/ecv/ecv_b2013/datos_2025.zip, descargado el 2026-12-23; huella en data-raw/mt2/LEEME.txt y agregado en data-raw/mt2/ine-ecv-escalas.csv.",
+      "points": [
+        {
+          "period": "2025",
+          "value": 22.93,
+          "notes": "Muestra: 6600 personas de esa edad."
+        }
+      ]
+    },
+    {
+      "id": "mediana-relativa-raiz-ge75",
+      "title": "Renta mediana respecto a la del conjunto, raíz cuadrada del tamaño del hogar, 75 y más años, España",
+      "unit": "% de la renta mediana del conjunto",
+      "source": {
+        "title": "Encuesta de Condiciones de Vida: microdatos de 2025",
+        "publisher": "Instituto Nacional de Estadística (INE)",
+        "url": "https://www.ine.es/dyngs/INEbase/es/operacion.htm?c=Estadistica_C&cid=1254736176807&menu=resultados&secc=1254736195153&idp=1254735976608"
+      },
+      "fetchedAt": "2026-12-23",
+      "confidence": "media",
+      "naturaleza": "derivado",
+      "notes": "Cálculo de la web con los microdatos de la ECV de 2025. Renta disponible total del hogar del año anterior (HY020) entre el divisor de la escala; umbral y mediana, sobre la distribución de personas con esa misma escala; pesos RB050; edad a 31 de diciembre de 2024 (RB081). Con la escala OCDE modificada (HX240) da las tasas que publican el INE y Eurostat. Fichero: https://www.ine.es/ftp/microdatos/ecv/ecv_b2013/datos_2025.zip, descargado el 2026-12-23; huella en data-raw/mt2/LEEME.txt y agregado en data-raw/mt2/ine-ecv-escalas.csv.",
+      "points": [
+        {
+          "period": "2025",
+          "value": 91.79,
+          "notes": "Muestra: 6600 personas de esa edad."
+        }
+      ]
+    },
+    {
+      "id": "riesgo-pobreza-por-persona-50-total",
+      "title": "Tasa de riesgo de pobreza, renta por persona, umbral del 50 % de la mediana, todas las edades, España",
+      "unit": "% de la población de esa edad",
+      "source": {
+        "title": "Encuesta de Condiciones de Vida: microdatos de 2025",
+        "publisher": "Instituto Nacional de Estadística (INE)",
+        "url": "https://www.ine.es/dyngs/INEbase/es/operacion.htm?c=Estadistica_C&cid=1254736176807&menu=resultados&secc=1254736195153&idp=1254735976608"
+      },
+      "fetchedAt": "2026-12-23",
+      "confidence": "media",
+      "naturaleza": "derivado",
+      "notes": "Cálculo de la web con los microdatos de la ECV de 2025. Renta disponible total del hogar del año anterior (HY020) entre el divisor de la escala; umbral y mediana, sobre la distribución de personas con esa misma escala; pesos RB050; edad a 31 de diciembre de 2024 (RB081). Con la escala OCDE modificada (HX240) da las tasas que publican el INE y Eurostat. Fichero: https://www.ine.es/ftp/microdatos/ecv/ecv_b2013/datos_2025.zip, descargado el 2026-12-23; huella en data-raw/mt2/LEEME.txt y agregado en data-raw/mt2/ine-ecv-escalas.csv.",
+      "points": [
+        {
+          "period": "2025",
+          "value": 14.67,
+          "notes": "Muestra: 71398 personas de esa edad."
+        }
+      ]
+    },
+    {
+      "id": "riesgo-pobreza-por-persona-60-total",
+      "title": "Tasa de riesgo de pobreza, renta por persona, umbral del 60 % de la mediana, todas las edades, España",
+      "unit": "% de la población de esa edad",
+      "source": {
+        "title": "Encuesta de Condiciones de Vida: microdatos de 2025",
+        "publisher": "Instituto Nacional de Estadística (INE)",
+        "url": "https://www.ine.es/dyngs/INEbase/es/operacion.htm?c=Estadistica_C&cid=1254736176807&menu=resultados&secc=1254736195153&idp=1254735976608"
+      },
+      "fetchedAt": "2026-12-23",
+      "confidence": "media",
+      "naturaleza": "derivado",
+      "notes": "Cálculo de la web con los microdatos de la ECV de 2025. Renta disponible total del hogar del año anterior (HY020) entre el divisor de la escala; umbral y mediana, sobre la distribución de personas con esa misma escala; pesos RB050; edad a 31 de diciembre de 2024 (RB081). Con la escala OCDE modificada (HX240) da las tasas que publican el INE y Eurostat. Fichero: https://www.ine.es/ftp/microdatos/ecv/ecv_b2013/datos_2025.zip, descargado el 2026-12-23; huella en data-raw/mt2/LEEME.txt y agregado en data-raw/mt2/ine-ecv-escalas.csv.",
+      "points": [
+        {
+          "period": "2025",
+          "value": 21.37,
+          "notes": "Muestra: 71398 personas de esa edad."
+        }
+      ]
+    },
+    {
+      "id": "riesgo-pobreza-por-persona-50-menos18",
+      "title": "Tasa de riesgo de pobreza, renta por persona, umbral del 50 % de la mediana, menores de 18 años, España",
+      "unit": "% de la población de esa edad",
+      "source": {
+        "title": "Encuesta de Condiciones de Vida: microdatos de 2025",
+        "publisher": "Instituto Nacional de Estadística (INE)",
+        "url": "https://www.ine.es/dyngs/INEbase/es/operacion.htm?c=Estadistica_C&cid=1254736176807&menu=resultados&secc=1254736195153&idp=1254735976608"
+      },
+      "fetchedAt": "2026-12-23",
+      "confidence": "media",
+      "naturaleza": "derivado",
+      "notes": "Cálculo de la web con los microdatos de la ECV de 2025. Renta disponible total del hogar del año anterior (HY020) entre el divisor de la escala; umbral y mediana, sobre la distribución de personas con esa misma escala; pesos RB050; edad a 31 de diciembre de 2024 (RB081). Con la escala OCDE modificada (HX240) da las tasas que publican el INE y Eurostat. Fichero: https://www.ine.es/ftp/microdatos/ecv/ecv_b2013/datos_2025.zip, descargado el 2026-12-23; huella en data-raw/mt2/LEEME.txt y agregado en data-raw/mt2/ine-ecv-escalas.csv.",
+      "points": [
+        {
+          "period": "2025",
+          "value": 28.48,
+          "notes": "Muestra: 12311 personas de esa edad."
+        }
+      ]
+    },
+    {
+      "id": "riesgo-pobreza-por-persona-60-menos18",
+      "title": "Tasa de riesgo de pobreza, renta por persona, umbral del 60 % de la mediana, menores de 18 años, España",
+      "unit": "% de la población de esa edad",
+      "source": {
+        "title": "Encuesta de Condiciones de Vida: microdatos de 2025",
+        "publisher": "Instituto Nacional de Estadística (INE)",
+        "url": "https://www.ine.es/dyngs/INEbase/es/operacion.htm?c=Estadistica_C&cid=1254736176807&menu=resultados&secc=1254736195153&idp=1254735976608"
+      },
+      "fetchedAt": "2026-12-23",
+      "confidence": "media",
+      "naturaleza": "derivado",
+      "notes": "Cálculo de la web con los microdatos de la ECV de 2025. Renta disponible total del hogar del año anterior (HY020) entre el divisor de la escala; umbral y mediana, sobre la distribución de personas con esa misma escala; pesos RB050; edad a 31 de diciembre de 2024 (RB081). Con la escala OCDE modificada (HX240) da las tasas que publican el INE y Eurostat. Fichero: https://www.ine.es/ftp/microdatos/ecv/ecv_b2013/datos_2025.zip, descargado el 2026-12-23; huella en data-raw/mt2/LEEME.txt y agregado en data-raw/mt2/ine-ecv-escalas.csv.",
+      "points": [
+        {
+          "period": "2025",
+          "value": 38.6,
+          "notes": "Muestra: 12311 personas de esa edad."
+        }
+      ]
+    },
+    {
+      "id": "mediana-relativa-por-persona-menos18",
+      "title": "Renta mediana respecto a la del conjunto, renta por persona, menores de 18 años, España",
+      "unit": "% de la renta mediana del conjunto",
+      "source": {
+        "title": "Encuesta de Condiciones de Vida: microdatos de 2025",
+        "publisher": "Instituto Nacional de Estadística (INE)",
+        "url": "https://www.ine.es/dyngs/INEbase/es/operacion.htm?c=Estadistica_C&cid=1254736176807&menu=resultados&secc=1254736195153&idp=1254735976608"
+      },
+      "fetchedAt": "2026-12-23",
+      "confidence": "media",
+      "naturaleza": "derivado",
+      "notes": "Cálculo de la web con los microdatos de la ECV de 2025. Renta disponible total del hogar del año anterior (HY020) entre el divisor de la escala; umbral y mediana, sobre la distribución de personas con esa misma escala; pesos RB050; edad a 31 de diciembre de 2024 (RB081). Con la escala OCDE modificada (HX240) da las tasas que publican el INE y Eurostat. Fichero: https://www.ine.es/ftp/microdatos/ecv/ecv_b2013/datos_2025.zip, descargado el 2026-12-23; huella en data-raw/mt2/LEEME.txt y agregado en data-raw/mt2/ine-ecv-escalas.csv.",
+      "points": [
+        {
+          "period": "2025",
+          "value": 72.01,
+          "notes": "Muestra: 12311 personas de esa edad."
+        }
+      ]
+    },
+    {
+      "id": "riesgo-pobreza-por-persona-50-menos16",
+      "title": "Tasa de riesgo de pobreza, renta por persona, umbral del 50 % de la mediana, menores de 16 años, España",
+      "unit": "% de la población de esa edad",
+      "source": {
+        "title": "Encuesta de Condiciones de Vida: microdatos de 2025",
+        "publisher": "Instituto Nacional de Estadística (INE)",
+        "url": "https://www.ine.es/dyngs/INEbase/es/operacion.htm?c=Estadistica_C&cid=1254736176807&menu=resultados&secc=1254736195153&idp=1254735976608"
+      },
+      "fetchedAt": "2026-12-23",
+      "confidence": "media",
+      "naturaleza": "derivado",
+      "notes": "Cálculo de la web con los microdatos de la ECV de 2025. Renta disponible total del hogar del año anterior (HY020) entre el divisor de la escala; umbral y mediana, sobre la distribución de personas con esa misma escala; pesos RB050; edad a 31 de diciembre de 2024 (RB081). Con la escala OCDE modificada (HX240) da las tasas que publican el INE y Eurostat. Fichero: https://www.ine.es/ftp/microdatos/ecv/ecv_b2013/datos_2025.zip, descargado el 2026-12-23; huella en data-raw/mt2/LEEME.txt y agregado en data-raw/mt2/ine-ecv-escalas.csv.",
+      "points": [
+        {
+          "period": "2025",
+          "value": 29.13,
+          "notes": "Muestra: 10573 personas de esa edad."
+        }
+      ]
+    },
+    {
+      "id": "riesgo-pobreza-por-persona-60-menos16",
+      "title": "Tasa de riesgo de pobreza, renta por persona, umbral del 60 % de la mediana, menores de 16 años, España",
+      "unit": "% de la población de esa edad",
+      "source": {
+        "title": "Encuesta de Condiciones de Vida: microdatos de 2025",
+        "publisher": "Instituto Nacional de Estadística (INE)",
+        "url": "https://www.ine.es/dyngs/INEbase/es/operacion.htm?c=Estadistica_C&cid=1254736176807&menu=resultados&secc=1254736195153&idp=1254735976608"
+      },
+      "fetchedAt": "2026-12-23",
+      "confidence": "media",
+      "naturaleza": "derivado",
+      "notes": "Cálculo de la web con los microdatos de la ECV de 2025. Renta disponible total del hogar del año anterior (HY020) entre el divisor de la escala; umbral y mediana, sobre la distribución de personas con esa misma escala; pesos RB050; edad a 31 de diciembre de 2024 (RB081). Con la escala OCDE modificada (HX240) da las tasas que publican el INE y Eurostat. Fichero: https://www.ine.es/ftp/microdatos/ecv/ecv_b2013/datos_2025.zip, descargado el 2026-12-23; huella en data-raw/mt2/LEEME.txt y agregado en data-raw/mt2/ine-ecv-escalas.csv.",
+      "points": [
+        {
+          "period": "2025",
+          "value": 39.06,
+          "notes": "Muestra: 10573 personas de esa edad."
+        }
+      ]
+    },
+    {
+      "id": "mediana-relativa-por-persona-menos16",
+      "title": "Renta mediana respecto a la del conjunto, renta por persona, menores de 16 años, España",
+      "unit": "% de la renta mediana del conjunto",
+      "source": {
+        "title": "Encuesta de Condiciones de Vida: microdatos de 2025",
+        "publisher": "Instituto Nacional de Estadística (INE)",
+        "url": "https://www.ine.es/dyngs/INEbase/es/operacion.htm?c=Estadistica_C&cid=1254736176807&menu=resultados&secc=1254736195153&idp=1254735976608"
+      },
+      "fetchedAt": "2026-12-23",
+      "confidence": "media",
+      "naturaleza": "derivado",
+      "notes": "Cálculo de la web con los microdatos de la ECV de 2025. Renta disponible total del hogar del año anterior (HY020) entre el divisor de la escala; umbral y mediana, sobre la distribución de personas con esa misma escala; pesos RB050; edad a 31 de diciembre de 2024 (RB081). Con la escala OCDE modificada (HX240) da las tasas que publican el INE y Eurostat. Fichero: https://www.ine.es/ftp/microdatos/ecv/ecv_b2013/datos_2025.zip, descargado el 2026-12-23; huella en data-raw/mt2/LEEME.txt y agregado en data-raw/mt2/ine-ecv-escalas.csv.",
+      "points": [
+        {
+          "period": "2025",
+          "value": 71.48,
+          "notes": "Muestra: 10573 personas de esa edad."
+        }
+      ]
+    },
+    {
+      "id": "riesgo-pobreza-por-persona-50-e16-29",
+      "title": "Tasa de riesgo de pobreza, renta por persona, umbral del 50 % de la mediana, de 16 a 29 años, España",
+      "unit": "% de la población de esa edad",
+      "source": {
+        "title": "Encuesta de Condiciones de Vida: microdatos de 2025",
+        "publisher": "Instituto Nacional de Estadística (INE)",
+        "url": "https://www.ine.es/dyngs/INEbase/es/operacion.htm?c=Estadistica_C&cid=1254736176807&menu=resultados&secc=1254736195153&idp=1254735976608"
+      },
+      "fetchedAt": "2026-12-23",
+      "confidence": "media",
+      "naturaleza": "derivado",
+      "notes": "Cálculo de la web con los microdatos de la ECV de 2025. Renta disponible total del hogar del año anterior (HY020) entre el divisor de la escala; umbral y mediana, sobre la distribución de personas con esa misma escala; pesos RB050; edad a 31 de diciembre de 2024 (RB081). Con la escala OCDE modificada (HX240) da las tasas que publican el INE y Eurostat. Fichero: https://www.ine.es/ftp/microdatos/ecv/ecv_b2013/datos_2025.zip, descargado el 2026-12-23; huella en data-raw/mt2/LEEME.txt y agregado en data-raw/mt2/ine-ecv-escalas.csv.",
+      "points": [
+        {
+          "period": "2025",
+          "value": 16.67,
+          "notes": "Muestra: 9885 personas de esa edad."
+        }
+      ]
+    },
+    {
+      "id": "riesgo-pobreza-por-persona-60-e16-29",
+      "title": "Tasa de riesgo de pobreza, renta por persona, umbral del 60 % de la mediana, de 16 a 29 años, España",
+      "unit": "% de la población de esa edad",
+      "source": {
+        "title": "Encuesta de Condiciones de Vida: microdatos de 2025",
+        "publisher": "Instituto Nacional de Estadística (INE)",
+        "url": "https://www.ine.es/dyngs/INEbase/es/operacion.htm?c=Estadistica_C&cid=1254736176807&menu=resultados&secc=1254736195153&idp=1254735976608"
+      },
+      "fetchedAt": "2026-12-23",
+      "confidence": "media",
+      "naturaleza": "derivado",
+      "notes": "Cálculo de la web con los microdatos de la ECV de 2025. Renta disponible total del hogar del año anterior (HY020) entre el divisor de la escala; umbral y mediana, sobre la distribución de personas con esa misma escala; pesos RB050; edad a 31 de diciembre de 2024 (RB081). Con la escala OCDE modificada (HX240) da las tasas que publican el INE y Eurostat. Fichero: https://www.ine.es/ftp/microdatos/ecv/ecv_b2013/datos_2025.zip, descargado el 2026-12-23; huella en data-raw/mt2/LEEME.txt y agregado en data-raw/mt2/ine-ecv-escalas.csv.",
+      "points": [
+        {
+          "period": "2025",
+          "value": 24.82,
+          "notes": "Muestra: 9885 personas de esa edad."
+        }
+      ]
+    },
+    {
+      "id": "mediana-relativa-por-persona-e16-29",
+      "title": "Renta mediana respecto a la del conjunto, renta por persona, de 16 a 29 años, España",
+      "unit": "% de la renta mediana del conjunto",
+      "source": {
+        "title": "Encuesta de Condiciones de Vida: microdatos de 2025",
+        "publisher": "Instituto Nacional de Estadística (INE)",
+        "url": "https://www.ine.es/dyngs/INEbase/es/operacion.htm?c=Estadistica_C&cid=1254736176807&menu=resultados&secc=1254736195153&idp=1254735976608"
+      },
+      "fetchedAt": "2026-12-23",
+      "confidence": "media",
+      "naturaleza": "derivado",
+      "notes": "Cálculo de la web con los microdatos de la ECV de 2025. Renta disponible total del hogar del año anterior (HY020) entre el divisor de la escala; umbral y mediana, sobre la distribución de personas con esa misma escala; pesos RB050; edad a 31 de diciembre de 2024 (RB081). Con la escala OCDE modificada (HX240) da las tasas que publican el INE y Eurostat. Fichero: https://www.ine.es/ftp/microdatos/ecv/ecv_b2013/datos_2025.zip, descargado el 2026-12-23; huella en data-raw/mt2/LEEME.txt y agregado en data-raw/mt2/ine-ecv-escalas.csv.",
+      "points": [
+        {
+          "period": "2025",
+          "value": 93.17,
+          "notes": "Muestra: 9885 personas de esa edad."
+        }
+      ]
+    },
+    {
+      "id": "riesgo-pobreza-por-persona-50-e30-44",
+      "title": "Tasa de riesgo de pobreza, renta por persona, umbral del 50 % de la mediana, de 30 a 44 años, España",
+      "unit": "% de la población de esa edad",
+      "source": {
+        "title": "Encuesta de Condiciones de Vida: microdatos de 2025",
+        "publisher": "Instituto Nacional de Estadística (INE)",
+        "url": "https://www.ine.es/dyngs/INEbase/es/operacion.htm?c=Estadistica_C&cid=1254736176807&menu=resultados&secc=1254736195153&idp=1254735976608"
+      },
+      "fetchedAt": "2026-12-23",
+      "confidence": "media",
+      "naturaleza": "derivado",
+      "notes": "Cálculo de la web con los microdatos de la ECV de 2025. Renta disponible total del hogar del año anterior (HY020) entre el divisor de la escala; umbral y mediana, sobre la distribución de personas con esa misma escala; pesos RB050; edad a 31 de diciembre de 2024 (RB081). Con la escala OCDE modificada (HX240) da las tasas que publican el INE y Eurostat. Fichero: https://www.ine.es/ftp/microdatos/ecv/ecv_b2013/datos_2025.zip, descargado el 2026-12-23; huella en data-raw/mt2/LEEME.txt y agregado en data-raw/mt2/ine-ecv-escalas.csv.",
+      "points": [
+        {
+          "period": "2025",
+          "value": 15.42,
+          "notes": "Muestra: 11895 personas de esa edad."
+        }
+      ]
+    },
+    {
+      "id": "riesgo-pobreza-por-persona-60-e30-44",
+      "title": "Tasa de riesgo de pobreza, renta por persona, umbral del 60 % de la mediana, de 30 a 44 años, España",
+      "unit": "% de la población de esa edad",
+      "source": {
+        "title": "Encuesta de Condiciones de Vida: microdatos de 2025",
+        "publisher": "Instituto Nacional de Estadística (INE)",
+        "url": "https://www.ine.es/dyngs/INEbase/es/operacion.htm?c=Estadistica_C&cid=1254736176807&menu=resultados&secc=1254736195153&idp=1254735976608"
+      },
+      "fetchedAt": "2026-12-23",
+      "confidence": "media",
+      "naturaleza": "derivado",
+      "notes": "Cálculo de la web con los microdatos de la ECV de 2025. Renta disponible total del hogar del año anterior (HY020) entre el divisor de la escala; umbral y mediana, sobre la distribución de personas con esa misma escala; pesos RB050; edad a 31 de diciembre de 2024 (RB081). Con la escala OCDE modificada (HX240) da las tasas que publican el INE y Eurostat. Fichero: https://www.ine.es/ftp/microdatos/ecv/ecv_b2013/datos_2025.zip, descargado el 2026-12-23; huella en data-raw/mt2/LEEME.txt y agregado en data-raw/mt2/ine-ecv-escalas.csv.",
+      "points": [
+        {
+          "period": "2025",
+          "value": 21.93,
+          "notes": "Muestra: 11895 personas de esa edad."
+        }
+      ]
+    },
+    {
+      "id": "mediana-relativa-por-persona-e30-44",
+      "title": "Renta mediana respecto a la del conjunto, renta por persona, de 30 a 44 años, España",
+      "unit": "% de la renta mediana del conjunto",
+      "source": {
+        "title": "Encuesta de Condiciones de Vida: microdatos de 2025",
+        "publisher": "Instituto Nacional de Estadística (INE)",
+        "url": "https://www.ine.es/dyngs/INEbase/es/operacion.htm?c=Estadistica_C&cid=1254736176807&menu=resultados&secc=1254736195153&idp=1254735976608"
+      },
+      "fetchedAt": "2026-12-23",
+      "confidence": "media",
+      "naturaleza": "derivado",
+      "notes": "Cálculo de la web con los microdatos de la ECV de 2025. Renta disponible total del hogar del año anterior (HY020) entre el divisor de la escala; umbral y mediana, sobre la distribución de personas con esa misma escala; pesos RB050; edad a 31 de diciembre de 2024 (RB081). Con la escala OCDE modificada (HX240) da las tasas que publican el INE y Eurostat. Fichero: https://www.ine.es/ftp/microdatos/ecv/ecv_b2013/datos_2025.zip, descargado el 2026-12-23; huella en data-raw/mt2/LEEME.txt y agregado en data-raw/mt2/ine-ecv-escalas.csv.",
+      "points": [
+        {
+          "period": "2025",
+          "value": 100.5,
+          "notes": "Muestra: 11895 personas de esa edad."
+        }
+      ]
+    },
+    {
+      "id": "riesgo-pobreza-por-persona-50-e45-64",
+      "title": "Tasa de riesgo de pobreza, renta por persona, umbral del 50 % de la mediana, de 45 a 64 años, España",
+      "unit": "% de la población de esa edad",
+      "source": {
+        "title": "Encuesta de Condiciones de Vida: microdatos de 2025",
+        "publisher": "Instituto Nacional de Estadística (INE)",
+        "url": "https://www.ine.es/dyngs/INEbase/es/operacion.htm?c=Estadistica_C&cid=1254736176807&menu=resultados&secc=1254736195153&idp=1254735976608"
+      },
+      "fetchedAt": "2026-12-23",
+      "confidence": "media",
+      "naturaleza": "derivado",
+      "notes": "Cálculo de la web con los microdatos de la ECV de 2025. Renta disponible total del hogar del año anterior (HY020) entre el divisor de la escala; umbral y mediana, sobre la distribución de personas con esa misma escala; pesos RB050; edad a 31 de diciembre de 2024 (RB081). Con la escala OCDE modificada (HX240) da las tasas que publican el INE y Eurostat. Fichero: https://www.ine.es/ftp/microdatos/ecv/ecv_b2013/datos_2025.zip, descargado el 2026-12-23; huella en data-raw/mt2/LEEME.txt y agregado en data-raw/mt2/ine-ecv-escalas.csv.",
+      "points": [
+        {
+          "period": "2025",
+          "value": 11.94,
+          "notes": "Muestra: 24107 personas de esa edad."
+        }
+      ]
+    },
+    {
+      "id": "riesgo-pobreza-por-persona-60-e45-64",
+      "title": "Tasa de riesgo de pobreza, renta por persona, umbral del 60 % de la mediana, de 45 a 64 años, España",
+      "unit": "% de la población de esa edad",
+      "source": {
+        "title": "Encuesta de Condiciones de Vida: microdatos de 2025",
+        "publisher": "Instituto Nacional de Estadística (INE)",
+        "url": "https://www.ine.es/dyngs/INEbase/es/operacion.htm?c=Estadistica_C&cid=1254736176807&menu=resultados&secc=1254736195153&idp=1254735976608"
+      },
+      "fetchedAt": "2026-12-23",
+      "confidence": "media",
+      "naturaleza": "derivado",
+      "notes": "Cálculo de la web con los microdatos de la ECV de 2025. Renta disponible total del hogar del año anterior (HY020) entre el divisor de la escala; umbral y mediana, sobre la distribución de personas con esa misma escala; pesos RB050; edad a 31 de diciembre de 2024 (RB081). Con la escala OCDE modificada (HX240) da las tasas que publican el INE y Eurostat. Fichero: https://www.ine.es/ftp/microdatos/ecv/ecv_b2013/datos_2025.zip, descargado el 2026-12-23; huella en data-raw/mt2/LEEME.txt y agregado en data-raw/mt2/ine-ecv-escalas.csv.",
+      "points": [
+        {
+          "period": "2025",
+          "value": 18.02,
+          "notes": "Muestra: 24107 personas de esa edad."
+        }
+      ]
+    },
+    {
+      "id": "mediana-relativa-por-persona-e45-64",
+      "title": "Renta mediana respecto a la del conjunto, renta por persona, de 45 a 64 años, España",
+      "unit": "% de la renta mediana del conjunto",
+      "source": {
+        "title": "Encuesta de Condiciones de Vida: microdatos de 2025",
+        "publisher": "Instituto Nacional de Estadística (INE)",
+        "url": "https://www.ine.es/dyngs/INEbase/es/operacion.htm?c=Estadistica_C&cid=1254736176807&menu=resultados&secc=1254736195153&idp=1254735976608"
+      },
+      "fetchedAt": "2026-12-23",
+      "confidence": "media",
+      "naturaleza": "derivado",
+      "notes": "Cálculo de la web con los microdatos de la ECV de 2025. Renta disponible total del hogar del año anterior (HY020) entre el divisor de la escala; umbral y mediana, sobre la distribución de personas con esa misma escala; pesos RB050; edad a 31 de diciembre de 2024 (RB081). Con la escala OCDE modificada (HX240) da las tasas que publican el INE y Eurostat. Fichero: https://www.ine.es/ftp/microdatos/ecv/ecv_b2013/datos_2025.zip, descargado el 2026-12-23; huella en data-raw/mt2/LEEME.txt y agregado en data-raw/mt2/ine-ecv-escalas.csv.",
+      "points": [
+        {
+          "period": "2025",
+          "value": 105.98,
+          "notes": "Muestra: 24107 personas de esa edad."
+        }
+      ]
+    },
+    {
+      "id": "riesgo-pobreza-por-persona-50-ge65",
+      "title": "Tasa de riesgo de pobreza, renta por persona, umbral del 50 % de la mediana, 65 y más años, España",
+      "unit": "% de la población de esa edad",
+      "source": {
+        "title": "Encuesta de Condiciones de Vida: microdatos de 2025",
+        "publisher": "Instituto Nacional de Estadística (INE)",
+        "url": "https://www.ine.es/dyngs/INEbase/es/operacion.htm?c=Estadistica_C&cid=1254736176807&menu=resultados&secc=1254736195153&idp=1254735976608"
+      },
+      "fetchedAt": "2026-12-23",
+      "confidence": "media",
+      "naturaleza": "derivado",
+      "notes": "Cálculo de la web con los microdatos de la ECV de 2025. Renta disponible total del hogar del año anterior (HY020) entre el divisor de la escala; umbral y mediana, sobre la distribución de personas con esa misma escala; pesos RB050; edad a 31 de diciembre de 2024 (RB081). Con la escala OCDE modificada (HX240) da las tasas que publican el INE y Eurostat. Fichero: https://www.ine.es/ftp/microdatos/ecv/ecv_b2013/datos_2025.zip, descargado el 2026-12-23; huella en data-raw/mt2/LEEME.txt y agregado en data-raw/mt2/ine-ecv-escalas.csv.",
+      "points": [
+        {
+          "period": "2025",
+          "value": 6.7,
+          "notes": "Muestra: 14938 personas de esa edad."
+        }
+      ]
+    },
+    {
+      "id": "riesgo-pobreza-por-persona-60-ge65",
+      "title": "Tasa de riesgo de pobreza, renta por persona, umbral del 60 % de la mediana, 65 y más años, España",
+      "unit": "% de la población de esa edad",
+      "source": {
+        "title": "Encuesta de Condiciones de Vida: microdatos de 2025",
+        "publisher": "Instituto Nacional de Estadística (INE)",
+        "url": "https://www.ine.es/dyngs/INEbase/es/operacion.htm?c=Estadistica_C&cid=1254736176807&menu=resultados&secc=1254736195153&idp=1254735976608"
+      },
+      "fetchedAt": "2026-12-23",
+      "confidence": "media",
+      "naturaleza": "derivado",
+      "notes": "Cálculo de la web con los microdatos de la ECV de 2025. Renta disponible total del hogar del año anterior (HY020) entre el divisor de la escala; umbral y mediana, sobre la distribución de personas con esa misma escala; pesos RB050; edad a 31 de diciembre de 2024 (RB081). Con la escala OCDE modificada (HX240) da las tasas que publican el INE y Eurostat. Fichero: https://www.ine.es/ftp/microdatos/ecv/ecv_b2013/datos_2025.zip, descargado el 2026-12-23; huella en data-raw/mt2/LEEME.txt y agregado en data-raw/mt2/ine-ecv-escalas.csv.",
+      "points": [
+        {
+          "period": "2025",
+          "value": 11.24,
+          "notes": "Muestra: 14938 personas de esa edad."
+        }
+      ]
+    },
+    {
+      "id": "mediana-relativa-por-persona-ge65",
+      "title": "Renta mediana respecto a la del conjunto, renta por persona, 65 y más años, España",
+      "unit": "% de la renta mediana del conjunto",
+      "source": {
+        "title": "Encuesta de Condiciones de Vida: microdatos de 2025",
+        "publisher": "Instituto Nacional de Estadística (INE)",
+        "url": "https://www.ine.es/dyngs/INEbase/es/operacion.htm?c=Estadistica_C&cid=1254736176807&menu=resultados&secc=1254736195153&idp=1254735976608"
+      },
+      "fetchedAt": "2026-12-23",
+      "confidence": "media",
+      "naturaleza": "derivado",
+      "notes": "Cálculo de la web con los microdatos de la ECV de 2025. Renta disponible total del hogar del año anterior (HY020) entre el divisor de la escala; umbral y mediana, sobre la distribución de personas con esa misma escala; pesos RB050; edad a 31 de diciembre de 2024 (RB081). Con la escala OCDE modificada (HX240) da las tasas que publican el INE y Eurostat. Fichero: https://www.ine.es/ftp/microdatos/ecv/ecv_b2013/datos_2025.zip, descargado el 2026-12-23; huella en data-raw/mt2/LEEME.txt y agregado en data-raw/mt2/ine-ecv-escalas.csv.",
+      "points": [
+        {
+          "period": "2025",
+          "value": 118.16,
+          "notes": "Muestra: 14938 personas de esa edad."
+        }
+      ]
+    },
+    {
+      "id": "riesgo-pobreza-por-persona-50-e65-74",
+      "title": "Tasa de riesgo de pobreza, renta por persona, umbral del 50 % de la mediana, de 65 a 74 años, España",
+      "unit": "% de la población de esa edad",
+      "source": {
+        "title": "Encuesta de Condiciones de Vida: microdatos de 2025",
+        "publisher": "Instituto Nacional de Estadística (INE)",
+        "url": "https://www.ine.es/dyngs/INEbase/es/operacion.htm?c=Estadistica_C&cid=1254736176807&menu=resultados&secc=1254736195153&idp=1254735976608"
+      },
+      "fetchedAt": "2026-12-23",
+      "confidence": "media",
+      "naturaleza": "derivado",
+      "notes": "Cálculo de la web con los microdatos de la ECV de 2025. Renta disponible total del hogar del año anterior (HY020) entre el divisor de la escala; umbral y mediana, sobre la distribución de personas con esa misma escala; pesos RB050; edad a 31 de diciembre de 2024 (RB081). Con la escala OCDE modificada (HX240) da las tasas que publican el INE y Eurostat. Fichero: https://www.ine.es/ftp/microdatos/ecv/ecv_b2013/datos_2025.zip, descargado el 2026-12-23; huella en data-raw/mt2/LEEME.txt y agregado en data-raw/mt2/ine-ecv-escalas.csv.",
+      "points": [
+        {
+          "period": "2025",
+          "value": 6.51,
+          "notes": "Muestra: 8338 personas de esa edad."
+        }
+      ]
+    },
+    {
+      "id": "riesgo-pobreza-por-persona-60-e65-74",
+      "title": "Tasa de riesgo de pobreza, renta por persona, umbral del 60 % de la mediana, de 65 a 74 años, España",
+      "unit": "% de la población de esa edad",
+      "source": {
+        "title": "Encuesta de Condiciones de Vida: microdatos de 2025",
+        "publisher": "Instituto Nacional de Estadística (INE)",
+        "url": "https://www.ine.es/dyngs/INEbase/es/operacion.htm?c=Estadistica_C&cid=1254736176807&menu=resultados&secc=1254736195153&idp=1254735976608"
+      },
+      "fetchedAt": "2026-12-23",
+      "confidence": "media",
+      "naturaleza": "derivado",
+      "notes": "Cálculo de la web con los microdatos de la ECV de 2025. Renta disponible total del hogar del año anterior (HY020) entre el divisor de la escala; umbral y mediana, sobre la distribución de personas con esa misma escala; pesos RB050; edad a 31 de diciembre de 2024 (RB081). Con la escala OCDE modificada (HX240) da las tasas que publican el INE y Eurostat. Fichero: https://www.ine.es/ftp/microdatos/ecv/ecv_b2013/datos_2025.zip, descargado el 2026-12-23; huella en data-raw/mt2/LEEME.txt y agregado en data-raw/mt2/ine-ecv-escalas.csv.",
+      "points": [
+        {
+          "period": "2025",
+          "value": 10.49,
+          "notes": "Muestra: 8338 personas de esa edad."
+        }
+      ]
+    },
+    {
+      "id": "mediana-relativa-por-persona-e65-74",
+      "title": "Renta mediana respecto a la del conjunto, renta por persona, de 65 a 74 años, España",
+      "unit": "% de la renta mediana del conjunto",
+      "source": {
+        "title": "Encuesta de Condiciones de Vida: microdatos de 2025",
+        "publisher": "Instituto Nacional de Estadística (INE)",
+        "url": "https://www.ine.es/dyngs/INEbase/es/operacion.htm?c=Estadistica_C&cid=1254736176807&menu=resultados&secc=1254736195153&idp=1254735976608"
+      },
+      "fetchedAt": "2026-12-23",
+      "confidence": "media",
+      "naturaleza": "derivado",
+      "notes": "Cálculo de la web con los microdatos de la ECV de 2025. Renta disponible total del hogar del año anterior (HY020) entre el divisor de la escala; umbral y mediana, sobre la distribución de personas con esa misma escala; pesos RB050; edad a 31 de diciembre de 2024 (RB081). Con la escala OCDE modificada (HX240) da las tasas que publican el INE y Eurostat. Fichero: https://www.ine.es/ftp/microdatos/ecv/ecv_b2013/datos_2025.zip, descargado el 2026-12-23; huella en data-raw/mt2/LEEME.txt y agregado en data-raw/mt2/ine-ecv-escalas.csv.",
+      "points": [
+        {
+          "period": "2025",
+          "value": 125.93,
+          "notes": "Muestra: 8338 personas de esa edad."
+        }
+      ]
+    },
+    {
+      "id": "riesgo-pobreza-por-persona-50-ge75",
+      "title": "Tasa de riesgo de pobreza, renta por persona, umbral del 50 % de la mediana, 75 y más años, España",
+      "unit": "% de la población de esa edad",
+      "source": {
+        "title": "Encuesta de Condiciones de Vida: microdatos de 2025",
+        "publisher": "Instituto Nacional de Estadística (INE)",
+        "url": "https://www.ine.es/dyngs/INEbase/es/operacion.htm?c=Estadistica_C&cid=1254736176807&menu=resultados&secc=1254736195153&idp=1254735976608"
+      },
+      "fetchedAt": "2026-12-23",
+      "confidence": "media",
+      "naturaleza": "derivado",
+      "notes": "Cálculo de la web con los microdatos de la ECV de 2025. Renta disponible total del hogar del año anterior (HY020) entre el divisor de la escala; umbral y mediana, sobre la distribución de personas con esa misma escala; pesos RB050; edad a 31 de diciembre de 2024 (RB081). Con la escala OCDE modificada (HX240) da las tasas que publican el INE y Eurostat. Fichero: https://www.ine.es/ftp/microdatos/ecv/ecv_b2013/datos_2025.zip, descargado el 2026-12-23; huella en data-raw/mt2/LEEME.txt y agregado en data-raw/mt2/ine-ecv-escalas.csv.",
+      "points": [
+        {
+          "period": "2025",
+          "value": 6.9,
+          "notes": "Muestra: 6600 personas de esa edad."
+        }
+      ]
+    },
+    {
+      "id": "riesgo-pobreza-por-persona-60-ge75",
+      "title": "Tasa de riesgo de pobreza, renta por persona, umbral del 60 % de la mediana, 75 y más años, España",
+      "unit": "% de la población de esa edad",
+      "source": {
+        "title": "Encuesta de Condiciones de Vida: microdatos de 2025",
+        "publisher": "Instituto Nacional de Estadística (INE)",
+        "url": "https://www.ine.es/dyngs/INEbase/es/operacion.htm?c=Estadistica_C&cid=1254736176807&menu=resultados&secc=1254736195153&idp=1254735976608"
+      },
+      "fetchedAt": "2026-12-23",
+      "confidence": "media",
+      "naturaleza": "derivado",
+      "notes": "Cálculo de la web con los microdatos de la ECV de 2025. Renta disponible total del hogar del año anterior (HY020) entre el divisor de la escala; umbral y mediana, sobre la distribución de personas con esa misma escala; pesos RB050; edad a 31 de diciembre de 2024 (RB081). Con la escala OCDE modificada (HX240) da las tasas que publican el INE y Eurostat. Fichero: https://www.ine.es/ftp/microdatos/ecv/ecv_b2013/datos_2025.zip, descargado el 2026-12-23; huella en data-raw/mt2/LEEME.txt y agregado en data-raw/mt2/ine-ecv-escalas.csv.",
+      "points": [
+        {
+          "period": "2025",
+          "value": 12.03,
+          "notes": "Muestra: 6600 personas de esa edad."
+        }
+      ]
+    },
+    {
+      "id": "mediana-relativa-por-persona-ge75",
+      "title": "Renta mediana respecto a la del conjunto, renta por persona, 75 y más años, España",
+      "unit": "% de la renta mediana del conjunto",
+      "source": {
+        "title": "Encuesta de Condiciones de Vida: microdatos de 2025",
+        "publisher": "Instituto Nacional de Estadística (INE)",
+        "url": "https://www.ine.es/dyngs/INEbase/es/operacion.htm?c=Estadistica_C&cid=1254736176807&menu=resultados&secc=1254736195153&idp=1254735976608"
+      },
+      "fetchedAt": "2026-12-23",
+      "confidence": "media",
+      "naturaleza": "derivado",
+      "notes": "Cálculo de la web con los microdatos de la ECV de 2025. Renta disponible total del hogar del año anterior (HY020) entre el divisor de la escala; umbral y mediana, sobre la distribución de personas con esa misma escala; pesos RB050; edad a 31 de diciembre de 2024 (RB081). Con la escala OCDE modificada (HX240) da las tasas que publican el INE y Eurostat. Fichero: https://www.ine.es/ftp/microdatos/ecv/ecv_b2013/datos_2025.zip, descargado el 2026-12-23; huella en data-raw/mt2/LEEME.txt y agregado en data-raw/mt2/ine-ecv-escalas.csv.",
+      "points": [
+        {
+          "period": "2025",
+          "value": 110.77,
+          "notes": "Muestra: 6600 personas de esa edad."
+        }
+      ]
+    }
+  ]
+}

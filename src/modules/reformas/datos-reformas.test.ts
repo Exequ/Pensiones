@@ -8,6 +8,7 @@ import cotizacionPara100Json from '../../../data/parametros/cotizacion-para-100.
 import cuotaSolidaridadJson from '../../../data/parametros/cuota-solidaridad-calendario.json';
 import edadOrdinariaJson from '../../../data/parametros/edad-ordinaria-jubilacion.json';
 import periodoCalculoJson from '../../../data/parametros/periodo-calculo-base-reguladora.json';
+import consolidadaJson from '../../../data/parametros/revalorizacion-consolidada.json';
 import revalorizacionJson from '../../../data/parametros/revalorizacion-general.json';
 import { formatearDuracion, formatearNumero, formatearPorcentaje } from '../../engine/formato';
 import {
@@ -32,6 +33,7 @@ const CRUDOS: Record<string, { data: ElementoCrudo[] }> = {
   'periodo-calculo-base-reguladora': periodoCalculoJson,
   'cotizacion-para-100': cotizacionPara100Json,
   'cuota-solidaridad-calendario': cuotaSolidaridadJson,
+  'revalorizacion-consolidada': consolidadaJson,
   'revalorizacion-general': revalorizacionJson,
 };
 const crudo = (nombre: string): ElementoCrudo[] => CRUDOS[nombre]?.data ?? [];
@@ -182,6 +184,25 @@ describe('qué datos de /data se enlazan a cada norma', () => {
         formatearPorcentaje(valorCrudo('revalorizacion-general', anio) / 100, { maxDecimales: 2 }),
       );
     }
+  });
+});
+
+describe('subida inicial y subida consolidada (fase MT2)', () => {
+  it.each([
+    ['rdl-28-2018', '2018'],
+    ['ley-21-2021', '2021'],
+  ])('%s distingue las dos de %s y explica por qué son distintas', (id, anio) => {
+    const t = reformas()
+      .find((x) => x.id === id)
+      ?.tablas.find((x) => x.parametro === 'revalorizacion');
+    const valores = t?.filas.filter((f) => f[2] === anio).map((f) => f[1]);
+    expect(valores).toEqual(
+      (['revalorizacion-general', 'revalorizacion-consolidada'] as const).map((f) =>
+        formatearPorcentaje(valorCrudo(f, anio) / 100, { maxDecimales: 2 }),
+      ),
+    );
+    expect(new Set(valores).size).toBe(2);
+    expect(t?.nota).toMatch(/incorporada a la pensión/);
   });
 });
 

@@ -224,6 +224,43 @@ export const VALORES: readonly ValorConfig[] = [
         id: '2019',
         formato: 'porcentaje',
       },
+      {
+        rotulo: 'Subida inicial del año anterior',
+        fichero: 'revalorizacion-general',
+        id: '2018',
+        formato: 'porcentaje',
+      },
+      {
+        rotulo: 'Subida del año anterior que queda en la pensión',
+        fichero: 'revalorizacion-consolidada',
+        id: '2018',
+        formato: 'porcentaje',
+      },
+    ],
+  },
+  {
+    norma: 'ley-21-2021',
+    parametro: 'revalorizacion',
+    titulo: 'Paso a la regla nueva: la subida inicial y la que queda en la pensión',
+    filas: [
+      {
+        rotulo: 'Subida inicial',
+        fichero: 'revalorizacion-general',
+        id: '2021',
+        formato: 'porcentaje',
+      },
+      {
+        rotulo: 'Subida que queda en la pensión',
+        fichero: 'revalorizacion-consolidada',
+        id: '2021',
+        formato: 'porcentaje',
+      },
+      {
+        rotulo: 'Primera subida con la regla nueva',
+        fichero: 'revalorizacion-general',
+        id: '2022',
+        formato: 'porcentaje',
+      },
     ],
   },
   {
@@ -258,6 +295,10 @@ export const VALORES: readonly ValorConfig[] = [
 export const NOTAS_DE_ORIGEN: Readonly<Record<string, string>> = {
   'rdl-28-2012:revalorizacion':
     'El dato cita el Real Decreto-ley 29/2012 (artículo 5.1), cuyo texto remite al Real Decreto-ley 28/2012 y recoge el mismo incremento.',
+  'rdl-28-2018:revalorizacion':
+    'La subida inicial es la del real decreto de revalorización de ese año. La ley de presupuestos añadió después otro incremento y el Real Decreto-ley 28/2018 pagó aparte la diferencia con la inflación y la dejó incorporada a la pensión.',
+  'ley-21-2021:revalorizacion':
+    'Los porcentajes son los de los reales decretos de revalorización de cada año. La diferencia entre la subida inicial y la inflación se pagó aparte y quedó incorporada a la pensión antes de aplicar la subida siguiente.',
 };
 
 /** Rótulo de cada parámetro normativo de la cronología. */

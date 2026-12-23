@@ -200,7 +200,7 @@ export const PARAMETROS_JUBILACION: readonly ParametroConfig[] = [
     'revalorizacion',
     'revalorizacion-general',
     '@anio',
-    'Revalorización general de las pensiones',
+    'Revalorización general de las pensiones (subida de enero)',
     'porcentaje',
   ),
 ];
@@ -337,6 +337,13 @@ export const PARAMETROS_SUPERVIVENCIA: readonly ParametroConfig[] = [
     'carencia-alta-ventana-meses',
     'Años anteriores al hecho causante en los que debe estar esa cotización',
     'duracion',
+  ),
+  p(
+    'sv-revalorizacion',
+    'revalorizacion-consolidada',
+    '@anio',
+    'Revalorización consolidada, la que actualiza la base si la persona fallecida ya cobraba una pensión',
+    'porcentaje',
   ),
   p(
     'sv-br-meses',

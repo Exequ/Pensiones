@@ -12,6 +12,7 @@ import edadOrdinariaJson from '../../../data/parametros/edad-ordinaria-jubilacio
 import demoraJson from '../../../data/parametros/jubilacion-demora-reglas.json';
 import meiTipoTotalJson from '../../../data/parametros/mei-tipo-total.json';
 import periodoCalculoJson from '../../../data/parametros/periodo-calculo-base-reguladora.json';
+import consolidadaJson from '../../../data/parametros/revalorizacion-consolidada.json';
 import revalorizacionJson from '../../../data/parametros/revalorizacion-general.json';
 import {
   ArchivoCronologia,
@@ -53,6 +54,7 @@ const JSON_DE: Readonly<Record<NombreParametro, unknown>> = {
   'jubilacion-demora-reglas': demoraJson,
   'mei-tipo-total': meiTipoTotalJson,
   'periodo-calculo-base-reguladora': periodoCalculoJson,
+  'revalorizacion-consolidada': consolidadaJson,
   'revalorizacion-general': revalorizacionJson,
 };
 
