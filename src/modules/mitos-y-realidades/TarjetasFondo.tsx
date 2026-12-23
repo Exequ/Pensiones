@@ -26,7 +26,7 @@ import {
 } from '../historico/formatos';
 import { InternalLink } from '../../components/InternalLink';
 import { ANCLA_PRESTAMOS_PRACTICA } from '../hucha/apartados';
-import { Afirmacion, type Mito } from './Afirmacion';
+import { Afirmacion, Clave, type Mito } from './Afirmacion';
 import { FuentesDesplegables, TablaConFuente } from './bloques';
 import { DefinicionMitos } from './DefinicionMitos';
 import { LineaOcde } from './LineaOcde';
@@ -115,21 +115,22 @@ export function TarjetaHucha({ mito, indice, total }: TarjetaProps) {
       indice={indice}
       total={total}
       enlaces={[{ slug: 'hucha' }, { slug: 'proyecciones' }]}
-      detalle={
+      tituloDetalle="El Fondo, en meses de gasto"
+      detalle={<DefinicionMitos id="fondo-en-meses-de-gasto" />}
+      respuesta={
         <>
-          <DefinicionMitos id="fondo-en-meses-de-gasto" />
+          <Clave>No está vacía, pero cubre muy poco.</Clave>{' '}
+          {ultimoMesesEjecucion === undefined ? null : (
+            <strong className="mito-enfasis">
+              En {ultimoMesesEjecucion.anio} equivale a únicamente{' '}
+              {decimal1(ultimoMesesEjecucion.valor)} meses de gasto en pensiones contributivas.
+            </strong>
+          )}
         </>
       }
       resumen={
         <>
           <p>
-            No está vacía, pero cubre muy poco.{' '}
-            {ultimoMesesEjecucion === undefined ? null : (
-              <strong className="mito-enfasis">
-                En {ultimoMesesEjecucion.anio} equivale a únicamente{' '}
-                {decimal1(ultimoMesesEjecucion.valor)} meses de gasto en pensiones contributivas.
-              </strong>
-            )}{' '}
             A fin de {ultimo.anio}, el Fondo de Reserva vale {millonesEuros(ultimo.valor)}, el{' '}
             {formatearPorcentaje(ultimo.valor / d.maximo.valor, { decimales: 0 })} de su máximo (
             {millonesEuros(d.maximo.valor)} en {d.maximo.anio}).
@@ -446,15 +447,21 @@ export function TarjetaImpuestos({ mito, indice, total }: TarjetaProps) {
       indice={indice}
       total={total}
       enlaces={[{ slug: 'financiacion-y-deficit' }, { slug: 'hucha' }]}
-      resumen={
+      respuesta={
         ultimoPeso === undefined ? null : (
-          <p>
-            En parte. En {ultimoPeso.anio}, las cotizaciones sociales son el{' '}
+          <>
+            <Clave>En parte.</Clave> En {ultimoPeso.anio}, las cotizaciones sociales son el{' '}
             {formatearPorcentaje(ultimoPeso.cotizaciones, { decimales: 0 })} de los ingresos no
             financieros de la Seguridad Social y las transferencias corrientes del Estado, que se
             pagan con los ingresos generales del Estado, el{' '}
-            {formatearPorcentaje(ultimoPeso.transferencias, { decimales: 0 })}. Además, el Estado
-            presta dinero a la Seguridad Social, que lo debe devolver:{' '}
+            {formatearPorcentaje(ultimoPeso.transferencias, { decimales: 0 })}.
+          </>
+        )
+      }
+      resumen={
+        ultimoPeso === undefined ? null : (
+          <p>
+            Además, el Estado presta dinero a la Seguridad Social, que lo debe devolver:{' '}
             <InternalLink pagina="/hucha" destino={ANCLA_PRESTAMOS_PRACTICA}>
               los préstamos del Estado, en «La hucha»
             </InternalLink>
@@ -781,6 +788,7 @@ export function TarjetaSaldo({ mito, indice, total }: TarjetaProps) {
         { slug: 'hucha' },
         { slug: 'proyecciones' },
       ]}
+      tituloDetalle="Otras medidas del déficit"
       detalle={
         <>
           <p>
@@ -811,12 +819,16 @@ export function TarjetaSaldo({ mito, indice, total }: TarjetaProps) {
           </p>
         </>
       }
+      respuesta={
+        <Clave>
+          {faltan
+            ? 'Sí: las cotizaciones no alcanzan para pagar las prestaciones contributivas.'
+            : 'No: las cotizaciones alcanzan para pagar las prestaciones contributivas.'}
+        </Clave>
+      }
       resumen={
         <>
           <p>
-            {faltan
-              ? 'Sí: las cotizaciones no alcanzan para pagar las prestaciones contributivas.'
-              : 'No: las cotizaciones alcanzan para pagar las prestaciones contributivas.'}{' '}
             En {br.anio}, la brecha contributiva, el gasto en prestaciones contributivas menos las
             cotizaciones sin MEI ni cese de actividad, es de {millonesEuros(Math.abs(br.brecha))} al
             año, el {formatearPorcentaje(Math.abs(br.brechaPib), { decimales: 2 })} del PIB (cálculo

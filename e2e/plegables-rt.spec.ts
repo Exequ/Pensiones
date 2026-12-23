@@ -28,6 +28,9 @@ for (const ruta of RUTAS_PLEGABLES) {
     expect(await plegables.count()).toBeGreaterThan(3);
     expect(await page.locator('details[data-plegable][open]').count()).toBe(0);
 
+    // En «Mitos y realidades» están dentro de cada afirmación, que se abre antes (fase UX8a).
+    const afirmacion = page.locator('.mito-boton').first();
+    if ((await afirmacion.count()) > 0) await afirmacion.click();
     const primero = plegables.first();
     const resumen = primero.locator(':scope > summary');
     const contenido = primero.locator(':scope > .plegable-contenido');

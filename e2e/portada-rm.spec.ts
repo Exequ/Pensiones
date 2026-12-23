@@ -119,6 +119,12 @@ test.describe('portada: bloque «Lo esencial» (fase RM)', () => {
     await page.locator('section.esencial li.esencial-cifra').first().locator('a').first().click();
     await expect(page).toHaveURL(/#\/mitos-y-realidades$/);
     await expect(page.locator(`${TARJETA_DEFICIT}-titulo`)).toBeInViewport();
+    // Fase UX8a: el enlace abre la afirmación.
+    await expect(page.locator(`${TARJETA_DEFICIT}-titulo > button`)).toHaveAttribute(
+      'aria-expanded',
+      'true',
+    );
+    await expect(page.locator(`${TARJETA_DEFICIT} .mito-resumen`)).toBeVisible();
   });
 
   for (const ancho of [1360, 768, 390, 360]) {
@@ -137,6 +143,8 @@ test.describe('portada: bloque «Lo esencial» (fase RM)', () => {
       await esperarPagina(page);
       const tarjeta = page.locator(TARJETA_DEFICIT);
       await expect(tarjeta).toBeVisible();
+      await tarjeta.locator('h2 > button').click();
+      await expect(tarjeta.locator('.mito-resumen')).toBeVisible();
       await expect(tarjeta.locator('.mito-resumen')).toContainText('préstamo del Estado');
       await expect(tarjeta.locator('.mito-resumen')).toContainText('tesorería');
       await sinDesborde(page);

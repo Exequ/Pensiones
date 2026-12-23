@@ -258,13 +258,14 @@ describe('fase RM2: texto visible de las tarjetas', () => {
   it('la hucha destaca en negrita los meses de gasto y enlaza los préstamos de «La hucha»', () => {
     const t = pintar().container.querySelector('#hucha-vaciada');
     const resumen = t?.querySelector('.mito-resumen');
-    const fuerte = resumen?.querySelector('strong');
+    const respuesta = t?.querySelector('.mito-respuesta');
+    const fuerte = respuesta?.querySelector('strong.mito-enfasis');
     const meses = datosMitos().hucha.mesesEjecucion.at(-1);
     expect(fuerte?.textContent).toContain(
       `únicamente ${formatearNumero(meses?.valor ?? 0, { decimales: 1 })} meses de gasto en pensiones contributivas`,
     );
     const texto = resumen?.textContent ?? '';
-    expect(texto).toMatch(/^No está vacía, pero cubre muy poco\./);
+    expect(respuesta?.textContent).toMatch(/^No está vacía, pero cubre muy poco\./);
     expect(texto).toContain('no genera derecho a prestaciones');
     // Fase RM2b: la pregunta del usuario, literal, en el recuadro de la palabra «cotización».
     const boton = resumen?.querySelector('button.palabra-nota-boton');
@@ -291,15 +292,15 @@ describe('fase RM2: texto visible de las tarjetas', () => {
 
   it('los cotizantes dan la ratio necesaria tras la apertura, con su desplegable «Cómo se calcula»', () => {
     const t = pintar().container.querySelector('#menos-cotizantes-por-pensionista');
-    const parrafos = [...(t?.querySelectorAll('.mito-resumen > p') ?? [])].map(
+    const parrafos = [...(t?.querySelectorAll('.mito-respuesta, .mito-resumen > p') ?? [])].map(
       (p) => p.textContent,
     );
     expect(parrafos[0]).toMatch(/^En los últimos años, no; en las proyecciones, sí\./);
     const c = datosMitos().cotizantes;
-    expect(parrafos[1]).toContain(
+    expect(parrafos[2]).toContain(
       `${formatearNumero(c.necesaria.necesaria, { decimales: 2 })} afiliados por pensionista`,
     );
-    expect(parrafos[1]).toContain('cálculo de la web');
+    expect(parrafos[2]).toContain('cálculo de la web');
     const plegable = t?.querySelector('.mito-resumen details');
     expect(plegable?.querySelector('summary')?.textContent).toBe('Cómo se calcula');
     expect(plegable?.hasAttribute('open')).toBe(false);
@@ -307,36 +308,36 @@ describe('fase RM2: texto visible de las tarjetas', () => {
 
   it('el déficit responde con la brecha contributiva, EsadeEcPol y las transferencias; los tres saldos van plegados', () => {
     const t = pintar().container.querySelector('#sistema-en-deficit');
-    const parrafos = [...(t?.querySelectorAll('.mito-resumen > p') ?? [])].map(
+    const parrafos = [...(t?.querySelectorAll('.mito-respuesta, .mito-resumen > p') ?? [])].map(
       (p) => p.textContent,
     );
     const resumen = parrafos.join(' ');
     const b = datosMitos().saldo.brecha;
     expect(parrafos[0]).toMatch(/^Sí: las cotizaciones no alcanzan/);
-    expect(parrafos[0]).toContain('brecha contributiva');
-    expect(parrafos[0]?.replace(/\s/g, ' ')).toContain(
+    expect(parrafos[1]).toContain('brecha contributiva');
+    expect(parrafos[1]?.replace(/\s/g, ' ')).toContain(
       `${formatearNumero(b.brecha, { decimales: 0 })} millones de euros al año`,
     );
-    expect(parrafos[0]).toContain('del PIB');
-    expect(parrafos[0]).toContain('cálculo de la web');
-    expect(parrafos[0]).toContain('Según EsadeEcPol');
-    expect(parrafos[1]).toContain('transferencias corrientes del Estado');
-    expect(parrafos[1]).toContain('gasto no contributivo');
-    expect(parrafos[1]).toContain('Clases Pasivas');
+    expect(parrafos[1]).toContain('del PIB');
+    expect(parrafos[1]).toContain('cálculo de la web');
+    expect(parrafos[1]).toContain('Según EsadeEcPol');
+    expect(parrafos[2]).toContain('transferencias corrientes del Estado');
+    expect(parrafos[2]).toContain('gasto no contributivo');
+    expect(parrafos[2]).toContain('Clases Pasivas');
     expect(resumen).not.toMatch(/presupuestario no financiero|déficit contributivo/);
     // Fase RM: el préstamo del Estado solo aparece en la línea de cómo se cubre el resto de la brecha,
     // y no se suma a las transferencias.
-    expect(`${parrafos[0] ?? ''} ${parrafos[1] ?? ''}`).not.toMatch(/préstamo/);
+    expect(`${parrafos[1] ?? ''} ${parrafos[2] ?? ''}`).not.toMatch(/préstamo/);
     const rb = datosMitos().saldo.restoBrecha;
-    expect(parrafos[2]?.replace(/\s/g, ' ')).toContain(
+    expect(parrafos[3]?.replace(/\s/g, ' ')).toContain(
       `Los ${formatearNumero(rb.restoSinCubrir, { decimales: 0 })} millones de euros restantes`,
     );
-    expect(parrafos[2]?.replace(/\s/g, ' ')).toContain(
+    expect(parrafos[3]?.replace(/\s/g, ' ')).toContain(
       `préstamo del Estado del año (${formatearNumero(rb.prestamoEstado, { decimales: 0 })} millones de euros)`,
     );
-    expect(parrafos[2]).toContain('tesorería');
-    expect(parrafos[2]).toContain('gastos de gestión');
-    expect(parrafos[2]).toContain('Fondo de Reserva no aportó nada');
+    expect(parrafos[3]).toContain('tesorería');
+    expect(parrafos[3]).toContain('gastos de gestión');
+    expect(parrafos[3]).toContain('Fondo de Reserva no aportó nada');
     const detalle = t?.querySelector('.mito-detalle')?.textContent ?? '';
     for (const m of [
       'Saldo presupuestario no financiero',

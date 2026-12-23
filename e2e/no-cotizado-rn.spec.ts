@@ -99,7 +99,7 @@ test.describe('«¿Quién recibe más dinero no cotizado?» (fase RN)', () => {
 });
 
 test.describe('tarjeta «Las pensiones sirven para ayudar a los más necesitados» (fase RN)', () => {
-  test('la respuesta, el ejemplo y la tabla se ven sin desplegar y el enlace lleva a la sección', async ({
+  test('la respuesta se ve sin abrir nada, el ejemplo y la tabla, al abrirla, y el enlace lleva a la sección', async ({
     page,
   }) => {
     const registro = vigilar(page);
@@ -109,11 +109,14 @@ test.describe('tarjeta «Las pensiones sirven para ayudar a los más necesitados
     await expect(tarjeta.getByRole('heading', { level: 2 })).toHaveText(
       '«Las pensiones sirven para ayudar a los más necesitados.»',
     );
-    await expect(tarjeta.getByTestId('mn-resumen')).toContainText(/^En su mayor parte, no\./);
+    await expect(tarjeta.locator('.mito-respuesta')).toContainText(/^En su mayor parte, no\./);
+    await tarjeta.locator('h2 > button').click();
+    await expect(tarjeta.getByTestId('mn-resumen')).toBeVisible();
     await expect(tarjeta.getByTestId('mn-ejemplo')).toBeVisible();
     await expect(tarjeta.getByTestId('mn-redistribucion')).toBeVisible();
     await expect(tarjeta.locator('.mito-tabla table')).toBeVisible();
     // La confianza del modelo va solo en el desplegable.
+    await expect(tarjeta.locator('.mito-respuesta')).not.toContainText(/confianza/i);
     await expect(tarjeta.getByTestId('mn-resumen')).not.toContainText(/confianza/i);
     await expect(tarjeta.getByTestId('mn-ejemplo')).not.toContainText(/confianza/i);
     await sinDesborde(page);

@@ -22,7 +22,7 @@ import {
   millonesEuros,
   variacionRelativa,
 } from '../historico/formatos';
-import { Afirmacion, type Mito } from './Afirmacion';
+import { Afirmacion, Clave, type Mito } from './Afirmacion';
 import { TablaConFuente } from './bloques';
 import { datosMitos } from './datos-mitos';
 import { datosJubilados } from './datos-jubilados';
@@ -79,13 +79,23 @@ export function TarjetaCotizantes({ mito, indice, total }: TarjetaProps) {
       indice={indice}
       total={total}
       enlaces={[{ slug: 'cotizantes-y-pensionistas' }, { slug: 'proyecciones' }]}
+      respuesta={
+        serieDic.ultimo.valor > serieDic.minimo.valor &&
+        serieDic.ultimo.anio > serieDic.minimo.anio ? (
+          <>
+            <Clave>En los últimos años, no; en las proyecciones, sí.</Clave>{' '}
+            {`Desde ${String(serieDic.minimo.anio)}, los afiliados por pensionista han pasado de ${decimal2(serieDic.minimo.valor)} a ${decimal2(serieDic.ultimo.valor)} en ${String(serieDic.ultimo.anio)}, aunque siguen por debajo de los ${decimal2(serieDic.primero.valor)} de ${String(serieDic.primero.anio)}.`}
+          </>
+        ) : (
+          <>
+            <Clave>Sí.</Clave>{' '}
+            {`Los afiliados por pensionista han pasado de ${decimal2(serieDic.primero.valor)} en ${String(serieDic.primero.anio)} a ${decimal2(serieDic.ultimo.valor)} en ${String(serieDic.ultimo.anio)}.`}
+          </>
+        )
+      }
       resumen={
         <>
           <p>
-            {serieDic.ultimo.valor > serieDic.minimo.valor &&
-            serieDic.ultimo.anio > serieDic.minimo.anio
-              ? `En los últimos años, no; en las proyecciones, sí. Desde ${String(serieDic.minimo.anio)}, los afiliados por pensionista han pasado de ${decimal2(serieDic.minimo.valor)} a ${decimal2(serieDic.ultimo.valor)} en ${String(serieDic.ultimo.anio)}, aunque siguen por debajo de los ${decimal2(serieDic.primero.valor)} de ${String(serieDic.primero.anio)}. `
-              : `Sí. Los afiliados por pensionista han pasado de ${decimal2(serieDic.primero.valor)} en ${String(serieDic.primero.anio)} a ${decimal2(serieDic.ultimo.valor)} en ${String(serieDic.ultimo.anio)}. `}
             La Comisión Europea proyecta que los cotizantes por cada cien pensionistas{' '}
             {apoyo.valorHasta < apoyo.valorDesde ? 'bajen' : 'suban'} de{' '}
             {decimal1(apoyo.valorDesde)} en {apoyo.desde} a {decimal1(apoyo.valorHasta)} en{' '}
@@ -293,14 +303,18 @@ export function TarjetaJubilados({ mito, indice, total }: TarjetaProps) {
         { slug: 'como-se-calcula' },
         { slug: 'otros-sistemas' },
       ]}
+      respuesta={
+        <>
+          <Clave>En promedio, sí.</Clave> Contando solo la parte de la cotización que corresponde a
+          la jubilación, {d.devesa.cita} obtienen {decimal2(d.devesa.fdeaContributivo)} euros
+          cobrados por cada euro cotizado con {entero(d.devesa.altas)} altas de jubilación de{' '}
+          {d.devesa.anio}, sin complementos a mínimos y con el mismo descuento real para lo cotizado
+          y lo cobrado ({formatearPorcentaje(d.devesa.descuento, { maxDecimales: 2 })}).
+        </>
+      }
       resumen={
         <>
           <p>
-            En promedio, sí. Contando solo la parte de la cotización que corresponde a la
-            jubilación, {d.devesa.cita} obtienen {decimal2(d.devesa.fdeaContributivo)} euros
-            cobrados por cada euro cotizado con {entero(d.devesa.altas)} altas de jubilación de{' '}
-            {d.devesa.anio}, sin complementos a mínimos y con el mismo descuento real para lo
-            cotizado y lo cobrado ({formatearPorcentaje(d.devesa.descuento, { maxDecimales: 2 })}).
             Según el cálculo de la web (modelo {d.modelo}), quien nació en {d.cohorte} y se jubila
             en {d.anio} a los {edad} años con carrera completa cobrará entre{' '}
             {decimal2(d.imputable.minimo)} y {decimal2(d.imputable.maximo)}, en valor actual al{' '}
@@ -333,6 +347,7 @@ export function TarjetaJubilados({ mito, indice, total }: TarjetaProps) {
           cotizado» muestra cada variante.
         </p>
       }
+      tituloDetalle="Confianza del modelo"
       detalle={
         <p>
           Las salidas de {d.modelo} tienen confianza {d.datoM7.confidence}, porque su contraste con
@@ -405,14 +420,19 @@ export function TarjetaEdad({ mito, indice, total }: TarjetaProps) {
         { slug: 'como-se-calcula' },
         { slug: 'otros-sistemas' },
       ]}
-      resumen={
-        <p>
-          En promedio, sí: la edad media de las altas de jubilación es de{' '}
+      respuesta={
+        <>
+          <Clave>En promedio, sí:</Clave> la edad media de las altas de jubilación es de{' '}
           {decimal1(ultimaAlta.valor)} años en {ultimaAlta.anio}
           {legalAnioAltas === undefined
             ? ''
             : `, por debajo de la edad ordinaria legal de ese año (${formatearDuracion(Math.round(legalAnioAltas * MESES_POR_ANIO))})`}
-          . La salida del mercado laboral es antes: la OCDE la estima en{' '}
+          .
+        </>
+      }
+      resumen={
+        <p>
+          La salida del mercado laboral es antes: la OCDE la estima en{' '}
           {decimal1(salidaUltimo.valor)} años en los hombres y {decimal1(salidaMUltimo.valor)} en
           las mujeres ({salidaUltimo.anio}).
         </p>
