@@ -396,6 +396,13 @@
   padding-left: 1.25em;
 }
 
+.como-avisos,
+.como-lista-parametros,
+.como-no-calcula,
+.como-opciones {
+  max-width: var(--ancho-texto);
+}
+
 .como-enlace-simulador {
   margin-top: var(--espacio-5);
   font-family: var(--fuente-texto);
@@ -443,4 +450,57 @@
 .como-efecto .tabla-datos-pie {
   display: grid;
   gap: var(--espacio-2);
+}
+
+/* Se eligen la modalidad y los meses, y se ve el resultado (fase UX10, propuesta F2). */
+.como-efecto-control {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--espacio-5);
+  margin-top: var(--espacio-5);
+}
+
+.como-efecto-datos {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--espacio-4) var(--espacio-6);
+  align-items: end;
+}
+
+.como-efecto-meses {
+  display: grid;
+  gap: var(--espacio-1);
+  font-family: var(--fuente-texto);
+  font-size: var(--texto-etiqueta);
+}
+
+.como-efecto-meses label {
+  font-weight: var(--peso-semi);
+}
+
+.como-efecto-meses input {
+  width: 100%;
+  min-height: var(--objetivo-tactil);
+  margin: 0;
+  accent-color: var(--color-principal);
+  cursor: pointer;
+}
+
+.como-efecto-resultado p {
+  margin: 0;
+}
+
+.como-efecto-cifra {
+  font-family: var(--fuente-titulares);
+  font-size: var(--texto-cifra-grande);
+  font-weight: var(--peso-fuerte);
+  font-variant-numeric: lining-nums tabular-nums;
+  line-height: 1.1;
+  color: var(--color-principal);
+}
+
+@media (width >= 960px) {
+  .como-efecto-datos {
+    grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+  }
 }

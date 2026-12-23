@@ -1,4 +1,5 @@
 .tabla-datos-desplazable {
+  position: relative;
   overflow-x: auto;
 }
 
@@ -64,15 +65,104 @@
   white-space: nowrap;
 }
 
+/* Una cabecera larga se parte en líneas: las cifras son cortas y así la tabla cabe. */
+.tabla-datos thead .num {
+  white-space: normal;
+}
+
 .tabla-datos tbody tr:last-child th,
 .tabla-datos tbody tr:last-child td {
   border-bottom-color: var(--color-principal);
 }
 
-.tabla-datos tr.destacada th,
-.tabla-datos tr.destacada td {
+.tabla-datos tr.destacada :is(th, td) {
   font-weight: var(--peso-semi);
   color: var(--color-acento);
+  background: var(--color-fondo-suave);
+}
+
+.tabla-datos tr.destacada .barra-celda {
+  fill: var(--color-acento);
+}
+
+.tabla-datos .barra-celda {
+  margin-top: var(--espacio-1);
+}
+
+/* La tabla que se desplaza de lado conserva a la vista el nombre de la fila. */
+.tabla-datos-desplazable[role='region'] :is(thead, tbody) th:first-child {
+  position: sticky;
+  left: 0;
+  max-width: 45cqw;
+  background: var(--color-papel);
+  border-right: var(--grosor-filete) solid var(--color-filete);
+}
+
+.tabla-datos-desplazable[role='region'] tr.destacada th:first-child {
+  background: var(--color-fondo-suave);
+}
+
+/* En móvil, la tabla que no cabe: una ficha por fila, con el nombre de la fila arriba y cada dato con el
+   de su columna. La cabecera sigue ahí para el lector de pantalla. */
+.tabla-datos-desplazable--fichas :is(table, tbody, tr, td, th, caption) {
+  display: block;
+}
+
+.tabla-datos-desplazable--fichas thead {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+
+.tabla-datos-desplazable--fichas tbody {
+  border-top: var(--grosor-filete-cabecera) solid var(--color-principal);
+}
+
+.tabla-datos-desplazable--fichas tbody tr {
+  padding-block: var(--espacio-3);
+  border-bottom: var(--grosor-filete) solid var(--color-principal);
+}
+
+.tabla-datos-desplazable--fichas tbody :is(th, td) {
+  padding: var(--espacio-1) 0;
+  border: 0;
+  white-space: normal;
+  text-align: left;
+}
+
+.tabla-datos-desplazable--fichas tbody th {
+  font-weight: var(--peso-fuerte);
+  color: var(--color-principal);
+}
+
+.tabla-datos-desplazable--fichas td::before {
+  content: attr(data-rotulo);
+  display: block;
+  white-space: normal;
+  font-size: var(--texto-etiqueta-s);
+  font-weight: var(--peso-semi);
+  color: var(--color-apagado);
+}
+
+/* Una cifra, en la misma línea que su rótulo. */
+.tabla-datos-desplazable--fichas td:is(.num, [data-corto]) {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0 var(--espacio-3);
+  text-align: right;
+}
+
+.tabla-datos-desplazable--fichas td:is(.num, [data-corto])::before {
+  flex: 1 1 0;
+  text-align: left;
+}
+
+.tabla-datos-desplazable--fichas tr.destacada {
+  padding-inline: var(--espacio-3);
+  background: var(--color-fondo-suave);
 }
 
 .tabla-datos-pie {
@@ -80,4 +170,11 @@
   font-family: var(--fuente-texto);
   font-size: var(--texto-etiqueta-s);
   color: var(--color-apagado);
+}
+
+/* Con sitio de sobra, el nombre de la fila no se parte palabra a palabra. */
+@media (width >= 960px) {
+  .tabla-datos tbody th[scope='row']:not(.num) {
+    min-width: 9rem;
+  }
 }

@@ -1,4 +1,5 @@
 import type { ReactNode } from 'react';
+import type { EntradaIndice } from './anclas';
 import {
   DentroDePlegable,
   TIPOS_PLEGABLE,
@@ -66,6 +67,8 @@ export function PlegableSiSuelto({
  * encabezado de dentro lo abre (`irAEncabezado` en `anclas.ts`). Sin animación ni transición.
  */
 export function Collapsible({ titulo, tipo, contexto, children, id, className }: CollapsibleProps) {
+  // El nombre accesible contiene todo lo que se lee en la fila, el tipo incluido (WCAG 2.5.3).
+  const visible = tipo === undefined ? titulo : `${titulo} ${TIPOS_PLEGABLE[tipo]}`;
   return (
     <details
       className={className === undefined ? 'plegable' : `plegable ${className}`}
@@ -74,14 +77,44 @@ export function Collapsible({ titulo, tipo, contexto, children, id, className }:
     >
       <summary
         className="plegable-titulo"
-        {...(contexto === undefined ? {} : { 'aria-label': `${titulo}: ${contexto}` })}
+        {...(contexto === undefined ? {} : { 'aria-label': `${visible}: ${contexto}` })}
       >
         <span className="plegable-nombre">{titulo}</span>
-        {tipo === undefined ? null : <span className="plegable-tipo">{TIPOS_PLEGABLE[tipo]}</span>}
+        {tipo === undefined ? null : (
+          <>
+            {' '}
+            <span className="plegable-tipo">{TIPOS_PLEGABLE[tipo]}</span>
+          </>
+        )}
       </summary>
       <div className="plegable-contenido">
         <DentroDePlegable.Provider value>{children}</DentroDePlegable.Provider>
       </div>
     </details>
+  );
+}
+
+/**
+ * Apartado entero de una página en una fila cerrada (fase UX10): el encabezado, con el `id` al que
+ * llevan el índice y los enlaces, es el título que se pulsa. Dentro, los desplegables siguen siéndolo.
+ */
+export function CollapsibleSection({
+  apartado,
+  children,
+}: {
+  readonly apartado: EntradaIndice;
+  readonly children: ReactNode;
+}) {
+  return (
+    <section className="plegable-seccion" aria-labelledby={apartado.destino}>
+      <details className="plegable plegable-apartado" data-plegable="">
+        <summary className="plegable-titulo">
+          <h2 className="plegable-nombre" id={apartado.destino} tabIndex={-1}>
+            {apartado.titulo}
+          </h2>
+        </summary>
+        <div className="plegable-apartado-contenido prosa">{children}</div>
+      </details>
+    </section>
   );
 }

@@ -88,7 +88,7 @@ describe('gráficos ampliables y fuentes con nombre único en todas las rutas', 
           (b) => b.textContent,
         );
         expect(rotulos.join(' | '), titulo).toMatch(
-          /^Tabla( \| (Cómo leerlo|Notas))?( \| Fuentes?)? \| Ampliar$/,
+          /^Tabla( \| (Cómo leerlo|Notas))?( \| Fuentes?)? \| Descargar \| Ampliar$/,
         );
       }
 

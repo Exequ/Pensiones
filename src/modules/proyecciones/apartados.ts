@@ -1,5 +1,5 @@
 import type { EntradaIndice } from '../../components/anclas.ts';
-import { ANCLA_FINANCIERO } from './ids-financiero.ts';
+import { ANCLA_FINANCIERO, ANCLA_SALDOS } from './ids-financiero.ts';
 import { MODELO } from './ids-datos.ts';
 
 /**
@@ -12,7 +12,8 @@ export const APARTADOS = {
   demografia: { destino: 'proy-demografia', titulo: 'Población de mayores' },
   pensiones: { destino: 'proy-pensiones', titulo: 'Pensiones' },
   cotizantes: { destino: 'proy-cotizantes', titulo: 'Cotizantes' },
-  financiero: { destino: ANCLA_FINANCIERO, titulo: 'Gasto y saldos' },
+  financiero: { destino: ANCLA_FINANCIERO, titulo: 'Gasto' },
+  saldos: { destino: ANCLA_SALDOS, titulo: 'Saldos y Fondo' },
 } as const satisfies Record<string, EntradaIndice>;
 
 /** Partes de cada apartado: el mismo texto pinta su `<h3>` y su entrada en el índice de la pestaña. */
@@ -38,8 +39,8 @@ export const PARTES = {
   },
 } as const satisfies Record<string, EntradaIndice>;
 
-/** Partes de «Gasto y saldos», en el orden de la página: la reserva del bloque diferido las pinta todas. */
-export const PARTES_FINANCIERO = {
+/** Partes de «Gasto», en el orden de la página: la reserva del contenido diferido las pinta todas. */
+const PARTES_GASTO = {
   escenarios: { destino: 'proy-fin-escenarios', titulo: 'Escenarios de sensibilidad' },
   sensibilidades: {
     destino: 'proy-fin-sensibilidades',
@@ -51,22 +52,39 @@ export const PARTES_FINANCIERO = {
     destino: 'proy-fin-calibracion',
     titulo: 'Del número de pensiones al gasto: el factor de calibración',
   },
-  ingresos: { destino: 'proy-fin-ingresos', titulo: 'Cotizaciones, MEI y gasto en pensiones' },
-  saldos: { destino: 'proy-fin-saldos', titulo: 'Saldo contributivo y otras medidas' },
-  fondo: { destino: 'proy-fin-fondo', titulo: 'Fondo de Reserva' },
   ageing: {
     destino: 'proy-fin-ageing',
     titulo: 'Contraste con el Ageing Report de la Comisión Europea',
   },
 } as const satisfies Record<string, EntradaIndice>;
 
-export type IdPestana = 'poblacion' | 'pensiones' | 'cotizantes' | 'gasto';
+/** Partes de «Saldos y Fondo», en el orden de la página. */
+const PARTES_SALDOS = {
+  ingresos: { destino: 'proy-fin-ingresos', titulo: 'Cotizaciones, MEI y gasto en pensiones' },
+  saldos: { destino: 'proy-fin-saldos', titulo: 'Saldo contributivo y otras medidas' },
+  fondo: { destino: 'proy-fin-fondo', titulo: 'Fondo de Reserva' },
+} as const satisfies Record<string, EntradaIndice>;
+
+/** Todas las partes que calcula el modelo del sistema financiero, repartidas en dos pestañas. */
+export const PARTES_FINANCIERO = { ...PARTES_GASTO, ...PARTES_SALDOS } as const;
+
+export type IdPestana = 'poblacion' | 'pensiones' | 'cotizantes' | 'gasto' | 'saldos';
+
+/** Pestañas que calcula el modelo del sistema financiero: comparten escenario y se cargan a la vez. */
+export type IdFinanciero = 'gasto' | 'saldos';
+export const esFinanciero = (p: IdPestana): p is IdFinanciero => p === 'gasto' || p === 'saldos';
 
 /** Prefijo de los `id` de las pestañas y de sus paneles. */
 export const PREFIJO_PESTANAS = 'proy';
 
 /** Pestañas, como van en la dirección (`?pestana=…`). La primera es la de entrada. */
-export const VALORES_PESTANAS = ['poblacion', 'pensiones', 'cotizantes', 'gasto'] as const;
+export const VALORES_PESTANAS = [
+  'poblacion',
+  'pensiones',
+  'cotizantes',
+  'gasto',
+  'saldos',
+] as const;
 
 /** Apartado de cada pestaña, con el resumen que lleva cuando se ofrece desde otra. */
 export const APARTADO_DE: Readonly<Record<IdPestana, EntradaIndice>> = {
@@ -84,7 +102,11 @@ export const APARTADO_DE: Readonly<Record<IdPestana, EntradaIndice>> = {
   },
   gasto: {
     ...APARTADOS.financiero,
-    resumen: 'Gasto, pensión media, cotizaciones, saldos y Fondo de Reserva.',
+    resumen: 'Gasto en pensiones, pensión media y escenarios de sensibilidad.',
+  },
+  saldos: {
+    ...APARTADOS.saldos,
+    resumen: 'Cotizaciones, saldo contributivo y otras medidas, y Fondo de Reserva.',
   },
 };
 
@@ -96,13 +118,14 @@ export const PESTANAS: readonly { readonly valor: IdPestana; readonly etiqueta: 
 
 /**
  * Índice de cada pestaña. Las tres primeras empiezan por su propio encabezado, porque sus gráficos
- * principales van justo debajo; «Gasto y saldos» empieza por su primera parte.
+ * principales van justo debajo; «Gasto» y «Saldos y Fondo» empiezan por su primera parte.
  */
 export const INDICE_DE: Readonly<Record<IdPestana, readonly EntradaIndice[]>> = {
   poblacion: [APARTADOS.demografia, PARTES.diferencias, PARTES.backtest, PARTES.escenarios],
   pensiones: [APARTADOS.pensiones, PARTES.reparto, PARTES.pensionesAgeing],
   cotizantes: [APARTADOS.cotizantes, PARTES.relacion, PARTES.cotizantesAgeing],
-  gasto: Object.values(PARTES_FINANCIERO),
+  gasto: Object.values(PARTES_GASTO),
+  saldos: Object.values(PARTES_SALDOS),
 };
 
 /** Lo que no está en la pestaña elegida: la introducción, común a todas, y las demás pestañas. */
@@ -115,6 +138,7 @@ export const OTRAS_DE: Readonly<Record<IdPestana, readonly EntradaIndice[]>> = {
   pensiones: otrasDe('pensiones'),
   cotizantes: otrasDe('cotizantes'),
   gasto: otrasDe('gasto'),
+  saldos: otrasDe('saldos'),
 };
 
 /** Modelo que calcula las cifras de cada pestaña: su nombre corto y su nombre en palabras. */
@@ -125,14 +149,19 @@ export const MODELO_DE: Readonly<
   pensiones: { corto: MODELO.m3, nombre: 'modelo de pensiones en vigor' },
   cotizantes: { corto: MODELO.m2, nombre: 'modelo de cotizantes y bases' },
   gasto: { corto: MODELO.m4, nombre: 'modelo del sistema financiero' },
+  saldos: { corto: MODELO.m4, nombre: 'modelo del sistema financiero' },
 };
 
 /** Nombre del modelo de una pestaña, con el corto entre paréntesis. */
 export const nombreModelo = (p: IdPestana): string =>
   `${MODELO_DE[p].nombre} (${MODELO_DE[p].corto})`;
 
-/** `id` del desplegable que explica el modelo de una pestaña, destino del enlace que lleva su nombre. */
-export const idComoFunciona = (p: IdPestana): string => `proy-funciona-${p}`;
+/**
+ * `id` del desplegable que explica el modelo de una pestaña, destino del enlace que lleva su nombre. El
+ * de «Saldos y Fondo» es el mismo que el de «Gasto» y está en esa pestaña.
+ */
+export const idComoFunciona = (p: IdPestana): string =>
+  `proy-funciona-${p === 'saldos' ? 'gasto' : p}`;
 
 /** Encabezado del bloque que enlaza con el sistema financiero desde «Hucha» y «Financiación y déficit». */
 export function apartadoEnlaceFinanciero(origen: 'hucha' | 'financiacion'): EntradaIndice {

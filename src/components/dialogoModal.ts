@@ -53,7 +53,10 @@ export function useDialogoModal(
         // El modal nativo deja salir el foco hacia el navegador al pasar del último control: se
         // cierra el circuito para que el foco no se pierda.
         const controles = [...nodo.querySelectorAll<HTMLElement>(SELECTOR_ENFOCABLE)].filter(
-          (c) => c.closest('dialog') === nodo,
+          // Sin los de los paneles cerrados: el último de la lista no recibiría nunca el foco.
+          (c) =>
+            c.closest('dialog') === nodo &&
+            (typeof c.checkVisibility !== 'function' || c.checkVisibility()),
         );
         const primero = controles[0];
         const ultimo = controles.at(-1);

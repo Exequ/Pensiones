@@ -81,3 +81,14 @@
   background: var(--color-papel);
   color: var(--color-apagado);
 }
+
+/* En ordenador, los botones reparten todo el ancho (fase UX10). */
+@media (width >= 960px) {
+  .pildora {
+    flex: 1 1 auto;
+  }
+
+  .pildora-texto {
+    width: 100%;
+  }
+}

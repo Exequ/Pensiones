@@ -1,4 +1,5 @@
-import { DataTable, type Columna } from '../../../components/DataTable';
+import type { Columna } from '../../../components/DataTable';
+import { RowComparison } from '../../../components/RowComparison';
 import { SourceLine } from '../../../components/SourceLine';
 import { datosPrincipios } from './datos-principios';
 import { NO_SE_INDICA, unir } from './texto';
@@ -35,7 +36,7 @@ export default function CuerpoPrincipios() {
   });
   return (
     <>
-      <DataTable
+      <RowComparison
         titulo="Cinco preguntas de diseño aplicadas a Suecia, Estados Unidos y España"
         columnas={COLUMNAS}
         filas={filas}

@@ -6,6 +6,8 @@
  */
 import { maximo, type PuntoAnual } from './series-historicas';
 
+export const MESES_DEL_ANIO = 12;
+
 /** El valor del Fondo de un año y qué parte es del máximo de la serie (de 0 a 1). */
 export interface NivelDelFondo {
   readonly anio: number;
@@ -29,6 +31,52 @@ export function nivelesRespectoAlMaximo(puntos: readonly PuntoAnual[]): NivelesD
     niveles: [...puntos]
       .sort((a, b) => a.anio - b.anio)
       .map((p) => ({ anio: p.anio, valor: p.valor, fraccion: p.valor / pico.valor })),
+  };
+}
+
+/** Un año de la salida del modelo financiero, con lo que hace falta para medir el Fondo en meses de gasto. */
+export interface AnioDelModelo {
+  readonly anio: number;
+  /** Valor del Fondo a fin de año. */
+  readonly fondo: number;
+  /** Gasto del año en pensiones contributivas. */
+  readonly gasto: number;
+  /** Dinero que sale del Fondo ese año. */
+  readonly disposicion: number;
+}
+
+export interface CoberturaDelFondo {
+  /** Meses de gasto en pensiones que cubre el Fondo a fin de cada año. */
+  readonly meses: readonly PuntoAnual[];
+  readonly maximo: PuntoAnual;
+  /** Primer año en que cubre un año entero de gasto, o `null` si no lo hace en ninguno. */
+  readonly primerAnioEntero: number | null;
+  readonly ultimoAnio: number;
+  /** Primer año con disposiciones, o `null` si no las hay. */
+  readonly primeraDisposicion: number | null;
+  /**
+   * Meses que cubriría el último año si no hubiera salido nada del Fondo: su valor más todas las
+   * disposiciones, sin los rendimientos que habría dado ese dinero.
+   */
+  readonly mesesSinDisposiciones: number;
+}
+
+/** Cuántos meses de gasto en pensiones cubre el Fondo cada año de la proyección (fase UX10). */
+export function coberturaDelFondo(anios: readonly AnioDelModelo[]): CoberturaDelFondo {
+  const ordenados = [...anios].sort((a, b) => a.anio - b.anio);
+  const ultimo = ordenados.at(-1);
+  if (ultimo === undefined) throw new RangeError('La proyección del Fondo no tiene años');
+  if (ordenados.some((a) => a.gasto <= 0)) throw new RangeError('El gasto debe ser positivo');
+  const enMeses = (fondo: number, gasto: number) => (fondo / gasto) * MESES_DEL_ANIO;
+  const meses = ordenados.map((a) => ({ anio: a.anio, valor: enMeses(a.fondo, a.gasto) }));
+  const salidas = ordenados.reduce((total, a) => total + a.disposicion, 0);
+  return {
+    meses,
+    maximo: maximo(meses),
+    primerAnioEntero: meses.find((m) => m.valor >= MESES_DEL_ANIO)?.anio ?? null,
+    ultimoAnio: ultimo.anio,
+    primeraDisposicion: ordenados.find((a) => a.disposicion > 0)?.anio ?? null,
+    mesesSinDisposiciones: enMeses(ultimo.fondo + salidas, ultimo.gasto),
   };
 }
 

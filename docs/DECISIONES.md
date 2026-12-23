@@ -2482,3 +2482,39 @@ Propuesta H8 de `docs/propuestas-interfaz/LEEME.md`. No cambian datos, cálculos
   nunca el identificador. No hay prueba que lo exija, para no bloquear a otros hilos que añadan afirmaciones.
 - **Pruebas comunes.** `e2e/paginas-largas.spec.ts` usaba la cuarta entrada del índice de esta página y
   ahora usa la segunda; `src/app/indices.test.tsx` la trata como página con pestañas.
+
+## Fase UX10 (23-12-2026): parte común de la interfaz y correcciones
+
+Propuestas B4, E10, F1, F2, F5, H5, J2, J3, D5 y parte de K7 de `docs/propuestas-interfaz/LEEME.md`, más seis
+encargos de Sergio. No cambian datos, modelos, nombres de página ni el tono.
+
+- **Al refrescar.** El navegador repone la posición cuando solo hay cabecera, «Cargando…» y pie, y la recorta al
+  final de ese documento corto; al llegar el contenido, el anclaje de desplazamiento mantiene a la vista el pie.
+  `src/components/posicion.ts` guarda en la sesión qué elemento estaba arriba, a qué distancia y qué
+  desplegables estaban abiertos, y lo repone solo en una recarga de la misma dirección. Se corrige mientras
+  siguen llegando bloques y se deja en cuanto el lector se mueve. No se guarda nada fuera del navegador.
+- **Todo el ancho.** Un solo criterio: se quitan los anchos máximos de lo que no es texto. Los párrafos y las
+  listas de texto siguen en 760 px. Las cabeceras de columna numéricas pueden partirse en dos líneas, para que
+  ninguna tabla se desplace de lado a 1360 px.
+- **Proyecciones.** «Gasto y saldos» pasa a «Gasto» (`?pestana=gasto`, la dirección de antes) y «Saldos y Fondo»
+  (`?pestana=saldos`). Los enlaces a apartados abren la pestaña que los contiene.
+- **Reformas** entra en la norma más reciente. Los enlaces con `?norma=` no cambian.
+- **Otros sistemas.** El selector de países queda en una línea con los países elegidos y se abre al pulsarlo.
+  Ya filtraba las edades y la tasa de reposición; se completa con las comparativas que tienen los datos de todos
+  los países. La brecha y las fichas siguen con sus países fijos: no hay datos de los demás.
+- **«Hucha».** A la vista, el dibujo, la proyección nueva, el valor del Fondo, los meses de gasto y las reglas en
+  breve. Todo lo demás sigue en la página, en apartados plegados con su encabezado y su `id`; un enlace a un
+  apartado lo abre.
+- **Proyección nueva.** Cálculo de la web con la salida de M4, escenario base: valor del Fondo entre el gasto
+  del año, por doce. El máximo es de 3,80 meses en 2039 y no llega a 12 en ningún año. Sin disposiciones, en 2050
+  serían 6,27 meses, sumando al Fondo las disposiciones de cada año y sin los rendimientos que habrían dado. La
+  frase, la respuesta y el titular se calculan: si un año llegara a 12 meses, lo dirían.
+- **Buscador.** Índice generado al pintar todas las rutas en una prueba, no a mano: si un título cambia, la prueba
+  falla. Se descarga al abrir la lupa. No registra lo que se busca.
+- **Descarga.** Imagen y CSV se hacen en el navegador. La dirección que lleva la imagen es la de la página, sin los
+  parámetros de la calculadora, para no publicar datos de una persona al compartirla.
+- **Línea que se dibuja (K7).** Solo la línea: 0,7 s, una vez por gráfico y nada con movimiento reducido. No se
+  hace el resto de K7. `CLAUDE.md` cambia la prohibición general por una lista de tres animaciones admitidas.
+- **Tablas.** En móvil, una ficha por fila si la tabla no cabe, y tabla si cabe. Las de los gráficos siguen
+  desplazándose, porque tienen una fila por año. La barra repite la cifra de su celda y va con `aria-hidden`.
+- **Fuera de esta fase**, por encargo: D3, J4 y las monedas.

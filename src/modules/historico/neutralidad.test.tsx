@@ -11,7 +11,7 @@ import { valoracionesEn } from '../../../scripts/lib/valoraciones.ts';
 import Cotizantes from '../cotizantes-y-pensionistas/Pagina';
 import Financiacion from '../financiacion-y-deficit/Pagina';
 import Hucha from '../hucha/Pagina';
-import Financiero from '../proyecciones/Financiero';
+import { FinancieroCompleto as Financiero } from '../../test/FinancieroCompleto';
 import OtrosSistemas from '../otros-sistemas/Pagina';
 import Proyecciones from '../proyecciones/Pagina';
 import TiposDePension from '../tipos-de-pension/Pagina';

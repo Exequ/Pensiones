@@ -104,6 +104,9 @@ test.describe('página «Reformas»', () => {
     const puntos = page.getByRole('tablist', { name: /^Normas/ }).getByRole('tab');
     await expect(puntos).toHaveCount(IDS.length);
     await expect(page.locator('article.ref-ficha:visible')).toHaveCount(1);
+    // Entra en la norma más reciente (fase UX10).
+    await expect(puntos.last()).toHaveAttribute('aria-selected', 'true');
+    await expect(ficha(page, IDS.at(-1)!)).toBeVisible();
     await puntos.first().focus();
     await page.keyboard.press('ArrowRight');
     await expect(puntos.nth(1)).toBeFocused();
@@ -113,10 +116,11 @@ test.describe('página «Reformas»', () => {
     await page.keyboard.press('End');
     await expect(puntos.last()).toBeFocused();
     await expect(ficha(page, IDS.at(-1)!)).toBeVisible();
+    await expect(page).toHaveURL(/#\/reformas$/);
     await page.keyboard.press('Home');
     await expect(puntos.first()).toBeFocused();
     await expect(puntos.first()).toHaveAttribute('aria-selected', 'true');
-    await expect(page).toHaveURL(/#\/reformas$/);
+    await expect(page).toHaveURL(new RegExp(`norma=${IDS[0]!}$`));
     await page.keyboard.press('Tab');
     await expect(page.locator('.ref-linea summary')).toBeFocused();
   });

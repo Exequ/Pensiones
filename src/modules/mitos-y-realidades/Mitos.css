@@ -121,7 +121,6 @@
 }
 
 .mito-panel {
-  max-width: calc(var(--ancho-texto) + 2 * var(--espacio-4));
   padding: var(--espacio-5) var(--espacio-4) var(--espacio-8);
 }
 

@@ -23,6 +23,7 @@ export const TIPOS_PLEGABLE = {
   limites: 'Límites',
   tabla: 'Tabla',
   lista: 'Lista',
+  grafico: 'Gráfico',
 } as const;
 
 export type TipoPlegable = keyof typeof TIPOS_PLEGABLE;

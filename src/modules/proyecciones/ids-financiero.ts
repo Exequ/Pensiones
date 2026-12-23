@@ -48,9 +48,10 @@ export const SERIE = {
   pensionMediaJubilacion: 'jubilacion-ambos',
 } as const;
 
-/** Ruta interna y ancla del bloque (para los enlaces cruzados desde otras páginas). */
+/** Ruta interna y anclas de «Gasto» y de «Saldos y Fondo» (para los enlaces desde otras páginas). */
 export const RUTA_PROYECCIONES = '/proyecciones';
 export const ANCLA_FINANCIERO = 'proy-financiero';
+export const ANCLA_SALDOS = 'proy-saldos-y-fondo';
 
 /** Escenario que se muestra por defecto: el base del LEEME de los escenarios. */
 export const ESCENARIO_BASE = 'base';

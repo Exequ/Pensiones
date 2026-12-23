@@ -62,6 +62,9 @@
 }
 
 .escala-importe {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  row-gap: var(--espacio-3);
   margin-top: var(--espacio-7);
   padding-top: var(--espacio-5);
   border-top: var(--grosor-filete) solid var(--color-principal);
@@ -180,13 +183,5 @@
   .escala-cal-vacio {
     fill: Canvas;
     stroke: CanvasText;
-  }
-}
-
-/* El calendario es el gráfico principal y la tabla lleva sus mismas filas: ocupan todo el ancho. */
-@media (width >= 960px) {
-  .escala-calendario,
-  .escala-tabla {
-    width: calc(100% + var(--separacion-columnas) + var(--ancho-notas));
   }
 }

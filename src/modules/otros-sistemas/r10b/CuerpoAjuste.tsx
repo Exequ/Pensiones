@@ -1,4 +1,5 @@
-import { DataTable, type Columna } from '../../../components/DataTable';
+import type { Columna } from '../../../components/DataTable';
+import { RowComparison } from '../../../components/RowComparison';
 import { SourceLine } from '../../../components/SourceLine';
 import { datosAjuste } from './datos-ajuste';
 import { NO_SE_INDICA, unir } from './texto';
@@ -36,7 +37,7 @@ export default function CuerpoAjuste() {
   });
   return (
     <>
-      <DataTable
+      <RowComparison
         titulo="Mecanismos de ajuste automático: Suecia, Alemania, Finlandia, Japón y Canadá"
         columnas={COLUMNAS}
         filas={filas}

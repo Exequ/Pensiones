@@ -17,35 +17,37 @@ import { useAnclaPendiente } from '../../components/useAnclaPendiente';
 import { usePestanaEnUrl } from '../../components/usePestanaEnUrl';
 import {
   APARTADO_DE,
-  APARTADOS,
+  esFinanciero,
   INDICE_DE,
   OTRAS_DE,
-  PARTES_FINANCIERO,
   PESTANAS,
   PREFIJO_PESTANAS,
   VALORES_PESTANAS,
+  type IdFinanciero,
   type IdPestana,
 } from './apartados';
-import { ANCLA_FINANCIERO } from './ids-financiero';
+import { ESCENARIO_BASE } from './ids-financiero';
 import { useCercaDeLaPantalla } from '../otros-sistemas/r10b/useCercaDeLaPantalla';
 
 const seccion = buscarSeccion('proyecciones');
 
 /**
- * El contenido de «Gasto y saldos» (M4, Fase 5-B2) se carga bajo demanda, para no engordar el trozo de
+ * El contenido de «Gasto» y de «Saldos y Fondo» (M4, Fase 5-B2) se carga bajo demanda, para no engordar el trozo de
  * la página con la salida de M4 y los datos observados con los que se compara.
  */
 const Financiero = lazy(() => import('./Financiero'));
 
 /**
- * Reserva de «Gasto y saldos» mientras no se ha cargado: la misma sección con los mismos encabezados
+ * Reserva de «Gasto» y de «Saldos y Fondo» mientras no se han cargado: la misma sección con los mismos encabezados
  * (con sus anclas), para que el índice, la navegación por encabezados y los enlaces lleguen a ellos
  * antes de que se cargue. Si uno tiene el foco cuando llega el contenido, este se lo devuelve
  * (`tituloEnfocadoRef`, con su `id`).
  */
 function ReservaFinanciero({
+  parte,
   tituloEnfocadoRef,
 }: {
+  readonly parte: IdFinanciero;
   readonly tituloEnfocadoRef: RefObject<string | null>;
 }) {
   const tituloRef = useRef<HTMLHeadingElement>(null);
@@ -64,13 +66,14 @@ function ReservaFinanciero({
           : null;
     };
   }, [tituloEnfocadoRef]);
+  const { destino, titulo } = APARTADO_DE[parte];
   return (
-    <section className="seccion prosa proy-financiero-reserva" aria-labelledby={ANCLA_FINANCIERO}>
-      <h2 id={APARTADOS.financiero.destino} ref={tituloRef} tabIndex={-1}>
-        {APARTADOS.financiero.titulo}
+    <section className="seccion prosa proy-financiero-reserva" aria-labelledby={destino}>
+      <h2 id={destino} ref={tituloRef} tabIndex={-1}>
+        {titulo}
       </h2>
       <p className="hist-aviso">Cargando el bloque financiero…</p>
-      {Object.values(PARTES_FINANCIERO).map((p) => (
+      {INDICE_DE[parte].map((p) => (
         <h3 key={p.destino} id={p.destino} tabIndex={-1}>
           {p.titulo}
         </h3>
@@ -80,24 +83,25 @@ function ReservaFinanciero({
 }
 
 /**
- * Fase R17b: el contenido de «Gasto y saldos» (unos 89 kB con gzip) no se descarga al abrir la página,
- * sino al abrir su pestaña o al acercarse al final de la que se lee (`cerca`): así la búsqueda del
- * navegador también lo encuentra. Una vez cargado, se queda.
+ * Fase R17b: el contenido de «Gasto» y de «Saldos y Fondo» (unos 89 kB con gzip) no se descarga al abrir la
+ * página, sino al abrir una de las dos pestañas o al acercarse al final de la que se lee (`pedido`): así la
+ * búsqueda del navegador también lo encuentra. Una vez cargado, se queda.
  */
 function BloqueFinanciero({
-  activo,
-  cerca,
+  pedido,
+  ...props
 }: {
-  readonly activo: boolean;
-  readonly cerca: boolean;
+  readonly pedido: boolean;
+  readonly parte: IdFinanciero;
+  readonly escenario: string;
+  readonly onEscenario: (id: string) => void;
 }) {
-  const [pedido, setPedido] = useState(activo);
-  if (activo && !pedido) setPedido(true);
   const tituloEnfocadoRef = useRef<string | null>(null);
-  if (!cerca && !pedido) return <ReservaFinanciero tituloEnfocadoRef={tituloEnfocadoRef} />;
+  const reserva = <ReservaFinanciero parte={props.parte} tituloEnfocadoRef={tituloEnfocadoRef} />;
+  if (!pedido) return reserva;
   return (
-    <Suspense fallback={<ReservaFinanciero tituloEnfocadoRef={tituloEnfocadoRef} />}>
-      <Financiero tituloEnfocadoRef={tituloEnfocadoRef} />
+    <Suspense fallback={reserva}>
+      <Financiero {...props} tituloEnfocadoRef={tituloEnfocadoRef} />
     </Suspense>
   );
 }
@@ -125,7 +129,7 @@ function Panel({
 
 /**
  * Módulo «proyecciones»: salidas de los modelos propios M1 a M4 junto a lo observado. Una pestaña por
- * tema (fase UX8d, propuestas H9 y B2): población, pensiones, cotizantes, y gasto y saldos. Qué es una
+ * tema (fase UX8d, propuestas H9 y B2): población, pensiones, cotizantes, gasto, y saldos y Fondo. Qué es una
  * proyección y con qué escenario se calcula es común a todas y va antes.
  */
 export default function Proyecciones() {
@@ -133,6 +137,14 @@ export default function Proyecciones() {
   const { pestana, elegir, mostrar } = usePestanaEnUrl<IdPestana>(VALORES_PESTANAS);
   useAnclaPendiente();
   const [cercaDelFinal, refFinal] = useCercaDeLaPantalla();
+  const [abierto, setAbierto] = useState(esFinanciero(pestana));
+  if (esFinanciero(pestana) && !abierto) setAbierto(true);
+  const [escenario, setEscenario] = useState<string>(ESCENARIO_BASE);
+  const financiero = {
+    pedido: abierto || cercaDelFinal,
+    escenario,
+    onEscenario: setEscenario,
+  };
   const panel = (valor: IdPestana) => ({ valor, activo: valor === pestana, mostrar });
   return (
     <article className="contenedor pagina">
@@ -167,7 +179,10 @@ export default function Proyecciones() {
             <Cotizantes />
           </Panel>
           <Panel {...panel('gasto')}>
-            <BloqueFinanciero activo={pestana === 'gasto'} cerca={cercaDelFinal} />
+            <BloqueFinanciero parte="gasto" {...financiero} />
+          </Panel>
+          <Panel {...panel('saldos')}>
+            <BloqueFinanciero parte="saldos" {...financiero} />
           </Panel>
           <div ref={refFinal} />
         </div>

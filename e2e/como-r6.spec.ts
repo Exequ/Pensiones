@@ -92,6 +92,12 @@ test.describe('«Cómo se calcula»: citas, modalidades, fórmula y tabla del ef
   }) => {
     await abrirPagina(page);
     const tabla = page.getByRole('table', { name: TITULO_TABLA });
+    // Fase UX10: a la vista, el control de meses; la tabla completa, en su desplegable.
+    await page
+      .locator('.como-efecto details', { has: page.locator('table') })
+      .locator('summary')
+      .first()
+      .click();
     await tabla.scrollIntoViewIfNeeded();
     await expect(tabla).toBeVisible();
     await expect(tabla.getByRole('columnheader').first()).toHaveText('Meses');

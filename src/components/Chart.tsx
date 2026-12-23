@@ -13,6 +13,9 @@ import type { LecturaGrafico } from './lecturaGrafico';
 import { DataTypeTags } from './DataTypeTags';
 import type { TipoDato } from './tiposDato';
 import { DentroDePlegable } from './plegable';
+import { ChartDownload } from './ChartDownload';
+import { ATRIBUTO_LINEA, dibujarLineas } from './dibujarLinea';
+import { ETIQUETA_TIPO, ordenarTipos } from './tiposDato';
 import './Chart.css';
 
 export interface ContextoGrafico {
@@ -103,6 +106,8 @@ function LienzoGrafico({ titulo, opciones, alto, lectura, ampliado = false }: Li
   const contenedor = useRef<HTMLDivElement>(null);
   const lienzo = useRef<HTMLDivElement>(null);
   const ancho = useAncho(contenedor);
+  // La línea se dibuja una vez, la primera que se llega al gráfico; no al cambiar una opción.
+  const yaDibujada = useRef(ampliado);
   const altoEfectivo = ampliado ? Math.round(alto * FACTOR_ALTO_AMPLIADO) : alto;
 
   const grafico = useMemo(() => {
@@ -115,6 +120,7 @@ function LienzoGrafico({ titulo, opciones, alto, lectura, ampliado = false }: Li
     // El SVG es una imagen con nombre propio y tabla alternativa: las etiquetas ARIA
     // internas que añade Plot (aria-label en <g>) no aportan y no son válidas ahí.
     for (const interno of nodo.querySelectorAll('[aria-label]')) {
+      if (interno.getAttribute('aria-label') === 'line') interno.setAttribute(ATRIBUTO_LINEA, '');
       interno.removeAttribute('aria-label');
     }
     return nodo;
@@ -122,7 +128,13 @@ function LienzoGrafico({ titulo, opciones, alto, lectura, ampliado = false }: Li
 
   useEffect(() => {
     lienzo.current?.replaceChildren(grafico);
+    const dejar = yaDibujada.current
+      ? undefined
+      : dibujarLineas(grafico, () => {
+          yaDibujada.current = true;
+        });
     return () => {
+      dejar?.();
       grafico.remove();
     };
   }, [grafico]);
@@ -145,7 +157,7 @@ function LienzoGrafico({ titulo, opciones, alto, lectura, ampliado = false }: Li
   );
 }
 
-type Panel = 'tabla' | 'lectura' | 'fuente';
+type Panel = 'tabla' | 'lectura' | 'fuente' | 'descarga';
 
 interface PieProps {
   readonly titulo: string;
@@ -155,12 +167,14 @@ interface PieProps {
   readonly textoLectura: ReactNode;
   readonly fuentes?: Dato | readonly Dato[] | undefined;
   readonly panelInicial?: Panel | null;
+  /** Panel «Descargar» (el gráfico ampliado no lo lleva). */
+  readonly descarga?: ReactNode;
   /** Botón «Ampliar» (el gráfico ampliado no lo lleva). */
   readonly ampliar?: ReactNode;
 }
 
 /**
- * Fila de botones bajo el gráfico, la misma en toda la web: tabla, cómo leerlo, fuente y ampliar. Abre
+ * Fila de botones bajo el gráfico, la misma en toda la web: tabla, cómo leerlo, fuente, descargar y ampliar. Abre
  * una cosa cada vez, justo debajo. El contenido de la tabla y de «Cómo leerlo» está siempre en el DOM.
  */
 function PieGrafico({
@@ -170,6 +184,7 @@ function PieGrafico({
   textoLectura,
   fuentes,
   panelInicial = null,
+  descarga,
   ampliar,
 }: PieProps) {
   const id = useId();
@@ -198,6 +213,7 @@ function PieGrafico({
         {referencias.length > 0
           ? boton('fuente', referencias.length === 1 ? 'Fuente' : 'Fuentes')
           : null}
+        {descarga ? boton('descarga', 'Descargar') : null}
         {ampliar}
       </div>
       <div
@@ -227,6 +243,15 @@ function PieGrafico({
           {abierto === 'fuente' ? <ListaFuentes fuentes={referencias} /> : null}
         </div>
       ) : null}
+      {descarga ? (
+        <div
+          id={`${id}-descarga`}
+          className="grafico-panel grafico-panel--descarga"
+          hidden={abierto !== 'descarga'}
+        >
+          {abierto === 'descarga' ? descarga : null}
+        </div>
+      ) : null}
     </div>
   );
 }
@@ -234,7 +259,7 @@ function PieGrafico({
 /**
  * Gráfico con el estilo de la casa: <figure> con <figcaption> (qué son las cifras, titular, título
  * técnico y qué mide), el SVG de Observable Plot, que se lee punto a punto con ratón, dedo o teclado, y
- * la fila de botones con la tabla equivalente, «Cómo leerlo», la fuente y «Ampliar». El gráfico
+ * la fila de botones con la tabla equivalente, «Cómo leerlo», la fuente, «Descargar» y «Ampliar». El gráfico
  * ampliado se abre en un diálogo modal con el mismo contenido y con el estado actual de los controles
  * de la página (recibe las mismas opciones).
  */
@@ -269,6 +294,7 @@ export function Chart<F extends Record<string, ValorCelda>>({
       titulo={tabla.titulo ?? titulo}
       columnas={tabla.columnas}
       filas={tabla.filas}
+      deGrafico
       {...(tabla.filaDestacada === undefined ? {} : { filaDestacada: tabla.filaDestacada })}
     />
   );
@@ -304,6 +330,32 @@ export function Chart<F extends Record<string, ValorCelda>>({
             ) : null
           }
           fuentes={fuentes}
+          descarga={
+            <ChartDownload
+              titulo={titulo}
+              onDatos={async () => {
+                const { descargarDatos } = await import('./descargaGrafico');
+                descargarDatos(tabla.titulo ?? titulo, tabla.columnas, tabla.filas);
+              }}
+              onImagen={async () => {
+                const { descargarImagen } = await import('./descargaGrafico');
+                const lista = fuentes === undefined ? [] : [fuentes].flat();
+                await descargarImagen({
+                  titulo,
+                  titular,
+                  etiquetas: ordenarTipos(tipos).map((t) => ETIQUETA_TIPO[t]),
+                  descripcion: textoPlanoDeNota(descripcion) ?? undefined,
+                  nota:
+                    typeof notaVisible === 'string'
+                      ? notaVisible
+                      : (textoPlanoDeNota(notaVisible) ?? undefined),
+                  fuentes: fuentesUnicas(lista).map((f) => f.texto),
+                  opciones,
+                  alto,
+                });
+              }}
+            />
+          }
           ampliar={
             <button
               ref={botonAmpliar}

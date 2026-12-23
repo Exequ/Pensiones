@@ -1,0 +1,28 @@
+.lista-cifras {
+  max-width: var(--ancho-texto);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-top: var(--grosor-filete) solid var(--color-filete);
+}
+
+.lista-cifras li {
+  display: grid;
+  grid-template-columns: 9rem minmax(0, 1fr) auto;
+  align-items: center;
+  gap: var(--espacio-4);
+  margin: 0;
+  padding-block: var(--espacio-1);
+  border-bottom: var(--grosor-filete) solid var(--color-filete);
+}
+
+.lista-cifras .barra-celda {
+  height: 0.875rem;
+}
+
+.lista-cifras-valor {
+  min-width: 4rem;
+  text-align: right;
+  font-weight: var(--peso-semi);
+  font-variant-numeric: lining-nums tabular-nums;
+}

@@ -152,30 +152,19 @@ a:hover {
 }
 
 /*
- * Rejilla de artículo: columna de texto (máx. 760 px) y columna de notas al
- * margen (280 px). Los hijos van a la columna de texto; .nota-margen se coloca
- * en la columna derecha, a la altura del elemento que la precede.
+ * Artículo: una columna del ancho del contenedor (fase UX10). Gráficos, tablas, fichas, botones y
+ * desplegables la ocupan entera; los párrafos y las listas de texto se quedan en un ancho cómodo de
+ * lectura (`--ancho-texto`), con especificidad nula para que un componente lo cambie sin más.
  */
 .articulo {
   display: grid;
-  grid-template-columns: minmax(0, var(--ancho-texto)) var(--ancho-notas);
-  column-gap: var(--separacion-columnas);
+  grid-template-columns: minmax(0, 1fr);
   row-gap: var(--espacio-5);
   align-items: start;
 }
 
-.articulo > * {
-  grid-column: 1;
-}
-
-.articulo > .ancho-completo {
-  grid-column: 1 / -1;
-}
-
-@media (width < 960px) {
-  .articulo {
-    grid-template-columns: minmax(0, 1fr);
-  }
+:where(p, blockquote, dd, ul:not([class]), ol:not([class])) {
+  max-width: var(--ancho-texto);
 }
 
 .pagina {

@@ -7,7 +7,6 @@
   margin-top: var(--espacio-5);
   border: var(--grosor-filete) solid var(--color-principal);
   padding: var(--espacio-4) var(--espacio-5) var(--espacio-3);
-  max-width: var(--ancho-texto);
   overflow-wrap: anywhere;
 }
 

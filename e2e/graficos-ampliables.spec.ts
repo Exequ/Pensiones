@@ -10,7 +10,14 @@
  */
 import AxeBuilder from '@axe-core/playwright';
 import { expect, test, type Locator, type Page } from '@playwright/test';
-import { comprobarFuente, esperarPagina, url, verComoFormulario, vigilar } from './utilidades.ts';
+import {
+  abrirApartados,
+  comprobarFuente,
+  esperarPagina,
+  url,
+  verComoFormulario,
+  vigilar,
+} from './utilidades.ts';
 
 interface CasoGrafico {
   readonly envoltorio: string;
@@ -74,6 +81,7 @@ const CASOS: readonly CasoGrafico[] = [
 async function abrirRuta(page: Page, caso: CasoGrafico): Promise<Locator> {
   await page.goto(url(caso.ruta));
   await esperarPagina(page);
+  await abrirApartados(page);
   if (caso.preparar) await caso.preparar(page);
   const figura = page
     .locator('figure.grafico')

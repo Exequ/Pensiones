@@ -4,7 +4,7 @@ import { SourceLine } from '../../components/SourceLine';
 import { formatearNumero, formatearPorcentaje } from '../../engine/formato';
 import { ComoLeerlo } from '../historico/ComoLeerlo';
 import type { DatosFinanciero } from './datos-financiero';
-import { PARTES_FINANCIERO } from './apartados';
+import { APARTADOS, PARTES_FINANCIERO } from './apartados';
 import { MODELO } from './ids-datos';
 import { ESCENARIO_BASE, MAGNITUDES_OBSERVADAS } from './ids-financiero';
 import {
@@ -23,14 +23,36 @@ interface Props {
   readonly onCambio: (id: string) => void;
 }
 
+const escenarioBase = (d: DatosFinanciero) =>
+  d.escenarios.find((e) => e.id === ESCENARIO_BASE) ?? d.escenarioActivo;
+
+/** Selector de escenario de M4 y escenario mostrado: en «Gasto» y en «Saldos y Fondo» es el mismo. */
+export function SelectorEscenario({ d, escenario, onCambio }: Props) {
+  return (
+    <>
+      <div className="proy-controles">
+        <SegmentedPills
+          leyenda={`Escenario de ${MODELO.m4}`}
+          opciones={d.escenarios.map((e) => ({ valor: e.id, etiqueta: e.etiqueta }))}
+          valor={escenario}
+          onCambio={onCambio}
+        />
+      </div>
+      <p aria-live="polite" className="proy-escenario-activo">
+        <strong>Escenario mostrado:</strong> {d.escenarioActivo.etiqueta}.{' '}
+        {descripcionCambio(d.escenarioActivo, escenarioBase(d))}.
+      </p>
+    </>
+  );
+}
+
 /**
  * Selector de escenario de sensibilidad de M4 (el base, por defecto) y su descripción: qué cambia en cada
  * uno, cómo se comparan en el último año de la salida y cuál es el punto de partida observado. Todas las
  * cifras salen de `data/proyecciones/m4-escenarios.json` (y de lo que ese fichero recoge del LEEME).
  */
 export function FinancieroEscenarios({ d, escenario, onCambio }: Props) {
-  const base = d.escenarios.find((e) => e.id === ESCENARIO_BASE) ?? d.escenarioActivo;
-  const opciones = d.escenarios.map((e) => ({ valor: e.id, etiqueta: e.etiqueta }));
+  const base = escenarioBase(d);
   const comparacion = comparacionEscenarios(d);
   const indiceActivo = comparacion.filas.findIndex((f) => f.id === escenario);
 
@@ -72,21 +94,11 @@ export function FinancieroEscenarios({ d, escenario, onCambio }: Props) {
         El modelo {MODELO.m4} se ha calculado en {d.escenarios.length} escenarios que combinan dos
         hipótesis: el crecimiento real de los salarios y el IPC. Cada escenario cambia solo una de
         ellas respecto al base; el resto de palancas del modelo es el mismo en todos. El selector
-        elige el escenario que muestran los gráficos y las tablas de este bloque. Al abrir la página
-        está seleccionado el escenario base, que es el de los demás modelos.
+        elige el escenario que muestran los gráficos y las tablas de «{APARTADOS.financiero.titulo}»
+        y de «{APARTADOS.saldos.titulo}». Al abrir la página está seleccionado el escenario base,
+        que es el de los demás modelos.
       </TextoDividido>
-      <div className="proy-controles">
-        <SegmentedPills
-          leyenda={`Escenario de ${MODELO.m4}`}
-          opciones={opciones}
-          valor={escenario}
-          onCambio={onCambio}
-        />
-      </div>
-      <p aria-live="polite" className="proy-escenario-activo">
-        <strong>Escenario mostrado:</strong> {d.escenarioActivo.etiqueta}.{' '}
-        {descripcionCambio(d.escenarioActivo, base)}.
-      </p>
+      <SelectorEscenario d={d} escenario={escenario} onCambio={onCambio} />
 
       <DataTable
         titulo={`Los escenarios de ${MODELO.m4} y lo que cambia en cada uno respecto al base`}

@@ -1,4 +1,5 @@
 import { useId } from 'react';
+import { Collapsible } from '../../components/Collapsible';
 import { CODIGO_ESPANA, PAISES } from './paises';
 import './OtrosSistemas.css';
 
@@ -8,16 +9,15 @@ interface SelectorPaisesProps {
 }
 
 /**
- * Selector accesible de los países que se comparan: un grupo de casillas con leyenda. Siempre
- * queda al menos un país elegido. Los botones «Todos» y «Solo España» cambian la selección de una
- * vez.
+ * Selector accesible de los países que se comparan: un grupo de casillas con leyenda, plegado para que
+ * las pestañas se vean al entrar (fase UX10). España está siempre: cada país se lee junto a ella. Los
+ * botones «Elegir todos» y «Solo España» cambian la selección de una vez.
  */
 export function SelectorPaises({ seleccion, onCambio }: SelectorPaisesProps) {
   const id = useId();
   const alternar = (codigo: string) => {
     const nueva = new Set(seleccion);
     if (nueva.has(codigo)) {
-      if (nueva.size === 1) return;
       nueva.delete(codigo);
     } else {
       nueva.add(codigo);
@@ -25,7 +25,7 @@ export function SelectorPaises({ seleccion, onCambio }: SelectorPaisesProps) {
     onCambio(nueva);
   };
   return (
-    <div className="sistemas-selector">
+    <Collapsible titulo="Elegir países" className="sistemas-selector">
       <fieldset className="sistemas-casillas">
         <legend>Países y agregados que se comparan</legend>
         <div className="sistemas-casillas-lista">
@@ -37,7 +37,7 @@ export function SelectorPaises({ seleccion, onCambio }: SelectorPaisesProps) {
                   id={`${id}-${p.codigo}`}
                   type="checkbox"
                   checked={marcado}
-                  disabled={marcado && seleccion.size === 1}
+                  disabled={p.codigo === CODIGO_ESPANA}
                   onChange={() => {
                     alternar(p.codigo);
                   }}
@@ -68,6 +68,6 @@ export function SelectorPaises({ seleccion, onCambio }: SelectorPaisesProps) {
           Solo España
         </button>
       </div>
-    </div>
+    </Collapsible>
   );
 }

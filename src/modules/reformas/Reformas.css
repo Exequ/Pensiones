@@ -243,15 +243,6 @@
   border-top: var(--grosor-filete) solid var(--color-principal);
 }
 
-.ref-ficha > * {
-  max-width: var(--ancho-texto);
-}
-
-.ref-ficha > .ref-tabla,
-.ref-ficha .ref-tabla {
-  max-width: none;
-}
-
 .ref-ficha h3 {
   margin-top: var(--espacio-6);
   margin-bottom: var(--espacio-2);

@@ -11,7 +11,7 @@ import { DefinicionHucha } from './DefinicionHucha';
 import { datosFilasHucha } from './fuentes-hucha';
 import { etiquetaTramo } from './tramos';
 import { APARTADOS } from './apartados';
-import { Collapsible } from '../../components/Collapsible';
+import { Collapsible, CollapsibleSection } from '../../components/Collapsible';
 
 type Unidad = 'meses' | 'trimestres';
 
@@ -47,10 +47,7 @@ export function SeccionFondoTransferencias() {
   const etiquetaUnidad = unidad === 'meses' ? 'meses' : 'trimestres';
 
   return (
-    <section className="seccion prosa" aria-labelledby={APARTADOS.fondoTransferencias.destino}>
-      <h2 id={APARTADOS.fondoTransferencias.destino} tabIndex={-1}>
-        {APARTADOS.fondoTransferencias.titulo}
-      </h2>
+    <CollapsibleSection apartado={APARTADOS.fondoTransferencias}>
       <p>
         Otra forma de situar el tamaño del Fondo es compararlo con las transferencias que el Estado
         envía a la Seguridad Social: cuántos meses o trimestres de transferencias equivale su valor.
@@ -146,6 +143,6 @@ export function SeccionFondoTransferencias() {
           </>
         }
       />
-    </section>
+    </CollapsibleSection>
   );
 }

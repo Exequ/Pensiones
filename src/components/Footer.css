@@ -82,6 +82,7 @@
 }
 
 .pie-aviso {
+  max-width: none;
   padding-top: var(--espacio-4);
   border-top: var(--grosor-filete) solid var(--color-fondo-suave);
   color: var(--color-fondo-suave);

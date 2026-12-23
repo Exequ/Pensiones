@@ -5,7 +5,7 @@
  */
 import AxeBuilder from '@axe-core/playwright';
 import { expect, test, type Page } from '@playwright/test';
-import { barraIndice, esperarPagina, url, vigilar } from './utilidades.ts';
+import { barraIndice, elegirPais, esperarPagina, url, vigilar } from './utilidades.ts';
 
 const PESTANAS = [
   {
@@ -98,7 +98,7 @@ test.describe('«Otros sistemas» en pestañas', () => {
 
   test('el selector de países se aplica a las demás pestañas', async ({ page }) => {
     await abrir(page);
-    await page.getByRole('checkbox', { name: 'Polonia' }).check();
+    await elegirPais(page, 'Polonia');
     await page.getByRole('tab', { name: 'Cómo se organizan los sistemas' }).click();
     await expect(page.getByRole('heading', { level: 3, name: 'Polonia' })).toBeVisible();
   });

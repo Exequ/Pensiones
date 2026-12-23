@@ -1,6 +1,7 @@
 import AxeBuilder from '@axe-core/playwright';
 import { expect, test } from '@playwright/test';
 import {
+  abrirApartados,
   abrirPlegables,
   esperarPagina,
   url,
@@ -34,6 +35,7 @@ test.describe('página «Hucha»: transferencias', () => {
     const registro = vigilar(page);
     await page.goto(url('/hucha'));
     await esperarPagina(page);
+    await abrirApartados(page);
     await page.waitForLoadState('networkidle');
     for (const nombre of [
       /De dónde procede el dinero/,
@@ -60,6 +62,7 @@ test.describe('página «Hucha»: transferencias', () => {
   }) => {
     await page.goto(url('/hucha'));
     await esperarPagina(page);
+    await abrirApartados(page);
     await activarSumaConjunta(page);
     await expect(page.locator(GRAFICO_POSICION)).toHaveCount(1);
     await expect(page.getByText(/no son aditivas/).first()).toBeVisible();
@@ -73,6 +76,7 @@ test.describe('página «Hucha»: transferencias', () => {
   test('las casillas cambian la línea de suma y se manejan con el teclado', async ({ page }) => {
     await page.goto(url('/hucha'));
     await esperarPagina(page);
+    await abrirApartados(page);
     await page.waitForLoadState('networkidle');
     await activarSumaConjunta(page);
     await page.locator(GRAFICO_POSICION).scrollIntoViewIfNeeded();
@@ -97,6 +101,7 @@ test.describe('página «Hucha»: transferencias', () => {
   test('el año de inicio cambia la tabla del apoyo financiero del Estado', async ({ page }) => {
     await page.goto(url('/hucha'));
     await esperarPagina(page);
+    await abrirApartados(page);
     const selector = page.getByLabel('Año de inicio de las transferencias acumuladas', {
       exact: true,
     });
@@ -113,6 +118,7 @@ test.describe('página «Hucha»: transferencias', () => {
     const page = await contexto.newPage();
     await page.goto(url('/hucha'));
     await esperarPagina(page);
+    await abrirApartados(page);
     await page.waitForLoadState('networkidle');
     const medidas = await page.evaluate(() => {
       const raiz = document.documentElement;
@@ -133,6 +139,7 @@ test.describe('página «Hucha»: transferencias', () => {
   test('axe sin violaciones con las casillas y el selector en uso', async ({ page }) => {
     await page.goto(url('/hucha'));
     await esperarPagina(page);
+    await abrirApartados(page);
     await activarSumaConjunta(page);
     await page.getByRole('checkbox', { name: /Fondo de Reserva/ }).uncheck();
     await abrirDesplegablesYTablas(page);
@@ -167,6 +174,7 @@ test.describe('página «Hucha»: liquidaciones, ruptura de serie y Tribunal de 
     const registro = vigilar(page);
     await page.goto(url('/hucha'));
     await esperarPagina(page);
+    await abrirApartados(page);
     await page.waitForLoadState('networkidle');
     await expect(
       page.getByRole('heading', { level: 2, name: /Préstamos del Estado y Fondo de Reserva/ }),
@@ -199,6 +207,7 @@ test.describe('página «Hucha»: liquidaciones, ruptura de serie y Tribunal de 
   }) => {
     await page.goto(url('/hucha'));
     await esperarPagina(page);
+    await abrirApartados(page);
     const selector = page.getByLabel('Año de inicio de la suma acumulada', { exact: true });
     const opciones = await selector.locator('option').allTextContents();
     expect(opciones.length).toBeGreaterThan(9);
@@ -223,6 +232,7 @@ test.describe('página «Hucha»: liquidaciones, ruptura de serie y Tribunal de 
     const page = await contexto.newPage();
     await page.goto(url('/hucha'));
     await esperarPagina(page);
+    await abrirApartados(page);
     await page.waitForLoadState('networkidle');
     await abrirTablasHucha(page);
     const medidas = await page.evaluate(() => {
@@ -241,6 +251,7 @@ test.describe('página «Hucha»: liquidaciones, ruptura de serie y Tribunal de 
     test.setTimeout(90_000);
     await page.goto(url('/hucha'));
     await esperarPagina(page);
+    await abrirApartados(page);
     await page.waitForLoadState('networkidle');
     await abrirTablasHucha(page);
     const resultado = await new AxeBuilder({ page })

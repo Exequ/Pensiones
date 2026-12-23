@@ -147,10 +147,6 @@
   line-height: var(--interlineado-cuerpo);
 }
 
-.esencial-desplegable {
-  max-width: var(--ancho-texto);
-}
-
 .esencial-desplegable h3 {
   margin-top: var(--espacio-5);
   font-size: var(--texto-h3);

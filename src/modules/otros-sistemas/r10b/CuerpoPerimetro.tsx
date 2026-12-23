@@ -1,4 +1,5 @@
 import { DataTable, type Columna } from '../../../components/DataTable';
+import { RowComparison } from '../../../components/RowComparison';
 import { SourceLine } from '../../../components/SourceLine';
 import { cargarSerie } from '../../historico/cargar';
 import { datosPerimetro } from './datos-perimetro';
@@ -70,7 +71,7 @@ export default function CuerpoPerimetro() {
 
   return (
     <>
-      <DataTable
+      <RowComparison
         titulo="Qué incluye cada medida del gasto en pensiones, según el documento de cada fuente"
         columnas={COLUMNAS}
         filas={filas}

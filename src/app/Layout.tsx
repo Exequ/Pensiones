@@ -3,6 +3,7 @@ import { Outlet, useLocation } from 'react-router-dom';
 import { Footer } from '../components/Footer';
 import { Header } from '../components/Header';
 import { NextPages } from '../components/NextPages';
+import { useDestinoDeBusqueda } from './useDestinoDeBusqueda';
 import './Layout.css';
 
 /** Estructura común: enlace de salto, cabecera, contenido, páginas por las que seguir y pie. */
@@ -14,6 +15,7 @@ export function Layout() {
   const ancla = typeof state?.ancla === 'string' ? state.ancla : undefined;
   const principal = useRef<HTMLElement>(null);
   const primeraCarga = useRef(true);
+  useDestinoDeBusqueda();
 
   // Al cambiar de página: arriba del todo y foco en el contenido (no en la primera carga).
   useEffect(() => {

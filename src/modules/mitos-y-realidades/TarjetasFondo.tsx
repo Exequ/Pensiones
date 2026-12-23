@@ -24,6 +24,7 @@ import {
   puntosAPorcentaje,
   variacionRelativa,
 } from '../historico/formatos';
+import { FigureList } from '../../components/FigureList';
 import { InternalLink } from '../../components/InternalLink';
 import { ANCLA_PRESTAMOS_PRACTICA } from '../hucha/apartados';
 import { Afirmacion, Clave, type Mito } from './Afirmacion';
@@ -41,6 +42,8 @@ interface TarjetaProps {
 }
 
 type FilaTexto = Record<string, string | number | null>;
+
+const TRIMESTRES = ['Primer trimestre', 'Segundo', 'Tercero', 'Cuarto'] as const;
 
 export function TarjetaHucha({ mito, indice, total }: TarjetaProps) {
   const d = datosMitos().hucha;
@@ -151,19 +154,23 @@ export function TarjetaHucha({ mito, indice, total }: TarjetaProps) {
             El desfase entre cotizaciones y pensiones no lo cubre el Fondo, sino el Estado: en{' '}
             {tr.ultimo.anio}, las transferencias corrientes del Estado a la Seguridad Social suman{' '}
             {millonesEuros(tr.ultimo.valor)} en el año
-            {tr.trimestres.length === 4
-              ? ` (${tr.trimestres
-                  .map((t) => entero(t.valor))
-                  .join(', ')
-                  .replace(
-                    /, ([^,]*)$/,
-                    ' y $1',
-                  )} millones de euros del primer al cuarto trimestre)`
-              : ''}
-            {primerSinRetirada === undefined
-              ? '.'
-              : `, y desde ${String(primerSinRetirada)} no se ha retirado nada del Fondo.`}
+            {tr.trimestres.length === TRIMESTRES.length
+              ? '. Por trimestres, en millones de euros:'
+              : '.'}
           </p>
+          {tr.trimestres.length === TRIMESTRES.length ? (
+            <FigureList
+              etiqueta="Transferencias corrientes del Estado, por trimestre"
+              cifras={tr.trimestres.map((t, j) => ({
+                nombre: TRIMESTRES[j] ?? '',
+                valor: t.valor,
+                texto: entero(t.valor),
+              }))}
+            />
+          ) : null}
+          {primerSinRetirada === undefined ? null : (
+            <p>Desde {primerSinRetirada} no se ha retirado nada del Fondo.</p>
+          )}
           <p>
             El Estado también presta dinero a la Seguridad Social:{' '}
             {millonesEuros(p.anexoRecientes.importe)} entre {p.anexoRecientes.desde} y{' '}

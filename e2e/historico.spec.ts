@@ -7,6 +7,7 @@ import {
   url,
   vigilar,
   abrirDesplegablesYTablas,
+  abrirPlegables,
 } from './utilidades.ts';
 
 /** Lleva a la vista cada apartado de carga diferida y espera a que aparezca su contenido. */
@@ -26,7 +27,7 @@ async function cargarDiferidos(page: Page): Promise<void> {
 const PAGINAS = [
   { ruta: '/cotizantes-y-pensionistas', titulo: 'Cotizantes y pensionistas', graficos: 10 },
   { ruta: '/financiacion-y-deficit', titulo: 'Financiación y déficit', graficos: 6 },
-  { ruta: '/hucha', titulo: 'La «hucha» de las pensiones', graficos: 10 },
+  { ruta: '/hucha', titulo: 'La «hucha» de las pensiones', graficos: 13 },
 ] as const;
 
 for (const { ruta, titulo, graficos } of PAGINAS) {
@@ -45,6 +46,8 @@ for (const { ruta, titulo, graficos } of PAGINAS) {
       await expect(page.getByRole('heading', { level: 1 })).toHaveText(titulo);
       await expect(page.getByText('En construcción')).toHaveCount(0);
 
+      // En «Hucha», varios gráficos están en apartados plegados.
+      await abrirPlegables(page);
       const figuras = page.locator('figure.grafico');
       expect(await figuras.count()).toBeGreaterThanOrEqual(graficos);
       for (const figura of await figuras.all()) {

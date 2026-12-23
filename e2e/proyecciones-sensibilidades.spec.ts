@@ -9,7 +9,7 @@ import {
 } from './utilidades.ts';
 
 const RUTA = '/proyecciones?pestana=gasto';
-const ENCABEZADO = /^Gasto y saldos$/;
+const ENCABEZADO = /^Gasto$/;
 const SUBTITULO = /^Sensibilidades: una palanca cada vez/;
 const SELECTOR = 'Año de las sensibilidades';
 

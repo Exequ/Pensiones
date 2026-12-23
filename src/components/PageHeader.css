@@ -73,7 +73,7 @@
 
 .pagina-cabecera-icono {
   display: block;
-  justify-self: start;
+  justify-self: end;
   width: 9rem;
   height: 9rem;
   padding: var(--espacio-5);
@@ -102,6 +102,25 @@
   padding-bottom: var(--espacio-7);
 }
 
+/* La frase corta solo sustituye a la entradilla en móvil. */
+.cabecera-frase {
+  display: none;
+}
+
+.cabecera-frase button {
+  display: block;
+  min-height: var(--objetivo-tactil);
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  font-weight: var(--peso-semi);
+  color: inherit;
+  text-decoration: underline;
+  text-underline-offset: 0.18em;
+  cursor: pointer;
+}
+
 @media (width < 960px) {
   .pagina-cabecera {
     grid-template-columns: minmax(0, 1fr);
@@ -115,6 +134,7 @@
 
   .pagina-cabecera-icono {
     order: -1;
+    justify-self: start;
     width: 4.5rem;
     height: 4.5rem;
     padding: var(--espacio-3);
@@ -123,5 +143,68 @@
   .pagina-cabecera[data-dibujo] {
     grid-template-columns: minmax(0, 1fr);
     padding-bottom: 0;
+  }
+}
+
+/* En móvil, icono y título en una fila y una frase corta: el primer gráfico queda más cerca. */
+@media (width < 600px) {
+  .pagina-cabecera:not([data-dibujo]) {
+    row-gap: var(--espacio-2);
+    padding-block: var(--espacio-4) var(--espacio-2);
+    margin-bottom: 0;
+  }
+
+  .pagina-cabecera:not([data-dibujo]):has(.pagina-cabecera-icono) {
+    grid-template-columns: 3rem minmax(0, 1fr);
+    column-gap: var(--espacio-4);
+  }
+
+  .pagina-cabecera:not([data-dibujo]):has(.pagina-cabecera-icono) .pagina-cabecera-texto {
+    display: contents;
+  }
+
+  .pagina-cabecera:not([data-dibujo]) .pagina-cabecera-icono {
+    grid-row: 1;
+    align-self: center;
+    width: 3rem;
+    height: 3rem;
+    padding: var(--espacio-2);
+  }
+
+  .pagina-cabecera:not([data-dibujo]):has(.pagina-cabecera-icono) .kicker {
+    display: none;
+  }
+
+  .pagina-cabecera:not([data-dibujo]):has(.pagina-cabecera-icono) h1 {
+    align-self: center;
+    font-size: var(--texto-cifra);
+  }
+
+  .pagina-cabecera-texto > :is(.lead, .cabecera-frase, .cabecera-entradilla) {
+    grid-column: 1 / -1;
+  }
+
+  .cabecera-frase {
+    display: block;
+    margin: 0;
+    font-size: var(--texto-etiqueta);
+    line-height: var(--interlineado-etiqueta);
+  }
+
+  .pagina-cabecera:is(
+      [data-grupo='tu-pension'],
+      [data-grupo='como-funciona'],
+      [data-grupo='comparar']
+    )
+    .cabecera-frase {
+    color: var(--color-papel);
+  }
+
+  .cabecera-entradilla:not([data-entera]) {
+    display: none;
+  }
+
+  .pagina-cabecera .cabecera-entradilla .lead {
+    font-size: var(--texto-cuerpo);
   }
 }

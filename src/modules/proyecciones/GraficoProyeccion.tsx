@@ -42,6 +42,12 @@ const ANCHO_ROTULO_PASADO: Readonly<Record<TipoDato, number>> = {
 /** Ancho medio (px) de una letra de los rótulos del periodo. */
 const ANCHO_LETRA = 8;
 const CLAVE_EXTRA = 'definicion';
+const CLAVE_REFERENCIA = 'referencia';
+
+interface Referencia {
+  readonly etiqueta: string;
+  readonly valor: number;
+}
 
 interface GraficoProyeccionProps {
   titulo: string;
@@ -78,6 +84,8 @@ interface GraficoProyeccionProps {
   ancho?: 'columna' | 'completo';
   /** Dibujo de apoyo sobre el gráfico (la fila de personas). */
   apoyo?: ReactNode;
+  /** Valor con el que se comparan las series: una línea horizontal con su nombre, y en la tabla. */
+  referencia?: Referencia;
 }
 
 /**
@@ -107,6 +115,7 @@ export function GraficoProyeccion({
   columnaExtra,
   ancho: anchoBloque = 'columna',
   apoyo,
+  referencia,
 }: GraficoProyeccionProps) {
   const anioInicio = anioInicioDe(series);
   const anioFin = anioFinDe(series);
@@ -117,13 +126,20 @@ export function GraficoProyeccion({
 
   const filas = useMemo(() => {
     const base = filasDeTabla(series, anioInicio, horizonte, ETIQUETA_TIPO[tipoPasado]);
-    if (columnaExtra === undefined) return base;
+    if (columnaExtra === undefined && referencia === undefined) return base;
     return base.map((f) => ({
       ...f,
-      [CLAVE_EXTRA]:
-        f['tipo'] === ETIQUETA_TIPO[tipoPasado] ? columnaExtra.observado : columnaExtra.proyeccion,
+      ...(columnaExtra === undefined
+        ? {}
+        : {
+            [CLAVE_EXTRA]:
+              f['tipo'] === ETIQUETA_TIPO[tipoPasado]
+                ? columnaExtra.observado
+                : columnaExtra.proyeccion,
+          }),
+      ...(referencia === undefined ? {} : { [CLAVE_REFERENCIA]: referencia.valor }),
     }));
-  }, [series, anioInicio, horizonte, columnaExtra, tipoPasado]);
+  }, [series, anioInicio, horizonte, columnaExtra, referencia, tipoPasado]);
   const tituloExtra = columnaExtra?.titulo;
   const columnas = useMemo<Columna<FilaProyeccion>[]>(
     () => [
@@ -136,8 +152,18 @@ export function GraficoProyeccion({
         tipo: 'numero' as const,
         decimales,
       })),
+      ...(referencia === undefined
+        ? []
+        : [
+            {
+              clave: CLAVE_REFERENCIA,
+              titulo: referencia.etiqueta,
+              tipo: 'numero' as const,
+              decimales,
+            },
+          ]),
     ],
-    [series, decimales, tituloExtra],
+    [series, decimales, referencia, tituloExtra],
   );
 
   const lectura = useMemo<LecturaGrafico>(() => {
@@ -173,7 +199,10 @@ export function GraficoProyeccion({
 
   const opciones = useMemo(() => {
     const puntosDe = (s: SerieProyectada) => [...(s.observado ?? []), ...s.proyeccion];
-    const valores = series.map((s) => puntosDe(s).map((p) => p.valor));
+    const valores = [
+      ...series.map((s) => puntosDe(s).map((p) => p.valor)),
+      ...(referencia === undefined ? [] : [[referencia.valor]]),
+    ];
     const rotulos = series.map((s) => {
       const ultimo = puntosDe(s).at(-1);
       return {
@@ -227,10 +256,18 @@ export function GraficoProyeccion({
             dominioX: [anioPrimero, anioFin] as const,
             dominioY: rotular(r).dominio,
           };
-          return series.flatMap((s) => [
-            ...lineaEnPx(s.observado ?? [], trazado),
-            ...lineaEnPx(s.proyeccion, trazado),
-          ]);
+          return [
+            ...series.flatMap((s) => [
+              ...lineaEnPx(s.observado ?? [], trazado),
+              ...lineaEnPx(s.proyeccion, trazado),
+            ]),
+            ...(referencia === undefined
+              ? []
+              : lineaEnPx(
+                  [anioPrimero, anioFin].map((anio) => ({ anio, valor: referencia.valor })),
+                  trazado,
+                )),
+          ];
         },
         altoTrazado,
         techo: sinReserva.techo,
@@ -371,6 +408,20 @@ export function GraficoProyeccion({
         marks: [
           ...marcaIlustrativo,
           ...(incluirCero ? [Plot.ruleY([0], { stroke: token('tinta') })] : []),
+          ...(referencia === undefined
+            ? []
+            : [
+                Plot.ruleY([referencia.valor], { stroke: token('tinta'), strokeWidth: 1.5 }),
+                Plot.text([referencia.etiqueta], {
+                  x: anioFin,
+                  y: referencia.valor,
+                  textAnchor: 'end',
+                  lineAnchor: 'top',
+                  dy: 6,
+                  fill: token('tinta'),
+                  fontWeight: 600,
+                }),
+              ]),
           ...marcaInicio,
           ...lineas,
           ...rotulosPeriodo,
@@ -394,6 +445,7 @@ export function GraficoProyeccion({
     decimales,
     decimalesEje,
     puntos,
+    referencia,
     rotuloInicio,
     hayPasado,
     tipoPasado,

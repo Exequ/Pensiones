@@ -1,14 +1,5 @@
 /* Página «Otros sistemas» (Fase 5-C): solo tokens de src/styles/tokens.css. */
 
-.sistemas-seccion > * {
-  max-width: var(--ancho-texto);
-}
-
-.sistemas-seccion > .paneles-dos,
-.sistemas-seccion > .sistemas-ancho {
-  max-width: none;
-}
-
 /* El selector, común a todas las pestañas, va justo bajo la cabecera. */
 .sistemas-comun {
   margin-top: 0;
@@ -60,17 +51,32 @@
 
 @media (min-width: 960px) {
   .sistemas-controles {
-    grid-template-columns: repeat(auto-fit, minmax(14rem, max-content));
+    grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr));
     align-items: start;
     column-gap: var(--espacio-6);
   }
 }
 
-.sistemas-selector {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  gap: var(--espacio-3);
-  margin-top: var(--espacio-5);
+/* Los dos desplegables comunes, en una fila: las pestañas se ven al entrar (fase UX10). */
+.sistemas-comun > h2 {
+  font-size: var(--texto-h3);
+}
+
+.sistemas-comun-filas {
+  margin-top: var(--espacio-4);
+}
+
+@media (width >= 960px) {
+  .sistemas-comun-filas {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: start;
+    column-gap: var(--espacio-6);
+  }
+
+  .sistemas-comun-filas > .plegable + .plegable {
+    border-top: var(--grosor-filete) solid var(--color-filete);
+  }
 }
 
 .sistemas-casillas {
@@ -125,6 +131,7 @@
   display: flex;
   flex-wrap: wrap;
   gap: var(--espacio-3);
+  margin-top: var(--espacio-3);
 }
 
 .sistemas-boton {
@@ -172,6 +179,10 @@
   padding: 0;
 }
 
+.prosa .sistemas-rasgos > .sistemas-rasgo {
+  margin: 0;
+}
+
 .sistemas-rasgo {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
@@ -214,6 +225,7 @@
 
 .sistemas-ficha > div {
   display: grid;
+  align-content: start;
   gap: var(--espacio-2);
 }
 
@@ -230,6 +242,9 @@
 }
 
 .sistemas-diferida {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  row-gap: var(--espacio-5);
   min-height: var(--espacio-4);
 }
 
@@ -237,11 +252,6 @@
   font-family: var(--fuente-texto);
   font-size: var(--texto-etiqueta);
   color: var(--color-apagado);
-}
-
-.sistemas-diferida > .tabla-datos,
-.sistemas-diferida > .linea-fuente {
-  max-width: none;
 }
 
 /* Tablas de texto largo: columnas con un ancho mínimo para que se lean (la tabla se desplaza en pantallas estrechas). */
@@ -256,17 +266,24 @@
 }
 
 /* Fase RBC: tablas de cifras de la brecha comparada, sin el ancho mínimo de las tablas de texto. */
-.sistemas-brecha > .tabla-datos,
-.sistemas-brecha > .linea-fuente {
-  max-width: none;
-}
-
 .sistemas-brecha .tabla-datos th,
 .sistemas-brecha .tabla-datos td {
   min-width: 0;
 }
 
+.sistemas-brecha > * + * {
+  margin-top: var(--espacio-4);
+}
+
 .sistemas-brecha > h3 {
   margin-top: var(--espacio-6);
-  margin-bottom: var(--espacio-2);
+}
+
+/* En ordenador, las características y las fichas van en dos columnas (fase UX10). */
+@media (width >= 960px) {
+  .sistemas-rasgos,
+  .sistemas-ficha {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: var(--espacio-7);
+  }
 }

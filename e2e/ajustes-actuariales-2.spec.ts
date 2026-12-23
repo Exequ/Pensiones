@@ -4,6 +4,7 @@ import {
   esperarPagina,
   url,
   vigilar,
+  abrirApartados,
   abrirPlegables,
   abrirDesplegablesYTablas,
 } from './utilidades.ts';
@@ -148,6 +149,7 @@ test.describe('Ajustes actuariales 2: las tres páginas', () => {
   }) => {
     await page.goto(url('/hucha'));
     await esperarPagina(page);
+    await abrirApartados(page);
     await expect(figura(page, 'Fondo menos deuda')).toHaveCount(1);
     await expect(figura(page, 'Apoyo financiero del Estado')).toHaveCount(1);
     const casilla = page.getByRole('checkbox', { name: /Mostrar la suma conjunta/ });
@@ -167,6 +169,7 @@ test.describe('Ajustes actuariales 2: las tres páginas', () => {
       } else if (ruta === '/financiacion-y-deficit') {
         await page.getByRole('radio', { name: 'Con y sin complemento' }).check();
       } else {
+        await abrirApartados(page);
         await page.getByRole('checkbox', { name: /Mostrar la suma conjunta/ }).check();
       }
       expect(await axe(page)).toEqual([]);

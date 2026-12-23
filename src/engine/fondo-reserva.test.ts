@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import {
+  coberturaDelFondo,
   componentesDotacion,
   estadoDePlazos,
   nivelesRespectoAlMaximo,
@@ -107,5 +108,36 @@ describe('nivelesRespectoAlMaximo', () => {
   it('falla si no hay ningún valor positivo o la serie está vacía', () => {
     expect(() => nivelesRespectoAlMaximo([{ anio: 2001, valor: 0 }])).toThrow(RangeError);
     expect(() => nivelesRespectoAlMaximo([])).toThrow();
+  });
+});
+
+describe('coberturaDelFondo: meses de gasto que cubre el Fondo', () => {
+  const anio = (a: number, fondo: number, gasto: number, disposicion = 0) => ({
+    anio: a,
+    fondo,
+    gasto,
+    disposicion,
+  });
+
+  it('da los meses de cada año, el máximo y cuánto cubriría sin salidas', () => {
+    const c = coberturaDelFondo([anio(2031, 60, 240, 20), anio(2030, 50, 200)]);
+    expect(c.meses.map((m) => m.valor)).toEqual([3, 3]);
+    expect(c.maximo.anio).toBe(2030);
+    expect(c.primerAnioEntero).toBeNull();
+    expect(c.primeraDisposicion).toBe(2031);
+    expect(c.ultimoAnio).toBe(2031);
+    // (60 + 20) entre 240, por doce.
+    expect(c.mesesSinDisposiciones).toBeCloseTo(4, 10);
+  });
+
+  it('encuentra el primer año que cubre uno entero', () => {
+    const c = coberturaDelFondo([anio(1, 90, 100), anio(2, 100, 100), anio(3, 300, 100)]);
+    expect(c.primerAnioEntero).toBe(2);
+    expect(c.primeraDisposicion).toBeNull();
+  });
+
+  it('no calcula nada sin años o con un gasto que no es positivo', () => {
+    expect(() => coberturaDelFondo([])).toThrow(RangeError);
+    expect(() => coberturaDelFondo([anio(1, 1, 0)])).toThrow(RangeError);
   });
 });

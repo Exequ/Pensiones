@@ -1,32 +1,37 @@
-import { useEffect, useState, type RefObject } from 'react';
+import { useEffect, type RefObject } from 'react';
 import { formatearPorcentaje } from '../../engine/formato';
 import { datosFinanciero } from './datos-financiero';
 import { NombreDelModelo } from './Comunes';
 import { FinancieroCalibracion } from './FinancieroCalibracion';
 import { FinancieroComoFunciona } from './FinancieroComoFunciona';
 import { FinancieroContraste } from './FinancieroContraste';
-import { FinancieroEscenarios } from './FinancieroEscenarios';
+import { FinancieroEscenarios, SelectorEscenario } from './FinancieroEscenarios';
 import { FinancieroFondo } from './FinancieroFondo';
 import { FinancieroGasto } from './FinancieroGasto';
 import { FinancieroSaldos } from './FinancieroSaldos';
 import { FinancieroSensibilidades } from './FinancieroSensibilidades';
 import { MODELO } from './ids-datos';
-import { ANCLA_FINANCIERO, ESCENARIO_BASE } from './ids-financiero';
-import { APARTADOS } from './apartados';
+import { APARTADOS, type IdFinanciero } from './apartados';
 import { TextoDividido } from '../../components/TextoDividido';
 import { irAEncabezado } from '../../components/anclas';
 
 /**
- * Pestaña «Gasto y saldos» (M4) de la página «Proyecciones» (Fase 5-B2). Se carga bajo demanda
- * (`lazy` en `Pagina.tsx`): arrastra la salida del modelo y los datos observados con los que se compara.
+ * Pestañas «Gasto» y «Saldos y Fondo» (M4) de la página «Proyecciones» (Fase 5-B2; partidas en dos en la
+ * fase UX10). Se cargan bajo demanda (`lazy` en `Pagina.tsx`): arrastran la salida del modelo y los datos
+ * observados con los que se compara. El escenario elegido es el mismo en las dos.
  */
 export default function Financiero({
+  parte,
+  escenario,
+  onEscenario,
   tituloEnfocadoRef,
 }: {
+  readonly parte: IdFinanciero;
+  readonly escenario: string;
+  readonly onEscenario: (id: string) => void;
   /** `id` del encabezado de la reserva que tenía el foco al llegar el bloque (`Pagina.tsx`). */
   readonly tituloEnfocadoRef?: RefObject<string | null>;
 }) {
-  const [escenario, setEscenario] = useState<string>(ESCENARIO_BASE);
   const d = datosFinanciero(escenario);
   // Un encabezado de la reserva tenía el foco (el lector ha llegado con el índice o con un enlace, también
   // desde otra página): se devuelve al mismo del bloque y se vuelve a llevar a la vista, porque el
@@ -41,8 +46,20 @@ export default function Financiero({
   const g = formatearPorcentaje(d.escenario.g, { maxDecimales: 2 });
   const ipc = formatearPorcentaje(d.escenario.ipc, { maxDecimales: 2 });
 
+  if (parte === 'saldos')
+    return (
+      <section className="seccion prosa" aria-labelledby={APARTADOS.saldos.destino}>
+        <h2 id={APARTADOS.saldos.destino} tabIndex={-1}>
+          {APARTADOS.saldos.titulo}
+        </h2>
+        <NombreDelModelo pestana="saldos" />
+        <SelectorEscenario d={d} escenario={escenario} onCambio={onEscenario} />
+        <FinancieroSaldos d={d} />
+        <FinancieroFondo d={d} />
+      </section>
+    );
   return (
-    <section className="seccion prosa" aria-labelledby={ANCLA_FINANCIERO}>
+    <section className="seccion prosa" aria-labelledby={APARTADOS.financiero.destino}>
       <h2 id={APARTADOS.financiero.destino} tabIndex={-1}>
         {APARTADOS.financiero.titulo}
       </h2>
@@ -63,12 +80,10 @@ export default function Financiero({
         discontinuo. Un cálculo propio no es una previsión: describe qué resultaría con esos
         supuestos.
       </TextoDividido>
-      <FinancieroEscenarios d={d} escenario={escenario} onCambio={setEscenario} />
+      <FinancieroEscenarios d={d} escenario={escenario} onCambio={onEscenario} />
       <FinancieroSensibilidades d={d} />
       <FinancieroGasto d={d} />
       <FinancieroCalibracion d={d} />
-      <FinancieroSaldos d={d} />
-      <FinancieroFondo d={d} />
       <FinancieroContraste d={d} />
       <FinancieroComoFunciona d={d} />
     </section>

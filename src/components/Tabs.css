@@ -47,6 +47,14 @@
   grid-column: 1 / -1;
 }
 
+/* En ordenador, las pestañas reparten todo el ancho (fase UX10). */
+@media (width >= 960px) {
+  .pestana {
+    flex: 1 1 auto;
+    text-align: center;
+  }
+}
+
 /* El primer apartado va justo debajo de las pestañas o del índice. */
 .pestana-panel > .seccion:first-child {
   margin-top: var(--espacio-4);

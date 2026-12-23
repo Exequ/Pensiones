@@ -1,6 +1,7 @@
 import AxeBuilder from '@axe-core/playwright';
 import { expect, test, type Page } from '@playwright/test';
 import {
+  abrirApartados,
   abrirPlegables,
   comprobarFuente,
   esperarPagina,
@@ -99,6 +100,7 @@ test.describe('«Hucha»: la liquidación frente a la ejecución', () => {
   }) => {
     const registro = vigilar(page);
     await abrir(page, '/hucha');
+    await abrirApartados(page);
     const s = page.locator(CONTRASTE);
     await expect(s.getByRole('heading', { level: 2 })).toBeVisible();
     await comprobarFuente(s);
@@ -118,6 +120,7 @@ test.describe('«Hucha»: la liquidación frente a la ejecución', () => {
 
   test('el selector de ejercicio cambia el rótulo de la tabla', async ({ page }) => {
     await abrir(page, '/hucha');
+    await abrirApartados(page);
     const s = page.locator(CONTRASTE);
     const antes = await s.locator('caption').first().textContent();
     const radios = s.getByRole('radio');
@@ -127,12 +130,14 @@ test.describe('«Hucha»: la liquidación frente a la ejecución', () => {
 
   test('sin desbordes con las tablas abiertas (en móvil y en escritorio)', async ({ page }) => {
     await abrir(page, '/hucha');
+    await abrirApartados(page);
     await abrirTablas(page);
     await sinDesbordes(page);
   });
 
   test('axe de la sección, sin infracciones de WCAG AA', async ({ page }) => {
     await abrir(page, '/hucha');
+    await abrirApartados(page);
     await abrirTablas(page);
     expect(await axe(page, CONTRASTE)).toEqual([]);
   });

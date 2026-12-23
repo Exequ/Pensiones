@@ -8,6 +8,7 @@ import type { TramoEfecto } from '../../engine/jubilacion/efecto-meses';
 import { formatearDuracion, formatearNumero, formatearPorcentaje } from '../../engine/formato';
 import { DESTINO_EFECTO_MESES, idLectura } from './apartados';
 import { datosEfecto } from './datos-efecto';
+import { EfectoDeUnosMeses } from './EfectoDeUnosMeses';
 import { ID_LECTURA_SALVAGUARDA } from './pasos-motor';
 
 const TITULO = 'Cambio de la pensión de jubilación según los meses que se adelanta o se retrasa';
@@ -86,74 +87,81 @@ export function TablaEfectoMeses() {
         Cuánto cambia la pensión al adelantar o retrasar la jubilación
       </h3>
       <p>
-        La tabla compara, mes a mes, una jubilación adelantada o retrasada con una jubilación a la
-        edad ordinaria que tuviera la misma base reguladora y el mismo porcentaje por años
-        cotizados. Es orientativa: no estima la pensión de ninguna persona. El simulador{' '}
-        <Link to="/tu-pension">«Calcula tu pensión»</Link> calcula la jubilación ordinaria, la
-        anticipada y la demorada.
+        Elige la modalidad y los meses: el resultado compara una jubilación adelantada o retrasada
+        con una jubilación a la edad ordinaria que tuviera la misma base reguladora y el mismo
+        porcentaje por años cotizados. Es orientativa: no estima la pensión de ninguna persona. El
+        simulador <Link to="/tu-pension">«Calcula tu pensión»</Link> calcula la jubilación
+        ordinaria, la anticipada y la demorada.
       </p>
-      <DataTable
-        titulo={TITULO}
-        columnas={columnas}
-        filas={filas}
-        pie={
-          <>
-            <p>
-              <strong>Definición.</strong> En la jubilación anticipada, el cambio es el coeficiente
-              reductor del cuadro de la norma para ese número de meses (cada mes o fracción de mes
-              cuenta como uno) y ese tramo de cotización acumulada; se aplica sobre la pensión que
-              resulta de la base reguladora y del porcentaje por años cotizados.
-            </p>
-            <Collapsible titulo="Notas sobre los datos">
+      <EfectoDeUnosMeses efecto={efecto} />
+      <Collapsible titulo="La tabla completa, mes a mes" tipo="tabla">
+        <DataTable
+          titulo={TITULO}
+          ocultarTitulo
+          columnas={columnas}
+          filas={filas}
+          pie={
+            <>
               <p>
-                «Voluntaria» es la jubilación anticipada por voluntad de la persona, con un máximo
-                de {formatearNumero(efecto.voluntaria.mesesMaximos)} meses; «involuntaria», la que
-                se debe a una causa no imputable a la persona trabajadora, con un máximo de{' '}
-                {formatearNumero(efecto.involuntaria.mesesMaximos)} meses. El guion indica que ese
-                número de meses no cabe en el cuadro.
+                <strong>Definición.</strong> En la jubilación anticipada, el cambio es el
+                coeficiente reductor del cuadro de la norma para ese número de meses (cada mes o
+                fracción de mes cuenta como uno) y ese tramo de cotización acumulada; se aplica
+                sobre la pensión que resulta de la base reguladora y del porcentaje por años
+                cotizados.
               </p>
-              <p>
-                Tramos de cotización acumulada: {tramosV}.
-                {tramosV === tramosI
-                  ? ' Son los mismos en las dos modalidades.'
-                  : ` En la involuntaria: ${tramosI}.`}
-              </p>
-              <p>
-                En la demora, «puntos de la base» es el porcentaje adicional que se suma al
-                porcentaje por años cotizados (por cada año completo de demora y una parte por la
-                fracción de año, en los casos que fija la norma). «Cambio» es el cambio de la
-                pensión si el porcentaje por años cotizados es el máximo de la escala vigente en el
-                año {efecto.anio} ({pct(efecto.maximoEscalaPct)}): esos puntos entre ese máximo. Con
-                un porcentaje por años cotizados menor, el mismo adicional supone un cambio relativo
-                mayor. Las otras formas de abono del complemento por demora no están en la tabla.
-              </p>
-              <p>
-                <strong>Qué no incluye.</strong> La interacción con la pensión máxima, el
-                complemento a mínimos ni la salvaguarda de la disposición transitoria trigésima
-                cuarta, que admite más de una interpretación (
-                <InternalLink destino={idLectura('jubilacion', ID_LECTURA_SALVAGUARDA)}>
-                  ver la interpretación
-                </InternalLink>
-                ). Si la pensión supera el límite de la pensión máxima, la anticipada voluntaria
-                aplica otros coeficientes sobre ese límite, de forma gradual hasta el año{' '}
-                {formatearNumero(gradual.ultimo, { agruparCuatroCifras: false })}
-                {efecto.anio >= gradual.primero && efecto.anio <= gradual.ultimo
-                  ? `; en el año ${String(efecto.anio)} rige el escalón de ese año`
-                  : ''}
-                ; esa regla no está en la tabla.
-              </p>
-              <p>
-                <strong>Vigencia.</strong> Valores vigentes en el año {efecto.anio}: el cuadro de la
-                anticipada voluntaria rige desde{' '}
-                {formatearNumero(desdeVoluntaria, { agruparCuatroCifras: false })}, el de la
-                involuntaria desde{' '}
-                {formatearNumero(desdeInvoluntaria, { agruparCuatroCifras: false })} y la versión de
-                la escala, desde {formatearNumero(escalaDesde, { agruparCuatroCifras: false })}.
-              </p>
-            </Collapsible>
-          </>
-        }
-      />
+              <Collapsible titulo="Notas sobre los datos">
+                <p>
+                  «Voluntaria» es la jubilación anticipada por voluntad de la persona, con un máximo
+                  de {formatearNumero(efecto.voluntaria.mesesMaximos)} meses; «involuntaria», la que
+                  se debe a una causa no imputable a la persona trabajadora, con un máximo de{' '}
+                  {formatearNumero(efecto.involuntaria.mesesMaximos)} meses. El guion indica que ese
+                  número de meses no cabe en el cuadro.
+                </p>
+                <p>
+                  Tramos de cotización acumulada: {tramosV}.
+                  {tramosV === tramosI
+                    ? ' Son los mismos en las dos modalidades.'
+                    : ` En la involuntaria: ${tramosI}.`}
+                </p>
+                <p>
+                  En la demora, «puntos de la base» es el porcentaje adicional que se suma al
+                  porcentaje por años cotizados (por cada año completo de demora y una parte por la
+                  fracción de año, en los casos que fija la norma). «Cambio» es el cambio de la
+                  pensión si el porcentaje por años cotizados es el máximo de la escala vigente en
+                  el año {efecto.anio} ({pct(efecto.maximoEscalaPct)}): esos puntos entre ese
+                  máximo. Con un porcentaje por años cotizados menor, el mismo adicional supone un
+                  cambio relativo mayor. Las otras formas de abono del complemento por demora no
+                  están en la tabla.
+                </p>
+                <p>
+                  <strong>Qué no incluye.</strong> La interacción con la pensión máxima, el
+                  complemento a mínimos ni la salvaguarda de la disposición transitoria trigésima
+                  cuarta, que admite más de una interpretación (
+                  <InternalLink destino={idLectura('jubilacion', ID_LECTURA_SALVAGUARDA)}>
+                    ver la interpretación
+                  </InternalLink>
+                  ). Si la pensión supera el límite de la pensión máxima, la anticipada voluntaria
+                  aplica otros coeficientes sobre ese límite, de forma gradual hasta el año{' '}
+                  {formatearNumero(gradual.ultimo, { agruparCuatroCifras: false })}
+                  {efecto.anio >= gradual.primero && efecto.anio <= gradual.ultimo
+                    ? `; en el año ${String(efecto.anio)} rige el escalón de ese año`
+                    : ''}
+                  ; esa regla no está en la tabla.
+                </p>
+                <p>
+                  <strong>Vigencia.</strong> Valores vigentes en el año {efecto.anio}: el cuadro de
+                  la anticipada voluntaria rige desde{' '}
+                  {formatearNumero(desdeVoluntaria, { agruparCuatroCifras: false })}, el de la
+                  involuntaria desde{' '}
+                  {formatearNumero(desdeInvoluntaria, { agruparCuatroCifras: false })} y la versión
+                  de la escala, desde {formatearNumero(escalaDesde, { agruparCuatroCifras: false })}
+                  .
+                </p>
+              </Collapsible>
+            </>
+          }
+        />
+      </Collapsible>
       <SourceLine datos={fuentes} titulo={TITULO} />
       <HowToRead>
         <p>

@@ -9,7 +9,7 @@ import {
 } from './utilidades.ts';
 
 const RUTA = '/proyecciones?pestana=gasto';
-const ENCABEZADO = /^Gasto y saldos$/;
+const ENCABEZADO = /^Gasto$/;
 const GRUPO = 'Escenario de M4';
 
 /** Cadena `d` del trazado de las líneas del gráfico cuyo título contiene el texto (cambia con los datos). */

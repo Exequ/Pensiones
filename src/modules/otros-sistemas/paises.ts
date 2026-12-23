@@ -39,6 +39,25 @@ export const CODIGOS_PAISES: readonly string[] = PAISES.map((p) => p.codigo);
 /** Selección inicial: España y los países de mayor tamaño de la Unión Europea de la muestra. */
 export const SELECCION_INICIAL: readonly string[] = ['ESP', 'DEU', 'FRA', 'ITA', 'PRT', 'SWE'];
 
+/** Países elegidos, en la dirección de la página (`?paises=DEU.FRA`): España va siempre y no se escribe. */
+export const PARAMETRO_PAISES = 'paises';
+
+const mismaSeleccion = (a: ReadonlySet<string>, b: ReadonlySet<string>): boolean =>
+  a.size === b.size && [...a].every((c) => b.has(c));
+
+/** Valor del parámetro, o `undefined` si la selección es la inicial y no hace falta escribirla. */
+export function seleccionATexto(seleccion: ReadonlySet<string>): string | undefined {
+  if (mismaSeleccion(seleccion, new Set(SELECCION_INICIAL))) return undefined;
+  return CODIGOS_PAISES.filter((c) => c !== CODIGO_ESPANA && seleccion.has(c)).join('.');
+}
+
+/** Selección que dice la dirección: España y los países conocidos; sin parámetro, la inicial. */
+export function textoASeleccion(texto: string | null): ReadonlySet<string> {
+  if (texto === null) return new Set(SELECCION_INICIAL);
+  const pedidos = texto.split('.');
+  return new Set(CODIGOS_PAISES.filter((c) => c === CODIGO_ESPANA || pedidos.includes(c)));
+}
+
 export function infoPais(codigo: string): InfoPais {
   const p = PAISES.find((x) => x.codigo === codigo);
   if (!p) throw new Error(`Área desconocida: ${codigo}`);

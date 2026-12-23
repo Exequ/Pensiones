@@ -176,10 +176,6 @@
   color: var(--color-tinta-2);
 }
 
-.contador-desplegable {
-  max-width: var(--ancho-texto);
-}
-
 .contador-desplegable h3 {
   margin-top: var(--espacio-5);
   font-size: var(--texto-h3);

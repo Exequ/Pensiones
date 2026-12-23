@@ -12,7 +12,14 @@ import {
 import { ESQUEMAS } from '../src/modules/como-se-calcula/esquemas.ts';
 import { RUTAS_NAVEGACION } from '../src/modules/navegacion.ts';
 import { finalDePagina } from '../src/modules/relacionadas.ts';
-import { abrirIndice, barraIndice, esperarPagina, url, vigilar } from './utilidades.ts';
+import {
+  abrirApartados,
+  abrirIndice,
+  barraIndice,
+  esperarPagina,
+  url,
+  vigilar,
+} from './utilidades.ts';
 
 const CON_PESTANAS = '/como-se-calcula';
 const pestana = (page: Page, nombre: string) => page.getByRole('tab', { name: nombre });
@@ -140,6 +147,7 @@ test.describe('desplegables y final de página', () => {
     // Sin desplazamiento suave, para medir donde queda y no a mitad de camino.
     await page.emulateMedia({ reducedMotion: 'reduce' });
     await abrir(page, '/hucha');
+    await abrirApartados(page);
     await page.locator('#prestamos').scrollIntoViewIfNeeded();
     const tapados = await page.evaluate(async () => {
       const barra = document.querySelector('.indice-barra')!;

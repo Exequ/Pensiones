@@ -44,6 +44,7 @@ import { SeccionOrigen } from './SeccionOrigen';
 import { SeccionPosicion } from './SeccionPosicion';
 import { SeccionPrestamos } from './SeccionPrestamos';
 import { SeccionTransferencias } from './SeccionTransferencias';
+import { SeccionUnAnio } from './SeccionUnAnio';
 import { APARTADOS, INDICE } from './apartados';
 import { OnThisPage } from '../../components/OnThisPage';
 import { Collapsible } from '../../components/Collapsible';
@@ -127,6 +128,7 @@ export default function Hucha() {
 
   const limite = d.limiteDesembolso.puntos;
   const { primero: primerLimite, ultimo: ultimoLimite } = extremos(limite);
+  const mayorLimite = maximo(limite);
 
   const dotacion = componentesDotacion(d.flujos.filas.map((f) => f.acumuladas));
   const primerAnioLimite = primerLimite.anio;
@@ -190,20 +192,13 @@ export default function Hucha() {
         />
         <OnThisPage entradas={INDICE} />
 
+        <DibujoHucha valor={valor} fuente={d.valor.dato} />
+        <SeccionUnAnio />
+
         <section className="seccion prosa" aria-labelledby={APARTADOS.valor.destino}>
           <h2 id={APARTADOS.valor.destino} tabIndex={-1}>
             {APARTADOS.valor.titulo}
           </h2>
-          <DibujoHucha valor={valor} fuente={d.valor.dato} />
-          <DefinicionHucha id="fondo-de-reserva" />
-          <Collapsible titulo="De dónde salen las aportaciones al Fondo" tipo="explicacion">
-            <p>
-              Según los datos, los excedentes de las entidades gestoras dotan el Fondo hasta{' '}
-              {dotacion.ultimoAnioEntidades}; {textoMutuas}; y la cotización del Mecanismo de
-              Equidad Intergeneracional lo dota desde {dotacion.primerAnioMei}. El valor del Fondo
-              se publica a fecha de cierre de cada año.
-            </p>
-          </Collapsible>
           <GraficoSeries
             titulo="Valor del Fondo de Reserva al cierre de cada año"
             titular={titularValor}
@@ -246,55 +241,65 @@ export default function Hucha() {
               </>
             }
           />
-
-          <GraficoSeries
-            titulo="Dotaciones y disposiciones anuales"
-            titular={titularFlujos}
-            tipos={['calculo']}
-            descripcion="Variación anual de las dotaciones acumuladas y de las disposiciones acumuladas (negativas). Unidad: miles de millones de euros."
-            tipo="barras-agrupadas"
-            series={[
-              {
-                clave: 'dot',
-                etiqueta: 'Dotaciones',
-                puntos: dotaciones,
-                color: 'fondo-reserva',
-              },
-              {
-                clave: 'mei',
-                etiqueta: 'De ellas, con cargo al MEI',
-                puntos: dotacionesMei,
-                color: 'cotizaciones',
-              },
-              {
-                clave: 'disp',
-                etiqueta: 'Disposiciones',
-                puntos: disposiciones,
-                color: 'neutro-medio',
-              },
-            ]}
-            unidadEje="Miles de millones de euros"
-            divisorEje={1000}
-            decimalesEje={0}
-            alto={360}
-            fuentes={d.flujos.dato}
-            nota="Cálculo de la web: cada cifra anual es la diferencia entre dos años consecutivos de los acumulados publicados. Los rendimientos no se muestran: no tienen cifra anual en la fuente."
-            comoLeerlo={
-              <>
-                <p>
-                  {mayorDisposicion === undefined
-                    ? ''
-                    : `La mayor disposición anual de la serie es de ${millonesEuros(Math.abs(mayorDisposicion.valor))} en ${mayorDisposicion.anio}${disposicionSobrePib === null ? '' : `, el ${puntosAPorcentaje(disposicionSobrePib, 2)} del PIB de ese año`}. `}
-                  Las barras por encima de cero son dotaciones; por debajo, disposiciones.
-                </p>
-                <p>
-                  Los años sin barra de disposiciones son años sin disposiciones. La gráfica no
-                  explica los motivos de cada disposición ni cómo se utilizó el dinero dentro del
-                  sistema.
-                </p>
-              </>
-            }
-          />
+          <DefinicionHucha id="fondo-de-reserva" />
+          <Collapsible titulo="De dónde salen las aportaciones al Fondo" tipo="explicacion">
+            <p>
+              Según los datos, los excedentes de las entidades gestoras dotan el Fondo hasta{' '}
+              {dotacion.ultimoAnioEntidades}; {textoMutuas}; y la cotización del Mecanismo de
+              Equidad Intergeneracional lo dota desde {dotacion.primerAnioMei}. El valor del Fondo
+              se publica a fecha de cierre de cada año.
+            </p>
+          </Collapsible>
+          <Collapsible titulo="Dotaciones y disposiciones de cada año" tipo="grafico">
+            <GraficoSeries
+              titulo="Dotaciones y disposiciones anuales"
+              titular={titularFlujos}
+              tipos={['calculo']}
+              descripcion="Variación anual de las dotaciones acumuladas y de las disposiciones acumuladas (negativas). Unidad: miles de millones de euros."
+              tipo="barras-agrupadas"
+              series={[
+                {
+                  clave: 'dot',
+                  etiqueta: 'Dotaciones',
+                  puntos: dotaciones,
+                  color: 'fondo-reserva',
+                },
+                {
+                  clave: 'mei',
+                  etiqueta: 'De ellas, con cargo al MEI',
+                  puntos: dotacionesMei,
+                  color: 'cotizaciones',
+                },
+                {
+                  clave: 'disp',
+                  etiqueta: 'Disposiciones',
+                  puntos: disposiciones,
+                  color: 'neutro-medio',
+                },
+              ]}
+              unidadEje="Miles de millones de euros"
+              divisorEje={1000}
+              decimalesEje={0}
+              alto={360}
+              fuentes={d.flujos.dato}
+              nota="Cálculo de la web: cada cifra anual es la diferencia entre dos años consecutivos de los acumulados publicados. Los rendimientos no se muestran: no tienen cifra anual en la fuente."
+              comoLeerlo={
+                <>
+                  <p>
+                    {mayorDisposicion === undefined
+                      ? ''
+                      : `La mayor disposición anual de la serie es de ${millonesEuros(Math.abs(mayorDisposicion.valor))} en ${mayorDisposicion.anio}${disposicionSobrePib === null ? '' : `, el ${puntosAPorcentaje(disposicionSobrePib, 2)} del PIB de ese año`}. `}
+                    Las barras por encima de cero son dotaciones; por debajo, disposiciones.
+                  </p>
+                  <p>
+                    Los años sin barra de disposiciones son años sin disposiciones. La gráfica no
+                    explica los motivos de cada disposición ni cómo se utilizó el dinero dentro del
+                    sistema.
+                  </p>
+                </>
+              }
+            />
+          </Collapsible>
         </section>
 
         <section className="seccion prosa" aria-labelledby={APARTADOS.meses.destino}>
@@ -305,15 +310,6 @@ export default function Hucha() {
             Una forma de medir el tamaño del Fondo es compararlo con el gasto: cuántos meses de
             gasto en pensiones contributivas equivale su valor.
           </p>
-          <Collapsible titulo="Con qué gasto se compara" tipo="metodo">
-            <p>
-              El resultado depende de cómo se mida el gasto. La referencia es el gasto contributivo
-              con complemento a mínimos; como contraste se muestra un cálculo aproximado a partir
-              del número de pensiones, de la pensión media y de catorce pagas.
-            </p>
-          </Collapsible>
-          <DefinicionHucha id="gasto-pensiones-contributivas-con-complemento" />
-          <DefinicionHucha id="fondo-en-meses-de-gasto" />
           <p className="hist-aviso">
             El Fondo se valora a precio de adquisición, no a valor de mercado: los meses de gasto
             que se obtienen con ese valor no reflejan lo que se obtendría al venderlo.
@@ -387,6 +383,15 @@ export default function Hucha() {
               </>
             }
           />
+          <Collapsible titulo="Con qué gasto se compara" tipo="metodo">
+            <p>
+              El resultado depende de cómo se mida el gasto. La referencia es el gasto contributivo
+              con complemento a mínimos; como contraste se muestra un cálculo aproximado a partir
+              del número de pensiones, de la pensión media y de catorce pagas.
+            </p>
+          </Collapsible>
+          <DefinicionHucha id="gasto-pensiones-contributivas-con-complemento" />
+          <DefinicionHucha id="fondo-en-meses-de-gasto" />
         </section>
 
         <section className="seccion prosa" aria-labelledby={APARTADOS.reglas.destino}>
@@ -394,81 +399,94 @@ export default function Hucha() {
             {APARTADOS.reglas.titulo}
           </h2>
           <p>
-            La norma ha cambiado con el tiempo. La tabla recoge las leyes que establecen o modifican
-            el régimen del Fondo y resume lo que establece cada una.
+            El Fondo se dota con los excedentes de las entidades gestoras y de las mutuas y, desde{' '}
+            {dotacion.primerAnioMei}, con la cotización del Mecanismo de Equidad Intergeneracional.
+            Desde {primerLimite.anio}, la ley limita lo que puede salir cada año: el{' '}
+            {puntosAPorcentaje(primerLimite.valor, 2)} del PIB el primer año, con un máximo del{' '}
+            {puntosAPorcentaje(mayorLimite.valor, 2)} en {mayorLimite.anio}.
           </p>
-          <div className="hist-definiciones">
-            <DataTable
-              titulo="Normas que regulan el Fondo de Reserva"
-              columnas={[
-                { clave: 'fecha', titulo: 'Fecha' },
-                { clave: 'norma', titulo: 'Norma' },
-                { clave: 'regla', titulo: 'Qué establece' },
-              ]}
-              filas={filasNormas}
-            />
-            <SourceLine
-              datos={d.normas.map(datoNorma)}
-              titulo="Normas que regulan el Fondo de Reserva"
-            />
-          </div>
-
           <DefinicionHucha id="fondo-de-reserva-limite-de-desembolso" />
-          <GraficoSeries
-            titulo="Límite máximo del desembolso anual del Fondo"
-            titular={recorrido({
-              sujeto: 'El límite de desembolso',
-              puntos: limite,
-              valor: (v) => puntosAPorcentaje(v, 2),
-              unidad: 'del PIB',
-              porcentaje: true,
-            })}
-            tipos={['ley']}
-            descripcion="Límite del desembolso de cada año como porcentaje del PIB de ese año. Unidad: porcentaje del PIB."
-            tipo="barras-apiladas"
-            series={[
-              {
-                clave: 'limite',
-                etiqueta: 'Límite máximo del desembolso',
+          <Collapsible titulo="Límite de desembolso de cada año" tipo="grafico">
+            <GraficoSeries
+              titulo="Límite máximo del desembolso anual del Fondo"
+              titular={recorrido({
+                sujeto: 'El límite de desembolso',
                 puntos: limite,
-                color: 'fondo-reserva',
-              },
-            ]}
-            unidadEje="% del PIB"
-            decimales={2}
-            decimalesEje={2}
-            fuentes={d.limiteDesembolso.dato}
-            nota="Límite máximo del desembolso anual, expresado en porcentaje del PIB del propio año."
-            comoLeerlo={
-              <>
-                <p>
-                  El límite parte del {puntosAPorcentaje(primerLimite.valor, 2)} del PIB en{' '}
-                  {primerLimite.anio} y llega al {puntosAPorcentaje(ultimoLimite.valor, 2)} en{' '}
-                  {ultimoLimite.anio}. Para situarlo, la mayor disposición anual de la serie
-                  histórica fue del{' '}
-                  {disposicionSobrePib === null ? '' : puntosAPorcentaje(disposicionSobrePib, 2)}{' '}
-                  del PIB de su año; el valor del Fondo en {ultimo.anio} es del{' '}
-                  {puntosAPorcentaje(valorSobrePib.at(-1)?.valor ?? 0, 2)}.
-                </p>
-                <p>
-                  Es un tope, no una previsión de uso: cada año la ley de presupuestos fija el
-                  desembolso dentro de ese límite. El gráfico no traduce el porcentaje a euros
-                  porque eso exigiría un PIB futuro, que no forma parte de esta página.
-                  {disposicionesAntes.length === 0
-                    ? ''
-                    : ` Los datos del Fondo registran disposiciones entre ${disposicionesAntes[0] ?? ''} y ${disposicionesAntes.at(-1) ?? ''}, antes del primer año con límite.`}
-                </p>
-              </>
-            }
-          />
+                valor: (v) => puntosAPorcentaje(v, 2),
+                unidad: 'del PIB',
+                porcentaje: true,
+              })}
+              tipos={['ley']}
+              descripcion="Límite del desembolso de cada año como porcentaje del PIB de ese año. Unidad: porcentaje del PIB."
+              tipo="barras-apiladas"
+              series={[
+                {
+                  clave: 'limite',
+                  etiqueta: 'Límite máximo del desembolso',
+                  puntos: limite,
+                  color: 'fondo-reserva',
+                },
+              ]}
+              unidadEje="% del PIB"
+              decimales={2}
+              decimalesEje={2}
+              fuentes={d.limiteDesembolso.dato}
+              nota="Límite máximo del desembolso anual, expresado en porcentaje del PIB del propio año."
+              comoLeerlo={
+                <>
+                  <p>
+                    El límite parte del {puntosAPorcentaje(primerLimite.valor, 2)} del PIB en{' '}
+                    {primerLimite.anio} y llega al {puntosAPorcentaje(ultimoLimite.valor, 2)} en{' '}
+                    {ultimoLimite.anio}. Para situarlo, la mayor disposición anual de la serie
+                    histórica fue del{' '}
+                    {disposicionSobrePib === null ? '' : puntosAPorcentaje(disposicionSobrePib, 2)}{' '}
+                    del PIB de su año; el valor del Fondo en {ultimo.anio} es del{' '}
+                    {puntosAPorcentaje(valorSobrePib.at(-1)?.valor ?? 0, 2)}.
+                  </p>
+                  <p>
+                    Es un tope, no una previsión de uso: cada año la ley de presupuestos fija el
+                    desembolso dentro de ese límite. El gráfico no traduce el porcentaje a euros
+                    porque eso exigiría un PIB futuro, que no forma parte de esta página.
+                    {disposicionesAntes.length === 0
+                      ? ''
+                      : ` Los datos del Fondo registran disposiciones entre ${disposicionesAntes[0] ?? ''} y ${disposicionesAntes.at(-1) ?? ''}, antes del primer año con límite.`}
+                  </p>
+                </>
+              }
+            />
+          </Collapsible>
+          <Collapsible titulo="Qué normas lo regulan" tipo="normas">
+            <p>
+              La norma ha cambiado con el tiempo. La tabla recoge las leyes que establecen o
+              modifican el régimen del Fondo y resume lo que establece cada una.
+            </p>
+            <div className="hist-definiciones">
+              <DataTable
+                titulo="Normas que regulan el Fondo de Reserva"
+                columnas={[
+                  { clave: 'fecha', titulo: 'Fecha' },
+                  { clave: 'norma', titulo: 'Norma' },
+                  { clave: 'regla', titulo: 'Qué establece' },
+                ]}
+                filas={filasNormas}
+              />
+              <SourceLine
+                datos={d.normas.map(datoNorma)}
+                titulo="Normas que regulan el Fondo de Reserva"
+              />
+            </div>
+          </Collapsible>
         </section>
-        <SeccionOrigen />
-        <SeccionTransferencias />
-        <SeccionFondoTransferencias />
-        <SeccionPosicion />
-        <SeccionPrestamos />
-        <SeccionContraste />
-        <EnlaceFinanciero origen="hucha" />
+        {/* Lo demás, en filas cerradas (fase UX10): el índice y los enlaces las abren. */}
+        <div className="hucha-apartados">
+          <SeccionOrigen />
+          <SeccionTransferencias />
+          <SeccionFondoTransferencias />
+          <SeccionPosicion />
+          <SeccionPrestamos />
+          <SeccionContraste />
+          <EnlaceFinanciero origen="hucha" />
+        </div>
         <ContenidoPagina contenidos={seccion.previsto} />
       </div>
     </article>

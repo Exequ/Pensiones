@@ -33,6 +33,7 @@
 .met-respaldo ul,
 .met-limites,
 .met-comandos {
+  max-width: var(--ancho-texto);
   padding-left: 1.25em;
 }
 

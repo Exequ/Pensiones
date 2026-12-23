@@ -111,6 +111,7 @@ describe('fila de botones del gráfico (E8)', () => {
       'Tabla',
       'Cómo leerlo',
       'Fuente',
+      'Descargar',
       'Ampliar',
     ]);
     expect(screen.queryByRole('table')).toBeNull();
