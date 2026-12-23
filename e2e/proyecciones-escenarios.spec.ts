@@ -45,7 +45,7 @@ test.describe('escenarios de sensibilidad de M4 en «Proyecciones»', () => {
     const opciones = selector(page).getByRole('radio');
     await expect(opciones).toHaveCount(5);
     await expect(opciones.first()).toBeChecked();
-    await expect(opciones.first()).toHaveAccessibleName(/^base: g .*IPC /);
+    await expect(opciones.first()).toHaveAccessibleName(/^base: salarios .*IPC /);
     await expect(bloque(page).locator('.proy-escenario-activo')).toContainText(
       'Es el escenario de referencia',
     );
@@ -74,7 +74,7 @@ test.describe('escenarios de sensibilidad de M4 en «Proyecciones»', () => {
         .getAttribute('value');
       expect(activo).toBeTruthy();
       await expect(page.locator('figure.grafico', { hasText: gasto }).first()).toContainText(
-        '· escenario g',
+        '· escenario salarios',
       );
       const ahora = await trazos(page, gasto);
       expect(
@@ -125,7 +125,7 @@ test.describe('escenarios de sensibilidad de M4 en «Proyecciones»', () => {
       .first();
     await plegable.locator('summary').first().click();
     await expect(plegable.getByRole('table')).toBeVisible();
-    await expect(plegable).toContainText('NO la calcula el modelo');
+    await expect(plegable).toContainText('no la calcula el modelo');
   });
 
   test('no desborda horizontalmente con las tablas abiertas y con otro escenario seleccionado', async ({
