@@ -170,6 +170,12 @@
       "dominios": ["ucm.es"]
     },
     {
+      "id": "public-money-management",
+      "nombre": "Public Money & Management (revista académica)",
+      "editores": ["^Public Money & Management"],
+      "dominios": ["tandfonline.com"]
+    },
+    {
       "id": "bundestag",
       "nombre": "Servicios Científicos del Bundestag (Alemania)",
       "editores": ["^Wissenschaftliche Dienste des Deutschen Bundestages"],

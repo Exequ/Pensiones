@@ -24,6 +24,9 @@ import minimaJson from '../../../data/parametros/pension-minima-jubilacion.json'
 import pncJson from '../../../data/parametros/pnc-importe-anual.json';
 import revalorizacionJson from '../../../data/parametros/revalorizacion-general.json';
 import regla2011Json from '../../../data/normativa/revalorizacion-2011-regla.json';
+import tramos2013Json from '../../../data/normativa/revalorizacion-2013-tramos.json';
+import desviacion2018Json from '../../../data/normativa/revalorizacion-2018-compensacion.json';
+import consolidadaJson from '../../../data/parametros/revalorizacion-consolidada.json';
 import desviacion2021Json from '../../../data/normativa/revalorizacion-2021-compensacion.json';
 import reglaJson from '../../../data/parametros/revalorizacion-regla.json';
 import esadeJson from '../../../data/sistema/esadeecpol-brecha-contributiva.json';
@@ -32,6 +35,7 @@ import { ArchivoMitos, Dato, type ArchivoDatos } from '../../engine/esquema-dato
 import {
   balanceRevalorizacion,
   conValorEn,
+  variantesDePartida,
   diferenciasEntreMedidas,
   filasRevalorizacion,
   mediaPeriodo,
@@ -82,7 +86,10 @@ import {
   ESADE,
   TRLGSS_FINANCIACION,
   CONTRASTE_MITOS,
+  DESVIACION_2018,
   DESVIACION_2021,
+  PARTIDAS_REVALORIZACION,
+  TRAMOS_2013,
   COCIENTES_ALTAS,
   COCIENTES_EN_VIGOR,
   DA2,
@@ -311,7 +318,8 @@ export const datosMitos = memorizar(() => {
   const periodoCriterio = periodoDeLaCita(tope.cita);
 
   // 11. Revalorización frente al IPC desde la suspensión de 2011 (antes regía la paga por desviación).
-  // El porcentaje de 2021 es el que queda tras el pago único de 2022, que se consolidó en la pensión.
+  // Se encadena la serie consolidada: el porcentaje que queda en la pensión, con la desviación de 2018 y
+  // de 2021 ya incorporada (fase MT2).
   const regla = validarArchivo(reglaJson);
   const regla2011Archivo = validarArchivo(regla2011Json);
   const excluidas2011 = cifra(regla2011Archivo, 'porcentaje-excluidas-2011');
@@ -324,30 +332,43 @@ export const datosMitos = memorizar(() => {
     resto: cifra(regla2011Archivo, 'resto-mantienen-cuantia-2011'),
     pagoUnico: cifra(regla2011Archivo, 'pago-unico-referencia-2010'),
   };
-  const desviacionArchivo = validarArchivo(desviacion2021Json);
-  const compensado = cifra(desviacionArchivo, DESVIACION_2021.compensado);
-  const anioDesviacion = Number(compensado.periodo);
   const publicada = serieDeDatos(validarArchivo(revalorizacionJson));
-  const inicial = publicada.datos.find((x) => x.period === compensado.periodo);
-  if (inicial === undefined) throw new Error('Falta la revalorización inicial del año compensado');
-  const desviacion = {
-    anio: anioDesviacion,
-    inicial,
-    compensado,
-    ley: cifra(desviacionArchivo, DESVIACION_2021.ley),
-    diferencia: cifra(desviacionArchivo, DESVIACION_2021.diferencia),
-    consolidacion: cifra(desviacionArchivo, DESVIACION_2021.consolidacion),
+  const inicialDe = (anio: string) => {
+    const dato = publicada.datos.find((x) => x.period === anio);
+    if (dato === undefined) throw new Error(`Falta la revalorización inicial de ${anio}`);
+    return dato;
   };
+  const archivo2018 = validarArchivo(desviacion2018Json);
+  const compensado2018 = cifra(archivo2018, DESVIACION_2018.compensado);
+  const archivo2021 = validarArchivo(desviacion2021Json);
+  const compensado2021 = cifra(archivo2021, DESVIACION_2021.compensado);
+  /** Los dos años en que la subida inicial quedó por debajo del IPC medio y se corrigió después. */
+  const desviaciones = {
+    primera: {
+      anio: Number(compensado2018.periodo),
+      inicial: inicialDe(compensado2018.periodo),
+      adicional: cifra(archivo2018, DESVIACION_2018.adicional),
+      pagoUnico: cifra(archivo2018, DESVIACION_2018.pagoUnico),
+      compensado: compensado2018,
+    },
+    segunda: {
+      anio: Number(compensado2021.periodo),
+      inicial: inicialDe(compensado2021.periodo),
+      ley: cifra(archivo2021, DESVIACION_2021.ley),
+      diferencia: cifra(archivo2021, DESVIACION_2021.diferencia),
+      compensado: compensado2021,
+      consolidacion: cifra(archivo2021, DESVIACION_2021.consolidacion),
+    },
+  };
+  const archivo2013 = validarArchivo(tramos2013Json);
+  const incremento2013 = cifra(archivo2013, TRAMOS_2013.incremento);
+  const umbral2013 = cifra(archivo2013, TRAMOS_2013.umbral);
   const desde = regla2011.anio;
   const desdeRegla = (s: SerieConFuentes): SerieConFuentes => ({
     puntos: s.puntos.filter((x) => x.anio >= desde),
     datos: s.datos.filter((x) => Number(x.period) >= desde),
   });
-  const revalorizacionPublicada = desdeRegla(publicada);
-  const revalorizacion: SerieConFuentes = {
-    puntos: conValorEn(revalorizacionPublicada.puntos, anioDesviacion, Number(compensado.valor)),
-    datos: [...revalorizacionPublicada.datos, compensado.dato],
-  };
+  const revalorizacion = desdeRegla(serieDeDatos(validarArchivo(consolidadaJson)));
   const ipcMedia = desdeRegla(serieDeDatos(validarArchivo(ipcMediaJson)));
   const ipcDiciembre = desdeRegla(serieDeDatos(validarArchivo(ipcDiciembreJson)));
   const ipcIndice = serieDeDatos(validarArchivo(ipcIndiceJson));
@@ -364,6 +385,20 @@ export const datosMitos = memorizar(() => {
     ipcIndice.puntos,
     desde,
     extremos(ipcMedia.puntos).ultimo.anio,
+  );
+  /** La diferencia con los precios según el año de partida, para una serie de subidas. */
+  const variantes = (puntos: SerieConFuentes['puntos']) =>
+    variantesDePartida(
+      puntos,
+      ipcMedia.puntos,
+      ipcIndice.puntos,
+      PARTIDAS_REVALORIZACION,
+      balance.hasta,
+    );
+  const revalorizacionBajas = conValorEn(
+    revalorizacion.puntos,
+    Number(incremento2013.periodo),
+    Number(incremento2013.valor),
   );
 
   // 8. Pensión mínima y PNC (euros al año).
@@ -586,7 +621,14 @@ export const datosMitos = memorizar(() => {
       ipcDiciembre,
       filas: filasIpc,
       balance,
-      desviacion,
+      desviaciones,
+      partidas: {
+        general: variantes(revalorizacion.puntos),
+        /** Pensiones que en 2013 no pasaban del umbral y subieron más. */
+        bajas: variantes(revalorizacionBajas),
+        incremento: incremento2013,
+        umbral: umbral2013,
+      },
       indicePrecios: ipcIndice.datos.at(-1),
       diferenciaMedia: diferencia(revalorizacion.puntos, ipcMedia.puntos),
       diferenciaDiciembre: diferencia(revalorizacion.puntos, ipcDiciembre.puntos),

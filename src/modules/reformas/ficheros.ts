@@ -14,6 +14,7 @@ export const FICHEROS_PARAMETROS_REFORMAS = [
   'data/parametros/jubilacion-demora-reglas.json',
   'data/parametros/mei-tipo-total.json',
   'data/parametros/periodo-calculo-base-reguladora.json',
+  'data/parametros/revalorizacion-consolidada.json',
   'data/parametros/revalorizacion-general.json',
 ] as const;
 

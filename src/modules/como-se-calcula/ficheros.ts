@@ -32,6 +32,7 @@ export const FICHEROS_COMO_SE_CALCULA = [
   'data/parametros/pension-minima-orfandad-familiares.json',
   'data/parametros/pension-minima-viudedad.json',
   'data/parametros/periodo-calculo-base-reguladora.json',
+  'data/parametros/revalorizacion-consolidada.json',
   'data/parametros/revalorizacion-general.json',
   'data/parametros/smi-anual.json',
   'data/parametros/supervivencia-reglas.json',

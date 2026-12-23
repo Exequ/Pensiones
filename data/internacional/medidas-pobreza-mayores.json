@@ -1,0 +1,124 @@
+{
+  "tipo": "datos",
+  "id": "medidas-pobreza-mayores",
+  "title": "Qué mide cada indicador de pobreza de las personas mayores: umbral, escala y edad (Eurostat y OCDE)",
+  "description": "Definición de la tasa AROPE de Eurostat y de la tasa de pobreza de renta de la OCDE para las personas mayores: qué situaciones suma, umbral de renta, escala de equivalencia y edad.",
+  "data": [
+    {
+      "id": "eurostat-situaciones",
+      "value": "Baja renta, carencia material y social severa o baja intensidad de trabajo en el hogar",
+      "unit": "situaciones que suma el indicador",
+      "period": "2025",
+      "source": {
+        "title": "Glossary: At risk of poverty or social exclusion (AROPE)",
+        "publisher": "Eurostat",
+        "url": "https://ec.europa.eu/eurostat/statistics-explained/index.php?title=Glossary:At_risk_of_poverty_or_social_exclusion_(AROPE)"
+      },
+      "fetchedAt": "2026-12-23",
+      "confidence": "alta",
+      "notes": "AROPE suma tres situaciones; cada persona cuenta una vez. Página en data-raw/mt2/eurostat-glosario-arope.html (SHA-256 e85e7bdb6043629b47f3e35842a3a89e3753377a25ae78404048e61142d25db4).",
+      "quote": "corresponds to the sum of persons who are either at risk of poverty, or severely materially and socially deprived or living in a household with a very low work intensity",
+      "location": "Statistics Explained, definición"
+    },
+    {
+      "id": "eurostat-umbral",
+      "value": 60,
+      "unit": "% de la renta mediana",
+      "period": "2025",
+      "source": {
+        "title": "Glossary: At-risk-of-poverty rate",
+        "publisher": "Eurostat",
+        "url": "https://ec.europa.eu/eurostat/statistics-explained/index.php?title=Glossary:At-risk-of-poverty_rate"
+      },
+      "fetchedAt": "2026-12-23",
+      "confidence": "alta",
+      "notes": "Umbral de la parte de renta del indicador. Página en data-raw/mt2/eurostat-glosario-riesgo-pobreza.html (SHA-256 1e6e0e6a35790278d10bea52ad40a3dc7ce64f171223e8088c4f141612126a74).",
+      "quote": "which is set at 60 % of the national median equivalised disposable income after social transfers",
+      "location": "Statistics Explained, definición"
+    },
+    {
+      "id": "eurostat-escala",
+      "value": "OCDE modificada: el primer adulto cuenta 1; cada otra persona de 14 o más años, 0,5; cada menor de 14, 0,3",
+      "unit": "escala de equivalencia",
+      "period": "2025",
+      "source": {
+        "title": "Glossary: Equivalised disposable income",
+        "publisher": "Eurostat",
+        "url": "https://ec.europa.eu/eurostat/statistics-explained/index.php?title=Glossary:Equivalised_disposable_income"
+      },
+      "fetchedAt": "2026-12-23",
+      "confidence": "alta",
+      "notes": "Escala que ajusta la renta al tamaño del hogar. Página en data-raw/mt2/eurostat-glosario-renta-equivalente.html (SHA-256 aa12d99cdbcd4c6dcff4e5e0a9596602ce605823ebe47a102d392b7bc58eb01b).",
+      "quote": "1.0 to the first adult; 0.5 to the second and each subsequent person aged 14 and over; 0.3 to each child aged under 14",
+      "location": "Statistics Explained, definición"
+    },
+    {
+      "id": "ocde-situaciones",
+      "value": "Baja renta",
+      "unit": "situaciones que suma el indicador",
+      "period": "2022",
+      "source": {
+        "title": "Pensions at a Glance 2025: OECD and G20 Indicators",
+        "publisher": "OECD (Organización para la Cooperación y el Desarrollo Económicos)",
+        "url": "https://doi.org/10.1787/e40274c1-en",
+        "docId": "paag"
+      },
+      "fetchedAt": "2026-12-23",
+      "confidence": "alta",
+      "notes": "Solo mide la renta. Fichero: Pensions at a Glance 2025 OCDE.pdf; SHA-256: d58e7f093b5f812d436932ce263baf0bcfbe94d05134d481eb60bb2cdb04b9e1.",
+      "quote": "the percentage of people living in households with equivalised disposable income less than 50% of the median in the total population",
+      "location": "capítulo 2, definición de la tasa de pobreza de renta de los mayores; p. 99 del informe (pág. 101 del PDF)"
+    },
+    {
+      "id": "ocde-umbral",
+      "value": 50,
+      "unit": "% de la renta mediana",
+      "period": "2022",
+      "source": {
+        "title": "Pensions at a Glance 2025: OECD and G20 Indicators",
+        "publisher": "OECD (Organización para la Cooperación y el Desarrollo Económicos)",
+        "url": "https://doi.org/10.1787/e40274c1-en",
+        "docId": "paag"
+      },
+      "fetchedAt": "2026-12-23",
+      "confidence": "alta",
+      "notes": "Umbral de renta. Fichero: Pensions at a Glance 2025 OCDE.pdf; SHA-256: d58e7f093b5f812d436932ce263baf0bcfbe94d05134d481eb60bb2cdb04b9e1.",
+      "quote": "Share of 66+ with income less than 50% of the median equivalised household disposable income",
+      "location": "figura 2.3; p. 99 del informe (pág. 101 del PDF)"
+    },
+    {
+      "id": "ocde-escala",
+      "value": "Raíz cuadrada del número de personas del hogar",
+      "unit": "escala de equivalencia",
+      "period": "2022",
+      "source": {
+        "title": "Pensions at a Glance 2025: OECD and G20 Indicators",
+        "publisher": "OECD (Organización para la Cooperación y el Desarrollo Económicos)",
+        "url": "https://doi.org/10.1787/e40274c1-en",
+        "docId": "paag"
+      },
+      "fetchedAt": "2026-12-23",
+      "confidence": "alta",
+      "notes": "Escala que ajusta la renta al tamaño del hogar. Fichero: Pensions at a Glance 2025 OCDE.pdf; SHA-256: d58e7f093b5f812d436932ce263baf0bcfbe94d05134d481eb60bb2cdb04b9e1.",
+      "quote": "Incomes are measured on a household basis and equivalised with the square-root equivalence scale to adjust for differences in household size",
+      "location": "capítulo 7, «Definition and measurement»; p. 208 del informe (pág. 210 del PDF)"
+    },
+    {
+      "id": "ocde-edad",
+      "value": 66,
+      "unit": "años o más",
+      "period": "2022",
+      "source": {
+        "title": "Pensions at a Glance 2025: OECD and G20 Indicators",
+        "publisher": "OECD (Organización para la Cooperación y el Desarrollo Económicos)",
+        "url": "https://doi.org/10.1787/e40274c1-en",
+        "docId": "paag"
+      },
+      "fetchedAt": "2026-12-23",
+      "confidence": "alta",
+      "notes": "Edad desde la que se mide. Fichero: Pensions at a Glance 2025 OCDE.pdf; SHA-256: d58e7f093b5f812d436932ce263baf0bcfbe94d05134d481eb60bb2cdb04b9e1.",
+      "quote": "Share of 66+ with income less than 50% of the median equivalised household disposable income",
+      "location": "figura 2.3; p. 99 del informe (pág. 101 del PDF)"
+    }
+  ]
+}

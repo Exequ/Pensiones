@@ -1,0 +1,112 @@
+{
+  "tipo": "datos",
+  "id": "ine-ecv-vivienda-propia-sin-padres",
+  "title": "Personas que residen en vivienda propia entre quienes no viven con sus padres, por edad, 2005 y 2025",
+  "description": "Porcentaje de las personas de cada grupo de edad que viven en un hogar propietario de su vivienda, contando solo a quienes no conviven con su padre ni con su madre. Cálculo de la web con los microdatos de la Encuesta de Condiciones de Vida del INE.",
+  "series": [
+    {
+      "id": "vivienda-propia-sin-padres-e16-29",
+      "title": "Residen en vivienda propia, sin contar a quien vive con sus padres, de 16 a 29 años, España",
+      "unit": "% de quienes no viven con sus padres",
+      "source": {
+        "title": "Encuesta de Condiciones de Vida: microdatos de 2005 y 2025",
+        "publisher": "Instituto Nacional de Estadística (INE)",
+        "url": "https://www.ine.es/dyngs/INEbase/es/operacion.htm?c=Estadistica_C&cid=1254736176807&menu=resultados&secc=1254736195153&idp=1254735976608"
+      },
+      "fetchedAt": "2026-12-23",
+      "confidence": "media",
+      "naturaleza": "derivado",
+      "notes": "Cálculo de la web con los microdatos de la ECV. Porcentaje sobre las personas de esa edad en cuyo hogar no viven ni su padre ni su madre (RB220 y RB230). Numerador: el hogar es propietario de la vivienda (HH020 = 1 en 2005; HH021 = 1 o 2 en 2025). Edad a 31 de diciembre del año anterior a la encuesta; pesos RB050. Solo hay dos años: 2005 y 2025. Mismo agregado que demografia/ine-ecv-vivienda-propia-edad.json (data-raw/mt1/ine-ecv-agregado.csv, SHA-256 19e9c6517cf667e0bf687be0145cac255f41907c8316e5eef8dd73809110479c), a partir de https://www.ine.es/ftp/microdatos/ecv/ecv_b2004/ecvb04_2005.zip y https://www.ine.es/ftp/microdatos/ecv/ecv_b2013/datos_2025.zip.",
+      "points": [
+        {
+          "period": "2005",
+          "value": 57.32,
+          "notes": "Muestra: 1374 personas de esa edad."
+        },
+        {
+          "period": "2025",
+          "value": 34.06,
+          "notes": "Muestra: 1093 personas de esa edad."
+        }
+      ]
+    },
+    {
+      "id": "vivienda-propia-sin-padres-e30-44",
+      "title": "Residen en vivienda propia, sin contar a quien vive con sus padres, de 30 a 44 años, España",
+      "unit": "% de quienes no viven con sus padres",
+      "source": {
+        "title": "Encuesta de Condiciones de Vida: microdatos de 2005 y 2025",
+        "publisher": "Instituto Nacional de Estadística (INE)",
+        "url": "https://www.ine.es/dyngs/INEbase/es/operacion.htm?c=Estadistica_C&cid=1254736176807&menu=resultados&secc=1254736195153&idp=1254735976608"
+      },
+      "fetchedAt": "2026-12-23",
+      "confidence": "media",
+      "naturaleza": "derivado",
+      "notes": "Cálculo de la web con los microdatos de la ECV. Porcentaje sobre las personas de esa edad en cuyo hogar no viven ni su padre ni su madre (RB220 y RB230). Numerador: el hogar es propietario de la vivienda (HH020 = 1 en 2005; HH021 = 1 o 2 en 2025). Edad a 31 de diciembre del año anterior a la encuesta; pesos RB050. Solo hay dos años: 2005 y 2025. Mismo agregado que demografia/ine-ecv-vivienda-propia-edad.json (data-raw/mt1/ine-ecv-agregado.csv, SHA-256 19e9c6517cf667e0bf687be0145cac255f41907c8316e5eef8dd73809110479c), a partir de https://www.ine.es/ftp/microdatos/ecv/ecv_b2004/ecvb04_2005.zip y https://www.ine.es/ftp/microdatos/ecv/ecv_b2013/datos_2025.zip.",
+      "points": [
+        {
+          "period": "2005",
+          "value": 74.26,
+          "notes": "Muestra: 6944 personas de esa edad."
+        },
+        {
+          "period": "2025",
+          "value": 56.43,
+          "notes": "Muestra: 9680 personas de esa edad."
+        }
+      ]
+    },
+    {
+      "id": "vivienda-propia-sin-padres-e45-64",
+      "title": "Residen en vivienda propia, sin contar a quien vive con sus padres, de 45 a 64 años, España",
+      "unit": "% de quienes no viven con sus padres",
+      "source": {
+        "title": "Encuesta de Condiciones de Vida: microdatos de 2005 y 2025",
+        "publisher": "Instituto Nacional de Estadística (INE)",
+        "url": "https://www.ine.es/dyngs/INEbase/es/operacion.htm?c=Estadistica_C&cid=1254736176807&menu=resultados&secc=1254736195153&idp=1254735976608"
+      },
+      "fetchedAt": "2026-12-23",
+      "confidence": "media",
+      "naturaleza": "derivado",
+      "notes": "Cálculo de la web con los microdatos de la ECV. Porcentaje sobre las personas de esa edad en cuyo hogar no viven ni su padre ni su madre (RB220 y RB230). Numerador: el hogar es propietario de la vivienda (HH020 = 1 en 2005; HH021 = 1 o 2 en 2025). Edad a 31 de diciembre del año anterior a la encuesta; pesos RB050. Solo hay dos años: 2005 y 2025. Mismo agregado que demografia/ine-ecv-vivienda-propia-edad.json (data-raw/mt1/ine-ecv-agregado.csv, SHA-256 19e9c6517cf667e0bf687be0145cac255f41907c8316e5eef8dd73809110479c), a partir de https://www.ine.es/ftp/microdatos/ecv/ecv_b2004/ecvb04_2005.zip y https://www.ine.es/ftp/microdatos/ecv/ecv_b2013/datos_2025.zip.",
+      "points": [
+        {
+          "period": "2005",
+          "value": 86.9,
+          "notes": "Muestra: 8670 personas de esa edad."
+        },
+        {
+          "period": "2025",
+          "value": 76.55,
+          "notes": "Muestra: 22466 personas de esa edad."
+        }
+      ]
+    },
+    {
+      "id": "vivienda-propia-sin-padres-ge65",
+      "title": "Residen en vivienda propia, sin contar a quien vive con sus padres, 65 y más años, España",
+      "unit": "% de quienes no viven con sus padres",
+      "source": {
+        "title": "Encuesta de Condiciones de Vida: microdatos de 2005 y 2025",
+        "publisher": "Instituto Nacional de Estadística (INE)",
+        "url": "https://www.ine.es/dyngs/INEbase/es/operacion.htm?c=Estadistica_C&cid=1254736176807&menu=resultados&secc=1254736195153&idp=1254735976608"
+      },
+      "fetchedAt": "2026-12-23",
+      "confidence": "media",
+      "naturaleza": "derivado",
+      "notes": "Cálculo de la web con los microdatos de la ECV. Porcentaje sobre las personas de esa edad en cuyo hogar no viven ni su padre ni su madre (RB220 y RB230). Numerador: el hogar es propietario de la vivienda (HH020 = 1 en 2005; HH021 = 1 o 2 en 2025). Edad a 31 de diciembre del año anterior a la encuesta; pesos RB050. Solo hay dos años: 2005 y 2025. Mismo agregado que demografia/ine-ecv-vivienda-propia-edad.json (data-raw/mt1/ine-ecv-agregado.csv, SHA-256 19e9c6517cf667e0bf687be0145cac255f41907c8316e5eef8dd73809110479c), a partir de https://www.ine.es/ftp/microdatos/ecv/ecv_b2004/ecvb04_2005.zip y https://www.ine.es/ftp/microdatos/ecv/ecv_b2013/datos_2025.zip.",
+      "points": [
+        {
+          "period": "2005",
+          "value": 88.67,
+          "notes": "Muestra: 6387 personas de esa edad."
+        },
+        {
+          "period": "2025",
+          "value": 88.43,
+          "notes": "Muestra: 14797 personas de esa edad."
+        }
+      ]
+    }
+  ]
+}

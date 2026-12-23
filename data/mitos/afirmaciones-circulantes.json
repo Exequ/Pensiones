@@ -315,7 +315,11 @@
       "id": "mayores-en-pobreza",
       "enunciado": "«Las personas mayores son el grupo de edad más perjudicado.»",
       "datos": [
+        "internacional/eurostat-renta-mediana-mayores.json#renta-mediana-ge65-es",
+        "internacional/eurostat-pobreza-sensibilidad.json#riesgo-pobreza-60-ge65-es",
+        "demografia/ine-ecv-pobreza-escalas.json",
         "demografia/ine-ecv-pobreza-grupos-edad.json#riesgo-pobreza-ge65-sin-alquiler",
+        "demografia/ine-ecv-vivienda-propia-sin-padres.json#vivienda-propia-sin-padres-ge65",
         "sistema/pension-y-salario-medios.json#pension-media-en-vigor",
         "sistema/pension-y-salario-medios.json#salario-medio",
         "demografia/ine-ecv-vivienda-propia-edad.json#vivienda-propia-ge65",
@@ -326,6 +330,14 @@
         "parametros/pnc-importe-anual.json"
       ],
       "definiciones": [
+        {
+          "nombre": "Renta mediana de las personas mayores",
+          "literal": "Renta del hogar después de impuestos, ajustada al número de personas que viven en él, que deja a la mitad de las personas mayores por encima y a la otra mitad por debajo. Se compara con la de todas las edades.",
+          "datos": [
+            "internacional/eurostat-renta-mediana-mayores.json#renta-mediana-ge65-es",
+            "internacional/eurostat-renta-mediana-mayores.json#renta-mediana-total-es"
+          ]
+        },
         {
           "nombre": "Pensión media y salario medio en términos reales",
           "literal": "Pensión media en vigor (Banco de España, media de los doce meses) y coste salarial total por trabajador (INE, media de los cuatro trimestres), divididos por el IPC medio del año y con base 100 en 2000.",
@@ -342,13 +354,19 @@
         },
         {
           "nombre": "Riesgo de pobreza o exclusión social (AROPE) de los mayores de 65",
-          "literal": "Personas de 65 o más años en riesgo de pobreza o exclusión social según el indicador de Eurostat; la definición detallada del indicador es la de Eurostat y no consta en las fuentes consultadas.",
-          "datos": ["internacional/eurostat-espana.json#pobreza-o-exclusion-total-y-ge65-pc"]
+          "literal": "Personas de 65 o más años con baja renta, carencia material y social severa o baja intensidad de trabajo en el hogar, según Eurostat. La baja renta se mide con un umbral del 60 % de la mediana y la escala OCDE modificada.",
+          "datos": [
+            "internacional/eurostat-espana.json#pobreza-o-exclusion-total-y-ge65-pc",
+            "internacional/medidas-pobreza-mayores.json#eurostat-situaciones"
+          ]
         },
         {
           "nombre": "Pobreza de renta de los mayores (OCDE)",
-          "literal": "Medida OAIP de la OCDE, referida a personas de 66 o más años.",
-          "datos": ["internacional/ocde-espana.json#oaip-total-y-ge66-z-pt-pop-sex-age"]
+          "literal": "Personas de 66 o más años con una renta por debajo del 50 % de la mediana, ajustada con la raíz cuadrada del tamaño del hogar.",
+          "datos": [
+            "internacional/ocde-espana.json#oaip-total-y-ge66-z-pt-pop-sex-age",
+            "internacional/medidas-pobreza-mayores.json#ocde-umbral"
+          ]
         },
         {
           "nombre": "Pensión mínima o no contributiva frente a un umbral",
@@ -357,20 +375,18 @@
         }
       ],
       "noSePuedeConcluir": [
-        "«Más perjudicado» depende de lo que se compare: la tarjeta usa la renta del hogar, el crecimiento de la pensión media y del salario medio, y la vivienda.",
+        "«Más perjudicado» depende de lo que se compare: la tarjeta usa la renta del hogar y la vivienda y añade, como dato secundario, el crecimiento de la pensión media y del salario medio.",
         "La pensión media y el salario medio son promedios de colectivos que cambian cada año: su crecimiento no es el de una persona concreta ni compara lo que cobra un pensionista con lo que cobra un trabajador.",
         "El salario medio es por trabajador, no por hora: cambia también con el peso del tiempo parcial. No incluye el empleo doméstico ni el sector agrario.",
         "La vivienda propia se atribuye a todas las personas del hogar, sean o no dueñas. Los pesos de la encuesta de 2005 son los de la base 2004 y los de 2025, los de la base 2013: una diferencia pequeña entre los dos años puede deberse a la muestra o a ese cambio.",
+        "Las cifras de vivienda son de dos años de la encuesta, no una serie: no dicen qué pasó entre uno y otro.",
         "Las tasas de pobreza salen de una encuesta y cambian con el indicador (renta relativa o AROPE), el umbral, la edad de referencia (65 o 66) y lo que se compute como renta.",
         "Los indicadores miden a las personas mayores, cobren o no una pensión, no solo a los pensionistas."
       ],
-      "revisionActuarial": "pendiente",
+      "revisionActuarial": "revisada",
       "preguntaActuarial": "Comprobar la comparación entre la pensión media en vigor y el coste salarial medio por trabajador en términos reales desde 2000 (efecto del relevo de pensiones, del tiempo parcial y del deflactor), el denominador de la vivienda propia por edad (todas las personas, también las que viven con sus padres) y la sensibilidad de las tasas de pobreza al umbral, a la escala de equivalencia y al alquiler imputado.",
-      "afirmacionesPorRevisar": [
-        "web-mitos-mt1-pension-y-salario-reales",
-        "web-mitos-mt1-vivienda-propia",
-        "web-mitos-pobreza"
-      ]
+      "respuestaActuarial": "Consulta del 23-12-2026, punto 3",
+      "afirmacionesPorRevisar": []
     },
     {
       "id": "pensiones-sustituyen-casi-todo-el-salario",
@@ -447,6 +463,9 @@
         "parametros/revalorizacion-regla.json#2024-ultimo-mes-medicion",
         "parametros/ipc-variacion-media-anual.json",
         "parametros/ipc-variacion-diciembre.json",
+        "parametros/revalorizacion-consolidada.json",
+        "normativa/revalorizacion-2013-tramos.json",
+        "normativa/revalorizacion-2018-compensacion.json#ipc-medio-compensado-2018",
         "normativa/revalorizacion-2021-compensacion.json#ipc-medio-compensado-2021",
         "normativa/revalorizacion-2021-compensacion.json#consolidacion-2022",
         "parametros/ipc-indice-medio-anual.json"
@@ -474,9 +493,10 @@
         },
         {
           "nombre": "Revalorización acumulada",
-          "literal": "Porcentajes generales de revalorización de cada año, encadenados desde 2011. El de 2021 es el 2,5 %, el que quedó tras el pago único de 2022, y no el 0,9 % inicial.",
+          "literal": "Porcentajes generales que quedaron en la pensión cada año, encadenados desde 2011. El de 2018 es el 1,7 % y el de 2021, el 2,5 %: los que quedaron tras el pago único del año siguiente, no los iniciales (0,25 % y 0,9 %).",
           "datos": [
-            "parametros/revalorizacion-general.json",
+            "parametros/revalorizacion-consolidada.json",
+            "normativa/revalorizacion-2018-compensacion.json#ipc-medio-compensado-2018",
             "normativa/revalorizacion-2021-compensacion.json#ipc-medio-compensado-2021"
           ]
         }
@@ -484,7 +504,7 @@
       "noSePuedeConcluir": [
         "La comparación cambia con la medida del IPC (media anual o diciembre) y con las reglas de cada año (en algunos años la revalorización publicada es distinta de las variaciones del IPC).",
         "El poder adquisitivo de una persona concreta depende de su cesta de consumo y de los complementos que perciba.",
-        "El acumulado usa el porcentaje general: la revalorización de 2011 es 0 % por la suspensión del Real Decreto-ley 8/2010, con excepciones, y la de 2012 es el 1 % del Real Decreto-ley 20/2011. En 2013, las pensiones de hasta 1.000 euros al mes subieron el 2 %, no el 1 % general, y las pensiones mínimas y las no contributivas subieron más algunos años."
+        "El acumulado usa el porcentaje general: la revalorización de 2011 es 0 % por la suspensión del Real Decreto-ley 8/2010, con excepciones, y la de 2012 es el 1 % del Real Decreto-ley 20/2011. Las pensiones mínimas y las no contributivas subieron más algunos años."
       ],
       "revisionActuarial": "revisada",
       "preguntaActuarial": "Comprobar año a año la diferencia entre el porcentaje de revalorización de data/parametros/revalorizacion-general y las distintas medidas de IPC (media anual, diciembre, media de 12 meses hasta noviembre), identificar los años con regla distinta y calcular el efecto acumulado sobre el poder adquisitivo con cada medida.",
@@ -537,14 +557,17 @@
       "id": "mas-cotizantes-sistema-mas-sano",
       "enunciado": "«Cuantos más cotizantes por pensionista, más sano está el sistema de pensiones.»",
       "datos": [
-        "sistema/mites-series-afiliados-pensiones.json",
+        "sistema/relacion-afiliados-pensiones.json#afiliados-diciembre-por-pensionista",
+        "sistema/garvey-balance-actuarial.json#articulo-2023",
         "sistema/garvey-balance-actuarial.json#ratio-cotizantes-pensionistas-2018",
-        "sistema/garvey-balance-actuarial.json#indicador-solvencia-2018"
+        "sistema/garvey-balance-actuarial.json#indicador-solvencia-2018",
+        "sistema/garvey-balance-actuarial.json#solvencia-2018-revalorizacion-2"
       ],
       "definiciones": [
         {
-          "nombre": "Afiliados por pensión, serie larga",
-          "definicionId": "afiliados-por-pension-serie-larga"
+          "nombre": "Afiliados por pensionista",
+          "literal": "Afiliados medios de diciembre (altas, con pluriempleo) entre personas que cobran una pensión contributiva ese mes, según la Seguridad Social.",
+          "datos": ["sistema/relacion-afiliados-pensiones.json#afiliados-diciembre-por-pensionista"]
         },
         {
           "nombre": "Indicador de solvencia (según los autores citados)",
@@ -553,21 +576,22 @@
         },
         {
           "nombre": "Relación entre cotizantes y pensionistas (según los autores citados)",
-          "literal": "Cifra del documento de los autores; mide algo distinto del cociente de afiliados por pensión.",
+          "literal": "Cifra de las tablas de los autores; es casi igual al número de afiliados por pensionista de la Seguridad Social en los mismos años.",
           "datos": ["sistema/garvey-balance-actuarial.json#ratio-cotizantes-pensionistas-2018"]
         }
       ],
       "noSePuedeConcluir": [
-        "«Sano» depende del indicador: el cociente de afiliados por pensión y el indicador de solvencia de los autores pueden moverse en sentidos opuestos.",
-        "El resultado de los autores se refiere al periodo de su tabla y a sus hipótesis de valoración; su documento muestra que el indicador cambia con ellas.",
-        "El cociente de afiliados por pensión y la relación entre cotizantes y pensionistas de los autores cuentan cosas distintas."
+        "«Sano» depende del indicador: los cotizantes por pensionista y el indicador de solvencia de los autores pueden moverse en sentidos opuestos.",
+        "El resultado de los autores se refiere a 2014-2018 y a sus hipótesis de valoración: descuentan con el crecimiento medio del PIB y suponen que las pensiones en curso suben un 1 % al año. Con una subida mayor, el indicador es más bajo.",
+        "El resultado no mide el efecto de tener más o menos cotizantes: compara dos indicadores en los mismos años."
       ],
       "faltan": [
-        "El artículo publicado de los mismos autores, que no se ha podido leer: la tarjeta se apoya en su documento de trabajo."
+        "El texto completo del artículo de 2023: las cifras salen del documento de trabajo de los mismos autores."
       ],
-      "revisionActuarial": "pendiente",
-      "preguntaActuarial": "Comprobar en el artículo publicado de Garvey, Pérez-Salamero González, Ventura-Marco y Vidal-Meliá (Public Money & Management, 2023) que dice lo mismo que su documento de trabajo, la definición de la relación entre cotizantes y pensionistas de su tabla 7 y las hipótesis de valoración (tipo de descuento y revalorización de las pensiones en curso); decidir si la atribución es adecuada.",
-      "afirmacionesPorRevisar": ["web-mitos-r11-solvencia-contrasintuitivo"]
+      "revisionActuarial": "revisada",
+      "preguntaActuarial": "Comprobar en el artículo publicado de Garvey, Pérez-Salamero González, Ventura-Marco y Vidal-Meliá (Public Money & Management, 2023) que dice lo mismo que su documento de trabajo y las hipótesis de valoración (tipo de descuento y revalorización de las pensiones en curso).",
+      "respuestaActuarial": "Consulta del 23-12-2026, punto 4",
+      "afirmacionesPorRevisar": []
     },
     {
       "id": "pensiones-ayudan-a-los-mas-necesitados",

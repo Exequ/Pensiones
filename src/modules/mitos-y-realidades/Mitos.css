@@ -318,3 +318,8 @@ ul.mito-enlaces li + li {
     display: block;
   }
 }
+
+/* Los cuerpos diferidos no son hijos directos de la prosa: la misma separación tras su título. */
+.mito-diferido > h3 + p {
+  margin-top: var(--espacio-3);
+}

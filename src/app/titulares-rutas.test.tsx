@@ -30,7 +30,7 @@ const RUTAS: Readonly<Record<string, number>> = {
   '/cotizantes-y-pensionistas': 17,
   '/proyecciones': 21,
   '/otros-sistemas': 10,
-  '/mitos-y-realidades': 27,
+  '/mitos-y-realidades': 28,
   // «Calcula tu pensión», con un caso resuelto por el enlace: ordinaria y anticipada voluntaria.
   '/tu-pension?v=1&nac=1961-11&jub=2026-11&sex=h&car=s&ini=1986-11&base=2500': 1,
   '/tu-pension?v=1&nac=1963-03&sex=h&car=s&ini=1984-03&base=2500&mod=av&edad=64-6': 2,
@@ -93,7 +93,7 @@ const CIFRAS_CALCULADAS: Readonly<Record<string, (filas: readonly Fila[]) => num
   ],
   'Pensión media y salario medio, descontada la inflación': (f) => cambios(ultima(f)),
   'Revalorización acumulada y precios': (f) => cambios(ultima(f)),
-  'Revalorización aplicada menos IPC, año a año': (f) => [
+  'Revalorización general menos IPC, año a año': (f) => [
     f.length,
     f.filter((x) => (x['Menos IPC medio anual'] ?? 0) > 0).length,
   ],

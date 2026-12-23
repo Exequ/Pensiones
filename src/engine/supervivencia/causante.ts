@@ -126,7 +126,7 @@ export function requisitosCausante(
   ];
 }
 
-/** Revalorización acumulada entre el año de la pensión del causante y el del fallecimiento. */
+/** Revalorización consolidada entre el año de la pensión del causante y el del fallecimiento. */
 function revalorizacionAcumulada(ctx: Contexto, desde: number, hasta: number): number {
   let f = 1;
   for (let t = desde + 1; t <= hasta; t++) f *= 1 + ctx.revalorizacionPct(t) / 100;
@@ -180,7 +180,9 @@ export function prepararCausante(
     const factor = revalorizacionAcumulada(ctx, hcPension.anio, anio);
     const refsReval: string[] = [];
     for (let t = hcPension.anio + 1; t <= anio; t++) {
-      if (t <= ctx.params.revalorizacion.ultimo) refsReval.push(ref('revalorizacion-general', t));
+      if (t <= ctx.params.revalorizacion.ultimo) {
+        refsReval.push(ref(ctx.params.revalorizacion.fichero, t));
+      }
     }
     pasos.push({
       id: 'base-reguladora',

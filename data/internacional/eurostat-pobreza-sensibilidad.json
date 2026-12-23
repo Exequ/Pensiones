@@ -1,0 +1,388 @@
+{
+  "tipo": "datos",
+  "id": "eurostat-pobreza-sensibilidad",
+  "title": "Riesgo de pobreza por edad en España según el umbral y tras restar los gastos de vivienda (Eurostat, EU-SILC), 2025",
+  "description": "Tasa de riesgo de pobreza de Eurostat en España con umbrales del 40, el 50, el 60 y el 70 % de la mediana (ilc_li02) y después de restar los gastos de vivienda (ilc_li45).",
+  "series": [
+    {
+      "id": "riesgo-pobreza-40-total-es",
+      "title": "Tasa de riesgo de pobreza con umbral del 40 % de la mediana, todas las edades, España",
+      "unit": "% de la población de esa edad",
+      "source": {
+        "title": "At-risk-of-poverty rate by poverty threshold, age and sex (ilc_li02)",
+        "publisher": "Eurostat",
+        "url": "https://ec.europa.eu/eurostat/databrowser/view/ilc_li02/default/table?lang=en"
+      },
+      "fetchedAt": "2026-12-23",
+      "confidence": "alta",
+      "naturaleza": "observado",
+      "notes": "Personas con una renta equivalente por debajo del 40 % de la mediana nacional. Descargado el 2026-12-23 de https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/ilc_li02?format=JSON&lang=EN&geo=ES&sex=T&unit=PC&statinfo=MED_EI&rskpovth=B_40&rskpovth=B_50&rskpovth=B_60&rskpovth=B_70&age=TOTAL&age=Y_LT18&age=Y18-64&age=Y_GE65&age=Y65-74&age=Y_GE75 (copia en data-raw/mt2/eurostat-ilc_li02.json, SHA-256 e7dcc518c3982d40dfaa017569bdf4430d55008c1dec53b6e779d36229ae5163).",
+      "points": [
+        {
+          "period": "2025",
+          "value": 8.0
+        }
+      ]
+    },
+    {
+      "id": "riesgo-pobreza-40-menos18-es",
+      "title": "Tasa de riesgo de pobreza con umbral del 40 % de la mediana, menores de 18 años, España",
+      "unit": "% de la población de esa edad",
+      "source": {
+        "title": "At-risk-of-poverty rate by poverty threshold, age and sex (ilc_li02)",
+        "publisher": "Eurostat",
+        "url": "https://ec.europa.eu/eurostat/databrowser/view/ilc_li02/default/table?lang=en"
+      },
+      "fetchedAt": "2026-12-23",
+      "confidence": "alta",
+      "naturaleza": "observado",
+      "notes": "Personas con una renta equivalente por debajo del 40 % de la mediana nacional. Descargado el 2026-12-23 de https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/ilc_li02?format=JSON&lang=EN&geo=ES&sex=T&unit=PC&statinfo=MED_EI&rskpovth=B_40&rskpovth=B_50&rskpovth=B_60&rskpovth=B_70&age=TOTAL&age=Y_LT18&age=Y18-64&age=Y_GE65&age=Y65-74&age=Y_GE75 (copia en data-raw/mt2/eurostat-ilc_li02.json, SHA-256 e7dcc518c3982d40dfaa017569bdf4430d55008c1dec53b6e779d36229ae5163).",
+      "points": [
+        {
+          "period": "2025",
+          "value": 12.5
+        }
+      ]
+    },
+    {
+      "id": "riesgo-pobreza-40-ge65-es",
+      "title": "Tasa de riesgo de pobreza con umbral del 40 % de la mediana, 65 y más años, España",
+      "unit": "% de la población de esa edad",
+      "source": {
+        "title": "At-risk-of-poverty rate by poverty threshold, age and sex (ilc_li02)",
+        "publisher": "Eurostat",
+        "url": "https://ec.europa.eu/eurostat/databrowser/view/ilc_li02/default/table?lang=en"
+      },
+      "fetchedAt": "2026-12-23",
+      "confidence": "alta",
+      "naturaleza": "observado",
+      "notes": "Personas con una renta equivalente por debajo del 40 % de la mediana nacional. Descargado el 2026-12-23 de https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/ilc_li02?format=JSON&lang=EN&geo=ES&sex=T&unit=PC&statinfo=MED_EI&rskpovth=B_40&rskpovth=B_50&rskpovth=B_60&rskpovth=B_70&age=TOTAL&age=Y_LT18&age=Y18-64&age=Y_GE65&age=Y65-74&age=Y_GE75 (copia en data-raw/mt2/eurostat-ilc_li02.json, SHA-256 e7dcc518c3982d40dfaa017569bdf4430d55008c1dec53b6e779d36229ae5163).",
+      "points": [
+        {
+          "period": "2025",
+          "value": 5.5
+        }
+      ]
+    },
+    {
+      "id": "riesgo-pobreza-40-ge75-es",
+      "title": "Tasa de riesgo de pobreza con umbral del 40 % de la mediana, 75 y más años, España",
+      "unit": "% de la población de esa edad",
+      "source": {
+        "title": "At-risk-of-poverty rate by poverty threshold, age and sex (ilc_li02)",
+        "publisher": "Eurostat",
+        "url": "https://ec.europa.eu/eurostat/databrowser/view/ilc_li02/default/table?lang=en"
+      },
+      "fetchedAt": "2026-12-23",
+      "confidence": "alta",
+      "naturaleza": "observado",
+      "notes": "Personas con una renta equivalente por debajo del 40 % de la mediana nacional. Descargado el 2026-12-23 de https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/ilc_li02?format=JSON&lang=EN&geo=ES&sex=T&unit=PC&statinfo=MED_EI&rskpovth=B_40&rskpovth=B_50&rskpovth=B_60&rskpovth=B_70&age=TOTAL&age=Y_LT18&age=Y18-64&age=Y_GE65&age=Y65-74&age=Y_GE75 (copia en data-raw/mt2/eurostat-ilc_li02.json, SHA-256 e7dcc518c3982d40dfaa017569bdf4430d55008c1dec53b6e779d36229ae5163).",
+      "points": [
+        {
+          "period": "2025",
+          "value": 5.9
+        }
+      ]
+    },
+    {
+      "id": "riesgo-pobreza-50-total-es",
+      "title": "Tasa de riesgo de pobreza con umbral del 50 % de la mediana, todas las edades, España",
+      "unit": "% de la población de esa edad",
+      "source": {
+        "title": "At-risk-of-poverty rate by poverty threshold, age and sex (ilc_li02)",
+        "publisher": "Eurostat",
+        "url": "https://ec.europa.eu/eurostat/databrowser/view/ilc_li02/default/table?lang=en"
+      },
+      "fetchedAt": "2026-12-23",
+      "confidence": "alta",
+      "naturaleza": "observado",
+      "notes": "Personas con una renta equivalente por debajo del 50 % de la mediana nacional. Descargado el 2026-12-23 de https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/ilc_li02?format=JSON&lang=EN&geo=ES&sex=T&unit=PC&statinfo=MED_EI&rskpovth=B_40&rskpovth=B_50&rskpovth=B_60&rskpovth=B_70&age=TOTAL&age=Y_LT18&age=Y18-64&age=Y_GE65&age=Y65-74&age=Y_GE75 (copia en data-raw/mt2/eurostat-ilc_li02.json, SHA-256 e7dcc518c3982d40dfaa017569bdf4430d55008c1dec53b6e779d36229ae5163).",
+      "points": [
+        {
+          "period": "2025",
+          "value": 12.6
+        }
+      ]
+    },
+    {
+      "id": "riesgo-pobreza-50-menos18-es",
+      "title": "Tasa de riesgo de pobreza con umbral del 50 % de la mediana, menores de 18 años, España",
+      "unit": "% de la población de esa edad",
+      "source": {
+        "title": "At-risk-of-poverty rate by poverty threshold, age and sex (ilc_li02)",
+        "publisher": "Eurostat",
+        "url": "https://ec.europa.eu/eurostat/databrowser/view/ilc_li02/default/table?lang=en"
+      },
+      "fetchedAt": "2026-12-23",
+      "confidence": "alta",
+      "naturaleza": "observado",
+      "notes": "Personas con una renta equivalente por debajo del 50 % de la mediana nacional. Descargado el 2026-12-23 de https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/ilc_li02?format=JSON&lang=EN&geo=ES&sex=T&unit=PC&statinfo=MED_EI&rskpovth=B_40&rskpovth=B_50&rskpovth=B_60&rskpovth=B_70&age=TOTAL&age=Y_LT18&age=Y18-64&age=Y_GE65&age=Y65-74&age=Y_GE75 (copia en data-raw/mt2/eurostat-ilc_li02.json, SHA-256 e7dcc518c3982d40dfaa017569bdf4430d55008c1dec53b6e779d36229ae5163).",
+      "points": [
+        {
+          "period": "2025",
+          "value": 18.9
+        }
+      ]
+    },
+    {
+      "id": "riesgo-pobreza-50-ge65-es",
+      "title": "Tasa de riesgo de pobreza con umbral del 50 % de la mediana, 65 y más años, España",
+      "unit": "% de la población de esa edad",
+      "source": {
+        "title": "At-risk-of-poverty rate by poverty threshold, age and sex (ilc_li02)",
+        "publisher": "Eurostat",
+        "url": "https://ec.europa.eu/eurostat/databrowser/view/ilc_li02/default/table?lang=en"
+      },
+      "fetchedAt": "2026-12-23",
+      "confidence": "alta",
+      "naturaleza": "observado",
+      "notes": "Personas con una renta equivalente por debajo del 50 % de la mediana nacional. Descargado el 2026-12-23 de https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/ilc_li02?format=JSON&lang=EN&geo=ES&sex=T&unit=PC&statinfo=MED_EI&rskpovth=B_40&rskpovth=B_50&rskpovth=B_60&rskpovth=B_70&age=TOTAL&age=Y_LT18&age=Y18-64&age=Y_GE65&age=Y65-74&age=Y_GE75 (copia en data-raw/mt2/eurostat-ilc_li02.json, SHA-256 e7dcc518c3982d40dfaa017569bdf4430d55008c1dec53b6e779d36229ae5163).",
+      "points": [
+        {
+          "period": "2025",
+          "value": 9.5
+        }
+      ]
+    },
+    {
+      "id": "riesgo-pobreza-50-ge75-es",
+      "title": "Tasa de riesgo de pobreza con umbral del 50 % de la mediana, 75 y más años, España",
+      "unit": "% de la población de esa edad",
+      "source": {
+        "title": "At-risk-of-poverty rate by poverty threshold, age and sex (ilc_li02)",
+        "publisher": "Eurostat",
+        "url": "https://ec.europa.eu/eurostat/databrowser/view/ilc_li02/default/table?lang=en"
+      },
+      "fetchedAt": "2026-12-23",
+      "confidence": "alta",
+      "naturaleza": "observado",
+      "notes": "Personas con una renta equivalente por debajo del 50 % de la mediana nacional. Descargado el 2026-12-23 de https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/ilc_li02?format=JSON&lang=EN&geo=ES&sex=T&unit=PC&statinfo=MED_EI&rskpovth=B_40&rskpovth=B_50&rskpovth=B_60&rskpovth=B_70&age=TOTAL&age=Y_LT18&age=Y18-64&age=Y_GE65&age=Y65-74&age=Y_GE75 (copia en data-raw/mt2/eurostat-ilc_li02.json, SHA-256 e7dcc518c3982d40dfaa017569bdf4430d55008c1dec53b6e779d36229ae5163).",
+      "points": [
+        {
+          "period": "2025",
+          "value": 10.0
+        }
+      ]
+    },
+    {
+      "id": "riesgo-pobreza-60-total-es",
+      "title": "Tasa de riesgo de pobreza con umbral del 60 % de la mediana, todas las edades, España",
+      "unit": "% de la población de esa edad",
+      "source": {
+        "title": "At-risk-of-poverty rate by poverty threshold, age and sex (ilc_li02)",
+        "publisher": "Eurostat",
+        "url": "https://ec.europa.eu/eurostat/databrowser/view/ilc_li02/default/table?lang=en"
+      },
+      "fetchedAt": "2026-12-23",
+      "confidence": "alta",
+      "naturaleza": "observado",
+      "notes": "Personas con una renta equivalente por debajo del 60 % de la mediana nacional. Descargado el 2026-12-23 de https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/ilc_li02?format=JSON&lang=EN&geo=ES&sex=T&unit=PC&statinfo=MED_EI&rskpovth=B_40&rskpovth=B_50&rskpovth=B_60&rskpovth=B_70&age=TOTAL&age=Y_LT18&age=Y18-64&age=Y_GE65&age=Y65-74&age=Y_GE75 (copia en data-raw/mt2/eurostat-ilc_li02.json, SHA-256 e7dcc518c3982d40dfaa017569bdf4430d55008c1dec53b6e779d36229ae5163).",
+      "points": [
+        {
+          "period": "2025",
+          "value": 19.5
+        }
+      ]
+    },
+    {
+      "id": "riesgo-pobreza-60-menos18-es",
+      "title": "Tasa de riesgo de pobreza con umbral del 60 % de la mediana, menores de 18 años, España",
+      "unit": "% de la población de esa edad",
+      "source": {
+        "title": "At-risk-of-poverty rate by poverty threshold, age and sex (ilc_li02)",
+        "publisher": "Eurostat",
+        "url": "https://ec.europa.eu/eurostat/databrowser/view/ilc_li02/default/table?lang=en"
+      },
+      "fetchedAt": "2026-12-23",
+      "confidence": "alta",
+      "naturaleza": "observado",
+      "notes": "Personas con una renta equivalente por debajo del 60 % de la mediana nacional. Descargado el 2026-12-23 de https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/ilc_li02?format=JSON&lang=EN&geo=ES&sex=T&unit=PC&statinfo=MED_EI&rskpovth=B_40&rskpovth=B_50&rskpovth=B_60&rskpovth=B_70&age=TOTAL&age=Y_LT18&age=Y18-64&age=Y_GE65&age=Y65-74&age=Y_GE75 (copia en data-raw/mt2/eurostat-ilc_li02.json, SHA-256 e7dcc518c3982d40dfaa017569bdf4430d55008c1dec53b6e779d36229ae5163).",
+      "points": [
+        {
+          "period": "2025",
+          "value": 28.4
+        }
+      ]
+    },
+    {
+      "id": "riesgo-pobreza-60-ge65-es",
+      "title": "Tasa de riesgo de pobreza con umbral del 60 % de la mediana, 65 y más años, España",
+      "unit": "% de la población de esa edad",
+      "source": {
+        "title": "At-risk-of-poverty rate by poverty threshold, age and sex (ilc_li02)",
+        "publisher": "Eurostat",
+        "url": "https://ec.europa.eu/eurostat/databrowser/view/ilc_li02/default/table?lang=en"
+      },
+      "fetchedAt": "2026-12-23",
+      "confidence": "alta",
+      "naturaleza": "observado",
+      "notes": "Personas con una renta equivalente por debajo del 60 % de la mediana nacional. Descargado el 2026-12-23 de https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/ilc_li02?format=JSON&lang=EN&geo=ES&sex=T&unit=PC&statinfo=MED_EI&rskpovth=B_40&rskpovth=B_50&rskpovth=B_60&rskpovth=B_70&age=TOTAL&age=Y_LT18&age=Y18-64&age=Y_GE65&age=Y65-74&age=Y_GE75 (copia en data-raw/mt2/eurostat-ilc_li02.json, SHA-256 e7dcc518c3982d40dfaa017569bdf4430d55008c1dec53b6e779d36229ae5163).",
+      "points": [
+        {
+          "period": "2025",
+          "value": 16.4
+        }
+      ]
+    },
+    {
+      "id": "riesgo-pobreza-60-ge75-es",
+      "title": "Tasa de riesgo de pobreza con umbral del 60 % de la mediana, 75 y más años, España",
+      "unit": "% de la población de esa edad",
+      "source": {
+        "title": "At-risk-of-poverty rate by poverty threshold, age and sex (ilc_li02)",
+        "publisher": "Eurostat",
+        "url": "https://ec.europa.eu/eurostat/databrowser/view/ilc_li02/default/table?lang=en"
+      },
+      "fetchedAt": "2026-12-23",
+      "confidence": "alta",
+      "naturaleza": "observado",
+      "notes": "Personas con una renta equivalente por debajo del 60 % de la mediana nacional. Descargado el 2026-12-23 de https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/ilc_li02?format=JSON&lang=EN&geo=ES&sex=T&unit=PC&statinfo=MED_EI&rskpovth=B_40&rskpovth=B_50&rskpovth=B_60&rskpovth=B_70&age=TOTAL&age=Y_LT18&age=Y18-64&age=Y_GE65&age=Y65-74&age=Y_GE75 (copia en data-raw/mt2/eurostat-ilc_li02.json, SHA-256 e7dcc518c3982d40dfaa017569bdf4430d55008c1dec53b6e779d36229ae5163).",
+      "points": [
+        {
+          "period": "2025",
+          "value": 19.4
+        }
+      ]
+    },
+    {
+      "id": "riesgo-pobreza-70-total-es",
+      "title": "Tasa de riesgo de pobreza con umbral del 70 % de la mediana, todas las edades, España",
+      "unit": "% de la población de esa edad",
+      "source": {
+        "title": "At-risk-of-poverty rate by poverty threshold, age and sex (ilc_li02)",
+        "publisher": "Eurostat",
+        "url": "https://ec.europa.eu/eurostat/databrowser/view/ilc_li02/default/table?lang=en"
+      },
+      "fetchedAt": "2026-12-23",
+      "confidence": "alta",
+      "naturaleza": "observado",
+      "notes": "Personas con una renta equivalente por debajo del 70 % de la mediana nacional. Descargado el 2026-12-23 de https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/ilc_li02?format=JSON&lang=EN&geo=ES&sex=T&unit=PC&statinfo=MED_EI&rskpovth=B_40&rskpovth=B_50&rskpovth=B_60&rskpovth=B_70&age=TOTAL&age=Y_LT18&age=Y18-64&age=Y_GE65&age=Y65-74&age=Y_GE75 (copia en data-raw/mt2/eurostat-ilc_li02.json, SHA-256 e7dcc518c3982d40dfaa017569bdf4430d55008c1dec53b6e779d36229ae5163).",
+      "points": [
+        {
+          "period": "2025",
+          "value": 26.5
+        }
+      ]
+    },
+    {
+      "id": "riesgo-pobreza-70-menos18-es",
+      "title": "Tasa de riesgo de pobreza con umbral del 70 % de la mediana, menores de 18 años, España",
+      "unit": "% de la población de esa edad",
+      "source": {
+        "title": "At-risk-of-poverty rate by poverty threshold, age and sex (ilc_li02)",
+        "publisher": "Eurostat",
+        "url": "https://ec.europa.eu/eurostat/databrowser/view/ilc_li02/default/table?lang=en"
+      },
+      "fetchedAt": "2026-12-23",
+      "confidence": "alta",
+      "naturaleza": "observado",
+      "notes": "Personas con una renta equivalente por debajo del 70 % de la mediana nacional. Descargado el 2026-12-23 de https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/ilc_li02?format=JSON&lang=EN&geo=ES&sex=T&unit=PC&statinfo=MED_EI&rskpovth=B_40&rskpovth=B_50&rskpovth=B_60&rskpovth=B_70&age=TOTAL&age=Y_LT18&age=Y18-64&age=Y_GE65&age=Y65-74&age=Y_GE75 (copia en data-raw/mt2/eurostat-ilc_li02.json, SHA-256 e7dcc518c3982d40dfaa017569bdf4430d55008c1dec53b6e779d36229ae5163).",
+      "points": [
+        {
+          "period": "2025",
+          "value": 36.8
+        }
+      ]
+    },
+    {
+      "id": "riesgo-pobreza-70-ge65-es",
+      "title": "Tasa de riesgo de pobreza con umbral del 70 % de la mediana, 65 y más años, España",
+      "unit": "% de la población de esa edad",
+      "source": {
+        "title": "At-risk-of-poverty rate by poverty threshold, age and sex (ilc_li02)",
+        "publisher": "Eurostat",
+        "url": "https://ec.europa.eu/eurostat/databrowser/view/ilc_li02/default/table?lang=en"
+      },
+      "fetchedAt": "2026-12-23",
+      "confidence": "alta",
+      "naturaleza": "observado",
+      "notes": "Personas con una renta equivalente por debajo del 70 % de la mediana nacional. Descargado el 2026-12-23 de https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/ilc_li02?format=JSON&lang=EN&geo=ES&sex=T&unit=PC&statinfo=MED_EI&rskpovth=B_40&rskpovth=B_50&rskpovth=B_60&rskpovth=B_70&age=TOTAL&age=Y_LT18&age=Y18-64&age=Y_GE65&age=Y65-74&age=Y_GE75 (copia en data-raw/mt2/eurostat-ilc_li02.json, SHA-256 e7dcc518c3982d40dfaa017569bdf4430d55008c1dec53b6e779d36229ae5163).",
+      "points": [
+        {
+          "period": "2025",
+          "value": 23.6
+        }
+      ]
+    },
+    {
+      "id": "riesgo-pobreza-70-ge75-es",
+      "title": "Tasa de riesgo de pobreza con umbral del 70 % de la mediana, 75 y más años, España",
+      "unit": "% de la población de esa edad",
+      "source": {
+        "title": "At-risk-of-poverty rate by poverty threshold, age and sex (ilc_li02)",
+        "publisher": "Eurostat",
+        "url": "https://ec.europa.eu/eurostat/databrowser/view/ilc_li02/default/table?lang=en"
+      },
+      "fetchedAt": "2026-12-23",
+      "confidence": "alta",
+      "naturaleza": "observado",
+      "notes": "Personas con una renta equivalente por debajo del 70 % de la mediana nacional. Descargado el 2026-12-23 de https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/ilc_li02?format=JSON&lang=EN&geo=ES&sex=T&unit=PC&statinfo=MED_EI&rskpovth=B_40&rskpovth=B_50&rskpovth=B_60&rskpovth=B_70&age=TOTAL&age=Y_LT18&age=Y18-64&age=Y_GE65&age=Y65-74&age=Y_GE75 (copia en data-raw/mt2/eurostat-ilc_li02.json, SHA-256 e7dcc518c3982d40dfaa017569bdf4430d55008c1dec53b6e779d36229ae5163).",
+      "points": [
+        {
+          "period": "2025",
+          "value": 28.1
+        }
+      ]
+    },
+    {
+      "id": "riesgo-pobreza-tras-vivienda-total-es",
+      "title": "Tasa de riesgo de pobreza tras restar los gastos de vivienda, todas las edades, España",
+      "unit": "% de la población de esa edad",
+      "source": {
+        "title": "At-risk-of-poverty rate after deducting housing costs by age and sex (ilc_li45)",
+        "publisher": "Eurostat",
+        "url": "https://ec.europa.eu/eurostat/databrowser/view/ilc_li45/default/table?lang=en"
+      },
+      "fetchedAt": "2026-12-23",
+      "confidence": "alta",
+      "naturaleza": "observado",
+      "notes": "Tasa calculada después de restar de la renta los gastos de vivienda. Descargado el 2026-12-23 de https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/ilc_li45?format=JSON&lang=EN&geo=ES&sex=T&unit=PC&age=TOTAL&age=Y_LT18&age=Y18-64&age=Y_GE65 (copia en data-raw/mt2/eurostat-ilc_li45.json, SHA-256 1843782706b4b7173285f2bd2276fe8f171bb6027dbbc78227e0556fdc58ffb1).",
+      "points": [
+        {
+          "period": "2025",
+          "value": 28.7
+        }
+      ]
+    },
+    {
+      "id": "riesgo-pobreza-tras-vivienda-menos18-es",
+      "title": "Tasa de riesgo de pobreza tras restar los gastos de vivienda, menores de 18 años, España",
+      "unit": "% de la población de esa edad",
+      "source": {
+        "title": "At-risk-of-poverty rate after deducting housing costs by age and sex (ilc_li45)",
+        "publisher": "Eurostat",
+        "url": "https://ec.europa.eu/eurostat/databrowser/view/ilc_li45/default/table?lang=en"
+      },
+      "fetchedAt": "2026-12-23",
+      "confidence": "alta",
+      "naturaleza": "observado",
+      "notes": "Tasa calculada después de restar de la renta los gastos de vivienda. Descargado el 2026-12-23 de https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/ilc_li45?format=JSON&lang=EN&geo=ES&sex=T&unit=PC&age=TOTAL&age=Y_LT18&age=Y18-64&age=Y_GE65 (copia en data-raw/mt2/eurostat-ilc_li45.json, SHA-256 1843782706b4b7173285f2bd2276fe8f171bb6027dbbc78227e0556fdc58ffb1).",
+      "points": [
+        {
+          "period": "2025",
+          "value": 39.0
+        }
+      ]
+    },
+    {
+      "id": "riesgo-pobreza-tras-vivienda-ge65-es",
+      "title": "Tasa de riesgo de pobreza tras restar los gastos de vivienda, 65 y más años, España",
+      "unit": "% de la población de esa edad",
+      "source": {
+        "title": "At-risk-of-poverty rate after deducting housing costs by age and sex (ilc_li45)",
+        "publisher": "Eurostat",
+        "url": "https://ec.europa.eu/eurostat/databrowser/view/ilc_li45/default/table?lang=en"
+      },
+      "fetchedAt": "2026-12-23",
+      "confidence": "alta",
+      "naturaleza": "observado",
+      "notes": "Tasa calculada después de restar de la renta los gastos de vivienda. Descargado el 2026-12-23 de https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/ilc_li45?format=JSON&lang=EN&geo=ES&sex=T&unit=PC&age=TOTAL&age=Y_LT18&age=Y18-64&age=Y_GE65 (copia en data-raw/mt2/eurostat-ilc_li45.json, SHA-256 1843782706b4b7173285f2bd2276fe8f171bb6027dbbc78227e0556fdc58ffb1).",
+      "points": [
+        {
+          "period": "2025",
+          "value": 24.1
+        }
+      ]
+    }
+  ]
+}

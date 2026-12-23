@@ -139,18 +139,28 @@ export const POBREZA_EDAD = {
 
 /** Datos del fichero `garvey-balance-actuarial` (fase R11). */
 export const GARVEY = {
-  ratio: {
-    anterior: 'ratio-cotizantes-pensionistas-2017',
-    ultimo: 'ratio-cotizantes-pensionistas-2018',
-  },
-  solvencia: { anterior: 'indicador-solvencia-2017', ultimo: 'indicador-solvencia-2018' },
-  contrasintuitivo: 'relacion-contrasintuitiva',
-  explicacion: 'explicacion-desequilibrio',
+  articulo: 'articulo-2023',
+  /** Años de las tablas de los autores; cada uno tiene su relación y su indicador. */
+  anios: [2014, 2015, 2017, 2018],
+  ratio: 'ratio-cotizantes-pensionistas-',
+  solvencia: 'indicador-solvencia-',
+  crecimientoCompromisos: 'crecimiento-compromisos',
+  crecimientoActivos: 'crecimiento-activos',
+  descuentoNominal: 'descuento-nominal-2018',
+  descuentoReal: 'descuento-real-2018',
+  /** Indicador según la subida anual de las pensiones en curso (parte del id). */
+  sensibilidad: 'solvencia-2018-revalorizacion-',
+  subidas: ['0-25', '0-5', '1', '2'],
+  subidaPrincipal: '1',
+  subidaAlternativa: '2',
   periodoSupuestos: 'periodo-y-supuestos',
   descuento: 'tipo-de-descuento',
   definicionIndicador: 'definicion-indicador-solvencia',
   criterioSolvencia: 'criterio-solvencia',
 } as const;
+
+/** Serie de `relacion-afiliados-pensiones` con la que se contrasta la de los autores (fase MT2). */
+export const AFILIADOS_POR_PENSIONISTA = 'afiliados-diciembre-por-pensionista';
 
 /** Datos del fichero `ocde-estudio-espana-2025-pensiones` (fase R11). */
 export const OCDE_ESTUDIO = {
@@ -243,6 +253,57 @@ export const GRUPOS_POBREZA = ['menos16', 'e16-29', 'e30-44', 'e45-64', 'ge65'] 
 export const TRAMOS_MAYORES = ['e65-74', 'ge75'] as const;
 export const GRUPOS_VIVIENDA = ['e16-29', 'e30-44', 'e45-64', 'ge65'] as const;
 
+/** Umbrales (% de la mediana) y grupos de `eurostat-pobreza-sensibilidad` (fase MT2). */
+export const UMBRALES_POBREZA = [40, 50, 60, 70] as const;
+export const UMBRAL_HABITUAL = 60;
+export const GRUPOS_SENSIBILIDAD = {
+  mayores: 'ge65',
+  masMayores: 'ge75',
+  todas: 'total',
+  menores: 'menos18',
+} as const;
+export const TRAS_VIVIENDA = 'riesgo-pobreza-tras-vivienda';
+
+/** Series de `eurostat-renta-mediana-mayores` (fase MT2). */
+export const RENTA_MEDIANA = {
+  todas: 'renta-mediana-total-es',
+  mayores: 'renta-mediana-ge65-es',
+  masMayores: 'renta-mediana-ge75-es',
+} as const;
+
+/** Escalas, umbrales y grupos de `ine-ecv-pobreza-escalas` (fase MT2). */
+export const ESCALAS_POBREZA = [
+  { id: 'ocde-modificada', nombre: 'OCDE modificada' },
+  { id: 'raiz', nombre: 'Raíz cuadrada' },
+  { id: 'por-persona', nombre: 'Por persona' },
+] as const;
+export const UMBRALES_ESCALAS = [60, 50] as const;
+export const GRUPOS_ESCALAS = [
+  'menos16',
+  'e16-29',
+  'e30-44',
+  'e45-64',
+  'ge65',
+  'e65-74',
+  'ge75',
+  'total',
+] as const;
+
+/** Datos de `medidas-pobreza-mayores` (fase MT2), por organismo y rasgo. */
+export const MEDIDAS_POBREZA = {
+  eurostat: {
+    situaciones: 'eurostat-situaciones',
+    umbral: 'eurostat-umbral',
+    escala: 'eurostat-escala',
+  },
+  ocde: {
+    situaciones: 'ocde-situaciones',
+    umbral: 'ocde-umbral',
+    escala: 'ocde-escala',
+    edad: 'ocde-edad',
+  },
+} as const;
+
 /** Series de `pension-y-salario-medios` (fase MT1). */
 export const MEDIOS = {
   pension: 'pension-media-en-vigor',
@@ -259,3 +320,19 @@ export const DESVIACION_2021 = {
   diferencia: 'diferencia-2021',
   consolidacion: 'consolidacion-2022',
 } as const;
+
+/** Datos de `revalorizacion-2018-compensacion` (fase MT2). */
+export const DESVIACION_2018 = {
+  adicional: 'incremento-adicional-2018',
+  compensado: 'ipc-medio-compensado-2018',
+  pagoUnico: 'pago-unico-2018',
+} as const;
+
+/** Datos de `revalorizacion-2013-tramos` (fase MT2). */
+export const TRAMOS_2013 = {
+  incremento: 'incremento-hasta-umbral-2013',
+  umbral: 'umbral-mensual-2013',
+} as const;
+
+/** Años desde los que se repite la comparación de la revalorización con los precios (fase MT2). */
+export const PARTIDAS_REVALORIZACION = [2011, 2012, 2014] as const;

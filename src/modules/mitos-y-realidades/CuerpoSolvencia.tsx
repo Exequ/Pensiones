@@ -1,92 +1,126 @@
 /**
- * Cuerpo diferido de la tarjeta «más cotizantes, sistema más sano» (fase R11): los valores de unos
- * autores sobre un indicador de solvencia (la conclusión, atribuida, está en la tarjeta) y la serie de afiliados
- * por pensión de la página «Cotizantes y pensionistas» (se reutilizan sus datos).
+ * Cuerpo diferido de la tarjeta «más cotizantes, sistema más sano» (fases R11 y MT2): los cuatro años de
+ * las tablas de los autores, junto a los afiliados por pensionista de la Seguridad Social; cómo cambia el
+ * indicador con la revalorización, y la serie completa de afiliados por pensionista.
  */
-import { titularRango } from '../../engine/titulares';
 import type { Columna } from '../../components/DataTable';
 import { extremos } from '../../engine/series-historicas';
-import { datosR14 } from '../cotizantes-y-pensionistas/r14/datos-r14';
+import { recorrido } from '../../engine/titulares';
 import { ComoLeerlo } from '../historico/ComoLeerlo';
 import { GraficoSeries } from '../historico/GraficoSeries';
-import { decimal2 } from '../historico/formatos';
+import { decimal2, puntosAPorcentaje } from '../historico/formatos';
 import { TablaConFuente } from './bloques';
 import { datosGarvey } from './datos-garvey';
+import { cuatroDecimales } from './formatos';
+import { GARVEY } from './ids-datos';
 
 type Fila = Record<string, string | number | null>;
 
 export default function CuerpoSolvencia() {
   const g = datosGarvey();
-  const { ratio } = datosR14();
-  const filas: Fila[] = g.ratio.map((r, i) => ({
-    anio: String(r.anio),
-    ratio: r.valor,
-    solvencia: g.solvencia[i]?.valor ?? null,
-  }));
+  const { primero, ultimo } = extremos(g.afiliados.puntos);
+  const principal = g.sensibilidad.find((s) => s.id === GARVEY.subidaPrincipal);
+  const alternativa = g.sensibilidad.find((s) => s.id === GARVEY.subidaAlternativa);
+  if (principal === undefined || alternativa === undefined)
+    throw new Error('Faltan las hipótesis de revalorización');
   const columnas: Columna<Fila>[] = [
     { clave: 'anio', titulo: 'Año' },
+    { clave: 'ratio', titulo: 'Cotizantes por pensionista', tipo: 'numero', decimales: 2 },
+    { clave: 'solvencia', titulo: 'Indicador de solvencia', tipo: 'numero', decimales: 4 },
     {
-      clave: 'ratio',
-      titulo: 'Relación entre cotizantes y pensionistas',
+      clave: 'afiliados',
+      titulo: 'Afiliados por pensionista (Seguridad Social)',
       tipo: 'numero',
       decimales: 2,
     },
-    { clave: 'solvencia', titulo: 'Indicador de solvencia', tipo: 'numero', decimales: 4 },
   ];
-  const { primero, ultimo } = extremos(ratio.cociente);
 
   return (
     <>
       <TablaConFuente
-        titulo="Relación entre cotizantes y pensionistas e indicador de solvencia, según los autores citados"
+        titulo="Cotizantes por pensionista e indicador de solvencia, según los autores citados"
         columnas={columnas}
-        filas={filas}
-        fuentes={[...g.ratio.map((r) => r.dato), ...g.solvencia.map((s) => s.dato), ...g.citas]}
-        pie="Valores de la tabla de indicadores del documento de trabajo de los autores, con sus hipótesis."
+        filas={g.anios.map((x) => ({
+          anio: String(x.anio),
+          ratio: x.ratio.valor,
+          solvencia: x.solvencia.valor,
+          afiliados: x.afiliados,
+        }))}
+        fuentes={[
+          g.articulo,
+          ...g.anios.flatMap((x) => [x.ratio.dato, x.solvencia.dato]),
+          ...g.citas,
+          g.afiliados.dato,
+        ]}
+        pie="Los valores de los autores son los de su documento de trabajo, anterior al artículo. La última columna es la de la Seguridad Social, a diciembre de cada año."
       />
       <ComoLeerlo>
         <p>
-          Los autores señalan que esto contradice la idea extendida de que, cuando esa relación
-          mejora, mejora la situación financiera del sistema, y lo explican por un desequilibrio
-          actuarial estructural: a su juicio, lo que se espera que aporte una persona a lo largo de
-          su vida laboral no guarda equilibrio con lo que se espera que reciba.
+          El indicador es el cociente entre los activos y los compromisos del balance actuarial: un
+          valor por debajo de uno quiere decir que, con esas hipótesis, los activos no cubren los
+          compromisos.
         </p>
         <p>
-          El indicador es el cociente entre los activos y los pasivos del balance actuarial: un
-          valor por debajo de uno quiere decir que, con esas hipótesis, los activos no cubren los
-          pasivos. Depende de las hipótesis de valoración, entre ellas el tipo de descuento y la
-          revalorización de las pensiones en curso; el documento muestra que cambia con ellas. La
-          tabla compara solo dos años consecutivos.
+          Los autores descuentan los pagos futuros con el crecimiento medio del PIB: en{' '}
+          {g.extremos.ultimo.anio}, un {puntosAPorcentaje(g.descuento.nominal.valor, 2)} anual, que
+          es un {puntosAPorcentaje(g.descuento.real.valor, 2)} descontada la inflación.
         </p>
       </ComoLeerlo>
 
-      <GraficoSeries
-        titulo="Afiliados por pensión, serie larga (Ministerio de Trabajo)"
-        titular={titularRango(ratio.cociente, decimal2, 'afiliados por pensión')}
-        tipos={['calculo']}
-        descripcion="Cociente de afiliados a último día de diciembre entre pensiones en vigor a primero de enero siguiente. Es la serie de la página «Cotizantes y pensionistas». Unidad: afiliados por pensión."
-        series={[
+      <h3>¿Y si las pensiones suben más?</h3>
+      <p>
+        El indicador de {g.extremos.ultimo.anio} supone que las pensiones en curso suben un{' '}
+        {puntosAPorcentaje(principal.subida, 0)} al año. Con una subida del{' '}
+        {puntosAPorcentaje(alternativa.subida, 0)}, bajaría de{' '}
+        {cuatroDecimales(principal.indicador.valor)} a{' '}
+        {cuatroDecimales(alternativa.indicador.valor)}.
+      </p>
+      <TablaConFuente
+        titulo={`Indicador de solvencia de ${String(g.extremos.ultimo.anio)} según la subida anual de las pensiones en curso`}
+        columnas={[
+          { clave: 'subida', titulo: 'Subida anual', tipo: 'porcentaje', decimales: 2 },
           {
-            clave: 'cociente',
-            etiqueta: 'Afiliados por pensión',
-            color: 'tinta',
-            puntos: ratio.cociente,
+            clave: 'indicador',
+            titulo: 'Indicador de solvencia',
+            tipo: 'numero',
+            decimales: 4,
           },
         ]}
-        unidadEje="Afiliados por pensión"
+        filas={g.sensibilidad.map((s) => ({
+          subida: s.subida / 100,
+          indicador: s.indicador.valor,
+        }))}
+        fuentes={g.sensibilidad.map((s) => s.indicador.dato)}
+        pie="Tabla de sensibilidad del documento de trabajo de los autores, con el mismo tipo de descuento."
+      />
+
+      <GraficoSeries
+        titulo="Afiliados por pensionista a diciembre de cada año (Seguridad Social)"
+        titular={recorrido({
+          sujeto: 'El número de afiliados por pensionista',
+          puntos: g.afiliados.puntos,
+          valor: decimal2,
+        })}
+        tipos={['calculo']}
+        descripcion="Afiliados medios de diciembre entre personas que cobran una pensión contributiva ese mes. Unidad: afiliados por pensionista."
+        series={[
+          {
+            clave: 'afiliados',
+            etiqueta: 'Afiliados por pensionista',
+            color: 'cotizaciones',
+            puntos: g.afiliados.puntos,
+          },
+        ]}
+        unidadEje="Afiliados por pensionista"
         decimales={2}
         decimalesEje={1}
-        fuentes={[
-          ratio.afiliados.dato,
-          ratio.contrasteAfiliados.datoSeguridadSocial,
-          ratio.pensiones.dato,
-        ]}
-        nota="Principales Series del Ministerio de Trabajo, con el valor de la Seguridad Social de los afiliados de diciembre donde difiere. No es la relación entre cotizantes y pensionistas de los autores: cuenta situaciones de alta y pensiones, no personas."
+        fuentes={g.afiliados.dato}
+        nota="Cuenta personas que cobran una pensión, no pensiones: una persona puede cobrar más de una."
         comoLeerlo={
           <p>
-            El cociente pasa de {decimal2(primero.valor)} en {primero.anio} a{' '}
-            {decimal2(ultimo.valor)} en {ultimo.anio}. Cuenta afiliados y pensiones; no es un
-            indicador de solvencia.
+            La relación pasa de {decimal2(primero.valor)} en {primero.anio} a{' '}
+            {decimal2(ultimo.valor)} en {ultimo.anio}. No es un indicador de solvencia: no recoge
+            cuánto se ha prometido pagar ni durante cuántos años.
           </p>
         }
       />

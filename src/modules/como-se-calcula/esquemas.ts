@@ -60,7 +60,7 @@ const RESULTADO: PasoEsquema = {
   id: 'resultado',
   titulo: 'Resultado: la pensión inicial por paga',
   texto: [
-    'El resultado es la pensión inicial por paga en el año del hecho causante. La revalorización posterior de la pensión en curso se aplica cada año con una norma distinta y no forma parte de este cálculo inicial.',
+    'El resultado es la pensión inicial por paga en el año del hecho causante. La revalorización posterior de la pensión en curso se aplica cada año con una norma distinta y no forma parte de este cálculo inicial. Algunos años hubo una subida inicial en enero y otra mayor, la consolidada, que es la que quedó en la pensión.',
   ],
   concepto: 'resultado',
   cifras: ['pension-final'],
@@ -284,7 +284,7 @@ export const ESQUEMAS: readonly Esquema[] = [
         id: 'base',
         titulo: 'Se calcula la base reguladora de la persona fallecida',
         texto: [
-          'Se elige el periodo ininterrumpido de meses más favorable dentro de una ventana de años anteriores al mes previo al fallecimiento y se divide la suma de esas bases entre un divisor. Los meses sin cotizar cuentan como cero y las bases van por su valor nominal. Si la persona fallecida ya cobraba una pensión, se parte de la base de esa pensión con las revalorizaciones posteriores.',
+          'Se elige el periodo ininterrumpido de meses más favorable dentro de una ventana de años anteriores al mes previo al fallecimiento y se divide la suma de esas bases entre un divisor. Los meses sin cotizar cuentan como cero y las bases van por su valor nominal. Si la persona fallecida ya cobraba una pensión, se parte de la base de esa pensión con las revalorizaciones posteriores. Se cuenta la revalorización consolidada: cuando la desviación de los precios se pagó aparte, la que quedó incorporada a la pensión y no la subida inicial de enero.',
         ],
         concepto: 'cotizacion',
         cifras: ['base-reguladora'],

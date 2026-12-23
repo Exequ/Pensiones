@@ -288,6 +288,10 @@ export const TITULOS_CORTOS: readonly ReglaTitulo[] = [
     /^Encuesta de Condiciones de Vida: microdatos de (\d{4}) y (\d{4})/,
     (m) => `Encuesta de Condiciones de Vida (ECV), microdatos de ${m[1] ?? ''} y ${m[2] ?? ''}`,
   ],
+  [
+    /^Encuesta de Condiciones de Vida: microdatos de (\d{4})$/,
+    (m) => `Encuesta de Condiciones de Vida (ECV), microdatos de ${m[1] ?? ''}`,
+  ],
   [/^Encuesta Trimestral de Coste Laboral/, 'Encuesta Trimestral de Coste Laboral'],
   [/^Encuesta de Población Activa/, 'Encuesta de Población Activa'],
   [
@@ -356,6 +360,12 @@ export const TITULOS_CORTOS: readonly ReglaTitulo[] = [
     /Encuesta de Condiciones de Vida: renta por persona/,
     'Encuesta de Condiciones de Vida (ECV), renta por edad',
   ],
+  [
+    /^Glossary: At risk of poverty or social exclusion/,
+    'definición de riesgo de pobreza o exclusión social (AROPE)',
+  ],
+  [/^Glossary: At-risk-of-poverty rate/, 'definición de la tasa de riesgo de pobreza'],
+  [/^Glossary: Equivalised disposable income/, 'definición de renta equivalente'],
   [/ilc_peps01n/, 'personas en riesgo de pobreza o exclusión social por edad y sexo'],
   [/ilc_sieusilc/, 'Encuesta de Condiciones de Vida (EU-SILC), metodología'],
   [/lfsi_dwl_a/, 'duración de la vida laboral'],
@@ -475,6 +485,10 @@ export const TITULOS_CORTOS: readonly ReglaTitulo[] = [
   [
     /^Evolução Orçamental da Segurança Social/,
     'Evolução Orçamental da Segurança Social e da CGA em 2025',
+  ],
+  [
+    /^Garvey, A\. M\..*Public Money & Management/,
+    '«Transforming the supplementary table on pension liabilities (Table 29) into an actuarial balance sheet» (2023)',
   ],
   [/^Garvey, A\. M\./, 'documento de trabajo «From “Table 29” to the actuarial balance sheet»'],
   [

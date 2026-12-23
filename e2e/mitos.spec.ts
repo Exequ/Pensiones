@@ -24,7 +24,14 @@ const catalogo = JSON.parse(
     path.resolve(import.meta.dirname, '../data/mitos/afirmaciones-circulantes.json'),
     'utf8',
   ),
-) as { mitos: { id: string; enunciado: string }[] };
+) as {
+  mitos: {
+    id: string;
+    enunciado: string;
+    revisionActuarial: string;
+    afirmacionesPorRevisar: string[];
+  }[];
+};
 const MITOS = catalogo.mitos;
 
 async function abrirPagina(page: Page): Promise<void> {
@@ -113,16 +120,20 @@ test.describe('página «Mitos y realidades»', () => {
     ).toBeVisible();
   });
 
-  test('la etiqueta «Pendiente de revisión» se ve con la afirmación cerrada y se abre sola', async ({
+  test('la etiqueta «Pendiente de revisión» está solo en las afirmaciones pendientes del catálogo', async ({
     page,
   }) => {
     await abrirPagina(page);
-    const tarjeta = page.locator('#mayores-en-pobreza');
-    const etiqueta = tarjeta.locator('.mito-revision');
-    await etiqueta.locator(':scope > summary').click();
-    await expect(etiqueta).toHaveAttribute('open', '');
-    await expect(etiqueta.locator('details')).toBeVisible();
-    await expect(tarjeta.locator('.mito-boton')).toHaveAttribute('aria-expanded', 'false');
+    const pendientes = MITOS.filter(
+      (m) => m.revisionActuarial === 'pendiente' || m.afirmacionesPorRevisar.length > 0,
+    );
+    await expect(page.locator('.mito-revision')).toHaveCount(pendientes.length);
+    for (const { id } of pendientes) {
+      const etiqueta = page.locator(`#${id} .mito-revision`);
+      await etiqueta.locator(':scope > summary').click();
+      await expect(etiqueta.locator('details')).toBeVisible();
+      await expect(page.locator(`#${id} .mito-boton`)).toHaveAttribute('aria-expanded', 'false');
+    }
   });
 
   test('un enlace a otra afirmación la abre y lleva a ella', async ({ page }) => {
@@ -200,19 +211,34 @@ test.describe('página «Mitos y realidades»', () => {
     await abrirPagina(page);
     await abrirAfirmacion(page, 'pensiones-siempre-con-el-ipc');
     const tarjeta = page.locator('#pensiones-siempre-con-el-ipc');
-    await expect(tarjeta).toContainText('pero en el conjunto queda por debajo');
+    await expect(tarjeta).toContainText(/pero en el conjunto queda un [\d,]+\s% por debajo/);
     await expect(tarjeta.locator('figure.grafico')).toHaveCount(2);
-    for (const nombre of [/desviación del IPC/, /variación del IPC, año a año/])
+    for (const nombre of [
+      /según el año de partida/,
+      /Subida inicial y subida que queda/,
+      /variación del IPC, año a año/,
+    ])
       await expect(tarjeta.getByRole('table', { name: nombre })).toBeVisible();
   });
 
-  test('la tarjeta de las personas mayores abre con sus tres comparaciones', async ({ page }) => {
+  test('la tarjeta de las personas mayores abre con la renta, la pobreza, la vivienda y las pensiones', async ({
+    page,
+  }) => {
     await abrirPagina(page);
     await abrirAfirmacion(page, 'mayores-en-pobreza');
     const titulos = page.locator('#mayores-en-pobreza figure.grafico .grafico-titulo');
-    await expect(titulos.nth(0)).toContainText('riesgo de pobreza por grupos de edad');
-    await expect(titulos.nth(1)).toContainText('Pensión media y salario medio');
+    await expect(titulos.nth(0)).toContainText('Renta mediana');
+    await expect(titulos.nth(1)).toContainText('riesgo de pobreza por grupos de edad');
     await expect(titulos.nth(2)).toContainText('vivienda propia');
+    await expect(titulos.nth(3)).toContainText('Pensión media y salario medio');
+    // Los cuerpos diferidos se cargan al llegar a ellos.
+    for (const bloque of await page.locator('#mayores-en-pobreza .mito-diferido').all()) {
+      await bloque.scrollIntoViewIfNeeded();
+      await expect(bloque.locator('table').first()).toBeAttached();
+    }
+    await expect(
+      page.locator('#mayores-en-pobreza').getByRole('table', { name: /escala de equivalencia/ }),
+    ).toBeVisible();
     await expect(page.locator('#mayores-en-pobreza')).toContainText('@jongonzlz');
   });
 

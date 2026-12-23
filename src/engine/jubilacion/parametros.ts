@@ -118,6 +118,7 @@ export interface ParametrosJubilacion {
   readonly incrementoMaxima2051: SerieAnual;
   readonly pensionMinima: ReadonlyMap<string, number>;
   readonly limiteIngresosMinimos: SerieAnual;
+  /** Porcentaje que queda incorporado a la pensión cada año (2018 y 2021, con la desviación del IPC). */
   readonly revalorizacion: SerieAnual;
   readonly ipcIndiceMedio: SerieAnual;
   /** Índice mensual del INE (tramo enlazado desde 1992); lectura `mensual-ine` del IPC. */
@@ -359,7 +360,7 @@ export function construirParametros(leer: LeerDatos): ParametrosJubilacion {
     incrementoMaxima2051: serieAnualSinDuplicados(leer, 'pension-maxima-incremento-2051-2065'),
     pensionMinima: minimas,
     limiteIngresosMinimos: serieAnual(leer, 'limite-ingresos-complementos-minimos'),
-    revalorizacion: serieAnual(leer, 'revalorizacion-general'),
+    revalorizacion: serieAnual(leer, 'revalorizacion-consolidada'),
     ipcIndiceMedio: serieAnual(leer, 'ipc-indice-medio-anual'),
     ipcIndiceMensual: serieMensual(leer, 'ipc-indice-mensual'),
     ipcVariacionDiciembre: serieAnual(leer, 'ipc-variacion-diciembre'),

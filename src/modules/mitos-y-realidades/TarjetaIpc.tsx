@@ -1,15 +1,16 @@
 /**
- * Tarjeta de la afirmación sobre la revalorización y el IPC (fase MT1): año a año y en el conjunto desde
- * la suspensión de la revalorización; antes regía otra regla, con la paga por desviación. El porcentaje
- * del año en que se compensó la desviación es el que queda tras el pago único, que se consolidó en la
- * pensión. Toda cifra sale de /data a través de `datos-mitos.ts`; los textos no llevan dígitos.
+ * Tarjeta de la afirmación sobre la revalorización y el IPC (fases MT1 y MT2): año a año y en el conjunto
+ * desde la suspensión de la revalorización; antes regía otra regla, con la paga por desviación. Se usa el
+ * porcentaje que queda en la pensión (serie consolidada), no la subida inicial de enero. Toda cifra sale de
+ * /data a través de `datos-mitos.ts`; los textos no llevan dígitos.
  */
 import type { Columna } from '../../components/DataTable';
 import { SourceLine } from '../../components/SourceLine';
-import { extremos, maximo, valorEn } from '../../engine/series-historicas';
+import type { Dato } from '../../engine/esquema-datos';
+import { maximo, valorEn } from '../../engine/series-historicas';
 import { enLetra, titularAcumulado, titularRevalorizacion } from '../../engine/titulares';
 import { ComoLeerlo } from '../historico/ComoLeerlo';
-import { puntosAPorcentaje } from '../historico/formatos';
+import { entero, puntosAPorcentaje } from '../historico/formatos';
 import { GraficoSeries } from '../historico/GraficoSeries';
 import { Afirmacion, Clave, type Mito } from './Afirmacion';
 import { FuentesDesplegables, TablaConFuente } from './bloques';
@@ -26,11 +27,14 @@ type FilaTexto = Record<string, string | number | null>;
 export function TarjetaIpc({ mito, indice, total }: TarjetaProps) {
   const d = datosMitos().ipc;
   const r = d.regla2011;
-  const v = d.desviacion;
+  const { primera, segunda } = d.desviaciones;
   const b = d.balance;
   const anios = b.hasta - b.desde + 1;
-  const subida = extremos(b.revalorizacion).ultimo.valor / 100 - 1;
-  const subidaPrecios = extremos(b.precios).ultimo.valor / 100 - 1;
+  /** «1,5 % por debajo» o «1,5 % por encima». */
+  const frenteAPrecios = (x: number) =>
+    `${puntosAPorcentaje(Math.abs(x) * 100)} por ${x < 0 ? 'debajo' : 'encima'}`;
+  const umbral = `${entero(Number(d.partidas.umbral.valor))} euros`;
+  const partidasPosteriores = d.partidas.general.slice(1);
   // El año de más inflación enseña el desfase de la regla: la revalorización lo recoge al año siguiente.
   const masInflacion = maximo(d.ipcMedia.puntos);
   const siguiente = valorEn(d.revalorizacion.puntos, masInflacion.anio + 1);
@@ -57,28 +61,55 @@ export function TarjetaIpc({ mito, indice, total }: TarjetaProps) {
     },
   ];
 
+  const norma = (c: Parameters<typeof normaCorta>[0] & Parameters<typeof sitio>[0]) =>
+    `${normaCorta(c)}, ${sitio(c)}`;
+  const inicial = (x: Dato) => ({
+    concepto: 'Subida inicial, la de enero',
+    valor: fraccion(x.value),
+    norma: `${x.source.title.split(',')[0] ?? ''}, ${x.location ?? ''}`,
+  });
   const filasDesviacion: FilaTexto[] = [
+    { anio: String(primera.anio), ...inicial(primera.inicial) },
     {
-      concepto: `Revalorización inicial de ${String(v.anio)}`,
-      valor: fraccion(v.inicial.value),
-      norma: `${v.inicial.source.title.split(',')[0] ?? ''}, ${v.inicial.location ?? ''}`,
+      anio: String(primera.anio),
+      concepto: 'Aumento adicional durante el año, sobre la pensión ya subida',
+      valor: fraccion(primera.adicional.valor),
+      norma: norma(primera.adicional),
     },
     {
-      concepto: 'IPC medio de los doce meses hasta noviembre, el que correspondía',
-      valor: fraccion(v.compensado.valor),
-      norma: `${normaCorta(v.compensado)}, ${sitio(v.compensado)}`,
+      anio: String(primera.anio),
+      concepto: 'Subida que queda en la pensión: el IPC medio de referencia',
+      valor: fraccion(primera.compensado.valor),
+      norma: norma(primera.compensado),
+    },
+    { anio: String(segunda.anio), ...inicial(segunda.inicial) },
+    {
+      anio: String(segunda.anio),
+      concepto: 'Diferencia con el IPC medio, en puntos, abonada en un pago único',
+      valor: fraccion(segunda.diferencia.valor),
+      norma: `${norma(segunda.ley)}; ${norma(segunda.diferencia)}`,
     },
     {
-      concepto: 'Diferencia, abonada en un pago único',
-      valor: fraccion(v.diferencia.valor),
-      norma: `${normaCorta(v.ley)}, ${sitio(v.ley)}; ${normaCorta(v.diferencia)}, ${sitio(v.diferencia)}`,
-    },
-    {
-      concepto: `Pensión sobre la que se aplica la actualización de ${v.consolidacion.periodo}`,
-      valor: 'La ya corregida',
-      norma: `${normaCorta(v.consolidacion)}, ${sitio(v.consolidacion)}`,
+      anio: String(segunda.anio),
+      concepto: 'Subida que queda en la pensión: el IPC medio de referencia',
+      valor: fraccion(segunda.compensado.valor),
+      norma: `${norma(segunda.compensado)}; ${sitio(segunda.consolidacion)}`,
     },
   ];
+
+  const filasPartida: FilaTexto[] = d.partidas.general.map((g, i) => ({
+    desde: String(g.desde),
+    general: g.diferencia,
+    generalDesfase: g.diferenciaConDesfase,
+    bajas: d.partidas.bajas[i]?.diferencia ?? null,
+    bajasDesfase: d.partidas.bajas[i]?.diferenciaConDesfase ?? null,
+  }));
+  const columnaPartida = (clave: string, titulo: string): Columna<FilaTexto> => ({
+    clave,
+    titulo,
+    tipo: 'porcentaje',
+    decimales: 1,
+  });
 
   const filas: FilaTexto[] = d.filas.map((f) => ({
     anio: String(f.anio),
@@ -92,7 +123,7 @@ export function TarjetaIpc({ mito, indice, total }: TarjetaProps) {
     { clave: 'anio', titulo: 'Año' },
     {
       clave: 'revalorizacion',
-      titulo: 'Revalorización aplicada',
+      titulo: 'Subida que queda en la pensión',
       tipo: 'porcentaje',
       decimales: 2,
     },
@@ -120,10 +151,12 @@ export function TarjetaIpc({ mito, indice, total }: TarjetaProps) {
       enlaces={[{ slug: 'como-se-calcula' }, { slug: 'reformas' }]}
       respuesta={
         <>
-          <Clave>No siempre:</Clave> supera al IPC medio en {b.encima.length} de los {anios} años
-          desde {b.desde}, pero en el conjunto queda por debajo. En ese periodo los precios suben un{' '}
-          {puntosAPorcentaje(subidaPrecios * 100)} y la revalorización acumulada, un{' '}
-          {puntosAPorcentaje(subida * 100)}.
+          <Clave>No siempre.</Clave> Desde {b.desde} la revalorización general supera al IPC medio
+          en {b.encima.length} de {anios} años, pero en el conjunto queda un{' '}
+          {frenteAPrecios(b.diferencia)} de los precios. Si se cuenta que la subida llega con un año
+          de retraso, la diferencia es del {puntosAPorcentaje(-b.diferenciaConDesfase * 100)}. Casi
+          toda viene de {r.anio}, cuando se suspendió la revalorización. Las pensiones de hasta{' '}
+          {umbral} subieron más en {d.partidas.incremento.periodo} y perdieron menos.
         </>
       }
       resumen={
@@ -132,10 +165,12 @@ export function TarjetaIpc({ mito, indice, total }: TarjetaProps) {
           {enLetra(Number(d.meses.valor))} meses anteriores, de diciembre a noviembre: la de{' '}
           {masInflacion.anio} ({puntosAPorcentaje(masInflacion.valor)} de IPC medio) llegó a las
           pensiones en {masInflacion.anio + 1}
-          {siguiente === undefined ? '' : ` (${puntosAPorcentaje(siguiente)})`}. Aun con ese año de
-          desfase, la revalorización acumulada queda por debajo: un{' '}
-          {puntosAPorcentaje(-b.diferenciaConDesfase * 100)} menos que los precios, frente a un{' '}
-          {puntosAPorcentaje(-b.diferencia * 100)} menos sin él.
+          {siguiente === undefined ? '' : ` (${puntosAPorcentaje(siguiente)})`}. El resultado
+          depende del año de partida:{' '}
+          {partidasPosteriores
+            .map((x) => `desde ${String(x.desde)}, un ${frenteAPrecios(x.diferencia)}`)
+            .join('; ')}
+          .
         </p>
       }
       medible={
@@ -147,16 +182,17 @@ export function TarjetaIpc({ mito, indice, total }: TarjetaProps) {
             cronología está en la página «Reformas».
           </p>
           <p>
-            El conjunto encadena el porcentaje general de cada año, sin contar los complementos ni
-            las subidas mayores que tuvieron en algunos años las pensiones mínimas y las no
-            contributivas. La de {r.anio} se cuenta como un incremento nulo, por la suspensión de la
-            revalorización, y la de {v.anio}, con la desviación ya compensada.
+            El conjunto encadena el porcentaje general que quedó en la pensión cada año, sin contar
+            los complementos ni las subidas mayores que tuvieron en algunos años las pensiones
+            mínimas y las no contributivas. La de {r.anio} se cuenta como un incremento nulo, por la
+            suspensión de la revalorización, y las de {primera.anio} y {segunda.anio}, con la
+            desviación del IPC ya compensada.
           </p>
         </>
       }
     >
       <GraficoSeries
-        titulo="Revalorización aplicada menos IPC, año a año"
+        titulo="Revalorización general menos IPC, año a año"
         titular={titularRevalorizacion(b)}
         tipos={['calculo']}
         descripcion="Diferencia en puntos porcentuales con el IPC medio anual y con el IPC de diciembre. Unidad: puntos porcentuales."
@@ -184,13 +220,13 @@ export function TarjetaIpc({ mito, indice, total }: TarjetaProps) {
           d.ipcMedia.datos[0],
           d.ipcDiciembre.datos[0],
         ].flatMap((x) => (x === undefined ? [] : [x]))}
-        nota={`La revalorización de ${String(v.anio)} incluye la desviación del IPC que se pagó en ${v.consolidacion.periodo}.`}
+        nota={`Las subidas de ${String(primera.anio)} y ${String(segunda.anio)} incluyen la desviación del IPC que se pagó al año siguiente.`}
         comoLeerlo={
           <>
             <p>
-              Una barra positiva indica que la revalorización aplicada fue mayor que la variación
-              del IPC de ese año con esa medida; una barra negativa, menor. Con una medida y con la
-              otra el signo puede ser distinto en el mismo año.
+              Una barra positiva indica que la revalorización fue mayor que la variación del IPC de
+              ese año con esa medida; una barra negativa, menor. Con una medida y con la otra el
+              signo puede ser distinto en el mismo año.
             </p>
             <p>
               Las reglas de revalorización han cambiado a lo largo del periodo, de modo que los años
@@ -245,28 +281,62 @@ export function TarjetaIpc({ mito, indice, total }: TarjetaProps) {
         }
       />
 
-      <h3>{`La desviación de ${String(v.anio)}`}</h3>
+      <h3>Desde qué año se cuenta</h3>
       <p>
-        En {v.anio} las pensiones subieron un {puntosAPorcentaje(v.inicial.value as number)} y el
-        IPC medio de referencia, un {puntosAPorcentaje(Number(v.compensado.valor))}. La diferencia
-        se abonó en un pago único antes de abril del año siguiente y quedó incorporada a la pensión,
-        así que la actualización de {v.consolidacion.periodo} se aplicó sobre el importe ya
-        corregido.
+        En {d.partidas.incremento.periodo} las pensiones de hasta {umbral} al mes subieron un{' '}
+        {puntosAPorcentaje(Number(d.partidas.incremento.valor), 0)} y el resto, un{' '}
+        {puntosAPorcentaje(
+          valorEn(d.revalorizacion.puntos, Number(d.partidas.incremento.periodo)) ?? Number.NaN,
+          0,
+        )}
+        .
       </p>
       <TablaConFuente
-        titulo={`Cómo se compensó la desviación del IPC de ${String(v.anio)}`}
+        titulo={`Diferencia entre la revalorización acumulada y los precios hasta ${String(b.hasta)}, según el año de partida`}
         columnas={[
+          { clave: 'desde', titulo: 'Desde' },
+          columnaPartida('general', 'General'),
+          columnaPartida('generalDesfase', 'General, con retraso'),
+          columnaPartida('bajas', `Hasta ${umbral}`),
+          columnaPartida('bajasDesfase', `Hasta ${umbral}, con retraso`),
+        ]}
+        filas={filasPartida}
+        fuentes={[
+          d.revalorizacion.datos.at(-1),
+          d.partidas.incremento.dato,
+          d.indicePrecios,
+        ].flatMap((x) => (x === undefined ? [] : [x]))}
+        pie="Un porcentaje negativo indica que la pensión queda por debajo de los precios. «Con retraso» compara cada subida con los precios del año anterior."
+      />
+
+      <h3>{`Las desviaciones de ${String(primera.anio)} y ${String(segunda.anio)}`}</h3>
+      <p>
+        En esos dos años la subida de enero quedó por debajo del IPC medio. La diferencia se abonó
+        en un pago único antes de abril del año siguiente y quedó incorporada a la pensión, así que
+        la subida siguiente se aplicó sobre el importe ya corregido.
+      </p>
+      <TablaConFuente
+        titulo={`Subida inicial y subida que queda en la pensión en ${String(primera.anio)} y ${String(segunda.anio)}`}
+        columnas={[
+          { clave: 'anio', titulo: 'Año' },
           { clave: 'concepto', titulo: 'Concepto' },
-          { clave: 'valor', titulo: 'Porcentaje', tipo: 'porcentaje', decimales: 1 },
+          { clave: 'valor', titulo: 'Porcentaje', tipo: 'porcentaje', decimales: 2 },
           { clave: 'norma', titulo: 'Norma y artículo' },
         ]}
         filas={filasDesviacion}
-        fuentes={[v.inicial, v.ley.dato, v.compensado.dato]}
+        fuentes={[
+          primera.inicial,
+          primera.adicional.dato,
+          primera.compensado.dato,
+          segunda.inicial,
+          segunda.ley.dato,
+          segunda.compensado.dato,
+        ]}
       />
 
       <h3>Año a año</h3>
       <TablaConFuente
-        titulo="Revalorización aplicada y variación del IPC, año a año"
+        titulo="Revalorización general y variación del IPC, año a año"
         columnas={columnas}
         filas={filas}
         fuentes={[d.ipcMedia.datos[0], d.ipcDiciembre.datos[0]].flatMap((x) =>
