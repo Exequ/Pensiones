@@ -199,15 +199,18 @@ test.describe('página «Otros sistemas»', () => {
     await esperarPagina(page);
     await page.waitForLoadState('networkidle');
     for (const pestana of await page.getByRole('tab').all()) {
-      await pestana.click();
+      await abrirPestana(page, pestana);
       await abrirTablas(page);
+      // Lo de las pestañas cerradas no se ve ni recibe el foco; se comprueba al abrir la suya.
       const resultado = await new AxeBuilder({ page })
+        .exclude('.pestana-panel[hidden]')
         .withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa'])
         .analyze();
       expect(
         resultado.violations.map(
           (v) => `${v.id}: ${v.help} → ${v.nodes.map((n) => n.target.join(' ')).join(', ')}`,
         ),
+        (await pestana.textContent()) ?? '',
       ).toEqual([]);
     }
   });
