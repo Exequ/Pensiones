@@ -4,6 +4,8 @@ import { readFileSync } from 'node:fs';
 import path from 'node:path';
 import {
   abrirIndice,
+  abrirPlegables,
+  barraIndice,
   esperarPagina,
   url,
   vigilar,
@@ -32,7 +34,17 @@ async function abrirPagina(page: Page): Promise<void> {
   await expect(page.locator('section.mito')).toHaveCount(MITOS.length);
 }
 
+/** Abre una afirmación con su botón, como hace quien la lee (fase UX8a). */
+async function abrirAfirmacion(page: Page, id: string): Promise<void> {
+  const boton = page.locator(`#${id}-titulo > button`);
+  await boton.click();
+  await expect(boton).toHaveAttribute('aria-expanded', 'true');
+}
+
+/** Abre todas las afirmaciones, sus desplegables y las tablas de los gráficos. */
 async function abrirTablas(page: Page): Promise<void> {
+  await abrirPlegables(page);
+  await expect(page.locator('.mito-boton[aria-expanded="false"]')).toHaveCount(0);
   await abrirDesplegablesYTablas(page);
 }
 
@@ -60,15 +72,96 @@ test.describe('página «Mitos y realidades»', () => {
     await expect(page.getByRole('heading', { level: 1, name: 'Mitos y realidades' })).toBeVisible();
     const ids = await page.locator('section.mito').evaluateAll((n) => n.map((e) => e.id));
     expect(ids).toEqual(MITOS.map((m) => m.id));
+    await abrirAfirmacion(page, MITOS[0]!.id);
     await expect(page.locator('section.mito figure.grafico').first()).toBeVisible();
     expect(registro.errores, 'errores de consola').toEqual([]);
     expect(registro.externas, 'peticiones a dominios externos').toEqual([]);
+  });
+
+  test('las afirmaciones se ven cerradas, con su respuesta corta, y se abren y cierran con el teclado y al pulsar en la fila', async ({
+    page,
+  }) => {
+    await abrirPagina(page);
+    const botones = page.locator('.mito-boton');
+    await expect(botones).toHaveCount(MITOS.length);
+    await expect(page.locator('.mito-respuesta:visible')).toHaveCount(MITOS.length);
+    await expect(page.locator('.mito-boton[aria-expanded="true"]')).toHaveCount(0);
+    await expect(page.locator('section.mito figure.grafico:visible')).toHaveCount(0);
+    const boton = botones.first();
+    const panel = page.locator(`#${MITOS[0]!.id}-explicacion`);
+    await expect(panel).toHaveAttribute('hidden', 'until-found');
+    await boton.focus();
+    await page.keyboard.press('Enter');
+    await expect(boton).toHaveAttribute('aria-expanded', 'true');
+    await expect(panel.locator('.mito-resumen')).toBeVisible();
+    await page.keyboard.press('Space');
+    await expect(boton).toHaveAttribute('aria-expanded', 'false');
+    await expect(panel.locator('.mito-resumen')).toBeHidden();
+    // La respuesta corta también se pulsa: toda la fila abre la explicación.
+    const respuesta = page.locator('.mito-respuesta').nth(1);
+    await respuesta.evaluate((e) => {
+      e.scrollIntoView({ block: 'center', behavior: 'instant' });
+    });
+    const caja = (await respuesta.boundingBox())!;
+    await page.mouse.click(caja.x + 20, caja.y + caja.height / 2);
+    await expect(botones.nth(1)).toHaveAttribute('aria-expanded', 'true');
+    // El encabezado se encuentra como tal y su botón anuncia nombre y estado.
+    await expect(
+      page
+        .getByRole('heading', { level: 2, name: MITOS[1]!.enunciado })
+        .getByRole('button', { expanded: true }),
+    ).toBeVisible();
+  });
+
+  test('la etiqueta «Pendiente de revisión» se ve con la afirmación cerrada y se abre sola', async ({
+    page,
+  }) => {
+    await abrirPagina(page);
+    const tarjeta = page.locator('#mayores-en-pobreza');
+    const etiqueta = tarjeta.locator('.mito-revision');
+    await etiqueta.locator(':scope > summary').click();
+    await expect(etiqueta).toHaveAttribute('open', '');
+    await expect(etiqueta.locator('details')).toBeVisible();
+    await expect(tarjeta.locator('.mito-boton')).toHaveAttribute('aria-expanded', 'false');
+  });
+
+  test('un enlace a otra afirmación la abre y lleva a ella', async ({ page }) => {
+    await abrirPagina(page);
+    await abrirAfirmacion(page, 'sin-nacimientos-no-hay-pensiones');
+    await page.getByRole('link', { name: 'afirmación sobre la sostenibilidad' }).click();
+    const titulo = page.locator('#pensiones-publicas-insostenibles-titulo');
+    await expect(titulo).toBeFocused();
+    await expect(titulo).toBeInViewport();
+    await expect(titulo.locator('button')).toHaveAttribute('aria-expanded', 'true');
+  });
+
+  test('«Abrir todos los desplegables» abre las afirmaciones con sus gráficos al ancho de la columna, y las cierra', async ({
+    page,
+  }) => {
+    await abrirPagina(page);
+    await page.getByRole('button', { name: 'Abrir todos los desplegables' }).click();
+    await expect(page.locator('.mito-boton[aria-expanded="true"]')).toHaveCount(MITOS.length);
+    const anchos = await page
+      .locator('section.mito .grafico-lienzo')
+      .evaluateAll((n) =>
+        n.map((l) => [
+          Math.floor(l.getBoundingClientRect().width),
+          Number(l.querySelector('svg[role="img"]')?.getAttribute('width')),
+        ]),
+      );
+    expect(anchos.length).toBeGreaterThan(12);
+    for (const [caja, dibujo] of anchos) expect(dibujo).toBe(caja);
+    await page.getByRole('button', { name: 'Cerrar todos los desplegables' }).click();
+    await expect(page.locator('.mito-boton[aria-expanded="true"]')).toHaveCount(0);
   });
 
   test('el índice se recorre con el teclado y mueve el foco al encabezado de la afirmación', async ({
     page,
   }) => {
     await abrirPagina(page);
+    // En ordenador, la lista de la página hace de índice y la barra sale al bajar (fase UX8a).
+    await page.locator(`#${MITOS.at(-1)!.id}`).scrollIntoViewIfNeeded();
+    await expect(barraIndice(page, 'Afirmaciones')).toBeVisible();
     const indice = await abrirIndice(page, 'Afirmaciones');
     const enlaces = indice.getByRole('link');
     await expect(enlaces).toHaveCount(MITOS.length);
@@ -81,6 +174,10 @@ test.describe('página «Mitos y realidades»', () => {
     }
     await page.keyboard.press('Enter');
     await expect(page.locator(`#${MITOS[3]!.id}-titulo`)).toBeFocused();
+    await expect(page.locator(`#${MITOS[3]!.id}-titulo > button`)).toHaveAttribute(
+      'aria-expanded',
+      'true',
+    );
     // La ruta no cambia (HashRouter): sigue siendo la página de la sección.
     await expect(page).toHaveURL(/#\/mitos-y-realidades$/);
     await expect(page.getByRole('heading', { level: 1, name: 'Mitos y realidades' })).toBeVisible();
@@ -88,6 +185,7 @@ test.describe('página «Mitos y realidades»', () => {
 
   test('los enlaces a otras páginas llevan a la sección indicada', async ({ page }) => {
     await abrirPagina(page);
+    await abrirAfirmacion(page, MITOS[0]!.id);
     const enlace = page.locator(`#${MITOS[0]!.id} .mito-enlaces a`).first();
     const destino = await enlace.getAttribute('href');
     expect(destino).toMatch(/^#\/[a-z-]+$/);
@@ -98,6 +196,7 @@ test.describe('página «Mitos y realidades»', () => {
 
   test('la tarjeta del IPC da la diferencia año a año, sin acumulado', async ({ page }) => {
     await abrirPagina(page);
+    await abrirAfirmacion(page, 'pensiones-siempre-con-el-ipc');
     const tarjeta = page.locator('#pensiones-siempre-con-el-ipc');
     await expect(tarjeta).toContainText('no el acumulado');
     await expect(tarjeta.locator('figure.grafico')).toHaveCount(1);
@@ -108,6 +207,7 @@ test.describe('página «Mitos y realidades»', () => {
     page,
   }) => {
     await abrirPagina(page);
+    await abrirAfirmacion(page, 'jubilados-cobran-mas-de-lo-cotizado');
     const tarjeta = page.locator('#jubilados-cobran-mas-de-lo-cotizado');
     await expect(tarjeta.locator('figure.grafico')).toHaveCount(0);
     await expect(tarjeta.locator('.como-leerlo').first()).toBeVisible();
@@ -116,7 +216,7 @@ test.describe('página «Mitos y realidades»', () => {
 
   test('la hucha destaca su frase en negrita, visible y accesible', async ({ page }) => {
     await abrirPagina(page);
-    const fuerte = page.locator('#hucha-vaciada .mito-resumen strong');
+    const fuerte = page.locator('#hucha-vaciada .mito-respuesta strong.mito-enfasis');
     await expect(fuerte).toHaveCount(1);
     await expect(fuerte).toBeVisible();
     await expect(fuerte).toContainText('meses de gasto en pensiones contributivas');
@@ -126,13 +226,14 @@ test.describe('página «Mitos y realidades»', () => {
       parrafo: Number(getComputedStyle(e.parentElement ?? e).fontWeight),
     }));
     expect(pesos.fuerte).toBeGreaterThan(pesos.parrafo);
-    expect(await axe(page, '#hucha-vaciada .mito-resumen')).toEqual([]);
+    expect(await axe(page, '#hucha-vaciada .mito-cabecera')).toEqual([]);
   });
 
   test('hucha: «cotización» va en negrita y subrayada y abre el recuadro con la pregunta del usuario', async ({
     page,
   }) => {
     await abrirPagina(page);
+    await abrirAfirmacion(page, 'hucha-vaciada');
     const boton = page.locator('#hucha-vaciada .mito-resumen button.palabra-nota-boton');
     await expect(boton).toHaveCount(1);
     await expect(boton).toHaveText('cotización');
@@ -176,6 +277,7 @@ test.describe('página «Mitos y realidades»', () => {
     page,
   }) => {
     await abrirPagina(page);
+    await abrirAfirmacion(page, 'hucha-vaciada');
     const enlace = page.locator('#hucha-vaciada .mito-resumen a').filter({ hasText: 'La hucha' });
     await expect(enlace).toHaveCount(1);
     await enlace.click();
@@ -190,6 +292,7 @@ test.describe('página «Mitos y realidades»', () => {
     page,
   }) => {
     await abrirPagina(page);
+    await abrirAfirmacion(page, 'menos-cotizantes-por-pensionista');
     const plegable = page.locator('#menos-cotizantes-por-pensionista .mito-resumen details');
     await expect(plegable).toHaveCount(1);
     await expect(plegable).not.toHaveAttribute('open', '');
@@ -211,6 +314,7 @@ test.describe('página «Mitos y realidades»', () => {
     page,
   }) => {
     await abrirPagina(page);
+    await abrirAfirmacion(page, 'sistema-en-deficit');
     const tarjeta = page.locator('#sistema-en-deficit');
     const resumen = tarjeta.locator('.mito-resumen');
     await expect(resumen).toContainText('brecha contributiva');

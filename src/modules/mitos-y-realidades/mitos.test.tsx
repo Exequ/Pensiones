@@ -3,10 +3,11 @@
  * cálculos que se muestran. La neutralidad y la ausencia de cifras escritas a mano se comprueban en
  * `neutralidad.test.tsx` y en `scripts/mitos-fase.test.ts`.
  */
-import { render, screen, within } from '@testing-library/react';
+import { act, render, screen, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { MemoryRouter } from 'react-router-dom';
 import { describe, expect, it } from 'vitest';
+import { irAEncabezado } from '../../components/anclas';
 import { buscarSeccion } from '../secciones';
 import { definicionPorId } from '../../contenido/definiciones';
 import { catalogo, datosMitos } from './datos-mitos';
@@ -28,6 +29,12 @@ function pintar() {
     </MemoryRouter>,
   );
 }
+
+/** Conclusión entera de una tarjeta: la respuesta corta y lo que sigue al abrirla (fase UX8a). */
+const conclusion = (t: Element | null | undefined): string =>
+  [...(t?.querySelectorAll('.mito-respuesta, .mito-resumen') ?? [])]
+    .map((x) => x.textContent)
+    .join(' ');
 
 const tarjetas = (c: HTMLElement) => [...c.querySelectorAll<HTMLElement>('section.mito')];
 
@@ -79,6 +86,60 @@ describe('página «Mitos y realidades»', () => {
     });
   });
 
+  it('cada afirmación se ve con su respuesta corta y la explicación, plegada, se abre con su botón', async () => {
+    const usuario = userEvent.setup();
+    const { container } = pintar();
+    for (const t of tarjetas(container)) {
+      const boton = t.querySelector<HTMLButtonElement>('h2 > button')!;
+      const panel = document.getElementById(boton.getAttribute('aria-controls') ?? '')!;
+      const respuesta = document.getElementById(boton.getAttribute('aria-describedby') ?? '')!;
+      // Frases enteras, fuera del panel.
+      expect(respuesta.textContent.trim(), t.id).toMatch(/^\p{Lu}.*\S\.$/u);
+      expect(panel.contains(respuesta), t.id).toBe(false);
+      expect(boton.getAttribute('aria-expanded'), t.id).toBe('false');
+      expect(panel.getAttribute('hidden'), t.id).toBe('until-found');
+      expect(panel.querySelector('.mito-detalle'), t.id).not.toBeNull();
+      // Lo que sigue no repite la respuesta corta.
+      const resto = panel.querySelector('.mito-resumen')?.textContent ?? '';
+      expect(resto.includes(respuesta.textContent.trim()), t.id).toBe(false);
+    }
+    const primera = tarjetas(container)[0]!;
+    const boton = primera.querySelector<HTMLButtonElement>('h2 > button')!;
+    await usuario.click(boton);
+    expect(boton.getAttribute('aria-expanded')).toBe('true');
+    expect(primera.querySelector('.mito-panel')?.hasAttribute('hidden')).toBe(false);
+    await usuario.click(boton);
+    expect(primera.querySelector('.mito-panel')?.getAttribute('hidden')).toBe('until-found');
+  });
+
+  it('un enlace a algo de dentro de una explicación la abre, y la búsqueda del navegador también', () => {
+    const { container } = pintar();
+    const [primera, segunda] = tarjetas(container);
+    const dentro = primera!.querySelector('.mito-panel h3')!;
+    dentro.id = 'destino-de-prueba';
+    act(() => {
+      irAEncabezado('destino-de-prueba');
+    });
+    expect(document.activeElement).toBe(dentro);
+    expect(primera!.querySelector('h2 > button')?.getAttribute('aria-expanded')).toBe('true');
+    act(() => {
+      segunda!.querySelector('.mito-panel')!.dispatchEvent(new Event('beforematch'));
+    });
+    expect(segunda!.querySelector('h2 > button')?.getAttribute('aria-expanded')).toBe('true');
+  });
+
+  it('los subtítulos de «Definiciones y límites» dicen qué hay debajo', () => {
+    const { container } = pintar();
+    const subtitulos = [...container.querySelectorAll('.mito-detalle .plegable-subtitulo')].map(
+      (h) => h.textContent,
+    );
+    expect(subtitulos).not.toContain('Más detalle');
+    expect(subtitulos).not.toContain('');
+    for (const s of ['El Fondo, en meses de gasto', 'Otras medidas del déficit'])
+      expect(subtitulos).toContain(s);
+    expect(subtitulos.filter((s) => s === 'Confianza del modelo')).toHaveLength(2);
+  });
+
   it('cada gráfico lleva imagen con nombre, tabla alternativa y fuente', () => {
     const { container } = pintar();
     const figuras = [...container.querySelectorAll('figure.grafico')];
@@ -103,7 +164,11 @@ describe('página «Mitos y realidades»', () => {
     // jsdom no implementa scrollIntoView.
     Element.prototype.scrollIntoView = () => undefined;
     await usuario.click(enlaces[3]!);
-    expect(container.ownerDocument.activeElement?.id).toBe(`${mitos[3]!.id}-titulo`);
+    const titulo = container.ownerDocument.activeElement;
+    expect(titulo?.id).toBe(`${mitos[3]!.id}-titulo`);
+    // Y abre la afirmación (fase UX8a); las demás siguen cerradas.
+    expect(titulo?.querySelector('button')?.getAttribute('aria-expanded')).toBe('true');
+    expect(container.querySelectorAll('.mito-boton[aria-expanded="true"]')).toHaveLength(1);
   });
 
   it('los enlaces a otras páginas apuntan a rutas de secciones existentes', () => {
@@ -181,7 +246,7 @@ describe('cuerpos diferidos (fase R11)', () => {
     expect(texto).not.toMatch(/esta web no la adopta|no son datos oficiales/);
     // La conclusión, atribuida una vez con «Según…», está en la tarjeta (fase RV).
     const tarjeta = pintar().container.querySelector('#mas-cotizantes-sistema-mas-sano');
-    expect(tarjeta?.querySelector('.mito-resumen')?.textContent).toMatch(
+    expect(tarjeta?.querySelector('.mito-respuesta')?.textContent).toMatch(
       /^No necesariamente\. Según el balance actuarial de un grupo de autores académicos \(Garvey/,
     );
     expect(container.querySelectorAll('table').length).toBeGreaterThan(0);
@@ -242,7 +307,7 @@ describe('cálculos que muestra la página', () => {
   it('la tarjeta de «cobran más de lo cotizado» concluye con las cifras de M7 y de Devesa et al. y enlaza la página del cálculo', () => {
     const { container } = pintar();
     const t = container.querySelector('#jubilados-cobran-mas-de-lo-cotizado');
-    const resumen = t?.querySelector('.mito-resumen')?.textContent ?? '';
+    const resumen = conclusion(t);
     const d = datosJubilados();
     const dos = (v: number) => formatearNumero(v, { decimales: 2 });
     expect(resumen).toMatch(/^En promedio, sí\./);

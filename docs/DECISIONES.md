@@ -2324,3 +2324,16 @@ encargo: se mantienen el titular y la entradilla de la portada, «dinero no coti
 - **Rótulos en móvil.** Cada rótulo va abajo si no pasa una línea; si no, arriba; si tampoco, en una franja reservada entre los nombres de las series y el trazado. Vale para todos los anchos. De paso se corrigen las marcas del eje que se salían en los gráficos cuyos datos empiezan después de la primera categoría.
 - **Prueba de foco (`accesibilidad-ax1`).** Una tabla más alta que la ventana no cabe entera y el navegador la centra: la prueba mira la parte que queda bajo la barra. Los demás controles deben verse enteros desde arriba, como antes.
 - **Enlaces a un apartado.** Tras el desplazamiento, la página se recoloca cada vez que cambia de alto durante tres segundos, y deja de hacerlo si el lector se mueve. Antes se recolocaba una sola vez y, si los gráficos de encima llegaban después, el título se quedaba fuera de la pantalla (también pasaba antes de esta fase).
+
+## Fase UX8a (23-12-2026): «Mitos y realidades», la respuesta primero (H1 de `docs/propuestas-interfaz/`)
+
+- **Alcance.** Solo la página «Mitos y realidades». No cambian datos, cálculos, títulos ni conclusiones: el texto de cada tarjeta es el mismo, frase por frase, y solo se parte en dos.
+- **Respuesta corta.** Son las primeras frases de la conclusión que ya tenía la tarjeta, enteras y en su orden, hasta que responden con su dato y su matiz. No se resume ni se recorta ninguna frase. No se copian las respuestas de la maqueta, que en dos tarjetas ponían como respuesta una cifra que la tarjeta no destaca.
+- **Dos sin «sí» ni «no».** La de la sostenibilidad y la de la tasa de reposición empiezan por el dato, porque la tarjeta no da un sí ni un no. Van sin palabras destacadas.
+- **Sin repetir.** Al abrir la afirmación, la conclusión sigue donde acaba la respuesta corta, que continúa a la vista.
+- **Acordeón y no `<details>`.** El mismo patrón que «Fuentes»: un botón dentro del `<h2>` y un panel con `hidden="until-found"`. Los encabezados siguen sirviendo para moverse con un lector de pantalla, y la búsqueda del navegador encuentra lo plegado y lo abre. En papel salen todas las explicaciones.
+- **Enlaces.** Los del índice, los de la portada y los de otra afirmación la abren, y también un enlace a algo de dentro. La dirección no cambia, como en el resto de la web.
+- **Índice.** La línea de paradas repetía las catorce afirmaciones justo encima de la lista. En esta página no se ve; queda la barra fija con el botón «Índice». Se hace en `Mitos.css`, sin tocar el componente común.
+- **Etiqueta «Pendiente de revisión».** Sigue a la vista con la afirmación cerrada, bajo la respuesta corta.
+- **«Más detalle».** El subtítulo de «Definiciones y límites» dice qué hay debajo: «El Fondo, en meses de gasto», «Otras medidas del déficit» y, en dos tarjetas, «Confianza del modelo».
+- **Pruebas de otras páginas.** Cuatro especificaciones comunes recorrían «Mitos» con todo abierto (`plegables-rt`, `accesibilidad-r17b`, `cobrado-r13` y `descargas-5a4`): ahora abren antes la afirmación. No se quita ninguna comprobación.
