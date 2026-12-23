@@ -108,3 +108,21 @@
 .plegable-contenido li + li {
   margin-top: var(--espacio-2);
 }
+
+/* Apartado entero en una fila (`CollapsibleSection`, fase UX10): el encabezado es el título que se pulsa. */
+.plegable-seccion + .plegable-seccion > .plegable {
+  border-top: 0;
+}
+
+.plegable-apartado > .plegable-titulo {
+  min-height: 3.5rem;
+}
+
+.plegable-apartado > .plegable-titulo > h2 {
+  margin: 0;
+  font-size: var(--texto-destacado);
+}
+
+.plegable-apartado-contenido {
+  padding-block: var(--espacio-4) var(--espacio-7);
+}

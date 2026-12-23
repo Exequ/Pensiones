@@ -4,7 +4,7 @@
  * ruta ni el query del hash (enlaces compartibles con `v=1`, `p=…`).
  */
 
-import { reponiendoPosicion } from './posicion';
+import { reponiendoPosicion } from './posicion.ts';
 
 /** Encabezado de destino de un apartado: el `<h2>` (o `<h3>`) con `id` y `tabIndex={-1}`. */
 export interface EntradaIndice {

@@ -170,7 +170,7 @@ const elegidos = (c: HTMLElement) =>
   [...c.querySelectorAll('[role="tab"][aria-selected="true"]')].map((t) => t.id);
 
 describe('línea del tiempo', () => {
-  it('tiene un punto por norma, en orden, con nombre y fecha, y entra en la primera', () => {
+  it('tiene un punto por norma, en orden, con nombre y fecha, y entra en la más reciente', () => {
     const { container } = pintar();
     const puntos = [...container.querySelectorAll('[role="tablist"] [role="tab"]')];
     const vistas = reformas();
@@ -180,9 +180,9 @@ describe('línea del tiempo', () => {
     for (const [i, p] of puntos.entries()) {
       const panel = document.getElementById(p.getAttribute('aria-controls') ?? '');
       expect(panel?.querySelector('article')?.id, vistas[i]?.id).toBe(`ref-${vistas[i]?.id ?? ''}`);
-      expect(p.getAttribute('tabindex')).toBe(i === 0 ? '0' : '-1');
+      expect(p.getAttribute('tabindex')).toBe(i === vistas.length - 1 ? '0' : '-1');
     }
-    expect(elegidos(container)).toEqual([`ref-norma-pestana-${vistas[0]?.id ?? ''}`]);
+    expect(elegidos(container)).toEqual([`ref-norma-pestana-${vistas.at(-1)?.id ?? ''}`]);
   });
 
   it('las flechas, Inicio y Fin eligen la norma y le llevan el foco', async () => {

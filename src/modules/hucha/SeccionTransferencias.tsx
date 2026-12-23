@@ -17,7 +17,7 @@ import { anioDeId, periodoDeId } from './rango';
 import { SelectorAnioInicio } from './SelectorAnioInicio';
 import { etiquetaTramo } from './tramos';
 import { APARTADOS } from './apartados';
-import { Collapsible } from '../../components/Collapsible';
+import { Collapsible, CollapsibleSection } from '../../components/Collapsible';
 
 /** «a. Transferencias del Estado a la Seguridad Social»: flujo anual, trimestral y acumulado. */
 export function SeccionTransferencias() {
@@ -165,10 +165,7 @@ export function SeccionTransferencias() {
   const filasFuente = datosFilasHucha();
 
   return (
-    <section className="seccion prosa" aria-labelledby={APARTADOS.transferencias.destino}>
-      <h2 id={APARTADOS.transferencias.destino} tabIndex={-1}>
-        {APARTADOS.transferencias.titulo}
-      </h2>
+    <CollapsibleSection apartado={APARTADOS.transferencias}>
       <p>
         La cifra que se usa aquí son los derechos reconocidos netos de transferencias corrientes
         cuyo origen es el Estado y sus organismos autónomos.
@@ -429,6 +426,6 @@ export function SeccionTransferencias() {
           transferencias de capital por origen.
         </p>
       </div>
-    </section>
+    </CollapsibleSection>
   );
 }

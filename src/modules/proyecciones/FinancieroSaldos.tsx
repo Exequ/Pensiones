@@ -11,7 +11,7 @@ import { valorEn } from '../../engine/series-historicas';
 import { decimal2 } from '../historico/formatos';
 import type { DatosFinanciero } from './datos-financiero';
 import { GraficoProyeccion } from './GraficoProyeccion';
-import { PARTES_FINANCIERO } from './apartados';
+import { APARTADOS, PARTES_FINANCIERO } from './apartados';
 import { MODELO } from './ids-datos';
 import { COL4 } from './ids-financiero';
 import {
@@ -122,7 +122,8 @@ export function FinancieroSaldos({ d }: { d: DatosFinanciero }) {
         Las cotizaciones del modelo son las del último año observado escaladas con la masa de bases
         de cotización de {MODELO.m2}, más el Mecanismo de Equidad Intergeneracional (MEI) con su
         tipo legal. En la salida, el MEI forma parte de las cotizaciones: se dibuja aparte solo para
-        ver su peso. El gasto es el del gráfico anterior. Todo en euros corrientes.
+        ver su peso. El gasto es el de la pestaña «{APARTADOS.financiero.titulo}». Todo en euros
+        corrientes.
       </TextoDividido>
       <GraficoProyeccion
         titulo={tituloConEscenario(

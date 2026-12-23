@@ -6,10 +6,7 @@ import type { OpcionPestana } from '../../components/Tabs';
  * «En esta página». Sin cifras.
  */
 export const APARTADOS = {
-  comparar: {
-    destino: 'comparar',
-    titulo: 'Qué países se comparan y por qué no son directamente comparables',
-  },
+  comparar: { destino: 'comparar', titulo: 'Países que se comparan' },
   gasto: { destino: 'gasto', titulo: 'Gasto en pensiones sobre el PIB según cada fuente' },
   perimetro: { destino: 'perimetro', titulo: 'Qué incluye cada medida del gasto' },
   brecha: {

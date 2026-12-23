@@ -25,13 +25,7 @@ import poblacionJson from '../../../data/demografia/poblacion-edad-sexo.json';
 import proyeccionesIneJson from '../../../data/demografia/proyecciones-poblacion.json';
 import numeroPensionesJson from '../../../data/sistema/pensiones-vigor-numero.json';
 import relacionJson from '../../../data/sistema/relacion-afiliados-pensiones.json';
-import {
-  ArchivoProyeccion,
-  Dato,
-  type ArchivoProyeccion as ArchivoProyeccionTipo,
-  type ArchivoTabla,
-  type Dato as DatoTipo,
-} from '../../engine/esquema-datos';
+import { Dato, type ArchivoTabla, type Dato as DatoTipo } from '../../engine/esquema-datos';
 import { serieAEurosConstantes, serieIPCDesdeArchivo } from '../../engine/euros-constantes';
 import { filasCsv, numeroCsv, type PuntoAnual } from '../../engine/series-historicas';
 import { CLASES_PENSION, type ClasePension } from '../../engine/sistema-historico';
@@ -42,16 +36,10 @@ import {
   validarTabla,
   type SerieCargada,
 } from '../historico/cargar';
+import { cargarProyeccion, type TablaModelo } from './cargar-proyeccion';
 import { FICHEROS_PROYECCIONES } from './ficheros';
 
-export type FilaModelo = Readonly<Record<string, string | number>>;
-
-/** Una salida de modelo ya validada: el fichero, sus filas por columna y el `Dato` para `SourceLine`. */
-export interface TablaModelo {
-  readonly archivo: ArchivoProyeccionTipo;
-  readonly filas: readonly FilaModelo[];
-  readonly dato: DatoTipo;
-}
+export { cargarProyeccion, type FilaModelo, type TablaModelo } from './cargar-proyeccion';
 
 /** Observado derivado de una agregación de /data, con el `Dato` que lo rotula como «derivado». */
 export interface ObservadoDerivado {
@@ -101,34 +89,6 @@ function conNaturaleza(dato: DatoTipo, naturaleza: DatoTipo['naturaleza']): Dato
 /** Serie de /data cuya naturaleza es la de una proyección publicada (Ageing Report, INE). */
 function serieProyeccionPublicada(s: SerieCargada): SerieCargada {
   return { ...s, dato: conNaturaleza(s.dato, 'proyeccion-publicada') };
-}
-
-function periodoInicial(filas: readonly FilaModelo[]): string {
-  const anios = filas.map((f) => f['anio']).filter((a): a is number => typeof a === 'number');
-  return String(Math.min(...anios));
-}
-
-/** Convierte un fichero de /data/proyecciones en sus filas por columna y su `Dato`. */
-export function cargarProyeccion(json: unknown): TablaModelo {
-  const archivo = ArchivoProyeccion.parse(json);
-  const filas = archivo.filas.map((fila) => {
-    const registro: Record<string, string | number> = {};
-    archivo.columnas.forEach((columna, j) => {
-      registro[columna.id] = fila[j] as string | number;
-    });
-    return registro;
-  });
-  const dato = Dato.parse({
-    value: filas.length,
-    unit: 'filas de la tabla',
-    period: periodoInicial(filas),
-    source: archivo.source,
-    fetchedAt: archivo.fetchedAt,
-    confidence: archivo.confidence,
-    naturaleza: archivo.naturaleza,
-    notes: `Salida del modelo ${archivo.modelo.id.toUpperCase()}, ejecutada el ${archivo.origen.ejecutadoEl}; escenario: ${archivo.escenario.literal}.`,
-  });
-  return { archivo, filas, dato };
 }
 
 /** `Dato` de una agregación propia de una tabla de /data: naturaleza «derivado» y el cálculo en la nota. */

@@ -135,7 +135,7 @@ describe('página «Otros sistemas»', () => {
       expect(filas(figura(container, 'según la OCDE, ')).length).toBe(1);
       expect(filas(figura(container, 'Tasa de reposición bruta teórica')).length).toBe(1);
       expect(container.querySelectorAll('.sistemas-pais').length).toBe(1);
-      // Al quedar un solo país, su casilla no se puede desmarcar.
+      // España está siempre: su casilla no se puede desmarcar.
       expect(screen.getByRole('checkbox', { name: 'España' })).toBeDisabled();
     });
 

@@ -234,9 +234,14 @@
 }
 
 .hucha-dibujo-extremos {
+  max-width: none;
   display: flex;
   justify-content: space-between;
   margin: 0;
   font-variant-numeric: tabular-nums;
   color: var(--color-apagado);
+}
+
+.hucha-apartados {
+  margin-top: var(--espacio-parte);
 }

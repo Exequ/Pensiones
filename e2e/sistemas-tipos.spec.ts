@@ -96,6 +96,7 @@ test.describe('página «Otros sistemas»', () => {
       'Polonia',
     );
 
+    await page.locator('summary', { hasText: 'Elegir países' }).click();
     await page.getByRole('checkbox', { name: 'Polonia' }).check();
     await expect(page.locator(`${BARRAS_REPOSICION_BRUTA} svg[role="img"]`)).toContainText(
       'Polonia',
@@ -104,6 +105,8 @@ test.describe('página «Otros sistemas»', () => {
       },
     );
     expect(await filasDeTabla(page, BARRAS_REPOSICION_BRUTA)).toBe(antes + 1);
+    // La selección va en la dirección (fase UX10, H5): sigue al recargar y en un enlace compartido.
+    await expect(page).toHaveURL(/paises=[A-Z.0-9_]*POL/);
     // La ficha de cada país está en la pestaña de organización; el selector es común.
     await page.getByRole('tab', { name: 'Cómo se organizan los sistemas' }).click();
     await expect(page.getByRole('heading', { level: 3, name: 'Polonia' })).toBeVisible();
@@ -167,6 +170,7 @@ test.describe('página «Otros sistemas»', () => {
     await page.goto(url('/otros-sistemas'));
     await esperarPagina(page);
     await page.waitForLoadState('networkidle');
+    await page.locator('summary', { hasText: 'Elegir países' }).click();
     for (const pestana of await page.getByRole('tab').all()) {
       const panel = await abrirPestana(page, pestana);
       await abrirTablas(page);

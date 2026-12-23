@@ -1,4 +1,5 @@
 import type { ReactNode } from 'react';
+import type { EntradaIndice } from './anclas';
 import {
   DentroDePlegable,
   TIPOS_PLEGABLE,
@@ -83,5 +84,30 @@ export function Collapsible({ titulo, tipo, contexto, children, id, className }:
         <DentroDePlegable.Provider value>{children}</DentroDePlegable.Provider>
       </div>
     </details>
+  );
+}
+
+/**
+ * Apartado entero de una página en una fila cerrada (fase UX10): el encabezado, con el `id` al que
+ * llevan el índice y los enlaces, es el título que se pulsa. Dentro, los desplegables siguen siéndolo.
+ */
+export function CollapsibleSection({
+  apartado,
+  children,
+}: {
+  readonly apartado: EntradaIndice;
+  readonly children: ReactNode;
+}) {
+  return (
+    <section className="plegable-seccion" aria-labelledby={apartado.destino}>
+      <details className="plegable plegable-apartado" data-plegable="">
+        <summary className="plegable-titulo">
+          <h2 className="plegable-nombre" id={apartado.destino} tabIndex={-1}>
+            {apartado.titulo}
+          </h2>
+        </summary>
+        <div className="plegable-apartado-contenido prosa">{children}</div>
+      </details>
+    </section>
   );
 }

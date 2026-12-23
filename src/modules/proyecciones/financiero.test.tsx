@@ -5,7 +5,7 @@ import { describe, expect, it } from 'vitest';
 import { valoracionesEn } from '../../../scripts/lib/valoraciones.ts';
 import { datosFinanciero } from './datos-financiero';
 import { expectFuente, textoDeFuentes } from '../../test/fuentes';
-import Financiero from './Financiero';
+import { FinancieroCompleto as Financiero } from '../../test/FinancieroCompleto';
 import Pagina from './Pagina';
 import { COL4 } from './ids-financiero';
 import { columnaM4 } from './series-financiero';
@@ -35,7 +35,7 @@ const filasDeTabla = (figura: HTMLElement) =>
     celdas: [...f.querySelectorAll('td')].map((c) => c.textContent),
   }));
 
-describe('pestaña «Gasto y saldos» (M4)', () => {
+describe('pestañas «Gasto» y «Saldos y Fondo» (M4)', () => {
   // La carga diferida en un ejecutor lento (CI) puede tardar más de los cinco segundos por defecto.
   it('se carga bajo demanda dentro de la página «Proyecciones»', async () => {
     render(
@@ -44,11 +44,7 @@ describe('pestaña «Gasto y saldos» (M4)', () => {
       </MemoryRouter>,
     );
     expect(
-      await screen.findByRole(
-        'heading',
-        { name: /^Gasto y saldos$/, hidden: true },
-        { timeout: 40_000 },
-      ),
+      await screen.findByRole('heading', { name: /^Gasto$/, hidden: true }, { timeout: 40_000 }),
     ).toBeInTheDocument();
     // Fase R17b: los encabezados están desde el principio (reserva); el bloque llega después.
     await waitFor(
@@ -60,9 +56,7 @@ describe('pestaña «Gasto y saldos» (M4)', () => {
     expect(
       screen.getByRole('heading', { name: /^Gasto en pensiones contributivas$/, hidden: true }),
     ).toBeInTheDocument();
-    expect(screen.getAllByRole('heading', { name: /^Gasto y saldos$/, hidden: true })).toHaveLength(
-      1,
-    );
+    expect(screen.getAllByRole('heading', { name: /^Gasto$/, hidden: true })).toHaveLength(1);
     // Los bloques anteriores siguen ahí.
     expect(screen.getByRole('heading', { name: /^Cotizantes$/, hidden: true })).toBeInTheDocument();
   }, 60_000);

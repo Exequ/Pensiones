@@ -14,7 +14,7 @@ import { anioDeId, periodoDeId } from './rango';
 import { etiquetaTramo } from './tramos';
 import { APARTADOS } from './apartados';
 import { PrestamosEnLaPractica } from './PrestamosEnLaPractica';
-import { Collapsible } from '../../components/Collapsible';
+import { Collapsible, CollapsibleSection } from '../../components/Collapsible';
 
 /**
  * Nombre de la norma de una línea del anexo, sin los artículos ni las disposiciones (van a «Fuentes»)
@@ -144,10 +144,7 @@ export function SeccionPrestamos() {
   ]);
 
   return (
-    <section className="seccion prosa" aria-labelledby={APARTADOS.prestamos.destino}>
-      <h2 id={APARTADOS.prestamos.destino} tabIndex={-1}>
-        {APARTADOS.prestamos.titulo}
-      </h2>
+    <CollapsibleSection apartado={APARTADOS.prestamos}>
       <PrestamosEnLaPractica />
       <Collapsible titulo="Los préstamos, uno a uno" tipo="explicacion">
         <p>
@@ -316,6 +313,6 @@ export function SeccionPrestamos() {
           </p>
         </ComoLeerlo>
       </div>
-    </section>
+    </CollapsibleSection>
   );
 }

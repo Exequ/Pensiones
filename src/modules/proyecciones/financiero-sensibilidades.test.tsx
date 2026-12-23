@@ -11,7 +11,7 @@ import { valoracionesEn } from '../../../scripts/lib/valoraciones.ts';
 import { formatearNumero } from '../../engine/formato';
 import { textoDeFuentes } from '../../test/fuentes';
 import { datosFinanciero } from './datos-financiero';
-import Financiero from './Financiero';
+import { FinancieroCompleto as Financiero } from '../../test/FinancieroCompleto';
 import { FinancieroSensibilidades } from './FinancieroSensibilidades';
 import { aniosSensibilidades, rotuloPalanca, tablaSensibilidades } from './series-financiero';
 import { textoSinInterpretaciones } from '../../test/interpretaciones';
@@ -222,7 +222,7 @@ describe('selector de año', () => {
     const antes = filasDe(tablaDe(ultimo)).map(celdas);
     const g0 = d.escenarios.find((e) => e.id === 'g0')!;
     await usuario.click(
-      within(screen.getByRole('group', { name: /^Escenario de M4$/ })).getByRole('radio', {
+      within(screen.getAllByRole('group', { name: /^Escenario de M4$/ })[0]!).getByRole('radio', {
         name: g0.etiqueta,
       }),
     );

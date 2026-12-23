@@ -9,7 +9,7 @@ import { DefinicionHucha } from './DefinicionHucha';
 import { ID, ID23 } from './ids-datos';
 import { rangoDeId } from './rango';
 import { APARTADOS } from './apartados';
-import { Collapsible } from '../../components/Collapsible';
+import { Collapsible, CollapsibleSection } from '../../components/Collapsible';
 
 type FilaClasificacion = {
   clasificacion: string;
@@ -159,10 +159,7 @@ export function SeccionOrigen() {
   ].filter((x): x is Dato => x !== undefined);
 
   return (
-    <section className="seccion prosa" aria-labelledby={APARTADOS.origen.destino}>
-      <h2 id={APARTADOS.origen.destino} tabIndex={-1}>
-        {APARTADOS.origen.titulo}
-      </h2>
+    <CollapsibleSection apartado={APARTADOS.origen}>
       <p>
         Tres expresiones aparecen juntas en este debate y designan cosas distintas. Las fuentes las
         clasifican de formas diferentes y a continuación figura lo que dice cada una.
@@ -229,6 +226,6 @@ export function SeccionOrigen() {
         naturaleza no contributiva de {millonesEuros(cifra(ID.tcAportacionesNoContributivas))}, que
         el Tribunal cita aparte de las transferencias de la fila correspondiente.
       </p>
-    </section>
+    </CollapsibleSection>
   );
 }

@@ -24,7 +24,7 @@ import { anioDeId, rangoDeId } from './rango';
 import { SelectorAnioInicio } from './SelectorAnioInicio';
 import { etiquetaTramo } from './tramos';
 import { APARTADOS } from './apartados';
-import { Collapsible } from '../../components/Collapsible';
+import { Collapsible, CollapsibleSection } from '../../components/Collapsible';
 
 interface Anotacion {
   readonly anio: number;
@@ -251,10 +251,7 @@ export function SeccionPosicion() {
   ];
 
   return (
-    <section className="seccion prosa" aria-labelledby={APARTADOS.posicion.destino}>
-      <h2 id={APARTADOS.posicion.destino} tabIndex={-1}>
-        {APARTADOS.posicion.titulo}
-      </h2>
+    <CollapsibleSection apartado={APARTADOS.posicion}>
       <p className="hist-aviso">
         Construcciones ilustrativas, no cifras oficiales. Ninguna es el déficit de la Seguridad
         Social ni una medida de lo que «debe» o «tiene» el sistema.
@@ -540,6 +537,6 @@ export function SeccionPosicion() {
           titulo="Anotaciones de la serie de deuda"
         />
       </div>
-    </section>
+    </CollapsibleSection>
   );
 }

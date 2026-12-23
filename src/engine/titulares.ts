@@ -434,3 +434,8 @@ export function titularAcumulado(b: Balance): Titular {
   if (b.diferencia >= 0 || (b.revalorizacion.at(-1)?.valor ?? 0) <= 100) return undefined;
   return `Entre ${String(b.desde - 1)} y ${String(b.hasta)}, los precios suben un ${variacionEnTexto(b.precios, 1)} y la revalorización acumulada, un ${variacionEnTexto(b.revalorizacion, 1)}`;
 }
+
+/** Lo máximo que cubre el Fondo de Reserva en la proyección, en meses de gasto (fase UX10). */
+export function titularCoberturaDelFondo(maximo: PuntoAnual, segun: string): string {
+  return `El Fondo de Reserva cubre como máximo ${formatearNumero(maximo.valor, { decimales: 1 })} meses de gasto en pensiones, en ${String(maximo.anio)}, según ${segun}`;
+}

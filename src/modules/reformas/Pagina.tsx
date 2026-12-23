@@ -28,7 +28,7 @@ const seccion = buscarSeccion('reformas');
  * Módulo «reformas»: cronología de las normas que han modificado los parámetros de las pensiones
  * contributivas, de las que hay texto o cita literal en /data. Cada norma tiene una ficha con la
  * misma estructura, y se ve una cada vez: la que se elige en la línea del tiempo (`?norma=…`; la
- * primera al entrar). La página describe qué cambió, cuándo y sobre qué parámetro; no valora ninguna
+ * más reciente al entrar). La página describe qué cambió, cuándo y sobre qué parámetro; no valora ninguna
  * norma ni les atribuye efectos.
  */
 export default function Reformas() {
@@ -37,7 +37,8 @@ export default function Reformas() {
   const conTexto = fichas.filter((r) => r.norma.textoDescargado !== undefined).length;
   const conVigor = fichas.filter((r) => r.entradaEnVigor !== null).length;
   const ids = useMemo(() => fichas.map((r) => r.id) as [string, ...string[]], [fichas]);
-  const { pestana: norma, elegir, mostrar } = usePestanaEnUrl(ids, PARAMETRO_NORMA);
+  // Las normas van de la más antigua a la más reciente, que es la de entrada (fase UX10).
+  const { pestana: norma, elegir, mostrar } = usePestanaEnUrl(ids, PARAMETRO_NORMA, ids.at(-1));
   useAnclaPendiente();
 
   // Un enlace compartido con `?norma=…` abre la página en esa ficha. Solo al entrar.

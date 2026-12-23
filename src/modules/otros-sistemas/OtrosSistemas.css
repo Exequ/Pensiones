@@ -57,11 +57,26 @@
   }
 }
 
-.sistemas-selector {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  gap: var(--espacio-3);
-  margin-top: var(--espacio-5);
+/* Los dos desplegables comunes, en una fila: las pestañas se ven al entrar (fase UX10). */
+.sistemas-comun > h2 {
+  font-size: var(--texto-h3);
+}
+
+.sistemas-comun-filas {
+  margin-top: var(--espacio-4);
+}
+
+@media (width >= 960px) {
+  .sistemas-comun-filas {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: start;
+    column-gap: var(--espacio-6);
+  }
+
+  .sistemas-comun-filas > .plegable + .plegable {
+    border-top: var(--grosor-filete) solid var(--color-filete);
+  }
 }
 
 .sistemas-casillas {
@@ -116,6 +131,7 @@
   display: flex;
   flex-wrap: wrap;
   gap: var(--espacio-3);
+  margin-top: var(--espacio-3);
 }
 
 .sistemas-boton {

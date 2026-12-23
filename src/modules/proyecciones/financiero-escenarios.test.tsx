@@ -11,7 +11,7 @@ import { valoracionesEn } from '../../../scripts/lib/valoraciones.ts';
 import { formatearNumero } from '../../engine/formato';
 import { valorEn } from '../../engine/series-historicas';
 import { datosFinanciero } from './datos-financiero';
-import Financiero from './Financiero';
+import { FinancieroCompleto as Financiero } from '../../test/FinancieroCompleto';
 import { COL4 } from './ids-financiero';
 import { columnaM4, comparacionEscenarios } from './series-financiero';
 import { textoSinInterpretaciones } from '../../test/interpretaciones';
@@ -40,7 +40,9 @@ const ultimaFila = (figura: HTMLElement): string[] => {
   return [...ultima.querySelectorAll('td')].map((c) => c.textContent);
 };
 
-const selector = () => screen.getByRole('group', { name: /^Escenario de M4$/ });
+// «Gasto» y «Saldos y Fondo» llevan el mismo selector.
+const selectores = () => screen.getAllByRole('group', { name: /^Escenario de M4$/ });
+const selector = () => selectores()[0]!;
 
 describe('selector de escenario', () => {
   it('es un grupo de opciones nativas con leyenda: cinco escenarios y el base seleccionado por defecto', () => {
@@ -73,7 +75,9 @@ describe('selector de escenario', () => {
     };
     const g0 = base.escenarios.find((e) => e.id === 'g0')!;
     await usuario.click(within(selector()).getByRole('radio', { name: g0.etiqueta }));
-    expect(within(selector()).getByRole('radio', { name: g0.etiqueta })).toBeChecked();
+    expect(selectores()).toHaveLength(2);
+    for (const s of selectores())
+      expect(within(s).getByRole('radio', { name: g0.etiqueta })).toBeChecked();
     expect(container.querySelector('.proy-escenario-activo')!.textContent).toContain(g0.etiqueta);
     expect(container.querySelector('.proy-escenario-activo')!.textContent).toMatch(
       /Cambia solo el crecimiento real de los salarios/,

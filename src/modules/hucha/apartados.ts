@@ -6,6 +6,10 @@ import { apartadoEnlaceFinanciero } from '../proyecciones/apartados';
  * «En esta página». Sin cifras.
  */
 export const APARTADOS = {
+  unAnio: {
+    destino: 'un-anio-de-gasto',
+    titulo: '¿Cuándo cubriría el Fondo un año de gasto en pensiones?',
+  },
   valor: { destino: 'valor', titulo: 'Cuánto vale el Fondo y cómo se mueve' },
   meses: { destino: 'meses', titulo: 'El Fondo en meses de gasto en pensiones' },
   reglas: { destino: 'reglas', titulo: 'Reglas de dotación y de disposición' },

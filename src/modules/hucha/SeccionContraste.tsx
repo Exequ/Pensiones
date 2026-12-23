@@ -8,7 +8,7 @@ import { datosHucha, type FilaContraste2025 } from '../historico/datos-hucha';
 import { decimal2, entero } from '../historico/formatos';
 import { TABLA_CONTRASTE } from './ids-datos';
 import { APARTADOS } from './apartados';
-import { Collapsible } from '../../components/Collapsible';
+import { Collapsible, CollapsibleSection } from '../../components/Collapsible';
 
 /** Partidas que se muestran, con su rótulo: (tabla, patrón de la partida de la liquidación, rótulo). */
 const PARTIDAS: readonly (readonly [string, RegExp, string])[] = [
@@ -82,10 +82,7 @@ export function SeccionContraste() {
   const difMei = diferenciaAcumuladaMei(c.mei);
 
   return (
-    <section className="seccion prosa" aria-labelledby={APARTADOS.contraste.destino}>
-      <h2 id={APARTADOS.contraste.destino} tabIndex={-1}>
-        {APARTADOS.contraste.titulo}
-      </h2>
+    <CollapsibleSection apartado={APARTADOS.contraste}>
       <p>
         Para el último ejercicio, la Seguridad Social publica la liquidación del presupuesto del
         sistema en un documento y la ejecución al cierre de diciembre en otro.
@@ -174,6 +171,6 @@ export function SeccionContraste() {
           otra.
         </p>
       </ComoLeerlo>
-    </section>
+    </CollapsibleSection>
   );
 }
