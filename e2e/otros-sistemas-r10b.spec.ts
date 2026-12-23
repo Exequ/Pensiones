@@ -32,8 +32,9 @@ async function cargarApartados(page: Page): Promise<void> {
     await page.locator(`#${id}`).scrollIntoViewIfNeeded();
     await expect(
       page.locator(`section[aria-labelledby="${id}"] .sistemas-diferida table`).first(),
-    ).toBeVisible();
+    ).toBeAttached();
   }
+  // Fase UX10: la tabla de una comparativa está plegada bajo ella.
   await abrirPlegables(page);
 }
 

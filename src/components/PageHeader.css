@@ -107,6 +107,20 @@
   display: none;
 }
 
+.cabecera-frase button {
+  display: block;
+  min-height: var(--objetivo-tactil);
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  font-weight: var(--peso-semi);
+  color: inherit;
+  text-decoration: underline;
+  text-underline-offset: 0.18em;
+  cursor: pointer;
+}
+
 @media (width < 960px) {
   .pagina-cabecera {
     grid-template-columns: minmax(0, 1fr);
@@ -184,20 +198,6 @@
     )
     .cabecera-frase {
     color: var(--color-papel);
-  }
-
-  .cabecera-frase button {
-    display: block;
-    min-height: var(--objetivo-tactil);
-    padding: 0;
-    border: 0;
-    background: none;
-    font: inherit;
-    font-weight: var(--peso-semi);
-    color: inherit;
-    text-decoration: underline;
-    text-underline-offset: 0.18em;
-    cursor: pointer;
   }
 
   .cabecera-entradilla:not([data-entera]) {

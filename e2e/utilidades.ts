@@ -264,3 +264,14 @@ export async function copiarEnlace(page: Page): Promise<string> {
   await expect(page.getByText('Enlace copiado. Lleva los datos de tu simulación')).toBeVisible();
   return page.evaluate(() => navigator.clipboard.readText());
 }
+
+/**
+ * Fase UX10: marca un país en el selector de «Otros sistemas», que está plegado. La selección va en la
+ * dirección y la casilla se marca al cambiar esta, un instante después de pulsarla.
+ */
+export async function elegirPais(page: Page, nombre: string): Promise<void> {
+  await page.locator('summary', { hasText: 'Elegir países' }).click();
+  const casilla = page.getByRole('checkbox', { name: nombre });
+  await casilla.click();
+  await expect(casilla).toBeChecked();
+}

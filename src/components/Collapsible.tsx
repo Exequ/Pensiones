@@ -67,6 +67,8 @@ export function PlegableSiSuelto({
  * encabezado de dentro lo abre (`irAEncabezado` en `anclas.ts`). Sin animación ni transición.
  */
 export function Collapsible({ titulo, tipo, contexto, children, id, className }: CollapsibleProps) {
+  // El nombre accesible contiene todo lo que se lee en la fila, el tipo incluido (WCAG 2.5.3).
+  const visible = tipo === undefined ? titulo : `${titulo} ${TIPOS_PLEGABLE[tipo]}`;
   return (
     <details
       className={className === undefined ? 'plegable' : `plegable ${className}`}
@@ -75,10 +77,15 @@ export function Collapsible({ titulo, tipo, contexto, children, id, className }:
     >
       <summary
         className="plegable-titulo"
-        {...(contexto === undefined ? {} : { 'aria-label': `${titulo}: ${contexto}` })}
+        {...(contexto === undefined ? {} : { 'aria-label': `${visible}: ${contexto}` })}
       >
         <span className="plegable-nombre">{titulo}</span>
-        {tipo === undefined ? null : <span className="plegable-tipo">{TIPOS_PLEGABLE[tipo]}</span>}
+        {tipo === undefined ? null : (
+          <>
+            {' '}
+            <span className="plegable-tipo">{TIPOS_PLEGABLE[tipo]}</span>
+          </>
+        )}
       </summary>
       <div className="plegable-contenido">
         <DentroDePlegable.Provider value>{children}</DentroDePlegable.Provider>

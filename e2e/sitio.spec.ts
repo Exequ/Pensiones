@@ -45,7 +45,13 @@ test.describe('todas las rutas', () => {
           return false;
         };
         for (const el of document.body.querySelectorAll('*')) {
-          if (el.closest('.visualmente-oculto, .saltar-al-contenido')) continue;
+          // Las cabeceras de una tabla en fichas (móvil) solo las lee el lector de pantalla.
+          if (
+            el.closest(
+              '.visualmente-oculto, .saltar-al-contenido, .tabla-datos-desplazable--fichas thead',
+            )
+          )
+            continue;
           const caja = el.getBoundingClientRect();
           if (caja.width === 0 || caja.height === 0) continue;
           if ((caja.right > ancho + 1 || caja.left < -1) && !dentroDeDesplazable(el)) {
