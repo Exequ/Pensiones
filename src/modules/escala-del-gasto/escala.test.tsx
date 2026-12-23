@@ -167,9 +167,10 @@ describe('página', () => {
       expect(item.textContent).toContain(x?.nombre);
       expect(item.textContent).toContain(tiempoEnFrase(r.tiempo));
       // Cuadros rellenos: los días enteros y, si sobran horas o minutos, uno en parte.
-      expect(item.querySelectorAll('rect.escala-cal-lleno')).toHaveLength(
-        Math.ceil(r.minutosTotales / 1440),
-      );
+      const rellenos = [...item.querySelectorAll('path.escala-cal-lleno')]
+        .map((n) => n.getAttribute('d') ?? '')
+        .join('');
+      expect(rellenos.match(/M/g) ?? []).toHaveLength(Math.ceil(r.minutosTotales / 1440));
     });
     // El dibujo no se anuncia: el tiempo va en texto y en la tabla.
     for (const svg of container.querySelectorAll('.escala-cal-lienzo svg')) {

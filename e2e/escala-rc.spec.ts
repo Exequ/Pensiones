@@ -55,19 +55,27 @@ test.describe('«Escala del gasto en pensiones» (RC)', () => {
     await expect(figura).toContainText('Defensa');
     const anio = Number(await page.getByLabel('Año', { exact: true }).inputValue());
     const dias = new Date(Date.UTC(anio, 1, 29)).getUTCMonth() === 1 ? 366 : 365;
-    const cuadros = await figura.locator('.escala-cal-lienzo svg').evaluate((svg) => {
-      const caja = (r: Element) => r.getBoundingClientRect();
-      const vacios = [...svg.querySelectorAll('rect.escala-cal-vacio')];
-      const llenos = [...svg.querySelectorAll('rect.escala-cal-lleno')];
-      const enteros = llenos.filter((r) => caja(r).width >= caja(r).height - 0.5);
-      const limite = caja(svg).right + 0.5;
+    const cuadros = await figura.locator('.escala-cal-lienzo svg').evaluate((nodo) => {
+      const svg = nodo as unknown as SVGSVGElement;
+      const trazo = (clase: string) => svg.querySelector<SVGPathElement>(`path.${clase}`)!;
+      const vacio = trazo('escala-cal-vacio');
+      const lleno = trazo('escala-cal-lleno');
+      /** Ancho y alto de cada cuadro de un trazo. */
+      const tramos = (p: SVGPathElement) =>
+        [...p.getAttribute('d')!.matchAll(/h([\d.]+)v([\d.]+)/g)].map((m) => ({
+          ancho: Number(m[1]),
+          alto: Number(m[2]),
+        }));
+      const vacios = tramos(vacio);
+      const enteros = tramos(lleno).filter((c) => c.ancho >= c.alto - 0.05);
+      const limite = svg.viewBox.baseVal.width + 0.5;
       return {
         total: enteros.length + vacios.length,
-        dentro: [...vacios, ...llenos].every((r) => caja(r).right <= limite),
-        lado: Math.min(...vacios.map((r) => caja(r).height)),
+        dentro: [vacio, lleno].every((p) => p.getBBox().x + p.getBBox().width <= limite),
+        lado: Math.min(...vacios.map((c) => c.alto)),
         // Sin color: el vacío es solo contorno sobre el fondo y el relleno, macizo.
-        rellenoVacio: getComputedStyle(vacios[0] as Element).fill,
-        rellenoLleno: getComputedStyle(llenos[0] as Element).fill,
+        rellenoVacio: getComputedStyle(vacio).fill,
+        rellenoLleno: getComputedStyle(lleno).fill,
       };
     });
     expect(cuadros.total).toBe(dias);

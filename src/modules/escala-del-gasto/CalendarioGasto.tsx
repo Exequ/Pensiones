@@ -58,6 +58,18 @@ function Cuadros({ calendario }: { readonly calendario: Calendario }) {
   const lado = redondear(paso - HUECO);
   const fila = Math.max(paso, ALTO_MINIMO_FILA);
   const alto = redondear(fila * MESES.length);
+  // Un trazo para todos los contornos y otro para todos los rellenos: un elemento por cuadro haría la
+  // página lenta (son miles).
+  const vacios: string[] = [];
+  const llenos: string[] = [];
+  calendario.meses.forEach((dias, mes) => {
+    const y = redondear(mes * fila + (fila - lado) / 2);
+    dias.forEach((parte, dia) => {
+      const x = redondear(ANCHO_MES + dia * paso);
+      if (parte < 1) vacios.push(cuadro(x + 0.5, y + 0.5, lado - 1, lado - 1));
+      if (parte > 0) llenos.push(cuadro(x, y, lado * parte, lado));
+    });
+  });
   return (
     <div className="escala-cal-lienzo" ref={contenedor}>
       <svg
@@ -67,50 +79,27 @@ function Cuadros({ calendario }: { readonly calendario: Calendario }) {
         aria-hidden="true"
         focusable="false"
       >
-        {calendario.meses.map((dias, mes) => {
-          const y = redondear(mes * fila + (fila - lado) / 2);
-          return (
-            <g key={mes}>
-              <text
-                className="escala-cal-mes"
-                x={0}
-                y={redondear(mes * fila + fila / 2)}
-                dominantBaseline="central"
-              >
-                {MESES[mes]}
-              </text>
-              {dias.map((parte, dia) => {
-                const x = redondear(ANCHO_MES + dia * paso);
-                return (
-                  <g key={dia}>
-                    {parte < 1 ? (
-                      <rect
-                        className="escala-cal-vacio"
-                        x={x + 0.5}
-                        y={y + 0.5}
-                        width={lado - 1}
-                        height={lado - 1}
-                      />
-                    ) : null}
-                    {parte > 0 ? (
-                      <rect
-                        className="escala-cal-lleno"
-                        x={x}
-                        y={y}
-                        width={redondear(lado * parte)}
-                        height={lado}
-                      />
-                    ) : null}
-                  </g>
-                );
-              })}
-            </g>
-          );
-        })}
+        {MESES.map((nombre, mes) => (
+          <text
+            key={nombre}
+            className="escala-cal-mes"
+            x={0}
+            y={redondear(mes * fila + fila / 2)}
+            dominantBaseline="central"
+          >
+            {nombre}
+          </text>
+        ))}
+        <path className="escala-cal-vacio" d={vacios.join('')} />
+        <path className="escala-cal-lleno" d={llenos.join('')} />
       </svg>
     </div>
   );
 }
+
+/** Un rectángulo como tramo de un trazo. */
+const cuadro = (x: number, y: number, ancho: number, alto: number): string =>
+  `M${String(redondear(x))} ${String(redondear(y))}h${String(redondear(ancho))}v${String(redondear(alto))}h${String(redondear(-ancho))}z`;
 
 /** Muestra de la leyenda: el cuadro relleno y el vacío, tal como se dibujan. */
 function Muestra({ lleno }: { readonly lleno: boolean }) {
