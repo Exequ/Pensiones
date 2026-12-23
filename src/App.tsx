@@ -4,6 +4,7 @@ import { Inicio } from './app/Inicio';
 import { Layout } from './app/Layout';
 import { NoEncontrada } from './app/PaginasAuxiliares';
 import { PAGINAS } from './modules/paginas';
+import { EnlaceAntiguo } from './modules/reformas/EnlaceAntiguo';
 import { SECCIONES } from './modules/secciones';
 
 // El laboratorio de diseño (y Observable Plot) se carga solo si se visita /diseno.
@@ -69,7 +70,14 @@ export function App() {
               </Suspense>
             }
           />
-          <Route path="*" element={<NoEncontrada />} />
+          <Route
+            path="*"
+            element={
+              <EnlaceAntiguo>
+                <NoEncontrada />
+              </EnlaceAntiguo>
+            }
+          />
         </Route>
       </Routes>
     </HashRouter>

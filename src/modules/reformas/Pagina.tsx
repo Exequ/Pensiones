@@ -1,4 +1,5 @@
-import { useMemo } from 'react';
+import { useEffect, useMemo } from 'react';
+import { useLocation, useSearchParams } from 'react-router-dom';
 import { useTituloPagina } from '../../app/useTituloPagina';
 import { Definition } from '../../components/Definition';
 import { Collapsible } from '../../components/Collapsible';
@@ -8,12 +9,17 @@ import '../historico/Historico.css';
 import { antetituloSeccion } from '../navegacion';
 import { buscarSeccion } from '../secciones';
 import { reformas } from './datos-reformas';
-import { FichaReforma } from './FichaReforma';
+import { ID_FICHA } from './FichaReforma';
 import { GraficosParametros } from './GraficosParametros';
 import { LineaDelTiempo } from './LineaDelTiempo';
+import { PanelNorma } from './PanelNorma';
+import { PARAMETRO_NORMA } from './seleccion';
 import './Reformas.css';
 import { OnThisPage } from '../../components/OnThisPage';
 import { PageHeader } from '../../components/PageHeader';
+import { irAEncabezado } from '../../components/anclas';
+import { useAnclaPendiente } from '../../components/useAnclaPendiente';
+import { usePestanaEnUrl } from '../../components/usePestanaEnUrl';
 import { APARTADOS, INDICE } from './apartados';
 
 const seccion = buscarSeccion('reformas');
@@ -21,7 +27,8 @@ const seccion = buscarSeccion('reformas');
 /**
  * Módulo «reformas»: cronología de las normas que han modificado los parámetros de las pensiones
  * contributivas, de las que hay texto o cita literal en /data. Cada norma tiene una ficha con la
- * misma estructura. La página describe qué cambió, cuándo y sobre qué parámetro; no valora ninguna
+ * misma estructura, y se ve una cada vez: la que se elige en la línea del tiempo (`?norma=…`; la
+ * primera al entrar). La página describe qué cambió, cuándo y sobre qué parámetro; no valora ninguna
  * norma ni les atribuye efectos.
  */
 export default function Reformas() {
@@ -29,6 +36,19 @@ export default function Reformas() {
   const fichas = useMemo(() => reformas(), []);
   const conTexto = fichas.filter((r) => r.norma.textoDescargado !== undefined).length;
   const conVigor = fichas.filter((r) => r.entradaEnVigor !== null).length;
+  const ids = useMemo(() => fichas.map((r) => r.id) as [string, ...string[]], [fichas]);
+  const { pestana: norma, elegir, mostrar } = usePestanaEnUrl(ids, PARAMETRO_NORMA);
+  useAnclaPendiente();
+
+  // Un enlace compartido con `?norma=…` abre la página en esa ficha. Solo al entrar.
+  const [parametros] = useSearchParams();
+  const { state } = useLocation() as { state: unknown };
+  useEffect(() => {
+    const pedida = parametros.get(PARAMETRO_NORMA);
+    if (state === null && pedida !== null && ids.includes(pedida))
+      irAEncabezado(`${ID_FICHA(pedida)}-titulo`);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
   return (
     <article className="contenedor pagina ref-pagina">
       <div className="articulo">
@@ -87,11 +107,22 @@ export default function Reformas() {
           </Collapsible>
         </section>
 
-        <LineaDelTiempo reformas={fichas} />
+        <LineaDelTiempo reformas={fichas} elegida={norma} onElegir={elegir} />
 
-        {fichas.map((r) => (
-          <FichaReforma key={r.id} reforma={r} />
-        ))}
+        {/* Juntas en un contenedor: las ocultas no suman la separación de la rejilla de la página. */}
+        <div className="ancho-completo">
+          {fichas.map((r, i) => (
+            <PanelNorma
+              key={r.id}
+              reforma={r}
+              anterior={fichas[i - 1]}
+              siguiente={fichas[i + 1]}
+              activo={r.id === norma}
+              elegir={elegir}
+              mostrar={mostrar}
+            />
+          ))}
+        </div>
 
         <section
           className="seccion prosa ref-graficos-seccion"
