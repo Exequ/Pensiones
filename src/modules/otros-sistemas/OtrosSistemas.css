@@ -9,6 +9,29 @@
   max-width: none;
 }
 
+/* El selector, común a todas las pestañas, va justo bajo la cabecera. */
+.sistemas-comun {
+  margin-top: 0;
+  padding-top: 0;
+  border-top: 0;
+}
+
+/* Los paneles van juntos en una celda de la rejilla de la página: los que no se ven no dejan hueco. */
+.sistemas-paneles {
+  grid-column: 1 / -1;
+}
+
+/* Separación cuando se ven varios: en papel y en los navegadores que no buscan en lo oculto. */
+.sistemas-paneles > .pestana-panel:not([hidden]) ~ .pestana-panel:not([hidden]) {
+  margin-top: var(--espacio-parte);
+}
+
+@media print {
+  .sistemas-paneles > .pestana-panel ~ .pestana-panel {
+    margin-top: var(--espacio-parte);
+  }
+}
+
 /* Dos gráficos de la misma comparación, lado a lado (uno encima del otro en pantallas estrechas). */
 .paneles-dos {
   display: grid;
@@ -69,6 +92,13 @@
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(13rem, 1fr));
   gap: var(--espacio-1) var(--espacio-4);
+}
+
+/* En móvil, dos columnas: el selector no aleja tanto las pestañas. */
+@media (width < 600px) {
+  .sistemas-casillas-lista {
+    grid-template-columns: repeat(auto-fill, minmax(8rem, 1fr));
+  }
 }
 
 .sistemas-casilla {

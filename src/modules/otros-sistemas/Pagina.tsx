@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useCallback, useState, type ReactNode } from 'react';
 import { useTituloPagina } from '../../app/useTituloPagina';
 import { Collapsible } from '../../components/Collapsible';
 import { ContenidoPagina } from '../historico/ContenidoPagina';
@@ -20,21 +20,59 @@ import {
   SeccionPerimetro,
   SeccionPrincipios,
 } from './r10b/Secciones';
-import { APARTADOS, INDICE } from './apartados';
+import {
+  APARTADOS,
+  INDICE_DE,
+  OTRAS_DE,
+  PESTANAS,
+  PREFIJO_PESTANAS,
+  VALORES_PESTANAS,
+  type IdPestana,
+} from './apartados';
 import { OnThisPage } from '../../components/OnThisPage';
 import { PageHeader } from '../../components/PageHeader';
+import { TabPanel, Tabs } from '../../components/Tabs';
+import { useAnclaPendiente } from '../../components/useAnclaPendiente';
+import { usePestanaEnUrl } from '../../components/usePestanaEnUrl';
 import { SeccionBrecha } from './rbc/SeccionBrecha';
 
 const seccion = buscarSeccion('otros-sistemas');
 
+const etiquetaDe = (valor: IdPestana): string =>
+  PESTANAS.find((p) => p.valor === valor)?.etiqueta ?? '';
+
+function Panel({
+  valor,
+  activo,
+  mostrar,
+  children,
+}: {
+  readonly valor: IdPestana;
+  readonly activo: boolean;
+  readonly mostrar: (valor: IdPestana) => void;
+  readonly children: ReactNode;
+}) {
+  const alMostrar = useCallback(() => {
+    mostrar(valor);
+  }, [mostrar, valor]);
+  return (
+    <TabPanel prefijo={PREFIJO_PESTANAS} valor={valor} activo={activo} onMostrar={alMostrar}>
+      {children}
+    </TabPanel>
+  );
+}
+
 /**
  * Módulo «otros-sistemas»: comparativa internacional del gasto en pensiones, la edad de jubilación,
- * la tasa de reposición teórica y la estructura de los sistemas. La selección de países es común a
- * todas las secciones de la página.
+ * la tasa de reposición teórica y la estructura de los sistemas. Una pestaña por tema (fase UX8e,
+ * propuesta B2); la selección de países es común a todas y va antes.
  */
 export default function OtrosSistemas() {
   useTituloPagina(seccion.titulo);
   const [seleccion, setSeleccion] = useState<ReadonlySet<string>>(() => new Set(SELECCION_INICIAL));
+  const { pestana, elegir, mostrar } = usePestanaEnUrl<IdPestana>(VALORES_PESTANAS);
+  useAnclaPendiente();
+  const panel = (valor: IdPestana) => ({ valor, activo: valor === pestana, mostrar });
 
   return (
     <article className="contenedor pagina">
@@ -45,10 +83,8 @@ export default function OtrosSistemas() {
           titulo={seccion.titulo}
           entradilla={seccion.resumen}
         />
-        <OnThisPage entradas={INDICE} />
-
         <section
-          className="seccion prosa sistemas-seccion"
+          className="seccion prosa sistemas-seccion sistemas-comun"
           aria-labelledby={APARTADOS.comparar.destino}
         >
           <h2 id={APARTADOS.comparar.destino} tabIndex={-1}>
@@ -83,16 +119,38 @@ export default function OtrosSistemas() {
           </Collapsible>
         </section>
 
-        <SeccionGasto seleccion={seleccion} />
-        <SeccionPerimetro />
-        <SeccionBrecha />
-        <SeccionEdad seleccion={seleccion} />
-        <SeccionReposicion seleccion={seleccion} />
-        <SeccionEstructura seleccion={seleccion} />
-        <SeccionFichas />
-        <SeccionPrincipios />
-        <SeccionAjuste />
-        <SeccionFondos />
+        <Tabs
+          etiqueta="Temas"
+          opciones={PESTANAS}
+          valor={pestana}
+          onCambio={elegir}
+          prefijo={PREFIJO_PESTANAS}
+        />
+        <OnThisPage
+          entradas={INDICE_DE[pestana]}
+          parte={etiquetaDe(pestana)}
+          otras={{ titulo: 'Otros apartados', entradas: OTRAS_DE[pestana] }}
+        />
+        <div className="sistemas-paneles">
+          <Panel {...panel('gasto')}>
+            <SeccionGasto seleccion={seleccion} />
+            <SeccionPerimetro />
+            <SeccionBrecha />
+          </Panel>
+          <Panel {...panel('edad')}>
+            <SeccionEdad seleccion={seleccion} />
+          </Panel>
+          <Panel {...panel('reposicion')}>
+            <SeccionReposicion seleccion={seleccion} />
+          </Panel>
+          <Panel {...panel('organizacion')}>
+            <SeccionEstructura seleccion={seleccion} />
+            <SeccionFichas />
+            <SeccionPrincipios />
+            <SeccionAjuste />
+            <SeccionFondos />
+          </Panel>
+        </div>
 
         <ContenidoPagina contenidos={seccion.previsto} />
       </div>

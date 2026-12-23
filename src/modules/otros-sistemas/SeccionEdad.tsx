@@ -13,7 +13,7 @@ import { DefinicionesSistemas } from './DefinicionSistemas';
 import { GraficoBarrasPaises, GraficoLineasPaises } from './GraficoPaises';
 import { CONTRASTE, MEDIDA } from './ids-datos';
 import { CODIGOS_PAISES, CODIGO_ESPANA } from './paises';
-import { APARTADOS } from './apartados';
+import { APARTADOS, PARTES } from './apartados';
 
 type Sexo = 'hombres' | 'mujeres';
 
@@ -170,7 +170,9 @@ export function SeccionEdad({ seleccion }: { readonly seleccion: ReadonlySet<str
         }
       />
 
-      <h3 id="edad-espana">España: la edad de la OCDE y la de la normativa propia</h3>
+      <h3 id={PARTES.edadEspana.destino} tabIndex={-1}>
+        {PARTES.edadEspana.titulo}
+      </h3>
       <p>
         Las dos cifras de España responden a definiciones distintas y no se contradicen: la OCDE
         modela una carrera ininterrumpida desde el comienzo de la vida laboral; la norma española

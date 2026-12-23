@@ -15,8 +15,20 @@ async function abrir(page: Page): Promise<void> {
   await abrirPlegables(page);
 }
 
+/** Fase UX8e: el perímetro está en la primera pestaña y los demás apartados, en la de organización. */
+async function abrirPestanaDe(page: Page, id: (typeof APARTADOS)[number]): Promise<void> {
+  const nombre = id === 'perimetro' ? 'Gasto en pensiones' : 'Cómo se organizan los sistemas';
+  const pestana = page.getByRole('tab', { name: nombre });
+  await pestana.click();
+  // El panel se muestra un instante después: hasta entonces no hay adonde desplazarse.
+  await expect(
+    page.locator(`#${(await pestana.getAttribute('aria-controls')) ?? ''}`),
+  ).not.toHaveAttribute('hidden');
+}
+
 async function cargarApartados(page: Page): Promise<void> {
   for (const id of APARTADOS) {
+    await abrirPestanaDe(page, id);
     await page.locator(`#${id}`).scrollIntoViewIfNeeded();
     await expect(
       page.locator(`section[aria-labelledby="${id}"] .sistemas-diferida table`).first(),
@@ -98,6 +110,7 @@ test.describe('«Otros sistemas» ampliado (R10b)', () => {
     page,
   }) => {
     await abrir(page);
+    await abrirPestanaDe(page, 'fichas');
     const def = page.locator('#definicion-reparto');
     await def.scrollIntoViewIfNeeded();
     await def.getByRole('button', { name: /^Fuentes?:/ }).click();

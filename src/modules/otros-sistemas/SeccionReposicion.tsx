@@ -27,7 +27,7 @@ import {
   type CodigoNivel,
 } from './ids-datos';
 import { CODIGOS_PAISES, CODIGO_ESPANA, nombrePais } from './paises';
-import { APARTADOS } from './apartados';
+import { APARTADOS, PARTES } from './apartados';
 
 type Sexo = 'hombres' | 'mujeres';
 type Obligatoriedad = 'M' | 'MV';
@@ -298,7 +298,9 @@ export function SeccionReposicion({ seleccion }: { readonly seleccion: ReadonlyS
         />
       </div>
 
-      <h3 id="reposicion-supuestos">Supuestos de la OCDE a la vista</h3>
+      <h3 id={PARTES.supuestos.destino} tabIndex={-1}>
+        {PARTES.supuestos.titulo}
+      </h3>
       <p>
         Estos son los supuestos con los que la OCDE calcula las tasas anteriores, tal como los
         publica en su informe sobre pensiones.
@@ -339,7 +341,9 @@ export function SeccionReposicion({ seleccion }: { readonly seleccion: ReadonlyS
         />
       </div>
 
-      <h3 id="reposicion-sensibilidad">Cuánto cambia la tasa bruta con el escenario alternativo</h3>
+      <h3 id={PARTES.sensibilidad.destino} tabIndex={-1}>
+        {PARTES.sensibilidad.titulo}
+      </h3>
       <p>
         Los datos de esta web recogen la tasa bruta con el escenario alternativo solo para tres
         países.
@@ -391,8 +395,8 @@ export function SeccionReposicion({ seleccion }: { readonly seleccion: ReadonlyS
         />
       </div>
 
-      <h3 id="reposicion-espana">
-        España: la tasa teórica de la OCDE y los cocientes empíricos propios
+      <h3 id={PARTES.reposicionEspana.destino} tabIndex={-1}>
+        {PARTES.reposicionEspana.titulo}
       </h3>
       <p>
         La tasa teórica de la OCDE no equivale a los cocientes que se pueden calcular con datos

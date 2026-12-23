@@ -9,8 +9,8 @@ import AxeBuilder from '@axe-core/playwright';
 import { expect, test, type Page } from '@playwright/test';
 import { esperarPagina, url, vigilar, abrirPlegables } from './utilidades.ts';
 
-async function abrirPagina(page: Page): Promise<void> {
-  await page.goto(url('/otros-sistemas'));
+async function abrirPagina(page: Page, consulta = ''): Promise<void> {
+  await page.goto(url(`/otros-sistemas${consulta}`));
   await esperarPagina(page);
   await abrirPlegables(page);
   await expect(page.locator('#definicion-reparto')).toHaveCount(1);
@@ -38,10 +38,19 @@ test.describe('«Otros sistemas»: definiciones, «Fuentes» y fórmulas', () =>
       {
         titulo: 'Edad efectiva de salida del mercado laboral',
         literal: 'Effective labour market exit age',
+        pestana: 'Edad de jubilación',
       },
-      { titulo: 'según la OCDE, ', literal: 'Public expenditure on pensions' },
+      {
+        titulo: 'según la OCDE, ',
+        literal: 'Public expenditure on pensions',
+        pestana: 'Gasto en pensiones',
+      },
     ];
-    for (const { titulo, literal } of casos) {
+    for (const { titulo, literal, pestana } of casos) {
+      await page.getByRole('tab', { name: pestana }).click();
+      await expect(
+        page.locator('[role="tabpanel"]:not([hidden]) figure.grafico').first(),
+      ).toBeVisible();
       const figura = page.locator('figure.grafico', {
         has: page.locator('.grafico-titulo', { hasText: titulo }),
       });
@@ -65,7 +74,7 @@ test.describe('«Otros sistemas»: definiciones, «Fuentes» y fórmulas', () =>
   test('una definición del módulo se ve con su término, su perímetro y su criterio', async ({
     page,
   }) => {
-    await abrirPagina(page);
+    await abrirPagina(page, '?pestana=edad');
     const bloque = page.locator('#definicion-edad-efectiva-de-salida-del-mercado-laboral-ocde');
     await bloque.scrollIntoViewIfNeeded();
     await expect(bloque.locator('dfn')).toHaveText(
@@ -95,6 +104,8 @@ test.describe('«Otros sistemas»: definiciones, «Fuentes» y fórmulas', () =>
     ]);
     expect(cajaAncho).toBeLessThanOrEqual(figuraAncho + 1);
     // La del cociente entre pensión y salario lleva un producto y un cociente: también cabe.
+    await page.getByRole('tab', { name: 'Tasa de reposición teórica' }).click();
+    await expect(page.locator('#sistemas-panel-reposicion')).not.toHaveAttribute('hidden');
     const cociente = page.locator(
       '#definicion-cociente-pension-media-salario-medio figure.formula',
     );
@@ -106,7 +117,7 @@ test.describe('«Otros sistemas»: definiciones, «Fuentes» y fórmulas', () =>
   test('«Fuentes» de un país en la estructura nombra la fuente, sin cita ni ubicación', async ({
     page,
   }) => {
-    await abrirPagina(page);
+    await abrirPagina(page, '?pestana=organizacion');
     const pais = page.locator('.sistemas-pais[aria-label="España"]');
     await pais.scrollIntoViewIfNeeded();
     await expect(pais.locator('blockquote')).toHaveCount(0);
@@ -126,7 +137,7 @@ test.describe('«Otros sistemas»: definiciones, «Fuentes» y fórmulas', () =>
   test('axe sin violaciones, con la página y con «Fuentes» de una definición abierto', async ({
     page,
   }) => {
-    await abrirPagina(page);
+    await abrirPagina(page, '?pestana=organizacion');
     await page.waitForLoadState('networkidle');
     const etiquetas = ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa'];
     const informe = (r: Awaited<ReturnType<AxeBuilder['analyze']>>) =>

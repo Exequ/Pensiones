@@ -1,5 +1,5 @@
 import AxeBuilder from '@axe-core/playwright';
-import { expect, test, type Page } from '@playwright/test';
+import { expect, test, type Locator, type Page } from '@playwright/test';
 import {
   comprobarFuente,
   esperarPagina,
@@ -18,6 +18,18 @@ async function abrirTablas(page: Page): Promise<void> {
   await abrirDesplegablesYTablas(page);
 }
 
+/** Fase UX8e: elige una pestaña y devuelve su panel, ya a la vista. */
+async function abrirPestana(page: Page, pestana: Locator): Promise<Locator> {
+  await pestana.click();
+  const panel = page.locator(`#${(await pestana.getAttribute('aria-controls')) ?? ''}`);
+  await expect(panel).not.toHaveAttribute('hidden');
+  // Al mostrarse, sus tablas vuelven a medir si desbordan: un par de fotogramas.
+  await page.evaluate(
+    () => new Promise((hecho) => requestAnimationFrame(() => requestAnimationFrame(hecho))),
+  );
+  return panel;
+}
+
 async function filasDeTabla(page: Page, selector: string): Promise<number> {
   return page.locator(`${selector} tbody tr`).count();
 }
@@ -30,31 +42,43 @@ test.describe('página «Otros sistemas»', () => {
     await page.goto(url('/otros-sistemas'));
     await esperarPagina(page);
     await page.waitForLoadState('networkidle');
-    for (const nombre of [
-      /Qué países se comparan/,
-      /Gasto en pensiones sobre el PIB según cada fuente/,
-      /Edad de jubilación/,
-      /Tasa de reposición teórica/,
-      /Cómo se organizan los sistemas/,
-    ]) {
-      await expect(page.getByRole('heading', { level: 2, name: nombre })).toBeVisible({
+    // Fase UX8e: un apartado por pestaña; los comunes se ven con cualquiera.
+    await expect(
+      page.getByRole('heading', { level: 2, name: /Qué países se comparan/ }),
+    ).toBeVisible({
+      timeout: TIEMPO,
+    });
+    for (const [pestana, apartado] of [
+      ['Gasto en pensiones', /Gasto en pensiones sobre el PIB según cada fuente/],
+      ['Edad de jubilación', /Edad de jubilación/],
+      ['Tasa de reposición teórica', /Tasa de reposición teórica/],
+      ['Cómo se organizan los sistemas', /Cómo se organizan los sistemas/],
+    ] as const) {
+      await page.getByRole('tab', { name: pestana }).click();
+      await expect(page.getByRole('heading', { level: 2, name: apartado })).toBeVisible({
         timeout: TIEMPO,
       });
     }
     // Fase RBC: un apartado de carga diferida trae un gráfico. Se cargan todos antes de recorrer los
     // gráficos, para que la lista no cambie mientras se abren sus fuentes.
-    for (const d of await page.locator('.sistemas-diferida').all()) {
-      await d.scrollIntoViewIfNeeded();
-      await expect(d.locator(':scope > *').first()).toBeAttached({ timeout: TIEMPO });
+    for (const pestana of await page.getByRole('tab').all()) {
+      const panel = await abrirPestana(page, pestana);
+      for (const d of await panel.locator('.sistemas-diferida').all()) {
+        await d.scrollIntoViewIfNeeded();
+        await expect(d.locator(':scope > *').first()).toBeAttached({ timeout: TIEMPO });
+      }
     }
     await expect(page.locator('.sistemas-cargando')).toHaveCount(0, { timeout: TIEMPO });
     expect(await page.locator('figure.grafico').count()).toBeGreaterThanOrEqual(7);
     expect(await page.locator('figure.grafico svg[role="img"]').count()).toBe(
       await page.locator('figure.grafico').count(),
     );
-    for (const f of await page.locator('figure.grafico').all()) {
-      await comprobarFuente(f);
-      await expect(f.locator('table')).toHaveCount(1);
+    for (const pestana of await page.getByRole('tab').all()) {
+      const panel = await abrirPestana(page, pestana);
+      for (const f of await panel.locator('figure.grafico').all()) {
+        await comprobarFuente(f);
+        await expect(f.locator('table')).toHaveCount(1);
+      }
     }
     expect(registro.errores, 'errores de consola').toEqual([]);
     expect(registro.externas, 'peticiones a dominios externos').toEqual([]);
@@ -63,7 +87,7 @@ test.describe('página «Otros sistemas»', () => {
   test('el selector de países cambia los países de los gráficos y de las tablas', async ({
     page,
   }) => {
-    await page.goto(url('/otros-sistemas'));
+    await page.goto(url('/otros-sistemas?pestana=reposicion'));
     await esperarPagina(page);
     await page.waitForLoadState('networkidle');
     const antes = await filasDeTabla(page, BARRAS_REPOSICION_BRUTA);
@@ -80,7 +104,10 @@ test.describe('página «Otros sistemas»', () => {
       },
     );
     expect(await filasDeTabla(page, BARRAS_REPOSICION_BRUTA)).toBe(antes + 1);
+    // La ficha de cada país está en la pestaña de organización; el selector es común.
+    await page.getByRole('tab', { name: 'Cómo se organizan los sistemas' }).click();
     await expect(page.getByRole('heading', { level: 3, name: 'Polonia' })).toBeVisible();
+    await page.getByRole('tab', { name: 'Tasa de reposición teórica' }).click();
 
     await page.getByRole('button', { name: 'Solo España' }).click();
     await expect(page.locator(`${BARRAS_REPOSICION_BRUTA} svg[role="img"]`)).not.toContainText(
@@ -111,6 +138,7 @@ test.describe('página «Otros sistemas»', () => {
       timeout: TIEMPO,
     });
 
+    await page.getByRole('tab', { name: 'Tasa de reposición teórica' }).click();
     const grupoNivel = page.getByRole('group', { name: 'Nivel de salario de la persona modelo' });
     await grupoNivel.getByRole('radio', { name: '2 veces el salario medio' }).check();
     await expect(
@@ -121,7 +149,9 @@ test.describe('página «Otros sistemas»', () => {
 
     const grupoPlanes = page.getByRole('group', { name: 'Planes que se incluyen' });
     await grupoPlanes.getByRole('radio', { name: 'Obligatorios y voluntarios' }).check();
-    const grupoSexoReposicion = page.getByRole('group', { name: 'Sexo' }).nth(1);
+    const grupoSexoReposicion = page
+      .locator('#sistemas-panel-reposicion')
+      .getByRole('group', { name: 'Sexo' });
     await grupoSexoReposicion.getByRole('radio', { name: 'Mujeres' }).check();
     await expect(page.getByText(/solo para hombres/)).toBeVisible();
     await expect(
@@ -137,37 +167,52 @@ test.describe('página «Otros sistemas»', () => {
     await page.goto(url('/otros-sistemas'));
     await esperarPagina(page);
     await page.waitForLoadState('networkidle');
-    await abrirTablas(page);
-    const medidas = await page.evaluate(() => {
-      const raiz = document.documentElement;
-      const fuera = [...document.querySelectorAll('figure.grafico svg')].filter(
-        (s) => s.getBoundingClientRect().right > raiz.clientWidth + 1,
-      ).length;
-      return { desborda: raiz.scrollWidth > raiz.clientWidth, fuera };
-    });
-    expect(medidas).toEqual({ desborda: false, fuera: 0 });
-    for (const control of await page
-      .locator('.sistemas-casilla, .sistemas-boton, .pildora')
-      .all()) {
-      const caja = await control.boundingBox();
-      expect(caja?.height ?? 0).toBeGreaterThanOrEqual(43.5);
+    for (const pestana of await page.getByRole('tab').all()) {
+      const panel = await abrirPestana(page, pestana);
+      await abrirTablas(page);
+      const medidas = await page.evaluate(() => {
+        const raiz = document.documentElement;
+        const fuera = [...document.querySelectorAll('figure.grafico svg')].filter(
+          (s) => s.getBoundingClientRect().right > raiz.clientWidth + 1,
+        ).length;
+        return { desborda: raiz.scrollWidth > raiz.clientWidth, fuera };
+      });
+      expect(medidas).toEqual({ desborda: false, fuera: 0 });
+      // Los controles comunes (selector de países) y los de la pestaña.
+      const controles = [
+        ...(await page
+          .locator('.sistemas-comun')
+          .locator('.sistemas-casilla, .sistemas-boton')
+          .all()),
+        ...(await panel.locator('.pildora').all()),
+      ];
+      for (const control of controles) {
+        const caja = await control.boundingBox();
+        expect(caja?.height ?? 0).toBeGreaterThanOrEqual(43.5);
+      }
     }
     await contexto.close();
   });
 
-  test('axe sin violaciones con las tablas abiertas', async ({ page }) => {
+  test('axe sin violaciones con las tablas abiertas, en cada pestaña', async ({ page }) => {
     await page.goto(url('/otros-sistemas'));
     await esperarPagina(page);
     await page.waitForLoadState('networkidle');
-    await abrirTablas(page);
-    const resultado = await new AxeBuilder({ page })
-      .withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa'])
-      .analyze();
-    expect(
-      resultado.violations.map(
-        (v) => `${v.id}: ${v.help} → ${v.nodes.map((n) => n.target.join(' ')).join(', ')}`,
-      ),
-    ).toEqual([]);
+    for (const pestana of await page.getByRole('tab').all()) {
+      await abrirPestana(page, pestana);
+      await abrirTablas(page);
+      // Lo de las pestañas cerradas no se ve ni recibe el foco; se comprueba al abrir la suya.
+      const resultado = await new AxeBuilder({ page })
+        .exclude('.pestana-panel[hidden]')
+        .withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa'])
+        .analyze();
+      expect(
+        resultado.violations.map(
+          (v) => `${v.id}: ${v.help} → ${v.nodes.map((n) => n.target.join(' ')).join(', ')}`,
+        ),
+        (await pestana.textContent()) ?? '',
+      ).toEqual([]);
+    }
   });
 });
 

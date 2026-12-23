@@ -166,6 +166,7 @@ describe('definiciones del módulo en la página', () => {
     for (const id of DEFINICIONES_DE_ESTA_PAGINA) {
       const bloque = container.querySelector(`#${anclaDefinicion(id)}`);
       const boton = within(bloque as HTMLElement).getByRole('button', {
+        hidden: true,
         name: new RegExp(
           `Fuentes?: Definición: ${definicionPorId(id).termino.replace(/[()]/g, '.')}`,
         ),
