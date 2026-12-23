@@ -2,10 +2,10 @@ import { quitarCitas } from '../../engine/citas-normativas';
 import { DataTable } from '../../components/DataTable';
 import { SourceLine } from '../../components/SourceLine';
 import { formatearEuros, formatearNumero } from '../../engine/formato';
-import { datosDeUbicacion, ejemplosCalculo } from './datos-como';
+import { datosDeUbicacion, ejemplosCalculo, textoReferencia } from './datos-como';
 import { ETIQUETA_ESTADO_PENSION, type EjemploCalculado } from './ejemplos';
 import type { Esquema } from './esquemas';
-import { valorConUnidad } from './formato-pasos';
+import { sinIdentificadores } from './formato-pasos';
 
 const euros2 = (v: number): string => formatearEuros(v, { decimales: 2 });
 
@@ -28,6 +28,10 @@ export function EjemploPasoAPaso({
 }) {
   const idBase = `ejemplo-${ejemplo.id}`;
   const referencias = ejemplo.pasos.flatMap((p) => p.parametros.map((r) => ({ paso: p, ref: r })));
+  const parametros = ejemplo.pasos.flatMap((p) => {
+    const textos = [...new Set(p.parametros.flatMap((r) => textoReferencia(r) ?? []))];
+    return textos.length === 0 ? [] : [{ paso: p, textos }];
+  });
   const datosFuente = referencias.flatMap(({ paso, ref }) =>
     ref.dato === undefined ? [] : [{ ...ref.dato, rotulo: quitarCitas(paso.titulo) }],
   );
@@ -93,12 +97,14 @@ export function EjemploPasoAPaso({
           ocultarTitulo
           columnas={[
             { clave: 'esquema', titulo: 'Paso del esquema' },
-            { clave: 'paso', titulo: 'Paso del motor' },
+            { clave: 'paso', titulo: 'Paso del cálculo' },
             { clave: 'resultado', titulo: 'Resultado' },
           ]}
           filas={ejemplo.pasos.map((p) => ({
             esquema: pasosDelEsquema(esquema, p.id),
-            paso: quitarCitas(p.detalle === undefined ? p.titulo : `${p.titulo}. ${p.detalle}`),
+            paso: quitarCitas(
+              sinIdentificadores(p.detalle === undefined ? p.titulo : `${p.titulo}. ${p.detalle}`),
+            ),
             resultado: quitarCitas(p.valor),
           }))}
         />
@@ -110,11 +116,10 @@ export function EjemploPasoAPaso({
         <details className="como-parametros-paso">
           <summary>Parámetros que sostienen cada paso</summary>
           <ul className="como-lista-parametros">
-            {referencias.map(({ paso, ref }) => (
-              <li key={`${paso.id}-${ref.referencia}`}>
-                <span className="como-etiqueta">{quitarCitas(paso.titulo)}:</span> {ref.fichero} ·{' '}
-                {ref.id}
-                {ref.valor === undefined ? '' : ` = ${valorConUnidad(ref.valor, ref.unidad ?? '')}`}
+            {parametros.map(({ paso, textos }) => (
+              <li key={paso.id}>
+                <span className="como-etiqueta">{quitarCitas(paso.titulo)}:</span>{' '}
+                {textos.join('; ')}.
               </li>
             ))}
           </ul>
@@ -131,7 +136,7 @@ export function EjemploPasoAPaso({
         </p>
         {ejemplo.avisos.length > 0 ? (
           <>
-            <h4 className="como-subtitulo">Avisos del motor</h4>
+            <h4 className="como-subtitulo">Avisos del cálculo</h4>
             <ul className="como-avisos">
               {ejemplo.avisos.map((a) => (
                 <li key={a}>{quitarCitas(a)}</li>
@@ -140,8 +145,7 @@ export function EjemploPasoAPaso({
           </>
         ) : null}
         <p className="como-pie-ejemplo">
-          Este ejemplo reproduce el caso de oro «{ejemplo.casoOro.id}» del motor, cuyas cuentas
-          están hechas a mano.
+          El resultado se ha comprobado con las mismas cuentas hechas a mano.
         </p>
       </div>
     </details>

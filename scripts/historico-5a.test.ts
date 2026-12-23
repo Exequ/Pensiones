@@ -16,6 +16,7 @@ import {
   ArchivoTabla,
 } from '../src/engine/esquema-datos.ts';
 import {
+  FICHEROS_BASE,
   FICHEROS_COTIZANTES,
   FICHEROS_FINANCIACION,
   FICHEROS_HUCHA,
@@ -94,6 +95,7 @@ describe('las páginas leen /data solo a través de los módulos de datos', () =
   });
 
   it.each([
+    ['datos-base.ts', FICHEROS_BASE],
     ['datos-cotizantes.ts', FICHEROS_COTIZANTES],
     ['datos-financiacion.ts', FICHEROS_FINANCIACION],
     ['datos-hucha.ts', FICHEROS_HUCHA],

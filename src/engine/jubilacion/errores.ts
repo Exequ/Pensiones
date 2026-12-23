@@ -45,7 +45,7 @@ export const LIMITACIONES: readonly { readonly regla: string; readonly motivo: s
     regla:
       'Jubilación activa y flexible: evolución de la compatibilidad después del primer cálculo (revalorización, cambios de jornada, cese y recálculo de la base reguladora de la anticipada)',
     motivo:
-      'El motor calcula la pensión compatible al inicio de la situación; no simula los años siguientes ni la jubilación flexible tras una anticipada, ni verifica el contrato del trabajador por cuenta ajena del autónomo ni la exclusión del sector público.',
+      'El cálculo calcula la pensión compatible al inicio de la situación; no simula los años siguientes ni la jubilación flexible tras una anticipada, ni verifica el contrato del trabajador por cuenta ajena del autónomo ni la exclusión del sector público.',
   },
   {
     regla: 'Pensiones concurrentes, totalización internacional y prorrata temporis',
@@ -76,7 +76,7 @@ export const LIMITACIONES: readonly { readonly regla: string; readonly motivo: s
     regla:
       'Jubilación parcial: modificación de la reducción de jornada después del primer año, condiciones del contrato de relevo y pluriempleo (art. 215.2 TRLGSS; arts. 12.2 y 12.3 RD 1131/2002)',
     motivo:
-      'El motor calcula la pensión inicial con la reducción indicada y los requisitos de edad, cotización, antigüedad y reducción; no verifica el contrato de relevo ni recalcula la pensión cuando cambia la jornada.',
+      'El cálculo calcula la pensión inicial con la reducción indicada y los requisitos de edad, cotización, antigüedad y reducción; no verifica el contrato de relevo ni recalcula la pensión cuando cambia la jornada.',
   },
   {
     regla: 'Límite de los incrementos salariales de los dos últimos años (art. 209.2-4)',
@@ -86,12 +86,12 @@ export const LIMITACIONES: readonly { readonly regla: string; readonly motivo: s
     regla:
       'Régimen Especial de Trabajadores Autónomos (RETA): jubilación parcial, activa y flexible, carreras con meses en dos regímenes, jubilaciones anteriores a la redacción vigente de sus normas y bases mínimas inferiores de la venta ambulante, los artistas y otros colectivos',
     motivo:
-      'El motor calcula la jubilación ordinaria, la anticipada voluntaria y la demorada de quien solo cotizó como autónomo. La parcial depende de un desarrollo reglamentario que no existe; el resto no se ha incorporado a los datos de la web.',
+      'El cálculo calcula la jubilación ordinaria, la anticipada voluntaria y la demorada de quien solo cotizó como autónomo. La parcial depende de un desarrollo reglamentario que no existe; el resto no se ha incorporado a los datos de la web.',
   },
   {
     regla:
       'Otros regímenes especiales; bases de cotización por contingencias distintas de las comunes',
     motivo:
-      'El motor modela el Régimen General y el de autónomos con una base de cotización por mes.',
+      'El cálculo modela el Régimen General y el de autónomos con una base de cotización por mes.',
   },
 ];

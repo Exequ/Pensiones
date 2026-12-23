@@ -408,15 +408,15 @@ export const LIMITES: readonly Limite[] = [
 
   {
     texto:
-      'No explica todavía la revalorización anual de las pensiones en curso, ni tiene una ficha propia de Clases Pasivas.',
+      '«Cómo se calcula» no explica la revalorización anual de las pensiones en curso, y no hay una ficha propia de Clases Pasivas.',
     fichero: 'src/modules/secciones.ts',
-    contiene: 'La revalorización anual de las pensiones en curso: no se explica en esta página',
+    contiene: 'Queda fuera: la revalorización anual de las pensiones en curso',
   },
   {
     texto:
       'Compara lo cotizado con lo cobrado para personas tipo, con un modelo propio, y cita un cálculo publicado sobre las altas de jubilación; el del conjunto de los jubilados de una generación exige los historiales de cotización, que faltan.',
     fichero: 'src/modules/secciones.ts',
-    contiene: 'faltan los historiales de cotización',
+    contiene: 'no hay historiales de cotización publicados',
   },
   {
     texto: 'No es una web del Gobierno ni de ningún organismo, y no usa sus símbolos.',

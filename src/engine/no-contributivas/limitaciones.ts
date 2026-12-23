@@ -26,12 +26,12 @@ export const LIMITACIONES_PNC: readonly { readonly regla: string; readonly motiv
   {
     regla: 'Clasificación de las rentas computables y valoración de bienes (art. 363.5)',
     motivo:
-      'El motor recibe las rentas computables ya calculadas (incluidas las reglas de la Ley 4/2026 sobre indemnizaciones por responsabilidad civil, en vigor desde el 23/10/2026).',
+      'El cálculo recibe las rentas computables ya calculadas (incluidas las reglas de la Ley 4/2026 sobre indemnizaciones por responsabilidad civil, en vigor desde el 23/10/2026).',
   },
   {
     regla:
       'Recuperación automática del derecho tras un trabajo (art. 363.1), extinción, revisión y suspensión',
-    motivo: 'El motor calcula la pensión inicial de una solicitud.',
+    motivo: 'El cálculo calcula la pensión inicial de una solicitud.',
   },
   {
     regla: 'Revalorización posterior y proyección de la cuantía anual',
@@ -41,6 +41,6 @@ export const LIMITACIONES_PNC: readonly { readonly regla: string; readonly motiv
   {
     regla: 'Varios beneficiarios con rentas distintas en la unidad económica',
     motivo:
-      'El motor calcula la pensión de un solicitante y supone la misma pensión para los demás.',
+      'El cálculo calcula la pensión de un solicitante y supone la misma pensión para los demás.',
   },
 ];

@@ -1,4 +1,5 @@
 import type { ReactNode } from 'react';
+import { OpcionMarcador } from './OpcionMarcador';
 import './InteractiveSentence.css';
 
 /** Frase con controles insertados en el propio texto. */
@@ -25,7 +26,12 @@ const atributosDeError = (idError: string | undefined) => ({
 
 interface SentenceSelectProps<T extends string | number> extends PropsControlFrase {
   opciones: readonly OpcionFrase<T>[];
-  valor: T;
+  /**
+   * Lo que se lee en la frase mientras no se ha elegido nada (valor `''`: «mes», «hombre o mujer»). Se ve
+   * dentro del cuadro, no está en la lista y desaparece al elegir.
+   */
+  marcador?: string;
+  valor: T | '';
   onCambio: (valor: T) => void;
 }
 
@@ -33,6 +39,7 @@ interface SentenceSelectProps<T extends string | number> extends PropsControlFra
 export function SentenceSelect<T extends string | number>({
   etiqueta,
   opciones,
+  marcador,
   valor,
   onCambio,
   idError,
@@ -48,6 +55,7 @@ export function SentenceSelect<T extends string | number>({
           if (elegida) onCambio(elegida.valor);
         }}
       >
+        {marcador !== undefined && valor === '' ? <OpcionMarcador texto={marcador} /> : null}
         {opciones.map((opcion) => (
           <option key={String(opcion.valor)} value={String(opcion.valor)}>
             {opcion.texto}

@@ -282,12 +282,12 @@ describe('los números mostrados son los del motor', () => {
     }
   });
 
-  it('cada ejemplo lleva la nota de supuestos ilustrativos y su caso de oro', () => {
+  it('cada ejemplo lleva la nota de supuestos ilustrativos y dice que se ha comprobado a mano', () => {
     const { container } = pintar();
     for (const e of ejemplosCalculados()) {
       const nodo = container.querySelector(`#ejemplo-${e.id}`)!;
       expect(nodo.textContent).toContain('Supuestos ilustrativos, no son datos observados');
-      expect(nodo.textContent).toContain(e.casoOro.id);
+      expect(nodo.textContent).toContain('las mismas cuentas hechas a mano');
     }
   });
 });

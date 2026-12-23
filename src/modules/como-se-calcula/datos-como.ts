@@ -31,7 +31,14 @@ import {
 import { leerParametroDeRepositorio } from '../../engine/jubilacion/parametros-datos';
 import { memorizar } from '../historico/cargar';
 import { FICHEROS_COMO_SE_CALCULA } from './ficheros';
-import { MODALIDADES_JUBILACION, type FormatoParametro, type ParametroConfig } from './ids-datos';
+import { valorConUnidad } from './formato-pasos';
+import {
+  MODALIDADES_JUBILACION,
+  PARAMETROS,
+  ROTULOS_REFERENCIA,
+  type FormatoParametro,
+  type ParametroConfig,
+} from './ids-datos';
 import { FUENTES_DE_NORMA, type FuenteDeNorma } from './normas';
 
 export { FICHEROS_COMO_SE_CALCULA };
@@ -159,6 +166,32 @@ export function resolverReferencia(referencia: string): ReferenciaResuelta {
     unidad: d?.unit,
     dato: d,
   };
+}
+
+const minusculaInicial = (t: string): string => t.charAt(0).toLowerCase() + t.slice(1);
+
+/** Unidades que no dicen de qué es el valor: necesitan un rótulo. */
+const UNIDAD_SIN_CONCEPTO =
+  /^(?:meses|meses cotizados|meses de edad|divisor.*|euros\/mes|euros\/año)$/;
+
+/**
+ * Un parámetro de un paso, para leerlo: qué es y cuánto vale. Si su unidad ya lo dice («% de la base
+ * reguladora por cada mes adicional»), basta con el valor; si no, lleva el rótulo de la tabla de
+ * parámetros o el título de su fichero, con el año si es una serie anual. Los indicadores («se aplica la
+ * regla») no son una cifra y no se listan.
+ */
+export function textoReferencia(ref: ReferenciaResuelta): string | undefined {
+  if (ref.valor === undefined || ref.dato === undefined) return undefined;
+  const unidad = ref.unidad ?? '';
+  if (unidad.startsWith('indicador')) return undefined;
+  const valor = quitarCitas(valorConUnidad(ref.valor, unidad));
+  if (!UNIDAD_SIN_CONCEPTO.test(unidad)) return valor;
+  const esAnual = /^\d{4}$/.test(ref.id);
+  const rotulo =
+    ROTULOS_REFERENCIA[`${ref.fichero}#${ref.id}`] ??
+    PARAMETROS.find((p) => p.fichero === ref.fichero && p.id === ref.id)?.rotulo ??
+    quitarCitas(archivo(ref.fichero).title);
+  return `${minusculaInicial(rotulo)}${esAnual ? ` de ${ref.id}` : ''}, ${valor}`;
 }
 
 /** Año de los datos, en texto, como periodo de los datos que se construyen para «Fuentes». */

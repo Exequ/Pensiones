@@ -11,6 +11,7 @@ import type { ModalidadSimulada } from '../../engine/comparar-modalidad';
 import { formatearDuracion } from '../../engine/formato';
 import type { GradoIncapacidad, OrigenIncapacidad } from '../../engine/incapacidad/tipos';
 import type { Regimen } from '../../engine/jubilacion/tipos';
+import { DefinicionBaseDeCotizacion, DondeVerLaBase } from '../historico/BaseDeCotizacion';
 import type { ApartadoFrase } from './apartados';
 import { idErrorCampo } from './id-error-grupo';
 import type { FormularioProps } from './Formulario';
@@ -33,12 +34,10 @@ import { AYUDA_MODALIDAD, TEXTOS_MODALIDAD } from './textos-modalidad';
 import type { CampoFormulario, FormularioTuPension, Sexo, TipoCarrera } from './tipos';
 
 const OPCIONES_MES: readonly OpcionFrase<string>[] = [
-  { valor: '', texto: TEXTOS_FRASE.mes },
   ...MESES.map((texto, i) => ({ valor: String(i + 1), texto })),
 ];
 
-const OPCIONES_SEXO: readonly OpcionFrase<Sexo | ''>[] = [
-  { valor: '', texto: TEXTOS_FRASE.sexo },
+const OPCIONES_SEXO: readonly OpcionFrase<Sexo>[] = [
   { valor: 'hombre', texto: 'hombre' },
   { valor: 'mujer', texto: 'mujer' },
 ];
@@ -82,6 +81,7 @@ export function Frase(props: FraseProps) {
     <SentenceSelect
       etiqueta={etiqueta}
       opciones={OPCIONES_MES}
+      marcador={TEXTOS_FRASE.mes}
       valor={valores[campo]}
       idError={idError(campo)}
       onCambio={(v) => {
@@ -214,6 +214,7 @@ export function Frase(props: FraseProps) {
           <SentenceSelect
             etiqueta="Sexo"
             opciones={OPCIONES_SEXO}
+            marcador={TEXTOS_FRASE.sexo}
             valor={valores.sexo}
             idError={idError('sexo')}
             onCambio={(v) => {
@@ -279,18 +280,16 @@ export function Frase(props: FraseProps) {
           {incapacidad ? (
             <>
               Me reconocen la{' '}
-              <SentenceSelect<GradoIncapacidad | ''>
+              <SentenceSelect<GradoIncapacidad>
                 etiqueta={TEXTOS_INCAPACIDAD_PROPIOS.gradoLeyenda}
-                opciones={[
-                  { valor: '', texto: TEXTOS_FRASE.grado },
-                  ...GRADOS.map((g) => ({
-                    valor: g.valor,
-                    texto:
-                      g.valor === 'gran-incapacidad'
-                        ? minuscula(g.etiqueta)
-                        : `incapacidad ${minuscula(g.etiqueta)}`,
-                  })),
-                ]}
+                marcador={TEXTOS_FRASE.grado}
+                opciones={GRADOS.map((g) => ({
+                  valor: g.valor,
+                  texto:
+                    g.valor === 'gran-incapacidad'
+                      ? minuscula(g.etiqueta)
+                      : `incapacidad ${minuscula(g.etiqueta)}`,
+                }))}
                 valor={valores.grado}
                 idError={idError('grado')}
                 onCambio={(v) => {
@@ -298,15 +297,13 @@ export function Frase(props: FraseProps) {
                 }}
               />{' '}
               por{' '}
-              <SentenceSelect<OrigenIncapacidad | ''>
+              <SentenceSelect<OrigenIncapacidad>
                 etiqueta={TEXTOS_INCAPACIDAD_PROPIOS.origenLeyenda}
-                opciones={[
-                  { valor: '', texto: TEXTOS_FRASE.origen },
-                  ...ORIGENES.filter((o) => o.disponible).map((o) => ({
-                    valor: o.valor,
-                    texto: minuscula(o.etiqueta),
-                  })),
-                ]}
+                marcador={TEXTOS_FRASE.origen}
+                opciones={ORIGENES.filter((o) => o.disponible).map((o) => ({
+                  valor: o.valor,
+                  texto: minuscula(o.etiqueta),
+                }))}
                 valor={valores.origen}
                 idError={idError('origen')}
                 onCambio={(v) => {
@@ -394,6 +391,8 @@ export function Frase(props: FraseProps) {
             <SourceLine datos={props.fuenteBase} titulo="Base mensual de cotización" />
           </div>
         ) : null}
+        <DefinicionBaseDeCotizacion />
+        <DondeVerLaBase />
       </div>
 
       {/* Las preguntas propias de la modalidad (la reducción de jornada, el cese…), bajo la frase. */}

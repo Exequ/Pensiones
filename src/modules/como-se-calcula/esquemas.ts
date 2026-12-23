@@ -227,7 +227,7 @@ export const ESQUEMAS: readonly Esquema[] = [
         id: 'cualificada',
         titulo: 'Incremento de la incapacidad total cualificada',
         texto: [
-          'Si la persona tiene una edad mínima y se presume que le resulta difícil encontrar empleo, la pensión de la incapacidad total se incrementa con un porcentaje de la base reguladora. El incremento se suspende mientras se trabaje. El motor presume esa dificultad por la edad.',
+          'Si la persona tiene una edad mínima y se presume que le resulta difícil encontrar empleo, la pensión de la incapacidad total se incrementa con un porcentaje de la base reguladora. El incremento se suspende mientras se trabaje. El cálculo presume esa dificultad por la edad.',
         ],
         concepto: 'pension',
         cifras: ['total-cualificada'],

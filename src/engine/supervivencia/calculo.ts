@@ -143,7 +143,7 @@ export function calcularSupervivenciaConParametros(
   if (anio < primer) {
     throw new NoImplementada(
       `Prestaciones de muerte y supervivencia con hecho causante en ${anio}`,
-      `El motor cubre hechos causantes desde ${primer} (redacciones de la web comprobadas desde esa fecha).`,
+      `El cálculo cubre hechos causantes desde ${primer} (redacciones de la web comprobadas desde esa fecha).`,
     );
   }
   const r = (id: string): number => reglaSV(params, id);

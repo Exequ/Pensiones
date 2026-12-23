@@ -5,6 +5,9 @@
  * Las tablas se listan por su JSON; el CSV hermano tiene el mismo nombre.
  */
 
+/** Definición de base de cotización y dónde verla (fase AU1): la usan tres páginas. */
+export const FICHEROS_BASE = ['data/normativa/base-de-cotizacion.json'] as const;
+
 export const FICHEROS_COTIZANTES = [
   'data/sistema/afiliacion-anual.json',
   'data/sistema/afiliados-sexo-edad.json',

@@ -1,4 +1,5 @@
 import { Fragment, useEffect, useRef } from 'react';
+import { OpcionMarcador } from '../../components/OpcionMarcador';
 import { MESES, TEXTOS } from './textos';
 import {
   nuevoIdTramo,
@@ -134,7 +135,7 @@ export function TablaTramos({ tramos, errores, onCambio }: TablaTramosProps) {
                             cambiar(t.id, { desdeMes: e.target.value });
                           }}
                         >
-                          <option value="">Mes</option>
+                          {t.desdeMes === '' ? <OpcionMarcador texto="Mes" /> : null}
                           {MESES.map((m, j) => (
                             <option key={m} value={String(j + 1)}>
                               {m}
@@ -176,7 +177,7 @@ export function TablaTramos({ tramos, errores, onCambio }: TablaTramosProps) {
                             cambiar(t.id, { hastaMes: e.target.value });
                           }}
                         >
-                          <option value="">Mes</option>
+                          {t.hastaMes === '' ? <OpcionMarcador texto="Mes" /> : null}
                           {MESES.map((m, j) => (
                             <option key={m} value={String(j + 1)}>
                               {m}

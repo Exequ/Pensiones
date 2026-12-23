@@ -421,7 +421,7 @@ export function calcularJubilacionCompatible(
   if (opciones.regimen === 'autonomos') {
     throw new NoImplementada(
       `Jubilación ${modalidad} de autónomos`,
-      'El motor calcula para los autónomos la jubilación ordinaria, la anticipada y la demorada.',
+      'El cálculo calcula para los autónomos la jubilación ordinaria, la anticipada y la demorada.',
     );
   }
   return modalidad === 'activa'

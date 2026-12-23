@@ -145,7 +145,7 @@ export function calcularIncapacidadPermanenteConParametros(
   if (anio < primerAnio) {
     throw new NoImplementada(
       `Incapacidad permanente con hecho causante en ${anio}`,
-      `El motor cubre hechos causantes desde ${primerAnio} (reglas de la web verificadas para esas fechas).`,
+      `El cálculo cubre hechos causantes desde ${primerAnio} (reglas de la web verificadas para esas fechas).`,
     );
   }
   const lecturas: LecturasIncapacidad = {
@@ -216,7 +216,7 @@ export function calcularIncapacidadPermanenteConParametros(
   const edadMeses = mesesCumplidos(nac, hc);
   paso(
     'meses-cotizados',
-    'Meses cotizados hasta el hecho causante',
+    'Tiempo cotizado hasta el hecho causante',
     mesesCot,
     'meses',
     [],
@@ -596,7 +596,7 @@ export function calcularIncapacidadPermanenteConParametros(
         total < v.baseMeses ? r('br-ec-porcentaje-sin-15-anios') : porcentajeEscala(v, total);
       paso(
         'anios-hasta-edad',
-        'Meses que faltan hasta la edad ordinaria (se consideran cotizados)',
+        'Tiempo que falta hasta la edad ordinaria (se considera cotizado)',
         faltan,
         'meses',
         [refIP('br-ec-escala-con-anios-hasta-edad'), ...edad.refs],
@@ -648,7 +648,7 @@ export function calcularIncapacidadPermanenteConParametros(
     pension = (br * pctGrado) / 100;
     paso(
       'porcentaje-grado',
-      `Porcentaje del grado (${grado})`,
+      `Porcentaje del grado (${grado.replace('-', ' ')})`,
       pctGrado,
       '%',
       [

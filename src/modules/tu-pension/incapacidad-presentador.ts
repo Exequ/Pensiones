@@ -379,7 +379,7 @@ export function presentarIncapacidad(
   const faltan = numeroDe(paso(pasos, 'anios-hasta-edad'));
   if (faltan !== undefined) {
     cifras.push({
-      etiqueta: 'Meses añadidos hasta la edad ordinaria (se consideran cotizados)',
+      etiqueta: 'Tiempo añadido hasta la edad ordinaria (se considera cotizado)',
       valor: formatearDuracion(faltan),
     });
   }

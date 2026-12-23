@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<response>
+  <status>
+    <code>200</code>
+    <text>ok</text>
+  </status>
+  <data>
+    <bloque id="a148" tipo="precepto" titulo="Artículo 148">
+      <version id_norma="BOE-A-2015-11724" fecha_publicacion="20151031" fecha_vigencia="20160102">
+        <p class="articulo">Artículo 148. Topes máximo y mínimo de la base de cotización.</p>
+        <p class="parrafo">1. El tope máximo de la base de cotización, único para todas las actividades, categorías profesionales y contingencias incluidas en este Régimen, será el establecido, para cada año, en la correspondiente Ley de Presupuestos Generales del Estado.</p>
+        <p class="parrafo">2. El tope máximo de la base de cotización así establecido será aplicable igualmente en los casos de pluriempleo. A los efectos de esta ley se entenderá por pluriempleo la situación de quien trabaje en dos o más empresas distintas, en actividades que den lugar a su inclusión en el campo de aplicación de este Régimen General.</p>
+        <p class="parrafo">3. La base de cotización tendrá como tope mínimo la cuantía establecida en el artículo 19.2.</p>
+        <p class="parrafo">4. El Ministerio de Empleo y Seguridad Social adecuará, en función de los días y horas trabajados, los topes mínimos y las bases mínimas fijados para cada grupo de categorías profesionales, en relación con los supuestos en que, por disposición legal, se establezca expresamente la cotización por días o por horas.</p>
+      </version>
+    </bloque>
+  </data>
+</response>

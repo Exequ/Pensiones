@@ -17,7 +17,7 @@ export const TEXTOS_AUTONOMOS = {
   ayudaBase:
     'Base mensual por la que cotizas, igual todos los meses; si sale de los límites del régimen, el cálculo la ajusta. El valor inicial es la base media del Régimen General: cámbialo por el tuyo.',
   referenciasIntro:
-    'Las referencias salen de la carpeta de datos, con su fuente. La base mínima y la máxima son las de autónomos de cada año; la mínima es la más baja de las tablas por rendimientos. Para la base media hay varias definiciones de salario, ninguna propia de los autónomos.',
+    'La base mínima y la máxima son las de autónomos de cada año; la mínima es la más baja de las tablas por rendimientos. Para la base media hay varias definiciones de salario, ninguna propia de los autónomos.',
   limitaciones: [
     'Autónomos con cuota reducida (tarifa plana): para la pensión cuenta la base mínima del primer tramo de la tabla general; escribe esa base en los meses de cuota reducida.',
     'Autónomos, base mínima: el cálculo usa la más baja de las tablas por rendimientos, porque no pide los rendimientos de cada año. Escribe las bases definitivas, las que quedan tras la regularización anual.',

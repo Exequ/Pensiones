@@ -233,7 +233,7 @@ export function calcularJubilacionConParametros(
   const edadMeses = mesesCumplidos(nac, hc);
   paso(
     'meses-cotizados',
-    'Meses cotizados hasta el hecho causante',
+    'Tiempo cotizado hasta el hecho causante',
     mesesCot,
     'meses',
     [],
@@ -256,7 +256,7 @@ export function calcularJubilacionConParametros(
     if (exentos > 0) {
       paso(
         'autonomos-meses-exentos',
-        'Meses en alta exentos de cotizar desde la edad ordinaria',
+        'Tiempo en alta exento de cotizar desde la edad ordinaria',
         exentos,
         'meses',
         [
@@ -928,7 +928,7 @@ export function calcularJubilacionConParametros(
     }
     paso(
       'demora-tiempo',
-      'Meses cotizados desde la edad ordinaria',
+      'Tiempo cotizado desde la edad ordinaria',
       t.meses,
       'meses',
       [],

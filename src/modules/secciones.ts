@@ -3,7 +3,7 @@
  * src/modules/<slug>/. Aquí solo hay metadatos (sin componentes) para que la
  * navegación pueda importarlos sin dependencias circulares.
  *
- * Los textos describen qué contendrá cada sección: no incluyen cifras.
+ * Los textos describen qué contiene cada sección: no incluyen cifras.
  */
 export interface Seccion {
   /** Ruta, sin barra inicial. */
@@ -18,7 +18,7 @@ export interface Seccion {
   readonly fraseIndice: string;
   /** Resumen de una frase para la entradilla. */
   readonly resumen: string;
-  /** Qué cubre la sección y qué queda fuera o pendiente (se muestra al final de cada página). */
+  /** Qué cubre la sección y, en las frases que empiezan por «Queda fuera», qué no (al final de cada página). */
   readonly previsto: readonly string[];
 }
 
@@ -30,14 +30,13 @@ export const SECCIONES = [
     fraseIndice: 'Estima tu pensión con el cálculo explicado paso a paso.',
     resumenMenu: 'Un simulador orientativo para estimar una pensión.',
     resumen:
-      'Un simulador orientativo para estimar una pensión de jubilación ordinaria o de incapacidad permanente a partir de tu trayectoria, con el cálculo explicado paso a paso y los supuestos a la vista.',
+      'Un simulador orientativo para estimar una pensión de jubilación, incapacidad permanente, viudedad u orfandad a partir de una carrera de cotización, con el cálculo explicado paso a paso y los supuestos a la vista.',
     previsto: [
-      'Jubilación ordinaria con una carrera simple: fecha de inicio, meses sin cotizar y base constante (disponible).',
-      'Carrera por tramos y personas de ejemplo.',
-      'Incapacidad permanente por enfermedad común y accidente no laboral, con el cálculo explicado (disponible).',
-      'Supuestos explícitos y modificables: bases de cotización, lagunas.',
-      'Comparación entre jubilación anticipada, ordinaria y demorada.',
-      'Qué no tiene en cuenta el cálculo y por qué el resultado es orientativo (disponible).',
+      'Jubilación en el Régimen General y en el de autónomos: ordinaria, anticipada, demorada, parcial, activa y flexible, con la comparación con la ordinaria.',
+      'Incapacidad permanente, viudedad y orfandad.',
+      'La carrera se escribe con una base constante o por tramos, y hay ejemplos para empezar.',
+      'Qué no tiene en cuenta el cálculo y por qué el resultado es orientativo.',
+      'Queda fuera: la prestación en favor de familiares y las pensiones no contributivas.',
     ],
   },
   {
@@ -49,12 +48,12 @@ export const SECCIONES = [
     resumen:
       'Qué prestaciones existen, quién puede cobrarlas, qué requisitos exige cada una, cuáles son sus cuantías mínimas y máximas vigentes y cuántas pensiones hay de cada tipo, tanto en la modalidad contributiva como en la no contributiva.',
     previsto: [
-      'Una ficha por prestación: jubilación, incapacidad permanente, viudedad, orfandad, en favor de familiares y las pensiones no contributivas de jubilación y de invalidez (disponible).',
-      'Requisitos principales de cada prestación, con sus artículos y el enlace al texto del BOE en «Fuentes» (disponible).',
-      'Cuantías mínimas y máxima vigentes, con el importe mensual en catorce pagas como cálculo derivado (disponible).',
-      'Número de pensiones en vigor y pensión media de cada tipo (disponible).',
-      'Complementos por brecha de género y por maternidad: número de pensiones en vigor que los llevan e importe medio, por comunidad, provincia, sexo y número de hijos, en una fecha (disponible). La brecha de género de las pensiones de jubilación que usa la ley no se publica por año en las fuentes consultadas; se muestra la calculada con la pensión media de las altas iniciales de jubilación del último año completo (disponible).',
-      'Complementos a mínimos como ficha propia, Clases Pasivas y número de pensiones por grado de incapacidad o por modalidad de jubilación: pendientes de datos.',
+      'Una ficha por prestación: jubilación, incapacidad permanente, viudedad, orfandad, en favor de familiares y las pensiones no contributivas de jubilación y de invalidez.',
+      'Requisitos principales de cada prestación, con sus artículos y el enlace al texto del BOE en «Fuentes».',
+      'Cuantías mínimas y máxima vigentes, con el importe mensual en catorce pagas.',
+      'Número de pensiones en vigor y pensión media de cada tipo.',
+      'Complementos por brecha de género y por maternidad: número de pensiones en vigor que los llevan e importe medio, por comunidad, provincia, sexo y número de hijos, en una fecha. La brecha de género de las pensiones de jubilación que usa la ley no se publica por año en las fuentes consultadas; se muestra la calculada con la pensión media de las altas iniciales de jubilación del último año completo.',
+      'Queda fuera, por falta de datos: los complementos a mínimos como ficha propia, Clases Pasivas y el número de pensiones por grado de incapacidad o por modalidad de jubilación.',
     ],
   },
   {
@@ -66,12 +65,11 @@ export const SECCIONES = [
     resumen:
       'Prestación a prestación (jubilación, incapacidad permanente, viudedad y orfandad), cómo se obtiene la cuantía: qué entra, qué reglas se aplican y en qué orden, con qué parámetros y con qué lecturas dudosas, con ejemplos que calcula el motor de la web.',
     previsto: [
-      'Una sección por prestación: quién la cobra, el esquema de cálculo por pasos con su norma, los parámetros vigentes con su fuente, ejemplos calculados paso a paso, las lecturas que influyen y lo que la web no calcula (disponible).',
-      'Gráficos de la jubilación: escala de porcentajes por meses cotizados, coeficientes reductores de la jubilación anticipada y porcentaje adicional de la demora, con su tabla de datos (disponible).',
-      'Modalidades de la jubilación (anticipada, demorada, activa, flexible y parcial): qué exige cada una, su fórmula con leyenda cuando la norma da una fórmula cerrada y una tabla del efecto de adelantar o retrasar la jubilación (disponible).',
-      'Definición de los términos que se repiten: hecho causante, base reguladora, carencia, coeficientes, pensión máxima y complemento a mínimos (disponible).',
-      'La revalorización anual de las pensiones en curso: no se explica en esta página (pendiente).',
-      'La prestación en favor de familiares y las pensiones no contributivas: no calculadas aquí todavía.',
+      'Una sección por prestación: quién la cobra, el esquema de cálculo por pasos con su norma, los parámetros vigentes con su fuente, ejemplos calculados paso a paso, las lecturas que influyen y lo que la web no calcula.',
+      'Gráficos de la jubilación: escala de porcentajes por meses cotizados, coeficientes reductores de la jubilación anticipada y porcentaje adicional de la demora, con su tabla de datos.',
+      'Modalidades de la jubilación (anticipada, demorada, activa, flexible y parcial): qué exige cada una, su fórmula con leyenda cuando la norma da una fórmula cerrada y una tabla del efecto de adelantar o retrasar la jubilación.',
+      'Definición de los términos que se repiten: hecho causante, base reguladora, carencia, coeficientes, pensión máxima y complemento a mínimos.',
+      'Queda fuera: la revalorización anual de las pensiones en curso, la prestación en favor de familiares y las pensiones no contributivas.',
     ],
   },
   {
@@ -84,12 +82,11 @@ export const SECCIONES = [
     resumen:
       'Cronología de las normas que han modificado los parámetros de las pensiones contributivas, de las que hay texto o cita literal en las fuentes consultadas: qué cambió cada una, cuándo y sobre qué parámetro, con el texto normativo enlazado.',
     previsto: [
-      'Una ficha por norma, en orden cronológico y con la misma estructura: fecha de aprobación, de publicación y de entrada en vigor, qué cambia con la cita del artículo, parámetros afectados con el valor anterior y el posterior, y calendario de aplicación con su tabla (disponible).',
-      'Gráficos de los parámetros que cambian con el calendario: edad ordinaria de jubilación, periodo de cálculo de la base reguladora y cotización con la que se alcanza el cien por cien de la base reguladora, con su tabla de datos (disponible).',
-      'Enlaces a «Cómo se calcula», a «Tipos de pensión» y a la página de la hucha donde se explica cada parámetro (disponible).',
-      'Normas que modificaron estos parámetros y cuyo texto no consta en las fuentes consultadas: no figuran como fichas.',
-      'Fecha de entrada en vigor de las normas cuyo texto o metadatos no constan en las fuentes consultadas: la ficha dice que no consta y no la calcula (pendiente de datos).',
-      'Efectos estimados de cada norma según evaluaciones publicadas: fuera de esta página.',
+      'Una ficha por norma, en orden cronológico y con la misma estructura: fecha de aprobación, de publicación y de entrada en vigor, qué cambia con la cita del artículo, parámetros afectados con el valor anterior y el posterior, y calendario de aplicación con su tabla.',
+      'Gráficos de los parámetros que cambian con el calendario: edad ordinaria de jubilación, periodo de cálculo de la base reguladora y cotización con la que se alcanza el cien por cien de la base reguladora, con su tabla de datos.',
+      'Enlaces a «Cómo se calcula», a «Tipos de pensión» y a la página de la hucha donde se explica cada parámetro.',
+      'Si la fecha de entrada en vigor de una norma no consta en las fuentes consultadas, la ficha lo dice.',
+      'Queda fuera: las normas que modificaron estos parámetros y cuyo texto no consta en las fuentes consultadas, y los efectos estimados de cada norma según evaluaciones publicadas.',
     ],
   },
   {
@@ -101,13 +98,13 @@ export const SECCIONES = [
     resumen:
       'Cuánto se espera cobrar de pensión por lo que se ha cotizado, en tres personas tipo calculadas con un modelo propio.',
     previsto: [
-      'Dos ejemplos de lo cotizado para la jubilación frente a lo que se espera cobrar, como valores actuales en la fecha de jubilación, con la rentabilidad implícita (disponible).',
-      'Selectores de persona tipo, sexo, viudedad, tipo de cotización, mortalidad y tipo de descuento, con el estado en la dirección de la página (disponible).',
-      'La rentabilidad implícita a la jubilación como cifra principal, la vista desde el inicio de la vida laboral y el cociente entre lo cobrado y lo cotizado, con un gráfico de las seis personas tipo (disponible).',
-      'El factor de equidad actuarial que publican Devesa et al. para las altas de jubilación, como referencia, con las diferencias de método (disponible).',
-      'El contraste del modelo con un cálculo publicado y sus limitaciones (disponible).',
-      'La comparación de la generación que empieza a cotizar ahora con la que se jubila hoy, con la legislación vigente congelada (disponible).',
-      'La mortalidad publicada de los pensionistas por nivel de pensión y los historiales reales de cotización: pendientes.',
+      'Dos ejemplos de lo cotizado para la jubilación frente a lo que se espera cobrar, como valores actuales en la fecha de jubilación, con la rentabilidad implícita.',
+      'Selectores de persona tipo, sexo, viudedad, tipo de cotización, mortalidad y tipo de descuento, con el estado en la dirección de la página.',
+      'La rentabilidad implícita a la jubilación como cifra principal, la vista desde el inicio de la vida laboral y el cociente entre lo cobrado y lo cotizado, con un gráfico de las seis personas tipo.',
+      'El factor de equidad actuarial que publican Devesa et al. para las altas de jubilación, como referencia, con las diferencias de método.',
+      'El contraste del modelo con un cálculo publicado y sus limitaciones.',
+      'La comparación de la generación que empieza a cotizar ahora con la que se jubila hoy, con la legislación vigente congelada.',
+      'Queda fuera, por falta de datos: la mortalidad de los pensionistas por nivel de pensión y los historiales reales de cotización.',
     ],
   },
   {
@@ -119,13 +116,13 @@ export const SECCIONES = [
     resumen:
       'De dónde sale el dinero de las pensiones, cuánto aportan las cotizaciones y el Estado, y qué se entiende por déficit según la definición que se use, con las cifras publicadas y su evolución.',
     previsto: [
-      'Ingresos y gastos no financieros del Sistema, en millones de euros y como porcentaje del PIB (disponible).',
-      'Ingresos por cotizaciones, transferencias del Estado y organismos autónomos y resto por diferencia, en derechos reconocidos netos (disponible).',
-      'Gasto en pensiones contributivas por clase, con el complemento a mínimos en una fila propia (disponible).',
-      'Distintas definiciones de déficit y qué incluye cada una, lado a lado (disponible).',
-      'Saldo no financiero menos las transferencias corrientes del Estado (cálculo propio) y la estimación de gastos impropios de la fuente, sin sumarla a series de ejecución (disponible).',
-      'Gasto en pensiones sobre el PIB según varias medidas, con el gasto contributivo con complemento a mínimos como referencia y la variante sin complemento (disponible).',
-      'Desglose de las transferencias del Estado por finalidad y gasto de Clases Pasivas: sin datos todavía.',
+      'Ingresos y gastos no financieros del Sistema, en millones de euros y como porcentaje del PIB.',
+      'Ingresos por cotizaciones, transferencias del Estado y organismos autónomos y resto por diferencia, en derechos reconocidos netos.',
+      'Gasto en pensiones contributivas por clase, con el complemento a mínimos en una fila propia.',
+      'Distintas definiciones de déficit y qué incluye cada una, lado a lado.',
+      'Saldo no financiero menos las transferencias corrientes del Estado (cálculo propio) y la estimación de gastos impropios de la fuente, sin sumarla a series de ejecución.',
+      'Gasto en pensiones sobre el PIB según varias medidas, con el gasto contributivo con complemento a mínimos como referencia y la variante sin complemento.',
+      'Queda fuera, por falta de datos: el desglose de las transferencias del Estado por finalidad y el gasto de Clases Pasivas.',
     ],
   },
   {
@@ -138,17 +135,14 @@ export const SECCIONES = [
     resumen:
       'El Fondo de Reserva de la Seguridad Social: para qué se creó, cómo se ha dotado y cómo se ha usado, y cuántos meses de gasto en pensiones representa su valor.',
     previsto: [
-      'Evolución del valor del Fondo de Reserva (disponible).',
-      'Dotaciones y disposiciones, año a año (disponible).',
-      'Meses de gasto en pensiones que equivale el Fondo: referencia con obligaciones reconocidas y complemento a mínimos, y contraste con catorce pagas (disponible).',
-      'Reglas de dotación y de disposición, con el límite de desembolso por porcentaje del PIB (disponible).',
-      'Su relación con el Mecanismo de Equidad Intergeneracional (disponible).',
-      'De dónde procede el dinero: transferencias del Estado, préstamos del Estado y gastos impropios, con las distintas clasificaciones de las partidas (disponible).',
-      'Transferencias del Estado a la Seguridad Social por año, por trimestre y acumuladas desde un año de inicio elegible (disponible; el desglose anual por finalidad y los años anteriores al primero con datos están pendientes de datos).',
-      'El Fondo de Reserva medido en meses o trimestres de transferencias del Estado: año completo como medida principal y cuarto trimestre como secundaria (disponible; no hay valor del Fondo más frecuente que el anual).',
-      'Dos lecturas separadas: Fondo menos deuda, y deuda más transferencias acumuladas (apoyo financiero del Estado); la suma conjunta de las tres partidas, no aditivas, solo como opción desactivada por defecto, con anotaciones sobre los préstamos (disponible; no son cifras oficiales).',
-      'Contraste de la liquidación del último ejercicio con la ejecución del mismo ejercicio, con el Mecanismo de Equidad Intergeneracional frente a las dotaciones al Fondo (disponible; sin la recaudación de caja por mes, pendiente de datos).',
-      'Proyecciones del Fondo y del sistema (no incluidas en esta página).',
+      'Evolución del valor del Fondo de Reserva, con sus dotaciones y disposiciones, año a año.',
+      'Meses de gasto en pensiones que cubre el Fondo, con lo observado y la proyección del modelo financiero.',
+      'Reglas de dotación y de disposición, con el límite de desembolso como porcentaje del PIB, y su relación con el Mecanismo de Equidad Intergeneracional.',
+      'De dónde procede el dinero: transferencias del Estado, préstamos del Estado y gastos impropios, con las distintas clasificaciones de las partidas.',
+      'Transferencias del Estado a la Seguridad Social por año, por trimestre y acumuladas desde el año que se elija, y el Fondo medido en meses o trimestres de esas transferencias.',
+      'Dos lecturas separadas: Fondo menos deuda, y deuda más transferencias acumuladas. No son cifras oficiales.',
+      'Contraste de la liquidación del último ejercicio con la ejecución del mismo ejercicio.',
+      'Queda fuera, por falta de datos: el desglose anual de las transferencias por finalidad, los años anteriores al primero con datos y la recaudación de caja por mes.',
     ],
   },
   {
@@ -160,16 +154,15 @@ export const SECCIONES = [
     resumen:
       'La relación entre quienes cotizan y quienes cobran una pensión, cómo se mide y qué cambia según el numerador y el denominador elegidos, con la evolución histórica y la situación actual.',
     previsto: [
-      'Evolución de afiliados, pensiones y pensionistas (disponible).',
-      'Relación entre afiliados y pensiones, y entre afiliados y pensionistas, con las definiciones disponibles, qué cuenta el denominador y la fecha de referencia de cada serie (disponible; la definición con cotizantes efectivos está pendiente de datos).',
-      'Pensión media por clase, en euros corrientes y constantes, con el IPC de diciembre o el IPC medio anual como deflactor (disponible).',
-      'Afiliados por pensión con la serie larga de las Principales Series del Ministerio de Trabajo, en un gráfico propio (disponible).',
-      'Afiliados por nacionalidad, aportación de cada grupo a la variación anual y descomposición «población × tasa» (disponible; las fuentes de la página no desglosan por tipo de contrato ni por jornada).',
-      'Pensiones en vigor por clase, sexo y edad, y afiliados por edad (disponible).',
-      'Altas y bajas de pensiones (disponible).',
-      'Efecto sustitución: pensión media de las altas frente a la de las bajas, por clase (disponible; los años anteriores a los de la fuente consultada están pendientes de datos).',
-      'Proyecciones demográficas publicadas (no incluidas en esta página).',
-      'Por qué la ratio por sí sola no explica la situación financiera del sistema (se explica en cada gráfico).',
+      'Evolución de afiliados, pensiones y pensionistas.',
+      'Relación entre afiliados y pensiones, y entre afiliados y pensionistas, con las definiciones que hay, qué cuenta el denominador y la fecha de referencia de cada serie.',
+      'Pensión media por clase, en euros corrientes y constantes, con el IPC de diciembre o el IPC medio anual como deflactor.',
+      'Afiliados por pensión con la serie larga de las Principales Series del Ministerio de Trabajo, en un gráfico propio.',
+      'Afiliados por nacionalidad, aportación de cada grupo a la variación anual y descomposición «población × tasa».',
+      'Pensiones en vigor por clase, sexo y edad, y afiliados por edad.',
+      'Altas y bajas de pensiones.',
+      'Efecto sustitución: pensión media de las altas frente a la de las bajas, por clase.',
+      'Queda fuera, por falta de datos: la relación con cotizantes efectivos y los afiliados por tipo de contrato o por jornada. Las proyecciones están en «Proyecciones».',
     ],
   },
   {
@@ -181,12 +174,13 @@ export const SECCIONES = [
     resumen:
       'Qué resulta de cuatro modelos propios, con la legislación actual congelada y supuestos explícitos: población, pensiones en vigor, cotizantes y bases de cotización y sistema financiero (gasto, saldos y Fondo de Reserva), junto a lo observado y a otras proyecciones publicadas. No son predicciones ni pronósticos oficiales.',
     previsto: [
-      'Demografía: población de mayores y relación de dependencia frente a las proyecciones del INE, prueba hacia atrás y escenarios demográficos (disponible).',
-      'Pensiones contributivas en vigor por clase, edad y sexo, con el histórico en la misma figura y el contraste con el Ageing Report (disponible).',
-      'Afiliados, cotizantes del Régimen General, bases de cotización y afiliados por pensión, con el histórico y el contraste con el Ageing Report (disponible).',
-      'Cómo funciona cada modelo, qué supone y qué se puede cambiar en su código (disponible).',
-      'Sistema financiero: gasto en pensiones contributivas y pensión media, cotizaciones y MEI, saldo contributivo y otras medidas de saldo, Fondo de Reserva y financiación adicional, y contraste con el gasto sobre el PIB del Ageing Report (disponible).',
-      'Un solo escenario económico (el de referencia): los escenarios alternativos solo existen para la demografía.',
+      'Demografía: población de mayores y relación de dependencia frente a las proyecciones del INE, prueba hacia atrás y escenarios demográficos.',
+      'Pensiones contributivas en vigor por clase, edad y sexo, con el histórico en la misma figura y el contraste con el Ageing Report.',
+      'Afiliados, cotizantes del Régimen General, bases de cotización y afiliados por pensión, con el histórico y el contraste con el Ageing Report.',
+      'Cómo funciona cada modelo y qué supone.',
+      'Sistema financiero: gasto en pensiones contributivas y pensión media, cotizaciones y MEI, saldo contributivo y otras medidas de saldo, Fondo de Reserva y financiación adicional, y contraste con el gasto sobre el PIB del Ageing Report.',
+      'Escenarios económicos y sensibilidades del modelo financiero, y escenarios demográficos.',
+      'Queda fuera: cualquier reforma futura, porque todas las proyecciones mantienen la legislación actual.',
     ],
   },
   {
@@ -198,11 +192,11 @@ export const SECCIONES = [
     resumen:
       'Cómo se organizan y qué miden las pensiones en otros países, con datos de la Organización para la Cooperación y el Desarrollo Económicos (OCDE), Eurostat y la Comisión Europea y las definiciones de cada medida.',
     previsto: [
-      'Gasto en pensiones sobre el PIB según la OCDE y según Eurostat, como medidas distintas mostradas lado a lado, por país y en su evolución (disponible).',
-      'Edad normal de jubilación de la OCDE, actual y futura, y edad efectiva de salida del mercado laboral, con el contraste de la edad de la normativa española (disponible).',
-      'Tasa de reposición teórica bruta y neta de la OCDE por país, con los supuestos del cálculo, el escenario alternativo y el contraste de España con cocientes propios (disponible).',
-      'Estructura de los sistemas de los países de la muestra, con su cita en «Fuentes» y las definiciones de reparto, capitalización, cuentas nocionales y pilares (disponible).',
-      'Perímetro del gasto de cada fuente, impuestos y cotizaciones de los pensionistas y fichas detalladas de Reino Unido y Estados Unidos: pendientes de datos.',
+      'Gasto en pensiones sobre el PIB según la OCDE y según Eurostat, como medidas distintas mostradas lado a lado, por país y en su evolución.',
+      'Edad normal de jubilación de la OCDE, actual y futura, y edad efectiva de salida del mercado laboral, con el contraste de la edad de la normativa española.',
+      'Tasa de reposición teórica bruta y neta de la OCDE por país, con los supuestos del cálculo, el escenario alternativo y el contraste de España con cocientes propios.',
+      'Estructura de los sistemas de los países de la muestra, con su cita en «Fuentes» y las definiciones de reparto, capitalización, cuentas nocionales y pilares.',
+      'Queda fuera, por falta de datos: los impuestos y las cotizaciones de los pensionistas y la ficha detallada de Reino Unido.',
     ],
   },
   {
@@ -214,12 +208,10 @@ export const SECCIONES = [
     resumen:
       'Afirmaciones que circulan sobre las pensiones, tal como se formulan, con lo que dicen de ellas los datos y los cálculos de la web.',
     previsto: [
-      'Las afirmaciones del catálogo, en su orden, cada una con su conclusión, sus datos con su fuente y un texto «Cómo leerlo» (disponible).',
-      'Definiciones alternativas lado a lado y los límites de los datos (disponible).',
-      'Enlaces a las páginas donde ya está cada dato: la hucha, la financiación, los cotizantes, otros sistemas y las proyecciones (disponible).',
-      'Revalorización frente al IPC año a año, con la regla del año de suspensión (incremento general nulo y excepciones) que recogen los textos del BOE consultados y sin acumulado mientras la serie de revalorización tenga huecos (disponible); el acumulado queda pendiente de datos.',
-      'Lo cotizado frente a lo cobrado: el cociente de las personas tipo del cálculo de la web y el de las altas de jubilación de un cálculo publicado (disponible); el del conjunto de los jubilados queda pendiente de datos: faltan los historiales de cotización.',
-      'Umbrales de pobreza, perímetros del gasto de Eurostat y de la OCDE y comparación ajustada por estructura de edades: pendientes de datos.',
+      'Cada afirmación, con su respuesta, sus datos, su fuente y un texto «Cómo leerlo».',
+      'Definiciones alternativas lado a lado y los límites de los datos.',
+      'Enlaces a las páginas donde está cada dato.',
+      'Queda fuera, por falta de datos: la relación entre lo cotizado y lo cobrado del conjunto de los jubilados, porque no hay historiales de cotización publicados, y la comparación entre países ajustada por la estructura de edades.',
     ],
   },
   {
@@ -232,13 +224,13 @@ export const SECCIONES = [
     resumen:
       'Convierte un gasto anual en el tiempo de gasto en pensiones contributivas del mismo año que tiene la misma cuantía, y expresa los saldos de la Seguridad Social como porcentaje de los ingresos por un impuesto. Es una escala de magnitud, con los perímetros y los criterios de cada cifra a la vista.',
     previsto: [
-      'Las diez divisiones de la clasificación funcional del gasto de las Administraciones Públicas, por el orden de su código, como tiempo de gasto en pensiones del mismo año, en días, horas y minutos (disponible).',
-      'Selector de año, limitado a los años con el gasto de las diez divisiones y el gasto en pensiones, y selector de una sola división; el estado se guarda en la dirección de la página (disponible).',
-      'Un importe anual propio con su año de referencia, con el mismo cálculo y sin guardar lo escrito (disponible).',
-      'El gasto en pensiones del denominador es el contributivo con complemento a mínimos de la ejecución del presupuesto de la Seguridad Social, una sola serie; la página no ofrece otra (disponible).',
-      'Solo se convierten flujos anuales del mismo año: no se interpola ni se convierten saldos como la deuda o el valor de un fondo (disponible).',
-      'Todas las definiciones de saldo de la Seguridad Social como porcentaje de los ingresos por cuatro categorías de impuestos, cuando el año y el criterio de registro coinciden; las que usan otro criterio figuran como no convertibles (disponible).',
-      'Ingresos por impuestos con el criterio de caja de la Agencia Tributaria y con los derechos reconocidos del presupuesto del Estado, y la correspondencia de las categorías del SEC con los impuestos concretos: pendientes de datos.',
+      'Las diez divisiones de la clasificación funcional del gasto de las Administraciones Públicas, por el orden de su código, como tiempo de gasto en pensiones del mismo año, en días, horas y minutos.',
+      'Selector de año, limitado a los años con el gasto de las diez divisiones y el gasto en pensiones, y selector de una sola división; el estado se guarda en la dirección de la página.',
+      'Un importe anual propio con su año de referencia, con el mismo cálculo y sin guardar lo escrito.',
+      'El gasto en pensiones del denominador es el contributivo con complemento a mínimos de la ejecución del presupuesto de la Seguridad Social, una sola serie; la página no ofrece otra.',
+      'Solo se convierten flujos anuales del mismo año: no se interpola ni se convierten saldos como la deuda o el valor de un fondo.',
+      'Todas las definiciones de saldo de la Seguridad Social como porcentaje de los ingresos por cuatro categorías de impuestos, cuando el año y el criterio de registro coinciden; las que usan otro criterio figuran como no convertibles.',
+      'Queda fuera, por falta de datos: los ingresos por impuestos con el criterio de caja de la Agencia Tributaria o con los derechos reconocidos del presupuesto del Estado, y la correspondencia de las categorías del SEC con los impuestos concretos.',
     ],
   },
   {
@@ -250,14 +242,13 @@ export const SECCIONES = [
     resumen:
       'Cómo se hace esta web: de dónde salen los datos, cómo se comprueban, qué significan la confianza y la revisión de los datos, qué modelos de proyección hay y qué límites tienen, y cómo reproducir el trabajo.',
     previsto: [
-      'De dónde salen los datos: fuentes, descarga, huella, fecha de descarga y confianza de cada dato, con el recuento actual (disponible).',
-      'Cómo se comprueban: validaciones, pruebas de coherencia, contraste con una segunda fuente, discrepancias documentadas y casos de oro (disponible).',
-      'Qué significan la confianza y la revisión actuarial, con el recuento actual, el calendario de las rondas de revisión y todas las afirmaciones pendientes (disponible).',
-      'Los modelos de proyección: qué responde cada uno, qué hipótesis usa, qué fiabilidad indica y qué límites declara, sin cifras de resultados (disponible).',
-      'Neutralidad y verificación: la política y las pruebas que la comprueban (disponible).',
-      'Qué no hace la web y cómo reproducir el trabajo: repositorio, comandos y extracción de datos (disponible).',
-      'Una definición general y escrita de cada nivel de confianza: no consta en el repositorio (pendiente).',
-      'Nivel de confianza de los modelos que no tienen salidas en los datos: sin metadatos (pendiente).',
+      'De dónde salen los datos: fuentes, descarga, huella, fecha de descarga y confianza de cada dato, con el recuento actual.',
+      'Cómo se comprueban: validaciones, pruebas de coherencia, contraste con una segunda fuente, discrepancias documentadas y casos de oro.',
+      'Qué significan la confianza y la revisión actuarial, con el recuento actual, el calendario de las rondas de revisión y todas las afirmaciones pendientes.',
+      'Los modelos de proyección: qué responde cada uno, qué hipótesis usa, qué fiabilidad indica y qué límites declara, sin cifras de resultados.',
+      'Neutralidad y verificación: la política y las pruebas que la comprueban.',
+      'Qué no hace la web y cómo reproducir el trabajo: repositorio, comandos y extracción de datos.',
+      'Queda fuera: el nivel de confianza de los modelos que no tienen salidas publicadas.',
     ],
   },
 ] as const satisfies readonly Seccion[];
