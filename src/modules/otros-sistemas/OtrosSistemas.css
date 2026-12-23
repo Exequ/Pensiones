@@ -1,14 +1,5 @@
 /* Página «Otros sistemas» (Fase 5-C): solo tokens de src/styles/tokens.css. */
 
-.sistemas-seccion > * {
-  max-width: var(--ancho-texto);
-}
-
-.sistemas-seccion > .paneles-dos,
-.sistemas-seccion > .sistemas-ancho {
-  max-width: none;
-}
-
 /* El selector, común a todas las pestañas, va justo bajo la cabecera. */
 .sistemas-comun {
   margin-top: 0;
@@ -60,7 +51,7 @@
 
 @media (min-width: 960px) {
   .sistemas-controles {
-    grid-template-columns: repeat(auto-fit, minmax(14rem, max-content));
+    grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr));
     align-items: start;
     column-gap: var(--espacio-6);
   }
@@ -172,6 +163,10 @@
   padding: 0;
 }
 
+.prosa .sistemas-rasgos > .sistemas-rasgo {
+  margin: 0;
+}
+
 .sistemas-rasgo {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
@@ -239,11 +234,6 @@
   color: var(--color-apagado);
 }
 
-.sistemas-diferida > .tabla-datos,
-.sistemas-diferida > .linea-fuente {
-  max-width: none;
-}
-
 /* Tablas de texto largo: columnas con un ancho mínimo para que se lean (la tabla se desplaza en pantallas estrechas). */
 .sistemas-diferida .tabla-datos th,
 .sistemas-diferida .tabla-datos td {
@@ -256,11 +246,6 @@
 }
 
 /* Fase RBC: tablas de cifras de la brecha comparada, sin el ancho mínimo de las tablas de texto. */
-.sistemas-brecha > .tabla-datos,
-.sistemas-brecha > .linea-fuente {
-  max-width: none;
-}
-
 .sistemas-brecha .tabla-datos th,
 .sistemas-brecha .tabla-datos td {
   min-width: 0;
@@ -269,4 +254,13 @@
 .sistemas-brecha > h3 {
   margin-top: var(--espacio-6);
   margin-bottom: var(--espacio-2);
+}
+
+/* En ordenador, las características y las fichas van en dos columnas (fase UX10). */
+@media (width >= 960px) {
+  .sistemas-rasgos,
+  .sistemas-ficha {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: var(--espacio-7);
+  }
 }

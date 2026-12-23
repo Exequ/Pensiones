@@ -47,6 +47,7 @@ export function OpenAll() {
         ref={boton}
         type="button"
         className="abrir-todos-boton"
+        data-todos-abiertos={abiertos ? '' : undefined}
         onClick={() => {
           const raiz = boton.current?.closest('main, article');
           if (raiz) ponerDesplegables(raiz, !abiertos);

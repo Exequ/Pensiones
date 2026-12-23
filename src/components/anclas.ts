@@ -4,6 +4,8 @@
  * ruta ni el query del hash (enlaces compartibles con `v=1`, `p=…`).
  */
 
+import { reponiendoPosicion } from './posicion';
+
 /** Encabezado de destino de un apartado: el `<h2>` (o `<h3>`) con `id` y `tabIndex={-1}`. */
 export interface EntradaIndice {
   /** `id` del encabezado de destino. */
@@ -137,9 +139,11 @@ function recolocarAlTerminar(destino: HTMLElement): void {
 
 /**
  * Desplaza la página hasta el elemento `id` y le pasa el foco, sin cambiar la dirección. Con
- * movimiento reducido, el desplazamiento es inmediato. Devuelve `false` si el elemento no existe.
+ * movimiento reducido, el desplazamiento es inmediato. Devuelve `false` si el elemento no existe o si,
+ * al refrescar, se está volviendo al punto donde estaba el lector.
  */
 export function irAEncabezado(id: string): boolean {
+  if (reponiendoPosicion()) return false;
   const destino = document.getElementById(id);
   if (!destino) return false;
   mostrarPanelesQueContienen(destino);

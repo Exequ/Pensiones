@@ -182,11 +182,3 @@
     stroke: CanvasText;
   }
 }
-
-/* El calendario es el gráfico principal y la tabla lleva sus mismas filas: ocupan todo el ancho. */
-@media (width >= 960px) {
-  .escala-calendario,
-  .escala-tabla {
-    width: calc(100% + var(--separacion-columnas) + var(--ancho-notas));
-  }
-}

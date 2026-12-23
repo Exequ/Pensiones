@@ -144,6 +144,8 @@
   --ancho-texto: 760px;
   --ancho-notas: 280px;
   --separacion-columnas: 64px;
+  /* Relleno a la derecha de un aviso con filetes: los filetes, a todo el ancho; el texto, no. */
+  --margen-lectura: max(0px, calc(100% - var(--ancho-texto)));
 
   /* Filetes, foco y controles */
   --grosor-filete: 1px;

@@ -73,7 +73,7 @@
 
 .pagina-cabecera-icono {
   display: block;
-  justify-self: start;
+  justify-self: end;
   width: 9rem;
   height: 9rem;
   padding: var(--espacio-5);
@@ -115,6 +115,7 @@
 
   .pagina-cabecera-icono {
     order: -1;
+    justify-self: start;
     width: 4.5rem;
     height: 4.5rem;
     padding: var(--espacio-3);

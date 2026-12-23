@@ -7,19 +7,6 @@
   margin-top: var(--espacio-6);
 }
 
-/* Gráfico principal de una parte (fase UX5): ocupa también la columna de notas. */
-@media (width >= 960px) {
-  .bloque-grafico--completo,
-  .paneles-graficos {
-    width: calc(100% + var(--separacion-columnas) + var(--ancho-notas));
-  }
-
-  .ancho-completo .bloque-grafico--completo,
-  .ancho-completo .paneles-graficos {
-    width: 100%;
-  }
-}
-
 /* Dos gráficos pequeños, uno al lado del otro. */
 .paneles-graficos {
   display: grid;
@@ -76,8 +63,11 @@
   font-size: var(--texto-etiqueta);
   line-height: var(--interlineado-etiqueta);
   color: var(--color-tinta-2);
+  max-width: none;
+  padding-right: var(--margen-lectura);
 }
 
 .hist-estado-lista {
   padding-left: 1.25em;
+  max-width: var(--ancho-texto);
 }
