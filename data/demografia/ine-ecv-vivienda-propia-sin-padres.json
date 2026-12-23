@@ -2,7 +2,7 @@
   "tipo": "datos",
   "id": "ine-ecv-vivienda-propia-sin-padres",
   "title": "Personas que residen en vivienda propia entre quienes no viven con sus padres, por edad, 2005 y 2025",
-  "description": "Porcentaje de las personas de cada grupo de edad que viven en un hogar propietario de su vivienda, contando solo a quienes no conviven con su padre ni con su madre. Cálculo de la web con los microdatos de la Encuesta de Condiciones de Vida del INE. Generado por scripts/etl/mt2_actuarial.py.",
+  "description": "Porcentaje de las personas de cada grupo de edad que viven en un hogar propietario de su vivienda, contando solo a quienes no conviven con su padre ni con su madre. Cálculo de la web con los microdatos de la Encuesta de Condiciones de Vida del INE.",
   "series": [
     {
       "id": "vivienda-propia-sin-padres-e16-29",

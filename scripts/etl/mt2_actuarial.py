@@ -170,15 +170,15 @@ escribir('parametros/revalorizacion-consolidada.json', {
     'tipo': 'datos', 'id': 'revalorizacion-consolidada',
     'title': 'Revalorización consolidada de las pensiones contributivas, por año',
     'description': 'Porcentaje general que queda incorporado a la pensión cada año; es el que se encadena para actualizar una pensión de un año a otro. Coincide con la subida aplicada en enero '
-                   '(`revalorizacion-general`) salvo en 2018 y en 2021: la desviación del IPC de esos años se abonó en un pago único y la subida del año siguiente se calculó sobre la pensión ya '
-                   'corregida. No recoge los porcentajes distintos del general (mínimas, no contributivas, pensiones de hasta 1.000 euros en 2013). Generado por scripts/etl/mt2_actuarial.py.',
+                   'salvo en 2018 y en 2021: la desviación del IPC de esos años se abonó en un pago único y la subida del año siguiente se calculó sobre la pensión ya '
+                   'corregida. No recoge los porcentajes distintos del general (mínimas, no contributivas, pensiones de hasta 1.000 euros en 2013).',
     'data': [CONSOLIDADAS.get(d['period'], d) for d in general['data']]})
 
 escribir('normativa/revalorizacion-2018-compensacion.json', {
     'tipo': 'datos', 'id': 'revalorizacion-2018-compensacion',
     'title': 'Revalorización de 2018: subida inicial, incremento adicional y desviación del IPC',
     'description': 'Cómo se llegó al 1,7 % de 2018: incremento adicional de la ley de presupuestos, pago único de la diferencia con el IPC medio y consolidación en la pensión de 2019. La subida '
-                   'inicial del 0,25 % está en parametros/revalorizacion-general.json. Generado por scripts/etl/mt2_actuarial.py.',
+                   'inicial del 0,25 % está en la serie de la revalorización general.',
     'data': [
         regla('incremento-adicional-2018', 1.35, '%', '2018', 'BOE-A-2018-9268', 'Disposición adicional quincuagésima primera, apartado Uno',
               'se incrementarán en un 1,35 % adicional a lo previsto en el artículo 35 de esta Ley. Para la aplicación de este incremento se tomará la cuantía de pensión resultante de la '
@@ -194,7 +194,7 @@ escribir('normativa/revalorizacion-2018-compensacion.json', {
 escribir('normativa/revalorizacion-2013-tramos.json', {
     'tipo': 'datos', 'id': 'revalorizacion-2013-tramos',
     'title': 'Revalorización de 2013 según la cuantía de la pensión',
-    'description': 'En 2013 el incremento general fue del 1 % (parametros/revalorizacion-general.json) y el de las pensiones más bajas, del 2 %. Generado por scripts/etl/mt2_actuarial.py.',
+    'description': 'En 2013 el incremento general fue del 1 % y el de las pensiones más bajas, del 2 %.',
     'data': [
         regla('incremento-hasta-umbral-2013', 2, '%', '2013', 'BOE-A-2012-15764', 'Artículo 5.1, párrafo segundo',
               'las pensiones cuya cuantía no exceda de 1.000 euros mensuales o 14.000 euros en cómputo anual, se incrementarán en un dos por ciento',
@@ -253,7 +253,7 @@ escribir('internacional/eurostat-renta-mediana-mayores.json', {
     'tipo': 'datos', 'id': 'eurostat-renta-mediana-mayores',
     'title': 'Renta mediana de las personas de 65 y más años y del conjunto de la población en España (Eurostat, EU-SILC)',
     'description': 'Mediana de la renta disponible por unidad de consumo en España (ilc_di03), en euros corrientes, desde 2005: de las personas de 65 y más años, de las de 75 y más y de todas las '
-                   'edades. Generado por scripts/etl/mt2_actuarial.py.',
+                   'edades.',
     'series': [di03.serie(f'renta-mediana-{c}-es', f'Renta mediana por unidad de consumo, {n}, España', 'euros al año', di03.puntos(2005, age=e), RENTA)
                for c, n, e in EDADES if c != 'menos18']})
 
@@ -265,8 +265,7 @@ series += [li45.serie(f'riesgo-pobreza-tras-vivienda-{c}-es', f'Tasa de riesgo d
 escribir('internacional/eurostat-pobreza-sensibilidad.json', {
     'tipo': 'datos', 'id': 'eurostat-pobreza-sensibilidad',
     'title': 'Riesgo de pobreza por edad en España según el umbral y tras restar los gastos de vivienda (Eurostat, EU-SILC), 2025',
-    'description': 'Tasa de riesgo de pobreza de Eurostat en España con umbrales del 40, el 50, el 60 y el 70 % de la mediana (ilc_li02) y después de restar los gastos de vivienda (ilc_li45). '
-                   'Generado por scripts/etl/mt2_actuarial.py.',
+    'description': 'Tasa de riesgo de pobreza de Eurostat en España con umbrales del 40, el 50, el 60 y el 70 % de la mediana (ilc_li02) y después de restar los gastos de vivienda (ilc_li45).',
     'series': series})
 
 # ───────────── Qué mide cada indicador de pobreza de los mayores ─────────────
@@ -311,8 +310,7 @@ def ocde(id_, valor, unidad, pagina, cita, lugar, notas):
 escribir('internacional/medidas-pobreza-mayores.json', {
     'tipo': 'datos', 'id': 'medidas-pobreza-mayores',
     'title': 'Qué mide cada indicador de pobreza de las personas mayores: umbral, escala y edad (Eurostat y OCDE)',
-    'description': 'Definición de la tasa AROPE de Eurostat y de la tasa de pobreza de renta de la OCDE para las personas mayores: qué situaciones suma, umbral de renta, escala de equivalencia y edad. '
-                   'Generado por scripts/etl/mt2_actuarial.py.',
+    'description': 'Definición de la tasa AROPE de Eurostat y de la tasa de pobreza de renta de la OCDE para las personas mayores: qué situaciones suma, umbral de renta, escala de equivalencia y edad.',
     'data': [
         glosario('eurostat-situaciones', 'Baja renta, carencia material y social severa o baja intensidad de trabajo en el hogar', 'situaciones que suma el indicador', 'arope',
                  'corresponds to the sum of persons who are either at risk of poverty, or severely materially and socially deprived or living in a household with a very low work intensity',
@@ -363,7 +361,7 @@ escribir('demografia/ine-ecv-pobreza-escalas.json', {
     'tipo': 'datos', 'id': 'ine-ecv-pobreza-escalas',
     'title': 'Riesgo de pobreza y renta mediana por edad con tres escalas de equivalencia, 2025',
     'description': 'Tasa de riesgo de pobreza (umbrales del 50 y el 60 % de la mediana) y renta mediana respecto a la del conjunto, por grupos de edad, con la escala OCDE modificada, la raíz '
-                   'cuadrada del tamaño del hogar y la renta por persona. Cálculo de la web con los microdatos de la Encuesta de Condiciones de Vida del INE. Generado por scripts/etl/mt2_actuarial.py.',
+                   'cuadrada del tamaño del hogar y la renta por persona. Cálculo de la web con los microdatos de la Encuesta de Condiciones de Vida del INE.',
     'series': series})
 
 # ───────────── Vivienda propia sin contar a quien vive con sus padres ─────────────
@@ -388,5 +386,5 @@ escribir('demografia/ine-ecv-vivienda-propia-sin-padres.json', {
     'tipo': 'datos', 'id': 'ine-ecv-vivienda-propia-sin-padres',
     'title': 'Personas que residen en vivienda propia entre quienes no viven con sus padres, por edad, 2005 y 2025',
     'description': 'Porcentaje de las personas de cada grupo de edad que viven en un hogar propietario de su vivienda, contando solo a quienes no conviven con su padre ni con su madre. Cálculo de la '
-                   'web con los microdatos de la Encuesta de Condiciones de Vida del INE. Generado por scripts/etl/mt2_actuarial.py.',
+                   'web con los microdatos de la Encuesta de Condiciones de Vida del INE.',
     'series': series})

@@ -2,7 +2,7 @@
   "tipo": "datos",
   "id": "revalorizacion-2018-compensacion",
   "title": "Revalorización de 2018: subida inicial, incremento adicional y desviación del IPC",
-  "description": "Cómo se llegó al 1,7 % de 2018: incremento adicional de la ley de presupuestos, pago único de la diferencia con el IPC medio y consolidación en la pensión de 2019. La subida inicial del 0,25 % está en parametros/revalorizacion-general.json. Generado por scripts/etl/mt2_actuarial.py.",
+  "description": "Cómo se llegó al 1,7 % de 2018: incremento adicional de la ley de presupuestos, pago único de la diferencia con el IPC medio y consolidación en la pensión de 2019. La subida inicial del 0,25 % está en la serie de la revalorización general.",
   "data": [
     {
       "id": "incremento-adicional-2018",

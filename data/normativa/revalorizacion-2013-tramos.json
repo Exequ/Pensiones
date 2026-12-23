@@ -2,7 +2,7 @@
   "tipo": "datos",
   "id": "revalorizacion-2013-tramos",
   "title": "Revalorización de 2013 según la cuantía de la pensión",
-  "description": "En 2013 el incremento general fue del 1 % (parametros/revalorizacion-general.json) y el de las pensiones más bajas, del 2 %. Generado por scripts/etl/mt2_actuarial.py.",
+  "description": "En 2013 el incremento general fue del 1 % y el de las pensiones más bajas, del 2 %.",
   "data": [
     {
       "id": "incremento-hasta-umbral-2013",

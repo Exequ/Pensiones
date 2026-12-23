@@ -288,6 +288,10 @@ export const TITULOS_CORTOS: readonly ReglaTitulo[] = [
     /^Encuesta de Condiciones de Vida: microdatos de (\d{4}) y (\d{4})/,
     (m) => `Encuesta de Condiciones de Vida (ECV), microdatos de ${m[1] ?? ''} y ${m[2] ?? ''}`,
   ],
+  [
+    /^Encuesta de Condiciones de Vida: microdatos de (\d{4})$/,
+    (m) => `Encuesta de Condiciones de Vida (ECV), microdatos de ${m[1] ?? ''}`,
+  ],
   [/^Encuesta Trimestral de Coste Laboral/, 'Encuesta Trimestral de Coste Laboral'],
   [/^Encuesta de Población Activa/, 'Encuesta de Población Activa'],
   [

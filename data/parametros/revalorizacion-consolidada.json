@@ -2,7 +2,7 @@
   "tipo": "datos",
   "id": "revalorizacion-consolidada",
   "title": "Revalorización consolidada de las pensiones contributivas, por año",
-  "description": "Porcentaje general que queda incorporado a la pensión cada año; es el que se encadena para actualizar una pensión de un año a otro. Coincide con la subida aplicada en enero (`revalorizacion-general`) salvo en 2018 y en 2021: la desviación del IPC de esos años se abonó en un pago único y la subida del año siguiente se calculó sobre la pensión ya corregida. No recoge los porcentajes distintos del general (mínimas, no contributivas, pensiones de hasta 1.000 euros en 2013). Generado por scripts/etl/mt2_actuarial.py.",
+  "description": "Porcentaje general que queda incorporado a la pensión cada año; es el que se encadena para actualizar una pensión de un año a otro. Coincide con la subida aplicada en enero salvo en 2018 y en 2021: la desviación del IPC de esos años se abonó en un pago único y la subida del año siguiente se calculó sobre la pensión ya corregida. No recoge los porcentajes distintos del general (mínimas, no contributivas, pensiones de hasta 1.000 euros en 2013).",
   "data": [
     {
       "id": "2000",

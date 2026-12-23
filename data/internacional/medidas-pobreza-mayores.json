@@ -2,7 +2,7 @@
   "tipo": "datos",
   "id": "medidas-pobreza-mayores",
   "title": "Qué mide cada indicador de pobreza de las personas mayores: umbral, escala y edad (Eurostat y OCDE)",
-  "description": "Definición de la tasa AROPE de Eurostat y de la tasa de pobreza de renta de la OCDE para las personas mayores: qué situaciones suma, umbral de renta, escala de equivalencia y edad. Generado por scripts/etl/mt2_actuarial.py.",
+  "description": "Definición de la tasa AROPE de Eurostat y de la tasa de pobreza de renta de la OCDE para las personas mayores: qué situaciones suma, umbral de renta, escala de equivalencia y edad.",
   "data": [
     {
       "id": "eurostat-situaciones",

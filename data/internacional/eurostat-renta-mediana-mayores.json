@@ -2,7 +2,7 @@
   "tipo": "datos",
   "id": "eurostat-renta-mediana-mayores",
   "title": "Renta mediana de las personas de 65 y más años y del conjunto de la población en España (Eurostat, EU-SILC)",
-  "description": "Mediana de la renta disponible por unidad de consumo en España (ilc_di03), en euros corrientes, desde 2005: de las personas de 65 y más años, de las de 75 y más y de todas las edades. Generado por scripts/etl/mt2_actuarial.py.",
+  "description": "Mediana de la renta disponible por unidad de consumo en España (ilc_di03), en euros corrientes, desde 2005: de las personas de 65 y más años, de las de 75 y más y de todas las edades.",
   "series": [
     {
       "id": "renta-mediana-total-es",

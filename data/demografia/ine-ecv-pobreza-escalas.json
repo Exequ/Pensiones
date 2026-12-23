@@ -2,7 +2,7 @@
   "tipo": "datos",
   "id": "ine-ecv-pobreza-escalas",
   "title": "Riesgo de pobreza y renta mediana por edad con tres escalas de equivalencia, 2025",
-  "description": "Tasa de riesgo de pobreza (umbrales del 50 y el 60 % de la mediana) y renta mediana respecto a la del conjunto, por grupos de edad, con la escala OCDE modificada, la raíz cuadrada del tamaño del hogar y la renta por persona. Cálculo de la web con los microdatos de la Encuesta de Condiciones de Vida del INE. Generado por scripts/etl/mt2_actuarial.py.",
+  "description": "Tasa de riesgo de pobreza (umbrales del 50 y el 60 % de la mediana) y renta mediana respecto a la del conjunto, por grupos de edad, con la escala OCDE modificada, la raíz cuadrada del tamaño del hogar y la renta por persona. Cálculo de la web con los microdatos de la Encuesta de Condiciones de Vida del INE.",
   "series": [
     {
       "id": "riesgo-pobreza-ocde-modificada-50-total",

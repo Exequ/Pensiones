@@ -2,7 +2,7 @@
   "tipo": "datos",
   "id": "eurostat-pobreza-sensibilidad",
   "title": "Riesgo de pobreza por edad en España según el umbral y tras restar los gastos de vivienda (Eurostat, EU-SILC), 2025",
-  "description": "Tasa de riesgo de pobreza de Eurostat en España con umbrales del 40, el 50, el 60 y el 70 % de la mediana (ilc_li02) y después de restar los gastos de vivienda (ilc_li45). Generado por scripts/etl/mt2_actuarial.py.",
+  "description": "Tasa de riesgo de pobreza de Eurostat en España con umbrales del 40, el 50, el 60 y el 70 % de la mediana (ilc_li02) y después de restar los gastos de vivienda (ilc_li45).",
   "series": [
     {
       "id": "riesgo-pobreza-40-total-es",
