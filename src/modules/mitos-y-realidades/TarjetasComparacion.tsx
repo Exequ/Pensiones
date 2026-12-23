@@ -1,19 +1,16 @@
 /**
- * Tarjetas de las afirmaciones que comparan magnitudes con umbrales, con el salario o con otros
- * países. Toda cifra sale de /data a través de `datos-mitos.ts`; los textos no llevan dígitos.
+ * Tarjetas de las afirmaciones que comparan magnitudes con el salario o con otros países. Toda cifra sale de /data a través de `datos-mitos.ts`; los textos no llevan dígitos.
  */
 import type { ColorSerie } from '../../components/coloresConcepto';
 import { recorrido } from '../../engine/titulares';
-import { lazy } from 'react';
 import type { Columna } from '../../components/DataTable';
 import { formatearNumero } from '../../engine/formato';
-import { extremos, variacion } from '../../engine/series-historicas';
+import { extremos } from '../../engine/series-historicas';
 import { ComoLeerlo } from '../historico/ComoLeerlo';
 import { GraficoSeries } from '../historico/GraficoSeries';
-import { entero, puntosAPorcentaje } from '../historico/formatos';
+import { puntosAPorcentaje } from '../historico/formatos';
 import { Afirmacion, Clave, type Mito } from './Afirmacion';
-import { FuentesDesplegables, TablaConFuente } from './bloques';
-import { BloqueDiferido } from './BloqueDiferido';
+import { TablaConFuente } from './bloques';
 import { datosMitos } from './datos-mitos';
 import { NIVEL_SALARIO_MEDIO, ROTULO_SALARIO } from './ids-datos';
 
@@ -25,8 +22,6 @@ interface TarjetaProps {
 
 type FilaTexto = Record<string, string | number | null>;
 
-const CuerpoPobreza = lazy(() => import('./CuerpoPobreza'));
-
 /** La pensión media con cada salario: cuatro tonos del color de las pensiones y de los grises. */
 const COLORES_SALARIO: readonly ColorSerie[] = [
   'pensiones',
@@ -37,143 +32,6 @@ const COLORES_SALARIO: readonly ColorSerie[] = [
 
 const rotuloDe = (id: string): string =>
   ROTULO_SALARIO.find((r) => id.endsWith(r.sufijo))?.rotulo ?? id;
-
-export function TarjetaPobreza({ mito, indice, total }: TarjetaProps) {
-  const d = datosMitos().pobreza;
-  const arope = extremos(d.arope.puntos);
-  const oaip = extremos(d.oaip.puntos);
-  const minima = variacion(d.minimaJubilacion.puntos);
-  const pnc = variacion(d.pnc.puntos);
-
-  return (
-    <Afirmacion
-      mito={mito}
-      indice={indice}
-      total={total}
-      enlaces={[{ slug: 'tipos-de-pension' }, { slug: 'otros-sistemas' }]}
-      respuesta={
-        <>
-          <Clave>Una parte, no la mayoría.</Clave> Según Eurostat, el{' '}
-          {puntosAPorcentaje(arope.ultimo.valor)} de las personas mayores estaba en riesgo de
-          pobreza o exclusión social en {arope.ultimo.anio}; según la OCDE, el{' '}
-          {puntosAPorcentaje(oaip.ultimo.valor)} tenía en {oaip.ultimo.anio} una renta por debajo de
-          su umbral de pobreza. Las dos cifras son de personas mayores, cobren o no una pensión.
-        </>
-      }
-      medible={
-        <p>
-          Las tasas cambian con el indicador, el umbral, la edad que se considere y lo que se
-          compute como renta. Umbral, contenido exacto del indicador y tratamiento del alquiler de
-          la vivienda en propiedad: perímetro no verificado en las fuentes consultadas.
-        </p>
-      }
-    >
-      <GraficoSeries
-        titulo="Dos indicadores de riesgo de pobreza de las personas mayores"
-        titular={recorrido({
-          sujeto: 'La pobreza o exclusión social de los mayores',
-          puntos: d.arope.puntos,
-          valor: puntosAPorcentaje,
-          porcentaje: true,
-          cola: ', según Eurostat',
-        })}
-        tipos={['observado']}
-        descripcion="Pobreza o exclusión social (Eurostat) y pobreza de renta (OCDE). Unidad: porcentaje de la población de esa edad."
-        series={[
-          {
-            clave: 'arope',
-            etiqueta: 'Pobreza o exclusión social (Eurostat)',
-            color: 'pensiones',
-            puntos: d.arope.puntos,
-          },
-          {
-            clave: 'oaip',
-            etiqueta: 'Pobreza de renta (OCDE)',
-            color: 'pensiones-medio',
-            puntos: d.oaip.puntos,
-          },
-        ]}
-        unidadEje="Porcentaje de la población de esa edad"
-        decimales={1}
-        decimalesEje={0}
-        incluirCero
-        alto={360}
-        fuentes={[d.arope.dato, d.oaip.dato]}
-        nota="Los dos indicadores no son comparables entre sí: usan edades de referencia, umbrales y definiciones de renta distintos. Perímetro no verificado en las fuentes consultadas."
-        comoLeerlo={
-          <>
-            <p>
-              El indicador de Eurostat pasa de {puntosAPorcentaje(arope.primero.valor)} en{' '}
-              {arope.primero.anio} a {puntosAPorcentaje(arope.ultimo.valor)} en {arope.ultimo.anio};
-              el de la OCDE, de {puntosAPorcentaje(oaip.primero.valor)} en {oaip.primero.anio} a{' '}
-              {puntosAPorcentaje(oaip.ultimo.valor)} en {oaip.ultimo.anio}.
-            </p>
-            <p>
-              El primero es un indicador de «pobreza o exclusión social»; el segundo mide la renta
-              por debajo de un umbral relativo a la mediana y, por ser relativo, cambia cuando
-              cambia la renta mediana, no solo la de los pensionistas. Ninguno de los dos mide la
-              situación de «los pensionistas» como grupo, sino la de las personas mayores.
-            </p>
-          </>
-        }
-      />
-
-      <GraficoSeries
-        titulo="Pensión mínima de jubilación y pensión no contributiva, en euros al año"
-        titular={recorrido({
-          sujeto: 'La pensión mínima de jubilación',
-          puntos: d.minimaJubilacion.puntos,
-          valor: entero,
-          unidad: 'euros corrientes al año',
-        })}
-        tipos={['observado']}
-        descripcion="Cuantía mínima anual de la jubilación del titular de sesenta y cinco años sin cónyuge a cargo y cuantía de la pensión no contributiva. Unidad: euros al año."
-        series={[
-          {
-            clave: 'minima',
-            etiqueta: 'Pensión mínima de jubilación',
-            color: 'pensiones',
-            puntos: d.minimaJubilacion.puntos,
-          },
-          {
-            clave: 'pnc',
-            etiqueta: 'Pensión no contributiva',
-            color: 'pensiones-medio',
-            puntos: d.pnc.puntos,
-          },
-        ]}
-        unidadEje="Euros al año"
-        decimales={2}
-        incluirCero
-        alto={340}
-        fuentes={[d.minimaJubilacion.datos[0], d.pnc.datos[0]].flatMap((x) =>
-          x === undefined ? [] : [x],
-        )}
-        nota="Importes en euros corrientes, sin comparar con un umbral de pobreza."
-        comoLeerlo={
-          <>
-            <p>
-              La pensión mínima de jubilación pasa de {entero(minima.valorDesde)} euros al año en{' '}
-              {minima.desde} a {entero(minima.valorHasta)} en {minima.hasta}; la no contributiva, de{' '}
-              {entero(pnc.valorDesde)} a {entero(pnc.valorHasta)} euros en los mismos años.
-            </p>
-            <p>
-              Son importes de referencia de las prestaciones, en euros corrientes. La regla de las
-              pensiones mínimas toma como referencia el umbral de pobreza de un hogar de dos
-              adultos.
-            </p>
-          </>
-        }
-      />
-      <BloqueDiferido Cuerpo={CuerpoPobreza} />
-      <FuentesDesplegables
-        datos={[...d.minimaJubilacion.datos, ...d.pnc.datos]}
-        titulo="Normas de la pensión mínima de jubilación y de la pensión no contributiva de cada año"
-        resumen={`Ver las normas de cada año (${d.minimaJubilacion.datos.length + d.pnc.datos.length} datos)`}
-      />
-    </Afirmacion>
-  );
-}
 
 export function TarjetaReposicion({ mito, indice, total }: TarjetaProps) {
   const d = datosMitos().reposicion;
