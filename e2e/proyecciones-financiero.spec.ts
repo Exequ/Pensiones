@@ -80,16 +80,21 @@ test.describe('pestaña «Gasto y saldos» (M4) de «Proyecciones»', () => {
     await page.goto(url('/proyecciones'));
     await esperarPagina(page);
     await page.waitForLoadState('networkidle');
-    // Fase UX8d: al abrir la página se ve otra pestaña y el bloque no se descarga, aunque se recorra
-    // entera; sus encabezados ya están y el bloque llega al abrir la suya.
-    await page.evaluate(() => {
-      window.scrollTo(0, document.body.scrollHeight);
-    });
-    await page.waitForLoadState('networkidle');
+    // Fase UX8d: al abrir la página se ve otra pestaña y el bloque no se descarga; sus encabezados ya
+    // están.
     for (const p of [APARTADOS.financiero, ...Object.values(PARTES_FINANCIERO)])
       await expect(page.locator(`#${p.destino}`)).toHaveText(p.titulo);
-    expect(trozos, 'el trozo del bloque se descarga al abrir su pestaña').toEqual([]);
-    await cargarBloqueFinanciero(page);
+    expect(trozos, 'el trozo del bloque no se descarga al abrir la página').toEqual([]);
+    // Al recorrer la pestaña que se lee llega también lo de esta, sin abrirla: así lo encuentra la
+    // búsqueda del navegador.
+    await page.evaluate(() => {
+      window.scrollTo({ top: document.body.scrollHeight, behavior: 'instant' });
+    });
+    await expect(page.getByText('Cargando el bloque financiero…')).toHaveCount(0);
+    await expect(page.getByRole('tab', { name: ENCABEZADO })).toHaveAttribute(
+      'aria-selected',
+      'false',
+    );
     expect(trozos.length).toBeGreaterThan(0);
   });
 

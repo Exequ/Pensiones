@@ -44,10 +44,8 @@ const Financiero = lazy(() => import('./Financiero'));
  * (`tituloEnfocadoRef`, con su `id`).
  */
 function ReservaFinanciero({
-  refSeccion,
   tituloEnfocadoRef,
 }: {
-  readonly refSeccion?: RefObject<HTMLElement | null>;
   readonly tituloEnfocadoRef: RefObject<string | null>;
 }) {
   const tituloRef = useRef<HTMLHeadingElement>(null);
@@ -67,11 +65,7 @@ function ReservaFinanciero({
     };
   }, [tituloEnfocadoRef]);
   return (
-    <section
-      ref={refSeccion}
-      className="seccion prosa proy-financiero-reserva"
-      aria-labelledby={ANCLA_FINANCIERO}
-    >
+    <section className="seccion prosa proy-financiero-reserva" aria-labelledby={ANCLA_FINANCIERO}>
       <h2 id={APARTADOS.financiero.destino} ref={tituloRef} tabIndex={-1}>
         {APARTADOS.financiero.titulo}
       </h2>
@@ -86,17 +80,21 @@ function ReservaFinanciero({
 }
 
 /**
- * Fase R17b: el contenido de «Gasto y saldos» (unos 89 kB con gzip) se descarga al abrir su pestaña, con
- * el índice, con un enlace o con la búsqueda del navegador. Donde todas las pestañas se ven seguidas
- * (`TabPanel`), al acercarse a él. Una vez cargado, se queda.
+ * Fase R17b: el contenido de «Gasto y saldos» (unos 89 kB con gzip) no se descarga al abrir la página,
+ * sino al abrir su pestaña o al acercarse al final de la que se lee (`cerca`): así la búsqueda del
+ * navegador también lo encuentra. Una vez cargado, se queda.
  */
-function BloqueFinanciero({ activo }: { readonly activo: boolean }) {
-  const [cerca, refSeccion] = useCercaDeLaPantalla<HTMLElement>();
+function BloqueFinanciero({
+  activo,
+  cerca,
+}: {
+  readonly activo: boolean;
+  readonly cerca: boolean;
+}) {
   const [pedido, setPedido] = useState(activo);
   if (activo && !pedido) setPedido(true);
   const tituloEnfocadoRef = useRef<string | null>(null);
-  if (!cerca && !pedido)
-    return <ReservaFinanciero refSeccion={refSeccion} tituloEnfocadoRef={tituloEnfocadoRef} />;
+  if (!cerca && !pedido) return <ReservaFinanciero tituloEnfocadoRef={tituloEnfocadoRef} />;
   return (
     <Suspense fallback={<ReservaFinanciero tituloEnfocadoRef={tituloEnfocadoRef} />}>
       <Financiero tituloEnfocadoRef={tituloEnfocadoRef} />
@@ -134,6 +132,7 @@ export default function Proyecciones() {
   useTituloPagina(seccion.titulo);
   const { pestana, elegir, mostrar } = usePestanaEnUrl<IdPestana>(VALORES_PESTANAS);
   useAnclaPendiente();
+  const [cercaDelFinal, refFinal] = useCercaDeLaPantalla();
   const panel = (valor: IdPestana) => ({ valor, activo: valor === pestana, mostrar });
   return (
     <article className="contenedor pagina">
@@ -168,8 +167,9 @@ export default function Proyecciones() {
             <Cotizantes />
           </Panel>
           <Panel {...panel('gasto')}>
-            <BloqueFinanciero activo={pestana === 'gasto'} />
+            <BloqueFinanciero activo={pestana === 'gasto'} cerca={cercaDelFinal} />
           </Panel>
+          <div ref={refFinal} />
         </div>
         <ContenidoPagina contenidos={seccion.previsto} />
       </div>

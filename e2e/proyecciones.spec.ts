@@ -118,9 +118,7 @@ test.describe('página «Proyecciones»', () => {
       await page.goto('about:blank');
       await page.goto(url(`${RUTA}?pestana=${valor}`));
       await esperarPagina(page);
-      await expect(page.getByText('Cargando el bloque financiero…')).toHaveCount(
-        valor === 'gasto' ? 0 : 1,
-      );
+      if (valor === 'gasto') await cargarBloqueFinanciero(page);
       for (const entrada of INDICE_DE[valor]) {
         await page.evaluate(() => {
           window.scrollTo(0, 0);
