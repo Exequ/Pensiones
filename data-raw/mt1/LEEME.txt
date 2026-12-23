@@ -1,0 +1,33 @@
+Fase MT1: datos de las tarjetas 8 y 11 de «Mitos y realidades». Descargado el 2026-12-23 (scripts/etl/mt1_mitos.py).
+
+bde-be2421.csv
+  Banco de España, Boletín Estadístico, cuadro 24.21, «Cuantía media de las pensiones en vigor» (texto en ISO-8859-1).
+  URL: https://www.bde.es/webbe/es/estadisticas/compartido/datos/csv/be2421.csv
+  SHA-256: b6933b2d057546ecbd8bfe5896099c74304ea057d14941ab80f7e76930f8e064
+
+bde-a2421.pdf
+  El mismo cuadro en PDF, con sus notas. Las medias anuales de 2021 a 2025 coinciden con las calculadas a partir del CSV.
+  URL: https://www.bde.es/webbe/es/estadisticas/compartido/datos/pdf/a2421.pdf
+  SHA-256: 07d297610ce6853dceacb3e6a2ae649020df7673774b52b509cddd5fb0df965a
+
+ine-etcl14396.json
+  INE, Encuesta Trimestral de Coste Laboral, coste salarial total por trabajador (serie ETCL14396, tabla 59391).
+  URL: https://servicios.ine.es/wstempus/js/ES/DATOS_SERIE/ETCL14396?nult=200
+  SHA-256: 7e3aafa8ac86e43de83f383c88544c74b06700681589484690b7c9c630acd75d
+
+ine-ecv-9994.json
+  INE, Encuesta de Condiciones de Vida, hogares por régimen de tenencia (tabla 9994). Solo sirve de contraste.
+  URL: https://servicios.ine.es/wstempus/js/ES/DATOS_TABLA/9994?nult=30
+  SHA-256: f96fad58a8b4148405441c41cbe2780b2e50d4cdf2f90fe7e82dda15c142a67d
+
+ine-ecv-agregado.csv
+  Agregado propio de los microdatos de la Encuesta de Condiciones de Vida: personas de la muestra y suma de sus pesos (RB050) por
+  encuesta, edad, propiedad de la vivienda y convivencia con el padre o la madre. No contiene registros individuales.
+  SHA-256: 19e9c6517cf667e0bf687be0145cac255f41907c8316e5eef8dd73809110479c
+  Se obtiene con «python3 -I scripts/etl/mt1_mitos.py extraer ecvb04_2005.zip datos_2025.zip» a partir de dos ficheros del INE que no
+  se guardan aquí por su tamaño:
+    https://www.ine.es/ftp/microdatos/ecv/ecv_b2004/ecvb04_2005.zip (4,1 MB)
+      SHA-256: 57b12195cae071863935dfa948241476b8196e27f77a3776eee793f5da5f2808
+    https://www.ine.es/ftp/microdatos/ecv/ecv_b2013/datos_2025.zip (76,1 MB)
+      SHA-256: bf4f2751ac247957f6edcf02cfd85a3931785b0932b1291e8972a33ad490f617
+  Contraste: los mismos microdatos dan un 80,5 % de hogares en propiedad en 2005 y un 73,3 % en 2025, las cifras de la tabla 9994 del INE.

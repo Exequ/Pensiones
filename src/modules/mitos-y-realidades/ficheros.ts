@@ -16,12 +16,14 @@ export const FICHEROS_MITOS = [
   'data/mitos/afirmaciones-circulantes.json',
   'data/parametros/carrera-jubilacion-65.json',
   'data/parametros/edad-ordinaria-jubilacion.json',
+  'data/parametros/ipc-indice-medio-anual.json',
   'data/parametros/ipc-variacion-diciembre.json',
   'data/parametros/ipc-variacion-media-anual.json',
   'data/parametros/mei-reglas.json',
   'data/parametros/pension-minima-jubilacion.json',
   'data/parametros/pnc-importe-anual.json',
   'data/normativa/revalorizacion-2011-regla.json',
+  'data/normativa/revalorizacion-2021-compensacion.json',
   'data/parametros/revalorizacion-general.json',
   'data/parametros/revalorizacion-regla.json',
   'data/sistema/esadeecpol-brecha-contributiva.json',
@@ -35,6 +37,17 @@ export const FICHEROS_MITOS = [
 export const FICHEROS_POBREZA = [
   'data/internacional/eurostat-pobreza-edad.json',
   'data/demografia/ine-ecv-pobreza-edad.json',
+] as const;
+
+/**
+ * Ficheros de /data de la tarjeta «Las personas mayores son el grupo de edad más perjudicado»
+ * (`datos-mayores.ts`; fase MT1): pobreza por grupos de edad, pensión y salario medios y vivienda propia.
+ */
+export const FICHEROS_MAYORES = [
+  'data/internacional/eurostat-pobreza-tramos-mayores.json',
+  'data/demografia/ine-ecv-pobreza-grupos-edad.json',
+  'data/sistema/pension-y-salario-medios.json',
+  'data/demografia/ine-ecv-vivienda-propia-edad.json',
 ] as const;
 
 /** Fichero de /data de la tarjeta «más cotizantes, sistema más sano» (`datos-garvey.ts`, carga diferida; fase R11). */
