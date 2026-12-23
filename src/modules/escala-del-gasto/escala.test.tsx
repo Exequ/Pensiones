@@ -141,7 +141,45 @@ describe('página', () => {
       .getAllByRole('row')
       .find((f) => f.textContent.startsWith(DIVISION_PROTECCION_SOCIAL));
     expect(filaPS?.textContent).toContain('Incluye las pensiones del denominador');
+    // El mismo aviso acompaña al calendario de esa división.
+    expect(screen.getAllByText(/Incluye las pensiones del denominador/)).toHaveLength(2);
     expect(within(tabla).getAllByText(/Incluye las pensiones del denominador/)).toHaveLength(1);
+  });
+
+  it('dibuja un calendario por división, con un cuadro por día y el tiempo escrito', async () => {
+    const { container } = pintar();
+    const tabla = await screen.findByRole('table', { name: /por división/ });
+    const figura = screen.getByRole('figure', { name: /Calendario del gasto/ });
+    const items = within(figura).getAllByRole('listitem');
+    expect(items).toHaveLength(CODIGOS_DIVISION.length);
+    const d = datosEscala();
+    const anio = d.aniosConvertibles.at(-1) ?? 0;
+    const p = valorEn(d.gastoPensiones, anio) ?? NaN;
+    items.forEach((item, i) => {
+      const x = d.divisiones[i];
+      const r = equivalenteEnTiempo({
+        gasto: valorEn(x?.puntos ?? [], anio),
+        anioGasto: anio,
+        gastoPensiones: p,
+        anioPensiones: anio,
+      });
+      if (!r.convertible) throw new Error('sin convertir');
+      expect(item.textContent).toContain(x?.nombre);
+      expect(item.textContent).toContain(tiempoEnFrase(r.tiempo));
+      // Cuadros rellenos: los días enteros y, si sobran horas o minutos, uno en parte.
+      expect(item.querySelectorAll('rect.escala-cal-lleno')).toHaveLength(
+        Math.ceil(r.minutosTotales / 1440),
+      );
+    });
+    // El dibujo no se anuncia: el tiempo va en texto y en la tabla.
+    for (const svg of container.querySelectorAll('.escala-cal-lienzo svg')) {
+      expect(svg.getAttribute('aria-hidden')).toBe('true');
+    }
+    expect(within(tabla).getByRole('columnheader', { name: /original/ })).toBeTruthy();
+    for (const x of d.divisiones) {
+      const celda = within(tabla).getByRole('cell', { name: x.rotulo });
+      expect(celda.getAttribute('lang')).toBe('en');
+    }
   });
 
   it('muestra la nota de magnitud, la de perímetros distintos y la de flujos anuales', async () => {

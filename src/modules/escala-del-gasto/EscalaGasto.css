@@ -71,3 +71,122 @@
 .escala-categorias td:nth-child(2) {
   min-width: 16rem;
 }
+
+/* Calendario (fase UX9b): un cuadro por día. Relleno macizo frente a solo contorno. */
+.escala-calendario {
+  margin-inline: 0;
+}
+
+.escala-cal-cabecera {
+  display: grid;
+  justify-items: start;
+  gap: var(--espacio-2);
+  font-family: var(--fuente-texto);
+  font-size: var(--texto-etiqueta);
+  line-height: var(--interlineado-etiqueta);
+  color: var(--color-tinta-2);
+}
+
+.escala-cal-titulo,
+.escala-cal-nombre {
+  font-family: var(--fuente-titulares);
+  font-weight: var(--peso-medio);
+  color: var(--color-principal);
+}
+
+.escala-cal-titulo {
+  font-size: var(--texto-destacado);
+}
+
+.escala-cal-clave {
+  white-space: nowrap;
+}
+
+.escala-cal-muestra {
+  width: 0.75rem;
+  height: 0.75rem;
+  margin-right: var(--espacio-1);
+  vertical-align: -0.05rem;
+}
+
+.escala-cal-lista {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--espacio-6);
+  margin-top: var(--espacio-5);
+  padding: 0;
+  list-style: none;
+}
+
+@media (min-width: 960px) {
+  .escala-cal-lista {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: start;
+  }
+
+  .escala-cal-lista--una {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.escala-cal-tiempo,
+.escala-cal-aviso,
+.escala-cal-exceso {
+  font-family: var(--fuente-texto);
+  font-size: var(--texto-etiqueta);
+  line-height: var(--interlineado-etiqueta);
+  color: var(--color-tinta);
+  font-variant-numeric: tabular-nums;
+}
+
+.escala-cal-aviso {
+  color: var(--color-tinta-2);
+}
+
+.escala-cal-exceso {
+  margin-top: var(--espacio-3);
+}
+
+.escala-cal-lienzo {
+  margin-top: var(--espacio-2);
+  overflow: hidden;
+}
+
+.escala-cal-lienzo svg {
+  display: block;
+}
+
+.escala-cal-mes {
+  font-family: var(--fuente-texto);
+  font-size: var(--texto-mini);
+  fill: var(--color-apagado);
+}
+
+.escala-cal-lleno {
+  fill: var(--color-pensiones);
+}
+
+.escala-cal-vacio {
+  fill: var(--color-papel);
+  stroke: var(--color-neutro-medio);
+  stroke-width: 1;
+}
+
+@media (forced-colors: active) {
+  .escala-cal-lleno {
+    fill: CanvasText;
+  }
+
+  .escala-cal-vacio {
+    fill: Canvas;
+    stroke: CanvasText;
+  }
+}
+
+/* El calendario es el gráfico principal y la tabla lleva sus mismas filas: ocupan todo el ancho. */
+@media (width >= 960px) {
+  .escala-calendario,
+  .escala-tabla {
+    width: calc(100% + var(--separacion-columnas) + var(--ancho-notas));
+  }
+}

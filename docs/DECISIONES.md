@@ -2379,3 +2379,14 @@ Propuesta H2 de `docs/propuestas-interfaz/LEEME.md`. Rama `fase/ux8b-reformas`. 
 - **Índice.** Cada pestaña lista sus apartados; las de un solo apartado, «Edad de jubilación» y «Tasa de reposición teórica», listan también sus subapartados, con los títulos que ya tenían.
 - **Carga diferida.** Los apartados diferidos de una pestaña se descargan al abrirla y llegar a ellos, como antes. La búsqueda del navegador encuentra su encabezado y su introducción, no sus tablas hasta que se han cargado.
 - **Pruebas.** Las especificaciones de la página abren antes la pestaña de lo que comprueban, sin quitar ninguna comprobación; `indices.test.tsx` añade la página a las que tienen índice por pestañas.
+
+## Fase UX9b (23-12-2026): el calendario de la escala del gasto (H6 de `docs/propuestas-interfaz/`)
+
+- **Alcance.** Solo la pestaña «Gasto anual en tiempo de pensiones». No cambian datos, cálculos ni textos existentes; la pestaña de recaudación y «Importe propio» quedan igual.
+- **Un calendario por división.** Con «Todas las divisiones» se ven las diez, por orden de código como la tabla; la maqueta mostraba una sola y barras para otras cuatro, lo que obligaba a elegir cuál destacar. Cada fila es un mes y cada cuadro un día, contados desde el primer día del año; las horas y minutos llenan en parte el cuadro siguiente.
+- **Más de un año.** Se añade otro calendario con la forma del mismo año, rotulado «Lo que pasa de un año», para no sugerir que es el año siguiente.
+- **Sin depender del color.** Relleno macizo frente a cuadro de solo contorno, con leyenda, y el tiempo escrito sobre cada calendario. El dibujo va oculto al lector de pantalla, que lee el nombre, el tiempo y la tabla.
+- **Nombres.** La tabla gana la columna «Rótulo original (inglés)», marcada con `lang="en"` desde la propia página (`DataTable` no admite idioma por columna y los hilos de página no tocan `src/components/`).
+- **Aviso de perímetro.** «Incluye las pensiones del denominador» se repite junto al calendario de protección social, porque se puede mirar sin llegar a la tabla.
+- **Sin titular nuevo.** La maqueta proponía una frase con el resultado; se pidió no cambiar textos, y la frase de resultado ya está encima.
+- **Ancho.** En escritorio, calendario y tabla ocupan también la columna de notas.
