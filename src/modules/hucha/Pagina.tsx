@@ -20,6 +20,7 @@ import {
 import { gastoAproximadoPensiones, mesesDeGasto } from '../../engine/sistema-historico';
 import { etiquetaTramo } from './tramos';
 import { DefinicionHucha } from './DefinicionHucha';
+import { DibujoHucha } from './DibujoHucha';
 import { reglaSinLiterales } from './normas';
 import { datosHucha } from '../historico/datos-hucha';
 import { ContenidoPagina } from '../historico/ContenidoPagina';
@@ -193,6 +194,7 @@ export default function Hucha() {
           <h2 id={APARTADOS.valor.destino} tabIndex={-1}>
             {APARTADOS.valor.titulo}
           </h2>
+          <DibujoHucha valor={valor} fuente={d.valor.dato} />
           <DefinicionHucha id="fondo-de-reserva" />
           <Collapsible titulo="De dónde salen las aportaciones al Fondo" tipo="explicacion">
             <p>
