@@ -194,7 +194,10 @@ export async function cargarBloqueFinanciero(page: Page): Promise<void> {
   const panel = page.locator('[role="tabpanel"]', { has: titulo });
   if ((await panel.count()) > 0)
     await page.locator(`#${(await panel.getAttribute('aria-labelledby')) ?? ''}`).click();
-  await titulo.scrollIntoViewIfNeeded();
+  // En un solo paso: el bloque puede sustituir el encabezado de la reserva en cualquier momento.
+  await titulo.evaluate((h) => {
+    h.scrollIntoView();
+  });
   await expect(page.getByText('Cargando el bloque financiero…')).toHaveCount(0, {
     timeout: 30_000,
   });
