@@ -202,7 +202,8 @@ test.describe('página «Mitos y realidades»', () => {
     const tarjeta = page.locator('#pensiones-siempre-con-el-ipc');
     await expect(tarjeta).toContainText('pero en el conjunto queda por debajo');
     await expect(tarjeta.locator('figure.grafico')).toHaveCount(2);
-    await expect(tarjeta.locator('table').first()).toBeVisible();
+    for (const nombre of [/desviación del IPC/, /variación del IPC, año a año/])
+      await expect(tarjeta.getByRole('table', { name: nombre })).toBeVisible();
   });
 
   test('la tarjeta de las personas mayores abre con sus tres comparaciones', async ({ page }) => {
