@@ -2,7 +2,7 @@
   "tipo": "datos",
   "id": "garvey-balance-actuarial",
   "title": "Balance actuarial del sistema español: cotizantes por pensionista e indicador de solvencia (Garvey et al.)",
-  "description": "Resultados de Garvey, Pérez-Salamero González, Ventura-Marco y Vidal-Meliá sobre el balance actuarial del sistema español de pensiones: cotizantes por pensionista e indicador de solvencia de 2014, 2015, 2017 y 2018, tipo de descuento, crecimiento de activos y pasivos y sensibilidad a la revalorización. El artículo publicado es de 2023; los valores salen de su documento de trabajo de 2021. Fuente académica atribuida a los autores.",
+  "description": "Resultados de Garvey, Pérez-Salamero González, Ventura-Marco y Vidal-Meliá sobre el balance actuarial del sistema español de pensiones: cotizantes por pensionista e indicador de solvencia de 2014, 2015, 2017 y 2018, tipo de descuento, crecimiento de activos y compromisos y sensibilidad a la revalorización. Los valores son los del artículo de 2023; la sensibilidad y el criterio de solvencia, que no figuran en él, salen de su documento de trabajo de 2021. Fuente académica atribuida a los autores.",
   "data": [
     {
       "id": "articulo-2023",
@@ -16,9 +16,9 @@
       },
       "fetchedAt": "2026-12-23",
       "confidence": "media",
-      "quote": "In this timely article, the authors present a methodology to easily transform Table 29 into an actuarial balance sheet (ABS) and compile its associated income statement (IS). The ABS can be used to assess the solvency of pension schemes, whereas Table 29 cannot.",
-      "location": "Resumen (abstract) del artículo",
-      "notes": "Artículo de referencia. Solo se ha leído su resumen, en https://ideas.repec.org/a/taf/pubmmg/v43y2023i8p783-792.html (data-raw/mt2/ideas-garvey-2023.html, SHA-256 af12369db16912392c344b02a29b84bd99109954ec61faabb68264f4d7f1e96e)."
+      "quote": "This paper develops a methodology to (easily) transform Table 29 into an actuarial balance sheet (ABS) and compile its associated income statement (IS).",
+      "location": "Resumen (abstract), página 2 del PDF",
+      "notes": "Artículo de referencia, leído entero. Leído en la versión aceptada del artículo (repositorio de la Universidad de Alcalá, SHA-256 0e2e404e59d83a1a3c06407f641bb188e2145241c8675f7cbe5a6465c4e77197); las páginas son las de ese PDF."
     },
     {
       "id": "periodo-y-supuestos",
@@ -26,15 +26,15 @@
       "unit": "texto",
       "period": "2018",
       "source": {
-        "title": "Garvey, A. M.; Pérez-Salamero González, J. M.; Ventura-Marco, M.; Vidal-Meliá, C.: «From “Table 29” to the actuarial balance sheet: is it really that big a leap?», documento de trabajo del ICAE n.º 2105 (marzo de 2021)",
-        "publisher": "Instituto Complutense de Análisis Económico (ICAE), Universidad Complutense de Madrid",
-        "url": "https://docta.ucm.es/entities/publication/e14015d6-dcbb-42c6-8608-b1de3fe3dfaf"
+        "title": "Garvey, A. M.; Pérez-Salamero González, J. M.; Ventura-Marco, M.; Vidal-Meliá, C. (2023): «Transforming the supplementary table on pension liabilities (Table 29) into an actuarial balance sheet», Public Money & Management 43(8), 783-792",
+        "publisher": "Public Money & Management (Taylor & Francis)",
+        "url": "https://doi.org/10.1080/09540962.2022.2144362"
       },
       "fetchedAt": "2026-12-23",
       "confidence": "media",
-      "quote": "According to our best estimate assumptions, it can be said that the Spanish pension system is partially insolvent because only part of the pension entitlements is backed up by assets, and that the system's sustainability has markedly deteriorated over the period 2015-2018.",
-      "location": "Resumen (abstract), primera página del PDF",
-      "notes": "La hipótesis de descuento se cita en el dato «tipo-de-descuento». Leído en data-raw/mt2/icae-wp-2105-garvey-et-al.pdf (SHA-256 e771287eaaaddfbc63878a31a89637535a84f3454d3695482d4e150709e72783), descargado de https://docta.ucm.es/bitstreams/a4f92ad2-a4ed-4fb3-b1d0-37e7d7db2ff3/download. Es un documento de trabajo; del artículo publicado por los mismos autores solo se ha podido leer el resumen."
+      "quote": "According to our best estimate assumptions, the Spanish pension system is partially insolvent because only part of the pension entitlements is backed up by assets, showing a deterioration in sustainability from 2015-2018.",
+      "location": "Resumen (abstract), página 2 del PDF",
+      "notes": "La hipótesis de descuento se cita en el dato «tipo-de-descuento». Leído en la versión aceptada del artículo (repositorio de la Universidad de Alcalá, SHA-256 0e2e404e59d83a1a3c06407f641bb188e2145241c8675f7cbe5a6465c4e77197); las páginas son las de ese PDF."
     },
     {
       "id": "tipo-de-descuento",
@@ -42,15 +42,26 @@
       "unit": "texto",
       "period": "2018",
       "source": {
-        "title": "Garvey, A. M.; Pérez-Salamero González, J. M.; Ventura-Marco, M.; Vidal-Meliá, C.: «From “Table 29” to the actuarial balance sheet: is it really that big a leap?», documento de trabajo del ICAE n.º 2105 (marzo de 2021)",
-        "publisher": "Instituto Complutense de Análisis Económico (ICAE), Universidad Complutense de Madrid",
-        "url": "https://docta.ucm.es/entities/publication/e14015d6-dcbb-42c6-8608-b1de3fe3dfaf"
+        "title": "Garvey, A. M.; Pérez-Salamero González, J. M.; Ventura-Marco, M.; Vidal-Meliá, C. (2023): «Transforming the supplementary table on pension liabilities (Table 29) into an actuarial balance sheet», Public Money & Management 43(8), 783-792",
+        "publisher": "Public Money & Management (Taylor & Francis)",
+        "url": "https://doi.org/10.1080/09540962.2022.2144362"
       },
       "fetchedAt": "2026-12-23",
       "confidence": "media",
       "quote": "the rate of average annual GDP growth for the 27 years immediately prior to the date the ABS was compiled is used as the discount rate.",
-      "location": "Apartado de resultados del caso de España, página 23 del PDF",
-      "notes": "Hipótesis de los autores. Leído en data-raw/mt2/icae-wp-2105-garvey-et-al.pdf (SHA-256 e771287eaaaddfbc63878a31a89637535a84f3454d3695482d4e150709e72783), descargado de https://docta.ucm.es/bitstreams/a4f92ad2-a4ed-4fb3-b1d0-37e7d7db2ff3/download. Es un documento de trabajo; del artículo publicado por los mismos autores solo se ha podido leer el resumen."
+      "location": "Apartado 5 (caso de España), página 21 del PDF",
+      "notes": "Hipótesis de los autores. Leído en la versión aceptada del artículo (repositorio de la Universidad de Alcalá, SHA-256 0e2e404e59d83a1a3c06407f641bb188e2145241c8675f7cbe5a6465c4e77197); las páginas son las de ese PDF.",
+      "crossCheck": {
+        "source": {
+          "title": "Garvey, A. M.; Pérez-Salamero González, J. M.; Ventura-Marco, M.; Vidal-Meliá, C.: «From “Table 29” to the actuarial balance sheet: is it really that big a leap?», documento de trabajo del ICAE n.º 2105 (marzo de 2021)",
+          "publisher": "Instituto Complutense de Análisis Económico (ICAE), Universidad Complutense de Madrid",
+          "url": "https://docta.ucm.es/entities/publication/e14015d6-dcbb-42c6-8608-b1de3fe3dfaf"
+        },
+        "fetchedAt": "2026-12-23",
+        "matches": true,
+        "value": "Tipo de descuento de la valoración: el crecimiento medio anual del PIB de los años previos a la fecha de valoración.",
+        "notes": "Localización: apartado de resultados del caso de España, página 23 del PDF."
+      }
     },
     {
       "id": "descuento-nominal-2018",
@@ -58,15 +69,26 @@
       "unit": "% anual",
       "period": "2018",
       "source": {
-        "title": "Garvey, A. M.; Pérez-Salamero González, J. M.; Ventura-Marco, M.; Vidal-Meliá, C.: «From “Table 29” to the actuarial balance sheet: is it really that big a leap?», documento de trabajo del ICAE n.º 2105 (marzo de 2021)",
-        "publisher": "Instituto Complutense de Análisis Económico (ICAE), Universidad Complutense de Madrid",
-        "url": "https://docta.ucm.es/entities/publication/e14015d6-dcbb-42c6-8608-b1de3fe3dfaf"
+        "title": "Garvey, A. M.; Pérez-Salamero González, J. M.; Ventura-Marco, M.; Vidal-Meliá, C. (2023): «Transforming the supplementary table on pension liabilities (Table 29) into an actuarial balance sheet», Public Money & Management 43(8), 783-792",
+        "publisher": "Public Money & Management (Taylor & Francis)",
+        "url": "https://doi.org/10.1080/09540962.2022.2144362"
       },
       "fetchedAt": "2026-12-23",
       "confidence": "media",
       "quote": "(4.14% and 4.15% for 2018 and 2017 respectively)",
-      "location": "Apartado de resultados del caso de España, página 22 del PDF",
-      "notes": "Tipo de descuento nominal de la valoración de 2018. Leído en data-raw/mt2/icae-wp-2105-garvey-et-al.pdf (SHA-256 e771287eaaaddfbc63878a31a89637535a84f3454d3695482d4e150709e72783), descargado de https://docta.ucm.es/bitstreams/a4f92ad2-a4ed-4fb3-b1d0-37e7d7db2ff3/download. Es un documento de trabajo; del artículo publicado por los mismos autores solo se ha podido leer el resumen."
+      "location": "Apartado 5 (caso de España), página 21 del PDF",
+      "notes": "Tipo de descuento nominal de la valoración de 2018. Leído en la versión aceptada del artículo (repositorio de la Universidad de Alcalá, SHA-256 0e2e404e59d83a1a3c06407f641bb188e2145241c8675f7cbe5a6465c4e77197); las páginas son las de ese PDF.",
+      "crossCheck": {
+        "source": {
+          "title": "Garvey, A. M.; Pérez-Salamero González, J. M.; Ventura-Marco, M.; Vidal-Meliá, C.: «From “Table 29” to the actuarial balance sheet: is it really that big a leap?», documento de trabajo del ICAE n.º 2105 (marzo de 2021)",
+          "publisher": "Instituto Complutense de Análisis Económico (ICAE), Universidad Complutense de Madrid",
+          "url": "https://docta.ucm.es/entities/publication/e14015d6-dcbb-42c6-8608-b1de3fe3dfaf"
+        },
+        "fetchedAt": "2026-12-23",
+        "matches": true,
+        "value": 4.14,
+        "notes": "Localización: apartado de resultados del caso de España, página 22 del PDF."
+      }
     },
     {
       "id": "descuento-real-2018",
@@ -74,15 +96,26 @@
       "unit": "% anual",
       "period": "2018",
       "source": {
-        "title": "Garvey, A. M.; Pérez-Salamero González, J. M.; Ventura-Marco, M.; Vidal-Meliá, C.: «From “Table 29” to the actuarial balance sheet: is it really that big a leap?», documento de trabajo del ICAE n.º 2105 (marzo de 2021)",
-        "publisher": "Instituto Complutense de Análisis Económico (ICAE), Universidad Complutense de Madrid",
-        "url": "https://docta.ucm.es/entities/publication/e14015d6-dcbb-42c6-8608-b1de3fe3dfaf"
+        "title": "Garvey, A. M.; Pérez-Salamero González, J. M.; Ventura-Marco, M.; Vidal-Meliá, C. (2023): «Transforming the supplementary table on pension liabilities (Table 29) into an actuarial balance sheet», Public Money & Management 43(8), 783-792",
+        "publisher": "Public Money & Management (Taylor & Francis)",
+        "url": "https://doi.org/10.1080/09540962.2022.2144362"
       },
       "fetchedAt": "2026-12-23",
       "confidence": "media",
       "quote": "The real discount rate used to calculate pension liabilities in 2018 was 2.10%, which corresponds to the annual real average growth of GDP for the last 27 years (1992-2018).",
-      "location": "Apartado de resultados del caso de España, página 26 del PDF",
-      "notes": "Tipo de descuento real de la valoración de 2018. Leído en data-raw/mt2/icae-wp-2105-garvey-et-al.pdf (SHA-256 e771287eaaaddfbc63878a31a89637535a84f3454d3695482d4e150709e72783), descargado de https://docta.ucm.es/bitstreams/a4f92ad2-a4ed-4fb3-b1d0-37e7d7db2ff3/download. Es un documento de trabajo; del artículo publicado por los mismos autores solo se ha podido leer el resumen."
+      "location": "Apartado 5 (caso de España), página 22 del PDF",
+      "notes": "Tipo de descuento real de la valoración de 2018. Leído en la versión aceptada del artículo (repositorio de la Universidad de Alcalá, SHA-256 0e2e404e59d83a1a3c06407f641bb188e2145241c8675f7cbe5a6465c4e77197); las páginas son las de ese PDF.",
+      "crossCheck": {
+        "source": {
+          "title": "Garvey, A. M.; Pérez-Salamero González, J. M.; Ventura-Marco, M.; Vidal-Meliá, C.: «From “Table 29” to the actuarial balance sheet: is it really that big a leap?», documento de trabajo del ICAE n.º 2105 (marzo de 2021)",
+          "publisher": "Instituto Complutense de Análisis Económico (ICAE), Universidad Complutense de Madrid",
+          "url": "https://docta.ucm.es/entities/publication/e14015d6-dcbb-42c6-8608-b1de3fe3dfaf"
+        },
+        "fetchedAt": "2026-12-23",
+        "matches": true,
+        "value": 2.1,
+        "notes": "Localización: apartado de resultados del caso de España, página 26 del PDF."
+      }
     },
     {
       "id": "crecimiento-compromisos",
@@ -90,15 +123,27 @@
       "unit": "% anual",
       "period": "2018",
       "source": {
-        "title": "Garvey, A. M.; Pérez-Salamero González, J. M.; Ventura-Marco, M.; Vidal-Meliá, C.: «From “Table 29” to the actuarial balance sheet: is it really that big a leap?», documento de trabajo del ICAE n.º 2105 (marzo de 2021)",
-        "publisher": "Instituto Complutense de Análisis Económico (ICAE), Universidad Complutense de Madrid",
-        "url": "https://docta.ucm.es/entities/publication/e14015d6-dcbb-42c6-8608-b1de3fe3dfaf"
+        "title": "Garvey, A. M.; Pérez-Salamero González, J. M.; Ventura-Marco, M.; Vidal-Meliá, C. (2023): «Transforming the supplementary table on pension liabilities (Table 29) into an actuarial balance sheet», Public Money & Management 43(8), 783-792",
+        "publisher": "Public Money & Management (Taylor & Francis)",
+        "url": "https://doi.org/10.1080/09540962.2022.2144362"
       },
       "fetchedAt": "2026-12-23",
       "confidence": "media",
-      "quote": "For the period under analysis the liabilities grew at a higher annual cumulative rate (6.47%) than the assets (2.41%).",
-      "location": "Apartado de resultados del caso de España, página 25 del PDF",
-      "notes": "Pasivos del balance actuarial, crecimiento medio anual del periodo que analizan los autores (balances de 2014 a 2018). Leído en data-raw/mt2/icae-wp-2105-garvey-et-al.pdf (SHA-256 e771287eaaaddfbc63878a31a89637535a84f3454d3695482d4e150709e72783), descargado de https://docta.ucm.es/bitstreams/a4f92ad2-a4ed-4fb3-b1d0-37e7d7db2ff3/download. Es un documento de trabajo; del artículo publicado por los mismos autores solo se ha podido leer el resumen."
+      "quote": "ASSETS 31-12-2018 3,412,517 4,399,065 LIABILITIES 31-12-2018",
+      "location": "Tabla 6 (y tabla B1, página 29), página 20 del PDF",
+      "notes": "Crecimiento medio anual del total de compromisos del balance actuarial entre el cierre de 2014 y el de 2018, calculado con las tablas B1 y 6 del artículo (datos «compromisos-2014» y «compromisos-2018»). El artículo no lo escribe; el documento de 2021, sí, y es el mismo. Leído en la versión aceptada del artículo (repositorio de la Universidad de Alcalá, SHA-256 0e2e404e59d83a1a3c06407f641bb188e2145241c8675f7cbe5a6465c4e77197); las páginas son las de ese PDF.",
+      "crossCheck": {
+        "source": {
+          "title": "Garvey, A. M.; Pérez-Salamero González, J. M.; Ventura-Marco, M.; Vidal-Meliá, C.: «From “Table 29” to the actuarial balance sheet: is it really that big a leap?», documento de trabajo del ICAE n.º 2105 (marzo de 2021)",
+          "publisher": "Instituto Complutense de Análisis Económico (ICAE), Universidad Complutense de Madrid",
+          "url": "https://docta.ucm.es/entities/publication/e14015d6-dcbb-42c6-8608-b1de3fe3dfaf"
+        },
+        "fetchedAt": "2026-12-23",
+        "matches": true,
+        "value": 6.47,
+        "notes": "Localización: apartado de resultados del caso de España, página 25 del PDF."
+      },
+      "naturaleza": "derivado"
     },
     {
       "id": "crecimiento-activos",
@@ -106,15 +151,91 @@
       "unit": "% anual",
       "period": "2018",
       "source": {
-        "title": "Garvey, A. M.; Pérez-Salamero González, J. M.; Ventura-Marco, M.; Vidal-Meliá, C.: «From “Table 29” to the actuarial balance sheet: is it really that big a leap?», documento de trabajo del ICAE n.º 2105 (marzo de 2021)",
-        "publisher": "Instituto Complutense de Análisis Económico (ICAE), Universidad Complutense de Madrid",
-        "url": "https://docta.ucm.es/entities/publication/e14015d6-dcbb-42c6-8608-b1de3fe3dfaf"
+        "title": "Garvey, A. M.; Pérez-Salamero González, J. M.; Ventura-Marco, M.; Vidal-Meliá, C. (2023): «Transforming the supplementary table on pension liabilities (Table 29) into an actuarial balance sheet», Public Money & Management 43(8), 783-792",
+        "publisher": "Public Money & Management (Taylor & Francis)",
+        "url": "https://doi.org/10.1080/09540962.2022.2144362"
       },
       "fetchedAt": "2026-12-23",
       "confidence": "media",
-      "quote": "For the period under analysis the liabilities grew at a higher annual cumulative rate (6.47%) than the assets (2.41%).",
-      "location": "Apartado de resultados del caso de España, página 25 del PDF",
-      "notes": "Activos del balance actuarial, crecimiento medio anual del periodo que analizan los autores (balances de 2014 a 2018). Leído en data-raw/mt2/icae-wp-2105-garvey-et-al.pdf (SHA-256 e771287eaaaddfbc63878a31a89637535a84f3454d3695482d4e150709e72783), descargado de https://docta.ucm.es/bitstreams/a4f92ad2-a4ed-4fb3-b1d0-37e7d7db2ff3/download. Es un documento de trabajo; del artículo publicado por los mismos autores solo se ha podido leer el resumen."
+      "quote": "ASSETS 31-12-2018 3,412,517 4,399,065 LIABILITIES 31-12-2018",
+      "location": "Tabla 6 (y tabla B1, página 29), página 20 del PDF",
+      "notes": "Crecimiento medio anual del total de activos del balance actuarial entre el cierre de 2014 y el de 2018, calculado con las tablas B1 y 6 del artículo (datos «activos-2014» y «activos-2018»). El artículo no lo escribe; el documento de 2021, sí, y es el mismo. Leído en la versión aceptada del artículo (repositorio de la Universidad de Alcalá, SHA-256 0e2e404e59d83a1a3c06407f641bb188e2145241c8675f7cbe5a6465c4e77197); las páginas son las de ese PDF.",
+      "crossCheck": {
+        "source": {
+          "title": "Garvey, A. M.; Pérez-Salamero González, J. M.; Ventura-Marco, M.; Vidal-Meliá, C.: «From “Table 29” to the actuarial balance sheet: is it really that big a leap?», documento de trabajo del ICAE n.º 2105 (marzo de 2021)",
+          "publisher": "Instituto Complutense de Análisis Económico (ICAE), Universidad Complutense de Madrid",
+          "url": "https://docta.ucm.es/entities/publication/e14015d6-dcbb-42c6-8608-b1de3fe3dfaf"
+        },
+        "fetchedAt": "2026-12-23",
+        "matches": true,
+        "value": 2.41,
+        "notes": "Localización: apartado de resultados del caso de España, página 25 del PDF."
+      },
+      "naturaleza": "derivado"
+    },
+    {
+      "id": "activos-2014",
+      "value": 3102315,
+      "unit": "millones de euros",
+      "period": "2014",
+      "source": {
+        "title": "Garvey, A. M.; Pérez-Salamero González, J. M.; Ventura-Marco, M.; Vidal-Meliá, C. (2023): «Transforming the supplementary table on pension liabilities (Table 29) into an actuarial balance sheet», Public Money & Management 43(8), 783-792",
+        "publisher": "Public Money & Management (Taylor & Francis)",
+        "url": "https://doi.org/10.1080/09540962.2022.2144362"
+      },
+      "fetchedAt": "2026-12-23",
+      "confidence": "media",
+      "quote": "ASSETS 1-1-2015 3,102,315 3,423,538 LIABILITIES 1-1-2015",
+      "location": "Tabla B1, balance al empezar 2015, página 29 del PDF",
+      "notes": "Total de activos del balance actuarial al cierre de 2014. Leído en la versión aceptada del artículo (repositorio de la Universidad de Alcalá, SHA-256 0e2e404e59d83a1a3c06407f641bb188e2145241c8675f7cbe5a6465c4e77197); las páginas son las de ese PDF."
+    },
+    {
+      "id": "compromisos-2014",
+      "value": 3423538,
+      "unit": "millones de euros",
+      "period": "2014",
+      "source": {
+        "title": "Garvey, A. M.; Pérez-Salamero González, J. M.; Ventura-Marco, M.; Vidal-Meliá, C. (2023): «Transforming the supplementary table on pension liabilities (Table 29) into an actuarial balance sheet», Public Money & Management 43(8), 783-792",
+        "publisher": "Public Money & Management (Taylor & Francis)",
+        "url": "https://doi.org/10.1080/09540962.2022.2144362"
+      },
+      "fetchedAt": "2026-12-23",
+      "confidence": "media",
+      "quote": "ASSETS 1-1-2015 3,102,315 3,423,538 LIABILITIES 1-1-2015",
+      "location": "Tabla B1, balance al empezar 2015, página 29 del PDF",
+      "notes": "Total de compromisos del balance actuarial al cierre de 2014. Leído en la versión aceptada del artículo (repositorio de la Universidad de Alcalá, SHA-256 0e2e404e59d83a1a3c06407f641bb188e2145241c8675f7cbe5a6465c4e77197); las páginas son las de ese PDF."
+    },
+    {
+      "id": "activos-2018",
+      "value": 3412517,
+      "unit": "millones de euros",
+      "period": "2018",
+      "source": {
+        "title": "Garvey, A. M.; Pérez-Salamero González, J. M.; Ventura-Marco, M.; Vidal-Meliá, C. (2023): «Transforming the supplementary table on pension liabilities (Table 29) into an actuarial balance sheet», Public Money & Management 43(8), 783-792",
+        "publisher": "Public Money & Management (Taylor & Francis)",
+        "url": "https://doi.org/10.1080/09540962.2022.2144362"
+      },
+      "fetchedAt": "2026-12-23",
+      "confidence": "media",
+      "quote": "ASSETS 31-12-2018 3,412,517 4,399,065 LIABILITIES 31-12-2018",
+      "location": "Tabla 6, balance al cerrar 2018, página 20 del PDF",
+      "notes": "Total de activos del balance actuarial al cierre de 2018. Leído en la versión aceptada del artículo (repositorio de la Universidad de Alcalá, SHA-256 0e2e404e59d83a1a3c06407f641bb188e2145241c8675f7cbe5a6465c4e77197); las páginas son las de ese PDF."
+    },
+    {
+      "id": "compromisos-2018",
+      "value": 4399065,
+      "unit": "millones de euros",
+      "period": "2018",
+      "source": {
+        "title": "Garvey, A. M.; Pérez-Salamero González, J. M.; Ventura-Marco, M.; Vidal-Meliá, C. (2023): «Transforming the supplementary table on pension liabilities (Table 29) into an actuarial balance sheet», Public Money & Management 43(8), 783-792",
+        "publisher": "Public Money & Management (Taylor & Francis)",
+        "url": "https://doi.org/10.1080/09540962.2022.2144362"
+      },
+      "fetchedAt": "2026-12-23",
+      "confidence": "media",
+      "quote": "ASSETS 31-12-2018 3,412,517 4,399,065 LIABILITIES 31-12-2018",
+      "location": "Tabla 6, balance al cerrar 2018, página 20 del PDF",
+      "notes": "Total de compromisos del balance actuarial al cierre de 2018. Leído en la versión aceptada del artículo (repositorio de la Universidad de Alcalá, SHA-256 0e2e404e59d83a1a3c06407f641bb188e2145241c8675f7cbe5a6465c4e77197); las páginas son las de ese PDF."
     },
     {
       "id": "definicion-indicador-solvencia",
@@ -122,15 +243,26 @@
       "unit": "texto",
       "period": "2018",
       "source": {
-        "title": "Garvey, A. M.; Pérez-Salamero González, J. M.; Ventura-Marco, M.; Vidal-Meliá, C.: «From “Table 29” to the actuarial balance sheet: is it really that big a leap?», documento de trabajo del ICAE n.º 2105 (marzo de 2021)",
-        "publisher": "Instituto Complutense de Análisis Económico (ICAE), Universidad Complutense de Madrid",
-        "url": "https://docta.ucm.es/entities/publication/e14015d6-dcbb-42c6-8608-b1de3fe3dfaf"
+        "title": "Garvey, A. M.; Pérez-Salamero González, J. M.; Ventura-Marco, M.; Vidal-Meliá, C. (2023): «Transforming the supplementary table on pension liabilities (Table 29) into an actuarial balance sheet», Public Money & Management 43(8), 783-792",
+        "publisher": "Public Money & Management (Taylor & Francis)",
+        "url": "https://doi.org/10.1080/09540962.2022.2144362"
       },
       "fetchedAt": "2026-12-23",
       "confidence": "media",
       "quote": "The system’s solvency indicator is the ratio between its assets and liabilities",
-      "location": "Apartado de metodología, página 11 del PDF",
-      "notes": "Definición de los autores. Leído en data-raw/mt2/icae-wp-2105-garvey-et-al.pdf (SHA-256 e771287eaaaddfbc63878a31a89637535a84f3454d3695482d4e150709e72783), descargado de https://docta.ucm.es/bitstreams/a4f92ad2-a4ed-4fb3-b1d0-37e7d7db2ff3/download. Es un documento de trabajo; del artículo publicado por los mismos autores solo se ha podido leer el resumen."
+      "location": "Apartado 3.3, página 12 del PDF",
+      "notes": "Definición de los autores. Leído en la versión aceptada del artículo (repositorio de la Universidad de Alcalá, SHA-256 0e2e404e59d83a1a3c06407f641bb188e2145241c8675f7cbe5a6465c4e77197); las páginas son las de ese PDF.",
+      "crossCheck": {
+        "source": {
+          "title": "Garvey, A. M.; Pérez-Salamero González, J. M.; Ventura-Marco, M.; Vidal-Meliá, C.: «From “Table 29” to the actuarial balance sheet: is it really that big a leap?», documento de trabajo del ICAE n.º 2105 (marzo de 2021)",
+          "publisher": "Instituto Complutense de Análisis Económico (ICAE), Universidad Complutense de Madrid",
+          "url": "https://docta.ucm.es/entities/publication/e14015d6-dcbb-42c6-8608-b1de3fe3dfaf"
+        },
+        "fetchedAt": "2026-12-23",
+        "matches": true,
+        "value": "El indicador de solvencia es el cociente entre los activos y los pasivos del sistema.",
+        "notes": "Localización: apartado de metodología, página 11 del PDF."
+      }
     },
     {
       "id": "criterio-solvencia",
@@ -146,7 +278,7 @@
       "confidence": "media",
       "quote": "system is said to be solvent at the valuation date when the ratio between its assets and liabilities is equal to or greater than 1.",
       "location": "Apartado de metodología, página 10 del PDF",
-      "notes": "Definición de los autores. Leído en data-raw/mt2/icae-wp-2105-garvey-et-al.pdf (SHA-256 e771287eaaaddfbc63878a31a89637535a84f3454d3695482d4e150709e72783), descargado de https://docta.ucm.es/bitstreams/a4f92ad2-a4ed-4fb3-b1d0-37e7d7db2ff3/download. Es un documento de trabajo; del artículo publicado por los mismos autores solo se ha podido leer el resumen."
+      "notes": "Definición de los autores. No figura en el artículo de 2023. Leído en data-raw/mt2/icae-wp-2105-garvey-et-al.pdf (SHA-256 e771287eaaaddfbc63878a31a89637535a84f3454d3695482d4e150709e72783), descargado de https://docta.ucm.es/bitstreams/a4f92ad2-a4ed-4fb3-b1d0-37e7d7db2ff3/download. Es el documento de trabajo de los mismos autores, versión previa del artículo."
     },
     {
       "id": "ratio-cotizantes-pensionistas-2014",
@@ -154,15 +286,26 @@
       "unit": "cotizantes por pensionista",
       "period": "2014",
       "source": {
-        "title": "Garvey, A. M.; Pérez-Salamero González, J. M.; Ventura-Marco, M.; Vidal-Meliá, C.: «From “Table 29” to the actuarial balance sheet: is it really that big a leap?», documento de trabajo del ICAE n.º 2105 (marzo de 2021)",
-        "publisher": "Instituto Complutense de Análisis Económico (ICAE), Universidad Complutense de Madrid",
-        "url": "https://docta.ucm.es/entities/publication/e14015d6-dcbb-42c6-8608-b1de3fe3dfaf"
+        "title": "Garvey, A. M.; Pérez-Salamero González, J. M.; Ventura-Marco, M.; Vidal-Meliá, C. (2023): «Transforming the supplementary table on pension liabilities (Table 29) into an actuarial balance sheet», Public Money & Management 43(8), 783-792",
+        "publisher": "Public Money & Management (Taylor & Francis)",
+        "url": "https://doi.org/10.1080/09540962.2022.2144362"
       },
       "fetchedAt": "2026-12-23",
       "confidence": "media",
-      "quote": "Table A2: ABS and IS indicators for 2015 and 2014",
-      "location": "Tabla A2, filas 4 y 6, página 37 del PDF",
-      "notes": "Valor que da la tabla; los autores lo calculan con sus hipótesis de mejor estimación. Leído en data-raw/mt2/icae-wp-2105-garvey-et-al.pdf (SHA-256 e771287eaaaddfbc63878a31a89637535a84f3454d3695482d4e150709e72783), descargado de https://docta.ucm.es/bitstreams/a4f92ad2-a4ed-4fb3-b1d0-37e7d7db2ff3/download. Es un documento de trabajo; del artículo publicado por los mismos autores solo se ha podido leer el resumen."
+      "quote": "Table B2. ABS and IS indicators for 2015 and 2014",
+      "location": "Tabla B2, fila 4, página 30 del PDF",
+      "notes": "Valor que da la tabla; los autores lo calculan con sus hipótesis de mejor estimación. Leído en la versión aceptada del artículo (repositorio de la Universidad de Alcalá, SHA-256 0e2e404e59d83a1a3c06407f641bb188e2145241c8675f7cbe5a6465c4e77197); las páginas son las de ese PDF.",
+      "crossCheck": {
+        "source": {
+          "title": "Garvey, A. M.; Pérez-Salamero González, J. M.; Ventura-Marco, M.; Vidal-Meliá, C.: «From “Table 29” to the actuarial balance sheet: is it really that big a leap?», documento de trabajo del ICAE n.º 2105 (marzo de 2021)",
+          "publisher": "Instituto Complutense de Análisis Económico (ICAE), Universidad Complutense de Madrid",
+          "url": "https://docta.ucm.es/entities/publication/e14015d6-dcbb-42c6-8608-b1de3fe3dfaf"
+        },
+        "fetchedAt": "2026-12-23",
+        "matches": true,
+        "value": 1.98,
+        "notes": "Localización: Tabla A2, fila 4, página 37 del PDF."
+      }
     },
     {
       "id": "ratio-cotizantes-pensionistas-2015",
@@ -170,15 +313,26 @@
       "unit": "cotizantes por pensionista",
       "period": "2015",
       "source": {
-        "title": "Garvey, A. M.; Pérez-Salamero González, J. M.; Ventura-Marco, M.; Vidal-Meliá, C.: «From “Table 29” to the actuarial balance sheet: is it really that big a leap?», documento de trabajo del ICAE n.º 2105 (marzo de 2021)",
-        "publisher": "Instituto Complutense de Análisis Económico (ICAE), Universidad Complutense de Madrid",
-        "url": "https://docta.ucm.es/entities/publication/e14015d6-dcbb-42c6-8608-b1de3fe3dfaf"
+        "title": "Garvey, A. M.; Pérez-Salamero González, J. M.; Ventura-Marco, M.; Vidal-Meliá, C. (2023): «Transforming the supplementary table on pension liabilities (Table 29) into an actuarial balance sheet», Public Money & Management 43(8), 783-792",
+        "publisher": "Public Money & Management (Taylor & Francis)",
+        "url": "https://doi.org/10.1080/09540962.2022.2144362"
       },
       "fetchedAt": "2026-12-23",
       "confidence": "media",
-      "quote": "Table A2: ABS and IS indicators for 2015 and 2014",
-      "location": "Tabla A2, filas 4 y 6, página 37 del PDF",
-      "notes": "Valor que da la tabla; los autores lo calculan con sus hipótesis de mejor estimación. Leído en data-raw/mt2/icae-wp-2105-garvey-et-al.pdf (SHA-256 e771287eaaaddfbc63878a31a89637535a84f3454d3695482d4e150709e72783), descargado de https://docta.ucm.es/bitstreams/a4f92ad2-a4ed-4fb3-b1d0-37e7d7db2ff3/download. Es un documento de trabajo; del artículo publicado por los mismos autores solo se ha podido leer el resumen."
+      "quote": "Table B2. ABS and IS indicators for 2015 and 2014",
+      "location": "Tabla B2, fila 4, página 30 del PDF",
+      "notes": "Valor que da la tabla; los autores lo calculan con sus hipótesis de mejor estimación. Leído en la versión aceptada del artículo (repositorio de la Universidad de Alcalá, SHA-256 0e2e404e59d83a1a3c06407f641bb188e2145241c8675f7cbe5a6465c4e77197); las páginas son las de ese PDF.",
+      "crossCheck": {
+        "source": {
+          "title": "Garvey, A. M.; Pérez-Salamero González, J. M.; Ventura-Marco, M.; Vidal-Meliá, C.: «From “Table 29” to the actuarial balance sheet: is it really that big a leap?», documento de trabajo del ICAE n.º 2105 (marzo de 2021)",
+          "publisher": "Instituto Complutense de Análisis Económico (ICAE), Universidad Complutense de Madrid",
+          "url": "https://docta.ucm.es/entities/publication/e14015d6-dcbb-42c6-8608-b1de3fe3dfaf"
+        },
+        "fetchedAt": "2026-12-23",
+        "matches": true,
+        "value": 2.02,
+        "notes": "Localización: Tabla A2, fila 4, página 37 del PDF."
+      }
     },
     {
       "id": "ratio-cotizantes-pensionistas-2017",
@@ -186,15 +340,26 @@
       "unit": "cotizantes por pensionista",
       "period": "2017",
       "source": {
-        "title": "Garvey, A. M.; Pérez-Salamero González, J. M.; Ventura-Marco, M.; Vidal-Meliá, C.: «From “Table 29” to the actuarial balance sheet: is it really that big a leap?», documento de trabajo del ICAE n.º 2105 (marzo de 2021)",
-        "publisher": "Instituto Complutense de Análisis Económico (ICAE), Universidad Complutense de Madrid",
-        "url": "https://docta.ucm.es/entities/publication/e14015d6-dcbb-42c6-8608-b1de3fe3dfaf"
+        "title": "Garvey, A. M.; Pérez-Salamero González, J. M.; Ventura-Marco, M.; Vidal-Meliá, C. (2023): «Transforming the supplementary table on pension liabilities (Table 29) into an actuarial balance sheet», Public Money & Management 43(8), 783-792",
+        "publisher": "Public Money & Management (Taylor & Francis)",
+        "url": "https://doi.org/10.1080/09540962.2022.2144362"
       },
       "fetchedAt": "2026-12-23",
       "confidence": "media",
-      "quote": "Table 7: ABS and IS indicators for 2017 and 2018",
-      "location": "Tabla 7, filas 4 y 6, página 24 del PDF",
-      "notes": "Valor que da la tabla; los autores lo calculan con sus hipótesis de mejor estimación. Leído en data-raw/mt2/icae-wp-2105-garvey-et-al.pdf (SHA-256 e771287eaaaddfbc63878a31a89637535a84f3454d3695482d4e150709e72783), descargado de https://docta.ucm.es/bitstreams/a4f92ad2-a4ed-4fb3-b1d0-37e7d7db2ff3/download. Es un documento de trabajo; del artículo publicado por los mismos autores solo se ha podido leer el resumen."
+      "quote": "Table 7. ABS and IS indicators for 2018 and 2017",
+      "location": "Tabla 7, fila 4, página 21 del PDF",
+      "notes": "Valor que da la tabla; los autores lo calculan con sus hipótesis de mejor estimación. Leído en la versión aceptada del artículo (repositorio de la Universidad de Alcalá, SHA-256 0e2e404e59d83a1a3c06407f641bb188e2145241c8675f7cbe5a6465c4e77197); las páginas son las de ese PDF.",
+      "crossCheck": {
+        "source": {
+          "title": "Garvey, A. M.; Pérez-Salamero González, J. M.; Ventura-Marco, M.; Vidal-Meliá, C.: «From “Table 29” to the actuarial balance sheet: is it really that big a leap?», documento de trabajo del ICAE n.º 2105 (marzo de 2021)",
+          "publisher": "Instituto Complutense de Análisis Económico (ICAE), Universidad Complutense de Madrid",
+          "url": "https://docta.ucm.es/entities/publication/e14015d6-dcbb-42c6-8608-b1de3fe3dfaf"
+        },
+        "fetchedAt": "2026-12-23",
+        "matches": true,
+        "value": 2.11,
+        "notes": "Localización: Tabla 7, fila 4, página 24 del PDF."
+      }
     },
     {
       "id": "ratio-cotizantes-pensionistas-2018",
@@ -202,15 +367,26 @@
       "unit": "cotizantes por pensionista",
       "period": "2018",
       "source": {
-        "title": "Garvey, A. M.; Pérez-Salamero González, J. M.; Ventura-Marco, M.; Vidal-Meliá, C.: «From “Table 29” to the actuarial balance sheet: is it really that big a leap?», documento de trabajo del ICAE n.º 2105 (marzo de 2021)",
-        "publisher": "Instituto Complutense de Análisis Económico (ICAE), Universidad Complutense de Madrid",
-        "url": "https://docta.ucm.es/entities/publication/e14015d6-dcbb-42c6-8608-b1de3fe3dfaf"
+        "title": "Garvey, A. M.; Pérez-Salamero González, J. M.; Ventura-Marco, M.; Vidal-Meliá, C. (2023): «Transforming the supplementary table on pension liabilities (Table 29) into an actuarial balance sheet», Public Money & Management 43(8), 783-792",
+        "publisher": "Public Money & Management (Taylor & Francis)",
+        "url": "https://doi.org/10.1080/09540962.2022.2144362"
       },
       "fetchedAt": "2026-12-23",
       "confidence": "media",
-      "quote": "Table 7: ABS and IS indicators for 2017 and 2018",
-      "location": "Tabla 7, filas 4 y 6, página 24 del PDF",
-      "notes": "Valor que da la tabla; los autores lo calculan con sus hipótesis de mejor estimación. Leído en data-raw/mt2/icae-wp-2105-garvey-et-al.pdf (SHA-256 e771287eaaaddfbc63878a31a89637535a84f3454d3695482d4e150709e72783), descargado de https://docta.ucm.es/bitstreams/a4f92ad2-a4ed-4fb3-b1d0-37e7d7db2ff3/download. Es un documento de trabajo; del artículo publicado por los mismos autores solo se ha podido leer el resumen."
+      "quote": "Table 7. ABS and IS indicators for 2018 and 2017",
+      "location": "Tabla 7, fila 4, página 21 del PDF",
+      "notes": "Valor que da la tabla; los autores lo calculan con sus hipótesis de mejor estimación. Leído en la versión aceptada del artículo (repositorio de la Universidad de Alcalá, SHA-256 0e2e404e59d83a1a3c06407f641bb188e2145241c8675f7cbe5a6465c4e77197); las páginas son las de ese PDF.",
+      "crossCheck": {
+        "source": {
+          "title": "Garvey, A. M.; Pérez-Salamero González, J. M.; Ventura-Marco, M.; Vidal-Meliá, C.: «From “Table 29” to the actuarial balance sheet: is it really that big a leap?», documento de trabajo del ICAE n.º 2105 (marzo de 2021)",
+          "publisher": "Instituto Complutense de Análisis Económico (ICAE), Universidad Complutense de Madrid",
+          "url": "https://docta.ucm.es/entities/publication/e14015d6-dcbb-42c6-8608-b1de3fe3dfaf"
+        },
+        "fetchedAt": "2026-12-23",
+        "matches": true,
+        "value": 2.15,
+        "notes": "Localización: Tabla 7, fila 4, página 24 del PDF."
+      }
     },
     {
       "id": "indicador-solvencia-2014",
@@ -218,15 +394,26 @@
       "unit": "cociente activos/pasivos (0 a 1)",
       "period": "2014",
       "source": {
-        "title": "Garvey, A. M.; Pérez-Salamero González, J. M.; Ventura-Marco, M.; Vidal-Meliá, C.: «From “Table 29” to the actuarial balance sheet: is it really that big a leap?», documento de trabajo del ICAE n.º 2105 (marzo de 2021)",
-        "publisher": "Instituto Complutense de Análisis Económico (ICAE), Universidad Complutense de Madrid",
-        "url": "https://docta.ucm.es/entities/publication/e14015d6-dcbb-42c6-8608-b1de3fe3dfaf"
+        "title": "Garvey, A. M.; Pérez-Salamero González, J. M.; Ventura-Marco, M.; Vidal-Meliá, C. (2023): «Transforming the supplementary table on pension liabilities (Table 29) into an actuarial balance sheet», Public Money & Management 43(8), 783-792",
+        "publisher": "Public Money & Management (Taylor & Francis)",
+        "url": "https://doi.org/10.1080/09540962.2022.2144362"
       },
       "fetchedAt": "2026-12-23",
       "confidence": "media",
-      "quote": "Table A2: ABS and IS indicators for 2015 and 2014",
-      "location": "Tabla A2, filas 4 y 6, página 37 del PDF",
-      "notes": "Valor que da la tabla; los autores lo calculan con sus hipótesis de mejor estimación. Leído en data-raw/mt2/icae-wp-2105-garvey-et-al.pdf (SHA-256 e771287eaaaddfbc63878a31a89637535a84f3454d3695482d4e150709e72783), descargado de https://docta.ucm.es/bitstreams/a4f92ad2-a4ed-4fb3-b1d0-37e7d7db2ff3/download. Es un documento de trabajo; del artículo publicado por los mismos autores solo se ha podido leer el resumen."
+      "quote": "Table B2. ABS and IS indicators for 2015 and 2014",
+      "location": "Tabla B2, fila 6, página 30 del PDF",
+      "notes": "Valor que da la tabla; los autores lo calculan con sus hipótesis de mejor estimación. Leído en la versión aceptada del artículo (repositorio de la Universidad de Alcalá, SHA-256 0e2e404e59d83a1a3c06407f641bb188e2145241c8675f7cbe5a6465c4e77197); las páginas son las de ese PDF.",
+      "crossCheck": {
+        "source": {
+          "title": "Garvey, A. M.; Pérez-Salamero González, J. M.; Ventura-Marco, M.; Vidal-Meliá, C.: «From “Table 29” to the actuarial balance sheet: is it really that big a leap?», documento de trabajo del ICAE n.º 2105 (marzo de 2021)",
+          "publisher": "Instituto Complutense de Análisis Económico (ICAE), Universidad Complutense de Madrid",
+          "url": "https://docta.ucm.es/entities/publication/e14015d6-dcbb-42c6-8608-b1de3fe3dfaf"
+        },
+        "fetchedAt": "2026-12-23",
+        "matches": true,
+        "value": 0.9062,
+        "notes": "Localización: Tabla A2, fila 6, página 37 del PDF."
+      }
     },
     {
       "id": "indicador-solvencia-2015",
@@ -234,15 +421,26 @@
       "unit": "cociente activos/pasivos (0 a 1)",
       "period": "2015",
       "source": {
-        "title": "Garvey, A. M.; Pérez-Salamero González, J. M.; Ventura-Marco, M.; Vidal-Meliá, C.: «From “Table 29” to the actuarial balance sheet: is it really that big a leap?», documento de trabajo del ICAE n.º 2105 (marzo de 2021)",
-        "publisher": "Instituto Complutense de Análisis Económico (ICAE), Universidad Complutense de Madrid",
-        "url": "https://docta.ucm.es/entities/publication/e14015d6-dcbb-42c6-8608-b1de3fe3dfaf"
+        "title": "Garvey, A. M.; Pérez-Salamero González, J. M.; Ventura-Marco, M.; Vidal-Meliá, C. (2023): «Transforming the supplementary table on pension liabilities (Table 29) into an actuarial balance sheet», Public Money & Management 43(8), 783-792",
+        "publisher": "Public Money & Management (Taylor & Francis)",
+        "url": "https://doi.org/10.1080/09540962.2022.2144362"
       },
       "fetchedAt": "2026-12-23",
       "confidence": "media",
-      "quote": "Table A2: ABS and IS indicators for 2015 and 2014",
-      "location": "Tabla A2, filas 4 y 6, página 37 del PDF",
-      "notes": "Valor que da la tabla; los autores lo calculan con sus hipótesis de mejor estimación. Leído en data-raw/mt2/icae-wp-2105-garvey-et-al.pdf (SHA-256 e771287eaaaddfbc63878a31a89637535a84f3454d3695482d4e150709e72783), descargado de https://docta.ucm.es/bitstreams/a4f92ad2-a4ed-4fb3-b1d0-37e7d7db2ff3/download. Es un documento de trabajo; del artículo publicado por los mismos autores solo se ha podido leer el resumen."
+      "quote": "Table B2. ABS and IS indicators for 2015 and 2014",
+      "location": "Tabla B2, fila 6, página 30 del PDF",
+      "notes": "Valor que da la tabla; los autores lo calculan con sus hipótesis de mejor estimación. Leído en la versión aceptada del artículo (repositorio de la Universidad de Alcalá, SHA-256 0e2e404e59d83a1a3c06407f641bb188e2145241c8675f7cbe5a6465c4e77197); las páginas son las de ese PDF.",
+      "crossCheck": {
+        "source": {
+          "title": "Garvey, A. M.; Pérez-Salamero González, J. M.; Ventura-Marco, M.; Vidal-Meliá, C.: «From “Table 29” to the actuarial balance sheet: is it really that big a leap?», documento de trabajo del ICAE n.º 2105 (marzo de 2021)",
+          "publisher": "Instituto Complutense de Análisis Económico (ICAE), Universidad Complutense de Madrid",
+          "url": "https://docta.ucm.es/entities/publication/e14015d6-dcbb-42c6-8608-b1de3fe3dfaf"
+        },
+        "fetchedAt": "2026-12-23",
+        "matches": true,
+        "value": 0.8605,
+        "notes": "Localización: Tabla A2, fila 6, página 37 del PDF."
+      }
     },
     {
       "id": "indicador-solvencia-2017",
@@ -250,15 +448,26 @@
       "unit": "cociente activos/pasivos (0 a 1)",
       "period": "2017",
       "source": {
-        "title": "Garvey, A. M.; Pérez-Salamero González, J. M.; Ventura-Marco, M.; Vidal-Meliá, C.: «From “Table 29” to the actuarial balance sheet: is it really that big a leap?», documento de trabajo del ICAE n.º 2105 (marzo de 2021)",
-        "publisher": "Instituto Complutense de Análisis Económico (ICAE), Universidad Complutense de Madrid",
-        "url": "https://docta.ucm.es/entities/publication/e14015d6-dcbb-42c6-8608-b1de3fe3dfaf"
+        "title": "Garvey, A. M.; Pérez-Salamero González, J. M.; Ventura-Marco, M.; Vidal-Meliá, C. (2023): «Transforming the supplementary table on pension liabilities (Table 29) into an actuarial balance sheet», Public Money & Management 43(8), 783-792",
+        "publisher": "Public Money & Management (Taylor & Francis)",
+        "url": "https://doi.org/10.1080/09540962.2022.2144362"
       },
       "fetchedAt": "2026-12-23",
       "confidence": "media",
-      "quote": "Table 7: ABS and IS indicators for 2017 and 2018",
-      "location": "Tabla 7, filas 4 y 6, página 24 del PDF",
-      "notes": "Valor que da la tabla; los autores lo calculan con sus hipótesis de mejor estimación. Leído en data-raw/mt2/icae-wp-2105-garvey-et-al.pdf (SHA-256 e771287eaaaddfbc63878a31a89637535a84f3454d3695482d4e150709e72783), descargado de https://docta.ucm.es/bitstreams/a4f92ad2-a4ed-4fb3-b1d0-37e7d7db2ff3/download. Es un documento de trabajo; del artículo publicado por los mismos autores solo se ha podido leer el resumen."
+      "quote": "Table 7. ABS and IS indicators for 2018 and 2017",
+      "location": "Tabla 7, fila 6, página 21 del PDF",
+      "notes": "Valor que da la tabla; los autores lo calculan con sus hipótesis de mejor estimación. Leído en la versión aceptada del artículo (repositorio de la Universidad de Alcalá, SHA-256 0e2e404e59d83a1a3c06407f641bb188e2145241c8675f7cbe5a6465c4e77197); las páginas son las de ese PDF.",
+      "crossCheck": {
+        "source": {
+          "title": "Garvey, A. M.; Pérez-Salamero González, J. M.; Ventura-Marco, M.; Vidal-Meliá, C.: «From “Table 29” to the actuarial balance sheet: is it really that big a leap?», documento de trabajo del ICAE n.º 2105 (marzo de 2021)",
+          "publisher": "Instituto Complutense de Análisis Económico (ICAE), Universidad Complutense de Madrid",
+          "url": "https://docta.ucm.es/entities/publication/e14015d6-dcbb-42c6-8608-b1de3fe3dfaf"
+        },
+        "fetchedAt": "2026-12-23",
+        "matches": true,
+        "value": 0.7839,
+        "notes": "Localización: Tabla 7, fila 6, página 24 del PDF."
+      }
     },
     {
       "id": "indicador-solvencia-2018",
@@ -266,15 +475,26 @@
       "unit": "cociente activos/pasivos (0 a 1)",
       "period": "2018",
       "source": {
-        "title": "Garvey, A. M.; Pérez-Salamero González, J. M.; Ventura-Marco, M.; Vidal-Meliá, C.: «From “Table 29” to the actuarial balance sheet: is it really that big a leap?», documento de trabajo del ICAE n.º 2105 (marzo de 2021)",
-        "publisher": "Instituto Complutense de Análisis Económico (ICAE), Universidad Complutense de Madrid",
-        "url": "https://docta.ucm.es/entities/publication/e14015d6-dcbb-42c6-8608-b1de3fe3dfaf"
+        "title": "Garvey, A. M.; Pérez-Salamero González, J. M.; Ventura-Marco, M.; Vidal-Meliá, C. (2023): «Transforming the supplementary table on pension liabilities (Table 29) into an actuarial balance sheet», Public Money & Management 43(8), 783-792",
+        "publisher": "Public Money & Management (Taylor & Francis)",
+        "url": "https://doi.org/10.1080/09540962.2022.2144362"
       },
       "fetchedAt": "2026-12-23",
       "confidence": "media",
-      "quote": "Table 7: ABS and IS indicators for 2017 and 2018",
-      "location": "Tabla 7, filas 4 y 6, página 24 del PDF",
-      "notes": "Valor que da la tabla; los autores lo calculan con sus hipótesis de mejor estimación. Leído en data-raw/mt2/icae-wp-2105-garvey-et-al.pdf (SHA-256 e771287eaaaddfbc63878a31a89637535a84f3454d3695482d4e150709e72783), descargado de https://docta.ucm.es/bitstreams/a4f92ad2-a4ed-4fb3-b1d0-37e7d7db2ff3/download. Es un documento de trabajo; del artículo publicado por los mismos autores solo se ha podido leer el resumen."
+      "quote": "Table 7. ABS and IS indicators for 2018 and 2017",
+      "location": "Tabla 7, fila 6, página 21 del PDF",
+      "notes": "Valor que da la tabla; los autores lo calculan con sus hipótesis de mejor estimación. Leído en la versión aceptada del artículo (repositorio de la Universidad de Alcalá, SHA-256 0e2e404e59d83a1a3c06407f641bb188e2145241c8675f7cbe5a6465c4e77197); las páginas son las de ese PDF.",
+      "crossCheck": {
+        "source": {
+          "title": "Garvey, A. M.; Pérez-Salamero González, J. M.; Ventura-Marco, M.; Vidal-Meliá, C.: «From “Table 29” to the actuarial balance sheet: is it really that big a leap?», documento de trabajo del ICAE n.º 2105 (marzo de 2021)",
+          "publisher": "Instituto Complutense de Análisis Económico (ICAE), Universidad Complutense de Madrid",
+          "url": "https://docta.ucm.es/entities/publication/e14015d6-dcbb-42c6-8608-b1de3fe3dfaf"
+        },
+        "fetchedAt": "2026-12-23",
+        "matches": true,
+        "value": 0.7757,
+        "notes": "Localización: Tabla 7, fila 6, página 24 del PDF."
+      }
     },
     {
       "id": "solvencia-2018-revalorizacion-0-25",
@@ -290,7 +510,7 @@
       "confidence": "media",
       "quote": "what would happen to the primary solvency indicator at the end of 2018 if there were a change in both the relative value of pensions in payment",
       "location": "Tabla 8, fila del 4,14 %, página 27 del PDF",
-      "notes": "Indicador de solvencia de 2018 si las pensiones en curso cambian un 0,25 % al año, con el mismo tipo de descuento. La hipótesis de mejor estimación es el 1 %. Leído en data-raw/mt2/icae-wp-2105-garvey-et-al.pdf (SHA-256 e771287eaaaddfbc63878a31a89637535a84f3454d3695482d4e150709e72783), descargado de https://docta.ucm.es/bitstreams/a4f92ad2-a4ed-4fb3-b1d0-37e7d7db2ff3/download. Es un documento de trabajo; del artículo publicado por los mismos autores solo se ha podido leer el resumen."
+      "notes": "Indicador de solvencia de 2018 si las pensiones en curso cambian un 0,25 % al año, con el mismo tipo de descuento. La hipótesis de mejor estimación es el 1 %. No figura en el artículo de 2023. Leído en data-raw/mt2/icae-wp-2105-garvey-et-al.pdf (SHA-256 e771287eaaaddfbc63878a31a89637535a84f3454d3695482d4e150709e72783), descargado de https://docta.ucm.es/bitstreams/a4f92ad2-a4ed-4fb3-b1d0-37e7d7db2ff3/download. Es el documento de trabajo de los mismos autores, versión previa del artículo."
     },
     {
       "id": "solvencia-2018-revalorizacion-0-5",
@@ -306,7 +526,7 @@
       "confidence": "media",
       "quote": "what would happen to the primary solvency indicator at the end of 2018 if there were a change in both the relative value of pensions in payment",
       "location": "Tabla 8, fila del 4,14 %, página 27 del PDF",
-      "notes": "Indicador de solvencia de 2018 si las pensiones en curso cambian un 0,5 % al año, con el mismo tipo de descuento. La hipótesis de mejor estimación es el 1 %. Leído en data-raw/mt2/icae-wp-2105-garvey-et-al.pdf (SHA-256 e771287eaaaddfbc63878a31a89637535a84f3454d3695482d4e150709e72783), descargado de https://docta.ucm.es/bitstreams/a4f92ad2-a4ed-4fb3-b1d0-37e7d7db2ff3/download. Es un documento de trabajo; del artículo publicado por los mismos autores solo se ha podido leer el resumen."
+      "notes": "Indicador de solvencia de 2018 si las pensiones en curso cambian un 0,5 % al año, con el mismo tipo de descuento. La hipótesis de mejor estimación es el 1 %. No figura en el artículo de 2023. Leído en data-raw/mt2/icae-wp-2105-garvey-et-al.pdf (SHA-256 e771287eaaaddfbc63878a31a89637535a84f3454d3695482d4e150709e72783), descargado de https://docta.ucm.es/bitstreams/a4f92ad2-a4ed-4fb3-b1d0-37e7d7db2ff3/download. Es el documento de trabajo de los mismos autores, versión previa del artículo."
     },
     {
       "id": "solvencia-2018-revalorizacion-1",
@@ -322,7 +542,7 @@
       "confidence": "media",
       "quote": "what would happen to the primary solvency indicator at the end of 2018 if there were a change in both the relative value of pensions in payment",
       "location": "Tabla 8, fila del 4,14 %, página 27 del PDF",
-      "notes": "Indicador de solvencia de 2018 si las pensiones en curso cambian un 1 % al año, con el mismo tipo de descuento. La hipótesis de mejor estimación es el 1 %. Leído en data-raw/mt2/icae-wp-2105-garvey-et-al.pdf (SHA-256 e771287eaaaddfbc63878a31a89637535a84f3454d3695482d4e150709e72783), descargado de https://docta.ucm.es/bitstreams/a4f92ad2-a4ed-4fb3-b1d0-37e7d7db2ff3/download. Es un documento de trabajo; del artículo publicado por los mismos autores solo se ha podido leer el resumen."
+      "notes": "Indicador de solvencia de 2018 si las pensiones en curso cambian un 1 % al año, con el mismo tipo de descuento. La hipótesis de mejor estimación es el 1 %. No figura en el artículo de 2023. Leído en data-raw/mt2/icae-wp-2105-garvey-et-al.pdf (SHA-256 e771287eaaaddfbc63878a31a89637535a84f3454d3695482d4e150709e72783), descargado de https://docta.ucm.es/bitstreams/a4f92ad2-a4ed-4fb3-b1d0-37e7d7db2ff3/download. Es el documento de trabajo de los mismos autores, versión previa del artículo."
     },
     {
       "id": "solvencia-2018-revalorizacion-2",
@@ -338,7 +558,7 @@
       "confidence": "media",
       "quote": "what would happen to the primary solvency indicator at the end of 2018 if there were a change in both the relative value of pensions in payment",
       "location": "Tabla 8, fila del 4,14 %, página 27 del PDF",
-      "notes": "Indicador de solvencia de 2018 si las pensiones en curso cambian un 2 % al año, con el mismo tipo de descuento. La hipótesis de mejor estimación es el 1 %. Leído en data-raw/mt2/icae-wp-2105-garvey-et-al.pdf (SHA-256 e771287eaaaddfbc63878a31a89637535a84f3454d3695482d4e150709e72783), descargado de https://docta.ucm.es/bitstreams/a4f92ad2-a4ed-4fb3-b1d0-37e7d7db2ff3/download. Es un documento de trabajo; del artículo publicado por los mismos autores solo se ha podido leer el resumen."
+      "notes": "Indicador de solvencia de 2018 si las pensiones en curso cambian un 2 % al año, con el mismo tipo de descuento. La hipótesis de mejor estimación es el 1 %. No figura en el artículo de 2023. Leído en data-raw/mt2/icae-wp-2105-garvey-et-al.pdf (SHA-256 e771287eaaaddfbc63878a31a89637535a84f3454d3695482d4e150709e72783), descargado de https://docta.ucm.es/bitstreams/a4f92ad2-a4ed-4fb3-b1d0-37e7d7db2ff3/download. Es el documento de trabajo de los mismos autores, versión previa del artículo."
     }
   ]
 }

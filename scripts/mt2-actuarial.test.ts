@@ -77,6 +77,30 @@ describe('datos de la fase MT2', () => {
     }
   });
 
+  it('la tarjeta 13 toma del documento de 2021 solo lo que no figura en el artículo de 2023 (fase MT3)', () => {
+    const datos = leer('sistema/garvey-balance-actuarial.json').data ?? [];
+    const valor = (id: string) => Number(datos.find((d) => d.id === id)?.value);
+    expect(
+      datos.filter((d) => !d.source.title.includes('Public Money & Management')).map((d) => d.id),
+    ).toEqual([
+      'criterio-solvencia',
+      'solvencia-2018-revalorizacion-0-25',
+      'solvencia-2018-revalorizacion-0-5',
+      'solvencia-2018-revalorizacion-1',
+      'solvencia-2018-revalorizacion-2',
+    ]);
+    for (const anio of ['2014', '2018'])
+      expect(valor(`activos-${anio}`) / valor(`compromisos-${anio}`)).toBeCloseTo(
+        valor(`indicador-solvencia-${anio}`),
+        4,
+      );
+    for (const total of ['activos', 'compromisos'])
+      expect(((valor(`${total}-2018`) / valor(`${total}-2014`)) ** (1 / 4) - 1) * 100).toBeCloseTo(
+        valor(`crecimiento-${total}`),
+        2,
+      );
+  });
+
   it('la serie consolidada solo cambia 2018 y 2021 respecto a la subida inicial', () => {
     const general = leer('parametros/revalorizacion-general.json').data ?? [];
     const consolidada = leer('parametros/revalorizacion-consolidada.json').data ?? [];

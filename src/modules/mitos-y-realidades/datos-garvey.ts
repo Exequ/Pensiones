@@ -1,5 +1,5 @@
 /**
- * Datos de la tarjeta «más cotizantes, sistema más sano» (fases R11 y MT2): cotizantes por pensionista e
+ * Datos de la tarjeta «más cotizantes, sistema más sano» (fases R11, MT2 y MT3): cotizantes por pensionista e
  * indicador de solvencia de Garvey et al., con su descuento y su sensibilidad a la revalorización, y los
  * afiliados por pensionista de la Seguridad Social, que son la serie comparable.
  */
