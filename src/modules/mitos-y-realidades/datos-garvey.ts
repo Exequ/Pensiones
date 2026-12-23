@@ -1,15 +1,16 @@
 /**
- * Datos de la tarjeta «más cotizantes, sistema más sano» (fase R11): lo que dice el documento de
- * trabajo de Garvey et al. y los valores de su tabla 7. Se cargan de forma diferida.
+ * Datos de la tarjeta «más cotizantes, sistema más sano» (fases R11 y MT2): cotizantes por pensionista e
+ * indicador de solvencia de Garvey et al., con su descuento y su sensibilidad a la revalorización, y los
+ * afiliados por pensionista de la Seguridad Social, que son la serie comparable.
  */
 import garveyJson from '../../../data/sistema/garvey-balance-actuarial.json';
-import { datoDeArchivo } from '../../engine/series-historicas';
+import relacionJson from '../../../data/sistema/relacion-afiliados-pensiones.json';
+import { datoDeArchivo, extremos, valorEn } from '../../engine/series-historicas';
 import type { Dato } from '../../engine/esquema-datos';
-import { memorizar, validarArchivo } from '../historico/cargar';
-import { GARVEY } from './ids-datos';
+import { cargarSerie, memorizar, validarArchivo } from '../historico/cargar';
+import { AFILIADOS_POR_PENSIONISTA, GARVEY } from './ids-datos';
 
 export interface CifraGarvey {
-  readonly anio: number;
   readonly valor: number;
   readonly dato: Dato;
 }
@@ -17,16 +18,41 @@ export interface CifraGarvey {
 export const datosGarvey = memorizar(() => {
   const archivo = validarArchivo(garveyJson);
   const cifra = (id: string): CifraGarvey => {
-    const d = archivo.data?.find((x) => x.id === id);
-    if (d === undefined || typeof d.value !== 'number') throw new Error(`Falta la cifra «${id}»`);
-    return { anio: Number(d.period), valor: d.value, dato: datoDeArchivo(archivo, id) };
+    const dato = datoDeArchivo(archivo, id);
+    if (typeof dato.value !== 'number') throw new Error(`«${id}» no es una cifra`);
+    return { valor: dato.value, dato };
   };
+  const afiliados = cargarSerie(validarArchivo(relacionJson), AFILIADOS_POR_PENSIONISTA);
+  const anios = GARVEY.anios.map((anio) => {
+    const seguridadSocial = valorEn(afiliados.puntos, anio);
+    if (seguridadSocial === undefined) throw new Error(`Faltan los afiliados de ${String(anio)}`);
+    return {
+      anio,
+      ratio: cifra(`${GARVEY.ratio}${String(anio)}`),
+      solvencia: cifra(`${GARVEY.solvencia}${String(anio)}`),
+      afiliados: seguridadSocial,
+    };
+  });
   return {
-    ratio: [cifra(GARVEY.ratio.anterior), cifra(GARVEY.ratio.ultimo)] as const,
-    solvencia: [cifra(GARVEY.solvencia.anterior), cifra(GARVEY.solvencia.ultimo)] as const,
+    anios,
+    extremos: extremos(anios.map((x) => ({ anio: x.anio, valor: x.solvencia.valor }))),
+    ratios: extremos(anios.map((x) => ({ anio: x.anio, valor: x.ratio.valor }))),
+    afiliados,
+    crecimiento: {
+      compromisos: cifra(GARVEY.crecimientoCompromisos),
+      activos: cifra(GARVEY.crecimientoActivos),
+    },
+    descuento: {
+      nominal: cifra(GARVEY.descuentoNominal),
+      real: cifra(GARVEY.descuentoReal),
+    },
+    sensibilidad: GARVEY.subidas.map((id) => ({
+      id,
+      subida: Number(id.replace('-', '.')),
+      indicador: cifra(`${GARVEY.sensibilidad}${id}`),
+    })),
+    articulo: datoDeArchivo(archivo, GARVEY.articulo),
     citas: [
-      GARVEY.contrasintuitivo,
-      GARVEY.explicacion,
       GARVEY.periodoSupuestos,
       GARVEY.descuento,
       GARVEY.definicionIndicador,

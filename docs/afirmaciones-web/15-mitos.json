@@ -282,13 +282,19 @@
     },
     {
       "id": "web-mitos-pobreza",
-      "texto": "Se muestran dos indicadores de riesgo de pobreza de las personas mayores (pobreza o exclusión social de Eurostat y pobreza de renta de la OCDE, que no son comparables entre sí) y las cuantías de la pensión mínima de jubilación y de la pensión no contributiva en euros al año, sin compararlas con ningún umbral. El umbral, el contenido exacto del indicador y el tratamiento del alquiler imputado figuran como perímetro no verificado en las fuentes descargadas.",
+      "texto": "Los dos indicadores de pobreza de las personas mayores no son comparables entre sí. AROPE (Eurostat) suma tres situaciones (baja renta, carencia material y social severa y baja intensidad de trabajo en el hogar), con un umbral del 60 % de la renta mediana, la escala OCDE modificada y 65 años o más. El de la OCDE mide solo la renta, con un umbral del 50 %, la raíz cuadrada del tamaño del hogar y 66 años o más. La tarjeta da también la pensión mínima de jubilación y la no contributiva en euros al año, sin compararlas con un umbral.",
       "ubicacion": "Página «Mitos y realidades»: afirmación 8 (pobreza de los mayores)",
       "datos": [
         "internacional/eurostat-espana.json#pobreza-o-exclusion-total-y-ge65-pc",
         "internacional/ocde-espana.json#oaip-total-y-ge66-z-pt-pop-sex-age",
         "parametros/pension-minima-jubilacion.json#2025-jub65-unipersonal",
-        "parametros/pnc-importe-anual.json#2025"
+        "parametros/pnc-importe-anual.json#2025",
+        "internacional/medidas-pobreza-mayores.json#eurostat-situaciones",
+        "internacional/medidas-pobreza-mayores.json#eurostat-umbral",
+        "internacional/medidas-pobreza-mayores.json#eurostat-escala",
+        "internacional/medidas-pobreza-mayores.json#ocde-umbral",
+        "internacional/medidas-pobreza-mayores.json#ocde-escala",
+        "internacional/medidas-pobreza-mayores.json#ocde-edad"
       ],
       "fuentes": [
         {
@@ -304,17 +310,38 @@
           "docId": "OECD-DSD_PAG-DF_PAG"
         },
         {
+          "title": "Glossary: At risk of poverty or social exclusion (AROPE)",
+          "publisher": "Eurostat",
+          "url": "https://ec.europa.eu/eurostat/statistics-explained/index.php?title=Glossary:At_risk_of_poverty_or_social_exclusion_(AROPE)"
+        },
+        {
+          "title": "Glossary: At-risk-of-poverty rate",
+          "publisher": "Eurostat",
+          "url": "https://ec.europa.eu/eurostat/statistics-explained/index.php?title=Glossary:At-risk-of-poverty_rate"
+        },
+        {
+          "title": "Glossary: Equivalised disposable income",
+          "publisher": "Eurostat",
+          "url": "https://ec.europa.eu/eurostat/statistics-explained/index.php?title=Glossary:Equivalised_disposable_income"
+        },
+        {
+          "title": "Pensions at a Glance 2025: OECD and G20 Indicators",
+          "publisher": "OECD (Organización para la Cooperación y el Desarrollo Económicos)",
+          "url": "https://doi.org/10.1787/e40274c1-en",
+          "docId": "paag"
+        },
+        {
           "title": "Real Decreto 316/2025, de 15 de abril, sobre limitación de la cuantía inicial de las pensiones públicas y revalorización de las pensiones del sistema de la Seguridad Social, de las pensiones de Clases Pasivas del Estado y de otras prestaciones sociales públicas para el ejercicio 2025.",
           "publisher": "Boletín Oficial del Estado (BOE)",
           "url": "https://www.boe.es/buscar/doc.php?id=BOE-A-2025-7660",
           "docId": "BOE-A-2025-7660"
         }
       ],
-      "fetchedAt": "2026-11-11",
+      "fetchedAt": "2026-12-23",
       "estado": "verificada",
-      "revisionActuarial": "pendiente",
-      "preguntaActuarial": "Comprobar en los metadatos de Eurostat (AROPE) y de la OCDE el umbral de pobreza (60 % y 50 % de la mediana según el revisor), si AROPE incluye más que la pobreza monetaria y si alguna de las dos imputa el alquiler de la vivienda propia; mostrar las dos variantes del umbral si ambas están en /data.",
-      "notas": "El revisor propone mostrar las dos variantes del umbral (60 % y 50 % de la mediana) y el alquiler imputado: no está en las fuentes descargadas (metadatos de Eurostat y de la OCDE, descarga manual anotada)."
+      "revisionActuarial": "revisada",
+      "notas": "Definiciones leídas el 23-12-2026 en Statistics Explained (data-raw/mt2) y en las páginas 101 y 210 del PDF de Pensions at a Glance 2025 (data-raw/oecd). No se compara AROPE entre edades.",
+      "respuestaActuarial": "Consulta del 23-12-2026, punto 3"
     },
     {
       "id": "web-mitos-reposicion",
@@ -388,11 +415,11 @@
     },
     {
       "id": "web-mitos-ipc",
-      "texto": "Se muestran, año a año desde 2011, la revalorización aplicada y la variación del IPC (media anual y diciembre) con la diferencia en puntos porcentuales, y los datos de la regla vigente (meses, último mes de medición y suelo); la cronología de reformas de la revalorización está en la página «Reformas».",
+      "texto": "Se muestran, año a año desde 2011, la revalorización general que queda en la pensión y la variación del IPC (media anual y diciembre) con la diferencia en puntos porcentuales, y los datos de la regla vigente (meses, último mes de medición y suelo); la cronología de reformas de la revalorización está en la página «Reformas».",
       "ubicacion": "Página «Mitos y realidades»: afirmación 11 (revalorización e IPC)",
       "datos": [
-        "parametros/revalorizacion-general.json#2013",
-        "parametros/revalorizacion-general.json#2025",
+        "parametros/revalorizacion-consolidada.json#2013",
+        "parametros/revalorizacion-consolidada.json#2025",
         "parametros/ipc-variacion-media-anual.json#2025",
         "parametros/ipc-variacion-diciembre.json#2025",
         "parametros/revalorizacion-regla.json#2024-ultimo-mes-medicion",

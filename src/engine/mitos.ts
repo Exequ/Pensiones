@@ -181,7 +181,7 @@ export function indiceEncadenado(
   return salida;
 }
 
-/** Sustituye el valor de un año (p. ej., la revalorización de un año una vez compensada). */
+/** Sustituye el valor de un año (p. ej., la subida mayor que tuvieron las pensiones bajas en un año). */
 export function conValorEn(
   puntos: readonly PuntoAnual[],
   anio: number,
@@ -248,3 +248,34 @@ export function balanceRevalorizacion(
     diferenciaConDesfase: frente(desde + 1, hasta + 1),
   };
 }
+
+/** Diferencia con los precios de una pensión según el año en que empieza la comparación. */
+export interface VarianteDePartida {
+  readonly desde: number;
+  readonly diferencia: number;
+  readonly diferenciaConDesfase: number;
+}
+
+/** El mismo balance con varios años de partida: el resultado del conjunto depende de cuándo se empieza. */
+export function variantesDePartida(
+  revalorizacion: readonly PuntoAnual[],
+  ipcMedio: readonly PuntoAnual[],
+  precios: readonly PuntoAnual[],
+  partidas: readonly number[],
+  hasta: number,
+): VarianteDePartida[] {
+  return partidas.map((desde) => {
+    const b = balanceRevalorizacion(revalorizacion, ipcMedio, precios, desde, hasta);
+    return {
+      desde,
+      diferencia: b.diferencia,
+      diferenciaConDesfase: b.diferenciaConDesfase,
+    };
+  });
+}
+
+const PAGAS_AL_ANIO = 14;
+const MESES_AL_ANIO = 12;
+
+/** Importe mensual de una pensión, que se cobra en catorce pagas, repartido en doce meses. */
+export const enDocePagas = (mensual: number): number => (mensual * PAGAS_AL_ANIO) / MESES_AL_ANIO;

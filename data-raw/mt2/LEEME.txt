@@ -22,6 +22,15 @@ ine-ecv-escalas.csv
       SHA-256: bf4f2751ac247957f6edcf02cfd85a3931785b0932b1291e8972a33ad490f617
   Contraste: con la escala OCDE modificada da las tasas de Eurostat (ilc_li02) con los umbrales del 50 y del 60 %, a una décima como mucho.
 
+eurostat-glosario-arope.html, eurostat-glosario-riesgo-pobreza.html y eurostat-glosario-renta-equivalente.html
+  Definiciones de Statistics Explained: tasa AROPE, tasa de riesgo de pobreza y renta equivalente.
+  URL: https://ec.europa.eu/eurostat/statistics-explained/index.php?title=Glossary:At_risk_of_poverty_or_social_exclusion_(AROPE)
+  SHA-256: e85e7bdb6043629b47f3e35842a3a89e3753377a25ae78404048e61142d25db4
+  URL: https://ec.europa.eu/eurostat/statistics-explained/index.php?title=Glossary:At-risk-of-poverty_rate
+  SHA-256: 1e6e0e6a35790278d10bea52ad40a3dc7ce64f171223e8088c4f141612126a74
+  URL: https://ec.europa.eu/eurostat/statistics-explained/index.php?title=Glossary:Equivalised_disposable_income
+  SHA-256: aa12d99cdbcd4c6dcff4e5e0a9596602ce605823ebe47a102d392b7bc58eb01b
+
 icae-wp-2105-garvey-et-al.pdf
   Garvey, Pérez-Salamero González, Ventura-Marco y Vidal-Meliá, documento de trabajo del ICAE n.º 2105 (marzo de 2021).
   URL: https://docta.ucm.es/bitstreams/a4f92ad2-a4ed-4fb3-b1d0-37e7d7db2ff3/download

@@ -5,6 +5,7 @@ Lee data-raw/mt2/, data-raw/mt1/, data-raw/boe/ y data/parametros/revalorizacion
   salvo en 2018 (1,7 %) y 2021 (2,5 %), cuando la desviación del IPC se pagó aparte y se consolidó en la pensión.
 - normativa/revalorizacion-2018-compensacion.json y normativa/revalorizacion-2013-tramos.json: las reglas de esos dos años (BOE).
 - internacional/eurostat-renta-mediana-mayores.json y internacional/eurostat-pobreza-sensibilidad.json (Eurostat, España).
+- internacional/medidas-pobreza-mayores.json: umbral, escala y edad de las dos medidas de pobreza de los mayores (Eurostat y OCDE).
 - demografia/ine-ecv-pobreza-escalas.json: riesgo de pobreza y mediana por edad con tres escalas de equivalencia (microdatos de la ECV de 2025).
 - demografia/ine-ecv-vivienda-propia-sin-padres.json: vivienda propia por edad sin contar a quien vive con sus padres (microdatos, 2005 y 2025).
 Las citas del BOE se comprueban en el texto descargado: si no están, el script se detiene.
@@ -22,6 +23,8 @@ import json
 import math
 import os
 import re
+import shutil
+import subprocess
 import sys
 import zipfile
 from collections import defaultdict
@@ -265,6 +268,68 @@ escribir('internacional/eurostat-pobreza-sensibilidad.json', {
     'description': 'Tasa de riesgo de pobreza de Eurostat en España con umbrales del 40, el 50, el 60 y el 70 % de la mediana (ilc_li02) y después de restar los gastos de vivienda (ilc_li45). '
                    'Generado por scripts/etl/mt2_actuarial.py.',
     'series': series})
+
+# ───────────── Qué mide cada indicador de pobreza de los mayores ─────────────
+GLOSARIO = 'https://ec.europa.eu/eurostat/statistics-explained/index.php?title=Glossary:'
+PAGINAS = {
+    'arope': ('At_risk_of_poverty_or_social_exclusion_(AROPE)', 'Glossary: At risk of poverty or social exclusion (AROPE)'),
+    'riesgo-pobreza': ('At-risk-of-poverty_rate', 'Glossary: At-risk-of-poverty rate'),
+    'renta-equivalente': ('Equivalised_disposable_income', 'Glossary: Equivalised disposable income'),
+}
+PAG = f'{REPO}/data-raw/oecd/Pensions at a Glance 2025 OCDE.pdf'
+
+
+def limpio(t):
+    t = re.sub(r'\s+', ' ', html.unescape(re.sub(r'<[^>]+>', ' ', re.sub(r'(?s)<(script|style).*?</\1>', ' ', t))))
+    return re.sub(r' ([,.;:])', r'\1', t)
+
+
+def glosario(id_, valor, unidad, pagina, cita, notas):
+    ruta = f'{RAW}/eurostat-glosario-{pagina}.html'
+    with open(ruta, encoding='utf-8') as f:
+        if cita not in limpio(f.read()):
+            raise SystemExit(f'{id_}: la cita no está en {pagina}')
+    enlace, titulo = PAGINAS[pagina]
+    return {'id': id_, 'value': valor, 'unit': unidad, 'period': '2025', 'source': {'title': titulo, 'publisher': 'Eurostat', 'url': GLOSARIO + enlace},
+            'fetchedAt': FECHA, 'confidence': 'alta', 'notes': f'{notas} Página en data-raw/mt2/{os.path.basename(ruta)} (SHA-256 {sha(ruta)}).', 'quote': cita,
+            'location': 'Statistics Explained, definición'}
+
+
+def ocde(id_, valor, unidad, pagina, cita, lugar, notas):
+    # La cita solo se comprueba donde está instalado pdftotext.
+    if shutil.which('pdftotext'):
+        t = subprocess.run(['pdftotext', '-f', str(pagina), '-l', str(pagina), PAG, '-'], capture_output=True, text=True, check=True).stdout
+        if cita not in re.sub(r'\s+', ' ', t):
+            raise SystemExit(f'{id_}: la cita no está en la página {pagina}')
+    return {'id': id_, 'value': valor, 'unit': unidad, 'period': '2022',
+            'source': {'title': 'Pensions at a Glance 2025: OECD and G20 Indicators', 'publisher': 'OECD (Organización para la Cooperación y el Desarrollo Económicos)',
+                       'url': 'https://doi.org/10.1787/e40274c1-en', 'docId': 'paag'},
+            'fetchedAt': FECHA, 'confidence': 'alta', 'notes': f'{notas} Fichero: Pensions at a Glance 2025 OCDE.pdf; SHA-256: {sha(PAG)}.', 'quote': cita,
+            'location': f'{lugar}; p. {pagina - 2} del informe (pág. {pagina} del PDF)'}
+
+
+escribir('internacional/medidas-pobreza-mayores.json', {
+    'tipo': 'datos', 'id': 'medidas-pobreza-mayores',
+    'title': 'Qué mide cada indicador de pobreza de las personas mayores: umbral, escala y edad (Eurostat y OCDE)',
+    'description': 'Definición de la tasa AROPE de Eurostat y de la tasa de pobreza de renta de la OCDE para las personas mayores: qué situaciones suma, umbral de renta, escala de equivalencia y edad. '
+                   'Generado por scripts/etl/mt2_actuarial.py.',
+    'data': [
+        glosario('eurostat-situaciones', 'Baja renta, carencia material y social severa o baja intensidad de trabajo en el hogar', 'situaciones que suma el indicador', 'arope',
+                 'corresponds to the sum of persons who are either at risk of poverty, or severely materially and socially deprived or living in a household with a very low work intensity',
+                 'AROPE suma tres situaciones; cada persona cuenta una vez.'),
+        glosario('eurostat-umbral', 60, '% de la renta mediana', 'riesgo-pobreza', 'which is set at 60 % of the national median equivalised disposable income after social transfers',
+                 'Umbral de la parte de renta del indicador.'),
+        glosario('eurostat-escala', 'OCDE modificada: el primer adulto cuenta 1; cada otra persona de 14 o más años, 0,5; cada menor de 14, 0,3', 'escala de equivalencia', 'renta-equivalente',
+                 '1.0 to the first adult; 0.5 to the second and each subsequent person aged 14 and over; 0.3 to each child aged under 14', 'Escala que ajusta la renta al tamaño del hogar.'),
+        ocde('ocde-situaciones', 'Baja renta', 'situaciones que suma el indicador', 101,
+             'the percentage of people living in households with equivalised disposable income less than 50% of the median in the total population', 'capítulo 2, definición de la tasa de pobreza de renta de los mayores',
+             'Solo mide la renta.'),
+        ocde('ocde-umbral', 50, '% de la renta mediana', 101, 'Share of 66+ with income less than 50% of the median equivalised household disposable income', 'figura 2.3', 'Umbral de renta.'),
+        ocde('ocde-escala', 'Raíz cuadrada del número de personas del hogar', 'escala de equivalencia', 210,
+             'Incomes are measured on a household basis and equivalised with the square-root equivalence scale to adjust for differences in household size', 'capítulo 7, «Definition and measurement»',
+             'Escala que ajusta la renta al tamaño del hogar.'),
+        ocde('ocde-edad', 66, 'años o más', 101, 'Share of 66+ with income less than 50% of the median equivalised household disposable income', 'figura 2.3', 'Edad desde la que se mide.'),
+    ]})
 
 # ───────────── Escalas de equivalencia (microdatos) ─────────────
 with open(f'{RAW}/{AGREGADO}', encoding='utf-8') as f:

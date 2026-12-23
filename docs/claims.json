@@ -1768,7 +1768,10 @@
       "texto": "Afirmación circulante: «Las personas mayores son el grupo de edad más perjudicado.» El catálogo muestra los datos y las definiciones que la condicionan; no emite veredicto.",
       "ubicacion": "Catálogo de afirmaciones circulantes (Fase 1C)",
       "datos": [
+        "internacional/eurostat-renta-mediana-mayores.json#renta-mediana-ge65-es",
+        "internacional/eurostat-pobreza-sensibilidad.json#riesgo-pobreza-60-ge65-es",
         "demografia/ine-ecv-pobreza-grupos-edad.json#riesgo-pobreza-ge65-sin-alquiler",
+        "demografia/ine-ecv-vivienda-propia-sin-padres.json#vivienda-propia-sin-padres-ge65",
         "sistema/pension-y-salario-medios.json#pension-media-en-vigor",
         "sistema/pension-y-salario-medios.json#salario-medio",
         "demografia/ine-ecv-vivienda-propia-edad.json#vivienda-propia-ge65",
@@ -1778,15 +1781,15 @@
       ],
       "fuentes": [
         {
-          "title": "Encuesta de Condiciones de Vida: tasa de riesgo de pobreza por edad y sexo (tabla 29281)",
-          "publisher": "Instituto Nacional de Estadística (INE)",
-          "url": "https://www.ine.es/jaxiT3/Tabla.htm?t=29281"
+          "title": "Mean and median income by age and sex (ilc_di03)",
+          "publisher": "Eurostat",
+          "url": "https://ec.europa.eu/eurostat/databrowser/view/ilc_di03/default/table?lang=en"
         }
       ],
       "fetchedAt": "2026-11-11",
       "estado": "pendiente",
-      "revisionActuarial": "pendiente",
-      "preguntaActuarial": "Comprobar en los metadatos de Eurostat (AROPE) y de la OCDE el umbral de pobreza (60 % y 50 % de la mediana según el revisor), si AROPE incluye más que la pobreza monetaria y si alguna de las dos imputa el alquiler de la vivienda propia; mostrar las dos variantes del umbral si ambas están en /data."
+      "revisionActuarial": "revisada",
+      "respuestaActuarial": "Consulta del 23-12-2026, punto 3"
     },
     {
       "id": "mito-pensiones-sustituyen-casi-todo-el-salario",
@@ -1840,6 +1843,7 @@
       "ubicacion": "Catálogo de afirmaciones circulantes (Fase 1C)",
       "datos": [
         "parametros/revalorizacion-regla.json#2024-ultimo-mes-medicion",
+        "normativa/revalorizacion-2018-compensacion.json#ipc-medio-compensado-2018",
         "normativa/revalorizacion-2021-compensacion.json#ipc-medio-compensado-2021",
         "normativa/revalorizacion-2021-compensacion.json#consolidacion-2022"
       ],
@@ -1885,20 +1889,23 @@
       "texto": "Afirmación circulante: «Cuantos más cotizantes por pensionista, más sano está el sistema de pensiones.» El catálogo muestra los datos y las definiciones que la condicionan; no emite veredicto.",
       "ubicacion": "Catálogo de afirmaciones circulantes (Fase 1C)",
       "datos": [
+        "sistema/relacion-afiliados-pensiones.json#afiliados-diciembre-por-pensionista",
+        "sistema/garvey-balance-actuarial.json#articulo-2023",
         "sistema/garvey-balance-actuarial.json#ratio-cotizantes-pensionistas-2018",
-        "sistema/garvey-balance-actuarial.json#indicador-solvencia-2018"
+        "sistema/garvey-balance-actuarial.json#indicador-solvencia-2018",
+        "sistema/garvey-balance-actuarial.json#solvencia-2018-revalorizacion-2"
       ],
       "fuentes": [
         {
-          "title": "Garvey, A. M.; Pérez-Salamero González, J. M.; Ventura-Marco, M.; Vidal-Meliá, C.: «From “Table 29” to the actuarial balance sheet: is it really that big a leap?», documento de trabajo del ICAE n.º 2105 (marzo de 2021)",
-          "publisher": "Instituto Complutense de Análisis Económico (ICAE), Universidad Complutense de Madrid",
-          "url": "https://docta.ucm.es/entities/publication/e14015d6-dcbb-42c6-8608-b1de3fe3dfaf"
+          "title": "Pensionistas: serie histórica de pensionistas y pensiones (hoja «Pnes y ptas»)",
+          "publisher": "Seguridad Social (Ministerio de Inclusión, Seguridad Social y Migraciones)",
+          "url": "https://www.seg-social.es/wps/portal/wss/internet/EstadisticasPresupuestosEstudios/Estadisticas/EST23/26bce586-014b-4c4e-9484-009cee21e271"
         }
       ],
       "fetchedAt": "2026-11-11",
       "estado": "pendiente",
-      "revisionActuarial": "pendiente",
-      "preguntaActuarial": "Comprobar en el artículo publicado de Garvey, Pérez-Salamero González, Ventura-Marco y Vidal-Meliá (Public Money & Management, 2023) que dice lo mismo que su documento de trabajo, la definición de la relación entre cotizantes y pensionistas de su tabla 7 y las hipótesis de valoración (tipo de descuento y revalorización de las pensiones en curso); decidir si la atribución es adecuada."
+      "revisionActuarial": "revisada",
+      "respuestaActuarial": "Consulta del 23-12-2026, punto 4"
     },
     {
       "id": "mito-pensiones-ayudan-a-los-mas-necesitados",
@@ -3711,6 +3718,22 @@
       "estado": "verificada",
       "revisionActuarial": "pendiente",
       "preguntaActuarial": "Jubilación de los autónomos (art. 318.d TRLGSS). (1) Meses en alta exentos de cotizar desde la edad ordinaria (art. 311): el art. 320.2 les da una base para la base reguladora, pero ningún artículo dice, como hace el art. 152.4 en el Régimen General, que se computen como cotizados. Respuesta actuarial del 22-12-2026 (segunda): no cuentan para el porcentaje por años ni para el periodo mínimo (arts. 322 y 320.2; lectura mesesExentosPorcentaje = no-cuentan, confianza media) y sí para el complemento por demora (lectura mesesExentosDemora = cotizados, pendiente, confianza baja, con aviso junto al resultado); alternativa de la segunda: sin complemento por demora. (2) Los seis meses siguientes a la extinción de la prestación por cese de actividad se integran con la base mínima de la tabla general (art. 322, párrafo 2.º, desde 2026), y esa tabla no existe antes de 2023: el motor usa en esos meses la base mínima del régimen (lectura lagunasCeseSinTablaGeneral = minima-del-regimen); alternativa: no integrarlos (confirmada con confianza media). Falta un criterio oficial sobre la demora."
+    },
+    {
+      "id": "param-revalorizacion-consolidada",
+      "texto": "Revalorización consolidada de las pensiones contributivas, por año: 2,7 (%) en 2026.",
+      "ubicacion": "Datos de parámetros (módulo «Cómo se calcula» y «Metodología»)",
+      "datos": ["parametros/revalorizacion-consolidada.json#2026"],
+      "fuentes": [
+        {
+          "title": "Real Decreto-ley 3/2026, de 3 de febrero, para la revalorización de las pensiones públicas y otras medidas urgentes en materia de Seguridad Social.",
+          "publisher": "Boletín Oficial del Estado (BOE)",
+          "url": "https://www.boe.es/buscar/doc.php?id=BOE-A-2026-2548",
+          "docId": "BOE-A-2026-2548"
+        }
+      ],
+      "fetchedAt": "2026-11-11",
+      "estado": "verificada"
     },
     {
       "id": "param-revalorizacion-general",
@@ -6808,13 +6831,19 @@
     },
     {
       "id": "web-mitos-pobreza",
-      "texto": "Se muestran dos indicadores de riesgo de pobreza de las personas mayores (pobreza o exclusión social de Eurostat y pobreza de renta de la OCDE, que no son comparables entre sí) y las cuantías de la pensión mínima de jubilación y de la pensión no contributiva en euros al año, sin compararlas con ningún umbral. El umbral, el contenido exacto del indicador y el tratamiento del alquiler imputado figuran como perímetro no verificado en las fuentes descargadas.",
+      "texto": "Los dos indicadores de pobreza de las personas mayores no son comparables entre sí. AROPE (Eurostat) suma tres situaciones (baja renta, carencia material y social severa y baja intensidad de trabajo en el hogar), con un umbral del 60 % de la renta mediana, la escala OCDE modificada y 65 años o más. El de la OCDE mide solo la renta, con un umbral del 50 %, la raíz cuadrada del tamaño del hogar y 66 años o más. La tarjeta da también la pensión mínima de jubilación y la no contributiva en euros al año, sin compararlas con un umbral.",
       "ubicacion": "Página «Mitos y realidades»: afirmación 8 (pobreza de los mayores)",
       "datos": [
         "internacional/eurostat-espana.json#pobreza-o-exclusion-total-y-ge65-pc",
         "internacional/ocde-espana.json#oaip-total-y-ge66-z-pt-pop-sex-age",
         "parametros/pension-minima-jubilacion.json#2025-jub65-unipersonal",
-        "parametros/pnc-importe-anual.json#2025"
+        "parametros/pnc-importe-anual.json#2025",
+        "internacional/medidas-pobreza-mayores.json#eurostat-situaciones",
+        "internacional/medidas-pobreza-mayores.json#eurostat-umbral",
+        "internacional/medidas-pobreza-mayores.json#eurostat-escala",
+        "internacional/medidas-pobreza-mayores.json#ocde-umbral",
+        "internacional/medidas-pobreza-mayores.json#ocde-escala",
+        "internacional/medidas-pobreza-mayores.json#ocde-edad"
       ],
       "fuentes": [
         {
@@ -6830,17 +6859,38 @@
           "docId": "OECD-DSD_PAG-DF_PAG"
         },
         {
+          "title": "Glossary: At risk of poverty or social exclusion (AROPE)",
+          "publisher": "Eurostat",
+          "url": "https://ec.europa.eu/eurostat/statistics-explained/index.php?title=Glossary:At_risk_of_poverty_or_social_exclusion_(AROPE)"
+        },
+        {
+          "title": "Glossary: At-risk-of-poverty rate",
+          "publisher": "Eurostat",
+          "url": "https://ec.europa.eu/eurostat/statistics-explained/index.php?title=Glossary:At-risk-of-poverty_rate"
+        },
+        {
+          "title": "Glossary: Equivalised disposable income",
+          "publisher": "Eurostat",
+          "url": "https://ec.europa.eu/eurostat/statistics-explained/index.php?title=Glossary:Equivalised_disposable_income"
+        },
+        {
+          "title": "Pensions at a Glance 2025: OECD and G20 Indicators",
+          "publisher": "OECD (Organización para la Cooperación y el Desarrollo Económicos)",
+          "url": "https://doi.org/10.1787/e40274c1-en",
+          "docId": "paag"
+        },
+        {
           "title": "Real Decreto 316/2025, de 15 de abril, sobre limitación de la cuantía inicial de las pensiones públicas y revalorización de las pensiones del sistema de la Seguridad Social, de las pensiones de Clases Pasivas del Estado y de otras prestaciones sociales públicas para el ejercicio 2025.",
           "publisher": "Boletín Oficial del Estado (BOE)",
           "url": "https://www.boe.es/buscar/doc.php?id=BOE-A-2025-7660",
           "docId": "BOE-A-2025-7660"
         }
       ],
-      "fetchedAt": "2026-11-11",
+      "fetchedAt": "2026-12-23",
       "estado": "verificada",
-      "revisionActuarial": "pendiente",
-      "preguntaActuarial": "Comprobar en los metadatos de Eurostat (AROPE) y de la OCDE el umbral de pobreza (60 % y 50 % de la mediana según el revisor), si AROPE incluye más que la pobreza monetaria y si alguna de las dos imputa el alquiler de la vivienda propia; mostrar las dos variantes del umbral si ambas están en /data.",
-      "notas": "El revisor propone mostrar las dos variantes del umbral (60 % y 50 % de la mediana) y el alquiler imputado: no está en las fuentes descargadas (metadatos de Eurostat y de la OCDE, descarga manual anotada)."
+      "revisionActuarial": "revisada",
+      "notas": "Definiciones leídas el 23-12-2026 en Statistics Explained (data-raw/mt2) y en las páginas 101 y 210 del PDF de Pensions at a Glance 2025 (data-raw/oecd). No se compara AROPE entre edades.",
+      "respuestaActuarial": "Consulta del 23-12-2026, punto 3"
     },
     {
       "id": "web-mitos-reposicion",
@@ -6914,11 +6964,11 @@
     },
     {
       "id": "web-mitos-ipc",
-      "texto": "Se muestran, año a año desde 2011, la revalorización aplicada y la variación del IPC (media anual y diciembre) con la diferencia en puntos porcentuales, y los datos de la regla vigente (meses, último mes de medición y suelo); la cronología de reformas de la revalorización está en la página «Reformas».",
+      "texto": "Se muestran, año a año desde 2011, la revalorización general que queda en la pensión y la variación del IPC (media anual y diciembre) con la diferencia en puntos porcentuales, y los datos de la regla vigente (meses, último mes de medición y suelo); la cronología de reformas de la revalorización está en la página «Reformas».",
       "ubicacion": "Página «Mitos y realidades»: afirmación 11 (revalorización e IPC)",
       "datos": [
-        "parametros/revalorizacion-general.json#2013",
-        "parametros/revalorizacion-general.json#2025",
+        "parametros/revalorizacion-consolidada.json#2013",
+        "parametros/revalorizacion-consolidada.json#2025",
         "parametros/ipc-variacion-media-anual.json#2025",
         "parametros/ipc-variacion-diciembre.json#2025",
         "parametros/revalorizacion-regla.json#2024-ultimo-mes-medicion",
@@ -10032,49 +10082,6 @@
       "respuestaActuarial": "Consulta del 9-12-2026, n.º B31"
     },
     {
-      "id": "web-mitos-r11-solvencia-contrasintuitivo",
-      "texto": "Según un documento de trabajo de Garvey, Pérez-Salamero González, Ventura-Marco y Vidal-Meliá sobre el balance actuarial del sistema español, el indicador de solvencia (cociente entre activos y pasivos) empeora entre los dos años de su tabla de indicadores aunque mejora la relación entre cotizantes y pensionistas; los autores lo atribuyen a un desequilibrio actuarial estructural y lo obtienen con sus hipótesis de mejor estimación.",
-      "ubicacion": "Página «Mitos y realidades»: afirmación 13 (más cotizantes, sistema más sano)",
-      "datos": [
-        "sistema/garvey-balance-actuarial.json#relacion-contrasintuitiva",
-        "sistema/garvey-balance-actuarial.json#explicacion-desequilibrio",
-        "sistema/garvey-balance-actuarial.json#ratio-cotizantes-pensionistas-2018",
-        "sistema/garvey-balance-actuarial.json#indicador-solvencia-2018"
-      ],
-      "fuentes": [
-        {
-          "title": "Garvey, A. M.; Pérez-Salamero González, J. M.; Ventura-Marco, M.; Vidal-Meliá, C.: «From “Table 29” to the actuarial balance sheet: is it really that big a leap?», documento de trabajo del ICAE n.º 2105 (marzo de 2021)",
-          "publisher": "Instituto Complutense de Análisis Económico (ICAE), Universidad Complutense de Madrid",
-          "url": "https://docta.ucm.es/entities/publication/e14015d6-dcbb-42c6-8608-b1de3fe3dfaf"
-        }
-      ],
-      "fetchedAt": "2026-12-02",
-      "estado": "pendiente",
-      "revisionActuarial": "revisada",
-      "notas": "Consulta del 9-12-2026, B32: OK atribuido al documento de trabajo n.º 2105 del ICAE (2021), con el año. Las hipótesis que lo condicionan quedan sin fuente hasta disponer del artículo publicado en 2023 (docs/PENDIENTE_DATOS.md).",
-      "respuestaActuarial": "Consulta del 9-12-2026, n.º B32"
-    },
-    {
-      "id": "web-mitos-r11-solvencia-ratio-propia",
-      "texto": "La serie de afiliados por pensión que acompaña la tarjeta es la de la página «Cotizantes y pensionistas» (Principales Series del Ministerio de Trabajo) y no es la relación entre cotizantes y pensionistas de los autores: cuenta situaciones de alta y pensiones, no personas.",
-      "ubicacion": "Página «Mitos y realidades»: afirmación 13 (más cotizantes, sistema más sano)",
-      "datos": [
-        "sistema/mites-series-afiliados-pensiones.json#afiliados-ultimo-dia-diciembre",
-        "sistema/mites-series-afiliados-pensiones.json#pensiones-vigor-enero"
-      ],
-      "fuentes": [
-        {
-          "title": "Principales Series del Ministerio de Trabajo: afiliados y pensiones contributivas",
-          "publisher": "Ministerio de Trabajo y Economía Social, Subdirección General de Estadística",
-          "url": "https://expinterweb.mites.gob.es/series/"
-        }
-      ],
-      "fetchedAt": "2026-12-02",
-      "estado": "verificada",
-      "revisionActuarial": "no-requiere",
-      "notas": "Reutiliza el cargador de la fase R14."
-    },
-    {
       "id": "web-rc-cofog-definicion",
       "texto": "La clasificación funcional COFOG la desarrolló la OCDE en 1999 y la publica la División de Estadística de las Naciones Unidas; tiene tres niveles (divisiones, grupos y clases) y las divisiones describen los grandes objetivos de las Administraciones Públicas.",
       "ubicacion": "Página «Escala del gasto en pensiones»: definición «División de la clasificación funcional del gasto público»",
@@ -12675,8 +12682,8 @@
     },
     {
       "id": "web-mitos-mt1-pension-y-salario-reales",
-      "texto": "Desde 2000 y hasta 2025, la pensión media en vigor sube un 56,6 % por encima de los precios y el salario medio (coste salarial por trabajador) baja un 0,5 %. Compara crecimientos, no niveles: en 2025 la pensión media es de 1.312 euros al mes (catorce pagas) y el salario medio, de 2.377 (doce, antes de impuestos). La pensión media incluye el relevo de pensiones: las altas iniciales de 2025 son de 1.362 euros al mes y las bajas, de 1.138.",
-      "ubicacion": "Página «Mitos y realidades»: afirmación 8 (personas mayores: pensión media y salario medio reales)",
+      "texto": "Desde 2000 y hasta 2025, la pensión media en vigor sube un 56,6 % por encima de los precios y el salario medio (coste salarial por trabajador) baja un 0,5 %. Compara crecimientos, no niveles: en 2025 la pensión media es de 1.312 euros al mes en catorce pagas, que equivalen a 1.530 en doce, y el salario medio, de 2.377 en doce, las dos cifras antes de impuestos. La pensión media incluye el relevo de pensiones: las altas iniciales de 2025 son de 1.362 euros al mes y las bajas, de 1.138.",
+      "ubicacion": "Página «Mitos y realidades»: afirmación 8 (personas mayores: pensión media y salario medio reales, dato secundario)",
       "datos": [
         "sistema/pension-y-salario-medios.json#pension-media-en-vigor",
         "sistema/pension-y-salario-medios.json#pension-media-altas",
@@ -12705,8 +12712,8 @@
       "fetchedAt": "2026-12-23",
       "estado": "verificada",
       "notas": "Cálculo de la web: importe medio anual ÷ IPC medio anual, con base 100 en 2000. Pensión: 468,38 a 1.311,69 euros al mes (cuadro 24.21 del Banco de España, media de doce meses). Salario: 1.335,20 a 2.376,55 euros al mes (ETCL14396, media de cuatro trimestres). IPC: 55,921 a 100. Índices de 2025: 156,6 y 99,5. Las medias anuales de la pensión de 2021 a 2025 coinciden con las del PDF del cuadro.",
-      "revisionActuarial": "pendiente",
-      "preguntaActuarial": "Comprobar la comparación entre la pensión media en vigor y el coste salarial medio por trabajador en términos reales desde 2000: peso del relevo de pensiones en el crecimiento de la pensión media, efecto del tiempo parcial en el salario por trabajador y uso del IPC medio como deflactor de las dos series."
+      "revisionActuarial": "revisada",
+      "respuestaActuarial": "Consulta del 23-12-2026, punto 3"
     },
     {
       "id": "web-mitos-mt1-vivienda-propia",
@@ -12729,21 +12736,22 @@
       "fetchedAt": "2026-12-23",
       "estado": "verificada",
       "notas": "Cálculo de la web con los microdatos de la Encuesta de Condiciones de Vida de 2005 y 2025 (scripts/etl/mt1_mitos.py). Numerador: hogar propietario (HH020 = 1 en 2005; HH021 = 1 o 2 en 2025) sin padre ni madre en el hogar (RB220 y RB230); pesos RB050. Resto de grupos: de 16 a 29 años, 14,6 % y 5,0 %; de 45 a 64, 80,3 % y 70,0 %. Contraste: con los mismos ficheros, el 80,5 % y el 73,3 % de los hogares viven en propiedad, las cifras de la tabla 9994 del INE.",
-      "revisionActuarial": "pendiente",
-      "preguntaActuarial": "Comprobar que el denominador (todas las personas de la edad, también las que viven con sus padres) y el numerador (propiedad del hogar, no de la persona) responden a la comparación por edades, y si el cambio de base de los pesos de la encuesta (2004 en 2005 y 2013 en 2025) altera la comparación entre los dos años."
+      "revisionActuarial": "revisada",
+      "respuestaActuarial": "Consulta del 23-12-2026, punto 3"
     },
     {
       "id": "web-mitos-mt1-ipc-balance",
-      "texto": "La revalorización supera al IPC medio en 8 de los 15 años desde 2011, pero en el conjunto queda por debajo: de 2011 a 2025 los precios suben un 35,0 % y la revalorización acumulada, un 28,8 %, un 4,6 % menos.",
+      "texto": "Desde 2011 la revalorización general supera al IPC medio en 8 de 15 años, pero en el conjunto queda un 3,2 % por debajo de los precios: de 2011 a 2025 los precios suben un 35,0 % y la revalorización acumulada, un 30,7 %. Casi toda la diferencia viene de 2011, cuando se suspendió la revalorización: desde 2012 es del 0,1 %.",
       "ubicacion": "Página «Mitos y realidades»: afirmación 11 (revalorización e IPC: recuento y acumulado)",
       "datos": [
-        "parametros/revalorizacion-general.json#2011",
-        "parametros/revalorizacion-general.json#2025",
+        "parametros/revalorizacion-consolidada.json#2011",
+        "parametros/revalorizacion-consolidada.json#2018",
+        "parametros/revalorizacion-consolidada.json#2021",
+        "parametros/revalorizacion-consolidada.json#2025",
         "parametros/ipc-variacion-media-anual.json#2011",
         "parametros/ipc-variacion-media-anual.json#2025",
         "parametros/ipc-indice-medio-anual.json#2010",
-        "parametros/ipc-indice-medio-anual.json#2025",
-        "normativa/revalorizacion-2021-compensacion.json#ipc-medio-compensado-2021"
+        "parametros/ipc-indice-medio-anual.json#2025"
       ],
       "fuentes": [
         {
@@ -12765,6 +12773,12 @@
           "docId": "IPC290751"
         },
         {
+          "title": "Real Decreto-ley 28/2018, de 28 de diciembre, para la revalorización de las pensiones públicas y otras medidas urgentes en materia social, laboral y de empleo.",
+          "publisher": "Boletín Oficial del Estado (BOE)",
+          "url": "https://www.boe.es/buscar/doc.php?id=BOE-A-2018-17992",
+          "docId": "BOE-A-2018-17992"
+        },
+        {
           "title": "Real Decreto 65/2022, de 25 de enero, sobre actualización de las pensiones del sistema de la Seguridad Social, de las pensiones de Clases Pasivas y de otras prestaciones sociales públicas para el ejercicio 2022.",
           "publisher": "Boletín Oficial del Estado (BOE)",
           "url": "https://www.boe.es/buscar/doc.php?id=BOE-A-2022-1189",
@@ -12773,19 +12787,20 @@
       ],
       "fetchedAt": "2026-12-23",
       "estado": "verificada",
-      "notas": "Cálculo de la web. Por encima: 2014, 2015, 2016, 2019, 2020, 2023, 2024 y 2025; por debajo: 2011, 2012, 2013, 2017, 2018, 2021 y 2022. Acumulado: porcentajes generales encadenados desde 2011, con 2021 al 2,5 % (0,9 % inicial más la desviación pagada en 2022 y consolidada); precios, índice medio anual de 2025 entre el de 2010. Sin compensar 2021, el acumulado sería del 26,8 % y el recuento, el mismo.",
-      "revisionActuarial": "no-requiere"
+      "notas": "Cálculo de la web. Por encima: 2014, 2015, 2016, 2019, 2020, 2023, 2024 y 2025; igual: 2018; por debajo: 2011, 2012, 2013, 2017, 2021 y 2022. Acumulado: porcentajes que quedan en la pensión (serie consolidada, con 2018 al 1,7 % y 2021 al 2,5 %) encadenados desde 2011; precios, índice medio anual de 2025 entre el de 2010.",
+      "revisionActuarial": "revisada",
+      "respuestaActuarial": "Consulta del 23-12-2026, punto 2"
     },
     {
       "id": "web-mitos-mt1-ipc-desfase",
-      "texto": "La regla actual sube las pensiones con la inflación media de los doce meses hasta noviembre del año anterior: la de 2022 (8,4 % de IPC medio) se recoge en la revalorización de 2023 (8,5 %). Con ese año de desfase (revalorizaciones de 2012 a 2026 frente a precios de 2011 a 2025), la revalorización acumulada queda un 2,0 % por debajo.",
+      "texto": "La regla actual sube las pensiones con la inflación media de los doce meses hasta noviembre del año anterior: la de 2022 (8,4 % de IPC medio) se recoge en la revalorización de 2023 (8,5 %). Con ese año de desfase (revalorizaciones de 2012 a 2026 frente a precios de 2011 a 2025), la revalorización acumulada queda un 0,6 % por debajo.",
       "ubicacion": "Página «Mitos y realidades»: afirmación 11 (revalorización e IPC: inflación del año anterior)",
       "datos": [
         "parametros/revalorizacion-regla.json#2024-meses-medicion",
         "parametros/revalorizacion-regla.json#2024-ultimo-mes-medicion",
         "parametros/ipc-variacion-media-anual.json#2022",
-        "parametros/revalorizacion-general.json#2023",
-        "parametros/revalorizacion-general.json#2026"
+        "parametros/revalorizacion-consolidada.json#2023",
+        "parametros/revalorizacion-consolidada.json#2026"
       ],
       "fuentes": [
         {
@@ -12814,8 +12829,9 @@
       ],
       "fetchedAt": "2026-12-23",
       "estado": "verificada",
-      "notas": "Cálculo de la web: el producto de las revalorizaciones de 2012 a 2026 (con 2021 al 2,5 %) da 132,3 y los precios de 2025 sobre 2010, 135,0.",
-      "revisionActuarial": "no-requiere"
+      "notas": "Cálculo de la web: el producto de las revalorizaciones de 2012 a 2026 (serie consolidada: 2018 al 1,7 % y 2021 al 2,5 %) da 134,2 y los precios de 2025 sobre 2010, 135,0.",
+      "revisionActuarial": "revisada",
+      "respuestaActuarial": "Consulta del 23-12-2026, punto 2"
     },
     {
       "id": "web-mitos-mt1-desviacion-2021",
@@ -12869,6 +12885,331 @@
       "estado": "verificada",
       "revisionActuarial": "no-requiere",
       "notas": "Cálculo de la web: cociente entre el valor de cada año y el máximo de la serie (`nivelesRespectoAlMaximo`)."
+    },
+    {
+      "id": "web-mitos-mt2-revalorizacion-consolidada",
+      "texto": "En 2018 las pensiones subieron un 0,25 % en enero y un 1,35 % adicional durante el año, pero el porcentaje que quedó en la pensión es el 1,7 %, el IPC medio de referencia. En 2021 subieron un 0,9 % y quedó un 2,5 %. La diferencia se abonó en un pago único antes de abril del año siguiente y la subida siguiente se aplicó sobre el importe ya corregido.",
+      "ubicacion": "Página «Mitos y realidades»: afirmación 11 (revalorización e IPC: desviaciones de 2018 y 2021); «Reformas» y «Cómo se calcula tu pensión»",
+      "datos": [
+        "parametros/revalorizacion-general.json#2018",
+        "parametros/revalorizacion-general.json#2021",
+        "parametros/revalorizacion-consolidada.json#2018",
+        "parametros/revalorizacion-consolidada.json#2021",
+        "normativa/revalorizacion-2018-compensacion.json#incremento-adicional-2018",
+        "normativa/revalorizacion-2018-compensacion.json#ipc-medio-compensado-2018",
+        "normativa/revalorizacion-2018-compensacion.json#pago-unico-2018",
+        "normativa/revalorizacion-2021-compensacion.json#ipc-medio-compensado-2021",
+        "normativa/revalorizacion-2021-compensacion.json#consolidacion-2022"
+      ],
+      "fuentes": [
+        {
+          "title": "Ley 6/2018, de 3 de julio, de Presupuestos Generales del Estado para el año 2018.",
+          "publisher": "Boletín Oficial del Estado (BOE)",
+          "url": "https://www.boe.es/buscar/doc.php?id=BOE-A-2018-9268",
+          "docId": "BOE-A-2018-9268"
+        },
+        {
+          "title": "Real Decreto-ley 28/2018, de 28 de diciembre, para la revalorización de las pensiones públicas y otras medidas urgentes en materia social, laboral y de empleo.",
+          "publisher": "Boletín Oficial del Estado (BOE)",
+          "url": "https://www.boe.es/buscar/doc.php?id=BOE-A-2018-17992",
+          "docId": "BOE-A-2018-17992"
+        },
+        {
+          "title": "Real Decreto 65/2022, de 25 de enero, sobre actualización de las pensiones del sistema de la Seguridad Social, de las pensiones de Clases Pasivas y de otras prestaciones sociales públicas para el ejercicio 2022.",
+          "publisher": "Boletín Oficial del Estado (BOE)",
+          "url": "https://www.boe.es/buscar/doc.php?id=BOE-A-2022-1189",
+          "docId": "BOE-A-2022-1189"
+        }
+      ],
+      "fetchedAt": "2026-12-23",
+      "estado": "verificada",
+      "revisionActuarial": "revisada",
+      "respuestaActuarial": "Consulta del 23-12-2026, punto 1",
+      "notas": "Citas literales comprobadas en el BOE: Ley 6/2018, disposición adicional quincuagésima primera, apartado Uno; Real Decreto-ley 28/2018, artículos 1.1 y 2.1; Real Decreto 65/2022, disposición adicional primera, letra a), y artículo 4."
+    },
+    {
+      "id": "web-mitos-mt2-ipc-partida",
+      "texto": "La diferencia entre la revalorización acumulada y los precios hasta 2025 depende del año de partida: un 3,2 % por debajo desde 2011, un 0,1 % por debajo desde 2012 y un 1,7 % por encima desde 2014; con un año de retraso, un 0,6 % por debajo, un 1,5 % por encima y un 4,2 % por encima.",
+      "ubicacion": "Página «Mitos y realidades»: afirmación 11 (revalorización e IPC: año de partida)",
+      "datos": [
+        "parametros/revalorizacion-consolidada.json#2012",
+        "parametros/revalorizacion-consolidada.json#2014",
+        "parametros/revalorizacion-consolidada.json#2026",
+        "parametros/ipc-indice-medio-anual.json#2011",
+        "parametros/ipc-indice-medio-anual.json#2013",
+        "parametros/ipc-indice-medio-anual.json#2025"
+      ],
+      "fuentes": [
+        {
+          "title": "Real Decreto-ley 28/2018, de 28 de diciembre, para la revalorización de las pensiones públicas y otras medidas urgentes en materia social, laboral y de empleo.",
+          "publisher": "Boletín Oficial del Estado (BOE)",
+          "url": "https://www.boe.es/buscar/doc.php?id=BOE-A-2018-17992",
+          "docId": "BOE-A-2018-17992"
+        },
+        {
+          "title": "Índice de Precios de Consumo (IPC). Nacional, índice general (serie IPC290751, base 2025)",
+          "publisher": "Instituto Nacional de Estadística (INE)",
+          "url": "https://servicios.ine.es/wstempus/js/ES/DATOS_SERIE/IPC290751?nult=800",
+          "docId": "IPC290751"
+        }
+      ],
+      "fetchedAt": "2026-12-23",
+      "estado": "verificada",
+      "revisionActuarial": "revisada",
+      "respuestaActuarial": "Consulta del 23-12-2026, punto 2",
+      "notas": "Cálculo de la web (`variantesDePartida`): −3,23 %, −0,14 % y +1,70 %; con desfase, −0,62 %, +1,55 % y +4,19 %."
+    },
+    {
+      "id": "web-mitos-mt2-ipc-2013",
+      "texto": "En 2013 las pensiones de hasta 1.000 euros al mes subieron un 2 % y el resto, un 1 %. Con ese 2 %, la revalorización acumulada desde 2011 queda un 2,3 % por debajo de los precios, y un 0,4 % por encima si se cuenta el año de retraso.",
+      "ubicacion": "Página «Mitos y realidades»: afirmación 11 (revalorización e IPC: pensiones de hasta 1.000 euros)",
+      "datos": [
+        "normativa/revalorizacion-2013-tramos.json#incremento-hasta-umbral-2013",
+        "normativa/revalorizacion-2013-tramos.json#umbral-mensual-2013",
+        "parametros/revalorizacion-general.json#2013"
+      ],
+      "fuentes": [
+        {
+          "title": "Real Decreto-ley 29/2012, de 28 de diciembre, de mejora de gestión y protección social en el Sistema Especial para Empleados de Hogar y otras medidas de carácter económico y social.",
+          "publisher": "Boletín Oficial del Estado (BOE)",
+          "url": "https://www.boe.es/buscar/doc.php?id=BOE-A-2012-15764",
+          "docId": "BOE-A-2012-15764"
+        },
+        {
+          "title": "Índice de Precios de Consumo (IPC). Nacional, índice general (serie IPC290751, base 2025)",
+          "publisher": "Instituto Nacional de Estadística (INE)",
+          "url": "https://servicios.ine.es/wstempus/js/ES/DATOS_SERIE/IPC290751?nult=800",
+          "docId": "IPC290751"
+        }
+      ],
+      "fetchedAt": "2026-12-23",
+      "estado": "verificada",
+      "revisionActuarial": "revisada",
+      "respuestaActuarial": "Consulta del 23-12-2026, punto 2",
+      "notas": "Real Decreto-ley 29/2012, artículo 5.1, párrafo segundo. Cálculo de la web: −2,27 % y +0,37 %. Es la pensión que en 2013 no pasaba de 1.000 euros y después solo tuvo la subida general."
+    },
+    {
+      "id": "web-mitos-mt2-respuesta-mayores",
+      "texto": "En 2025 la tasa de riesgo de pobreza de las personas de 65 y más años es del 16,4 %, por debajo de la general (19,5 %) y de la de los menores de 18 (28,4 %). Desde los 75 años (19,4 %) es casi la general.",
+      "ubicacion": "Página «Mitos y realidades»: afirmación 8 (personas mayores: respuesta)",
+      "datos": [
+        "internacional/eurostat-pobreza-sensibilidad.json#riesgo-pobreza-60-ge65-es",
+        "internacional/eurostat-pobreza-sensibilidad.json#riesgo-pobreza-60-total-es",
+        "internacional/eurostat-pobreza-sensibilidad.json#riesgo-pobreza-60-menos18-es",
+        "internacional/eurostat-pobreza-sensibilidad.json#riesgo-pobreza-60-ge75-es"
+      ],
+      "fuentes": [
+        {
+          "title": "At-risk-of-poverty rate by poverty threshold, age and sex (ilc_li02)",
+          "publisher": "Eurostat",
+          "url": "https://ec.europa.eu/eurostat/databrowser/view/ilc_li02/default/table?lang=en"
+        }
+      ],
+      "fetchedAt": "2026-12-23",
+      "estado": "verificada",
+      "revisionActuarial": "revisada",
+      "respuestaActuarial": "Consulta del 23-12-2026, punto 3",
+      "notas": "Tasas publicadas por Eurostat con el umbral del 60 % de la mediana."
+    },
+    {
+      "id": "web-mitos-mt2-renta-mediana",
+      "texto": "La renta mediana de las personas de 65 y más años es el 105,1 % de la del conjunto en 2025 (21.409 euros al año frente a 20.367); en 2005 era el 80,4 %. Eurostat marca una ruptura de serie en 2008.",
+      "ubicacion": "Página «Mitos y realidades»: afirmación 8 (personas mayores: renta mediana)",
+      "datos": [
+        "internacional/eurostat-renta-mediana-mayores.json#renta-mediana-ge65-es",
+        "internacional/eurostat-renta-mediana-mayores.json#renta-mediana-total-es",
+        "internacional/eurostat-renta-mediana-mayores.json#renta-mediana-ge75-es"
+      ],
+      "fuentes": [
+        {
+          "title": "Mean and median income by age and sex (ilc_di03)",
+          "publisher": "Eurostat",
+          "url": "https://ec.europa.eu/eurostat/databrowser/view/ilc_di03/default/table?lang=en"
+        }
+      ],
+      "fetchedAt": "2026-12-23",
+      "estado": "verificada",
+      "revisionActuarial": "revisada",
+      "respuestaActuarial": "Consulta del 23-12-2026, punto 3",
+      "notas": "Cálculo de la web: cociente de medianas publicadas. En 2005, 8.409 entre 10.453 euros. La de 75 y más años es el 95,6 % en 2025."
+    },
+    {
+      "id": "web-mitos-mt2-sensibilidad",
+      "texto": "En 2025, la tasa de riesgo de pobreza de las personas de 65 y más años queda por debajo de la de todas las edades con los umbrales del 40, 50, 60 y 70 % de la mediana (5,5, 9,5, 16,4 y 23,6 % frente a 8,0, 12,6, 19,5 y 26,5 %), después de los gastos de vivienda (24,1 % frente a 28,7 %) y con alquiler imputado (9,3 % frente a 17,5 %).",
+      "ubicacion": "Página «Mitos y realidades»: afirmación 8 (personas mayores: sensibilidad de la tasa de pobreza)",
+      "datos": [
+        "internacional/eurostat-pobreza-sensibilidad.json#riesgo-pobreza-40-ge65-es",
+        "internacional/eurostat-pobreza-sensibilidad.json#riesgo-pobreza-40-total-es",
+        "internacional/eurostat-pobreza-sensibilidad.json#riesgo-pobreza-50-ge65-es",
+        "internacional/eurostat-pobreza-sensibilidad.json#riesgo-pobreza-50-total-es",
+        "internacional/eurostat-pobreza-sensibilidad.json#riesgo-pobreza-60-ge65-es",
+        "internacional/eurostat-pobreza-sensibilidad.json#riesgo-pobreza-60-total-es",
+        "internacional/eurostat-pobreza-sensibilidad.json#riesgo-pobreza-70-ge65-es",
+        "internacional/eurostat-pobreza-sensibilidad.json#riesgo-pobreza-70-total-es",
+        "internacional/eurostat-pobreza-sensibilidad.json#riesgo-pobreza-tras-vivienda-ge65-es",
+        "internacional/eurostat-pobreza-sensibilidad.json#riesgo-pobreza-tras-vivienda-total-es",
+        "demografia/ine-ecv-pobreza-grupos-edad.json#riesgo-pobreza-ge65-con-alquiler",
+        "demografia/ine-ecv-pobreza-grupos-edad.json#riesgo-pobreza-total-con-alquiler"
+      ],
+      "fuentes": [
+        {
+          "title": "At-risk-of-poverty rate by poverty threshold, age and sex (ilc_li02)",
+          "publisher": "Eurostat",
+          "url": "https://ec.europa.eu/eurostat/databrowser/view/ilc_li02/default/table?lang=en"
+        },
+        {
+          "title": "At-risk-of-poverty rate after deducting housing costs by age and sex (ilc_li45)",
+          "publisher": "Eurostat",
+          "url": "https://ec.europa.eu/eurostat/databrowser/view/ilc_li45/default/table?lang=en"
+        },
+        {
+          "title": "Encuesta de Condiciones de Vida: tasa de riesgo de pobreza por edad y sexo (tabla 29281)",
+          "publisher": "Instituto Nacional de Estadística (INE)",
+          "url": "https://www.ine.es/jaxiT3/Tabla.htm?t=29281"
+        }
+      ],
+      "fetchedAt": "2026-12-23",
+      "estado": "verificada",
+      "revisionActuarial": "revisada",
+      "respuestaActuarial": "Consulta del 23-12-2026, punto 3",
+      "notas": "Tasas publicadas. En los mismos seis casos, la tasa de los menores (de 18 en Eurostat; de 16 en el INE) es la más alta de las que muestra la tabla."
+    },
+    {
+      "id": "web-mitos-mt2-escalas",
+      "texto": "Con la escala OCDE modificada, la raíz cuadrada del tamaño del hogar y la renta por persona, al 60 y al 50 % de la mediana, la tasa de pobreza de las personas de 65 y más años queda por debajo de la de todas las edades. Con la raíz cuadrada y el 60 %, la de 75 y más años (22,9 %) supera la de todas las edades (19,8 %).",
+      "ubicacion": "Página «Mitos y realidades»: afirmación 8 (personas mayores: escalas de equivalencia)",
+      "datos": [
+        "demografia/ine-ecv-pobreza-escalas.json#riesgo-pobreza-ocde-modificada-60-ge65",
+        "demografia/ine-ecv-pobreza-escalas.json#riesgo-pobreza-ocde-modificada-60-ge75",
+        "demografia/ine-ecv-pobreza-escalas.json#riesgo-pobreza-ocde-modificada-60-total",
+        "demografia/ine-ecv-pobreza-escalas.json#riesgo-pobreza-ocde-modificada-50-ge65",
+        "demografia/ine-ecv-pobreza-escalas.json#riesgo-pobreza-ocde-modificada-50-ge75",
+        "demografia/ine-ecv-pobreza-escalas.json#riesgo-pobreza-ocde-modificada-50-total",
+        "demografia/ine-ecv-pobreza-escalas.json#riesgo-pobreza-raiz-60-ge65",
+        "demografia/ine-ecv-pobreza-escalas.json#riesgo-pobreza-raiz-60-ge75",
+        "demografia/ine-ecv-pobreza-escalas.json#riesgo-pobreza-raiz-60-total",
+        "demografia/ine-ecv-pobreza-escalas.json#riesgo-pobreza-raiz-50-ge65",
+        "demografia/ine-ecv-pobreza-escalas.json#riesgo-pobreza-raiz-50-ge75",
+        "demografia/ine-ecv-pobreza-escalas.json#riesgo-pobreza-raiz-50-total",
+        "demografia/ine-ecv-pobreza-escalas.json#riesgo-pobreza-por-persona-60-ge65",
+        "demografia/ine-ecv-pobreza-escalas.json#riesgo-pobreza-por-persona-60-ge75",
+        "demografia/ine-ecv-pobreza-escalas.json#riesgo-pobreza-por-persona-60-total",
+        "demografia/ine-ecv-pobreza-escalas.json#riesgo-pobreza-por-persona-50-ge65",
+        "demografia/ine-ecv-pobreza-escalas.json#riesgo-pobreza-por-persona-50-ge75",
+        "demografia/ine-ecv-pobreza-escalas.json#riesgo-pobreza-por-persona-50-total"
+      ],
+      "fuentes": [
+        {
+          "title": "Encuesta de Condiciones de Vida: microdatos de 2025",
+          "publisher": "Instituto Nacional de Estadística (INE)",
+          "url": "https://www.ine.es/dyngs/INEbase/es/operacion.htm?c=Estadistica_C&cid=1254736176807&menu=resultados&secc=1254736195153&idp=1254735976608"
+        }
+      ],
+      "fetchedAt": "2026-12-23",
+      "estado": "verificada",
+      "revisionActuarial": "revisada",
+      "respuestaActuarial": "Consulta del 23-12-2026, punto 3",
+      "notas": "Cálculo de la web con los microdatos de 2025 (scripts/etl/mt2_actuarial.py). Al 60 %: 16,4, 19,0 y 11,2 % frente a 19,5, 19,8 y 21,4 %. Al 50 %: 9,5, 12,3 y 6,7 % frente a 12,6, 13,5 y 14,7 %. Con la escala OCDE modificada reproduce las tasas de Eurostat, a una décima como mucho. Con la raíz cuadrada, la de los mayores deja de ser la más baja de los grupos de edad."
+    },
+    {
+      "id": "web-mitos-mt2-vivienda-sin-padres",
+      "texto": "Sin contar a quienes viven con sus padres, vive en vivienda propia el 88,4 % de las personas de 65 y más años y el 56,4 % de las de 30 a 44 en 2025; en 2005, el 88,7 % y el 74,3 %. Son solo dos años de la encuesta.",
+      "ubicacion": "Página «Mitos y realidades»: afirmación 8 (personas mayores: vivienda propia sin quienes viven con sus padres)",
+      "datos": [
+        "demografia/ine-ecv-vivienda-propia-sin-padres.json#vivienda-propia-sin-padres-ge65",
+        "demografia/ine-ecv-vivienda-propia-sin-padres.json#vivienda-propia-sin-padres-e30-44"
+      ],
+      "fuentes": [
+        {
+          "title": "Encuesta de Condiciones de Vida: microdatos de 2005 y 2025",
+          "publisher": "Instituto Nacional de Estadística (INE)",
+          "url": "https://www.ine.es/dyngs/INEbase/es/operacion.htm?c=Estadistica_C&cid=1254736176807&menu=resultados&secc=1254736195153&idp=1254735976608"
+        }
+      ],
+      "fetchedAt": "2026-12-23",
+      "estado": "verificada",
+      "revisionActuarial": "revisada",
+      "respuestaActuarial": "Consulta del 23-12-2026, punto 3",
+      "notas": "Cálculo de la web con los mismos microdatos que la cifra principal; cambia el denominador."
+    },
+    {
+      "id": "web-mitos-mt2-solvencia",
+      "texto": "Según Garvey, Pérez-Salamero González, Ventura-Marco y Vidal-Meliá, entre 2014 y 2018 los cotizantes por pensionista subieron de 1,98 a 2,15, pero el indicador de solvencia del sistema bajó de 0,9062 a 0,7757. Los compromisos crecieron un 6,47 % al año y los activos, un 2,41 %.",
+      "ubicacion": "Página «Mitos y realidades»: afirmación 13 (más cotizantes, sistema más sano: resultado)",
+      "datos": [
+        "sistema/garvey-balance-actuarial.json#ratio-cotizantes-pensionistas-2014",
+        "sistema/garvey-balance-actuarial.json#ratio-cotizantes-pensionistas-2015",
+        "sistema/garvey-balance-actuarial.json#ratio-cotizantes-pensionistas-2017",
+        "sistema/garvey-balance-actuarial.json#ratio-cotizantes-pensionistas-2018",
+        "sistema/garvey-balance-actuarial.json#indicador-solvencia-2014",
+        "sistema/garvey-balance-actuarial.json#indicador-solvencia-2015",
+        "sistema/garvey-balance-actuarial.json#indicador-solvencia-2017",
+        "sistema/garvey-balance-actuarial.json#indicador-solvencia-2018",
+        "sistema/garvey-balance-actuarial.json#crecimiento-compromisos",
+        "sistema/garvey-balance-actuarial.json#crecimiento-activos",
+        "sistema/garvey-balance-actuarial.json#articulo-2023"
+      ],
+      "fuentes": [
+        {
+          "title": "Garvey, A. M.; Pérez-Salamero González, J. M.; Ventura-Marco, M.; Vidal-Meliá, C. (2023): «Transforming the supplementary table on pension liabilities (Table 29) into an actuarial balance sheet», Public Money & Management 43(8), 783-792",
+          "publisher": "Public Money & Management (Taylor & Francis)",
+          "url": "https://doi.org/10.1080/09540962.2022.2144362"
+        },
+        {
+          "title": "Garvey, A. M.; Pérez-Salamero González, J. M.; Ventura-Marco, M.; Vidal-Meliá, C.: «From “Table 29” to the actuarial balance sheet: is it really that big a leap?», documento de trabajo del ICAE n.º 2105 (marzo de 2021)",
+          "publisher": "Instituto Complutense de Análisis Económico (ICAE), Universidad Complutense de Madrid",
+          "url": "https://docta.ucm.es/entities/publication/e14015d6-dcbb-42c6-8608-b1de3fe3dfaf"
+        }
+      ],
+      "fetchedAt": "2026-12-23",
+      "estado": "verificada",
+      "revisionActuarial": "revisada",
+      "respuestaActuarial": "Consulta del 23-12-2026, punto 4",
+      "notas": "Valores de las tablas 7 y A2 y del apartado de resultados del documento de trabajo de 2021 (data-raw/mt2). Del artículo de 2023 solo se ha podido leer el resumen (docs/PENDIENTE_DATOS.md)."
+    },
+    {
+      "id": "web-mitos-mt2-solvencia-hipotesis",
+      "texto": "Los autores descuentan los pagos futuros con el crecimiento medio del PIB: en 2018, un 4,14 % anual, un 2,10 % descontada la inflación. El indicador de 2018 supone que las pensiones en curso suben un 1 % al año; con un 2 %, bajaría de 0,7757 a 0,6628.",
+      "ubicacion": "Página «Mitos y realidades»: afirmación 13 (más cotizantes, sistema más sano: hipótesis)",
+      "datos": [
+        "sistema/garvey-balance-actuarial.json#descuento-nominal-2018",
+        "sistema/garvey-balance-actuarial.json#descuento-real-2018",
+        "sistema/garvey-balance-actuarial.json#tipo-de-descuento",
+        "sistema/garvey-balance-actuarial.json#solvencia-2018-revalorizacion-0-25",
+        "sistema/garvey-balance-actuarial.json#solvencia-2018-revalorizacion-0-5",
+        "sistema/garvey-balance-actuarial.json#solvencia-2018-revalorizacion-1",
+        "sistema/garvey-balance-actuarial.json#solvencia-2018-revalorizacion-2"
+      ],
+      "fuentes": [
+        {
+          "title": "Garvey, A. M.; Pérez-Salamero González, J. M.; Ventura-Marco, M.; Vidal-Meliá, C.: «From “Table 29” to the actuarial balance sheet: is it really that big a leap?», documento de trabajo del ICAE n.º 2105 (marzo de 2021)",
+          "publisher": "Instituto Complutense de Análisis Económico (ICAE), Universidad Complutense de Madrid",
+          "url": "https://docta.ucm.es/entities/publication/e14015d6-dcbb-42c6-8608-b1de3fe3dfaf"
+        }
+      ],
+      "fetchedAt": "2026-12-23",
+      "estado": "verificada",
+      "revisionActuarial": "revisada",
+      "respuestaActuarial": "Consulta del 23-12-2026, punto 4",
+      "notas": "Documento de trabajo de 2021: páginas 22, 23 y 26 del PDF y tabla 8 (fila del 4,14 %)."
+    },
+    {
+      "id": "web-mitos-mt2-afiliados-por-pensionista",
+      "texto": "Los afiliados por pensionista de la Seguridad Social, a diciembre, son 1,99 en 2014, 2,03 en 2015, 2,12 en 2017 y 2,16 en 2018, casi iguales a los cotizantes por pensionista de los autores; en 2025 son 2,31.",
+      "ubicacion": "Página «Mitos y realidades»: afirmación 13 (más cotizantes, sistema más sano: afiliados por pensionista)",
+      "datos": ["sistema/relacion-afiliados-pensiones.json#afiliados-diciembre-por-pensionista"],
+      "fuentes": [
+        {
+          "title": "Pensionistas: serie histórica de pensionistas y pensiones (hoja «Pnes y ptas»)",
+          "publisher": "Seguridad Social (Ministerio de Inclusión, Seguridad Social y Migraciones)",
+          "url": "https://www.seg-social.es/wps/portal/wss/internet/EstadisticasPresupuestosEstudios/Estadisticas/EST23/26bce586-014b-4c4e-9484-009cee21e271"
+        }
+      ],
+      "fetchedAt": "2026-12-23",
+      "estado": "verificada",
+      "revisionActuarial": "revisada",
+      "respuestaActuarial": "Consulta del 23-12-2026, punto 4",
+      "notas": "Cociente de dos series de la Seguridad Social: afiliados medios de diciembre entre pensionistas (personas)."
     }
   ]
 }

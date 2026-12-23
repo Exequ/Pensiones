@@ -34,8 +34,8 @@
     },
     {
       "id": "web-mitos-mt1-pension-y-salario-reales",
-      "texto": "Desde 2000 y hasta 2025, la pensión media en vigor sube un 56,6 % por encima de los precios y el salario medio (coste salarial por trabajador) baja un 0,5 %. Compara crecimientos, no niveles: en 2025 la pensión media es de 1.312 euros al mes (catorce pagas) y el salario medio, de 2.377 (doce, antes de impuestos). La pensión media incluye el relevo de pensiones: las altas iniciales de 2025 son de 1.362 euros al mes y las bajas, de 1.138.",
-      "ubicacion": "Página «Mitos y realidades»: afirmación 8 (personas mayores: pensión media y salario medio reales)",
+      "texto": "Desde 2000 y hasta 2025, la pensión media en vigor sube un 56,6 % por encima de los precios y el salario medio (coste salarial por trabajador) baja un 0,5 %. Compara crecimientos, no niveles: en 2025 la pensión media es de 1.312 euros al mes en catorce pagas, que equivalen a 1.530 en doce, y el salario medio, de 2.377 en doce, las dos cifras antes de impuestos. La pensión media incluye el relevo de pensiones: las altas iniciales de 2025 son de 1.362 euros al mes y las bajas, de 1.138.",
+      "ubicacion": "Página «Mitos y realidades»: afirmación 8 (personas mayores: pensión media y salario medio reales, dato secundario)",
       "datos": [
         "sistema/pension-y-salario-medios.json#pension-media-en-vigor",
         "sistema/pension-y-salario-medios.json#pension-media-altas",
@@ -64,8 +64,8 @@
       "fetchedAt": "2026-12-23",
       "estado": "verificada",
       "notas": "Cálculo de la web: importe medio anual ÷ IPC medio anual, con base 100 en 2000. Pensión: 468,38 a 1.311,69 euros al mes (cuadro 24.21 del Banco de España, media de doce meses). Salario: 1.335,20 a 2.376,55 euros al mes (ETCL14396, media de cuatro trimestres). IPC: 55,921 a 100. Índices de 2025: 156,6 y 99,5. Las medias anuales de la pensión de 2021 a 2025 coinciden con las del PDF del cuadro.",
-      "revisionActuarial": "pendiente",
-      "preguntaActuarial": "Comprobar la comparación entre la pensión media en vigor y el coste salarial medio por trabajador en términos reales desde 2000: peso del relevo de pensiones en el crecimiento de la pensión media, efecto del tiempo parcial en el salario por trabajador y uso del IPC medio como deflactor de las dos series."
+      "revisionActuarial": "revisada",
+      "respuestaActuarial": "Consulta del 23-12-2026, punto 3"
     },
     {
       "id": "web-mitos-mt1-vivienda-propia",
@@ -88,21 +88,22 @@
       "fetchedAt": "2026-12-23",
       "estado": "verificada",
       "notas": "Cálculo de la web con los microdatos de la Encuesta de Condiciones de Vida de 2005 y 2025 (scripts/etl/mt1_mitos.py). Numerador: hogar propietario (HH020 = 1 en 2005; HH021 = 1 o 2 en 2025) sin padre ni madre en el hogar (RB220 y RB230); pesos RB050. Resto de grupos: de 16 a 29 años, 14,6 % y 5,0 %; de 45 a 64, 80,3 % y 70,0 %. Contraste: con los mismos ficheros, el 80,5 % y el 73,3 % de los hogares viven en propiedad, las cifras de la tabla 9994 del INE.",
-      "revisionActuarial": "pendiente",
-      "preguntaActuarial": "Comprobar que el denominador (todas las personas de la edad, también las que viven con sus padres) y el numerador (propiedad del hogar, no de la persona) responden a la comparación por edades, y si el cambio de base de los pesos de la encuesta (2004 en 2005 y 2013 en 2025) altera la comparación entre los dos años."
+      "revisionActuarial": "revisada",
+      "respuestaActuarial": "Consulta del 23-12-2026, punto 3"
     },
     {
       "id": "web-mitos-mt1-ipc-balance",
-      "texto": "La revalorización supera al IPC medio en 8 de los 15 años desde 2011, pero en el conjunto queda por debajo: de 2011 a 2025 los precios suben un 35,0 % y la revalorización acumulada, un 28,8 %, un 4,6 % menos.",
+      "texto": "Desde 2011 la revalorización general supera al IPC medio en 8 de 15 años, pero en el conjunto queda un 3,2 % por debajo de los precios: de 2011 a 2025 los precios suben un 35,0 % y la revalorización acumulada, un 30,7 %. Casi toda la diferencia viene de 2011, cuando se suspendió la revalorización: desde 2012 es del 0,1 %.",
       "ubicacion": "Página «Mitos y realidades»: afirmación 11 (revalorización e IPC: recuento y acumulado)",
       "datos": [
-        "parametros/revalorizacion-general.json#2011",
-        "parametros/revalorizacion-general.json#2025",
+        "parametros/revalorizacion-consolidada.json#2011",
+        "parametros/revalorizacion-consolidada.json#2018",
+        "parametros/revalorizacion-consolidada.json#2021",
+        "parametros/revalorizacion-consolidada.json#2025",
         "parametros/ipc-variacion-media-anual.json#2011",
         "parametros/ipc-variacion-media-anual.json#2025",
         "parametros/ipc-indice-medio-anual.json#2010",
-        "parametros/ipc-indice-medio-anual.json#2025",
-        "normativa/revalorizacion-2021-compensacion.json#ipc-medio-compensado-2021"
+        "parametros/ipc-indice-medio-anual.json#2025"
       ],
       "fuentes": [
         {
@@ -124,6 +125,12 @@
           "docId": "IPC290751"
         },
         {
+          "title": "Real Decreto-ley 28/2018, de 28 de diciembre, para la revalorización de las pensiones públicas y otras medidas urgentes en materia social, laboral y de empleo.",
+          "publisher": "Boletín Oficial del Estado (BOE)",
+          "url": "https://www.boe.es/buscar/doc.php?id=BOE-A-2018-17992",
+          "docId": "BOE-A-2018-17992"
+        },
+        {
           "title": "Real Decreto 65/2022, de 25 de enero, sobre actualización de las pensiones del sistema de la Seguridad Social, de las pensiones de Clases Pasivas y de otras prestaciones sociales públicas para el ejercicio 2022.",
           "publisher": "Boletín Oficial del Estado (BOE)",
           "url": "https://www.boe.es/buscar/doc.php?id=BOE-A-2022-1189",
@@ -132,19 +139,20 @@
       ],
       "fetchedAt": "2026-12-23",
       "estado": "verificada",
-      "notas": "Cálculo de la web. Por encima: 2014, 2015, 2016, 2019, 2020, 2023, 2024 y 2025; por debajo: 2011, 2012, 2013, 2017, 2018, 2021 y 2022. Acumulado: porcentajes generales encadenados desde 2011, con 2021 al 2,5 % (0,9 % inicial más la desviación pagada en 2022 y consolidada); precios, índice medio anual de 2025 entre el de 2010. Sin compensar 2021, el acumulado sería del 26,8 % y el recuento, el mismo.",
-      "revisionActuarial": "no-requiere"
+      "notas": "Cálculo de la web. Por encima: 2014, 2015, 2016, 2019, 2020, 2023, 2024 y 2025; igual: 2018; por debajo: 2011, 2012, 2013, 2017, 2021 y 2022. Acumulado: porcentajes que quedan en la pensión (serie consolidada, con 2018 al 1,7 % y 2021 al 2,5 %) encadenados desde 2011; precios, índice medio anual de 2025 entre el de 2010.",
+      "revisionActuarial": "revisada",
+      "respuestaActuarial": "Consulta del 23-12-2026, punto 2"
     },
     {
       "id": "web-mitos-mt1-ipc-desfase",
-      "texto": "La regla actual sube las pensiones con la inflación media de los doce meses hasta noviembre del año anterior: la de 2022 (8,4 % de IPC medio) se recoge en la revalorización de 2023 (8,5 %). Con ese año de desfase (revalorizaciones de 2012 a 2026 frente a precios de 2011 a 2025), la revalorización acumulada queda un 2,0 % por debajo.",
+      "texto": "La regla actual sube las pensiones con la inflación media de los doce meses hasta noviembre del año anterior: la de 2022 (8,4 % de IPC medio) se recoge en la revalorización de 2023 (8,5 %). Con ese año de desfase (revalorizaciones de 2012 a 2026 frente a precios de 2011 a 2025), la revalorización acumulada queda un 0,6 % por debajo.",
       "ubicacion": "Página «Mitos y realidades»: afirmación 11 (revalorización e IPC: inflación del año anterior)",
       "datos": [
         "parametros/revalorizacion-regla.json#2024-meses-medicion",
         "parametros/revalorizacion-regla.json#2024-ultimo-mes-medicion",
         "parametros/ipc-variacion-media-anual.json#2022",
-        "parametros/revalorizacion-general.json#2023",
-        "parametros/revalorizacion-general.json#2026"
+        "parametros/revalorizacion-consolidada.json#2023",
+        "parametros/revalorizacion-consolidada.json#2026"
       ],
       "fuentes": [
         {
@@ -173,8 +181,9 @@
       ],
       "fetchedAt": "2026-12-23",
       "estado": "verificada",
-      "notas": "Cálculo de la web: el producto de las revalorizaciones de 2012 a 2026 (con 2021 al 2,5 %) da 132,3 y los precios de 2025 sobre 2010, 135,0.",
-      "revisionActuarial": "no-requiere"
+      "notas": "Cálculo de la web: el producto de las revalorizaciones de 2012 a 2026 (serie consolidada: 2018 al 1,7 % y 2021 al 2,5 %) da 134,2 y los precios de 2025 sobre 2010, 135,0.",
+      "revisionActuarial": "revisada",
+      "respuestaActuarial": "Consulta del 23-12-2026, punto 2"
     },
     {
       "id": "web-mitos-mt1-desviacion-2021",

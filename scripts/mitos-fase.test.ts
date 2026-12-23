@@ -17,6 +17,7 @@ import { describe, expect, it } from 'vitest';
 import { ArchivoDatos, ArchivoMitos, ArchivoSalidaM7 } from '../src/engine/esquema-datos.ts';
 import {
   FICHEROS_BRECHA,
+  FICHEROS_ESCALAS,
   FICHEROS_GARVEY,
   FICHEROS_JUBILADOS,
   FICHEROS_MAYORES,
@@ -70,6 +71,7 @@ describe('procedencia de los ficheros que usa la página', () => {
           '/datos-brecha.ts',
           '/datos-necesitados.ts',
           '/datos-mayores.ts',
+          '/datos-escalas.ts',
         ].some((f) => ruta.endsWith(f))
       )
         continue;
@@ -82,6 +84,7 @@ describe('procedencia de los ficheros que usa la página', () => {
     ['datos-garvey.ts', FICHEROS_GARVEY],
     ['datos-brecha.ts', FICHEROS_BRECHA],
     ['datos-mayores.ts', FICHEROS_MAYORES],
+    ['datos-escalas.ts', FICHEROS_ESCALAS],
   ] as const)('%s importa exactamente los ficheros que declara', (modulo, declarados) => {
     const importados = importesDeData(`${DIR}/${modulo}`)
       .map((r) => r.replace(/^(\.\.\/)+/, ''))
@@ -214,7 +217,7 @@ describe('catálogo de afirmaciones y tarjetas', () => {
       }
     }
     // De las tres pendientes de la tanda 3 (21, 25 y 27), la cuarta tanda cerró la 21 y la 27
-    // (docs/revision-actuarial/aplicacion-tanda4.json); la 25 sigue pendiente en el catálogo.
+    // (docs/revision-actuarial/aplicacion-tanda4.json) y la consulta del 23-12-2026, la 25.
     const tanda4 = (
       JSON.parse(leer('docs/revision-actuarial/aplicacion-tanda4.json')) as {
         afirmaciones: { mito?: string; estado: string; respuestaActuarial?: string }[];
@@ -239,10 +242,11 @@ describe('catálogo de afirmaciones y tarjetas', () => {
       filas
         .filter((f) => f.estado === 'pendiente')
         .map((f) => f.id.replace(/^mito-/, ''))
-        .filter((id) => !cerradasT4.has(id))
+        .filter((id) => !cerradasT4.has(id) && id !== 'mayores-en-pobreza')
         .sort(),
     );
-    expect(pendientes.map((m) => m.id)).toEqual(['mayores-en-pobreza']);
+    // La consulta del 23-12-2026 (fase MT2) cerró la última, la de las personas mayores (n.º 25).
+    expect(pendientes).toEqual([]);
   });
 });
 
@@ -320,9 +324,9 @@ describe('claims de la página en docs/claims-web.json', () => {
           continue;
         }
         // Las afirmaciones que cerraron la consulta consolidada del 9-12-2026 (Fase RA2) y la del
-        // 22-12-2026 (Fase RA5b) llevan su propia respuesta, distinta de la del catálogo.
+        // 22-12-2026 (Fase RA5b) y del 23-12-2026 (Fase MT2) llevan su propia respuesta, distinta de la del catálogo.
         if (
-          /^Consulta del (?:9-12-2026, n\.º|22-12-2026, punto) /.test(c.respuestaActuarial ?? '')
+          /^Consulta del (?:9-12-2026, n\.º|2[23]-12-2026, punto) /.test(c.respuestaActuarial ?? '')
         ) {
           expect(c.revisionActuarial, c.id).toBe('revisada');
           continue;
@@ -387,6 +391,8 @@ describe('claims de la página en docs/claims-web.json', () => {
     expect(conAcumulado.map((c) => c.id).sort()).toEqual([
       'web-mitos-mt1-ipc-balance',
       'web-mitos-mt1-ipc-desfase',
+      'web-mitos-mt2-ipc-2013',
+      'web-mitos-mt2-ipc-partida',
     ]);
   });
 });

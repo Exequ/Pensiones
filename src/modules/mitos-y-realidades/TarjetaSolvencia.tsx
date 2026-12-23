@@ -1,6 +1,9 @@
 import { lazy } from 'react';
+import { decimal2, puntosAPorcentaje } from '../historico/formatos';
 import { Afirmacion, Clave, type Mito } from './Afirmacion';
 import { BloqueDiferido } from './BloqueDiferido';
+import { datosGarvey } from './datos-garvey';
+import { cuatroDecimales } from './formatos';
 
 const CuerpoSolvencia = lazy(() => import('./CuerpoSolvencia'));
 
@@ -11,11 +14,11 @@ interface TarjetaProps {
 }
 
 /**
- * «Más cotizantes, sistema más sano» (fase R11; conclusión directa en la fase RV): el resultado de unos
- * autores sobre un indicador de solvencia, atribuido con «Según…», junto a la serie de afiliados por
- * pensión ya publicada.
+ * «Más cotizantes, sistema más sano» (fases R11, RV y MT2): el resultado de unos autores sobre un indicador
+ * de solvencia, atribuido con «Según…», junto a la serie comparable de afiliados por pensionista.
  */
 export function TarjetaSolvencia({ mito, indice, total }: TarjetaProps) {
+  const { ratios, extremos: solvencia, crecimiento } = datosGarvey();
   return (
     <Afirmacion
       mito={mito}
@@ -24,11 +27,22 @@ export function TarjetaSolvencia({ mito, indice, total }: TarjetaProps) {
       enlaces={[{ slug: 'cotizantes-y-pensionistas' }, { slug: 'metodologia' }]}
       respuesta={
         <>
-          <Clave>No necesariamente.</Clave> Según el balance actuarial de un grupo de autores
-          académicos (Garvey, Pérez-Salamero González, Ventura-Marco y Vidal-Meliá), bajo sus
-          hipótesis de mejor estimación, el indicador de solvencia del sistema baja en los años de
-          su tabla aunque sube la relación entre cotizantes y pensionistas.
+          <Clave>No necesariamente.</Clave> Según Garvey, Pérez-Salamero González, Ventura-Marco y
+          Vidal-Meliá, entre {ratios.primero.anio} y {ratios.ultimo.anio} los cotizantes por
+          pensionista subieron de {decimal2(ratios.primero.valor)} a {decimal2(ratios.ultimo.valor)}
+          , pero el indicador de solvencia del sistema bajó de{' '}
+          {cuatroDecimales(solvencia.primero.valor)} a {cuatroDecimales(solvencia.ultimo.valor)}. No
+          significa que tener más cotizantes empeore la solvencia: los compromisos crecieron más que
+          los activos.
         </>
+      }
+      resumen={
+        <p>
+          Según los autores, en ese periodo los compromisos crecieron un{' '}
+          {puntosAPorcentaje(crecimiento.compromisos.valor, 2)} al año y los activos, un{' '}
+          {puntosAPorcentaje(crecimiento.activos.valor, 2)}. Los compromisos son las pensiones ya
+          reconocidas y los derechos acumulados por quienes cotizan.
+        </p>
       }
       medible={
         <p>

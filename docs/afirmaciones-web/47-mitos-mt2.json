@@ -1,0 +1,329 @@
+{
+  "claims": [
+    {
+      "id": "web-mitos-mt2-revalorizacion-consolidada",
+      "texto": "En 2018 las pensiones subieron un 0,25 % en enero y un 1,35 % adicional durante el año, pero el porcentaje que quedó en la pensión es el 1,7 %, el IPC medio de referencia. En 2021 subieron un 0,9 % y quedó un 2,5 %. La diferencia se abonó en un pago único antes de abril del año siguiente y la subida siguiente se aplicó sobre el importe ya corregido.",
+      "ubicacion": "Página «Mitos y realidades»: afirmación 11 (revalorización e IPC: desviaciones de 2018 y 2021); «Reformas» y «Cómo se calcula tu pensión»",
+      "datos": [
+        "parametros/revalorizacion-general.json#2018",
+        "parametros/revalorizacion-general.json#2021",
+        "parametros/revalorizacion-consolidada.json#2018",
+        "parametros/revalorizacion-consolidada.json#2021",
+        "normativa/revalorizacion-2018-compensacion.json#incremento-adicional-2018",
+        "normativa/revalorizacion-2018-compensacion.json#ipc-medio-compensado-2018",
+        "normativa/revalorizacion-2018-compensacion.json#pago-unico-2018",
+        "normativa/revalorizacion-2021-compensacion.json#ipc-medio-compensado-2021",
+        "normativa/revalorizacion-2021-compensacion.json#consolidacion-2022"
+      ],
+      "fuentes": [
+        {
+          "title": "Ley 6/2018, de 3 de julio, de Presupuestos Generales del Estado para el año 2018.",
+          "publisher": "Boletín Oficial del Estado (BOE)",
+          "url": "https://www.boe.es/buscar/doc.php?id=BOE-A-2018-9268",
+          "docId": "BOE-A-2018-9268"
+        },
+        {
+          "title": "Real Decreto-ley 28/2018, de 28 de diciembre, para la revalorización de las pensiones públicas y otras medidas urgentes en materia social, laboral y de empleo.",
+          "publisher": "Boletín Oficial del Estado (BOE)",
+          "url": "https://www.boe.es/buscar/doc.php?id=BOE-A-2018-17992",
+          "docId": "BOE-A-2018-17992"
+        },
+        {
+          "title": "Real Decreto 65/2022, de 25 de enero, sobre actualización de las pensiones del sistema de la Seguridad Social, de las pensiones de Clases Pasivas y de otras prestaciones sociales públicas para el ejercicio 2022.",
+          "publisher": "Boletín Oficial del Estado (BOE)",
+          "url": "https://www.boe.es/buscar/doc.php?id=BOE-A-2022-1189",
+          "docId": "BOE-A-2022-1189"
+        }
+      ],
+      "fetchedAt": "2026-12-23",
+      "estado": "verificada",
+      "revisionActuarial": "revisada",
+      "respuestaActuarial": "Consulta del 23-12-2026, punto 1",
+      "notas": "Citas literales comprobadas en el BOE: Ley 6/2018, disposición adicional quincuagésima primera, apartado Uno; Real Decreto-ley 28/2018, artículos 1.1 y 2.1; Real Decreto 65/2022, disposición adicional primera, letra a), y artículo 4."
+    },
+    {
+      "id": "web-mitos-mt2-ipc-partida",
+      "texto": "La diferencia entre la revalorización acumulada y los precios hasta 2025 depende del año de partida: un 3,2 % por debajo desde 2011, un 0,1 % por debajo desde 2012 y un 1,7 % por encima desde 2014; con un año de retraso, un 0,6 % por debajo, un 1,5 % por encima y un 4,2 % por encima.",
+      "ubicacion": "Página «Mitos y realidades»: afirmación 11 (revalorización e IPC: año de partida)",
+      "datos": [
+        "parametros/revalorizacion-consolidada.json#2012",
+        "parametros/revalorizacion-consolidada.json#2014",
+        "parametros/revalorizacion-consolidada.json#2026",
+        "parametros/ipc-indice-medio-anual.json#2011",
+        "parametros/ipc-indice-medio-anual.json#2013",
+        "parametros/ipc-indice-medio-anual.json#2025"
+      ],
+      "fuentes": [
+        {
+          "title": "Real Decreto-ley 28/2018, de 28 de diciembre, para la revalorización de las pensiones públicas y otras medidas urgentes en materia social, laboral y de empleo.",
+          "publisher": "Boletín Oficial del Estado (BOE)",
+          "url": "https://www.boe.es/buscar/doc.php?id=BOE-A-2018-17992",
+          "docId": "BOE-A-2018-17992"
+        },
+        {
+          "title": "Índice de Precios de Consumo (IPC). Nacional, índice general (serie IPC290751, base 2025)",
+          "publisher": "Instituto Nacional de Estadística (INE)",
+          "url": "https://servicios.ine.es/wstempus/js/ES/DATOS_SERIE/IPC290751?nult=800",
+          "docId": "IPC290751"
+        }
+      ],
+      "fetchedAt": "2026-12-23",
+      "estado": "verificada",
+      "revisionActuarial": "revisada",
+      "respuestaActuarial": "Consulta del 23-12-2026, punto 2",
+      "notas": "Cálculo de la web (`variantesDePartida`): −3,23 %, −0,14 % y +1,70 %; con desfase, −0,62 %, +1,55 % y +4,19 %."
+    },
+    {
+      "id": "web-mitos-mt2-ipc-2013",
+      "texto": "En 2013 las pensiones de hasta 1.000 euros al mes subieron un 2 % y el resto, un 1 %. Con ese 2 %, la revalorización acumulada desde 2011 queda un 2,3 % por debajo de los precios, y un 0,4 % por encima si se cuenta el año de retraso.",
+      "ubicacion": "Página «Mitos y realidades»: afirmación 11 (revalorización e IPC: pensiones de hasta 1.000 euros)",
+      "datos": [
+        "normativa/revalorizacion-2013-tramos.json#incremento-hasta-umbral-2013",
+        "normativa/revalorizacion-2013-tramos.json#umbral-mensual-2013",
+        "parametros/revalorizacion-general.json#2013"
+      ],
+      "fuentes": [
+        {
+          "title": "Real Decreto-ley 29/2012, de 28 de diciembre, de mejora de gestión y protección social en el Sistema Especial para Empleados de Hogar y otras medidas de carácter económico y social.",
+          "publisher": "Boletín Oficial del Estado (BOE)",
+          "url": "https://www.boe.es/buscar/doc.php?id=BOE-A-2012-15764",
+          "docId": "BOE-A-2012-15764"
+        },
+        {
+          "title": "Índice de Precios de Consumo (IPC). Nacional, índice general (serie IPC290751, base 2025)",
+          "publisher": "Instituto Nacional de Estadística (INE)",
+          "url": "https://servicios.ine.es/wstempus/js/ES/DATOS_SERIE/IPC290751?nult=800",
+          "docId": "IPC290751"
+        }
+      ],
+      "fetchedAt": "2026-12-23",
+      "estado": "verificada",
+      "revisionActuarial": "revisada",
+      "respuestaActuarial": "Consulta del 23-12-2026, punto 2",
+      "notas": "Real Decreto-ley 29/2012, artículo 5.1, párrafo segundo. Cálculo de la web: −2,27 % y +0,37 %. Es la pensión que en 2013 no pasaba de 1.000 euros y después solo tuvo la subida general."
+    },
+    {
+      "id": "web-mitos-mt2-respuesta-mayores",
+      "texto": "En 2025 la tasa de riesgo de pobreza de las personas de 65 y más años es del 16,4 %, por debajo de la general (19,5 %) y de la de los menores de 18 (28,4 %). Desde los 75 años (19,4 %) es casi la general.",
+      "ubicacion": "Página «Mitos y realidades»: afirmación 8 (personas mayores: respuesta)",
+      "datos": [
+        "internacional/eurostat-pobreza-sensibilidad.json#riesgo-pobreza-60-ge65-es",
+        "internacional/eurostat-pobreza-sensibilidad.json#riesgo-pobreza-60-total-es",
+        "internacional/eurostat-pobreza-sensibilidad.json#riesgo-pobreza-60-menos18-es",
+        "internacional/eurostat-pobreza-sensibilidad.json#riesgo-pobreza-60-ge75-es"
+      ],
+      "fuentes": [
+        {
+          "title": "At-risk-of-poverty rate by poverty threshold, age and sex (ilc_li02)",
+          "publisher": "Eurostat",
+          "url": "https://ec.europa.eu/eurostat/databrowser/view/ilc_li02/default/table?lang=en"
+        }
+      ],
+      "fetchedAt": "2026-12-23",
+      "estado": "verificada",
+      "revisionActuarial": "revisada",
+      "respuestaActuarial": "Consulta del 23-12-2026, punto 3",
+      "notas": "Tasas publicadas por Eurostat con el umbral del 60 % de la mediana."
+    },
+    {
+      "id": "web-mitos-mt2-renta-mediana",
+      "texto": "La renta mediana de las personas de 65 y más años es el 105,1 % de la del conjunto en 2025 (21.409 euros al año frente a 20.367); en 2005 era el 80,4 %. Eurostat marca una ruptura de serie en 2008.",
+      "ubicacion": "Página «Mitos y realidades»: afirmación 8 (personas mayores: renta mediana)",
+      "datos": [
+        "internacional/eurostat-renta-mediana-mayores.json#renta-mediana-ge65-es",
+        "internacional/eurostat-renta-mediana-mayores.json#renta-mediana-total-es",
+        "internacional/eurostat-renta-mediana-mayores.json#renta-mediana-ge75-es"
+      ],
+      "fuentes": [
+        {
+          "title": "Mean and median income by age and sex (ilc_di03)",
+          "publisher": "Eurostat",
+          "url": "https://ec.europa.eu/eurostat/databrowser/view/ilc_di03/default/table?lang=en"
+        }
+      ],
+      "fetchedAt": "2026-12-23",
+      "estado": "verificada",
+      "revisionActuarial": "revisada",
+      "respuestaActuarial": "Consulta del 23-12-2026, punto 3",
+      "notas": "Cálculo de la web: cociente de medianas publicadas. En 2005, 8.409 entre 10.453 euros. La de 75 y más años es el 95,6 % en 2025."
+    },
+    {
+      "id": "web-mitos-mt2-sensibilidad",
+      "texto": "En 2025, la tasa de riesgo de pobreza de las personas de 65 y más años queda por debajo de la de todas las edades con los umbrales del 40, 50, 60 y 70 % de la mediana (5,5, 9,5, 16,4 y 23,6 % frente a 8,0, 12,6, 19,5 y 26,5 %), después de los gastos de vivienda (24,1 % frente a 28,7 %) y con alquiler imputado (9,3 % frente a 17,5 %).",
+      "ubicacion": "Página «Mitos y realidades»: afirmación 8 (personas mayores: sensibilidad de la tasa de pobreza)",
+      "datos": [
+        "internacional/eurostat-pobreza-sensibilidad.json#riesgo-pobreza-40-ge65-es",
+        "internacional/eurostat-pobreza-sensibilidad.json#riesgo-pobreza-40-total-es",
+        "internacional/eurostat-pobreza-sensibilidad.json#riesgo-pobreza-50-ge65-es",
+        "internacional/eurostat-pobreza-sensibilidad.json#riesgo-pobreza-50-total-es",
+        "internacional/eurostat-pobreza-sensibilidad.json#riesgo-pobreza-60-ge65-es",
+        "internacional/eurostat-pobreza-sensibilidad.json#riesgo-pobreza-60-total-es",
+        "internacional/eurostat-pobreza-sensibilidad.json#riesgo-pobreza-70-ge65-es",
+        "internacional/eurostat-pobreza-sensibilidad.json#riesgo-pobreza-70-total-es",
+        "internacional/eurostat-pobreza-sensibilidad.json#riesgo-pobreza-tras-vivienda-ge65-es",
+        "internacional/eurostat-pobreza-sensibilidad.json#riesgo-pobreza-tras-vivienda-total-es",
+        "demografia/ine-ecv-pobreza-grupos-edad.json#riesgo-pobreza-ge65-con-alquiler",
+        "demografia/ine-ecv-pobreza-grupos-edad.json#riesgo-pobreza-total-con-alquiler"
+      ],
+      "fuentes": [
+        {
+          "title": "At-risk-of-poverty rate by poverty threshold, age and sex (ilc_li02)",
+          "publisher": "Eurostat",
+          "url": "https://ec.europa.eu/eurostat/databrowser/view/ilc_li02/default/table?lang=en"
+        },
+        {
+          "title": "At-risk-of-poverty rate after deducting housing costs by age and sex (ilc_li45)",
+          "publisher": "Eurostat",
+          "url": "https://ec.europa.eu/eurostat/databrowser/view/ilc_li45/default/table?lang=en"
+        },
+        {
+          "title": "Encuesta de Condiciones de Vida: tasa de riesgo de pobreza por edad y sexo (tabla 29281)",
+          "publisher": "Instituto Nacional de Estadística (INE)",
+          "url": "https://www.ine.es/jaxiT3/Tabla.htm?t=29281"
+        }
+      ],
+      "fetchedAt": "2026-12-23",
+      "estado": "verificada",
+      "revisionActuarial": "revisada",
+      "respuestaActuarial": "Consulta del 23-12-2026, punto 3",
+      "notas": "Tasas publicadas. En los mismos seis casos, la tasa de los menores (de 18 en Eurostat; de 16 en el INE) es la más alta de las que muestra la tabla."
+    },
+    {
+      "id": "web-mitos-mt2-escalas",
+      "texto": "Con la escala OCDE modificada, la raíz cuadrada del tamaño del hogar y la renta por persona, al 60 y al 50 % de la mediana, la tasa de pobreza de las personas de 65 y más años queda por debajo de la de todas las edades. Con la raíz cuadrada y el 60 %, la de 75 y más años (22,9 %) supera la de todas las edades (19,8 %).",
+      "ubicacion": "Página «Mitos y realidades»: afirmación 8 (personas mayores: escalas de equivalencia)",
+      "datos": [
+        "demografia/ine-ecv-pobreza-escalas.json#riesgo-pobreza-ocde-modificada-60-ge65",
+        "demografia/ine-ecv-pobreza-escalas.json#riesgo-pobreza-ocde-modificada-60-ge75",
+        "demografia/ine-ecv-pobreza-escalas.json#riesgo-pobreza-ocde-modificada-60-total",
+        "demografia/ine-ecv-pobreza-escalas.json#riesgo-pobreza-ocde-modificada-50-ge65",
+        "demografia/ine-ecv-pobreza-escalas.json#riesgo-pobreza-ocde-modificada-50-ge75",
+        "demografia/ine-ecv-pobreza-escalas.json#riesgo-pobreza-ocde-modificada-50-total",
+        "demografia/ine-ecv-pobreza-escalas.json#riesgo-pobreza-raiz-60-ge65",
+        "demografia/ine-ecv-pobreza-escalas.json#riesgo-pobreza-raiz-60-ge75",
+        "demografia/ine-ecv-pobreza-escalas.json#riesgo-pobreza-raiz-60-total",
+        "demografia/ine-ecv-pobreza-escalas.json#riesgo-pobreza-raiz-50-ge65",
+        "demografia/ine-ecv-pobreza-escalas.json#riesgo-pobreza-raiz-50-ge75",
+        "demografia/ine-ecv-pobreza-escalas.json#riesgo-pobreza-raiz-50-total",
+        "demografia/ine-ecv-pobreza-escalas.json#riesgo-pobreza-por-persona-60-ge65",
+        "demografia/ine-ecv-pobreza-escalas.json#riesgo-pobreza-por-persona-60-ge75",
+        "demografia/ine-ecv-pobreza-escalas.json#riesgo-pobreza-por-persona-60-total",
+        "demografia/ine-ecv-pobreza-escalas.json#riesgo-pobreza-por-persona-50-ge65",
+        "demografia/ine-ecv-pobreza-escalas.json#riesgo-pobreza-por-persona-50-ge75",
+        "demografia/ine-ecv-pobreza-escalas.json#riesgo-pobreza-por-persona-50-total"
+      ],
+      "fuentes": [
+        {
+          "title": "Encuesta de Condiciones de Vida: microdatos de 2025",
+          "publisher": "Instituto Nacional de Estadística (INE)",
+          "url": "https://www.ine.es/dyngs/INEbase/es/operacion.htm?c=Estadistica_C&cid=1254736176807&menu=resultados&secc=1254736195153&idp=1254735976608"
+        }
+      ],
+      "fetchedAt": "2026-12-23",
+      "estado": "verificada",
+      "revisionActuarial": "revisada",
+      "respuestaActuarial": "Consulta del 23-12-2026, punto 3",
+      "notas": "Cálculo de la web con los microdatos de 2025 (scripts/etl/mt2_actuarial.py). Al 60 %: 16,4, 19,0 y 11,2 % frente a 19,5, 19,8 y 21,4 %. Al 50 %: 9,5, 12,3 y 6,7 % frente a 12,6, 13,5 y 14,7 %. Con la escala OCDE modificada reproduce las tasas de Eurostat, a una décima como mucho. Con la raíz cuadrada, la de los mayores deja de ser la más baja de los grupos de edad."
+    },
+    {
+      "id": "web-mitos-mt2-vivienda-sin-padres",
+      "texto": "Sin contar a quienes viven con sus padres, vive en vivienda propia el 88,4 % de las personas de 65 y más años y el 56,4 % de las de 30 a 44 en 2025; en 2005, el 88,7 % y el 74,3 %. Son solo dos años de la encuesta.",
+      "ubicacion": "Página «Mitos y realidades»: afirmación 8 (personas mayores: vivienda propia sin quienes viven con sus padres)",
+      "datos": [
+        "demografia/ine-ecv-vivienda-propia-sin-padres.json#vivienda-propia-sin-padres-ge65",
+        "demografia/ine-ecv-vivienda-propia-sin-padres.json#vivienda-propia-sin-padres-e30-44"
+      ],
+      "fuentes": [
+        {
+          "title": "Encuesta de Condiciones de Vida: microdatos de 2005 y 2025",
+          "publisher": "Instituto Nacional de Estadística (INE)",
+          "url": "https://www.ine.es/dyngs/INEbase/es/operacion.htm?c=Estadistica_C&cid=1254736176807&menu=resultados&secc=1254736195153&idp=1254735976608"
+        }
+      ],
+      "fetchedAt": "2026-12-23",
+      "estado": "verificada",
+      "revisionActuarial": "revisada",
+      "respuestaActuarial": "Consulta del 23-12-2026, punto 3",
+      "notas": "Cálculo de la web con los mismos microdatos que la cifra principal; cambia el denominador."
+    },
+    {
+      "id": "web-mitos-mt2-solvencia",
+      "texto": "Según Garvey, Pérez-Salamero González, Ventura-Marco y Vidal-Meliá, entre 2014 y 2018 los cotizantes por pensionista subieron de 1,98 a 2,15, pero el indicador de solvencia del sistema bajó de 0,9062 a 0,7757. Los compromisos crecieron un 6,47 % al año y los activos, un 2,41 %.",
+      "ubicacion": "Página «Mitos y realidades»: afirmación 13 (más cotizantes, sistema más sano: resultado)",
+      "datos": [
+        "sistema/garvey-balance-actuarial.json#ratio-cotizantes-pensionistas-2014",
+        "sistema/garvey-balance-actuarial.json#ratio-cotizantes-pensionistas-2015",
+        "sistema/garvey-balance-actuarial.json#ratio-cotizantes-pensionistas-2017",
+        "sistema/garvey-balance-actuarial.json#ratio-cotizantes-pensionistas-2018",
+        "sistema/garvey-balance-actuarial.json#indicador-solvencia-2014",
+        "sistema/garvey-balance-actuarial.json#indicador-solvencia-2015",
+        "sistema/garvey-balance-actuarial.json#indicador-solvencia-2017",
+        "sistema/garvey-balance-actuarial.json#indicador-solvencia-2018",
+        "sistema/garvey-balance-actuarial.json#crecimiento-compromisos",
+        "sistema/garvey-balance-actuarial.json#crecimiento-activos",
+        "sistema/garvey-balance-actuarial.json#articulo-2023"
+      ],
+      "fuentes": [
+        {
+          "title": "Garvey, A. M.; Pérez-Salamero González, J. M.; Ventura-Marco, M.; Vidal-Meliá, C. (2023): «Transforming the supplementary table on pension liabilities (Table 29) into an actuarial balance sheet», Public Money & Management 43(8), 783-792",
+          "publisher": "Public Money & Management (Taylor & Francis)",
+          "url": "https://doi.org/10.1080/09540962.2022.2144362"
+        },
+        {
+          "title": "Garvey, A. M.; Pérez-Salamero González, J. M.; Ventura-Marco, M.; Vidal-Meliá, C.: «From “Table 29” to the actuarial balance sheet: is it really that big a leap?», documento de trabajo del ICAE n.º 2105 (marzo de 2021)",
+          "publisher": "Instituto Complutense de Análisis Económico (ICAE), Universidad Complutense de Madrid",
+          "url": "https://docta.ucm.es/entities/publication/e14015d6-dcbb-42c6-8608-b1de3fe3dfaf"
+        }
+      ],
+      "fetchedAt": "2026-12-23",
+      "estado": "verificada",
+      "revisionActuarial": "revisada",
+      "respuestaActuarial": "Consulta del 23-12-2026, punto 4",
+      "notas": "Valores de las tablas 7 y A2 y del apartado de resultados del documento de trabajo de 2021 (data-raw/mt2). Del artículo de 2023 solo se ha podido leer el resumen (docs/PENDIENTE_DATOS.md)."
+    },
+    {
+      "id": "web-mitos-mt2-solvencia-hipotesis",
+      "texto": "Los autores descuentan los pagos futuros con el crecimiento medio del PIB: en 2018, un 4,14 % anual, un 2,10 % descontada la inflación. El indicador de 2018 supone que las pensiones en curso suben un 1 % al año; con un 2 %, bajaría de 0,7757 a 0,6628.",
+      "ubicacion": "Página «Mitos y realidades»: afirmación 13 (más cotizantes, sistema más sano: hipótesis)",
+      "datos": [
+        "sistema/garvey-balance-actuarial.json#descuento-nominal-2018",
+        "sistema/garvey-balance-actuarial.json#descuento-real-2018",
+        "sistema/garvey-balance-actuarial.json#tipo-de-descuento",
+        "sistema/garvey-balance-actuarial.json#solvencia-2018-revalorizacion-0-25",
+        "sistema/garvey-balance-actuarial.json#solvencia-2018-revalorizacion-0-5",
+        "sistema/garvey-balance-actuarial.json#solvencia-2018-revalorizacion-1",
+        "sistema/garvey-balance-actuarial.json#solvencia-2018-revalorizacion-2"
+      ],
+      "fuentes": [
+        {
+          "title": "Garvey, A. M.; Pérez-Salamero González, J. M.; Ventura-Marco, M.; Vidal-Meliá, C.: «From “Table 29” to the actuarial balance sheet: is it really that big a leap?», documento de trabajo del ICAE n.º 2105 (marzo de 2021)",
+          "publisher": "Instituto Complutense de Análisis Económico (ICAE), Universidad Complutense de Madrid",
+          "url": "https://docta.ucm.es/entities/publication/e14015d6-dcbb-42c6-8608-b1de3fe3dfaf"
+        }
+      ],
+      "fetchedAt": "2026-12-23",
+      "estado": "verificada",
+      "revisionActuarial": "revisada",
+      "respuestaActuarial": "Consulta del 23-12-2026, punto 4",
+      "notas": "Documento de trabajo de 2021: páginas 22, 23 y 26 del PDF y tabla 8 (fila del 4,14 %)."
+    },
+    {
+      "id": "web-mitos-mt2-afiliados-por-pensionista",
+      "texto": "Los afiliados por pensionista de la Seguridad Social, a diciembre, son 1,99 en 2014, 2,03 en 2015, 2,12 en 2017 y 2,16 en 2018, casi iguales a los cotizantes por pensionista de los autores; en 2025 son 2,31.",
+      "ubicacion": "Página «Mitos y realidades»: afirmación 13 (más cotizantes, sistema más sano: afiliados por pensionista)",
+      "datos": ["sistema/relacion-afiliados-pensiones.json#afiliados-diciembre-por-pensionista"],
+      "fuentes": [
+        {
+          "title": "Pensionistas: serie histórica de pensionistas y pensiones (hoja «Pnes y ptas»)",
+          "publisher": "Seguridad Social (Ministerio de Inclusión, Seguridad Social y Migraciones)",
+          "url": "https://www.seg-social.es/wps/portal/wss/internet/EstadisticasPresupuestosEstudios/Estadisticas/EST23/26bce586-014b-4c4e-9484-009cee21e271"
+        }
+      ],
+      "fetchedAt": "2026-12-23",
+      "estado": "verificada",
+      "revisionActuarial": "revisada",
+      "respuestaActuarial": "Consulta del 23-12-2026, punto 4",
+      "notas": "Cociente de dos series de la Seguridad Social: afiliados medios de diciembre entre pensionistas (personas)."
+    }
+  ]
+}

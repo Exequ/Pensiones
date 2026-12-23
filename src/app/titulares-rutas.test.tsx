@@ -93,7 +93,7 @@ const CIFRAS_CALCULADAS: Readonly<Record<string, (filas: readonly Fila[]) => num
   ],
   'Pensión media y salario medio, descontada la inflación': (f) => cambios(ultima(f)),
   'Revalorización acumulada y precios': (f) => cambios(ultima(f)),
-  'Revalorización aplicada menos IPC, año a año': (f) => [
+  'Revalorización general menos IPC, año a año': (f) => [
     f.length,
     f.filter((x) => (x['Menos IPC medio anual'] ?? 0) > 0).length,
   ],

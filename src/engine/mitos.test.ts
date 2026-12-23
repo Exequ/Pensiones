@@ -3,6 +3,8 @@ import {
   aniosSinDato,
   balanceRevalorizacion,
   conValorEn,
+  enDocePagas,
+  variantesDePartida,
   diferenciasEntreMedidas,
   filasRevalorizacion,
   indiceEncadenado,
@@ -121,5 +123,20 @@ describe('índices reales y revalorización acumulada (fase MT1)', () => {
     // Cada subida recoge los precios del año anterior: el conjunto coincide.
     expect(b.diferenciaConDesfase).toBeCloseTo(0, 10);
     expect(() => balanceRevalorizacion(revalorizacion, ipc, precios, 2011, 2014)).toThrow(/2014/);
+  });
+
+  it('variantesDePartida repite el balance desde cada año', () => {
+    const revalorizacion = [p(2011, 0), p(2012, 10), p(2013, 3), p(2014, 3)];
+    const ipc = [p(2011, 10), p(2012, 3), p(2013, 3)];
+    const precios = [p(2010, 100), p(2011, 110), p(2012, 113.3), p(2013, 116.699)];
+    const v = variantesDePartida(revalorizacion, ipc, precios, [2011, 2012], 2013);
+    expect(v.map((x) => x.desde)).toEqual([2011, 2012]);
+    expect(v[0]?.diferencia).toBeCloseTo((1.1 * 1.03) / 1.16699 - 1, 10);
+    expect(v[1]?.diferencia).toBeCloseTo((1.1 * 1.03) / (1.16699 / 1.1) - 1, 10);
+    expect(v[1]?.diferenciaConDesfase).toBeCloseTo(0, 10);
+  });
+
+  it('enDocePagas reparte en doce meses lo que se cobra en catorce pagas', () => {
+    expect(enDocePagas(1200)).toBeCloseTo(1400, 10);
   });
 });

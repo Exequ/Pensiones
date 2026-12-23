@@ -71,6 +71,9 @@ const revisadasT4 = new Map(
 );
 const claims = RegistroAfirmaciones.parse(leer('docs/claims.json'));
 
+/** Afirmaciones de la tanda 3 que cerró la consulta del 23-12-2026 (fase MT2). */
+const REVISADAS_23_DIC = new Map([['mito-mayores-en-pobreza', 'Consulta del 23-12-2026, punto 3']]);
+
 describe('tabla de aplicación (docs/revision-actuarial/aplicacion-tanda3.json)', () => {
   it('tiene una fila por cada número de la tanda (1 a 69; el 68 se separa en dos afirmaciones)', () => {
     const numeros = new Set(tabla.map((f) => f.n));
@@ -93,8 +96,9 @@ describe('tabla de aplicación (docs/revision-actuarial/aplicacion-tanda3.json)'
     for (const f of tabla) {
       const c = porId.get(f.id);
       expect(c, `n.º ${f.n}: ${f.id}`).toBeDefined();
-      // Las que la cuarta tanda cerró después llevan su respuesta (Tanda 4) y ninguna pregunta.
-      const t4 = revisadasT4.get(f.id);
+      // Las que cerraron después la cuarta tanda o la consulta del 23-12-2026 llevan su respuesta y ninguna
+      // pregunta.
+      const t4 = revisadasT4.get(f.id) ?? REVISADAS_23_DIC.get(f.id);
       if (t4 !== undefined) {
         expect(f.estado, `n.º ${f.n}: ${f.id}`).toBe('pendiente');
         expect(c?.revisionActuarial, `n.º ${f.n}: ${f.id}`).toBe('revisada');
@@ -120,16 +124,14 @@ describe('tabla de aplicación (docs/revision-actuarial/aplicacion-tanda3.json)'
     expect(pendientes.length).toBeLessThan(69);
     expect(pendientes.length).toBeLessThanOrEqual(70);
     // Las pendientes son las de la tabla de la tanda 3 más las afirmaciones web que siguen sin respuesta
-    // tras la consulta consolidada del 9-12-2026 (Fase RA2): pobreza (umbrales y metadatos), subsector
+    // tras la consulta consolidada del 9-12-2026 (Fase RA2): subsector
     // de los fondos de la Seguridad Social sin Clases Pasivas (B5) y mecanismos de ajuste automático
-    // de Pensions at a Glance 2021 (B19), más la afirmación del catálogo sobre más cotizantes y sistema
-    // más sano. La redacción literal de la edad de jubilación de la OCDE (B28 d) salió de la lista en
+    // de Pensions at a Glance 2021 (B19). La consulta del 23-12-2026 (fase MT2) cerró las de pobreza de los mayores y las de más
+    // cotizantes y sistema más sano. La redacción literal de la edad de jubilación de la OCDE (B28 d) salió de la lista en
     // la fase RA3, al comprobarla en el PDF de data-raw/oecd.
     const web = [
-      'web-mitos-pobreza',
       'web-def-sec-sin-clases-pasivas',
       'web-r10b-mfa-paag-2021',
-      'mito-mas-cotizantes-sistema-mas-sano',
       // Fase R13: ejemplos de M7 (confianza baja) y referencia del contraste con el tema 9.
       'web-cobrado-contraste-tema9',
       'web-cobrado-ejemplos-base-media',
@@ -139,14 +141,11 @@ describe('tabla de aplicación (docs/revision-actuarial/aplicacion-tanda3.json)'
       'param-jubilacion-compatibilidad-reglas',
       // Fase RS4: dos lecturas provisionales de la jubilación de los autónomos.
       'param-reta-jubilacion-reglas',
-      // Fase MT1: pensión media y salario medio reales, y vivienda propia por edad.
-      'web-mitos-mt1-pension-y-salario-reales',
-      'web-mitos-mt1-vivienda-propia',
     ];
     // Cuarta tanda: salen de la lista las que cerró (docs/revision-actuarial/aplicacion-tanda4.json).
     expect(pendientes.map((c) => c.id).sort()).toEqual(
       [...tabla.filter((f) => f.estado === 'pendiente').map((f) => f.id), ...web]
-        .filter((id) => !revisadasT4.has(id))
+        .filter((id) => !revisadasT4.has(id) && !REVISADAS_23_DIC.has(id))
         .sort(),
     );
     expect(revisadasT4.size).toBe(12);

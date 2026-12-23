@@ -357,7 +357,10 @@ for _f in APLICACION_T4:
         assert _f['id'] in REVISION, _f['id']
         REVISION[_f['id']] = _f['preguntaReducida']
 # Consulta del 22-12-2026 (docs/consulta-actuarial/RESPUESTA_2026-12-22.md): afirmaciones del catálogo que cierra.
-REVISADAS_C22 = {'mito-pensiones-ayudan-a-los-mas-necesitados': 'Consulta del 22-12-2026, punto 4'}
+# Consulta del 23-12-2026 (docs/consulta-actuarial/RESPUESTA_2026-12-23.md; fase MT2): cierra otras dos.
+REVISADAS_C22 = {'mito-pensiones-ayudan-a-los-mas-necesitados': 'Consulta del 22-12-2026, punto 4',
+                 'mito-mayores-en-pobreza': 'Consulta del 23-12-2026, punto 3',
+                 'mito-mas-cotizantes-sistema-mas-sano': 'Consulta del 23-12-2026, punto 4'}
 for _id in REVISADAS_C22:
     REVISION.pop(_id, None)
 # Fase RA5: preguntas que quedan tras la respuesta actuarial del 22-12-2026

@@ -23,7 +23,10 @@ export const FICHEROS_MITOS = [
   'data/parametros/pension-minima-jubilacion.json',
   'data/parametros/pnc-importe-anual.json',
   'data/normativa/revalorizacion-2011-regla.json',
+  'data/normativa/revalorizacion-2013-tramos.json',
+  'data/normativa/revalorizacion-2018-compensacion.json',
   'data/normativa/revalorizacion-2021-compensacion.json',
+  'data/parametros/revalorizacion-consolidada.json',
   'data/parametros/revalorizacion-general.json',
   'data/parametros/revalorizacion-regla.json',
   'data/sistema/esadeecpol-brecha-contributiva.json',
@@ -41,17 +44,36 @@ export const FICHEROS_POBREZA = [
 
 /**
  * Ficheros de /data de la tarjeta «Las personas mayores son el grupo de edad más perjudicado»
- * (`datos-mayores.ts`; fase MT1): pobreza por grupos de edad, pensión y salario medios y vivienda propia.
+ * (`datos-mayores.ts`; fases MT1 y MT2): renta mediana, pobreza por grupos de edad y por umbral, pensión y
+ * salario medios y vivienda propia.
  */
 export const FICHEROS_MAYORES = [
+  'data/internacional/eurostat-renta-mediana-mayores.json',
+  'data/internacional/eurostat-pobreza-sensibilidad.json',
+  'data/demografia/ine-ecv-vivienda-propia-sin-padres.json',
   'data/internacional/eurostat-pobreza-tramos-mayores.json',
   'data/demografia/ine-ecv-pobreza-grupos-edad.json',
   'data/sistema/pension-y-salario-medios.json',
   'data/demografia/ine-ecv-vivienda-propia-edad.json',
 ] as const;
 
-/** Fichero de /data de la tarjeta «más cotizantes, sistema más sano» (`datos-garvey.ts`, carga diferida; fase R11). */
-export const FICHEROS_GARVEY = ['data/sistema/garvey-balance-actuarial.json'] as const;
+/**
+ * Ficheros de /data que explican de qué depende la tasa de pobreza de los mayores (`datos-escalas.ts`,
+ * carga diferida; fase MT2): escalas de equivalencia y definición de las dos medidas.
+ */
+export const FICHEROS_ESCALAS = [
+  'data/demografia/ine-ecv-pobreza-escalas.json',
+  'data/internacional/medidas-pobreza-mayores.json',
+] as const;
+
+/**
+ * Ficheros de /data de la tarjeta «más cotizantes, sistema más sano» (`datos-garvey.ts`; fases R11 y MT2):
+ * los resultados de los autores y los afiliados por pensionista de la Seguridad Social.
+ */
+export const FICHEROS_GARVEY = [
+  'data/sistema/garvey-balance-actuarial.json',
+  'data/sistema/relacion-afiliados-pensiones.json',
+] as const;
 
 /**
  * Ficheros de /data de la tarjeta «Los jubilados de ahora cobran más de lo que cotizaron»
