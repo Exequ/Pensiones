@@ -2358,3 +2358,12 @@ encargo: se mantienen el titular y la entradilla de la portada, «dinero no coti
 - **Etiqueta «Pendiente de revisión».** Sigue a la vista con la afirmación cerrada, bajo la respuesta corta.
 - **«Más detalle».** El subtítulo de «Definiciones y límites» dice qué hay debajo: «El Fondo, en meses de gasto», «Otras medidas del déficit» y, en dos tarjetas, «Confianza del modelo».
 - **Pruebas de otras páginas.** Cinco especificaciones comunes recorrían «Mitos» con todo abierto (`plegables-rt`, `accesibilidad-r17b`, `cobrado-r13`, `descargas-5a4` y `fuentes`): ahora abren antes la afirmación. No se quita ninguna comprobación.
+
+## Fase UX8e (23-12-2026): «Otros sistemas» por temas, en pestañas (B2 de `docs/propuestas-interfaz/`)
+
+- **Alcance.** Solo la página «Otros sistemas». No cambian datos, cifras, textos ni `id` de encabezados.
+- **Cuatro pestañas** (`?pestana=edad|reposicion|organizacion`; la de entrada no se escribe): «Gasto en pensiones» (gasto, qué incluye cada medida y cotizaciones frente a gasto), «Edad de jubilación», «Tasa de reposición teórica» y «Cómo se organizan los sistemas» (estructura, fichas, cinco preguntas, ajuste automático y fondos colchón). Los nombres son los de los apartados; el primero, acortado.
+- **El selector de países, antes de las pestañas.** Es común a las cuatro (guía de la fase UX7). Consecuencia: al entrar, las pestañas quedan por debajo de la primera pantalla. Para acercarlas, el apartado del selector empieza pegado a la cabecera y, en móvil, las casillas van en dos columnas.
+- **Índice.** Cada pestaña lista sus apartados; las de un solo apartado, «Edad de jubilación» y «Tasa de reposición teórica», listan también sus subapartados, con los títulos que ya tenían.
+- **Carga diferida.** Los apartados diferidos de una pestaña se descargan al abrirla y llegar a ellos, como antes. La búsqueda del navegador encuentra su encabezado y su introducción, no sus tablas hasta que se han cargado.
+- **Pruebas.** Las especificaciones de la página abren antes la pestaña de lo que comprueban, sin quitar ninguna comprobación; `indices.test.tsx` añade la página a las que tienen índice por pestañas.
