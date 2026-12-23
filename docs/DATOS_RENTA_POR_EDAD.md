@@ -7,6 +7,7 @@ Datos preparados para una posible sección sobre poder adquisitivo por edad. **N
 - ETL: `python3 -I scripts/etl/rt8_renta_edad.py` (con `MODO=local` no descarga nada; reproduce los ficheros byte a byte, lo comprueba `scripts/rt8-renta-edad.test.ts`). Gráficos: `python3 -I scripts/etl/rt8_graficos.py`.
 - Al publicar: mover los ficheros a `data/internacional/` y `data/demografia/`, regenerar `docs/FUENTES.md` (hoy estas fuentes solo constan aquí y en `LEEME.txt`) y añadir las afirmaciones a `docs/claims.json`.
 - Publicado en la fase MT1 (23-12-2026), con descargas de RT8 y en ficheros nuevos: tasa de riesgo de pobreza por grupos de edad del INE (`data/demografia/ine-ecv-pobreza-grupos-edad.json`) y de 65 a 74 y 75 y más años de Eurostat (`data/internacional/eurostat-pobreza-tramos-mayores.json`). El resto sigue sin publicar.
+- Publicado en la fase MT2 (23-12-2026), en ficheros nuevos: renta mediana de 65 y más, 75 y más y total (`data/internacional/eurostat-renta-mediana-mayores.json`), tasas de 2025 con cuatro umbrales y tras los gastos de vivienda (`data/internacional/eurostat-pobreza-sensibilidad.json`).
 
 ## Series
 

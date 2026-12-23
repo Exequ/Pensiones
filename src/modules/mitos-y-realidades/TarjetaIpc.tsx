@@ -295,10 +295,10 @@ export function TarjetaIpc({ mito, indice, total }: TarjetaProps) {
         titulo={`Diferencia entre la revalorización acumulada y los precios hasta ${String(b.hasta)}, según el año de partida`}
         columnas={[
           { clave: 'desde', titulo: 'Desde' },
-          columnaPartida('general', 'Pensión con la subida general'),
-          columnaPartida('generalDesfase', 'La misma, con un año de retraso'),
-          columnaPartida('bajas', `Pensión de hasta ${umbral} en ${d.partidas.incremento.periodo}`),
-          columnaPartida('bajasDesfase', 'La misma, con un año de retraso'),
+          columnaPartida('general', 'General'),
+          columnaPartida('generalDesfase', 'General, con retraso'),
+          columnaPartida('bajas', `Hasta ${umbral}`),
+          columnaPartida('bajasDesfase', `Hasta ${umbral}, con retraso`),
         ]}
         filas={filasPartida}
         fuentes={[
@@ -306,7 +306,7 @@ export function TarjetaIpc({ mito, indice, total }: TarjetaProps) {
           d.partidas.incremento.dato,
           d.indicePrecios,
         ].flatMap((x) => (x === undefined ? [] : [x]))}
-        pie="Un porcentaje negativo indica que la pensión queda por debajo de los precios. «Con un año de retraso» compara cada subida con los precios del año anterior."
+        pie="Un porcentaje negativo indica que la pensión queda por debajo de los precios. «Con retraso» compara cada subida con los precios del año anterior."
       />
 
       <h3>{`Las desviaciones de ${String(primera.anio)} y ${String(segunda.anio)}`}</h3>

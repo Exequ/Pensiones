@@ -446,8 +446,18 @@ describe('cálculos que muestra la página', () => {
       </MemoryRouter>,
     );
     const [escalas, medidas] = [...container.querySelectorAll('table')];
-    expect(escalas?.querySelectorAll('tbody tr')).toHaveLength(8);
-    expect(escalas?.querySelectorAll('thead th')).toHaveLength(7);
+    expect(escalas?.querySelectorAll('tbody tr')).toHaveLength(6);
+    expect([...(escalas?.querySelectorAll('thead th') ?? [])].map((x) => x.textContent)).toEqual([
+      'Escala y umbral',
+      '0–15',
+      '16–29',
+      '30–44',
+      '45–64',
+      '65+',
+      '65–74',
+      '75+',
+      'Todas',
+    ]);
     expect(medidas?.textContent).toMatch(/60\s%.*50\s%/);
     expect(medidas?.textContent).toMatch(/65 años o más66 años o más/);
   });

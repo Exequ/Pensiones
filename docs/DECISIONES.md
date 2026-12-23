@@ -2433,3 +2433,22 @@ Propuesta H2 de `docs/propuestas-interfaz/LEEME.md`. Rama `fase/ux8b-reformas`. 
 - **Animación.** `CLAUDE.md` descarta animaciones y transiciones, y el encargo pide que no las haya con movimiento reducido: sin él, el nivel sube o baja en 0,4 s con la API de animaciones web (como el contador, fase RCG2); con movimiento reducido cambia de golpe.
 - **Dibujo nuevo.** Es un gráfico (representa un dato), como las figuras de `PeopleRatio`, no una decoración: lleva etiquetas de tipo de dato, tabla plegada y fuente. No pasa por `Chart` porque no tiene ejes ni series. La lista de dibujos de `CLAUDE.md` no se ha tocado (los hilos de página no lo editan).
 - **Prueba compartida.** `src/modules/historico/paginas.test.tsx` admite la figura `hucha-dibujo` además de gráficos y fórmulas.
+
+## Fase MT2 (23-12-2026): revalorización consolidada y tarjetas 8, 11 y 13 de «Mitos y realidades»
+
+Aplica `docs/consulta-actuarial/RESPUESTA_2026-12-23.md`. Cada cifra se ha comprobado en su fuente antes de usarla.
+
+- **Dos series de revalorización.** `revalorizacion-general` sigue dando la subida inicial, la de enero (0,25 % en 2018 y 0,9 % en 2021). `revalorizacion-consolidada` da el porcentaje que queda en la pensión (1,7 % y 2,5 %) y es la que encadenan el motor y la tarjeta 11. Los demás años coinciden.
+- **Efecto en el motor.** Solo cambia la base reguladora de quien fallece siendo ya pensionista: un 3,06 % más si su pensión es de 2017 o anterior, un 1,59 % más si es de 2018 a 2020 y nada desde 2021. No cambia ningún caso de oro ni ningún enlace ya compartido.
+- **2013 en el motor.** El 2 % de las pensiones de hasta 1.000 euros no se aplica: el motor encadena el porcentaje general y la descripción de la serie lo dice. La tarjeta 11 sí muestra esa variante.
+- **Tarjeta 11.** Se compara desde 2011, 2012 y 2014. «Casi toda viene de 2011» está vigilado por una prueba: sin ese año queda menos de una décima parte de la diferencia.
+- **Tarjeta 8, orden.** Primero la renta mediana, luego la pobreza, la sensibilidad y la vivienda; la pensión frente al salario, al final. La mediana se compara desde 2005 y el gráfico marca la ruptura de 2008.
+- **Tarjeta 8, etiqueta.** Se quita «pendiente de revisión»: con las tres escalas y los dos umbrales, la tasa de los mayores queda por debajo de la general. Con la raíz cuadrada, la de 75 y más años la supera (22,9 % frente a 19,8 %) y los mayores dejan de ser el grupo con la tasa más baja; la tarjeta dice lo primero y la tabla muestra lo segundo.
+- **Escalas.** Microdatos de la ECV de 2025, con la renta del hogar (HY020) y el umbral recalculado con cada escala. Con la OCDE modificada se reproducen las tasas de Eurostat, a una décima como mucho.
+- **Vivienda en la respuesta.** Se usa el texto del revisor. La definición (no cuenta quien vive con sus padres) y la cifra sin ellos van en el primer párrafo al abrir la tarjeta.
+- **AROPE y OCDE.** Las definiciones salen de Statistics Explained y de Pensions at a Glance 2025. No se compara AROPE entre edades.
+- **Tarjeta 13, fuentes.** El artículo de 2023 es la referencia principal, pero solo se ha podido leer su resumen: el editor y el repositorio de la Universidad de Alcalá no permiten la descarga automática. Las cifras de 2014, 2015, 2017 y 2018, el descuento y la sensibilidad salen del documento de trabajo de 2021, y la tarjeta lo dice.
+- **Tarjeta 13, lo que no se afirma.** El revisor pide decir que la revalorización no consta en el artículo. No se escribe porque no se ha podido comprobar; en su lugar se dice que el indicador supone una subida del 1 % al año y que con el 2 % sería 0,6628. Se retiran la frase «counterintuitive» y la explicación que la acompañaba, también de los datos.
+- **Tarjeta 13, etiqueta.** Se quita por indicación del revisor. El hueco del artículo sigue en `docs/PENDIENTE_DATOS.md`.
+- **Tarjeta 13, contraste.** Afiliados por pensionista de la Seguridad Social a diciembre, en vez de afiliados por pensión: 1,99, 2,03, 2,12 y 2,16 en los cuatro años, casi iguales a los de los autores.
+- **Sin tarjetas pendientes.** Ninguna lleva ya la etiqueta; el componente se mantiene, con su prueba.

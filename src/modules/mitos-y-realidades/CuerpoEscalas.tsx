@@ -8,7 +8,7 @@ import { ComoLeerlo } from '../historico/ComoLeerlo';
 import { puntosAPorcentaje } from '../historico/formatos';
 import { TablaConFuente } from './bloques';
 import { datosEscalas } from './datos-escalas';
-import { datosMayores } from './datos-mayores';
+import { datosMayores, rotuloDeGrupo } from './datos-mayores';
 import { datosMitos } from './datos-mitos';
 import {
   ESCALAS_POBREZA,
@@ -24,24 +24,22 @@ export function TablaEscalas() {
   const d = datosEscalas();
   const { renta } = datosMayores();
   const { anio } = extremos(renta.total.puntos).ultimo;
-  const clave = (escala: string, umbral: number) => `${escala}-${String(umbral)}`;
+  // Una fila por escala y umbral y una columna por edad, con su rótulo corto, para que quepan todas.
   const columnas: Columna<Fila>[] = [
-    { clave: 'grupo', titulo: 'Edad' },
-    ...ESCALAS_POBREZA.flatMap((e) =>
-      UMBRALES_ESCALAS.map((u) => ({
-        clave: clave(e.id, u),
-        titulo: `${e.nombre}, ${puntosAPorcentaje(u, 0)}`,
-        tipo: 'porcentaje' as const,
-        decimales: 1,
-      })),
-    ),
+    { clave: 'medida', titulo: 'Escala y umbral' },
+    ...d.tasas.map((t) => ({
+      clave: t.id,
+      titulo: t.id === GRUPOS_SENSIBILIDAD.todas ? 'Todas' : rotuloDeGrupo(t.grupo),
+      tipo: 'porcentaje' as const,
+      decimales: 1,
+    })),
   ];
-  const filas: Fila[] = d.tasas.map((t) => ({
-    grupo: t.grupo.charAt(0).toUpperCase() + t.grupo.slice(1),
-    ...Object.fromEntries(
-      t.columnas.map((c) => [clave(c.escala.id, c.umbral), c.valor / 100] as const),
-    ),
-  }));
+  const filas: Fila[] = ESCALAS_POBREZA.flatMap((e) =>
+    UMBRALES_ESCALAS.map((u) => ({
+      medida: `${e.nombre}, ${puntosAPorcentaje(u, 0)}`,
+      ...Object.fromEntries(d.tasas.map((t) => [t.id, d.tasa(t.id, e.id, u) / 100] as const)),
+    })),
+  );
 
   return (
     <>
@@ -57,7 +55,7 @@ export function TablaEscalas() {
         columnas={columnas}
         filas={filas}
         fuentes={d.fuenteEscalas}
-        pie="Cálculo de la web con los microdatos de la encuesta. El porcentaje de cada columna es el umbral, sobre la renta mediana."
+        pie="Cálculo de la web con los microdatos de la encuesta. Cada columna es un grupo de edad, en años; el porcentaje de cada fila es el umbral, sobre la renta mediana."
       />
       <ComoLeerlo>
         <p>
