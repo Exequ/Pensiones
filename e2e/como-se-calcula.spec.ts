@@ -114,6 +114,30 @@ test.describe('página «Cómo se calcula»', () => {
     await expect(page).toHaveURL(/#\/como-se-calcula$/);
   });
 
+  test('cada escalón abre su explicación con el teclado, también en móvil', async ({ page }) => {
+    await abrirPagina(page);
+    const escalones = page.locator('#como-jubilacion details.como-escalon');
+    await expect(escalones).toHaveCount(ESQUEMAS[0]!.pasos.length);
+    const primero = escalones.first();
+    const resumen = primero.locator(':scope > summary');
+    const texto = primero.locator(':scope > .como-escalon-texto');
+    await expect(texto).toBeHidden();
+    await resumen.focus();
+    await page.keyboard.press('Enter');
+    await expect(texto).toBeVisible();
+    await page.keyboard.press('Space');
+    await expect(texto).toBeHidden();
+    // El nombre que anuncia el lector de pantalla lleva el título y la cifra con su rótulo.
+    await expect(resumen).toContainText(ESQUEMAS[0]!.pasos[0]!.titulo);
+    await expect(resumen.locator('.como-escalon-valor').first()).not.toHaveText('');
+    expect((await resumen.boundingBox())?.height ?? 0).toBeGreaterThanOrEqual(44);
+    // Cada escalón entra más que el anterior.
+    const margenes = await escalones.evaluateAll((n) => n.map((e) => e.getBoundingClientRect().x));
+    for (let i = 1; i < margenes.length; i++)
+      expect(margenes[i]!).toBeGreaterThanOrEqual(margenes[i - 1]!);
+    expect(margenes.at(-1)!).toBeGreaterThan(margenes[0]!);
+  });
+
   test('los ejemplos se abren y se cierran con el teclado', async ({ page }) => {
     await abrirPagina(page);
     await elegirPestana(page, 'Incapacidad permanente');
@@ -177,7 +201,11 @@ test.describe('página «Cómo se calcula»', () => {
       );
       expect(desborda).toBe(false);
       const anchos = await page.evaluate(() =>
-        [...document.querySelectorAll('section.como-seccion, .como-ejemplo')].map((s) => ({
+        [
+          ...document.querySelectorAll(
+            'section.como-seccion, .como-ejemplo, .como-escalon > summary',
+          ),
+        ].map((s) => ({
           id: s.id,
           desborda: s.scrollWidth > s.clientWidth,
         })),

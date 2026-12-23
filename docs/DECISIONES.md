@@ -2324,3 +2324,13 @@ encargo: se mantienen el titular y la entradilla de la portada, «dinero no coti
 - **Rótulos en móvil.** Cada rótulo va abajo si no pasa una línea; si no, arriba; si tampoco, en una franja reservada entre los nombres de las series y el trazado. Vale para todos los anchos. De paso se corrigen las marcas del eje que se salían en los gráficos cuyos datos empiezan después de la primera categoría.
 - **Prueba de foco (`accesibilidad-ax1`).** Una tabla más alta que la ventana no cabe entera y el navegador la centra: la prueba mira la parte que queda bajo la barra. Los demás controles deben verse enteros desde arriba, como antes.
 - **Enlaces a un apartado.** Tras el desplazamiento, la página se recoloca cada vez que cambia de alto durante tres segundos, y deja de hacerlo si el lector se mueve. Antes se recolocaba una sola vez y, si los gráficos de encima llegaban después, el título se quedaba fuera de la pantalla (también pasaba antes de esta fase).
+
+## Fase UX8c (23-12-2026): escalera de pasos en «Cómo se calcula» (H3)
+
+- **Alcance.** Solo `src/modules/como-se-calcula/`, sus pruebas y tres pares de color en `scripts/lib/paleta.ts`. No cambian datos, cálculos ni el texto de las explicaciones.
+- **Un escalón por paso.** La maqueta de H3 resume la jubilación en cinco escalones; se mantienen los pasos que ya tiene cada prestación, con su título, para no fundir ni reescribir explicaciones.
+- **El escalón es el desplegable.** Abre la explicación entera del paso. Los desplegables que había dentro de cada paso («De qué depende la edad exigida»…) desaparecen: su texto está ahora en el escalón, sin un segundo clic.
+- **Cifras.** Las del primer ejemplo de cada prestación, calculadas por el motor, con el rótulo que el motor da a cada una. Un paso sin cifra en el ejemplo (actualización de bases, lagunas, modalidad, límites…) va sin ella: no se escribe ninguna explicación nueva. En orfandad, el paso de requisitos no enseña la edad porque el rótulo del motor es la condición completa, con una sigla.
+- **Texto nuevo.** Una línea sobre la escalera dice de qué ejemplo salen las cifras y que sus supuestos son ilustrativos, con la etiqueta «Cálculo de la web».
+- **Color.** Verde azulado claro para lo que se mira de la cotización, vino claro para lo que forma la pensión y vino para el resultado.
+- **Lector de pantalla.** Lista ordenada de `<details>` nativos; cada uno se anuncia con número, título, rótulo y cifra. El número es texto, porque el contador de CSS anterior no llegaba al árbol de accesibilidad.
