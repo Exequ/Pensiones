@@ -2336,4 +2336,4 @@ encargo: se mantienen el titular y la entradilla de la portada, «dinero no coti
 - **Índice.** La línea de paradas repetía las catorce afirmaciones justo encima de la lista. En esta página no se ve; queda la barra fija con el botón «Índice». Se hace en `Mitos.css`, sin tocar el componente común.
 - **Etiqueta «Pendiente de revisión».** Sigue a la vista con la afirmación cerrada, bajo la respuesta corta.
 - **«Más detalle».** El subtítulo de «Definiciones y límites» dice qué hay debajo: «El Fondo, en meses de gasto», «Otras medidas del déficit» y, en dos tarjetas, «Confianza del modelo».
-- **Pruebas de otras páginas.** Cuatro especificaciones comunes recorrían «Mitos» con todo abierto (`plegables-rt`, `accesibilidad-r17b`, `cobrado-r13` y `descargas-5a4`): ahora abren antes la afirmación. No se quita ninguna comprobación.
+- **Pruebas de otras páginas.** Cinco especificaciones comunes recorrían «Mitos» con todo abierto (`plegables-rt`, `accesibilidad-r17b`, `cobrado-r13`, `descargas-5a4` y `fuentes`): ahora abren antes la afirmación. No se quita ninguna comprobación.
