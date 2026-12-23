@@ -2,7 +2,7 @@
   "tipo": "datos",
   "id": "cuota-solidaridad-calendario",
   "title": "Cotización adicional de solidaridad: calendario de la DT 42.ª",
-  "description": "Tipo aplicable a cada tramo de retribución por encima de la base máxima, de 2025 a 2045 (DT 42.ª TRLGSS). Tramos: a (hasta el 10 % adicional de la base máxima), b (del 10 % al 50 %) y c (más del 50 %). Coincide con los tipos de 2025 y 2026 de la orden de cotización (cuota-solidaridad-tipos).",
+  "description": "Tipo aplicable a cada tramo de retribución por encima de la base máxima, de 2025 a 2045 (DT 42.ª TRLGSS). Tramos: a (hasta el 10 % adicional de la base máxima), b (del 10 % al 50 %) y c (más del 50 %). Coincide con los tipos de 2025 y 2026 de la orden de cotización.",
   "data": [
     {
       "id": "2025-tramo-a",

@@ -1,6 +1,6 @@
 import { titularPasan, titularRango } from '../../../engine/titulares';
 import { DefinitionById } from '../../../components/DefinitionById';
-import { formatearNumero } from '../../../engine/formato';
+import { formatearNumero, unirConY } from '../../../engine/formato';
 import { GraficoSeries } from '../../historico/GraficoSeries';
 import { decimal2, entero } from '../../historico/formatos';
 import { datosR14 } from './datos-r14';
@@ -25,7 +25,7 @@ export default function CuerpoSerieLarga() {
   const ca = ratio.contrasteAfiliados;
   const cp = ratio.contrastePensiones;
   const listaDiferencias = (d: typeof ca.distintos) =>
-    d.map((x) => `${x.anio} (${formatearNumero(x.diferencia, { conSigno: true })})`).join(', ');
+    unirConY(d.map((x) => `${x.anio} (${formatearNumero(x.diferencia, { conSigno: true })})`));
 
   return (
     <>
@@ -122,13 +122,13 @@ export default function CuerpoSerieLarga() {
           afiliados a último día de la Seguridad Social en{' '}
           {entero(ca.comunes - ca.distintos.length)} de {entero(ca.comunes)} años comunes
           {ca.distintos.length > 0
-            ? `; difieren en ${listaDiferencias(ca.distintos)} afiliados (Principales Series menos Seguridad Social). En esos años la serie usa el valor de la Seguridad Social, fuente primaria de la afiliación`
+            ? `. Los años que difieren, con la diferencia en afiliados (Principales Series menos Seguridad Social), son ${listaDiferencias(ca.distintos)}; en ellos la serie usa el valor de la Seguridad Social, fuente primaria de la afiliación`
             : ''}
           . Las pensiones de enero coinciden con las pensiones en vigor a uno de enero de la
           Seguridad Social en {entero(cp.comunes - cp.distintos.length)} de {entero(cp.comunes)}{' '}
           años comunes
           {cp.distintos.length > 0
-            ? `; difieren en ${listaDiferencias(cp.distintos)} pensiones`
+            ? `. Los años que difieren, con la diferencia en pensiones, son ${listaDiferencias(cp.distintos)}`
             : ''}
           .
         </p>

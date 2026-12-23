@@ -202,7 +202,7 @@ export function SeccionEdad({ seleccion }: { readonly seleccion: ReadonlySet<str
             },
             {
               concepto:
-                'Carrera ininterrumpida desde el comienzo de la vida laboral hasta la edad menor (cálculo derivado)',
+                'Carrera ininterrumpida desde el comienzo de la vida laboral hasta la edad menor (cálculo de la web)',
               valor: formatearDuracion(carreraCompleta.valor),
             },
           ]}

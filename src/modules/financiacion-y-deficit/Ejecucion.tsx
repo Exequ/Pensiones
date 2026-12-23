@@ -185,7 +185,7 @@ export function Ejecucion({ unidad }: { unidad: Unidad }) {
           comoLeerlo={
             <>
               <p>
-                Las cotizaciones sociales pasan {entero(vCot.valorDesde)} millones de euros en{' '}
+                Las cotizaciones sociales pasan de {entero(vCot.valorDesde)} millones de euros en{' '}
                 {vCot.desde} a {entero(cotUltimo?.valor ?? 0)} en {vCot.hasta} (
                 {variacionRelativa(vCot.relativa ?? 0)}). Las transferencias corrientes del Estado
                 fueron de {millonesEuros(transfUltimo?.valor ?? 0)} en {transfUltimo?.anio ?? ''}.
@@ -232,10 +232,10 @@ export function Ejecucion({ unidad }: { unidad: Unidad }) {
           comoLeerlo={
             <>
               <p>
-                El gasto en pensiones contributivas pasa {entero(vPensiones.valorDesde)} millones de
-                euros en {vPensiones.desde} a {entero(vPensiones.valorHasta)} en {vPensiones.hasta}{' '}
-                ({variacionRelativa(vPensiones.relativa ?? 0)}). El complemento a mínimos, que la
-                ejecución anota en una fila propia, fue de{' '}
+                El gasto en pensiones contributivas pasa de {entero(vPensiones.valorDesde)} millones
+                de euros en {vPensiones.desde} a {entero(vPensiones.valorHasta)} en{' '}
+                {vPensiones.hasta} ({variacionRelativa(vPensiones.relativa ?? 0)}). El complemento a
+                mínimos, que la ejecución anota en una fila propia, fue de{' '}
                 {millonesEuros(ultimoComplemento?.valor ?? 0)} en {ultimoComplemento?.anio ?? ''};
                 sumado a las pensiones, el total es de{' '}
                 {millonesEuros(conComplemento.at(-1)?.valor ?? 0)}.

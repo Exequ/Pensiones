@@ -81,7 +81,7 @@ test.describe('página «Cómo se calcula»', () => {
       await expect(s.locator('.como-parametros .linea-fuente')).toBeVisible();
       await expect(s.locator('.como-ejemplo').first()).toBeVisible();
       await expect(s.getByText(/Estado: /)).toHaveCount(0);
-      await expect(s.locator('.como-no-calcula')).toContainText('no calculadas aquí todavía');
+      await expect(s.locator('.como-no-calcula')).toContainText('que no se calculan aquí');
       await expect(s.getByRole('link', { name: /«Tipos de pensión»/ })).toBeVisible();
       await expect(s.getByRole('link', { name: /«Calcula tu pensión»/ })).toBeVisible();
     }

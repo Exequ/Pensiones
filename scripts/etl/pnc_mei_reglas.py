@@ -283,5 +283,5 @@ for d in cal:
         raise SystemExit(f'cita no encontrada: {d["id"]}')
 fusionar('parametros', 'cuota-solidaridad-calendario', cal, 'Cotización adicional de solidaridad: calendario de la DT 42.ª',
          'Tipo aplicable a cada tramo de retribución por encima de la base máxima, de 2025 a 2045 (DT 42.ª TRLGSS). Tramos: a (hasta el 10 % adicional de la base máxima), b (del 10 % al 50 %) y c (más del 50 %). '
-         'Coincide con los tipos de 2025 y 2026 de la orden de cotización (cuota-solidaridad-tipos).')
+         'Coincide con los tipos de 2025 y 2026 de la orden de cotización.')
 print('pnc-reglas:', len(pnc), '· alquiler:', len(alquiler), '· mei-reglas:', len(mei), '· solidaridad:', len(cal))

@@ -40,7 +40,7 @@ export const LIMITACIONES_SUPERVIVENCIA: readonly {
   {
     regla:
       'Pensiones concurrentes entre causantes (orfandad de padre y madre, varias viudedades), regímenes especiales, Régimen Especial de Trabajadores Autónomos (RETA) y pluriactividad',
-    motivo: 'El cálculo calcula las prestaciones de un causante del Régimen General.',
+    motivo: 'La web calcula las prestaciones de un causante del Régimen General.',
   },
   {
     regla:

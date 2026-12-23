@@ -15,7 +15,7 @@ export const TEXTOS_MODALIDAD = {
   fechaSinDatos: 'Indica tu fecha de nacimiento y la edad para ver la fecha de jubilación.',
   demandanteEtiqueta: 'Meses inscrito como demandante de empleo antes de solicitarla',
   demandanteAyuda:
-    'Si lo dejas vacío, el cálculo supone que se cumple el requisito y lo avisa en los avisos del cálculo.',
+    'Si lo dejas vacío, el cálculo supone que se cumple el requisito y lo dice en «Avisos del cálculo».',
   ceseLeyenda: 'El cese es por una de las causas que enumera la norma',
   ceseAyuda: 'Si no lo indicas, el cálculo supone que se cumple el requisito y lo avisa.',
   ceseNoIndicado: 'No indicado',

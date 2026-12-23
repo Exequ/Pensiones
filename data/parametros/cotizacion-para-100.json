@@ -2,7 +2,7 @@
   "tipo": "datos",
   "id": "cotizacion-para-100",
   "title": "Años cotizados necesarios para el 100 % de la base reguladora",
-  "description": "Periodo cotizado (en meses) con el que la escala de porcentajes de la pensión de jubilación alcanza el 100 % de la base reguladora, por año del hecho causante. Derivado aritméticamente de la escala legal (véase notes).",
+  "description": "Periodo cotizado (en meses) con el que la escala de porcentajes de la pensión de jubilación alcanza el 100 % de la base reguladora, por año del hecho causante. Derivado aritméticamente de la escala legal.",
   "data": [
     {
       "id": "2000",

@@ -422,9 +422,9 @@ function PobrezaDeLosMayores() {
         comoLeerlo={
           <>
             <p>
-              El indicador de Eurostat pasa de {puntosAPorcentaje(arope.primero.valor)} en{' '}
-              {arope.primero.anio} a {puntosAPorcentaje(arope.ultimo.valor)} en {arope.ultimo.anio};
-              el de la OCDE, de {puntosAPorcentaje(oaip.primero.valor)} en {oaip.primero.anio} a{' '}
+              El indicador de Eurostat pasa del {puntosAPorcentaje(arope.primero.valor)} en{' '}
+              {arope.primero.anio} al {puntosAPorcentaje(arope.ultimo.valor)} en {arope.ultimo.anio}
+              ; el de la OCDE, del {puntosAPorcentaje(oaip.primero.valor)} en {oaip.primero.anio} al{' '}
               {puntosAPorcentaje(oaip.ultimo.valor)} en {oaip.ultimo.anio}.
             </p>
             <p>
@@ -537,7 +537,7 @@ export function TarjetaMayores({ mito, indice, total }: TarjetaProps) {
             <p>
               En la vivienda propia no se cuenta a quien vive con sus padres. Si se le quita también
               del total, la diferencia es menor:{' '}
-              {puntosAPorcentaje(ultimo(vivienda.mayores.sinPadres))} frente a{' '}
+              {puntosAPorcentaje(ultimo(vivienda.mayores.sinPadres))} frente al{' '}
               {puntosAPorcentaje(ultimo(vivienda.adultos.sinPadres))}.
             </p>
           </>

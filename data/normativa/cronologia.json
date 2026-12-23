@@ -537,7 +537,7 @@
           "parametro": "edad-ordinaria",
           "antes": "65 años (art. 161.1.a LGSS 1994; la propia Ley 27/2011 sustituye esa letra a).",
           "despues": "67 años, o 65 años con 38 años y 6 meses cotizados (sin pagas extraordinarias).",
-          "transicion": "Disp. trans. 20ª LGSS: 2013: 65 años con 35a3m o más, si no 65a1m; 2014: 35a6m / 65a2m; 2015: 35a9m / 65a3m; 2016: 36a / 65a4m; 2017: 36a3m / 65a5m; 2018: 36a6m / 65a6m; 2019: 36a9m / 65a8m; 2020: 37a / 65a10m; 2021: 37a3m / 66a; 2022: 37a6m / 66a2m; 2023: 37a9m / 66a4m; 2024: 38a / 66a6m; 2025: 38a3m / 66a8m; 2026: 38a3m / 66a10m; desde 2027: 38a6m / 67 años.",
+          "transicion": "Disp. trans. 20ª LGSS: 2013: 65 años con 35 años y 3 meses o más, si no 65 años y 1 mes; 2014: 35 años y 6 meses / 65 años y 2 meses; 2015: 35 años y 9 meses / 65 años y 3 meses; 2016: 36 años / 65 años y 4 meses; 2017: 36 años y 3 meses / 65 años y 5 meses; 2018: 36 años y 6 meses / 65 años y 6 meses; 2019: 36 años y 9 meses / 65 años y 8 meses; 2020: 37 años / 65 años y 10 meses; 2021: 37 años y 3 meses / 66 años; 2022: 37 años y 6 meses / 66 años y 2 meses; 2023: 37 años y 9 meses / 66 años y 4 meses; 2024: 38 años / 66 años y 6 meses; 2025: 38 años y 3 meses / 66 años y 8 meses; 2026: 38 años y 3 meses / 66 años y 10 meses; desde 2027: 38 años y 6 meses / 67 años.",
           "articulos": "Artículo 4.Uno y Dos (art. 161.1.a y disp. trans. 20ª LGSS 1994)",
           "evidencia": "a) Haber cumplido 67 años de edad, o 65 años cuando se acrediten 38 años y 6 meses de cotización, sin que se tenga en cuenta la parte proporcional correspondiente a las pagas extraordinarias."
         },
@@ -568,7 +568,7 @@
         {
           "parametro": "coeficientes-reductores",
           "antes": "Anticipada involuntaria desde 61 años con 30 cotizados y reducción anual del 7,5 % al 6 % según años cotizados (art. 161 bis.2 en redacción de la Ley 40/2007).",
-          "despues": "Dos modalidades: (A) involuntaria por crisis o cierre de empresa desde 61 años con 33 cotizados; (B) voluntaria desde 63 años con 33 cotizados y pensión superior a la mínima. En ambas, reducción por trimestre de anticipación respecto de la edad legal: 1,875 % (menos de 38a6m cotizados) o 1,625 % (38a6m o más). Tras aplicar coeficientes, la pensión no puede superar el tope máximo reducido un 0,25 % por trimestre de anticipación.",
+          "despues": "Dos modalidades: (A) involuntaria por crisis o cierre de empresa desde 61 años con 33 cotizados; (B) voluntaria desde 63 años con 33 cotizados y pensión superior a la mínima. En ambas, reducción por trimestre de anticipación respecto de la edad legal: 1,875 % (menos de 38 años y 6 meses cotizados) o 1,625 % (38 años y 6 meses o más). Tras aplicar coeficientes, la pensión no puede superar el tope máximo reducido un 0,25 % por trimestre de anticipación.",
           "transicion": "Entrada en vigor 1-1-2013",
           "articulos": "Artículo 5 (art. 161 bis.2 LGSS 1994); artículo 4.Cinco (art. 163.3)",
           "evidencia": "de un coeficiente del 1,875 por 100 por trimestre para los trabajadores con menos de 38 años y 6 meses cotizados, y del 1,625 por 100 por trimestre para los trabajadores con 38 años y 6 meses cotizados o más."
@@ -1010,7 +1010,7 @@
         {
           "parametro": "cuota-solidaridad",
           "antes": null,
-          "despues": "Cotización adicional sobre la retribución que supera la base máxima, gradual y moderada.",
+          "despues": "Cotización adicional, de aplicación gradual, sobre la retribución que supera la base máxima.",
           "transicion": "Se incrementa desde 2025 hasta alcanzar en 2045 el tipo definitivo (DT 42.ª TRLGSS).",
           "articulos": "Artículo 19 bis y DT 42.ª TRLGSS",
           "evidencia": "Conforme a la disposición transitoria cuadragésima segunda, la cotización adicional de solidaridad se incrementará desde el año 2025 hasta alcanzar en 2045 el tipo definitivo."

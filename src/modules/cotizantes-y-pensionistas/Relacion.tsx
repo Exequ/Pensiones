@@ -65,9 +65,9 @@ export function Relacion() {
         <p>
           El resultado depende de tres elecciones: si el denominador cuenta pensiones o personas, si
           los afiliados son los de un mes concreto o la media del año, y en qué fecha se toma cada
-          cifra. La Seguridad Social no publica esta razón como tal en sus ficheros: son cocientes
-          calculados a partir de datos publicados. Aquí se muestran las seis definiciones
-          disponibles, con la fecha de referencia de cada serie.
+          cifra. La Seguridad Social no publica esta razón como tal: son cocientes calculados a
+          partir de datos publicados. Aquí se muestran las seis definiciones disponibles, con la
+          fecha de referencia de cada serie.
         </p>
       </Collapsible>
       <Definition termino="Razón entre afiliados y pensiones">

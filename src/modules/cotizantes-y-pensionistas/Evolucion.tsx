@@ -1,5 +1,5 @@
 import { colorDeClase, type ColorSerie } from '../../components/coloresConcepto';
-import { formatearNumero } from '../../engine/formato';
+import { formatearNumero, unirConY } from '../../engine/formato';
 import { recorrido, titularCuota, variacionEnTexto } from '../../engine/titulares';
 import { useMemo, useState } from 'react';
 import { SegmentedPills } from '../../components/SegmentedPills';
@@ -155,7 +155,7 @@ export function Evolucion() {
     CLASES_PENSION.map((c) => c as string),
   );
   const nombresClases = (claves: readonly string[]) =>
-    claves.map((c) => (ETIQUETA_CLASE[c] ?? c).toLowerCase()).join(', ');
+    unirConY(claves.map((c) => (ETIQUETA_CLASE[c] ?? c).toLowerCase()));
   const jubilacionMedia = maximo(d.pensionMediaPorClase.jubilacion.puntos);
 
   return (
@@ -234,7 +234,7 @@ export function Evolucion() {
           decimalesEje={1}
           incluirCero
           fuentes={[d.pensiones.dato, d.pensionistas.dato]}
-          nota="La serie de pensiones de la fuente difiere en decenas de unidades del fichero mensual de diciembre en algunos años (revisión posterior de la Seguridad Social); se conserva cada cifra con su origen."
+          nota="La serie de pensiones de la fuente difiere en decenas de unidades de la estadística mensual de diciembre en algunos años (revisión posterior de la Seguridad Social); se conserva cada cifra con su origen."
           comoLeerlo={
             <>
               <p>

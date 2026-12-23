@@ -31,7 +31,7 @@ export const LIMITACIONES_INCAPACIDAD: readonly {
   {
     regla:
       'Actividades penosas, regímenes especiales, Régimen Especial de Trabajadores Autónomos (RETA), pluriactividad (art. 195.5) y pensiones concurrentes',
-    motivo: 'El cálculo modela el Régimen General con una base de cotización por mes.',
+    motivo: 'El cálculo usa el Régimen General, con una base de cotización por mes.',
   },
   {
     regla: 'Trabajo de pensionistas de absoluta o gran incapacidad antes del 22/12/2024',
@@ -53,6 +53,6 @@ export const LIMITACIONES_INCAPACIDAD: readonly {
   {
     regla:
       'Integración parcial de meses con obligación de cotizar solo en parte (art. 197.4, párrafo 2.º)',
-    motivo: 'La carrera del motor tiene una base por mes completo.',
+    motivo: 'La carrera tiene una base por mes completo.',
   },
 ];

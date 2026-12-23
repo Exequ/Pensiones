@@ -239,9 +239,8 @@ export function SeccionTransferencias() {
             {ultimaCapital === undefined
               ? ''
               : `, con ${millonesEuros(ultimaCapital.valor)} en ${ultimaCapital.anio}`}
-            . La cifra de un año de la liquidación puede reaparecer revisada como comparativa en el
-            PDF siguiente; se usa la del propio ejercicio (véanse las diferencias en el registro de
-            discrepancias).
+            . La cifra de un año de la liquidación puede reaparecer revisada como comparativa en la
+            liquidación siguiente; se usa la del propio ejercicio.
           </>
         }
         comoLeerlo={
@@ -284,7 +283,7 @@ export function SeccionTransferencias() {
         decimalesEje={0}
         incluirCero
         fuentes={t.datoTrimestral}
-        nota="Cálculo de la web: diferencia entre acumulados de la ejecución del presupuesto. El primer trimestre de cada año es su propio acumulado. Los acumulados de los trimestres anteriores a un año completo proceden de la columna comparativa del fichero del año siguiente."
+        nota="Cálculo de la web: diferencia entre acumulados de la ejecución del presupuesto. El primer trimestre de cada año es su propio acumulado. Los acumulados de los trimestres anteriores a un año completo proceden de la publicación del año siguiente, que los incluye como comparación."
         comoLeerlo={
           <>
             <p>
@@ -367,8 +366,8 @@ export function SeccionTransferencias() {
           la Cuenta General del Estado, la de {anioDeId(ID.tcSaldoDeuda)} y la de{' '}
           {anioDeId(ID23.saldoDeuda)}, con un concepto de transferencias corrientes aportadas por el
           Estado que no coincide con el de la ejecución (véase la sección anterior). Las dos
-          declaraciones se muestran por separado porque cubren periodos distintos; el desglose anual
-          por finalidad figura como pendiente de datos.
+          declaraciones se muestran por separado porque cubren periodos distintos. No hay un
+          desglose anual por finalidad.
         </p>
       </Collapsible>
       <div className="hist-definiciones">
@@ -421,9 +420,9 @@ export function SeccionTransferencias() {
           </p>
         </ComoLeerlo>
         <p className="hucha-pendiente">
-          Pendiente de datos: desglose anual de las transferencias por finalidad (complementos a
-          mínimos, otras partidas), transferencias anteriores a {primero.anio} por finalidad y
-          transferencias de capital por origen.
+          Queda fuera: el desglose anual de las transferencias por finalidad (complementos a
+          mínimos, otras partidas), las anteriores a {primero.anio} por finalidad y las de capital
+          por origen.
         </p>
       </div>
     </CollapsibleSection>

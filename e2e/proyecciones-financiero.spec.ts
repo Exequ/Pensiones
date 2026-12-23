@@ -160,11 +160,11 @@ test.describe('pestañas «Gasto» y «Saldos y Fondo» (M4) de «Proyecciones»
 
   test('el escenario elegido en una pestaña se mantiene en la otra', async ({ page }) => {
     await abrirBloque(page);
-    await bloque(page).getByRole('radio', { name: 'g 2 %, IPC 2 %' }).check();
+    await bloque(page).getByRole('radio', { name: 'salarios 2 %, IPC 2 %' }).check();
     await page.getByRole('tab', { name: ENCABEZADO.saldos }).click();
     const saldos = bloque(page, 'saldos');
-    await expect(saldos.getByRole('radio', { name: 'g 2 %, IPC 2 %' })).toBeChecked();
-    await expect(saldos.locator('figure.grafico').first()).toContainText('escenario g 2 %');
+    await expect(saldos.getByRole('radio', { name: 'salarios 2 %, IPC 2 %' })).toBeChecked();
+    await expect(saldos.locator('figure.grafico').first()).toContainText('escenario salarios 2 %');
   });
 
   test('el selector de unidad del gasto cambia las curvas y señala el cambio de PIB', async ({

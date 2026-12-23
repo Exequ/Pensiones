@@ -45,6 +45,12 @@ const NOMBRE_GRADO = {
   'gran-incapacidad': 'gran incapacidad',
 } as const;
 
+/** «la incapacidad permanente absoluta»; la gran incapacidad tiene nombre propio. */
+const laIncapacidad = (grado: keyof typeof NOMBRE_GRADO): string =>
+  grado === 'gran-incapacidad'
+    ? 'la gran incapacidad'
+    : `la incapacidad permanente ${NOMBRE_GRADO[grado]}`;
+
 const NOMBRE_ORIGEN = {
   'enfermedad-comun': 'enfermedad común',
   'accidente-no-laboral': 'accidente no laboral',
@@ -117,7 +123,7 @@ function pasoBase(
   const periodo = leerPeriodoElegido(elegido);
   if (esProfesional(d.origen)) {
     parrafos.push(
-      `En el ${NOMBRE_ORIGEN[d.origen]} la base reguladora se calcula con el salario real. Este simulador no la calcula: usa la que has introducido, ${eurosMes(d.baseReguladora)}, sin comprobarla.`,
+      `${d.origen === 'enfermedad-profesional' ? 'En la' : 'En el'} ${NOMBRE_ORIGEN[d.origen]} la base reguladora se calcula con el salario real. Este simulador no la calcula: usa la que has introducido, ${eurosMes(d.baseReguladora)}, sin comprobarla.`,
     );
   } else if (d.origen === 'accidente-no-laboral' && periodo) {
     const n = ref(ctx.leerReferencia, 'br-anl-meses');
@@ -195,7 +201,7 @@ function pasoGrado(r: ResultadoOk<'incapacidad-permanente'>, pasos: readonly Pas
     );
   } else {
     parrafos.push(
-      `Para el grado ${NOMBRE_GRADO[d.grado]} corresponde el ${porc(d.porcentajeGrado)} de la base reguladora.`,
+      `En ${laIncapacidad(d.grado)} corresponde el ${porc(d.porcentajeGrado)} de la base reguladora.`,
     );
   }
   const inc = numeroDe(cual);
@@ -456,6 +462,6 @@ export function presentarIncapacidad(
     ...separarAvisoPeriodo(r.avisos),
     anioNormativa: String(r.anioNormativa),
     momentoNormativa: 'del hecho causante',
-    tituloRequisitos: `Requisitos de la incapacidad permanente (grado ${NOMBRE_GRADO[d.grado]}, ${NOMBRE_ORIGEN[d.origen]})`,
+    tituloRequisitos: `Requisitos de ${laIncapacidad(d.grado)} por ${NOMBRE_ORIGEN[d.origen]}`,
   };
 }

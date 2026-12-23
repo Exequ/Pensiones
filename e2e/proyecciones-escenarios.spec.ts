@@ -62,7 +62,12 @@ test.describe('escenarios de sensibilidad de M4 en «Proyecciones»', () => {
     const saldos = await trazos(page, 'Saldos del sistema');
     const fondo = await trazos(page, 'Valor del Fondo de Reserva');
     const vistos = new Set([base]);
-    for (const nombre of [/^g 0 %/, /^g 2 %/, /^g 1 %, IPC 1 %/, /^g 1 %, IPC 3 %/]) {
+    for (const nombre of [
+      /^salarios 0 %/,
+      /^salarios 2 %/,
+      /^salarios 1 %, IPC 1 %/,
+      /^salarios 1 %, IPC 3 %/,
+    ]) {
       await selector(page).getByRole('radio', { name: nombre }).check();
       const activo = await selector(page)
         .getByRole('radio', { name: nombre })
@@ -128,7 +133,7 @@ test.describe('escenarios de sensibilidad de M4 en «Proyecciones»', () => {
   }) => {
     await abrirBloque(page);
     await selector(page)
-      .getByRole('radio', { name: /^g 1 %, IPC 3 %/ })
+      .getByRole('radio', { name: /^salarios 1 %, IPC 3 %/ })
       .check();
     await page.waitForLoadState('networkidle');
     await abrirDesplegablesYTablas(page);
@@ -161,7 +166,7 @@ test.describe('escenarios de sensibilidad de M4 en «Proyecciones»', () => {
     test.setTimeout(120_000);
     await abrirBloque(page);
     await selector(page)
-      .getByRole('radio', { name: /^g 0 %/ })
+      .getByRole('radio', { name: /^salarios 0 %/ })
       .check();
     await abrirDesplegablesYTablas(page);
     const resultado = await new AxeBuilder({ page })

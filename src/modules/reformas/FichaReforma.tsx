@@ -123,7 +123,7 @@ export function FichaReforma({ reforma }: { readonly reforma: ReformaVista }) {
 
         <h3 id={`${id}-enlaces`}>Dónde se explica en esta web</h3>
         {reforma.enlaces.length === 0 ? (
-          <p>Ninguna de las páginas de esta web explica todavía los parámetros de esta norma.</p>
+          <p>Los parámetros de esta norma solo se muestran en esta página.</p>
         ) : (
           <ul className="ref-enlaces">
             {reforma.enlaces.map((d) => (

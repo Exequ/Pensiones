@@ -255,10 +255,9 @@ export function SeccionPrestamos() {
         <ComoLeerlo>
           <p>
             Los bloques agrupan los préstamos por su finalidad según el propio anexo. La suma de las
-            líneas de cada bloque es su subtotal y la de los subtotales, el total; las
-            comprobaciones están en el script de extracción. El total incluye el préstamo
-            desembolsado después de la fecha de la declaración, de modo que no coincide con el saldo
-            a esa fecha.
+            líneas de cada bloque es su subtotal y la de los subtotales, el total. El total incluye
+            el préstamo desembolsado después de la fecha de la declaración, de modo que no coincide
+            con el saldo a esa fecha.
           </p>
           <p>
             La tabla no dice si un préstamo se ha devuelto, prorrogado o cancelado: en el anexo solo
@@ -276,7 +275,7 @@ export function SeccionPrestamos() {
       </p>
       <Collapsible titulo="Por qué no coinciden las dos cifras" tipo="limites">
         <p>
-          Las dos cifras no coinciden y con los datos consultados no se puede conciliarlas partida a
+          Las dos cifras no coinciden y con los datos consultados no se pueden conciliar partida a
           partida.
         </p>
       </Collapsible>

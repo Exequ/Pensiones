@@ -605,7 +605,7 @@ export function calcularSupervivenciaConParametros(
     b.requisitos.push(
       req(
         'edad-orfandad',
-        'Menor de 21 años o incapacitado (menor de 25 sin trabajo o con ingresos inferiores al SMI)',
+        'Menor de 21 años o incapacitado (menor de 25 sin trabajo o con ingresos inferiores al salario mínimo interprofesional)',
         ok,
         edad,
         r('orfandad-edad-limite-meses'),
@@ -716,7 +716,7 @@ export function calcularSupervivenciaConParametros(
         ),
         req(
           'medios-subsistencia',
-          'Ingresos anuales iguales o inferiores al SMI anual',
+          'Ingresos anuales iguales o inferiores al salario mínimo interprofesional anual',
           ingresos <= (r('familiares-medios-subsistencia-smi-pct') / 100) * smi,
           ingresos,
           (r('familiares-medios-subsistencia-smi-pct') / 100) * smi,

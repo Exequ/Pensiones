@@ -4,7 +4,7 @@ import { DefinitionById } from '../../components/DefinitionById';
 import { HowToRead } from '../../components/HowToRead';
 import { SourceLine } from '../../components/SourceLine';
 import { buscarFila, DESCUENTO_POR_DEFECTO } from '../../engine/cobrado-cotizado';
-import { formatearNumero } from '../../engine/formato';
+import { formatearNumero, unirConY } from '../../engine/formato';
 import { BloqueDefiniciones } from '../historico/BloqueDefiniciones';
 import { APARTADOS } from './apartados';
 import { DEFINICIONES_COBRADO, fuentesDefinicionCobrado } from './fuentes-cobrado';
@@ -69,7 +69,7 @@ export function Lectura({ d }: { readonly d: DatosCobrado }) {
     diferencia: f.diferenciaPuntos,
     dentro: DENTRO[f.dentro],
   }));
-  const descuentos = d.tiposDescuento.map(pctDescuento).join(', ');
+  const descuentos = unirConY(d.tiposDescuento.map(pctDescuento));
   const tipoEjemplo = pctDescuento(d.tiposDescuento[DESCUENTO_POR_DEFECTO] ?? 0);
 
   return (
@@ -81,7 +81,7 @@ export function Lectura({ d }: { readonly d: DatosCobrado }) {
         <ul>
           <li>
             Los dos importes de los ejemplos son valores actuales en la fecha de jubilación, con un
-            interés real de {tipoEjemplo}. Cada cotización de los años anteriores se capitaliza con
+            interés real del {tipoEjemplo}. Cada cotización de los años anteriores se capitaliza con
             ese interés hasta los {base.edadJubilacion} años; cada pensión se descuenta con ese
             interés desde los {base.edadJubilacion} años hasta el año en que se cobra. El 0 % deja
             los euros de {d.parametro('anio-euros')} sin capitalizar ni descontar: un euro cotizado

@@ -209,7 +209,7 @@ function calcularActiva(
     articulo: tramoAutonomo ? 'art. 214.3 TRLGSS' : 'art. 214.2 TRLGSS',
     detalle:
       incremento > 0
-        ? `Escala ${escala} % más ${incremento} puntos por ${mesesEnActiva} meses ininterrumpidos en jubilación activa, con el máximo del ${parametro(reglas, 'activa-maximo-pct', F)} %.`
+        ? `La escala es del ${escala} % más ${incremento} puntos por ${mesesEnActiva} meses ininterrumpidos en jubilación activa, con un máximo del ${parametro(reglas, 'activa-maximo-pct', F)} %.`
         : `Escala por años de demora${tramoAutonomo ? ' del trabajo por cuenta propia' : ''}.`,
   });
   const pension = (base.pensionMensual * porcentaje) / 100;
@@ -421,7 +421,7 @@ export function calcularJubilacionCompatible(
   if (opciones.regimen === 'autonomos') {
     throw new NoImplementada(
       `Jubilación ${modalidad} de autónomos`,
-      'El cálculo calcula para los autónomos la jubilación ordinaria, la anticipada y la demorada.',
+      'La web calcula para los autónomos la jubilación ordinaria, la anticipada y la demorada.',
     );
   }
   return modalidad === 'activa'

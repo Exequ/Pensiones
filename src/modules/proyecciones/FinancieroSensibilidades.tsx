@@ -142,9 +142,8 @@ export function FinancieroSensibilidades({ d }: { d: DatosFinanciero }) {
           </li>
           <li>
             <strong>Procedencia.</strong> Los {s.casos.length} casos se ejecutaron el{' '}
-            <time dateTime={s.ejecutadoEl}>{s.ejecutadoEl}</time> con el código de los modelos, en
-            un entorno de ejecución automatizado. El caso base es el escenario base de la salida de
-            escenarios.
+            <time dateTime={s.ejecutadoEl}>{s.ejecutadoEl}</time> con el código de los modelos. El
+            caso base es el escenario base de la salida de escenarios.
           </li>
         </ul>
       </ComoLeerlo>

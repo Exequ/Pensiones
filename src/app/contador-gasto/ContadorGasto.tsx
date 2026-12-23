@@ -13,7 +13,7 @@ import {
   leerPeriodo,
   type Periodo,
 } from '../../engine/contador-gasto';
-import { formatearEuros, formatearNumero } from '../../engine/formato';
+import { formatearEuros, formatearNumero, unirConY } from '../../engine/formato';
 import { datosContador, type Partida } from './datos-contador';
 import { FuentesCortas } from './FuentesCortas';
 import { GraficoAcumulado } from './GraficoAcumulado';
@@ -197,7 +197,7 @@ export default function ContadorGasto() {
         />
         {provisionales.length > 0 ? (
           <p>
-            En {provisionales.map((p) => p.nombre).join(', ')}, Eurostat marca el último año como
+            En {unirConY(provisionales.map((p) => p.nombre))}, Eurostat marca el último año como
             provisional.
           </p>
         ) : null}

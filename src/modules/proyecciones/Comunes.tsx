@@ -2,6 +2,7 @@ import type { ReactNode } from 'react';
 import { Field } from '../../components/Field';
 import { InternalLink } from '../../components/InternalLink';
 import { idComoFunciona, MODELO_DE, nombreModelo, type IdPestana } from './apartados';
+import { textoDeModelo } from './textos-modelo';
 
 /**
  * Nombre del modelo que calcula las cifras de un apartado, en pequeño bajo su encabezado: lleva al
@@ -44,7 +45,7 @@ export function ListaVariables({
   return (
     <ul className="hist-estado-lista">
       {columnas.map((c) => (
-        <li key={c.id}>{c.descripcion}</li>
+        <li key={c.id}>{textoDeModelo(c.descripcion)}</li>
       ))}
     </ul>
   );

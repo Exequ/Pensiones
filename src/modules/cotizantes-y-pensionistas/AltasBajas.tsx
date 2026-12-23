@@ -5,7 +5,7 @@ import { SegmentedPills } from '../../components/SegmentedPills';
 import { SourceLine } from '../../components/SourceLine';
 import { CLASES_PENSION } from '../../engine/sistema-historico';
 import { GraficoSeries } from '../historico/GraficoSeries';
-import { decimal1, entero, ETIQUETA_CLASE } from '../historico/formatos';
+import { decimal1, deLaClase, entero, ETIQUETA_CLASE } from '../historico/formatos';
 import { datosCotizantes } from '../historico/datos-cotizantes';
 import { APARTADOS } from './apartados';
 
@@ -92,12 +92,12 @@ export function AltasBajas() {
         comoLeerlo={
           <>
             <p>
-              En {ultimoAnio} hubo {entero(altasUltimo)} altas y {entero(bajasUltimo)} bajas de esta
-              clase: la diferencia ({entero(saldoUltimo)}) es la variación del número de pensiones
-              atribuible a estos dos movimientos.
+              En {ultimoAnio} hubo {entero(altasUltimo)} altas y {entero(bajasUltimo)} bajas{' '}
+              {deLaClase(clase)}: la diferencia ({entero(saldoUltimo)}) es la variación del número
+              de pensiones atribuible a estos dos movimientos.
             </p>
             <p>
-              Una alta es una pensión nueva, no necesariamente una persona nueva (puede cobrar ya
+              Un alta es una pensión nueva, no necesariamente una persona nueva (puede cobrar ya
               otra). La fuente no desglosa la causa de las bajas, por lo que no se puede separar,
               por ejemplo, el fallecimiento de otras causas.
             </p>

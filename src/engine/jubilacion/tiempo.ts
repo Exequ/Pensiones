@@ -63,6 +63,15 @@ export function formatearMes(mes: MesAbs): string {
   return `${anioDeMes(mes)}-${String(mesDelAnio(mes)).padStart(2, '0')}`;
 }
 
+/** El mes con palabras, para los textos que lee la persona: «octubre de 2026». */
+export function mesConPalabras(mes: MesAbs): string {
+  return new Intl.DateTimeFormat('es-ES', {
+    month: 'long',
+    year: 'numeric',
+    timeZone: 'UTC',
+  }).format(new Date(Date.UTC(anioDeMes(mes), mesDelAnio(mes) - 1, 1)));
+}
+
 export function formatearFecha(fecha: Fecha): string {
   return `${fecha.anio}-${String(fecha.mes).padStart(2, '0')}-${String(fecha.dia).padStart(2, '0')}`;
 }

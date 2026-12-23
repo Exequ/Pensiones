@@ -65,14 +65,14 @@ describe('datosFinanciero(escenario)', () => {
 
   it('el rótulo del escenario sale de sus valores y el título del gráfico lo recoge', () => {
     expect(base.escenarios.map((e) => e.etiqueta)).toEqual([
-      expect.stringMatching(/^base: g 1\s%, IPC 2\s%$/),
-      expect.stringMatching(/^g 0\s%, IPC 2\s%$/),
-      expect.stringMatching(/^g 2\s%, IPC 2\s%$/),
-      expect.stringMatching(/^g 1\s%, IPC 1\s%$/),
-      expect.stringMatching(/^g 1\s%, IPC 3\s%$/),
+      expect.stringMatching(/^base: salarios 1\s%, IPC 2\s%$/),
+      expect.stringMatching(/^salarios 0\s%, IPC 2\s%$/),
+      expect.stringMatching(/^salarios 2\s%, IPC 2\s%$/),
+      expect.stringMatching(/^salarios 1\s%, IPC 1\s%$/),
+      expect.stringMatching(/^salarios 1\s%, IPC 3\s%$/),
     ]);
     expect(tituloConEscenario(datosFinanciero('ipc3'), 'Gráfico')).toMatch(
-      /^Gráfico · escenario g 1\s%, IPC 3\s%$/,
+      /^Gráfico · escenario salarios 1\s%, IPC 3\s%$/,
     );
   });
 });

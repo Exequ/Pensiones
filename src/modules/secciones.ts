@@ -63,7 +63,7 @@ export const SECCIONES = [
     fraseIndice: 'Cómo se obtiene la cuantía, paso a paso.',
     resumenMenu: 'Cómo se obtiene la cuantía: qué entra, qué reglas se aplican y en qué orden.',
     resumen:
-      'Prestación a prestación (jubilación, incapacidad permanente, viudedad y orfandad), cómo se obtiene la cuantía: qué entra, qué reglas se aplican y en qué orden, con qué parámetros y con qué lecturas dudosas, con ejemplos que calcula el motor de la web.',
+      'Prestación a prestación (jubilación, incapacidad permanente, viudedad y orfandad), cómo se obtiene la cuantía: qué entra, qué reglas se aplican y en qué orden, con qué parámetros y qué interpretaciones de la norma influyen, con ejemplos calculados por la web.',
     previsto: [
       'Una sección por prestación: quién la cobra, el esquema de cálculo por pasos con su norma, los parámetros vigentes con su fuente, ejemplos calculados paso a paso, las lecturas que influyen y lo que la web no calcula.',
       'Gráficos de la jubilación: escala de porcentajes por meses cotizados, coeficientes reductores de la jubilación anticipada y porcentaje adicional de la demora, con su tabla de datos.',

@@ -2,7 +2,7 @@
   "tipo": "datos",
   "id": "edad-ordinaria-jubilacion",
   "title": "Edad ordinaria de jubilación (general)",
-  "description": "Edad exigida para la jubilación ordinaria en el Régimen General en cada año de jubilación, en meses de edad (780 = 65 años). Desde 2013 es la edad aplicable a quien no alcanza la carrera de cotización de la serie carrera-jubilacion-65; con esa carrera, la edad es 65 años. No incluye jubilaciones anticipadas ni edades reducidas.",
+  "description": "Edad exigida para la jubilación ordinaria en el Régimen General en cada año de jubilación, en meses de edad (780 = 65 años). Desde 2013 es la edad aplicable a quien no alcanza la carrera de cotización que da derecho a jubilarse a los 65 años; con esa carrera, la edad es 65 años. No incluye jubilaciones anticipadas ni edades reducidas.",
   "data": [
     {
       "id": "2000",

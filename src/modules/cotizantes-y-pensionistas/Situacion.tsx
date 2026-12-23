@@ -9,6 +9,7 @@ import { GraficoSeries, type SerieGrafico } from '../historico/GraficoSeries';
 import {
   entero,
   ETIQUETA_CLASE,
+  deLaClase,
   etiquetaEdad,
   etiquetaTramoAfiliados,
   euros,
@@ -165,8 +166,8 @@ export function Situacion() {
         comoLeerlo={
           <>
             <p>
-              En {mesTexto} hay {entero(hombres?.numero ?? 0)} pensiones de esta clase de hombres y{' '}
-              {entero(mujeres?.numero ?? 0)} de mujeres
+              En {mesTexto} hay {entero(hombres?.numero ?? 0)} pensiones {deLaClase(clase)} de
+              hombres y {entero(mujeres?.numero ?? 0)} de mujeres
               {cuota === null
                 ? ''
                 : ` (las mujeres son el ${puntosAPorcentaje(cuota * 100)} del total de hombres y mujeres)`}
@@ -196,8 +197,9 @@ export function Situacion() {
         comoLeerlo={
           <>
             <p>
-              La pensión media de esta clase es de {euros(hombres?.pensionMedia ?? 0)} al mes en los
-              hombres y de {euros(mujeres?.pensionMedia ?? 0)} en las mujeres (todas las edades).
+              La pensión media {deLaClase(clase)} es de {euros(hombres?.pensionMedia ?? 0)} al mes
+              en los hombres y de {euros(mujeres?.pensionMedia ?? 0)} en las mujeres (todas las
+              edades).
             </p>
             <p>
               Las diferencias entre sexos y edades recogen carreras de cotización, clases y momentos

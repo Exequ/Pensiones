@@ -14,7 +14,7 @@ import { SegmentedPills } from '../../components/SegmentedPills';
 import { SourceLine } from '../../components/SourceLine';
 import { BASE_INDICE, diferenciasPorAnio, indiceDesdeBase } from '../../engine/proyecciones';
 import { CLASES_PENSION } from '../../engine/sistema-historico';
-import { entero, ETIQUETA_CLASE, etiquetaEdad, decimal1 } from '../historico/formatos';
+import { deLaClase, entero, ETIQUETA_CLASE, etiquetaEdad, decimal1 } from '../historico/formatos';
 import { ComoFunciona, ListaVariables, NombreDelModelo, SelectorAnio } from './Comunes';
 import { datosProyecciones } from './datos-proyecciones';
 import { GraficoProyeccion } from './GraficoProyeccion';
@@ -222,9 +222,9 @@ export function Pensiones() {
         comoLeerlo={
           <>
             <p>
-              En {anio}, el modelo calcula {entero(totalHombres)} pensiones de esta clase de hombres
-              y {entero(totalMujeres)} de mujeres, {entero(totalElegido)} en total. Dentro de cada
-              grupo de edad se reparten como la población proyectada por {MODELO.m1}.
+              En {anio}, el modelo calcula {entero(totalHombres)} pensiones {deLaClase(clase)} de
+              hombres y {entero(totalMujeres)} de mujeres, {entero(totalElegido)} en total. Dentro
+              de cada grupo de edad se reparten como la población proyectada por {MODELO.m1}.
             </p>
             <TextoDividido>
               No dice cuántas pensiones cobra cada persona ni cuánto: los grupos son de cinco años y

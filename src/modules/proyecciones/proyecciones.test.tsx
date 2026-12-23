@@ -47,7 +47,7 @@ describe('página «Proyecciones»', () => {
     expect(tabla?.textContent).toMatch(/(^|\D)1\s%/); // g = 0,01 del LEEME, formateado es-ES
     expect(tabla?.textContent).toMatch(/(^|\D)2\s%/); // IPC = 0,02
     expect(esc.g).toBeCloseTo(0.01, 12);
-    expect(intro?.textContent).toMatch(/Salvo la demografía/);
+    expect(intro?.textContent).toMatch(/escenario de partida de todos los modelos/);
   });
 
   it('cada gráfico lleva título, imagen con nombre, tabla, fuente con su naturaleza, nota de proyección y «Cómo leerlo»', () => {

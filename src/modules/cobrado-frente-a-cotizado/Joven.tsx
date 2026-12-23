@@ -91,7 +91,7 @@ export function Joven({ d }: { readonly d: DatosCobrado }) {
     const pen = variacion(a.pensionMensual, b.pensionMensual);
     if (cot > pen)
       explicaciones.push(
-        `la persona de ${minusculas(ETIQUETA_PERSONA[p])} cotiza ${formatearPorcentaje(cot, { decimales: 0 })} más en euros de ${d.parametro('anio-euros')} y su pensión inicial sube ${formatearPorcentaje(pen, { decimales: 0 })}${b.estadoMotor === 'maxima' ? ', porque queda limitada por la pensión máxima' : ''}`,
+        `la persona de ${minusculas(ETIQUETA_PERSONA[p])} cotiza un ${formatearPorcentaje(cot, { decimales: 0 })} más en euros de ${d.parametro('anio-euros')} y su pensión inicial sube un ${formatearPorcentaje(pen, { decimales: 0 })}${b.estadoMotor === 'maxima' ? ', porque queda limitada por la pensión máxima' : ''}`,
       );
   }
 
@@ -356,12 +356,12 @@ export function Joven({ d }: { readonly d: DatosCobrado }) {
           </li>
           <li>
             Base máxima y pensión máxima: las que fija la ley vigente ({j.localizacionBaseMaxima};{' '}
-            {j.localizacionPensionMaxima}), tal como las lee el motor de cálculo de la web.
+            {j.localizacionPensionMaxima}), tal como las aplica el cálculo de la web.
           </li>
           <li>
-            Pensión inicial: la calcula el motor de la web con las reglas vigentes y se revaloriza
-            con el IPC, de modo que es constante en euros de {d.parametro('anio-euros')}. Sin
-            complemento a mínimos y sin viudedad.
+            Pensión inicial: la calcula la web con las reglas vigentes y se revaloriza con el IPC,
+            de modo que es constante en euros de {d.parametro('anio-euros')}. Sin complemento a
+            mínimos y sin viudedad.
           </li>
           <li>
             Parte imputable a la jubilación: la del último año con dato, constante. El mecanismo de

@@ -145,11 +145,12 @@
       "nombre": "Seguridad Social",
       "editores": [
         "^Seguridad Social",
+        "^Tesorería General de la Seguridad Social",
         "\\(Seguridad Social\\)$",
         "^Instituto Nacional de la Seguridad Social",
         "^Ministerio de Inclusión, Seguridad Social y Migraciones"
       ],
-      "dominios": ["seg-social.es"]
+      "dominios": ["seg-social.es", "seg-social.gob.es"]
     },
     {
       "id": "tribunal-de-cuentas",

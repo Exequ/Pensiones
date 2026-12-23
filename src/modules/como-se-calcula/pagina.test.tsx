@@ -65,7 +65,7 @@ describe('estructura de la página', () => {
       'Quién la cobra',
       'Cómo se calcula, paso a paso',
       'Parámetros vigentes',
-      'Ejemplos calculados con el motor',
+      'Ejemplos calculados paso a paso',
       'Qué queda fuera del cálculo',
     ])
       expect(titulos, `${id}: ${t}`).toContain(t);
@@ -89,7 +89,7 @@ describe('estructura de la página', () => {
     expect(s.querySelectorAll('.como-no-calcula li').length, `${id}: no calcula`).toBeGreaterThan(
       2,
     );
-    expect(s.querySelector('.como-no-calcula')?.textContent).toMatch(/no calculadas aquí todavía/);
+    expect(s.querySelector('.como-no-calcula')?.textContent).toMatch(/que no se calculan aquí/);
     // Remite a «Tipos de pensión» y a «Calcula tu pensión» sin duplicarlos.
     const enlaces = [...s.querySelectorAll('a')].map((a) => a.getAttribute('href'));
     expect(enlaces).toContain('/tipos-de-pension');
