@@ -2391,6 +2391,15 @@ Propuesta H2 de `docs/propuestas-interfaz/LEEME.md`. Rama `fase/ux8b-reformas`. 
 - **Sin titular nuevo.** La maqueta proponía una frase con el resultado; se pidió no cambiar textos, y la frase de resultado ya está encima.
 - **Ancho.** En escritorio, calendario y tabla ocupan también la columna de notas.
 
+## Fase UX9c (23-12-2026): «Fuentes» en una tabla con filtro (H7 de `docs/propuestas-interfaz/`)
+
+- **Alcance.** Solo la página «Fuentes». No cambian datos, referencias ni el catálogo (`agruparFuentes`, `organismos.json`).
+- **Una tabla de organismos.** Una fila por organismo, con su número de fuentes; la fila se abre en el sitio y enseña sus fuentes en otra tabla (documento, páginas y última consulta). Por debajo de 720 px cada fuente se apila, con los papeles de tabla escritos para que no se pierdan.
+- **Sin columna «País o ámbito».** La maqueta la traía, pero ese dato no está en el repositorio y el encargo era no cambiar datos.
+- **Sin el índice de organismos.** Repetía las filas de la tabla, una por una, justo encima de ella. Se quita con él la barra fija; «Abrir todos los desplegables» queda junto al filtro. La página pasa a ser de las que no llevan índice (`indices.test.tsx`).
+- **Sin un encabezado por organismo.** El nombre es la cabecera de su fila (`th scope="row"`), que no admite un `<h2>` dentro: se recorren con la navegación por tablas. Se conserva el `id` de cada organismo y el enlace `?organismo=`.
+- **Filtro.** Busca cada palabra, sin distinguir mayúsculas ni acentos, en el organismo, el texto de la fuente y los nombres de las páginas. No busca en las direcciones, que no se ven. Si la coincidencia está en el nombre del organismo, su fila queda cerrada con todas sus fuentes; si está en las fuentes, se abre y enseña solo las que coinciden. No se guarda en la dirección. Lo oculto por el filtro sigue en la página.
+
 ## Fase UX9d «Metodología en dos niveles» (23-12-2026)
 
 Propuesta H8 de `docs/propuestas-interfaz/LEEME.md`. No cambian datos, cálculos ni el tono.
