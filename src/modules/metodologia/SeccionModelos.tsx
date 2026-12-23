@@ -5,6 +5,7 @@ import { DataTable } from '../../components/DataTable';
 import { formatearNumero } from '../../engine/formato';
 import { EnlaceFichero, Respaldo } from './Respaldo';
 import { TEXTOS_MODELOS } from './modelos';
+import { tituloDeModelo } from './nombres';
 import { recuentos } from './recuentos';
 import { tituloApartado } from './apartados';
 import { TextoDividido } from '../../components/TextoDividido';
@@ -28,7 +29,7 @@ export function SeccionModelos() {
         descritos en el repositorio ({modelos[0]?.modelo} a {modelos[modelos.length - 1]?.modelo}).
         La web publica las salidas de {formatearNumero(conSalidas.length)} de ellos, con su fecha de
         ejecución, su escenario y su confianza. Los demás tienen descripción y código, pero ninguna
-        salida en /data.
+        salida publicada.
       </TextoDividido>
       <p>
         «Legislación congelada» significa que se mantienen las normas vigentes y no se supone
@@ -37,7 +38,7 @@ export function SeccionModelos() {
         página describe cómo están hechos los modelos.
       </p>
       <DataTable
-        titulo="Salidas de los modelos en /data/proyecciones"
+        titulo="Salidas publicadas de los modelos de proyección"
         columnas={[
           { clave: 'modelo', titulo: 'Modelo' },
           { clave: 'ficheros', titulo: 'Ficheros', tipo: 'numero' },
@@ -46,7 +47,7 @@ export function SeccionModelos() {
           { clave: 'legislacion', titulo: 'Legislación congelada' },
         ]}
         filas={modelos.map((m) => ({
-          modelo: m.titulo,
+          modelo: tituloDeModelo(m.titulo),
           ficheros: m.ficheros,
           confianza: m.confianza ?? 'Sin metadatos',
           ejecutado: m.ejecutadoEl,
@@ -68,13 +69,13 @@ export function SeccionModelos() {
         const id = `met-modelo-${m.modelo.toLowerCase()}`;
         return (
           <article key={m.modelo} className="met-modelo" aria-labelledby={`${id}-titulo`}>
-            <h3 id={`${id}-titulo`}>{m.titulo}</h3>
+            <h3 id={`${id}-titulo`}>{tituloDeModelo(m.titulo)}</h3>
             <h4>Qué responde</h4>
             <p>{t.responde}</p>
             <p>
               {m.ficheros > 0
-                ? `Confianza de sus ficheros en /data: ${m.confianza ?? 'no uniforme'} (${formatearNumero(m.ficheros)} ficheros, ejecutado el ${m.ejecutadoEl ?? 'sin fecha'}).`
-                : 'Sin ficheros ni metadatos de confianza en /data.'}
+                ? `Confianza de sus ficheros de datos: ${m.confianza ?? 'no uniforme'} (${formatearNumero(m.ficheros)} ficheros, ejecutado el ${m.ejecutadoEl ?? 'sin fecha'}).`
+                : 'Sin ficheros de datos ni metadatos de confianza.'}
             </p>
             <Collapsible titulo="Hipótesis, fiabilidad y límites" tipo="metodo">
               <h4>Hipótesis</h4>
@@ -93,7 +94,10 @@ export function SeccionModelos() {
               </ul>
             </Collapsible>
             <p className="met-modelo-descripcion">
-              Descripción completa: <EnlaceFichero fichero={m.descripcion} />
+              <EnlaceFichero
+                fichero={m.descripcion}
+                nombre={`Descripción completa del modelo ${m.modelo}`}
+              />
             </p>
           </article>
         );

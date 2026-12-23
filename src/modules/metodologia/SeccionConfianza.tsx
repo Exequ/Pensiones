@@ -5,52 +5,39 @@ import { formatearNumero } from '../../engine/formato';
 import { definirSiglasEnOrden } from '../../engine/siglas';
 import { recuentos } from './recuentos';
 import { Respaldo } from './Respaldo';
+import { nombreDePendiente, textoPublico } from './nombres';
+import type { RecuentoPendiente } from '../../engine/metodologia';
 import { tituloApartado } from './apartados';
 import { TextoDividido } from '../../components/TextoDividido';
 
-/** Apartado «Qué significa la confianza y la revisión actuarial». */
 /** Nombre público de una ronda de revisión: sin «Consulta» ni «Tanda» (término interno). */
 function etiquetaRonda(referencia: string): string {
   return referencia.replace(/^Consulta del/, 'Revisión del').replace(/^Tanda (\d)/, 'Ronda $1');
 }
 
-/** Texto de una afirmación pendiente sin nombres de fase, de ronda ni de «revisor» (términos internos). */
-function textoPublico(texto: string): string {
-  return texto
-    .replace(/\(fases? [^;)]*;\s*/gi, '(')
-    .replace(/\s*\(fases? [^)]*\)/gi, '')
-    .replace(/\s*\(cuarta tanda\)/gi, '')
-    .replace(/según el revisor/g, 'según la revisión')
-    .replace(/\blectura provisional\b/gi, 'lectura de confianza baja o media');
-}
-
-/** Siglas que las prosas de «Metodología» anteriores a la tabla de pendientes ya escriben completas. */
+/** Siglas que las prosas de «Metodología» anteriores a las fichas de pendientes ya escriben completas. */
 const SIGLAS_DEFINIDAS_ANTES = ['BOE', 'INE', 'OCDE', 'IGAE'];
 
-/** Filas de la tabla de pendientes, con las siglas completas en su primera mención. */
-function filasConSiglas(
-  pendientes: ReadonlyArray<{
-    id: string;
-    ubicacion: string;
-    pregunta: string;
-    posteriorATanda3: boolean;
-  }>,
-) {
-  const textos = pendientes.flatMap((p) => [textoPublico(p.ubicacion), textoPublico(p.pregunta)]);
+/** Fichas de las pendientes, con título legible y las siglas completas en su primera mención. */
+function fichasDe(pendientes: ReadonlyArray<RecuentoPendiente>) {
+  const nombres = pendientes.map((p) => nombreDePendiente(p.id, p.ubicacion));
+  const textos = pendientes.flatMap((p, i) => [nombres[i]?.lugar ?? '', textoPublico(p.pregunta)]);
   const definidos = definirSiglasEnOrden(textos, SIGLAS_DEFINIDAS_ANTES);
   return pendientes.map((p, i) => ({
     id: p.id,
-    ubicacion: definidos[2 * i] as string,
+    titulo: nombres[i]?.titulo ?? '',
+    lugar: definidos[2 * i] as string,
     origen: p.posteriorATanda3 ? 'Posterior a la tercera ronda' : 'Tercera ronda',
     pregunta: definidos[2 * i + 1] as string,
   }));
 }
 
+/** Apartado «Qué significa la confianza y la revisión actuarial». */
 export function SeccionConfianza() {
   const { afirmaciones, tandas } = recuentos;
   const t3 = tandas.tanda3;
   const referenciaUnica = tandas.gruposRevisados.filter((g) => !g.referencia.startsWith('Tanda'));
-  const filasPendientes = filasConSiglas(afirmaciones.pendientes);
+  const fichas = fichasDe(afirmaciones.pendientes);
   return (
     <section
       className="seccion prosa met-seccion"
@@ -129,7 +116,7 @@ export function SeccionConfianza() {
         (con la referencia a la respuesta que la respalda), «rechazada» o «pendiente» (con la
         pregunta que falta por responder). La revisión es una opinión experta, no una fuente: una
         corrección solo se aplica si se comprueba en un documento descargado o recalculando desde
-        /data.
+        los datos.
       </TextoDividido>
       <DataTable
         titulo="Afirmaciones registradas por estado de revisión actuarial"
@@ -202,16 +189,16 @@ export function SeccionConfianza() {
         Se listan todas, una a una y con su pregunta; las pruebas automáticas fijan un tope de
         pendientes y no admiten agruparlas.
       </p>
-      <DataTable
-        titulo="Afirmaciones con revisión actuarial pendiente"
-        columnas={[
-          { clave: 'id', titulo: 'Afirmación' },
-          { clave: 'ubicacion', titulo: 'Dónde aparece' },
-          { clave: 'origen', titulo: 'Origen' },
-          { clave: 'pregunta', titulo: 'Pregunta pendiente' },
-        ]}
-        filas={filasPendientes}
-      />
+      <ul className="met-fichas" aria-label="Afirmaciones con revisión actuarial pendiente">
+        {fichas.map((f) => (
+          <li key={f.id} id={`met-pendiente-${f.id}`} className="met-ficha">
+            <p className="met-ficha-estado">Pendiente de revisión · {f.lugar}</p>
+            <h4>{f.titulo}</h4>
+            <p className="met-ficha-pregunta">{f.pregunta}</p>
+            <p className="met-ficha-origen">{f.origen}</p>
+          </li>
+        ))}
+      </ul>
       <p className="texto-interfaz">
         <Link to="/como-se-calcula">Cómo se calcula</Link> muestra las interpretaciones de la norma
         que influyen en cada prestación.

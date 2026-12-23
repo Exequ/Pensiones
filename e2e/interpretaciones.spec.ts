@@ -71,7 +71,7 @@ test.describe('Cajas «Interpretación»', () => {
     page,
   }) => {
     const registro = vigilar(page);
-    await page.goto(url('/metodologia'));
+    await page.goto(url('/metodologia?pestana=especialistas'));
     await esperarPagina(page);
     const seccion = page.locator('#met-interpretaciones');
     await expect(seccion.getByRole('heading', { level: 2 })).toHaveText(
