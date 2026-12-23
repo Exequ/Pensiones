@@ -2379,3 +2379,13 @@ Propuesta H2 de `docs/propuestas-interfaz/LEEME.md`. Rama `fase/ux8b-reformas`. 
 - **Índice.** Cada pestaña lista sus apartados; las de un solo apartado, «Edad de jubilación» y «Tasa de reposición teórica», listan también sus subapartados, con los títulos que ya tenían.
 - **Carga diferida.** Los apartados diferidos de una pestaña se descargan al abrirla y llegar a ellos, como antes. La búsqueda del navegador encuentra su encabezado y su introducción, no sus tablas hasta que se han cargado.
 - **Pruebas.** Las especificaciones de la página abren antes la pestaña de lo que comprueban, sin quitar ninguna comprobación; `indices.test.tsx` añade la página a las que tienen índice por pestañas.
+
+## Fase UX9a (23-12-2026): «Tipos de pensión», fichas que se comparan (H4 de `docs/propuestas-interfaz/`)
+
+- **Alcance.** Solo el apartado «Cuántas pensiones hay de cada tipo» de «Tipos de pensión». No cambian datos, cálculos, `id`, enlaces ni el texto que ya había. Las fichas detalladas de debajo siguen igual.
+- **Qué mide el tamaño.** El número de pensiones en vigor, no el gasto: es un dato publicado y el gasto por prestación habría que calcularlo. Las contributivas, a primero de diciembre del último año publicado; las no contributivas, en la nómina del último mes. Las dos fechas salen de `/data` y van escritas bajo el título, con la etiqueta «Dato observado».
+- **Cuadrados, no círculos.** La maqueta usa círculos; la identidad no tiene formas redondeadas y la fase UX5 descartó los círculos. El área de cada cuadrado es proporcional al número y todos se apoyan en la misma línea, así que también se comparan sus lados. Sin figuras de personas, que solo van en la portada.
+- **Móvil.** Una ficha por fila, con el cuadrado a la izquierda: las siete caben en una pantalla. Desde 720 px, cuatro por fila.
+- **Texto nuevo.** La línea que dice qué mide el cuadrado, «de media al mes» junto a cada pensión media y el nombre del desplegable de la tabla.
+- **La tabla, plegada.** Conserva todas sus columnas, incluida la fecha de cada recuento. Su aviso (no son personas ni pensiones nuevas) queda a la vista bajo las fichas.
+- **Enlaces.** Cada ficha comparable lleva a la ficha detallada de su prestación sin cambiar la dirección, como el índice de la página.

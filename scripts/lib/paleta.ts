@@ -291,6 +291,12 @@ export const PARES: readonly ParContraste[] = [
     donde: 'Anillo de foco en el pie, símbolo sobre oscuro',
   },
   {
+    primerPlano: '--color-pensiones',
+    fondo: '--color-fondo-suave',
+    uso: 'grafico',
+    donde: 'Tipos de pensión: cuadrado de cada ficha',
+  },
+  {
     primerPlano: '--color-resaltado',
     fondo: '--color-resto',
     uso: 'grafico',

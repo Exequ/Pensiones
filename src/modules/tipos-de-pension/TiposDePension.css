@@ -61,3 +61,115 @@
   min-height: var(--objetivo-tactil);
   padding-block: var(--espacio-2);
 }
+
+/* Fase UX9a: una ficha por prestación, con un cuadrado de área proporcional a sus pensiones. */
+.tipos-comparacion {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--espacio-4);
+  margin-inline: 0;
+}
+
+.tipos-comparacion figcaption {
+  display: grid;
+  gap: var(--espacio-2);
+  justify-items: start;
+  font-family: var(--fuente-texto);
+}
+
+.tipos-comparacion-titulo {
+  font-family: var(--fuente-titulares);
+  font-size: var(--texto-destacado);
+  font-weight: var(--peso-semi);
+  color: var(--color-principal);
+}
+
+.tipos-comparacion-medida {
+  font-size: var(--texto-etiqueta);
+  line-height: var(--interlineado-etiqueta);
+  color: var(--color-tinta-2);
+}
+
+.prosa .tipos-tarjetas {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--espacio-4);
+  padding: 0;
+  list-style: none;
+}
+
+.prosa .tipos-tarjetas li {
+  display: grid;
+  margin: 0;
+}
+
+/* En móvil, una ficha por fila: los cuadrados quedan en columna y las siete se ven juntas. */
+.tipos-tarjeta {
+  display: grid;
+  grid-template-columns: 6rem minmax(0, 1fr);
+  grid-template-rows: repeat(3, auto) 1fr;
+  column-gap: var(--espacio-4);
+  font-family: var(--fuente-texto);
+  font-size: var(--texto-etiqueta);
+  line-height: var(--interlineado-etiqueta);
+  color: var(--color-tinta);
+  text-decoration: none;
+}
+
+.tipos-tarjeta-dibujo {
+  grid-row: 1 / -1;
+  width: 100%;
+  height: auto;
+  background: var(--color-fondo-suave);
+}
+
+.tipos-tarjeta-dibujo rect {
+  fill: var(--color-pensiones);
+}
+
+.tipos-tarjeta-nombre {
+  font-family: var(--fuente-titulares);
+  font-size: var(--texto-destacado);
+  font-weight: var(--peso-semi);
+  line-height: 1.25;
+  color: var(--color-enlace);
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+}
+
+.tipos-tarjeta:hover .tipos-tarjeta-nombre {
+  color: var(--color-enlace-oscuro);
+  text-decoration-thickness: 2px;
+}
+
+.tipos-tarjeta-modalidad {
+  color: var(--color-apagado);
+}
+
+.tipos-tarjeta-media strong {
+  font-family: var(--fuente-titulares);
+  font-size: var(--texto-destacado);
+  font-variant-numeric: lining-nums tabular-nums;
+}
+
+@media (width >= 720px) {
+  .prosa .tipos-tarjetas {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    row-gap: var(--espacio-5);
+  }
+
+  .tipos-tarjeta {
+    display: flex;
+    flex-direction: column;
+    gap: var(--espacio-1);
+  }
+
+  .tipos-tarjeta-dibujo {
+    margin-bottom: var(--espacio-2);
+  }
+
+  .tipos-tarjeta-media strong {
+    display: block;
+    font-size: var(--texto-cifra);
+  }
+}
