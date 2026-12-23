@@ -10,6 +10,7 @@ import { extremos } from '../../engine/series-historicas';
 import { ComoLeerlo } from '../historico/ComoLeerlo';
 import { GraficoSeries } from '../historico/GraficoSeries';
 import { puntosAPorcentaje } from '../historico/formatos';
+import { datosMayores } from './datos-mayores';
 import { datosPobreza, fuentesDefinicionPobreza } from './datos-pobreza';
 
 export default function CuerpoPobreza() {
@@ -20,6 +21,7 @@ export default function CuerpoPobreza() {
   const mayoresIne = extremos(ine.mayores.puntos);
   const totalIne = extremos(ine.total.puntos);
   const conAlquiler = extremos(ine.mayoresConAlquiler.puntos);
+  const todosConAlquiler = extremos(datosMayores().pobreza.totalConAlquiler.puntos).ultimo;
 
   return (
     <>
@@ -176,9 +178,8 @@ export default function CuerpoPobreza() {
         comoLeerlo={
           <p>
             Con el alquiler imputado en la renta, la tasa de las personas mayores es de{' '}
-            {puntosAPorcentaje(conAlquiler.ultimo.valor)} en {conAlquiler.ultimo.anio}. El INE no
-            publica en la tabla consultada la misma medida para todas las edades, de modo que aquí
-            no hay referencia con el mismo umbral.
+            {puntosAPorcentaje(conAlquiler.ultimo.valor)} en {conAlquiler.ultimo.anio}; la de todas
+            las edades, con la misma medida, es de {puntosAPorcentaje(todosConAlquiler.valor)}.
           </p>
         }
       />

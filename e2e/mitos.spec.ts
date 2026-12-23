@@ -194,13 +194,26 @@ test.describe('página «Mitos y realidades»', () => {
     await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
   });
 
-  test('la tarjeta del IPC da la diferencia año a año, sin acumulado', async ({ page }) => {
+  test('la tarjeta del IPC da la diferencia año a año y el acumulado desde 2011', async ({
+    page,
+  }) => {
     await abrirPagina(page);
     await abrirAfirmacion(page, 'pensiones-siempre-con-el-ipc');
     const tarjeta = page.locator('#pensiones-siempre-con-el-ipc');
-    await expect(tarjeta).toContainText('no el acumulado');
-    await expect(tarjeta.locator('figure.grafico')).toHaveCount(1);
-    await expect(tarjeta.locator('table').first()).toBeVisible();
+    await expect(tarjeta).toContainText('pero en el conjunto queda por debajo');
+    await expect(tarjeta.locator('figure.grafico')).toHaveCount(2);
+    for (const nombre of [/desviación del IPC/, /variación del IPC, año a año/])
+      await expect(tarjeta.getByRole('table', { name: nombre })).toBeVisible();
+  });
+
+  test('la tarjeta de las personas mayores abre con sus tres comparaciones', async ({ page }) => {
+    await abrirPagina(page);
+    await abrirAfirmacion(page, 'mayores-en-pobreza');
+    const titulos = page.locator('#mayores-en-pobreza figure.grafico .grafico-titulo');
+    await expect(titulos.nth(0)).toContainText('riesgo de pobreza por grupos de edad');
+    await expect(titulos.nth(1)).toContainText('Pensión media y salario medio');
+    await expect(titulos.nth(2)).toContainText('vivienda propia');
+    await expect(page.locator('#mayores-en-pobreza')).toContainText('@jongonzlz');
   });
 
   test('la tarjeta de «cobran más de lo cotizado» da la tabla de M7, sin gráficos', async ({

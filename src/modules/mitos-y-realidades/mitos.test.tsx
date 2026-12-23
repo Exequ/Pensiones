@@ -14,6 +14,7 @@ import { catalogo, datosMitos } from './datos-mitos';
 import { datosJubilados } from './datos-jubilados';
 import { formatearNumero, formatearPorcentaje } from '../../engine/formato';
 import CuerpoPobreza from './CuerpoPobreza';
+import { datosMayores } from './datos-mayores';
 import CuerpoSolvencia from './CuerpoSolvencia';
 import MitosYRealidades from './Pagina';
 import { mitoPendienteDeRevision } from './revision';
@@ -255,24 +256,98 @@ describe('cuerpos diferidos (fase R11)', () => {
 });
 
 describe('cálculos que muestra la página', () => {
-  it('las filas de revalorización coinciden con /data y declaran los huecos que haya (ninguno desde la fase RC3)', () => {
+  it('la revalorización se compara con el IPC desde la suspensión de 2011, sin huecos y con la desviación de 2021 compensada', () => {
     const d = datosMitos().ipc;
-    expect(d.aniosSinRevalorizacion).toEqual([]);
-    expect(d.filas.find((f) => f.anio === 2012)?.revalorizacion).toBe(1);
-    for (const [desde, hasta] of d.aniosSinRevalorizacion) {
-      for (let a = desde; a <= hasta; a++) {
-        const fila = d.filas.find((f) => f.anio === a);
-        expect(fila?.revalorizacion, `revalorización ${a}`).toBeNull();
-        expect(fila?.diferenciaMedia, `diferencia ${a}`).toBeNull();
-      }
-    }
+    expect(d.filas.map((f) => f.anio)).toEqual(Array.from({ length: 15 }, (_, i) => 2011 + i));
+    expect(d.filas.every((f) => f.diferenciaMedia !== null)).toBe(true);
+    const de = (anio: number) => d.filas.find((f) => f.anio === anio)?.revalorizacion;
+    expect([de(2011), de(2012), de(2021), de(2022)]).toEqual([0, 1, 2.5, 2.5]);
+    expect(d.desviacion.inicial.value).toBe(0.9);
+    // La cifra del real decreto es la inicial más la diferencia que se abonó.
+    expect(Number(d.desviacion.inicial.value) + Number(d.desviacion.diferencia.valor)).toBeCloseTo(
+      Number(d.desviacion.compensado.valor),
+      10,
+    );
   });
 
-  it('la tarjeta del IPC no publica ningún acumulado', () => {
-    const { container } = pintar();
-    const t = container.querySelector('#pensiones-siempre-con-el-ipc');
-    expect(t?.textContent).toMatch(/no el acumulado/);
-    expect(t?.textContent).not.toMatch(/acumulado de \w+ por ciento/);
+  it('la tarjeta del IPC: ocho de quince años por encima y, en el conjunto, por debajo (fase MT1)', () => {
+    const { balance: b } = datosMitos().ipc;
+    expect(b.encima).toEqual([2014, 2015, 2016, 2019, 2020, 2023, 2024, 2025]);
+    expect(b.debajo).toEqual([2011, 2012, 2013, 2017, 2018, 2021, 2022]);
+    expect(b.iguales).toEqual([]);
+    expect(b.revalorizacion.at(-1)?.valor).toBeCloseTo(128.8, 1);
+    expect(b.precios.at(-1)?.valor).toBeCloseTo(135.0, 1);
+    expect(b.diferencia).toBeCloseTo(-0.046, 3);
+    expect(b.diferenciaConDesfase).toBeCloseTo(-0.02, 3);
+
+    const t = pintar().container.querySelector('#pensiones-siempre-con-el-ipc');
+    expect(t?.querySelector('.mito-respuesta')?.textContent).toMatch(
+      /^No siempre: supera al IPC medio en 8 de los 15 años desde 2011, pero en el conjunto queda por debajo\./,
+    );
+    const titulares = [...(t?.querySelectorAll('.grafico-titular') ?? [])].map(
+      (x) => x.textContent,
+    );
+    expect(titulares).toEqual([
+      'Desde 2011, la revalorización supera al IPC medio en 8 de los 15 años, pero en el conjunto queda por debajo',
+      'Entre 2010 y 2025, los precios suben un 35,0 % y la revalorización acumulada, un 28,8 %',
+    ]);
+    // Nada anterior a 2011 en las tablas, salvo el año base del índice.
+    const anios = [...(t?.querySelectorAll('tbody th') ?? [])]
+      .map((x) => x.textContent)
+      .filter((x) => /^\d{4}$/.test(x))
+      .map(Number);
+    expect(Math.min(...anios)).toBe(2010);
+    expect(t?.textContent).not.toMatch(/Antes de 2011/);
+  });
+
+  it('las personas mayores: las tres comparaciones y lo que la tarjeta ya decía (fase MT1)', () => {
+    const { pobreza, reales, vivienda } = datosMayores();
+    // Las frases escritas de la tarjeta solo valen si los datos las cumplen.
+    expect(Math.min(...pobreza.enElUltimo)).toBe(pobreza.mayores.sinAlquiler.puntos.at(-1)?.valor);
+    const segundos = pobreza.grupos.at(-2)!;
+    for (const p of pobreza.mayores.sinAlquiler.puntos) {
+      if (pobreza.aniosMasBaja.includes(p.anio)) continue;
+      const otros = pobreza.grupos.map(
+        (g) => g.sinAlquiler.puntos.find((x) => x.anio === p.anio)!.valor,
+      );
+      expect(segundos.sinAlquiler.puntos.find((x) => x.anio === p.anio)?.valor).toBe(
+        Math.min(...otros),
+      );
+    }
+    expect(pobreza.aniosMasBaja).toHaveLength(11);
+    expect(reales.indicePension.at(-1)?.valor).toBeCloseTo(156.6, 1);
+    expect(reales.indiceSalario.at(-1)?.valor).toBeCloseTo(99.5, 1);
+    for (const p of reales.pension.puntos) {
+      // «El salario medio sigue siendo mayor que la pensión media», también en cómputo anual.
+      const salario = reales.salario.puntos.find((x) => x.anio === p.anio)!.valor;
+      expect(salario * 12).toBeGreaterThan(p.valor * 14);
+      const de = (s: typeof reales.altas) => s.puntos.find((x) => x.anio === p.anio)!.valor;
+      expect(de(reales.altas)).toBeGreaterThan(de(reales.bajas));
+    }
+    expect(vivienda.grupos.map((g) => g.propia.puntos.map((p) => p.valor))).toEqual([
+      [14.61, 4.97],
+      [61.93, 44.85],
+      [80.3, 70.04],
+      [88.16, 87.56],
+    ]);
+
+    const t = pintar().container.querySelector('#mayores-en-pobreza');
+    expect(t?.querySelector('.mito-boton')?.textContent).toBe(
+      '«Las personas mayores son el grupo de edad más perjudicado.»',
+    );
+    const titulos = [...(t?.querySelectorAll('.grafico-titulo') ?? [])].map((x) => x.textContent);
+    expect(titulos.slice(0, 3)).toEqual([
+      'Tasa de riesgo de pobreza por grupos de edad en España',
+      'Pensión media y salario medio, descontada la inflación (2000 = cien)',
+      'Personas que residen en vivienda propia sin convivir con sus padres, por edad',
+    ]);
+    const texto = t?.textContent ?? '';
+    expect(texto).toContain(
+      'La idea de comparar pensiones, salarios y vivienda procede de gráficos de @jongonzlz.',
+    );
+    expect(texto).toMatch(/Una parte, no la mayoría\. Según Eurostat/);
+    expect(texto).toMatch(/Compara crecimientos, no niveles/);
+    expect(texto).not.toMatch(/capacidad adquisitiva|poder adquisitivo/);
   });
 
   it('la tarjeta del IPC resume la regla de 2011 de los BOE: suspensión, porcentaje de las excluidas y huecos que quedan (Fase 5-A4)', () => {
@@ -297,9 +372,8 @@ describe('cálculos que muestra la página', () => {
     // el año de la regla se registra como incremento nulo (consulta del 9-12-2026, B40) y el
     // siguiente es el 1 % del RDL 20/2011 (fase RC3): la serie ya no tiene años sin norma
     const texto = t?.textContent ?? '';
-    expect(texto).toMatch(/se registra como un incremento nulo/);
+    expect(texto).toMatch(/se cuenta como un incremento nulo/);
     expect(texto).not.toMatch(/no tiene porcentaje general/);
-    expect(texto).toMatch(/no el acumulado/);
     // la serie general registra el año de la regla como incremento nulo, con sus excepciones
     expect(datosMitos().ipc.filas.find((f) => f.anio === r.anio)?.revalorizacion).toBe(0);
   });

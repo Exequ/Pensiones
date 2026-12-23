@@ -1,0 +1,412 @@
+{
+  "tipo": "datos",
+  "id": "eurostat-pobreza-tramos-mayores",
+  "title": "Tasa de riesgo de pobreza de 65 a 74 años y de 75 y más años en España (Eurostat, EU-SILC)",
+  "description": "Tasa de riesgo de pobreza de Eurostat (ilc_li02, umbral del 60 % de la mediana) en España para los dos tramos de edad en que divide a las personas de 65 o más años, y para todas las edades. Generado por scripts/etl/mt1_mitos.py.",
+  "series": [
+    {
+      "id": "riesgo-pobreza-e65-74-es",
+      "title": "Tasa de riesgo de pobreza, de 65 a 74 años, España",
+      "unit": "% de la población de esa edad",
+      "source": {
+        "title": "At-risk-of-poverty rate by poverty threshold, age and sex (ilc_li02)",
+        "publisher": "Eurostat",
+        "url": "https://ec.europa.eu/eurostat/databrowser/view/ilc_li02/default/table?lang=en"
+      },
+      "fetchedAt": "2026-12-22",
+      "confidence": "alta",
+      "naturaleza": "observado",
+      "notes": "Umbral: 60 % de la mediana nacional de la renta disponible equivalente del mismo año (dataset ilc_li02, filtro «Below 60%», «Median equivalised income»). El umbral cambia cada año y es propio de cada país; no incluye alquiler imputado. La renta es la del año anterior a la encuesta. Descargado el 2026-12-22 de https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/ilc_li02?format=JSON&lang=EN&geo=ES&geo=EU27_2020&sex=T&unit=PC&statinfo=MED_EI&rskpovth=B_60&age=TOTAL&age=Y_LT18&age=Y16-29&age=Y18-24&age=Y25-49&age=Y50-64&age=Y18-64&age=Y_GE65&age=Y65-74&age=Y_GE75 (copia en data-raw/rt8/eurostat-ilc_li02.json, SHA-256 5c3d48ab36810e15cb70f862839604bdb6e033abe70d9384efc96cdd5e01c432).",
+      "points": [
+        {
+          "period": "1995",
+          "value": 15.0
+        },
+        {
+          "period": "1996",
+          "value": 15.0
+        },
+        {
+          "period": "1997",
+          "value": 16.0
+        },
+        {
+          "period": "1998",
+          "value": 15.0
+        },
+        {
+          "period": "1999",
+          "value": 16.0
+        },
+        {
+          "period": "2000",
+          "value": 18.0
+        },
+        {
+          "period": "2001",
+          "value": 20.0
+        },
+        {
+          "period": "2004",
+          "value": 26.6,
+          "notes": "Ruptura de la serie en este año (marca «b» de Eurostat)."
+        },
+        {
+          "period": "2005",
+          "value": 26.0
+        },
+        {
+          "period": "2006",
+          "value": 26.6
+        },
+        {
+          "period": "2007",
+          "value": 23.1
+        },
+        {
+          "period": "2008",
+          "value": 22.0
+        },
+        {
+          "period": "2009",
+          "value": 20.8
+        },
+        {
+          "period": "2010",
+          "value": 18.7
+        },
+        {
+          "period": "2011",
+          "value": 17.1
+        },
+        {
+          "period": "2012",
+          "value": 13.6
+        },
+        {
+          "period": "2013",
+          "value": 12.1
+        },
+        {
+          "period": "2014",
+          "value": 10.4
+        },
+        {
+          "period": "2015",
+          "value": 11.9
+        },
+        {
+          "period": "2016",
+          "value": 11.4
+        },
+        {
+          "period": "2017",
+          "value": 13.9
+        },
+        {
+          "period": "2018",
+          "value": 13.9
+        },
+        {
+          "period": "2019",
+          "value": 12.6
+        },
+        {
+          "period": "2020",
+          "value": 15.6
+        },
+        {
+          "period": "2021",
+          "value": 14.7
+        },
+        {
+          "period": "2022",
+          "value": 16.2
+        },
+        {
+          "period": "2023",
+          "value": 15.5
+        },
+        {
+          "period": "2024",
+          "value": 14.1
+        },
+        {
+          "period": "2025",
+          "value": 13.5
+        }
+      ]
+    },
+    {
+      "id": "riesgo-pobreza-ge75-es",
+      "title": "Tasa de riesgo de pobreza, 75 y más años, España",
+      "unit": "% de la población de esa edad",
+      "source": {
+        "title": "At-risk-of-poverty rate by poverty threshold, age and sex (ilc_li02)",
+        "publisher": "Eurostat",
+        "url": "https://ec.europa.eu/eurostat/databrowser/view/ilc_li02/default/table?lang=en"
+      },
+      "fetchedAt": "2026-12-22",
+      "confidence": "alta",
+      "naturaleza": "observado",
+      "notes": "Umbral: 60 % de la mediana nacional de la renta disponible equivalente del mismo año (dataset ilc_li02, filtro «Below 60%», «Median equivalised income»). El umbral cambia cada año y es propio de cada país; no incluye alquiler imputado. La renta es la del año anterior a la encuesta. Descargado el 2026-12-22 de https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/ilc_li02?format=JSON&lang=EN&geo=ES&geo=EU27_2020&sex=T&unit=PC&statinfo=MED_EI&rskpovth=B_60&age=TOTAL&age=Y_LT18&age=Y16-29&age=Y18-24&age=Y25-49&age=Y50-64&age=Y18-64&age=Y_GE65&age=Y65-74&age=Y_GE75 (copia en data-raw/rt8/eurostat-ilc_li02.json, SHA-256 5c3d48ab36810e15cb70f862839604bdb6e033abe70d9384efc96cdd5e01c432).",
+      "points": [
+        {
+          "period": "1995",
+          "value": 16.0
+        },
+        {
+          "period": "1996",
+          "value": 12.0
+        },
+        {
+          "period": "1997",
+          "value": 16.0
+        },
+        {
+          "period": "1998",
+          "value": 14.0
+        },
+        {
+          "period": "1999",
+          "value": 17.0
+        },
+        {
+          "period": "2000",
+          "value": 19.0
+        },
+        {
+          "period": "2001",
+          "value": 25.0
+        },
+        {
+          "period": "2004",
+          "value": 33.7,
+          "notes": "Ruptura de la serie en este año (marca «b» de Eurostat)."
+        },
+        {
+          "period": "2005",
+          "value": 32.1
+        },
+        {
+          "period": "2006",
+          "value": 32.3
+        },
+        {
+          "period": "2007",
+          "value": 29.3
+        },
+        {
+          "period": "2008",
+          "value": 29.1
+        },
+        {
+          "period": "2009",
+          "value": 26.9
+        },
+        {
+          "period": "2010",
+          "value": 24.9
+        },
+        {
+          "period": "2011",
+          "value": 22.6
+        },
+        {
+          "period": "2012",
+          "value": 15.9
+        },
+        {
+          "period": "2013",
+          "value": 13.3
+        },
+        {
+          "period": "2014",
+          "value": 12.5
+        },
+        {
+          "period": "2015",
+          "value": 12.7
+        },
+        {
+          "period": "2016",
+          "value": 14.7
+        },
+        {
+          "period": "2017",
+          "value": 15.8
+        },
+        {
+          "period": "2018",
+          "value": 17.5
+        },
+        {
+          "period": "2019",
+          "value": 16.4
+        },
+        {
+          "period": "2020",
+          "value": 22.2
+        },
+        {
+          "period": "2021",
+          "value": 20.5
+        },
+        {
+          "period": "2022",
+          "value": 21.4
+        },
+        {
+          "period": "2023",
+          "value": 21.3
+        },
+        {
+          "period": "2024",
+          "value": 19.9
+        },
+        {
+          "period": "2025",
+          "value": 19.4
+        }
+      ]
+    },
+    {
+      "id": "riesgo-pobreza-total-es",
+      "title": "Tasa de riesgo de pobreza, todas las edades, España",
+      "unit": "% de la población de esa edad",
+      "source": {
+        "title": "At-risk-of-poverty rate by poverty threshold, age and sex (ilc_li02)",
+        "publisher": "Eurostat",
+        "url": "https://ec.europa.eu/eurostat/databrowser/view/ilc_li02/default/table?lang=en"
+      },
+      "fetchedAt": "2026-12-22",
+      "confidence": "alta",
+      "naturaleza": "observado",
+      "notes": "Umbral: 60 % de la mediana nacional de la renta disponible equivalente del mismo año (dataset ilc_li02, filtro «Below 60%», «Median equivalised income»). El umbral cambia cada año y es propio de cada país; no incluye alquiler imputado. La renta es la del año anterior a la encuesta. Descargado el 2026-12-22 de https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/ilc_li02?format=JSON&lang=EN&geo=ES&geo=EU27_2020&sex=T&unit=PC&statinfo=MED_EI&rskpovth=B_60&age=TOTAL&age=Y_LT18&age=Y16-29&age=Y18-24&age=Y25-49&age=Y50-64&age=Y18-64&age=Y_GE65&age=Y65-74&age=Y_GE75 (copia en data-raw/rt8/eurostat-ilc_li02.json, SHA-256 5c3d48ab36810e15cb70f862839604bdb6e033abe70d9384efc96cdd5e01c432).",
+      "points": [
+        {
+          "period": "1995",
+          "value": 19.0
+        },
+        {
+          "period": "1996",
+          "value": 18.0
+        },
+        {
+          "period": "1997",
+          "value": 20.0
+        },
+        {
+          "period": "1998",
+          "value": 18.0
+        },
+        {
+          "period": "1999",
+          "value": 19.0
+        },
+        {
+          "period": "2000",
+          "value": 18.0
+        },
+        {
+          "period": "2001",
+          "value": 19.0
+        },
+        {
+          "period": "2002",
+          "value": 19.0,
+          "notes": "Ruptura de la serie en este año (marca «b» de Eurostat)."
+        },
+        {
+          "period": "2004",
+          "value": 20.1,
+          "notes": "Ruptura de la serie en este año (marca «b» de Eurostat)."
+        },
+        {
+          "period": "2005",
+          "value": 20.1
+        },
+        {
+          "period": "2006",
+          "value": 20.3
+        },
+        {
+          "period": "2007",
+          "value": 19.7
+        },
+        {
+          "period": "2008",
+          "value": 19.8
+        },
+        {
+          "period": "2009",
+          "value": 20.4
+        },
+        {
+          "period": "2010",
+          "value": 20.7
+        },
+        {
+          "period": "2011",
+          "value": 20.6
+        },
+        {
+          "period": "2012",
+          "value": 20.8
+        },
+        {
+          "period": "2013",
+          "value": 20.4
+        },
+        {
+          "period": "2014",
+          "value": 22.2
+        },
+        {
+          "period": "2015",
+          "value": 22.1
+        },
+        {
+          "period": "2016",
+          "value": 22.3
+        },
+        {
+          "period": "2017",
+          "value": 21.6
+        },
+        {
+          "period": "2018",
+          "value": 21.5
+        },
+        {
+          "period": "2019",
+          "value": 20.7
+        },
+        {
+          "period": "2020",
+          "value": 21.0
+        },
+        {
+          "period": "2021",
+          "value": 21.7
+        },
+        {
+          "period": "2022",
+          "value": 20.4
+        },
+        {
+          "period": "2023",
+          "value": 20.2
+        },
+        {
+          "period": "2024",
+          "value": 19.7
+        },
+        {
+          "period": "2025",
+          "value": 19.5
+        }
+      ]
+    }
+  ]
+}

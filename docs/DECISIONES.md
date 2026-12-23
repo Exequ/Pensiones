@@ -2400,6 +2400,20 @@ Propuesta H2 de `docs/propuestas-interfaz/LEEME.md`. Rama `fase/ux8b-reformas`. 
 - **Sin un encabezado por organismo.** El nombre es la cabecera de su fila (`th scope="row"`), que no admite un `<h2>` dentro: se recorren con la navegación por tablas. Se conserva el `id` de cada organismo y el enlace `?organismo=`.
 - **Filtro.** Busca cada palabra, sin distinguir mayúsculas ni acentos, en el organismo, el texto de la fuente y los nombres de las páginas. No busca en las direcciones, que no se ven. Si la coincidencia está en el nombre del organismo, su fila queda cerrada con todas sus fuentes; si está en las fuentes, se abre y enseña solo las que coinciden. No se guarda en la dirección. Lo oculto por el filtro sigue en la página.
 
+## Fase MT1 (23-12-2026): «Mitos y realidades», tarjetas 8 y 11
+
+- **Tarjeta 8, nueva afirmación.** «Las personas mayores son el grupo de edad más perjudicado». Se mantiene el `id` `mayores-en-pobreza` para no romper los enlaces. El texto y los gráficos anteriores siguen debajo, con el título «¿Cuántas personas mayores están en riesgo de pobreza?».
+- **Respuesta «No, con estas tres medidas».** Se limita a pobreza, evolución real y vivienda propia. No se dice que los pensionistas tengan más capacidad adquisitiva que los trabajadores: el salario medio sigue siendo mayor que la pensión media, y la tarjeta lo dice.
+- **Pobreza por edad.** Se comparan los cinco grupos del INE, sin alquiler imputado, que es la definición principal. Eurostat añade los tramos de 65 a 74 y de 75 y más años, porque el promedio de los mayores esconde esa diferencia.
+- **Pensión y salario reales.** Índice con base en 2000, los dos deflactados con la media anual del IPC. Pensión media: Boletín Estadístico del Banco de España, cuadro 24.21. Salario medio: coste salarial total por trabajador y mes de la ETCL, media de los cuatro trimestres.
+- **Vivienda propia.** Numerador: personas cuyo hogar es propietario (con o sin hipoteca) y que no conviven con su padre ni con su madre. Denominador: todas las personas de esa edad que viven en hogares, también las que siguen con sus padres. Grupos de edad iguales a los del INE para la pobreza, desde los 16 años. Con los mismos microdatos se reproduce la tabla 9994 del INE (hogares en propiedad), como contraste.
+- **Barras del primer y el último año** en pobreza y vivienda. En el eje, rótulos cortos («16–29», «65+») para que quepan en un móvil.
+- **Tarjeta 11, desde 2011.** Se retiran los años anteriores y su nota. Resuelve la petición de acumulado de la tanda 3 (n.º 28).
+- **Desviación de 2021.** La revalorización inicial fue del 0,9 % (Ley 11/2020). El IPC de referencia fue del 2,5 %. La diferencia de 1,6 puntos se abonó en un pago único antes del 1 de abril de 2022 y se incorporó a la pensión sobre la que se aplicó la subida de 2022 (RD 65/2022). En la comparación, 2021 cuenta como 2,5 %.
+- **Acumulado.** Producto de las revalorizaciones frente al producto de las variaciones del IPC medio, de 2011 al último año. Como la regla actual usa la inflación del año anterior, se da también la comparación con un año de desfase.
+- **Corrección.** La frase anterior sobre el alquiler imputado decía que el INE no publica el total; sí lo publica, y ahora se da.
+- **Fuera de alcance.** `revalorizacion-general` mantiene el 0,9 % de 2021, que es lo que fijó la norma de ese año; se anota en `docs/PENDIENTE_DATOS.md` para el motor.
+
 ## Fase UX9a (23-12-2026): «Tipos de pensión», fichas que se comparan (H4 de `docs/propuestas-interfaz/`)
 
 - **Alcance.** Solo el apartado «Cuántas pensiones hay de cada tipo» de «Tipos de pensión». No cambian datos, cálculos, `id`, enlaces ni el texto que ya había. Las fichas detalladas de debajo siguen igual.
