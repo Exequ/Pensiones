@@ -14,18 +14,18 @@ const pintar = (datos: CatalogoFuentes, ruta = '/fuentes') =>
   );
 
 describe('página «Fuentes»', () => {
-  it('pinta un encabezado por organismo, con ancla, y cada fuente con su enlace, fecha y páginas', () => {
+  it('una tabla de organismos, con ancla, y cada fuente con su enlace, fecha y páginas', () => {
     const { container } = pintar(catalogo);
     expect(screen.getByRole('heading', { level: 1 }).textContent).toBe('Fuentes');
-    const encabezados = container.querySelectorAll('h2[id^="org-"]');
-    expect(encabezados.length).toBe(catalogo.organismos.length);
+    const filas = container.querySelectorAll('.fue-tabla th[id^="org-"]');
+    expect(filas.length).toBe(catalogo.organismos.length);
     const primero = catalogo.organismos[0];
-    const seccion = container.querySelector(`section[aria-labelledby="org-${primero?.id ?? ''}"]`);
-    expect(seccion).not.toBeNull();
-    // El panel se abre con el botón del encabezado (fase R17b).
-    fireEvent.click(within(seccion as HTMLElement).getByRole('button', { expanded: false }));
+    const grupo = container.querySelector(`#org-${primero?.id ?? ''}`)?.closest('tbody');
+    expect(grupo).not.toBeNull();
+    // El panel se abre con el botón de la fila.
+    fireEvent.click(within(grupo as HTMLElement).getByRole('button', { expanded: false }));
     const fuente = primero?.fuentes[0];
-    const enlace = within(seccion as HTMLElement).getByRole('link', { name: fuente?.titulo ?? '' });
+    const enlace = within(grupo as HTMLElement).getByRole('link', { name: fuente?.titulo ?? '' });
     expect(enlace.getAttribute('href')).toBe(fuente?.url);
     // Sin nivel de confianza ni lenguaje de registro.
     expect(container.textContent).not.toMatch(/confianza|descargad/i);
@@ -92,22 +92,18 @@ describe('página «Fuentes»', () => {
     );
   });
 
-  it('un desplegable cerrado por organismo: encabezado con botón, nombre y número de fuentes', () => {
+  it('una fila cerrada por organismo: botón, nombre y número de fuentes', () => {
     const { container } = pintar(catalogo);
-    const secciones = container.querySelectorAll<HTMLElement>('section.fue-organismo');
-    const organismos = [...secciones].filter((sec) => sec.querySelector('h2[id^="org-"]'));
-    expect(organismos.length).toBe(catalogo.organismos.length);
-    for (const [i, sec] of organismos.entries()) {
+    const grupos = container.querySelectorAll<HTMLElement>('tbody.fue-organismo');
+    expect(grupos.length).toBe(catalogo.organismos.length);
+    for (const [i, grupo] of [...grupos].entries()) {
       const o = catalogo.organismos[i];
-      const h2 = sec.querySelector('h2');
-      const boton = h2?.querySelector('button');
-      // Patrón de acordeón: el botón está dentro del encabezado y controla el panel.
+      const boton = grupo.querySelector('th[scope="row"] button');
       expect(boton, o?.id).not.toBeNull();
+      expect(boton?.textContent).toBe(o?.nombre);
       expect(boton?.getAttribute('aria-expanded')).toBe('false');
       const panel = container.querySelector(`#${boton?.getAttribute('aria-controls') ?? ''}`);
       expect(panel?.getAttribute('hidden')).toBe('until-found');
-      // El texto del encabezado es el nombre del organismo; el número de fuentes lo describe.
-      expect(h2?.textContent).toBe(o?.nombre);
       const cuenta = container.querySelector(`#${boton?.getAttribute('aria-describedby') ?? ''}`);
       expect(cuenta?.textContent).toMatch(/^\d+ fuentes?$/);
       // Todos los enlaces del organismo siguen en el DOM, en su orden.
@@ -124,6 +120,79 @@ describe('página «Fuentes»', () => {
         expect(panel?.getAttribute('hidden')).toBe('until-found');
       }
     }
+  });
+
+  it('el filtro deja a la vista lo que coincide, sin quitar nada de la página', () => {
+    const datos: CatalogoFuentes = {
+      totalFuentes: 3,
+      editoresEnOtros: [],
+      organismos: [
+        {
+          id: 'ine',
+          nombre: 'Instituto Nacional de Estadística (INE)',
+          fuentes: [
+            { url: 'https://www.ine.es/a', titulo: 'Censo', fechaConsulta: null, paginas: [] },
+            {
+              url: 'https://www.ine.es/b',
+              titulo: 'Población',
+              fechaConsulta: null,
+              paginas: ['hucha'],
+            },
+          ],
+        },
+        {
+          id: 'bde',
+          nombre: 'Banco de España',
+          fuentes: [
+            { url: 'https://www.bde.es/a', titulo: 'Boletín', fechaConsulta: null, paginas: [] },
+          ],
+        },
+      ],
+    };
+    const { container } = pintar(datos);
+    const campo = screen.getByRole('searchbox', { name: /Filtrar/ });
+    const grupo = (id: string) => container.querySelector(`#org-${id}`)!.closest('tbody')!;
+    const boton = (id: string) => grupo(id).querySelector('button')!;
+    const visibles = () =>
+      [
+        ...container.querySelectorAll(
+          'tbody.fue-organismo:not([hidden]) tr.fue-fuente:not([hidden]) a',
+        ),
+      ]
+        .filter((a) => a.classList.contains('fue-titulo'))
+        .map((a) => a.textContent);
+    const resultado = () => screen.getByRole('status').textContent;
+
+    // Por documento, sin acentos ni mayúsculas: el organismo se abre con lo que coincide.
+    fireEvent.change(campo, { target: { value: 'poblacion' } });
+    expect(boton('ine').getAttribute('aria-expanded')).toBe('true');
+    expect(grupo('bde').hasAttribute('hidden')).toBe(true);
+    expect(visibles()).toEqual(['Población']);
+    expect(resultado()).toBe('Se muestra 1 de 3 fuentes, de 1 organismo.');
+    expect(grupo('ine').querySelector('.fue-cuenta')?.textContent).toBe('1 de 2 fuentes');
+    // Lo que el lector cierra mientras filtra se queda cerrado.
+    fireEvent.click(boton('ine'));
+    expect(boton('ine').getAttribute('aria-expanded')).toBe('false');
+    // Por página de la web.
+    fireEvent.change(campo, { target: { value: 'hucha' } });
+    expect(visibles()).toEqual(['Población']);
+    // Por organismo: la fila, cerrada, con todas sus fuentes.
+    fireEvent.change(campo, { target: { value: 'banco de españa' } });
+    expect(grupo('ine').hasAttribute('hidden')).toBe(true);
+    expect(boton('bde').getAttribute('aria-expanded')).toBe('false');
+    expect(grupo('bde').querySelector('.fue-cuenta')?.textContent).toBe('1 fuente');
+    // Sin coincidencias.
+    fireEvent.change(campo, { target: { value: 'zzz' } });
+    expect(resultado()).toBe('Ninguna fuente coincide con «zzz».');
+    expect(visibles()).toEqual([]);
+    // Al borrar, todo vuelve, cerrado, y nada se ha perdido.
+    fireEvent.change(campo, { target: { value: '' } });
+    expect(resultado()).toBe('');
+    expect(container.querySelectorAll('a.fue-titulo').length).toBe(3);
+    expect(
+      container.querySelectorAll('tbody.fue-organismo[hidden], tr.fue-fuente[hidden]').length,
+    ).toBe(0);
+    expect(boton('ine').getAttribute('aria-expanded')).toBe('false');
   });
 
   it('cada ancla de organismo abre su desplegable (enlace del índice y enlace compartible)', () => {

@@ -26,7 +26,6 @@ const CON_INDICE: readonly (readonly [string, string])[] = [
   ['/cotizantes-y-pensionistas', 'En esta página'],
   ['/mitos-y-realidades', 'Afirmaciones'],
   ['/metodologia', 'En esta página'],
-  ['/fuentes', 'Organismos'],
 ];
 
 /** Rutas con un índice por pestaña: nombre de cada una, su `<h2>` y lo que se ofrece desde la barra. */
@@ -64,8 +63,11 @@ const CON_PESTANAS: readonly {
   },
 ];
 
-/** Rutas sin índice: menos de tres `<h2>` de contenido, o «Calcula tu pensión» (simulador). */
-const SIN_INDICE = ['/', '/tu-pension', '/cambios', '/diseno'];
+/**
+ * Rutas sin índice: menos de tres `<h2>` de contenido (entre ellas «Fuentes», que es una sola tabla
+ * con filtro), o «Calcula tu pensión» (simulador).
+ */
+const SIN_INDICE = ['/', '/tu-pension', '/cambios', '/diseno', '/fuentes'];
 
 /** `<h2>` que no van en el índice: las fichas de «Reformas». */
 const fueraDelIndice = (h: Element): boolean => h.closest('article.ref-ficha') !== null;
