@@ -60,7 +60,7 @@ export function SeccionPrestacion({ esquema }: { readonly esquema: Esquema }) {
       </p>
 
       <Titulo esquema={esquema} parte="esquema" />
-      <EsquemaPasos esquema={esquema} />
+      <EsquemaPasos esquema={esquema} ejemplo={ejemplos[0]} />
 
       <Titulo esquema={esquema} parte="parametros" />
       <p>Estos son los valores que intervienen en el cálculo de {esquema.titulo.toLowerCase()}.</p>
