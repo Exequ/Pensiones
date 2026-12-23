@@ -1,0 +1,23 @@
+Fase MT3: artículo de la tarjeta 13 de «Mitos y realidades» (scripts/etl/r11_garvey.py).
+
+FICHERO LEÍDO, QUE NO SE GUARDA EN EL REPOSITORIO
+- transforming_garvey_PMM_2023.pdf (796.510 bytes, 30 páginas), aportado por el autor de la web el 2026-12-23.
+  SHA-256: 0e2e404e59d83a1a3c06407f641bb188e2145241c8675f7cbe5a6465c4e77197
+  Garvey, Pérez-Salamero González, Ventura-Marco y Vidal-Meliá (2023), «Transforming the supplementary table on pension liabilities (Table 29)
+  into an actuarial balance sheet», Public Money & Management 43(8), 783-792. Es la versión aceptada (postprint) del repositorio de la
+  Universidad de Alcalá, con licencia CC BY-NC-ND 4.0.
+  URL: https://doi.org/10.1080/09540962.2022.2144362 (artículo) y https://hdl.handle.net/10017/64231 (repositorio).
+
+CÓMO SE COMPRUEBA
+- python3 -I scripts/etl/r11_garvey.py comprobar transforming_garvey_PMM_2023.pdf
+  Comprueba la huella, las citas en su página y las filas 4 y 6 de las tablas 7 y B2. No escribe nada.
+
+QUÉ SALE DEL ARTÍCULO (páginas del PDF)
+- Tabla 7 (página 21) y tabla B2 (página 30): cotizantes por pensionista e indicador de solvencia de 2014, 2015, 2017 y 2018.
+- Página 21: tipo de descuento nominal (4,14 %) y su regla. Página 22: tipo de descuento real (2,10 %).
+- Tabla 6 (página 20) y tabla B1 (página 29): activos y compromisos al cierre de 2018 y de 2014. Con ellos se calcula su crecimiento anual.
+
+QUÉ NO FIGURA EN EL ARTÍCULO (sale de ../mt2/icae-wp-2105-garvey-et-al.pdf)
+- La subida anual de las pensiones en curso que suponen los autores (1 %) y la tabla de sensibilidad. El artículo dice que el INE usa un
+  0,25 % (página 19) y que los autores lo cambian (página 17 y fórmula 9 del apéndice A), sin dar su porcentaje.
+- La frase que da por solvente al sistema con un cociente igual o mayor que uno.
