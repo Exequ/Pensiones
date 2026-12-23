@@ -3,6 +3,7 @@ import { SourceLine } from '../../components/SourceLine';
 import { formatearNumero } from '../../engine/formato';
 import { ComoLeerlo } from '../historico/ComoLeerlo';
 import type { DatosFinanciero } from './datos-financiero';
+import { PARTES_FINANCIERO } from './apartados';
 import { MODELO } from './ids-datos';
 import { TextoDividido } from '../../components/TextoDividido';
 
@@ -28,7 +29,9 @@ export function FinancieroCalibracion({ d }: { d: DatosFinanciero }) {
 
   return (
     <>
-      <h3 id="proy-fin-calibracion">Del número de pensiones al gasto: el factor de calibración</h3>
+      <h3 id={PARTES_FINANCIERO.calibracion.destino} tabIndex={-1}>
+        {PARTES_FINANCIERO.calibracion.titulo}
+      </h3>
       <TextoDividido titulo="Por qué hace falta el factor" tipo="metodo">
         La descripción de {MODELO.m4} dice que el gasto en pensiones es el número de pensiones de
         cada clase por la pensión media, por catorce pagas y por un factor de calibración de cada

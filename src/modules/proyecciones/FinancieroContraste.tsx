@@ -6,6 +6,7 @@ import { decimal1 } from '../historico/formatos';
 import type { DatosFinanciero } from './datos-financiero';
 import { GraficoProyeccion } from './GraficoProyeccion';
 import type { SerieProyectada } from './grafico-proyeccion';
+import { PARTES_FINANCIERO } from './apartados';
 import { MODELO } from './ids-datos';
 import { contrasteAgeing, filasCandidatos, tituloConEscenario } from './series-financiero';
 import { TextoDividido } from '../../components/TextoDividido';
@@ -50,7 +51,9 @@ export function FinancieroContraste({ d }: { d: DatosFinanciero }) {
 
   return (
     <>
-      <h3 id="proy-fin-ageing">Contraste con el Ageing Report de la Comisión Europea</h3>
+      <h3 id={PARTES_FINANCIERO.ageing.destino} tabIndex={-1}>
+        {PARTES_FINANCIERO.ageing.titulo}
+      </h3>
       <TextoDividido titulo="Qué se puede comparar y qué no" tipo="limites">
         El Ageing Report proyecta el gasto en pensiones públicas de España en porcentaje del PIB. Se
         compara con el gasto de {MODELO.m4} en índice, con el primer año proyectado igual a{' '}

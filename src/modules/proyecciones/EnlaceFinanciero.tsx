@@ -1,13 +1,13 @@
 import { Link } from 'react-router-dom';
 import { Collapsible } from '../../components/Collapsible';
 import { ANCLA_FINANCIERO, RUTA_PROYECCIONES } from './ids-financiero';
-import { apartadoEnlaceFinanciero } from './apartados';
+import { APARTADOS, apartadoEnlaceFinanciero } from './apartados';
 import { TextoDividido } from '../../components/TextoDividido';
 
 type Origen = 'hucha' | 'financiacion';
 
 /**
- * Enlace neutral desde «Hucha» y «Financiación y déficit» al bloque «Sistema financiero» de la página
+ * Enlace neutral desde «Hucha» y «Financiación y déficit» a la pestaña «Gasto y saldos» de la página
  * «Proyecciones» (Fase 5-B2). Explica que un mismo concepto se muestra con distintas definiciones; la
  * ancla viaja en el estado de la navegación porque el enrutador usa el fragmento de la dirección.
  */
@@ -25,8 +25,8 @@ export function EnlaceFinanciero({ origen }: { origen: Origen }) {
             <Link to={RUTA_PROYECCIONES} state={{ ancla: ANCLA_FINANCIERO }}>
               «Proyecciones»
             </Link>{' '}
-            muestra, en el bloque «Sistema financiero», el Fondo de Reserva tal como lo calcula un
-            modelo propio con la legislación actual congelada.
+            muestra, en la pestaña «{APARTADOS.financiero.titulo}», el Fondo de Reserva tal como lo
+            calcula un modelo propio con la legislación actual congelada.
           </p>
           <Collapsible titulo="Qué compara el modelo con esta página" tipo="metodo">
             <TextoDividido>
@@ -45,9 +45,9 @@ export function EnlaceFinanciero({ origen }: { origen: Origen }) {
             <Link to={RUTA_PROYECCIONES} state={{ ancla: ANCLA_FINANCIERO }}>
               «Proyecciones»
             </Link>
-            , en su bloque «Sistema financiero», muestra el saldo contributivo y otras medidas de un
-            modelo propio y el gasto en pensiones sobre el PIB: no son idénticas a las de esta
-            página.
+            , en su pestaña «{APARTADOS.financiero.titulo}», muestra el saldo contributivo y otras
+            medidas de un modelo propio y el gasto en pensiones sobre el PIB: no son idénticas a las
+            de esta página.
           </p>
           <Collapsible titulo="Qué saldos usa el modelo" tipo="metodo">
             <TextoDividido>

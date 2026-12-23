@@ -1,5 +1,37 @@
 /* Página «Proyecciones» (Fase 5-B1): solo tokens de src/styles/tokens.css. */
 
+.proy-intro {
+  margin-top: 0;
+  padding-top: 0;
+  border-top: 0;
+}
+
+/* Los paneles van juntos en una celda de la rejilla de la página: los que no se ven no dejan hueco. */
+.proy-paneles {
+  grid-column: 1 / -1;
+}
+
+/* Separación cuando se ven varios: en papel y en los navegadores que no buscan en lo oculto. */
+.proy-paneles > .pestana-panel:not([hidden]) ~ .pestana-panel:not([hidden]) {
+  margin-top: var(--espacio-parte);
+}
+
+@media print {
+  .proy-paneles > .pestana-panel ~ .pestana-panel {
+    margin-top: var(--espacio-parte);
+  }
+}
+
+/* Qué modelo calcula las cifras del apartado: discreto, bajo su encabezado. */
+.proy-modelo {
+  font-size: var(--texto-etiqueta-s);
+  color: var(--color-apagado);
+}
+
+.prosa > h2 + .proy-modelo {
+  margin-top: var(--espacio-2);
+}
+
 .proy-controles {
   display: grid;
   grid-template-columns: minmax(0, 1fr);

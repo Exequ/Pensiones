@@ -6,13 +6,13 @@ import { SourceLine } from '../../components/SourceLine';
 import { BASE_INDICE, diferenciasPorAnio, indiceDesdeBase } from '../../engine/proyecciones';
 import { DEFINICIONES_RELACION } from '../cotizantes-y-pensionistas/definiciones-relacion';
 import { decimal1, decimal2 } from '../historico/formatos';
-import { ComoFunciona, ListaVariables } from './Comunes';
+import { ComoFunciona, ListaVariables, NombreDelModelo } from './Comunes';
 import { datosProyecciones, type TablaModelo } from './datos-proyecciones';
 import { GraficoProyeccion } from './GraficoProyeccion';
 import type { SerieProyectada } from './grafico-proyeccion';
 import { COL, MODELO } from './ids-datos';
 import { puntosDeColumna } from './series';
-import { APARTADOS } from './apartados';
+import { APARTADOS, PARTES } from './apartados';
 import { TextoDividido } from '../../components/TextoDividido';
 
 const MILLON = 1_000_000;
@@ -158,6 +158,7 @@ export function Cotizantes() {
       <h2 id={APARTADOS.cotizantes.destino} tabIndex={-1}>
         {APARTADOS.cotizantes.titulo}
       </h2>
+      <NombreDelModelo pestana="cotizantes" />
       <TextoDividido titulo="Qué alcance tiene el modelo" tipo="limites">
         El modelo {MODELO.m2} aplica a la población proyectada por {MODELO.m1} las tasas de
         afiliación y de cotización del último año observado, que mantiene constantes, y hace crecer
@@ -233,7 +234,9 @@ export function Cotizantes() {
         }
       />
 
-      <h3 id="proy-relacion">Afiliados por pensión</h3>
+      <h3 id={PARTES.relacion.destino} tabIndex={-1}>
+        {PARTES.relacion.titulo}
+      </h3>
       <TextoDividido titulo="Qué fechas compara el modelo" tipo="metodo">
         El cociente entre afiliados y pensiones depende de qué fechas se comparen. El modelo usa
         afiliados de diciembre y pensiones de octubre del mismo año; el histórico de «Cotizantes y
@@ -284,7 +287,9 @@ export function Cotizantes() {
         }
       />
 
-      <h3 id="proy-cotizantes-ageing">Contraste con el Ageing Report de la Comisión Europea</h3>
+      <h3 id={PARTES.cotizantesAgeing.destino} tabIndex={-1}>
+        {PARTES.cotizantesAgeing.titulo}
+      </h3>
       <TextoDividido titulo="Qué parte se puede comparar" tipo="limites">
         El Ageing Report publica la relación de cotizantes por cada cien pensionistas. Se compara
         con los afiliados por pensión del modelo en índice, con el año de inicio igual a{' '}
@@ -352,7 +357,7 @@ export function Cotizantes() {
         />
       </details>
 
-      <ComoFunciona>
+      <ComoFunciona pestana="cotizantes">
         <p>
           <strong>Qué hace.</strong> Para cada sexo y tramo de edad toma la proporción de personas
           afiliadas (o cotizantes del Régimen General) en el último año observado y la aplica a la

@@ -11,7 +11,7 @@ import { TextoDividido } from '../../components/TextoDividido';
  */
 export function FinancieroComoFunciona({ d }: { d: DatosFinanciero }) {
   return (
-    <ComoFunciona>
+    <ComoFunciona pestana="gasto">
       <p>
         <strong>Qué responde.</strong> Calcula cuánto gastarían las pensiones contributivas, cuánto
         ingresaría el sistema y qué saldo resultaría con la legislación actual congelada, y cómo

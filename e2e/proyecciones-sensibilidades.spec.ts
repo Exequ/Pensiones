@@ -8,8 +8,8 @@ import {
   abrirDesplegablesYTablas,
 } from './utilidades.ts';
 
-const RUTA = '/proyecciones';
-const ENCABEZADO = /^Sistema financiero/;
+const RUTA = '/proyecciones?pestana=gasto';
+const ENCABEZADO = /^Gasto y saldos$/;
 const SUBTITULO = /^Sensibilidades: una palanca cada vez/;
 const SELECTOR = 'Año de las sensibilidades';
 

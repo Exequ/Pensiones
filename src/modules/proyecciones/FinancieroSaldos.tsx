@@ -11,6 +11,7 @@ import { valorEn } from '../../engine/series-historicas';
 import { decimal2 } from '../historico/formatos';
 import type { DatosFinanciero } from './datos-financiero';
 import { GraficoProyeccion } from './GraficoProyeccion';
+import { PARTES_FINANCIERO } from './apartados';
 import { MODELO } from './ids-datos';
 import { COL4 } from './ids-financiero';
 import {
@@ -114,7 +115,9 @@ export function FinancieroSaldos({ d }: { d: DatosFinanciero }) {
 
   return (
     <>
-      <h3 id="proy-fin-ingresos">Cotizaciones, MEI y gasto en pensiones</h3>
+      <h3 id={PARTES_FINANCIERO.ingresos.destino} tabIndex={-1}>
+        {PARTES_FINANCIERO.ingresos.titulo}
+      </h3>
       <TextoDividido titulo="Cómo se cuenta el MEI" tipo="metodo">
         Las cotizaciones del modelo son las del último año observado escaladas con la masa de bases
         de cotización de {MODELO.m2}, más el Mecanismo de Equidad Intergeneracional (MEI) con su
@@ -160,7 +163,9 @@ export function FinancieroSaldos({ d }: { d: DatosFinanciero }) {
         </p>
       )}
 
-      <h3 id="proy-fin-saldos">Saldo contributivo y otras medidas</h3>
+      <h3 id={PARTES_FINANCIERO.saldos.destino} tabIndex={-1}>
+        {PARTES_FINANCIERO.saldos.titulo}
+      </h3>
       <p>
         El saldo contributivo compara las cotizaciones sin MEI ni cese de actividad con todas las
         prestaciones contributivas de la Seguridad Social que pagan. Las otras medidas cambian qué

@@ -1,3 +1,4 @@
+import { PARTES_FINANCIERO } from './apartados';
 import { MODELO } from './ids-datos';
 import { recorrido } from '../../engine/titulares';
 import { Link } from 'react-router-dom';
@@ -54,7 +55,9 @@ export function FinancieroFondo({ d }: { d: DatosFinanciero }) {
 
   return (
     <>
-      <h3 id="proy-fin-fondo">Fondo de Reserva</h3>
+      <h3 id={PARTES_FINANCIERO.fondo.destino} tabIndex={-1}>
+        {PARTES_FINANCIERO.fondo.titulo}
+      </h3>
       <p>
         En el modelo, el Fondo de Reserva se nutre del MEI y, a partir del primer año en que la ley
         lo permite, puede usarse para cubrir déficit con un límite anual expresado en porcentaje del

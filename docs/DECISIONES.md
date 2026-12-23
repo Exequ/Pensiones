@@ -2335,6 +2335,17 @@ encargo: se mantienen el titular y la entradilla de la portada, «dinero no coti
 - **Color.** Verde azulado claro para lo que se mira de la cotización, vino claro para lo que forma la pensión y vino para el resultado.
 - **Lector de pantalla.** Lista ordenada de `<details>` nativos; cada uno se anuncia con número, título, rótulo y cifra. El número es texto, porque el contador de CSS anterior no llegaba al árbol de accesibilidad.
 
+## Fase UX8d (23-12-2026): Proyecciones por temas, en pestañas (H9 y B2)
+
+- **Nombres.** Pestañas y apartados con el mismo nombre y sin preguntas, por encargo: «Población de mayores», «Pensiones», «Cotizantes» y «Gasto y saldos». Sustituyen a «Demografía (modelo M1)», «Pensiones en vigor (modelo M3)», «Cotizantes y bases (modelo M2)» y «Sistema financiero (modelo M4)». Los `id` de los encabezados son los de antes.
+- **Nombre del modelo.** En pequeño bajo el título de cada apartado («Cálculo del modelo demográfico (M1)»), como enlace al desplegable que lo explica, que ahora lleva el nombre del modelo y empieza diciendo qué es ese nombre corto. Los títulos y titulares de los gráficos no cambian.
+- **Lo común, antes de las pestañas.** «Qué es una proyección de esta página» se queda arriba con sus dos frases. La tabla del escenario de referencia y cómo distinguir lo observado de lo proyectado pasan, con sus mismos textos, a desplegables: si no, las pestañas quedaban dos pantallas por debajo de la cabecera.
+- **Índice de cada pestaña.** Los tres primeros empiezan por el título del apartado, porque sus gráficos principales van justo debajo; el de «Gasto y saldos», por su primera parte.
+- **Carga de «Gasto y saldos».** Se descarga al abrir su pestaña o al llegar cerca del final de la que se lee, no al abrir la página: así la búsqueda del navegador también lo encuentra. Mientras llega, están ya todos sus encabezados con su `id`; si el lector ha pedido uno, conserva el foco y vuelve a la vista al llegar el contenido.
+- **Paneles juntos en una celda.** Los paneles ocultos ocupaban fila en la rejilla de la página y el título bajaba un poco más en cada pestaña. Se resuelve en la página, sin tocar el componente común.
+- **«Cotizaciones, MEI y gasto», en euros corrientes.** La salida de M4 trae en porcentaje del PIB el gasto, los saldos y el Fondo, pero no las cotizaciones ni el MEI (columnas de `data/proyecciones/m4-escenarios.json`). No se calculan: el gráfico no cambia.
+- **Pruebas comunes.** `cargarBloqueFinanciero` buscaba el bloque por su título antiguo: se cambió en un PR previo (#127), como pide la guía de la fase UX7. `accesibilidad-r17b` repite ahora sus comprobaciones con cada pestaña a la vista, en todas las páginas que las tienen, porque lo que está en una cerrada no se ve ni se puede medir; e `indices.test.tsx` comprueba el índice por pestañas de cualquier página.
+
 ## Fase UX8a (23-12-2026): «Mitos y realidades», la respuesta primero (H1 de `docs/propuestas-interfaz/`)
 
 - **Alcance.** Solo la página «Mitos y realidades». No cambian datos, cálculos, títulos ni conclusiones: el texto de cada tarjeta es el mismo, frase por frase, y solo se parte en dos.
