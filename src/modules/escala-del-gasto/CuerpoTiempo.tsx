@@ -1,4 +1,4 @@
-import { useId, useState } from 'react';
+import { useEffect, useId, useRef, useState } from 'react';
 import { DataTable, type Columna } from '../../components/DataTable';
 import { DefinitionById } from '../../components/DefinitionById';
 import { Field } from '../../components/Field';
@@ -12,6 +12,7 @@ import { formatearEuros, formatearNumero } from '../../engine/formato';
 import { valorEn } from '../../engine/series-historicas';
 import { decimal1, millonesEuros } from '../historico/formatos';
 import { APARTADOS } from './apartados';
+import { CalendarioGasto, type DivisionEnCalendario } from './CalendarioGasto';
 import { datosEscala, DIVISION_PROTECCION_SOCIAL } from './datos-escala';
 import { TODAS_LAS_DIVISIONES } from './estado-url';
 import { DEFINICIONES_ESCALA_TIEMPO, fuentesDefinicionEscalaTiempo } from './fuentes-escala';
@@ -38,6 +39,8 @@ const NOTA_PERIMETRO_PROTECCION_SOCIAL = 'Incluye las pensiones del denominador.
 interface FilaDivision extends Record<string, string | number | null> {
   codigo: string;
   division: string;
+  /** Rótulo de la división tal como lo publica la fuente, en inglés. */
+  original: string;
   gasto: number | null;
   dias: number | null;
   horas: number | null;
@@ -48,12 +51,16 @@ interface FilaDivision extends Record<string, string | number | null> {
 const COLUMNAS: readonly Columna<FilaDivision>[] = [
   { clave: 'codigo', titulo: 'Código' },
   { clave: 'division', titulo: 'División' },
+  { clave: 'original', titulo: 'Rótulo original (inglés)' },
   { clave: 'gasto', titulo: 'Gasto del año (millones de euros)', tipo: 'numero', decimales: 0 },
   { clave: 'dias', titulo: 'Días', tipo: 'numero', decimales: 0 },
   { clave: 'horas', titulo: 'Horas', tipo: 'numero', decimales: 0 },
   { clave: 'minutos', titulo: 'Minutos', tipo: 'numero', decimales: 0 },
   { clave: 'nota', titulo: 'Nota de perímetro' },
 ];
+
+/** Posición del rótulo original entre las celdas de datos (la primera columna es cabecera de fila). */
+const POSICION_ORIGINAL = COLUMNAS.findIndex((c) => c.clave === 'original');
 
 interface CuerpoTiempoProps {
   /** Año elegido (de la dirección), o `null` para el último con datos. */
@@ -71,6 +78,7 @@ export default function CuerpoTiempo({ anio, concepto, onAnio, onConcepto }: Cue
   const pensionesAnio =
     anioElegido === undefined ? undefined : valorEn(d.gastoPensiones, anioElegido);
 
+  const enCalendario: DivisionEnCalendario[] = [];
   const filas: FilaDivision[] = d.divisiones
     .filter((x) => concepto === TODAS_LAS_DIVISIONES || x.codigo === concepto)
     .map((x) => {
@@ -90,9 +98,18 @@ export default function CuerpoTiempo({ anio, concepto, onAnio, onConcepto }: Cue
           : x.codigo === DIVISION_PROTECCION_SOCIAL
             ? NOTA_PERIMETRO_PROTECCION_SOCIAL
             : null;
+      if (r?.convertible) {
+        enCalendario.push({
+          codigo: x.codigo,
+          nombre: x.nombre,
+          minutos: r.minutosTotales,
+          nota,
+        });
+      }
       return {
         codigo: x.codigo,
         division: x.nombre,
+        original: x.rotulo,
         gasto: gasto ?? null,
         dias: r?.convertible ? r.tiempo.dias : null,
         horas: r?.convertible ? r.tiempo.horas : null,
@@ -114,6 +131,16 @@ export default function CuerpoTiempo({ anio, concepto, onAnio, onConcepto }: Cue
       return null;
     return `En ${anioElegido}, el gasto de la división «${unaDivision.nombre}» (${unaDivision.codigo}) equivale a ${tiempoEnFrase({ dias: fila.dias, horas: fila.horas ?? 0, minutos: fila.minutos ?? 0 })} de gasto en pensiones contributivas con complemento a mínimos.`;
   })();
+
+  // El rótulo original está en inglés: el lector de pantalla necesita saberlo para pronunciarlo. La
+  // tabla común no admite el idioma por columna, así que se marca aquí.
+  const tabla = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    for (const celda of tabla.current?.querySelectorAll(
+      `tbody td:nth-of-type(${String(POSICION_ORIGINAL)})`,
+    ) ?? [])
+      celda.setAttribute('lang', 'en');
+  });
 
   return (
     <div className="escala-cuerpo">
@@ -182,12 +209,15 @@ export default function CuerpoTiempo({ anio, concepto, onAnio, onConcepto }: Cue
               Gasto en pensiones del año: {millonesEuros(pensionesAnio)}.
             </p>
           )}
-          <DataTable<FilaDivision>
-            titulo={`Gasto de las Administraciones Públicas por división y su equivalente en tiempo de gasto en pensiones, ${anioElegido}`}
-            columnas={COLUMNAS}
-            filas={filas}
-            pie={<>Las divisiones van por el orden de su código, no por el tamaño del gasto.</>}
-          />
+          <CalendarioGasto anio={anioElegido} divisiones={enCalendario} />
+          <div ref={tabla} className="escala-tabla">
+            <DataTable<FilaDivision>
+              titulo={`Gasto de las Administraciones Públicas por división y su equivalente en tiempo de gasto en pensiones, ${anioElegido}`}
+              columnas={COLUMNAS}
+              filas={filas}
+              pie={<>Las divisiones van por el orden de su código, no por el tamaño del gasto.</>}
+            />
+          </div>
         </>
       )}
       <SourceLine
