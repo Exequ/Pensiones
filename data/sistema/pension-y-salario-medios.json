@@ -1,0 +1,609 @@
+{
+  "tipo": "datos",
+  "id": "pension-y-salario-medios",
+  "title": "Pensión media, salario medio e IPC: medias anuales desde 2000",
+  "description": "Medias anuales, en euros corrientes, de la pensión media en vigor, de las altas iniciales y de las bajas (Banco de España, cuadro 24.21) y del coste salarial total por trabajador (INE, Encuesta Trimestral de Coste Laboral), con el IPC medio para pasarlas a euros constantes. Generado por scripts/etl/mt1_mitos.py.",
+  "series": [
+    {
+      "id": "pension-media-en-vigor",
+      "title": "Pensión media en vigor, media de los doce meses",
+      "unit": "euros al mes",
+      "source": {
+        "title": "Boletín Estadístico, cuadro 24.21: cuantía media de las pensiones en vigor",
+        "publisher": "Banco de España",
+        "url": "https://www.bde.es/webbe/es/estadisticas/compartido/datos/csv/be2421.csv"
+      },
+      "fetchedAt": "2026-12-23",
+      "confidence": "alta",
+      "naturaleza": "derivado",
+      "notes": "Serie D_1JCDI000, «Estadísticas Generales. Pensiones. En vigor. Cuantía media. Total» (euros por mes; el Banco de España la toma del INSS). Media simple de los doce meses; solo años completos. La pensión se paga en 14 pagas. Descargado el 2026-12-23 de https://www.bde.es/webbe/es/estadisticas/compartido/datos/csv/be2421.csv (copia en data-raw/mt1/bde-be2421.csv, SHA-256 b6933b2d057546ecbd8bfe5896099c74304ea057d14941ab80f7e76930f8e064).",
+      "points": [
+        {
+          "period": "2000",
+          "value": 468.3842
+        },
+        {
+          "period": "2001",
+          "value": 494.5042
+        },
+        {
+          "period": "2002",
+          "value": 515.9633
+        },
+        {
+          "period": "2003",
+          "value": 546.0317
+        },
+        {
+          "period": "2004",
+          "value": 576.5642
+        },
+        {
+          "period": "2005",
+          "value": 609.7375
+        },
+        {
+          "period": "2006",
+          "value": 641.845
+        },
+        {
+          "period": "2007",
+          "value": 673.6717
+        },
+        {
+          "period": "2008",
+          "value": 719.6592
+        },
+        {
+          "period": "2009",
+          "value": 754.0383
+        },
+        {
+          "period": "2010",
+          "value": 779.4725
+        },
+        {
+          "period": "2011",
+          "value": 804.9442
+        },
+        {
+          "period": "2012",
+          "value": 829.775
+        },
+        {
+          "period": "2013",
+          "value": 856.3475
+        },
+        {
+          "period": "2014",
+          "value": 870.9925
+        },
+        {
+          "period": "2015",
+          "value": 886.7875
+        },
+        {
+          "period": "2016",
+          "value": 903.5392
+        },
+        {
+          "period": "2017",
+          "value": 920.5858
+        },
+        {
+          "period": "2018",
+          "value": 944.615
+        },
+        {
+          "period": "2019",
+          "value": 990.49
+        },
+        {
+          "period": "2020",
+          "value": 1011.025
+        },
+        {
+          "period": "2021",
+          "value": 1034.0058
+        },
+        {
+          "period": "2022",
+          "value": 1089.8333
+        },
+        {
+          "period": "2023",
+          "value": 1194.7175
+        },
+        {
+          "period": "2024",
+          "value": 1255.4083
+        },
+        {
+          "period": "2025",
+          "value": 1311.6883
+        }
+      ]
+    },
+    {
+      "id": "pension-media-altas",
+      "title": "Pensión media de las altas iniciales, media de los doce meses",
+      "unit": "euros al mes",
+      "source": {
+        "title": "Boletín Estadístico, cuadro 24.21: cuantía media de las pensiones en vigor",
+        "publisher": "Banco de España",
+        "url": "https://www.bde.es/webbe/es/estadisticas/compartido/datos/csv/be2421.csv"
+      },
+      "fetchedAt": "2026-12-23",
+      "confidence": "alta",
+      "naturaleza": "derivado",
+      "notes": "Serie D_1JCDI0A0, «Estadísticas Generales. Pensiones. En vigor. Cuantía media. Altas iniciales» (euros por mes; el Banco de España la toma del INSS). Media simple de los doce meses; solo años completos. La pensión se paga en 14 pagas. Descargado el 2026-12-23 de https://www.bde.es/webbe/es/estadisticas/compartido/datos/csv/be2421.csv (copia en data-raw/mt1/bde-be2421.csv, SHA-256 b6933b2d057546ecbd8bfe5896099c74304ea057d14941ab80f7e76930f8e064).",
+      "points": [
+        {
+          "period": "2000",
+          "value": 522.2525
+        },
+        {
+          "period": "2001",
+          "value": 549.1725
+        },
+        {
+          "period": "2002",
+          "value": 573.5858
+        },
+        {
+          "period": "2003",
+          "value": 617.8583
+        },
+        {
+          "period": "2004",
+          "value": 677.0392
+        },
+        {
+          "period": "2005",
+          "value": 685.5742
+        },
+        {
+          "period": "2006",
+          "value": 749.8917
+        },
+        {
+          "period": "2007",
+          "value": 793.7617
+        },
+        {
+          "period": "2008",
+          "value": 854.475
+        },
+        {
+          "period": "2009",
+          "value": 902.9408
+        },
+        {
+          "period": "2010",
+          "value": 948.4842
+        },
+        {
+          "period": "2011",
+          "value": 968.8825
+        },
+        {
+          "period": "2012",
+          "value": 1010.78
+        },
+        {
+          "period": "2013",
+          "value": 1042.2925
+        },
+        {
+          "period": "2014",
+          "value": 1042.22
+        },
+        {
+          "period": "2015",
+          "value": 1050.9033
+        },
+        {
+          "period": "2016",
+          "value": 1063.7158
+        },
+        {
+          "period": "2017",
+          "value": 1060.0683
+        },
+        {
+          "period": "2018",
+          "value": 1066.0558
+        },
+        {
+          "period": "2019",
+          "value": 1090.2433
+        },
+        {
+          "period": "2020",
+          "value": 1127.6933
+        },
+        {
+          "period": "2021",
+          "value": 1117.925
+        },
+        {
+          "period": "2022",
+          "value": 1159.85
+        },
+        {
+          "period": "2023",
+          "value": 1202.4083
+        },
+        {
+          "period": "2024",
+          "value": 1301.6667
+        },
+        {
+          "period": "2025",
+          "value": 1361.7417
+        }
+      ]
+    },
+    {
+      "id": "pension-media-bajas",
+      "title": "Pensión media de las bajas, media de los doce meses",
+      "unit": "euros al mes",
+      "source": {
+        "title": "Boletín Estadístico, cuadro 24.21: cuantía media de las pensiones en vigor",
+        "publisher": "Banco de España",
+        "url": "https://www.bde.es/webbe/es/estadisticas/compartido/datos/csv/be2421.csv"
+      },
+      "fetchedAt": "2026-12-23",
+      "confidence": "alta",
+      "naturaleza": "derivado",
+      "notes": "Serie D_1JCDI0B0, «Estadísticas Generales. Pensiones. En vigor. Cuantía media. Bajas» (euros por mes; el Banco de España la toma del INSS). Media simple de los doce meses; solo años completos. La pensión se paga en 14 pagas. Descargado el 2026-12-23 de https://www.bde.es/webbe/es/estadisticas/compartido/datos/csv/be2421.csv (copia en data-raw/mt1/bde-be2421.csv, SHA-256 b6933b2d057546ecbd8bfe5896099c74304ea057d14941ab80f7e76930f8e064).",
+      "points": [
+        {
+          "period": "2000",
+          "value": 409.0675
+        },
+        {
+          "period": "2001",
+          "value": 430.0942
+        },
+        {
+          "period": "2002",
+          "value": 455.6833
+        },
+        {
+          "period": "2003",
+          "value": 471.6608
+        },
+        {
+          "period": "2004",
+          "value": 502.4783
+        },
+        {
+          "period": "2005",
+          "value": 534.7858
+        },
+        {
+          "period": "2006",
+          "value": 573.5117
+        },
+        {
+          "period": "2007",
+          "value": 611.9192
+        },
+        {
+          "period": "2008",
+          "value": 662.9458
+        },
+        {
+          "period": "2009",
+          "value": 702.7342
+        },
+        {
+          "period": "2010",
+          "value": 730.955
+        },
+        {
+          "period": "2011",
+          "value": 752.0025
+        },
+        {
+          "period": "2012",
+          "value": 793.485
+        },
+        {
+          "period": "2013",
+          "value": 826.8817
+        },
+        {
+          "period": "2014",
+          "value": 834.1442
+        },
+        {
+          "period": "2015",
+          "value": 807.1725
+        },
+        {
+          "period": "2016",
+          "value": 816.96
+        },
+        {
+          "period": "2017",
+          "value": 822.9983
+        },
+        {
+          "period": "2018",
+          "value": 838.9783
+        },
+        {
+          "period": "2019",
+          "value": 884.4458
+        },
+        {
+          "period": "2020",
+          "value": 904.0833
+        },
+        {
+          "period": "2021",
+          "value": 926.6583
+        },
+        {
+          "period": "2022",
+          "value": 960.1417
+        },
+        {
+          "period": "2023",
+          "value": 1041.9667
+        },
+        {
+          "period": "2024",
+          "value": 1102.625
+        },
+        {
+          "period": "2025",
+          "value": 1138.425
+        }
+      ]
+    },
+    {
+      "id": "salario-medio",
+      "title": "Coste salarial total por trabajador y mes, media de los cuatro trimestres",
+      "unit": "euros al mes",
+      "source": {
+        "title": "Encuesta Trimestral de Coste Laboral: coste salarial total por trabajador (serie ETCL14396)",
+        "publisher": "Instituto Nacional de Estadística (INE)",
+        "url": "https://www.ine.es/jaxiT3/Tabla.htm?t=59391"
+      },
+      "fetchedAt": "2026-12-23",
+      "confidence": "alta",
+      "naturaleza": "derivado",
+      "notes": "Serie ETCL14396: «Industria, construcción y servicios (excepto actividades de los hogares como empleadores y de organizaciones y organismos extraterritoriales). Coste salarial total por trabajador. Euros. Total Nacional. Principales series de ETCL.» Incluye pagas extraordinarias y atrasos, antes de impuestos y de la cotización del trabajador. Media simple de los cuatro trimestres; solo años completos. Descargado el 2026-12-23 de https://servicios.ine.es/wstempus/js/ES/DATOS_SERIE/ETCL14396?nult=200 (copia en data-raw/mt1/ine-etcl14396.json, SHA-256 7e3aafa8ac86e43de83f383c88544c74b06700681589484690b7c9c630acd75d).",
+      "points": [
+        {
+          "period": "2000",
+          "value": 1335.195
+        },
+        {
+          "period": "2001",
+          "value": 1379.8725
+        },
+        {
+          "period": "2002",
+          "value": 1432.2525
+        },
+        {
+          "period": "2003",
+          "value": 1490.3175
+        },
+        {
+          "period": "2004",
+          "value": 1533.81
+        },
+        {
+          "period": "2005",
+          "value": 1571.99
+        },
+        {
+          "period": "2006",
+          "value": 1646.96
+        },
+        {
+          "period": "2007",
+          "value": 1713.16
+        },
+        {
+          "period": "2008",
+          "value": 1800.0275
+        },
+        {
+          "period": "2009",
+          "value": 1857.9775
+        },
+        {
+          "period": "2010",
+          "value": 1875.23
+        },
+        {
+          "period": "2011",
+          "value": 1894.8425
+        },
+        {
+          "period": "2012",
+          "value": 1883.54
+        },
+        {
+          "period": "2013",
+          "value": 1883.76
+        },
+        {
+          "period": "2014",
+          "value": 1881.91
+        },
+        {
+          "period": "2015",
+          "value": 1902.365
+        },
+        {
+          "period": "2016",
+          "value": 1897.5025
+        },
+        {
+          "period": "2017",
+          "value": 1900.1
+        },
+        {
+          "period": "2018",
+          "value": 1919.42
+        },
+        {
+          "period": "2019",
+          "value": 1955.1875
+        },
+        {
+          "period": "2020",
+          "value": 1903.575
+        },
+        {
+          "period": "2021",
+          "value": 2022.5875
+        },
+        {
+          "period": "2022",
+          "value": 2115.135
+        },
+        {
+          "period": "2023",
+          "value": 2216.61
+        },
+        {
+          "period": "2024",
+          "value": 2301.85
+        },
+        {
+          "period": "2025",
+          "value": 2376.545
+        }
+      ]
+    },
+    {
+      "id": "ipc-medio",
+      "title": "IPC general, media de los doce meses",
+      "unit": "índice (base 2025)",
+      "source": {
+        "title": "Índice de Precios de Consumo (IPC). Nacional, índice general (serie IPC290751, base 2025)",
+        "publisher": "Instituto Nacional de Estadística (INE)",
+        "url": "https://servicios.ine.es/wstempus/js/ES/DATOS_SERIE/IPC290751?nult=2000",
+        "docId": "IPC290751"
+      },
+      "fetchedAt": "2026-11-13",
+      "confidence": "media",
+      "naturaleza": "derivado",
+      "notes": "Media simple de los doce índices mensuales de data/parametros/ipc-indice-mensual.json (serie IPC290751 del INE desde 2002; 2000 y 2001, enlazados con las variaciones que publica el INE, y por eso la confianza de la serie es media).",
+      "points": [
+        {
+          "period": "2000",
+          "value": 55.9212
+        },
+        {
+          "period": "2001",
+          "value": 57.9905
+        },
+        {
+          "period": "2002",
+          "value": 60.0362
+        },
+        {
+          "period": "2003",
+          "value": 61.8608
+        },
+        {
+          "period": "2004",
+          "value": 63.7411
+        },
+        {
+          "period": "2005",
+          "value": 65.8881
+        },
+        {
+          "period": "2006",
+          "value": 68.2046
+        },
+        {
+          "period": "2007",
+          "value": 70.1052
+        },
+        {
+          "period": "2008",
+          "value": 72.9624
+        },
+        {
+          "period": "2009",
+          "value": 72.7523
+        },
+        {
+          "period": "2010",
+          "value": 74.0618
+        },
+        {
+          "period": "2011",
+          "value": 76.4288
+        },
+        {
+          "period": "2012",
+          "value": 78.2982
+        },
+        {
+          "period": "2013",
+          "value": 79.4012
+        },
+        {
+          "period": "2014",
+          "value": 79.2814
+        },
+        {
+          "period": "2015",
+          "value": 78.8847
+        },
+        {
+          "period": "2016",
+          "value": 78.7248
+        },
+        {
+          "period": "2017",
+          "value": 80.2645
+        },
+        {
+          "period": "2018",
+          "value": 81.6093
+        },
+        {
+          "period": "2019",
+          "value": 82.1799
+        },
+        {
+          "period": "2020",
+          "value": 81.9148
+        },
+        {
+          "period": "2021",
+          "value": 84.4485
+        },
+        {
+          "period": "2022",
+          "value": 91.5341
+        },
+        {
+          "period": "2023",
+          "value": 94.7675
+        },
+        {
+          "period": "2024",
+          "value": 97.3964
+        },
+        {
+          "period": "2025",
+          "value": 100.0001
+        }
+      ]
+    }
+  ]
+}

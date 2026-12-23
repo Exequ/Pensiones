@@ -232,3 +232,30 @@ export const TRLGSS_FINANCIACION = {
   noContributiva: 'no-contributiva-aportaciones-estado',
   minimos: 'naturaleza-no-contributiva-minimos',
 } as const;
+
+/**
+ * Grupos de edad (parte del id de las series; fase MT1): los del INE que cubren toda la población, de
+ * menor a mayor edad (`ine-ecv-pobreza-grupos-edad`), los dos tramos de los mayores en Eurostat
+ * (`eurostat-pobreza-tramos-mayores`) y los de la vivienda (`ine-ecv-vivienda-propia-edad`). Su nombre
+ * sale del título de cada serie.
+ */
+export const GRUPOS_POBREZA = ['menos16', 'e16-29', 'e30-44', 'e45-64', 'ge65'] as const;
+export const TRAMOS_MAYORES = ['e65-74', 'ge75'] as const;
+export const GRUPOS_VIVIENDA = ['e16-29', 'e30-44', 'e45-64', 'ge65'] as const;
+
+/** Series de `pension-y-salario-medios` (fase MT1). */
+export const MEDIOS = {
+  pension: 'pension-media-en-vigor',
+  altas: 'pension-media-altas',
+  bajas: 'pension-media-bajas',
+  salario: 'salario-medio',
+  ipc: 'ipc-medio',
+} as const;
+
+/** Datos de `revalorizacion-2021-compensacion` (fase MT1). */
+export const DESVIACION_2021 = {
+  ley: 'garantia-ley-2021',
+  compensado: 'ipc-medio-compensado-2021',
+  diferencia: 'diferencia-2021',
+  consolidacion: 'consolidacion-2022',
+} as const;

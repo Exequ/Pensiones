@@ -19,6 +19,7 @@ import {
   FICHEROS_BRECHA,
   FICHEROS_GARVEY,
   FICHEROS_JUBILADOS,
+  FICHEROS_MAYORES,
   FICHEROS_MITOS,
   FICHEROS_NECESITADOS,
   FICHEROS_POBREZA,
@@ -68,6 +69,7 @@ describe('procedencia de los ficheros que usa la página', () => {
           '/datos-jubilados.ts',
           '/datos-brecha.ts',
           '/datos-necesitados.ts',
+          '/datos-mayores.ts',
         ].some((f) => ruta.endsWith(f))
       )
         continue;
@@ -79,23 +81,21 @@ describe('procedencia de los ficheros que usa la página', () => {
     ['datos-pobreza.ts', FICHEROS_POBREZA],
     ['datos-garvey.ts', FICHEROS_GARVEY],
     ['datos-brecha.ts', FICHEROS_BRECHA],
-  ] as const)(
-    '%s (carga diferida) importa exactamente los ficheros que declara',
-    (modulo, declarados) => {
-      const importados = importesDeData(`${DIR}/${modulo}`)
-        .map((r) => r.replace(/^(\.\.\/)+/, ''))
-        .sort();
-      expect(importados).toEqual([...declarados].sort());
-      for (const ruta of declarados) {
-        const a = ArchivoDatos.parse(JSON.parse(leer(ruta)));
-        for (const e of [...(a.series ?? []), ...(a.data ?? [])]) {
-          expect(e.source.url, e.id).toMatch(/^https:\/\//);
-          expect(e.fetchedAt, e.id).toBeTruthy();
-          expect(confianzas, e.id).toContain(e.confidence);
-        }
+    ['datos-mayores.ts', FICHEROS_MAYORES],
+  ] as const)('%s importa exactamente los ficheros que declara', (modulo, declarados) => {
+    const importados = importesDeData(`${DIR}/${modulo}`)
+      .map((r) => r.replace(/^(\.\.\/)+/, ''))
+      .sort();
+    expect(importados).toEqual([...declarados].sort());
+    for (const ruta of declarados) {
+      const a = ArchivoDatos.parse(JSON.parse(leer(ruta)));
+      for (const e of [...(a.series ?? []), ...(a.data ?? [])]) {
+        expect(e.source.url, e.id).toMatch(/^https:\/\//);
+        expect(e.fetchedAt, e.id).toBeTruthy();
+        expect(confianzas, e.id).toContain(e.confidence);
       }
-    },
-  );
+    }
+  });
 
   it('datos-jubilados.ts importa exactamente los ficheros que declara, con fuente, fecha y confianza', () => {
     const importados = importesDeData(`${DIR}/datos-jubilados.ts`)
@@ -295,6 +295,7 @@ describe('claims de la página en docs/claims-web.json', () => {
   const catalogo = ArchivoMitos.parse(JSON.parse(leer('data/mitos/afirmaciones-circulantes.json')));
   interface ClaimWeb {
     id: string;
+    texto: string;
     ubicacion: string;
     datos: string[];
     estado?: string;
@@ -331,9 +332,10 @@ describe('claims de la página en docs/claims-web.json', () => {
         // en otra afirmación pendiente (la de M7, en «Cobrado frente a cotizado»), y las de la fase RM2
         // que son cálculos directos sobre datos ya revisados (y las de la fase RM2b: la brecha
         // contributiva, la cifra atribuida a EsadeEcPol y el reparto de las transferencias; y la de la fase RM:
-        // la cobertura del resto de la brecha, identidad contable de la ejecución).
+        // la cobertura del resto de la brecha, identidad contable de la ejecución; y las de la fase MT1:
+        // cifras publicadas de pobreza por edad y la revalorización acumulada desde 2011).
         if (
-          /^web-mitos-(r11|rv|rm2|rm2b|rm|rn)-/.test(c.id) &&
+          /^web-mitos-(r11|rv|rm2|rm2b|rm|rn|mt1)-/.test(c.id) &&
           c.revisionActuarial === 'no-requiere'
         )
           continue;
@@ -378,11 +380,13 @@ describe('claims de la página en docs/claims-web.json', () => {
     }
   });
 
-  it('ningún claim de la página afirma un acumulado de la revalorización frente al IPC', () => {
-    for (const c of web) {
-      const texto = JSON.stringify(c);
-      if (c.id === 'web-mitos-ipc-sin-acumulado') continue;
-      expect(texto, c.id).not.toMatch(/acumulad[oa] de la revalorización/i);
-    }
+  it('el acumulado de la revalorización frente al IPC solo se afirma desde 2011 (fase MT1)', () => {
+    const conAcumulado = web.filter(
+      (c) => c.ubicacion.includes('afirmación 11 (') && /acumulad[oa]/i.test(c.texto),
+    );
+    expect(conAcumulado.map((c) => c.id).sort()).toEqual([
+      'web-mitos-mt1-ipc-balance',
+      'web-mitos-mt1-ipc-desfase',
+    ]);
   });
 });
