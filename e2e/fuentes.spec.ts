@@ -223,7 +223,7 @@ test.describe('contenido del desplegable', () => {
   test('«Proyecciones»: el tipo de dato se ve sin abrir y el desplegable lo repite', async ({
     page,
   }) => {
-    await page.goto(url('/proyecciones'));
+    await page.goto(url('/proyecciones?pestana=pensiones'));
     await esperarPagina(page);
     const figura = page.locator('figure.grafico', {
       hasText: 'Pensiones contributivas en vigor: total',
