@@ -17,11 +17,22 @@ const TOPE = 60;
 const SUELO = 220;
 const ALTO = SUELO - TOPE;
 const REGLA_X = 184;
+const ANCHO_DIBUJO = 240;
+const ALTO_DIBUJO = 236;
+/** Altura de las curvas de la tapa y media distancia entre sus puntos de control. */
+const TAPA_ARRANQUE = 34;
+const TAPA_CIMA = 22;
+const TAPA_CONTROL = 40;
+/** Medio ancho de las marcas de los extremos de la regla. */
+const TOPE_REGLA = 6;
 
 const MOVIMIENTO_REDUCIDO = '(prefers-reduced-motion: reduce)';
 const DURACION_MS = 400;
 
 const porcentaje = (fraccion: number): string => formatearPorcentaje(fraccion, { decimales: 0 });
+
+/** Órdenes y números de un trazado o de un atributo de SVG, separados por espacios. */
+const svg = (...partes: readonly (string | number)[]): string => partes.join(' ');
 
 /** Desplazamiento hacia abajo del bloque lleno (que mide el cuerpo entero) para un nivel dado. */
 const desplazamiento = (fraccion: number): number => Math.round((1 - fraccion) * ALTO * 100) / 100;
@@ -63,7 +74,7 @@ function Nivel({ fraccion }: { readonly fraccion: number }) {
           y={TOPE}
           width={CUERPO_ANCHO}
           height={ALTO}
-          transform={`translate(0 ${String(desplazamiento(fraccion))})`}
+          transform={`translate(${svg(0, desplazamiento(fraccion))})`}
         />
       </g>
     </>
@@ -76,7 +87,12 @@ function Hucha({ fraccion }: { readonly fraccion: number }) {
   const centro = CUERPO_X + CUERPO_ANCHO / 2;
   const marca = SUELO - fraccion * ALTO;
   return (
-    <svg className="hucha-dibujo-svg" viewBox="0 0 240 236" aria-hidden="true" focusable="false">
+    <svg
+      className="hucha-dibujo-svg"
+      viewBox={svg(0, 0, ANCHO_DIBUJO, ALTO_DIBUJO)}
+      aria-hidden="true"
+      focusable="false"
+    >
       <rect
         className="hucha-dibujo-vacio"
         x={CUERPO_X}
@@ -87,19 +103,52 @@ function Hucha({ fraccion }: { readonly fraccion: number }) {
       <Nivel fraccion={fraccion} />
       <path
         className="hucha-dibujo-tapa"
-        d={`M${String(CUERPO_X)} ${String(TOPE)}C${String(CUERPO_X)} 34 ${String(centro - 40)} 22 ${String(centro)} 22S${String(derecha)} 34 ${String(derecha)} ${String(TOPE)}Z`}
+        d={svg(
+          'M',
+          CUERPO_X,
+          TOPE,
+          'C',
+          CUERPO_X,
+          TAPA_ARRANQUE,
+          centro - TAPA_CONTROL,
+          TAPA_CIMA,
+          centro,
+          TAPA_CIMA,
+          'S',
+          derecha,
+          TAPA_ARRANQUE,
+          derecha,
+          TOPE,
+          'Z',
+        )}
       />
       <rect className="hucha-dibujo-ranura" x={centro - 26} y={38} width={52} height={7} />
       <path
         className="hucha-dibujo-contorno"
-        d={`M${String(CUERPO_X)} ${String(TOPE)}V${String(SUELO)}H${String(derecha)}V${String(TOPE)}`}
+        d={svg('M', CUERPO_X, TOPE, 'V', SUELO, 'H', derecha, 'V', TOPE)}
       />
       <rect className="hucha-dibujo-pata" x={CUERPO_X + 14} y={SUELO} width={20} height={9} />
       <rect className="hucha-dibujo-pata" x={derecha - 34} y={SUELO} width={20} height={9} />
       <line className="hucha-dibujo-maximo" x1={CUERPO_X} y1={TOPE} x2={derecha} y2={TOPE} />
       <path
         className="hucha-dibujo-regla"
-        d={`M${String(REGLA_X - 6)} ${String(TOPE)}h12M${String(REGLA_X)} ${String(TOPE)}V${String(SUELO)}M${String(REGLA_X - 6)} ${String(SUELO)}h12`}
+        d={svg(
+          'M',
+          REGLA_X - TOPE_REGLA,
+          TOPE,
+          'h',
+          TOPE_REGLA * 2,
+          'M',
+          REGLA_X,
+          TOPE,
+          'V',
+          SUELO,
+          'M',
+          REGLA_X - TOPE_REGLA,
+          SUELO,
+          'h',
+          TOPE_REGLA * 2,
+        )}
       />
       <line
         className="hucha-dibujo-marca"

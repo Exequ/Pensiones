@@ -2408,3 +2408,4 @@ Propuesta H2 de `docs/propuestas-interfaz/LEEME.md`. Rama `fase/ux8b-reformas`. 
 - **Año.** Un deslizador, con el último año al cargar. No hay reproducción automática.
 - **Animación.** `CLAUDE.md` descarta animaciones y transiciones, y el encargo pide que no las haya con movimiento reducido: sin él, el nivel sube o baja en 0,4 s con la API de animaciones web (como el contador, fase RCG2); con movimiento reducido cambia de golpe.
 - **Dibujo nuevo.** Es un gráfico (representa un dato), como las figuras de `PeopleRatio`, no una decoración: lleva etiquetas de tipo de dato, tabla plegada y fuente. No pasa por `Chart` porque no tiene ejes ni series. La lista de dibujos de `CLAUDE.md` no se ha tocado (los hilos de página no lo editan).
+- **Prueba compartida.** `src/modules/historico/paginas.test.tsx` admite la figura `hucha-dibujo` además de gráficos y fórmulas.
