@@ -4,6 +4,7 @@ import { SourceLine } from '../../components/SourceLine';
 import { ComoLeerlo } from '../historico/ComoLeerlo';
 import { SelectorAnio } from './Comunes';
 import type { DatosFinanciero } from './datos-financiero';
+import { PARTES_FINANCIERO } from './apartados';
 import { MODELO } from './ids-datos';
 import { ESCENARIO_BASE } from './ids-financiero';
 import { aniosSensibilidades, tablaSensibilidades } from './series-financiero';
@@ -34,7 +35,9 @@ export function FinancieroSensibilidades({ d }: { d: DatosFinanciero }) {
 
   return (
     <>
-      <h3 id="proy-fin-sensibilidades">Sensibilidades: una palanca cada vez</h3>
+      <h3 id={PARTES_FINANCIERO.sensibilidades.destino} tabIndex={-1}>
+        {PARTES_FINANCIERO.sensibilidades.titulo}
+      </h3>
       <TextoDividido titulo="Qué muestra la tabla" tipo="explicacion">
         Además de los escenarios de crecimiento de los salarios y de IPC, el modelo {MODELO.m4} se
         ha calculado en {s.casos.length} casos que cambian cada uno una sola palanca respecto al

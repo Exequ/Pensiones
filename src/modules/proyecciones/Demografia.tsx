@@ -9,13 +9,13 @@ import { SourceLine } from '../../components/SourceLine';
 import { diferenciasPorAnio, esIlustrativo } from '../../engine/proyecciones';
 import { GraficoSeries, type SerieGrafico } from '../historico/GraficoSeries';
 import { decimal2, entero, puntosAPorcentaje } from '../historico/formatos';
-import { ComoFunciona, ListaVariables } from './Comunes';
+import { ComoFunciona, ListaVariables, NombreDelModelo } from './Comunes';
 import { datosProyecciones, type TablaModelo } from './datos-proyecciones';
 import { GraficoProyeccion } from './GraficoProyeccion';
 import type { SerieProyectada } from './grafico-proyeccion';
 import { COL, MODELO } from './ids-datos';
 import { puntosDeColumna, valoresDe } from './series';
-import { APARTADOS } from './apartados';
+import { APARTADOS, PARTES } from './apartados';
 import { TextoDividido } from '../../components/TextoDividido';
 
 const descripcionDe = (tabla: TablaModelo, id: string): string =>
@@ -205,6 +205,7 @@ export function Demografia() {
       <h2 id={APARTADOS.demografia.destino} tabIndex={-1}>
         {APARTADOS.demografia.titulo}
       </h2>
+      <NombreDelModelo pestana="poblacion" />
       <TextoDividido titulo="Qué hipótesis usa el modelo" tipo="metodo">
         El modelo {MODELO.m1} proyecta la población por sexo y edad con las hipótesis de fecundidad,
         mortalidad y migración de las proyecciones del INE. Aquí se compara con la propia proyección
@@ -271,7 +272,9 @@ export function Demografia() {
         }
       />
 
-      <h3 id="proy-diferencias">Diferencias entre el modelo y el INE, por año</h3>
+      <h3 id={PARTES.diferencias.destino} tabIndex={-1}>
+        {PARTES.diferencias.titulo}
+      </h3>
       <p>
         {ultimo === undefined || enHorizonte === undefined || horizonte === undefined
           ? null
@@ -306,7 +309,9 @@ export function Demografia() {
         />
       </details>
 
-      <h3 id="proy-backtest">Prueba hacia atrás: el modelo frente a lo observado</h3>
+      <h3 id={PARTES.backtest.destino} tabIndex={-1}>
+        {PARTES.backtest.titulo}
+      </h3>
       <GraficoSeries
         titulo="Error del modelo frente a la población observada"
         titular={`El mayor error del modelo es del ${puntosAPorcentaje(mayorError, 2)}, entre ${String(seriesError[0]?.puntos[0]?.anio ?? '')} y ${String(seriesError[0]?.puntos.at(-1)?.anio ?? '')}`}
@@ -333,7 +338,9 @@ export function Demografia() {
         }
       />
 
-      <h3 id="proy-escenarios">Escenarios demográficos</h3>
+      <h3 id={PARTES.escenarios.destino} tabIndex={-1}>
+        {PARTES.escenarios.titulo}
+      </h3>
       <TextoDividido titulo="Qué es el escenario de referencia" tipo="definiciones">
         Cada escenario cambia una sola hipótesis de las proyecciones del INE. El rótulo «{base}» es
         el modelo ejecutado con las hipótesis base del INE. Los rótulos son los de la salida del
@@ -464,7 +471,7 @@ export function Demografia() {
         titulo={`Escenarios demográficos de ${MODELO.m1} en los años de referencia`}
       />
 
-      <ComoFunciona>
+      <ComoFunciona pestana="poblacion">
         <p>
           <strong>Qué hace.</strong> Parte de la población por sexo y edad a primero de enero del
           último año publicado por el INE y la hace avanzar un año cada vez: cada persona cumple un

@@ -4,6 +4,7 @@ import { SourceLine } from '../../components/SourceLine';
 import { formatearNumero, formatearPorcentaje } from '../../engine/formato';
 import { ComoLeerlo } from '../historico/ComoLeerlo';
 import type { DatosFinanciero } from './datos-financiero';
+import { PARTES_FINANCIERO } from './apartados';
 import { MODELO } from './ids-datos';
 import { ESCENARIO_BASE, MAGNITUDES_OBSERVADAS } from './ids-financiero';
 import {
@@ -64,7 +65,9 @@ export function FinancieroEscenarios({ d, escenario, onCambio }: Props) {
 
   return (
     <>
-      <h3 id="proy-fin-escenarios">Escenarios de sensibilidad</h3>
+      <h3 id={PARTES_FINANCIERO.escenarios.destino} tabIndex={-1}>
+        {PARTES_FINANCIERO.escenarios.titulo}
+      </h3>
       <TextoDividido titulo="Cómo funciona el selector" tipo="explicacion">
         El modelo {MODELO.m4} se ha calculado en {d.escenarios.length} escenarios que combinan dos
         hipótesis: el crecimiento real de los salarios y el IPC. Cada escenario cambia solo una de
