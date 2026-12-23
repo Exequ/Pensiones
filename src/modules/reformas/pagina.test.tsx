@@ -11,6 +11,7 @@ import { valoracionesReformasEn, veredictosEn } from '../../../scripts/lib/valor
 import { formatearNumero } from '../../engine/formato';
 import { expectFuente } from '../../test/fuentes';
 import { buscarSeccion } from '../secciones';
+import { App } from '../../App';
 import { cronologia, graficosParametros, reformas } from './datos-reformas';
 import Reformas from './Pagina';
 import { textoSinInterpretaciones } from '../../test/interpretaciones';
@@ -28,12 +29,13 @@ const pintar = () =>
     </MemoryRouter>,
   );
 
+/** Primero qué cambia y después los datos de la norma (fase UX8b). */
 const TITULOS_FICHA = [
-  'La norma',
   'Qué cambia',
   'Parámetros afectados: valor antes y valor después',
   'Calendario de aplicación',
   'Dónde se explica en esta web',
+  'La norma',
 ];
 
 describe('estructura de la página', () => {
@@ -106,8 +108,10 @@ describe('estructura de la página', () => {
       expect(f.querySelector(':scope > .linea-fuente'), f.id).not.toBeNull();
       expectFuente(f, f.id);
       expect(
-        within(f).getAllByRole('link', { name: new RegExp(r.norma.titulo.split(',')[0] ?? '—') })
-          .length,
+        within(f).getAllByRole('link', {
+          name: new RegExp(r.norma.titulo.split(',')[0] ?? '—'),
+          hidden: true,
+        }).length,
       ).toBeGreaterThan(0);
     }
   });
@@ -162,6 +166,81 @@ describe('estructura de la página', () => {
   });
 });
 
+const elegidos = (c: HTMLElement) =>
+  [...c.querySelectorAll('[role="tab"][aria-selected="true"]')].map((t) => t.id);
+
+describe('línea del tiempo', () => {
+  it('tiene un punto por norma, en orden, con nombre y fecha, y entra en la primera', () => {
+    const { container } = pintar();
+    const puntos = [...container.querySelectorAll('[role="tablist"] [role="tab"]')];
+    const vistas = reformas();
+    expect(puntos.map((p) => p.getAttribute('aria-label'))).toEqual(
+      vistas.map((r) => `${r.nombre}, ${r.aprobacion}`),
+    );
+    for (const [i, p] of puntos.entries()) {
+      const panel = document.getElementById(p.getAttribute('aria-controls') ?? '');
+      expect(panel?.querySelector('article')?.id, vistas[i]?.id).toBe(`ref-${vistas[i]?.id ?? ''}`);
+      expect(p.getAttribute('tabindex')).toBe(i === 0 ? '0' : '-1');
+    }
+    expect(elegidos(container)).toEqual([`ref-norma-pestana-${vistas[0]?.id ?? ''}`]);
+  });
+
+  it('las flechas, Inicio y Fin eligen la norma y le llevan el foco', async () => {
+    const { container } = pintar();
+    const usuario = userEvent.setup();
+    const vistas = reformas();
+    const punto = (i: number) => `ref-norma-pestana-${vistas.at(i)?.id ?? ''}`;
+    container.querySelector<HTMLElement>(`#${punto(0)}`)?.focus();
+    for (const [tecla, i] of [
+      ['{ArrowRight}', 1],
+      ['{End}', -1],
+      ['{ArrowRight}', 0],
+      ['{ArrowLeft}', -1],
+      ['{Home}', 0],
+    ] as const) {
+      await usuario.keyboard(tecla);
+      expect(document.activeElement?.id, tecla).toBe(punto(i));
+      expect(elegidos(container), tecla).toEqual([punto(i)]);
+    }
+  });
+
+  it('cada ficha enlaza con la anterior y la siguiente', async () => {
+    const { container } = pintar();
+    const usuario = userEvent.setup();
+    const vistas = reformas();
+    const enlaces = [...container.querySelectorAll<HTMLElement>('.ref-vecinas a')];
+    expect(enlaces.length).toBe((vistas.length - 1) * 2);
+    await usuario.click(enlaces[0]!);
+    expect(document.activeElement?.id).toBe(`ref-${vistas[1]?.id ?? ''}-titulo`);
+    expect(elegidos(container)).toEqual([`ref-norma-pestana-${vistas[1]?.id ?? ''}`]);
+  });
+});
+
+describe('enlaces a una norma', () => {
+  const abrir = async (hash: string) => {
+    window.location.hash = hash;
+    const { container } = render(<App />);
+    await vi.waitFor(
+      () => {
+        expect(elegidos(container)).toEqual(['ref-norma-pestana-ley-27-2011']);
+      },
+      { timeout: 10000 },
+    );
+    await vi.waitFor(() => {
+      expect(document.activeElement?.id).toBe('ref-ley-27-2011-titulo');
+    });
+    expect(window.location.hash).toBe('#/reformas?norma=ley-27-2011');
+  };
+
+  it('el enlace con «?norma=» abre su ficha', async () => {
+    await abrir('#/reformas?norma=ley-27-2011');
+  }, 30000);
+
+  it('el enlace antiguo «#ref-…» abre su ficha', async () => {
+    await abrir('#ref-ley-27-2011-titulo');
+  }, 30000);
+});
+
 describe('navegación', () => {
   it('el enlace de la línea del tiempo lleva el foco al encabezado de la ficha', async () => {
     const { container } = pintar();
@@ -175,7 +254,7 @@ describe('navegación', () => {
     expect(document.activeElement?.id).toBe('ref-ley-27-2011-titulo');
   });
 
-  it('el índice se recorre con el teclado: cada enlace es focalizable y activable con Intro', async () => {
+  it('la lista se recorre con el teclado: cada enlace es focalizable y activable con Intro', async () => {
     const { container } = pintar();
     const usuario = userEvent.setup();
     const primero = container.querySelector<HTMLAnchorElement>('.ref-linea-lista a');

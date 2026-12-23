@@ -2359,6 +2359,18 @@ encargo: se mantienen el titular y la entradilla de la portada, «dinero no coti
 - **«Más detalle».** El subtítulo de «Definiciones y límites» dice qué hay debajo: «El Fondo, en meses de gasto», «Otras medidas del déficit» y, en dos tarjetas, «Confianza del modelo».
 - **Pruebas de otras páginas.** Cinco especificaciones comunes recorrían «Mitos» con todo abierto (`plegables-rt`, `accesibilidad-r17b`, `cobrado-r13`, `descargas-5a4` y `fuentes`): ahora abren antes la afirmación. No se quita ninguna comprobación.
 
+## Fase UX8b «Reformas: línea del tiempo» (2026-12-23)
+
+Propuesta H2 de `docs/propuestas-interfaz/LEEME.md`. Rama `fase/ux8b-reformas`. No cambian datos, textos de las fichas ni tono.
+
+- **Una ficha cada vez.** La línea del tiempo tiene un punto por norma y debajo se ve la elegida. Al entrar, la primera (orden cronológico, sin elegir ninguna por importancia). Las 22 fichas siguen en la página como paneles de pestaña (`TabPanel`): las encuentran la búsqueda del navegador y los enlaces, y se imprimen. En navegadores sin `hidden="until-found"` se ven todas, como en las demás páginas con pestañas.
+- **El eje es tiempo.** Una columna por año entre la primera y la última norma; los años sin norma ocupan el hueco. Las normas del mismo año cuelgan una de otra. Por debajo de 960 px el eje sigue en varias líneas y sin los años vacíos, para que cada punto mida 44 px. Sin estilos en línea ni números en el CSS.
+- **Teclado y lector de pantalla.** Patrón «tabs»: una sola parada del tabulador, flechas, Inicio y Fin, y cada punto se llama con la norma y su fecha de aprobación.
+- **Se conserva la relación por nombre** en un desplegable («Las normas en una lista»), porque un punto no dice cómo se llama la norma hasta elegirlo. Cada ficha termina con «Norma anterior» y «Norma siguiente».
+- **Orden de la ficha.** «Qué cambia» (con su desplegable) y después «La norma».
+- **Enlaces.** La norma elegida va en la dirección (`?norma=<id>`). Los enlaces antiguos escritos como ancla (`#ref-…`), que con `HashRouter` se leían como una ruta inexistente, abren ahora «Reformas» en su norma (`EnlaceAntiguo`, en la ruta comodín de `App.tsx`).
+- **Pruebas compartidas.** La prueba de desplegables anidados de `e2e/accesibilidad-r17b.spec.ts` abre una norma concreta, porque ya no están todas a la vista.
+
 ## Fase UX8e (23-12-2026): «Otros sistemas» por temas, en pestañas (B2 de `docs/propuestas-interfaz/`)
 
 - **Alcance.** Solo la página «Otros sistemas». No cambian datos, cifras, textos ni `id` de encabezados.

@@ -16,7 +16,10 @@ const BASE_VIGOR = {
 
 export const ID_FICHA = (id: string): string => `ref-${id}`;
 
-/** Una ficha por norma, con la misma estructura en todas (la comprueba `pagina.test.tsx`). */
+/**
+ * Una ficha por norma, con la misma estructura en todas (la comprueba `pagina.test.tsx`): primero qué
+ * cambia y después los datos de la norma (fase UX8b).
+ */
 export function FichaReforma({ reforma }: { readonly reforma: ReformaVista }) {
   const id = ID_FICHA(reforma.id);
   const { norma } = reforma;
@@ -29,60 +32,6 @@ export function FichaReforma({ reforma }: { readonly reforma: ReformaVista }) {
         {reforma.nombre}
       </h2>
       <p className="ref-titulo-oficial">{normaCorta(norma.titulo) ?? norma.titulo}</p>
-
-      <h3 id={`${id}-norma`}>La norma</h3>
-      <dl className="ref-datos">
-        <div>
-          <dt>Rango</dt>
-          <dd>{norma.rango}</dd>
-        </div>
-        <div>
-          <dt>Aprobación</dt>
-          <dd>
-            <time dateTime={norma.fecha}>{reforma.aprobacion}</time>
-          </dd>
-        </div>
-        <div>
-          <dt>Publicación en el BOE</dt>
-          <dd>
-            <time dateTime={norma.fechaPublicacion}>{reforma.publicacion}</time>
-          </dd>
-        </div>
-        <div>
-          <dt>Entrada en vigor</dt>
-          <dd>
-            {reforma.entradaEnVigor === null ? (
-              <>No consta en las fuentes consultadas</>
-            ) : (
-              <time dateTime={vigor.fecha ?? undefined}>{reforma.entradaEnVigor}</time>
-            )}
-            {reforma.entradaEnVigor === null && vigor.base === 'sin-texto' ? null : (
-              <>
-                {' '}
-                <span className="ref-base">({BASE_VIGOR[vigor.base]})</span>
-              </>
-            )}
-            <Collapsible titulo="De dónde sale la fecha" tipo="normas">
-              <span className="ref-base">
-                {vigor.cita === null ? null : (
-                  <>
-                    Cita: <span className="ref-literal">«{vigor.cita}»</span>.{' '}
-                  </>
-                )}
-                {vigor.ubicacion}
-              </span>
-            </Collapsible>
-          </dd>
-        </div>
-        <div>
-          <dt>Texto completo de la norma consultado</dt>
-          <dd>
-            {norma.textoDescargado === undefined
-              ? 'No; solo figuran las citas de los artículos'
-              : 'Sí'}
-          </dd>
-        </div>
-      </dl>
 
       <h3 id={`${id}-cambia`}>Qué cambia</h3>
       <p className="ref-resumen">{norma.resumen}</p>
@@ -185,6 +134,60 @@ export function FichaReforma({ reforma }: { readonly reforma: ReformaVista }) {
           </ul>
         )}
       </Collapsible>
+
+      <h3 id={`${id}-norma`}>La norma</h3>
+      <dl className="ref-datos">
+        <div>
+          <dt>Rango</dt>
+          <dd>{norma.rango}</dd>
+        </div>
+        <div>
+          <dt>Aprobación</dt>
+          <dd>
+            <time dateTime={norma.fecha}>{reforma.aprobacion}</time>
+          </dd>
+        </div>
+        <div>
+          <dt>Publicación en el BOE</dt>
+          <dd>
+            <time dateTime={norma.fechaPublicacion}>{reforma.publicacion}</time>
+          </dd>
+        </div>
+        <div>
+          <dt>Entrada en vigor</dt>
+          <dd>
+            {reforma.entradaEnVigor === null ? (
+              <>No consta en las fuentes consultadas</>
+            ) : (
+              <time dateTime={vigor.fecha ?? undefined}>{reforma.entradaEnVigor}</time>
+            )}
+            {reforma.entradaEnVigor === null && vigor.base === 'sin-texto' ? null : (
+              <>
+                {' '}
+                <span className="ref-base">({BASE_VIGOR[vigor.base]})</span>
+              </>
+            )}
+            <Collapsible titulo="De dónde sale la fecha" tipo="normas">
+              <span className="ref-base">
+                {vigor.cita === null ? null : (
+                  <>
+                    Cita: <span className="ref-literal">«{vigor.cita}»</span>.{' '}
+                  </>
+                )}
+                {vigor.ubicacion}
+              </span>
+            </Collapsible>
+          </dd>
+        </div>
+        <div>
+          <dt>Texto completo de la norma consultado</dt>
+          <dd>
+            {norma.textoDescargado === undefined
+              ? 'No; solo figuran las citas de los artículos'
+              : 'Sí'}
+          </dd>
+        </div>
+      </dl>
 
       <SourceLine datos={reforma.fuente} titulo={reforma.nombre} />
     </article>

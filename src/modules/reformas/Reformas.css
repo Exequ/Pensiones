@@ -37,6 +37,143 @@
   color: var(--color-tinta-2);
 }
 
+.ref-eje {
+  --ref-rotulo: 1.5rem;
+  display: flex;
+  align-items: flex-start;
+}
+
+.ref-eje-anio {
+  display: flex;
+  flex: 0 0 auto;
+  flex-direction: column;
+  align-items: stretch;
+  min-width: var(--objetivo-tactil);
+}
+
+/* Años sin normas: reparten el espacio que sobra, para que la distancia en el eje sea tiempo. */
+.ref-eje-hueco {
+  position: relative;
+  flex: 1 1 0;
+  height: calc(var(--ref-rotulo) + var(--objetivo-tactil));
+}
+
+.ref-eje-rotulo {
+  height: var(--ref-rotulo);
+  font-family: var(--fuente-texto);
+  font-size: var(--texto-etiqueta-s);
+  line-height: var(--ref-rotulo);
+  text-align: center;
+  color: var(--color-tinta-2);
+  font-variant-numeric: tabular-nums;
+}
+
+.ref-eje-anio[data-elegido] > .ref-eje-rotulo {
+  font-weight: var(--peso-semi);
+  color: var(--color-resaltado);
+}
+
+.ref-eje-puntos {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+/* El eje: un tramo por columna, a la altura del primer punto. */
+.ref-eje-puntos::before,
+.ref-eje-hueco::before {
+  position: absolute;
+  top: calc(var(--objetivo-tactil) / 2);
+  right: 0;
+  left: 0;
+  border-top: var(--grosor-filete-definicion) solid var(--color-principal);
+  content: '';
+}
+
+.ref-eje-hueco::before {
+  top: calc(var(--ref-rotulo) + var(--objetivo-tactil) / 2);
+}
+
+.ref-eje-punto {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--objetivo-tactil);
+  height: var(--objetivo-tactil);
+  padding: 0;
+  border: 0;
+  border-radius: var(--radio);
+  background: transparent;
+  cursor: pointer;
+}
+
+.ref-eje-punto svg {
+  position: relative;
+  width: 1.25rem;
+  height: 1.25rem;
+}
+
+.ref-eje-punto circle {
+  fill: var(--color-papel);
+  stroke: var(--color-principal);
+  stroke-width: 0.1875rem;
+  cx: 50%;
+  cy: 50%;
+  r: 35%;
+}
+
+.ref-eje-punto:hover circle {
+  fill: var(--color-fondo-suave);
+}
+
+.ref-eje-punto[aria-selected='true'] svg {
+  width: 2rem;
+  height: 2rem;
+}
+
+.ref-eje-punto[aria-selected='true'] circle {
+  fill: var(--color-resaltado);
+  stroke: var(--color-resaltado);
+}
+
+/* Varias normas en un año: cuelgan unas de otras. */
+.ref-eje-punto + .ref-eje-punto::before {
+  position: absolute;
+  top: calc(var(--objetivo-tactil) / -4);
+  left: 50%;
+  height: calc(var(--objetivo-tactil) / 2);
+  border-left: var(--grosor-filete-definicion) solid var(--color-principal);
+  content: '';
+  transform: translateX(-50%);
+}
+
+/* En pantallas estrechas, el eje sigue en varias líneas, sin los años sin normas. */
+@media (width < 960px) {
+  .ref-eje {
+    flex-wrap: wrap;
+    row-gap: var(--espacio-3);
+  }
+
+  .ref-eje-anio {
+    flex-grow: 1;
+  }
+
+  .ref-eje-hueco {
+    display: none;
+  }
+
+  .ref-eje-puntos {
+    flex-direction: row;
+    justify-content: center;
+  }
+
+  .ref-eje-punto + .ref-eje-punto::before {
+    content: none;
+  }
+}
+
 .ref-linea-lista {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
@@ -74,8 +211,34 @@
   color: var(--color-enlace-oscuro);
 }
 
+.ref-vecinas {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  column-gap: var(--espacio-5);
+  border-top: var(--grosor-filete) solid var(--color-filete);
+  font-family: var(--fuente-texto);
+  font-size: var(--texto-etiqueta);
+  line-height: var(--interlineado-etiqueta);
+}
+
+.ref-vecinas a {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--objetivo-tactil);
+  color: var(--color-enlace);
+}
+
+.ref-vecinas a:hover {
+  color: var(--color-enlace-oscuro);
+}
+
+.ref-vecina-siguiente {
+  margin-left: auto;
+}
+
 .ref-ficha {
-  margin-top: var(--espacio-7);
+  margin-top: var(--espacio-4);
   padding-top: var(--espacio-5);
   border-top: var(--grosor-filete) solid var(--color-principal);
 }
