@@ -14,11 +14,11 @@ interface TarjetaProps {
 }
 
 /**
- * «Más cotizantes, sistema más sano» (fases R11, RV y MT2): el resultado de unos autores sobre un indicador
+ * «Más cotizantes, sistema más sano» (fases R11, RV, MT2 y MT3): el resultado de unos autores sobre un indicador
  * de solvencia, atribuido con «Según…», junto a la serie comparable de afiliados por pensionista.
  */
 export function TarjetaSolvencia({ mito, indice, total }: TarjetaProps) {
-  const { ratios, extremos: solvencia, crecimiento } = datosGarvey();
+  const { articulo, ratios, extremos: solvencia, crecimiento } = datosGarvey();
   return (
     <Afirmacion
       mito={mito}
@@ -28,9 +28,9 @@ export function TarjetaSolvencia({ mito, indice, total }: TarjetaProps) {
       respuesta={
         <>
           <Clave>No necesariamente.</Clave> Según Garvey, Pérez-Salamero González, Ventura-Marco y
-          Vidal-Meliá, entre {ratios.primero.anio} y {ratios.ultimo.anio} los cotizantes por
-          pensionista subieron de {decimal2(ratios.primero.valor)} a {decimal2(ratios.ultimo.valor)}
-          , pero el indicador de solvencia del sistema bajó de{' '}
+          Vidal-Meliá ({articulo.period}), entre {ratios.primero.anio} y {ratios.ultimo.anio} los
+          cotizantes por pensionista subieron de {decimal2(ratios.primero.valor)} a{' '}
+          {decimal2(ratios.ultimo.valor)}, pero el indicador de solvencia del sistema bajó de{' '}
           {cuatroDecimales(solvencia.primero.valor)} a {cuatroDecimales(solvencia.ultimo.valor)}. No
           significa que tener más cotizantes empeore la solvencia: los compromisos crecieron más que
           los activos.

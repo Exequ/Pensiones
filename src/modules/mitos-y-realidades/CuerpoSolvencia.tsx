@@ -1,5 +1,5 @@
 /**
- * Cuerpo diferido de la tarjeta «más cotizantes, sistema más sano» (fases R11 y MT2): los cuatro años de
+ * Cuerpo diferido de la tarjeta «más cotizantes, sistema más sano» (fases R11, MT2 y MT3): los cuatro años de
  * las tablas de los autores, junto a los afiliados por pensionista de la Seguridad Social; cómo cambia el
  * indicador con la revalorización, y la serie completa de afiliados por pensionista.
  */
@@ -52,7 +52,7 @@ export default function CuerpoSolvencia() {
           ...g.citas,
           g.afiliados.dato,
         ]}
-        pie="Los valores de los autores son los de su documento de trabajo, anterior al artículo. La última columna es la de la Seguridad Social, a diciembre de cada año."
+        pie={`Los valores de los autores son los de su artículo de ${g.articulo.period}. La última columna es la de la Seguridad Social, a diciembre de cada año.`}
       />
       <ComoLeerlo>
         <p>
@@ -70,7 +70,8 @@ export default function CuerpoSolvencia() {
       <h3>¿Y si las pensiones suben más?</h3>
       <p>
         El indicador de {g.extremos.ultimo.anio} supone que las pensiones en curso suben un{' '}
-        {puntosAPorcentaje(principal.subida, 0)} al año. Con una subida del{' '}
+        {puntosAPorcentaje(principal.subida, 0)} al año, según el documento de trabajo previo de los
+        autores: el artículo no detalla esa hipótesis. Con una subida del{' '}
         {puntosAPorcentaje(alternativa.subida, 0)}, bajaría de{' '}
         {cuatroDecimales(principal.indicador.valor)} a{' '}
         {cuatroDecimales(alternativa.indicador.valor)}.
@@ -91,7 +92,7 @@ export default function CuerpoSolvencia() {
           indicador: s.indicador.valor,
         }))}
         fuentes={g.sensibilidad.map((s) => s.indicador.dato)}
-        pie="Tabla de sensibilidad del documento de trabajo de los autores, con el mismo tipo de descuento."
+        pie="Esta tabla no figura en el artículo: es la del documento de trabajo previo de los autores, con el mismo tipo de descuento."
       />
 
       <GraficoSeries

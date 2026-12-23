@@ -259,7 +259,12 @@ describe('cuerpos diferidos (fase R11)', () => {
       </MemoryRouter>,
     );
     const texto = container.textContent;
-    expect(texto).toMatch(/documento de trabajo de los autores/);
+    expect(texto).toMatch(/son los de su artículo de 2023\./);
+    // Lo que no está en el artículo se dice donde se usa (fase MT3).
+    expect(texto).toMatch(
+      /suben un 1\s% al año, según el documento de trabajo previo de los autores: el artículo no detalla esa hipótesis/,
+    );
+    expect(texto).toMatch(/Esta tabla no figura en el artículo/);
     // Los cuatro años de los autores, la sensibilidad y los afiliados por pensionista (fase MT2).
     const filas = [...container.querySelectorAll('table')[0]!.querySelectorAll('tbody tr')].map(
       (tr) => [...tr.querySelectorAll('th, td')].map((c) => c.textContent),
@@ -279,7 +284,7 @@ describe('cuerpos diferidos (fase R11)', () => {
     // La conclusión, atribuida una vez con «Según…», está en la tarjeta (fase RV).
     const tarjeta = pintar().container.querySelector('#mas-cotizantes-sistema-mas-sano');
     expect(tarjeta?.querySelector('.mito-respuesta')?.textContent).toMatch(
-      /^No necesariamente\. Según Garvey, Pérez-Salamero González, Ventura-Marco y Vidal-Meliá, entre 2014 y 2018 los cotizantes por pensionista subieron de 1,98 a 2,15, pero el indicador de solvencia del sistema bajó de 0,9062 a 0,7757\. No significa que tener más cotizantes empeore la solvencia: los compromisos crecieron más que los activos\.$/,
+      /^No necesariamente\. Según Garvey, Pérez-Salamero González, Ventura-Marco y Vidal-Meliá \(2023\), entre 2014 y 2018 los cotizantes por pensionista subieron de 1,98 a 2,15, pero el indicador de solvencia del sistema bajó de 0,9062 a 0,7757\. No significa que tener más cotizantes empeore la solvencia: los compromisos crecieron más que los activos\.$/,
     );
     expect(container.querySelectorAll('table').length).toBeGreaterThan(0);
     expect(container.querySelector('.linea-fuente')).not.toBeNull();

@@ -2434,6 +2434,16 @@ Propuesta H2 de `docs/propuestas-interfaz/LEEME.md`. Rama `fase/ux8b-reformas`. 
 - **Dibujo nuevo.** Es un gráfico (representa un dato), como las figuras de `PeopleRatio`, no una decoración: lleva etiquetas de tipo de dato, tabla plegada y fuente. No pasa por `Chart` porque no tiene ejes ni series. La lista de dibujos de `CLAUDE.md` no se ha tocado (los hilos de página no lo editan).
 - **Prueba compartida.** `src/modules/historico/paginas.test.tsx` admite la figura `hucha-dibujo` además de gráficos y fórmulas.
 
+## Fase MT3 (23-12-2026): tarjeta 13 de «Mitos y realidades» con el artículo de 2023
+
+El autor de la web aporta el PDF de Garvey et al. (2023), la versión aceptada del repositorio de la Universidad de Alcalá. Se ha leído entero.
+
+- **Coinciden todas las cifras.** Cotizantes por pensionista e indicador de solvencia de 2014, 2015, 2017 y 2018 (tablas 7 y B2) y descuento de 2018 (4,14 % nominal y 2,10 % real). El artículo pasa a ser su fuente y el documento de trabajo de 2021, el contraste (`crossCheck`).
+- **Crecimiento de compromisos y activos.** El artículo no escribe el 6,47 % ni el 2,41 %. Se calculan con sus balances (tablas B1 y 6), dan lo mismo que el documento de 2021 y llevan `naturaleza: derivado`.
+- **Lo que sigue saliendo del documento de 2021.** La subida anual del 1 % de las pensiones en curso, la tabla de sensibilidad y la frase que define cuándo un sistema es solvente. La tarjeta lo dice junto a la sensibilidad y al pie de su tabla. Queda comprobado que esa subida no consta en el artículo.
+- **Corrección a la fase MT2.** La frase «counterintuitive» y la explicación que la acompaña sí están en el artículo (página 23 del PDF). No se recuperan en la tarjeta: el revisor pidió el texto actual y el encargo no pide cambiarlo.
+- **PDF fuera del repositorio.** Las citas y las filas usadas están transcritas en `scripts/etl/r11_garvey.py`; su modo `comprobar` las busca en el PDF. Origen y huella, en `data-raw/mt3/LEEME.txt`.
+
 ## Fase MT2 (23-12-2026): revalorización consolidada y tarjetas 8, 11 y 13 de «Mitos y realidades»
 
 Aplica `docs/consulta-actuarial/RESPUESTA_2026-12-23.md`. Cada cifra se ha comprobado en su fuente antes de usarla.
