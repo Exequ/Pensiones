@@ -2414,6 +2414,16 @@ Propuesta H2 de `docs/propuestas-interfaz/LEEME.md`. Rama `fase/ux8b-reformas`. 
 - **Corrección.** La frase anterior sobre el alquiler imputado decía que el INE no publica el total; sí lo publica, y ahora se da.
 - **Fuera de alcance.** `revalorizacion-general` mantiene el 0,9 % de 2021, que es lo que fijó la norma de ese año; se anota en `docs/PENDIENTE_DATOS.md` para el motor.
 
+## Fase UX9a (23-12-2026): «Tipos de pensión», fichas que se comparan (H4 de `docs/propuestas-interfaz/`)
+
+- **Alcance.** Solo el apartado «Cuántas pensiones hay de cada tipo» de «Tipos de pensión». No cambian datos, cálculos, `id`, enlaces ni el texto que ya había. Las fichas detalladas de debajo siguen igual.
+- **Qué mide el tamaño.** El número de pensiones en vigor, no el gasto: es un dato publicado y el gasto por prestación habría que calcularlo. Las contributivas, a primero de diciembre del último año publicado; las no contributivas, en la nómina del último mes. Las dos fechas salen de `/data` y van escritas bajo el título, con la etiqueta «Dato observado».
+- **Cuadrados, no círculos.** La maqueta usa círculos; la identidad no tiene formas redondeadas y la fase UX5 descartó los círculos. El área de cada cuadrado es proporcional al número y todos se apoyan en la misma línea, así que también se comparan sus lados. Sin figuras de personas, que solo van en la portada.
+- **Móvil.** Una ficha por fila, con el cuadrado a la izquierda: las siete caben en una pantalla. Desde 720 px, cuatro por fila.
+- **Texto nuevo.** La línea que dice qué mide el cuadrado, «de media al mes» junto a cada pensión media y el nombre del desplegable de la tabla.
+- **La tabla, plegada.** Conserva todas sus columnas, incluida la fecha de cada recuento. Su aviso (no son personas ni pensiones nuevas) queda a la vista bajo las fichas.
+- **Enlaces.** Cada ficha comparable lleva a la ficha detallada de su prestación sin cambiar la dirección, como el índice de la página.
+
 ## Fase UX9d «Metodología en dos niveles» (23-12-2026)
 
 Propuesta H8 de `docs/propuestas-interfaz/LEEME.md`. No cambian datos, cálculos ni el tono.
