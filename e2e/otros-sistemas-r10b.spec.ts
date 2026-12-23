@@ -18,7 +18,12 @@ async function abrir(page: Page): Promise<void> {
 /** Fase UX8e: el perímetro está en la primera pestaña y los demás apartados, en la de organización. */
 async function abrirPestanaDe(page: Page, id: (typeof APARTADOS)[number]): Promise<void> {
   const nombre = id === 'perimetro' ? 'Gasto en pensiones' : 'Cómo se organizan los sistemas';
-  await page.getByRole('tab', { name: nombre }).click();
+  const pestana = page.getByRole('tab', { name: nombre });
+  await pestana.click();
+  // El panel se muestra un instante después: hasta entonces no hay adonde desplazarse.
+  await expect(
+    page.locator(`#${(await pestana.getAttribute('aria-controls')) ?? ''}`),
+  ).not.toHaveAttribute('hidden');
 }
 
 async function cargarApartados(page: Page): Promise<void> {

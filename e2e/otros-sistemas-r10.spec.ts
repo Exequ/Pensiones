@@ -48,6 +48,9 @@ test.describe('«Otros sistemas»: definiciones, «Fuentes» y fórmulas', () =>
     ];
     for (const { titulo, literal, pestana } of casos) {
       await page.getByRole('tab', { name: pestana }).click();
+      await expect(
+        page.locator('[role="tabpanel"]:not([hidden]) figure.grafico').first(),
+      ).toBeVisible();
       const figura = page.locator('figure.grafico', {
         has: page.locator('.grafico-titulo', { hasText: titulo }),
       });
@@ -102,6 +105,7 @@ test.describe('«Otros sistemas»: definiciones, «Fuentes» y fórmulas', () =>
     expect(cajaAncho).toBeLessThanOrEqual(figuraAncho + 1);
     // La del cociente entre pensión y salario lleva un producto y un cociente: también cabe.
     await page.getByRole('tab', { name: 'Tasa de reposición teórica' }).click();
+    await expect(page.locator('#sistemas-panel-reposicion')).not.toHaveAttribute('hidden');
     const cociente = page.locator(
       '#definicion-cociente-pension-media-salario-medio figure.formula',
     );
