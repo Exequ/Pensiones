@@ -2,6 +2,7 @@ import { readFileSync } from 'node:fs';
 import path from 'node:path';
 import { expect, type Locator, type Page } from '@playwright/test';
 import { GRUPOS_NAVEGACION } from '../src/modules/navegacion.ts';
+import { ANCLA_FINANCIERO } from '../src/modules/proyecciones/ids-financiero.ts';
 import { SECCIONES } from '../src/modules/secciones.ts';
 
 /** Todas las rutas de la web (HashRouter: van tras «#»). */
@@ -183,11 +184,16 @@ export async function abrirPlegables(page: Page): Promise<void> {
 }
 
 /**
- * Fase R17b: el bloque «Sistema financiero» de «Proyecciones» se descarga al acercarse a él. Lleva su
- * encabezado (que está siempre) a la pantalla y espera a que el bloque haya sustituido a su reserva.
+ * Fase R17b: el bloque del modelo financiero de «Proyecciones» se descarga cuando hace falta. Abre su
+ * pestaña, si está en una, lleva su encabezado (que está siempre) a la pantalla y espera a que el bloque
+ * haya sustituido a su reserva.
  */
 export async function cargarBloqueFinanciero(page: Page): Promise<void> {
-  const titulo = page.getByRole('heading', { name: /^Sistema financiero/ });
+  const titulo = page.locator(`#${ANCLA_FINANCIERO}`);
+  await expect(titulo).toBeAttached();
+  const panel = page.locator('[role="tabpanel"]', { has: titulo });
+  if ((await panel.count()) > 0)
+    await page.locator(`#${(await panel.getAttribute('aria-labelledby')) ?? ''}`).click();
   await titulo.scrollIntoViewIfNeeded();
   await expect(page.getByText('Cargando el bloque financiero…')).toHaveCount(0, {
     timeout: 30_000,
