@@ -182,6 +182,24 @@ export const PARES: readonly ParContraste[] = [
     donde: 'Píldora al pasar el ratón',
   },
   {
+    primerPlano: '--color-tinta',
+    fondo: '--color-cotizaciones-claro',
+    uso: 'texto',
+    donde: 'Escalones de cotización de «Cómo se calcula»',
+  },
+  {
+    primerPlano: '--color-tinta',
+    fondo: '--color-pensiones-claro',
+    uso: 'texto',
+    donde: 'Escalones de la pensión de «Cómo se calcula»',
+  },
+  {
+    primerPlano: '--color-papel',
+    fondo: '--color-pensiones',
+    uso: 'texto',
+    donde: 'Escalón del resultado de «Cómo se calcula»',
+  },
+  {
     primerPlano: '--color-cat-principal',
     fondo: '--color-papel',
     uso: 'texto',
