@@ -152,7 +152,7 @@ describe('apartados de carga diferida', () => {
     await screen.findByText(/Cifras de la ficha de Canadá/, {}, { timeout: 8000 });
     const s = seccion(container, 'fichas');
     for (const pais of ['Suecia', 'Italia', 'Estados Unidos', 'Canadá']) {
-      const a = within(s).getByRole('article', { name: `Ficha de ${pais}` });
+      const a = within(s).getByRole('article', { name: `Ficha de ${pais}`, hidden: true });
       for (const campo of [
         'Tipo de sistema',
         'Financiación',

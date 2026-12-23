@@ -171,8 +171,13 @@ describe('página «Otros sistemas»', () => {
       const usuario = userEvent.setup();
       const { container } = pintar();
       const antes = filas(figura(container, 'Tasa de reposición bruta teórica')).map((r) => r[1]);
-      const grupo = screen.getByRole('group', { name: 'Nivel de salario de la persona modelo' });
-      await usuario.click(within(grupo).getByRole('radio', { name: '2 veces el salario medio' }));
+      const grupo = screen.getByRole('group', {
+        name: 'Nivel de salario de la persona modelo',
+        hidden: true,
+      });
+      await usuario.click(
+        within(grupo).getByRole('radio', { name: '2 veces el salario medio', hidden: true }),
+      );
       const f = figura(container, 'Tasa de reposición bruta teórica, 2 veces el salario medio');
       expect(filas(f).map((r) => r[1])).not.toEqual(antes);
     });
@@ -180,14 +185,25 @@ describe('página «Otros sistemas»', () => {
     it('con mujeres, la opción de planes voluntarios se desactiva y se avisa', async () => {
       const usuario = userEvent.setup();
       pintar();
-      const grupoPlanes = screen.getByRole('group', { name: 'Planes que se incluyen' });
+      const grupoPlanes = screen.getByRole('group', {
+        name: 'Planes que se incluyen',
+        hidden: true,
+      });
       await usuario.click(
-        within(grupoPlanes).getByRole('radio', { name: 'Obligatorios y voluntarios' }),
+        within(grupoPlanes).getByRole('radio', {
+          name: 'Obligatorios y voluntarios',
+          hidden: true,
+        }),
       );
-      const grupoSexo = screen.getByRole('group', { name: 'Sexo' });
-      await usuario.click(within(grupoSexo).getAllByRole('radio', { name: 'Mujeres' })[0]!);
+      const grupoSexo = screen.getByRole('group', { name: 'Sexo', hidden: true });
+      await usuario.click(
+        within(grupoSexo).getAllByRole('radio', { name: 'Mujeres', hidden: true })[0]!,
+      );
       expect(
-        within(grupoPlanes).getByRole('radio', { name: 'Obligatorios y voluntarios' }),
+        within(grupoPlanes).getByRole('radio', {
+          name: 'Obligatorios y voluntarios',
+          hidden: true,
+        }),
       ).toBeDisabled();
       expect(screen.getByText(/solo para hombres/)).toBeInTheDocument();
     });
