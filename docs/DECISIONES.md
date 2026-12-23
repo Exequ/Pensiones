@@ -2334,3 +2334,27 @@ encargo: se mantienen el titular y la entradilla de la portada, «dinero no coti
 - **Texto nuevo.** Una línea sobre la escalera dice de qué ejemplo salen las cifras y que sus supuestos son ilustrativos, con la etiqueta «Cálculo de la web».
 - **Color.** Verde azulado claro para lo que se mira de la cotización, vino claro para lo que forma la pensión y vino para el resultado.
 - **Lector de pantalla.** Lista ordenada de `<details>` nativos; cada uno se anuncia con número, título, rótulo y cifra. El número es texto, porque el contador de CSS anterior no llegaba al árbol de accesibilidad.
+
+## Fase UX8d (23-12-2026): Proyecciones por temas, en pestañas (H9 y B2)
+
+- **Nombres.** Pestañas y apartados con el mismo nombre y sin preguntas, por encargo: «Población de mayores», «Pensiones», «Cotizantes» y «Gasto y saldos». Sustituyen a «Demografía (modelo M1)», «Pensiones en vigor (modelo M3)», «Cotizantes y bases (modelo M2)» y «Sistema financiero (modelo M4)». Los `id` de los encabezados son los de antes.
+- **Nombre del modelo.** En pequeño bajo el título de cada apartado («Cálculo del modelo demográfico (M1)»), como enlace al desplegable que lo explica, que ahora lleva el nombre del modelo y empieza diciendo qué es ese nombre corto. Los títulos y titulares de los gráficos no cambian.
+- **Lo común, antes de las pestañas.** «Qué es una proyección de esta página» se queda arriba con sus dos frases. La tabla del escenario de referencia y cómo distinguir lo observado de lo proyectado pasan, con sus mismos textos, a desplegables: si no, las pestañas quedaban dos pantallas por debajo de la cabecera.
+- **Índice de cada pestaña.** Los tres primeros empiezan por el título del apartado, porque sus gráficos principales van justo debajo; el de «Gasto y saldos», por su primera parte.
+- **Carga de «Gasto y saldos».** Se descarga al abrir su pestaña o al llegar cerca del final de la que se lee, no al abrir la página: así la búsqueda del navegador también lo encuentra. Mientras llega, están ya todos sus encabezados con su `id`; si el lector ha pedido uno, conserva el foco y vuelve a la vista al llegar el contenido.
+- **Paneles juntos en una celda.** Los paneles ocultos ocupaban fila en la rejilla de la página y el título bajaba un poco más en cada pestaña. Se resuelve en la página, sin tocar el componente común.
+- **«Cotizaciones, MEI y gasto», en euros corrientes.** La salida de M4 trae en porcentaje del PIB el gasto, los saldos y el Fondo, pero no las cotizaciones ni el MEI (columnas de `data/proyecciones/m4-escenarios.json`). No se calculan: el gráfico no cambia.
+- **Pruebas comunes.** `cargarBloqueFinanciero` buscaba el bloque por su título antiguo: se cambió en un PR previo (#127), como pide la guía de la fase UX7. `accesibilidad-r17b` repite ahora sus comprobaciones con cada pestaña a la vista, en todas las páginas que las tienen, porque lo que está en una cerrada no se ve ni se puede medir; e `indices.test.tsx` comprueba el índice por pestañas de cualquier página.
+
+## Fase UX8a (23-12-2026): «Mitos y realidades», la respuesta primero (H1 de `docs/propuestas-interfaz/`)
+
+- **Alcance.** Solo la página «Mitos y realidades». No cambian datos, cálculos, títulos ni conclusiones: el texto de cada tarjeta es el mismo, frase por frase, y solo se parte en dos.
+- **Respuesta corta.** Son las primeras frases de la conclusión que ya tenía la tarjeta, enteras y en su orden, hasta que responden con su dato y su matiz. No se resume ni se recorta ninguna frase. No se copian las respuestas de la maqueta, que en dos tarjetas ponían como respuesta una cifra que la tarjeta no destaca.
+- **Dos sin «sí» ni «no».** La de la sostenibilidad y la de la tasa de reposición empiezan por el dato, porque la tarjeta no da un sí ni un no. Van sin palabras destacadas.
+- **Sin repetir.** Al abrir la afirmación, la conclusión sigue donde acaba la respuesta corta, que continúa a la vista.
+- **Acordeón y no `<details>`.** El mismo patrón que «Fuentes»: un botón dentro del `<h2>` y un panel con `hidden="until-found"`. Los encabezados siguen sirviendo para moverse con un lector de pantalla, y la búsqueda del navegador encuentra lo plegado y lo abre. En papel salen todas las explicaciones.
+- **Enlaces.** Los del índice, los de la portada y los de otra afirmación la abren, y también un enlace a algo de dentro. La dirección no cambia, como en el resto de la web.
+- **Índice.** La línea de paradas repetía las catorce afirmaciones justo encima de la lista. En esta página no se ve; queda la barra fija con el botón «Índice». Se hace en `Mitos.css`, sin tocar el componente común.
+- **Etiqueta «Pendiente de revisión».** Sigue a la vista con la afirmación cerrada, bajo la respuesta corta.
+- **«Más detalle».** El subtítulo de «Definiciones y límites» dice qué hay debajo: «El Fondo, en meses de gasto», «Otras medidas del déficit» y, en dos tarjetas, «Confianza del modelo».
+- **Pruebas de otras páginas.** Cinco especificaciones comunes recorrían «Mitos» con todo abierto (`plegables-rt`, `accesibilidad-r17b`, `cobrado-r13`, `descargas-5a4` y `fuentes`): ahora abren antes la afirmación. No se quita ninguna comprobación.

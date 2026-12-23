@@ -55,6 +55,25 @@ async function abrirTodo(page: Page): Promise<void> {
   await abrirDesplegablesYTablas(page);
 }
 
+/**
+ * Repite una comprobación con cada pestaña de la página a la vista (fase UX8d); si no las tiene, una vez.
+ * Lo que está en una pestaña cerrada no se ve ni se puede medir.
+ */
+async function enCadaPestana(page: Page, comprobar: (nombre: string) => Promise<void>) {
+  const ids = await page.evaluate(() =>
+    [...document.querySelectorAll('[role="tabpanel"][data-panel-pestana]')].map(
+      (p) => p.getAttribute('aria-labelledby') ?? '',
+    ),
+  );
+  if (ids.length === 0) await comprobar('');
+  for (const id of ids) {
+    const pestana = page.locator(`#${id}`);
+    await pestana.click();
+    await expect(pestana).toHaveAttribute('aria-selected', 'true');
+    await comprobar(id);
+  }
+}
+
 async function infraccionesAxe(page: Page): Promise<string[]> {
   const r = await new AxeBuilder({ page })
     .withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa', 'best-practice'])
@@ -104,7 +123,7 @@ async function problemasMovil(page: Page): Promise<string[]> {
         );
     }
     for (const el of document.querySelectorAll<HTMLElement>('.tabla-datos-desplazable')) {
-      if (el.scrollWidth <= el.clientWidth + 1) continue;
+      if (!el.checkVisibility() || el.scrollWidth <= el.clientWidth + 1) continue;
       if (el.getAttribute('role') !== 'region' || el.tabIndex !== 0)
         salida.push(`tabla desplazable sin región ni foco: ${describir(el)}`);
       const aviso = document.getElementById(el.getAttribute('aria-describedby') ?? '');
@@ -129,7 +148,9 @@ test.describe('accesibilidad en todas las rutas (fase R17b)', () => {
         await esperarPagina(page);
         await recorrer(page);
         if (estado === 'desplegables abiertos') await abrirTodo(page);
-        expect(await infraccionesAxe(page)).toEqual([]);
+        await enCadaPestana(page, async (nombre) => {
+          expect(await infraccionesAxe(page), nombre).toEqual([]);
+        });
         expect(registro.errores).toEqual([]);
         expect(registro.externas).toEqual([]);
       });
@@ -144,12 +165,14 @@ test.describe('accesibilidad en todas las rutas (fase R17b)', () => {
       await page.goto(url(ruta));
       await esperarPagina(page);
       await abrirTodo(page);
-      for (const ancho of [360, 390, 768]) {
-        await page.setViewportSize({ width: ancho, height: 800 });
-        // Los gráficos se vuelven a dibujar con el ancho nuevo.
-        await page.waitForTimeout(300);
-        expect(await problemasMovil(page), `${ruta} a ${String(ancho)} px`).toEqual([]);
-      }
+      await enCadaPestana(page, async (nombre) => {
+        for (const ancho of [360, 390, 768]) {
+          await page.setViewportSize({ width: ancho, height: 800 });
+          // Los gráficos se vuelven a dibujar con el ancho nuevo.
+          await page.waitForTimeout(300);
+          expect(await problemasMovil(page), `${ruta} ${nombre} a ${String(ancho)} px`).toEqual([]);
+        }
+      });
     });
   }
 });
@@ -250,6 +273,7 @@ test.describe('teclado y lectores de pantalla en los desplegables (fase R17b)', 
     await page.goto(url('/mitos-y-realidades'));
     await esperarPagina(page);
     const tarjeta = page.locator('section.mito').first();
+    await tarjeta.locator('h2 > button').click();
     const plegable = tarjeta.locator('details.mito-detalle');
     await plegable.locator(':scope > summary').focus();
     await page.keyboard.press('Enter');
@@ -301,6 +325,8 @@ test.describe('anclas y enlaces compartibles (fase R17b)', () => {
   }) => {
     await page.goto(url('/mitos-y-realidades'));
     await esperarPagina(page);
+    // En ordenador, la barra del índice sale al bajar (fase UX8a).
+    await page.locator('section.mito').last().scrollIntoViewIfNeeded();
     const indice = await abrirIndice(page, 'Afirmaciones');
     const enlaces = indice.getByRole('link');
     const ultimo = enlaces.last();

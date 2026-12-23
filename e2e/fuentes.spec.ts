@@ -22,6 +22,10 @@ async function primerBoton(
   page: Page,
   dentroDe = 'figure.grafico, .tabla-datos, main',
 ): Promise<Locator> {
+  // En «Mitos y realidades» cada explicación va plegada (fase UX8a): se abre la primera afirmación.
+  if (page.url().endsWith('/mitos-y-realidades')) {
+    await page.locator('.mito-boton').first().click();
+  }
   // Fase RT: el primero que se ve sin abrir nada (los de las definiciones están plegados).
   const boton = page.locator(dentroDe).locator('.linea-fuente-boton:visible').first();
   await boton.scrollIntoViewIfNeeded();

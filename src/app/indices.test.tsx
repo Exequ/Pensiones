@@ -11,6 +11,7 @@ import type { EntradaIndice } from '../components/anclas';
 import { OTRAS_DE } from '../modules/como-se-calcula/apartados';
 import { ESQUEMAS } from '../modules/como-se-calcula/esquemas';
 import * as sistemas from '../modules/otros-sistemas/apartados';
+import * as proyecciones from '../modules/proyecciones/apartados';
 
 afterEach(() => {
   cleanup();
@@ -23,7 +24,6 @@ const CON_INDICE: readonly (readonly [string, string])[] = [
   ['/financiacion-y-deficit', 'En esta página'],
   ['/hucha', 'En esta página'],
   ['/cotizantes-y-pensionistas', 'En esta página'],
-  ['/proyecciones', 'En esta página'],
   ['/mitos-y-realidades', 'Afirmaciones'],
   ['/metodologia', 'En esta página'],
   ['/fuentes', 'Organismos'],
@@ -44,6 +44,14 @@ const CON_PESTANAS: readonly {
       titulo: e.titulo,
       encabezado: `como-${e.ancla}-titulo`,
       otras: OTRAS_DE[e.id],
+    })),
+  },
+  {
+    ruta: '/proyecciones',
+    pestanas: proyecciones.VALORES_PESTANAS.map((v) => ({
+      titulo: proyecciones.APARTADO_DE[v].titulo,
+      encabezado: proyecciones.APARTADO_DE[v].destino,
+      otras: proyecciones.OTRAS_DE[v],
     })),
   },
   {

@@ -8,8 +8,8 @@ import {
   abrirDesplegablesYTablas,
 } from './utilidades.ts';
 
-const RUTA = '/proyecciones';
-const ENCABEZADO = /^Sistema financiero/;
+const RUTA = '/proyecciones?pestana=gasto';
+const ENCABEZADO = /^Gasto y saldos$/;
 const GRUPO = 'Escenario de M4';
 
 /** Cadena `d` del trazado de las líneas del gráfico cuyo título contiene el texto (cambia con los datos). */

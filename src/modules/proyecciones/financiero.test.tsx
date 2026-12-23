@@ -1,4 +1,4 @@
-import { render, screen, within } from '@testing-library/react';
+import { render, screen, waitFor, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { MemoryRouter } from 'react-router-dom';
 import { describe, expect, it } from 'vitest';
@@ -35,7 +35,7 @@ const filasDeTabla = (figura: HTMLElement) =>
     celdas: [...f.querySelectorAll('td')].map((c) => c.textContent),
   }));
 
-describe('bloque «Sistema financiero (M4)»', () => {
+describe('pestaña «Gasto y saldos» (M4)', () => {
   // La carga diferida en un ejecutor lento (CI) puede tardar más de los cinco segundos por defecto.
   it('se carga bajo demanda dentro de la página «Proyecciones»', async () => {
     render(
@@ -44,20 +44,27 @@ describe('bloque «Sistema financiero (M4)»', () => {
       </MemoryRouter>,
     );
     expect(
-      await screen.findByRole('heading', { name: /^Sistema financiero/ }, { timeout: 40_000 }),
-    ).toBeInTheDocument();
-    // Fase R17b: el encabezado está desde el principio (reserva); el bloque llega después.
-    expect(
       await screen.findByRole(
         'heading',
-        { name: /^Gasto en pensiones contributivas$/ },
+        { name: /^Gasto y saldos$/, hidden: true },
         { timeout: 40_000 },
       ),
     ).toBeInTheDocument();
-    expect(screen.queryByText('Cargando el bloque financiero…')).toBeNull();
-    expect(screen.getAllByRole('heading', { name: /^Sistema financiero/ })).toHaveLength(1);
+    // Fase R17b: los encabezados están desde el principio (reserva); el bloque llega después.
+    await waitFor(
+      () => {
+        expect(screen.queryByText('Cargando el bloque financiero…')).toBeNull();
+      },
+      { timeout: 40_000 },
+    );
+    expect(
+      screen.getByRole('heading', { name: /^Gasto en pensiones contributivas$/, hidden: true }),
+    ).toBeInTheDocument();
+    expect(screen.getAllByRole('heading', { name: /^Gasto y saldos$/, hidden: true })).toHaveLength(
+      1,
+    );
     // Los bloques anteriores siguen ahí.
-    expect(screen.getByRole('heading', { name: /^Cotizantes y bases/ })).toBeInTheDocument();
+    expect(screen.getByRole('heading', { name: /^Cotizantes$/, hidden: true })).toBeInTheDocument();
   }, 60_000);
 
   it('muestra los siete apartados con título, subtítulos y el escenario leído de los metadatos', () => {
@@ -276,12 +283,14 @@ describe('bloque «Sistema financiero (M4)»', () => {
     expect(container.textContent).toMatch(/no demuestra que sean su causa/);
   });
 
-  it('«Cómo funciona este modelo»: plegable, cerrado, con sus apartados y sin cifras ni valoraciones', async () => {
+  it('«Cómo funciona el modelo…»: plegable, cerrado, con sus apartados y sin cifras ni valoraciones', async () => {
     const usuario = userEvent.setup();
     const { container } = pintar();
     const plegable = container.querySelector('details.proy-funciona')!;
     expect(plegable.hasAttribute('open')).toBe(false);
-    expect(plegable.querySelector('summary')?.textContent).toBe('Cómo funciona este modelo');
+    expect(plegable.querySelector('summary')?.textContent).toBe(
+      'Cómo funciona el modelo del sistema financiero (M4)',
+    );
     const texto = plegable.textContent;
     for (const apartado of [
       'Qué responde',

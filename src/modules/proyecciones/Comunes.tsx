@@ -1,15 +1,36 @@
 import type { ReactNode } from 'react';
 import { Field } from '../../components/Field';
+import { InternalLink } from '../../components/InternalLink';
+import { idComoFunciona, MODELO_DE, nombreModelo, type IdPestana } from './apartados';
 
 /**
- * Apartado plegable «Cómo funciona este modelo», redactado en lenguaje llano a partir de la
- * descripción del modelo en `docs/modelos/`. No añade nada que esa descripción no diga.
+ * Nombre del modelo que calcula las cifras de un apartado, en pequeño bajo su encabezado: lleva al
+ * desplegable que lo explica.
  */
-export function ComoFunciona({ children }: { children: ReactNode }) {
+export function NombreDelModelo({ pestana }: { pestana: IdPestana }) {
   return (
-    <details className="proy-funciona">
-      <summary>Cómo funciona este modelo</summary>
-      <div className="proy-funciona-contenido prosa">{children}</div>
+    <p className="proy-modelo">
+      Cálculo del{' '}
+      <InternalLink destino={idComoFunciona(pestana)}>{nombreModelo(pestana)}</InternalLink>
+    </p>
+  );
+}
+
+/**
+ * Apartado plegable «Cómo funciona el modelo…», redactado en lenguaje llano a partir de la descripción
+ * del modelo en `docs/modelos/`. No añade nada que esa descripción no diga, salvo qué es su nombre corto.
+ */
+export function ComoFunciona({ pestana, children }: { pestana: IdPestana; children: ReactNode }) {
+  return (
+    <details className="proy-funciona" id={idComoFunciona(pestana)}>
+      <summary>Cómo funciona el {nombreModelo(pestana)}</summary>
+      <div className="proy-funciona-contenido prosa">
+        <p>
+          <strong>Qué es {MODELO_DE[pestana].corto}.</strong> Es el nombre corto que da la web a
+          este modelo, uno de los cálculos propios de los que salen las proyecciones de la página.
+        </p>
+        {children}
+      </div>
     </details>
   );
 }

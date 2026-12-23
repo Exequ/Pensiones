@@ -11,7 +11,7 @@ import { extremos, variacion } from '../../engine/series-historicas';
 import { ComoLeerlo } from '../historico/ComoLeerlo';
 import { GraficoSeries } from '../historico/GraficoSeries';
 import { entero, puntosAPorcentaje } from '../historico/formatos';
-import { Afirmacion, type Mito } from './Afirmacion';
+import { Afirmacion, Clave, type Mito } from './Afirmacion';
 import { FuentesDesplegables, TablaConFuente } from './bloques';
 import { BloqueDiferido } from './BloqueDiferido';
 import { datosMitos } from './datos-mitos';
@@ -51,14 +51,14 @@ export function TarjetaPobreza({ mito, indice, total }: TarjetaProps) {
       indice={indice}
       total={total}
       enlaces={[{ slug: 'tipos-de-pension' }, { slug: 'otros-sistemas' }]}
-      resumen={
-        <p>
-          Una parte, no la mayoría. Según Eurostat, el {puntosAPorcentaje(arope.ultimo.valor)} de
-          las personas mayores estaba en riesgo de pobreza o exclusión social en {arope.ultimo.anio}
-          ; según la OCDE, el {puntosAPorcentaje(oaip.ultimo.valor)} tenía en {oaip.ultimo.anio} una
-          renta por debajo de su umbral de pobreza. Las dos cifras son de personas mayores, cobren o
-          no una pensión.
-        </p>
+      respuesta={
+        <>
+          <Clave>Una parte, no la mayoría.</Clave> Según Eurostat, el{' '}
+          {puntosAPorcentaje(arope.ultimo.valor)} de las personas mayores estaba en riesgo de
+          pobreza o exclusión social en {arope.ultimo.anio}; según la OCDE, el{' '}
+          {puntosAPorcentaje(oaip.ultimo.valor)} tenía en {oaip.ultimo.anio} una renta por debajo de
+          su umbral de pobreza. Las dos cifras son de personas mayores, cobren o no una pensión.
+        </>
       }
       medible={
         <p>
@@ -230,15 +230,15 @@ export function TarjetaReposicion({ mito, indice, total }: TarjetaProps) {
       indice={indice}
       total={total}
       enlaces={[{ slug: 'otros-sistemas' }, { slug: 'como-se-calcula' }, { slug: 'tu-pension' }]}
-      resumen={
-        <p>
+      respuesta={
+        <>
           {bruta100 === undefined || neta100 === undefined
             ? ''
             : `Con una carrera completa y el salario medio, la pensión bruta equivale al ${puntosAPorcentaje(Number(bruta100.valor))} del salario según la OCDE (${puntosAPorcentaje(Number(neta100.valor))} en neto). `}
           {rangoVigor === undefined
             ? ''
             : `La pensión media de jubilación en vigor equivale a entre el ${puntosAPorcentaje(rangoVigor.minimo.valor)} y el ${puntosAPorcentaje(rangoVigor.maximo.valor)} del salario medio, según qué salario se tome (${rangoVigor.anio}).`}
-        </p>
+        </>
       }
       medible={
         <p>
@@ -346,13 +346,13 @@ export function TarjetaGasto({ mito, indice, total }: TarjetaProps) {
       indice={indice}
       total={total}
       enlaces={[{ slug: 'otros-sistemas' }, { slug: 'financiacion-y-deficit' }]}
-      resumen={
-        <p>
-          {respuestaGasto} En {anioGasto}, según Eurostat, España gastó en prestaciones de vejez y
-          supervivencia el {puntosAPorcentaje(gastoEspana ?? 0, 2)} del PIB y la Unión Europea, el{' '}
-          {puntosAPorcentaje(gastoUnion ?? 0, 2)}. Es gasto sobre el PIB, sin ajustar por la
-          estructura de edades.
-        </p>
+      respuesta={
+        <>
+          <Clave>{respuestaGasto}</Clave> En {anioGasto}, según Eurostat, España gastó en
+          prestaciones de vejez y supervivencia el {puntosAPorcentaje(gastoEspana ?? 0, 2)} del PIB
+          y la Unión Europea, el {puntosAPorcentaje(gastoUnion ?? 0, 2)}. Es gasto sobre el PIB, sin
+          ajustar por la estructura de edades.
+        </>
       }
       medible={
         <p>

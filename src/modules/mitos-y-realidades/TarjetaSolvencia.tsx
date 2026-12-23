@@ -1,5 +1,5 @@
 import { lazy } from 'react';
-import { Afirmacion, type Mito } from './Afirmacion';
+import { Afirmacion, Clave, type Mito } from './Afirmacion';
 import { BloqueDiferido } from './BloqueDiferido';
 
 const CuerpoSolvencia = lazy(() => import('./CuerpoSolvencia'));
@@ -22,13 +22,13 @@ export function TarjetaSolvencia({ mito, indice, total }: TarjetaProps) {
       indice={indice}
       total={total}
       enlaces={[{ slug: 'cotizantes-y-pensionistas' }, { slug: 'metodologia' }]}
-      resumen={
-        <p>
-          No necesariamente. Según el balance actuarial de un grupo de autores académicos (Garvey,
-          Pérez-Salamero González, Ventura-Marco y Vidal-Meliá), bajo sus hipótesis de mejor
-          estimación, el indicador de solvencia del sistema baja en los años de su tabla aunque sube
-          la relación entre cotizantes y pensionistas.
-        </p>
+      respuesta={
+        <>
+          <Clave>No necesariamente.</Clave> Según el balance actuarial de un grupo de autores
+          académicos (Garvey, Pérez-Salamero González, Ventura-Marco y Vidal-Meliá), bajo sus
+          hipótesis de mejor estimación, el indicador de solvencia del sistema baja en los años de
+          su tabla aunque sube la relación entre cotizantes y pensionistas.
+        </>
       }
       medible={
         <p>

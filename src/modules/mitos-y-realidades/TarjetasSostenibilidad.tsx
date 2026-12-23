@@ -11,7 +11,7 @@ import { InternalLink } from '../../components/InternalLink';
 import { ComoLeerlo } from '../historico/ComoLeerlo';
 import { GraficoSeries } from '../historico/GraficoSeries';
 import { decimal1, decimal2, entero, puntosAPorcentaje } from '../historico/formatos';
-import { Afirmacion, type Mito } from './Afirmacion';
+import { Afirmacion, Clave, type Mito } from './Afirmacion';
 import { TablaConFuente } from './bloques';
 import { datosMitos } from './datos-mitos';
 
@@ -69,15 +69,19 @@ export function TarjetaSostenibilidad({ mito, indice, total }: TarjetaProps) {
       indice={indice}
       total={total}
       enlaces={[{ slug: 'proyecciones' }, { slug: 'financiacion-y-deficit' }, { slug: 'reformas' }]}
-      resumen={
-        <p>
+      respuesta={
+        <>
           En su escenario de referencia, la Comisión Europea proyecta que el gasto en pensiones pase
           del {puntosAPorcentaje(variacionGasto.valorDesde)} del PIB en {variacionGasto.desde} a un
           máximo del {puntosAPorcentaje(maximoGasto.valor)} en {maximoGasto.anio}, y que las
           cotizaciones cubran cada vez menos: el balance llega al{' '}
-          {puntosAPorcentaje(minimoBalance.valor, 2)} del PIB en {minimoBalance.anio}. La ley fija
-          además un límite de gasto medio que, si se supera, sube la cotización del Mecanismo de
-          Equidad Intergeneracional.
+          {puntosAPorcentaje(minimoBalance.valor, 2)} del PIB en {minimoBalance.anio}.
+        </>
+      }
+      resumen={
+        <p>
+          La ley fija además un límite de gasto medio que, si se supera, sube la cotización del
+          Mecanismo de Equidad Intergeneracional.
         </p>
       }
       medible={
@@ -218,14 +222,14 @@ export function TarjetaNatalidad({ mito, indice, total }: TarjetaProps) {
       indice={indice}
       total={total}
       enlaces={[{ slug: 'proyecciones' }, { slug: 'cotizantes-y-pensionistas' }]}
+      respuesta={<Clave>Los nacimientos influyen, pero no deciden solos.</Clave>}
       resumen={
         <p>
-          Los nacimientos influyen, pero no deciden solos. La fecundidad ha bajado de{' '}
-          {decimal2(icf.valorDesde)} hijos por mujer en {icf.desde} a {decimal2(icf.valorHasta)} en{' '}
-          {icf.hasta}, y el INE proyecta que la tasa de dependencia pase de{' '}
-          {decimal1(dependenciaIne.valorDesde)} a {decimal1(dependenciaIne.valorHasta)} personas por
-          cada cien entre {dependenciaIne.desde} y {dependenciaIne.hasta}. El gasto que eso supone
-          depende también del empleo, la migración y las reglas de cálculo: está en la{' '}
+          La fecundidad ha bajado de {decimal2(icf.valorDesde)} hijos por mujer en {icf.desde} a{' '}
+          {decimal2(icf.valorHasta)} en {icf.hasta}, y el INE proyecta que la tasa de dependencia
+          pase de {decimal1(dependenciaIne.valorDesde)} a {decimal1(dependenciaIne.valorHasta)}{' '}
+          personas por cada cien entre {dependenciaIne.desde} y {dependenciaIne.hasta}. El gasto que
+          eso supone depende también del empleo, la migración y las reglas de cálculo: está en la{' '}
           <InternalLink destino="pensiones-publicas-insostenibles-titulo">
             afirmación sobre la sostenibilidad
           </InternalLink>
