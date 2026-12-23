@@ -178,8 +178,9 @@ export default function CuerpoPobreza() {
         comoLeerlo={
           <p>
             Con el alquiler imputado en la renta, la tasa de las personas mayores es de{' '}
-            {puntosAPorcentaje(conAlquiler.ultimo.valor)} en {conAlquiler.ultimo.anio}; la de todas las edades, con la misma medida, es de{' '}
-            {puntosAPorcentaje(todosConAlquiler.valor)}.
+            {puntosAPorcentaje(conAlquiler.ultimo.valor)} en {conAlquiler.ultimo.anio}; la de todas
+            las edades, con la misma medida, es de {puntosAPorcentaje(todosConAlquiler.valor)}.
+          </p>
         }
       />
       <ComoLeerlo>

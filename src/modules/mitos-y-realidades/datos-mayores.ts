@@ -26,10 +26,12 @@ function grupoDe({ serie }: SerieCargada): string {
   return m[1];
 }
 
-/** Rótulo del grupo en el eje: «30 a 44», «Menores de 16». */
+/** Rótulo breve del grupo, que cabe en el eje de un móvil: «0–15», «30–44», «65+». */
 function rotuloDeGrupo(grupo: string): string {
-  const corto = grupo.replace(/^de /, '').replace(/ años$/, '');
-  return corto.charAt(0).toUpperCase() + corto.slice(1);
+  const [a, b] = (grupo.match(/\d+/g) ?? []).map(Number);
+  if (a === undefined) throw new Error(`Grupo de edad sin edades: «${grupo}»`);
+  if (b !== undefined) return [a, b].join('–');
+  return grupo.startsWith('menores') ? [0, a - 1].join('–') : `${String(a)}+`;
 }
 
 export const datosMayores = memorizar(() => {

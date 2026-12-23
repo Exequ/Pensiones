@@ -75,7 +75,7 @@ function GraficoPobrezaPorEdad() {
       descripcion="Porcentaje de las personas de cada edad con una renta por debajo del umbral de riesgo de pobreza. Unidad: porcentaje de la población de esa edad."
       tipo="barras-agrupadas"
       etiquetasX={d.grupos.map((g) => g.rotulo)}
-      tituloX="Edad"
+      tituloX="Años de edad"
       series={seriesDeDosAnios(
         d.grupos.map((g) => g.sinAlquiler.puntos),
         d.anios,
@@ -186,17 +186,17 @@ function GraficoVivienda() {
     <GraficoSeries
       titulo="Personas que residen en vivienda propia sin convivir con sus padres, por edad"
       titular={titularCaidaPorEdad(
-        'residir en vivienda propia',
+        'la vivienda propia',
         d.anios,
         cambio(d.adultos, d.adultos.grupo),
-        cambio(d.mayores, `entre las personas de ${d.mayores.grupo}`),
+        cambio(d.mayores, d.mayores.grupo.replace(/^(\d+).*$/, 'desde los $1 años')),
         puntosAPorcentaje,
       )}
       tipos={['calculo']}
       descripcion="Porcentaje de las personas de cada edad que viven en un hogar propietario de su vivienda y sin su padre ni su madre. Unidad: porcentaje de la población de esa edad."
       tipo="barras-agrupadas"
       etiquetasX={d.grupos.map((g) => g.rotulo)}
-      tituloX="Edad"
+      tituloX="Años de edad"
       series={seriesDeDosAnios(
         d.grupos.map((g) => g.propia.puntos),
         d.anios,
@@ -368,12 +368,11 @@ export function TarjetaMayores({ mito, indice, total }: TarjetaProps) {
         <>
           <Clave>No, con estas tres medidas.</Clave> En {mayores.anio}, la tasa de riesgo de pobreza
           de las personas de {pobreza.mayores.grupo} ({puntosAPorcentaje(mayores.valor)}) es la más
-          baja de los cinco grupos de edad. {titularReales()}. En vivienda propia reside el{' '}
-          {puntosAPorcentaje(propiaMayores.ultimo.valor)} de los mayores (
-          {puntosAPorcentaje(propiaMayores.primero.valor)} en {propiaMayores.primero.anio}); de{' '}
-          {vivienda.adultos.grupo.replace(/^de /, '')}, el porcentaje baja del{' '}
-          {puntosAPorcentaje(propiaAdultos.primero.valor)} al{' '}
-          {puntosAPorcentaje(propiaAdultos.ultimo.valor)}.
+          baja de los cinco grupos de edad. {titularReales()}. Reside en vivienda propia sin
+          convivir con sus padres el {puntosAPorcentaje(propiaAdultos.ultimo.valor)} de las personas{' '}
+          {vivienda.adultos.grupo} ({puntosAPorcentaje(propiaAdultos.primero.valor)} en{' '}
+          {propiaAdultos.primero.anio}) y el {puntosAPorcentaje(propiaMayores.ultimo.valor)} de las
+          de {vivienda.mayores.grupo} ({puntosAPorcentaje(propiaMayores.primero.valor)}).
         </>
       }
       resumen={

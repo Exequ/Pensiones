@@ -9,7 +9,7 @@ import { SourceLine } from '../../components/SourceLine';
 import { extremos, maximo, valorEn } from '../../engine/series-historicas';
 import { enLetra, titularAcumulado, titularRevalorizacion } from '../../engine/titulares';
 import { ComoLeerlo } from '../historico/ComoLeerlo';
-import { puntosAPorcentaje, variacionRelativa } from '../historico/formatos';
+import { puntosAPorcentaje } from '../historico/formatos';
 import { GraficoSeries } from '../historico/GraficoSeries';
 import { Afirmacion, Clave, type Mito } from './Afirmacion';
 import { FuentesDesplegables, TablaConFuente } from './bloques';
@@ -132,10 +132,10 @@ export function TarjetaIpc({ mito, indice, total }: TarjetaProps) {
           {enLetra(Number(d.meses.valor))} meses anteriores, de diciembre a noviembre: la de{' '}
           {masInflacion.anio} ({puntosAPorcentaje(masInflacion.valor)} de IPC medio) llegó a las
           pensiones en {masInflacion.anio + 1}
-          {siguiente === undefined ? '' : ` (${puntosAPorcentaje(siguiente)})`}. Con ese año de
-          desfase, la revalorización acumulada también queda por debajo:{' '}
-          {variacionRelativa(b.diferenciaConDesfase)}, frente a {variacionRelativa(b.diferencia)}{' '}
-          sin él.
+          {siguiente === undefined ? '' : ` (${puntosAPorcentaje(siguiente)})`}. Aun con ese año de
+          desfase, la revalorización acumulada queda por debajo: un{' '}
+          {puntosAPorcentaje(-b.diferenciaConDesfase * 100)} menos que los precios, frente a un{' '}
+          {puntosAPorcentaje(-b.diferencia * 100)} menos sin él.
         </p>
       }
       medible={
@@ -234,8 +234,8 @@ export function TarjetaIpc({ mito, indice, total }: TarjetaProps) {
           <>
             <p>
               Cada línea parte de cien en {b.desde - 1}. La franja entre las dos es lo que la
-              revalorización ha quedado por debajo de los precios: {variacionRelativa(b.diferencia)}{' '}
-              en {b.hasta}.
+              revalorización ha quedado por debajo de los precios: un{' '}
+              {puntosAPorcentaje(-b.diferencia * 100)} en {b.hasta}.
             </p>
             <p>
               La franja depende del año en que se mire. Se ensancha cuando la inflación sube, porque
