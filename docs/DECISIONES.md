@@ -2390,3 +2390,23 @@ Propuesta H2 de `docs/propuestas-interfaz/LEEME.md`. Rama `fase/ux8b-reformas`. 
 - **Aviso de perímetro.** «Incluye las pensiones del denominador» se repite junto al calendario de protección social, porque se puede mirar sin llegar a la tabla.
 - **Sin titular nuevo.** La maqueta proponía una frase con el resultado; se pidió no cambiar textos, y la frase de resultado ya está encima.
 - **Ancho.** En escritorio, calendario y tabla ocupan también la columna de notas.
+
+## Fase UX9d «Metodología en dos niveles» (23-12-2026)
+
+Propuesta H8 de `docs/propuestas-interfaz/LEEME.md`. No cambian datos, cálculos ni el tono.
+
+- **Dos pestañas** (componente y guía de la fase UX7): «Lo básico» (de dónde salen los datos, neutralidad y
+  límites) y «Para especialistas» (comprobaciones, confianza y revisión, modelos, cajas «Interpretación» y
+  cómo reproducirlo). Dirección `?pestana=especialistas`. Ningún `id` de encabezado cambia.
+- **Recuento.** En «Lo básico» quedan a la vista las tres cifras; las dos tablas (por tema y por organismo) van
+  en un desplegable.
+- **Nombres legibles** (`src/modules/metodologia/nombres.ts`): los enlaces a ficheros muestran qué es cada
+  uno y apuntan al mismo sitio; las carpetas de datos, un tema; «(v0)», «versión preliminar». Las rutas y los
+  comandos de «Cómo reproducirlo» se quedan como están, porque son lo que hay que escribir.
+- **Afirmaciones pendientes en fichas**: estado «Pendiente de revisión», lugar, título, pregunta completa y
+  ronda. Se quitan de la pregunta los nombres de variables del motor, los identificadores de otras
+  afirmaciones y las rutas. El registro (`docs/claims.json`) no cambia y ninguna pasa a revisada.
+- **Título de una pendiente nueva.** Si no está en `nombres.ts`, su ficha dice «Afirmación por revisar» y
+  nunca el identificador. No hay prueba que lo exija, para no bloquear a otros hilos que añadan afirmaciones.
+- **Pruebas comunes.** `e2e/paginas-largas.spec.ts` usaba la cuarta entrada del índice de esta página y
+  ahora usa la segunda; `src/app/indices.test.tsx` la trata como página con pestañas.

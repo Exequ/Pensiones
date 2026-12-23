@@ -104,3 +104,41 @@
 .met-bloque code {
   overflow-wrap: normal;
 }
+
+.met-seccion ul.met-fichas {
+  display: grid;
+  gap: var(--espacio-4);
+  margin-block: var(--espacio-5);
+  padding: 0;
+  list-style: none;
+}
+
+.met-seccion li.met-ficha {
+  margin: 0;
+  padding: var(--espacio-4);
+  border: var(--grosor-filete) solid var(--color-principal);
+  overflow-wrap: anywhere;
+}
+
+.met-ficha h4 {
+  margin-block: var(--espacio-2);
+  font-family: var(--fuente-titulares);
+  font-size: var(--texto-destacado);
+  color: var(--color-principal);
+}
+
+.met-ficha-estado,
+.met-ficha-origen {
+  font-family: var(--fuente-texto);
+  font-size: var(--texto-etiqueta);
+  line-height: var(--interlineado-etiqueta);
+  color: var(--color-apagado);
+}
+
+.met-ficha p {
+  margin-block: 0;
+}
+
+.met-ficha .met-ficha-origen {
+  margin-top: var(--espacio-3);
+}

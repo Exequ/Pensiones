@@ -91,7 +91,7 @@ test.describe('Ajustes actuariales 4', () => {
     page,
   }) => {
     const registro = vigilar(page);
-    await page.goto(url('/metodologia'));
+    await page.goto(url('/metodologia?pestana=especialistas'));
     await esperarPagina(page);
     for (const h of ['Confianza del dato', 'Confianza de las salidas de los modelos'])
       await expect(page.getByRole('heading', { level: 3, name: h })).toBeVisible();

@@ -1,11 +1,12 @@
 import { Collapsible } from '../../components/Collapsible';
+import { nombreDeFichero } from './nombres';
 import { REPOSITORIO, RESPALDO, type IdApartado } from './respaldo';
 
-/** Enlace a un fichero del repositorio (rama principal). */
-export function EnlaceFichero({ fichero }: { fichero: string }) {
+/** Enlace a un fichero del repositorio (rama principal), con su nombre legible. */
+export function EnlaceFichero({ fichero, nombre }: { fichero: string; nombre?: string }) {
   return (
     <a href={`${REPOSITORIO}/blob/main/${fichero}`} rel="noopener noreferrer">
-      <code>{fichero}</code>
+      {nombre ?? nombreDeFichero(fichero)}
     </a>
   );
 }
