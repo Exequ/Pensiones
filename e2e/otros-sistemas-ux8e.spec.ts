@@ -5,7 +5,7 @@
  */
 import AxeBuilder from '@axe-core/playwright';
 import { expect, test, type Page } from '@playwright/test';
-import { abrirIndice, esperarPagina, url, vigilar } from './utilidades.ts';
+import { barraIndice, esperarPagina, url, vigilar } from './utilidades.ts';
 
 const PESTANAS = [
   {
@@ -84,7 +84,9 @@ test.describe('«Otros sistemas» en pestañas', () => {
     await abrir(page);
     await page.locator('#cotizaciones-y-gasto').scrollIntoViewIfNeeded();
     await page.mouse.wheel(0, 600);
-    const indice = await abrirIndice(page);
+    // Lo de las demás pestañas está en la barra fija, bajo «Otros apartados».
+    const indice = barraIndice(page);
+    await indice.getByRole('button', { name: 'Índice', exact: true }).click();
     await indice.getByRole('link', { name: 'Fondos colchón' }).click();
     await expect(page.getByRole('tab', { name: 'Cómo se organizan los sistemas' })).toHaveAttribute(
       'aria-selected',

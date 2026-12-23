@@ -1,5 +1,5 @@
 import AxeBuilder from '@axe-core/playwright';
-import { expect, test, type Page } from '@playwright/test';
+import { expect, test, type Locator, type Page } from '@playwright/test';
 import {
   comprobarFuente,
   esperarPagina,
@@ -16,6 +16,18 @@ const BARRAS_REPOSICION_BRUTA =
 
 async function abrirTablas(page: Page): Promise<void> {
   await abrirDesplegablesYTablas(page);
+}
+
+/** Fase UX8e: elige una pestaña y devuelve su panel, ya a la vista. */
+async function abrirPestana(page: Page, pestana: Locator): Promise<Locator> {
+  await pestana.click();
+  const panel = page.locator(`#${(await pestana.getAttribute('aria-controls')) ?? ''}`);
+  await expect(panel).not.toHaveAttribute('hidden');
+  // Al mostrarse, sus tablas vuelven a medir si desbordan: un par de fotogramas.
+  await page.evaluate(
+    () => new Promise((hecho) => requestAnimationFrame(() => requestAnimationFrame(hecho))),
+  );
+  return panel;
 }
 
 async function filasDeTabla(page: Page, selector: string): Promise<number> {
@@ -50,10 +62,8 @@ test.describe('página «Otros sistemas»', () => {
     // Fase RBC: un apartado de carga diferida trae un gráfico. Se cargan todos antes de recorrer los
     // gráficos, para que la lista no cambie mientras se abren sus fuentes.
     for (const pestana of await page.getByRole('tab').all()) {
-      await pestana.click();
-      for (const d of await page
-        .locator('[role="tabpanel"]:not([hidden]) .sistemas-diferida')
-        .all()) {
+      const panel = await abrirPestana(page, pestana);
+      for (const d of await panel.locator('.sistemas-diferida').all()) {
         await d.scrollIntoViewIfNeeded();
         await expect(d.locator(':scope > *').first()).toBeAttached({ timeout: TIEMPO });
       }
@@ -64,8 +74,8 @@ test.describe('página «Otros sistemas»', () => {
       await page.locator('figure.grafico').count(),
     );
     for (const pestana of await page.getByRole('tab').all()) {
-      await pestana.click();
-      for (const f of await page.locator('[role="tabpanel"]:not([hidden]) figure.grafico').all()) {
+      const panel = await abrirPestana(page, pestana);
+      for (const f of await panel.locator('figure.grafico').all()) {
         await comprobarFuente(f);
         await expect(f.locator('table')).toHaveCount(1);
       }
@@ -139,7 +149,9 @@ test.describe('página «Otros sistemas»', () => {
 
     const grupoPlanes = page.getByRole('group', { name: 'Planes que se incluyen' });
     await grupoPlanes.getByRole('radio', { name: 'Obligatorios y voluntarios' }).check();
-    const grupoSexoReposicion = page.getByRole('group', { name: 'Sexo' }).nth(1);
+    const grupoSexoReposicion = page
+      .locator('#sistemas-panel-reposicion')
+      .getByRole('group', { name: 'Sexo' });
     await grupoSexoReposicion.getByRole('radio', { name: 'Mujeres' }).check();
     await expect(page.getByText(/solo para hombres/)).toBeVisible();
     await expect(
@@ -156,7 +168,7 @@ test.describe('página «Otros sistemas»', () => {
     await esperarPagina(page);
     await page.waitForLoadState('networkidle');
     for (const pestana of await page.getByRole('tab').all()) {
-      await pestana.click();
+      const panel = await abrirPestana(page, pestana);
       await abrirTablas(page);
       const medidas = await page.evaluate(() => {
         const raiz = document.documentElement;
@@ -166,10 +178,15 @@ test.describe('página «Otros sistemas»', () => {
         return { desborda: raiz.scrollWidth > raiz.clientWidth, fuera };
       });
       expect(medidas).toEqual({ desborda: false, fuera: 0 });
-      for (const control of await page
-        .locator('.sistemas-casilla, .sistemas-boton, .pildora')
-        .filter({ visible: true })
-        .all()) {
+      // Los controles comunes (selector de países) y los de la pestaña.
+      const controles = [
+        ...(await page
+          .locator('.sistemas-comun')
+          .locator('.sistemas-casilla, .sistemas-boton')
+          .all()),
+        ...(await panel.locator('.pildora').all()),
+      ];
+      for (const control of controles) {
         const caja = await control.boundingBox();
         expect(caja?.height ?? 0).toBeGreaterThanOrEqual(43.5);
       }

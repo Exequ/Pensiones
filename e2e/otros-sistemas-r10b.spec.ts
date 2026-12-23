@@ -105,6 +105,7 @@ test.describe('«Otros sistemas» ampliado (R10b)', () => {
     page,
   }) => {
     await abrir(page);
+    await abrirPestanaDe(page, 'fichas');
     const def = page.locator('#definicion-reparto');
     await def.scrollIntoViewIfNeeded();
     await def.getByRole('button', { name: /^Fuentes?:/ }).click();
