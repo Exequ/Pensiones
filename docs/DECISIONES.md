@@ -2424,6 +2424,16 @@ Propuesta H2 de `docs/propuestas-interfaz/LEEME.md`. Rama `fase/ux8b-reformas`. 
 - **La tabla, plegada.** Conserva todas sus columnas, incluida la fecha de cada recuento. Su aviso (no son personas ni pensiones nuevas) queda a la vista bajo las fichas.
 - **Enlaces.** Cada ficha comparable lleva a la ficha detallada de su prestación sin cambiar la dirección, como el índice de la página.
 
+## Fase UX9e (23-12-2026): dibujar la «hucha» (H10 de `docs/propuestas-interfaz/`)
+
+- **Alcance.** Solo la página «La "hucha"», en su primer apartado. No cambian datos, gráficos ni textos existentes; el único cálculo nuevo es la parte del máximo de cada año (`nivelesRespectoAlMaximo`, `src/engine/fondo-reserva.ts`).
+- **Forma.** Una hucha metálica de cuerpo recto con tapa, ranura y patas, sin cerdito ni monedas. La escala va del suelo del cuerpo (vacío) a la base de la tapa (el máximo) y el cuerpo es recto, así que la altura y el área llena dicen lo mismo; la forma redonda de la maqueta habría hecho parecer el nivel menor de lo que es.
+- **Qué máximo.** El de la serie que publica la web (valor a fin de año, a precio de adquisición), dicho junto al dibujo con su año y su cifra en euros corrientes.
+- **Año.** Un deslizador, con el último año al cargar. No hay reproducción automática.
+- **Animación.** `CLAUDE.md` descarta animaciones y transiciones, y el encargo pide que no las haya con movimiento reducido: sin él, el nivel sube o baja en 0,4 s con la API de animaciones web (como el contador, fase RCG2); con movimiento reducido cambia de golpe.
+- **Dibujo nuevo.** Es un gráfico (representa un dato), como las figuras de `PeopleRatio`, no una decoración: lleva etiquetas de tipo de dato, tabla plegada y fuente. No pasa por `Chart` porque no tiene ejes ni series. La lista de dibujos de `CLAUDE.md` no se ha tocado (los hilos de página no lo editan).
+- **Prueba compartida.** `src/modules/historico/paginas.test.tsx` admite la figura `hucha-dibujo` además de gráficos y fórmulas.
+
 ## Fase UX9d «Metodología en dos niveles» (23-12-2026)
 
 Propuesta H8 de `docs/propuestas-interfaz/LEEME.md`. No cambian datos, cálculos ni el tono.

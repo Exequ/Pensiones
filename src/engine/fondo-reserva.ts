@@ -4,6 +4,33 @@
  * acaba el plazo de cada préstamo. Lógica pura, sin React ni DOM: los años y las cifras salen de los
  * datos, nunca del texto.
  */
+import { maximo, type PuntoAnual } from './series-historicas';
+
+/** El valor del Fondo de un año y qué parte es del máximo de la serie (de 0 a 1). */
+export interface NivelDelFondo {
+  readonly anio: number;
+  readonly valor: number;
+  readonly fraccion: number;
+}
+
+export interface NivelesDelFondo {
+  /** El año de mayor valor de la serie. */
+  readonly maximo: PuntoAnual;
+  /** Un nivel por año, en orden. */
+  readonly niveles: readonly NivelDelFondo[];
+}
+
+/** Valor de cada año respecto al máximo de la serie (fase UX9e, dibujo de la «hucha»). */
+export function nivelesRespectoAlMaximo(puntos: readonly PuntoAnual[]): NivelesDelFondo {
+  const pico = maximo(puntos);
+  if (pico.valor <= 0) throw new RangeError('El máximo del Fondo debe ser positivo');
+  return {
+    maximo: pico,
+    niveles: [...puntos]
+      .sort((a, b) => a.anio - b.anio)
+      .map((p) => ({ anio: p.anio, valor: p.valor, fraccion: p.valor / pico.valor })),
+  };
+}
 
 /** Año de la tabla del Fondo con las dotaciones acumuladas desde el año 2000 por componente. */
 export interface FilaDotacionAcumulada {

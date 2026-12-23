@@ -42,11 +42,11 @@ describe.each(PAGINAS)('página «$nombre»', ({ slug, Pagina, minimo }) => {
 
   it('cada gráfico lleva título, imagen con nombre, tabla de datos, fuente y «Cómo leerlo»', () => {
     const { container } = pintar(Pagina);
-    // Fase R7: las fórmulas también son `<figure>` (clase `formula`); los gráficos son `figure.grafico`
-    // y no hay ninguna otra figura.
+    // Fase R7: las fórmulas también son `<figure>` (clase `formula`); los gráficos son `figure.grafico`.
+    // La única otra figura es el dibujo de la «hucha» (fase UX9e), con sus propias pruebas.
     const todas = [...container.querySelectorAll('figure')];
     const figuras = todas.filter((f) => f.classList.contains('grafico'));
-    expect(todas.every((f) => f.matches('.grafico, .formula'))).toBe(true);
+    expect(todas.every((f) => f.matches('.grafico, .formula, .hucha-dibujo'))).toBe(true);
     expect(figuras.length).toBeGreaterThanOrEqual(minimo);
     for (const figura of figuras) {
       const titulo = figura.querySelector('figcaption .grafico-titulo')?.textContent ?? '';
