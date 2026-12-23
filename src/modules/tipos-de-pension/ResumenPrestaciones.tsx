@@ -50,7 +50,7 @@ export function ResumenPrestaciones({ fichas }: { readonly fichas: readonly Dato
               <InternalLink destino={`ficha-${f.config.ancla}-titulo`} className="tipos-tarjeta">
                 <svg
                   className="tipos-tarjeta-dibujo"
-                  viewBox={`0 0 ${String(CAJA)} ${String(CAJA)}`}
+                  viewBox={[0, 0, CAJA, CAJA].join(' ')}
                   aria-hidden="true"
                   focusable="false"
                 >
