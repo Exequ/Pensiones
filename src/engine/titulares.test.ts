@@ -9,12 +9,17 @@ import {
   restarSeries,
   signoComunUltimoAnio,
   superaDesde,
+  titularAcumulado,
+  titularCaidaPorEdad,
   titularCalendario,
   titularCuota,
   titularEdadYSexo,
   titularIndices,
+  titularIndicesReales,
   titularPasan,
+  titularPuestoDelGrupo,
   titularRango,
+  titularRevalorizacion,
 } from './titulares';
 
 const serie = (desde: number, ...valores: number[]): PuntoAnual[] =>
@@ -167,5 +172,57 @@ describe('edades, calendarios e índices', () => {
       'Entre 2026 y 2027, las pensiones suben un 49,5\u00a0% según uno y los pensionistas, un 48,5\u00a0% según otro',
     );
     expect(titularIndices(a, { ...b, puntos: serie(2026, 100, 90) })).toBeUndefined();
+  });
+});
+
+describe('personas mayores y revalorización (fase MT1)', () => {
+  it('dos índices reales con la misma base, solo si el primero sube y queda por encima', () => {
+    const a = { nombre: 'la pensión media', puntos: serie(2000, 100, 156.6) };
+    const b = { nombre: 'el salario medio', puntos: serie(2000, 100, 99.5) };
+    expect(titularIndicesReales(a, b)).toBe(
+      'Desde 2000, la pensión media sube un 56,6 % por encima de los precios y el salario medio baja un 0,5 %',
+    );
+    expect(titularIndicesReales(b, a)).toBeUndefined();
+    expect(titularIndicesReales(a, { ...b, puntos: serie(2001, 100, 99) })).toBeUndefined();
+  });
+
+  it('puesto de un grupo de edad, sin titular si empata', () => {
+    expect(
+      titularPuestoDelGrupo('la tasa de los mayores', 2025, 16.4, [28.5, 17.3, 16.4], un),
+    ).toBe('En 2025, la tasa de los mayores es la más baja de los tres grupos de edad');
+    expect(titularPuestoDelGrupo('la tasa', 2025, 16.4, [28.5, 16.4, 16.4], un)).toBeUndefined();
+  });
+
+  it('caída por edad, solo si baja en los dos grupos y más en el primero', () => {
+    const mas = { nombre: 'de 30 a 44 años', antes: 61.9, despues: 44.9 };
+    const menos = { nombre: 'desde los 65', antes: 88.2, despues: 87.6 };
+    expect(titularCaidaPorEdad('la vivienda propia', [2005, 2025], mas, menos, un)).toBe(
+      'Entre 2005 y 2025, la vivienda propia baja del 61,9 al 44,9 de 30 a 44 años y del 88,2 al 87,6 desde los 65',
+    );
+    expect(titularCaidaPorEdad('x', [2005, 2025], menos, mas, un)).toBeUndefined();
+    expect(
+      titularCaidaPorEdad('x', [2005, 2025], mas, { ...menos, despues: 90 }, un),
+    ).toBeUndefined();
+  });
+
+  it('revalorización: el recuento y el conjunto, solo si las dos partes se cumplen', () => {
+    const b = {
+      desde: 2011,
+      hasta: 2013,
+      encima: [2011, 2012],
+      debajo: [2013],
+      revalorizacion: serie(2010, 100, 101, 102, 103),
+      precios: serie(2010, 100, 102, 104, 110),
+      diferencia: -0.06,
+    };
+    expect(titularRevalorizacion(b)).toBe(
+      'Desde 2011, la revalorización supera al IPC medio en 2 de los 3 años, pero en el conjunto queda por debajo',
+    );
+    expect(titularAcumulado(b)).toBe(
+      'Entre 2010 y 2013, los precios suben un 10,0 % y la revalorización acumulada, un 3,0 %',
+    );
+    for (const otro of [{ diferencia: 0.01 }, { encima: [] }, { debajo: [] }])
+      expect(titularRevalorizacion({ ...b, ...otro })).toBeUndefined();
+    expect(titularAcumulado({ ...b, diferencia: 0.01 })).toBeUndefined();
   });
 });

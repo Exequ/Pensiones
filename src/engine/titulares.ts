@@ -353,3 +353,84 @@ export function titularIndices(
   const segundo = b.nombre === undefined ? '' : `${b.nombre}, `;
   return `Entre ${String(base.anio)} y ${String(fin.anio)}, ${a.nombre} ${verbo} un ${cambio(fin.valor)} según ${a.segun} y ${segundo}un ${cambio(otro)} según ${b.segun}`;
 }
+
+/**
+ * «Desde 2000, la pensión media sube un 56,6 % por encima de los precios y el salario medio baja un
+ * 0,5 %»: dos índices reales con la misma base y el mismo último año.
+ */
+export function titularIndicesReales(
+  a: { readonly nombre: string; readonly puntos: Puntos },
+  b: { readonly nombre: string; readonly puntos: Puntos },
+): Titular {
+  if (a.puntos.length < 2 || b.puntos.length < 2) return undefined;
+  const ea = extremos(a.puntos);
+  const eb = extremos(b.puntos);
+  if (ea.primero.anio !== eb.primero.anio || ea.ultimo.anio !== eb.ultimo.anio) return undefined;
+  if (ea.ultimo.valor <= ea.primero.valor || ea.ultimo.valor <= eb.ultimo.valor) return undefined;
+  const verbo = eb.ultimo.valor >= eb.primero.valor ? 'sube' : 'baja';
+  return `Desde ${String(ea.primero.anio)}, ${a.nombre} sube un ${variacionEnTexto(a.puntos, 1)} por encima de los precios y ${b.nombre} ${verbo} un ${variacionEnTexto(b.puntos, 1)}`;
+}
+
+/** «En 2025, la tasa de riesgo de pobreza de los mayores es la más baja de los cinco grupos de edad». */
+export function titularPuestoDelGrupo(
+  sujeto: string,
+  anio: number,
+  propio: number,
+  todos: readonly number[],
+  escribir: (v: number) => string,
+): Titular {
+  const puesto = puestoEntre(propio, todos, escribir, 'grupos de edad');
+  return puesto === undefined ? undefined : `En ${String(anio)}, ${sujeto} es ${puesto}`;
+}
+
+/** Porcentaje de un grupo de edad en dos años. */
+export interface CambioDeGrupo {
+  /** Con mayúscula: «De 30 a 44 años». */
+  readonly nombre: string;
+  readonly antes: number;
+  readonly despues: number;
+}
+
+/**
+ * «Entre 2005 y 2025, residir en vivienda propia baja del 61,9 % al 44,9 % de 30 a 44 años y del 88,2 %
+ * al 87,6 % desde los 65 años». Solo si baja en los dos grupos y más en el primero.
+ */
+export function titularCaidaPorEdad(
+  sujeto: string,
+  [desde, hasta]: readonly [number, number],
+  mas: CambioDeGrupo,
+  menos: CambioDeGrupo,
+  valor: (v: number) => string,
+): Titular {
+  const caida = (g: CambioDeGrupo) => g.antes - g.despues;
+  if (caida(menos) <= 0 || caida(mas) <= caida(menos)) return undefined;
+  const tramo = (g: CambioDeGrupo) => `del ${valor(g.antes)} al ${valor(g.despues)} ${g.nombre}`;
+  return `Entre ${String(desde)} y ${String(hasta)}, ${sujeto} baja ${tramo(mas)} y ${tramo(menos)}`;
+}
+
+/** Datos que necesitan los titulares de la revalorización frente al IPC. */
+interface Balance {
+  readonly desde: number;
+  readonly hasta: number;
+  readonly encima: readonly number[];
+  readonly debajo: readonly number[];
+  readonly revalorizacion: Puntos;
+  readonly precios: Puntos;
+  readonly diferencia: number;
+}
+
+/**
+ * «Desde 2011, la revalorización supera al IPC medio en 8 de los 15 años, pero en el conjunto queda por
+ * debajo». Solo si las dos partes se cumplen.
+ */
+export function titularRevalorizacion(b: Balance): Titular {
+  if (b.encima.length === 0 || b.debajo.length === 0 || b.diferencia >= 0) return undefined;
+  const anios = b.hasta - b.desde + 1;
+  return `Desde ${String(b.desde)}, la revalorización supera al IPC medio en ${String(b.encima.length)} de los ${String(anios)} años, pero en el conjunto queda por debajo`;
+}
+
+/** «Entre 2010 y 2025, los precios suben un 35,0 % y la revalorización acumulada, un 28,8 %». */
+export function titularAcumulado(b: Balance): Titular {
+  if (b.diferencia >= 0 || (b.revalorizacion.at(-1)?.valor ?? 0) <= 100) return undefined;
+  return `Entre ${String(b.desde - 1)} y ${String(b.hasta)}, los precios suben un ${variacionEnTexto(b.precios, 1)} y la revalorización acumulada, un ${variacionEnTexto(b.revalorizacion, 1)}`;
+}

@@ -1,8 +1,12 @@
 import { describe, expect, it } from 'vitest';
 import {
   aniosSinDato,
+  balanceRevalorizacion,
+  conValorEn,
   diferenciasEntreMedidas,
   filasRevalorizacion,
+  indiceEncadenado,
+  indiceReal,
   mediaPeriodo,
   mesesAAnios,
   minimoPorValor,
@@ -86,5 +90,36 @@ describe('proporcion, diferenciasEntreMedidas y conversiones', () => {
     expect(razonAPorcentaje([p(2024, 0.5)])[0]?.valor).toBeCloseTo(50, 10);
     expect(minimoPorValor([p(2020, 3), p(2021, -2), p(2022, 0)])).toEqual(p(2021, -2));
     expect(() => minimoPorValor([])).toThrow(RangeError);
+  });
+});
+
+describe('índices reales y revalorización acumulada (fase MT1)', () => {
+  it('indiceReal descuenta los precios y parte de 100 en el año base', () => {
+    const real = indiceReal([p(2000, 500), p(2001, 660)], [p(2000, 50), p(2001, 55)], 2000);
+    expect(real[0]).toEqual(p(2000, 100));
+    expect(real[1]?.valor).toBeCloseTo(120, 10);
+  });
+
+  it('indiceEncadenado multiplica las tasas y no admite huecos', () => {
+    const indice = indiceEncadenado([p(2011, 10), p(2012, -10)], 2011, 2012);
+    expect(indice.map((x) => x.anio)).toEqual([2010, 2011, 2012]);
+    expect(indice.at(-1)?.valor).toBeCloseTo(99, 10);
+    expect(() => indiceEncadenado([p(2011, 1), p(2013, 1)], 2011, 2013)).toThrow(/2012/);
+  });
+
+  it('conValorEn cambia solo el año indicado', () => {
+    expect(conValorEn([p(2020, 1), p(2021, 2)], 2021, 9)).toEqual([p(2020, 1), p(2021, 9)]);
+  });
+
+  it('balanceRevalorizacion cuenta los años y compara el conjunto, con y sin desfase', () => {
+    const revalorizacion = [p(2011, 1), p(2012, 10), p(2013, 3), p(2014, 3)];
+    const ipc = [p(2011, 10), p(2012, 3), p(2013, 3)];
+    const precios = [p(2010, 100), p(2011, 110), p(2012, 113.3), p(2013, 116.699)];
+    const b = balanceRevalorizacion(revalorizacion, ipc, precios, 2011, 2013);
+    expect([b.encima, b.debajo, b.iguales]).toEqual([[2012], [2011], [2013]]);
+    expect(b.diferencia).toBeCloseTo((1.01 * 1.1 * 1.03) / 1.16699 - 1, 10);
+    // Cada subida recoge los precios del año anterior: el conjunto coincide.
+    expect(b.diferenciaConDesfase).toBeCloseTo(0, 10);
+    expect(() => balanceRevalorizacion(revalorizacion, ipc, precios, 2011, 2014)).toThrow(/2014/);
   });
 });

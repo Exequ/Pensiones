@@ -284,6 +284,10 @@ export const TITULOS_CORTOS: readonly ReglaTitulo[] = [
     'Encuesta de Condiciones de Vida (ECV), tasa de riesgo de pobreza',
   ],
   [/^Estadística Continua de Población/, 'Estadística Continua de Población'],
+  [
+    /^Encuesta de Condiciones de Vida: microdatos de (\d{4}) y (\d{4})/,
+    (m) => `Encuesta de Condiciones de Vida (ECV), microdatos de ${m[1] ?? ''} y ${m[2] ?? ''}`,
+  ],
   [/^Encuesta Trimestral de Coste Laboral/, 'Encuesta Trimestral de Coste Laboral'],
   [/^Encuesta de Población Activa/, 'Encuesta de Población Activa'],
   [
@@ -444,6 +448,10 @@ export const TITULOS_CORTOS: readonly ReglaTitulo[] = [
   [
     /^Declaración sobre la Cuenta General del Estado/,
     'declaración sobre la Cuenta General del Estado de 2023',
+  ],
+  [
+    /^Boletín Estadístico, cuadro [\d.]+: cuantía media de las pensiones en vigor/,
+    'Boletín Estadístico, cuantía media de las pensiones en vigor',
   ],
   [/^Boletín Estadístico: Deuda PDE/, 'deuda de la Administración de la Seguridad Social'],
   [

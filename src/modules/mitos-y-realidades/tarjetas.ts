@@ -2,7 +2,8 @@ import type { ComponentType } from 'react';
 import type { Mito } from './Afirmacion';
 import { TarjetaIpc } from './TarjetaIpc';
 import { TarjetaNecesitados } from './TarjetaNecesitados';
-import { TarjetaGasto, TarjetaPobreza, TarjetaReposicion } from './TarjetasComparacion';
+import { TarjetaMayores } from './TarjetaMayores';
+import { TarjetaGasto, TarjetaReposicion } from './TarjetasComparacion';
 import { TarjetaHucha, TarjetaImpuestos, TarjetaSaldo } from './TarjetasFondo';
 import { TarjetaCotizantes, TarjetaEdad, TarjetaJubilados } from './TarjetasPersonas';
 import { TarjetaSolvencia } from './TarjetaSolvencia';
@@ -23,7 +24,7 @@ export const TARJETAS: Readonly<Record<string, ComponentType<PropsTarjeta>>> = {
   'sistema-en-deficit': TarjetaSaldo,
   'edad-real-de-jubilacion-65': TarjetaEdad,
   'pensiones-publicas-insostenibles': TarjetaSostenibilidad,
-  'mayores-en-pobreza': TarjetaPobreza,
+  'mayores-en-pobreza': TarjetaMayores,
   'pensiones-sustituyen-casi-todo-el-salario': TarjetaReposicion,
   'espana-gasta-mas-que-europa': TarjetaGasto,
   'pensiones-siempre-con-el-ipc': TarjetaIpc,

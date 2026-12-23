@@ -16,6 +16,7 @@ import ocdeEstudioJson from '../../../data/internacional/ocde-estudio-espana-202
 import catalogoJson from '../../../data/mitos/afirmaciones-circulantes.json';
 import carreraJson from '../../../data/parametros/carrera-jubilacion-65.json';
 import edadOrdinariaJson from '../../../data/parametros/edad-ordinaria-jubilacion.json';
+import ipcIndiceJson from '../../../data/parametros/ipc-indice-medio-anual.json';
 import ipcDiciembreJson from '../../../data/parametros/ipc-variacion-diciembre.json';
 import ipcMediaJson from '../../../data/parametros/ipc-variacion-media-anual.json';
 import meiReglasJson from '../../../data/parametros/mei-reglas.json';
@@ -23,19 +24,20 @@ import minimaJson from '../../../data/parametros/pension-minima-jubilacion.json'
 import pncJson from '../../../data/parametros/pnc-importe-anual.json';
 import revalorizacionJson from '../../../data/parametros/revalorizacion-general.json';
 import regla2011Json from '../../../data/normativa/revalorizacion-2011-regla.json';
+import desviacion2021Json from '../../../data/normativa/revalorizacion-2021-compensacion.json';
 import reglaJson from '../../../data/parametros/revalorizacion-regla.json';
 import esadeJson from '../../../data/sistema/esadeecpol-brecha-contributiva.json';
 import trlgssFinanciacionJson from '../../../data/normativa/trlgss-financiacion.json';
 import { ArchivoMitos, Dato, type ArchivoDatos } from '../../engine/esquema-datos';
 import {
-  aniosSinDato,
+  balanceRevalorizacion,
+  conValorEn,
   diferenciasEntreMedidas,
   filasRevalorizacion,
   mediaPeriodo,
   mesesAAnios,
   proporcion,
   razonAPorcentaje,
-  tramosDeAnios,
   type DiferenciaEntreMedidas,
   type FilaRevalorizacion,
 } from '../../engine/mitos';
@@ -80,6 +82,7 @@ import {
   ESADE,
   TRLGSS_FINANCIACION,
   CONTRASTE_MITOS,
+  DESVIACION_2021,
   COCIENTES_ALTAS,
   COCIENTES_EN_VIGOR,
   DA2,
@@ -307,23 +310,8 @@ export const datosMitos = memorizar(() => {
   const tope = cifra(meiReglas, DA2.tope);
   const periodoCriterio = periodoDeLaCita(tope.cita);
 
-  // 11. Revalorización: huecos calculados, no escritos.
-  const revalorizacion = serieDeDatos(validarArchivo(revalorizacionJson));
-  const ipcMedia = serieDeDatos(validarArchivo(ipcMediaJson));
-  const ipcDiciembre = serieDeDatos(validarArchivo(ipcDiciembreJson));
-  const primerAnioRevalorizacion = revalorizacion.puntos[0]?.anio ?? 0;
-  const ultimoAnioIpc = Math.max(
-    ipcMedia.puntos.at(-1)?.anio ?? 0,
-    ipcDiciembre.puntos.at(-1)?.anio ?? 0,
-  );
-  const ultimoAnioRevalorizacion = revalorizacion.puntos.at(-1)?.anio ?? 0;
-  const filasIpc: FilaRevalorizacion[] = filasRevalorizacion(
-    revalorizacion.puntos,
-    ipcMedia.puntos,
-    ipcDiciembre.puntos,
-    primerAnioRevalorizacion,
-    Math.max(ultimoAnioIpc, ultimoAnioRevalorizacion),
-  );
+  // 11. Revalorización frente al IPC desde la suspensión de 2011 (antes regía la paga por desviación).
+  // El porcentaje de 2021 es el que queda tras el pago único de 2022, que se consolidó en la pensión.
   const regla = validarArchivo(reglaJson);
   const regla2011Archivo = validarArchivo(regla2011Json);
   const excluidas2011 = cifra(regla2011Archivo, 'porcentaje-excluidas-2011');
@@ -336,6 +324,47 @@ export const datosMitos = memorizar(() => {
     resto: cifra(regla2011Archivo, 'resto-mantienen-cuantia-2011'),
     pagoUnico: cifra(regla2011Archivo, 'pago-unico-referencia-2010'),
   };
+  const desviacionArchivo = validarArchivo(desviacion2021Json);
+  const compensado = cifra(desviacionArchivo, DESVIACION_2021.compensado);
+  const anioDesviacion = Number(compensado.periodo);
+  const publicada = serieDeDatos(validarArchivo(revalorizacionJson));
+  const inicial = publicada.datos.find((x) => x.period === compensado.periodo);
+  if (inicial === undefined) throw new Error('Falta la revalorización inicial del año compensado');
+  const desviacion = {
+    anio: anioDesviacion,
+    inicial,
+    compensado,
+    ley: cifra(desviacionArchivo, DESVIACION_2021.ley),
+    diferencia: cifra(desviacionArchivo, DESVIACION_2021.diferencia),
+    consolidacion: cifra(desviacionArchivo, DESVIACION_2021.consolidacion),
+  };
+  const desde = regla2011.anio;
+  const desdeRegla = (s: SerieConFuentes): SerieConFuentes => ({
+    puntos: s.puntos.filter((x) => x.anio >= desde),
+    datos: s.datos.filter((x) => Number(x.period) >= desde),
+  });
+  const revalorizacionPublicada = desdeRegla(publicada);
+  const revalorizacion: SerieConFuentes = {
+    puntos: conValorEn(revalorizacionPublicada.puntos, anioDesviacion, Number(compensado.valor)),
+    datos: [...revalorizacionPublicada.datos, compensado.dato],
+  };
+  const ipcMedia = desdeRegla(serieDeDatos(validarArchivo(ipcMediaJson)));
+  const ipcDiciembre = desdeRegla(serieDeDatos(validarArchivo(ipcDiciembreJson)));
+  const ipcIndice = serieDeDatos(validarArchivo(ipcIndiceJson));
+  const filasIpc: FilaRevalorizacion[] = filasRevalorizacion(
+    revalorizacion.puntos,
+    ipcMedia.puntos,
+    ipcDiciembre.puntos,
+    desde,
+    extremos(ipcMedia.puntos).ultimo.anio,
+  );
+  const balance = balanceRevalorizacion(
+    revalorizacion.puntos,
+    ipcMedia.puntos,
+    ipcIndice.puntos,
+    desde,
+    extremos(ipcMedia.puntos).ultimo.anio,
+  );
 
   // 8. Pensión mínima y PNC (euros al año).
   const minimaJubilacion = serieDeDatos(validarArchivo(minimaJson), (id) =>
@@ -556,9 +585,9 @@ export const datosMitos = memorizar(() => {
       ipcMedia,
       ipcDiciembre,
       filas: filasIpc,
-      aniosSinRevalorizacion: tramosDeAnios(
-        aniosSinDato(revalorizacion.puntos, primerAnioRevalorizacion, ultimoAnioRevalorizacion),
-      ),
+      balance,
+      desviacion,
+      indicePrecios: ipcIndice.datos.at(-1),
       diferenciaMedia: diferencia(revalorizacion.puntos, ipcMedia.puntos),
       diferenciaDiciembre: diferencia(revalorizacion.puntos, ipcDiciembre.puntos),
       regla2011,

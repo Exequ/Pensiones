@@ -139,6 +139,9 @@ describe('tabla de aplicación (docs/revision-actuarial/aplicacion-tanda3.json)'
       'param-jubilacion-compatibilidad-reglas',
       // Fase RS4: dos lecturas provisionales de la jubilación de los autónomos.
       'param-reta-jubilacion-reglas',
+      // Fase MT1: pensión media y salario medio reales, y vivienda propia por edad.
+      'web-mitos-mt1-pension-y-salario-reales',
+      'web-mitos-mt1-vivienda-propia',
     ];
     // Cuarta tanda: salen de la lista las que cerró (docs/revision-actuarial/aplicacion-tanda4.json).
     expect(pendientes.map((c) => c.id).sort()).toEqual(
