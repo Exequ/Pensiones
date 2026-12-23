@@ -121,7 +121,7 @@ describe('apartados de carga diferida', () => {
 
   it('el perímetro tiene una tabla de ocho filas con tres medidas y la Tabla 9 de la ficha de España', async () => {
     const { container } = pintar();
-    await screen.findByText(
+    await screen.findAllByText(
       /Qué incluye cada medida del gasto en pensiones, según el documento/,
       {},
       { timeout: 8000 },
@@ -170,7 +170,7 @@ describe('apartados de carga diferida', () => {
 
   it('las cinco preguntas tienen cinco filas y tres países, y «no se indica» donde la fuente no responde', async () => {
     const { container } = pintar();
-    await screen.findByText(
+    await screen.findAllByText(
       /Cinco preguntas de diseño aplicadas a Suecia, Estados Unidos y España/,
     );
     const s = seccion(container, 'principios');
@@ -199,7 +199,7 @@ describe('apartados de carga diferida', () => {
 
   it('la tabla de ajuste automático tiene cinco países, tres columnas de contenido y Canadá como mecanismo mixto', async () => {
     const { container } = pintar();
-    await screen.findByText(
+    await screen.findAllByText(
       /Mecanismos de ajuste automático: Suecia, Alemania, Finlandia, Japón y Canadá/,
     );
     const s = seccion(container, 'ajuste');

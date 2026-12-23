@@ -156,3 +156,10 @@
   --objetivo-tactil: 44px;
   --radio: 0;
 }
+
+/* En móvil, menos aire entre las partes. */
+@media (width < 600px) {
+  :root {
+    --espacio-parte: 3rem;
+  }
+}

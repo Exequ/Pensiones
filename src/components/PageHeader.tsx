@@ -1,5 +1,6 @@
-import type { ReactNode } from 'react';
+import { useId, useState, type ReactNode } from 'react';
 import { grupoDeRuta, type SlugNavegable } from '../modules/navegacion';
+import { SECCIONES } from '../modules/secciones';
 import { Kicker } from './Kicker';
 import { Lead } from './Lead';
 import { PageIcon } from './PageIcon';
@@ -33,6 +34,10 @@ export function PageHeader({
   accion,
   dibujo,
 }: PageHeaderProps) {
+  const id = useId();
+  const [entera, setEntera] = useState(false);
+  // En móvil se ve la frase corta del índice; la entradilla entera, a un toque (fase UX10, propuesta J2).
+  const frase = SECCIONES.find((s) => s.slug === pagina)?.fraseIndice;
   const grupo = pagina === undefined ? undefined : grupoDeRuta(`/${pagina}`)?.id;
   return (
     <header
@@ -43,7 +48,28 @@ export function PageHeader({
       <div className="pagina-cabecera-texto">
         {antetitulo === undefined ? null : <Kicker>{antetitulo}</Kicker>}
         <h1>{titulo}</h1>
-        <Lead>{entradilla}</Lead>
+        {frase === undefined ? (
+          <Lead>{entradilla}</Lead>
+        ) : (
+          <>
+            <p className="cabecera-frase">
+              {frase}{' '}
+              <button
+                type="button"
+                aria-expanded={entera}
+                aria-controls={id}
+                onClick={() => {
+                  setEntera((e) => !e);
+                }}
+              >
+                {entera ? 'Ver menos' : 'Qué hay en esta página'}
+              </button>
+            </p>
+            <div id={id} className="cabecera-entradilla" data-entera={entera ? '' : undefined}>
+              <Lead>{entradilla}</Lead>
+            </div>
+          </>
+        )}
         {accion}
         {dibujo === undefined ? null : nota}
       </div>

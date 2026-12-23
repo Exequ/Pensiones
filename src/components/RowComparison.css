@@ -1,0 +1,46 @@
+.comparativa {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--espacio-4);
+}
+
+.comparativa-titulo {
+  max-width: none;
+  margin: 0;
+  font-size: var(--texto-etiqueta);
+  font-weight: var(--peso-semi);
+  line-height: var(--interlineado-etiqueta);
+}
+
+.comparativa-selector {
+  max-width: 36rem;
+}
+
+.comparativa-filas {
+  margin: 0;
+  border-top: var(--grosor-filete-cabecera) solid var(--color-principal);
+}
+
+.comparativa-fila {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--espacio-1) var(--espacio-6);
+  padding-block: var(--espacio-4);
+  border-bottom: var(--grosor-filete) solid var(--color-filete);
+}
+
+.comparativa-fila dt {
+  font-family: var(--fuente-titulares);
+  font-weight: var(--peso-fuerte);
+  color: var(--color-principal);
+}
+
+.comparativa-fila dd {
+  margin: 0;
+}
+
+@media (width >= 960px) {
+  .comparativa-fila {
+    grid-template-columns: 16rem minmax(0, 1fr);
+  }
+}

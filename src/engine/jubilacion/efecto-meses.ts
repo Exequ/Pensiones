@@ -136,3 +136,29 @@ export function efectoMesesJubilacion(
     anio,
   };
 }
+
+export type ModalidadEfecto = 'voluntaria' | 'involuntaria' | 'demora';
+
+/** Meses que admite cada modalidad; en la demora, los de la tabla. */
+export function mesesDeModalidad(e: EfectoMeses, modalidad: ModalidadEfecto): number {
+  return modalidad === 'demora' ? e.filas.length : e[modalidad].mesesMaximos;
+}
+
+/** Cambio de la pensión, en %, de un número de meses; `tramo` es la posición en el cuadro (desde cero). */
+export function cambioPorMeses(
+  e: EfectoMeses,
+  modalidad: ModalidadEfecto,
+  tramo: number,
+  meses: number,
+): number | null {
+  const fila = e.filas.find((f) => f.meses === meses);
+  if (fila === undefined) return null;
+  return modalidad === 'demora' ? fila.demoraCambio : (fila[modalidad][tramo] ?? null);
+}
+
+/** Los meses elegidos y sus vecinos, sin salir de 1 a `tope`: siempre el mismo número de filas. */
+export function mesesAlrededor(meses: number, tope: number, filas = 5): number[] {
+  const n = Math.min(filas, tope);
+  const primero = Math.max(1, Math.min(meses - Math.floor(n / 2), tope - n + 1));
+  return Array.from({ length: n }, (_, i) => primero + i);
+}

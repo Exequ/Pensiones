@@ -10,7 +10,7 @@
   flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  column-gap: var(--espacio-5);
+  column-gap: var(--espacio-2);
   padding-block: var(--espacio-3);
 }
 
@@ -72,7 +72,7 @@
 .navegacion-lista {
   display: flex;
   align-items: center;
-  column-gap: var(--espacio-4);
+  column-gap: var(--espacio-2);
   font-family: var(--fuente-texto);
   font-size: var(--texto-menu);
   line-height: var(--interlineado-etiqueta);
@@ -81,7 +81,7 @@
 .navegacion-boton-grupo {
   display: inline-flex;
   align-items: center;
-  gap: var(--espacio-2);
+  gap: var(--espacio-1);
   min-height: var(--objetivo-tactil);
   padding-inline: var(--espacio-1);
   border: 0;
@@ -127,7 +127,7 @@
   display: inline-flex;
   align-items: center;
   min-height: var(--objetivo-tactil);
-  padding-inline: var(--espacio-4);
+  padding-inline: var(--espacio-3);
   border: var(--grosor-filete-cabecera) solid var(--color-principal);
   background: var(--color-principal);
   color: var(--color-papel);
@@ -278,5 +278,25 @@
     width: 2.25rem;
     height: 2.25rem;
     margin-top: var(--espacio-1);
+  }
+}
+
+/* La marca, la lupa y el menú, en una fila hasta en el móvil más estrecho. */
+@media (width < 420px) {
+  .cabecera-marca {
+    gap: var(--espacio-2);
+  }
+
+  .cabecera-simbolo {
+    width: 2rem;
+    height: 1.9rem;
+  }
+
+  .cabecera-nombre {
+    font-size: var(--texto-etiqueta);
+  }
+
+  .cabecera-boton-menu {
+    padding-inline: var(--espacio-3);
   }
 }

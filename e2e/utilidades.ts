@@ -231,7 +231,7 @@ export async function abrirDesplegablesYTablas(page: Page): Promise<void> {
 
 /** Comprueba la fila de botones de un gráfico: tabla, «Cómo leerlo», fuente y «Ampliar». */
 export async function comprobarFilaDeBotones(figura: Locator): Promise<void> {
-  for (const nombre of [/^Tabla: /, /^Cómo leerlo: /, /^Fuentes?: /, /^Ampliar: /])
+  for (const nombre of [/^Tabla: /, /^Cómo leerlo: /, /^Fuentes?: /, /^Descargar: /, /^Ampliar: /])
     await expect(figura.getByRole('button', { name: nombre })).toHaveCount(1);
   await expect(figura.locator('.grafico-panel--tabla table')).toHaveCount(1);
   await expect(figura.locator('.etiquetas-tipo')).toBeVisible();

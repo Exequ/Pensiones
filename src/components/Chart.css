@@ -218,6 +218,42 @@
   padding: 0;
 }
 
+/* En móvil caben los cinco botones en una fila. */
+@media (width < 600px) {
+  .grafico-boton {
+    padding: 0 var(--espacio-1);
+    font-size: var(--texto-etiqueta-s);
+  }
+}
+
+.grafico-descarga {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--espacio-3);
+}
+
+.grafico-descarga-boton {
+  min-height: var(--objetivo-tactil);
+  padding: 0 var(--espacio-4);
+  border: var(--grosor-filete) solid var(--color-principal);
+  border-radius: var(--radio);
+  background: var(--color-papel);
+  font-family: var(--fuente-texto);
+  font-size: var(--texto-etiqueta);
+  font-weight: var(--peso-semi);
+  color: var(--color-principal);
+  cursor: pointer;
+}
+
+.grafico-descarga-boton:hover {
+  background: var(--color-fondo-suave);
+}
+
+.grafico-descarga p {
+  font-size: var(--texto-etiqueta-s);
+}
+
 /* Gráfico ampliado: diálogo modal casi a pantalla completa en escritorio y a pantalla completa en
    móvil, con desplazamiento interno. Sin sombras, radios ni transiciones. */
 .grafico-dialogo {

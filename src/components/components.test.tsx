@@ -200,11 +200,11 @@ describe('DataTable', () => {
     const visible = Object.getOwnPropertyDescriptor(HTMLElement.prototype, 'clientWidth');
     Object.defineProperty(HTMLElement.prototype, 'scrollWidth', {
       configurable: true,
-      get: () => 900,
+      get: () => 1200,
     });
     Object.defineProperty(HTMLElement.prototype, 'clientWidth', {
       configurable: true,
-      get: () => 300,
+      get: () => 800,
     });
     try {
       render(
