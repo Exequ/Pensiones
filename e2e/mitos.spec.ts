@@ -231,6 +231,11 @@ test.describe('página «Mitos y realidades»', () => {
     await expect(titulos.nth(1)).toContainText('riesgo de pobreza por grupos de edad');
     await expect(titulos.nth(2)).toContainText('vivienda propia');
     await expect(titulos.nth(3)).toContainText('Pensión media y salario medio');
+    // Los cuerpos diferidos se cargan al llegar a ellos.
+    for (const bloque of await page.locator('#mayores-en-pobreza .mito-diferido').all()) {
+      await bloque.scrollIntoViewIfNeeded();
+      await expect(bloque.locator('table').first()).toBeAttached();
+    }
     await expect(
       page.locator('#mayores-en-pobreza').getByRole('table', { name: /escala de equivalencia/ }),
     ).toBeVisible();
