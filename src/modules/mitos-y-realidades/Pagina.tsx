@@ -27,7 +27,9 @@ const INDICE_AFIRMACIONES: readonly EntradaIndice[] = catalogo().mitos.map((m) =
 /**
  * Módulo «mitos-y-realidades»: para cada afirmación que circula sobre las pensiones, la conclusión que
  * dan los datos y los cálculos de la web (fase RV, voz directa), con sus cifras, y las definiciones
- * que la condicionan. No valora a partidos ni propone reformas; las lecturas de terceros, con
+ * que la condicionan. Las afirmaciones van una debajo de otra con su respuesta corta y se abren al pulsar
+ * (fase UX8a); esa lista hace de índice, así que la línea del índice común no se ve (`Mitos.css`) y queda
+ * su barra. No valora a partidos ni propone reformas; las lecturas de terceros, con
  * «Según X…».
  */
 export default function MitosYRealidades() {
@@ -37,7 +39,7 @@ export default function MitosYRealidades() {
   const mitos = catalogo().mitos;
 
   return (
-    <article className="contenedor pagina">
+    <article className="contenedor pagina mitos-pagina">
       <div className="articulo">
         <PageHeader
           pagina="mitos-y-realidades"
@@ -47,13 +49,15 @@ export default function MitosYRealidades() {
         />
         <OnThisPage entradas={INDICE_AFIRMACIONES} titulo="Afirmaciones" />
 
-        {mitos.map((mito, i) => {
-          const Tarjeta = TARJETAS[mito.id];
-          if (Tarjeta === undefined) {
-            throw new Error(`Falta la tarjeta de la afirmación «${mito.id}»`);
-          }
-          return <Tarjeta key={mito.id} mito={mito} indice={i} total={mitos.length} />;
-        })}
+        <div className="ancho-completo mito-lista">
+          {mitos.map((mito, i) => {
+            const Tarjeta = TARJETAS[mito.id];
+            if (Tarjeta === undefined) {
+              throw new Error(`Falta la tarjeta de la afirmación «${mito.id}»`);
+            }
+            return <Tarjeta key={mito.id} mito={mito} indice={i} total={mitos.length} />;
+          })}
+        </div>
 
         <ContenidoPagina contenidos={seccion.previsto} />
       </div>

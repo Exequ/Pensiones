@@ -275,6 +275,7 @@ test.describe('teclado y lectores de pantalla en los desplegables (fase R17b)', 
     await page.goto(url('/mitos-y-realidades'));
     await esperarPagina(page);
     const tarjeta = page.locator('section.mito').first();
+    await tarjeta.locator('h2 > button').click();
     const plegable = tarjeta.locator('details.mito-detalle');
     await plegable.locator(':scope > summary').focus();
     await page.keyboard.press('Enter');
@@ -326,6 +327,8 @@ test.describe('anclas y enlaces compartibles (fase R17b)', () => {
   }) => {
     await page.goto(url('/mitos-y-realidades'));
     await esperarPagina(page);
+    // En ordenador, la barra del índice sale al bajar (fase UX8a).
+    await page.locator('section.mito').last().scrollIntoViewIfNeeded();
     const indice = await abrirIndice(page, 'Afirmaciones');
     const enlaces = indice.getByRole('link');
     const ultimo = enlaces.last();

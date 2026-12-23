@@ -114,6 +114,7 @@ test.describe('«Cobrado frente a cotizado» (R13)', () => {
     await page.goto(url('/mitos-y-realidades'));
     await esperarPagina(page);
     const tarjeta = page.locator('#jubilados-cobran-mas-de-lo-cotizado');
+    await tarjeta.locator('h2 > button').click();
     await tarjeta.getByRole('link', { name: /Ver el cálculo completo/ }).click();
     await expect(page).toHaveURL(/#\/cobrado-frente-a-cotizado/);
     await page.goto(url('/tu-pension'));

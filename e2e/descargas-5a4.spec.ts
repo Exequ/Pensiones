@@ -1,6 +1,7 @@
 import AxeBuilder from '@axe-core/playwright';
 import { expect, test, type Page } from '@playwright/test';
 import {
+  abrirPlegables,
   comprobarFuente,
   esperarPagina,
   url,
@@ -25,6 +26,8 @@ async function abrir(page: Page, ruta: string): Promise<void> {
 }
 
 async function abrirTablas(page: Page): Promise<void> {
+  // Las afirmaciones de «Mitos y realidades» también van plegadas (fase UX8a).
+  await abrirPlegables(page);
   await abrirDesplegablesYTablas(page);
 }
 

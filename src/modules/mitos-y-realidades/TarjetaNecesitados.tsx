@@ -8,7 +8,7 @@ import { InternalLink } from '../../components/InternalLink';
 import { formatearPorcentaje } from '../../engine/formato';
 import { APARTADOS } from '../cobrado-frente-a-cotizado/apartados';
 import { euros, millonesEuros } from '../historico/formatos';
-import { Afirmacion, type Mito } from './Afirmacion';
+import { Afirmacion, Clave, type Mito } from './Afirmacion';
 import { TablaConFuente } from './bloques';
 import { datosNecesitados } from './datos-necesitados';
 
@@ -77,15 +77,19 @@ export function TarjetaNecesitados({ mito, indice, total }: TarjetaProps) {
         { slug: 'financiacion-y-deficit' },
         { slug: 'tipos-de-pension' },
       ]}
+      respuesta={
+        <>
+          <Clave>{mayoria ? 'En su mayor parte, sí.' : 'En su mayor parte, no.'}</Clave> En {r.anio}
+          , el {porcentaje(r.sujetasARentas.fraccion)} del gasto en pensiones (
+          {millonesEuros(r.sujetasARentas.importe)}) va a las pensiones no contributivas y a los
+          complementos a mínimos, las dos partidas principales que exigen rentas bajas.
+        </>
+      }
       resumen={
         <>
           <p data-testid="mn-resumen">
-            {mayoria ? 'En su mayor parte, sí.' : 'En su mayor parte, no.'} En {r.anio}, el{' '}
-            {porcentaje(r.sujetasARentas.fraccion)} del gasto en pensiones (
-            {millonesEuros(r.sujetasARentas.importe)}) va a las pensiones no contributivas y a los
-            complementos a mínimos, las dos partidas principales que exigen rentas bajas. El{' '}
-            {porcentaje(r.restoDelGasto.fraccion)} restante son pensiones contributivas: las de la
-            Seguridad Social ({porcentaje(contributivas.fraccion)}), que se calculan con lo
+            El {porcentaje(r.restoDelGasto.fraccion)} restante son pensiones contributivas: las de
+            la Seguridad Social ({porcentaje(contributivas.fraccion)}), que se calculan con lo
             cotizado, y las de Clases Pasivas ({porcentaje(clasesPasivas.fraccion)}
             ). Las contributivas también redistribuyen en parte.
           </p>
@@ -118,6 +122,7 @@ export function TarjetaNecesitados({ mito, indice, total }: TarjetaProps) {
           aquí con el criterio de la norma: rentas por debajo de un límite.
         </p>
       }
+      tituloDetalle="Confianza del modelo"
       detalle={
         <p>
           El dinero no cotizado de las personas tipo sale del modelo {d.modelo} y depende del

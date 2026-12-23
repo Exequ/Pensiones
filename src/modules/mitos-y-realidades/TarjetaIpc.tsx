@@ -10,7 +10,7 @@ import { unirConY } from '../../engine/formato';
 import { ComoLeerlo } from '../historico/ComoLeerlo';
 import { puntosAPorcentaje } from '../historico/formatos';
 import { GraficoSeries } from '../historico/GraficoSeries';
-import { Afirmacion, type Mito } from './Afirmacion';
+import { Afirmacion, Clave, type Mito } from './Afirmacion';
 import { FuentesDesplegables, TablaConFuente } from './bloques';
 import { datosMitos } from './datos-mitos';
 
@@ -96,13 +96,18 @@ export function TarjetaIpc({ mito, indice, total }: TarjetaProps) {
       indice={indice}
       total={total}
       enlaces={[{ slug: 'como-se-calcula' }, { slug: 'reformas' }]}
+      respuesta={
+        <>
+          <Clave>No siempre.</Clave> Desde {r.anio}, el porcentaje general de revalorización quedó
+          por debajo de la variación media anual del IPC en {debajo.length} de los{' '}
+          {comparables.length} años con las dos cifras (
+          {unirConY(debajo.map((f) => String(f.anio)))}) y por encima en {encima.length}.
+        </>
+      }
       resumen={
         <p>
-          No siempre. Desde {r.anio}, el porcentaje general de revalorización quedó por debajo de la
-          variación media anual del IPC en {debajo.length} de los {comparables.length} años con las
-          dos cifras ({unirConY(debajo.map((f) => String(f.anio)))}) y por encima en {encima.length}
-          . Antes de {r.anio}, la comparación no recoge la paga por desviación del IPC, que no
-          consta en las fuentes consultadas.
+          Antes de {r.anio}, la comparación no recoge la paga por desviación del IPC, que no consta
+          en las fuentes consultadas.
         </p>
       }
       medible={
