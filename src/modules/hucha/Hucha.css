@@ -132,6 +132,8 @@
   max-width: 18rem;
   height: auto;
   margin-inline: auto;
+  /* Sin esto, lo que no pinta relleno hereda el negro por defecto de SVG. */
+  fill: var(--color-tinta);
 }
 
 .hucha-dibujo-vacio {
