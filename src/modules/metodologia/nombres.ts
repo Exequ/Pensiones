@@ -139,6 +139,14 @@ const PENDIENTES: Readonly<Record<string, NombrePendiente>> = {
     titulo: 'Indicadores de pobreza de las personas mayores',
     lugar: 'Mitos y realidades',
   },
+  'web-mitos-mt1-pension-y-salario-reales': {
+    titulo: 'Pensión media y salario medio, descontados los precios',
+    lugar: 'Mitos y realidades',
+  },
+  'web-mitos-mt1-vivienda-propia': {
+    titulo: 'Vivienda propia según la edad',
+    lugar: 'Mitos y realidades',
+  },
   'web-def-sec-sin-clases-pasivas': {
     titulo: 'Clases Pasivas en la contabilidad nacional',
     lugar: 'Definiciones (no se muestra en la web hasta tener una fuente)',
