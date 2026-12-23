@@ -90,3 +90,151 @@
 .hucha-pendiente {
   font-weight: var(--peso-semi);
 }
+
+/* La «hucha» dibujada (fase UX9e, H10). El cambio de nivel lo hace DibujoHucha.tsx con la API de
+   animaciones web. */
+.hucha-dibujo {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--espacio-4);
+  margin: var(--espacio-6) 0 0;
+}
+
+.hucha-dibujo-cabecera {
+  display: grid;
+  gap: var(--espacio-2);
+}
+
+.hucha-dibujo-titulo {
+  font-family: var(--fuente-titulares);
+  font-size: var(--texto-destacado);
+  font-weight: var(--peso-fuerte);
+  color: var(--color-principal);
+}
+
+.hucha-dibujo-cuerpo {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--espacio-4);
+  align-items: center;
+}
+
+@media (width >= 640px) {
+  .hucha-dibujo-cuerpo {
+    grid-template-columns: minmax(0, 18rem) minmax(0, 1fr);
+    gap: var(--espacio-6);
+  }
+}
+
+.hucha-dibujo-svg {
+  display: block;
+  width: 100%;
+  max-width: 18rem;
+  height: auto;
+  margin-inline: auto;
+}
+
+.hucha-dibujo-vacio {
+  fill: var(--color-fondo-suave);
+}
+
+.hucha-dibujo-lleno,
+.hucha-dibujo-pata {
+  fill: var(--color-fondo-reserva);
+}
+
+.hucha-dibujo-tapa {
+  fill: var(--color-papel);
+  stroke: var(--color-fondo-reserva);
+  stroke-width: 3;
+}
+
+.hucha-dibujo-ranura {
+  fill: var(--color-fondo-reserva);
+}
+
+.hucha-dibujo-contorno {
+  fill: none;
+  stroke: var(--color-fondo-reserva);
+  stroke-width: 3;
+}
+
+.hucha-dibujo-maximo {
+  stroke: var(--color-fondo-reserva);
+  stroke-width: 2;
+  stroke-dasharray: 6 4;
+}
+
+.hucha-dibujo-regla {
+  fill: none;
+  stroke: var(--color-tinta);
+  stroke-width: 1;
+}
+
+/* El nivel del año elegido: el único elemento resaltado. */
+.hucha-dibujo-marca {
+  stroke: var(--color-resaltado);
+  stroke-width: 4;
+}
+
+.hucha-dibujo-escala {
+  font-family: var(--fuente-texto);
+  font-size: var(--texto-etiqueta-s);
+  font-variant-numeric: tabular-nums;
+  fill: var(--color-tinta);
+}
+
+.hucha-dibujo-lectura {
+  display: grid;
+  gap: var(--espacio-3);
+  font-variant-numeric: tabular-nums;
+}
+
+.hucha-dibujo-cifra {
+  display: block;
+  font-family: var(--fuente-titulares);
+  font-size: var(--texto-h1);
+  font-weight: var(--peso-h1);
+  line-height: 1.1;
+  color: var(--color-principal);
+}
+
+.hucha-dibujo-de {
+  font-family: var(--fuente-titulares);
+  font-size: var(--texto-destacado);
+  font-weight: var(--peso-fuerte);
+}
+
+.hucha-dibujo-nota {
+  font-family: var(--fuente-texto);
+  font-size: var(--texto-etiqueta);
+  line-height: var(--interlineado-etiqueta);
+  color: var(--color-apagado);
+}
+
+.hucha-dibujo-anio {
+  display: grid;
+  gap: var(--espacio-1);
+  font-family: var(--fuente-texto);
+  font-size: var(--texto-etiqueta);
+}
+
+.hucha-dibujo-anio label {
+  font-weight: var(--peso-semi);
+}
+
+.hucha-dibujo-anio input {
+  width: 100%;
+  min-height: var(--objetivo-tactil);
+  margin: 0;
+  accent-color: var(--color-principal);
+  cursor: pointer;
+}
+
+.hucha-dibujo-extremos {
+  display: flex;
+  justify-content: space-between;
+  margin: 0;
+  font-variant-numeric: tabular-nums;
+  color: var(--color-apagado);
+}

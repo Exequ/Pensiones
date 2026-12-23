@@ -253,3 +253,35 @@ test.describe('página «Hucha»: liquidaciones, ruptura de serie y Tribunal de 
     ).toEqual([]);
   });
 });
+
+test('la «hucha» dibujada cambia de nivel con el año, sin animación con movimiento reducido', async ({
+  page,
+}) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.setViewportSize({ width: 360, height: 800 });
+  await page.goto(url('/hucha'));
+  await esperarPagina(page);
+  const figura = page.getByRole('figure', { name: /respecto a su máximo/ });
+  const lleno = figura.locator('.hucha-dibujo-lleno');
+  const vacio = figura.locator('.hucha-dibujo-vacio');
+  const deslizador = figura.getByRole('slider', { name: /Año del dibujo/ });
+  await expect(figura).toContainText('millones de euros corrientes');
+  const inicial = await lleno.getAttribute('transform');
+
+  // El año del máximo llena el cuerpo entero.
+  await deslizador.focus();
+  await page.keyboard.press('Home');
+  await expect(deslizador).toHaveAttribute('aria-valuetext', /del máximo/);
+  while (!(await deslizador.getAttribute('aria-valuetext'))?.includes('100')) {
+    await page.keyboard.press('ArrowRight');
+  }
+  await expect(lleno).toHaveAttribute('transform', 'translate(0 0)');
+  expect(inicial).not.toBe('translate(0 0)');
+  const [altoLleno, altoVacio] = await Promise.all([lleno.boundingBox(), vacio.boundingBox()]);
+  expect(altoLleno?.height).toBeCloseTo(altoVacio?.height ?? 0, 0);
+  expect(await lleno.evaluate((nodo) => nodo.getAnimations().length)).toBe(0);
+  expect((await deslizador.boundingBox())?.height).toBeGreaterThanOrEqual(44);
+  expect(
+    await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth),
+  ).toBeLessThanOrEqual(0);
+});

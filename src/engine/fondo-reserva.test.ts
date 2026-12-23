@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest';
 import {
   componentesDotacion,
   estadoDePlazos,
+  nivelesRespectoAlMaximo,
   plazoDePrestamo,
   type FilaDotacionAcumulada,
 } from './fondo-reserva';
@@ -85,5 +86,26 @@ describe('plazos de los préstamos del anexo', () => {
     expect(e.antiguosVencidos).toBe(1);
     expect(e.antiguosSinPlazo).toBe(1);
     expect(estadoDePlazos(lineas, 2027).ningunoRecienteVencido).toBe(false);
+  });
+});
+
+describe('nivelesRespectoAlMaximo', () => {
+  it('da la parte del máximo de cada año, en orden, con el máximo completo', () => {
+    const { maximo, niveles } = nivelesRespectoAlMaximo([
+      { anio: 2002, valor: 50 },
+      { anio: 2001, valor: 200 },
+      { anio: 2003, valor: 0 },
+    ]);
+    expect(maximo).toEqual({ anio: 2001, valor: 200 });
+    expect(niveles.map((n) => [n.anio, n.fraccion])).toEqual([
+      [2001, 1],
+      [2002, 0.25],
+      [2003, 0],
+    ]);
+  });
+
+  it('falla si no hay ningún valor positivo o la serie está vacía', () => {
+    expect(() => nivelesRespectoAlMaximo([{ anio: 2001, valor: 0 }])).toThrow(RangeError);
+    expect(() => nivelesRespectoAlMaximo([])).toThrow();
   });
 });

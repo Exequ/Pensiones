@@ -8460,6 +8460,23 @@
       "fetchedAt": "2026-12-22",
       "estado": "verificada",
       "notas": "Criterio de gestión 4/2024, punto 3, último párrafo: 35 años cotizados y de 1 a 24 meses de anticipación. La ley (DT 34.ª.2 y art. 210.3, párrafo 2.º, TRLGSS) solo prevé los cuadros para la voluntaria. Lectura provisional (docs/DECISIONES_ACTUARIALES.md)."
+    },
+    {
+      "id": "web-hucha-nivel-respecto-maximo",
+      "texto": "El valor del Fondo de Reserva a precio de adquisición al cierre de 2025, 14.070 millones de euros corrientes, es el 21 % de su valor más alto de la serie, 66.815 millones de euros corrientes al cierre de 2011.",
+      "ubicacion": "Página «Hucha»: dibujo «El Fondo de cada año respecto a su máximo» (fase UX9e)",
+      "datos": ["sistema/fondo-reserva-series.json#valor-fin-ano"],
+      "fuentes": [
+        {
+          "title": "Fondo de Reserva de la Seguridad Social: informes anuales a las Cortes Generales (tabla «Reserve Fund general performance» y «FRSS performance»)",
+          "publisher": "Seguridad Social (Ministerio de Inclusión, Seguridad Social y Migraciones)",
+          "url": "https://www.seg-social.es/wps/portal/wss/internet/EstadisticasPresupuestosEstudios/FondoReserva/39728/1726/1727"
+        }
+      ],
+      "fetchedAt": "2026-11-11",
+      "estado": "verificada",
+      "revisionActuarial": "no-requiere",
+      "notas": "Cálculo de la web: cociente entre el valor de cada año y el máximo de la serie (`nivelesRespectoAlMaximo`)."
     }
   ]
 }
