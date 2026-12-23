@@ -104,7 +104,7 @@ export const TEXTOS_MODELOS: Readonly<Record<string, TextoModelo>> = {
       'No es una previsión: es un cálculo de lo que sale si la ley no cambia.',
     ],
     fiabilidad:
-      'No tiene ficheros ni metadatos de confianza en /data. Su descripción advierte que las carreras con pocos años cotizados dan un resultado que no debe tomarse como fiable.',
+      'No tiene ficheros ni metadatos de confianza publicados. Su descripción advierte que las carreras con pocos años cotizados dan un resultado que no debe tomarse como fiable.',
     limites: [
       'No rellena las lagunas de cotización, por lo que en las carreras cortas la base reguladora sale más baja que la real.',
       'Sin base máxima, pensión máxima ni mínimas; todo en euros constantes.',
@@ -122,7 +122,7 @@ export const TEXTOS_MODELOS: Readonly<Record<string, TextoModelo>> = {
       'Durante la jubilación, la pensión se actualiza según el tipo nocional menos un tipo de referencia.',
     ],
     fiabilidad:
-      'No tiene ficheros ni metadatos de confianza en /data. Su descripción advierte que la mortalidad que usa es provisional y que todos sus resultados dependen de ella.',
+      'No tiene ficheros ni metadatos de confianza publicados. Su descripción advierte que la mortalidad que usa es provisional y que todos sus resultados dependen de ella.',
     limites: [
       'El tipo de cotización total es un límite superior de lo que corresponde a pensiones, porque financia también otras prestaciones.',
       'Sin topes ni lagunas, sin viudedad, incapacidad ni complementos, y sin el mecanismo de equilibrio financiero del sistema sueco.',

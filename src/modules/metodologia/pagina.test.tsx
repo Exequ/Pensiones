@@ -9,7 +9,8 @@ import { beforeAll, describe, expect, it, vi } from 'vitest';
 import { valoracionesEn, veredictosEn } from '../../../scripts/lib/valoraciones.ts';
 import { formatearNumero } from '../../engine/formato';
 import { buscarSeccion } from '../secciones';
-import { APARTADOS_INDICE } from './apartados';
+import { APARTADOS_INDICE, INDICE_DE, PESTANAS, apartadosDe } from './apartados';
+import { nombreDeFichero, nombreDePendiente, textoPublico, tituloDeModelo } from './nombres';
 import Metodologia from './Pagina';
 import { organismosCortos } from './organismos';
 import { recuentos } from './recuentos';
@@ -75,6 +76,7 @@ describe('estructura de la página', () => {
       for (const [i, a] of enlaces.entries()) {
         expect(a.href).toBe(`${REPOSITORIO}/blob/main/${entradas[i]?.fichero ?? ''}`);
         expect(a.rel).toContain('noopener');
+        expect(a.textContent).toBe(nombreDeFichero(entradas[i]?.fichero ?? ''));
       }
     }
   });
@@ -98,31 +100,46 @@ describe('estructura de la página', () => {
   });
 });
 
-describe('índice accesible y navegación con teclado', () => {
-  it('el índice es una navegación con un enlace por apartado', () => {
+describe('las dos partes, el índice y la navegación con teclado', () => {
+  it('hay dos pestañas, «Lo básico» y «Para especialistas», y cada apartado está en la suya', () => {
+    const { container } = pintar();
+    expect(screen.getAllByRole('tab').map((t) => t.textContent)).toEqual(
+      PESTANAS.map((p) => p.etiqueta),
+    );
+    for (const { valor } of PESTANAS) {
+      const panel = container.querySelector(`#met-panel-${valor}`);
+      expect([...(panel?.querySelectorAll('section.met-seccion') ?? [])].map((s) => s.id)).toEqual(
+        apartadosDe(valor).map((a) => a.id),
+      );
+    }
+  });
+
+  it('el índice es el de la pestaña elegida', async () => {
+    const usuario = userEvent.setup();
     const { container } = pintar();
     const nav = screen.getByRole('navigation', { name: 'En esta página' });
     expect(nav.contains(container.querySelector('.indice-pagina'))).toBe(true);
-    const enlaces = [...nav.querySelectorAll('a')];
-    expect(enlaces.map((a) => a.textContent)).toEqual(APARTADOS_INDICE.map((e) => e.titulo));
-    // Cada enlace lleva al encabezado de su apartado sin cambiar de ruta (`InternalLink`).
-    expect(enlaces.map((a) => a.dataset.destino)).toEqual(
-      APARTADOS_INDICE.map((e) => `${e.id}-titulo`),
-    );
-    // El `href` es la propia página (la ruta del `MemoryRouter` de la prueba), no un «#id».
-    for (const a of enlaces) expect(a.getAttribute('href')).toBe('/');
+    for (const { valor, etiqueta } of PESTANAS) {
+      await usuario.click(screen.getByRole('tab', { name: etiqueta }));
+      const enlaces = [...nav.querySelectorAll('a')];
+      expect(enlaces.map((a) => a.textContent)).toEqual(apartadosDe(valor).map((e) => e.titulo));
+      // Cada enlace lleva al encabezado de su apartado sin cambiar de ruta (`InternalLink`).
+      expect(enlaces.map((a) => a.dataset.destino)).toEqual(INDICE_DE[valor].map((e) => e.destino));
+      // El `href` es la propia página (la ruta del `MemoryRouter` de la prueba), no un «#id».
+      for (const a of enlaces) expect(a.getAttribute('href')).toMatch(/^\/(\?pestana=\w+)?$/);
+    }
   });
 
   it('con el teclado, Intro en un enlace del índice lleva el foco al encabezado del apartado', async () => {
     const usuario = userEvent.setup();
     const { container } = pintar();
     const enlace = container.querySelector<HTMLAnchorElement>(
-      '.indice-pagina a[data-destino="met-modelos-titulo"]',
+      '.indice-pagina a[data-destino="met-limites-titulo"]',
     );
     expect(enlace).not.toBeNull();
     enlace?.focus();
     await usuario.keyboard('{Enter}');
-    expect(document.activeElement?.id).toBe('met-modelos-titulo');
+    expect(document.activeElement?.id).toBe('met-limites-titulo');
   });
 
   it('los encabezados de apartado admiten el foco programático y están en orden descendente', () => {
@@ -154,7 +171,7 @@ describe('recuentos mostrados', () => {
       datos.elementosConConfianza.baja,
     ])
       expect(texto).toContain(formatearNumero(n));
-    const tabla = tablaPorTitulo(container, 'Ficheros de /data por carpeta');
+    const tabla = tablaPorTitulo(container, 'Ficheros de datos por tema');
     expect(filasDe(tabla).length).toBe(datos.porCarpeta.length);
   });
 
@@ -170,15 +187,24 @@ describe('recuentos mostrados', () => {
     );
   });
 
-  it('las afirmaciones con revisión pendiente se listan una a una, con su pregunta', () => {
+  it('las afirmaciones con revisión pendiente van cada una en su ficha, con título y estado', () => {
     const { container } = pintar();
-    const tabla = tablaPorTitulo(container, 'Afirmaciones con revisión actuarial pendiente');
-    const filas = filasDe(tabla);
-    expect(filas.length).toBe(recuentos.afirmaciones.revision.pendiente);
-    expect(filas.length).toBe(recuentos.afirmaciones.pendientes.length);
-    const ids = filas.map((f) => f.querySelector('th, td')?.textContent);
-    expect(ids).toEqual(recuentos.afirmaciones.pendientes.map((p) => p.id));
-    for (const f of filas) expect(f.textContent.length).toBeGreaterThan(80);
+    const fichas = [...container.querySelectorAll<HTMLElement>('li.met-ficha')];
+    const { pendientes, revision } = recuentos.afirmaciones;
+    expect(fichas.length).toBe(revision.pendiente);
+    expect(fichas.map((f) => f.id)).toEqual(pendientes.map((p) => `met-pendiente-${p.id}`));
+    for (const [i, f] of fichas.entries()) {
+      const p = pendientes[i]!;
+      expect(f.querySelector('h4')?.textContent).toBe(nombreDePendiente(p.id, p.ubicacion).titulo);
+      expect(f.querySelector('.met-ficha-estado')?.textContent).toMatch(
+        /^Pendiente de revisión · /,
+      );
+      expect(f.querySelector('.met-ficha-origen')?.textContent).toMatch(/tercera ronda/i);
+      // Ni el identificador ni los nombres de variables o ficheros.
+      expect(f.textContent).not.toContain(p.id);
+      expect(f.textContent).not.toMatch(/[a-z][A-Z]\w* = |docs\/|\btanda\b|\(web-/);
+      expect(f.textContent.length).toBeGreaterThan(80);
+    }
   });
 
   it('las tandas muestran el estado de cada parte, también las preguntas pendientes', () => {
@@ -216,7 +242,7 @@ describe('recuentos mostrados', () => {
   it('las tablas tienen título, cabeceras de columna y de fila', () => {
     const { container } = pintar();
     const tablas = [...container.querySelectorAll('table')];
-    expect(tablas.length).toBeGreaterThanOrEqual(10);
+    expect(tablas.length).toBeGreaterThanOrEqual(9);
     for (const t of tablas) {
       expect(t.querySelector('caption')?.textContent.length).toBeGreaterThan(5);
       expect(t.querySelectorAll('thead th[scope="col"]').length).toBeGreaterThan(1);
@@ -233,7 +259,7 @@ describe('los modelos de proyección', () => {
     expect(tarjetas.length).toBe(recuentos.modelos.length);
     for (const [i, t] of tarjetas.entries()) {
       const m = recuentos.modelos[i];
-      expect(t.querySelector('h3')?.textContent).toBe(m?.titulo);
+      expect(t.querySelector('h3')?.textContent).toBe(tituloDeModelo(m?.titulo ?? ''));
       expect([...t.querySelectorAll('h4')].map((h) => h.textContent)).toEqual([
         'Qué responde',
         'Hipótesis',
@@ -258,9 +284,9 @@ describe('los modelos de proyección', () => {
       const m = recuentos.modelos[i];
       if (m === undefined) continue;
       if (m.ficheros === 0)
-        expect(t.textContent).toContain('Sin ficheros ni metadatos de confianza en /data');
+        expect(t.textContent).toContain('Sin ficheros de datos ni metadatos de confianza');
       else {
-        expect(t.textContent).toContain(`Confianza de sus ficheros en /data: ${m.confianza ?? ''}`);
+        expect(t.textContent).toContain(`Confianza de sus ficheros de datos: ${m.confianza ?? ''}`);
         expect(t.textContent).toContain(m.ejecutadoEl ?? '¿?');
       }
     }
@@ -268,13 +294,13 @@ describe('los modelos de proyección', () => {
 
   it('la tabla de salidas coincide con los recuentos', () => {
     const { container } = pintar();
-    const tabla = tablaPorTitulo(container, 'Salidas de los modelos en /data/proyecciones');
+    const tabla = tablaPorTitulo(container, 'Salidas publicadas de los modelos de proyección');
     const filas = filasDe(tabla);
     expect(filas.length).toBe(recuentos.modelos.length);
     for (const [i, f] of filas.entries()) {
       const m = recuentos.modelos[i];
       const celdas = [...f.querySelectorAll('th, td')].map((c) => c.textContent);
-      expect(celdas[0]).toBe(m?.titulo);
+      expect(celdas[0]).toBe(tituloDeModelo(m?.titulo ?? ''));
       expect(celdas[1]).toBe(formatearNumero(m?.ficheros ?? -1));
       expect(celdas[2]).toBe(m?.confianza ?? 'Sin metadatos');
     }
@@ -285,8 +311,12 @@ describe('neutralidad y texto', () => {
   it('el texto de la página, sin las tablas de datos, no tiene términos de valoración ni de veredicto', () => {
     const { container } = pintar();
     const copia = container.cloneNode(true) as HTMLElement;
-    // Fuera las tablas de datos y los nombres de fichero (`code`): no son texto propio.
-    for (const t of copia.querySelectorAll('.tabla-datos, code')) t.remove();
+    // Fuera las tablas de datos, los comandos (`code`) y, de las fichas de pendientes, la pregunta y el
+    // lugar, que son el registro de afirmaciones y nombres de páginas: no son texto propio.
+    for (const t of copia.querySelectorAll(
+      '.tabla-datos, code, .met-ficha-pregunta, .met-ficha-estado',
+    ))
+      t.remove();
     const texto = textoSinInterpretaciones(copia);
     expect(valoracionesEn(texto)).toEqual([]);
     expect(veredictosEn(texto)).toEqual([]);
@@ -297,7 +327,7 @@ describe('neutralidad y texto', () => {
     for (const titulo of [
       'Series contrastadas con una segunda fuente, por resultado',
       'Direcciones de la muestra, por resultado',
-      'Salidas de los modelos en /data/proyecciones',
+      'Salidas publicadas de los modelos de proyección',
       'Afirmaciones registradas por estado de revisión actuarial',
     ]) {
       const texto = tablaPorTitulo(container, titulo).textContent;
@@ -313,5 +343,37 @@ describe('neutralidad y texto', () => {
     );
     expect(limites.getByRole('heading', { level: 2 }).textContent).toBe('Límites de la web');
     expect(container.textContent).not.toMatch(/No defiende/);
+  });
+});
+
+describe('nombres legibles', () => {
+  it('todo fichero enlazado tiene nombre propio y ningún enlace muestra su ruta', () => {
+    const ficheros = [
+      ...Object.values(RESPALDO).flatMap((l) => l.map((e) => e.fichero)),
+      ...LIMITES.map((l) => l.fichero),
+    ];
+    for (const f of ficheros) expect(nombreDeFichero(f), f).not.toBe('Fichero del proyecto');
+    const { container } = pintar();
+    for (const a of container.querySelectorAll('a[href*="/blob/main/"]'))
+      expect(a.textContent).not.toMatch(/[\w-]+\.(md|ts|tsx|py|json|yml)\b|\//);
+  });
+
+  it('una afirmación pendiente sin nombre propio no enseña su identificador', () => {
+    const n = nombreDePendiente('web-nueva-sin-nombre', 'Página «Reformas» (docs/X.md)');
+    expect(n.titulo).toBe('Afirmación por revisar');
+    expect(n.lugar).toBe('Página «Reformas»');
+  });
+
+  it('quita variables internas y conserva lo demás', () => {
+    expect(textoPublico('Se calcula (maximaEnParcial = antes-de-reducir, por defecto).')).toBe(
+      'Se calcula (por defecto).',
+    );
+    expect(
+      textoPublico('usa la base (lectura lagunasCese = minima-del-regimen); alternativa'),
+    ).toBe('usa la base; alternativa');
+  });
+
+  it('la versión de un modelo se lee en palabras', () => {
+    expect(tituloDeModelo('M · Modelo (v0)')).toBe('M · Modelo (versión preliminar)');
   });
 });

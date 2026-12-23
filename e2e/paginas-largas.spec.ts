@@ -177,8 +177,8 @@ test('el destino de un enlace sigue a la vista si lo que tiene encima crece desp
   await page.evaluate(() => {
     window.addEventListener('scrollend', () => (document.body.dataset['quieta'] = 'si'));
   });
-  const texto = (await enlaces.nth(3).textContent()) ?? '';
-  await enlaces.nth(3).click();
+  const texto = (await enlaces.nth(1).textContent()) ?? '';
+  await enlaces.nth(1).click();
   await expect(page.locator('body')).toHaveAttribute('data-quieta', 'si');
   const titulo = page.getByRole('heading', { level: 2, name: texto, exact: true });
   await crecer();

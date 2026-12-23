@@ -10,6 +10,7 @@ import { App } from '../App';
 import type { EntradaIndice } from '../components/anclas';
 import { OTRAS_DE } from '../modules/como-se-calcula/apartados';
 import { ESQUEMAS } from '../modules/como-se-calcula/esquemas';
+import * as metodologia from '../modules/metodologia/apartados';
 import * as sistemas from '../modules/otros-sistemas/apartados';
 import * as proyecciones from '../modules/proyecciones/apartados';
 
@@ -25,7 +26,6 @@ const CON_INDICE: readonly (readonly [string, string])[] = [
   ['/hucha', 'En esta página'],
   ['/cotizantes-y-pensionistas', 'En esta página'],
   ['/mitos-y-realidades', 'Afirmaciones'],
-  ['/metodologia', 'En esta página'],
 ];
 
 /** Rutas con un índice por pestaña: nombre de cada una, su `<h2>` y lo que se ofrece desde la barra. */
@@ -51,6 +51,14 @@ const CON_PESTANAS: readonly {
       titulo: proyecciones.APARTADO_DE[v].titulo,
       encabezado: proyecciones.APARTADO_DE[v].destino,
       otras: proyecciones.OTRAS_DE[v],
+    })),
+  },
+  {
+    ruta: '/metodologia',
+    pestanas: metodologia.PESTANAS.map((p) => ({
+      titulo: p.etiqueta,
+      encabezado: metodologia.INDICE_DE[p.valor][0]!.destino,
+      otras: metodologia.OTRAS_DE[p.valor],
     })),
   },
   {

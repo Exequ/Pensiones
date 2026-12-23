@@ -2,6 +2,7 @@ import { DataTable } from '../../components/DataTable';
 import { INTERPRETACIONES_PUBLICADAS } from '../../contenido/interpretaciones';
 import { etiquetaGrado, GRADOS_INTERPRETACION } from '../../engine/interpretaciones';
 import { formatearNumero } from '../../engine/formato';
+import { SECCIONES } from '../secciones';
 import { Respaldo } from './Respaldo';
 import { tituloApartado } from './apartados';
 import { TextoDividido } from '../../components/TextoDividido';
@@ -107,7 +108,7 @@ export function SeccionInterpretaciones() {
           ]}
           filas={publicadas.map((r) => ({
             titulo: r.titulo,
-            pagina: r.pagina,
+            pagina: SECCIONES.find((s) => `/${s.slug}` === r.pagina)?.titulo ?? r.pagina,
             tipo: r.tipo === 'autor' ? 'Del autor' : 'Atribuida',
             grado: etiquetaGrado(r.grado),
             estado: ETIQUETA_ESTADO[r.estadoRevision],

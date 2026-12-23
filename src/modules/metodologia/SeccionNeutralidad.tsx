@@ -57,8 +57,8 @@ export function SeccionNeutralidad() {
       </TextoDividido>
       <Definition termino="La verificación manda">
         Cuando una indicación externa choca con lo que consta en una fuente descargada o con un
-        recálculo desde /data, manda la verificación. Un revisor expresa una opinión experta, no una
-        fuente: sus correcciones se aplican solo tras comprobarlas, y sus cifras y sus frases
+        recálculo desde los datos, manda la verificación. Un revisor expresa una opinión experta, no
+        una fuente: sus correcciones se aplican solo tras comprobarlas, y sus cifras y sus frases
         valorativas no pasan a la web.
       </Definition>
       <Respaldo apartado="neutralidad" />

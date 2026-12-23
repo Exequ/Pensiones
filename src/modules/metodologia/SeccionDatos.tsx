@@ -1,7 +1,9 @@
 import { Link } from 'react-router-dom';
+import { Collapsible } from '../../components/Collapsible';
 import { DataTable } from '../../components/DataTable';
 import { Definition } from '../../components/Definition';
 import { formatearNumero } from '../../engine/formato';
+import { nombreDeCarpeta } from './nombres';
 import { organismosCortos } from './organismos';
 import { recuentos } from './recuentos';
 import { Respaldo } from './Respaldo';
@@ -38,8 +40,8 @@ export function SeccionDatos() {
         {tituloApartado('met-datos')}
       </h2>
       <TextoDividido titulo="Cómo se genera cada fichero" tipo="metodo">
-        Las cifras de la web salen de ficheros de la carpeta de datos del repositorio (/data), no de
-        los textos de las páginas. En general, cada fichero se genera con un script de extracción a
+        Las cifras de la web salen de ficheros de la carpeta de datos del repositorio, no de los
+        textos de las páginas. En general, cada fichero se genera con un script de extracción a
         partir de documentos que se descargan de su fuente original (el Boletín Oficial del Estado
         (BOE), la Seguridad Social, el Instituto Nacional de Estadística (INE), Eurostat, la
         Organización para la Cooperación y el Desarrollo Económicos (OCDE), la Comisión Europea)
@@ -104,7 +106,7 @@ export function SeccionDatos() {
           {formatearNumero(organismos.length)} organismos.
         </li>
         <li>
-          {formatearNumero(datos.ficheros)} ficheros en /data: {formatearNumero(datos.json)} en
+          {formatearNumero(datos.ficheros)} ficheros de datos: {formatearNumero(datos.json)} en
           formato JSON y {formatearNumero(datos.csv)} tablas en CSV.
         </li>
         <li>
@@ -113,23 +115,29 @@ export function SeccionDatos() {
           confianza media y {formatearNumero(c.baja)} de confianza baja.
         </li>
       </ul>
-      <DataTable
-        titulo="Ficheros de /data por carpeta"
-        columnas={[
-          { clave: 'carpeta', titulo: 'Carpeta' },
-          { clave: 'json', titulo: 'JSON', tipo: 'numero' },
-          { clave: 'csv', titulo: 'CSV', tipo: 'numero' },
-        ]}
-        filas={datos.porCarpeta.map((f) => ({ carpeta: f.carpeta, json: f.json, csv: f.csv }))}
-      />
-      <DataTable
-        titulo="Fuentes por organismo"
-        columnas={[
-          { clave: 'organismo', titulo: 'Organismo' },
-          { clave: 'fuentes', titulo: 'Fuentes', tipo: 'numero' },
-        ]}
-        filas={filasOrganismos}
-      />
+      <Collapsible titulo="Tablas de ficheros y de fuentes" tipo="lista">
+        <DataTable
+          titulo="Ficheros de datos por tema"
+          columnas={[
+            { clave: 'carpeta', titulo: 'Tema' },
+            { clave: 'json', titulo: 'JSON', tipo: 'numero' },
+            { clave: 'csv', titulo: 'CSV', tipo: 'numero' },
+          ]}
+          filas={datos.porCarpeta.map((f) => ({
+            carpeta: nombreDeCarpeta(f.carpeta),
+            json: f.json,
+            csv: f.csv,
+          }))}
+        />
+        <DataTable
+          titulo="Fuentes por organismo"
+          columnas={[
+            { clave: 'organismo', titulo: 'Organismo' },
+            { clave: 'fuentes', titulo: 'Fuentes', tipo: 'numero' },
+          ]}
+          filas={filasOrganismos}
+        />
+      </Collapsible>
       <Respaldo apartado="datos" />
     </section>
   );
