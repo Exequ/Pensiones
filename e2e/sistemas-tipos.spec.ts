@@ -30,31 +30,45 @@ test.describe('página «Otros sistemas»', () => {
     await page.goto(url('/otros-sistemas'));
     await esperarPagina(page);
     await page.waitForLoadState('networkidle');
-    for (const nombre of [
-      /Qué países se comparan/,
-      /Gasto en pensiones sobre el PIB según cada fuente/,
-      /Edad de jubilación/,
-      /Tasa de reposición teórica/,
-      /Cómo se organizan los sistemas/,
-    ]) {
-      await expect(page.getByRole('heading', { level: 2, name: nombre })).toBeVisible({
+    // Fase UX8e: un apartado por pestaña; los comunes se ven con cualquiera.
+    await expect(
+      page.getByRole('heading', { level: 2, name: /Qué países se comparan/ }),
+    ).toBeVisible({
+      timeout: TIEMPO,
+    });
+    for (const [pestana, apartado] of [
+      ['Gasto en pensiones', /Gasto en pensiones sobre el PIB según cada fuente/],
+      ['Edad de jubilación', /Edad de jubilación/],
+      ['Tasa de reposición teórica', /Tasa de reposición teórica/],
+      ['Cómo se organizan los sistemas', /Cómo se organizan los sistemas/],
+    ] as const) {
+      await page.getByRole('tab', { name: pestana }).click();
+      await expect(page.getByRole('heading', { level: 2, name: apartado })).toBeVisible({
         timeout: TIEMPO,
       });
     }
     // Fase RBC: un apartado de carga diferida trae un gráfico. Se cargan todos antes de recorrer los
     // gráficos, para que la lista no cambie mientras se abren sus fuentes.
-    for (const d of await page.locator('.sistemas-diferida').all()) {
-      await d.scrollIntoViewIfNeeded();
-      await expect(d.locator(':scope > *').first()).toBeAttached({ timeout: TIEMPO });
+    for (const pestana of await page.getByRole('tab').all()) {
+      await pestana.click();
+      for (const d of await page
+        .locator('[role="tabpanel"]:not([hidden]) .sistemas-diferida')
+        .all()) {
+        await d.scrollIntoViewIfNeeded();
+        await expect(d.locator(':scope > *').first()).toBeAttached({ timeout: TIEMPO });
+      }
     }
     await expect(page.locator('.sistemas-cargando')).toHaveCount(0, { timeout: TIEMPO });
     expect(await page.locator('figure.grafico').count()).toBeGreaterThanOrEqual(7);
     expect(await page.locator('figure.grafico svg[role="img"]').count()).toBe(
       await page.locator('figure.grafico').count(),
     );
-    for (const f of await page.locator('figure.grafico').all()) {
-      await comprobarFuente(f);
-      await expect(f.locator('table')).toHaveCount(1);
+    for (const pestana of await page.getByRole('tab').all()) {
+      await pestana.click();
+      for (const f of await page.locator('[role="tabpanel"]:not([hidden]) figure.grafico').all()) {
+        await comprobarFuente(f);
+        await expect(f.locator('table')).toHaveCount(1);
+      }
     }
     expect(registro.errores, 'errores de consola').toEqual([]);
     expect(registro.externas, 'peticiones a dominios externos').toEqual([]);
@@ -63,7 +77,7 @@ test.describe('página «Otros sistemas»', () => {
   test('el selector de países cambia los países de los gráficos y de las tablas', async ({
     page,
   }) => {
-    await page.goto(url('/otros-sistemas'));
+    await page.goto(url('/otros-sistemas?pestana=reposicion'));
     await esperarPagina(page);
     await page.waitForLoadState('networkidle');
     const antes = await filasDeTabla(page, BARRAS_REPOSICION_BRUTA);
@@ -80,7 +94,10 @@ test.describe('página «Otros sistemas»', () => {
       },
     );
     expect(await filasDeTabla(page, BARRAS_REPOSICION_BRUTA)).toBe(antes + 1);
+    // La ficha de cada país está en la pestaña de organización; el selector es común.
+    await page.getByRole('tab', { name: 'Cómo se organizan los sistemas' }).click();
     await expect(page.getByRole('heading', { level: 3, name: 'Polonia' })).toBeVisible();
+    await page.getByRole('tab', { name: 'Tasa de reposición teórica' }).click();
 
     await page.getByRole('button', { name: 'Solo España' }).click();
     await expect(page.locator(`${BARRAS_REPOSICION_BRUTA} svg[role="img"]`)).not.toContainText(
@@ -111,6 +128,7 @@ test.describe('página «Otros sistemas»', () => {
       timeout: TIEMPO,
     });
 
+    await page.getByRole('tab', { name: 'Tasa de reposición teórica' }).click();
     const grupoNivel = page.getByRole('group', { name: 'Nivel de salario de la persona modelo' });
     await grupoNivel.getByRole('radio', { name: '2 veces el salario medio' }).check();
     await expect(
@@ -137,37 +155,44 @@ test.describe('página «Otros sistemas»', () => {
     await page.goto(url('/otros-sistemas'));
     await esperarPagina(page);
     await page.waitForLoadState('networkidle');
-    await abrirTablas(page);
-    const medidas = await page.evaluate(() => {
-      const raiz = document.documentElement;
-      const fuera = [...document.querySelectorAll('figure.grafico svg')].filter(
-        (s) => s.getBoundingClientRect().right > raiz.clientWidth + 1,
-      ).length;
-      return { desborda: raiz.scrollWidth > raiz.clientWidth, fuera };
-    });
-    expect(medidas).toEqual({ desborda: false, fuera: 0 });
-    for (const control of await page
-      .locator('.sistemas-casilla, .sistemas-boton, .pildora')
-      .all()) {
-      const caja = await control.boundingBox();
-      expect(caja?.height ?? 0).toBeGreaterThanOrEqual(43.5);
+    for (const pestana of await page.getByRole('tab').all()) {
+      await pestana.click();
+      await abrirTablas(page);
+      const medidas = await page.evaluate(() => {
+        const raiz = document.documentElement;
+        const fuera = [...document.querySelectorAll('figure.grafico svg')].filter(
+          (s) => s.getBoundingClientRect().right > raiz.clientWidth + 1,
+        ).length;
+        return { desborda: raiz.scrollWidth > raiz.clientWidth, fuera };
+      });
+      expect(medidas).toEqual({ desborda: false, fuera: 0 });
+      for (const control of await page
+        .locator('.sistemas-casilla, .sistemas-boton, .pildora')
+        .filter({ visible: true })
+        .all()) {
+        const caja = await control.boundingBox();
+        expect(caja?.height ?? 0).toBeGreaterThanOrEqual(43.5);
+      }
     }
     await contexto.close();
   });
 
-  test('axe sin violaciones con las tablas abiertas', async ({ page }) => {
+  test('axe sin violaciones con las tablas abiertas, en cada pestaña', async ({ page }) => {
     await page.goto(url('/otros-sistemas'));
     await esperarPagina(page);
     await page.waitForLoadState('networkidle');
-    await abrirTablas(page);
-    const resultado = await new AxeBuilder({ page })
-      .withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa'])
-      .analyze();
-    expect(
-      resultado.violations.map(
-        (v) => `${v.id}: ${v.help} → ${v.nodes.map((n) => n.target.join(' ')).join(', ')}`,
-      ),
-    ).toEqual([]);
+    for (const pestana of await page.getByRole('tab').all()) {
+      await pestana.click();
+      await abrirTablas(page);
+      const resultado = await new AxeBuilder({ page })
+        .withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa'])
+        .analyze();
+      expect(
+        resultado.violations.map(
+          (v) => `${v.id}: ${v.help} → ${v.nodes.map((n) => n.target.join(' ')).join(', ')}`,
+        ),
+      ).toEqual([]);
+    }
   });
 });
 

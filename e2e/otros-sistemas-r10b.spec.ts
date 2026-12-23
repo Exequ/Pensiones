@@ -15,8 +15,15 @@ async function abrir(page: Page): Promise<void> {
   await abrirPlegables(page);
 }
 
+/** Fase UX8e: el perímetro está en la primera pestaña y los demás apartados, en la de organización. */
+async function abrirPestanaDe(page: Page, id: (typeof APARTADOS)[number]): Promise<void> {
+  const nombre = id === 'perimetro' ? 'Gasto en pensiones' : 'Cómo se organizan los sistemas';
+  await page.getByRole('tab', { name: nombre }).click();
+}
+
 async function cargarApartados(page: Page): Promise<void> {
   for (const id of APARTADOS) {
+    await abrirPestanaDe(page, id);
     await page.locator(`#${id}`).scrollIntoViewIfNeeded();
     await expect(
       page.locator(`section[aria-labelledby="${id}"] .sistemas-diferida table`).first(),

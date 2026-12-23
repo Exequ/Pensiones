@@ -7,14 +7,16 @@ import { cleanup, fireEvent, render, waitFor, within } from '@testing-library/re
 import { createElement } from 'react';
 import { afterEach, describe, expect, it } from 'vitest';
 import { App } from '../App';
+import type { EntradaIndice } from '../components/anclas';
 import { OTRAS_DE } from '../modules/como-se-calcula/apartados';
 import { ESQUEMAS } from '../modules/como-se-calcula/esquemas';
+import * as sistemas from '../modules/otros-sistemas/apartados';
 
 afterEach(() => {
   cleanup();
 });
 
-/** Rutas con índice y su nombre accesible. «Cómo se calcula» lo tiene por pestañas y va aparte. */
+/** Rutas con índice y su nombre accesible. Las que lo tienen por pestañas van aparte (`CON_PESTANAS`). */
 const CON_INDICE: readonly (readonly [string, string])[] = [
   ['/tipos-de-pension', 'En esta página'],
   ['/reformas', 'En esta página'],
@@ -22,10 +24,36 @@ const CON_INDICE: readonly (readonly [string, string])[] = [
   ['/hucha', 'En esta página'],
   ['/cotizantes-y-pensionistas', 'En esta página'],
   ['/proyecciones', 'En esta página'],
-  ['/otros-sistemas', 'En esta página'],
   ['/mitos-y-realidades', 'Afirmaciones'],
   ['/metodologia', 'En esta página'],
   ['/fuentes', 'Organismos'],
+];
+
+/** Rutas con un índice por pestaña: nombre de cada una, su `<h2>` y lo que se ofrece desde la barra. */
+const CON_PESTANAS: readonly {
+  readonly ruta: string;
+  readonly pestanas: readonly {
+    readonly titulo: string;
+    readonly encabezado: string;
+    readonly otras: readonly EntradaIndice[];
+  }[];
+}[] = [
+  {
+    ruta: '/como-se-calcula',
+    pestanas: ESQUEMAS.map((e) => ({
+      titulo: e.titulo,
+      encabezado: `como-${e.ancla}-titulo`,
+      otras: OTRAS_DE[e.id],
+    })),
+  },
+  {
+    ruta: '/otros-sistemas',
+    pestanas: sistemas.PESTANAS.map((p) => ({
+      titulo: p.etiqueta,
+      encabezado: sistemas.APARTADOS_DE[p.valor][0]!.destino,
+      otras: sistemas.OTRAS_DE[p.valor],
+    })),
+  },
 ];
 
 /** Rutas sin índice: menos de tres `<h2>` de contenido, o «Calcula tu pensión» (simulador). */
@@ -75,35 +103,33 @@ describe('índice «En esta página» en cada ruta', () => {
     }, 60000);
   }
 
-  it('/como-se-calcula: cada pestaña tiene su índice y ningún h2 se queda fuera', async () => {
-    const container = await pintarRuta('/como-se-calcula');
-    const principal = container.querySelector('main')!;
-    const pestanas = within(principal).getAllByRole('tab');
-    expect(pestanas.map((p) => p.textContent)).toEqual(ESQUEMAS.map((e) => e.titulo));
-    for (const [i, e] of ESQUEMAS.entries()) {
-      fireEvent.click(pestanas[i]!);
-      const panel = document.getElementById(pestanas[i]!.getAttribute('aria-controls') ?? '')!;
-      const nav = within(principal).getByRole('navigation', { name: 'En esta página' });
-      const enlaces = within(nav).getAllByRole('link');
-      const destinos = enlaces.map((a) => a.getAttribute('data-destino') ?? '');
-      const encabezados = [...panel.querySelectorAll('h2, h3')];
-      const posiciones = destinos.map((d) => encabezados.findIndex((h) => h.id === d));
-      expect(
-        posiciones.every((n) => n >= 0),
-        e.titulo,
-      ).toBe(true);
-      expect([...posiciones].sort((x, y) => x - y)).toEqual(posiciones);
-      for (const [j, a] of enlaces.entries())
-        expect(encabezados[posiciones[j]!]?.textContent).toBe(a.textContent);
-      // Lo que no está en la pestaña se abre desde la barra «Índice».
-      const alcanzables = [
-        ...destinos,
-        `como-${e.ancla}-titulo`,
-        ...OTRAS_DE[e.id].map((o) => o.destino),
-      ];
-      for (const h of principal.querySelectorAll('h2')) expect(alcanzables).toContain(h.id);
-    }
-  }, 60000);
+  for (const { ruta, pestanas: esperadas } of CON_PESTANAS) {
+    it(`${ruta}: cada pestaña tiene su índice y ningún h2 se queda fuera`, async () => {
+      const container = await pintarRuta(ruta);
+      const principal = container.querySelector('main')!;
+      const pestanas = within(principal).getAllByRole('tab');
+      expect(pestanas.map((p) => p.textContent)).toEqual(esperadas.map((e) => e.titulo));
+      for (const [i, e] of esperadas.entries()) {
+        fireEvent.click(pestanas[i]!);
+        const panel = document.getElementById(pestanas[i]!.getAttribute('aria-controls') ?? '')!;
+        const nav = within(principal).getByRole('navigation', { name: 'En esta página' });
+        const enlaces = within(nav).getAllByRole('link');
+        const destinos = enlaces.map((a) => a.getAttribute('data-destino') ?? '');
+        const encabezados = [...panel.querySelectorAll('h2, h3')];
+        const posiciones = destinos.map((d) => encabezados.findIndex((h) => h.id === d));
+        expect(
+          posiciones.every((n) => n >= 0),
+          e.titulo,
+        ).toBe(true);
+        expect([...posiciones].sort((x, y) => x - y)).toEqual(posiciones);
+        for (const [j, a] of enlaces.entries())
+          expect(encabezados[posiciones[j]!]?.textContent).toBe(a.textContent);
+        // Lo que no está en la pestaña se abre desde la barra «Índice».
+        const alcanzables = [...destinos, e.encabezado, ...e.otras.map((o) => o.destino)];
+        for (const h of principal.querySelectorAll('h2')) expect(alcanzables).toContain(h.id);
+      }
+    }, 60000);
+  }
 
   for (const ruta of SIN_INDICE) {
     it(`${ruta}: no lleva índice`, async () => {
