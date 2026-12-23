@@ -235,6 +235,19 @@ test.describe('página «Tipos de pensión»', () => {
     expect(registro.externas, 'peticiones a dominios externos').toEqual([]);
   });
 
+  test('cada ficha comparable lleva a la ficha de su prestación', async ({ page }) => {
+    await page.goto(url('/tipos-de-pension'));
+    await esperarPagina(page);
+    await page.waitForLoadState('networkidle');
+    const tarjetas = page.locator('a.tipos-tarjeta');
+    await expect(tarjetas).toHaveCount(7);
+    await tarjetas.filter({ hasText: 'Viudedad' }).click();
+    const titulo = page.locator('#ficha-viudedad-titulo');
+    await expect(titulo).toBeFocused();
+    await expect(titulo).toBeInViewport();
+    expect(await page.evaluate(() => window.location.hash)).toBe('#/tipos-de-pension');
+  });
+
   test('el enlace de la ficha de jubilación abre «Calcula tu pensión»', async ({ page }) => {
     await page.goto(url('/tipos-de-pension'));
     await esperarPagina(page);

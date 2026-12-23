@@ -13,6 +13,7 @@ import {
 import { articulosDe } from '../../engine/fuente-corta';
 import { quitarCitas } from '../../engine/citas-normativas';
 import { buscarSeccion } from '../secciones';
+import { fechaEnTexto } from './cuantias';
 import { datosTipos } from './datos-tipos';
 import { FICHAS } from './ids-datos';
 import TiposDePension from './Pagina';
@@ -384,6 +385,44 @@ describe('página «Tipos de pensión»', () => {
       hidden: true,
     });
     expect(filas(t).length).toBe(FICHAS.length);
+  });
+
+  it('hay una ficha comparable por prestación, con sus cifras de /data y enlace a la suya (fase UX9a)', () => {
+    const { container } = pintar();
+    const d = datosTipos();
+    const tarjetas = [...container.querySelectorAll<HTMLAnchorElement>('a.tipos-tarjeta')];
+    expect(tarjetas).toHaveLength(d.fichas.length);
+    tarjetas.forEach((tarjeta, i) => {
+      const x = d.fichas[i];
+      const principal = x?.enVigor[0];
+      if (!x || !principal) throw new Error('sin datos');
+      expect(tarjeta.textContent).toContain(x.config.titulo);
+      expect(tarjeta.textContent).toContain(`${entero(principal.numero)} pensiones`);
+      expect(tarjeta.textContent).toContain(euros2(principal.media ?? 0));
+      const destino = tarjeta.getAttribute('data-destino') ?? '';
+      expect(destino).toBe(`ficha-${x.config.ancla}-titulo`);
+      expect(container.querySelector(`#${destino}`)).not.toBeNull();
+    });
+  });
+
+  it('el área de cada cuadrado es proporcional al número de pensiones, y se dice de cuándo (fase UX9a)', () => {
+    const { container } = pintar();
+    const d = datosTipos();
+    const numeros = d.fichas.map((x) => x.enVigor[0]?.numero ?? 0);
+    const lados = [...container.querySelectorAll('.tipos-tarjeta rect')].map((r) =>
+      Number(r.getAttribute('width')),
+    );
+    const mayor = Math.max(...numeros);
+    const ladoMayor = Math.max(...lados);
+    numeros.forEach((n, i) => {
+      expect((lados[i] ?? 0) ** 2 / ladoMayor ** 2).toBeCloseTo(n / mayor, 6);
+    });
+    const medida = container.querySelector('.tipos-comparacion figcaption')?.textContent ?? '';
+    expect(medida).toContain('proporcional al número de pensiones');
+    for (const modalidad of ['contributiva', 'no-contributiva'] as const) {
+      const x = d.fichas.find((y) => y.config.modalidad === modalidad);
+      expect(medida).toContain(fechaEnTexto(x?.fechaVigor ?? '', x?.config.clase !== null));
+    }
   });
 
   it('no muestra valores vacíos ni no numéricos', () => {

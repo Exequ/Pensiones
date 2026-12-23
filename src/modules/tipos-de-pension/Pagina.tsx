@@ -9,6 +9,7 @@ import { buscarSeccion } from '../secciones';
 import { fechaEnTexto } from './cuantias';
 import { datosTipos } from './datos-tipos';
 import { FichaPrestacion } from './FichaPrestacion';
+import { ResumenPrestaciones } from './ResumenPrestaciones';
 import { SeccionComplementos } from './SeccionComplementos';
 import './TiposDePension.css';
 import { APARTADOS, INDICE } from './apartados';
@@ -64,22 +65,28 @@ export default function TiposDePension() {
               entre el número de pensiones.
             </p>
           </Collapsible>
-          <DataTable
-            titulo="Pensiones en vigor y pensión media de cada prestación"
-            columnas={[
-              { clave: 'prestacion', titulo: 'Prestación' },
-              { clave: 'modalidad', titulo: 'Modalidad' },
-              { clave: 'numero', titulo: 'Pensiones', tipo: 'numero', decimales: 0 },
-              { clave: 'media', titulo: 'Pensión media al mes', tipo: 'euros', decimales: 2 },
-              { clave: 'fecha', titulo: 'Fecha' },
-            ]}
-            filas={filasResumen}
-            pie="Cuántas pensiones hay no dice cuántas personas las cobran ni cuál es la cuantía de una pensión nueva: la media incluye pensiones de todas las fechas de alta."
-          />
+          <ResumenPrestaciones fichas={d.fichas} />
+          <p className="tipos-pie">
+            Cuántas pensiones hay no dice cuántas personas las cobran ni cuál es la cuantía de una
+            pensión nueva: la media incluye pensiones de todas las fechas de alta.
+          </p>
           <SourceLine
             datos={d.fichas.flatMap((f) => (f.enVigor[0] ? [f.enVigor[0].dato] : []))}
             titulo="Pensiones en vigor y pensión media de cada prestación"
           />
+          <Collapsible titulo="La comparación en una tabla" tipo="tabla">
+            <DataTable
+              titulo="Pensiones en vigor y pensión media de cada prestación"
+              columnas={[
+                { clave: 'prestacion', titulo: 'Prestación' },
+                { clave: 'modalidad', titulo: 'Modalidad' },
+                { clave: 'numero', titulo: 'Pensiones', tipo: 'numero', decimales: 0 },
+                { clave: 'media', titulo: 'Pensión media al mes', tipo: 'euros', decimales: 2 },
+                { clave: 'fecha', titulo: 'Fecha' },
+              ]}
+              filas={filasResumen}
+            />
+          </Collapsible>
         </section>
 
         <section className="seccion prosa" aria-labelledby={APARTADOS.fichas.destino}>
