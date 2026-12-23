@@ -1,6 +1,7 @@
 /** Campos de formulario compartidos por «Calcula tu pensión»: mes, texto, sí o no y error de grupo. */
 import { useId } from 'react';
 import { Field } from '../../components/Field';
+import { OpcionMarcador } from '../../components/OpcionMarcador';
 import { SegmentedPills } from '../../components/SegmentedPills';
 import { MESES } from './textos';
 
@@ -8,11 +9,14 @@ export function SelectorMes({
   etiqueta,
   valor,
   error,
+  opcional = false,
   onCambio,
 }: {
   etiqueta: string;
   valor: string;
   error: string | undefined;
+  /** El mes puede quedar sin indicar: una vez elegido, la lista ofrece quitarlo. */
+  opcional?: boolean;
   onCambio: (valor: string) => void;
 }) {
   return (
@@ -25,7 +29,8 @@ export function SelectorMes({
             onCambio(e.target.value);
           }}
         >
-          <option value="">Elige un mes</option>
+          {valor === '' ? <OpcionMarcador texto="Elige un mes" /> : null}
+          {opcional && valor !== '' ? <option value="">Quitar el mes</option> : null}
           {MESES.map((nombre, i) => (
             <option key={nombre} value={String(i + 1)}>
               {nombre}

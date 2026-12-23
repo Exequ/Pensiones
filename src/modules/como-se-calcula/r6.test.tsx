@@ -272,9 +272,9 @@ describe('tabla del efecto de adelantar o retrasar la jubilación', () => {
     );
     expect(enlaces).toContain('/tu-pension');
     expect(enlaces).toContain(idLectura('jubilacion', ID_LECTURA_SALVAGUARDA));
-    // Desde la Fase RS el simulador calcula también la anticipada y la demorada.
+    // Desde la Fase RS el simulador calcula también las demás modalidades.
     expect(bloque.textContent).toMatch(
-      /calcula la jubilación ordinaria, la anticipada y la demorada/,
+      /calcula la jubilación ordinaria, la anticipada, la demorada, la parcial, la activa y la flexible/,
     );
   });
 

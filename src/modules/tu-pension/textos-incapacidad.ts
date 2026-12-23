@@ -10,7 +10,7 @@ export const TEXTOS_INCAPACIDAD: TextosPrestacion = {
   aviso:
     'Es una estimación divulgativa, no un cálculo oficial ni una resolución de la Seguridad Social. El grado lo reconoce el organismo competente; aquí es un dato que eliges tú. Sirve para entender cómo se llega a una cifra, no para tomar decisiones.',
   introCarrera:
-    'Esta versión usa una carrera simple: cotizas todos los meses desde que empiezas hasta el mes anterior al hecho causante, con la misma base mensual, salvo los meses sin cotizar que indiques.',
+    'La carrera simple supone que cotizas todos los meses desde que empiezas hasta el mes anterior al hecho causante, con la misma base mensual, salvo los meses sin cotizar que indiques.',
   ayudaLagunas:
     'Meses entre el inicio y el hecho causante en los que no cotizas (paro sin cotización, excedencia…). Forman un único bloque.',
   ubicacionFinal: 'Justo antes del hecho causante',
@@ -26,7 +26,7 @@ export const TEXTOS_INCAPACIDAD: TextosPrestacion = {
   ayudaFecha:
     'El hecho causante es la fecha en que se produce la situación que da derecho a la prestación; aquí se usa el primer día del mes.',
   limitacionesIntro:
-    'La ley regula situaciones que este cálculo todavía no recoge. Si alguna te afecta, el resultado no es aplicable a tu caso.',
+    'La ley regula situaciones que este cálculo no recoge. Si alguna te afecta, el resultado no es aplicable a tu caso.',
 };
 
 export const TEXTOS_INCAPACIDAD_PROPIOS = {
@@ -58,6 +58,5 @@ export const TEXTOS_INCAPACIDAD_PROPIOS = {
   // Resultado: lecturas que intervienen
   // Nota plegable de las lecturas de jubilación que rigen en la incapacidad
   // Gráfico
-  sinGrafico:
-    'El motor de incapacidad no expone las bases mes a mes del periodo de cálculo, por lo que este resultado no incluye el gráfico de bases.',
+  sinGrafico: 'En la incapacidad, este resultado no incluye el gráfico de bases mes a mes.',
 } as const;

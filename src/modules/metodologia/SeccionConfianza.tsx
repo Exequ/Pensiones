@@ -1,7 +1,7 @@
 import { Link } from 'react-router-dom';
 import { DataTable } from '../../components/DataTable';
 import { Definition } from '../../components/Definition';
-import { formatearNumero } from '../../engine/formato';
+import { formatearNumero, unirConY } from '../../engine/formato';
 import { definirSiglasEnOrden } from '../../engine/siglas';
 import { recuentos } from './recuentos';
 import { Respaldo } from './Respaldo';
@@ -136,8 +136,11 @@ export function SeccionConfianza() {
       <TextoDividido titulo="Qué rondas constan" tipo="lista">
         Una ronda de revisión reúne preguntas de interpretación y las respuestas que se incorporan
         al registro. Constan{' '}
-        {referenciaUnica.map((g) => `«${etiquetaRonda(g.referencia)}»`).join(' y ')} y la tercera
-        ronda{t3.fecha !== null ? ` (respuestas del ${t3.fecha})` : ''}.
+        {unirConY([
+          ...referenciaUnica.map((g) => `«${etiquetaRonda(g.referencia)}»`),
+          `la tercera ronda${t3.fecha !== null ? ` (respuestas del ${t3.fecha})` : ''}`,
+        ])}
+        .
       </TextoDividido>
       <DataTable
         titulo="Afirmaciones revisadas, según la referencia de su respuesta"

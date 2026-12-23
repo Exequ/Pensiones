@@ -58,9 +58,9 @@ describe('resultado de la incapacidad permanente', () => {
     expect(cifra(r, 'Base reguladora')).toMatch(/al mes$/);
     expect(cifra(r, 'Porcentaje aplicable según el grado')).toMatch(/%$/);
     expect(cifra(r, 'Periodo mínimo de cotización exigido')).toBeDefined();
-    expect(cifra(r, 'Meses añadidos hasta la edad ordinaria')).toBeDefined();
+    expect(cifra(r, 'Tiempo añadido hasta la edad ordinaria')).toBeDefined();
     expect(r.modelo.momentoNormativa).toBe('del hecho causante');
-    expect(r.modelo.tituloRequisitos).toMatch(/grado total, enfermedad común/);
+    expect(r.modelo.tituloRequisitos).toMatch(/incapacidad permanente total por enfermedad común/);
     const ids = r.modelo.pasos.map((p) => p.id);
     expect(ids).toEqual(['carrera', 'requisitos', 'base', 'grado', 'limites', 'resultado']);
     // Los pasos llevan las cifras reales del motor.

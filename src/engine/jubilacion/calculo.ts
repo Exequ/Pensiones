@@ -206,7 +206,7 @@ export function calcularJubilacionConParametros(
   const escalaVersion = versionEscala(params, anio);
   if (modalidad !== 'ordinaria' && anio < params.coeficientesInvoluntaria.desde) {
     throw new NoImplementada(
-      `Jubilación ${modalidad} con hecho causante en ${anio}`,
+      `Jubilación ${modalidad.replaceAll('-', ' ')} con hecho causante en ${anio}`,
       `Los cuadros de la web rigen desde ${params.coeficientesInvoluntaria.desde}.`,
     );
   }
@@ -233,7 +233,7 @@ export function calcularJubilacionConParametros(
   const edadMeses = mesesCumplidos(nac, hc);
   paso(
     'meses-cotizados',
-    'Meses cotizados hasta el hecho causante',
+    'Tiempo cotizado hasta el hecho causante',
     mesesCot,
     'meses',
     [],
@@ -256,7 +256,7 @@ export function calcularJubilacionConParametros(
     if (exentos > 0) {
       paso(
         'autonomos-meses-exentos',
-        'Meses en alta exentos de cotizar desde la edad ordinaria',
+        'Tiempo en alta exento de cotizar desde la edad ordinaria',
         exentos,
         'meses',
         [
@@ -418,7 +418,7 @@ export function calcularJubilacionConParametros(
       );
       if (opciones.mesesDemandanteEmpleo === undefined || opciones.ceseCausaTasada === undefined) {
         ctx.avisos.add(
-          'No se ha indicado la demanda de empleo ni la causa del cese: se suponen cumplidas (opciones.mesesDemandanteEmpleo, opciones.ceseCausaTasada).',
+          'No se ha indicado la demanda de empleo ni la causa del cese: se suponen cumplidas.',
         );
       }
     }
@@ -928,7 +928,7 @@ export function calcularJubilacionConParametros(
     }
     paso(
       'demora-tiempo',
-      'Meses cotizados desde la edad ordinaria',
+      'Tiempo cotizado desde la edad ordinaria',
       t.meses,
       'meses',
       [],
@@ -1021,7 +1021,7 @@ export function calcularJubilacionConParametros(
       const fecha = hc.anio * 10000 + hc.mes * 100 + hc.dia;
       if (fecha < desde) {
         throw new NoImplementada(
-          'Opción mixta de la demora con hecho causante anterior a 2026-08-28',
+          'Opción mixta de la demora con hecho causante anterior al 28 de agosto de 2026',
           'Rige la redacción original del RD 371/2023, no incorporada a los datos de la web.',
         );
       }

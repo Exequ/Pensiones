@@ -65,9 +65,9 @@ export function FinancieroFondo({ d }: { d: DatosFinanciero }) {
       </p>
       <Collapsible titulo="Dónde está la historia del Fondo" tipo="explicacion">
         <p>
-          La página <Link to="/hucha">«Hucha»</Link> muestra la evolución histórica del Fondo, sus
-          dotaciones y disposiciones y las reglas de disposición; aquí se añade lo que resulta del
-          modelo.
+          <Link to="/hucha">La «hucha» de las pensiones</Link> muestra la evolución histórica del
+          Fondo, sus dotaciones y disposiciones y las reglas de disposición; aquí se añade lo que
+          resulta del modelo.
         </p>
       </Collapsible>
       <TextoDividido titulo="De qué valor parte el modelo" tipo="metodo" minimo={8}>

@@ -88,7 +88,7 @@ NORMAS_EXTRA = [
       [c('mei', None, 'Cotización finalista de hasta 1,2 puntos porcentuales sobre las bases de contingencias comunes, creciente de 2023 a 2029, que nutre el Fondo de Reserva.',
          'Escala de la disposición transitoria cuadragésima tercera TRLGSS: de 0,6 puntos en 2023 a 1,2 en 2029; vigente hasta 2050.', 'Artículo 127 bis y DT 43.ª TRLGSS',
          'Dicho mecanismo consiste en una cotización finalista de 1,2 puntos porcentuales, que nutrirá el Fondo de Reserva de la Seguridad Social'),
-       c('cuota-solidaridad', None, 'Cotización adicional sobre la retribución que supera la base máxima, gradual y moderada.',
+       c('cuota-solidaridad', None, 'Cotización adicional, de aplicación gradual, sobre la retribución que supera la base máxima.',
          'Se incrementa desde 2025 hasta alcanzar en 2045 el tipo definitivo (DT 42.ª TRLGSS).', 'Artículo 19 bis y DT 42.ª TRLGSS',
          'Conforme a la disposición transitoria cuadragésima segunda, la cotización adicional de solidaridad se incrementará desde el año 2025 hasta alcanzar en 2045 el tipo definitivo.'),
        c('periodo-calculo', None, 'Periodo de 29 años anteriores al mes previo al hecho causante, del que se eliminan de oficio las 24 bases de menor importe (27 años efectivos).',

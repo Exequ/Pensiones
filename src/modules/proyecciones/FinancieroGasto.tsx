@@ -166,7 +166,7 @@ export function FinancieroGasto({ d }: { d: DatosFinanciero }) {
       {gastoFinal === undefined || porcentajeFinal === undefined ? null : (
         <p>
           En {ultimoAnio}, el último año de la proyección, el modelo calcula un gasto de{' '}
-          {decimal1(gastoFinal / 1000)} miles de millones de euros corrientes, equivalentes a{' '}
+          {decimal1(gastoFinal / 1000)} miles de millones de euros corrientes, equivalentes al{' '}
           {decimal1(porcentajeFinal)} % del PIB aproximado del modelo.
         </p>
       )}
@@ -259,7 +259,7 @@ export function FinancieroGasto({ d }: { d: DatosFinanciero }) {
       {crecimiento === null || mediaTotal.length < 2 ? null : (
         <p>
           Entre {mediaTotal[0]?.anio} y {mediaTotal.at(-1)?.anio}, la pensión media de todas las
-          clases de la proyección crece una media anual de{' '}
+          clases de la proyección crece una media anual del{' '}
           {formatearPorcentaje(crecimiento, { decimales: 2 })} en{' '}
           {constantes ? 'euros constantes' : 'euros corrientes'}
           {constantes

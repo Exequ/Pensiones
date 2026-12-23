@@ -28,7 +28,7 @@ export const PARTES = {
   esquema: 'Cómo se calcula, paso a paso',
   parametros: 'Parámetros vigentes',
   graficos: 'La escala y los coeficientes, en gráficos',
-  ejemplos: 'Ejemplos calculados con el motor',
+  ejemplos: 'Ejemplos calculados paso a paso',
   lecturas: 'Interpretaciones que influyen',
   'no-calcula': 'Qué queda fuera del cálculo',
 } as const;

@@ -12,6 +12,7 @@ import {
   RUTA_COMO_SE_CALCULA,
   TITULO_MODALIDADES,
 } from '../como-se-calcula/anclas-modalidades';
+import { deLaClase } from '../historico/formatos';
 import { PAGAS_CONTRIBUTIVAS, fechaEnTexto } from './cuantias';
 import type { DatosFicha } from './datos-tipos';
 import { ETIQUETA_REQUISITO } from './ids-datos';
@@ -123,14 +124,14 @@ export function FichaPrestacion({ ficha }: { readonly ficha: DatosFicha }) {
       <h4>Cuantías mínimas y máximas vigentes</h4>
       {ficha.cuantias.length > 0 ? (
         <DataTable
-          titulo={`Cuantías mínimas de ${config.titulo.toLowerCase()} en ${anioDe(ficha.datosCuantias[0]?.period ?? '')}`}
+          titulo={`Cuantías mínimas ${deLaClase(config.clase ?? config.titulo)} en ${anioDe(ficha.datosCuantias[0]?.period ?? '')}`}
           columnas={[
             { clave: 'concepto', titulo: 'Concepto' },
             { clave: 'situacion', titulo: 'Situación familiar' },
             { clave: 'anual', titulo: 'Importe anual', tipo: 'euros', decimales: 2 },
             {
               clave: 'porPaga',
-              titulo: `Por paga con ${formatearNumero(PAGAS_CONTRIBUTIVAS)} pagas (cálculo derivado)`,
+              titulo: `Por paga con ${formatearNumero(PAGAS_CONTRIBUTIVAS)} pagas (cálculo de la web)`,
               tipo: 'euros',
               decimales: 2,
             },
@@ -147,7 +148,7 @@ export function FichaPrestacion({ ficha }: { readonly ficha: DatosFicha }) {
         <p>
           Cuantía máxima de las pensiones públicas del sistema en {ficha.maxima.anio}:{' '}
           {euros2(ficha.maxima.mensual)} al mes, que con {formatearNumero(PAGAS_CONTRIBUTIVAS)}{' '}
-          pagas son {euros2(ficha.maxima.anual)} al año (importe anual, cálculo derivado).
+          pagas son {euros2(ficha.maxima.anual)} al año (importe anual, cálculo de la web).
         </p>
       ) : null}
       {ficha.pnc ? (
@@ -165,7 +166,7 @@ export function FichaPrestacion({ ficha }: { readonly ficha: DatosFicha }) {
               porPaga: ficha.pnc.porPaga,
             },
             {
-              concepto: `Cuantía mínima: ${formatearPorcentaje(ficha.pnc.minimaPorcentaje / 100, { decimales: 0 })} de la íntegra (cálculo derivado)`,
+              concepto: `Cuantía mínima: ${formatearPorcentaje(ficha.pnc.minimaPorcentaje / 100, { decimales: 0 })} de la íntegra (cálculo de la web)`,
               anual: ficha.pnc.minimaAnual,
               porPaga: ficha.pnc.minimaPorPaga,
             },
@@ -196,7 +197,7 @@ export function FichaPrestacion({ ficha }: { readonly ficha: DatosFicha }) {
         pie={
           aPie
             ? 'El número es de pensiones, no de personas: una persona puede cobrar más de una. La pensión media es la que publica la Seguridad Social.'
-            : 'La pensión media de la nómina es el importe bruto de la nómina entre el número de pensiones del mes, no el importe reconocido. El perfil del pensionista es otro fichero del IMSERSO y su cifra no coincide con la de la nómina; los datos consultados no explican la diferencia.'
+            : 'La pensión media de la nómina es el importe bruto de la nómina entre el número de pensiones del mes, no el importe reconocido. El perfil del pensionista es otra estadística del IMSERSO y su cifra no coincide con la de la nómina; los datos consultados no explican la diferencia.'
         }
       />
       <SourceLine

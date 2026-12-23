@@ -76,12 +76,12 @@ export default function CuerpoPobreza() {
         comoLeerlo={
           <>
             <p>
-              Para las personas mayores en España, la tasa pasa de{' '}
-              {puntosAPorcentaje(mayoresEs.primero.valor)} en {mayoresEs.primero.anio} a{' '}
+              Para las personas mayores en España, la tasa pasa del{' '}
+              {puntosAPorcentaje(mayoresEs.primero.valor)} en {mayoresEs.primero.anio} al{' '}
               {puntosAPorcentaje(mayoresEs.ultimo.valor)} en {mayoresEs.ultimo.anio}; para todas las
-              edades, de {puntosAPorcentaje(totalEs.primero.valor)} a{' '}
+              edades, del {puntosAPorcentaje(totalEs.primero.valor)} al{' '}
               {puntosAPorcentaje(totalEs.ultimo.valor)}. En la Unión Europea, la de los mayores es
-              de {puntosAPorcentaje(mayoresUe.ultimo.valor)} en {mayoresUe.ultimo.anio}.
+              del {puntosAPorcentaje(mayoresUe.ultimo.valor)} en {mayoresUe.ultimo.anio}.
             </p>
             <p>
               Al ser un umbral relativo, la tasa de un grupo depende de cómo evoluciona su renta
@@ -128,10 +128,10 @@ export default function CuerpoPobreza() {
         comoLeerlo={
           <>
             <p>
-              La tasa de las personas mayores pasa de {puntosAPorcentaje(mayoresIne.primero.valor)}{' '}
-              en {mayoresIne.primero.anio} a {puntosAPorcentaje(mayoresIne.ultimo.valor)} en{' '}
-              {mayoresIne.ultimo.anio}; la de todas las edades, de{' '}
-              {puntosAPorcentaje(totalIne.primero.valor)} a{' '}
+              La tasa de las personas mayores pasa del {puntosAPorcentaje(mayoresIne.primero.valor)}{' '}
+              en {mayoresIne.primero.anio} al {puntosAPorcentaje(mayoresIne.ultimo.valor)} en{' '}
+              {mayoresIne.ultimo.anio}; la de todas las edades, del{' '}
+              {puntosAPorcentaje(totalIne.primero.valor)} al{' '}
               {puntosAPorcentaje(totalIne.ultimo.valor)}.
             </p>
             <p>
@@ -177,9 +177,9 @@ export default function CuerpoPobreza() {
         nota="Una sola fuente: INE. Es otra medida, con su propio umbral: no se compara con la del gráfico anterior."
         comoLeerlo={
           <p>
-            Con el alquiler imputado en la renta, la tasa de las personas mayores es de{' '}
+            Con el alquiler imputado en la renta, la tasa de las personas mayores es del{' '}
             {puntosAPorcentaje(conAlquiler.ultimo.valor)} en {conAlquiler.ultimo.anio}; la de todas
-            las edades, con la misma medida, es de {puntosAPorcentaje(todosConAlquiler.valor)}.
+            las edades, con la misma medida, es del {puntosAPorcentaje(todosConAlquiler.valor)}.
           </p>
         }
       />

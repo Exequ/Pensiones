@@ -381,7 +381,7 @@
     },
     {
       "id": "web-mitos-gasto-europa",
-      "texto": "Se muestran cuatro medidas de gasto sobre el PIB con perímetros distintos (prestaciones de vejez y supervivencia de Eurostat para España y para la Unión Europea, gasto público en pensiones de la OCDE y pensiones contributivas del Sistema) y se indica que el perímetro de las de Eurostat y la OCDE no está verificado en las fuentes descargadas y que los datos no ajustan por estructura de edades.",
+      "texto": "Se muestran cuatro medidas de gasto sobre el PIB con perímetros distintos (prestaciones de vejez y supervivencia de Eurostat para España y para la Unión Europea, gasto público en pensiones de la OCDE y pensiones contributivas del Sistema) y se remite a «Otros sistemas» para lo que incluye cada una; los datos no ajustan por estructura de edades.",
       "ubicacion": "Página «Mitos y realidades»: afirmación 10 (gasto y media europea)",
       "datos": [
         "internacional/eurostat-espana.json#gasto-old-srv-no-aplica-no-aplica-pc-gdp",

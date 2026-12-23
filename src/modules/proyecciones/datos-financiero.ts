@@ -19,6 +19,7 @@ import pensionMediaJson from '../../../data/sistema/pensiones-vigor-pension-medi
 import type { Dato, FilaObservadaProyeccion } from '../../engine/esquema-datos';
 import { factorDeCalibracion, gastoNominal } from '../../engine/proyecciones';
 import { formatearPorcentaje } from '../../engine/formato';
+import { textoDeModelo } from './textos-modelo';
 import { serieIPCDesdeArchivo, type SerieIPC } from '../../engine/euros-constantes';
 import {
   datoDeArchivo,
@@ -60,7 +61,7 @@ export interface EscenarioM4 {
   readonly id: string;
   readonly g: number;
   readonly ipc: number;
-  /** «g 1 %, IPC 2 %» (con «base:» delante en el escenario base); sale de los valores, no está escrito. */
+  /** «salarios 1 %, IPC 2 %» (con «base:» delante en el escenario base); sale de los valores, no está escrito. */
   readonly etiqueta: string;
 }
 
@@ -195,7 +196,7 @@ const derivada = (puntos: readonly PuntoAnual[], origen: Dato, calculo: string):
 });
 
 const rotuloEscenario = (g: number, ipc: number, esBase: boolean): string =>
-  `${esBase ? 'base: ' : ''}g ${formatearPorcentaje(g, { maxDecimales: 2 })}, IPC ${formatearPorcentaje(ipc, { maxDecimales: 2 })}`;
+  `${esBase ? 'base: ' : ''}salarios ${formatearPorcentaje(g, { maxDecimales: 2 })}, IPC ${formatearPorcentaje(ipc, { maxDecimales: 2 })}`;
 
 /** Salida de M4 de un escenario: sus filas calculadas y el `Dato` que lo rotula en `SourceLine`. */
 function tablaDeEscenario(
@@ -228,12 +229,12 @@ function datosDeSensibilidades(): DatosSensibilidades {
   }
   return {
     tabla,
-    casos: sensibilidades,
+    casos: sensibilidades.map((c) => ({ ...c, parametro: textoDeModelo(c.parametro) })),
     filasPorCaso: Object.fromEntries(
       sensibilidades.map((c) => [c.id, tabla.filas.filter((f) => f[COL4.escenario] === c.id)]),
     ),
     reproduccionLocalPorAutor,
-    descripcionBase: parametrosComunes[0],
+    descripcionBase: textoDeModelo(parametrosComunes[0]),
     ejecutadoEl: tabla.archivo.origen.ejecutadoEl,
   };
 }
@@ -402,8 +403,11 @@ const datosBase = memorizar((): DatosFinanciero => {
     escenarioActivo: escenarioBase,
     escenarios,
     filasPorEscenario,
-    parametrosComunes: archivoM4.parametrosComunes,
-    filaObservada,
+    parametrosComunes: archivoM4.parametrosComunes.map(textoDeModelo),
+    filaObservada: {
+      ...filaObservada,
+      descripcion: filaObservada.descripcion.map(textoDeModelo),
+    },
     sensibilidades: datosDeSensibilidades(),
     calibracion,
     anioInicio,

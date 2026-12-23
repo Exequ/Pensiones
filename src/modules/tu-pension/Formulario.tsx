@@ -15,6 +15,7 @@ import type { PersonaEjemplo } from './personas';
 import type { CatalogoReferencias } from './referencias';
 import type { GradoIncapacidad, OrigenIncapacidad } from '../../engine/incapacidad/tipos';
 import { esOrigenProfesional, GRADOS, ORIGENES } from './incapacidad-mapeador';
+import { DefinicionBaseDeCotizacion, DondeVerLaBase } from '../historico/BaseDeCotizacion';
 import { CampoTexto, ErrorGrupo, PreguntaSiNo, SelectorMes } from './Campos';
 import { idErrorGrupo } from './id-error-grupo';
 import {
@@ -405,6 +406,8 @@ export function Formulario({
               textos={textos}
             />
           )}
+          <DefinicionBaseDeCotizacion />
+          <DondeVerLaBase deOtraPersona={supervivencia} />
           {autonomos ? (
             <CamposCese valores={valores} errores={errores} onCambio={onCambio} />
           ) : null}

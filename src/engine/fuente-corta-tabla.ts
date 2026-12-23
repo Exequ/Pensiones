@@ -17,6 +17,7 @@ export const ORGANISMOS_CORTOS: readonly (readonly [RegExp, string])[] = [
   [/^OECD|^OCDE/, 'Organización para la Cooperación y el Desarrollo Económicos (OCDE)'],
   [/^Comisión Europea/, 'Comisión Europea'],
   [/^Eurostat/, 'Eurostat'],
+  [/^Tesorería General de la Seguridad Social/, 'Tesorería General de la Seguridad Social'],
   [/^Seguridad Social \(INSS\)/, 'Seguridad Social'],
   [/^Seguridad Social/, 'Seguridad Social'],
   [
@@ -77,6 +78,10 @@ export const ORGANISMOS_CORTOS: readonly (readonly [RegExp, string])[] = [
 /** Normas con nombre propio (antes que el analizador general de `fuente-corta.ts`). */
 export const NORMAS_CORTAS: readonly (readonly [RegExp, string])[] = [
   [/^Constitución Española/, 'Constitución Española'],
+  [
+    /^Orden ESS\/2098\/2014\b/,
+    'Orden ESS/2098/2014, modelo de recibo individual de salarios (nómina)',
+  ],
   [/^Sentencia 134\/1987/, 'Sentencia del Tribunal Constitucional 134/1987'],
   [
     /^Resolución de 20 de noviembre de 2024/,
@@ -180,7 +185,7 @@ export const NORMAS_CORTAS: readonly (readonly [RegExp, string])[] = [
   ],
   [
     /^Ley 23\/2013\b/,
-    'Ley 23/2013, Factor de Sostenibilidad y Índice de Revalorización del Sistema de Pensiones',
+    'Ley 23/2013, Factor de Sostenibilidad e Índice de Revalorización del Sistema de Pensiones',
   ],
   [
     /^Real Decreto-ley 3\/2021\b/,
@@ -518,6 +523,8 @@ export const TITULOS_CORTOS: readonly ReglaTitulo[] = [
     'Pension Reform: Issues and Prospects for Non-Financial Defined Contribution Schemes',
   ],
   [/^The ABCs of NDCs/, 'The ABCs of NDCs'],
+
+  [/^Import@ss: Informe de bases de cotización/, 'informe de bases de cotización de Import@ss'],
 
   // Elaboración propia
   [/^M1 · /, 'modelo demográfico (M1)'],

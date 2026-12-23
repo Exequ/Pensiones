@@ -1,4 +1,5 @@
 import { Definition } from '../../components/Definition';
+import { DefinicionBaseDeCotizacion } from '../historico/BaseDeCotizacion';
 import { BloqueDefiniciones } from '../historico/BloqueDefiniciones';
 import { ID_TERMINOS, TITULO_TERMINOS } from './apartados';
 
@@ -10,12 +11,7 @@ const TERMINOS: readonly { readonly termino: string; readonly texto: string }[] 
   {
     termino: 'Hecho causante',
     texto:
-      'El momento que da origen a la pensión: la fecha de la jubilación, la de la declaración de la incapacidad o la del fallecimiento. El motor aplica la norma vigente en el año del hecho causante.',
-  },
-  {
-    termino: 'Base de cotización',
-    texto:
-      'Importe mensual sobre el que se cotiza a la Seguridad Social. Tiene un mínimo y un máximo que se fijan cada año.',
+      'El momento que da origen a la pensión: la fecha de la jubilación, la de la declaración de la incapacidad o la del fallecimiento. El cálculo aplica la norma vigente en el año del hecho causante.',
   },
   {
     termino: 'Base reguladora',
@@ -65,6 +61,7 @@ export function Terminos() {
       </h2>
       <p>Las palabras que se repiten en las cuatro prestaciones se definen aquí una vez.</p>
       <BloqueDefiniciones>
+        <DefinicionBaseDeCotizacion />
         <div className="como-definiciones">
           {TERMINOS.map((t) => (
             <Definition key={t.termino} termino={t.termino}>

@@ -159,7 +159,7 @@ export function FinancieroSaldos({ d }: { d: DatosFinanciero }) {
       />
       {primero === undefined || ultimo === undefined ? null : (
         <p>
-          En el modelo, el MEI representa {pesoMei(primero.anio)} de las cotizaciones en{' '}
+          En el modelo, el MEI representa el {pesoMei(primero.anio)} de las cotizaciones en{' '}
           {primero.anio} y {pesoMei(ultimo.anio)} en {ultimo.anio}.
         </p>
       )}

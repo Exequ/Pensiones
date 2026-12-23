@@ -13,7 +13,7 @@ const COMUNES = {
   anteriorA: 'al fallecimiento',
   aviso: AVISO,
   introCarrera:
-    'Esta versión usa una carrera simple de la persona fallecida: cotizaba todos los meses desde que empezó hasta el mes anterior al fallecimiento, con la misma base mensual, salvo los meses sin cotizar que indiques.',
+    'La carrera simple supone que la persona fallecida cotizaba todos los meses desde que empezó hasta el mes anterior al fallecimiento, con la misma base mensual, salvo los meses sin cotizar que indiques.',
   ayudaLagunas:
     'Meses entre el inicio y el fallecimiento en los que la persona fallecida no cotizaba. Forman un único bloque.',
   ubicacionFinal: 'Justo antes del fallecimiento',
@@ -27,7 +27,7 @@ const COMUNES = {
   ayudaFecha:
     'El fallecimiento es el hecho causante de las prestaciones de muerte y supervivencia; aquí se usa el primer día del mes.',
   limitacionesIntro:
-    'La ley regula situaciones que este cálculo todavía no recoge. Si alguna te afecta, el resultado no es aplicable a tu caso.',
+    'La ley regula situaciones que este cálculo no recoge. Si alguna te afecta, el resultado no es aplicable a tu caso.',
 } as const;
 
 export const TEXTOS_VIUDEDAD: TextosPrestacion = {
@@ -50,7 +50,7 @@ export const TEXTOS_SUPERVIVENCIA = {
   situacionAyuda:
     'En alta o situación asimilada cuentan quienes cotizaban o estaban en una situación que la ley equipara. Sin alta, la ley pide un periodo mínimo de cotización a lo largo de la vida laboral. Si cobraba una pensión de jubilación o de incapacidad permanente, la base reguladora es la de esa pensión.',
   situacionAltaSinObligacion:
-    'No se ofrece la situación de alta sin obligación de cotizar (por ejemplo, el desempleo contributivo agotado): el cálculo la admite, pero necesita la fecha en que cesó esa obligación, que este formulario todavía no recoge.',
+    'No se ofrece la situación de alta sin obligación de cotizar (por ejemplo, el desempleo contributivo agotado): el cálculo la admite, pero necesita la fecha en que cesó esa obligación, que este formulario no pide.',
   clasePensionLeyenda: 'Clase de la pensión que cobraba',
   clasePensionJubilacion: 'Jubilación',
   clasePensionIncapacidad: 'Incapacidad permanente',
@@ -187,8 +187,7 @@ export const TEXTOS_SUPERVIVENCIA = {
   quitarHuerfano: 'Quitar',
   sinOtrosHuerfanos: 'No hay otros huérfanos.',
   // --- Resultado ---
-  sinGrafico:
-    'El motor de supervivencia no expone las bases mes a mes del periodo de cálculo, por lo que este resultado no incluye el gráfico de bases.',
+  sinGrafico: 'En viudedad y orfandad, este resultado no incluye el gráfico de bases mes a mes.',
   repartoEncabezados: {
     beneficiario: 'Beneficiario',
     porcentaje: 'Porcentaje de la base reguladora',

@@ -117,7 +117,7 @@ export function TarjetaReposicion({ mito, indice, total }: TarjetaProps) {
         <p>
           {bruta100 === undefined || neta100 === undefined
             ? ''
-            : `Para una persona con ingresos iguales al salario medio, la tasa bruta teórica es de ${puntosAPorcentaje(Number(bruta100.valor))} y la neta, de ${puntosAPorcentaje(Number(neta100.valor))}. `}
+            : `Para una persona con ingresos iguales al salario medio, la tasa bruta teórica es del ${puntosAPorcentaje(Number(bruta100.valor))} y la neta, del ${puntosAPorcentaje(Number(neta100.valor))}. `}
           Mide la pensión de una persona con carrera completa, no la de los pensionistas reales, que
           tienen carreras de distinta duración, mínimos y topes. La tasa neta descuenta impuestos y
           cotizaciones.
@@ -156,7 +156,7 @@ export function TarjetaReposicion({ mito, indice, total }: TarjetaProps) {
             <p>
               {ultimoVigor === undefined
                 ? ''
-                : `Con el primer denominador, el cociente es de ${puntosAPorcentaje(ultimoVigor.valor)} en ${ultimoVigor.anio}. `}
+                : `Con el primer denominador, el cociente es del ${puntosAPorcentaje(ultimoVigor.valor)} en ${ultimoVigor.anio}. `}
               Con otro salario medio en el denominador, el mismo numerador da un cociente distinto.
             </p>
             <p>
@@ -263,7 +263,7 @@ export function TarjetaGasto({ mito, indice, total }: TarjetaProps) {
         incluirCero
         alto={400}
         fuentes={[d.espana.dato, d.union.dato, d.ocde.dato, d.contributivas.dato]}
-        nota="Perímetro no verificado en las fuentes consultadas para las medidas de Eurostat y de la OCDE: no se sabe si incluyen prestaciones en especie, Clases Pasivas o pensiones no contributivas. La del Sistema es un cálculo propio (obligaciones de «suma de pensiones» entre PIB) sin Clases Pasivas ni pensiones no contributivas."
+        nota="Cada medida delimita el gasto de forma distinta: qué incluyen la de Eurostat y la de la OCDE está en «Otros sistemas». La del Sistema es un cálculo propio (obligaciones de «suma de pensiones» entre PIB) sin Clases Pasivas ni pensiones no contributivas."
         comoLeerlo={
           <>
             <p>

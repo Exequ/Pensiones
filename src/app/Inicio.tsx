@@ -46,7 +46,7 @@ export function Inicio() {
         <PageHeader
           antetitulo="Guía con datos"
           titulo="El sistema de pensiones español, explicado con datos"
-          entradilla="Qué pensiones existen, cómo se calcula cada una, cómo se financia el sistema y qué dicen las estadísticas oficiales sobre su evolución. Cada cifra enlaza a su fuente e indica cuándo se consultó."
+          entradilla="Qué pensiones existen, cómo se calcula cada una, cómo se financia el sistema y qué dicen las estadísticas oficiales sobre su evolución. Cada cifra enlaza a su fuente."
           accion={
             <Link to={ENLACE_DIRECTO.ruta} className="portada-boton">
               {ENLACE_DIRECTO.titulo}

@@ -448,11 +448,11 @@ export function SeccionPosicion() {
                       : `Con los componentes marcados y el inicio en ${anioInicio}, la suma de ${ultimaSuma.anio} es de ${millonesEuros(ultimaSuma.suma)}.`}
                   </p>
                   <p>
-                    Qué es la línea: la suma, año a año, de los componentes que se marquen, tomados
-                    de los ficheros de origen. Qué no es: no es una cifra oficial, no es el déficit
-                    ni la deuda total de la Seguridad Social, no mide el coste de las pensiones y no
-                    es una magnitud aditiva en sentido contable: suma un activo, un pasivo y un
-                    flujo. Depende del año de inicio y de qué componentes se incluyan.
+                    Qué es la línea: la suma, año a año, de los componentes que se marquen, con los
+                    datos de sus fuentes. Qué no es: no es una cifra oficial, no es el déficit ni la
+                    deuda total de la Seguridad Social, no mide el coste de las pensiones y no es
+                    una magnitud aditiva en sentido contable: suma un activo, un pasivo y un flujo.
+                    Depende del año de inicio y de qué componentes se incluyan.
                   </p>
                 </>
               }

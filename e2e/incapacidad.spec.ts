@@ -47,7 +47,7 @@ test.describe('Calcula tu pensión: incapacidad permanente', () => {
     await expect(page.getByRole('heading', { name: /Requisitos de la incapacidad/ })).toBeVisible();
     // Sin gráfico de bases (el motor no las expone), con la nota que lo explica.
     await expect(page.locator('#tp-bases')).toHaveCount(0);
-    await expect(page.getByText(/no expone las bases mes a mes/)).toBeVisible();
+    await expect(page.getByText(/no incluye el gráfico de bases mes a mes/)).toBeVisible();
     await expect(
       page.getByText(/El grado lo reconoce el organismo competente/).first(),
     ).toBeVisible();

@@ -221,7 +221,7 @@ describe('pestañas «Gasto» y «Saldos y Fondo» (M4)', () => {
 
   it('Fondo: valor, dotaciones, disposiciones, límite legal y financiación adicional, con enlace a «Hucha»', () => {
     const { container } = pintar();
-    expect(screen.getByRole('link', { name: /Hucha/ })).toHaveAttribute('href', '/hucha');
+    expect(screen.getByRole('link', { name: /«hucha»/ })).toHaveAttribute('href', '/hucha');
     expect(container.textContent).toMatch(/precio de adquisición/);
     expect(container.textContent).toMatch(/rentabilidad nominal anual implícita\s+es de 2,00\s%/);
     const flujos = figuraDe(container, 'Dotaciones y disposiciones del Fondo de Reserva');

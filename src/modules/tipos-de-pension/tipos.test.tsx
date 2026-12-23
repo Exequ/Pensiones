@@ -157,7 +157,7 @@ describe('página «Tipos de pensión»', () => {
     const t = filas(tabla(f, /Importe de la pensión no contributiva/));
     expect(t[0]?.[1]).toBe(euros2(p.anual));
     expect(t[1]?.[1]).toBe(euros2(p.anual * (p.minimaPorcentaje / 100)));
-    expect(t[1]?.[0]).toMatch(/cálculo derivado/);
+    expect(t[1]?.[0]).toMatch(/cálculo de la web/);
     // Sin pensión máxima ni cuantías mínimas del Anexo I.
     expect(
       within(f).queryByRole('table', { name: /Cuantías mínimas de/, hidden: true }),

@@ -136,7 +136,7 @@ export function traducirError(
           return {
             codigo: error.codigo,
             titulo: 'Separación o divorcio anteriores a la disposición transitoria decimotercera',
-            mensaje: `La ley regula este supuesto con una regla transitoria que el simulador todavía no calcula: ${regla}.`,
+            mensaje: `La ley regula este supuesto con una regla transitoria que el simulador no calcula: ${regla}.`,
             accion:
               'Si la separación o el divorcio no son anteriores a esa fecha, cambia la respuesta; si lo son, el simulador no puede calcular este caso.',
             campo: 'hechoCausanteAnio',
@@ -158,7 +158,7 @@ export function traducirError(
       return {
         codigo: error.codigo,
         titulo: 'Este caso queda fuera del simulador',
-        mensaje: `La ley regula este supuesto, pero el simulador todavía no lo calcula: ${regla}.`,
+        mensaje: `La ley regula este supuesto, pero el simulador no lo calcula: ${regla}.`,
         accion:
           prestacion === 'jubilacion'
             ? 'Elige otra fecha de jubilación; las limitaciones del cálculo se listan más abajo.'

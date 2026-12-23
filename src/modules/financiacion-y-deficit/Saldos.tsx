@@ -204,7 +204,7 @@ export function Saldos({ unidad }: { unidad: Unidad }) {
         decimalesEje={aPib ? 1 : 0}
         incluirCero
         fuentes={aPib ? saldoSec.porcentajePib.dato : saldoSec.millones.dato}
-        nota="Antes del cambio de perímetro indicado en la nota al margen, el subsector incluía la sanidad: esas cifras no son comparables con las posteriores."
+        nota="Antes del cambio de perímetro indicado en «Ruptura de serie», el subsector incluía la sanidad: esas cifras no son comparables con las posteriores."
         comoLeerlo={
           <>
             <p>

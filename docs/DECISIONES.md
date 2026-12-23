@@ -2518,3 +2518,29 @@ encargos de Sergio. No cambian datos, modelos, nombres de página ni el tono.
 - **Tablas.** En móvil, una ficha por fila si la tabla no cabe, y tabla si cabe. Las de los gráficos siguen
   desplazándose, porque tienen una fila por año. La barra repite la cifra de su celda y va con `aria-hidden`.
 - **Fuera de esta fase**, por encargo: D3, J4 y las monedas.
+
+## Fase AU1 (23-12-2026): auditoría de toda la web
+
+- **Etiquetas de tiempo.** Un valor que se muestra en años y meses se llama «Tiempo…», no «Meses…» (hecho
+  causante, edad ordinaria, exentos de cotizar, incapacidad). Los campos en los que se escriben meses conservan
+  «Meses…». El cálculo no cambia.
+- **Desplegables.** Lo que falta por elegir («mes», «hombre o mujer», «Elige un mes») es un marcador: se ve en el
+  cuadro y no está en la lista (`src/components/OpcionMarcador.tsx`). Única excepción, los campos que no son
+  obligatorios: tras elegir, «Quitar el mes» los vacía. Lo vigila `src/app/voz-rutas.test.tsx`.
+- **Base de cotización.** Una sola definición, en `src/contenido/definiciones/base-de-cotizacion.json`, para la
+  calculadora, «Cómo se calcula» y «Tipos de pensión». Comprobada en el BOE con los arts. 147, 148 y 308 TRLGSS
+  y, para la nómina, con el modelo oficial de la Orden ESS/2098/2014 (`data-raw/au1/`).
+- **Dónde ver la base.** Nómina e informe de bases de Import@ss. En viudedad y orfandad solo se cita la nómina:
+  el informe lo pide cada persona con su identificación.
+- **Texto interno.** `scripts/lib/texto-interno.ts` reúne los patrones (nombres de columnas y de ficheros,
+  «(disponible)», «pendiente de datos», «g e IPC», «38a6m», espacio antes de un punto) y se aplica a todas las rutas
+  menos a «Metodología». Las descripciones de los modelos vienen de sus LEEME y se traducen al mostrarlas
+  (`src/modules/proyecciones/textos-modelo.ts`): los datos no se tocan.
+- **Escenarios de Proyecciones.** «g 1 %, IPC 2 %» pasa a «salarios 1 %, IPC 2 %». Es el crecimiento real de los
+  salarios, como dice la tabla de escenarios.
+- **Perímetro del gasto en Mitos.** Se quita «Perímetro no verificado», que contradecía a «Otros sistemas», donde
+  está lo que incluye cada medida según su fuente; ahora se remite allí.
+- **«El motor».** En el texto visible se dice «el cálculo» o «la web», salvo en «Metodología», que lo describe.
+- **Registro de cambios.** Se completan los cambios desde el 3-12-2026, agrupados por día y tema.
+- **Enlace roto.** El anexo económico de 2021 de la Seguridad Social solo se abre con `?MOD=AJPERES`; el PDF es el
+  mismo (misma huella SHA-256).

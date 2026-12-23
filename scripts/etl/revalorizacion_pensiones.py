@@ -105,7 +105,7 @@ for y in range(2000, 2027):
     else:
         PEND.append(('Revalorización general %d' % y, 'BOE', 'No se localizó el porcentaje en las normas descargadas.'))
 fusionar('parametros', 'revalorizacion-general', rev_datos, 'Revalorización general anual de las pensiones contributivas',
-         'Porcentaje de incremento de las pensiones contributivas del sistema de la Seguridad Social fijado cada año. Años 2000-2004 y 2013 recogidos con cita literal verificada contra el documento. El de 2011 es 0 % por la suspensión de la revalorización del Real Decreto-ley 8/2010, con sus excepciones. El de 2012 es el 1 % del artículo 5.1 del Real Decreto-ley 20/2011.')
+         'Porcentaje de incremento de las pensiones contributivas del sistema de la Seguridad Social fijado cada año. El de 2011 es 0 % por la suspensión de la revalorización del Real Decreto-ley 8/2010, con sus excepciones. El de 2012 es el 1 % del artículo 5.1 del Real Decreto-ley 20/2011.')
 
 # ---------------- pensión máxima ----------------
 PM = {}

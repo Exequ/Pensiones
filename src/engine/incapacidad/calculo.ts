@@ -145,7 +145,7 @@ export function calcularIncapacidadPermanenteConParametros(
   if (anio < primerAnio) {
     throw new NoImplementada(
       `Incapacidad permanente con hecho causante en ${anio}`,
-      `El motor cubre hechos causantes desde ${primerAnio} (reglas de la web verificadas para esas fechas).`,
+      `El cálculo cubre hechos causantes desde ${primerAnio} (reglas de la web verificadas para esas fechas).`,
     );
   }
   const lecturas: LecturasIncapacidad = {
@@ -181,13 +181,13 @@ export function calcularIncapacidadPermanenteConParametros(
   if (profesional && grado !== 'parcial' && opciones.baseReguladoraProfesional === undefined) {
     throw new NoImplementada(
       'Base reguladora de las pensiones por accidente de trabajo o enfermedad profesional',
-      'Se calcula con el salario real del Reglamento de accidentes de trabajo de 1956 (art. 15.2.b de la Orden de 15/04/1969); su capítulo V consta por OCR, pero no está convertido en datos del motor. Puede pasarse calculada fuera en opciones.baseReguladoraProfesional.',
+      'Se calcula con el salario real del Reglamento de accidentes de trabajo de 1956 (art. 15.2.b de la Orden de 15/04/1969). La web no tiene esas reglas en sus datos: hay que escribir la base reguladora.',
     );
   }
   if (profesional && grado === 'parcial' && opciones.baseReguladoraIT === undefined) {
     throw new NoImplementada(
       'Base reguladora de la incapacidad temporal por contingencias profesionales',
-      'Incluye conceptos (horas extraordinarias) que la carrera del motor no recoge; puede pasarse en opciones.baseReguladoraIT.',
+      'Incluye conceptos (horas extraordinarias) que la carrera de cotización no recoge: hay que escribir la base reguladora.',
     );
   }
   if (!enAlta && profesional) {
@@ -216,7 +216,7 @@ export function calcularIncapacidadPermanenteConParametros(
   const edadMeses = mesesCumplidos(nac, hc);
   paso(
     'meses-cotizados',
-    'Meses cotizados hasta el hecho causante',
+    'Tiempo cotizado hasta el hecho causante',
     mesesCot,
     'meses',
     [],
@@ -426,7 +426,7 @@ export function calcularIncapacidadPermanenteConParametros(
           : parsearMes(opciones.inicioIncapacidadTemporal);
       if (opciones.inicioIncapacidadTemporal === undefined) {
         ctx.avisos.add(
-          'Parcial: sin inicio de la incapacidad temporal, se usa la base del mes anterior al hecho causante (opciones.inicioIncapacidadTemporal).',
+          'Parcial: sin inicio de la incapacidad temporal, se usa la base del mes anterior al hecho causante.',
         );
       }
       brIT = bases.get(inicio - 1) ?? 0;
@@ -479,10 +479,10 @@ export function calcularIncapacidadPermanenteConParametros(
       'euros/mes',
       [refIP('br-profesional-salario-real')],
       'art. 15.2.b) Orden de 15/04/1969',
-      'Calculada fuera del motor con el salario real; el motor no la comprueba.',
+      'Calculada aparte con el salario real; la web no la comprueba.',
     );
     ctx.avisos.add(
-      'Contingencia profesional: la base reguladora es un dato que se introduce; el motor no la calcula.',
+      'Contingencia profesional: la base reguladora es un dato que se introduce; la web no la calcula.',
     );
   } else if (origen === 'accidente-no-laboral' && enAlta) {
     const integrar = lecturas.lagunasAccidenteNoLaboral === 'integrar';
@@ -596,7 +596,7 @@ export function calcularIncapacidadPermanenteConParametros(
         total < v.baseMeses ? r('br-ec-porcentaje-sin-15-anios') : porcentajeEscala(v, total);
       paso(
         'anios-hasta-edad',
-        'Meses que faltan hasta la edad ordinaria (se consideran cotizados)',
+        'Tiempo que falta hasta la edad ordinaria (se considera cotizado)',
         faltan,
         'meses',
         [refIP('br-ec-escala-con-anios-hasta-edad'), ...edad.refs],
@@ -648,7 +648,7 @@ export function calcularIncapacidadPermanenteConParametros(
     pension = (br * pctGrado) / 100;
     paso(
       'porcentaje-grado',
-      `Porcentaje del grado (${grado})`,
+      `Porcentaje del grado (${grado.replace('-', ' ')})`,
       pctGrado,
       '%',
       [

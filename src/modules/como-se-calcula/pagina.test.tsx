@@ -65,7 +65,7 @@ describe('estructura de la página', () => {
       'Quién la cobra',
       'Cómo se calcula, paso a paso',
       'Parámetros vigentes',
-      'Ejemplos calculados con el motor',
+      'Ejemplos calculados paso a paso',
       'Qué queda fuera del cálculo',
     ])
       expect(titulos, `${id}: ${t}`).toContain(t);
@@ -89,7 +89,7 @@ describe('estructura de la página', () => {
     expect(s.querySelectorAll('.como-no-calcula li').length, `${id}: no calcula`).toBeGreaterThan(
       2,
     );
-    expect(s.querySelector('.como-no-calcula')?.textContent).toMatch(/no calculadas aquí todavía/);
+    expect(s.querySelector('.como-no-calcula')?.textContent).toMatch(/que no se calculan aquí/);
     // Remite a «Tipos de pensión» y a «Calcula tu pensión» sin duplicarlos.
     const enlaces = [...s.querySelectorAll('a')].map((a) => a.getAttribute('href'));
     expect(enlaces).toContain('/tipos-de-pension');
@@ -282,12 +282,12 @@ describe('los números mostrados son los del motor', () => {
     }
   });
 
-  it('cada ejemplo lleva la nota de supuestos ilustrativos y su caso de oro', () => {
+  it('cada ejemplo lleva la nota de supuestos ilustrativos y dice que se ha comprobado a mano', () => {
     const { container } = pintar();
     for (const e of ejemplosCalculados()) {
       const nodo = container.querySelector(`#ejemplo-${e.id}`)!;
       expect(nodo.textContent).toContain('Supuestos ilustrativos, no son datos observados');
-      expect(nodo.textContent).toContain(e.casoOro.id);
+      expect(nodo.textContent).toContain('las mismas cuentas hechas a mano');
     }
   });
 });

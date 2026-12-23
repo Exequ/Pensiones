@@ -22,7 +22,7 @@ export const TEXTOS = {
     'Es una estimación divulgativa, no un cálculo oficial ni una resolución de la Seguridad Social. Sirve para entender cómo se llega a una cifra, no para tomar decisiones sobre tu jubilación.',
   avisoTitulo: 'Estimación divulgativa',
   introCarrera:
-    'Esta primera versión usa una carrera simple: cotizas todos los meses desde que empiezas hasta el mes anterior a jubilarte, con la misma base mensual, salvo los meses sin cotizar que indiques.',
+    'La carrera simple supone que cotizas todos los meses desde que empiezas hasta el mes anterior a jubilarte, con la misma base mensual, salvo los meses sin cotizar que indiques.',
   tituloDatos: 'Tus datos',
   tituloCarrera: 'Tu carrera de cotización',
   tituloOpciones: 'Opciones del cálculo',
@@ -37,7 +37,7 @@ export const TEXTOS = {
   ayudaUbicacionLagunas:
     'La posición importa: los últimos años pesan más en la base reguladora que los de mitad de carrera.',
   ayudaBase:
-    'Base de cotización mensual, igual todos los meses. El valor inicial es una referencia de los datos, no tu base real: cámbialo por la tuya.',
+    'Base de cotización mensual, igual todos los meses. El valor inicial es la media del Régimen General, no tu base: cámbialo por la tuya.',
   ayudaMinimos:
     'El complemento a mínimos eleva las pensiones bajas hasta la cuantía mínima si se cumplen sus condiciones.',
   ayudaMaxima: 'La pensión máxima limita la pensión inicial que puede reconocerse.',
@@ -52,7 +52,7 @@ export const TEXTOS = {
   prestacionTitulo: 'Qué prestación quieres calcular',
   prestacionLeyenda: 'Prestación',
   prestacionAyuda:
-    'Elige la prestación que quieres simular. La prestación en favor de familiares y las pensiones no contributivas todavía no se calculan.',
+    'Elige la prestación que quieres simular. La prestación en favor de familiares y las pensiones no contributivas no se calculan aquí.',
   resultadoTitulo: 'Tu pensión estimada',
   comoTitulo: 'Cómo se ha calculado',
   requisitosTitulo: 'Requisitos de la jubilación ordinaria',
@@ -76,7 +76,7 @@ export const TEXTOS = {
     'El enlace que has abierto tenía valores que no se pueden usar. La página ha cargado los demás valores, o los valores por defecto si el enlace entero no era válido.',
   limitacionesTitulo: 'Qué no tiene en cuenta el cálculo',
   limitacionesIntro:
-    'La ley regula situaciones que este cálculo todavía no recoge. Si alguna te afecta, el resultado no es aplicable a tu caso.',
+    'La ley regula situaciones que este cálculo no recoge. Si alguna te afecta, el resultado no es aplicable a tu caso.',
   fuentesTitulo: 'Fuentes de los valores iniciales',
   erroresResumen: 'Hay datos que revisar antes de calcular:',
   // --- Carrera por tramos (Fase 3-B1) ---
@@ -100,7 +100,7 @@ export const TEXTOS = {
   avisosLimitesTitulo: 'Qué hará el cálculo con las bases fuera de los límites',
   referenciasTitulo: 'Referencias de base y sus fuentes',
   referenciasIntro:
-    'Las referencias salen de la carpeta de datos, con su fuente. La base mínima y la máxima son las del Régimen General de cada año. Para la base media hay varias definiciones de salario que no miden lo mismo.',
+    'La base mínima y la máxima son las del Régimen General de cada año. Para la base media hay varias definiciones de salario que no miden lo mismo.',
   definicionMediaEtiqueta: 'Definición de la «base media» (para los tramos con esa referencia)',
   neutralidadMedia:
     'Estas definiciones difieren en ámbito y concepto (salario bruto, coste salarial, remuneración con cotizaciones del empleador, base de cotización con tope) y no son intercambiables. La elegida al principio es la que ya usa el valor inicial de la carrera simple.',

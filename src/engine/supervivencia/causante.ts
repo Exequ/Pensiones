@@ -154,12 +154,12 @@ export function prepararCausante(
     if (causante.baseReguladoraProfesional === undefined) {
       throw new NoImplementada(
         'Base reguladora de las prestaciones de muerte y supervivencia por accidente de trabajo o enfermedad profesional',
-        'Se calcula con el salario real del Reglamento de accidentes de trabajo de 1956 (art. 9.d de la Orden de 13/02/1967); su capítulo V consta por OCR, pero no está convertido en datos del motor. Puede pasarse calculada fuera en causante.baseReguladoraProfesional.',
+        'Se calcula con el salario real del Reglamento de accidentes de trabajo de 1956 (art. 9.d de la Orden de 13/02/1967). La web no tiene esas reglas en sus datos: hay que escribir la base reguladora.',
       );
     }
     pasos.push({
       id: 'base-reguladora',
-      titulo: 'Base reguladora (contingencias profesionales, calculada fuera del motor)',
+      titulo: 'Base reguladora (contingencias profesionales, calculada aparte)',
       valor: causante.baseReguladoraProfesional,
       unidad: 'euros/mes',
       parametros: [refSV('br-profesional-salario-real')],

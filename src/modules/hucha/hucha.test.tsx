@@ -243,9 +243,9 @@ describe('página «Hucha»: secciones de transferencias', () => {
     expect(aNumero(trimestres[2])).toBeCloseTo(aNumero(meses[2]) / 3, 1);
   });
 
-  it('el desglose por finalidad aparece y lo no disponible se marca como pendiente de datos', () => {
+  it('el desglose por finalidad aparece y lo no disponible se dice que queda fuera', () => {
     const { container } = pintar();
-    expect(container.textContent).toMatch(/Pendiente de datos: desglose anual/);
+    expect(container.textContent).toMatch(/Queda fuera: el desglose anual/);
     const tabla = within(container).getByRole('table', {
       name: /por finalidad, según el Tribunal de Cuentas/,
       hidden: true,

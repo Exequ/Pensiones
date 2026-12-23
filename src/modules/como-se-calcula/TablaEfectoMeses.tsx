@@ -91,7 +91,7 @@ export function TablaEfectoMeses() {
         con una jubilación a la edad ordinaria que tuviera la misma base reguladora y el mismo
         porcentaje por años cotizados. Es orientativa: no estima la pensión de ninguna persona. El
         simulador <Link to="/tu-pension">«Calcula tu pensión»</Link> calcula la jubilación
-        ordinaria, la anticipada y la demorada.
+        ordinaria, la anticipada, la demorada, la parcial, la activa y la flexible.
       </p>
       <EfectoDeUnosMeses efecto={efecto} />
       <Collapsible titulo="La tabla completa, mes a mes" tipo="tabla">

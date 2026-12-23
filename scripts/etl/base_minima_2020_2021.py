@@ -26,7 +26,7 @@ from comun import REPO, dato, fusionar, num
 
 HOY = os.environ.get('FECHA_DESCARGA', '2026-11-13')
 RAW = f'{REPO}/data-raw/base-minima-2020-2021'
-URL_ANEXO = 'https://www.seg-social.es/wps/wcm/connect/wss/5410001a-62f0-4ab7-8a78-f214bb85c43c/202120004.pdf'
+URL_ANEXO = 'https://www.seg-social.es/wps/wcm/connect/wss/5410001a-62f0-4ab7-8a78-f214bb85c43c/202120004.pdf?MOD=AJPERES'
 BOE = 'Boletín Oficial del Estado (BOE)'
 
 

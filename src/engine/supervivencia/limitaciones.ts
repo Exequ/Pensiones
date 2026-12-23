@@ -12,7 +12,7 @@ export const LIMITACIONES_SUPERVIVENCIA: readonly {
     regla:
       'Base reguladora de las contingencias profesionales (accidente de trabajo y enfermedad profesional)',
     motivo:
-      'Salario real del capítulo V (arts. 58 a 63) del Reglamento de accidentes del trabajo de 1956 (Decreto de 22/06/1956, Boletín Oficial del Estado (BOE) núm. 197, de 15/07/1956). Su texto consta por OCR, pero no se ha convertido en datos del motor: el simulador no la calcula salvo que se aporte la base ya calculada.',
+      'Salario real del capítulo V (arts. 58 a 63) del Reglamento de accidentes del trabajo de 1956 (Decreto de 22/06/1956, Boletín Oficial del Estado (BOE) núm. 197, de 15/07/1956). La web no tiene esas reglas en sus datos: el simulador usa la base reguladora que se escriba.',
   },
   {
     regla:
@@ -40,7 +40,7 @@ export const LIMITACIONES_SUPERVIVENCIA: readonly {
   {
     regla:
       'Pensiones concurrentes entre causantes (orfandad de padre y madre, varias viudedades), regímenes especiales, Régimen Especial de Trabajadores Autónomos (RETA) y pluriactividad',
-    motivo: 'El motor calcula las prestaciones de un causante del Régimen General.',
+    motivo: 'La web calcula las prestaciones de un causante del Régimen General.',
   },
   {
     regla:

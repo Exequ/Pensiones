@@ -91,17 +91,13 @@ export function SeccionContraste() {
         <p>
           Esta sección compara las dos, partida por partida. De las {entero(delUltimo.length)}{' '}
           cifras del ejercicio {ultimo} que se pueden casar, coinciden{' '}
-          {entero(delUltimo.filter((f) => f.coincide).length)} ; en {anterior} coinciden{' '}
+          {entero(delUltimo.filter((f) => f.coincide).length)}; en {anterior} coinciden{' '}
           {entero(delAnterior.filter((f) => f.coincide).length)} de {entero(delAnterior.length)}, y
           las {entero(difieren.length)} que difieren son del capítulo de transferencias corrientes
-          de gastos{' '}
-          {totalContributivas ? (
-            <>
-              {' '}
-              (la suma de las prestaciones contributivas difiere en{' '}
-              {decimal2(totalContributivas.diferencia)} millones de euros){' '}
-            </>
-          ) : null}{' '}
+          de gastos
+          {totalContributivas
+            ? ` (la suma de las prestaciones contributivas difiere en ${decimal2(totalContributivas.diferencia)} millones de euros)`
+            : ''}
           . Los datos no permiten atribuir esa diferencia a una causa.
         </p>
       </Collapsible>

@@ -28,6 +28,12 @@ export const ETIQUETA_CLASE: Readonly<Record<string, string>> = {
   total: 'Todas las clases',
 };
 
+/** «de todas las clases», «de jubilación», «en favor de familiares»: tras «pensiones» o «pensión media». */
+export function deLaClase(clase: string): string {
+  const nombre = (ETIQUETA_CLASE[clase] ?? clase).toLowerCase();
+  return nombre.startsWith('en ') ? nombre : `de ${nombre}`;
+}
+
 /** «0-4» → «0 a 4»; «85-y-más» → «85 y más». */
 export function etiquetaEdad(grupo: string): string {
   if (grupo === 'total') return 'Total';

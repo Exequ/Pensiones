@@ -221,7 +221,8 @@ un gráfico concreto lo exige, y siempre dentro de `Chart`.
 
 **Calculadora** (fase UX6, `src/modules/tu-pension/`): los datos se piden en una frase (`Frase.tsx`, letra
 `--texto-frase`) y «Ver como formulario» tiene los mismos campos; viudedad y orfandad, solo formulario. Un
-campo nuevo va en los dos sitios (`PartesFormulario.tsx`). El resultado se actualiza solo y va siempre a la
+campo nuevo va en los dos sitios (`PartesFormulario.tsx`). Lo que falta por elegir en un desplegable («mes»,
+«Elige un mes») es un marcador (`OpcionMarcador`), nunca una opción de la lista. El resultado se actualiza solo y va siempre a la
 vista (`ResultadoALaVista`); los requisitos, en barras; los ejemplos salen de los casos de oro, sin nombres de
 personas. `enlaces-antiguos.test.ts` fija las cifras de enlaces ya compartidos: si falla, el cálculo ha cambiado.
 

@@ -1,0 +1,23 @@
+{
+  "id": "base-de-cotizacion",
+  "grupo": "cobrado-y-cotizado",
+  "termino": "Base de cotización",
+  "texto": [
+    "Es el importe mensual sobre el que se calcula lo que se paga a la Seguridad Social y a partir del cual se calcula después la pensión. No es lo que se cobra en mano.",
+    "Para quien trabaja por cuenta ajena es, en general, el sueldo bruto del mes con la parte proporcional de las pagas extraordinarias. Los autónomos la eligen según los rendimientos netos que prevén tener, y se ajusta al año siguiente con los que de verdad han obtenido.",
+    "Tiene un mínimo y un máximo, que cambian con los años: lo que se cobra por encima del máximo no entra en la base."
+  ],
+  "perimetro": {
+    "incluye": ["Por cuenta ajena: todo lo que se cobra por el trabajo, en dinero o en especie."],
+    "noIncluye": [
+      "Las horas extraordinarias, salvo para los accidentes de trabajo y las enfermedades profesionales, y, con los límites de la ley, los gastos de viaje y de manutención y las indemnizaciones."
+    ]
+  },
+  "datos": [
+    "normativa/base-de-cotizacion.json#base-regimen-general",
+    "normativa/base-de-cotizacion.json#base-conceptos-excluidos",
+    "normativa/base-de-cotizacion.json#base-topes",
+    "normativa/base-de-cotizacion.json#base-autonomos-eleccion",
+    "normativa/base-de-cotizacion.json#base-autonomos-regularizacion"
+  ]
+}

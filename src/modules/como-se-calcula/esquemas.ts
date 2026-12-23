@@ -69,7 +69,7 @@ const RESULTADO: PasoEsquema = {
 };
 
 const NO_CALCULA_COMUN: readonly string[] = [
-  'La prestación en favor de familiares y las pensiones no contributivas: no calculadas aquí todavía.',
+  'La prestación en favor de familiares y las pensiones no contributivas, que no se calculan aquí.',
   'El resultado es una estimación a partir de los datos que se indican. No es una resolución ni sustituye al cálculo que hace la Seguridad Social con la vida laboral real.',
 ];
 
@@ -107,7 +107,7 @@ export const ESQUEMAS: readonly Esquema[] = [
         id: 'actualizacion',
         titulo: 'Se actualizan las bases según la inflación',
         texto: [
-          'Las bases de los meses más recientes se toman por su valor nominal. Las anteriores se actualizan con la evolución del Índice de Precios de Consumo (IPC) desde su mes hasta el mes de referencia, de modo que las bases antiguas se expresan en euros próximos a los del momento de la jubilación. Las bases de entrada que superan la base máxima de cotización de su mes se reducen a ella antes de actualizar, y el motor lo anota en sus avisos. Cómo se aplica exactamente el suelo del factor de actualización es una interpretación de la norma que influye en el resultado (véase «Interpretaciones que influyen»).',
+          'Las bases de los meses más recientes se toman por su valor nominal. Las anteriores se actualizan con la evolución del Índice de Precios de Consumo (IPC) desde su mes hasta el mes de referencia, de modo que las bases antiguas se expresan en euros próximos a los del momento de la jubilación. Las bases de entrada que superan la base máxima de cotización de su mes se reducen a ella antes de actualizar, y el cálculo lo anota en sus avisos. Cómo se aplica exactamente el suelo del factor de actualización es una interpretación de la norma que influye en el resultado (véase «Interpretaciones que influyen»).',
         ],
         concepto: 'cotizacion',
         cifras: [],
@@ -129,7 +129,7 @@ export const ESQUEMAS: readonly Esquema[] = [
         id: 'base-reguladora',
         titulo: 'Se obtiene la base reguladora',
         texto: [
-          'La base reguladora es la suma de las bases seleccionadas dividida entre el divisor. Para determinados hechos causantes, una disposición transitoria permite aplicar en su integridad la redacción anterior del artículo cuando resulta más favorable; el motor calcula los dos resultados y aplica el mayor.',
+          'La base reguladora es la suma de las bases seleccionadas dividida entre el divisor. Para determinados hechos causantes, una disposición transitoria permite aplicar en su integridad la redacción anterior del artículo cuando resulta más favorable; la web calcula los dos resultados y aplica el mayor.',
         ],
         concepto: 'cotizacion',
         cifras: ['base-reguladora'],
@@ -227,7 +227,7 @@ export const ESQUEMAS: readonly Esquema[] = [
         id: 'cualificada',
         titulo: 'Incremento de la incapacidad total cualificada',
         texto: [
-          'Si la persona tiene una edad mínima y se presume que le resulta difícil encontrar empleo, la pensión de la incapacidad total se incrementa con un porcentaje de la base reguladora. El incremento se suspende mientras se trabaje. El motor presume esa dificultad por la edad.',
+          'Si la persona tiene una edad mínima y se presume que le resulta difícil encontrar empleo, la pensión de la incapacidad total se incrementa con un porcentaje de la base reguladora. El incremento se suspende mientras se trabaje. El cálculo presume esa dificultad por la edad.',
         ],
         concepto: 'pension',
         cifras: ['total-cualificada'],
@@ -356,7 +356,7 @@ export const ESQUEMAS: readonly Esquema[] = [
         id: 'porcentaje',
         titulo: 'Se aplica el porcentaje por cada huérfano o huérfana',
         texto: [
-          'Cada huérfano o huérfana recibe un porcentaje de la base reguladora. Cuando se da el supuesto de orfandad absoluta, la norma prevé un incremento que se reparte a partes iguales entre los huérfanos con derecho; el motor lo aplica solo si se le indica ese supuesto.',
+          'Cada huérfano o huérfana recibe un porcentaje de la base reguladora. Cuando se da el supuesto de orfandad absoluta, la norma prevé un incremento que se reparte a partes iguales entre los huérfanos con derecho; el cálculo lo aplica solo si se le indica ese supuesto.',
         ],
         concepto: 'pension',
         cifras: ['porcentaje'],

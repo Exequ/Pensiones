@@ -149,9 +149,9 @@ export default function CuerpoBrecha() {
               ingresos: el Estado, los fondos de reserva u otros recursos del sistema.
             </p>
             <p>
-              El gasto se delimita como en España: prestaciones que dan derecho las cotizaciones,
-              sin los suplementos hasta la pensión mínima según los ingresos y sin gastos de
-              administración. Lo que cambia en cada país está en «Qué entra en cada país».
+              El gasto se delimita como en España: prestaciones a las que dan derecho las
+              cotizaciones, sin los suplementos hasta la pensión mínima según los ingresos y sin
+              gastos de administración. Lo que cambia en cada país está en «Qué entra en cada país».
             </p>
           </>
         }

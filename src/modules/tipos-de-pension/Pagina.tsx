@@ -2,6 +2,7 @@ import { useTituloPagina } from '../../app/useTituloPagina';
 import { Collapsible } from '../../components/Collapsible';
 import { DataTable } from '../../components/DataTable';
 import { SourceLine } from '../../components/SourceLine';
+import { DefinicionBaseDeCotizacion } from '../historico/BaseDeCotizacion';
 import { ContenidoPagina } from '../historico/ContenidoPagina';
 import '../historico/Historico.css';
 import { antetituloSeccion } from '../navegacion';
@@ -97,6 +98,7 @@ export default function TiposDePension() {
             Cada ficha resume qué es la prestación, quién puede cobrarla y qué exige. Las cuantías
             mínimas y máximas son las vigentes en {d.anioCuantias}.
           </p>
+          <DefinicionBaseDeCotizacion />
           {d.fichas.map((f) => (
             <FichaPrestacion key={f.config.id} ficha={f} />
           ))}

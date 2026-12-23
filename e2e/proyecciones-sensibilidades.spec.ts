@@ -48,7 +48,7 @@ test.describe('sensibilidades de M4 en «Proyecciones»', () => {
       hasText: 'Cada fila cambia solo una palanca',
     });
     await expect(comoLeerlo).toContainText('Procedencia');
-    await expect(comoLeerlo).toContainText('entorno de ejecución automatizado');
+    await expect(comoLeerlo).toContainText('con el código de los modelos');
     await expect(comoLeerlo).not.toContainText('por el autor');
     expect(registro.errores, 'errores de consola').toEqual([]);
     expect(registro.externas, 'peticiones a dominios externos').toEqual([]);

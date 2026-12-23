@@ -1,0 +1,126 @@
+{
+  "tipo": "datos",
+  "id": "base-de-cotizacion",
+  "title": "Qué es la base de cotización y dónde verla",
+  "description": "Frases literales de los arts. 147, 148 y 308 de la Ley General de la Seguridad Social, del modelo oficial de recibo de salarios y del servicio «Informe de bases de cotización» de Import@ss. Las usan la definición de base de cotización y el desplegable de «Calcula tu pensión» que dice dónde verla.",
+  "data": [
+    {
+      "id": "base-regimen-general",
+      "value": "Qué remuneración forma la base de cotización de quien trabaja por cuenta ajena.",
+      "unit": "texto",
+      "period": "2016",
+      "source": {
+        "title": "Real Decreto Legislativo 8/2015, de 30 de octubre, por el que se aprueba el texto refundido de la Ley General de la Seguridad Social (texto consolidado)",
+        "publisher": "Boletín Oficial del Estado (BOE)",
+        "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2015-11724",
+        "docId": "BOE-A-2015-11724"
+      },
+      "fetchedAt": "2026-12-23",
+      "confidence": "alta",
+      "notes": "Fichero: data-raw/au1/BOE-A-2015-11724-bloque-a147.xml; SHA-256: af52077a998907a914aac1b3b5e58fef19cced7425987682d98591e35eab6836. Redacción vigente.",
+      "quote": "estará constituida por la remuneración total, cualquiera que sea su forma o denominación, tanto en metálico como en especie, que con carácter mensual tenga derecho a percibir el trabajador o asimilado, o la que efectivamente perciba de ser esta superior, por razón del trabajo que realice por cuenta ajena. Las percepciones de vencimiento superior al mensual se prorratearán a lo largo de los doce meses del año.",
+      "location": "art. 147.1"
+    },
+    {
+      "id": "base-conceptos-excluidos",
+      "value": "Conceptos que no se computan en la base de cotización.",
+      "unit": "texto",
+      "period": "2016",
+      "source": {
+        "title": "Real Decreto Legislativo 8/2015, de 30 de octubre, por el que se aprueba el texto refundido de la Ley General de la Seguridad Social (texto consolidado)",
+        "publisher": "Boletín Oficial del Estado (BOE)",
+        "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2015-11724",
+        "docId": "BOE-A-2015-11724"
+      },
+      "fetchedAt": "2026-12-23",
+      "confidence": "alta",
+      "notes": "Fichero: data-raw/au1/BOE-A-2015-11724-bloque-a147.xml; SHA-256: af52077a998907a914aac1b3b5e58fef19cced7425987682d98591e35eab6836. Redacción vigente.",
+      "quote": "Las horas extraordinarias, salvo para la cotización por accidentes de trabajo y enfermedades profesionales de la Seguridad Social.",
+      "location": "art. 147.2, letras a) a e); se cita la letra e)"
+    },
+    {
+      "id": "base-topes",
+      "value": "Límites máximo y mínimo de la base de cotización.",
+      "unit": "texto",
+      "period": "2016",
+      "source": {
+        "title": "Real Decreto Legislativo 8/2015, de 30 de octubre, por el que se aprueba el texto refundido de la Ley General de la Seguridad Social (texto consolidado)",
+        "publisher": "Boletín Oficial del Estado (BOE)",
+        "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2015-11724",
+        "docId": "BOE-A-2015-11724"
+      },
+      "fetchedAt": "2026-12-23",
+      "confidence": "alta",
+      "notes": "Fichero: data-raw/au1/BOE-A-2015-11724-bloque-a148.xml; SHA-256: 83b55a0e93b1193a1d759b1e511209fb0e7b453b8754ac7c0c8d5879da328dd4. Redacción vigente.",
+      "quote": "El tope máximo de la base de cotización, único para todas las actividades, categorías profesionales y contingencias incluidas en este Régimen, será el establecido, para cada año, en la correspondiente Ley de Presupuestos Generales del Estado.",
+      "location": "art. 148.1 y 148.3"
+    },
+    {
+      "id": "base-autonomos-eleccion",
+      "value": "Cómo se fija la base de cotización de los autónomos.",
+      "unit": "texto",
+      "period": "2023",
+      "source": {
+        "title": "Real Decreto Legislativo 8/2015, de 30 de octubre, por el que se aprueba el texto refundido de la Ley General de la Seguridad Social (texto consolidado)",
+        "publisher": "Boletín Oficial del Estado (BOE)",
+        "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2015-11724",
+        "docId": "BOE-A-2015-11724"
+      },
+      "fetchedAt": "2026-12-23",
+      "confidence": "alta",
+      "notes": "Fichero: data-raw/au1/BOE-A-2015-11724-bloque-a308.xml; SHA-256: 8542d862b871ef7ce58b9ce27acdc484a5ab7660611842ad0a3499057c5ea340. Redacción vigente.",
+      "quote": "deberán elegir la base de cotización mensual que corresponda en función de su previsión del promedio mensual de sus rendimientos netos anuales dentro de la tabla general de bases fijada en la respectiva Ley de Presupuestos Generales del Estado.",
+      "location": "art. 308.1.a), regla 1.ª"
+    },
+    {
+      "id": "base-autonomos-regularizacion",
+      "value": "Ajuste posterior de la base de los autónomos a los rendimientos obtenidos.",
+      "unit": "texto",
+      "period": "2023",
+      "source": {
+        "title": "Real Decreto Legislativo 8/2015, de 30 de octubre, por el que se aprueba el texto refundido de la Ley General de la Seguridad Social (texto consolidado)",
+        "publisher": "Boletín Oficial del Estado (BOE)",
+        "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2015-11724",
+        "docId": "BOE-A-2015-11724"
+      },
+      "fetchedAt": "2026-12-23",
+      "confidence": "alta",
+      "notes": "Fichero: data-raw/au1/BOE-A-2015-11724-bloque-a308.xml; SHA-256: 8542d862b871ef7ce58b9ce27acdc484a5ab7660611842ad0a3499057c5ea340. Redacción vigente.",
+      "quote": "se efectuará en función de los rendimientos anuales una vez obtenidos y comunicados telemáticamente por la correspondiente Administración tributaria a partir del año siguiente",
+      "location": "art. 308.1.c)"
+    },
+    {
+      "id": "nomina-bases",
+      "value": "Dónde figuran las bases de cotización en el recibo de salarios.",
+      "unit": "texto",
+      "period": "2014",
+      "source": {
+        "title": "Orden ESS/2098/2014, de 6 de noviembre, por la que se modifica el anexo de la Orden de 27 de diciembre de 1994, por la que se aprueba el modelo de recibo individual de salarios",
+        "publisher": "Boletín Oficial del Estado (BOE)",
+        "url": "https://www.boe.es/buscar/doc.php?id=BOE-A-2014-11637",
+        "docId": "BOE-A-2014-11637"
+      },
+      "fetchedAt": "2026-12-23",
+      "confidence": "alta",
+      "notes": "Fichero: data-raw/au1/BOE-A-2014-11637.pdf; SHA-256: 4a8c7194286795e5a42ca3234036213d13be6f012282c5002be391d6fa52bdc9. En «1. Contingencias comunes», la columna «BASE» suma el importe de la remuneración mensual y el de la prorrata de las pagas extraordinarias.",
+      "quote": "DETERMINACIÓN DE LAS BASES DE COTIZACIÓN A LA SEGURIDAD SOCIAL Y CONCEPTOS DE RECAUDACIÓN CONJUNTA Y DE LA BASE SUJETA A RETENCIÓN DEL IRPF Y APORTACIÓN DE LA EMPRESA",
+      "location": "anexo, segunda parte del modelo de recibo"
+    },
+    {
+      "id": "importass-informe-bases",
+      "value": "Qué muestra el informe de bases de cotización de Import@ss.",
+      "unit": "texto",
+      "period": "2026",
+      "source": {
+        "title": "Import@ss: Informe de bases de cotización",
+        "publisher": "Tesorería General de la Seguridad Social",
+        "url": "https://portal.seg-social.gob.es/wps/portal/importass/importass/Categorias/Vida+laboral+e+informes/Informes+de+tus+cotizaciones/Informe+de+bases+de+cotizacion"
+      },
+      "fetchedAt": "2026-12-23",
+      "confidence": "alta",
+      "notes": "Fichero: data-raw/au1/importass-informe-bases.html; SHA-256: 3a8b33f3f8f06880e662b6912f2bba9098aa69840adc21e62691895be37f4178. A quien ingresa sus propias cuotas le muestra las bases por las que ha debido cotizar.",
+      "quote": "Consulta tus bases de cotización a la Seguridad Social de los periodos en que has estado de alta en la Seguridad Social.",
+      "location": "presentación del servicio y apartado «Ten en cuenta»"
+    }
+  ]
+}

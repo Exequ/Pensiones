@@ -2,8 +2,7 @@
 export const LIMITACIONES_MEI: readonly { readonly regla: string; readonly motivo: string }[] = [
   {
     regla: 'RETA, regímenes especiales y sistemas especiales',
-    motivo:
-      'El motor aplica el tipo general del Régimen General (el RETA se hará al final del proyecto).',
+    motivo: 'El cálculo aplica el tipo general del Régimen General (no el de los autónomos).',
   },
   {
     regla: 'Proyecciones del MEI y de la solidaridad',

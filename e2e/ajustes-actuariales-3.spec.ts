@@ -101,7 +101,7 @@ test.describe('Ajustes actuariales 3: páginas tocadas', () => {
     await expect(seccion).toContainText('registra el préstamo como pasivo financiero de ingresos');
     await expect(seccion).toContainText('no es una fecha publicada en el anexo');
     await expect(page.locator('body')).toContainText(
-      'es una deducción, porque los PDF no reclasifican',
+      'es una deducción, porque las liquidaciones no reclasifican',
     );
   });
 

@@ -2,7 +2,7 @@
   "tipo": "datos",
   "id": "periodo-calculo-base-reguladora",
   "title": "Periodo de cálculo de la base reguladora de jubilación",
-  "description": "Número de meses de bases de cotización que entran en la ventana de cálculo de la base reguladora de la pensión de jubilación, por año del hecho causante. Desde 2026 no se computan todas: se toman las de mayor importe (véase notes). El divisor correspondiente está en divisor-base-reguladora.",
+  "description": "Número de meses de bases de cotización que entran en la ventana de cálculo de la base reguladora de la pensión de jubilación, por año del hecho causante. Desde 2026 no se computan todas: se toman las de mayor importe.",
   "data": [
     {
       "id": "2000",

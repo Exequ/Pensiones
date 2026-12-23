@@ -356,7 +356,7 @@ export const PARAMETROS_SUPERVIVENCIA: readonly ParametroConfig[] = [
     'sv-br-ventana',
     'supervivencia-reglas',
     'br-ventana-meses',
-    'Meses anteriores en los que se elige ese periodo',
+    'Años anteriores en los que se elige ese periodo',
     'duracion',
   ),
   p(
@@ -448,6 +448,24 @@ export const PARAMETROS_SUPERVIVENCIA: readonly ParametroConfig[] = [
 ];
 
 /** Modalidades de la jubilación que explica la página (identificadores de `prestaciones.json`), en este orden. */
+export const PARAMETROS: readonly ParametroConfig[] = [
+  ...PARAMETROS_JUBILACION,
+  ...PARAMETROS_INCAPACIDAD,
+  ...PARAMETROS_SUPERVIVENCIA,
+];
+
+/**
+ * Rótulos de los parámetros de los pasos de un ejemplo que no están en las tablas de parámetros o que
+ * allí se leen con otra unidad (`fichero#id`).
+ */
+export const ROTULOS_REFERENCIA: Readonly<Record<string, string>> = {
+  'supervivencia-reglas#br-meses': 'Periodo ininterrumpido de bases que se elige',
+  'supervivencia-reglas#br-divisor': 'Divisor de la base reguladora',
+  'supervivencia-reglas#viudedad-65-edad-meses': 'Edad mínima',
+  'supervivencia-reglas#viudedad-cargas-hijos-edad-meses':
+    'Edad de los hijos hasta la que cuentan como cargas familiares',
+};
+
 export const MODALIDADES_JUBILACION = [
   'jubilacion-anticipada-voluntaria',
   'jubilacion-anticipada-involuntaria',

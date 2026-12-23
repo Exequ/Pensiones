@@ -2,6 +2,7 @@ import { Collapsible } from '../../components/Collapsible';
 import { DataTable } from '../../components/DataTable';
 import { SourceLine } from '../../components/SourceLine';
 import { formatearFechaIso, formatearPorcentaje } from '../../engine/formato';
+import { textoDeModelo } from './textos-modelo';
 import { datosProyecciones } from './datos-proyecciones';
 import { APARTADOS } from './apartados';
 import { TextoDividido } from '../../components/TextoDividido';
@@ -24,11 +25,11 @@ export function Introduccion() {
   const esc = escenarioDeReferencia();
   const fichas = [d.m1.contraste, d.m2.cotizantes, d.m3.resumen].map((t) => ({
     modelo: t.archivo.modelo.nombre,
-    aplicacion: t.archivo.escenario.aplicacion,
+    aplicacion: textoDeModelo(t.archivo.escenario.aplicacion),
   }));
   const filas = [
     {
-      parametro: 'Crecimiento real de los salarios (g)',
+      parametro: 'Crecimiento real de los salarios',
       valor: formatearPorcentaje(esc.g, { maxDecimales: 2 }),
     },
     { parametro: 'IPC anual supuesto', valor: formatearPorcentaje(esc.ipc, { maxDecimales: 2 }) },
@@ -56,8 +57,8 @@ export function Introduccion() {
       <Collapsible titulo="Supuestos y versión de los modelos" tipo="metodo">
         <h3 id="proy-escenario">Escenario de referencia</h3>
         <p>
-          Todos los modelos se ejecutaron con el mismo escenario. Salvo la demografía, de la que se
-          muestran varios escenarios, solo se presenta este.
+          Es el escenario de partida de todos los modelos. La página muestra además varios
+          escenarios de demografía y del modelo financiero.
         </p>
         <DataTable
           titulo="Escenario de referencia de las salidas de los modelos"
@@ -92,10 +93,7 @@ export function Introduccion() {
             Lo posterior al horizonte de presentación de la demografía se dibuja con trazo punteado,
             sobre fondo sombreado, y se rotula «ilustrativo».
           </li>
-          <li>
-            Las tablas de datos indican en cada fila si el año es observado o proyectado, y los
-            indicadores de confianza de las fuentes son los de cada dato.
-          </li>
+          <li>Las tablas de datos indican en cada fila si el año es observado o proyectado.</li>
         </ul>
       </Collapsible>
     </section>

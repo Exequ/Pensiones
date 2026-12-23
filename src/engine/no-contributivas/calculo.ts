@@ -66,7 +66,7 @@ export function calcularPNCConParametros(
   if (anio < primero) {
     throw new NoImplementada(
       `Pensión no contributiva con efectos en ${anio}`,
-      `El motor cubre años desde ${primero} (citas de /data comprobadas en las redacciones vigentes desde 2022).`,
+      `El cálculo cubre años desde ${primero} (citas de /data comprobadas en las redacciones vigentes desde 2022).`,
     );
   }
   const r = (id: string): number => reglaPNC(params, id);

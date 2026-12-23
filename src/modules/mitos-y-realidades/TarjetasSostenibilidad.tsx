@@ -124,12 +124,12 @@ export function TarjetaSostenibilidad({ mito, indice, total }: TarjetaProps) {
         decimalesEje={0}
         alto={360}
         fuentes={[gasto.dato, d.gastoOcde.dato]}
-        nota="Proyecciones publicadas por las fuentes, no datos observados. El perímetro del gasto de la OCDE no está verificado en las fuentes consultadas."
+        nota="Proyecciones publicadas por las fuentes, no datos observados. Cada fuente delimita el gasto de forma distinta: qué incluye cada una está en «Otros sistemas»."
         comoLeerlo={
           <>
             <p>
-              El gasto bruto del Ageing Report pasa de{' '}
-              {puntosAPorcentaje(variacionGasto.valorDesde)} del PIB en {variacionGasto.desde} a{' '}
+              El gasto bruto del Ageing Report pasa del{' '}
+              {puntosAPorcentaje(variacionGasto.valorDesde)} del PIB en {variacionGasto.desde} al{' '}
               {puntosAPorcentaje(variacionGasto.valorHasta)} en {variacionGasto.hasta}.
             </p>
             <p>
@@ -168,7 +168,7 @@ export function TarjetaSostenibilidad({ mito, indice, total }: TarjetaProps) {
         nota="Proyección publicada por la fuente con hipótesis explícitas; no es un dato observado."
         comoLeerlo={
           <p>
-            El balance proyectado es de {puntosAPorcentaje(ultimoBalance.valor, 2)} del PIB en{' '}
+            El balance proyectado es del {puntosAPorcentaje(ultimoBalance.valor, 2)} del PIB en{' '}
             {ultimoBalance.anio}. Es una definición de saldo distinta de las de la tarjeta sobre el
             déficit: son las cotizaciones menos el gasto bruto en pensiones.
           </p>

@@ -1,0 +1,33 @@
+Ficheros añadidos en la fase AU1 (auditoría final, 2026-12-23): definición de «base de cotización» y dónde verla. Solo ficheros nuevos.
+Se leen con `python3 -I` (datos no confiables). Los usa data/normativa/base-de-cotizacion.json, cuyas citas son literales.
+
+BOE-A-2015-11724-bloque-a147.xml
+  Título: Real Decreto Legislativo 8/2015 (Ley General de la Seguridad Social), artículo 147, texto consolidado con sus versiones
+  URL: https://www.boe.es/datosabiertos/api/legislacion-consolidada/id/BOE-A-2015-11724/texto/bloque/a147
+  Descargado el 2026-12-23.
+  SHA-256: af52077a998907a914aac1b3b5e58fef19cced7425987682d98591e35eab6836
+
+BOE-A-2015-11724-bloque-a148.xml
+  Título: Real Decreto Legislativo 8/2015 (Ley General de la Seguridad Social), artículo 148, texto consolidado con sus versiones
+  URL: https://www.boe.es/datosabiertos/api/legislacion-consolidada/id/BOE-A-2015-11724/texto/bloque/a148
+  Descargado el 2026-12-23.
+  SHA-256: 83b55a0e93b1193a1d759b1e511209fb0e7b453b8754ac7c0c8d5879da328dd4
+
+BOE-A-2015-11724-bloque-a308.xml
+  Título: Real Decreto Legislativo 8/2015 (Ley General de la Seguridad Social), artículo 308, texto consolidado con sus versiones
+  URL: https://www.boe.es/datosabiertos/api/legislacion-consolidada/id/BOE-A-2015-11724/texto/bloque/a308
+  Descargado el 2026-12-23.
+  SHA-256: 8542d862b871ef7ce58b9ce27acdc484a5ab7660611842ad0a3499057c5ea340
+
+BOE-A-2014-11637.pdf
+  Título: Orden ESS/2098/2014, modelo de recibo individual de salarios
+  URL: https://www.boe.es/boe/dias/2014/11/11/pdfs/BOE-A-2014-11637.pdf
+  Descargado el 2026-12-23.
+  SHA-256: 4a8c7194286795e5a42ca3234036213d13be6f012282c5002be391d6fa52bdc9
+
+importass-informe-bases.html
+  Título: Import@ss, «Informe de bases de cotización» (Tesorería General de la Seguridad Social)
+  URL: https://portal.seg-social.gob.es/wps/portal/importass/importass/Categorias/Vida+laboral+e+informes/Informes+de+tus+cotizaciones/Informe+de+bases+de+cotizacion
+  Descargado el 2026-12-23.
+  SHA-256: 3a8b33f3f8f06880e662b6912f2bba9098aa69840adc21e62691895be37f4178
+

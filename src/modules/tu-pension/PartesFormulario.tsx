@@ -307,6 +307,7 @@ export function CamposCese({ valores, errores, onCambio }: PropsParte) {
           etiqueta={TEXTOS_AUTONOMOS.ceseMes}
           valor={valores.ceseActividadMes}
           error={errores.ceseActividadMes}
+          opcional
           onCambio={(v) => {
             onCambio({ ceseActividadMes: v });
           }}

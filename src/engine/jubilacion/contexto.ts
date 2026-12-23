@@ -13,7 +13,7 @@ import {
   type LecturasAbiertas,
   type OpcionesJubilacion,
 } from './tipos.ts';
-import { anioDeMes, formatearMes, mesDelAnio, type MesAbs } from './tiempo.ts';
+import { anioDeMes, mesConPalabras, mesDelAnio, type MesAbs } from './tiempo.ts';
 
 export interface ImporteConReferencia {
   readonly valor: number;
@@ -141,14 +141,14 @@ export function crearContexto(
     if (publicado !== undefined) return publicado;
     if (mes < mensual.primero) {
       avisos.add(
-        `IPC anterior a ${formatearMes(mensual.primero)}: sin índice mensual en los datos de la web; se interpolan las medias anuales.`,
+        `IPC anterior a ${mesConPalabras(mensual.primero)}: sin índice mensual en los datos de la web; se interpolan las medias anuales.`,
       );
       return ipcInterpolado(mes);
     }
     const guardado = cacheMensual.get(mes);
     if (guardado !== undefined) return guardado;
     avisos.add(
-      `Para los meses posteriores a ${formatearMes(mensual.ultimo)}, último mes publicado por el Instituto Nacional de Estadística (INE), el Índice de Precios de Consumo (IPC) se calcula con la tasa anual del escenario repartida en tasas mensuales iguales.`,
+      `Para los meses posteriores a ${mesConPalabras(mensual.ultimo)}, último mes publicado por el Instituto Nacional de Estadística (INE), el Índice de Precios de Consumo (IPC) se calcula con la tasa anual del escenario repartida en tasas mensuales iguales.`,
     );
     let v = mensual.valores.get(mensual.ultimo) as number;
     for (let t = mensual.ultimo + 1; t <= mes; t++) {

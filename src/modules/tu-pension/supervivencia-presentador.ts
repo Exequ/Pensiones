@@ -168,7 +168,7 @@ function pasoBase(
   const profesional = f.origen === 'accidente-trabajo' || f.origen === 'enfermedad-profesional';
   if (profesional) {
     parrafos.push(
-      `En el ${NOMBRE_CAUSA[f.origen as 'accidente-trabajo']} la base reguladora se calcula con el salario real. Este simulador no la calcula: usa la que has introducido, ${eurosMes(d.baseReguladora)}, sin comprobarla.`,
+      `${f.origen === 'enfermedad-profesional' ? 'En la' : 'En el'} ${NOMBRE_CAUSA[f.origen as 'accidente-trabajo']} la base reguladora se calcula con el salario real. Este simulador no la calcula: usa la que has introducido, ${eurosMes(d.baseReguladora)}, sin comprobarla.`,
     );
   } else if (f.supervivencia.situacion === 'pensionista') {
     const l = leerBasePensionista(p);

@@ -47,7 +47,7 @@ describe('datos de las sensibilidades', () => {
   it('la salida trae los casos del LEEME y el campo de reproducción local, falso', () => {
     expect(s.casos).toHaveLength(10);
     expect(s.reproduccionLocalPorAutor).toBe(false);
-    expect(s.descripcionBase).toMatch(/^Cada caso cambia UNA palanca/);
+    expect(s.descripcionBase).toMatch(/^Cada caso cambia una palanca/);
   });
 
   it('los años son los de la salida (el último, el valor por defecto) y no incluyen el observado', () => {
@@ -170,9 +170,7 @@ describe('tabla «Sensibilidades» del bloque financiero', () => {
     expect(texto).toMatch(/puede depender del escenario del que se parte/);
     expect(texto).toMatch(/orden de la salida del modelo/);
     expect(texto).toMatch(/Procedencia/);
-    expect(texto).toMatch(
-      /con el código de los modelos, en un\s+entorno de ejecución automatizado/,
-    );
+    expect(texto).toMatch(/con el código de los\s+modelos\./);
     expect(texto).toMatch(/escenario base de la salida de escenarios/);
   });
 

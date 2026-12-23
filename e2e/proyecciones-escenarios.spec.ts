@@ -45,7 +45,7 @@ test.describe('escenarios de sensibilidad de M4 en «Proyecciones»', () => {
     const opciones = selector(page).getByRole('radio');
     await expect(opciones).toHaveCount(5);
     await expect(opciones.first()).toBeChecked();
-    await expect(opciones.first()).toHaveAccessibleName(/^base: g .*IPC /);
+    await expect(opciones.first()).toHaveAccessibleName(/^base: salarios .*IPC /);
     await expect(bloque(page).locator('.proy-escenario-activo')).toContainText(
       'Es el escenario de referencia',
     );
@@ -62,14 +62,19 @@ test.describe('escenarios de sensibilidad de M4 en «Proyecciones»', () => {
     const saldos = await trazos(page, 'Saldos del sistema');
     const fondo = await trazos(page, 'Valor del Fondo de Reserva');
     const vistos = new Set([base]);
-    for (const nombre of [/^g 0 %/, /^g 2 %/, /^g 1 %, IPC 1 %/, /^g 1 %, IPC 3 %/]) {
+    for (const nombre of [
+      /^salarios 0 %/,
+      /^salarios 2 %/,
+      /^salarios 1 %, IPC 1 %/,
+      /^salarios 1 %, IPC 3 %/,
+    ]) {
       await selector(page).getByRole('radio', { name: nombre }).check();
       const activo = await selector(page)
         .getByRole('radio', { name: nombre })
         .getAttribute('value');
       expect(activo).toBeTruthy();
       await expect(page.locator('figure.grafico', { hasText: gasto }).first()).toContainText(
-        '· escenario g',
+        '· escenario salarios',
       );
       const ahora = await trazos(page, gasto);
       expect(
@@ -120,7 +125,7 @@ test.describe('escenarios de sensibilidad de M4 en «Proyecciones»', () => {
       .first();
     await plegable.locator('summary').first().click();
     await expect(plegable.getByRole('table')).toBeVisible();
-    await expect(plegable).toContainText('NO la calcula el modelo');
+    await expect(plegable).toContainText('no la calcula el modelo');
   });
 
   test('no desborda horizontalmente con las tablas abiertas y con otro escenario seleccionado', async ({
@@ -128,7 +133,7 @@ test.describe('escenarios de sensibilidad de M4 en «Proyecciones»', () => {
   }) => {
     await abrirBloque(page);
     await selector(page)
-      .getByRole('radio', { name: /^g 1 %, IPC 3 %/ })
+      .getByRole('radio', { name: /^salarios 1 %, IPC 3 %/ })
       .check();
     await page.waitForLoadState('networkidle');
     await abrirDesplegablesYTablas(page);
@@ -161,7 +166,7 @@ test.describe('escenarios de sensibilidad de M4 en «Proyecciones»', () => {
     test.setTimeout(120_000);
     await abrirBloque(page);
     await selector(page)
-      .getByRole('radio', { name: /^g 0 %/ })
+      .getByRole('radio', { name: /^salarios 0 %/ })
       .check();
     await abrirDesplegablesYTablas(page);
     const resultado = await new AxeBuilder({ page })

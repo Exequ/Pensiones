@@ -53,6 +53,12 @@
   cursor: text;
 }
 
+/* Lo que falta por elegir se lee igual en un desplegable y en un campo de texto. */
+.frase-control select:has(option[value='']:checked) {
+  color: var(--color-tinta-2);
+  font-weight: var(--peso-normal);
+}
+
 .frase-control input::placeholder {
   color: var(--color-tinta-2);
   font-weight: var(--peso-normal);

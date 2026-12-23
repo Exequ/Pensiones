@@ -162,8 +162,8 @@ export function Cotizantes() {
       <TextoDividido titulo="Qué alcance tiene el modelo" tipo="limites">
         El modelo {MODELO.m2} aplica a la población proyectada por {MODELO.m1} las tasas de
         afiliación y de cotización del último año observado, que mantiene constantes, y hace crecer
-        la base media de cotización con el salario real (g) y los precios (IPC) del escenario de
-        referencia. Es la primera versión del modelo.
+        la base media de cotización con el salario real y los precios (IPC) del escenario de
+        referencia.
       </TextoDividido>
 
       <GraficoProyeccion
@@ -363,8 +363,8 @@ export function Cotizantes() {
           afiliadas (o cotizantes del Régimen General) en el último año observado y la aplica a la
           población que proyecta {MODELO.m1}. Si la población de un tramo baja, bajan sus
           cotizantes. La base de cotización media de cada tramo, observada en ese año, crece cada
-          año con el salario real (g) y los precios (IPC). La recaudación de contingencias comunes
-          del Régimen General es la base total por el tipo de cotización vigente.
+          año con el salario real y los precios (IPC). La recaudación de contingencias comunes del
+          Régimen General es la base total por el tipo de cotización vigente.
         </p>
         <p>
           <strong>Datos de entrada.</strong> Los afiliados por sexo y edad, la base media de
@@ -378,14 +378,15 @@ export function Cotizantes() {
         </p>
         <ListaVariables columnas={[...cotizantes.archivo.columnas, ...relacion.archivo.columnas]} />
         <p>
-          <strong>Qué se puede cambiar en el código para hacer pruebas.</strong> g e IPC, que solo
-          cambian importes y no personas; las palancas de {MODELO.m1} (fecundidad, mortalidad y
-          migración), que cambian el número de personas; la convergencia de las mujeres (de cero a
-          uno), por la que las mujeres de edad de trabajar alcanzan de forma gradual las tasas de
-          los hombres de su tramo; un factor sobre la tasa de los tramos de mayor edad laboral y un
-          factor sobre la tasa global. Los cambios llegan de forma lineal hasta el horizonte de
-          presentación. Están en el código del modelo; esta página muestra el escenario ya
-          calculado.
+          <strong>Qué se puede cambiar en el código para hacer pruebas.</strong> El crecimiento de
+          los salarios y el IPC, que solo cambian importes y no personas; las palancas de{' '}
+          {MODELO.m1} (fecundidad, mortalidad y migración), que cambian el número de personas; la
+          convergencia de las mujeres (de cero a uno), por la que las mujeres de edad de trabajar
+          alcanzan de forma gradual las tasas de los hombres de su tramo; un factor sobre la tasa de
+          los tramos de mayor edad laboral y un factor sobre la tasa global. Los cambios llegan de
+          forma lineal hasta el horizonte de presentación. Están en el código del modelo. Los casos
+          de empleo ya calculados están en «Sensibilidades: una palanca cada vez», en la pestaña
+          «Gasto».
         </p>
         <p>
           <strong>Qué no hace.</strong> Mantiene las tasas constantes, sin ciclo económico ni paro;
@@ -395,9 +396,8 @@ export function Cotizantes() {
           congelada. Más allá del horizonte de presentación sería ilustrativo.
         </p>
         <p>
-          <strong>Pendiente según su descripción.</strong> Incorporar el régimen de autónomos,
-          calibrar las tasas con la encuesta de población activa y conectar el modelo con el modelo
-          financiero.
+          <strong>Queda fuera.</strong> El régimen de autónomos por separado y la calibración de las
+          tasas con la encuesta de población activa.
         </p>
       </ComoFunciona>
     </section>

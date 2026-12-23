@@ -72,7 +72,7 @@ export function FinancieroCalibracion({ d }: { d: DatosFinanciero }) {
         ]}
         filas={filas}
         filaDestacada={filas.length - 1}
-        pie={`Pensiones en vigor y pensión media mensual, a primero de diciembre. «Gasto» es el de la ejecución del presupuesto y «Producto», pensiones por pensión media por catorce pagas, ambos en millones de euros (M€); el cociente es el gasto entre el producto. El producto supera al gasto de la ejecución en ${formatearNumero(exceso, { decimales: 1 })} % en el conjunto. La ejecución trae además ${formatearNumero(c.gastoSinClase, { decimales: 2 })} millones de euros de pensiones derivadas de la DANA que no pertenecen a ninguna de las cinco clases y solo figuran en el total.`}
+        pie={`Pensiones en vigor y pensión media mensual, a primero de diciembre. «Gasto» es el de la ejecución del presupuesto y «Producto», pensiones por pensión media por catorce pagas, ambos en millones de euros (M€); el cociente es el gasto entre el producto. El producto supera al gasto de la ejecución en un ${formatearNumero(exceso, { decimales: 1 })} % en el conjunto. La ejecución trae además ${formatearNumero(c.gastoSinClase, { decimales: 2 })} millones de euros de pensiones derivadas de la DANA que no pertenecen a ninguna de las cinco clases y solo figuran en el total.`}
       />
       <SourceLine
         datos={c.fuentes}

@@ -252,7 +252,7 @@ def fichas():
         'När balanseringen är aktiv indexeras pensionsbehållningar och pensioner med förändringen i balansindex i stället för inkomstindex', 'anexo C «Ordlista», entrada «balansindex»', 'Entrada de glosario institucional (en sueco).', 'alta', '2025')
     q = 'För årsredovisningsåret 2025 och balanseringsåret 2027 är balanstalet 1,1472, vilket innebär ett överskott på 15 procent.'
     add(o, 'ficha-swe-cifra-balanstal', _num(q, r'balanstalet (\d,\d+)'), q, 'capítulo 1, «Pensionssystemets resultat i korthet»', 'Cociente entre activos y pasivos del sistema de pensión por ingresos; es el índice con el que se decide si se activa el equilibrio.', 'alta', '2025', unidad='cociente activos / pasivos')
-    add(o, 'ficha-swe-ajuste-3', 'En agosto de 2025 el grupo de pensiones del Parlamento acordó introducir una «gas» (acelerador) que permitiría subir las pensiones cuando el sistema muestre un superávit a largo plazo, como complemento del freno ya existente.',
+    add(o, 'ficha-swe-ajuste-3', 'En agosto de 2025 el grupo de pensiones del Parlamento acordó introducir un «gas» (acelerador) que permitiría subir las pensiones cuando el sistema muestre un superávit a largo plazo, como complemento del freno ya existente.',
         'Den 26 augusti 2025 kom Riksdagens pensionsgrupp överens om att införa en så kallad “gas” i pensionssystemet, som gör det möjligt att höja pensionerna när systemet uppvisar ett långsiktigt överskott.', 'prólogo («Förord»)',
         'Acuerdo político citado por el informe; el informe no detalla aquí si ya está en vigor.', 'alta', '2025')
 

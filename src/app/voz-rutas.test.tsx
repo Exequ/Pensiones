@@ -22,6 +22,7 @@ import {
   type ExcepcionFuenteVisible,
 } from '../../scripts/lib/fuentes-visibles.ts';
 import { relativizacionEn } from '../../scripts/lib/relativizacion.ts';
+import { puntuacionSueltaEn, textoInternoEn } from '../../scripts/lib/texto-interno.ts';
 import { ZONA_PERMITIDA, familiasExentasEn, vozEn } from '../../scripts/lib/voz.ts';
 import { App } from '../App';
 import { NOMBRE_POR_DEFECTO } from '../components/plegable';
@@ -141,6 +142,15 @@ const NOMBRES_DE_DESPLEGABLE = new Map<string, string[]>();
 /** Enlaces al «Registro de cambios» de cada ruta (fase RT: ninguna página lo enlaza). */
 const ENLACES_A_CAMBIOS = new Map<string, string[]>();
 
+/** Bloques de texto de cada ruta, para la puntuación (fase AU1). */
+const BLOQUES = new Map<string, string[]>();
+
+/** Opciones sin valor que siguen en la lista de un desplegable (fase AU1). */
+const OPCIONES_VACIAS = new Map<string, string[]>();
+
+/** Páginas que describen el código y los datos, o que son un laboratorio con datos ficticios. */
+const RUTAS_TECNICAS = new Set(['/metodologia', '/diseno']);
+
 async function textoDeRuta(ruta: string): Promise<string> {
   window.location.hash = `#${ruta}`;
   const { container } = render(createElement(App));
@@ -151,6 +161,20 @@ async function textoDeRuta(ruta: string): Promise<string> {
   NOMBRES_DE_DESPLEGABLE.set(
     ruta,
     [...container.querySelectorAll('summary')].map((s) => s.textContent),
+  );
+  BLOQUES.set(
+    ruta,
+    [...container.querySelectorAll('p, li, figcaption, td, th, dd, h1, h2, h3, h4, summary')]
+      // Una frase con campos se lee con lo elegido, no con la lista entera de opciones.
+      .filter((b) => b.querySelector('select, input') === null)
+      .map((b) => b.textContent),
+  );
+  OPCIONES_VACIAS.set(
+    ruta,
+    [...container.querySelectorAll<HTMLOptionElement>('option[value=""]:not([hidden])')]
+      .map((o) => o.textContent)
+      // La única opción vacía admitida borra lo elegido en un campo que no es obligatorio.
+      .filter((t) => !t.startsWith('Quitar')),
   );
   ENLACES_A_CAMBIOS.set(
     ruta,
@@ -250,6 +274,16 @@ describe('voz de la web en todas las rutas', () => {
         ),
         `${ruta} (fuentes sencillas)`,
       ).toEqual([]);
+      // Fase AU1: «mes», «año» u «hombre o mujer» se leen en el cuadro, no son una opción de la lista.
+      expect(OPCIONES_VACIAS.get(ruta), `${ruta}: opción vacía en un desplegable`).toEqual([]);
+      // Fase AU1: sin restos de trabajo interno ni puntuación suelta (`scripts/lib/texto-interno.ts`).
+      if (!RUTAS_TECNICAS.has(rutaSola)) {
+        expect(
+          textoInternoEn(texto).map((h) => `${h.nombre}: …${h.contexto}…`),
+          `${ruta} (texto interno)`,
+        ).toEqual([]);
+        expect(puntuacionSueltaEn(BLOQUES.get(ruta) ?? []), `${ruta} (puntuación)`).toEqual([]);
+      }
       // Fase RV: sin relativización vacía en el texto visible (en «Mitos», en ningún texto).
       if (!RUTAS_CON_LIMITACIONES.has(rutaSola)) {
         const revisado = RUTAS_SIN_RELATIVIZACION_EN_PLEGADO.has(rutaSola)

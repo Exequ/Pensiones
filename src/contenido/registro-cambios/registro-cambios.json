@@ -2,6 +2,178 @@
   "descripcion": "Registro de cambios de la web, para quien la visita: una entrada por cambio relevante, con su fecha, el tipo (contenido, datos, función o corrección), las páginas afectadas y un texto breve en español llano, sin nombres internos ni de ficheros. «prs» es interno (no se muestra): números de las solicitudes de cambio fusionadas de las que procede la entrada; una prueba comprueba que la fecha coincide con la de su fusión. Cada fase que cambie algo visible añade aquí su entrada.",
   "entradas": [
     {
+      "fecha": "2026-12-23",
+      "tipo": "correccion",
+      "paginas": [
+        "/tu-pension",
+        "/como-se-calcula",
+        "/tipos-de-pension",
+        "/proyecciones",
+        "/hucha",
+        "/reformas"
+      ],
+      "texto": "Revisión de toda la web: se corrigen etiquetas y textos desfasados o poco claros, los desplegables muestran dentro del cuadro lo que hay que elegir, y se explica qué es la base de cotización y dónde ver la tuya."
+    },
+    {
+      "fecha": "2026-12-23",
+      "tipo": "funcion",
+      "paginas": ["/", "/hucha", "/otros-sistemas"],
+      "texto": "Nuevo buscador de páginas, apartados, gráficos y definiciones. Los gráficos se descargan como imagen y sus datos como tabla, y al volver a cargar una página se conserva el punto en que estabas.",
+      "prs": [141]
+    },
+    {
+      "fecha": "2026-12-23",
+      "tipo": "contenido",
+      "paginas": ["/mitos-y-realidades"],
+      "texto": "«Mitos y realidades» da primero una respuesta corta a cada afirmación. Se añaden la situación de las personas mayores por grupos de edad y la comparación entre la revalorización acumulada y los precios.",
+      "prs": [131, 135, 139, 140]
+    },
+    {
+      "fecha": "2026-12-23",
+      "tipo": "correccion",
+      "paginas": ["/tu-pension", "/como-se-calcula", "/mitos-y-realidades"],
+      "texto": "Al actualizar pensiones de años anteriores se usa la subida que quedó consolidada cada año, no la inicial.",
+      "prs": [139]
+    },
+    {
+      "fecha": "2026-12-23",
+      "tipo": "funcion",
+      "paginas": [
+        "/como-se-calcula",
+        "/reformas",
+        "/proyecciones",
+        "/otros-sistemas",
+        "/escala-del-gasto",
+        "/fuentes",
+        "/tipos-de-pension",
+        "/hucha",
+        "/metodologia"
+      ],
+      "texto": "Las páginas largas se ordenan por temas, con índice y pestañas: el cálculo va paso a paso, las reformas en una línea del tiempo, las prestaciones en fichas que se comparan y la «hucha» en un dibujo que cambia cada año.",
+      "prs": [128, 129, 130, 132, 133, 134, 136, 137, 138]
+    },
+    {
+      "fecha": "2026-12-22",
+      "tipo": "funcion",
+      "paginas": ["/tu-pension"],
+      "texto": "La calculadora pide los datos en una frase, con la opción de verlos como formulario, muestra el resultado siempre a la vista y avisa de qué datos lleva el enlace para compartir.",
+      "prs": [125]
+    },
+    {
+      "fecha": "2026-12-22",
+      "tipo": "funcion",
+      "paginas": ["/"],
+      "texto": "Nueva imagen de la web y nueva portada. Los gráficos llevan un titular con su resultado, el mismo color para cada concepto y lectura punto a punto.",
+      "prs": [121, 122, 123, 124]
+    },
+    {
+      "fecha": "2026-12-22",
+      "tipo": "funcion",
+      "paginas": ["/tu-pension"],
+      "texto": "«Calcula tu pensión» admite el trabajo por cuenta propia (autónomos).",
+      "prs": [114, 117]
+    },
+    {
+      "fecha": "2026-12-22",
+      "tipo": "correccion",
+      "paginas": ["/tu-pension", "/como-se-calcula"],
+      "texto": "Se precisan reglas del cálculo: los cuadros transitorios de la jubilación anticipada, la pensión mínima en la jubilación parcial y el salario mínimo de los años con dos importes.",
+      "prs": [116, 118]
+    },
+    {
+      "fecha": "2026-12-22",
+      "tipo": "datos",
+      "paginas": ["/", "/proyecciones", "/financiacion-y-deficit"],
+      "texto": "Se actualizan el modelo financiero y los textos sobre el saldo contributivo.",
+      "prs": [115]
+    },
+    {
+      "fecha": "2026-12-22",
+      "tipo": "funcion",
+      "paginas": ["/"],
+      "texto": "Mejoras para lectores de pantalla y para el móvil en toda la web.",
+      "prs": [113]
+    },
+    {
+      "fecha": "2026-12-21",
+      "tipo": "contenido",
+      "paginas": ["/", "/fuentes", "/metodologia", "/hucha"],
+      "texto": "Las fuentes se citan de forma más corta y las siglas se explican. El contador de gasto de la portada permite elegir el periodo y comparar partidas.",
+      "prs": [108, 109, 110, 111]
+    },
+    {
+      "fecha": "2026-12-15",
+      "tipo": "contenido",
+      "paginas": ["/", "/mitos-y-realidades"],
+      "texto": "La portada incorpora un contador de gasto público y las cifras principales del sistema. «Mitos y realidades» añade una tarjeta sobre las pensiones y la ayuda a quienes más lo necesitan.",
+      "prs": [94, 96, 100, 101]
+    },
+    {
+      "fecha": "2026-12-15",
+      "tipo": "funcion",
+      "paginas": ["/tu-pension"],
+      "texto": "«Calcula tu pensión» calcula también la jubilación parcial, la activa y la flexible, y la jubilación demorada con pago único.",
+      "prs": [93, 98]
+    },
+    {
+      "fecha": "2026-12-15",
+      "tipo": "contenido",
+      "paginas": ["/otros-sistemas", "/cobrado-frente-a-cotizado"],
+      "texto": "«Otros sistemas» compara qué parte del gasto cubren las cotizaciones en varios países. «Cobrado frente a cotizado» añade a quien empieza a cotizar ahora.",
+      "prs": [91, 92]
+    },
+    {
+      "fecha": "2026-12-15",
+      "tipo": "correccion",
+      "paginas": ["/reformas", "/tu-pension", "/mitos-y-realidades"],
+      "texto": "Se comprueban en el texto oficial las citas de las normas y se incorpora la revalorización que faltaba en la serie.",
+      "prs": [97, 99, 102]
+    },
+    {
+      "fecha": "2026-12-11",
+      "tipo": "contenido",
+      "paginas": ["/mitos-y-realidades"],
+      "texto": "«Mitos y realidades» responde de forma más directa y añade cálculos sobre la parte del gasto que cubren las cotizaciones y sobre los cotizantes necesarios para financiarlo.",
+      "prs": [85, 86, 87, 88]
+    },
+    {
+      "fecha": "2026-12-10",
+      "tipo": "contenido",
+      "paginas": ["/cobrado-frente-a-cotizado"],
+      "texto": "Nueva página «Cobrado frente a cotizado»: compara lo que una persona tipo cotiza con lo que cobra de pensión.",
+      "prs": [82, 83]
+    },
+    {
+      "fecha": "2026-12-10",
+      "tipo": "funcion",
+      "paginas": ["/tu-pension"],
+      "texto": "«Calcula tu pensión» calcula la jubilación anticipada y la demorada.",
+      "prs": [84]
+    },
+    {
+      "fecha": "2026-12-06",
+      "tipo": "funcion",
+      "paginas": ["/", "/proyecciones"],
+      "texto": "Mejoras de accesibilidad y de uso en el móvil, y carga más rápida de «Proyecciones».",
+      "prs": [71, 72]
+    },
+    {
+      "fecha": "2026-12-03",
+      "tipo": "contenido",
+      "paginas": [
+        "/mitos-y-realidades",
+        "/financiacion-y-deficit",
+        "/hucha",
+        "/cotizantes-y-pensionistas",
+        "/fuentes",
+        "/reformas",
+        "/proyecciones",
+        "/como-se-calcula"
+      ],
+      "texto": "Las páginas se simplifican: primero el gráfico o la tabla con una frase, y las explicaciones, en desplegables.",
+      "prs": [68, 69, 70]
+    },
+    {
       "fecha": "2026-12-02",
       "tipo": "contenido",
       "paginas": ["/fuentes", "/cambios", "/reformas"],

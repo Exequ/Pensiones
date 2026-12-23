@@ -55,7 +55,7 @@ export function TarjetaCotizantes({ mito, indice, total }: TarjetaProps) {
     },
     {
       clave: 'alternativa',
-      etiqueta: 'Por pensión (alternativa uno)',
+      etiqueta: 'Por pensión (último día de diciembre)',
       color: 'apagado',
       serie: d.porPensionUltimoDia,
     },
